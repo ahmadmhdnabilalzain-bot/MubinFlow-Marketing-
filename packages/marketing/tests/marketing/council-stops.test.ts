@@ -112,3 +112,21 @@ describe("a field its seat cannot mend", () => {
       expect(boss?.prompt).toContain("concepts.0.layout.1");
     });
 });
+
+describe("the field the manager wrote", () => {
+  it("is confirmed by its seat", async () => {
+    resetJudge();
+    const [a, b, c] = three();
+    const r = await run([a!, broken(b!), c!]);
+    expect(r.status).toBe("accepted");
+    expect(b!.calls.some((k) => k.prompt.startsWith("Confirm the ruling")
+      && k.prompt.includes("Short line"))).toBe(true);
+  });
+  it("holds for a person when the seat says no twice", async () => {
+    resetJudge();
+    const [a, b, c] = three();
+    const r = await run([a!, objects(broken(b!), [false, false]), c!]);
+    expect(r.status).toBe("held");
+    expect(r.heldFor).toBe("seat");
+  });
+});

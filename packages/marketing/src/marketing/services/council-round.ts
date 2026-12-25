@@ -24,6 +24,8 @@ type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
 /** A seat's failure budget is spent (LEDGER 4mq): the run stops here, and
  * the answers filed so far are kept for a run again. */
 export class Hold extends Error {}
+/** A seat that will not confirm: the order waits for a person. */
+export class Unconfirmed extends Hold {}
 
 export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;

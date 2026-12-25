@@ -15,7 +15,9 @@ import {
 } from "./council-fields";
 import type { Ranked } from "./council-gates";
 import { orderedDrafts, type Refilling } from "./council-refill";
-import { each, Hold, spend, type CouncilRun } from "./council-round";
+import {
+  each, Hold, spend, Unconfirmed, type CouncilRun,
+} from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
 
 const SYSTEM = "You are the managing director. The council has too few "
@@ -105,17 +107,37 @@ export async function marketingCouncilManagerWrites<T>(r: CouncilRun,
   const boss = others.find((m) => /creative-director/.test(m.id))
     ?? others[0];
   const said = first instanceof Error ? first.message : "no answer";
-  try {
-    const b = await boss!.ask({ phase, system: MANAGER,
-      signal: r.ctl.signal, prompt: `${fieldPrompt(doc as Parameters<
-        typeof fieldPrompt>[0], issues)}\n\nThe seat's tries failed: ${
-        said}` });
-    spend(r, boss!.id, b);
-    applyFieldAnswers(doc as Parameters<typeof fieldPrompt>[0],
-      (jsonOf(b.text) ?? {}) as Record<string, unknown>, issues);
-    return { value: read(JSON.stringify(doc)) };
-  } catch (e) {
-    throw new Hold(`the field of seat ${member.id} could not be written: ${
-      e instanceof Error ? e.message : said}`);
+  const call = async (m: MarketingCouncilMember, system: string,
+    prompt: string) => {
+    const a = await m.ask({ phase, system, prompt, signal: r.ctl.signal });
+    spend(r, m.id, a);
+    return (jsonOf(a.text) ?? {}) as Record<string, unknown>;
+  };
+  let no = "";
+  // both sides confirm: written, shown to the seat, once more on a no
+  for (let n = 0; n < 2; n += 1) {
+    let value: T;
+    try {
+      const got = await call(boss!, MANAGER, `${fieldPrompt(doc as Fields,
+        issues)}\n\nThe seat's tries failed: ${said}${no}`);
+      applyFieldAnswers(doc as Fields, got, issues);
+      value = read(JSON.stringify(doc));
+    } catch (e) {
+      throw new Hold(`the field of seat ${member.id} could not be written: ${
+        e instanceof Error ? e.message : said}`);
+    }
+    const seat = await call(member, MANAGER, "Confirm the ruling. Your "
+      + 'manager wrote these fields. Answer {"confirm": true or false, '
+      + `"words": ...}.\n${JSON.stringify(written(doc, issues))}`);
+    if (seat["confirm"] === true) return { value };
+    no = `\n\nThe seat says no: ${String(seat["words"] ?? "")}`;
   }
+  throw new Unconfirmed(`seat ${member.id} has not confirmed the field its `
+    + "manager wrote, asked twice: the order is held for a person");
 }
+
+type Fields = Parameters<typeof fieldPrompt>[0];
+
+const written = (doc: object, issues: FieldIssue[]) =>
+  Object.fromEntries(issues.map((i) => [i.path, i.path.split(".")
+    .reduce<unknown>((o, k) => (o as Record<string, unknown>)?.[k], doc)]));

@@ -41,7 +41,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  budgetSpent, each, elapsed, Hold, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, startRun, type CouncilRun, Unconfirmed,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -60,8 +60,6 @@ type Work = { notes: MarketingCouncilNote[];
 };
 
 class Refused extends Error {}
-/** A seat that will not confirm: the order is held, not refused. */
-class Unconfirmed extends Error {}
 
 /** The brand every concept keeps (LEDGER 4lu). A brand source that
  * gives none yet (no confirmation, no approved logo) stops the council. */
@@ -330,9 +328,9 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     return record(r, input, w, undefined, options.ownerJudged === true);
   } catch (e) {
     if (e instanceof Refused) return record(r, input, w, e.message);
-    if (e instanceof Hold || e instanceof Unconfirmed) {
+    if (e instanceof Hold) {
       return record(r, input, w, e.message, false,
-        e instanceof Hold ? "technical" : "seat");
+        e instanceof Unconfirmed ? "seat" : "technical");
     }
     throw e;
   }
