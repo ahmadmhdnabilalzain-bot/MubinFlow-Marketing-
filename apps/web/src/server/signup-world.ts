@@ -10,12 +10,11 @@ import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
   mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
-  showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
+  showAed, storeBook, storeListMissing, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, uaeDay, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
 import { choosePay, livePayOnly } from "@payroll/marketing-pay-stripe";
 import { supplierOf } from "./issuer";
-import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
 import { paySecret } from "./pay-secret";
 import { priceTable } from "./price-table";
@@ -95,7 +94,7 @@ async function open(k: HostKit) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
     tiers: tiersOf(k, now), studyFee, prices,
-    briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn(),
+    listMissing: storeListMissing(k.ports.store), paymentsOn: () => paymentsOn(),
     ...holds });
   // LEDGER 4rp: a verified payment puts a unit that starts the order
   // at once (the host's queue), so the concept run waits for no tick

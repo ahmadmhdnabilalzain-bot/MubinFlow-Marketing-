@@ -16,6 +16,7 @@ import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { settleCovered, startPaid, stillOwed } from "./by-credit";
+import { type ListMissing, tierServices } from "./list-door";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
@@ -46,7 +47,7 @@ export type FlowDeps = {
   strictJobs?: boolean;
   /** LEDGER 4re: whether the client of a job order has finished the
    * intake and confirmed the brief. Absent: not confirmed. */
-  briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
+  listMissing?: ListMissing;
   /** WLA-06: a reason the order cannot be paid yet (a form that is
    * not filled), in plain words for the client, with its own code
    * when it is another hold; absent or undefined: nothing stands in
@@ -91,11 +92,12 @@ export function createFlow(d: FlowDeps) {
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
+    if (o.tier !== STUDY) {
+      const owed = await stillOwed(d, o);
+      if (owed) return refuse(owed.code, owed.message);
+    }
     if (o.service === undefined) return unsetTier(o);
-    const owed = await stillOwed(d, o);
-    if (owed) return refuse(owed.code, owed.message);
     const ask = marketingPayAsk(o, {
-      briefConfirmed: true,
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE,
       practice: await d.practice?.(o.client) ?? false });
@@ -285,7 +287,7 @@ export function createFlow(d: FlowDeps) {
       const open = had?.session && sameSum
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
-        ...(picked ? { service: picked } : {}), creditFils,
+        ...(picked ? { service: picked } : tierServices(t!)), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         ...(closed.length ? { closedPages: closed } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),

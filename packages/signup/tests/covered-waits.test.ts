@@ -19,7 +19,7 @@ async function covered(state: { brief: boolean; wait?: string }) {
     tiers: storeTiers(w.host.ports.store, w.now),
     studyFee: async () => 9_000_000,
     prices: { "search-optimisation": 100_000 },
-    briefConfirmed: async () => state.brief,
+    listMissing: async () => state.brief ? [] : ["your brief"],
     readyToPay: async () => state.wait,
     onPaid: async (o) => { starts.push(o.id); } });
   const o = await flow.choose(client, "standard",
@@ -35,7 +35,7 @@ describe("a fully credited order with something still owed", () => {
     expect(c.order.state).toBe("awaiting-payment");
     expect(c.starts).toEqual([]);
     expect(await c.flow.pay(c.client, c.id, URLS))
-      .toMatchObject({ ok: false, code: "brief-not-confirmed" });
+      .toMatchObject({ ok: false, code: "list-not-complete" });
     state.brief = true;
     const paid = await c.flow.pay(c.client, c.id, URLS);
     expect(paid).toMatchObject({ ok: true, url: URLS.success });
