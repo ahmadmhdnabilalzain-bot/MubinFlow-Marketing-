@@ -48,6 +48,10 @@ export function blindSet(ours, refs, seed) {
   return { files, labels, counts, ourLabel: labels[mine], labelOf };
 }
 
+/** Our sheets alone, for a call that judges our site by itself. */
+export const oursAlone = (ours) =>
+  filesOf(ours, 'ours', sameCounts([ours]));
+
 /** One blind ranking per reference as one order, weakest first: the
  * references ours beat, ours, then those that beat it, with every reason
  * given against ours. */
