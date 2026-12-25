@@ -47,9 +47,7 @@ test('am-8: a read the reviewer returns is revised and signed',
     const seen = [];
     const r = await run(file, o, inOrder(
       spy(seen, writesRead(readText(5))), says(NO),
-      spy(seen, writesRead(readText(6))), says(OK),
-      // the one who returned it says so in its own words
-      says('{"settled":true,"words":"put right, I am content"}')));
+      spy(seen, writesRead(readText(6))), says(OK)));
     assert.equal(r.code, 0, r.out);
     assert.match(seen[1], /account manager asked for changes/);
     assert.match(seen[1], /the cakes are live/);

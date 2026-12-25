@@ -88,11 +88,14 @@ export async function signed(c) {
   for (const t of open) {
     const signer = t.asker;
     const itself = signer === c.signer;
+    // the reply the signer gave on signing is its yes, in its own words
+    const own = itself && c.reply?.trim();
     done.push(await settle(talks, { ...spec({ ...c, signer }, t.id),
       about: t.question,
       again: async () => ({ event: itself ? MENDED
         : 'the seat above signed it as it stands' }),
-      read: askOpener(c, itself) }));
+      read: own ? () => ({ settled: true, words: own })
+        : askOpener(c, itself) }));
   }
   return done.find(rejected);
 }
@@ -147,6 +150,7 @@ export function makeTalks(w, artifact, maker, base, deps,
   runAs = artifact) {
   const file = onOrder(deps, base, artifact);
   let signer = null;
+  let reply;
   let up = null;
   const ctx = (seat, doc) => ({ w, base, deps, artifact, runAs, maker,
     file, signer: seat, shared: doc && shownOf(doc) });
@@ -171,14 +175,14 @@ export function makeTalks(w, artifact, maker, base, deps,
     talks: file.talks,
     ruler: () => up,
     returnedBy: heard,
-    signedBy: (seat) => { signer = seat; },
+    signedBy: (seat, text) => { signer = seat; reply = text; },
     spent: async (seat, doc) => {
       try { return await spent(ctx(seat, doc)); } catch (e) {
         return { why: `make-talk: ${artifact}: ${e.message}` };
       }
     },
     end: (doc) => safely(async () => {
-      const bad = await signed(ctx(signer, doc))
+      const bad = await signed({ ...ctx(signer, doc), reply })
         ?? file.talks.find(rejected);
       return bad ? heldByRuling(artifact, bad) : null;
     }),
