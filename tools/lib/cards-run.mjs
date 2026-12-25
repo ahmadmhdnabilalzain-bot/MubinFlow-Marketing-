@@ -4,7 +4,6 @@
 // still fewer holds with the reasons: no short or weak set is shown.
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
-import { waitedCards } from './cards-waiting.mjs';
 import { talkProblems } from './talks.mjs';
 import { answerDrops, RANKER, READER } from './cards-drop-talk.mjs';
 import { cardsForOrder } from './concept-card-lines.mjs';
@@ -136,8 +135,6 @@ async function judgedAgain(order, rec, at, d) {
  * readerDropped, judgeDropped, kept: [{ id, lens, total, scores,
  * filled }], shown, spare, costUsd }. */
 export async function runCards(order, d) {
-  const waited = await waitedCards(order, d.filed, d, filledBy(order));
-  if (waited) return waited;
   const rec = { rounds: 0, seats: [], drafted: 0, gateDropped: [],
     readerDropped: [], judgeDropped: [], ruleReads: {}, costUsd: 0 };
   let cards = [];
@@ -190,18 +187,13 @@ export async function runCards(order, d) {
   return finish(order, rec, ch, cards);
 }
 
-/** A kept card as the record holds it. */
-const filledBy = (order) => {
+export function finish(order, rec, ch, cards) {
   const t = slotTable(order);
-  return ({ card, total, scores }) => {
+  const kept = ch.ranked.map(({ card, total, scores }) => {
     const { planCallId, ...words } = card;
     return { id: card.id, lens: card.lens, planCallId, total, scores,
       filled: fillCard(words, t) };
-  };
-};
-
-export function finish(order, rec, ch, cards) {
-  const kept = ch.ranked.map(filledBy(order));
+  });
   const open = talkProblems(rec.talks);
   const held = kept.length < SHOW || open.length > 0;
   const why = [...open, ...rec.seats.filter((s) => s.error)

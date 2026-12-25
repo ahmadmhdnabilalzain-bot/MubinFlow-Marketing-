@@ -6,7 +6,6 @@
 import { adjustCards, meaningRead } from './card-meaning.mjs';
 import { talkCards } from './cards-talk.mjs';
 import { seatsOf, writerSystem } from './concept-cards.mjs';
-import { conceptSheet } from './concept-sheet.mjs';
 import { rankCards, SHOW } from './concept-select.mjs';
 import { distinctCardFaults } from './gate-rules-card.mjs';
 
@@ -67,33 +66,12 @@ async function rescored(order, ranked, sheet, d, rec) {
   const cards = await adjusted(order, ranked.map((x) => x.card), why, d,
     rec);
   const got = await score(order, cards, sheet, d, rec, undefined, why);
-  const out = await talkCards(ranked, why, { cards, got },
-    mends(order, sheet, d, rec, why), { ...d, writerOf: seatOf(d.models) },
-    rec.talks ??= []);
+  const out = await talkCards(ranked, why, { cards, got }, {
+    adjust: (now, notes) => adjusted(order, now, notes, d, rec),
+    score: (now, prior) => score(order, now, sheet, d, rec, prior, why),
+  }, { ...d, writerOf: seatOf(d.models) }, rec.talks ??= []);
   rec.judgeDropped.push(...out.dropped);
   return out.kept;
-}
-
-/** The seats `talkCards` mends and scores with. */
-const mends = (order, sheet, d, rec, why) => ({
-  adjust: (now, notes) => adjusted(order, now, notes, d, rec),
-  score: (now, prior) => score(order, now, sheet, d, rec, prior, why),
-});
-
-/** Cards a ruling went against, confirmed since: each writer reworks its
- * card once under the ruling and it is scored, as in the run. */
-export function reworkRuled(order, dropped, d, rec) {
-  const ranked = dropped.map((x) => ({ card: x.draft }));
-  const talkOf = (id) => rec.talks.find((t) => t.id
-    === `${d.job}/card-${id}`);
-  const why = new Map(ranked.map((x) => [x.card.id,
-    talkOf(x.card.id).question]));
-  const first = { cards: ranked.map((x) => x.card),
-    got: { kept: [], below: dropped.map(({ id, faults }) => ({ id,
-      faults })) } };
-  return talkCards(ranked, why, first,
-    mends(order, conceptSheet(order), d, rec, why),
-    { ...d, writerOf: seatOf(d.models) }, rec.talks);
 }
 
 /** The whole last read: a fault is a talk with the card's writer like any

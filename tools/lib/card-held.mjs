@@ -8,6 +8,7 @@ import { seatsOf } from './concept-cards.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { rankSystem, SHOW } from './concept-select.mjs';
+import { unsettled } from './talk-state.mjs';
 
 const NO_ANSWER = /reader gave no answer/;
 
@@ -28,7 +29,8 @@ export function refusedParts(rec) {
  * counts, so a stopped run replays what it already paid for. */
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
-  if (before?.status === 'held') {
+  // held on a talk that waits: what was paid for stands, all of it
+  if (before?.status === 'held' && !(before.talks ?? []).some(unsettled)) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }
   return asked;
