@@ -238,10 +238,6 @@ Templates, examples, checklists:
   department's position on `agency-recommendation`
 
 Reference:
-- For any outdoor, screen, CTV, radio, retail-media or press buy, load
-  [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated rates,
-  proof of play and the measurement design; the client's own authorised user
-  places every order.
 - [UAE angle](uae.md): WhatsApp leads, spam, COD, time zone; [tools](tools.md),
   [sources](sources.md): reports, cited sources
 - [G1 index](library/g1/index.md), [L1 index](library/l1/index.md): set-up,

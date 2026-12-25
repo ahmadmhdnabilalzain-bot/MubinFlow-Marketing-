@@ -100,7 +100,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"bf07c38924",
+   "hash":"f9a2d213de",
    "tags":[
    "plan","permits","film","packs","judgment","rules","time","check"
   ],"sections":[
@@ -841,22 +841,22 @@
   ]},
   {"file":
    "compress-the-chain.md",
-   "hash":"a17c9d5b50",
+   "hash":"589974f0a9",
    "tags":[
    "work","permits","date","days","wait","steps","client","shot"
   ],"sections":[
    [1,1,"Playbook: compress a chain, with permits on a short dea…"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [97,2,"Decision points"],
-   [114,2,"Worked case: a rooftop shot (fictional)"],
-   [124,2,"Output"],
-   [129,2,"Quality gate"],
-   [134,2,"Failure modes"],
-   [140,2,"Effort"],
-   [144,2,"Traps"],
-   [153,2,"Choosing"]
+   [17,2,"Steps"],
+   [96,2,"Decision points"],
+   [113,2,"Worked case: a rooftop shot (fictional)"],
+   [123,2,"Output"],
+   [128,2,"Quality gate"],
+   [133,2,"Failure modes"],
+   [139,2,"Effort"],
+   [143,2,"Traps"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "design-coverage.md",

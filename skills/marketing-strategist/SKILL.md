@@ -185,7 +185,7 @@ Frameworks, domain knowledge:
 - [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [B2B authority](frameworks/thought-leadership-and-partners.md): read.
-- [Media buying brief](frameworks/media-buying-brief.md): read to brief.
+
 - [One forecast](frameworks/one-forecast-and-reserve.md): read for reserve.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
 - [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
@@ -229,7 +229,7 @@ Examples, finished work for fixture clients:
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): answers, citations.
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
-- [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
+
 Checklists and reference:
 - [Arabic risk line](checklists/arabic-automated-checks.md): residual risk.
 - [Figures not given](checklists/figures-not-given.md): ask or assume.

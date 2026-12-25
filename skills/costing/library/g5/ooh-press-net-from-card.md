@@ -31,8 +31,8 @@ agency is appointed; a direct client may be quoted the net.
    card before commission; write them in order.
 3. **Production rule.** Printing and posting of an OOH face are
    usually separate from the space [unverified].
-4. **Permit rule.** Outdoor permits and approvals are Compliance's
-   ([outdoor permits](../../../compliance/outdoor-and-site-permits.md)).
+4. **Permit rule.** Outdoor permits and approvals are the client's and the media
+   owner's.
 5. **Validity rule.** A card has a date and an expiry; ask for
    the plan in writing.
 6. **Fee rule.** The agency fee on a buy is a line, never inside

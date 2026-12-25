@@ -86,7 +86,7 @@
     "join": [
      "^skills/(platform-specs|zernio|scrapecreators|go",
      "ogle-data|web-library|web-blocks|social-listenin",
-     "g|uae-media-buying|measurement|ecommerce|uae-",
+     "g|measurement|ecommerce|uae-",
      "market)/"
     ]
    },

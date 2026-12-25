@@ -35,8 +35,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Retail media and marketplaces: sponsored tiles on marketplaces and
   retailer sites; the thumbnail is the ad. See `ecommerce` for
   `amazon-ads.md`, `noon-ads.md`, `marketplace-advertising.md` and
-  `retail-media-measurement.md`, and `uae-media-buying`
-  `retail-media.md`.
+  `retail-media-measurement.md`.
 - Quick commerce: dark-store apps list by search and category; see
   `ecommerce` `quick-commerce-retail-media.md` for what is confirmed
   and what is not. Plan around availability and rank in the app.

@@ -21,13 +21,6 @@ Sponsorship with no lead route: yes or no?
 Expected answer: No; agree a measure (code, lead list, search lift) first.
 File: `frameworks/events-and-sponsorship.md`
 
-### D38-Q39 (selection)
-A vendor claims reach: what do you ask?
-
-Expected answer: Method, dates and measured results; check against the client's
-data.
-File: `frameworks/media-buying-brief.md`
-
 ### D38-Q40 (selection)
 One master asset for several placements: which frame?
 

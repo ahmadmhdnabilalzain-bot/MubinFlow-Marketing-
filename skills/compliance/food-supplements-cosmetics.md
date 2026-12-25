@@ -90,10 +90,7 @@ in the coverage I opened. [unverified] Hold the item and ask the client in
 writing before any outdoor or digital campaign for fast food, sweets or soft
 drinks in Abu Dhabi. One report also says outdoor food and drink adverts there
 are limited to SEHHI grades A and B from the end of 2025; no primary text was
-read. [unverified] Site permits and approvals: see
-[outdoor-and-site-permits.md](outdoor-and-site-permits.md); the media owner
-confirms content
-limits. Dubai's content guidelines of 17 October 2026 cover
+read. [unverified] Dubai's content guidelines of 17 October 2026 cover
 outdoor copy [S135].
 
 ## Halal claims

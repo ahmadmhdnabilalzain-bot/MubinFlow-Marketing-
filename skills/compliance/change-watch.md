@@ -35,15 +35,8 @@ UAE, federal and emirate
   National Media Authority [S171][S172][S177][S176]. Re-read
   2026-12-11. Files:
   advertiser-and-creator-permits, permit-chain-check. Next: 2027-01-10.
-- Dubai Decree 6/2020, site-permit regime. Issuer: Ruler of Dubai
-  [S136]. Files: outdoor-and-site-permits. Next: 2027-03-10.
-- Dubai Municipality Advertising Content Regulation Guidelines,
-  launched 17 Oct 2026 [S135]. Text unread. Files:
-  outdoor-and-site-permits. Next: 2027-01-10.
-- Mada Media unified platform, since April 2025 [unverified]. Files:
-  outdoor-and-site-permits. Next: 2027-01-10.
 - Abu Dhabi DoH outdoor food policy, end of 2025 [unverified]. Files:
-  outdoor-and-site-permits, food-supplements-cosmetics. Next: 2027-01-10.
+  food-supplements-cosmetics. Next: 2027-01-10.
 - Federal Decree-Law 45 of 2021 (PDPL): executive regulations
   unpublished at 2026-11-25 [S29]. Files: data-protection,
   electronic-marketing. Next: 2027-01-10.

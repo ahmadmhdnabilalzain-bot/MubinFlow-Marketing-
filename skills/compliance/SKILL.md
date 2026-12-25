@@ -170,7 +170,7 @@ Sector rules:
   [adjacent ones](restricted-categories-more.md): read for alcohol,
   tobacco, vaping, betting, gaming licences, pork, weapons, CBD, hotels.
 - New areas: [ads in AI answers](ads-in-ai-answers.md),
-  [outdoor permits](outdoor-and-site-permits.md),
+  
   [permit chain](permit-chain-check.md) and
   [change watch](change-watch.md): read for AI-answer buys, outdoor,
   sign-off before release, and dated rule changes.

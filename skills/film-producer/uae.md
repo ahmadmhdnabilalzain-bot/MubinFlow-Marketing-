@@ -63,7 +63,7 @@ version. [judgment]
   handles shooting permits; confirm its applicant licence condition
   with it before quoting [S7]. The compliance pack holds the other emirates
   and the drone
-  rules (`ip-and-likeness-more.md`, `outdoor-and-site-permits.md`).
+  rules (`ip-and-likeness-more.md`).
 - Production steps, lead times and the permit table: `video-production`
   pack, `permits-and-consent.md`. Start a public-place or drone
   application at least 10 working days before a shoot [judgment].

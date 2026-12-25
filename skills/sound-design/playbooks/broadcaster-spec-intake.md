@@ -19,7 +19,7 @@ per row, each with its measured values.
 
 ## Who asks whom
 
-The agency's media buyer (see `uae-media-buying`) or the account
+The client's media buyer or the account
 manager asks the station's traffic desk or the platform for the
 file spec. The film editor reads the spec against the lines below. The agent
 sends nothing to a station itself.

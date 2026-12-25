@@ -75,17 +75,16 @@ read on taps and early watch time, never below the sample
 `measurement` sets. File: `covers-thumbnails.md`
 
 ### Q11
-What three questions come before a layout for a big screen?
+What two questions come before a slide layout?
 
-Expected answer: Distance, dwell time, sound (assume off); record the
-answers or the assumption. File: `screens-at-distance.md`
+Expected answer: How far the viewer is and how long the slide is up;
+record the answers or the assumption. File: `screens-at-distance.md`
 
 ### Q12
-What amount of content fits under 5 seconds, and what 5 to 10?
+What type sizes does a slide shown to a room need?
 
-Expected answer: Under 5 seconds one image or number, at most five
-words; 5 to 10 seconds one message, one support line, one action.
-File: `screens-at-distance.md`
+Expected answer: Body text at least 28 pt on a 16:9 slide, headline at
+least 40 pt. File: `screens-at-distance.md`
 
 ### Q13
 When is a real photograph needed instead of a cut-out?

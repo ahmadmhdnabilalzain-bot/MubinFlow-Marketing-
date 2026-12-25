@@ -14,9 +14,7 @@ packs; this file decides how paid media works with them.
 - Marketplace ad set-up and bidding: the
   [ecommerce pack](../../ecommerce/SKILL.md)
   (Amazon Ads, noon ads, marketplace advertising and retail-media
-  measurement files). Buying outdoor, radio, press and retail media in
-  the UAE: the [UAE media buying pack](../../uae-media-buying/SKILL.md)
-  (route map, Dubai and Abu Dhabi outdoor, measurement). Outdoor
+  measurement files). Outdoor
   permits: the compliance pack.
 - This agent owns the pairing: break-even across channels, search
   terms that overlap, link-up timing, the read.
@@ -37,8 +35,8 @@ packs; this file decides how paid media works with them.
    mismatch sends shoppers to the cheaper listing.
 4. Link-up for outdoor and radio: a dated vanity route per execution
    (short URL, QR with its own tag, a phone number or WhatsApp keyword),
-   and brand-search and direct traffic read against a matched control
-   area (UAE media buying measurement file). Done when each execution has
+   and brand-search and direct traffic read against a matched control area. Done
+   when each execution has
    one trackable route.
 5. Paid search follows the burst: raise brand-term budgets for the
    flight so outdoor interest is captured; cap by the plan.

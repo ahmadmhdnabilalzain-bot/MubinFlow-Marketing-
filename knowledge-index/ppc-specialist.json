@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a93fffe666",
+   "hash":"e00ef88b61",
    "tags":[
-   "frameworks","read","playbooks","builds","plans","tests","lead","meta"
+   "frameworks","read","playbooks","builds","tests","plans","lead","meta"
   ],"sections":[
    [12,1,"PPC Specialist"],
    [13,2,"Role in brief"],
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"670a1d01f0",
+   "hash":"1d6653a7e8",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -470,7 +470,10 @@
    [3887,2,"S14438"],
    [3897,2,"S16623"],
    [3907,2,"S16624"],
-   [3916,2,"S20801"]
+   [3916,2,"S20801"],
+   [3927,2,"S41118"],
+   [3936,2,"S41119"],
+   [3945,2,"S41120"]
   ]},
   {"file":
    "tools.md",
@@ -1092,18 +1095,18 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"39d5f30fa7",
+   "hash":"47e599672d",
    "tags":[
-   "test","lift","brand","platform","conversion","search","weeks",
-   "budget"
+   "test","lift","brand","platform","conversion","minimum","search",
+   "weeks"
   ],"sections":[
    [1,1,"Incrementality: what the ads actually caused"],
    [10,2,"Methods, cheapest first"],
-   [33,2,"Procedure for a geo or on-off test"],
-   [46,2,"Worked mini-example: Daleel Home Care"],
-   [55,2,"Rules of thumb [judgment]"],
-   [64,2,"Pitfalls"],
-   [71,2,"Choosing"]
+   [38,2,"Procedure for a geo or on-off test"],
+   [51,2,"Worked mini-example: Daleel Home Care"],
+   [60,2,"Rules of thumb [judgment]"],
+   [69,2,"Pitfalls"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "insertion-order.md",
@@ -1849,16 +1852,16 @@
   ]},
   {"file":
    "google-account-campaign-settings.md",
-   "hash":"146cd824c6",
+   "hash":"a31c7afbc5",
    "tags":[
    "settings","campaign","s9100","bids","google","search","starting",
    "depart"
   ],"sections":[
    [1,1,"Google Ads account and campaign settings, setting by se…"],
    [20,2,"Campaign settings"],
-   [87,2,"Account settings that cause damage"],
-   [102,2,"Audit order"],
-   [109,2,"Choosing"]
+   [89,2,"Account settings that cause damage"],
+   [104,2,"Audit order"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "google-assets-reference.md",
@@ -2489,23 +2492,23 @@
   ]},
   {"file":
    "marketplace-ooh-linkups.md",
-   "hash":"147f31febe",
+   "hash":"ffdb03808d",
    "tags":[
-   "marketplace","search","outdoor","route","brand","weeks","media",
-   "control"
+   "marketplace","search","brand","route","outdoor","weeks","control",
+   "orders"
   ],"sections":[
    [1,1,"Playbook: marketplace ads and outdoor link-ups beside p…"],
    [5,2,"Trigger"],
    [12,2,"Who owns what"],
-   [24,2,"Steps"],
-   [52,2,"Test design for the read"],
-   [81,2,"Decision points"],
-   [90,2,"Failure modes"],
-   [96,2,"Worked example: Rimal Roastery"]
+   [22,2,"Steps"],
+   [50,2,"Test design for the read"],
+   [79,2,"Decision points"],
+   [88,2,"Failure modes"],
+   [94,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "media-flowchart.md",
-   "hash":"cdc7a9f803",
+   "hash":"c0a4479f4c",
    "tags":[
    "plan","weeks","dates","media","quote","assumptions","export","fits"
   ],"sections":[

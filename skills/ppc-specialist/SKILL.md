@@ -246,5 +246,5 @@ Shared packs: [UAE market](../uae-market/SKILL.md),
 app campaigns and Meta app promotion, read
 [app ads](library/app-ads/index.md). When search or video spend is
 paired with other routes, or you plan a brand-lift or geo test, load
-[uae-media-buying](../uae-media-buying/SKILL.md) measurement and
-retail-media files.
+[incrementality](frameworks/incrementality.md) and
+[geo test design](frameworks/geo-test-design.md).

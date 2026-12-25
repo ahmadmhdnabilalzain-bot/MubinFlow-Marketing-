@@ -176,7 +176,7 @@
   ]},
   {"file":
    "fmcg.md",
-   "hash":"4eb0bb6b48",
+   "hash":"699a8f0a97",
    "tags":[
    "cent","retail","sampling","judgment","buyers","media","pack",
    "ramadan"
@@ -184,16 +184,16 @@
    [1,1,"FMCG: packaged food, drink, household and personal care"],
    [11,2,"Who buys, and how it is sold"],
    [30,2,"Shelf, retail media and quick commerce"],
-   [46,2,"Ramadan as the peak"],
-   [62,2,"Sampling and in-store activation"],
-   [76,2,"Many-language audiences"],
-   [88,2,"Measures and benchmarks"],
-   [106,2,"Rules to check"],
-   [119,2,"Worked case (fictional): Hayat Dairy Labneh"],
-   [136,2,"What a budget buys [judgment]"],
-   [144,2,"The first 90 days"],
-   [151,2,"How it goes wrong"],
-   [163,2,"Hand-offs"]
+   [45,2,"Ramadan as the peak"],
+   [61,2,"Sampling and in-store activation"],
+   [75,2,"Many-language audiences"],
+   [87,2,"Measures and benchmarks"],
+   [105,2,"Rules to check"],
+   [118,2,"Worked case (fictional): Hayat Dairy Labneh"],
+   [135,2,"What a budget buys [judgment]"],
+   [143,2,"The first 90 days"],
+   [150,2,"How it goes wrong"],
+   [162,2,"Hand-offs"]
   ]},
   {"file":
    "food-and-delivery.md",
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "government.md",
-   "hash":"d570c0d764",
+   "hash":"24f3ecf2bb",
    "tags":[
    "entity","service","national","renewal","federal","campaigns",
    "frameworks","weeks"
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "luxury.md",
-   "hash":"1ab1b6cf78",
+   "hash":"af7e882d7b",
    "tags":[
    "appointment","cent","branded","judgment","list","gifting","luxury",
    "discount"

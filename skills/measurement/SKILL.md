@@ -241,8 +241,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   competitor traffic number is quoted or used.
 - [Sources](sources.md): read when you need the origin or retrieval date of a
   cited fact.
-Brand-lift budgets, geo tests and DOOH proof of play are in
-[uae-media-buying](../uae-media-buying/SKILL.md) measurement.md. AI-crawler
+Brand-lift budgets are in ppc-specialist `incrementality.md`; geo
+tests in its `geo-test-design.md`. AI-crawler
 hits in logs are crawl, not citation or referral; see seo-specialist
 playbooks/log-file-analysis. UAE law and platform ad policy:
 [compliance](../compliance/SKILL.md). Format limits:

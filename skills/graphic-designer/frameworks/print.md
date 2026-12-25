@@ -54,8 +54,8 @@ allows, or at the printer's recommended scale.
 
 For outdoor boards, screens and facades, the road-site rules (no video visible
 to
-drivers, content guidelines, Arabic above English on shopfronts) are in
-uae-media-buying `public-space-rules.md`.
+drivers, content guidelines, Arabic above English on shopfronts) come from
+the media owner's written specification.
 
 ## CMYK profiles
 

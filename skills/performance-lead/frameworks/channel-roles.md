@@ -46,19 +46,16 @@ exposed shoppers
 
 Outdoor and screens (roadside, mall, Metro, airport, DOOH; advice only, not
 on our list, 4vi): creation, with a fixed price per face or per play. No click
-exists, so proof of play and a geo or time-based test are the evidence ([screens
-and proof of play](../../uae-media-buying/SKILL.md), [buying
-procedure](../../uae-media-buying/SKILL.md)).
+exists, so proof of play and a geo or time-based test are the evidence.
 
 Connected TV and streaming (YouTube on TV, MBC Shahid): creation at
 scale. It feeds search and direct traffic days later, so pair it with
 a capture budget that can absorb the lift. Device mix and frequency are
-the first checks ([connected TV](../../uae-media-buying/SKILL.md)).
+the first checks.
 
 Audio (FM radio, podcasts, Spotify, Anghami): creation. Station
 language is the targeting choice, and an as-run log plus a unique number
-or code is the evidence
-([audio and radio](../../uae-media-buying/SKILL.md)).
+or code is the evidence.
 
 Creators and influencers (advice only until talent signs up; we do not
 sell them): creation, with a code or link that lets a

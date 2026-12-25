@@ -162,7 +162,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9f6b1a58d5",
+   "hash":"22b06a51f5",
    "tags":[
    "arabic","licence","name","contact","record","client","date","file"
   ],"sections":[
@@ -174,10 +174,10 @@
    [80,2,"Worked Arabic welcome: a sheikh who reads Arabic only"],
    [125,2,"Names, aliases and who signs, in a family group"],
    [138,2,"Cafés and food and drink"],
-   [147,2,"Calendar and hours"],
-   [163,2,"Money and invoicing details to capture"],
-   [180,2,"Messaging norms"],
-   [188,2,"Platforms and data"]
+   [146,2,"Calendar and hours"],
+   [162,2,"Money and invoicing details to capture"],
+   [179,2,"Messaging norms"],
+   [187,2,"Platforms and data"]
   ]}
  ]},
  {"dir":"checklists","files":[

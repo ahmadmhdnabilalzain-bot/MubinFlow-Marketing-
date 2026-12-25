@@ -11,9 +11,7 @@ access, better terms).
 client: written questions only. You write them; they go through the
 account's written support route (the Managing Director for agency-level
 terms). The client's authorised user places every order
-and signs every term
-([uae-media-buying](../../uae-media-buying/SKILL.md) for the buying
-procedure and dated rates of outdoor, press, radio and screens).
+and signs every term.
 **Output.** A one-page written brief and questions, and a check of the
 written reply against it.
 

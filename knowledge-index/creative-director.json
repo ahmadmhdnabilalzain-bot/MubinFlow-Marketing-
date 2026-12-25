@@ -1376,20 +1376,20 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"c4692a07e7",
+   "hash":"c34b6a574b",
    "tags":[
-   "dates","working","slot","calendar","hours","counting","days","seller"
+   "dates","working","slot","calendar","hours","counting","days","swap"
   ],"sections":[
    [1,1,"Sign-off dates across closures, and swap rights on a fi…"],
    [5,2,"When to use it"],
-   [14,2,"Map"],
-   [19,2,"Counting back: one calendar, the brief's"],
-   [67,2,"Asking the seller for swap rights on a fixed slot"],
-   [98,2,"Scheduling inside stated hours"],
-   [119,2,"Failure modes"],
-   [125,2,"Choosing"],
-   [138,2,"What the sources add, read 14 Dec 2026"],
-   [144,2,"More traps"]
+   [12,2,"Map"],
+   [17,2,"Counting back: one calendar, the brief's"],
+   [65,2,"Asking the seller for swap rights on a fixed slot"],
+   [94,2,"Scheduling inside stated hours"],
+   [115,2,"Failure modes"],
+   [121,2,"Choosing"],
+   [134,2,"What the sources add, read 14 Dec 2026"],
+   [140,2,"More traps"]
   ]},
   {"file":
    "single-minded-proposition.md",

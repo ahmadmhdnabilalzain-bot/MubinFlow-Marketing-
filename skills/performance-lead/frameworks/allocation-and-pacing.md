@@ -56,8 +56,7 @@ by role first ([channel roles](channel-roles.md)), then by curve
    ([marketplace test rules](../../ecommerce/SKILL.md)).
 4. Flights are lumpy: outdoor, radio and television are bought by
    the flight, not the day. Pace them by flight dates, and read the
-   pacing ratio on delivery (plays or spots) as well as spend
-   ([screens and proof of play](../../uae-media-buying/SKILL.md)).
+   pacing ratio on delivery (plays or spots) as well as spend.
 5. Done when every route has a role, a share, a test or ceiling note,
    and the date its evidence is read.
 

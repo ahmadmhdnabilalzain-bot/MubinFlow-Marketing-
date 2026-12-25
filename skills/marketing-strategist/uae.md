@@ -132,8 +132,7 @@ date read before acting.
 
 ## Shared packs for wider plans
 
-- When choosing channels beyond social and search, load
-  [uae-media-buying](../uae-media-buying/SKILL.md) route-map first.
+
 - For the cost-per-visit rule on portal leads, see industry-playbooks
   lead-platforms.md, through the
   [industry-playbooks](../industry-playbooks/SKILL.md) pack.

@@ -23,9 +23,8 @@ Shared packs: [measurement](../measurement/SKILL.md) (KPIs),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [google-data](../google-data/SKILL.md) (PageSpeed, Places, YouTube pulls),
 [scrapecreators](../scrapecreators/SKILL.md) (public posts, ads),
-[ai-search](../ai-search/SKILL.md) (AI referrals),
-[uae-media-buying](../uae-media-buying/SKILL.md) (radio, outdoor,
-press response). Run and log the sentiment and query tests in
+[ai-search](../ai-search/SKILL.md) (AI referrals). Run and log the sentiment and
+query tests in
 [social-listening](../social-listening/SKILL.md) before any sentiment
 or share-of-voice figure is reported.
 

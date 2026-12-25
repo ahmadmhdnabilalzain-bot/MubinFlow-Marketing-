@@ -1184,44 +1184,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: launch of the Advertising Content Regulation Guidelines, scope, call
   centre 800900
 
-## S136
-- title: Mohammed bin Rashid issues Decree on regulation of advertisements in
-  Dubai
-- publisher: Dubai Media Office
-- url: https://www.mediaoffice.ae/en/news/2020/feb/25-02/mohammed-bin-rashid-issues-decree-on-regulation-of-advertisements-in-dubai
-- published: 2020-02-25
-- retrieved: 2026-12-10
-- tier: P
-- supports: Decree 6 of 2020: prior permission, authorities, banned locations,
-  removal, 30-day appeal
-
-## S137
-- title: Mada Media tops AED1.5bn in H1 2026 contracts
-- publisher: Dubai Media Office
-- url: https://mediaoffice.ae/en/news/2026/august/23-08/mada-media-tops-aed1billion-in-h1-2026-contracts
-- published: 2026-08-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: Mada Media role, contract value and asset count
-
-## S138
-- title: DMT tour for advertising companies of billboard sites
-- publisher: Department of Municipalities and Transport, Abu Dhabi
-- url: https://dmt.gov.ae/en/adm/Media-Centre/News/24May2024
-- published: 2024-05-24
-- retrieved: 2026-12-10
-- tier: P
-- supports: DMT organises billboard sites for advertising companies
-
-## S139
-- title: ZA06 Advertisement Permit (Road Ads)
-- publisher: Ras Al Khaimah Municipality
-- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-30
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: 16 working days, annual renewal, 15-day removal, fees
-
 ## S140
 - title: Data protection laws (Digital UAE)
 - publisher: UAE Government portal (u.ae)
@@ -2586,4 +2548,3 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Sharjah municipal outdoor advertising permit, not a property permit
-

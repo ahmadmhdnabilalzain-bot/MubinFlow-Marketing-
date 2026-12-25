@@ -112,8 +112,7 @@ column is what each channel can give you. Roles are in
   [quick commerce](../../ecommerce/SKILL.md).
 - **Outdoor and screens** (advice only, 4vi): near-linear in faces and
   plays, with diminishing reach after the first weeks of a flight. No click, so
-  evidence is a geo or time-based test and the play log
-  ([measurement](../../uae-media-buying/SKILL.md)).
+  evidence is a geo or time-based test and the play log.
 - **Connected TV:** reach grows fast, then repeats to the same
   households; frequency is the curve. Evidence: brand lift, with the
   minimum budget in the UAE media pack, and search volume in the

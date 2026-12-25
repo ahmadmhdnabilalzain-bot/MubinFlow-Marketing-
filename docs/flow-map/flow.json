@@ -7508,7 +7508,7 @@
       "id": "compliance",
       "path": "skills/compliance",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8199,7 +8199,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 5,
-        "frameworks": 48,
+        "frameworks": 47,
         "playbooks": 24,
         "named": {
           "count": 0,
@@ -8445,19 +8445,8 @@
     "uae-media-buying": {
       "id": "uae-media-buying",
       "path": "skills/uae-media-buying",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 1,
-          "files": [
-            "public-space-rules.md"
-          ]
-        }
-      }
+      "exists": false,
+      "validation": "missing"
     },
     "video-editing": {
       "id": "video-editing",

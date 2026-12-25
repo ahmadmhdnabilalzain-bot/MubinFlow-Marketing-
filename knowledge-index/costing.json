@@ -427,7 +427,7 @@
   ]},
   {"file":
    "media-rates.md",
-   "hash":"07a6c6df63",
+   "hash":"d707a27666",
    "tags":[
    "planning","rates","client's","median","monthly","platform","quote",
    "high"
@@ -436,7 +436,7 @@
    [7,2,"Rule"],
    [14,2,"Public figures, dated (read 2026-12-11)"],
    [25,2,"Steps"],
-   [36,2,"Choosing"]
+   [35,2,"Choosing"]
   ]},
   {"file":
    "method-and-formula.md",
@@ -837,10 +837,9 @@
   ]},
   {"file":
    "ooh-press-net-from-card.md",
-   "hash":"2423dfe5c0",
+   "hash":"354cb71c7d",
    "tags":[
-   "gross","card","commission","rules","client","media","agency",
-   "outdoor"
+   "gross","card","commission","rules","client","media","agency","owner"
   ],"sections":[
    [1,1,"Outdoor, press and audio: net from the rate card"],
    [11,2,"When to use, and when not"],

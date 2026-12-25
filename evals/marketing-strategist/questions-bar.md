@@ -58,16 +58,6 @@ Expected: After two quarters below the line against paid cost per
   qualified lead.
 File: frameworks/thought-leadership-and-partners.md
 
-### QB14: Who negotiates with media owners?
-Expected: The client, with the Account Manager; the agent
-  writes the brief and never contacts a seller.
-File: frameworks/media-buying-brief.md
-
-### QB15: How big should a pilot be?
-Expected: 10 to 20 per cent of the plan for media; at most 10 per cent
-  of a quarter's budget for a new channel; pass line first.
-File: frameworks/media-buying-brief.md
-
 ### QB16: Which pack does the agent load for AI search, and what must it
   never promise?
 Expected: ai-search; never a citation or a ranking.

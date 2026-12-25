@@ -4133,12 +4133,6 @@
    "services": "all"
   },
   {
-   "match": "skills/uae-media-buying",
-   "services": [
-    "social-campaigns"
-   ]
-  },
-  {
    "match": "skills/video-editing",
    "services": [
     "website",
@@ -6754,13 +6748,6 @@
    "match": "skills/compliance/ads-in-ai-answers.md",
    "services": [
     "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/compliance/outdoor-and-site-permits.md",
-   "services": [
-    "website"
    ],
    "byName": true
   },

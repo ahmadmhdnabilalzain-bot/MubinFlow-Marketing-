@@ -80,8 +80,8 @@ truly binds: a cut of a line above break-even loses money.
 
 1. Build two indexes per month from 24 months of the account: demand
    (orders) and media cost (cost per thousand or per click) against
-   the year's mean. With no account history, use a dated price book
-   from the media owners ([media buying](../../uae-media-buying/SKILL.md)).
+   the year's mean. With no account history, use the platform's own dated
+   estimate.
 2. Weight spend by demand over cost, capped so no month takes over
    a third of the year; a month whose cost index outruns its demand
    index gets less than its share.

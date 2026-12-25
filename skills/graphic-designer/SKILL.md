@@ -214,7 +214,7 @@ Craft reference, read on need:
   [Product screens](frameworks/product-interface.md): showing a UI.
 - [Callouts](frameworks/callouts-comparisons.md): read for labels, versus.
 - [Covers](frameworks/covers-thumbnails.md) and
-  [big screens](frameworks/screens-at-distance.md): thumbnails, signage.
+  [presentation slides](frameworks/screens-at-distance.md): for a room.
 - [Cut-outs](frameworks/cutouts-and-masters.md): alpha, TIFF, crops.
   [Brand presence](frameworks/brand-presence.md): logo intensity.
 - Sector craft, load the client's sector:

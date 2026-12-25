@@ -3923,3 +3923,32 @@
 - supports: playable zip 5 MB, 512 files, 20 zips per ad group;
   orientation tags; cost per engagement; 30-day install window; not
   eligible for pre-registration or engagement campaigns
+
+## S41118
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand lift budgets by country group; UAE in Country A
+
+## S41119
+- title: Understand Lift measurement statuses and metrics in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12383701
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: responses needed to detect lift
+
+## S41120
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries

@@ -108,10 +108,9 @@ has a rights line; hero takes have 40 dB between peak and floor; no
 identifiable voice without a release; names clean; bext written and
 checked after the first edit.
 
-Guidance for sound craft only; recording people or places may need
-permits, see compliance [outdoor and site permits][outdoor-and-site-permits].
+Guidance for sound craft only; recording people or places may need permits.
 
 [capture-sound-and-voice]: ../../../video-production/capture-sound-and-voice.md
 [foley-and-adr-request]: ../../playbooks/foley-and-adr-request.md
 [music-sources]: music-sources.md
-[outdoor-and-site-permits]: ../../../compliance/outdoor-and-site-permits.md
+

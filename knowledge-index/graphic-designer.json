@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7a4a87788f",
+   "hash":"8becea8c6a",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","design","examples",
    "piece"
@@ -999,7 +999,7 @@
   ]},
   {"file":
    "print.md",
-   "hash":"8bab5bda35",
+   "hash":"83747d425b",
    "tags":[
    "printer","print","colour","foil","days","proof","spot","working"
   ],"sections":[
@@ -1082,23 +1082,20 @@
   ]},
   {"file":
    "screens-at-distance.md",
-   "hash":"ff784b1672",
+   "hash":"9b59ec41a7",
    "tags":[
-   "screens","read","slide","distance","panel","seconds","sizes","text"
+   "slide","room","framework","read","sizes","slides","text","back"
   ],"sections":[
-   [1,1,"Slides, event and exhibition screens, digital signage"],
+   [1,1,"Presentation slides"],
    [5,2,"When to use"],
-   [15,2,"The three questions"],
-   [31,2,"Size by distance"],
-   [51,2,"Amount by dwell time"],
-   [63,2,"Sound off"],
-   [71,2,"Legibility on big screens"],
-   [87,2,"Slides"],
-   [103,2,"Worked mini-example"],
-   [121,2,"Failure modes"],
-   [130,2,"If results are bad, check first"],
-   [136,2,"Choosing"],
-   [150,2,"Traps"]
+   [11,2,"The two questions"],
+   [21,2,"Size by distance"],
+   [29,2,"Legibility on screen"],
+   [36,2,"Slides"],
+   [52,2,"Failure modes"],
+   [58,2,"If results are bad, check first"],
+   [63,2,"Choosing"],
+   [71,2,"Traps"]
   ]},
   {"file":
    "sector-fmcg.md",
@@ -2488,24 +2485,24 @@
   ]},
   {"file":
    "press-and-screen-on-site.md",
-   "hash":"c07a31cfa3",
+   "hash":"6d0e15175d",
    "tags":[
    "proof","colour","check","sheet","screen","stock","press","read"
   ],"sections":[
    [1,1,"Playbook: directing a press check and an on-site screen…"],
    [5,2,"Trigger"],
    [16,2,"Who does it"],
-   [29,2,"Before the day (agent work)"],
-   [50,2,"Press check sheet (the person ticks; photos attached)"],
-   [71,2,"Large-format and wraps"],
-   [86,2,"Screens and LED on site"],
-   [102,2,"What the agent does with the return"],
-   [108,2,"Worked example (Rimal Roastery bag)"],
-   [118,2,"A colour complaint after the run"],
-   [144,2,"Failure modes"],
-   [152,2,"Effort"],
-   [156,2,"Choosing"],
-   [167,2,"Traps"]
+   [28,2,"Before the day (agent work)"],
+   [49,2,"Press check sheet (the person ticks; photos attached)"],
+   [70,2,"Large-format and wraps"],
+   [85,2,"Screens and LED on site"],
+   [101,2,"What the agent does with the return"],
+   [107,2,"Worked example (Rimal Roastery bag)"],
+   [117,2,"A colour complaint after the run"],
+   [143,2,"Failure modes"],
+   [151,2,"Effort"],
+   [155,2,"Choosing"],
+   [166,2,"Traps"]
   ]},
   {"file":
    "release-unsigned-work.md",

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"66a26f7de3",
+   "hash":"be7482a22d",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -219,9 +219,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"fc5ff69f92",
+   "hash":"ed087a7d43",
    "tags":[
-   "million","data","date","client's","planning","skill","market",
+   "million","data","date","client's","planning","market","skill",
    "whatsapp"
   ],"sections":[
    [1,1,"UAE: how the market changes strategy"],
@@ -233,7 +233,7 @@
    [97,2,"Rules that shape strategy"],
    [124,2,"Benchmarks when UAE data is scarce"],
    [133,2,"Shared packs for wider plans"],
-   [141,2,"Data law, pricing and AI notes"]
+   [140,2,"Data law, pricing and AI notes"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -884,7 +884,7 @@
   ]},
   {"file":
    "forecast-peak-budget.md",
-   "hash":"f37df7c5cf",
+   "hash":"2b9aafd817",
    "tags":[
    "cost","week","bookings","cent","peak","indexes","click","line"
   ],"sections":[
@@ -1035,22 +1035,6 @@
    [115,2,"When to depart"],
    [125,2,"Choosing"],
    [144,2,"Numbers to keep"]
-  ]},
-  {"file":
-   "media-buying-brief.md",
-   "hash":"157745dc10",
-   "tags":[
-   "claim","audience","brief","reach","frequency","needs","plans","price"
-  ],"sections":[
-   [1,1,"Media buying: the brief for the person who negotiates"],
-   [11,2,"When to use"],
-   [16,2,"The negotiation brief (one page)"],
-   [38,2,"Checking a vendor claim against measured results"],
-   [49,2,"Planning reach and frequency"],
-   [56,2,"Choosing"],
-   [67,2,"More traps"],
-   [72,2,"Failure modes"],
-   [78,2,"Worked example: Tharwa Advisory"]
   ]},
   {"file":
    "media-planning.md",
@@ -1400,7 +1384,7 @@
   ]},
   {"file":
    "thought-leadership-and-partners.md",
-   "hash":"76751ae670",
+   "hash":"7fed0fed20",
    "tags":[
    "partner","case","leads","qualified","client","content","quarterly",
    "introductions"
@@ -2333,7 +2317,7 @@
   ]},
   {"file":
    "launch-with-uncertain-date.md",
-   "hash":"d5a3e05744",
+   "hash":"6bcfecb3cc",
    "tags":[
    "date","gates","done","booking","builder's","licence","inside","march"
   ],"sections":[
@@ -2341,11 +2325,11 @@
    [15,2,"Trigger"],
    [22,2,"Inputs"],
    [29,2,"Steps"],
-   [115,2,"Choosing"],
-   [126,2,"More traps"],
-   [136,2,"Quality gate"],
-   [143,2,"Failure modes"],
-   [152,2,"Effort"]
+   [114,2,"Choosing"],
+   [125,2,"More traps"],
+   [135,2,"Quality gate"],
+   [142,2,"Failure modes"],
+   [151,2,"Effort"]
   ]},
   {"file":
    "market-read-traffic.md",

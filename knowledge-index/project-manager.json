@@ -476,20 +476,20 @@
   ]},
   {"file":
    "person-in-the-room-routes.md",
-   "hash":"595d8a071a",
+   "hash":"8f6d37552f",
    "tags":[
    "manager","account","client","venue","contact","named","on-site",
    "pack"
   ],"sections":[
    [1,1,"Routes: work that needs a person in the room"],
    [28,2,"1. On-site installation and live-event delivery"],
-   [65,3,"Fabrication chain and the venue file"],
-   [90,2,"2. Steering committee and executive presentation"],
-   [116,2,"3. Client relationship and growth"],
-   [130,2,"Failures"],
-   [139,2,"Worked example (Tharwa Advisory)"],
-   [148,2,"Choosing"],
-   [164,2,"Traps"]
+   [64,3,"Fabrication chain and the venue file"],
+   [89,2,"2. Steering committee and executive presentation"],
+   [115,2,"3. Client relationship and growth"],
+   [129,2,"Failures"],
+   [138,2,"Worked example (Tharwa Advisory)"],
+   [147,2,"Choosing"],
+   [163,2,"Traps"]
   ]},
   {"file":
    "pmo-and-standards.md",
@@ -714,14 +714,14 @@
   ]},
   {"file":
    "lead-times-uae.md",
-   "hash":"3cdafe86c7",
+   "hash":"076d5c46c0",
    "tags":[
    "plans","permit","times","working","date","days","event","dubai"
   ],"sections":[
    [1,1,"Lead times in the UAE: a table for plans"],
    [12,2,"The table"],
-   [63,2,"Using the table in a plan"],
-   [98,2,"Choosing"]
+   [62,2,"Using the table in a plan"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "lessons-register.md",

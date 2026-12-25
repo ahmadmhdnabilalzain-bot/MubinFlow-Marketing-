@@ -40,8 +40,8 @@ Rows are weeks, grouped by market, then platform. Columns:
   after the demand has passed.
 - Include the families the brief names: creators (advice only, we sell
   no creator work), search, shopping,
-  marketplace retail media and outdoor, as funded lines or as a stated
-  reason for none ([uae-media-buying](../../uae-media-buying/SKILL.md)).
+  marketplace retail media and outdoor, as funded lines or as a stated reason
+  for none.
 
 ## Run today
 

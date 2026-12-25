@@ -15,7 +15,7 @@ const ROLE = {
   'social-listening': ['social-content', 'social-campaigns'],
   'ppc-specialist': ['social-campaigns'],
   'performance-lead': ['social-campaigns'],
-  'uae-media-buying': ['social-campaigns'], zernio: ['social-campaigns'],
+  zernio: ['social-campaigns'],
   'film-editor': ['ugc-photo-video'], 'film-producer': ['ugc-photo-video'],
   'motion-design': ['ugc-photo-video'], 'sound-design':
     ['ugc-photo-video'], blender: ['ugc-photo-video'],

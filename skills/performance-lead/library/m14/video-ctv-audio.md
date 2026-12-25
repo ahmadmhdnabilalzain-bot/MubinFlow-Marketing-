@@ -3,9 +3,9 @@
 Verified: 2026-12-14 (Reach Planner, Brand Lift and certainty-of-lift
 pages read today [S20901], [S20903], [S20902]). Read when a client adds video,
 connected TV,
-radio, streaming audio or screens to a performance plan. Specs and
-UAE buying routes sit in `platform-specs` and `uae-media-buying`
-(named in plain text, not linked); this file is the planning method.
+radio, streaming audio or screens to a performance plan. Specs sit in
+`platform-specs` (named in plain text, not linked); this file is the planning
+method.
 Screens and
 outdoor are advice only (4vi). Numbers from Google's pages carry their
 source id; the agency's own

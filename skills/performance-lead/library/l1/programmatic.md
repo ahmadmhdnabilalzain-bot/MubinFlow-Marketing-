@@ -3,8 +3,7 @@
 Verified: 2026-12-14. Read when a brief asks for display, video or
 connected-TV reach through a demand-side platform (DSP), when an
 agency proposes a deal, or when programmatic cost looks odd. The
-builds sit in the ppc-specialist pack (`programmatic`); media rates
-for the Emirates sit in the uae-media-buying pack (named only). DV360
+builds sit in the ppc-specialist pack (`programmatic`). DV360
 access is a client or agency seat: a paid seat needs the owner.
 
 ## The deal types (DV360 wording)

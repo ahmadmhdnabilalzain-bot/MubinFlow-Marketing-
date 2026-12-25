@@ -26,28 +26,6 @@ Expected: No: comply inside the stated period; review does not suspend the
 
 File: online-content-cybercrime.md
 
-### Q4 (expert)
-Who applies for a billboard site permit?
-
-Expected: The media owner or advertising company holding the site; the agency
-  collects the number and expiry.
-
-File: outdoor-and-site-permits.md
-
-### Q5 (selection)
-Unknown lead time for Dubai. Plan?
-
-Expected: Ask the owner for its figure and add five working days.
-
-File: outdoor-and-site-permits.md
-
-### Q6 (expert selection)
-Can a creative be called compliant with the Dubai content guidelines?
-
-Expected: No: the guideline text was not read; treat each rule as unread.
-
-File: outdoor-and-site-permits.md
-
 ### Q7 (expert)
 A speaker cloned their own voice for a voiceover. Does that release anyone
 else?

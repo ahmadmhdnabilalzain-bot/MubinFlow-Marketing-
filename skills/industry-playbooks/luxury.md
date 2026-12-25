@@ -41,7 +41,7 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 - Paid: brand search to protect the name; Instagram and YouTube video
   for desire; premium outdoor and mall screens for the capsule;
   press and magazines for authority; connected TV for reach.
-  Use `uae-media-buying` for placements.
+  
 - Creators: chosen for fit and restraint, with the platform paid label.
 - Waste: promotion-led performance ads, a retargeting loop that shows
   the same bag for 30 days, marketplace feeds with discount flags.

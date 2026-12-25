@@ -2,19 +2,19 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"40284d7967",
+   "hash":"37b28d3e8c",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
   ],"sections":[
    [14,1,"Marketing Analyst"],
    [16,2,"Role in brief"],
-   [32,2,"Scope"],
-   [41,2,"Operating principles"],
-   [63,2,"Definition of done"],
-   [70,2,"Acting alone"],
-   [86,2,"Escalate"],
-   [97,2,"Router"]
+   [31,2,"Scope"],
+   [40,2,"Operating principles"],
+   [62,2,"Definition of done"],
+   [69,2,"Acting alone"],
+   [85,2,"Escalate"],
+   [96,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -923,7 +923,7 @@
   ]},
   {"file":
    "opportunity-sizing.md",
-   "hash":"ee61c97fd8",
+   "hash":"658afa3394",
    "tags":[
    "share","demand","month","booking","cent","searches","click",
    "impression"
@@ -935,13 +935,13 @@
    [49,2,"Impact-over-effort score"],
    [56,2,"Sample-size arithmetic for the test behind an option"],
    [64,2,"UAE specifics"],
-   [76,2,"Tools"],
-   [86,2,"Common failures and how to catch them"],
-   [94,2,"Worked example: Sahaab Skin Clinic"],
-   [119,2,"Impression share, read 2026-12-14 [S14118]"],
-   [129,2,"Decision rules"],
-   [140,2,"Traps"],
-   [147,2,"Choosing"]
+   [75,2,"Tools"],
+   [85,2,"Common failures and how to catch them"],
+   [93,2,"Worked example: Sahaab Skin Clinic"],
+   [118,2,"Impression share, read 2026-12-14 [S14118]"],
+   [128,2,"Decision rules"],
+   [139,2,"Traps"],
+   [146,2,"Choosing"]
   ]},
   {"file":
    "personal-data-reports.md",

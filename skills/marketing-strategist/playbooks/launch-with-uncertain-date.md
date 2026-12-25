@@ -74,8 +74,7 @@ the owner's and the manager's asks.
    split studies behind such floors are from other markets), conversion
    when B is met, event amplification only after C. Hold one reserve
    (about 10 per cent) to a named date. Media is booked with
-   cancellation terms to match the gates
-   ([media buying brief](../frameworks/media-buying-brief.md)).
+   cancellation terms to match the gates.
    Done when the budget table sums to the client's figure.
 6. **Check the calendar.** Ramadan and Eid dates are estimates until
    announced ([UAE](../uae.md), [seasonality](

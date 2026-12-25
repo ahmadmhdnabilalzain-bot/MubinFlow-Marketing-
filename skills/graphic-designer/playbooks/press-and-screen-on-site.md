@@ -21,9 +21,8 @@ numbers, and judges the photographs and notes they bring back with
   day. The client releases (release level, LEDGER 4a): the client's
   authorised user prints their name on the proof record
   (`prepare-print-files.md`).
-- For outdoor and venue work the permit and approval chain sits with
-  the client's authorised user, with the compliance pack
-  (`outdoor-and-site-permits.md`); the designer's job
+- For outdoor and venue work the permit and approval chain sits with the
+  client's authorised user; the designer's job
   is the file and the check.
 
 ## Before the day (agent work)

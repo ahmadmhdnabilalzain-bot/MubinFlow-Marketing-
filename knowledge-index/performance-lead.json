@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b2660b0cec",
+   "hash":"3de06ea6f8",
    "tags":[
    "frameworks","playbooks","read","checklists","lead","test","review",
    "spend"
@@ -488,7 +488,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "allocation-and-pacing.md",
-   "hash":"9bd572bf39",
+   "hash":"27a2249456",
    "tags":[
    "budget","cent","month","spend","daily","plan","pacing","target"
   ],"sections":[
@@ -496,10 +496,10 @@
    [6,2,"Allocation methods, in order of preference"],
    [30,2,"Pacing arithmetic"],
    [41,2,"Allocation across every channel"],
-   [68,2,"Platform behaviour that changes the sums"],
-   [86,2,"Mid-month adjustment procedure"],
-   [100,2,"Worked example: Daleel Home Care"],
-   [109,2,"Failure modes"]
+   [67,2,"Platform behaviour that changes the sums"],
+   [85,2,"Mid-month adjustment procedure"],
+   [99,2,"Worked example: Daleel Home Care"],
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "automation-governance.md",
@@ -548,19 +548,19 @@
   ]},
   {"file":
    "channel-roles.md",
-   "hash":"257940e34c",
+   "hash":"c06fc70c12",
    "tags":[
-   "creation","capture","return","channel","closing","skill","blended",
-   "demand"
+   "creation","capture","return","channel","closing","blended","demand",
+   "lift"
   ],"sections":[
    [1,1,"Channel roles across every channel"],
    [8,2,"The three jobs"],
    [23,2,"Roles by channel"],
-   [73,2,"Choosing"],
-   [87,2,"More traps"],
-   [96,2,"How to use the roles"],
-   [111,2,"When the standard move is wrong"],
-   [121,2,"Failure modes"]
+   [70,2,"Choosing"],
+   [84,2,"More traps"],
+   [93,2,"How to use the roles"],
+   [108,2,"When the standard move is wrong"],
+   [118,2,"Failure modes"]
   ]},
   {"file":
    "creative-lever.md",
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "marginal-returns.md",
-   "hash":"6764f1c266",
+   "hash":"ea54ecbefd",
    "tags":[
    "channel","weeks","marginal","share","spend","budget","steps","read"
   ],"sections":[
@@ -703,10 +703,10 @@
    [68,2,"Signs of diminishing returns"],
    [81,2,"When the standard method is wrong"],
    [91,2,"Response curves by channel"],
-   [134,2,"Reading the platform's own signals, read today"],
-   [152,2,"Choosing"],
-   [165,2,"More traps"],
-   [173,2,"Is a mix model ready?"]
+   [133,2,"Reading the platform's own signals, read today"],
+   [151,2,"Choosing"],
+   [164,2,"More traps"],
+   [172,2,"Is a mix model ready?"]
   ]},
   {"file":
    "new-brand-split-and-tests.md",
@@ -1122,14 +1122,14 @@
   ]},
   {"file":
    "programmatic.md",
-   "hash":"fb2029993d",
+   "hash":"cb94ea9f7b",
    "tags":[
    "deal","auction","programmatic","open","reach","s9014","bids","list"
   ],"sections":[
    [1,1,"Programmatic buying: deal types, supply paths, fees, bi…"],
-   [10,2,"The deal types (DV360 wording)"],
-   [25,2,"Rules"],
-   [59,2,"Choosing"]
+   [9,2,"The deal types (DV360 wording)"],
+   [24,2,"Rules"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "short-video-and-b2b-platforms.md",
@@ -1335,7 +1335,7 @@
   ]},
   {"file":
    "video-ctv-audio.md",
-   "hash":"c69fcbefeb",
+   "hash":"d2c1041208",
    "tags":[
    "reach","frequency","lift","plan","read","audio","connected","people"
   ],"sections":[
@@ -1586,19 +1586,19 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"856eff5553",
+   "hash":"a6ebb043cf",
    "tags":[
    "credits","written","spend","test","terms","lift","price","writing"
   ],"sections":[
    [1,1,"Playbook: written questions to platforms and vendors"],
-   [20,2,"Steps (in order)"],
-   [70,2,"Choosing"],
-   [82,2,"Thresholds and rules"],
-   [94,2,"Worked example: Rimal Roastery and a TikTok rep"],
-   [111,2,"Worked case: a client offers a bonus for a target"],
-   [128,2,"Vendor and ad-tech questions"],
-   [138,2,"Failure modes"],
-   [145,2,"Effort"]
+   [18,2,"Steps (in order)"],
+   [68,2,"Choosing"],
+   [80,2,"Thresholds and rules"],
+   [92,2,"Worked example: Rimal Roastery and a TikTok rep"],
+   [109,2,"Worked case: a client offers a bonus for a target"],
+   [126,2,"Vendor and ad-tech questions"],
+   [136,2,"Failure modes"],
+   [143,2,"Effort"]
   ]},
   {"file":
    "qualified-lead-ranking.md",
