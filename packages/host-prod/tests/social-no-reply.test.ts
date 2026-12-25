@@ -3,6 +3,7 @@
 // a reply step or a reply door is ever added to the content order:
 // the door list of the ports it is given, the calls it makes while a
 // whole order runs, and the words of its own sources.
+import { made } from "./social-made";
 import { pgRecords } from "../src/kv";
 import fs from "node:fs";
 import os from "node:os";
@@ -51,8 +52,8 @@ const piece = (id: string): SocialPiece => ({ id, kind: "post",
   standIn: false, caption: { en: `Bread ${id}` } });
 
 const seams = (): SocialSeams => ({
-  makeSet: async (_c, _o, n) => ({ ok: true, pieces: Array.from(
-    { length: n }, (_x, i) => piece(`p${i + 1}`)) }),
+  makeSet: async (_c, _o, n, _at, _day, mix) => ({ ok: true,
+    pieces: made(n, mix, piece) }),
   senior: async () => ({ ok: true }),
   repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p,
   deliver: async () => ({ ok: true, ref: "zips/x.zip",
