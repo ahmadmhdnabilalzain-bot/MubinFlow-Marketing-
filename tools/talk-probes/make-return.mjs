@@ -1,7 +1,7 @@
 // Runs the real signer loop of `make` (make-return): the account manager
 // returns the client brief and signs the mended one, or the seat above
-// signs after three returns and the account manager is never content. The sessions are
-// scripted and act through the real tool host and store (nothing paid).
+// signs after three returns and the account manager is never content. The
+// sessions are scripted and act through the real tool host and store (nothing paid).
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
