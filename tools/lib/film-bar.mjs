@@ -51,6 +51,8 @@ async function barTalk({ record, out, bar, d, save }) {
     // the question and the hand-over are facts, nobody's speech
     event: 'answerer', about: `film ${film} compared with the bar`,
     handed: `film ${film}`, save,
+    // the film stays held on a ruling: there is nothing here to act with
+    act: null,
     read: async () => {
       const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
       const settled = !barFault(record, out, bar);

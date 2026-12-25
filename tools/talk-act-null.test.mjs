@@ -25,6 +25,7 @@ const SETS = {
     /fileRow\(card, k, k\.faults\)/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
+  'lib/film-bar.mjs': ['lib/film-bar.mjs', /ruled: \$\{ruling\}/],
   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
