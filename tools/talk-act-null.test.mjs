@@ -27,7 +27,6 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
   // the ruling stops the work: the source is held for every user of it
   'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
@@ -35,7 +34,11 @@ const SETS = {
     /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
 };
-/** Those who take `act: null` with the seats of judge-talk.mjs. */
+/** Those on the seats of judge-talk.mjs. A caller that passes no rework
+ * has its ruled talk held, never filed as acted, and stops on the line:
+ * own-module-step and pair-talk pass theirs. Of the rest: interaction
+ * trial, website interaction and media cannot yet remake inside the run;
+ * lettering's rework (logo-symbol) and screen choice's are not plugged. */
 const SEATED = {
   'lib/interaction-trial.mjs': ['lib/interaction-trial.mjs',
     /if \(ruledStop\(talk\)\)/],

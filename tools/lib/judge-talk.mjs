@@ -4,7 +4,8 @@
 // in the same run, or from a later run where `remake` is left out. After
 // three rounds the manager above both rules, by its own seat and pack,
 // whether the work goes on, and both sides confirm having the ruling. A
-// caller whose maker can act on a ruling passes `act` (talk-ruling.mjs).
+// ruling against the work goes to the maker: the caller's rework is the
+// `act` of upSeats. With none, the talk is held, never filed as acted.
 import { agentSeat, upSeats as sharedSeats } from './talk-seats.mjs';
 import { stopped } from './talk-ruling.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
@@ -13,18 +14,18 @@ export { talksAt } from './talk-seats.mjs';
 
 /** What a ruling of these talks must answer. */
 export const RULE_FORM = ' stands true: the work goes on as it stands; '
-  + 'stands false: it stops and goes to our own team.';
+  + 'stands false: your words go to the maker, who works once more; what is '
+  + 'still not right then stops and goes to our own team.';
 /** A fact of code, filed as an event: nobody's words. */
 const AGAIN = 'The work was made again.';
 
 /** The ruler's and the sides' moves. `say(agent, { model, system, task })`
- * is one call of that agent's seat and gives its words back. `form` is
- * '' where the maker acts on the ruling, so nothing says the work stops. */
-export function upSeats(say, form = RULE_FORM) {
+ * is one call of that agent's seat and gives its words back. `act`: the
+ * maker's rework on a ruling (onNewWork); without one nothing is done. */
+export function upSeats(say, act = async () => LATER) {
   const seats = sharedSeats(async (agent, task, channel) => say(agent,
-    { ...await agentSeat(agent), task, channel }), form);
-  // nothing is remade on such a ruling unless the caller says how
-  return { ...seats, act: null };
+    { ...await agentSeat(agent), task, channel }), RULE_FORM);
+  return { ...seats, act };
 }
 
 /** One seat call over the metered door, for a tool run with no order. */
@@ -43,8 +44,7 @@ export class TriesSpent extends Error {}
 /** True where the talk ended in a ruling to stop. */
 export const ruledStop = (t) => t?.stands === false;
 
-/** A ruling against the work that a maker with an `act` has since met
- * with new work. Only a caller that passes `act` may read it. */
+/** A ruling against the work that the maker has since met with new work. */
 export const ruledMet = (t) => ruledStop(t) && !!t.acted && !stopped(t);
 
 /** The latest talk under `base`, or undefined. */
@@ -66,11 +66,11 @@ function nextId(talks, base) {
  * { settled, words } is the opener's reading of the version that stands;
  * `up` is upSeats(). */
 export async function judgeTalk(talks, { base, look, remake, up, handed,
-  atOpen, reopen, act, ...spec }) {
+  atOpen, reopen, ...spec }) {
   const had = latestTalk(talks, base);
   // `reopen`: the caller holds points no ruling has seen
   if (!reopen && had && !unsettled(had) && ruledStop(had)
-    && !(act && ruledMet(had))) return had;
+    && !ruledMet(had)) return had;
   const id = nextId(talks, base);
   // a later run brings the new version of a talk left open
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
@@ -83,7 +83,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
-    read: look, again, ...(act ? { act } : {}) };
+    read: look, again };
   try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
     return settle(talks, { ...whole, spent: true });

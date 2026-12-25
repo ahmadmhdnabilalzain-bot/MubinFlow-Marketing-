@@ -151,8 +151,8 @@ async function moduleTalk(run, first, kept) {
     return { settled: !faults.length, words: seen.reply };
   };
   const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
-    step: 'website-interaction-module', door: deps.ask ?? claudeAsk }), '');
-  const act = onModule(run, box, () => faults);
+    step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
+  onModule(run, box, () => faults));
   const spec = {
     base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
@@ -163,13 +163,12 @@ async function moduleTalk(run, first, kept) {
       return { words: box.now.words || await wordsOf(run, faults, box.now),
         event: 'The module was written again and passes the page check.' };
     },
-    up, act };
+    up };
   try {
     return { talk: await judgeTalk(kept.talks, spec), made: box.now };
   } catch (e) {
     if (!e.faults) throw e;
-    return spent(run, kept, { base: spec.base, up: { ...up, act }, box,
-      why: e.message });
+    return spent(run, kept, { base: spec.base, up, box, why: e.message });
   }
 }
 

@@ -26,8 +26,8 @@ test('a ruling to stop is not undone by judging again', async () => {
 
 test('no judged channel opens a new talk over a ruling to stop', async () => {
   const talks = [];
-  // as upSeats gives them: nothing is made again on a ruling
-  const up = { act: null,
+  // as upSeats gives them with no rework: the ruling is held
+  const up = { act: async () => null,
     rule: async () => ruled('It goes to our team.', false),
     have: async () => had('I have it.') };
   const run = (settled) => judgeTalk(talks, { base: 'INT-r/module/x',

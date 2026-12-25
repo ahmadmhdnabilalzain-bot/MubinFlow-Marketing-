@@ -67,8 +67,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     return had;
   }
-  const up = upSeats(say, '');
-  const act = onNewPiece({ rec, base, version: v.version, maker, say, save });
+  const up = upSeats(say,
+    onNewPiece({ rec, base, version: v.version, maker, say, save }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));
@@ -76,7 +76,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     // the hand-over is a fact of code; the judge's finding is the matter
     answerer: maker, event: 'opener', handed,
     about: `${handed} was handed over to be judged beside the rival's.`,
-    look, up, act, save };
+    look, up, save };
   const waited = had?.stands === false && !had.acted;
   let talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });
   // the piece that met the ruling was found wanting on new points
