@@ -90,7 +90,8 @@ describe("4qq 4qs 4vf: only the two social packages have a price",
     const t = marketingPriceTableOf({ website: "cheap", logo: "0.00",
       other: 5 });
     expect(Object.keys(t)).toEqual([]);
-    expect(marketingPayAsk({ service: "website" }, { paymentsOn: true, prices: t })).toMatchObject({ ok: false,
+    expect(marketingPayAsk({ service: "website" },
+      { paymentsOn: true, prices: t })).toMatchObject({ ok: false,
       code: "no-price" });
   });
 });
