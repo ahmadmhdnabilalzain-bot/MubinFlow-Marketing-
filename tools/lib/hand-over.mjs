@@ -167,7 +167,7 @@ function talkOf(c, talks, h, first, hold) {
     + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
   return settle(talks, { id: idOf(h, h.reader), channel: 'hand-over',
     opener: h.reader, answerer: h.maker, save: c.save,
-    event: 'opener',
+    event: 'opener', material: () => textOf(c.dir, h),
     about: `${h.artifact} v${h.version} was handed to ${h.reader}.`,
     read: async (x) => {
       const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,

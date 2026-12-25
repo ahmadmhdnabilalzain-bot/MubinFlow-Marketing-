@@ -39,7 +39,7 @@ export async function sheetTalk(held, id, name, io) {
     opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
-    say, rule, save: held.save,
+    say, rule, save: held.save, material: () => held.sheet.join('\n'),
     again: async (words) => {
       const got = await io.mend(held.sheet,
         `${MEND}\n${points ? dataOf(points) : dataOf(words)}`);

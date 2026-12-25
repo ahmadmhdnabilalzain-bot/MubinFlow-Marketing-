@@ -50,6 +50,7 @@ export async function openingTalk(ctx, deps, note) {
     words === note ? '' : `The director said: ${words}`}`);
   const talk = await settle(kept.talks, { id, channel: CHANNEL,
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
+    material: () => note,
     again: answer,
     act: newWords(kept.talks, id, undefined,
       (task) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${task}`),

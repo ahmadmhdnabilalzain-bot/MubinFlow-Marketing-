@@ -109,6 +109,7 @@ async function onOrder(ctx, agent, source, words) {
   if (talks.some((t) => t.id === handOver(source, agent))) return;
   await settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
+    material: () => source.text,
     about: `${source.at} was handed to ${agent}.`,
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
@@ -153,7 +154,7 @@ async function talked(ctx, agent, source, doubt) {
   const talk = await settle(talks, {
     id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,
-    about: doubt, save: ctx.save,
+    about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, t) => answerOf(ctx, source, `${told}\n\n${turns(t)}`),
     read: async (t) => (blocks(t.answer) ? LATER
       : verdictOf(await say(ctx, agent, 'used-read',

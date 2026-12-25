@@ -109,6 +109,7 @@ export async function settleScript(a) {
     'film-script'), channel: 'film-seats', opener: DIRECTOR,
   answerer: WRITER, about: 'Read the script as its buyer',
   answer: JSON.stringify(got.script), save,
+  material: () => JSON.stringify(got.script),
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
   // a ruling is met by a new script that keeps the rules, or not at all

@@ -44,6 +44,7 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
   const talk = await settle(file.talks, {
     id: `${job}/concept-bar:${tag}`, channel: 'concept-bar',
     opener: JUDGE, answerer: maker, save: file.save, about: held,
+    material: () => JSON.stringify(concepts),
     act: null,
     fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,

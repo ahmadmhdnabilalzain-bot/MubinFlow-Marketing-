@@ -28,6 +28,7 @@ const idOf = (s) => `rule-read:${s.draft.id}`;
 const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save,
+  material: () => s.draft.text,
   read: async () => LATER, again: async () => LATER,
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${

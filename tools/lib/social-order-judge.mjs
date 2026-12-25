@@ -185,6 +185,7 @@ export function judgingDoors(k) {
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
+      material: words,
       // every asking is counted on the talk: three over all runs, then held
       read: async (t) => {
         const { why, cold, heard } = view();

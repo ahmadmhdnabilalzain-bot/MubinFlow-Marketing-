@@ -63,6 +63,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
     opener: RANKER, answerer: role, about: note, handed: answer(),
+    material: answer,
     read: async () => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
