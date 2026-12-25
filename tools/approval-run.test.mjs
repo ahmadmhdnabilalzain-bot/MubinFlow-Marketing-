@@ -124,7 +124,7 @@ test('4rd: the concept\'s maker never signs it: the director decides it',
 test('4rd: the final seat decides; three returns hold it', async () => {
   const talks = [];
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,
-    talks, ask: script({ 'review:managing-director': [v('doubt'),
+    order: 'J1', talks, ask: script({ 'review:managing-director': [v('doubt'),
       v('return'), v('return'), v('return')],
     // the maker says what it made of each of the three remakes
     'answer:performance-lead': [words(), words(), words(), words()],
@@ -133,7 +133,10 @@ test('4rd: the final seat decides; three returns hold it', async () => {
     'have:performance-lead': [yes()] }) });
   assert.equal(r.status, 'held');
   assert.equal(r.by, 'managing-director');
-  assert.ok(r.records.every((x) => agents.includes(x.decidedBy)));
+  // the hold has its row, so the alarm goes out; the rest are decisions
+  assert.equal(r.records.at(-1).kind, 'held');
+  assert.ok(r.records.slice(0, -1)
+    .every((x) => agents.includes(x.decidedBy)));
   assert.deepEqual(open(talks), []);
   assert.ok(talks[0].turns.some((t) => t.kind === 'ruling'));
 });

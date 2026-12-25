@@ -195,7 +195,9 @@ export type ClientAct = { id: string; piece: string; at: string } & (
 /** The seat's answer: passed (with the piece as it was made good, when
  * the seat had it fixed on the way), or returned with reasons. */
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
-  | { ok: false; reasons: string[] };
+  | { ok: false; reasons: string[];
+    /** Held on a talk: nothing is to be made again. */
+    held?: boolean };
 
 /** A file the client attached to the order: what was kept of it. */
 export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
