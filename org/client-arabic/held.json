@@ -23,6 +23,10 @@
    ]
   },
   "app-start-ads": {
+   "signInAsks": [
+    "The platform's own sign-in may ask for more; we use only what ",
+    "is listed here."
+   ],
    "platform.reddit": [
     "Reddit"
    ],
@@ -41,7 +45,8 @@
    ],
    "minimums": [
     "The least your budget must give each platform: TikTok AED 184 ",
-    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day."
+    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day, the ",
+    "others AED 1 a day."
    ],
    "choose": [
     "Choose"

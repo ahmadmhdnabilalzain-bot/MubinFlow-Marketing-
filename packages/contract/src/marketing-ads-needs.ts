@@ -13,7 +13,8 @@ const page = (p: string) => `docs.zernio.com/platforms/${p}`;
  * account's currency and LinkedIn 10 US dollars (their pages, read
  * 2026-12-25); TikTok's is the 50 US dollar campaign floor of the
  * ads specialist's sources (S9136; AED 3.6725 a dollar). The pages for
- * Meta, X, Reddit and Google state none. */
+ * Meta, X, Reddit and Google state none: they take at least the plan's
+ * smallest step, AED 1 a day on every day of the plan. */
 export const ADS_MINIMUMS: Readonly<Record<string,
   { aed: number; source: string }>> = {
   tiktok: { aed: 184,
@@ -103,7 +104,7 @@ export function adsBudgetRefusal(monthlyAed: number,
   ticked: readonly string[]): string | undefined {
   const daily = Math.floor(Math.floor(monthlyAed / ticked.length)
     / ADS_PLAN_DAYS);
-  const min = (p: string) => ADS_MINIMUMS[p]?.aed ?? 0;
+  const min = (p: string) => ADS_MINIMUMS[p]?.aed ?? 1;
   const p = [...ticked].sort((a, b) => min(b) - min(a))[0];
   if (!p || daily >= min(p)) return undefined;
   return `${named(p)} needs at least AED ${min(p)} a day. Your budget `

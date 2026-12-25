@@ -89,9 +89,17 @@ describe("the daily minimum", () => {
     expect(adsBudgetRefusal(149, ["snapchat"]))
       .toMatch(/Snapchat needs at least AED 5 a day.*AED 150/);
     expect(adsBudgetRefusal(150, ["snapchat"])).toBeUndefined();
-    expect(adsBudgetRefusal(1, ["meta"])).toBeUndefined();
     expect(why(form(["linkedin"], { monthlyAdBudgetAed: 100 })))
       .toMatch(/^budget: LinkedIn/);
+  });
+});
+
+describe("a platform with no stated minimum", () => {
+  it.each(["meta", "google", "x", "reddit"])("%s takes AED 1 a day at "
+    + "least, so the plan gives a result", (p) => {
+    expect(adsBudgetRefusal(29, [p])).toMatch(
+      /needs at least AED 1 a day.*AED 30 a month/);
+    expect(adsBudgetRefusal(30, [p])).toBeUndefined();
   });
 });
 
