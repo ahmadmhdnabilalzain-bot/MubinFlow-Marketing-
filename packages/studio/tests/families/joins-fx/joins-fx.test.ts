@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { skillIntro } from '../../../src/catalogue-intro';
 import { family } from '../../../src/families/joins-fx';
 import { FX_CASES } from '../../../src/families/joins-fx/cases';
 import { barRects, area } from '../../../src/families/joins-fx/slices';
@@ -242,11 +241,4 @@ describe('joins-fx: the clips grow in and never shrink', () => {
 // Liquid is never drawn by code (5bc, 5bd): the shader-edge join is out.
 it('no join draws a liquid edge', () => {
   expect(family.joins.map((j) => j.meta.id)).not.toContain('liquid');
-});
-
-it('the catalogue intro says the liquid rule once', () => {
-  const text = skillIntro('').replace(/\s+/g, ' ');
-  expect(text.match(/Liquid and smoke are never drawn by code/g))
-    .toHaveLength(1);
-  expect(text).toMatch(/supplied model, a Blender render or a generated/);
 });

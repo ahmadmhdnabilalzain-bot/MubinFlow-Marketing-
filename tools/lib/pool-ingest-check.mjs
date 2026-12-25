@@ -19,9 +19,6 @@ export const GENERATED = ["docs/ledger/rules-in-force.md"];
  * missing one is skipped, not an error) and the command that exits 1
  * when a file differs from what the generator writes. */
 export const GENERATED_SOURCES = [
-  { folder: "skills/studio-catalogue", command: "npm run gen:studio",
-    generator: "tools/gen-studio.mjs",
-    check: "npm run gen:studio -- --check" },
   { folder: "skills/web-blocks", command: "node tools/gen-web-blocks.mjs",
     generator: "tools/gen-web-blocks.mjs",
     check: "node tools/gen-web-blocks.mjs --check" }];

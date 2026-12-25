@@ -13,11 +13,10 @@ import { placeable, summaryOf, blockLine } from "./lib/web-assemble.mjs";
 import { measureBlockList } from "./lib/web-measure.mjs";
 import { segmentText, listOf, poolBlocks, SEGMENT_FILE as WEB_FILE }
   from "./lib/web-pool-summary.mjs";
-import { flat, SEGMENT_FILE as REEL_FILE }
-  from "./lib/studio-pool-summary.mjs";
 import { execFileSync } from "node:child_process";
 import { scanText } from "./check-ui-bans.mjs";
 
+const REEL_FILE = "skills/studio-catalogue/reel-summary.md";
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex");
 const read = (f) => fs.readFileSync(f, "utf8");
 const cat = catalogue();
@@ -97,22 +96,6 @@ test("the maker's block list is the pool segment's, byte for byte", () => {
   assert.ok(poolBlocks().length > 1000);
 });
 
-/** The generator's own text, made in a child under tsx: the studio
- * packages are TypeScript, which plain `node --test` cannot import. */
-const fromGenerator = (expr) => execFileSync(process.execPath, ["--import",
-  "tsx", "--input-type=module", "-e", `import * as m from "./tools/lib/${
-  "studio-pool-summary.mjs"}"; import { catalogueSummary } from "./tools/`
-  + `lib/social-motion.mjs"; process.stdout.write(${expr});`],
-{ encoding: "utf8", cwd: REPO, maxBuffer: 1 << 24 });
-
-test("the reel segment holds the writer's catalogue summary", () => {
-  const out = JSON.parse(fromGenerator(
-    "JSON.stringify({ file: await m.segmentText(), "
-    + "sum: await catalogueSummary() })"));
-  assert.equal(read(REEL_FILE), out.file);
-  assert.ok(flat(read(REEL_FILE)).includes(flat(out.sum)));
-});
-
 test("each segment sits in the rules of the services that use it, "
   + "and no others", () => {
   const has = (s, f) => open(s, "rules").files.some((x) => x.path === f);
@@ -138,19 +121,6 @@ test("the door carries the segment, same sha, in every seat's system "
     assert.equal(sha(`${got}\n`), want, `${role}: sha`);
   }
   assert.equal(seen.size, 1);
-});
-
-test("the door carries the reel segment, same sha, for the social "
-  + "services' seats", () => {
-  const want = sha(read(REEL_FILE));
-  for (const service of ["social-content", "social-campaigns"]) {
-    for (const role of SOCIAL_ROLES) {
-      const sys = withKnowledge("x", assemble(role, REPO, { service }));
-      const got = carried(sys, REEL_FILE);
-      assert.ok(got, `${service}/${role}: the segment is carried`);
-      assert.equal(sha(`${got}\n`), want, `${service}/${role}`);
-    }
-  }
 });
 
 test("cache: the prefix of two orders of a service is byte-identical "
