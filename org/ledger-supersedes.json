@@ -13,6 +13,55 @@
   "leaves them out."
  ],
  "supersedes": {
+  "4tt": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "no agent searches the old pool"
+  },
+  "4tv": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "the old pool is no home of knowledge"
+  },
+  "4tz": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "no action opens the old pool"
+  },
+  "4tu": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "its map is of the old pool"
+  },
+  "4tx": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "it orders the old pool"
+  },
+  "4uv": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "it orders the old pool"
+  },
+  "4uy": {
+   "by": [
+    "5dt"
+   ],
+   "gone": "all",
+   "why": "it closes work on the old pool"
+  },
   "4dc": {
    "by": [
     "4vz",
@@ -1015,23 +1064,10 @@
   },
   "4tw": {
    "by": [
-    "4un",
-    "4tx",
-    "4ut"
+    "5dt"
    ],
-   "gone": [
-    "scheduling and campaign management",
-    "never copied",
-    "shared section"
-   ],
-   "why": "scheduling sits with content; common knowledge is copied",
-   "stands": [
-    "The pool's top level is the services of 4rw as 4un splits them.",
-    "Each service section holds everything for that service in the",
-    "same segments: rules and bans, craft, taste, studies and",
-    "references, review bar, order steps. Common knowledge is copied",
-    "into every service that needs it."
-   ]
+   "gone": "all",
+   "why": "it orders the old pool"
   },
   "4ox": {
    "by": [

@@ -1629,6 +1629,19 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dt",
+  "grade": "partial",
+  "unit": "w-old-pool-cut",
+  "plan": [
+   "Every road from an agent to the old pool goes, with a test."
+  ],
+  "files": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5ds",
   "grade": "partial",
   "unit": "w-old-ways",

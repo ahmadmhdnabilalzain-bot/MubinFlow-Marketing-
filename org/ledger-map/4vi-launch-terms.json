@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "why": "the cut and its test are being built"
+ },
+ {
   "id": "5ds",
   "class": "rule",
   "grade": "partial",

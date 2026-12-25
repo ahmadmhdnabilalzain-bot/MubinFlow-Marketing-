@@ -5794,3 +5794,13 @@ The owner's words are in
   against it and found it on main with green checks. The owner is given the
   list with what is confirmed and what is not. No test the owner directs
   is run before all these points pass again. No limit ends a conversation.
+- **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
+  confirmation that there isn't a single agent or anywhere in the code where
+  those agents are linked to the old pool. So the old pool is gone totally.
+  We took what we need from it and the rest is done. So we don't delete it
+  now yet, but there shouldn't be any agent connected to it now. It's not a
+  reliable source"; "it's not like optional, they can connect or no, it's
+  100% no".
+  Rule: no agent, prompt, tool or step reads the old knowledge pool
+  (`skills/`, its index and every copy). There is no switch and no way back
+  to it. Its files stay until the owner says delete.

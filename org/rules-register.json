@@ -31513,6 +31513,34 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dt",
+   "source": {
+    "ledger": "5dt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Part of the cleanup would be also a confirmation that ",
+    "there isn't a single agent or anywhere in the code where ",
+    "those agents are linked to the old pool. So the old pool ",
+    "is gone totally. We took what we need from it and the rest ",
+    "is done. So we don't delete it now yet, but there ",
+    "shouldn't be any agent connected to it now. It's not a ",
+    "reliable source\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every road from an agent to the old pool goes, with a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

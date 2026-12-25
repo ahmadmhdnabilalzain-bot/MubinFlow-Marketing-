@@ -1696,17 +1696,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   lead do not call visual work good.
 - 4ts: The creative director's review is judging, and runs once the builds are
   merged and the checks green (4vx). (Replaced in part by 4vx.)
-- 4tt: one knowledge pool every agent can search and read (all packs, standards
-  and the taste library, indexed where they live, never copied).
-- 4tu: the pool (4tt) is a map of sections and segments (for example design >
-  logo > bans, craft, taste, studies, references, review bar).
-- 4tv: the pool (4tt, 4tu) is the one home for knowledge.
-- 4tw: The pool's top level is the services of 4rw as 4un splits them. Each
-  service section holds everything for that service in the same segments: rules
-  and bans, craft, taste, studies and references, review bar, order steps.
-  Common knowledge is copied into every service that needs it. (Replaced in part
-  by 4un, 4tx, 4ut.)
-- 4tx: no shared section.
 - 4ty: Every generation, any kind, runs one loop in code: open the pool, make,
   review, apply changes, make the final version. (1) The seat opens its
   service's pool segments (4tt-4tx); the call carries them. (2) Sonnet writes
@@ -1715,9 +1704,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (4) Sonnet applies every one. (5) The final is made from the adjusted draft or
   plan. No step is skipped, else it is refused; the pre-make gate (4tp) runs
   before spend. (Replaced in part by 4va, 4vx, 4zm.)
-- 4tz: not only generation (4ty) but every agent action (a chat reply, a
-  read-back, a triage, an approval, a plan, a report, a message to a client)
-  opens the pool first.
 - 4ua: The generation loop's review step runs once every pending unit is built
   and the checks are green (4vx). (Replaced in part by 4va, 4vx.)
 - 4ub: the lead runs more workers in parallel, up to the 30 cap (4fn, 4sq),
@@ -1810,13 +1796,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   call path, warm calls of a service read the stable part from the cache,
   measured live; a target of at least 90 per cent of a warm call's input tokens
   read from the cache, and a test fails on any break of the stable part.
-- 4uv: - Order: the pool first (4ur, 4ut); then every open gap of the rival
-  comparison (4sq, `org/workflow-gaps.json`) is closed. - Clean injection: once
-  the pool passes, new knowledge enters only through one ingest command that
-  places it by the map (service and segment), copies common knowledge into every
-  service that needs it, runs the per-service audit on the change and refuses it
-  when it adds any finding (conflict, duplicate gap, wrong scope, cache break).
-  A pool file added or changed any other way fails the check.
 - 4uw: - While work runs, the lead commits and pushes `HANDOVER.md` at least
   every 30 minutes: at every worker check (every 15 to 20 minutes, 4up) and at
   once after any merge or owner instruction. - `HANDOVER.md` carries a line
@@ -1828,17 +1807,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
   machine. (Replaced in part by 4vd.)
-- 4uy: the pool is done, and the subject closed, only when all of these hold on
-  one commit: - The full audit (`node tools/pool.mjs audit --full`) is 0 on
-  every check for every service, and is a gate in `npm run check`. - Every
-  service sits its pool exam through the door with the real loop: Sonnet makes,
-  Opus reviews; each case passes at 90 (4uc). The exam marks use, not access:
-  the pool items the task needs are retrieved, the rules are followed (traps
-  refused), and the maker and the reviewer of a case carried the same service
-  pool (same prefix hash in their pool records). - Caching is measured on that
-  run: share of input read from the cache, and time to first reply cold against
-  warm. - After that, the pool changes only through ingest (4uv); a change any
-  other way fails the checks, so the subject does not reopen.
 - 4uz: A worker opens only for a real unit whose files overlap no running unit,
   with a brief that names its files; no session is opened to fill a slot.
   (Replaced in part by 4vd.)
@@ -2883,3 +2851,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   and found it on main with green checks. The owner is given the list with what
   is confirmed and what is not. No test the owner directs is run before all
   these points pass again. No limit ends a conversation.
+- 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
+  its index and every copy). There is no switch and no way back to it. Its files
+  stay until the owner says delete.

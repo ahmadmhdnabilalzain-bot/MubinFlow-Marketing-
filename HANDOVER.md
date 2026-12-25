@@ -1,12 +1,12 @@
 # Handover
 
-Updated: 2026-12-25T17:40Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T17:52Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5ds, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dt, 25 Dec, the owner awake)
 
 One to three: proof, merge, the same proof on `main`; then four, then five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
@@ -45,11 +45,12 @@ TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
 ad pictures; HubSpot, Zoho; shop payment; "we check our delivery".
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-NEW, 5dq 5dr 5ds: first chat (brief w-intake-study; no website = longer
-brief, all asked): list 2ezDMnL8xJ6wTHvFRw `w-intake-list` 0341b257, browser
-2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader 2ea827aggcuDG88VCF; no
-limit 2fnRiF7RtmfAjEJtiw `w-no-limits`; old ways 2g3XogYceJ7Gevey7p; map
-2ghZ3bdpHXz6ykAPau (w-whole-read); talk content L 2cfnmfnfSwqDsyZ7KA.
+5dt: NO AGENT READS THE OLD POOL (brief w-old-pool-cut), 2gGuUdgGoSbJAAd6Tj.
+5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
+2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
+old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
+order) 2gAiQEg8oUhH1EZipz, content L. JOIN FIRST, REVIEW ON THE JOIN: core
+tools, w-join-app 2gFGW8LK3XUjhKjAKr, w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 

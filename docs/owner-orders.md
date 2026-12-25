@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T17:40Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T17:52Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -171,6 +171,8 @@ is added here the moment it comes.
   `----` After the map and the join
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
+- **8.10** No agent linked to the old knowledge pool, at all
+  `----` Said at 17:46; every link is being listed, then cut
 
 ## 9 How every order is applied
 
