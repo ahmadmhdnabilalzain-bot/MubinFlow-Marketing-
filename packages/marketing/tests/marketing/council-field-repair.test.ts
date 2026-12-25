@@ -1,7 +1,8 @@
 // LEDGER 4xx: a faulty field goes back alone, with its rule, its limit
-// and a safe length; up to three repairs per field; only a field still
-// failing then is the member's failure. A dropped member is replaced
-// once by a fresh member of the same seat before the council is refused.
+// and a safe length; up to three repairs per field; a field still failing
+// then goes to the seat's manager, who writes it. A dropped member is
+// replaced once by a fresh member of the same seat before the council is
+// held.
 import { describe, expect, it } from "vitest";
 import { marketingRunCouncil } from "../../src/marketing";
 import { input, member, resetJudge, three } from "./council-kit";
@@ -49,7 +50,7 @@ describe("field-level repair", () => {
       expect(r.repairs?.[0]).toMatchObject({ phase: "draft", fixed: true });
       expect(r.seats.every((s) => s.failures.length === 0)).toBe(true);
     });
-  it("allows three repairs of a field, then it is the failure",
+  it("allows three repairs of a field, then the manager writes it",
     async () => {
       resetJudge();
       const seen: string[] = [];
@@ -59,7 +60,8 @@ describe("field-level repair", () => {
         seen), b!, c!, d!], { rng: seeded(), repair: true });
       expect(seen).toHaveLength(3);
       const seat = r.seats.find((s) => s.id === a!.id)!;
-      expect(seat.failures).toHaveLength(1);
+      expect(seat.failures).toHaveLength(0);
+      expect(r.status).toBe("accepted");
     });
   it("a field fixed on the third try stands", async () => {
     resetJudge();
@@ -93,6 +95,6 @@ describe("a dropped member is replaced once", () => {
       costUsd: 0.01 }), renew: bad } as M);
     const r = await marketingRunCouncil(input, [bad(), b!, c!],
       { rng: seeded(), repair: true });
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
   });
 });

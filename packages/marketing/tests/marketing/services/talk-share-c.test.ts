@@ -193,9 +193,9 @@ describe("council: each seat confirms the chair's ruling", () => {
         .toEqual(["ruling", "confirm", "confirm"]);
       expect(talk(r).turns.at(-3)!.by).toBe("managing-director");
     });
-  it("refuses the run while a seat has not confirmed", async () => {
-    const r = await run(says([false, false, false, false]));
-    expect(r.status).toBe("refused");
+  it("holds the run while a seat has not confirmed", async () => {
+    const r = await run(says([false, false, false, false, false]));
+    expect(r.status).toBe("held");
     expect(r.refusedWhy).toContain("beta");
     expect(MarketingCouncilRun.safeParse({ ...r, status: "accepted",
       refusedWhy: undefined }).success).toBe(false);

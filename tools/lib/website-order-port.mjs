@@ -21,6 +21,7 @@ import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
+import { stepArgv, stepResult } from './website-order-step.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
 import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
@@ -115,14 +116,6 @@ export async function makePre(flow, file, step, jobNumber) {
   return failed.length === 0 ? null
     : { ok: false, code: 'failed', message: failed.join(' | ') };
 }
-
-const ARGV = {
-  'council-record': (f) => ['council', f],
-  'website-concept': (f, n) => ['make', f, 'website-concept',
-    '--job-number', n],
-  'concept-preview': (f, n) => ['make', f, 'concept-preview',
-    '--job-number', n],
-};
 
 /** The port over one order file per id (`files`: id -> path). */
 export function websiteOrderPort(client, files, flow, dry = false,
@@ -223,13 +216,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (stop) return stop;
       if (BOUND.includes(step)) return runBound(step, { file: files[id],
         flow, makers, jobNumber });
-      const argv = ARGV[step]?.(files[id], jobNumber);
+      const argv = stepArgv(step, files[id], jobNumber);
       if (!argv) return { ok: false, code: 'failed',
         message: `no flow function is bound to ${step}` };
       process.exitCode = 0;
       await flow.main(argv);
-      return process.exitCode ? { ok: false, code: 'failed',
-        message: `${step} was refused by the flow` } : { ok: true };
+      return stepResult(step, process.exitCode);
     },
   };
   return barred(port, files);

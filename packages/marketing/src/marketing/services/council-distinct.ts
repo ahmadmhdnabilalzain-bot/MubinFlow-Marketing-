@@ -9,7 +9,7 @@ import {
 } from "@payroll/contract";
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
-import { each, type CouncilRun } from "./council-round";
+import { each, Hold, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
 import { marketingToldCut } from "./told-cut";
 
@@ -125,7 +125,10 @@ export async function marketingCouncilDecides(r: CouncilRun, seat: string,
     () => decidePrompt(ranked, rounds),
     (_m, a) => readDecision(a.text, ids, gates), seat);
   const said = got[0]?.value;
-  const picks = said?.picks ?? rounds.at(-1)!.picks;
+  const last = rounds.at(-1)?.picks;
+  const picks = said?.picks
+    ?? (last?.every((id) => ids.includes(id)) ? last : undefined);
+  if (!picks) throw new Hold("no five passes the code gates");
   return { by: "managing-director" as const, picks,
     why: said?.why || "no decision given: the five last read stand" };
 }

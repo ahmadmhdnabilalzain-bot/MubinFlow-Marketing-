@@ -28,6 +28,7 @@ import {
   readPairs, SCOPE_SYSTEM,
 } from "./council-distinct";
 import { isFamily } from "./council-family";
+import { marketingCouncilOrdered } from "./council-md";
 import { councilPreflight } from "./council-preflight";
 import { hasArabic } from "./council-arabic";
 import { assignScreens, assignStatements } from "./council-assign";
@@ -54,9 +55,13 @@ type Work = { notes: MarketingCouncilNote[];
   refills: MarketingCouncilRefill[];
   dropped: { id: string; drafter: string; why: string }[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
-  bench?: MarketingCouncilBench; talks?: MarketingCouncilTalk[] };
+  bench?: MarketingCouncilBench; talks?: MarketingCouncilTalk[];
+  ordered?: MarketingCouncilRun["ordered"];
+};
 
 class Refused extends Error {}
+/** A seat that will not confirm: the order is held, not refused. */
+class Unconfirmed extends Error {}
 
 /** The brand every concept keeps (LEDGER 4lu). A brand source that
  * gives none yet (no confirmation, no approved logo) stops the council. */
@@ -75,13 +80,18 @@ function stop(why: string): never {
 function quorum(r: CouncilRun, round: string): void {
   const left = [...r.seats.values()].filter((s) =>
     s.failures.length === 0);
+  // seats that broke are a technical stop; too few called is a refusal
+  const out = (why: string): never => {
+    if (left.length < r.seats.size) throw new Hold(why);
+    return stop(why);
+  };
   if (left.length < MARKETING_COUNCIL_MEMBERS_MIN) {
-    stop(`after ${round} only ${left.length} members are left, at least `
+    out(`after ${round} only ${left.length} members are left, at least `
       + `${MARKETING_COUNCIL_MEMBERS_MIN} are needed`);
   }
   if (new Set(left.map((s) => s.model)).size
     < MARKETING_COUNCIL_MODELS_MIN) {
-    stop(`after ${round} the members left are of one model, at least `
+    out(`after ${round} the members left are of one model, at least `
       + `${MARKETING_COUNCIL_MODELS_MIN} are needed`);
   }
 }
@@ -183,7 +193,9 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     const five = await refilled({ r, i, kept, w, check: (x) =>
       quorum(r, x) }, ranked, banned);
     if (five.length < MARKETING_COUNCIL_PICKS) {
-      if (n === 0) stop("fewer than five drafts are backed");
+      if (n === 0) return marketingCouncilOrdered({ r, i, kept, w,
+        check: (x) => quorum(r, x) }, judge.id, rounds,
+      tally(w.drafts, w.reviews));
       break;
     }
     const ids = five.map((f) => f.draft.id);
@@ -266,12 +278,14 @@ function seatsOf(r: CouncilRun, w: Work) {
 }
 
 function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
-  why?: string, ownerJudged = false) {
+  why?: string, ownerJudged = false, heldFor?: "technical" | "seat") {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
   const { refills, talks = [], ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
-    status: why === undefined ? "accepted" : "refused",
+    status: why === undefined ? "accepted"
+      : heldFor === undefined ? "refused" : "held",
+    ...(heldFor === undefined ? {} : { heldFor }),
     ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
     seats, ...rest, talks, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
@@ -309,14 +323,16 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
       options.judge);
     const open = w.talks.filter((t) => t.state !== "confirmed");
     if (open.length > 0) {
-      stop(`not confirmed by ${open.map((t) => t.seat).join(", ")}: the `
-        + "talk on the ruling did not end");
+      throw new Unconfirmed(`not confirmed by ${open.map((t) => t.seat)
+        .join(", ")}: asked twice, the order is held for a person`);
     }
     quorum(r, "the confirmation");
     return record(r, input, w, undefined, options.ownerJudged === true);
   } catch (e) {
-    if (e instanceof Refused || e instanceof Hold) {
-      return record(r, input, w, e.message);
+    if (e instanceof Refused) return record(r, input, w, e.message);
+    if (e instanceof Hold || e instanceof Unconfirmed) {
+      return record(r, input, w, e.message, false,
+        e instanceof Hold ? "technical" : "seat");
     }
     throw e;
   }

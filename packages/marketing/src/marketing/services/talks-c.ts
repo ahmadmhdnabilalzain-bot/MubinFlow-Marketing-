@@ -8,6 +8,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkEvent,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
@@ -214,13 +215,22 @@ export async function marketingCouncilTalk(job: string, seat: string,
     channel: "council", opener: seat, to: chair, event: "opener",
     question: "The chair ruled on this seat's points.",
     answered: ruling }, AT);
+  let answeredByMd = false;
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] as string;
     const next = await councilMove(t, who, chair, say);
     if (next === null) break;
     t = next;
     // a no to the final ruling leaves the talk open, to be shown
-    if (ruled(t) && t.turns.at(-1)!.kind === "again") break;
+    if (!ruled(t) || t.turns.at(-1)!.kind !== "again") continue;
+    // a seat's no is a question: answered in full, then asked once more
+    const answer = answeredByMd ? null : await say(chair, `${SYSTEM} You `
+      + "are the managing director. Answer its question in full.",
+    `A seat says no to the final ruling. {"answer": words}.\n\n${
+      talkText(t)}`, (o) => words(o, "answer"));
+    if (answer === null) break;
+    answeredByMd = true;
+    t = marketingTalkEvent(t, "managing-director", answer, AT);
   }
   return { seat, state: t.state,
     turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,

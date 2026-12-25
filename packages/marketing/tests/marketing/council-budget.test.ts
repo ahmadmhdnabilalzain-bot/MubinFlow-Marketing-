@@ -100,7 +100,7 @@ describe("the failure budget", () => {
       return b.ask(a);
     } };
     const r = await go([member("alpha"), member("beta"), lost]);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(r.refusedWhy).toMatch(/failure budget of 2 is spent for seat/);
     expect(r.refusedWhy).toMatch(/a run again pays only for what is/);
     expect(r.failureBudget).toMatchObject({ limit: 2, held: true });

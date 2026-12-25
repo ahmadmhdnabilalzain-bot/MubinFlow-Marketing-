@@ -12,6 +12,7 @@ import {
   applyFieldAnswers, FIELD_ROUNDS, FIELD_TRIES, fieldIssues, fieldPrompt,
   jsonOf,
 } from "./council-fields";
+import { marketingCouncilManagerWrites } from "./council-md";
 import { withRepair } from "./council-repair";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -194,7 +195,8 @@ async function fieldRepaired<T>(r: CouncilRun,
     }
   }
   r.repairs.push({ ...note, fixed: false });
-  throw err;
+  return marketingCouncilManagerWrites(r, member, phase, doc, issues, err,
+    (text) => read(member, { ...a, text }));
 }
 
 const breached = (e: unknown): e is Error => e instanceof Error

@@ -8,6 +8,7 @@ import {
   MARKETING_SCREEN_MAX, type MarketingBrandKept, type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
   type MarketingCouncilRefill, type MarketingCouncilReview,
+  type MarketingCouncilRun,
 } from "@payroll/contract";
 import { choose, slotProblems, type Ranked } from "./council-gates";
 import { fillFacts } from "./council-facts";
@@ -22,8 +23,8 @@ export type Held = { notes: MarketingCouncilNote[];
   dropped: { id: string; drafter: string; why: string }[];
   refills: MarketingCouncilRefill[];
   reviews: MarketingCouncilReview[];
-  distinct?: { rounds: { why: string;
-    scope?: { holds: boolean; why: string }[] | undefined }[] } | undefined };
+  ordered?: MarketingCouncilRun["ordered"];
+  distinct?: MarketingCouncilRun["distinct"] };
 
 export type Refilling = { r: CouncilRun; i: MarketingCouncilInput;
   kept: MarketingBrandKept; w: Held;
@@ -67,6 +68,56 @@ function deal(c: Refilling, five: readonly Ranked[], missing: number) {
   return { statements, pools };
 }
 
+/** The new drafts that hold the fixed facts of their slots; the rest
+ * are dropped with the reason. */
+function gated(c: Refilling, got: { member: { id: string };
+  value: Parameters<typeof slotProblems>[0][] }[],
+  slots: Map<string, number[]>, statements: string[], pools: string[][],
+  kept: MarketingBrandKept, idOf: (seat: string, n: number) => string):
+  Ranked[] {
+  const fresh: Ranked[] = [];
+  for (const { member, value } of got) {
+    value.forEach((d, n) => {
+      const at = slots.get(member.id)?.[n];
+      const id = idOf(member.id, n);
+      const why = slotProblems(d, c.i, kept, at === undefined ? undefined
+        : statements[at], at === undefined ? [] : pools[at] ?? []);
+      if (why.length > 0) c.w.dropped.push({ id, drafter: member.id,
+        why: why.join("; ").slice(0, 600) });
+      else fresh.push({ draft: { ...d, id, drafter: member.id },
+        backers: [], score: 0 });
+    });
+  }
+  return fresh;
+}
+
+/** The drafts the managing director ordered: each from its maker, told
+ * what must change, reviewed by the others like a refill. */
+export async function orderedDrafts(c: Refilling,
+  orders: { maker: string; change: string }[], kept: Ranked[]):
+  Promise<Ranked[]> {
+  const { r, i, w } = c;
+  const { statements, pools } = deal(c, kept, orders.length);
+  const slots = new Map<string, number[]>();
+  statements.forEach((_, n) => {
+    const id = orders[n]!.maker;
+    slots.set(id, [...(slots.get(id) ?? []), n]);
+  });
+  const got = await each(r, "draft", COUNCIL_SYSTEM, (m) => {
+    const mine = slots.get(m.id) ?? [];
+    return draftPrompt(i, c.kept, w.notes, m.readsPacks === true,
+      mine.map((n) => statements[n] as string),
+      mine.map((n) => pools[n] ?? []), undefined,
+      mine.map((n) => `- ${orders[n]!.change}`).join("\n"));
+  }, (m, a) => readRefill(a.text, (d) => fillFacts(d, i, c.kept),
+    slots.get(m.id)!.length), [...slots.keys()]);
+  const fresh = gated(c, got, slots, statements, pools, c.kept,
+    (m, n) => `${m}-md-${n + 1}`);
+  await reviewed(c, fresh, 0);
+  fresh.forEach((x) => w.drafts.push(x.draft));
+  return fresh;
+}
+
 /** One refill round: asks the seats, keeps the drafts that hold the
  * fixed facts, records the round. False when nothing could be asked. */
 async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
@@ -91,20 +142,8 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
       mine.map((n) => pools[n] ?? []), avoid);
   }, (_m, a) => readRefill(a.text, (c) => fillFacts(c, i, kept)),
     [...slots.keys()]);
-  const fresh: Ranked[] = [];
-  for (const { member, value } of got) {
-    const mine = slots.get(member.id) ?? [];
-    value.forEach((d, n) => {
-      const id = `${member.id}-r${round}-${n + 1}`;
-      const at = mine[n];
-      const why = slotProblems(d, i, kept, at === undefined ? undefined
-        : statements[at], at === undefined ? [] : pools[at] ?? []);
-      if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: why.join("; ").slice(0, 600) });
-      else fresh.push({ draft: { ...d, id, drafter: member.id },
-        backers: [], score: 0 });
-    });
-  }
+  const fresh = gated(c, got, slots, statements, pools, kept,
+    (m, n) => `${m}-r${round}-${n + 1}`);
   c.check(`refill round ${round}`);
   const backed = await reviewed(c, fresh, round);
   backed.forEach((x) => w.drafts.push(x.draft));

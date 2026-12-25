@@ -130,11 +130,11 @@ describe("who sits", () => {
     expect(r.status).toBe("refused");
     expect(r.refusedWhy).toMatch(/one model/);
   });
-  it("records a member that failed, and refuses below three", async () => {
+  it("records a member that failed, and holds below three", async () => {
     const m = three();
     m[1] = member("beta", { fail: "draft" });
     const r = await run(m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(r.seats[1]!.failures[0]!.phase).toBe("draft");
     expect(r.refusedWhy).toMatch(/only 2 members/);
   });
@@ -143,7 +143,7 @@ describe("who sits", () => {
     m[2] = member("gamma", { vendor: "alpha", text: (p) =>
       p === "review" ? '{"backs":["D1"],"comment":"x"}' : undefined });
     const r = await run(m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(r.seats[2]!.failures[0]!.why).toMatch(/6 different drafts/);
   });
 });
@@ -166,7 +166,7 @@ describe("the gates on a draft and on the five", () => {
   it("never picks two drafts with one headline", async () => {
     const same = () => "One headline for all";
     const r = await run(three({ headline: same }));
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
   });
   it("refuses a draft naming a screen that was not given", async () => {
     const m = three();
@@ -280,14 +280,14 @@ describe("the website knowledge core", () => {
     const m = three();
     m[1] = member("beta", { noCore: true });
     const r = await run(m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(r.seats[1]!.failures[0]!.why).toMatch(/does not carry/);
   });
   it("refuses a pack-reading member that read no website guide", async () => {
     const m = three();
     m[0] = member("alpha", { reads: true, files: ["taste/SKILL.md"] });
     const r = await run(m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(r.seats[0]!.failures[0]!.why).toMatch(/read no file of the web/);
   });
   const wholeFiles = core.files.map((f) => f.replace(/^skills\//, ""));
@@ -306,7 +306,7 @@ describe("the website knowledge core", () => {
       m[0] = member("alpha", { vendor: "anthropic", reads: true,
         files: wholeFiles.slice(0, 1) });
       const r = await run(m);
-      expect(r.status).toBe("refused");
+      expect(r.status).toBe("held");
       expect(r.seats[0]!.failures[0]!.why).toMatch(/whole files.*minimum-bar/);
     });
   it("tells a pack-reading member where to read the core, not the text",

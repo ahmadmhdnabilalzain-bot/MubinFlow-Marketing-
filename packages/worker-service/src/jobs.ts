@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
+import { stopMatter, stopped } from "./job-stops";
 import { triage, wordsOf } from "./triage";
 import { clearMatter, readBackMatter } from "./team-matter";
 import { logError } from "./error-log";
@@ -137,6 +138,9 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
   }
+  if (r.code === "technical" || r.code === "held") {
+    return stopped(base, was, r, at);
+  }
   const failures = (was?.slot === base.slot ? was.failures : 0) + 1;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
@@ -229,6 +233,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
+    await stopMatter(e, next, r, at);
     if (next.state === "gave-up") await report(e, client, next, at);
     // it works again: the matter filed when it gave up is cleared
     // a later day's run says nothing of the day that failed

@@ -48,7 +48,8 @@ export async function marketingRunCouncilStep(env: MarketingJobEnv,
   const run = await (i.run ?? marketingRunCouncil)(i.input, i.members,
     i.options);
   if (run.status !== "accepted") {
-    return marketingRefuse("council-refused", run.refusedWhy ?? "refused");
+    return marketingRefuse(run.status === "held" ? "council-held"
+      : "council-refused", run.refusedWhy ?? "refused");
   }
   const saved = await marketingSaveVersion(env, by, {
     client: i.client, jobNumber: i.jobNumber,

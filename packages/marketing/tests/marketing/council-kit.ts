@@ -129,11 +129,34 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
   if (s.text?.(a.phase) !== undefined) return s.text(a.phase)!;
   if (a.prompt.startsWith("Confirm the ruling")) return JSON.stringify({
     confirm: true, words: "Agreed: I take the five." });
+  if (a.system.includes("managing director")) {
+    if (a.prompt.includes("FIELD REPAIR")) return JSON.stringify({
+      "concepts.0.layout.1": "Short line" });
+    if (a.system.includes("Answer its question")) return JSON.stringify({
+      answer: "Here is the whole reason." });
+    if (a.prompt.includes("every draft")) return JSON.stringify({
+      why: "scripted", keep: [...a.prompt.matchAll(/"id": "([^"]+)"/g)]
+        .map((m) => m[1]!).slice(0, 1),
+      orders: [1, 2, 3, 4].map(() => ({ maker: "alpha",
+        change: "A different headline and idea." })) });
+  }
+  if (a.system.includes("managing director")) return JSON.stringify({
+    why: "scripted", picks: [...new Set([...a.prompt.matchAll(
+      /"id": "([^"]+)"/g)].map((m) => m[1]!))].slice(0, 5) });
+  if (a.prompt.startsWith("A seat objects")) return JSON.stringify({
+    answer: "Not taken: the five stand." });
+  if (a.prompt.startsWith("Rule on the ruling")) return JSON.stringify({
+    ruling: "The five stand." });
   if (a.phase === "brainstorm") return JSON.stringify({
     sector: `sector ${id}`, attractive: `attractive ${id}`,
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : /\bid ([0-9a-f]{16})/.exec(a.prompt)?.[1]
       ?? core.hash.slice(0, 16) });
+  if (a.phase === "draft" && a.prompt.includes("managing director orders")) {
+    return JSON.stringify({ concepts: given(a.prompt).map((_, k) =>
+      concept(id, 91 + k, s, given(a.prompt), dealtScreens(a.prompt),
+        k + 1)) });
+  }
   if (a.phase === "draft" && a.prompt.includes("Refill round")) {
     const no = 11 + 10 * refillCalls++;
     return JSON.stringify({ concepts: given(a.prompt).map((_, k) =>
@@ -157,9 +180,6 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
       comment: "scripted" });
   }
-  if (a.system.includes("managing director")) return JSON.stringify({
-    why: "scripted", picks: [...new Set([...a.prompt.matchAll(
-      /"id": "([^"]+)"/g)].map((m) => m[1]!))].slice(0, 5) });
   if (a.phase === "distinct") {
     const call = distinctCalls++;
     const off = s.outOfScope?.(call) ?? [];

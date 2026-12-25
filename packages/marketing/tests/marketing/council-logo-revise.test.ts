@@ -76,7 +76,7 @@ describe("am-10: a draft that leaves the logo out", () => {
     expect(l.asks).toHaveLength(2);
     expect(r.repairs?.[0]).toMatchObject({ seat: "alpha", fixed: false });
     expect(r.seats[0]!.failures[0]!.why).toMatch(/motion/);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
   });
   it("tells the draft prompt that the council sets the logo", () => {
     const kept = { logo: "ink.svg", files: ["ink.svg", "paper.svg"],

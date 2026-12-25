@@ -131,7 +131,7 @@ describe("a repair turn for a shape or reading slip", () => {
     const a = flaky(m[0]!, slip, true);
     m[0] = a;
     const r = await go(input, m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("held");
     expect(drafts(a)).toHaveLength(2);
     expect(r.repairs).toHaveLength(1);
     expect(r.repairs![0]).toMatchObject({ seat: "alpha", fixed: false });

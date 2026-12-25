@@ -51,7 +51,8 @@ export type JobResult =
     /** The step was made without a picture, every one being refused:
      * the client is told once. */
     composed?: true }
-  | { ok: false; code: "not-connected" | "failed"; message: string };
+  | { ok: false; code: "not-connected" | "failed" | "technical" | "held";
+    message: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform

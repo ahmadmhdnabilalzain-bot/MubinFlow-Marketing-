@@ -63,6 +63,15 @@ describe("the council step on the host", () => {
     expect(r.ok ? "" : r.code).toBe("council-refused");
     expect(await docs(w)).toHaveLength(0);
   });
+  it("says a held council is held, never refused", async () => {
+    const w = await world();
+    const r = await marketingRunCouncilStep(w.env, by, { client: C,
+      jobNumber: w.job, input: { ...input, job: w.job }, members: three(),
+      briefVersion: 1, run: async () => ({ status: "held", heldFor: "seat",
+        refusedWhy: "not confirmed by beta" }) as never });
+    expect(r.ok ? "" : r.code).toBe("council-held");
+    expect(await docs(w)).toHaveLength(0);
+  });
   it("refuses an input made for another job", async () => {
     const w = await world();
     const r = await marketingRunCouncilStep(w.env, by, { client: C,

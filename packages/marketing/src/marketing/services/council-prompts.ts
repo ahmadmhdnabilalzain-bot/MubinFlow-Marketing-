@@ -185,7 +185,7 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 export function draftPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, notes: Note[], reads = false,
   mine: readonly string[] = [], pools: readonly (readonly string[])[] = [],
-  avoid?: string): string {
+  avoid?: string, orders?: string): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
@@ -201,11 +201,13 @@ export function draftPrompt(i: MarketingCouncilInput,
   `order: ${mine.join(", ")}. Each carries the statement given as a`,
   "supporting fact; the headline and the central idea lead with the",
   "client's Ambition, told in the concept's own big idea.", "",
+  ...(orders === undefined ? [] : [data("the managing director orders "
+    + "these concepts, each with what must change and how", orders), ""]),
   ...(avoid === undefined ? [] : [data("refill: do not reuse this "
     + "mechanism, scene or belief (the judge's words and the central ideas "
     + "of the drafts it dropped)", avoid), ""]),
-  `${avoid === undefined ? "Round 2" : "Refill round"}. Draft exactly ${
-    avoid === undefined ? MARKETING_COUNCIL_DRAFTS_MAX : mine.length}`,
+  `${avoid ?? orders ? "Refill round" : "Round 2"}. Draft exactly ${
+    avoid ?? orders ? mine.length : MARKETING_COUNCIL_DRAFTS_MAX}`,
   "whole-page",
   "concepts: each a complete landing-page design. The council keeps",
   "five from all members: write what only you would write, and",
@@ -278,9 +280,8 @@ const Notes = MarketingCouncilNote.omit({ member: true }).strip()
 const Concepts = z.object({ concepts: z.array(
   MarketingCouncilConceptBody.strip()).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
-const Refill = z.object({ concepts: z.array(
-  MarketingCouncilConceptBody.strip()).min(1)
-  .max(MARKETING_COUNCIL_DRAFTS_MAX) });
+const Refill = (most: number) => z.object({ concepts: z.array(
+  MarketingCouncilConceptBody.strip()).min(1).max(most) });
 const Verdicts = z.object({ verdicts: z.array(z.object({ label: z.string(),
   backs: z.boolean(), why: marketingData(300) })) });
 const Backs = z.object({ backs: z.array(z.string())
@@ -332,8 +333,10 @@ export const readConcepts = (text: string, fill?: Fill): Body[] => {
   if (!r.success) throw fail(r.error);
   return r.data.concepts;
 };
-export const readRefill = (text: string, fill?: Fill): Body[] => {
-  const r = Refill.safeParse(filled(text, fill));
+/** `most` is the number asked for, where a maker is ordered more. */
+export const readRefill = (text: string, fill?: Fill,
+  most = MARKETING_COUNCIL_DRAFTS_MAX): Body[] => {
+  const r = Refill(most).safeParse(filled(text, fill));
   if (!r.success) throw fail(r.error);
   return r.data.concepts;
 };

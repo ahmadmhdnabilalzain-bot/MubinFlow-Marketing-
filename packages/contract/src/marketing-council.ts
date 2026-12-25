@@ -281,8 +281,14 @@ export type MarketingCouncilTalk = z.infer<typeof MarketingCouncilTalk>;
 /** The whole council, accepted or refused. */
 export const MarketingCouncilRun = z.strictObject({
   job: boundedData(40, "id"),
-  status: z.enum(["accepted", "refused"]),
+  /** "held" is not a verdict: `heldFor` says what it waits for. */
+  status: z.enum(["accepted", "refused", "held"]),
+  heldFor: z.enum(["technical", "seat"]).optional(),
   refusedWhy: Para.optional(),
+  /** Too few drafts were backed: what the managing director kept and
+   * ordered from their makers. */
+  ordered: z.strictObject({ keep: z.array(Slug), orders: z.array(
+    z.strictObject({ maker: Slug, change: Para })) }).optional(),
   coreHash: z.string().regex(/^[a-f0-9]{64}$/),
   seats: z.array(MarketingCouncilSeat),
   notes: z.array(MarketingCouncilNote),
@@ -313,8 +319,8 @@ export const MarketingCouncilRun = z.strictObject({
   costUsd: z.number().min(0),
 }).superRefine((r, ctx) => {
   const bad = (message: string) => ctx.addIssue({ code: "custom", message });
-  if (r.status === "refused" && r.refusedWhy === undefined) {
-    bad("a refused council says why");
+  if (r.status !== "accepted" && r.refusedWhy === undefined) {
+    bad("a council that did not finish says why");
   }
   if (r.withinTarget !== (r.elapsedMs <= r.targetMs)) {
     bad("withinTarget does not match the time taken");
