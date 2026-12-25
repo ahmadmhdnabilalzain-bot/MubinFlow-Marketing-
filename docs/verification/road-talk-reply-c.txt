@@ -1,0 +1,19 @@
+road/scripts.ts: the stand-in's talk reply lives with the road's tests.
+Real road run on scripted seats and vendors; no paid call.
+
+Guard before:
+    +   "packages/road/src/scripts.ts:112 words is code's words",
+Road before: 28 of 28.
+
+--- turn-by-code after:
+0
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+tsc=0
+
+Planted settled:false in the reply:
+     × 20 every talk is confirmed, none left or blocked 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/road.test.ts > the road > 20 every talk is confirmed, none left or blocked
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 27 passed (28)

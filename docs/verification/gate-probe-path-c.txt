@@ -1,0 +1,17 @@
+The judge probe's open gate is allowed by path, not by file name.
+
+Renamed, before the path was allowed:
+not ok 1 - planted: only tests open the gate in code (4tr)
+    +   'tools/lib/judge-probe-job.mjs'
+    0: 'tools/lib/judge-probe-job.mjs'
+# pass 0
+# fail 1
+
+With the path allowed (pass/fail):
+pre-make 20/0/
+talk-channels 9/0/
+spend-standins 2/0/
+talk-words 6/0/
+weak-tests 4/0/
+talk-entries 1/0/
+talk-count 5/0/
