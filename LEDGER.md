@@ -3692,7 +3692,7 @@ The owner's words are in
   benefit from the higher end model". Rule: the pool is done, and the
   subject closed, only when all of these hold on one commit:
   - The full audit (`node tools/pool.mjs audit --full`) is 0 on every
-    check for all six services, and is a gate in `npm run check`.
+    check for every service, and is a gate in `npm run check`.
   - Every service sits its pool exam through the door with the real
     loop: Sonnet makes, Opus reviews; each case passes at 90 (4uc).
     The exam marks use, not access: the pool items the task needs are
