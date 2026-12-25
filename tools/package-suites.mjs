@@ -15,6 +15,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const COVERED = [...SUITES, "@payroll/marketing-studio"];
 /** Seconds taken as the time of a package not measured yet. */
 export const UNMEASURED = 60;
+/** Too long to share a shard: each takes one of its own, the last. */
+export const ALONE = ["@payroll/marketing-web"];
+/** Minutes a package's tests may take: sharing a shard, or alone. */
+export const MINUTES = { shared: 12, alone: 20 };
 
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 
@@ -50,7 +54,8 @@ export function measured(root = ROOT) {
 function runOne(name) {
   const t = Date.now();
   const r = spawnSync("pnpm", [`--filter=${name}`, "test"],
-    { stdio: "inherit", timeout: 12 * 60_000 });
+    { stdio: "inherit", timeout: 60_000
+      * MINUTES[ALONE.includes(name) ? "alone" : "shared"] });
   const result = r.error?.code === "ETIMEDOUT" ? "TIMED OUT"
     : r.status === 0 ? "passed" : "FAILED";
   return { name, result, seconds: Math.round((Date.now() - t) / 1000) };
@@ -75,8 +80,12 @@ function runAll(names) {
   return bad.length ? 1 : 0;
 }
 
-/** `n` shards: longest first, each into the lightest so far. */
-export function shardsOf(names, seconds, n) {
+/** `n` shards: the last ones hold one ALONE package each; in the rest,
+ * longest first, each into the lightest so far. */
+export function shardsOf(all, seconds, count) {
+  const alone = all.filter((x) => ALONE.includes(x));
+  const names = all.filter((x) => !ALONE.includes(x));
+  const n = count - alone.length;
   const out = Array.from({ length: n }, () => ({ total: 0, names: [] }));
   const took = (x) => seconds[x] ?? UNMEASURED;
   for (const x of [...names].sort((a, b) => took(b) - took(a)
@@ -85,7 +94,8 @@ export function shardsOf(names, seconds, n) {
     s.names.push(x);
     s.total += took(x);
   }
-  return out;
+  return [...out,
+    ...alone.map((x) => ({ total: took(x), names: [x] }))];
 }
 
 if (process.argv[1]

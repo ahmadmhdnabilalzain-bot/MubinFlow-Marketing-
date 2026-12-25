@@ -158,13 +158,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: pnpm --filter @payroll/marketing-studio assets
+      # image-score's tests run its Python ones too
+      - run: >-
+          python3 -m pip install --break-system-packages
+          -r packages/image-score/py/requirements.txt
       - name: The browser where the suites look for it, or fail here
         run: |
           test -x "$MARKETING_SITE_CHROMIUM" || {
@@ -176,7 +180,7 @@ jobs:
           sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
       - run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
-          ${{ matrix.shard }}/8
+          ${{ matrix.shard }}/9
   studio-tests:
     # the rendered studio suites run on the real media; a media or
     # browser gap fails here, it is never a skip

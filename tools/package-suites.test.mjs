@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { COVERED, measured, shardsOf, uncovered }
+import { ALONE, COVERED, MINUTES, measured, shardsOf, uncovered }
   from './package-suites.mjs';
 
 const yml = fs.readFileSync('.github/workflows/check.yml', 'utf8');
@@ -46,12 +46,13 @@ test('measured: the tests of a shard take at most half its limit; not '
   + 'measured: the shards are even by number', () => {
   const seconds = measured();
   const shards = shardsOf(uncovered(), seconds, COUNT);
+  const shared = shards.filter((s) => !ALONE.includes(s.names[0]));
   if (Object.keys(seconds).length === 0) {
-    const sizes = shards.map((s) => s.names.length);
+    const sizes = shared.map((s) => s.names.length);
     assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `${sizes}`);
     return;
   }
-  for (const s of shards) assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
+  for (const s of shared) assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
 });
 
 test('the jobs named as covering still run what they cover', () => {
@@ -69,4 +70,23 @@ test('the browser stands where the suites look for it', () => {
     '"$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium'));
   assert.match(job, /CHROMIUM_PATH=\$MARKETING_SITE_CHROMIUM/);
   assert.match(job, /test -x "\$MARKETING_SITE_CHROMIUM"/);
+});
+
+test('a long package has a shard to itself, inside the job limit', () => {
+  const shards = shardsOf(uncovered(), measured(), COUNT);
+  for (const name of ALONE) {
+    const own = shards.find((s) => s.names.includes(name));
+    assert.deepEqual(own.names, [name]);
+  }
+  assert.ok(MINUTES.alone < LIMIT && MINUTES.shared < MINUTES.alone);
+});
+
+test('the job installs the Python a package test runs', () => {
+  assert.ok(job.includes('-r packages/image-score/py/requirements.txt'));
+  const python = uncovered().filter((name) => {
+    const dir = `packages/${name.replace('@payroll/marketing-', '')}`;
+    return fs.existsSync(`${dir}/package.json`) && /test:py/.test(JSON
+      .parse(fs.readFileSync(`${dir}/package.json`, 'utf8')).scripts.test);
+  });
+  assert.deepEqual(python, ['@payroll/marketing-image-score']);
 });
