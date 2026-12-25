@@ -16,8 +16,6 @@ const GATE = /gated(Fetch|Http|Command)\b/;
  * free or unpaid interface. Stripe is the only payment provider
  * (LEDGER 4rj). */
 export const PAID_SEAMS = [
-  { file: "packages/connect-whatsapp/src/http.ts", vendor: "WhatsApp",
-    what: "business messages (billed per message)", priced: "whatsapp" },
   { file: "packages/connect-zernio/src/client.ts", vendor: "Zernio",
     what: "scheduling and publishing API",
     note: "price read 2026-12-20, kept out of the table (4lh)" },
