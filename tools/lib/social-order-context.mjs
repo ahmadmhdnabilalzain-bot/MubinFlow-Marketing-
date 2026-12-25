@@ -18,7 +18,7 @@ import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
 import { makeTagged } from './social-order-form.mjs';
 import { root } from './social-order-kept.mjs';
-import { fileTalks } from './talk-seat.mjs';
+import { orderTalks } from './talk-seat.mjs';
 
 export function contextDoors(k) {
   const {
@@ -75,7 +75,7 @@ export function contextDoors(k) {
     catalogue });
   // the order's talks between our agents, kept with its work, and the
   // seat each side of one is asked by
-  const talksOf = (c, o) => fileTalks(path.join(dir(c, o), 'talks.json'));
+  const talksOf = (c, o) => orderTalks(base, c, o);
   const talkSay = (c, o) => (role, step, task) => {
     if (!talkSeat) throw new Error('this order has no seat for its talks');
     return door(`social-talk-${step}`, role, c, o, () => talkSeat(task));
