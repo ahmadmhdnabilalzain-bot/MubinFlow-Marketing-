@@ -74,9 +74,7 @@ that change the answer:
   finished" (ranking the leaks, a paid landing page); open for "where
   do people enter and what do they do from there" (sizing a step)
   [S19602]. A user who skips a step drops out of every later step.
-  Never quote an open rate against a closed one. The full check is in
-  the cro-specialist playbook `playbooks/funnel-analysis.md` (plain
-  text).
+  Never quote an open rate against a closed one. 
 - Each step is "directly followed by" (nothing between) or "indirectly
   followed by" (other actions allowed); "Within" sets a time limit
   for the step [S19602].

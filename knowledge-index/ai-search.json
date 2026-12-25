@@ -178,22 +178,22 @@
   ]},
   {"file":
    "measurement.md",
-   "hash":"1cb583b50a",
+   "hash":"02961dc917",
    "tags":[
-   "page","reports","search","prompt","shows","citations","judgment",
+   "reports","page","search","prompt","shows","citations","judgment",
    "queries"
   ],"sections":[
    [1,1,"Measuring AI visibility"],
    [6,2,"First-party data"],
    [28,2,"Referral traffic in analytics"],
-   [54,2,"The prompt set"],
-   [67,2,"Arabic and English are reported apart"],
-   [81,2,"Reading the Search Console AI data"],
-   [103,2,"Choosing"],
-   [120,2,"The audit sheet and the readiness score"],
-   [132,2,"What tools can and cannot show"],
-   [140,2,"Report format"],
-   [148,2,"Failure modes"]
+   [53,2,"The prompt set"],
+   [66,2,"Arabic and English are reported apart"],
+   [80,2,"Reading the Search Console AI data"],
+   [102,2,"Choosing"],
+   [119,2,"The audit sheet and the readiness score"],
+   [131,2,"What tools can and cannot show"],
+   [139,2,"Report format"],
+   [147,2,"Failure modes"]
   ]},
   {"file":
    "paid-in-answers.md",

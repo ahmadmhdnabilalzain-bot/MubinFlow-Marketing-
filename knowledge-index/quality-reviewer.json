@@ -1621,7 +1621,7 @@
   ]},
   {"file":
    "check-contact-points.md",
-   "hash":"692f809db5",
+   "hash":"59ca512cde",
    "tags":[
    "string","numbers","link","phone","test","contacting","export","sheet"
   ],"sections":[
@@ -1630,11 +1630,11 @@
    [9,2,"What the agent can and cannot do"],
    [18,2,"Inputs"],
    [24,2,"Steps"],
-   [61,2,"The contact test (automated)"],
-   [79,2,"Choosing"],
-   [93,2,"Decision points"],
-   [103,2,"Failure modes"],
-   [112,2,"Worked example"]
+   [60,2,"The contact test (automated)"],
+   [78,2,"Choosing"],
+   [92,2,"Decision points"],
+   [102,2,"Failure modes"],
+   [111,2,"Worked example"]
   ]},
   {"file":
    "critique-rendered-work.md",

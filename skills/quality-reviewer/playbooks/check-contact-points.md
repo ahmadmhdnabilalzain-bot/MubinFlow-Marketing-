@@ -50,8 +50,7 @@ link check if present.
    over a busy picture; a margin round it [S34] (four modules is the
    usual figure [unverified], read it from the client's spec); not
    cropped by any export's safe zone; large enough to scan from where
-   a viewer sits (for a screen shown at a distance, read the
-   outdoor `glance-reading.md` rule). A QR on a video the viewer
+   a viewer sits  A QR on a video the viewer
    watches on the same phone cannot be scanned by that phone: ask for a
    tap link or a short URL as well. [judgment]
 7. **Record**: `pass: string equals sheet; contact test by <tool>,

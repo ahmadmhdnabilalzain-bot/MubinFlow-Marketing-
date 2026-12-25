@@ -37,8 +37,7 @@ rate card was published on a page read that day.
 
 ## Pay later: use and limits
 
-The test library for pay-later and wallet widgets is in cro-specialist
-frameworks/wallet-and-bnpl-tests.md.
+
 
 1. Show the instalment price on product pages and in the cart, not only
    at checkout; that is where the decision forms. [judgment]

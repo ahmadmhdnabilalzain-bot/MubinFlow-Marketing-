@@ -825,7 +825,7 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"bc7388c44c",
+   "hash":"c41ce5f9ec",
    "tags":[
    "step","funnel","call","first","page","s19602","booked","leaking"
   ],"sections":[
@@ -835,9 +835,9 @@
    [36,2,"Method"],
    [53,2,"Value of a point: the arithmetic (illustration, not a c…"],
    [67,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
-   [94,2,"Choosing"],
-   [107,2,"Failure modes"],
-   [118,2,"Worked example: Sahaab Skin Clinic"]
+   [92,2,"Choosing"],
+   [105,2,"Failure modes"],
+   [116,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "geo-test-power.md",

@@ -59,7 +59,8 @@ Every volatile fact in this pack cites one of these.
 ## S7
 - title: CLDR numbers data for ar-AE
 - publisher: Unicode CLDR
-- url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar-AE/numbers.json
+- url:
+  https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar-AE/numbers.json
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -140,7 +141,8 @@ Every volatile fact in this pack cites one of these.
 ## S16
 - title: IANA Language Subtag Registry
 - publisher: IANA
-- url: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
+- url:
+  https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
 - published: 2026-11-30
 - retrieved: 2026-12-06
 - tier: P
@@ -149,7 +151,8 @@ Every volatile fact in this pack cites one of these.
 ## S17
 - title: Why UAE is moving to stop non-Emiratis using dialect in ads
 - publisher: The National
-- url: https://www.thenationalnews.com/news/uae/2025/04/25/emirati-dialect-ban-explained/
+- url:
+  https://www.thenationalnews.com/news/uae/2025/04/25/emirati-dialect-ban-explained/
 - published: 2025-04-25
 - retrieved: 2026-12-06
 - tier: S
@@ -194,7 +197,8 @@ Every volatile fact in this pack cites one of these.
 ## S22
 - title: Transcreation
 - publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/globalization/localization/transcreation
+- url:
+  https://learn.microsoft.com/en-us/globalization/localization/transcreation
 - published: 2026-07-24
 - retrieved: 2026-12-06
 - tier: S
@@ -221,7 +225,8 @@ Every volatile fact in this pack cites one of these.
 ## S25
 - title: Advertising Standards: personal attributes
 - publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
+- url:
+  https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -231,7 +236,8 @@ Every volatile fact in this pack cites one of these.
 ## S26
 - title: TikTok advertising policies
 - publisher: TikTok for Business
-- url: https://ads.tiktok.com/help/article/tiktok-advertising-policies-ad-creatives-landing-page
+- url:
+  https://ads.tiktok.com/help/article/tiktok-advertising-policies-ad-creatives-landing-page
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -243,7 +249,8 @@ Every volatile fact in this pack cites one of these.
 ## S27
 - title: Arabic Timed Text Style Guide
 - publisher: Netflix Partner Help Center
-- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- url:
+  https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -254,7 +261,8 @@ Every volatile fact in this pack cites one of these.
 ## S28
 - title: Timed Text Style Guide: General Requirements
 - publisher: Netflix Partner Help Center
-- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- url:
+  https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -264,7 +272,8 @@ Every volatile fact in this pack cites one of these.
 ## S29
 - title: Kanduras for Emiratis only on social media
 - publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-social-media-content-reasoning-explained
+- url:
+  https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-social-media-content-reasoning-explained
 - published: 2026
 - retrieved: 2026-12-10
 - tier: S
@@ -274,7 +283,8 @@ Every volatile fact in this pack cites one of these.
 ## S30
 - title: CBUAE unveils new Dirham symbol
 - publisher: Central Bank of the UAE
-- url: https://centralbank.ae/media/ckkp3s3f/cbuae-unveils-new-dirham-symbol-en.pdf
+- url:
+  https://centralbank.ae/media/ckkp3s3f/cbuae-unveils-new-dirham-symbol-en.pdf
 - published: 2025-03-27
 - retrieved: 2026-12-10
 - tier: P
@@ -284,7 +294,8 @@ Every volatile fact in this pack cites one of these.
 ## S31
 - title: UAE dirham symbol makes debut in Unicode 18.0
 - publisher: The National
-- url: https://www.thenationalnews.com/future/technology/2026/09/22/uae-dirham-symbol-keyboard-unicode/
+- url:
+  https://www.thenationalnews.com/future/technology/2026/09/22/uae-dirham-symbol-keyboard-unicode/
 - published: 2026-09-22
 - retrieved: 2026-12-10
 - tier: S
@@ -294,7 +305,8 @@ Every volatile fact in this pack cites one of these.
 ## S32
 - title: Tell Google about localized versions of your page
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- url:
+  https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -304,7 +316,8 @@ Every volatile fact in this pack cites one of these.
 ## S33
 - title: Managing multi-regional and multilingual sites
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- url:
+  https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -359,8 +372,7 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-11
 - tier: P
 - supports: UCS-2 as the alphabet for Arabic text; the joined-message
-  figures are in TS 23.040, see platform-specs sms-segments.md
-  (read with the GSM 03.38 summary, retrieved the same day)
+  figures are in TS 23.040
 
 ## S39
 - title: What is the effect of Unicode bidi controls in markup?
@@ -406,7 +418,8 @@ Every volatile fact in this pack cites one of these.
 ## S5900
 - title: قائمة المصطلحات (Islamic Financial Services Board Arabic glossary)
 - publisher: Islamic Financial Services Board
-- url: https://www.ifsb.org/ar/%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA/
+- url:
+  https://www.ifsb.org/ar/%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA/
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -447,7 +460,8 @@ Every volatile fact in this pack cites one of these.
 ## S5904
 - title: قانون رقم (8) لسنة 2007 بشأن حسابات ضمان التطوير العقاري في إمارة دبي
 - publisher: Dubai Legislation Portal
-- url: https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2007/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(8)%20%D9%84%D8%B3%D9%86%D8%A9%202007.html
+- url:
+  https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2007/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(8)%20%D9%84%D8%B3%D9%86%D8%A9%202007.html
 - published: 2007
 - retrieved: 2026-12-13
 - tier: P
@@ -476,7 +490,8 @@ Every volatile fact in this pack cites one of these.
 ## S5907
 - title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
 - publisher: Dubai Legislation Portal
-- url: https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2019/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(4)%20%D9%84%D8%B3%D9%86%D8%A9%202019%20%D8%A8%D8%B4%D8%A3%D9%86%20%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.html
+- url:
+  https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2019/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(4)%20%D9%84%D8%B3%D9%86%D8%A9%202019%20%D8%A8%D8%B4%D8%A3%D9%86%20%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.html
 - published: 2019
 - retrieved: 2026-12-13
 - tier: P
@@ -538,7 +553,8 @@ Every volatile fact in this pack cites one of these.
 ## S5913
 - title: ضريبة القيمة المضافة (u.ae VAT page, Arabic)
 - publisher: UAE Government portal
-- url: https://u.ae/ar/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- url:
+  https://u.ae/ar/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -578,7 +594,8 @@ Every volatile fact in this pack cites one of these.
 ## S5917
 - title: قطاع الاتصالات (u.ae telecommunications page, Arabic)
 - publisher: UAE Government portal
-- url: https://u.ae/ar/information-and-services/infrastructure/telecommunications
+- url:
+  https://u.ae/ar/information-and-services/infrastructure/telecommunications
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -609,7 +626,8 @@ Every volatile fact in this pack cites one of these.
 ## S5923
 - title: خدمات وتصاريح الضيافة (Dubai DET hospitality services, Arabic)
 - publisher: Dubai Department of Economy and Tourism
-- url: https://www.dubaidet.gov.ae/ar/licences-and-permits/hospitality-services-and-permits
+- url:
+  https://www.dubaidet.gov.ae/ar/licences-and-permits/hospitality-services-and-permits
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -631,7 +649,8 @@ Every volatile fact in this pack cites one of these.
 ## S5925
 - title: General Food Labelling Requirements, Code of Practice No. 5 of 2019
 - publisher: Abu Dhabi Agriculture and Food Safety Authority
-- url: https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
+- url:
+  https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
 - published: 2019
 - retrieved: 2026-12-13
 - tier: P
@@ -653,7 +672,8 @@ Every volatile fact in this pack cites one of these.
 ## S5927
 - title: Language Plural Rules (CLDR charts, Arabic rows)
 - publisher: Unicode Consortium
-- url: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+- url:
+  https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -750,7 +770,8 @@ Every volatile fact in this pack cites one of these.
 ## S10007
 - title: Expert-based human evaluations (WMT MQM data)
 - publisher: Google, GitHub repository
-- url: https://raw.githubusercontent.com/google/wmt-mqm-human-evaluation/main/README.md
+- url:
+  https://raw.githubusercontent.com/google/wmt-mqm-human-evaluation/main/README.md
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -793,7 +814,8 @@ Every volatile fact in this pack cites one of these.
 ## S10011
 - title: Pronunciation with SSML (Azure Speech)
 - publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation
+- url:
+  https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -814,7 +836,8 @@ Every volatile fact in this pack cites one of these.
 ## S10013
 - title: Support different languages and cultures (Android)
 - publisher: Android Developers
-- url: https://developer.android.com/training/basics/supporting-devices/languages
+- url:
+  https://developer.android.com/training/basics/supporting-devices/languages
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -849,7 +872,8 @@ Every volatile fact in this pack cites one of these.
 ## S10016
 - title: CSS logical properties and values
 - publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- url:
+  https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -924,7 +948,8 @@ Every volatile fact in this pack cites one of these.
 ## S13705
 - title: CLDR dates data for ar-AE (Gregorian)
 - publisher: Unicode CLDR
-- url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
+- url:
+  https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -978,7 +1003,8 @@ Every volatile fact in this pack cites one of these.
 ## S13710
 - title: Geospatial data in transportation and route planning (Makani)
 - publisher: The Official Platform of the UAE Government (u.ae)
-- url: https://u.ae/en/information-and-services/transportation/Technology-in-transportation/geospatial-data-in-transportation
+- url:
+  https://u.ae/en/information-and-services/transportation/Technology-in-transportation/geospatial-data-in-transportation
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1009,7 +1035,8 @@ Every volatile fact in this pack cites one of these.
 ## S13713
 - title: Al-Azi (UNESCO intangible cultural heritage) and UAE culture
 - publisher: Abu Dhabi Department of Culture and Tourism; u.ae
-- url: https://abudhabiculture.ae/en/unesco/intangible-cultural-heritage/al-azi-unesco
+- url:
+  https://abudhabiculture.ae/en/unesco/intangible-cultural-heritage/al-azi-unesco
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1042,7 +1069,8 @@ Every volatile fact in this pack cites one of these.
 ## S13716
 - title: Zero VAT rated supplies (Arabic); VAT for business (Arabic)
 - publisher: Federal Tax Authority, through u.ae; Ministry of Finance
-- url: https://u.ae/-/media/Information-and-services/Finance-and-Investment/VAt-guidelines/Zero-VAT-rated-supplies-Ar.pdf
+- url:
+  https://u.ae/-/media/Information-and-services/Finance-and-Investment/VAt-guidelines/Zero-VAT-rated-supplies-Ar.pdf
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1128,7 +1156,8 @@ Every volatile fact in this pack cites one of these.
 ## S38400
 - title: Arabic Timed Text Style Guide (quotation marks, brackets)
 - publisher: Netflix Partner Help Center
-- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- url:
+  https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1301,7 +1330,8 @@ Every volatile fact in this pack cites one of these.
 ## S41001
 - title: Dubai OOH content technical manual, version 1.08
 - publisher: Dubai Municipality
-- url: https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
+- url:
+  https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
 - published: 2026
 - retrieved: 2026-12-23
 - tier: P
@@ -1311,7 +1341,8 @@ Every volatile fact in this pack cites one of these.
 ## S5928
 - title: حماية ودعم ومساعدة أصحاب الهمم (u.ae, Arabic)
 - publisher: UAE Government portal
-- url: https://u.ae/ar/information-and-services/social-affairs/Priority-groups/people-of-determination/protection-support-and-assistance-of-people-of-determination
+- url:
+  https://u.ae/ar/information-and-services/social-affairs/Priority-groups/people-of-determination/protection-support-and-assistance-of-people-of-determination
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
