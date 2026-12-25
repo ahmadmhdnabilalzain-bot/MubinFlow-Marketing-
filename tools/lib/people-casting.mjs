@@ -35,6 +35,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     if (last.verdict.believed) return { ...last, id: view.id };
     task = changeTask(task, last.prompt, last.verdict.change);
   }
+  await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask })
+    .spent({ key: `view ${id} ${view.id}` });
   files.drop?.();
   if (last.verdict.underage) throw new AgeRefused(
     'the casting may show someone under age');

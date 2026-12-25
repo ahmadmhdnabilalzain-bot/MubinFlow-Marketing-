@@ -109,7 +109,7 @@ export function batched(run) {
  * an earlier confirmed talk on them was about earlier work, unless a
  * ruling ended it. */
 export async function mendTalk(talks, { id, channel, opener, answerer,
-  points, look, remake, up, save }) {
+  points, look, remake, up, save, spent }) {
   const same = talksUnder(talks, id);
   const last = same.at(-1);
   const ended = last?.state === 'confirmed';
@@ -128,5 +128,5 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
       return { settled: left.length === 0,
         words: left.join('; ') || 'mended: I accept it' };
     },
-    again: mend, ...up, save });
+    again: mend, ...up, save, spent });
 }

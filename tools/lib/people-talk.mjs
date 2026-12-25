@@ -50,6 +50,13 @@ export function peopleTalks({ job, dir, ask }) {
         read: async () => ({ settled: !!verdict.believed, words: said }),
         again: laterAnswer(version) });
     },
+    /** No take left: the manager rules, and both have the ruling. */
+    async spent({ key }) {
+      const had = talksUnder(store.talks, idOf(key)).at(-1);
+      if (!had || had.state === 'confirmed') return;
+      await settle(store.talks, { ...spec(had.id, had.question),
+        spent: true });
+    },
     async replaced({ key, by }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);
       if (!had || had.state === 'confirmed') return;
