@@ -12,7 +12,7 @@ import path from 'node:path';
 
 const TABLE = 'packages/marketing/src/marketing/services/step-agents.ts';
 const GUIDE = 'packages/domain-connect/src/guide-build.ts';
-const ADJUST = 'packages/marketing/src/marketing/services/job-adjust.ts';
+const SEATS = 'packages/marketing/src/marketing/services/job-launch.ts';
 const FLOOR = 'tools/lib/floor-run.mjs';
 
 const text = (root, f) => {
@@ -67,7 +67,7 @@ const stepRole = (root, id, ctx) => {
 
 const guideRole = (root, which, arts) => {
   const g = text(root, GUIDE);
-  const adj = text(root, ADJUST);
+  const seats = text(root, SEATS);
   const key = which === 'drafter' ? 'MARKETING_BUILD_MAKER'
     : 'MARKETING_BUILD_REVIEWER';
   const roles = /MARKETING_GUIDE_ROLES = \{([^}]*)\}/.exec(g)?.[1] ?? '';
@@ -77,7 +77,7 @@ const guideRole = (root, which, arts) => {
   const build = arts.get('website-build');
   const src = which === 'drafter' ? 'BUILD?.producer'
     : 'BUILD?.reviewers[0]';
-  if (!adj.includes(src) || !build) {
+  if (!seats.includes(src) || !build) {
     return { problem: `${key} is not read from website-build` };
   }
   const role = which === 'drafter' ? build.producer : build.reviewers[0];

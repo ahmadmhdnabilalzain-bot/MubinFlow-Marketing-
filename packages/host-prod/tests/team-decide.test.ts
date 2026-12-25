@@ -221,3 +221,21 @@ describe("after a ruling", () => {
       expect(await marketingTalkHold(r.store, "cafe")).toBeNull();
     });
 });
+
+describe("the manager's ruling is what happens next", () => {
+  const no = JSON.stringify({ settled: false, words: "not good enough" });
+  const ruled = async (ruling: string) => {
+    const r = await rig({ "account-manager": say("hold"),
+      "operations-manager": no, "managing-director": ruling },
+    "launch-stuck", "operations-manager");
+    await decideMatters(r.d);
+    expect(r.asked).toContain("managing-director");
+    return queuedMessages(r.records, "cafe");
+  };
+  it("tells the client when the manager rules so, and not when it holds",
+    async () => {
+      const told = await ruled(say("tell-client", { en: EN, ar: AR }));
+      expect(told.map((m) => m.en)).toEqual([EN]);
+      expect(await ruled(say("hold"))).toEqual([]);
+    });
+});

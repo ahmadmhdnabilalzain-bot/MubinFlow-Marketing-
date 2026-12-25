@@ -1,0 +1,35 @@
+[
+  {
+    "file": "packages/eval-run/src/host.ts",
+    "line": "case \"talk_read\": return { talks: [] };",
+    "reason": "eval stand-in: a test has no talks; nothing is written"
+  },
+  {
+    "file": "packages/reader-panel/src/panel.ts",
+    "line":
+"findings, risks, records, costMicros: cost(records), talks: [] });",
+    "reason": "done() placeholder; end() puts the filed talks in"
+  },
+  {
+    "file": "packages/worker-service/src/ads-talk.ts",
+    "line":
+"const state = kept ?? { creatives: await make(), talks: [], shown: [] };",
+    "reason": "first run only: nothing kept, so nothing written over"
+  },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason": "ruling acts in decide(); team-decide.test.ts turns it"
+  },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason": "ruling acts in decide(); team-decide.test.ts turns it"
+  },
+  {
+    "file": "packages/worker-service/src/search-talk.ts",
+    "line":
+"again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
+    "reason": "an error's label; the turn is the seat's own words"
+  }
+]

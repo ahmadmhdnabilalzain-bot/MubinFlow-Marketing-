@@ -125,7 +125,7 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
       : null;
     if (text && !await queue(env, e, id, text)) { out.failed += 1; return; }
     if (text && round > 1
-      && !await back(env, e, seat, `I answered it: ${text.en}`)) {
+      && !await back(env, e, seat, text.en)) {
       out.failed += 1;
       return;
     }
@@ -157,8 +157,10 @@ async function back(env: Env, e: MarketingSupportEntry, seat: string,
   const r = await marketingTalkTell(env.store, {
     id: marketingKeyedId("talk-support", e.client, e.id), client: e.client,
     channel: "support", opener: e.seat, to: seat, answered,
-    question: `I passed the support matter "${e.matter}" (entry ${e.id}) `
-      + "up to you." },
+    // what happened, and nobody's speech
+    event: "answerer",
+    question: `The support matter "${e.matter}" (entry ${e.id}) was `
+      + "passed up." },
   { now, period: await marketingTalkPeriod(env.store, e.client, now) });
   return r.ok;
 }
@@ -174,8 +176,7 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
   if (!await queue(env, e, id, text)) { out.failed += 1; return; }
-  if (round > 1 && !await back(env, e, seat,
-    `It is with management. The client was told: ${text.en}`)) {
+  if (round > 1 && !await back(env, e, seat, text.en)) {
     out.failed += 1;
     return;
   }
