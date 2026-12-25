@@ -157,6 +157,18 @@
    ]
   },
   {
+   "id": "open-talk",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "any seat that asks instead of doing the work",
+   "answerer": "any agent of org/org.json it names",
+   "confirm": "the asker: a SETTLED line of its own, or asks again",
+   "sites": [
+    "tools/lib/open-talk.mjs"
+   ]
+  },
+  {
    "id": "loop-review",
    "road": "tools",
    "gate": "tools",
@@ -774,6 +786,7 @@
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
     "tools/lib/claude-ask.mjs",
+    "tools/lib/call-name.mjs",
     "tools/lib/usage.mjs",
     "tools/lib/make-host.mjs",
     "tools/lib/client-flow-commands.mjs",
