@@ -1,30 +1,31 @@
 # Handover
 
-Updated: 2026-12-25T03:12Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T03:44Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
+## THE ORDER IN FORCE NOW (5db to 5dl, 25 Dec, the owner asleep)
 
-One thing at a time, confirmed facts only, "done" only after the lead's own
-proof; he asked for more sub-sessions for speed (01:40Z).
-- THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
-  39f3a6b9 + docs, records, reviews, packfix 2a63d234; 18 red; 5dh.
-  Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
-  gone-names), guides 2gWqNddtE8CPqP3A4U.
-- THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-  2e184c9d holds c-l, 71 red (list asked, J I P mend); rest next. Branches
-  w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
-  any agent any matter; reader R proves the list. Old way deleted and shut
-  at run time; regenerate agents/ at the join (talk_close). His order
-  02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
-  each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
-- THEN: the lead reviews and joins both, clears this file of the eight
-  names, deletes the briefs, makes PR 69 green, proves it to him on that
-  version, merges ("merge it"), checks `main`, sends him the new chart.
+Four tasks for the night, then STOP and wait for his fifth. One to three:
+proof, merge, the same proof on `main`; then four. No service is run.
+1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
+   0f1d2399: 23 agents, one model each; its suites run. Finder: 73 places
+   with review 2 2fJsWnxv1b2qqWE2mW; package reds 2ehDAU9eN2GumQaRnf.
+2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+   c917221b joins l e h c f g a m. J saves talks mid-loop, P counts extra
+   calls, F closes the Arabic roads, C a cancelled task's talk. Then an
+   independent review, and R reads the joined tree again.
+3. FIVE SERVICES (5di to 5dk), from w-org-23: packages 12 and 24 with
+   letterhead, presentation 2hLXYKhrvyYV7NYHEW; ads 2eRR9MBAvVreW15gMw;
+   removal: documents 2gAiQEg8oUhH1EZipz, code 2dcDznHVwUcBBfXqFQ, packs
+   2cfYPrHtCimGnQSWG1. The Conversion Specialist checks every page leads
+   to contact or buy.
+4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
+JOIN: w-org-23, closed loop, services; gen:agents; the eight names out of
+this file; briefs of done units deleted; PR 69 green; proof; merge.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -32,7 +33,7 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
-  used: `node tools/clean-pool-entry.mjs list`. "used" is 0 everywhere.
+  used: `node tools/clean-pool-entry.mjs list`.
 - GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
   ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
   6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
@@ -50,7 +51,6 @@ All below is saved and idle. Next was the Insurance Brokers page (5da).
   w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
-- TRIAL JOIN 2hFUgCaqgBywcKBgrd takes the reviewed branches in order.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
