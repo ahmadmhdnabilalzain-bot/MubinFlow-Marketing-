@@ -55,6 +55,8 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
+import { marketingReadApply, marketingReadLines }
+  from "./intake-chat-read";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -120,7 +122,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (silent) return { silent: true as const };
     const input = { ...reviewInput(
       await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
+    ...(open.length ? { open } : {}),
+    lines: marketingReadLines(st) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -132,6 +135,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (mute()) return { error: "the reviewer gave no words" };
     }
     if (v instanceof Error) return { error: v.message };
+    const read = marketingReadApply(st, v.lines);
+    if ("error" in read) return { error: read.error };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
       enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
@@ -143,9 +148,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         .filter(Boolean),
       by: "account-manager",
       briefVersion: st.briefVersion,
-      scenario: marketingChatScenario(st) ?? "new", at };
-    return { state: { ...st, review: r, ready: r.enough },
-      held: j.held };
+      scenario: marketingChatScenario(st) ?? "new", at,
+      whole: read.whole };
+    return { state: { ...read.state, review: r,
+      ready: r.enough && read.short.length === 0 },
+    held: j.held, short: read.short };
   }
 
   /** The social answers kept so far; undefined for other services. */
@@ -215,6 +222,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
+    if (v.short.length) {
+      r.notice = `not whole yet, ask the client for exactly this: ${
+        v.short.join("; ")}`;
+      return "again";
+    }
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
       r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
     return "on";

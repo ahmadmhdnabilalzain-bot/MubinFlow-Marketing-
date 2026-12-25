@@ -2,6 +2,8 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingClosingAnswer, MarketingClosingLine }
+  from "./intake-chat-read";
 import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";
@@ -86,13 +88,17 @@ export type MarketingIntakeReviewerInput = {
   positioning?: MarketingIntakeChatState["positioning"];
   /** The points this reviewer raised before: settled or open now? */
   open?: string[];
+  /** The closing read: each line to say whole or not. */
+  lines?: MarketingClosingLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
   /** One sentence in the reviewer's words on this verdict: asked for
    * again where its earlier points are open and it gave none. */
   words?: string | undefined;
-  /** Nice to have; never blocks. */ later?: string[] | undefined };
+  /** Nice to have; never blocks. */ later?: string[] | undefined;
+  /** One answer for each of `lines`. */
+  lines?: MarketingClosingAnswer[] | undefined };
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
 

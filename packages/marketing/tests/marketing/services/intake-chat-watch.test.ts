@@ -141,10 +141,10 @@ describe("the watch on a live conversation", () => {
     const order: string[] = [];
     const chat = marketingIntakeChat({ ports: r.ports,
     agent: opening(s.agent),
-      reviewer: async () => {
+      reviewer: async (i) => {
         await new Promise((done) => setTimeout(done, 20));
         order.push("review done");
-        return YES;
+        return verdicts(YES).reviewer(i);
       },
       watch: { read: async (i) => {
         if (i.ready) order.push("watch asked");

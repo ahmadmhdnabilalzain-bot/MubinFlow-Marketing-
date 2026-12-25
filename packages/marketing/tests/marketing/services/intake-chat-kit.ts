@@ -61,12 +61,16 @@ export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
     seen.push(i);
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
-    return x;
+    return { lines: (i.lines ?? []).map((l) =>
+      ({ field: l.field, whole: true })), ...x };
   };
   return { reviewer, seen };
 }
 
 export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
+/** A reviewer that says yes and reads every line whole. */
+export const yesReviewer: MarketingIntakeReviewer = (i) =>
+  verdicts(YES).reviewer(i);
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],

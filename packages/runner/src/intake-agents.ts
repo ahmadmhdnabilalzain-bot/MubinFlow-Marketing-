@@ -106,7 +106,9 @@ const Turn = z.object({
 });
 const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
-  gaps: z.array(z.string()), later: z.array(z.string()).optional() });
+  gaps: z.array(z.string()), later: z.array(z.string()).optional(),
+  lines: z.array(z.object({ field: z.string(), whole: z.boolean(),
+    missing: z.string().optional() })).optional() });
 
 const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   name: "reply", description: "Your turn in the chat: what the client "
@@ -157,7 +159,11 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
   + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
-  type: "object", required: ["enough", "gaps", "words"], properties: {
+  type: "object", required: ["enough", "gaps", "words", "lines"],
+  properties: { lines: { type: "array", description: "One entry for "
+    + "every line of `lines` in the brief.", items: { type: "object",
+    required: ["field", "whole"], properties: { field: str,
+      whole: { type: "boolean" }, missing: str } } },
     enough: { type: "boolean" }, words: { type: "string", description:
       "One sentence in your own words on this verdict; where earlier "
       + "points of yours are listed as open, say how they stand." },

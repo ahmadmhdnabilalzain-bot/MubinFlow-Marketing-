@@ -103,7 +103,10 @@ export const MarketingIntakeReview = z.strictObject({
   /** Nice to have, never blocking. */
   later: z.array(marketingData(400)).default([]),
   by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
-  scenario: MarketingIntakeScenario, at: Timestamp });
+  scenario: MarketingIntakeScenario, at: Timestamp,
+  /** The lines read whole, each with a mark of what it then held. */
+  // bound: id: a line's field and a sha256
+  whole: z.array(z.string().max(130)).optional() });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 
 /** The chat of one order. Key: the client. */

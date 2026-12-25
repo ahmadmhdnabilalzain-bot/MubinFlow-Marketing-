@@ -119,6 +119,27 @@ describe("the reviewer over the runner", () => {
     expect(seen[0]!.first).not.toMatch(/transcript/);
     expect(seen[0]!.tools.map((x) => x.name)).toContain("verdict");
   });
+  it("is sent each line and asked for one answer a line", async () => {
+    const seen: SessionRequest[] = [];
+    const lines = [{ field: "offer", holds: "what is sold and prices",
+      said: ["Cakes."], saved: "Cakes" }];
+    const rv = runnerIntakeReviewer({ root: ROOT,
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("verdict", { enough: false, gaps: [],
+          words: "No price.", lines: [{ field: "offer", whole: false,
+            missing: "the price" }] });
+      }, seen) });
+    const v = await rv({ service: "website", scenario: "new", floor: {},
+      brief: {}, study: null, uploads: [], benchmarks: [],
+      assetsMissing: undefined, deliverables: [], lines });
+    expect(v.lines).toEqual([{ field: "offer", whole: false,
+      missing: "the price" }]);
+    expect(seen[0]!.first).toContain("what is sold and prices");
+    expect(seen[0]!.system).toMatch(/whole: false/);
+    const tool = seen[0]!.tools.find((x) => x.name === "verdict")!;
+    expect(tool.inputSchema).toMatchObject({
+      required: expect.arrayContaining(["lines"]) });
+  });
   it("is never stopped by its cost expectation (4ui)", async () => {
     const stats = newStats();
     const agent = runnerIntakeAgent({ root: ROOT,
