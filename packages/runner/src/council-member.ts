@@ -5,6 +5,7 @@
 // way work reaches an agent in a client job. Its last message is its
 // answer. The blind bench is a plain question with no packs: a judge
 // that holds none of the agency's habits.
+import { quietWatch } from "./quiet";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -159,8 +160,8 @@ async function plain(c: MarketingClaudeMemberConfig,
   let cost = 0;
   let units = claudeUnits({});
   const ctl = abortOn(a.signal);
-  const hang = setTimeout(() => ctl.abort(),
-    askLimits(c, a.phase).maxSeconds * 1000);
+  // no clock over the answer: only a call with no sign of life ends
+  const quiet = quietWatch(askLimits(c, a.phase), () => ctl.abort());
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
@@ -174,6 +175,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}),
       ...heldStart(c.exe, env) } });
     for await (const m of q) {
+      quiet.heard();
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         takenFrom(c.model, Object.keys(x["modelUsage"] ?? {}));
@@ -183,7 +185,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       }
     }
   } finally {
-    clearTimeout(hang);
+    quiet.done();
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);

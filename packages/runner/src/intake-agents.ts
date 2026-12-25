@@ -2,8 +2,8 @@
 // 4lq): the client-onboarding agent that holds the chat, and the
 // account-manager agent that reads the draft brief cold. Each call is
 // one short run of the agent's own file and packs: it may read its
-// packs and must submit its answer with one tool. Nothing is scripted
-// here beyond how the answer is handed back.
+// packs, open public pages, and must submit its answer with one tool.
+// Nothing is scripted here beyond how the answer is handed back.
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -13,6 +13,8 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
+import { longRead } from "./long-read";
+import { quietWatch } from "./quiet";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -20,6 +22,7 @@ import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
 } from "./intake-stages";
 import { laterSteps, needsMethod, needsProps } from "./intake-needs-seat";
+import { BROWSE_RULES, browseTools } from "./intake-browse-seat";
 import {
   POSITIONING_CHAT_RULES, positioningProp,
 } from "./positioning-seat";
@@ -43,10 +46,13 @@ export type IntakeAgentStats = { calls: number; costMicros: number;
 
 /** The name of this loop's tool subset: the agent's own reading tools
  * and the one tool that hands its answer back; no tool of the tool
- * host (the site survey is run by the chat's code, not the agent). */
+ * host. The browser is a port of the chat (`intake-browse-seat.ts`). */
 export const INTAKE_CHAT_TOOLSET = "intake-chat";
 export const INTAKE_CHAT_TOOLS = ["knowledge_search", "read", "grep",
   "reply", "verdict"] as const;
+/** The agent's own reads, given where the host has a browser. */
+export const INTAKE_BROWSE_TOOLS = ["web_open", "web_look",
+  "web_find", "google_listing"] as const;
 
 const PROFILE_CHAT_RULES = "`profile` is what this client already gave "
   + "or said, in any order or chat, with where each line came from. Never "
@@ -133,13 +139,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, the gaps that block when no (at most 3), and what is only "
+  + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
       "One sentence in your own words on this verdict; where earlier "
       + "points of yours are listed as open, say how they stand." },
-    gaps: { type: "array", maxItems: 3,
+    gaps: { type: "array",
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
@@ -152,7 +158,8 @@ export type RunnerExtra = { tools: SessionTool[];
   native?: ("web_search" | "web_fetch")[];
   /** Hears the run's events (a research seat reads what was seen). */
   emit?: SessionRequest["emit"];
-  call: (name: string, input: unknown) => Promise<string | undefined> };
+  call: (name: string, input: unknown) =>
+    Promise<string | ToolReply | undefined> };
 
 async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   id: string, rules: string, tool: SessionTool, shape: z.ZodType<T>,
@@ -162,30 +169,46 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   let got: unknown;
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
+  const quiet = quietWatch(cfg.limits, () => ctl.abort());
   stats.calls += 1;
+  const long = longRead(first);
   try {
     const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
+      model: agent.model, tools: [...READ, ...long.tools,
+        ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
       limits: { ...cfg.limits,
         maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
       signal: ctl.signal,
-      emit: extra?.emit ?? (() => {}),
-      dispatch: async (name, input): Promise<ToolReply> => {
+      emit: (e) => { quiet.heard(); extra?.emit?.(e); },
+      dispatch: (name, input) => quiet.during(async ():
+      Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
+        if (name === "read_rest" && long.parts > 0) {
+          const text = long.read(Number(i["part"]));
+          return { text: text === undefined ? "There is no such part."
+            : asData(name, text), images: [] };
+        }
         if (name === tool.name) {
+          const owed = long.unread();
+          if (owed !== undefined) {
+            return { text: `First read part ${owed} with read_rest, and `
+              + "every part after it.", images: [] };
+          }
           if (got !== undefined) return { text: "Already received.",
             images: [] };
           got = input;
           return { text: "Received.", images: [] };
         }
         const own = await extra?.call(name, input);
-        if (own !== undefined) return { text: asData(name, own),
-          images: [] };
+        if (own !== undefined) {
+          return typeof own === "string"
+            ? { text: asData(name, own), images: [] }
+            : { ...own, text: asData(name, own.text) };
+        }
         try {
           const text = name === "read" ? packs.read(String(i["path"]))
             : name === "knowledge_search"
@@ -197,7 +220,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           return { text: asData(name, e instanceof Error ? e.message
             : "refused"), images: [] };
         }
-      } });
+      }) });
     stats.costMicros += end.costMicros;
     stats.turns += end.turns;
     stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
@@ -217,7 +240,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
         .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
     }
     return { value: p.data };
-  } finally { clearTimeout(timer); }
+  } finally { quiet.done(); }
 }
 
 /** One run of an agent that hands back one answer, for the units that
@@ -239,6 +262,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
+      ...(i.profile ? { profile: i.profile } : {}),
       scenario: s.scenario, questionSet: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
@@ -261,11 +285,14 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
-    const r = await one(cfg, stats, "client-onboarding",
+    const r = await one(cfg, stats,
+      i.takenOver ? "account-manager" : "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}`,
-      replyTool(s), Turn, first);
+        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}${
+        i.browse ? `\n${BROWSE_RULES}` : ""}`,
+      replyTool(s), Turn, first,
+      i.browse ? browseTools(i.browse) : undefined);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

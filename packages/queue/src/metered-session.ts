@@ -186,8 +186,6 @@ export function meteredSession(c: MeteredConfig): ModelSession {
 async function before(c: MeteredConfig, r: SessionRequest, turns: number,
   usage: RunUsage, cost: number): Promise<SessionEnd | null> {
   if (r.signal.aborted) return fin("aborted", turns, usage, cost);
-  if (turns >= r.limits.maxTurns) return fin("max-turns", turns, usage,
-    cost);
   if (c.gate && !await c.gate(turns + 1)) return fin("error", turns,
     usage, cost, "limit: a vendor limit stops the run");
   return null;
@@ -195,7 +193,7 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
 
 /** Times a "slow down" answer is waited out: each wait at least the
  * provider's own and longer than the last, up to a minute; the run's
- * time limit still ends a stuck one. */
+ * watch for silence still ends a stuck one. */
 const SLOW_TRIES = 8;
 /** Times a passing fault of the provider is asked again. */
 const FAULT_TRIES = 3;

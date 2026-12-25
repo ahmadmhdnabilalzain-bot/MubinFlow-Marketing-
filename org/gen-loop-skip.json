@@ -219,8 +219,7 @@
   {
    "why": "reads a client's chat message or earlier talk; makes nothing",
    "files": [
-    "apps/web/src/server/chat-presence.ts",
-    "apps/web/src/server/earlier-lines.ts"
+    "apps/web/src/server/chat-presence.ts"
    ]
   },
   {

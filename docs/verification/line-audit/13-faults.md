@@ -1757,3 +1757,6 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+- skills/account-manager/templates/website-motion-choice.md
+  line 4: said the choice is "asked after payment"; says before payment
+  (owner order 5dq, later than 5bb).

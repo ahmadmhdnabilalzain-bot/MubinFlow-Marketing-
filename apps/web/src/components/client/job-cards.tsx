@@ -91,7 +91,7 @@ export async function JobChanges({ v, job, typed }:
       : <form action={askChange}
       key={typed?.request ?? ""} className="mt-4 grid gap-3">
       <Hidden job={job} />
-      <WordGuard kind="chat">
+      <WordGuard>
         <Field id="change-request" label={t("changes.ask")}>
           <Textarea name="request" required
             defaultValue={typed?.request ?? ""} /></Field>

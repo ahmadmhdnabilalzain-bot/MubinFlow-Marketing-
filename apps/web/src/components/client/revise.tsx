@@ -50,7 +50,7 @@ export async function Revise({ view, post, action, to }: {
             <input type="radio" name="quick" value={q} />{t(`q.${q}`)}
           </label>)}
         </fieldset>
-        <WordGuard kind="change">
+        <WordGuard>
           <Area name="comment" aria-label={t("box")}
             placeholder={t("boxHint")} />
         </WordGuard>
@@ -67,7 +67,7 @@ export async function Revise({ view, post, action, to }: {
             of: left.pieces })}</span></summary>
       {left.full > 0 ? <form action={askRevision} className="grid gap-2">
         {hidden}<input type="hidden" name="kind" value="full" />
-        <WordGuard kind="change">
+        <WordGuard>
           <Area name="comment" required
             aria-label={t("fullBox")} placeholder={t("fullHint")} />
         </WordGuard>

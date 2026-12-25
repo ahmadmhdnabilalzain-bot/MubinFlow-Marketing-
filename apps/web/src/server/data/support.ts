@@ -38,7 +38,7 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   i: SupportIn): Promise<Result<{ ref: string }>> {
   const topic = SUPPORT_TOPICS.find((t) => t === i.topic);
   if (!topic) return no("bad-input", "choose what this is about");
-  if (tooLong(i.message, "support")) {
+  if (tooLong(i.message)) {
     return no("too-long", "shorten the words and send them again");
   }
   let email = (i.email ?? "").trim().toLowerCase();

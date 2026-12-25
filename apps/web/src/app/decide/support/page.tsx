@@ -45,11 +45,11 @@ export default async function DecideSupport({ searchParams }: {
           <Field id={`word-${d.id}`} label={t("wordLabel")}
             hint={t("wordHint")}><Input name="word" required maxLength={20}
               autoComplete="off" data-testid="word" /></Field>
-          <WordGuard kind="reply">
+          <WordGuard>
             <Field id={`en-${d.id}`} label={t("replyEn")}>
               <Textarea name="en" dir="ltr" /></Field>
           </WordGuard>
-          <WordGuard kind="reply">
+          <WordGuard>
             <Field id={`ar-${d.id}`} label={t("replyAr")}>
               <Textarea name="ar" dir="rtl" /></Field>
           </WordGuard>

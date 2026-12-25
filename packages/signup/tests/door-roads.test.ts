@@ -60,12 +60,15 @@ describe("the roads to a payment", () => {
       .toEqual(["apps/web/src/app/checkout/[client]/actions.ts"]);
   });
 
-  // NOT behind the door: the marketing module's billing charges a stored
-  // card. Listed so that no further one appears; awaiting the lead.
+  // the module's billing charges a stored card: plan approval and top-up
+  // only, each behind the list (billing.ts `owes`)
   it("no further road charges a stored card", () => {
     expect(having(/marketingTake\(/)).toEqual([
       "packages/marketing/src/marketing/services/billing-charge.ts",
-      "packages/marketing/src/marketing/services/billing-order.ts",
       "packages/marketing/src/marketing/services/billing.ts"]);
+    const billing = text(
+      "packages/marketing/src/marketing/services/billing.ts");
+    expect(billing.match(/marketingTake\(/g)).toHaveLength(2);
+    expect(billing.match(/await owes\(/g)).toHaveLength(2);
   });
 });

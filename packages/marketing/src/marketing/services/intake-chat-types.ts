@@ -2,6 +2,9 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type {
+  MarketingBrowser, MarketingBrowserConfig,
+} from "./intake-chat-browse";
 import type { MarketingIntakeRuler } from "./talks-n";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
@@ -34,6 +37,8 @@ export type MarketingIntakeAgentInput = {
   /** Answers already known (sign-up, the site study): ask the client
    * only to confirm or correct them, in one short line. */
   prefilled: { field: string; value: string; source: string }[];
+  /** The account manager's seat is taking this reply over. */
+  takenOver?: boolean;
   /** Everything that still stops the hand-over, in words. */
   open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
@@ -54,6 +59,8 @@ export type MarketingIntakeAgentInput = {
   social?: MarketingSocialGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
+  /** The agent's own browser over public pages (5dq). */
+  browse?: MarketingBrowser;
 };
 
 /** The agent that holds the chat: the talk so far in, a turn out. */
@@ -97,6 +104,12 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   ruler?: MarketingIntakeRuler;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** Makes the agent's looks into pictures it can be shown. */
+  pictures?: MarketingBrowserConfig["pictures"];
+  /** The company's Google listing, where a host has it connected. */
+  listing?: MarketingBrowserConfig["listing"];
+  /** A web search by public name, trade and place, where connected. */
+  search?: MarketingBrowserConfig["search"];
   /** Looks at a picture the client hands over (runnerIntakeLooker). */
   looker?: MarketingIntakeLooker;
   /** The social form record's answers; organic-social is gated by the

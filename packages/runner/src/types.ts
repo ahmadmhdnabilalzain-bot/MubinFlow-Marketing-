@@ -20,6 +20,8 @@ export type RunEvent =
     /** What the run was expected to cost, and, when it cost over half
      * more, why (LEDGER 4ui): nothing stops the run on its cost. */
     expectedCostMicros?: number; costFlag?: string;
+    /** The expected turns or seconds the run went past. */
+    long?: string;
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
@@ -89,7 +91,7 @@ export type SessionRequest = {
 
 /** How a session ended. */
 export type SessionEnd = {
-  reason: "finished" | "max-turns" | "aborted" | "error";
+  reason: "finished" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;

@@ -25008,20 +25008,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/service-rules.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "/** Our cost of a sheet in fils, shown with the margin; ",
-    "never a price. */ ⏎ * above half the price (4hj, 4ho); it ",
-    "never sets the price (4ml). A"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/audit-gates.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/shower.ts",
    "rules": 1,
    "kinds": "all",
@@ -27089,19 +27075,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/services.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// reads them at each call and refuses `no-terms` while ",
-    "there are none"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/review-profile-seats.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/settings-check.ts",
    "rules": 2,
    "kinds": "all",
@@ -27294,21 +27267,6 @@
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
     "packages/host-prod/tests/team-decide.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/terms.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// these terms; with none set, billing refuses and says ",
-    "the operator"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -28466,22 +28424,6 @@
    "words": [
     "// same transaction as its effect), and never trusted for ",
     "an amount."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/billing-order.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "/** Puts the charge on the order; in force only when it ",
-    "succeeded. */ ⏎ * (4ea, 4ml): the price is given, never ",
-    "worked out from the sheet's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30375,21 +30317,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/order-input.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Our cost of the work: shown with the margin, never the ",
-    "price. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
    "rules": 2,
    "kinds": "all",
@@ -30419,22 +30346,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/paid-request.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// for, sealed when the card is charged and never changed ",
-    "after. We"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/paid-request",
-     ".test.ts"
-    ]
    ]
   },
   {

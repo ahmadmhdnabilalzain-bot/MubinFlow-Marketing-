@@ -58,7 +58,7 @@ async function keep(seat: Client, talk: string,
   msg: { id: string; text: string }): Promise<Posted> {
   const text = msg.text.trim();
   if (!text) return no("empty");
-  if (tooLong(text, "chat")) return no("too-long");
+  if (tooLong(text)) return no("too-long");
   const card = marketingCardRefusal(text);
   if (card && !card.ok) return no(card.code);
   const n = talkName(talk);
@@ -115,7 +115,7 @@ export async function postFiles(seat: Client, talk: string,
   msg: { id: string; text: string },
   files: { name: string; bytes: Uint8Array }[]): Promise<Posted> {
   if (files.length === 0) return no("empty");
-  if (tooLong(msg.text, "chat")) return no("too-long");
+  if (tooLong(msg.text)) return no("too-long");
   const card = marketingCardRefusal(msg.text);
   if (card && !card.ok) return no(card.code);
   const door = await talkDoor(seat, talkName(talk), true);
