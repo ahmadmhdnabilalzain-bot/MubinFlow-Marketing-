@@ -4,8 +4,13 @@ Base `b17f98eeff`. Run: `node tools/tmp.mjs --tsx node --test <file>`,
 two minutes a file. Cause (a): the page or rule belongs to a service the
 owner cut (LEDGER 5di). Cause (b): the page was moved or renamed.
 
+Counts: (a) 13 whole cases deleted, plus entries inside kept cases.
+(b) 3 moves. (c) none.
+
 ## (a) Whole cases deleted
 
+- j10 graphic "3 playbook, gate and fictional examples": the print and
+  site playbook was cut.
 - j2 "4 script and its test pass": `creator-roi` script, no creators.
 - j4 "playbooks have a gate, an invented example and Choosing": both
   community playbooks were cut.
@@ -92,6 +97,9 @@ that exists and a heading in it.
 | l4 client onboarding | 1 |
 | m6 social media | 5 |
 
+One older d9 question (generated bed for a radio spot) is rewritten
+for a paid social ad: radio is not sold.
+
 ## Still red
 
 - j10 "gd 2 what ran is stated": wants three graphic pages that say
@@ -100,3 +108,6 @@ that exists and a heading in it.
 - org-6 "five packs no longer send a matter to the operator":
   `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. A pack
   page, outside this unit; not caused by the cut.
+- `tools/held-floors.test.mjs` "every held pack in the chart states its
+  own floors": expects 8 held packs, `org/packs.json` has 7. Already so
+  on the base `b17f98eeff`; not a landed test.
