@@ -127,3 +127,13 @@ test("a talk the owner-terms gate refuses twice is not returned",
     await assert.rejects(() => ask({ model: "x", system: "s",
       task: "t" }), /refused the answer again/);
   });
+
+test("a chat ask under a job that names one service runs", async () => {
+  const ask = chatAsk(async (a) => ({ text: a.system?.startsWith(
+    "Review this") ? '{"adjustments":[],"checked":[]}' : "the answer",
+  costUsd: 0, model: a.model }), { ask: async () => ({
+    text: '{"adjustments":[],"checked":[]}', costUsd: 0 }),
+  config: config(true), usage: { service: "website" } });
+  const r = await ask({ task: "a question" });
+  assert.equal(r.text, "the answer");
+});
