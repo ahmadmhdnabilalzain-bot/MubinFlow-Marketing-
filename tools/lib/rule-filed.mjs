@@ -35,7 +35,8 @@ export function file(kept, s) {
 export async function finishTalk(o, s) {
   if (!o.kept) return;
   try {
-    await unfinished({ talks: s.talks, save: o.save, order: o.job,
+    await unfinished({ talks: s.talks, save: o.save,
+      order: o.job ?? path.basename(o.rows ?? o.kept),
       matter: `rule-read-${s.draft.id}`, of: () => true,
       dir: o.rows ?? o.kept, ...ruleSeats(o) });
   } catch (e) {
