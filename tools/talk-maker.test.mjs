@@ -11,7 +11,7 @@ import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
 import { openingTalk } from './lib/opening-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
