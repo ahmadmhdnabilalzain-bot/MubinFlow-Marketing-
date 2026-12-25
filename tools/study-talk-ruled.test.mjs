@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { studyReport } from './lib/study-talk.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULED = 'Report from the sheets as they are.';
 
@@ -15,9 +16,11 @@ test('taken up after a ruling, the report is told the ruling', async () => {
   const tasks = [];
   const claude = async ({ task, role }) => {
     if (role) {
-      if (task.startsWith('Two of our agents')) return { text: RULED };
+      if (task.startsWith('Two of our agents')) {
+        return { text: ruled(RULED) };
+      }
       if (lost) { lost = false; throw new Error('the run stopped'); }
-      return { text: 'I have it.' };
+      return { text: had('I have it.') };
     }
     tasks.push(task);
     return { text: task.includes('SHEETS:')

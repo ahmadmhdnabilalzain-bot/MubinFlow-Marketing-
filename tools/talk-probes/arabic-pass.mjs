@@ -1,6 +1,7 @@
 // Runs the real copy step (websiteCopy) and the real return step
 // (returnedCopy) for the arabic-pass channel. The seats and the Arabic
 // gate are stand-ins; the order is made up.
+import { ruled } from '../lib/had-testkit.mjs';
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
@@ -13,6 +14,7 @@ import { returnSeats, returnedOf } from '../lib/site-return-testkit.mjs';
 import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
 
 const LINE = 'contactForm.send.ar';
+const ORDERED = 'Say it is the request.';
 
 /** One made-up order; `said(n)`: the writer's n-th reading, or a throw. */
 function world(said) {
@@ -28,10 +30,16 @@ function world(said) {
       open: settled ? [] : [{ id: LINE, why: 'say it is the request' }] });
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
-      return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
+      // after a ruling the line comes back changed: new work
+      const ar = spec.task.includes(ORDERED) ? `${AR} الآن` : AR;
+      return JSON.stringify({ lines: [{ id: LINE, ar }] });
+    }
+    if (spec.step.startsWith('arabic-talk-rule')) {
+      return ruled(ORDERED, false);
     }
     if (spec.step.startsWith('arabic-talk-')) {
-      return JSON.stringify({ words: 'I have it: the button stays short.' });
+      return JSON.stringify(
+        { confirmed: true, words: 'I have it: the button stays short.' });
     }
     return plain(spec);
   };

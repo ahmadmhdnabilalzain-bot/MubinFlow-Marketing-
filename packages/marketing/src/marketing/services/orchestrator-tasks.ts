@@ -11,6 +11,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingOneJob } from "./job-of";
 import {
   marketingHandOverOpen, marketingHandOverTodo,
 } from "./talks-a";
@@ -21,7 +22,7 @@ import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
 import {
-  marketingTalkTask, marketingUnclosedRuns, MARKETING_TALK_UNCLOSED_TURNS,
+  marketingTalkTask, marketingTalkTurns,
 } from "./talks-unclosed";
 import { marketingToldCut } from "./told-cut";
 
@@ -117,11 +118,10 @@ export async function marketingEnsureTask(store: MarketingStore,
       // A run that ended in a consult is no failed try: each answer of a
       // talk gives the task its next run.
       const given = back.ok ? back.records.reduce((n, { record: c }) => n
-        + (c.turns ? c.turns.filter((x) => x.kind === "answer"
-          || x.kind === "ruling" || x.kind === "cancel").length
-          // a hand-over's first answer is the version itself
-          - (c.channel === "hand-over" ? 1 : 0)
-          : c.state === "answered" ? 1 : 0), 0) : 0;
+        + c.turns.filter((x) => x.kind === "answer"
+          || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
+        // a hand-over's first answer is the version itself
+        - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
@@ -130,7 +130,11 @@ export async function marketingEnsureTask(store: MarketingStore,
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
       returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const task: MarketingTask = { id, client, agent, artifact: s.artifact,
+    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+      b.artifact === d.envelope.artifact
+      && b.version === d.envelope.version)));
+    const task: MarketingTask = { id, client, ...of, agent,
+      artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),
@@ -156,10 +160,10 @@ retries: number, now: string): Promise<Step> {
     || task.state === "failed";
   // a talk still owed has its own turns, whatever the retries
   const owed = marketingTalkTask(task)
-    ? await marketingUnclosedRuns(tx, task) : 0;
-  const spent = owed >= MARKETING_TALK_UNCLOSED_TURNS;
-  if (!spent && ((open && (runs <= retries || owed > 0))
-    || (task.state === "done" && owed > 0))) {
+    ? await marketingTalkTurns(tx, task) : undefined;
+  const begun = owed?.begun === true;
+  if (!owed?.spent && ((open && (runs <= retries || begun))
+    || (task.state === "done" && begun))) {
     return say({ kind: "run", task });
   }
   if (open || task.state === "done") {

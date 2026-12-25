@@ -10,6 +10,7 @@ import type { ModelSession, SessionRequest }
   from "@payroll/marketing-runner";
 import { COMPOSITION } from "../../media-studio/tests/kit";
 import { scripted } from "../../pilot/tests/kit";
+import { TALK_REPLY } from "../tests/talk-reply";
 
 const field = (m: string, name: string) =>
   new RegExp(`^${name}: (.*)$`, "m").exec(m)?.[1];
@@ -70,7 +71,9 @@ function forClient(v: unknown, client: string, month: string,
 /** One session for every task: it finds its task in the message. */
 export function scriptedSession(seen: MarketingTask[] = [],
   said: { tool: string; text: string }[] = []): ModelSession {
-  return { run: (r) => scripted(seen)(taskOfMessage(r.first)).run({ ...r,
+  return { run: (r) => taskOfMessage(r.first).todo.includes("`talk_close`")
+    ? confirms(r, taskOfMessage(r.first), said)
+    : scripted(seen)(taskOfMessage(r.first)).run({ ...r,
     dispatch: async (tool, input) => {
       const task = taskOfMessage(r.first);
       // the sample's dates move to the month the period starts in
@@ -100,6 +103,16 @@ export function scriptedSession(seen: MarketingTask[] = [],
       }
       return a;
     } }) };
+}
+
+/** A seat's turn on a talk answered to it: it reads and confirms. */
+async function confirms(r: SessionRequest, task: MarketingTask,
+  said: { tool: string; text: string }[]) {
+  const a = await r.dispatch("talk_close", { client: task.client,
+    talk: task.key, ...TALK_REPLY });
+  said.push({ tool: "talk_close", text: a.text.slice(0, 400) });
+  return { reason: "finished" as const, turns: 1, costMicros: 1, usage: {
+    inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
 }
 
 const jsonOf = (text: string) => {

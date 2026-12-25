@@ -7,6 +7,7 @@ import { jsonOf } from '../gen-loop-record.mjs';
 import { dirOf, lastOf, load } from './order.mjs';
 import { DIRECTOR, MAKER } from './seat.mjs';
 import { mendTalk, talksUnder } from '../talk-seats.mjs';
+import { confirmedBy } from './review.mjs';
 
 const privately = (file, ...p) => path.join(dirOf(file), 'private', ...p);
 
@@ -44,21 +45,35 @@ export function heldFaults(file) {
   return list.map(String);
 }
 
+/** No talk was needed: the director is asked, and its no sends the
+ * held faults back to their maker. */
+const askDirector = (up, held) => up.reread({ asker: DIRECTOR,
+  channel: 'app-look', question: held.join('; '), turns: [] });
+
 /** `look(held)` says which still stand; `remake(list)` sends them back,
  * in a talk (app-look) only the director ends. The points to record once
- * none stands; else, after the manager's ruling, the order stops. */
+ * none stands; else, after the manager's ruling, the order stops. A point
+ * closes with the director's own words. */
 export async function clearCarried(held, { id, look, remake, talks, save,
   up }) {
   if (!held.length) return [];
   let left = await look(held);
-  const open = talksUnder(talks, id).some((t) => t.state !== 'confirmed');
+  const had = talksUnder(talks, id).at(-1);
+  const open = Boolean(had) && had.state !== 'confirmed';
+  let words = confirmedBy(had);
+  if (!left.length && !open && words === undefined) {
+    const said = await askDirector(up, held);
+    if (said.settled) words = said.words;
+    else left = [said.words];
+  }
   if (left.length || open) {
-    await mendTalk(talks, { id, channel: 'app-look', opener: DIRECTOR,
-      answerer: MAKER, points: left.length ? left : held, remake, up, save,
-      look: async () => {
+    const talk = await mendTalk(talks, { id, channel: 'app-look',
+      opener: DIRECTOR, answerer: MAKER, remake, up, save,
+      points: left.length ? left : held, look: async () => {
         left = await look(held);
         return left;
       } });
+    words = confirmedBy(talk);
   }
   if (left.length) {
     throw new Error(`a fault held on the picked direction still stands: ${
@@ -66,5 +81,5 @@ export async function clearCarried(held, { id, look, remake, talks, save,
   }
   return held.map((_, i) => ({ id: `held-${i + 1}`, kind: 'blocking',
     status: 'closed', raisedBy: DIRECTOR, closedBy: DIRECTOR,
-    answer: 'mended in the finished screens' }));
+    answer: words }));
 }

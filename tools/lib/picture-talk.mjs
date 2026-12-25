@@ -8,13 +8,13 @@ import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { composeStep } from './picture-composed.mjs';
-import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor,
-  talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
+  talkFor, talksUnder } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 const SIGNER = 'creative-director';
-const RULING = ' Begin with ACCEPT: (the picture is used) or REJECT: (the '
+const RULING = ' stands true: the picture is used; stands false: the '
   + 'step is made without it).';
 
 export const talkId = (step) => `${step}/picture`;
@@ -43,14 +43,17 @@ export async function reviewTalk(ctx, { version, ok, points }) {
   const store = onOrder(file);
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
-  const said = `${versionTag(version)} ${ok ? 'Approved.'
-    : points.join('; ')}`;
+  const said = points.join('; ');
+  const drawn = made.files?.[0] && path.basename(made.files[0]);
+  const seats = { ...doorSeats(door(ctx, readOrder(file)), RULING),
+    act: null };
   return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
-    about: said, save: store.save,
-    read: async () => ({ settled: ok, words: said }),
-    again: laterAnswer(version),
-    ...doorSeats(door(ctx, readOrder(file)), RULING) });
+    about: open ? undefined : said, fact: filedAs(version, drawn),
+    save: store.save,
+    read: async (t) => (ok && !said ? seats.reread(t)
+      : { settled: ok, words: said }),
+    again: laterAnswer(version, drawn), ...seats });
 }
 
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'
@@ -65,7 +68,9 @@ export async function composedTalk(ctx) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   const had = talksUnder(store.talks, talkId(step)).at(-1);
-  if (!had || had.state === 'confirmed') return had;
+  // a ruling still to be acted on is taken up again, not passed over
+  if (!had || (had.state === 'confirmed'
+    && (had.stands !== false || had.acted))) return had;
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
     const { model, system } = await agentSeat(agent);
@@ -80,7 +85,11 @@ export async function composedTalk(ctx) {
     again: async (words) => say(made.role, `The creative director holds: ${
       words}\nEvent: the step is composed without the picture. Answer in a `
       + 'few lines.'),
-    ...doorSeats(ask, RULING) });
+    ...doorSeats(ask, RULING),
+    act: (words) => {
+      throw new Error(`picture-judge: ${step}: ruled against the composition`
+        + `: ${words}`);
+    } });
 }
 
 /** The managing director's ruling ends the matter: the picture is used
@@ -88,7 +97,7 @@ export async function composedTalk(ctx) {
 export async function byRuling({ file, step, made, r, talk, sign, flow,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
-  if (!/^\s*ACCEPT/i.test(ruling.text)) {
+  if (talk.stands === false) {
     const { fileRemade } = await import('./picture-remake.mjs');
     return composeStep({ file, step, sign, fileRemade: (rec) =>
       fileRemade(file, step, rec, flow, rec.round) }, [ruling.text]);

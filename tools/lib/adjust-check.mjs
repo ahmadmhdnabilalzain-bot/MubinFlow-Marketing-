@@ -7,11 +7,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderAsk } from './order-context.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { oursAlone } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { withUsage } from './usage.mjs';
+import { HAVE_ASK, haveOf } from './talks.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const model = (role) => JSON.parse(fs.readFileSync(new URL(
@@ -23,12 +25,11 @@ const VERDICT = 'You did not build this site. Judge whether the change '
   + 'what is still to change"}.';
 const RULE = 'A matter went unsettled three times between the two named. '
   + 'Rule it: what stands. Answer JSON only: {"words": "..."}.';
-const HAVE = 'Your manager has ruled. Say in one line what you now do. '
-  + 'Answer JSON only: {"words": "..."}.';
+const HAVE = `Your manager has ruled. ${HAVE_ASK}`;
 
 /** One seat's JSON answer, metered under the job; null if unreadable. */
 async function seat(c, role, step, system, data, files = []) {
-  const ask = c.opts.ask ?? claudeAsk;
+  const ask = orderAsk(c.opts.ask ?? claudeAsk, c.file);
   const said = await withUsage({ job: c.job, step, role, service: 'website',
     root: c.opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     spend: c.order.spend }, () => ask({ channel: 'build-review', role, step,
@@ -70,10 +71,17 @@ async function rule(c) {
   if (!t?.ruler || t.state === 'confirmed') return true;
   const at = { client: c.w.client, job: c.job, round: c.round,
     maker: t.to, reviewer: t.asker };
+  // a confirmation is a yes with words, asked once more where it is not
+  const yes = (v) => {
+    const h = haveOf(v);
+    return h.confirmed ? words(h) : null;
+  };
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
-    const said = words(await seat(c, who, step, system,
-      { between: [t.asker, t.to], talk: turns(now) }));
+    const ask = () => seat(c, who, step, system,
+      { between: [t.asker, t.to], talk: turns(now) });
+    const said = kind === 'ruled' ? words(await ask())
+      : yes(await ask()) ?? yes(await ask());
     if (!said) return false;
     const r = await s.marketingBuildTalk(c.w.store,
       { ...at, now: c.w.env.now() }, kind, said, who);

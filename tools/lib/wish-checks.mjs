@@ -4,7 +4,7 @@
 // cannot measure. Both run before the client sees the piece. A refused
 // piece is a talk with its writer (org/talk-channels.json, wish-check):
 // it ends when the judge reads the mended piece and finds no breach.
-import { dataOf, FORM, seatTalk } from './talk-say.mjs';
+import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const WISH_SEATS = { judge: 'creative-director',
@@ -100,25 +100,28 @@ export async function settleWishes(piece, { check, mend, say, held = {},
   const set = async (next) => {
     cur = held.piece = next;
     await held.save?.();
-    return `Mended: ${JSON.stringify(clientWords(cur))}`;
+    return JSON.stringify(clientWords(cur));
   };
   if (!held.talks.length) await set(await mend(cur, why));
   const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
-    about: `Standing wishes broken: ${why.join('; ')}`, answer: 'Mended.',
-    say, save: held.save, again: async (words) => set(await mend(cur,
-      [words])),
+    event: 'answerer',
+    about: `Standing wishes broken: ${why.join('; ')}`,
+    answer: JSON.stringify(clientWords(cur)), say, save: held.save,
+    // the breach the code check found goes with the director's words
+    again: async (words) => set(await mend(cur, [...why, words])),
     read: async () => {
       why = await check(cur);
-      return why.length ? { settled: false, words: why.join('; ') }
-        : { settled: true, words: 'The mended piece keeps every wish.' };
+      // the director says it in its own words; a wish the check still
+      // finds broken is never settled, whatever the words
+      const v = verdictOf(await say(WISH_SEATS.judge, FORM.confirm,
+        dataOf({ broken: why, piece: clientWords(cur) })));
+      return { settled: v.settled === true && !why.length, words: v.words };
     },
-    rule: async (t) => {
-      const words = await say(t.ruler, FORM.rule, dataOf({ wishes: why,
-        piece: clientWords(cur) }));
-      await set(await mend(cur, [words]));
-      return words;
-    } });
+    rule: (t) => say(t.ruler, FORM.rule, dataOf({ wishes: why,
+      piece: clientWords(cur) })),
+    // the breach goes to the writer with what the manager says
+    act: async (order) => set(await mend(cur, [...why, order])) });
   // a ruling cannot set a client's wish aside: the mended piece is
   // judged once more before anyone sees it
   why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];

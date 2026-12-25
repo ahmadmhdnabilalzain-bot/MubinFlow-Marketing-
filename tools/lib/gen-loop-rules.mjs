@@ -42,6 +42,7 @@ export async function ruleStep(ctx, draft, apply) {
   const out = await mendRules({ draft, ask, services: ctx.pool.services,
     sections: ports.sections?.(job), role: job.madeBy,
     notes: [...job.notes ?? [], ...wordNotes(draft, ctx.pool.services)],
+    talks: record.rules?.talks,
     write: async (d, f) => (await apply(ctx, d, asAdjustments(f))).text });
   record.rules = out.record;
   if (out.record.status !== "clear") {

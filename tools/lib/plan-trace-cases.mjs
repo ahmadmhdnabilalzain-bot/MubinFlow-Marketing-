@@ -4,6 +4,7 @@
 // real order seams, the film's doors faked, the describer faked with a
 // description that leaves one beat out. Nothing is sent, nothing spent.
 // Prints the transcript lines, then one JSON line of the findings.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInTalk } from './social-talk-standin.mjs';
 import { ruleAnswer } from './rule-read-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
@@ -64,13 +65,17 @@ const askOf = (make) => async (c) => ({ model: c.model,
 const rows = (d, n) => ({ text: SHOTS.slice(0, n).map(([s], i) => `${
   i ? d[i - 1] : 0}.0-${d[i]}.0 s: ${s} Direction: none.`).join('\n') });
 
+const talkDir = () => ({ dir: fs.mkdtempSync(
+  path.join(os.tmpdir(), 'plan-trace-')) });
+
 function rig(name, { make, fix, describe }) {
   const log = { calls: [], repairs: [], seat: [], desc: 0 };
-  const agents = { write: loopWriter(askOf(make), { config: open }),
+  const agents = { write: loopWriter(askOf(make),
+    { config: open, folder: talkDir() }),
     repair: async (_b, p, why) => { log.repairs.push(why);
       return fix(p, log.repairs.length); },
     seat: async (_b, _p, _w, facts) => { log.seat.push(facts);
-      return { ok: true }; },
+      return SEAT_YES; },
     revise: async (_b, p) => p };
   const seams = socialSeams({ arabicGate: standInArabic, talkAsk: standInTalk,
   agents, base, platform: 'instagram',
@@ -156,9 +161,10 @@ const out = {};
     + 'and a sign with lettering', 'Loaves on warm marble in soft morning '
     + 'light, no text, no people'];
   const seen = [];
-  const agents = { write: loopWriter(askOf(post), { config: open }),
+  const agents = { write: loopWriter(askOf(post),
+    { config: open, folder: talkDir() }),
     repair: async (_b, p, why) => { asked.push(why); return p; },
-    seat: async () => ({ ok: true }), revise: async (_b, p) => p };
+    seat: async () => SEAT_YES, revise: async (_b, p) => p };
   const seams = socialSeams({ arabicGate: standInArabic, talkAsk: standInTalk,
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: 'INT-social-post',

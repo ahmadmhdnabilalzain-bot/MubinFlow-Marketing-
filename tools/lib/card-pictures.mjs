@@ -2,11 +2,13 @@
 // each, the fact reader, and a failed picture tried again alone, at most
 // PICTURE_TRIES times in all; then the step is held with the reasons.
 // Passed pictures are never made again, and every answer is journalled.
+import { draftSay } from './draft-say.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { cardFacts } from './card-preview.mjs';
 import { previewCard } from './card-preview-run.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -52,8 +54,9 @@ async function oneCard(card, i, c) {
       image: journaled(dir, 'image', image),
       ask: journaled(dir, 'read', readable(c.d.ask)) });
     if (last.outcome === 'passed') return last;
-    // the next run of the step tries it again, with the same journal
-    if (last.unjudged) return last;
+    // the next run of the step tries it again, with the same journal;
+    // a ruled card is decided and bought no more
+    if (last.unjudged || last.ruled) return last;
     writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
       ...triesOf(i.out), [card.id]: n + 1 }));
   }
@@ -75,6 +78,10 @@ at: new Date().toISOString() });
 
 /** The picture step of one order. */
 export async function cardPicturesStep({ file, deps, jobNumber }) {
+  // no picture is bought on a set its maker has not had a word on
+  const why = await draftSay({ file, artifact: 'card-preview', jobNumber,
+    jobsRoot: deps.jobsRoot, seat: deps.seat, ask: deps.seatAsk });
+  if (why) return { ok: false, code: 'failed', message: why };
   const order = readOrder(file);
   const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
@@ -95,7 +102,9 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
       .map((r) => `${r.card}: ${r.reasons.join('; ')}`).join(' | ')}` };
   }
   const shown = cards.map((x) => x.id);
-  fileStep(file, 'card-preview', { role: WRITER, files: [doc],
+  const talks = cards.flatMap((x) => talksAt(path.join(i.out,
+    `talks-${x.id}.json`)).talks);
+  fileStep(file, 'card-preview', { role: WRITER, files: [doc], talks,
     costUsd: summary.costUsd }, { pictures: shown.length,
     shortlist: shown });
   return { ok: true, doc: { artifact: 'card-preview', body: summary } };

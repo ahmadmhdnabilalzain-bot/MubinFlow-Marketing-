@@ -1,5 +1,6 @@
 // LEDGER 5bf: a social piece is made in the languages the client chose;
 // with no answer nothing is made.
+import { scratchFolder } from './lib/scratch-folder.mjs';
 import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -98,7 +99,8 @@ test('the prompts of an English order never mention Arabic', async () => {
   let task = '';
   const ask = async (c) => { task = c.task;
     return { text: '[]', model: c.model }; };
-  await assert.rejects(loopWriter(ask)(brief, ['2026-12-28'], 'instagram',
+  const write = loopWriter(ask, { folder: scratchFolder() });
+  await assert.rejects(write(brief, ['2026-12-28'], 'instagram',
     '', [], FORMS), /review held/);
   assert.match(task, /You write social posts/);
   assert.doesNotMatch(task, NO_ARABIC);

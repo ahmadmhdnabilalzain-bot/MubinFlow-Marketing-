@@ -6,7 +6,8 @@ import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkCancel, marketingTalkRuled, marketingTalkWaits,
+  marketingTalkBefore, marketingTalkCancel, marketingTalkRuled,
+  marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -17,6 +18,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
 import { marketingToldCut } from "./told-cut";
+import { marketingTalkOldPast } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -54,7 +56,7 @@ export async function marketingTalkGate(ops: MarketingStore,
 }
 
 /** The answer or the ruling is still awaited. */
-const out = (t: MarketingTalk) => t.turns !== undefined
+const out = (t: MarketingTalk) => !marketingTalkBefore(t)
   && t.state !== "confirmed"
   && (t.ruler === undefined ? t.state === "open" : !marketingTalkRuled(t));
 
@@ -67,10 +69,10 @@ async function park(store: MarketingStore, task: MarketingTask):
   if (!l.ok) return UNREAD;
   const t = l.records[0]?.record;
   if (t === undefined) return null;
-  await store.transaction(task.client, async (tx) => {
-    await hold(tx, t, t.turns!.at(-1)!.at);
-    return marketingOk({});
-  });
+  const held = await store.transaction(task.client, async (tx) =>
+    await hold(tx, t, t.turns.at(-1)!.at) ? marketingOk({})
+      : marketingRefuse("store-failed", "the task was not held"));
+  if (!held.ok) return UNREAD;
   return `waiting for consult ${t.id}: the task goes on when the `
     + "answer comes; end your run";
 }
@@ -79,9 +81,11 @@ async function park(store: MarketingStore, task: MarketingTask):
  * `order` (null: the job could not be read, so nothing is let by). */
 function holds(c: MarketingTalk & { order?: string | undefined },
   job: string | undefined, order: string | null | undefined) {
-  // no job yet: only another order's own chat lets this order by
+  // no job yet: a named order is let by another job's or order's talk;
+  // asked of the whole client, every talk counts
   if (job === undefined) {
-    return c.order === undefined || !order || c.order === order;
+    return !order || (c.jobNumber === undefined
+      && (c.order === undefined || c.order === order));
   }
   if (c.jobNumber !== undefined) return c.jobNumber === job;
   return c.order === undefined || order === null || c.order === order;
@@ -96,14 +100,21 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     : await ops.get(client, "job", job);
   const order = job === undefined ? of
     : got?.ok ? got.record.order : null;
-  const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed" && !c.noHold && holds(c, job, order));
-  if (!l.ok) return UNREAD;
+  const all = await ops.list(client, "consult");
+  if (!all.ok) return UNREAD;
+  // an old question holds until it is asked anew; then that talk does
+  const past = await marketingTalkOldPast(ops,
+    all.records.map((r) => r.record), job);
+  const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
+    && (marketingTalkBefore(c) || c.state !== "confirmed")
+    && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
-      + `${marketingTalkWaits(r.record).join(", ")})`).join("; ");
+      + `${marketingTalkWaits(r.record).join(", ") || (r.record.was
+        ? `a person: ${Object.values(r.record.was)} left the roster`
+        : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
 
 /** The task for `who` to make its move of a talk, made once. */
@@ -111,7 +122,7 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
   at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
-  const version = t.turns!.length;
+  const version = t.turns.length;
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
   const task: MarketingTask = { id, client: t.client, agent: who,
@@ -147,7 +158,7 @@ async function resumeOpener(tx: Tx, t: MarketingTalk):
     && c.askerTask === t.askerTask && c.asker === t.asker
     && c.state === "answered" && c.group !== (t.group ?? "-"));
   const q = await tx.replace(t.client, "task", { ...rest, state: "queued",
-    todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer!,
+    todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer ?? "",
       pick, t.group ?? t.id, (t.group !== undefined ? 1 : 0)
         + (also.ok ? also.records.length : 0)) }, got.version);
   return q.ok;
@@ -160,14 +171,26 @@ async function atWork(tx: Tx, t: MarketingTalk): Promise<boolean> {
   return got.ok && ["queued", "running"].includes(got.record.state);
 }
 
+/** A task that could not be read or written stops the move, and the
+ * log says which: false, for the caller to refuse. */
+function unmoved(task: string, why: string): false {
+  console.error(`talk: task ${task} was not moved: ${why}`);
+  return false;
+}
+
 /** The task of a waiting agent is blocked while the talk goes on. */
 async function hold(tx: Tx, t: MarketingTalk, now: string):
-  Promise<void> {
+  Promise<boolean> {
   const got = await tx.get(t.client, "task", t.askerTask);
-  if (!got.ok || !["queued", "running"].includes(got.record.state)) return;
-  await tx.replace(t.client, "task", { ...got.record, state: "blocked",
-    blockedReason: "consult", blockedAt: now,
+  // a channel's own talk has no task of that id: nothing to hold
+  if (!got.ok) {
+    return got.code === "not-found" || unmoved(t.askerTask, got.message);
+  }
+  if (!["queued", "running"].includes(got.record.state)) return true;
+  const w = await tx.replace(t.client, "task", { ...got.record,
+    state: "blocked", blockedReason: "consult", blockedAt: now,
     blockedNote: `waiting for consult ${t.id}` }, got.version);
+  return w.ok || unmoved(t.askerTask, w.message);
 }
 
 export type MarketingTalkAfter = {
@@ -178,19 +201,20 @@ export type MarketingTalkAfter = {
 
 async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   const m = await tx.get(t.client, "task", moved);
-  if (!m.ok || !["consult", "escalation"].includes(m.record.artifact)) {
-    return true;
-  }
+  if (!m.ok) return m.code === "not-found" || unmoved(moved, m.message);
+  if (!["consult", "escalation"].includes(m.record.artifact)) return true;
   // one task may carry several talks: it ends with the last of them
   const others = await tx.list(t.client, "consult", (c) => c.id !== t.id
     && (c.askerTask === moved || c.consultTask === moved)
     && marketingTalkWaits(c).includes(m.record.agent));
-  if (!others.ok || others.records.length > 0) return others.ok;
+  if (!others.ok) return unmoved(moved, others.message);
+  if (others.records.length > 0) return true;
   // it may answer while a talk of its own is still out
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = m.record;
-  return (await tx.replace(t.client, "task",
-    { ...rest, state: "done" }, m.version)).ok;
+  const w = await tx.replace(t.client, "task",
+    { ...rest, state: "done" }, m.version);
+  return w.ok || unmoved(moved, w.message);
 }
 
 /** The tasks of the next move, and the talk stored with their ids. */
@@ -212,7 +236,9 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (out(t)) await hold(tx, t, at.now);
+  if (out(t) && !await hold(tx, t, at.now)) {
+    return marketingRefuse("store-failed", "the task was not held");
+  }
   if (t.channel === "hand-over" && t.state === "confirmed"
     && !await marketingHandOverFree(tx, t)) {
     return marketingRefuse("store-failed", "a held task did not go on");
@@ -230,12 +256,12 @@ export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
     c.state !== "confirmed"
     && (c.askerTask === task.id || c.consultTask === task.id));
   if (!l.ok) return marketingRefuse("store-failed", l.message);
-  const text = marketingToldCut(`The task ${task.id} was cancelled: ${note}`
-    + " Confirm the cancellation, or ask again to open the matter.", 600);
+  // the seat's own words or none: no turn is written in its name
+  const words = note.trim() === "" ? undefined : note;
   // the colleagues of one question share the opener's one task
   const groups = new Map<string, string>();
   for (const { record, version } of l.records) {
-    const m = marketingTalkCancel(record, by, text, now);
+    const m = marketingTalkCancel(record, by, words, now);
     if (!m.ok) continue;
     const askerTask = record.group && groups.get(record.group);
     const bad = await marketingTalkFollow(tx,

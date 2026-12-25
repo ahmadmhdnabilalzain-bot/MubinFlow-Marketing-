@@ -12,6 +12,7 @@ import { scriptedAsk } from '../lib/concept-testkit.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -24,8 +25,8 @@ const maker = (input) => session(counted(async (r) => {
 function seats(verdicts, alike) {
   const base = scriptedAsk(verdicts);
   return async (a) => {
-    const words = a.task.startsWith(TALK_FORM.rule) ? 'REJECT: it is not filed.'
-      : a.task.startsWith(TALK_FORM.have) ? 'I have it.'
+    const words = a.task.startsWith(TALK_FORM.rule) ? ruled('not filed.', false)
+      : a.task.startsWith(TALK_FORM.have) ? had('I have it.')
         // the distinctness judge never finds the five unlike enough
         : alike && a.system.startsWith('You judge whether two')
           ? '{"difference": 2, "reason": "one story twice"}' : null;

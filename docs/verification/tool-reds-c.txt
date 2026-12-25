@@ -1,0 +1,46 @@
+Named red tools files of run 51794659531, on e2427f57b5 plus C's mends.
+Real tools and product code on stand-in seats; no paid call.
+
+cards-drop-talk: pass/fail 5/0/
+weak-tests: pass/fail 4/0/
+build-rehearsal: pass/fail 14/0/
+social-monitors: pass/fail 29/0/
+talk-handed-shape: pass/fail 4/2/
+option-keep: pass/fail 11/1/
+prompt-set: pass/fail 9/1/
+rule-talk-again: pass/fail 0/1/
+talk-own-words: pass/fail 18/1/
+comment-take-ruling: pass/fail 6/0/
+old-consult-ruling: pass/fail 10/0/
+wish-talk: pass/fail 1/1/
+meaning-check: pass/fail 9/1/
+pre-make: pass/fail 20/0/
+talk-entries: pass/fail 1/0/
+visual-flow-make: pass/fail 18/1/
+card-meaning: pass/fail 9/1/
+second-read: pass/fail 3/4/
+social-film-script-talk: pass/fail 3/0/
+talk-judge: pass/fail 1/0/
+review-talks-followed: pass/fail 0/2/
+talk-act-null: pass/fail 3/0/
+talk-rulings-makers: pass/fail 4/0/
+w-door-batch: pass/fail 22/0/
+
+Still red (cured by open branches g, e, n2):
+build-rehearsal: 4wa: the working lines carry Arabic in the Arabic slot # TODO 
+card-meaning: a real fault goes back to the writer and is read again
+meaning-check: live as a readiness mark is returned, mended, read again
+option-keep: 4nz: no export that looks like a choice is unlisted
+prompt-set: a prompt that breaks a rule is stopped by the reading
+review-talks-followed: a ruling on the motion choice is carried out
+review-talks-followed: a ruling on the film is told to whoever remakes it
+rule-talk-again: a confirmed talk does not swallow a later same raise
+second-read: another road: remade once and signed by the final seat
+second-read: a second stop files nothing and says so for the owner
+second-read: a second stop goes its rounds to a ruling both confirm
+second-read: only the client knows: a plain question, in both languages
+talk-handed-shape: app-look direction-a: mended and read again
+talk-handed-shape: app-look screens-home: mended and read again
+talk-own-words: a ruling words the next take and the stop, with no extra take
+visual-flow-make: 4rd: the final seat returning it holds the document, filed wi
+wish-talk: a director who accepts a piece code still refuses ends nothing

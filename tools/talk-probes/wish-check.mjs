@@ -4,13 +4,20 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from '../lib/wish-checks.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const BAD = { caption: 'Come and see it' };
 const GOOD = { caption: 'Come and try it' };
 
-const say = async (seat, system) => (system.includes('Say in one line')
-  ? 'I have the ruling.' : 'Drop the word altogether.');
+// the director confirms in its own call; it says yes each time, so only
+// the code check keeps a broken piece open
+const say = async (seat, system) => (system.includes('did not agree')
+  ? ruled('Drop the word altogether.', false)
+  : system.includes('Confirm or not')
+  ? JSON.stringify({ settled: true, words: 'I take this piece.' })
+  : system.includes('you have this ruling')
+    ? had('I have the ruling.') : 'Drop the word altogether.');
 const check = (w) => wishFaults([SEE], w);
 
 /** `takes(n)`: whether the writer's n-th mend keeps the wish. */

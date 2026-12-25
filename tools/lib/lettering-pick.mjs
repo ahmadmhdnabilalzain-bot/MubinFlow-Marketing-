@@ -4,7 +4,8 @@
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
-import { judgeTalk, latestTalk, ruledStop } from './judge-talk.mjs';
+import { judgeTalk, latestTalk, ruledStop, TriesSpent }
+  from './judge-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TRIES = ROUNDS.lettering;
@@ -26,7 +27,7 @@ const jsonOf = (text) => {
   catch { return null; }
 };
 
-class NoDrawing extends Error {}
+class NoDrawing extends TriesSpent {}
 
 /** The designer's next drawing that passes the craft gate, or null when
  * its tries are spent. `run` holds the name, the offer and the notes. */
@@ -58,28 +59,35 @@ async function judged(run, { judge, talks, save, up }) {
   const base = `lettering/${face}/${name}`;
   let now = null;
   const next = async () => {
-    now = await drawing(run);
-    if (!now) throw new NoDrawing();
+    const made = await drawing(run);
+    if (!made) throw new NoDrawing();
+    now = made;
   };
+  const talk0 = () => latestTalk(talks, base);
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
-    if (verdict?.ok === true) return { settled: true, words: 'approved' };
-    const why = (verdict?.reasons ?? ['no verdict']).join('; ');
-    notes.push(`${now.pick.id}: ${why}`);
-    return { settled: false, words: why };
+    const settled = verdict?.ok === true;
+    // the judge's reasons, else its whole reply: never a line of ours
+    const why = (verdict?.reasons ?? []).join('; ') || verdict?.said;
+    if (!settled) notes.push(`${now.pick.id}: ${why}`);
+    return { settled, words: why };
   };
   // a talk left answered is read on the version drawn now
   if (latestTalk(talks, base)?.state !== 'open') await next();
   const talk = await judgeTalk(talks, { base, channel: 'lettering-judge',
     opener: 'creative-director', answerer: 'graphic-designer',
-    about: `the name "${name}" drawn as lettering`, answer: 'the drawing',
-    look, remake: next, up, save });
+    about: `The name "${name}" drawn as lettering was handed over.`,
+    event: 'opener',
+    look, up, save, remake: async () => {
+      await next();
+      return now.change.why;
+    } });
   return { talk, now };
 }
 
 /** { ok, lettering, change } or { ok: false, faults }. `judge` sees the
- * drawn master beside the symbol and answers { ok, reasons }; `up` is
+ * drawn master beside the symbol and answers { ok, reasons, said }; `up` is
  * the ruling's seats and `talks` where the talk is kept. */
 export async function letterName({ name, face, about, symbol, ask, judge,
   talks = [], save, up }) {

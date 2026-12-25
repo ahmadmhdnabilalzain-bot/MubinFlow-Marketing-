@@ -11,6 +11,7 @@ import { register } from 'tsx/esm/api';
 import { hearConcept } from './lib/concept-talk.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { concept, facts, seams, verdict } from './lib/preview-testkit.mjs';
+import { had, toTalk } from './lib/had-testkit.mjs';
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');
@@ -43,7 +44,8 @@ test('a preview held after its remakes goes up to the manager, and '
   let n = 0;
   s.d.image = async () => ({ png: Buffer.from(`take ${n += 1}`),
     costUsd: 0.07 });
-  s.d.talkAsk = async () => ({ text: 'Understood.' });
+  s.d.talkAsk = async (q) => ({
+    text: toTalk(`${q.system}${q.task}`, 'Understood.', false) });
   const f = facts({}, { m });
   assert.equal((await previewOne(concept(), f, s.d)).outcome, 'held');
   const [t] = talksOfConcept(f);
@@ -56,12 +58,22 @@ test('a preview held after its remakes goes up to the manager, and '
     && x.by === 'managing-director'));
 });
 
+test('a judge that gave no words is not spoken for', async () => {
+  const s = seams({ verdicts: [verdict('back')], says: '' });
+  const f = facts({}, { m });
+  const out = await previewOne(concept(), f, s.d)
+    .then((r) => JSON.stringify(r), (e) => e.message);
+  assert.match(out, /gave no words of its own/);
+  assert.ok(!JSON.stringify(talksOfConcept(f)).includes('outcome'));
+});
+
 test('the independent seat\'s objection is confirmed by that seat, on '
   + 'its next reading', async () => {
   const talks = [];
   const c = { seat: 'marketing-strategist', reviews: [],
     talks: { talks, save: () => {} },
-    doc: { record: { envelope: { version: 1 } } } };
+    doc: { record: { envelope: { version: 1 },
+      body: { landingConcepts: [] } } } };
   const base = { job: 'INT-seat' };
   await hearConcept(c, { kind: 'review', directorOk: true,
     whole: ['The independent seat asks for changes: the hero'],

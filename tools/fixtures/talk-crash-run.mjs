@@ -22,7 +22,11 @@ async function record() {
   const { heldFile } = await import('../lib/talk-say.mjs');
   await settleWishes({ t: 'bad' }, { id: 'w/1',
     held: heldFile(at('talks', 'wish.json')),
-    say: async () => { throw new Error('no ruling is due'); },
+    // the director's own confirmation; no ruling is due here
+    say: async (_seat, system) => {
+      if (!system.includes('Confirm or not')) throw new Error('no ruling');
+      return JSON.stringify(verdict(true));
+    },
     check: async (p) => {
       if (p.t !== 'bad') paid('confirm');
       return p.t === 'good' ? [] : ['still wrong'];
@@ -127,7 +131,8 @@ async function loop() {
       return JSON.stringify(verdict(done));
     } });
   const got = await withUsage({ job: 'INT-crash', step: 'line',
-    role: 'copywriter', root: DIR }, () => generate(kit.job(),
+    role: 'copywriter', service: 'website', root: DIR },
+  () => generate(kit.job(),
     { config: kit.config(false), model, render: kit.fakeRender() }));
   fs.writeFileSync(at('out.txt'), got.content);
 }

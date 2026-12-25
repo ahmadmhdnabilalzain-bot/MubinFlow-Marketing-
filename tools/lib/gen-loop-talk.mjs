@@ -6,16 +6,18 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { onRoster, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, onRoster, settle,
+  talkProblems, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
     + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
     + 'what you now accept, or what is still open"}.',
-  rule: 'Rule on this talk: the reviewer and the maker did not agree. '
-    + 'Answer with your decision in a few lines.',
-  have: 'Say in one line that you have this ruling and what you now do.',
+  rule: `Rule on this talk: the reviewer and the maker did not agree. ${
+    RULE_ASK}`,
+  have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 TALK_FORM.ack = TALK_FORM.have;
 
@@ -30,7 +32,7 @@ export function verdict(text) {
 }
 
 /** The two seats of the talk: the job's maker and the reviewer. */
-function seatsOf(ctx) {
+export function seatsOf(ctx) {
   const { reviewers, makers } = ctx.cfg.talk;
   const maker = [ctx.job.madeBy, usageContext().role].find(onRoster)
     ?? makers[ctx.job.kind];
@@ -41,7 +43,7 @@ function seatsOf(ctx) {
 const ownWords = (id) => fs.readFileSync(
   new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
 
-const ruling = (id, body) => `--- you are ${id}, the manager above both `
+export const ruling = (id, body) => `--- you are ${id}, the manager above both `
   + `---\n${ownWords(id)}\n\n${body}`;
 
 /** The talk about one review's points. `tools.ask` and `tools.applied`
@@ -61,10 +63,11 @@ export async function reviewTalk(ctx, review, first, tools) {
   };
   const { maker, reviewer } = seatsOf(ctx);
   // the reviewer confirms with the craft pages it reviewed with (4zi)
+  const { service } = usageContext();
   const say = (seat, step, model, task) => withUsage({ role: seat,
-    step: `loop-talk-${step}` },
+    step: `loop-talk-${step}`, service },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
-  await settle(ctx.record.talks, {
+  const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker,
     // taken up, the answer on file stands: nothing new is opened
@@ -77,17 +80,21 @@ export async function reviewTalk(ctx, review, first, tools) {
       return `${row.outcome}: ${row.reason || what}`;
     },
     rule: async (t) => {
-      const words = await say(t.ruler, 'rule', ctx.models.review,
+      return say(t.ruler, 'rule', ctx.models.review,
         ruling(t.ruler, shown()));
-      if ((await mend(words)).outcome === 'refused') {
+    },
+    act: onNewWork(() => text, async (order) => {
+      if ((await mend(order)).outcome === 'refused') {
         throw new LoopRefusal('the ruling was not applied');
       }
-      return words;
-    },
+    }),
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
     save: () => save?.(text),
   });
+  if (unsettled(done)) {
+    throw new LoopRefusal(talkProblems([done]).join('; '));
+  }
   return text;
 }

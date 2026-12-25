@@ -9,6 +9,7 @@ import path from 'node:path';
 import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -40,6 +41,13 @@ async function run({ takes, lost }) {
     if (lost) throw new Error('the writer run failed');
     return { ...was, caption: { en: `${was.caption.en} ` } };
   };
+  // the director says yes only to a version with no fault listed
+  const verdict = (task) => {
+    const clean = JSON.parse(String(task).slice(String(task)
+      .lastIndexOf('\n\n') + 2)).faults.length === 0;
+    return JSON.stringify({ confirmed: clean, words: clean
+      ? 'I take this version.' : 'The buyer still does not take it.' });
+  };
   const { designed } = judgingDoors({ dir: () => dir, talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
@@ -50,7 +58,11 @@ async function run({ takes, lost }) {
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
-    talkSay: () => counted(async () => 'The second version goes.') });
+    talkSay: () => counted(async (_role, step, task) => {
+      if (step === 'read') return verdict(task);
+      return step === 'have' ? had('I have the ruling.')
+        : ruled('The second version goes.');
+    }) });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks };
 }

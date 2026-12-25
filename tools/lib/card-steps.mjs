@@ -14,6 +14,7 @@ import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { afreshAsk, askedAfresh } from './card-held.mjs';
+import { briefSource, cardSay } from './card-say.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
@@ -35,6 +36,8 @@ export const isCardStep = (order, step) => onCardPath(order)
 
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
+  // a dropped card's answer is prose, kept like any read one
+  if (q.channel === 'cards-drop') return Boolean(text?.trim());
   try {
     if (isRuleSystem(q.system)) {
       const got = jsonOf(text, 'the rule read');
@@ -80,8 +83,12 @@ async function cardsStep({ file, deps, jobNumber }) {
     return fail('failed', `concept-cards held: ${rec.reasons
       .join(' | ')}`);
   }
+  const held = await cardSay({ file, deps, jobNumber }, 'concept-cards',
+    'creative-director', body, briefSource(readOrder(file)));
+  if (held) return fail('failed', held);
   fileStep(file, 'concept-cards', { role: 'creative-director',
-    model: deps.models.cd, files: [doc], costUsd: rec.costUsd });
+    model: deps.models.cd, files: [doc], costUsd: rec.costUsd,
+    talks: rec.talks });
   return { ok: true, doc: { artifact: 'concept-cards', body } };
 }
 

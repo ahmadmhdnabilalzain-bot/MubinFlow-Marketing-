@@ -3,6 +3,7 @@
 // and the fake seams of a run (writer, image, floor judge). Nothing is
 // paid and no model or network is reached.
 import { standInReading } from './prompt-write.mjs';
+import { toTalk } from './had-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,13 +37,18 @@ export const verdict = (outcome, round = 1, matches = []) => ({
 /** The seams of a run: `prompts` the writer answers in turn (the last
  * repeats), `verdicts` the floor judge's in turn. `calls` counts them. */
 export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
-  png = PNG } = {}) {
+  png = PNG, says = 'The picture, as I read it.' } = {}) {
   const calls = { ask: 0, image: 0, floor: 0, tasks: [], refs: [],
     judged: [] };
   return { calls, d: {
     ask: async (q) => {
       if (q.review) return standInReading(q);
       const { task } = q;
+      const asked = `${q.system ?? ''}${task}`;
+      if (/"stands"|"confirmed"/.test(asked)) {
+        return { text: toTalk(asked, 'As the faults say.', false),
+          costUsd: 0, callId: 'stand-in-talk' };
+      }
       calls.tasks.push(task);
       return { text: prompts[Math.min(calls.ask++, prompts.length - 1)],
         costUsd: 0.05, callId: `writer-${calls.ask}` };
@@ -54,6 +60,8 @@ export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
     },
     floor: async (a) => {
       calls.judged.push(a);
+      // as the real floors do: the judge's own reply beside its verdict
+      if (says && a.out) fs.writeFileSync(`${a.out}.answers.txt`, says);
       return { ...verdicts[Math.min(calls.floor++, verdicts.length - 1)],
         round: a.round };
     } } };

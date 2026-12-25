@@ -11,7 +11,8 @@ import { shaderLines } from './library.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
-import { directorReview, lookSeats, pointsOf, ROUNDS } from './review.mjs';
+import { confirmedBy, directorReview, lookSeats, pointsOf, ROUNDS }
+  from './review.mjs';
 import { askJson, askSeat, DIRECTOR, MAKER, unfence } from './seat.mjs';
 
 export const IDS = ['a', 'b', 'c'];
@@ -134,7 +135,7 @@ function reader(ctx, briefs, work) {
 
 /** The talk on one direction's faults (app-look): its maker mends, the
  * director reads it again and alone confirms. */
-function mendOne(ctx, store, briefs, work, id, points, look) {
+function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
   const d = briefs.find((b) => b.id === id);
   return mendTalk(store.talks, { id: `${ctx.order.job}/direction-${id}/${
     sha(JSON.stringify(points)).slice(0, 8)}`, channel: 'app-look',
@@ -142,7 +143,27 @@ function mendOne(ctx, store, briefs, work, id, points, look) {
   look: async () => (await look()).faults[id],
   remake: async (list) => {
     work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
-  }, up: lookSeats(ctx), save: store.save });
+    return { version: sha(work[id].html), file: `direction-${id}` };
+  }, spent, save: store.save, up: lookSeats(ctx,
+    () => pictures(work).filter((p) => p.name.startsWith(
+      `direction-${id}-`))) });
+}
+
+const TALKS = 3;
+
+/** A talk for each direction the reading faults, and a further one for a
+ * new fault on it; the last allowed is ruled at once. `mend(id, faults,
+ * spent)` gives the talk back. */
+export async function talkFaults(look, mend) {
+  const talks = new Map();
+  const count = new Map();
+  for (;;) {
+    const { faults } = await look();
+    const id = IDS.find((x) => faults[x].length && !wasRuled(talks.get(x)));
+    if (!id) return talks;
+    count.set(id, (count.get(id) ?? 0) + 1);
+    talks.set(id, await mend(id, faults[id], count.get(id) >= TALKS));
+  }
 }
 
 /** The creative director's talks over the three. */
@@ -150,20 +171,16 @@ export async function judged(ctx, briefs, work) {
   const store = talksAt(path.join(dirOf(ctx.file), 'docs',
     'app-directions-talks.json'));
   const look = reader(ctx, briefs, work);
-  const talks = new Map();
-  for (;;) {
-    const { faults } = await look();
-    const id = IDS.find((x) => faults[x].length && !talks.has(x));
-    if (!id) break;
-    talks.set(id, await mendOne(ctx, store, briefs, work, id, faults[id],
-      look));
-  }
+  const talks = await talkFaults(look, (id, points, spent) => mendOne(ctx,
+    store, briefs, work, { id, points, spent }, look));
   const said = await look();
   const returned = [...talks.keys()];
   // a ruled fault stays advisory: the owner judges by picking
   const left = returned.filter((id) => wasRuled(talks.get(id)));
   keepHeld(ctx.file, said.faults);
-  return { points: pointsOf(returned, left), talks: store.talks,
+  const words = Object.fromEntries(returned.map((id) => [id,
+    confirmedBy(talks.get(id))]));
+  return { points: pointsOf(returned, left, words), talks: store.talks,
     shown: published(briefs, returned, said.shows) };
 }
 

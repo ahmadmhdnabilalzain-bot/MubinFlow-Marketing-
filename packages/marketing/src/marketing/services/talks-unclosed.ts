@@ -1,10 +1,12 @@
-// A talk task whose run ends without the move it owes is asked again, so
-// an open talk is never left with nobody asking: three turns, then the
-// team is told once by name and the talk stays held. Each such run is
-// marked on its record, so the count outlasts a crash.
+// A run that ends with the move still owed counts against the talk,
+// however it ended: the seat gets three turns with a talk in hand, then
+// the team is told once by name and the talk stays held. The talk ids
+// are on the run's record, so the count outlasts a crash and a change of
+// task.
 import { type MarketingTask } from "@payroll/contract";
 import { marketingTalkWaits } from "@payroll/engine/marketing";
 import type { MarketingNotify, MarketingStoreOps } from "../ports";
+import { marketingToldCut } from "./told-cut";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
 export const MARKETING_TALK_UNCLOSED = "ended with a talk still open";
@@ -22,12 +24,32 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 
-/** The runs of the task that ended without the move. */
-export async function marketingUnclosedRuns(ops: MarketingStoreOps,
-  task: MarketingTask): Promise<number> {
-  const l = await ops.list(task.client, "agent-run", (r) =>
-    r.task === task.id && r.errorData === MARKETING_TALK_UNCLOSED);
+/** A run's error text, marked with the talks it left owed. */
+export const marketingUnclosedMark = (ids: readonly string[],
+  why?: string) => marketingToldCut(`${MARKETING_TALK_UNCLOSED} `
+  + ids.join(" ") + (why ? `: ${why}` : ""), 500);
+
+/** The runs of the seat that left this talk owed. */
+async function turnsUsed(ops: MarketingStoreOps, client: string,
+  agent: string, talk: string): Promise<number> {
+  const l = await ops.list(client, "agent-run", (r) => r.agent === agent
+    && r.errorData?.startsWith(MARKETING_TALK_UNCLOSED) === true
+    && r.errorData.includes(talk));
   return l.ok ? l.records.length : 0;
+}
+
+/** The talks the task's agent owes a move: whether any turn has been
+ * used, and whether every one of them has used all its turns. */
+export async function marketingTalkTurns(ops: MarketingStoreOps,
+  task: MarketingTask) {
+  const talks = await marketingTalksOwed(ops, task);
+  const used: number[] = [];
+  for (const c of talks) {
+    used.push(await turnsUsed(ops, task.client, task.agent, c.id));
+  }
+  return { talks, begun: used.some((n) => n > 0),
+    spent: used.length > 0
+      && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
 
 /** Once the turns are used up, the team is told, once for each talk, by
@@ -36,10 +58,10 @@ export async function marketingTellUnclosed(
   p: { store: MarketingStoreOps; notify: MarketingNotify },
   client: string, taskId: string): Promise<void> {
   const t = await p.store.get(client, "task", taskId);
-  if (!t.ok || !marketingTalkTask(t.record)) return;
-  const turns = await marketingUnclosedRuns(p.store, t.record);
-  if (turns < MARKETING_TALK_UNCLOSED_TURNS) return;
-  for (const c of await marketingTalksOwed(p.store, t.record)) {
+  if (!t.ok) return;
+  const owed = await marketingTalkTurns(p.store, t.record);
+  if (!owed.spent) return;
+  for (const c of owed.talks) {
     await p.notify.put(client, { to: { kind: "operator" },
       kind: "operator-advice",
       refersTo: [c.id, `${c.asker}-with-${c.to}`],

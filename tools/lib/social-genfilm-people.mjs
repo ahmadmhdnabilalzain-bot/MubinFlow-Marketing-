@@ -50,9 +50,11 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   const got = await judged((f) => described(watch, f), file);
   if (got.youngest === 'nobody') return { believed: true };
   const a = await judged((s) => verdict(ask, model, s), got.seen);
-  if (!adultsSeen(got)) return { believed: false, change: ADULTS };
-  return { believed: a.believed, change: a.change || (a.tells ?? [])
-    .map((t) => `${t.where}: ${t.tell}`).join('; ') };
+  // `change` steers the remake; `words` are what a talk may quote
+  const words = a.change || (a.tells ?? [])
+    .map((t) => `${t.where}: ${t.tell}`).join('; ');
+  if (!adultsSeen(got)) return { believed: false, change: ADULTS, words };
+  return { believed: a.believed, change: words, words };
 };
 
 /** The real viewer and judge seat of an order. */
@@ -77,13 +79,14 @@ export async function shotsLookMade(made, d, keep) {
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
-    await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
       bytes: fs.readFileSync(s.file) });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
       why: v.change ?? '' })));
-    why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
+    why.push(`shot ${s.id} looks made: ${v.change ?? ''}${
+      ruled ? `; ruled: ${ruled}` : ''}`);
   }
   // `keep(shot, why)` says which refused takes stay paid for
   const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;

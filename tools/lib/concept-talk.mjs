@@ -1,14 +1,15 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
+import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
-const RULING = ' Begin with ACCEPT: (the document stands) or REJECT: (it '
+const RULING = ' stands true: the document stands; stands false: it '
   + 'is not filed).';
 const UNLIKE = /the judge rates the difference/;
 
@@ -19,14 +20,16 @@ export const MATTERS = {
     faults: (j) => (j.kind === 'gate' ? j.fix.filter((f) => UNLIKE.test(f))
       : []),
     read: (j) => j.approved || j.kind === 'review' },
-  review: { opener: 'creative-director',
+  // signed by the managing director: never the maker itself (5de)
+  review: { opener: 'managing-director',
     faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
     read: (j) => !!(j.approved || j.directorOk) },
   // the seat that wrote no direction (`c.seat`): its own matter
   independent: {
     faults: (j) => (j.independent?.ok === false
       ? [j.independent.text] : []),
-    read: (j) => !!j.independent },
+    read: (j) => !!j.independent,
+    passed: (j) => j.independent?.text },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -41,12 +44,21 @@ async function hearOne(c, j, name, base, deps) {
   const { id, open } = talkFor(c.talks.talks,
     `${base.job}/concept-${name}`, version);
   if (!faults.length && !(open && m.read(j))) return null;
-  const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
+  const said = faults.join('; ');
+  const file = `website-concept version ${version}`;
+  const answers = (c.doc.record.envelope.answers ?? [])
+    .map((a) => a.answer).filter(Boolean).join('; ');
+  const seats = { ...doorSeats(door(base, deps), RULING), act: null };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener ?? c.seat, answerer: MAKER, about: said,
-    save: c.talks.save,
-    read: async () => ({ settled: !faults.length, words: said }),
-    again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
+    opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
+    about: open ? undefined : said, fact: filedAs(version, file),
+    // content: the words of the call that was read, else the seat is asked
+    read: async (t) => {
+      if (faults.length) return { settled: false, words: said };
+      const own = m.passed?.(j);
+      return own ? { settled: true, words: own } : seats.reread(t);
+    },
+    again: laterAnswer(version, file, answers), ...seats });
 }
 
 /** Moves the matters this judgement touches. { accept } or { reject }
@@ -57,7 +69,11 @@ export async function hearConcept(c, j, base, deps) {
   const review = c.reviews.at(-1)?.abs;
   const talks = c.talks.talks.filter((t) =>
     t.id.startsWith(`${base.job}/concept-`));
-  if (review) {
+  // a run writes only in its own job folder: a review carried on from a
+  // copy's record stays as its own run left it
+  const elsewhere = review && c.dir
+    && path.relative(c.dir, path.resolve(review)).startsWith('..');
+  if (review && !elsewhere) {
     stampTalk(review,
       talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
   }
@@ -71,8 +87,7 @@ async function hearMatters(c, j, base, deps) {
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, c.doc.record.envelope.version)) continue;
     const ruling = t.turns.find((x) => x.kind === 'ruling').text;
-    return /^\s*ACCEPT/i.test(ruling) ? { accept: true }
-      : { reject: ruling };
+    return t.stands === false ? { reject: ruling } : { accept: true };
   }
   return null;
 }

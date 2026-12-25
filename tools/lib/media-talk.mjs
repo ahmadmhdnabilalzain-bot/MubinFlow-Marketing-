@@ -34,12 +34,12 @@ export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
   const lines = text.trim().split('\n').slice(-6).join(' ');
+  const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const talk = await judgeTalk(talks, {
     base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
-    opener: a.role, answerer: a.maker, about: `judge ${a.step}`,
-    answer: a.media.map((f) => path.basename(f)).join(', ') || a.step,
-    look: async () => ({ settled: !returned,
-      words: `${returned ? 'returned' : 'passed'}: ${lines}` }),
+    opener: a.role, answerer: a.maker, event: 'opener',
+    about: `Handed over for the ${a.step} judgement: ${files}.`,
+    look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say), save });
   return { talk, line: talkLine(talk) };
 }

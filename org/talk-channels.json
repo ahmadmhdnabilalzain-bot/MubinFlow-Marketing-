@@ -20,6 +20,7 @@
   {
    "id": "consult",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the asking agent",
@@ -34,6 +35,7 @@
   {
    "id": "escalation",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the agent that escalates",
@@ -44,6 +46,7 @@
   {
    "id": "alarm-up",
    "road": "app",
+   "about": "client",
    "gate": "app-delivery",
    "built": true,
    "opener": "account-manager, of an alarm not answered in time",
@@ -61,6 +64,7 @@
   {
    "id": "hand-over",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the receiver of a version",
@@ -71,12 +75,15 @@
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts",
     "tools/lib/hand-over.mjs",
+    "tools/lib/site-used.mjs",
+    "tools/lib/draft-say.mjs",
     "packages/marketing/src/marketing/services/toolhost-docs-read.ts"
    ]
   },
   {
    "id": "review-point",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the reviewer",
@@ -94,6 +101,7 @@
   {
    "id": "override",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the reviewer passed over",
@@ -113,6 +121,7 @@
   {
    "id": "return",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the signer that returns",
@@ -130,6 +139,7 @@
   {
    "id": "meeting-decisions",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "each attendee, asked for the chair's close",
@@ -144,6 +154,7 @@
   {
    "id": "meeting-action",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "the chair",
@@ -156,6 +167,7 @@
   {
    "id": "council",
    "road": "app",
+   "about": "client",
    "gate": "app-delivery",
    "built": true,
    "opener": "each seat of the council, on its own points",
@@ -175,6 +187,7 @@
   {
    "id": "floor-guide",
    "road": "app",
+   "about": "client",
    "gate": "floor-write",
    "built": true,
    "opener": "the checking seat that refuses",
@@ -195,6 +208,7 @@
   {
    "id": "team-queue",
    "road": "app",
+   "about": "client",
    "gate": "app-delivery",
    "built": true,
    "opener": "the seat whose matter it is",
@@ -219,6 +233,61 @@
    "answerer": "any agent of org/org.json it names",
    "confirm": "the asker: a SETTLED line of its own, or asks again",
    "sites": ["tools/lib/open-talk.mjs"]
+  },
+  {
+   "id": "make-judge",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the reviewer of the loop",
+   "answerer": "the maker",
+   "confirm": "the judge reads each new version: settled or open",
+   "sites": [
+    "tools/lib/made-talk.mjs",
+    "tools/lib/gen-loop-make.mjs",
+    "tools/lib/gen-loop.mjs"
+   ]
+  },
+  {
+   "id": "chat-reply",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the Opus reviewer of the reply",
+   "answerer": "the agent that replies",
+   "confirm": "the reviewer reads the changed reply before it is sent",
+   "rounds": 2,
+   "roundsWhy": "a client waits in a live chat: the manager rules after two",
+   "sites": [
+    "tools/lib/chat-talk.mjs",
+    "tools/lib/gen-loop-chat.mjs"
+   ]
+  },
+  {
+   "id": "templates-beat",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer",
+   "confirm": "the judge sees the mended template: settled or open",
+   "sites": [
+    "tools/templates-beat.mjs",
+    "tools/lib/pair-talk.mjs"
+   ]
+  },
+  {
+   "id": "interface-beat",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "web-developer",
+   "confirm": "the next blind verdict: settled or open",
+   "sites": [
+    "tools/interface-beat.mjs",
+    "tools/lib/pair-talk.mjs"
+   ]
   },
   {
    "id": "loop-review",
@@ -316,6 +385,7 @@
    "confirm": "the seat confirms the road taken",
    "sites": [
     "tools/lib/second-read.mjs",
+    "tools/lib/second-read-wiring.mjs",
     "tools/lib/visual-flow-commands.mjs",
     "tools/lib/picture-remake.mjs"
    ]
@@ -412,9 +482,9 @@
    "road": "tools",
    "gate": "tools",
    "built": true,
-   "opener": "the creative director",
+   "opener": "the managing director; the strategist on sameness",
    "answerer": "the concept makers",
-   "confirm": "the director confirms the five after the mend",
+   "confirm": "the opener reads the mended five: settled or not",
    "sites": [
     "tools/lib/make-concept-run.mjs",
     "tools/lib/concept-distinct-judge.mjs",
@@ -445,6 +515,33 @@
    ]
   },
   {
+   "id": "cards-drop",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "quality-reviewer or graphic-designer, who dropped",
+   "answerer": "the card writer",
+   "confirm": "the dropper: has the agreement, or takes the drop back",
+   "sites": [
+    "tools/lib/cards-drop-talk.mjs",
+    "tools/talk-probes/cards-drop.mjs"
+   ]
+  },
+  {
+   "id": "card-preview",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "quality-reviewer, the fact reader of a card preview",
+   "answerer": "generation-specialist, the prompt writer",
+   "confirm": "the reader reads the remade picture: settled or not",
+   "sites": [
+    "tools/lib/card-preview-run.mjs",
+    "tools/lib/card-preview-talk.mjs",
+    "tools/talk-probes/card-preview.mjs"
+   ]
+  },
+  {
    "id": "picture-judge",
    "road": "tools",
    "gate": "tools",
@@ -457,7 +554,6 @@
     "tools/lib/make-preview.mjs",
     "tools/lib/preview-run.mjs",
     "tools/lib/preview-talk.mjs",
-    "tools/lib/card-preview-run.mjs",
     "tools/lib/picture-fit.mjs",
     "tools/lib/cd-judge.mjs",
     "tools/lib/card-preview-command.mjs",
@@ -500,6 +596,7 @@
     "tools/lib/app-look/build.mjs",
     "tools/lib/app-look/review.mjs",
     "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
    ]
@@ -546,6 +643,7 @@
     "tools/lib/social-ideas-first.mjs",
     "tools/lib/social-buyer-profile.mjs",
     "tools/lib/social-film-script.mjs",
+    "tools/lib/social-film-talk.mjs",
     "tools/lib/social-order-wiring.mjs"
    ]
   },
@@ -604,7 +702,7 @@
    "built": true,
    "opener": "the creative director",
    "answerer": "the second viewer",
-   "confirm": "the director takes the reading or asks for another choice",
+   "confirm": "the director takes the reading; the checker confirms",
    "sites": [
     "tools/lib/screen-choice.mjs",
     "tools/lib/screen-choice-command.mjs"
@@ -665,6 +763,18 @@
    ]
   },
   {
+   "id": "guide-dropped",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the maker short of a guide",
+   "answerer": "the research seat",
+   "confirm": "the maker reads why the guide was dropped and the answer",
+   "sites": [
+    "tools/lib/gap-handover.mjs"
+   ]
+  },
+  {
    "id": "guide-research",
    "road": "tools",
    "gate": "tools",
@@ -676,6 +786,18 @@
     "tools/lib/action-gaps.mjs",
     "tools/lib/web-guide.mjs",
     "tools/lib/guide-audit.mjs"
+   ]
+  },
+  {
+   "id": "opening-note",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "creative-director",
+   "answerer": "generation-specialist",
+   "confirm": "the director reads how the writer uses the opening",
+   "sites": [
+    "tools/lib/opening-talk.mjs"
    ]
   },
   {
@@ -752,6 +874,7 @@
   {
    "id": "intake-review",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "account-manager",
@@ -767,6 +890,7 @@
   {
    "id": "floor-judge",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "creative-director",
@@ -791,6 +915,7 @@
   {
    "id": "arabic-approve",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "arabic-editor (editor and second reviewer)",
@@ -805,6 +930,7 @@
   {
    "id": "attempt-judge",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "quality-reviewer",
@@ -820,6 +946,7 @@
   {
    "id": "reader-panel",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "arabic-editor or gulf-reader (the reader)",
@@ -834,6 +961,7 @@
   {
    "id": "read-back-page",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "account-manager",
@@ -848,6 +976,7 @@
   {
    "id": "search-change-set",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "the senior seat",
@@ -862,6 +991,7 @@
   {
    "id": "ad-reading",
    "road": "app",
+   "about": "client",
    "gate": "ad-shown",
    "built": true,
    "opener": "the blind reader of an ad",
@@ -876,6 +1006,7 @@
   {
    "id": "intake-watch",
    "road": "app",
+   "about": "order",
    "gate": "app-reply",
    "built": true,
    "rounds": 1,
@@ -893,6 +1024,7 @@
   {
    "id": "lesson",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "each agent that proposed the lesson",
@@ -906,6 +1038,7 @@
   {
    "id": "build-review",
    "road": "app",
+   "about": "order",
    "gate": "app",
    "built": true,
    "opener": "the reviewer of the changed site",
@@ -915,12 +1048,15 @@
     "packages/marketing/src/marketing/services/job-adjust.ts",
     "packages/marketing/src/marketing/services/talks-s.ts",
     "tools/lib/adjust-check.mjs",
+    "packages/domain-connect/src/guide-talk.ts",
+    "packages/runner/src/guide-agents.ts",
     "tools/lib/delivery-cli.mjs"
    ]
   },
   {
    "id": "support",
    "road": "app",
+   "about": "client",
    "gate": "app",
    "built": true,
    "opener": "the seat that passes the matter up",
@@ -961,6 +1097,19 @@
    ]
   },
   {
+   "id": "concept-bar",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the blind judge of the bar test",
+   "answerer": "the editor, or the maker when director-led",
+   "confirm": "the judge lifts its narrowing or keeps it",
+   "sites": [
+    "tools/lib/concept-bar-talk.mjs",
+    "tools/talk-probes/concept-bar.mjs"
+   ]
+  },
+  {
    "id": "concept-edit",
    "road": "tools",
    "gate": "tools",
@@ -992,9 +1141,7 @@
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
     "tools/floor-social.mjs",
-    "tools/interface-beat.mjs",
     "tools/props-judge.mjs",
-    "tools/templates-beat.mjs",
     "tools/seat-sees-website-live.mjs",
     "tools/logo-live-run.mjs",
     "tools/lead/replay.mjs",
@@ -1249,6 +1396,8 @@
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
     "tools/talk-probes/people-judge.mjs",
+    "tools/talk-probes/chat-reply.mjs",
+    "tools/talk-probes/make-judge.mjs",
     "tools/talk-probes/studies-choice.mjs"
    ]
   },

@@ -29,16 +29,20 @@ async function viewOf(o, { bible, id, view, before, scene }) {
         role: 'The same person as image 1, unchanged: ' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
       keep: o.dir && ((t, v, turn) => keepTake(o.dir, t, v, turn)) });
-    await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask }).heard({
+    const order = await peopleTalks({ job: o.job, dir: o.dir,
+      ask: o.d?.ask }).heard({
       key: `view ${id} ${view.id}`, verdict: last.verdict,
       bytes: last.bytes ?? `${n}` });
     if (last.verdict.believed) return { ...last, id: view.id };
-    task = changeTask(task, last.prompt, last.verdict.change);
+    task = changeTask(task, last.prompt, order ?? last.verdict.change);
   }
+  const ruled = await peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask })
+    .spent({ key: `view ${id} ${view.id}` });
   files.drop?.();
   if (last.verdict.underage) throw new AgeRefused(
     'the casting may show someone under age');
-  throw new Error(`the ${view.id} view of the person was not accepted`);
+  throw new Error(`the ${view.id} view of the person was not accepted${
+    ruled ? `; the manager ruled: ${ruled}` : ''}`);
 }
 
 async function cast(o, character, scene) {

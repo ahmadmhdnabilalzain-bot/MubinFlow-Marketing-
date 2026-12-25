@@ -12,7 +12,7 @@ import path from 'node:path';
 
 const TABLE = 'packages/marketing/src/marketing/services/step-agents.ts';
 const GUIDE = 'packages/domain-connect/src/guide-build.ts';
-const ADJUST = 'packages/marketing/src/marketing/services/job-adjust.ts';
+const ADJUST = 'packages/marketing/src/marketing/services/job-launch.ts';
 const FLOOR = 'tools/lib/floor-run.mjs';
 
 const text = (root, f) => {

@@ -4,12 +4,9 @@
 // facts, the chosen idea and what the writer casts for it. The owner
 // approves the script before the film is made.
 import { adultsOnly, MIN_AGE } from './people-age.mjs';
-import { buyerFaults, buyerReader } from './social-buyer.mjs';
+import { buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
-import { loopConfig, loopModels } from './gen-loop-config.mjs';
-import { settle, talkProblems } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
   .filter((f) => f?.say);
@@ -127,10 +124,10 @@ export function scriptChecks(s, f) {
   ].filter(Boolean);
 }
 
-const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
+export const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
 
 // a caller on an order names each call's step and role by `door`
-const bare = (_step, _role, fn) => fn();
+export const bare = (_step, _role, fn) => fn();
 
 /** The buyer's reading of a script, as of any piece. */
 export const readScript = ({ ask, brief, script, door = bare }) => door(
@@ -167,61 +164,6 @@ export async function writeFilmScript({ ask, write, brief, onFile,
   return { ideas, script, reading, base };
 }
 
-const WRITER = 'copywriter';
-const DIRECTOR = 'creative-director';
-
-const seatSay = (ask, door) => (role, step, task) => door(
-  `social-script-${step}`, role, async () => (await ask({ channel: 'film-seats',
-    step: 'review', model: loopModels(loopConfig()).draft, system: '',
-    files: [], task })).text);
-
-// one mend on what the director still asks; a mend that breaks a rule
-// keeps the script, and the answer says so
-async function mended({ ask, write, brief, got, door }, asks) {
-  const f = filmOrder(brief);
-  const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
-    + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
-    + `the rest: ${asks}`;
-  const script = read(await write(task));
-  const why = scriptChecks(script, f);
-  if (why.length) {
-    got.mendRefused = why;
-    return `The script stands: the mend broke ${why.join('; ')}`;
-  }
-  got.first ??= got.script;
-  got.firstReading ??= got.reading;
-  got.script = script;
-  got.reading = await readScript({ ask, brief, script, door });
-  return `Mended script: ${JSON.stringify(script)}`;
-}
-
-/** Why the script's talk still holds the frames and the page. */
-export const scriptHolds = (got) => talkProblems(got?.talks);
-
-/** The creative director reads as the buyer and the copywriter mends,
- * until the director says it is settled (the film-seats talk). Kept in
- * `got.talks`; `save()` files `got` after each move. With no reading (no
- * whole positioning) nobody has asked anything. */
-export async function settleScript(a) {
-  const { got, door = bare, save } = a;
-  if (!got.reading) return got;
-  got.talks ??= [];
-  const say = seatSay(a.ask, door);
-  await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),
-    channel: 'film-seats', opener: DIRECTOR, answerer: WRITER,
-    about: 'Read the script as its buyer',
-    answer: JSON.stringify(got.script), save,
-    read: async () => {
-      const faults = buyerFaults(got.reading);
-      return { settled: !faults.length, words: faults.join('; ')
-        || `Taken: ${got.reading.offered || 'the script stands'}` };
-    },
-    again: (asks) => mended({ ...a, door }, asks),
-    ...bossTalk(say) });
-  return got;
-}
-
-
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */
 export async function reviseScript({ ask, write, brief, got, notes,
@@ -244,7 +186,7 @@ export async function reviseScript({ ask, write, brief, got, notes,
   }
   for (const x of script.shots) adultsOnly(x.still ?? '');
   const reading = await readScript({ ask, brief, script, door });
-  return { ...got, script, reading, before: got.script };
+  return { ...got, script, reading, before: got.script, unread: true };
 }
 
 /** Each printed figure names the filed fact it comes from, as its group

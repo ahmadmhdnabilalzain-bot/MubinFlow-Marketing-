@@ -22,6 +22,7 @@ const v = (verdict, extra = {}) => ({ verdict, reasons: [verdict], ...extra });
 const st = (stance) => ({ stance, reasons: [stance] });
 const took = () => ({ settled: true, words: 'I take the decision.' });
 const words = () => ({ words: 'This is what I did.' });
+const yes = () => ({ confirmed: true, words: 'I have it.' });
 const open = (talks) => talks.filter((t) => t.state !== 'confirmed');
 
 test('4rd: a seat sends it back with reasons, then approves', async () => {
@@ -29,7 +30,8 @@ test('4rd: a seat sends it back with reasons, then approves', async () => {
   const r = await approve({ artifact: A, matrix, agents,
     rework: async (a, reasons, seat) => sent.push({ a, reasons, seat }),
     ask: script({ 'review:creative-director': [
-      v('return', { reasons: ['the story is thin'] }), v('approve')] }) });
+      v('return', { reasons: ['the story is thin'] }), v('approve')],
+    'answer:graphic-designer': [words()] }) });
   assert.equal(r.status, 'signed-off');
   assert.equal(r.by, 'creative-director');
   assert.deepEqual(sent, [{ a: A, reasons: ['the story is thin'],
@@ -99,8 +101,11 @@ test('4rd: doubt escalates; three returns escalate', async () => {
     'confirm:creative-director': [took()] }) });
   assert.equal(d.by, 'managing-director');
   const t = await approve({ artifact: A, matrix, agents, ask: script({
-    'review:creative-director': [v('return'), v('return'), v('return')],
-    'review:managing-director': [v('approve')] }) });
+    // the fourth is its closing read of the last remake
+    'review:creative-director': [v('return'), v('return'), v('return'),
+      v('approve')],
+    'review:managing-director': [v('approve')],
+    'answer:graphic-designer': [words(), words(), words()] }) });
   assert.equal(t.by, 'managing-director');
   assert.equal(t.records.filter((x) => x.kind === 'return').length, 3);
   assert.match(t.records.find((x) => x.kind === 'escalation').reasons[0],
@@ -114,9 +119,9 @@ test('4rd: the final seat decides; three returns hold it', async () => {
       v('return'), v('return'), v('return')],
     // the maker says what it made of each of the three remakes
     'answer:performance-lead': [words(), words(), words(), words()],
-    'rule:managing-director': [words()],
-    'have:managing-director': [words()],
-    'have:performance-lead': [words()] }) });
+    'rule:managing-director': [{ stands: true, ...words() }],
+    'have:managing-director': [yes()],
+    'have:performance-lead': [yes()] }) });
   assert.equal(r.status, 'held');
   assert.equal(r.by, 'managing-director');
   assert.ok(r.records.every((x) => agents.includes(x.decidedBy)));

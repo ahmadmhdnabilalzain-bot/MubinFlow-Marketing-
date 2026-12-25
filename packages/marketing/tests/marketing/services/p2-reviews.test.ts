@@ -13,6 +13,8 @@ import {
 import {
   CLIENT, PERIOD, getDoc, m2aRig, runFor, said, storeDoc, submission,
 } from "./m2a-kit";
+import { moveOf } from "./talk-kit";
+import { talks } from "./talk-share-b-kit";
 
 const ART = "win-plan";
 const WHO: string[] = [...MARKETING_ARTIFACTS.find((a) => a.id === ART)!
@@ -168,8 +170,32 @@ describe("four reviewers, one blocking point and two notes each", () => {
     }, 120_000);
 });
 
+const ok = (a: { ok: boolean; message?: string }) =>
+  expect(a.ok, a.message).toBe(true);
+
+/** The talk on a point of the third return: the manager rules on it, and
+ * the other side confirms the ruling. Who opened the talk and decided it
+ * confirms nothing of their own. */
+async function ruled(r: Rig, point: string) {
+  const find = async () => (await talks(r, "return")).find(
+    (t) => t.question.startsWith(`${point}:`))!;
+  const t = await find();
+  expect(t.ruler).toBe("managing-director");
+  ok(await (await moveOf(r, t.id, t.ruler!)).host.call("consult_answer",
+    { client: CLIENT, consult: t.id, answer: "Give the basis, it stands." }));
+  expect((await find()).state).not.toBe("confirmed");
+  for (const who of [t.asker, t.to]) {
+    const a = await (await moveOf(r, t.id, who)).host.call("talk_close",
+      { client: CLIENT, talk: t.id, settled: true,
+        words: "I have the ruling." });
+    const own = who === t.asker && who === t.ruler;
+    expect(a.ok, a.ok ? "" : a.message).toBe(!own);
+  }
+  expect((await find()).state).toBe("confirmed");
+}
+
 describe("a point kept not fixed twice", () => {
-  it("gives the step to the signer, and a third return escalates",
+  it("gives the step to the signer; a third return is ruled on",
     async () => {
       const r = await rig();
       for (const [i, w] of WHO.entries()) {
@@ -195,8 +221,8 @@ describe("a point kept not fixed twice", () => {
       for (const w of WHO) {
         const own = w === WHO[0];
         expect((await review(r, w, 3, { touches: [SUM],
-          ...(own ? { closes: [{ point: "k1", how: "not-fixed" }] }
-            : {}) })).ok).toBe(true);
+          ...(own ? { closes: [{ point: "k1", how: "not-fixed",
+            words: "Still no basis." }] } : {}) })).ok).toBe(true);
       }
       expect((await decide(r, 3, "return", [{ item: "Fix k1 first",
         owner: MAKER }], ["s2-1"])).ok).toBe(true);
@@ -205,6 +231,7 @@ describe("a point kept not fixed twice", () => {
       await revise(r, 3, [SUM], ["k1", "s3-1"]);
       expect((await env(r, 4)).returns).toBe(3);
       expect(await stepsOf(r)).toEqual(["sign-off managing-director v4"]);
+      await ruled(r, "s3-1");
     }, 120_000);
 });
 

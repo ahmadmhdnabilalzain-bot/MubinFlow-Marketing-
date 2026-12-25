@@ -13,7 +13,9 @@ import { reglossedBody } from './site-copy-gloss.mjs';
 import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems, unsettled }
+  from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -114,26 +116,30 @@ async function reading({ ctx, f, body, kept, first }, t) {
   return { settled: a.settled, words: a.words };
 }
 
-const words = async (ctx, f, role, move, task) => (await seatRepaired(ctx,
+const FORMS = { rule: ` ${RULE_ASK}`, have: '' };
+
+/** A seat's whole answer to one move of the talk; it must give words. */
+const answered = (ctx, f, role, move, task) => seatRepaired(ctx,
   { role, step: `arabic-talk-${move}-${role}`, facts: f, task,
-    system: `${talkSystem(role, move)} Answer one JSON object {"words"}.` },
+    system: `${talkSystem(role, move)}${FORMS[move]}` },
   (a) => (String(a.words ?? '').trim() ? []
-    : [{ field: 'words', fault: 'is empty' }]))).words;
+    : [{ field: 'words', fault: 'is empty' }]));
 
 function talkOf(run) {
   const { ctx, f, kept, save, first: lines } = run;
   return { id: `arabic-pass:${run.key}`, channel: 'arabic-pass',
-    opener: WRITER, answerer: ARABIC_SEAT,
+    opener: WRITER, answerer: ARABIC_SEAT, event: 'answerer',
     about: `the Arabic of ${lines.length} lines says what was meant`,
     answer: JSON.stringify(lines), save, read: (t) => reading(run, t),
     again: (_open, t) => mend(run, t),
     rule: async (t) => {
-      const said = await words(ctx, f, t.ruler, 'rule',
+      return answered(ctx, f, t.ruler, 'rule',
         JSON.stringify({ turns: t.turns, open: kept.open }));
-      await mend(run, t, `The ruling, which you follow: ${said}`);
-      return said;
     },
-    have: (who, t) => words(ctx, f, who, 'have',
+    act: onNewWork(() => pieces(run.body), async (order, t) => {
+      await mend(run, t, `The ruling, which you follow: ${order}`);
+    }),
+    have: (who, t) => answered(ctx, f, who, 'have',
       `--- the ruling ---\n${t.answer}`) };
 }
 
@@ -148,7 +154,8 @@ export async function confirmArabic(ctx, f, body, was) {
   const file = path.join(ctx.cacheDir, `talk-arabic-${key}.json`);
   const kept = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { talks: [], open: [], mended: {} };
+    : { open: [], mended: {} };
+  kept.talks ??= [];
   const next = structuredClone(body);
   for (const [id, ar] of Object.entries(kept.mended)) put(next, id, ar);
   const save = () => {
@@ -156,8 +163,9 @@ export async function confirmArabic(ctx, f, body, was) {
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
   };
   try {
-    await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,
-      body: next }));
+    const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
+      first, body: next }));
+    if (unsettled(done)) throw new Error('the Arabic talk holds');
   } catch (e) {
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });

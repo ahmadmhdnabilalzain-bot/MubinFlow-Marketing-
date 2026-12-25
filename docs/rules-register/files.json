@@ -24385,6 +24385,21 @@
    ]
   },
   {
+   "id": "packages/domain-connect/src/guide-talk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A round the reviewer never read (the draft or the call ",
+    "failed). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/domain-connect/src/guide-task.ts",
    "rules": 2,
    "kinds": "all",
@@ -26893,7 +26908,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talks-resume.test.ts"
+    "packages/engine/tests/marketing/talk-top.test.ts"
    ]
   },
   {
@@ -29623,11 +29638,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/memory/store.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Each client has its own lock, so one client's ",
-    "transaction never"
+    "transaction never ⏎ * when they were made, so the rules on ",
+    "new talks do not judge them. */"
    ],
    "check": "code",
    "evidence": [
@@ -29961,6 +29977,21 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/store.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/talk-rule.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What a Store refuses of a new record about a talk, ",
+    "whoever writes it,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31511,6 +31542,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/job-of.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// made from. Named only where they agree: a number is ",
+    "never guessed."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/job.ts",
    "rules": 4,
    "kinds": "all",
@@ -32681,12 +32727,27 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
     "order never ⏎ /** Why the rows of a hand-in do not speak ",
     "for each document used. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talks-before.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a confirmation. The old \"answered\" was never confirmed ",
+    "by its asker, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32759,11 +32820,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// an ended, cancelled or finished task never ends or ",
-    "strands a talk."
+    "strands a talk. ⏎ /** A question from before the talk ",
+    "rule, never confirmed, asked anew"
    ],
    "check": "code",
    "evidence": [
@@ -32779,11 +32841,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* refuses delivery, or null. A talk that tells no order ",
-    "holds every"
+    "holds every ⏎ * log says which: false, for the caller to ",
+    "refuse. */"
    ],
    "check": "code",
    "evidence": [
@@ -33155,11 +33218,12 @@
     "effort row of the task just done; the host's, never an ",
     "agent's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/talk-share-a",
+     "-around.test.ts"
+    ]
    ]
   },
   {
@@ -37270,7 +37334,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/council-host.test.ts",
-    "packages/runner/tests/talk-turn.test.ts"
+    "packages/runner/tests/talk-roster.test.ts"
    ]
   },
   {
@@ -37285,7 +37349,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/knowledge.test.ts",
-    "packages/runner/tests/tool-subsets.test.ts"
+    "packages/runner/tests/talk-roster.test.ts"
    ]
   },
   {
@@ -44275,11 +44339,9 @@
     "* read. A platform never read has its first day tried as ",
     "the start. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/figures-post-job.test.ts"
    ]
   },
   {
@@ -80059,7 +80121,7 @@
   },
   {
    "id": "skills/managing-director/SKILL.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- \"the hours do not match\", \"margin this month\", \"budget ",
@@ -80290,12 +80352,11 @@
   },
   {
    "id": "skills/managing-director/frameworks/consult-answer.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Your `consult_answer` is at most 600 characters (protocol ",
-    "section 9b). ⏎ The host refuses a longer one, and a ",
-    "refused answer leaves the colleague"
+    "document by its reference, never paste it. ⏎ 4. Say what ",
+    "you do not know in a few words. If the matter needs a"
    ],
    "check": "review",
    "reasonKey": "guidance",

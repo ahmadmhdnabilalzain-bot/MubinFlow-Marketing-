@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
 
 const DIRECTOR = 'creative-director';
 const WRITER = 'copywriter';
@@ -52,6 +52,27 @@ async function mend(record, next, io, why = '') {
     record.refused[name] ?? next[pick(next, name)]));
 }
 
+const same = (a) => a.replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** Whether a ruling has settled this fault of this page. */
+export const isSettled = (record, page, fault) => (record.settled ?? [])
+  .some((s) => s.page === page && same(s.fault) === same(fault));
+
+/** Once a talk holds its ruling, the faults it was about are settled: kept
+ * in full here, since a talk's question is cut short. */
+function noteSettled(record, id) {
+  const t = record.talks.find((x) => x.id === id);
+  if (!t?.turns.some((x) => x.kind === 'ruling')) return;
+  for (const [page, { faults }] of Object.entries(record.open)) {
+    for (const fault of faults) {
+      if (!isSettled(record, page, fault)) {
+        record.settled.push({ page, fault });
+      }
+    }
+    delete record.rounds[page];
+  }
+}
+
 /** The director's own reading of the pages sent back. */
 async function reading(record, next, io) {
   const sent = Object.keys(record.open).map((n) => next[pick(next, n)]);
@@ -66,28 +87,41 @@ async function reading(record, next, io) {
 
 /** Runs the step's talk to its confirmation. `record.open`: the pages
  * sent back and their faults; `next`: every page as it now stands. */
+// a new fault on a new version is a further round: the third is ruled
+const PAGE_ROUNDS = 3;
+const spent = (record) => Object.keys(record.open ?? {}).some((name) =>
+  record.rounds?.[name] >= PAGE_ROUNDS);
+
 export async function copyTalk(record, next, io) {
-  const waiting = record.talks.find((t) => t.state !== 'confirmed');
+  const waiting = record.talks.find(unsettled);
   if (Object.keys(record.open).some((n) => pick(next, n) < 0)) {
     throw new Error('review: a page with an open talk was not named: '
       + Object.keys(record.open).join(', '));
   }
-  await settle(record.talks, {
-    id: waiting?.id ?? `copy-review:${record.talks.length + 1}`,
+  record.settled ??= [];
+  record.rounds ??= {};
+  const id = waiting?.id ?? `copy-review:${record.talks.length + 1}`;
+  await settle(record.talks, { id,
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
+    spent: spent(record),
     about: JSON.stringify(record.open),
     answer: JSON.stringify(Object.keys(record.open).map((n) =>
       record.refused[n] ?? next[pick(next, n)])),
     read: () => reading(record, next, io),
     again: () => mend(record, next, io),
     rule: async (t) => {
-      const words = await io.rule(t.ruler, JSON.stringify({ turns: t.turns,
-        faults: record.open }));
-      await mend(record, next, io, `The ruling, which you follow: ${words}`);
-      return words;
+      return io.rule(t.ruler, `${JSON.stringify({ turns: t.turns,
+        faults: record.open })}\n${RULE_ASK}`);
+    },
+    act: async (order) => {
+      await mend(record, next, io, `The ruling, which you follow: ${order}`);
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
-    save: () => io.save?.(record, next),
+    save: () => {
+      noteSettled(record, id);
+      io.save?.(record, next);
+    },
   });
 }
 

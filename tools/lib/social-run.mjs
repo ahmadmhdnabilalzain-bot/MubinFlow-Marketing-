@@ -17,6 +17,10 @@ export async function openRun({ records, folder, say, wiring = {},
   const { socialOrderJobs } = await import(`${WS}social-order.ts`);
   const { JOBS } = await import(`${WS}jobs-table.ts`);
   const { SERVICE_DEFAULTS } = await import(`${WS}settings.ts`);
+  // the delivery gate reads the client's talks: this host's own store
+  const { marketingMemoryStore } = await import(
+    '../../packages/marketing/src/marketing/memory/store.ts');
+  const talks = marketingMemoryStore();
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const wired = await socialOrderWiring({ records, base: folder,
     // the agency's one profile, never a second book of its facts (4zq)
@@ -32,6 +36,7 @@ export async function openRun({ records, folder, say, wiring = {},
     ports: { socialOrders: wired.ports }, host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: (...a) => talks.list(...a),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };

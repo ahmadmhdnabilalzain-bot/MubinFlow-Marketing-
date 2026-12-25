@@ -11,6 +11,7 @@ import { shapePicture, standInGuide, standInIdea } from
   './lib/logo-symbol-sample.mjs';
 import { config } from './lib/pre-make.mjs';
 import { config as loop, emptyReview } from './lib/gen-loop-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 /** The loop's seats: the draft answers `draft`, the review adjusts
  * nothing. `calls` collects every ask. */
@@ -79,7 +80,8 @@ test('the lettering is picked by one seat and judged on the drawing',
     const pick = (c) => `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
       + '"why":"it suits the name well"}';
     const ask = seats((c) => (c.files?.length
-      ? '{"verdict":"approve","reasons":[]}' : pick(c)), calls);
+      ? '{"verdict":"approve","reasons":["it reads at once"]}'
+      : pick(c)), calls);
     const got = await letterPort({ d: { ask, loop: loop(false) } })({
       name: 'Mira', face: 'poppins', about: 'a cafe' });
     assert.equal(got.ok, true, got.faults?.join());
@@ -93,8 +95,10 @@ test('the lettering is picked by one seat and judged on the drawing',
 test('a lettering the judge does not clearly approve fails closed',
   async () => {
     const ask = (c) => (c.files?.length ? 'nice'
-      : c.task.startsWith('Rule on') ? '{"proceed":false,"words":"no"}'
-      : c.task.startsWith('Say in one') ? 'I have it.'
+      : c.task.startsWith('Rule on') ? ruled('no', false)
+      : c.task.startsWith('Say whether') ? had('I have it.')
+      : c.task.includes('"settled"')
+        ? '{"settled":false,"words":"It does not read."}'
       : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
         + '"why":"it suits the name well"}');
     const got = await letterPort({ d: { ask: seats(ask, []),
