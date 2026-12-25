@@ -686,7 +686,7 @@
   },
   "social-content/craft": {
    "files": 1502,
-   "bytes": 9796726
+   "bytes": 9796714
   },
   "seo-geo/craft": {
    "files": 886,
@@ -11948,9 +11948,9 @@
     "skill-matrix-social-media-manager.md": [
      "Skill matrix: the social media manager",
      "Version 3, 2026-12-11 (rewritten in round 56 ag...",
-     "38465238f643fafa",
+     "ad52d02b106c0893",
      "craft",
-     19432
+     19420
     ],
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",

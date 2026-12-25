@@ -210,7 +210,7 @@ test('4dg: a README that drops "no code copied" is named', () => {
 
 // ---- 4dr: a standing rhythm per client, the five meetings ----
 const RHYTHM = { 'client-update': 'weekly', 'status-report': 'weekly',
-  'client-report': 'monthly', 'account-plan': 'quarterly' };
+  'client-report': 'monthly' };
 export function rhythmProblems(src, artifacts) {
   const e = [];
   for (const [id, cadence] of Object.entries(RHYTHM)) {
@@ -339,6 +339,8 @@ const PAID = new RegExp(['api\\.envato\\.com', 'elements\\.envato\\.com',
 export function subscriptionProblems(src) {
   return src.list().filter((f) => /^(packages|apps|tools|org)\//.test(f)
     && /\.(ts|tsx|mjs|json|py|sh)$/.test(f) && !/rules-u06/.test(f)
+    // the word test's list quotes kept lines and reaches nothing
+    && f !== 'tools/lib/five-services-allowed.json'
     // these tests name the services to prove the readers refuse them
     && !/^packages\/web-(capture|read)\/tests\//.test(f))
     .filter((f) => PAID.test(src.read(f)))

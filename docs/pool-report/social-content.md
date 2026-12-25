@@ -6,10 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-50 commits touched the pool's map, scope, cards or door in the last day:
+53 commits touched the pool's map, scope, cards or door in the last day:
+- Rename the subject id in the newest ingest records [skip ci]
+- Cut unsold services from the protocol and standards [skip ci]
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
 - Regenerate after the joins; keep register kinds under 80 [skip ci]
-- Remove words and code for services no longer sold (work in progress) [skip
-  ci]
 - Call the held subject pictures-and-video [skip ci]
 - Retire 4so's talent exception under 5di [skip ci]
 - Clear removed-service words from packs and exams; allow exact lines [skip
@@ -18,10 +20,6 @@ measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 - Join the newer share heads; mend a comma in two form tests [skip ci]
-- Join the shares; drop the map rows of removed pack files [skip ci]
-- Bring the marketing, pilot, runner and signup tests to the five services
-  [skip ci]
-- Retire rows and references of the removed knowledge files [skip ci]
 
 Ingest journal: 976 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.

@@ -113,8 +113,8 @@ export const ANSWERS = {
         + "detail; I dislike gold gradients."],
       [/anyone|besides|see the routes|answer/i, "My sister Hessa "
         + "sees the routes too; we both answer within a day."],
-      [/file|types|print|screen|signage/i, "Print, screen and "
-        + "signage files, plus one for a rubber stamp."],
+      [/file|types|print|screen/i, "Print and screen "
+        + "files, plus one for a rubber stamp."],
       [/date|need the final|when/i, "We need the final logo by "
         + "Sunday 31 January 2027."],
       [/licen|permit|trade licence|register/i, "The name matches our "

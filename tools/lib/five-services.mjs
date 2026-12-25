@@ -192,8 +192,24 @@ function fileProblems(file, lines, rows, reasons) {
   return [...left.map((l) => `${file}: not listed: ${l}`), ...gone];
 }
 
+/** The list with every key ending in "*" put under the one file it
+ * starts: a path too long for a line of the list is cut that way. */
+export function fullKeys(files, names) {
+  const out = {};
+  const bad = [];
+  for (const [key, rows] of Object.entries(files)) {
+    const hits = key.endsWith('*')
+      ? names.filter((n) => n.startsWith(key.slice(0, -1))) : [key];
+    if (hits.length === 1) out[hits[0]] = [...(out[hits[0]] ?? []), ...rows];
+    else bad.push(`${key}: stands for ${hits.length} files`);
+  }
+  return { files: out, bad };
+}
+
 export function listProblems(found, { reasons, files }) {
-  const names = [...new Set([...Object.keys(found), ...Object.keys(files)])];
-  return names.flatMap((f) =>
-    fileProblems(f, found[f] ?? [], files[f] ?? [], reasons));
+  const full = fullKeys(files, Object.keys(found));
+  const names = [...new Set([...Object.keys(found),
+    ...Object.keys(full.files)])];
+  return [...full.bad, ...names.flatMap((f) =>
+    fileProblems(f, found[f] ?? [], full.files[f] ?? [], reasons))];
 }

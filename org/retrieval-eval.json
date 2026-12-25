@@ -193,7 +193,7 @@
    "service": "pictures-and-video",
    "role": "film-editor",
    "task": [
-    "Edit a UGC-style testimonial video for a skincare shop: ",
+    "Edit a client testimonial video for a skincare shop: ",
     "cut, Arabic and English captions, sound levels and ",
     "vertical formats."
    ],
