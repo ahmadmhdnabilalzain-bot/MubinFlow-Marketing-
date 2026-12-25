@@ -2,6 +2,7 @@
 // the bar judge). Only the parts it faults go back to their maker; the
 // words of a fault are kept under private/, never in the pushed order.
 import { upSeats, agentSeat } from '../talk-seats.mjs';
+import { FORM } from '../talk-say.mjs';
 import { askJson, askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
@@ -14,11 +15,17 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
   + 'with one JSON object only.';
 
 /** The seat above director and maker, and each side's word that it has
- * the ruling, on this order's own door and meter. */
-export const lookSeats = (ctx) => upSeats(async (role, task, _, check) => {
+ * the ruling, on this order's own door and meter. Whoever confirms the
+ * work is shown `pictures()`; with none, nothing is confirmed. */
+export const lookSeats = (ctx, pictures) => upSeats(async (role, task) => {
+  const files = task.includes(FORM.confirm) ? await pictures?.() : [];
+  if (!files) throw new Error('talk: no picture to confirm');
+  if (task.includes(FORM.confirm) && !files.length) {
+    throw new Error('talk: no picture to confirm');
+  }
   const { system } = await agentSeat(role);
-  return askSeat(ctx, { step: `app-talk-${role}`, role, system, task,
-    judging: true, check });
+  return askSeat(ctx, { step: `app-talk-${role}`, role, system, task, files,
+    judging: true });
 });
 
 /** { id: [fault] } for the parts named; an empty list passes. */
