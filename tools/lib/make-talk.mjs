@@ -8,7 +8,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
@@ -36,7 +36,7 @@ const idOf = (c) => `${c.artifact}/sign-off/${c.signer}`;
 function mine(talks, c) {
   const all = talksUnder(talks, idOf(c));
   const last = all.at(-1);
-  if (last && last.state !== 'confirmed') return { id: last.id, open: true };
+  if (last && unsettled(last)) return { id: last.id, open: true };
   return { id: all.length ? `${idOf(c)}#${all.length + 1}` : idOf(c),
     open: false };
 }
