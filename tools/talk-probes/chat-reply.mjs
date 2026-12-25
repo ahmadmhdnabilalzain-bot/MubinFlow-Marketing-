@@ -12,7 +12,9 @@ const points = JSON.stringify({ adjustments: [{ what: 'shorter',
 async function run(settled) {
   const rec = [];
   const ask = counted(async (a) => {
-    let text = 'the answer';
+    // told the ruling, the maker comes back with a new reply: new work
+    let text = JSON.stringify(a).includes('Say it shorter.')
+      ? 'the short answer' : 'the answer';
     if (a.system?.startsWith('Confirm or not')) {
       text = JSON.stringify({ settled, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;

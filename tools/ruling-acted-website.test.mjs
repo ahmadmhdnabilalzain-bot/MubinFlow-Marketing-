@@ -52,7 +52,8 @@ async function gate(stands) {
     if (move === 'have') return had('My line on it.');
     if (move === 'mend') {
       if (task.includes(ORDER)) orders.push(task);
-      return '{"lines":[{"id":"a","ar":"سطر"}]}';
+      const ar = task.includes(ORDER) ? 'سطر أوضح' : 'سطر';
+      return JSON.stringify({ lines: [{ id: 'a', ar }] });
     }
     return '{"settled":false,"words":"No.","open":[{"id":"a","why":"x"}]}';
   };

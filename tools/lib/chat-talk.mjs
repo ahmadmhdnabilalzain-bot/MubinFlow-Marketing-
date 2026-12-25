@@ -7,7 +7,8 @@ import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { settle, talksAt, unsettled } from './talks.mjs';
+import { settle, talkProblems, talksAt, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
@@ -47,7 +48,7 @@ export async function replyTalk(o) {
     text = a.text;
     return a;
   };
-  await settle(talks, {
+  const done = await settle(talks, {
     id: `${ctx.job ?? 'chat'}/reply`, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
@@ -55,15 +56,18 @@ export async function replyTalk(o) {
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
-    act: async (order) => {
+    act: onNewWork(() => text, async (order) => {
       if ((await adjust(order)).refused) {
         throw new LoopRefusal('the ruling was not applied to the reply');
       }
-      return { event: 'The ruling was applied.' };
-    },
+    }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
   });
+  // a reply the talk still holds is not sent
+  if (unsettled(done)) {
+    throw new LoopRefusal(talkProblems([done]).join('; '));
+  }
   return { text };
 }
