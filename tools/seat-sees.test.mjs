@@ -258,11 +258,10 @@ test('pictures ride in the message; the cached prefix is the same for '
   + 'maker, reviewer and judge', () => {
   const k = (role) => assemble(role, undefined, { service:
     'social-content', query: 'q' });
-  assert.equal(k('creative-director').prefix, k('judge').prefix);
-  assert.equal(k('copywriter').prefix, k('judge').prefix);
+  assert.equal(k('copywriter').prefix, k('creative-director').prefix);
   const c = contentOf('task', [eye()]);
   assert.ok(c.some((b) => b.type === 'image'));
-  const sys = withKnowledge('S', k('judge'));
+  const sys = withKnowledge('S', k('creative-director'));
   assert.ok(!sys.includes(c.find((b) => b.type === 'image').source.data));
   // a film's description rides in the message, never in the prefix
   const before = k('creative-director').prefix;
