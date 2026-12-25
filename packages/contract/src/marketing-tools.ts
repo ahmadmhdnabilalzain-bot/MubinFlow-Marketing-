@@ -451,8 +451,9 @@ export const MARKETING_TOOLS = {
       + "cap-perf-starter, cap-physics-starter, cap-scrollseq-starter, "
       + "cap-transitions-starter, domgl-starter, imagery-starter, "
       + "kinetic-starter, micro-starter, spatial-starter; install "
-      + "allowlisted packages; build; preview, which gives a pv_ id to use as the "
-      + "address of site_look, web_capture, site_check or site_speed. "
+      + "allowlisted packages; build; preview, which gives a pv_ id to use "
+      + "as the address of site_look, web_capture, site_check or "
+      + "site_speed. "
       + "Web developer only." },
   site_speed: { input: MarketingSiteSpeedInput,
     description: "Run the speed test on one page of the client's own "
