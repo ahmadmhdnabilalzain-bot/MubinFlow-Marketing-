@@ -9,7 +9,7 @@ import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { register } from 'tsx/esm/api';
+import { tsxApi } from './ts-loader.mjs';
 import {
   floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
@@ -25,7 +25,7 @@ import { isUncapped } from './claude-uncapped.mjs';
 import { councilAgain, keepSuperseded, withoutCouncil } from
   './council-redo.mjs';
 
-register();
+tsxApi().register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const BENCH = 'docs/references/owner-concepts/gemini-five.md';
