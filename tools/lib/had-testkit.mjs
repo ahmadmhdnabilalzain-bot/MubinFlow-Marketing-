@@ -1,3 +1,5 @@
+import { CONTENT, pointsOf } from './talk-content.mjs';
+
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
 export const had = (words) => JSON.stringify({ confirmed: true, words });
 
@@ -24,3 +26,11 @@ export const ruleSeat = (q, words) => {
   return /"stands"|"confirmed"/.test(asked) ? toTalk(asked, words, false)
     : JSON.stringify({ words });
 };
+
+/** `words` with every labelled line a turn of `kind` must carry. */
+export function whole(kind, words) {
+  const said = 'the handle on page two is bent to the left';
+  const ids = [...pointsOf(kind), ...CONTENT.kinds[kind].each?.points ?? []];
+  return [words, ...ids.map((p) => `${p.id}: ${p.as
+    ? 'None: nothing on the piece' : said}`)].join('\n');
+}

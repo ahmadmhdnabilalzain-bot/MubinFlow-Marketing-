@@ -44348,9 +44348,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:42",
+   "id": "org/talk-content.json:43",
    "file": "org/talk-content.json",
-   "line": 42,
+   "line": 43,
    "words": [
     "\"never\": {\"disagree\": \"question\"}"
    ],
@@ -44361,9 +44361,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:59",
+   "id": "org/talk-content.json:60",
    "file": "org/talk-content.json",
-   "line": 59,
+   "line": 60,
    "words": [
     "\"holds\": \"what must not change, and the limits that hold\""
    ],
@@ -44374,9 +44374,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:129",
+   "id": "org/talk-content.json:130",
    "file": "org/talk-content.json",
-   "line": 129,
+   "line": 130,
    "words": [
     "\"holds\": \"what it must become, so it can be seen or ",
     "checked\""

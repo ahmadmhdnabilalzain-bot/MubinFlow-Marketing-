@@ -6,6 +6,7 @@
   "rule": "Such a field gives its reason."
  },
  "wish": "A wish of taste is no change: say which part, from what to what.",
+ "doors": ["concept-edit", "concept-bar"],
  "wishes": {
   "words": ["more", "less", "very", "much", "bit", "a", "it", "the",
    "make", "and", "or", "please", "feel", "look", "looking", "luxurious",

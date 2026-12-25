@@ -1,6 +1,7 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asRuling } from './ruling-model.mjs';
+import { turnOf } from './talk-turn.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
@@ -34,10 +35,13 @@ export async function ruling(r, t, spec, at) {
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
-  const reply = await asRuling(() => spec.rule(t), work);
+  const turn = turnOf(t, 'ruling');
+  const reply = await turn.ask(() => asRuling(() => spec.rule(t), work));
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
-  if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+  if (v && !turn.lacks(v)) {
+    return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+  }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
@@ -52,7 +56,8 @@ const haveRead = (reply) => {
 };
 
 /** A turn that holds the talk until `reopen`. */
-const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
+export const holding = (now, who, text) => ({ ok: true, held: true,
+  talk: { ...now,
   turns: [...now.turns, { by: who, kind: 'event', text,
     at: new Date().toISOString(), refusal: true }] } });
 
@@ -81,8 +86,12 @@ export async function confirmHad(r, t, spec, at, file) {
   let now = structuredClone(t);
   let shown = now;
   for (let n = 0; n < 2; n += 1) {
-    const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
-      () => file(now));
+    const turn = turnOf(now, 'receipt');
+    const h = await askUntil(now, who,
+      () => turn.ask(() => spec.have(who, shown)), (reply) => {
+        const got = haveRead(reply);
+        return got && !turn.lacks(got) ? got : undefined;
+      }, () => file(now));
     if (h === LATER) return LATER;
     if (!h) return holding(now, who, `${who} gave no confirmation.`);
     const said = words(h.words, who);

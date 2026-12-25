@@ -16,6 +16,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
+import { turnTask } from "./talk-turn.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
@@ -133,7 +134,7 @@ function warmth(k, system, model) {
 export function claudeAsk(o) {
   const why = unnamedProblem(o);
   return why ? Promise.reject(new Error(why))
-    : openAsk(asDecided(o), askOnce);
+    : openAsk(asDecided({ ...o, task: turnTask(o.task) }), askOnce);
 }
 
 /** The one metered call; `invite` tells the seat it may ask. */

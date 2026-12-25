@@ -3,7 +3,7 @@
 // creative director's team submits, and scripted answers for the blind
 // bench and the director's review. Nothing here is paid.
 import { JUDGE_SYSTEM } from './bar-judge.mjs';
-import { had } from './had-testkit.mjs';
+import { had, whole } from './had-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { session } from './make-testkit.mjs';
@@ -202,19 +202,23 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     // the blind judge keeps its narrowing to the end, and is upheld
     if (system === JUDGE_SYSTEM && task.startsWith('Confirm or not.')) {
       return answered({ ...base,
-        text: '{"settled":false,"words":"they still read narrow"}' });
+        text: JSON.stringify({ settled: false,
+          words: whole('change', 'they still read narrow') }) });
     }
     if (task.startsWith('Rule on this talk')) {
       return answered({ ...base,
-        text: '{"stands":true,"words":"the narrowing stands"}' });
+        text: JSON.stringify({ stands: true,
+          words: whole('decision', 'the narrowing stands') }) });
     }
     if (task.startsWith('Say whether you have this ruling')) {
-      return answered({ ...base, text: had('I have the ruling.') });
+      return answered({ ...base,
+        text: had(whole('answer', 'I have the ruling.')) });
     }
     // the director takes what the editor changed
     if (task.startsWith('Confirm or not.')) {
       return answered({ ...base,
-        text: '{"settled":true,"words":"taken"}' });
+        text: JSON.stringify({ settled: true,
+          words: whole('approval', 'taken') }) });
     }
     if (WIRE.test(task)) {
       return answered({ ...base, text: wireAnswer(task, o) });

@@ -28,8 +28,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { carryOut, confirmHad, failedTries, ruling, silentHeld }
+import { carryOut, confirmHad, failedTries, holding, ruling, silentHeld }
   from './talk-ruling.mjs';
+import { turnOf } from './talk-turn.mjs';
+import { askUntil } from './talk-ask.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -229,6 +231,16 @@ function answerOf(r, t, said, at) {
   return r.marketingTalkAnswer(noted, t.to, words(said.words, t.to), at());
 }
 
+/** The opener's word on the answer, asked until it is whole; undefined
+ * where it never is. */
+function verdictOf(t, spec, file) {
+  const turn = turnOf(t, 'verdict');
+  const read = () => spec.read(t, t.answer);
+  if (!turn.open) return read();
+  return askUntil(t, t.asker, () => turn.ask(read),
+    (v) => (turn.lacks(v) ? undefined : v), () => file(t));
+}
+
 /** The one next move of a talk, made by the seat it waits for; LATER
  * where that seat has not acted. */
 async function move(r, t, spec, at, file) {
@@ -241,8 +253,11 @@ async function move(r, t, spec, at, file) {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await spec.read(t, t.answer);
+  const v = await verdictOf(t, spec, file);
   if (v === LATER) return LATER;
+  if (v === undefined) {
+    return holding(t, t.asker, `${t.asker} did not give a whole turn.`);
+  }
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
