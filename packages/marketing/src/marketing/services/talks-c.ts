@@ -209,7 +209,8 @@ export async function marketingCouncilTalk(job: string, seat: string,
   Promise<MarketingCouncilTalk> {
   let t = marketingTalkOpen({ id: `council-${seat}`, client: job,
     channel: "council", opener: seat, to: chair, event: "opener",
-    question: ruling }, AT);
+    question: "The chair ruled on this seat's points.",
+    answered: ruling }, AT);
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] as string;
     const next = await councilMove(t, who, chair, say);

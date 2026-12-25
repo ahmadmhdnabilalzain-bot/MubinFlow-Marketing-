@@ -37,7 +37,8 @@ function seat(score: (who: "ours" | string) => number, calls: string[],
         const who = k === 0 ? "ours" : refs[k - 1] ?? "x";
         out[l] = row(score(who), texture?.(who));
       });
-      return { text: JSON.stringify(out), costUsd: 0.1, model: "claude-t" };
+      return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.1, model: "claude-t" };
     } };
 }
 

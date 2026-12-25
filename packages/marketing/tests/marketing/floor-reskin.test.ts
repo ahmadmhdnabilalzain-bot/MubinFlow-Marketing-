@@ -36,7 +36,8 @@ const judge = (say: Say, calls: string[] = []):
     const a = who === "ours" ? undefined : say(l, who);
     if (a !== undefined) reskin[l] = a;
   }
-  return { text: JSON.stringify({ ...out, reskin }), costUsd: 0.25,
+  return { text: JSON.stringify({ ...out, reskin,
+    words: "B is flatter." }), costUsd: 0.25,
     model: "gemini-test" };
 };
 const no = () => ({ yes: false });

@@ -41,7 +41,8 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
       if (who !== "ours") reskin[f.name[0] as string] = { yes: false };
     }
     out["reskin"] = reskin;
-    return { text: JSON.stringify(out), costUsd: 0.25,
+    return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.25,
       model: "gemini-test" };
   };
 }
@@ -240,7 +241,8 @@ describe("a bad answer is refused loudly", () => {
   it("when a letter has no scores", async () => {
     const d = deps({});
     const a = { ...at(5), originality: 5 };
-    d.judge = async () => ({ text: JSON.stringify({ A: a, B: a }),
+    d.judge = async () => ({ text: JSON.stringify({ A: a, B: a,
+      words: "B is flatter." }),
       costUsd: 0.1, model: "gemini-test" });
     await expect(run(d)).rejects.toThrow("C.type");
   });

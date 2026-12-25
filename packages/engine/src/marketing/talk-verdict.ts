@@ -56,6 +56,8 @@ export type MarketingTalkVerdict = {
   handed?: string | undefined;
   /** A machine fact about the answerer's work: filed, never speech. */
   event?: string | undefined;
+  /** The scores and file names behind a refusal: an event after it. */
+  found?: string | undefined;
 };
 
 /** The answerer's mended piece, put to an open talk. */
@@ -64,6 +66,11 @@ export function marketingTalkMended(t: MarketingTalk, what: string,
   return t.state !== "open" || t.ruler !== undefined || !spoke(what) ? t
     : took(marketingTalkAnswer(t, t.to, clip(what), at));
 }
+
+/** What the code measured of a refused piece, as its own event. */
+const measured = (t: MarketingTalk, v: MarketingTalkVerdict) =>
+  spoke(v.found)
+    ? marketingTalkEvent(t, v.answerer, clip(v.found), v.at) : t;
 
 /** One verdict of the opener over its matter. Undefined: nothing was
  * ever open, so there is nothing to confirm. */
@@ -79,7 +86,11 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
         answered: clip(v.handed) }, v.at);
     } else {
       if (v.open === null) return was;
-      t = marketingTalkOpen({ ...start, question: clip(v.open, 400) }, v.at);
+      const said = spoke(v.open);
+      t = marketingTalkOpen({ ...start, question: clip(said ? v.open
+        : v.found ?? "", 400), ...(said ? {} : { event: "answerer" }) },
+      v.at);
+      if (said) t = measured(t, v);
       return v.event === undefined ? t
         : marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
     }
@@ -92,7 +103,8 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   // gone up, or still waiting for the maker: this verdict moves nothing
   if (t.ruler !== undefined || t.state !== "answered") return t;
   if (v.open !== null) {
-    return took(marketingTalkAgain(t, t.asker, clip(v.open), v.at));
+    return measured(spoke(v.open)
+      ? took(marketingTalkAgain(t, t.asker, clip(v.open), v.at)) : t, v);
   }
   return spoke(v.words)
     ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
