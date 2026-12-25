@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { repoOf } from './lib/file-map/repo.mjs';
 import { needs } from './lib/file-map/walk.mjs';
 import { poolOf } from './lib/file-map/pool.mjs';
+import { deletionList } from './lib/file-map/stays.mjs';
 import { listOf, mapText, summary } from './lib/file-map/report.mjs';
 import { keptOf } from './lib/file-map/kept.mjs';
 import { WAITING, newlyUnused, waitingOf }
@@ -42,8 +43,11 @@ export function fileMap(root = ROOT, skip = () => false) {
   const kept = new Set([...needs(map.edges, owned), ...study]
     .filter((p) => !map.files.has(p) && !pool.has(p)));
   kept.forEach((p) => map.undecided.delete(p));
-  return { ...map, repo, kept, pool,
-    unused: map.unused.filter((p) => !kept.has(p)),
+  const unused = map.unused.filter((p) => !kept.has(p));
+  const rules = JSON.parse(read(root)('org/file-map-stays.json')
+    || '{"goes":[""],"stays":[],"proven":{}}');
+  return { ...map, repo, kept, pool, unused,
+    deletable: deletionList(repo, map.edges, unused, rules),
     size: (p) => fs.statSync(path.join(root, p)).size };
 }
 

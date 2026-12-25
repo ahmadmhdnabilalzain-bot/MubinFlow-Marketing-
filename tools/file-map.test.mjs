@@ -5,6 +5,7 @@ import test from 'node:test';
 import { repoOf } from './lib/file-map/repo.mjs';
 import { mapOf } from './lib/file-map/walk.mjs';
 import { poolOf } from './lib/file-map/pool.mjs';
+import { deletionList } from './lib/file-map/stays.mjs';
 import { waitingText } from './lib/file-map/report.mjs';
 import { newlyUnused, waitingOf } from './lib/file-map/waiting.mjs';
 
@@ -266,4 +267,32 @@ test('the old pool and what only its machinery uses is one group', () => {
     'tools/own.mjs', 'docs/copy.md']) assert.ok(pool.has(p), p);
   assert.ok(!pool.has('src/shared.ts'));
   assert.ok(!pool.has('skills/taste/bars/s.md'));
+});
+
+const RULES = { goes: ['lab/', 'tools/', 'packages/'], stays:
+  ['packages/proof-'], proven: {} };
+const listed = (files, rules = RULES) => {
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  const { edges, unused } = mapOf(repo, [{ part: 'a', files:
+    ['src/main.ts'] }]);
+  return deletionList(repo, edges, unused, rules);
+};
+
+test('the deletion list takes only what the rulings let go', () => {
+  const list = listed({
+    'src/main.ts': 'import "./a";', 'src/a.ts': '',
+    'tools/old.mjs': '', 'tools/old.test.mjs': 'import "./old.mjs";',
+    'tools/live.test.mjs': 'readDir(x);', 'tests/fixtures/f.json': '',
+    'lab/x/LICENCE.txt': '', 'packages/proof-a/src/p.ts': '',
+    'site/s.md': '', 'packages/p/src/loose.ts': '',
+    'packages/p/README.md': '', 'packages/p/src/s.ts': '' },
+  { ...RULES, proven: { 'packages/p/src/s.ts': 'named nowhere' } });
+  assert.deepEqual([...list].sort(), ['packages/p/src/s.ts',
+    'tools/old.mjs', 'tools/old.test.mjs']);
+});
+
+test('what a staying file imports stays off the deletion list', () => {
+  const list = listed({ 'src/main.ts': '', 'tools/b.mjs': '',
+    'packages/proof-a/x.mjs': 'import "../../tools/b.mjs";' });
+  assert.ok(!list.has('tools/b.mjs'));
 });

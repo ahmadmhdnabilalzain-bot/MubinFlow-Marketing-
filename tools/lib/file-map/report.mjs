@@ -37,6 +37,8 @@ export function summary(map) {
   const total = Object.fromEntries(['used', 'open', 'kept', 'pool',
     'unused', 'bytes'].map((k) => [k, sum(k)]));
   return [...rows.map(([k, r]) => line(k, r)), line('TOTAL', total),
+    `deletion list: ${map.deletable.size} files (${mb([...map.deletable]
+      .reduce((n, p) => n + map.size(p), 0))} MB)`,
     `not followed: ${map.unfollowed.length} places`].join('\n');
 }
 
@@ -105,7 +107,7 @@ function section(map, dir, list) {
 /** docs/verification/file-map/: one page for each top folder. */
 export function listOf(map) {
   const pages = new Map();
-  for (const [dir, list] of byFolder(map.unused)) {
+  for (const [dir, list] of byFolder([...map.deletable])) {
     const page = (dir === '.' ? 'root' : dir.split('/')[0]);
     if (!pages.has(page)) pages.set(page, []);
     pages.get(page).push(section(map, dir, list));

@@ -1,0 +1,20 @@
+{
+ "note": [
+  "The lead's rulings on the unused list (LEDGER 5dr). goes: where an",
+  "unused file may be deleted from. stays: what the owner or the lead",
+  "keeps. A test goes only with the code it is about; a notice stays; a",
+  "package's source goes only if proven names how nothing loads it."
+ ],
+ "goes": ["lab/", "docs/", "tools/", "jobs/mubinflow-social-1/",
+  "packages/"],
+ "stays": ["packages/proof-", "packages/connect-shopify/",
+  "packages/client-sdk/", "jobs/mubinflow-app-look/"],
+ "proven": {
+  "packages/arabic-gate/src/vet.ts":
+   "only tests/vet-live imports it; not exported, scripted or globbed",
+  "packages/host-prod/src/study-ports.ts":
+   "only tests/social-wire imports it; no string or folder read names it",
+  "packages/vectorise/src/kit.ts":
+   "only its test imports it; not exported, scripted or globbed"
+ }
+}

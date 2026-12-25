@@ -3331,6 +3331,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/file-map-stays.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/file-map-roots.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
