@@ -273,6 +273,23 @@ describe("the check of a guide is a talk (build-review)", () => {
       expect((await taskOf(w)).talk?.turns.at(-1)?.text)
         .toBe("Every step is on the page.");
     });
+  it("shows the manager the pages, the guide and why no client",
+    async () => {
+      const w = await world();
+      const shown: { brief: string; client: string; work: string }[] = [];
+      const seats = { ...SEATS, rule: async (_t: unknown, seen: never) => {
+        shown.push(seen);
+        return "Hold it.";
+      } };
+      await marketingBuildGuide(w.env, { operator: OP, seats,
+        drafter: drafting([draft()]), checker: checking([false]) },
+      C, w.job, "zedhosting");
+      expect(shown).toHaveLength(1);
+      expect(shown[0]!.brief).toContain(PAGE.url);
+      expect(shown[0]!.brief).toContain("Zed Hosting");
+      expect(shown[0]!.client).toContain("no client's words");
+      expect(shown[0]!.work).toContain(draft().steps[0]!.text.en);
+    });
   it("three refusals go to the manager above both, and both confirm",
     async () => {
       const w = await world();

@@ -42,3 +42,15 @@ export const guideFault = (was: MarketingTalk | undefined, fact: string,
 export const guideRuled = (t: MarketingTalk, seats: MarketingTalkSeats,
   now: () => string, keep: (t: MarketingTalk) => Promise<void>) =>
   marketingTalkUp(marketingTalkForced(t), seats, now, keep);
+
+/** What the manager rules on: the pages the guide cites, why no client's
+ * words come into it, and the guide itself. */
+export const guideSeen = (g: { provider: string; domain: string },
+  draft: unknown, pages: readonly { url: string; text: string }[],
+  findings: string) => ({
+  brief: JSON.stringify({ setUpGuideFor: g.provider, domain: g.domain,
+    pagesItCites: pages }),
+  client: "A provider's set-up guide is used again for every client of "
+    + "that provider: no client's words come into it.",
+  work: draft === undefined ? `No draft was handed in: ${findings}`
+    : JSON.stringify(draft) });
