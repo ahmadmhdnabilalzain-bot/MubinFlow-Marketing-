@@ -7,7 +7,7 @@ import path from 'node:path';
 import { marketingFloorCompare } from
   '../../packages/contract/src/marketing-floor-verdict.ts';
 import { logoPairJudge } from '../lib/logo-pair.mjs';
-import { pairTalk } from '../lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
 import { step } from './plant.mjs';
@@ -28,8 +28,9 @@ async function run(ours) {
           verdict: 'seen' }) })) };
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
-    await pairTalk(file, v, { maker: 'logo-designer',
-      say: counted(async (who, c) => makerWords(c.task)) });
+    // as each judging command does: the talk, then its own stop
+    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+      say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
   t.done();
@@ -45,7 +46,9 @@ const ended = () => {
 
 export default async function probe() {
   const open = await run([4]);
+  ended();
   const good = await run([4, 9]);
+  ended();
   assert.equal(good.length, 1);
   const never = await step(() => run([4, 4, 4, 4]), ended);
   assert.equal(never.length, 1);
