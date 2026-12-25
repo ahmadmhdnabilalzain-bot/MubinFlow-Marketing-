@@ -95,17 +95,60 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 
-test('an adjustment is recorded, one round at a time', () => {
+const shot = put('main-1.jpg', 'a picture');
+/** `adjust` with stand-in seats: each call takes the next answer. */
+const checked = (file, answers) => {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `
+    const said = ${JSON.stringify(answers.map((a) => JSON.stringify(a)))};
+    const ask = async (q) => {
+      console.log('SEAT ' + q.role);
+      for (const f of q.files) {
+        console.log('SEES ' + f.name + ' ' + (f.bytes?.length ?? 0));
+      }
+      return { text: said.shift(), costUsd: 0, model: 'stand-in' };
+    };
+    import('${root}/tools/lib/delivery-dispatch.mjs').then((m) =>
+      m.deliveryCommand('adjust', ${JSON.stringify(order)},
+        ${JSON.stringify(file)}, { ask,
+        walk: async () => ({ main: [${JSON.stringify(shot)}] }) }))`],
+  { cwd: root, encoding: 'utf8' });
+  return r.stdout + r.stderr;
+};
+const open = () => run(['launch', order]);
+
+test('a change round ends only on the reviewer seat\'s pass', () => {
   assert.match(run(['adjust', order, put('a1.json',
     { request: 'Make the phone number larger' })]),
   /RECORDED adjustment round 1/);
   assert.match(run(['adjust', order, put('a2.json',
     { request: 'And the address' })]), /REFUSED the last change/);
-  assert.match(run(['launch', order]), /OPEN adjustment round 1 is not done/);
-  assert.match(run(['adjust', order, put('a3.json',
-    { round: 1, change: 'Larger phone number' })]),
-  /RECORDED round 1 done/);
-  assert.doesNotMatch(run(['launch', order]), /round 1 is not done/);
+  const done = put('a3.json', { round: 1, change: 'Larger phone number' });
+  const no = checked(done, [{ pass: false, words: 'Still small.' }]);
+  assert.match(no, /SEAT quality-reviewer/);
+  assert.match(no, /SEES site-ours-\S+\.jpg [1-9]/);
+  assert.match(no, /CHANGES ASKED round 1: Still small\./);
+  assert.match(open(), /OPEN adjustment round 1 is not done/);
+  // an answer that is no verdict passes nothing
+  assert.match(checked(done, ['yes']), /REFUSED the check gave no verdict/);
+  assert.match(open(), /OPEN adjustment round 1 is not done/);
+  assert.match(checked(done, [{ pass: true, words: 'Read at a glance.' }]),
+    /RECORDED round 1 done/);
+  assert.doesNotMatch(open(), /round 1 is not done/);
+});
+
+test('three refusals go up, are ruled and confirmed, then a pass', () => {
+  assert.match(run(['adjust', order, put('b1.json',
+    { request: 'Show the address' })]), /RECORDED adjustment round 2/);
+  const done = put('b2.json', { round: 2, change: 'Address added' });
+  const no = { pass: false, words: 'Not there.' };
+  for (let n = 1; n <= 3; n += 1) checked(done, [no]);
+  const up = checked(done, [no, { words: 'Put it in the footer.' },
+    { words: 'I put it there.' }, { words: 'I check the footer.' }]);
+  assert.match(up, /RULED by \S+: Put it in the footer\./);
+  assert.match(up, /CONFIRMED by web-developer[^]*by quality-reviewer/);
+  assert.match(open(), /OPEN adjustment round 2 is not done/);
+  assert.match(checked(done, [{ pass: true, words: 'In the footer.' }]),
+    /RECORDED round 2 done/);
 });
 
 test('a failed live check is filed and keeps the launch refused', () => {

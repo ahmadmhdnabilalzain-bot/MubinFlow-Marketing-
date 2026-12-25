@@ -745,7 +745,9 @@
    "confirm": "the reviewer's pass of the change, after the maker's",
    "sites": [
     "packages/marketing/src/marketing/services/job-adjust.ts",
-    "packages/marketing/src/marketing/services/talks-s.ts"
+    "packages/marketing/src/marketing/services/talks-s.ts",
+    "tools/lib/adjust-check.mjs",
+    "tools/lib/delivery-cli.mjs"
    ]
   },
   {
