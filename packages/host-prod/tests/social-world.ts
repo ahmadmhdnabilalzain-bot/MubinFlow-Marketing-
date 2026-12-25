@@ -1,6 +1,7 @@
 // A client with a sign-up order for the content package, its signed
 // brief and (when asked) its verified payment: shared by the tests of
 // the social order on the production host. Nothing here is live.
+import { listStandIn } from "./list-stand";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -93,6 +94,7 @@ export async function fileForm(h: Awaited<ReturnType<typeof host>>,
 export async function pay(h: Awaited<ReturnType<typeof host>>, s: Svc,
   order: string) {
   const stood = await fileForm(h, order);
+  const back = await listStandIn(h, CLIENT, order, "organic-social");
   const asked = await s.flow.pay(CLIENT, order,
     { success: "/ok", cancel: "/no" });
   expect(asked.ok).toBe(true);
@@ -102,6 +104,7 @@ export async function pay(h: Awaited<ReturnType<typeof host>>, s: Svc,
     client: CLIENT, period: input.period, amount: input.amount,
     currency: "AED" });
   expect((await s.callback(ev.body, ev.signature)).ok).toBe(true);
+  await back();
   // the stand-in is taken back: a test files its own, or none
   if (stood) await h.db.query("delete from host_kv where area = $1 and "
     + "key = $2", ["svc/social-form", `${CLIENT}/${order}`]);
