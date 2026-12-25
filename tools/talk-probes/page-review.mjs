@@ -14,7 +14,7 @@ import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -112,7 +112,7 @@ export default async function probe() {
   await assert.rejects(never.run(3, 'rule'), /seat run failed/);
   assert.equal(pageReviewDue(never.read()), true);
   const ruled = await step(() => never.run(3),
-    () => pageTalkProblems(never.read()).join('; '));
+    () => pageTalkProblems(never.read()).join('; '), SAME);
   assert.match(ruled.returns[0], /^ruling: /);
   // a repair is left: the builder is given the ruling, nothing is held
   await never.back();

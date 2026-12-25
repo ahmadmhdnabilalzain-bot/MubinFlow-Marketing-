@@ -19,8 +19,8 @@ const THREE = JSON.stringify({ pick: 1, options: [
 
 // recorded stand-ins: the three directions, and the writer's yes or
 // question; `lost` fails the writer, as a run that dies would
-function run({ takes, lost }) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'));
+function run({ takes, lost },
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'))) {
   const file = path.join(dir, 'talks.json');
   let reads = 0;
   const say = async (_role, step) => {
@@ -35,7 +35,8 @@ function run({ takes, lost }) {
   const done = makeDirections({
     ask: counted(async () => ({ text: THREE })),
     brief: {}, say: counted(say), ...fileTalks(file) });
-  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
+  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
+    again: () => run({ takes, lost }, dir).done };
 }
 
 export default async function probe() {
@@ -45,6 +46,6 @@ export default async function probe() {
   const good = run({ takes: 1 });
   await good.done;
   const never = run({ takes: 99 });
-  await step(() => never.done);
+  await step(() => never.done, undefined, never.again);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

@@ -4,7 +4,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'managing-director', artifact: 'sop' };
@@ -25,7 +25,7 @@ export default async function probe() {
     ask: seats({ 'managing-director': [back, back, back, ok] }) });
   const never = [];
   await step(() => sop({ talks: never,
-    ask: seats({ 'managing-director': [back] }) }), heldWords(never));
+    ask: seats({ 'managing-director': [back] }) }), heldWords(never), SAME);
   const of = (t) => t.find((x) => x.channel === 'second-read');
   // the second read's talk alone: no other open talk may hold for it
   return { block: trailProblems({ talks: [of(open)] }, ROW, matrix),

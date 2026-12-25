@@ -6,7 +6,7 @@ import { writerGate } from '../lib/arabic-talk.mjs';
 import { AR } from '../lib/site-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const LINE = 'hero.title';
 
@@ -24,7 +24,8 @@ export default async function probe() {
   const gate = writerGate(async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),
   () => ({ writer: 'copywriter', dir, say }));
-  await step(() => gate([{ id: LINE, en: 'Book a visit', ar: AR }]))
+  await step(() => gate([{ id: LINE, en: 'Book a visit', ar: AR }]),
+    undefined, SAME)
     .catch((e) => e);
   const file = fs.readdirSync(dir).find((f) => f.startsWith('talk-arabic'));
   return { third: JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))

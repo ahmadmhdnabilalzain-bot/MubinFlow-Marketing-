@@ -9,7 +9,7 @@ import path from 'node:path';
 import { comparedWithBar, readBar } from '../lib/film-bar.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { reading, step } from './plant.mjs';
 
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
@@ -27,10 +27,11 @@ function bench() {
     captions = !captions;
     return JSON.stringify({ words: 'I change the captions.', captions });
   };
-  const run = (pass) => {
-    fs.writeFileSync(out, `take ${takes += 1}`);
+  // `same`: the command once more on the film as it is
+  const run = (pass, same = false) => {
+    if (!same) fs.writeFileSync(out, `take ${takes += 1}`);
     return comparedWithBar({ out, id: 'p1', dir, d: {
-      compareBar: counted(async () => ({ aspects: lines(pass) })),
+      compareBar: reading(counted(async () => ({ aspects: lines(pass) }))),
       barSay: counted(say) } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
@@ -49,6 +50,7 @@ export default async function probe() {
   }
   // the next compare passes: does the film go on without the confirmation?
   await step(() => two.run(true), (r) => (r?.remake
-    ? talkProblems(two.talks()).join('; ') || 'remade' : '')).catch(() => {});
+    ? talkProblems(two.talks()).join('; ') || 'remade' : ''),
+  () => two.run(true, true)).catch(() => {});
   return { block, confirmed: one.talks()[0], third: two.talks()[0] };
 }

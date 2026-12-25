@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
 import { matrix, ok, run, seats } from './approval-kit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -35,7 +35,7 @@ export default async function probe() {
   await step(() => run({ talks: never, work: () => doc,
     rework: async (_a, why) => { doc = await write('copywriter', why); },
     ask: seats({ 'creative-director': [ask2, ask2, ask2, ask2, ok] }) }),
-  heldWords(never));
+  heldWords(never), SAME);
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };
 }

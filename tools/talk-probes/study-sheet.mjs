@@ -10,12 +10,12 @@ import path from 'node:path';
 import { studyReport } from '../lib/study-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { reading, step } from './plant.mjs';
 
 // recorded stand-ins: the analyst's report and verdict, a sheet a watch,
 // and each seat's line on a ruling; `lost` fails the second watch
-function run({ takes, lost }) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'study-talk-'));
+function run({ takes, lost },
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'study-talk-'))) {
   let reads = 0;
   const asked = [];
   const sheets = async (why) => {
@@ -40,11 +40,12 @@ function run({ takes, lost }) {
       words: settled ? 'I report from these.' : 'What is the hook?' })}` };
   };
   const done = studyReport({ dir, stills: [],
-    sheets: counted(sheets), claude: counted(claude),
+    sheets: reading(counted(sheets)), claude: counted(claude),
     task: (parts) => `report on ${parts[0].text}` });
   const talks = () => JSON.parse(fs.readFileSync(
     path.join(dir, 'talks.json'), 'utf8'));
-  return { done, talks, asked };
+  return { done, talks, asked,
+    again: () => run({ takes, lost }, dir).done };
 }
 
 export default async function probe() {
@@ -55,7 +56,7 @@ export default async function probe() {
   assert.equal((await good.done).text, 'The report.');
   assert.deepEqual(good.asked, [undefined, 'What is the hook?']);
   const never = run({ takes: 99 });
-  assert.match((await step(() => never.done)).text,
+  assert.match((await step(() => never.done, undefined, never.again)).text,
     /## Ruling on the sheets/);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

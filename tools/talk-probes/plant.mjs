@@ -8,8 +8,11 @@
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
 
+import { TALK } from './talk-asks.mjs';
+
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
+  remade: 0, made: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set() };
 
@@ -18,6 +21,7 @@ Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
 const unhad = () => Number(/^unhad(\d)$/.exec(mode())?.[1] ?? 0);
 let agreed = 0;
+let rerun = false;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
 const textOf = (v) => (typeof v === 'string' ? v : v?.text);
 const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
@@ -101,18 +105,42 @@ function asksHave(v, given, asked) {
     && (asked || /confirmed|"have"/.test(given));
 }
 
+const worded = async (fn, read) => {
+  try { return String(await read(await fn()) ?? ''); } catch (e) {
+    return String(e.message || e);
+  }
+};
+
+/** A seat that only looks at what is there: on the second run its call is
+ * no new make. Every other call that is no talk counts as one. */
+export const reading = (fn) => (...a) => {
+  const [n, m] = [seen.remade, seen.made.length];
+  const got = fn(...a);
+  seen.remade = n;
+  seen.made.length = m;
+  return got;
+};
+
+export const SAME = true;
+
 /** What the step of a probe did after its ruling: `fn` is the flow's own
  * call, `read` the words its gate holds it with ('' where it went on). A
- * call that throws is a step held, in its words. */
-export async function step(fn, read = () => '') {
-  try {
-    const got = await fn();
-    seen.step = String(await read(got) ?? '');
-    return got;
-  } catch (e) {
-    seen.step = String(e.message || e);
-    throw e;
+ * call that throws is a step held, in its words. `again` is the same
+ * command on the same state, nothing answered in between: SAME where `fn`
+ * is that command. */
+export async function step(fn, read = () => '', again) {
+  let got;
+  let failed;
+  try { got = await fn(); } catch (e) { failed = e; }
+  seen.step = failed ? String(failed.message || failed)
+    : String(await read(got) ?? '');
+  if (again) {
+    rerun = true;
+    seen.again = await worded(again === SAME ? fn : again, read);
+    rerun = false;
   }
+  if (failed) throw failed;
+  return got;
 }
 
 /** `fn` under the plant; itself where nothing is planted. Under `same`
@@ -128,6 +156,11 @@ export function plant(fn) {
     const given = args(a);
     const asked = having();
     const { exact, loose } = keys(a);
+    // on the second run only a talk may be asked: nothing is made
+    if (rerun && !asked && !TALK.test(given)) {
+      seen.remade += 1;
+      seen.made.push(given.slice(0, 160));
+    }
     const out = (v) => {
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';

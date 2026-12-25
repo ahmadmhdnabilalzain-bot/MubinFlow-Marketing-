@@ -3,7 +3,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -29,7 +29,7 @@ export default async function probe() {
   const never = [];
   await step(() => run({ talks: never, ask: seats({
     'creative-director': [back], 'managing-director': [ok] }) }),
-  heldWords(never));
+  heldWords(never), SAME);
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };
 }

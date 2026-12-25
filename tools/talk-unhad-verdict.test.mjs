@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { unhadFault } from './lib/talk-unhad-verdict.mjs';
 
 const went = { refused: 0, step: '' };
-const held = { refused: 2, step: 'talk x is answered, not confirmed' };
+const held = { refused: 2, step: 'talk x is answered, not confirmed',
+  again: 'still held', remade: 0 };
 
 test('held for the missing confirmation passes', () => {
   assert.equal(unhadFault(went, held), '');
   assert.equal(unhadFault({ step: 'open faults' }, held), '');
-  assert.equal(unhadFault(went, { refused: 1, step: 'exits 1' }), '');
+  assert.equal(unhadFault(went,
+    { refused: 1, step: 'exits 1', again: 'exits 1', remade: 0 }), '');
 });
 
 test('gone on, silent, unasked or endless fails', () => {
@@ -19,7 +21,8 @@ test('gone on, silent, unasked or endless fails', () => {
 });
 
 test('a row listed as never going on holds both ways', () => {
-  const same = { refused: 2, step: 'a code check' };
+  const same = { refused: 2, step: 'a code check', again: 'a code check',
+    remade: 0 };
   assert.equal(unhadFault({ step: 'a code check' }, same, true), '');
   assert.match(unhadFault({ step: '' }, same, true), /but it went on/);
 });
@@ -27,4 +30,11 @@ test('a row listed as never going on holds both ways', () => {
 test('held where both confirmed too proves nothing', () => {
   assert.match(unhadFault({ step: 'open faults' },
     { refused: 2, step: 'open faults' }), /not shown/);
+});
+
+test('the same command once more must hold again, with nothing made', () => {
+  const rerun = (over) => unhadFault(went, { ...held, ...over });
+  assert.match(rerun({ again: undefined }), /cannot run it again/);
+  assert.match(rerun({ again: '' }), /went on when run again/);
+  assert.match(rerun({ remade: 2 }), /made again when run again: 2/);
 });

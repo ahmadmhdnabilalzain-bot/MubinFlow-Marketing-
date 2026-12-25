@@ -12,7 +12,7 @@ import { websiteCopy } from '../lib/site-copy-doc.mjs';
 import { returnedCopy } from '../lib/site-copy-return.mjs';
 import { returnSeats, returnedOf } from '../lib/site-return-testkit.mjs';
 import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const LINE = 'contactForm.send.ar';
 const ORDERED = 'Say it is the request.';
@@ -77,6 +77,6 @@ export default async function probe() {
   assert.equal(document.body.contactForm.send.ar, AR);
   await onReturn(document);
   const never = world(() => false);
-  await step(() => never.run());
+  await step(() => never.run(), undefined, SAME);
   return { block, confirmed: good.talk(), third: never.talk() };
 }

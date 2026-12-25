@@ -7,7 +7,7 @@ import { repairField } from '../site-field-repair.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { AR } from '../lib/site-testkit.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const from = { en: '## Old\n\nThe screens show a calendar.',
   ar: `## ${AR}\n\n${AR}.` };
@@ -38,7 +38,7 @@ export default async function probe() {
     why: 'say what the buyer gets', from,
     never: ['screen'], by: 'gulf-reader', said: 'mend it' },
   { ctx: { order: {}, cacheDir: path.join(dir, 'cache'), seat },
-    gate: async () => ({ approved: true, models: ['claude-x'] }) })
-  ).catch((e) => e);
+    gate: async () => ({ approved: true, models: ['claude-x'] }) }),
+    undefined, SAME).catch((e) => e);
   return { third: JSON.parse(fs.readFileSync(file, 'utf8')).talks?.[0] };
 }

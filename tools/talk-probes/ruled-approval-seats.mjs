@@ -5,7 +5,7 @@ import { approve } from '../lib/approval-run.mjs';
 import { counted } from './calls.mjs';
 import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
@@ -48,6 +48,6 @@ export default async function probe() {
       // a stand-in picture: the seats of a visual piece must see one
       look: async () => [{ name: 'page.png', type: 'image/png',
         bytes: Buffer.from('png') }] }),
-    rework: async () => {} }), heldWords(talks));
+    rework: async () => {} }), heldWords(talks), SAME);
   return { third: talks[0] };
 }

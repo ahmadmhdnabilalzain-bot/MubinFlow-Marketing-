@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { answerReturns, closeReturns } from '../lib/site-return-talk.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
-import { step } from './plant.mjs';
+import { SAME, step } from './plant.mjs';
 
 const artifact = 'website-copy';
 const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
@@ -53,7 +53,7 @@ export default async function probe() {
   assert.equal(lost.order.talks[0].state, 'answered');
   const never = await answered((task) => verdicts(task, false));
   await step(() => closeReturns(never, {}, artifact, signed('recorded')),
-    () => siteTalkProblems(never.order, artifact).join('; '));
+    () => siteTalkProblems(never.order, artifact).join('; '), SAME);
   return { block, confirmed: good.order.talks[0],
     third: never.order.talks[0] };
 }
