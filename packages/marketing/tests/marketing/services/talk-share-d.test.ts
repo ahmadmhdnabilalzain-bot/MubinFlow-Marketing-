@@ -72,6 +72,20 @@ describe("floor-guide: the checker ends its own refusal", () => {
         "managing-director:ruling", "web-developer:confirm",
         "creative-director:confirm"]);
     });
+  it("acts on a ruling that drops the guideline by the drop",
+    async () => {
+      const root = floorRoot();
+      const d = draftOf(root);
+      const out = await marketingFloorGuidelines({ root, now: NOW,
+        ruler: rulerOn(() => false), writer: writerOn(() => d),
+        checker: checkerOn((_, k) => verdicts(k.prompt,
+          { "general-speed": VAGUE })) });
+      const t = out.talks[0]!;
+      expect(t.stands).toBe(false);
+      expect(t.acted).toBeDefined();
+      expect(t.turns!.at(-1)).toMatchObject({ kind: "event",
+        text: "The guideline was dropped from the draft." });
+    });
   it("holds a run whose seat will not confirm the ruling", async () => {
     const root = floorRoot();
     const d = draftOf(root);

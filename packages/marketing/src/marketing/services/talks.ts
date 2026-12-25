@@ -15,7 +15,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 }
   from "../ports";
-import { marketingActAsk } from "./talks-acted";
+import { marketingActAsk, marketingActHeld } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
@@ -260,6 +260,15 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
  * for the other side, with nothing left to do, is closed. */
 export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
   by: Agent, note: string, now: string) {
+  // the maker's task to act: its end holds the order, and is told at once
+  const owed = await tx.list(task.client, "consult", (c) =>
+    marketingTalkDue(c) && c.consultTask === task.id);
+  if (!owed.ok) return marketingRefuse("store-failed", owed.message);
+  for (const { record } of owed.records) {
+    if (!await marketingActHeld(tx, record, now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  }
   const l = await tx.list(task.client, "consult", (c) =>
     c.state !== "confirmed"
     && (c.askerTask === task.id || c.consultTask === task.id));

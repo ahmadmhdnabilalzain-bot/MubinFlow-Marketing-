@@ -11,6 +11,7 @@ import {
   marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
 } from "./figures-learning";
 import { marketingAlarmAnswered } from "./talks-alarm";
+import { marketingActAgain } from "./talks-acted";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -47,9 +48,11 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     const w = await marketingAnswerAlarm(tx, run.client, i.kind,
       i.subject, now.instant, by, i.answer);
     if (!w.ok) return marketingRefuse("already-decided", w.why);
-    const bad = by !== "operations-manager" ? null
-      : await marketingAlarmAnswered(tx, got.record, i.answer.words,
-        { now: now.instant, period: run.task.period });
+    const at = { now: now.instant, period: run.task.period! };
+    const bad = by === "operations-manager"
+      ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
+      : i.kind !== "talk-held" ? null
+        : await marketingActAgain(tx, run.client, i.subject, at);
     return bad ?? marketingOk({});
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);

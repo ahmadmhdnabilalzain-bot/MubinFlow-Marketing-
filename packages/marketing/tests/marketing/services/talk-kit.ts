@@ -36,10 +36,10 @@ export const close = async (r: Rig, id: string, by: string, settled: boolean,
 export const done = (h: Awaited<ReturnType<typeof runFor>>) =>
   call(h.host, "task_update", { task: h.task.id, status: "done" });
 
-export async function asked(r: Rig) {
+export async function asked(r: Rig, ref?: object) {
   const h = await runFor(r, "copywriter", "start", "copy-deliverable");
-  const a = await call(h.host, "consult",
-    { to: "marketing-strategist", question: Q });
+  const a = await call(h.host, "consult", { to: "marketing-strategist",
+    question: Q, ...(ref ? { ref } : {}) });
   expect(a.ok, a.message).toBe(true);
   return { h, id: a.output.consult as string };
 }

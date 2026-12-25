@@ -5,7 +5,9 @@ import { marketingDayPeriodKey } from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, type MarketingTalk,
+  marketingTalkOpen, marketingTalkRule, marketingTalkUnclear,
+  marketingTalkVague,
+  type MarketingTalk,
   type MarketingTalkStart,
 } from "@payroll/engine/marketing";
 import {
@@ -14,6 +16,7 @@ import {
 import { marketingKeyedId } from "./common";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
+import { marketingTalkHeldAlarm } from "./talks-held";
 import { marketingToldCut } from "./told-cut";
 
 type At = { now: string; period: string };
@@ -53,17 +56,23 @@ export type MarketingBuildCheck = { client: string; job: string;
  * reviewer passes it: that pass is the confirmation. A talk gone up is
  * ruled, and each side confirms in its own words (`by`). */
 export type MarketingBuildMove =
-  "asked" | "made" | "passed" | "ruled" | "confirmed";
+  "asked" | "made" | "passed" | "ruled" | "confirmed" | "unclear";
 
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
   move: MarketingBuildMove, words: string, by: string,
   stands?: boolean) => {
-  // a change handed in after "does not stand" is the maker's act
-  if (move === "made" && marketingTalkDue(t)) {
-    return marketingTalkActed(t, { words }, i.now);
+  // after "does not stand" the maker's word is no act: only the
+  // reviewer's pass on the site as it then stands is
+  if (move === "passed" && marketingTalkDue(t)) {
+    return marketingTalkActed(t,
+      { event: "the reviewer passed the change then on record" }, i.now);
   }
   if (move === "made") {
     return marketingTalkAnswer(t, i.maker, words, i.now);
+  }
+  // a ruling that does not say whether the work stands, counted
+  if (move === "unclear") {
+    return { ok: true as const, talk: marketingTalkVague(t, by, i.now) };
   }
   if (move === "asked") {
     return marketingTalkAgain(t, i.reviewer, words, i.now);
@@ -113,7 +122,14 @@ export async function marketingBuildTalk(store: MarketingStore,
     }
     const m = next(got.record, i, move, words, by, stands);
     if (!m.ok) return marketingOk({});
-    if (m.talk.ruler === undefined) {
+    // two askings and still no word on it: the account manager is told
+    if (move === "unclear" && marketingTalkUnclear(m.talk, by)
+      && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+        i.client, `talk ${id}`, `${by} did not say whether the change `
+        + "stands; the order is held", i.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+    if (m.talk.ruler === undefined || move === "unclear") {
       const w = await tx.replace(i.client, "consult", m.talk, got.version);
       return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
         w.message);

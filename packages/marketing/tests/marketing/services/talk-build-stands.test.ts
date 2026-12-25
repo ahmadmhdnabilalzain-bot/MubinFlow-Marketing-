@@ -58,29 +58,64 @@ describe("the build check's ruling", () => {
     await move("confirmed", "I will add it.", I.maker);
     await move("confirmed", "I have it.", I.reviewer);
     expect(marketingTalkDue(await read())).toBe(true);
-    await move("made", "The price is on the page.");
-    const t = await read();
-    expect(marketingTalkDue(t)).toBe(false);
+    await move("made", "I changed nothing.");
+    expect(marketingTalkDue(await read())).toBe(true);
+    await move("passed", "The price reads well now.");
+    expect(marketingTalkDue(await read())).toBe(false);
     expect(await open()).toEqual([]);
-    expect(t.turns.at(-1)).toMatchObject({ kind: "answer", by: I.maker,
-      text: "The price is on the page." });
   });
 });
 
 describe("the council's ruling", () => {
-  it("that does not stand has the chair say what it changes", async () => {
-    let objections = 0;
-    const say: MarketingCouncilSay = async (_id, _s, prompt, read) =>
-      read(prompt.startsWith("Rule on")
-        ? { ruling: "Keep the price line.", stands: false }
-        : prompt.startsWith("A seat objects") ? { answer: "Not taken." }
-          : prompt.startsWith("The ruling says")
-            ? { did: "I keep the price line." }
-            : { confirm: (objections += 1) > 3, words: "Noted." });
-    const out = await marketingCouncilTalk("C-0001-J001", "beta", "alpha",
-      "The five stand.", say);
+  const RULED = "Keep the price line.";
+  const council = (acts: (string | null)[], rulings = [true]) => {
+    let objections = 0, n = 0, m = 0;
+    const asked: string[] = [];
+    const say: MarketingCouncilSay = async (id, _s, prompt, read) => {
+      if (prompt.startsWith("Rule on")) {
+        asked.push(id);
+        if (!rulings[m++]) return null;
+        return read({ ruling: RULED, stands: false });
+      }
+      if (prompt.startsWith("A seat objects")) {
+        return read({ answer: "Not taken." });
+      }
+      if (prompt.startsWith("The ruling says")) {
+        const a = acts[Math.min(n++, acts.length - 1)]!;
+        return a === null ? null : read({ ruling: a });
+      }
+      return read({ confirm: (objections += 1) > 3, words: "Noted." });
+    };
+    return { asked, acts: () => n, run: () => marketingCouncilTalk(
+      "C-0001-J001", "beta", "alpha", "The five stand.", say) };
+  };
+  const NEW = `${RULED} So the second of the five is redrawn.`;
+
+  it("is asked of the director and met only by a new ruling", async () => {
+    const c = council([NEW]);
+    const out = await c.run();
+    expect(c.asked).toEqual(["managing-director"]);
     expect(out.state).toBe("confirmed");
-    expect(out.turns.at(-1)).toMatchObject({ kind: "answer",
-      text: "I keep the price line." });
+    expect(out.turns.at(-1)).toMatchObject({ by: "alpha", kind: "answer",
+      text: NEW });
+  });
+  it.each(["I refuse.", "I change nothing.", RULED,
+    `${RULED} The five stand.`])("takes \"%s\" for no act", async (a) => {
+    const c = council([a]);
+    const out = await c.run();
+    expect(out.state).toBe("open");
+    expect(c.acts()).toBe(2);
+    expect(out.turns.filter((x) => x.by === "alpha")
+      .map((x) => x.text)).not.toContain(a);
+  });
+  it("asks a lost act call once more", async () => {
+    const c = council([null, NEW]);
+    expect((await c.run()).state).toBe("confirmed");
+    expect(c.acts()).toBe(2);
+  });
+  it("is held after two askings that bring no ruling", async () => {
+    const c = council([NEW], [false, false, true]);
+    expect((await c.run()).state).not.toBe("confirmed");
+    expect(c.asked).toHaveLength(2);
   });
 });

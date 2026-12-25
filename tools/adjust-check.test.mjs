@@ -37,3 +37,59 @@ test('a pass hands on the reviewer\'s own words', async (t) => {
   assert.deepEqual(got, ['approved', 'The headline reads well.',
     'I made the headline larger.']);
 });
+
+test('a ruler that never says whether it stands is asked twice', async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'adjust-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'site'));
+  fs.writeFileSync(path.join(root, 'site', 'index.html'), '<h1>Menu</h1>');
+  const order = { records: [{ artifact: 'website-build',
+    buildDir: 'site' }] };
+  const file = path.join(root, 'order.json');
+  fs.writeFileSync(file, JSON.stringify(order));
+  const pkg = (p) => new URL(`../packages/marketing/src/marketing/${p}`,
+    import.meta.url).href;
+  const s = await import(pkg('services/talks-s.ts'));
+  const { marketingMemoryStore } = await import(pkg('memory/store.ts'));
+  const store = marketingMemoryStore();
+  const C = 'mubinflow-ae-site';
+  const now = '2026-12-25T09:00:00.000Z';
+  const job = 'C-0001-J001';
+  await store.create(C, 'job', { client: C, number: job, n: 1,
+    kind: 'website', title: 'Site', order: 'o1', openedAt: now,
+    openedBy: { kind: 'agent', id: 'account-manager' } });
+  const i = { client: C, job, round: 1, maker: 'web-developer',
+    reviewer: 'quality-reviewer', now };
+  await s.marketingBuildTalk(store, i, 'asked', 'The price is missing.');
+  for (const n of [1, 2, 3]) {
+    await s.marketingBuildTalk(store, i, 'made', `Done ${n}.`);
+    await s.marketingBuildTalk(store, i, 'asked', `Still missing ${n}.`);
+  }
+  let rulings = 0;
+  const ask = async (a) => ({ text: a.step === 'adjust-rule'
+    ? (rulings += 1, JSON.stringify({ words: 'Add the price.' }))
+    : JSON.stringify({ pass: false, words: 'No price on the page.' }) });
+  const w = { client: C, job, env: { now: () => now }, store,
+    m: { MARKETING_BUILD_MAKER: i.maker,
+      MARKETING_BUILD_REVIEWER: i.reviewer,
+      marketingAdjustmentMade: async () => ({ ok: true }),
+      marketingAdjustmentReviewed: async () => ({ ok: true }) } };
+  await store.create(C, 'job-adjustment', { client: C, jobNumber: job,
+    round: 1, request: 'Show the price.' });
+  const run = () => checkRound({ ...w, store: { ...store,
+    list: async (c, col, f) => col === 'job-adjustment'
+      ? { ok: true, records: [{ record: { request: 'Show the price.' } }] }
+      : store.list(c, col, f) } },
+  { order, file, round: 1, change: 'I moved the logo.' },
+  { ask, walk: async () => [], 'jobs-root': root });
+  t.after(() => { process.exitCode = 0; });
+  await run();
+  await run();
+  await run();
+  assert.equal(rulings, 2);
+  const got = await store.get(C, 'consult',
+    s.marketingBuildTalkId(C, job, 1));
+  assert.equal(got.record.turns.filter((x) => x.kind === 'ruling').length, 0);
+  const told = await store.list(C, 'alarm');
+  assert.equal(told.records.length, 1);
+});

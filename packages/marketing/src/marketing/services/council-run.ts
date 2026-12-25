@@ -304,7 +304,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await review(r, input, kept, w, options);
     if (options.ownerJudged !== true) await judge(r, input, w);
     w.talks = await marketingCouncilConfirm(r, input.job, w,
-      options.judge);
+      options.judge, options.director);
     const open = w.talks.filter((t) => t.state !== "confirmed");
     if (open.length > 0) {
       stop(`not confirmed by ${open.map((t) => t.seat).join(", ")}: the `
