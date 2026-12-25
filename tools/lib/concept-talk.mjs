@@ -3,7 +3,7 @@
 // the same seat's reading of the new version confirms.
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
+import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -36,11 +36,17 @@ async function hearOne(c, j, name, base, deps) {
   const { id, open } = talkFor(c.talks.talks,
     `${base.job}/concept-${name}`, version);
   if (!faults.length && !(open && m.read(j))) return null;
-  const said = `${versionTag(version)} ${faults.join('; ') || 'Passed.'}`;
+  const said = faults.join('; ');
+  const file = `website-concept version ${version}`;
+  const answers = (c.doc.record.envelope.answers ?? [])
+    .map((a) => a.answer).filter(Boolean).join('; ');
+  const seats = doorSeats(door(base, deps), RULING);
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener, answerer: MAKER, about: said, save: c.talks.save,
-    read: async () => ({ settled: !faults.length, words: said }),
-    again: laterAnswer(version), ...doorSeats(door(base, deps), RULING) });
+    opener: m.opener, answerer: MAKER, save: c.talks.save,
+    about: open ? undefined : said, fact: filedAs(version, file),
+    read: async (t) => (faults.length ? { settled: false, words: said }
+      : seats.reread(t)),
+    again: laterAnswer(version, file, answers), ...seats });
 }
 
 /** Moves the matters this judgement touches. { accept } or { reject }

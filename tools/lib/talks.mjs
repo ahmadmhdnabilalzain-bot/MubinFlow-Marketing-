@@ -7,7 +7,8 @@
 // Every function is the seat's own call; nothing is confirmed in its
 // place.
 //   read(talk, answer)  the opener, shown the answer: { settled, words }
-//   again(words, talk)  the answerer answers what is still open
+//   again(words, talk)  the answerer answers what is still open: its own
+//                       words, or { event, words? } where it acted
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it:
 //                       { confirmed, words } (HAVE_ASK); only a yes counts
@@ -122,6 +123,9 @@ async function opened(r, talks, spec, at) {
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'), answered: spec.answer === undefined
       ? undefined : words(spec.answer, 'answer') }, at())) - 1;
+  if (spec.fact) {
+    talks[i] = r.marketingTalkEvent(talks[i], spec.answerer, spec.fact, at());
+  }
   // opening is a move too: a run that fails here finds the talk filed
   await kept(talks, i, spec);
   return i;
@@ -158,6 +162,21 @@ async function confirmHad(r, t, spec, at) {
   return now === t ? LATER : { ok: true, talk: now, held: true };
 }
 
+/** The answerer's turn. What the code knows of its act is an event line;
+ * only words its seat returned are filed as its speech. */
+function answerOf(r, t, said, at) {
+  if (typeof said === 'string') {
+    return r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
+  }
+  const fact = words(said.event, 'the event');
+  const noted = r.marketingTalkEvent(t, t.to, fact, at());
+  if (said.words) {
+    return r.marketingTalkAnswer(noted, t.to, words(said.words, t.to), at());
+  }
+  return { ok: true, talk: { ...noted, state: 'answered', answer: fact,
+    answeredAt: at() } };
+}
+
 /** The one next move of a talk, made by the seat it waits for; LATER
  * where that seat has not acted. */
 async function move(r, t, spec, at) {
@@ -170,8 +189,7 @@ async function move(r, t, spec, at) {
   if (t.ruler) return confirmHad(r, t, spec, at);
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
-    return said === LATER ? LATER
-      : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
+    return said === LATER ? LATER : answerOf(r, t, said, at);
   }
   const v = await spec.read(t, t.answer);
   if (v === LATER) return LATER;
