@@ -1,0 +1,1469 @@
+From b7306c39b78b7b930ad0892138079b7037afc96d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 09:13:45 +0000
+Subject: [PATCH] Exam floors back: new questions for the removed ones [skip
+ ci]
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013JoX2ejzLyJih7An4ezfrB
+---
+ evals/business-kit/f2-questions.md            |  81 ++++++++
+ evals/business-kit/m7-questions.md            |  42 ++++
+ evals/business-kit/questions.md               | 109 ++++++++++
+ evals/community/j4-questions.md               | 146 ++++++++++++-
+ evals/costing/g5-questions.md                 | 146 +++++++++++++
+ evals/creative-director/j9-questions.md       |  96 +++++++++
+ evals/cro-specialist/m14-questions.md         | 176 ++++++++++++++++
+ .../money-development-questions-2.md          | 193 +++++++++++++++++-
+ evals/graphic-designer/m7-questions.md        |  67 ++++++
+ evals/managing-director/d17-questions.md      |  77 +++++++
+ tools/landed-d17.test.mjs                     |   2 +-
+ tools/landed-f2.test.mjs                      |   4 +-
+ tools/landed-g5.test.mjs                      |  16 ++
+ tools/landed-j3.test.mjs                      |  10 +-
+ tools/landed-j4.test.mjs                      |  11 +
+ tools/landed-j9.test.mjs                      |   4 +-
+ tools/landed-m14.test.mjs                     |  31 +++
+ tools/landed-m7.test.mjs                      |   4 +-
+ tools/landed-producer-h6.test.mjs             |   6 +-
+ 19 files changed, 1202 insertions(+), 19 deletions(-)
+ create mode 100644 evals/cro-specialist/m14-questions.md
+ create mode 100644 tools/landed-g5.test.mjs
+ create mode 100644 tools/landed-m14.test.mjs
+
+diff --git a/evals/business-kit/f2-questions.md b/evals/business-kit/f2-questions.md
+index 2f052fe631..c4d3bc9cc8 100644
+--- a/evals/business-kit/f2-questions.md
++++ b/evals/business-kit/f2-questions.md
+@@ -149,3 +149,84 @@ on the sheet without checking again. `library/f2/paper-stocks.md`.
+ proof?
+ A physical stamp impression beside a physical swatch: stamp ink spreads
+ and darkens. Not an on-screen preview. `library/f2/colour-and-proofs.md`.
++
++### F19 What does a caliper of 4 mils on a card stock sheet come to in
++microns?
++101.6 microns (1 mil is 25.4 microns). `library/f2/paper-stocks.md` [S5228].
++
++### F20 A sheet's weight is given in gsm. What does that figure measure, and
++what does it not?
++Mass per square metre, not thickness. `library/f2/paper-stocks.md`.
++
++### F21 What is bulk on a stock sheet?
++Caliper divided by weight in gsm: the same weight can differ in thickness.
++`library/f2/paper-stocks.md` [S5227].
++
++### F22 Which paper condition is FOGRA52, and what does a sheet without
++brighteners print?
++Uncoated with optical brighteners; without them the white differs and the
++colour is yellower. `library/f2/paper-stocks.md` [S5204].
++
++### F23 How wide is the gap between two card trims at 3 mm bleed with no
++gutter?
++6 mm: the gap holds both bleeds. `library/f2/imposition.md`.
++
++### F24 What two page boxes must a PDF for imposition carry, and how is it
++checked?
++TrimBox and BleedBox, BleedBox larger than TrimBox; check with `pdfinfo -box`.
++`library/f2/imposition.md`.
++
++### F25 A letterhead file and a card file go to the printer. How is each file
++laid out?
++One item per page at trim plus bleed, same page size throughout; singles for
++imposition. `library/f2/imposition.md`.
++
++### F26 In what order do print, hot foil, emboss, die cut and edge painting
++run?
++Print, foil, emboss or deboss, die cut, edge painting last.
++`library/f2/finishes-reference.md` [S5211].
++
++### F27 Which finish on a matt card shows a gloss logo, and how is it drawn?
++Spot UV over matt lamination, with shapes overlapping the print, on its own
++named spot channel. `library/f2/finishes-reference.md`.
++
++### F28 How far from cut and fold lines does a die maker want text kept?
++At least 1 mm, and our card and fold margins still apply.
++`library/f2/finishes-reference.md` [S5212].
++
++### E19 (expert) Two card stocks weigh the same, yet one feels much thicker.
++Why, and which figure goes into a spine or creep sum?
++Uncoated at one weight is about 1.5 times thicker than gloss coated
++(292 against 190 microns at 80 lb cover); use caliper, not weight.
++`library/f2/paper-stocks.md` [S5227].
++
++### E20 (expert) A spot UV outline traced exactly round a printed logo is
++proofed. What goes wrong and what do you change?
++UV registration drifts by about 0.5 mm and leaves a gap on one side; design
++an overlap. `library/f2/finishes-reference.md`.
++
++### E21 (expert) A contract proof on gloss paper is signed for a letterhead
++on uncoated stock. What is wrong?
++A proof must simulate the paper; ask for paper simulation on.
++`library/f2/colour-and-proofs.md`.
++
++### E22 (expert) Ink coverage averaged over the page reads 72 per cent. Why
++can the sheet still set off?
++An average hides the peak; read the largest channel sum on a raster and check
++it against the printer's limit. `library/f2/colour-and-proofs.md`.
++
++### S9 (selection) 60 letterheads with a two-colour logo are needed
++next week. Which process, and why not offset?
++Digital toner: a short run has no plate set-up to repay; offset costs plates
++and a day or more. `library/f2/print-processes.md` [S5218][S5219].
++
++### S10 (selection) 2,000 name cards of one design, a flat brand green, on
++dark stock. Process and why not the others?
++Screen: thick opaque ink on dark stock. Not digital: a toner press only
++simulates a spot colour. Ask the printer for quotes if offset is offered.
++`library/f2/print-processes.md`.
++
++### S11 (selection) A card the owner wants to write on, with a warm feel.
++Which stock, and why not soft-touch?
++300 gsm uncoated: writable and warm; a film repels a pen.
++`library/f2/paper-stocks.md`.
+diff --git a/evals/business-kit/m7-questions.md b/evals/business-kit/m7-questions.md
+index 8ad33237d6..c407a8dd2c 100644
+--- a/evals/business-kit/m7-questions.md
++++ b/evals/business-kit/m7-questions.md
+@@ -241,3 +241,45 @@ Arabic paragraph on the client's machine; not a design file they cannot
+ open.
+ 
+ File: dtp-tools-and-dielines.md
++
++### Q34
++Level: basic. Does a finished PDF prove itself CMYK because inkcov printed four
++numbers?
++
++Expected: No; inkcov gave the same numbers for the RGB and CMYK copies. Search
++  the colour operators.
++
++File: preflight-profiles.md
++
++### Q35
++Level: senior. A kit folder has a printed card and a phone page per person.
++What must the QR on that page carry, and why?
++
++Expected: The vCard itself, so a scan saves the contact with no network and
++  does not die with a page.
++
++File: digital-business-card.md
++
++### Q36
++Level: senior. Why does every row of the guideline mapping table end in a test?
++
++Expected: So someone can run it; "looks on brand" is not a test.
++
++File: guideline-to-kit.md
++
++### Q37
++Level: expert. A conversion pass leaves a font unembedded although an earlier
++pass had it embedded. What is the likely cause and rule?
++
++Expected: The pass ran without /prepress settings; embed on every pass.
++
++File: preflight-profiles.md
++
++### Q38
++Level: expert. Selection. A client wants view counts on a digital card. What do
++you say?
++
++Expected: The page cannot count views; that needs the client's own accounts,
++  so it is named as a gap, not promised.
++
++File: digital-business-card.md
+diff --git a/evals/business-kit/questions.md b/evals/business-kit/questions.md
+index 426d7b8bca..ab96f5991a 100644
+--- a/evals/business-kit/questions.md
++++ b/evals/business-kit/questions.md
+@@ -133,3 +133,112 @@ ship .dotm only when macros are asked for. `office-templates.md`.
+ ### Q57 (selection) A fixed legal form arrives. Your template or the owner's
+ file?
+ The form owner's file wins; do not restyle it. `office-templates.md`.
++
++### Q58 What body size range does the pack give for print, and for the web?
++Print 10 to 12 pt; web 15 to 25 px. `document-typography.md` [S7909].
++
++### Q59 How many steps does a type scale hold, and which ratios are named?
++At most five; 1.2 for dense documents, 1.25 to 1.333 for display.
++`document-typography.md`.
++
++### Q60 A scale from 10 pt at 1.25 gives a 6.4 pt step. What may it be used
++for?
++A footnote limit only; it is too small for text. `document-typography.md`.
++
++### Q61 How are paragraphs spaced?
++Space after the paragraph, 0.5 to 1 line, never blank lines.
++`document-typography.md`.
++
++### Q62 What do Word's Single, 1.5 and Double come to as shares of point size?
++About 117, 175 and 233 per cent. `document-typography.md` [S7910].
++
++### Q63 How are numbers and text aligned in a table?
++Numbers right with tabular figures, text left, no vertical rules.
++`document-typography.md`.
++
++### Q64 What row height suits 9 pt table text?
++7 to 8 mm. `document-typography.md`.
++
++### Q65 What leading do Arabic paragraphs take?
++1.5 to 1.8 of the point size. `document-typography.md`.
++
++### Q66 Body text on a slide read from a distance: what size at least?
++18 pt and up. `document-typography.md`.
++
++### Q67 What floor does small print on a label have?
++6.5 to 7 pt. `document-typography.md`.
++
++### Q68 Which type sizes hold for English and Arabic details on a card?
++English 6.5 to 8.5 pt, Arabic 7.5 to 9.5 pt. `document-typography.md` [S7909].
++
++### Q69 When is a picture chosen well enough to be done?
++It has one job and its caption can be written without guessing.
++`image-rules.md`.
++
++### Q70 What resolution floor holds for a large item seen from afar?
++150 ppi; 300 ppi at final size is the usual print target. `image-rules.md`.
++
++### Q71 A set of staff portraits mixes wide and tight crops. What is the rule?
++One crop family across the set. `image-rules.md`.
++
++### Q72 How far past trim does a picture bleed, and how far inside stay faces?
++3 mm past trim; faces and logos 5 mm inside. `image-rules.md`.
++
++### Q73 What opacity does a bottom gradient under text start at?
++40 to 60 per cent black. `image-rules.md`.
++
++### Q74 (selection) A client wants a one-page letter. Which layout, and why not
++a
++dense column grid?
++One column at about 10.5 pt with tables; a grid suits longer work.
++`document-typography.md`.
++
++### Q75 (selection) A slide shows a table of figures. How is it set, and why
++not
++tabs and spaces?
++Tabular numerals and a repeating header; spacing breaks on edit.
++`document-typography.md`.
++
++### Q76 (selection) A shop needs product pictures for one presentation. Cut-
++outs or
++lifestyle shots in a row?
++Cut-outs in one light; lifestyle shots in a row differ in scale.
++`image-rules.md`.
++
++### Q77 (selection) An About-us slide: abstract stock or people and place?
++People and place with captions; abstract stock says nothing. `image-rules.md`.
++
++### Q78 (selection) A property deck holds renders and site photos. How are they
++shown?
++Each labelled as what it is; never mixed without a label. `image-rules.md`.
++
++### Q79 (selection) Ten staff write letters in Word. Which file do they get,
++and
++why not a copied Word file?
++A .dotx with styles; copied files drift apart. `office-templates.md`.
++
++### Q80 (selection) A team writes in Google Docs and Slides. Build from an
++uploaded Office file?
++No: a Slides theme and a styled Doc marked as the template, since layouts
++and fonts change on upload. `office-templates.md`.
++
++### Q81 (expert) A 600 px wide file is upscaled and now reports 300 ppi. Is it
++fit
++for print?
++No: the number rose, the detail did not; judge by pixels. `image-rules.md`.
++
++### Q82 (expert) Two months after delivery every document looks different.
++Which
++cause, and what guards against it?
++Direct formatting; lock styles where the software allows and teach the
++style gallery. `office-templates.md`.
++
++### Q83 (expert) Who tests a delivered template, and what do they make?
++Someone who did not build it writes a page, a table and a slide; fix what
++breaks. `office-templates.md`.
++
++### Q84 (expert) A clinic has no photography and asks for a generated picture
++of
++its own staff. What do you say?
++No: a generated picture serves only setting or mood, with disclosure,
++never their real product, place or staff. `image-rules.md`.
+diff --git a/evals/community/j4-questions.md b/evals/community/j4-questions.md
+index c313b073a5..a9093ab0fe 100644
+--- a/evals/community/j4-questions.md
++++ b/evals/community/j4-questions.md
+@@ -2,19 +2,157 @@
+ 
+ Technical questions only (4gs). Keys give the file and source. Level tags:
+ (expert) is interviewer depth; (selection) asks which approach and why
+-not the others. Files are under `skills/community/library/j4/`.
++not the others. Files are under `skills/community/`.
+ 
+ ### J32 (expert) What is the first move in a hacked Page?
+ Tell Account Manager and client; secure the admin's profile; remove
+ unknown admins and apps in the business tool too; use the platform's
+-recovery; never pay a recovery "service". `account-safety.md`.
++recovery; never pay a recovery "service". `library/j4/account-safety.md`.
+ 
+ ### J33 (selection) One founder's personal profile is the only admin. What
+ do you change and why?
+ Add a second admin and move assets to the business account; a hacked
+-profile loses the page. `account-safety.md`.
++profile loses the page. `library/j4/account-safety.md`.
+ 
+ ### J34 (selection) A client asks for a hardware key for everyone. Your
+ answer?
+ Authenticator app for most; key only for high-value accounts; cost
+-needs the owner. `account-safety.md`.
++needs the owner. `library/j4/account-safety.md`.
++
++### J35 Name the five rungs of the moderation ladder, lowest first.
++Reply once, hide, delete, block or restrict, report to the platform.
++`frameworks/moderation-ladder.md`.
++
++### J36 A client asks for "instant replies" to everything. What is wrong with
++that?
++Fast machine answers to complaints read as contempt; speed is for facts and
++acknowledgement. `frameworks/response-windows.md`.
++
++### J37 What five lines does a hand-up hold?
++Who and where; exact words with a gloss if Arabic; class and level; what has
++been done; what is needed and by when. `frameworks/escalation-speed.md`.
++
++### J38 (expert) One open item has a repeat customer and also a journalist
++writing. How is its level set?
++By the highest level any one fact supports, re-rated every 30 minutes while
++open. `frameworks/escalation-speed.md`.
++
++### J39 Before writing a cover figure, which hours count?
++The hours of the named people on the contact list who answer an app alert,
++against 168. `frameworks/contact-hours-matrix-and-cover-gap.md`.
++
++### J40 (selection) A customer asks in a comment to order by WhatsApp. Do we
++answer there?
++No: we do not answer WhatsApp; send the person to the client's WhatsApp or
++booking link. `frameworks/response-windows.md`.
++
++### J41 In what order is an inbound item read before a word is drafted?
++Class first, language second, platform third. `frameworks/intent-classes.md`.
++
++### J42 For how long may one private reply to a comment be sent, and how many?
++One message, within seven days. `frameworks/out-of-hours-and-night-cover.md`.
++
++### J43 (expert) Why keep administrator rights narrow on a client's channel?
++Least role limits what a lost or misused account can do; rights can be set as
++separate flags on Telegram. `library/j4/account-safety.md`.
++
++### J44 (selection) A Google review arrives at 23:00 on a closed night. Holding
++line now or morning queue, and why?
++Morning queue: a review has no reply window and no automatic route there; the
++gap is only delay. `frameworks/out-of-hours-and-night-cover.md`.
++
++### J45 (selection) A visitor asks opening hours and the client has a dated FAQ
++line. Machine or draft, and why not the client?
++Machine: the dated line answers it; the client's decision is for money, safety
++or a rumour. `frameworks/intent-classes.md`.
++
++### J46 What is the first set-up check on a client's night cover?
++A named person and a cover each get a test alert and it is logged; done when
++each answered. `frameworks/out-of-hours-and-night-cover.md`.
++
++### J47 (expert) The share inside window stays below 90 per cent for two weeks.
++What is looked at before hours are added?
++The class or hour that misses, usually night complaints or the evening peak.
++`frameworks/response-windows.md`.
++
++### J48 Which handler never takes a complaint, and who joins when money, safety
++or a repeat customer is involved?
++Never the machine; draft, then the client. `frameworks/intent-classes.md`.
++
++### J49 (expert) Why does the weekly rule audit also open YouTube's approved
++list?
++Approved accounts skip every filter, so one that should leave stays unfiltered.
++`frameworks/moderation-ladder.md`.
++
++### J50 (expert) A report counts the automatic thanks to reach its share inside
++window. Why is that wrong?
++It stops the clock for praise only; a complaint's clock runs to the real reply.
++`frameworks/cover-budget-and-honest-figure.md`.
++
++### J51 Giveaway entries reading "done" flood a post. Spam?
++No: leave them. `frameworks/moderation-ladder.md`.
++
++### J52 (selection) A commenter wants a refund and the page offers goodwill.
++Say it in public?
++No: never offer a refund or goodwill in public unless the client contact has
++said so in the thread. `frameworks/escalation-speed.md`.
++
++### J53 How does Ramadan change demand and our reply time?
++Demand moves to the evening and the client's office hours shorten; our 15
++minutes do not change. `frameworks/response-windows.md`.
++
++### J54 (selection) Contact hours end Thursday 18:00 and a holding line is
++written on Friday. What does it promise, and why not "today"?
++"By 09:00 on Sunday": a line may not promise an hour inside closed duty.
++`frameworks/contact-hours-matrix-and-cover-gap.md`.
++
++### J55 (expert) Thirty mentions arrive after a product fault. What three
++counts are reported, and why not one total?
++Customers, coordinated and other; bystanders and copied posts are not
++customers. `frameworks/intent-classes.md`.
++
++### J56 45 of 50 items due were answered inside window. What is the share?
++90 per cent: items inside divided by items due.
++`frameworks/cover-budget-and-honest-figure.md`.
++
++### J57 (expert) Why can a weekly average of arrivals hide a missed window?
++The evening peak: cover is sized on the busiest hour's arrivals, not the weekly
++mean. `frameworks/response-windows.md`.
++
++### J58 (expert) A client asks for one headline percentage. What is computed
++first?
++Every item due with class, arrival hour and first real response minute, then
++the share inside window. `frameworks/cover-budget-and-honest-figure.md`.
++
++### J59 (selection) One safety report came this week and a second follows.
++Level 2 or 3, and why?
++Level 3: a second report of the same safety issue within seven days.
++`frameworks/escalation-speed.md`.
++
++### J60 Name two things never said in public about a matter of law.
++No ruling on whether something is lawful and no admission or denial; never
++confirm who a person is. `frameworks/matters-of-law.md`.
++
++### J61 (expert) Which five flags mark a copied, coordinated post?
++Copied wording or order details, a new account, few followers, timing inside
++the surge, identical text; two and no order on file is coordinated.
++`frameworks/intent-classes.md`.
++
++### J62 A comment insults the rulers. What is done, and who is told in what
++time?
++Hide on sight, no reply, the Account Manager inside 60 minutes, any hour.
++`frameworks/escalation-speed.md`.
++
++### J63 (expert) Twelve items an hour at 6 minutes each: what share does one
++person answer in 15 minutes, and two?
++One person 0 per cent, since the load is 1.2; two people 94 per cent.
++`frameworks/response-windows.md`.
++
++### J64 What is recorded in the night log for each wake-up alert?
++Time, class, who was alerted, time answered and what was done.
++`frameworks/out-of-hours-and-night-cover.md`.
++
++### J65 (expert) A client wants replies released at all hours. Why say "more
++than four of your people" and not three?
++168 divided by 40 hours is 4.2 before leave and sickness.
++`frameworks/contact-hours-matrix-and-cover-gap.md`.
+diff --git a/evals/costing/g5-questions.md b/evals/costing/g5-questions.md
+index 05905f5da6..7c2bb033dc 100644
+--- a/evals/costing/g5-questions.md
++++ b/evals/costing/g5-questions.md
+@@ -92,3 +92,149 @@ Expected: We buy none; a picture is generated or is the client's own. If
+ the client supplies a stock photo, resale products need extended.
+ 
+ File: library/g5/stock-and-font-licence-costing.md
++
++### G5-Q32 (basic)
++What percentage of ad spend does the agency charge as its fee?
++
++Expected: None; the ads fee is fixed.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q33 (basic)
++Which USD rate converts a supplier figure to AED?
++
++Expected: 3.6725.
++
++File: library/g5/check-a-supplier-quote.md
++
++### G5-Q34 (basic)
++Which fixed costs make the unit price fall as a print run grows?
++
++Expected: Set-up, file preparation and make-ready.
++
++File: library/g5/print-runs-and-wastage.md
++
++### G5-Q35 (basic)
++What is wastage on a print run, and why do printers add overs?
++
++Expected: Paper and ink lost in set-up and finishing; overs so the client
++receives at least the order.
++
++File: library/g5/print-runs-and-wastage.md
++
++### G5-Q36 (basic)
++Which assets may never be used in advertising, even on an extended licence?
++
++Expected: Assets marked editorial.
++
++File: library/g5/stock-and-font-licence-costing.md
++
++### G5-Q37 (expert)
++A budget page adds a cut in ad spend to the agency total. What goes wrong?
++
++Expected: A cut in spend looks like a cut in fee; keep them on separate pages.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q38 (expert)
++A platform's minimum budget is wanted for a plan. Where does it come from?
++
++Expected: The platform's own page, read on the day; never from memory.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q39 (expert)
++Two supplier quotes for one item differ by 40 per cent. What now?
++
++Expected: Query it: a gap over 25 per cent is queried; record supplier, scope,
++date and lapse.
++
++File: library/g5/check-a-supplier-quote.md
++
++### G5-Q40 (expert)
++A library licence is taken in the agency's name. What is the trap?
++
++Expected: It ends with the contract; name the client as licensee.
++
++File: library/g5/licence-chain-costing.md
++
++### G5-Q41 (expert)
++Why must a font for a site, its packaging and an app be quoted as separate
++uses?
++
++Expected: Desktop counts users, web page views, apps titles and ads
++impressions; each is a separate licence.
++
++File: library/g5/stock-and-font-licence-costing.md
++
++### G5-Q42 (expert)
++A licensed track on a client video claims on upload. What did the sheet need?
++
++Expected: The licence number kept with the file, so a claim is answered in one
++email.
++
++File: library/g5/music-licence-costing.md
++
++### G5-Q43 (expert)
++A client mailing needs an exact count of letterheads. What must be asked?
++
++Expected: The overs tolerance in writing; printers commonly allow a variance
++either way, not verified.
++
++File: library/g5/print-runs-and-wastage.md
++
++### G5-Q44 (expert)
++Which four drivers set a music licence fee?
++
++Expected: Media, territory, term and exclusivity.
++
++File: library/g5/music-licence-costing.md
++
++### G5-Q45 (expert)
++A client's unused ad budget sits at month end. Who holds it?
++
++Expected: The client, or it is re-planned in writing; the agency does not carry
++it.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q46 (selection)
++A retail client has a Ramadan sales peak. Flat monthly or burst ad budget, and
++why?
++
++Expected: Burst around the peak; flat spend is wasted outside it.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q47 (selection)
++A new offer has no history. Which budget route and why?
++
++Expected: Test then scale: a new offer has no lead engine to run flat.
++
++File: library/g5/ad-spend-rules.md
++
++### G5-Q48 (selection)
++A printed card carries this year's price. One large run or staged?
++
++Expected: Print in stages: dated stock goes stale; a date-free version if the
++brief allows.
++
++File: library/g5/print-runs-and-wastage.md
++
++### G5-Q49 (selection)
++One quote arrives for a supplier item and no second is available. Price it from
++an old file or record it?
++
++Expected: Record the one quote and tag the gap unverified; memory or an old
++file is not a quote.
++
++File: library/g5/check-a-supplier-quote.md
++
++### G5-Q50 (selection)
++A brand wants its own voice and a paid type family, or an open font? A simple
++brief.
++
++Expected: An open-licence font fits most briefs; a paid family suits a brand
++needing a distinct voice.
++
++File: library/g5/stock-and-font-licence-costing.md
+diff --git a/evals/creative-director/j9-questions.md b/evals/creative-director/j9-questions.md
+index c8ca221b3b..a09ffb2d0d 100644
+--- a/evals/creative-director/j9-questions.md
++++ b/evals/creative-director/j9-questions.md
+@@ -31,3 +31,99 @@ hand-made?
+ Expected answer: Feed-driven template with rules by category; hand-made per
+ item is impossible; four products would be hand-made instead.
+ File: dynamic-creative.md
++
++### Q1 [core]: what two tests must an idea pass before media are picked?
++Expected answer: The sentence test (one line with no medium named) and then as
++a behaviour.
++File: media-neutral-ideation.md
++
++### Q2 [core]: how many limbs suit most briefs, and what does each do?
++Expected answer: Three: one to reach, one to prove, one to convert.
++File: media-neutral-ideation.md
++
++### Q3 [core]: what should the first screen of a service page say?
++Expected answer: What, for whom and what to do next, within 5 seconds; one
++primary action.
++File: web-direction.md
++
++### Q4 [core]: at which widths is a page design checked?
++Expected answer: 320, 390, 768, 1024, 1440 and 1920 px, and on a phone held
++sideways, phone first.
++File: web-direction.md
++
++### Q5 [core]: what is a row in a dynamic rule table, and what default is
++needed?
++Expected answer: If signal then message, image and offer, with an owner and
++expiry; a default row for no signal.
++File: dynamic-creative.md
++
++### Q6 [core]: what flash limit applies to a moving social or web asset?
++Expected answer: No more than three flashes in any one second.
++File: playbook-platform-brief.md
++
++### Q7 [core]: when does moving content need a pause or stop control?
++Expected answer: When it lasts longer than 5 seconds.
++File: web-direction.md
++
++### Q8 [core]: how many seconds may a shopper take to identify the product, and
++what helps?
++Expected answer: Two seconds: product in use and in a clean cut-out, with size
++and scale shown.
++File: sector-codes-retail.md
++
++### Q11 [expert]: a social series has a channel with two jobs. What happens and
++what do you do?
++Expected answer: It fails at both; give each channel one job: reach, prove,
++remind or convert.
++File: media-neutral-ideation.md
++
++### Q12 [expert]: a limb in the system map ends with nothing for the audience
++to do. What test caught it?
++Expected answer: The pull test: ask what they do next and where each limb hands
++them on; a limb that ends nowhere is a dead end.
++File: media-neutral-ideation.md
++
++### Q15 [selection]: a snack brand wants trial in Ramadan through social and
++paid. One film or a spine with limbs, and why?
++Expected answer: A spine with reach, prove and convert limbs; one film cut to
++many ratios is not integration.
++File: choosing.md
++
++### Q16 [selection]: a developer wants a site page for an off-plan launch. What
++leads it and why not a lifestyle shot alone?
++Expected answer: An honest render marked as an artist's impression with a floor
++plan within one click; a lifestyle shot gives no facts.
++File: sector-codes-property-auto.md
++
++### Q18 [expert]: a location rule fires a joke on a rainy day in a flooded
++area. Which guard was missed?
++Expected answer: The taste check on weather and location triggers; no joke for
++a flood-hit area.
++File: dynamic-creative.md
++
++### Q19 [core]: how many prices may one frame of a retail ad hold, and what
++goes with it?
++Expected answer: One, readable at glance size, with the offer, end date and
++terms visible.
++File: sector-codes-retail.md
++
++### Q20 [core]: where does the cost of a finance product sit in a paid ad?
++Expected answer: In the first view, not at the end.
++File: sector-codes-health-finance.md
++
++### Q21 [expert]: a Commemoration Day social post carries a discount. Verdict?
++Expected answer: Decline: it is a content moment of silence and respect; no
++promotion that day.
++File: uae-season-codes.md
++
++### Q22 [selection]: brief: a clinic launch ad set. Doctor-led or result
++testimonials, and why?
++Expected answer: Doctor-led with approved claims; results testimonials promise
++a cure or show a before and after the rules may not allow.
++File: sector-codes-health-finance.md
++
++### Q23 [selection]: brief: a premium car video ad. Craft film or discount
++banner, and why?
++Expected answer: Craft film with a test drive action; a discount banner
++undercuts the premium price perception.
++File: sector-codes-property-auto.md
+diff --git a/evals/cro-specialist/m14-questions.md b/evals/cro-specialist/m14-questions.md
+new file mode 100644
+index 0000000000..40e48e5e7b
+--- /dev/null
++++ b/evals/cro-specialist/m14-questions.md
+@@ -0,0 +1,176 @@
++# Questions: conversion, unit M14 (finding and fixing what stops a visitor)
++
++Answer from the pack alone. Each names the file that holds it.
++
++### M14-Q1 (core) What contrast do body text and large text need at least?
++Expected answer: 4.5:1 for body text, 3:1 for large text and meaningful icons.
++File: `frameworks/accessibility-for-conversion.md`
++
++### M14-Q2 (core) At what width must a page scroll one way only and lose
++nothing?
++Expected answer: 320 CSS px.
++File: `frameworks/accessibility-for-conversion.md`
++
++### M14-Q3 (expert) An accessibility score of 100 comes back from a machine
++run. What may the audit say?
++Expected answer: Not that the page is accessible or compliant: name the checks
++done and that keyboard, zoom, Arabic and screen-reader passes were not.
++File: `frameworks/accessibility-for-conversion.md`
++
++### M14-Q4 (core) Who grade-tags an Arabic finding, and what is a grade C item?
++Expected answer: Practice with no study found; it is noted, never reported as a
++fault.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### M14-Q5 (expert) A client says Arabic pages convert better and Arabic
++sessions trail English. What do you answer?
++Expected answer: The gap is a source and device gap until proved otherwise; fix
++the defects, test within each language, quote no figure.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### M14-Q6 (core) Which mixed runs stay left to right inside an Arabic line?
++Expected answer: Prices, phone numbers and Latin brand names, isolated with
++correct bidi markup.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### M14-Q7 (core) What two things name a good button label?
++Expected answer: The outcome and the cost of the click, not "Submit".
++File: `frameworks/calls-to-action.md`
++
++### M14-Q8 (selection) A service page is WhatsApp-led and has call and form
++routes too. How are the buttons ranked, and why not three equal?
++Expected answer: WhatsApp primary with a prefilled text, phone secondary; equal
++buttons compete.
++File: `frameworks/calls-to-action.md`
++
++### M14-Q9 (core) What is checked first in a claim audit?
++Expected answer: One row per claim with every place it appears, both languages,
++form, terms and ad.
++File: `frameworks/claims-cross-check.md`
++
++### M14-Q10 (expert) The hero says free consultation, the form asks a deposit
++and the terms call it refundable. Which class, and what is written?
++Expected answer: A hidden condition; quote both places with the record, the fix
++and the owner.
++File: `frameworks/claims-cross-check.md`
++
++### M14-Q11 (selection) A rating on the page differs from the live profile.
++Check the client's memory or the profile, and why?
++Expected answer: The live profile: it is public and can be quoted.
++File: `frameworks/claims-cross-check.md`
++
++### M14-Q12 (core) Where do form field labels sit, and why not the placeholder?
++Expected answer: Above, visible; a placeholder vanishes on typing and is
++missed.
++File: `frameworks/form-design-evidence.md`
++
++### M14-Q13 (selection) A home-service quote form has 14 fields on a phone. Cut
++fields or make a wizard?
++Expected answer: Cut to what the first call uses; the length is the fault, and
++a wizard fits only real branching.
++File: `frameworks/form-design-evidence.md`
++
++### M14-Q14 (expert) How does fewer fields differ from more qualified leads?
++Expected answer: Shorter forms give less qualifying information; judge by
++qualified-lead rate, not completions.
++File: `frameworks/form-design-evidence.md`
++
++### M14-Q15 (core) What is the difference between friction and anxiety?
++Expected answer: Friction is effort; anxiety is fear of a bad outcome, and they
++are fixed and measured differently.
++File: `frameworks/friction-and-anxiety.md`
++
++### M14-Q16 (expert) Checkout drops at the first step. What do you fix first,
++and why not shorten the form?
++Expected answer: Show delivery and VAT total before the account step: extra
++costs lead the reasons to abandon.
++File: `frameworks/friction-and-anxiety.md`
++
++### M14-Q17 (selection) Visitors drop at account creation. Guest checkout or a
++shorter form?
++Expected answer: Guest checkout, with the account offered from the confirmation
++page.
++File: `frameworks/friction-and-anxiety.md`
++
++### M14-Q18 (core) What does message match mean?
++Expected answer: The first screen repeats the offer, price, language and image
++the ad promised.
++File: `frameworks/message-match-and-first-screen.md`
++
++### M14-Q19 (expert) An ad says AED 99 first visit and the page does not. Test
++it or fix it?
++Expected answer: Fix it: a broken match on offer is a defect, not a test.
++File: `frameworks/message-match-and-first-screen.md`
++
++### M14-Q20 (core) What must a first screen on a phone carry?
++Expected answer: Who and what, the offer or price, one main action, one proof
++and a real image.
++File: `frameworks/message-match-and-first-screen.md`
++
++### M14-Q21 (selection) Paid search lands on the home page for every keyword.
++Keep or change?
++Expected answer: One page per intent group repeating the searcher's words; the
++home page does not fit.
++File: `frameworks/message-match-and-first-screen.md`
++
++### M14-Q22 (core) What three things does an error message say?
++Expected answer: Where, what and how to fix, in plain words next to the field,
++without blaming.
++File: `frameworks/microcopy-and-ux-writing.md`
++
++### M14-Q23 (expert) A visitor is not eligible for a service. Red field error
++or what?
++Expected answer: A plain page with the next step: no error for what the user
++cannot fix.
++File: `frameworks/microcopy-and-ux-writing.md`
++
++### M14-Q24 (core) Who writes the final brand copy of a button, and who checks
++Arabic?
++Expected answer: The copywriter writes; the Arabic editor checks; the
++specialist gives the job, limit and evidence.
++File: `frameworks/microcopy-and-ux-writing.md`
++
++### M14-Q25 (selection) A client asks for a countdown that restarts for each
++visitor. What do you do?
++Expected answer: Decline and name the pattern; offer a real date that ends for
++everyone.
++File: `frameworks/offers-and-dark-patterns.md`
++
++### M14-Q26 (expert) A launch page wants "guaranteed 9% a year" in the hero.
++What goes there until the signer replies?
++Expected answer: Facts only: price from, sizes, start date and payment terms.
++File: `frameworks/offers-and-dark-patterns.md`
++
++### M14-Q27 (core) What may never be asked at first contact?
++Expected answer: A passport or Emirates ID image or number, or nationality.
++File: `frameworks/offers-and-dark-patterns.md`
++
++### M14-Q28 (expert) A product has three reviews and a perfect 5.0. Show the
++average?
++Expected answer: No: show the count or a named case; a perfect score from few
++reads as curated.
++File: `frameworks/trust-and-social-proof.md`
++
++### M14-Q29 (selection) A client asks to offer a discount for reviews. Yes or
++no, and what instead?
++Expected answer: No, it is prohibited; offer a QR code at the till or a
++follow-up message.
++File: `frameworks/trust-and-social-proof.md`
++
++### M14-Q30 (expert) Only the Arabic editor has passed a page and the client
++wants it called reviewed. What goes in the audit?
++Expected answer: "Attested-usage check not done"; the editor's pass does not
++stand for it.
++File: `playbooks/arabic-reader-review.md`
++
++### M14-Q31 (selection) A quick read is needed before launch with no traffic.
++Heuristic review or analytics?
++Expected answer: A heuristic review on the money path, graded as expert
++opinion; analytics has no data.
++File: `playbooks/heuristic-evaluation.md`
++
++### M14-Q32 (expert) Why is severity rated after merging rather than while
++hunting?
++Expected answer: Hunters rate badly and each has seen only part, so ratings
++would be skewed.
++File: `playbooks/heuristic-evaluation.md`
+diff --git a/evals/film-producer/money-development-questions-2.md b/evals/film-producer/money-development-questions-2.md
+index 999b03effd..08e79e1cd0 100644
+--- a/evals/film-producer/money-development-questions-2.md
++++ b/evals/film-producer/money-development-questions-2.md
+@@ -1,6 +1,6 @@
+ # Questions: film producer, money, craft and development (part 2)
+ 
+-Answer from the pack alone. Each names the file that holds it. Labels: basic,
++Answer from the pack alone. Each names the page that holds it. Labels: basic,
+ expert, selection (choose an approach, say why not the others).
+ 
+ ### M25: basic
+@@ -61,3 +61,194 @@ Early idea doubt, small budget, 5 viewers available. Which test?
+ Answer: Reading test with one written question; a hall test needs a panel and
+ the owner's money; a paid hook test tests the opening only. File:
+ `concept-pitch-and-test.md`.
++
++### M43: basic
++What is the master in a set of cuts, and how is each shorter cut made?
++
++Answer: The longest cut; every shorter cut is a subset of it with the same
++first shot, hook, last frame and price line, never a speed-up. File:
++`durations-and-versions.md`.
++
++### M44: basic
++A 15 second cut is planned with a 2 second brand sting. About how many English
++words does it hold?
++
++Answer: About 26, at about 2.5 words a second. File:
++`durations-and-versions.md`.
++
++### M45: basic
++At what pace is an Arabic voice line budgeted?
++
++Answer: About 2 words a second, written and timed on its own. File:
++`durations-and-versions.md`.
++
++### M46: basic
++How long is a title of 3 to 7 words held on screen?
++
++Answer: 1.5 seconds plus 0.3 seconds a word. File: `durations-and-versions.md`.
++
++### M47: basic
++How long is a YouTube bumper and what does one carry?
++
++Answer: 6 seconds: one picture, one line, one brand. File:
++`durations-and-versions.md`.
++
++### M48: basic
++A reel for organic social has no named length. What do you aim at?
++
++Answer: 45 seconds, inside 30 to 45 and up to 60. File:
++`durations-and-versions.md`.
++
++### M49: basic
++How is a frame rate of 23.98 written in a plan?
++
++Answer: As the ratio 24000/1001; a rounded decimal is a defect. File:
++`frame-rate-arithmetic.md`.
++
++### M50: basic
++100 frames a second are shot for playback at 25. What is the slow factor?
++
++Answer: 4 times: shot rate divided by playback rate. File:
++`frame-rate-arithmetic.md`.
++
++### M51: basic
++Name the two risk classes that plan one attempt and hold text composited.
++
++Answer: A, a still object, and G, a picture; text is composited so a lettering
++fault needs no third attempt. File: `takes-and-attempt-budget.md`.
++
++### M52: basic
++Which columns does a row of the chain of title table hold?
++
++Answer: Grantor, grantee, what, scope (territory, media, term), date, document
++reference and signed yes or no. File: `chain-of-title.md`.
++
++### M53: basic
++What is listed in the clearance script pass, and how is each marked?
++
++Answer: Every location, product, sign and sound, marked clear-to-ask, avoid or
++replace now. File: `clearance-log.md`.
++
++### M54: basic
++What three short pieces make a voice audition script?
++
++Answer: One with numbers and a price, one with the brand name and a foreign
++word, one with the emotional line. File: `voice-casting.md`.
++
++### M55: basic
++Which five drivers scope an animation?
++
++Answer: Finished seconds, characters, places, spoken lines on screen and
++language versions. File: `animation-planning.md`.
++
++### M56: expert
++A client asks for one hero, two cut-downs and six bumpers in Arabic and English
++in three shapes. Are the 54 files the units?
++
++Answer: No: files cost editor time; only new shots, voice, music or repairs are
++steps. File: `scope-a-brief-to-the-estimate.md`.
++
++### M57: expert
++Six new bumper lines are needed in two languages. How many voice steps?
++
++Answer: Two, one a language: all new lines of a language read in one script are
++one step. File: `scope-a-brief-to-the-estimate.md`.
++
++### M58: expert
++A piece of 12 steps has a 20 per cent chance of a retry each. How many second
++attempts are reserved at P80?
++
++Answer: Four, not the mean; steps sharing a face or light are treated as one.
++File: `takes-and-attempt-budget.md`.
++
++### M59: expert
++What earns a second attempt on a locked product shot, and what may change?
++
++Answer: A named cause, such as a label drift or a changed shape, with one
++changed input. File: `takes-and-attempt-budget.md`.
++
++### M60: expert
++A 30 second spot shot at 25 is played at 24. What changes and by how much?
++
++Answer: It runs 31.25 seconds; stretch the audio by the same factor or the
++voice drops about 0.71 semitone. File: `frame-rate-arithmetic.md`.
++
++### M61: expert
++A supplied phone clip shows different r_frame_rate and avg_frame_rate. What
++does that mean and what next?
++
++Answer: It has a variable rate: conform it before cutting. File:
++`frame-rate-arithmetic.md`.
++
++### M62: expert
++Why can a release signed for a shoot day still fail a later cut-down?
++
++Answer: Its scope may say nothing of a later cut or market; match the scope to
++the plan and versions. File: `chain-of-title.md`.
++
++### M63: expert
++A generated picture shows a stray logo and lettering in the back. How is it
++treated?
++
++Answer: As third-party until looked at; added at the lock pass, then cleared,
++replaced or dropped and logged. File: `clearance-log.md`.
++
++### M64: expert
++Which link covers a batch of generated clips and what is saved with it?
++
++Answer: The generated assets link: tool, plan, date and the terms page saved as
++a file the day of the batch. File: `chain-of-title.md`.
++
++### M65: selection
++A client wants a 6 second bumper from a long film. Cut from the hook or the
++middle, and why?
++
++Answer: From the hook: the middle gives a first frame with no subject. File:
++`durations-and-versions.md`.
++
++### M66: selection
++The product sits at the edge of a 16:9 frame and a 9:16 is asked. Reframe or
++compose again?
++
++Answer: A second composition, declared as a new shot; a free reframe fits only
++an action in the middle third. File: `durations-and-versions.md`.
++
++### M67: selection
++Six frames of fourteen fail the 9:16 crop and the estimate is short. Trim
++attempts, or what?
++
++Answer: Never trim attempts: offer fewer bumpers, a recomposed shape in the
++edit, or a priced extra estimate. File: `scope-a-brief-to-the-estimate.md`.
++
++### M68: selection
++A founder wants a signature voice over many versions. Library, own recording or
++cloning?
++
++Answer: Their own recording, or a licensed synthetic voice with disclosure;
++never a clone of a real person. File: `voice-casting.md`.
++
++### M69: selection
++A stylised film with few camera moves and a product reveal with many moves: 2D
++or 3D for each?
++
++Answer: 2D drawn for the stylised film; 3D for the product, since an angle can
++be re-shot. File: `animation-planning.md`.
++
++### M70: selection
++A series repeats one location in every episode. A log per film or a shared
++register?
++
++Answer: A shared register, logging the recurring item once and citing it. File:
++`clearance-log.md`.
++
++### M71: selection
++Is a provenance credential enough to show who may use a generated shot?
++
++Answer: No: it shows how a file was made, not who may use it; keep the chain
++table. File: `chain-of-title.md`.
++
++### M72: selection
++The same team member is needed for two tasks on one day. Which task moves?
++
++Answer: The one with float; a house with spare crew adds a person instead.
++File: `schedule-and-float.md`.
+diff --git a/evals/graphic-designer/m7-questions.md b/evals/graphic-designer/m7-questions.md
+index c4a4354b02..41ed974ace 100644
+--- a/evals/graphic-designer/m7-questions.md
++++ b/evals/graphic-designer/m7-questions.md
+@@ -228,3 +228,70 @@ shown. Which format, and what misfits?
+ Expected: A screen or menu board; offset print misfits.
+ 
+ File: choosing-format-medium-finish.md
++
++### Q36
++Level: basic. On a 1080 px wide post, where does the golden section split it?
++
++Expected: At 667.5 px and 412.5 px.
++
++File: composition-and-proportion.md
++
++### Q37
++Level: basic. How many axes are registered for variable fonts, and which are
++they?
++
++Expected: Five: weight, width, slant, italic and optical size.
++
++File: variable-fonts.md
++
++### Q38
++Level: senior. A layout has equal spacing everywhere and feels loose. Which
++rule is broken and what starting gaps fix it?
++
++Expected: Grouping by space: 1 unit inside a group, 2 between groups, 4
++  between sections.
++
++File: composition-and-proportion.md
++
++### Q39
++Level: senior. A page wants a custom-axis value that the standard font
++properties do not reach. What is used and what does it override?
++
++Expected: font-variation-settings, which overrides the standard properties.
++
++File: variable-fonts.md
++
++### Q40
++Level: senior. One brand file is asked to serve 1080 by 1350, 1080 by 1920 and
++A4. Why not crop one master?
++
++Expected: Their ratios differ (1.25, 1.778, 1.414), so compose each one again.
++
++File: composition-and-proportion.md
++
++### Q41
++Level: expert. An Arabic variable family looks right at Regular and Bold but a
++joined form breaks between them. What was not tested and what follows?
++
++Expected: Test both extremes and halfway; a form that breaks at one weight
++  breaks the family.
++
++File: variable-fonts.md
++
++### Q42
++Level: expert. Selection. A brand wants one weight used once on a printed card.
++A variable or a static file, and why not the other?
++
++Expected: Static: one weight used once makes a static file smaller; a variable
++  file pays for range nobody uses.
++
++File: variable-fonts.md
++
++### Q43
++Level: expert. Selection. A launch offer and a formal invitation are to be laid
++out. Symmetric or asymmetric for each, and why not the other?
++
++Expected: Asymmetric for the offer so one element leads; symmetric for the
++  invitation, which wants calm; swapping them weakens both.
++
++File: composition-and-proportion.md
+diff --git a/evals/managing-director/d17-questions.md b/evals/managing-director/d17-questions.md
+index b3c65b6533..8c52d4d387 100644
+--- a/evals/managing-director/d17-questions.md
++++ b/evals/managing-director/d17-questions.md
+@@ -126,3 +126,80 @@ playbooks/portfolio-management.md.
+ ### QD17-ma36 [expert]
+ Q: A profitable account drifts in scope. Action?
+ Key: Re-package by a new sheet. File: playbooks/portfolio-management.md.
++
++### QD17-ma37 [selection]
++Q: A client is unsure how big the job is and fears an open bill. Which way
++in, and why not a paid diagnostic?
++Key: A smaller first order, paid first, at the list price; no paid diagnostic
++is sold. File: frameworks/procurement-and-spec-work.md.
++
++### QD17-ma38 [selection]
++Q: A client says a rival quotes a fifth less. Which move and which not?
++Key: Point to the package on the price list; a smaller scope is a smaller
++package. Never cut the price. File: playbooks/answer-an-enquiry.md.
++
++### QD17-ma39 [expert]
++Q: A client will leave at renewal unless the price falls. What may the
++reply offer?
++Key: The price moves only when the owner changes it. Offer the same price
++with a smaller scope, or the same scope at the price as it stands.
++File: frameworks/value-pricing-and-rises.md.
++
++### QD17-ma40 [expert]
++Q: Why is the unpaid "quick favour" a trap?
++Key: Unpaid work becomes scope in the client's mind; send a new order
++instead. File: frameworks/contract-terms.md.
++
++### QD17-ma41 [selection]
++Q: A tender asks for free creative routes beside its compliance items. What
++response?
++Key: Answer the compliance items, decline the free creative and say why in
++one sentence. File: frameworks/procurement-and-spec-work.md.
++
++### QD17-ma42 [expert]
++Q: A buyer's clause can be read two ways. Guess, or ask?
++Key: Ask for the meaning in writing; a clause the agency cannot read is a
++clause to redraft. File: playbooks/contract-negotiation.md.
++
++### QD17-ma43 [expert]
++Q: What travels with every clause the agency declines?
++Key: The reason in one sentence and the nearest alternative, in the same
++message. File: frameworks/procurement-and-spec-work.md.
++
++### QD17-ma44 [selection]
++Q: A well-known buyer will pay nothing for a pitch and wants a visible
++idea. Paid pitch, or decline?
++Key: Decline with the reason and a way forward; a paid pitch does not fit a
++buyer who will pay for nothing. File:
++frameworks/procurement-and-spec-work.md.
++
++### QD17-ma45 [expert]
++Q: Twenty enquiries are waiting. Why is that not a pipeline of twenty?
++Key: Only qualified ones count (fit, capacity, ability to pay in full), each
++failure with its reason. File: playbooks/answer-an-enquiry.md.
++
++### QD17-ma46 [expert]
++Q: An enquiry from a partner does not fit as asked. What happens to it and
++to the partner?
++Key: Decline or reshape with a line of evidence, and tell the partner the
++outcome either way, replying within a day.
++File: playbooks/answer-an-enquiry.md.
++
++### QD17-ma47 [selection]
++Q: A small client buys one logo, well under AED 5,000. Which paper and what
++must it still hold?
++Key: The one-page variant with scope count, payment in advance, free rounds,
++IP position, liability limit and forum; a long agreement does not fit.
++File: frameworks/contract-terms.md.
++
++### QD17-ma48 [expert]
++Q: A client asks to pause a fixed-term content package. What is it, and
++what is signed?
++Key: A change to the term: an amended statement of work with new dates, or
++the term runs on and fees stay due. File: frameworks/contract-terms.md.
++
++### QD17-ma49 [expert]
++Q: Under the 2026 civil law, what is marked and recorded before a client
++signs on a written offer?
++Key: Whether the offer is binding, and a dated record of what was disclosed
++(AI use, subcontractors, conflicts). File: frameworks/contract-terms.md.
+diff --git a/tools/landed-d17.test.mjs b/tools/landed-d17.test.mjs
+index bddbed0cde..5ede7b1a54 100644
+--- a/tools/landed-d17.test.mjs
++++ b/tools/landed-d17.test.mjs
+@@ -21,7 +21,7 @@ test('2 evals: three per file, expert and selection tags', () => {
+   for (const p of PACKS) {
+     const t = rd(`evals/${p}/d17-questions.md`);
+     const qs = t.split('### ').slice(1);
+-    assert.ok(qs.length >= 23, `${p} has ${qs.length}`);
++    assert.ok(qs.length >= 27, `${p} has ${qs.length}`);
+     const exp = qs.filter((q) => /^QD17-\w+ \[expert\]/.test(q)).length;
+     const sel = qs.filter((q) => /^QD17-\w+ \[selection\]/.test(q));
+     assert.ok(exp * 2 >= qs.length, `${p} expert share`);
+diff --git a/tools/landed-f2.test.mjs b/tools/landed-f2.test.mjs
+index ab2f8d7cfa..2eccbe19c8 100644
+--- a/tools/landed-f2.test.mjs
++++ b/tools/landed-f2.test.mjs
+@@ -77,11 +77,11 @@ test('the script has two tests per command and runs', () => {
+     '--margin', '5']).count, 21);
+ });
+ 
+-test('questions: 25 or more, a third expert, six selection', () => {
++test('questions: 30 or more, a third expert, six selection', () => {
+   const q = read('evals/business-kit/f2-questions.md');
+   assert.ok(q.split('\n').length <= 300);
+   const heads = q.match(/^### .+$/gm) || [];
+-  assert.ok(heads.length >= 25, `${heads.length} questions`);
++  assert.ok(heads.length >= 30, `${heads.length} questions`);
+   const expert = heads.filter((h) => /\(expert\)/.test(h)).length;
+   const select = heads.filter((h) => /\(selection\)/.test(h)).length;
+   assert.ok(expert >= heads.length / 3 - 1, `${expert} expert`);
+diff --git a/tools/landed-g5.test.mjs b/tools/landed-g5.test.mjs
+new file mode 100644
+index 0000000000..c79620be64
+--- /dev/null
++++ b/tools/landed-g5.test.mjs
+@@ -0,0 +1,16 @@
++// Unit G5 (production and licence costing): its exam keeps its floor.
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++const read = (p) => readFileSync(p, "utf8");
++
++test("5 at least 30 questions, a third expert, 6 selection", () => {
++  const qs = read("evals/costing/g5-questions.md");
++  const heads = qs.match(/^### G5-Q\d+ \((basic|expert|selection)\)/gm);
++  assert.ok(heads.length >= 30, `only ${heads.length} questions`);
++  const n = (w) => heads.filter((h) => h.includes(`(${w})`)).length;
++  assert.ok(n("expert") * 3 >= heads.length, "under a third expert");
++  assert.ok(n("selection") >= 6, "under 6 selection questions");
++  assert.equal((qs.match(/^Expected: /gm) || []).length, heads.length);
++});
+diff --git a/tools/landed-j3.test.mjs b/tools/landed-j3.test.mjs
+index 4e4f577052..bd6de79bc8 100644
+--- a/tools/landed-j3.test.mjs
++++ b/tools/landed-j3.test.mjs
+@@ -63,10 +63,14 @@ test('the script has two tests per command and runs', () => {
+   assert.equal(run(['contrast', '#000000', '#ffffff']).ratio, 21);
+ });
+ 
+-test('questions: numbered, with expert ones', () => {
++test('questions: at least 30, a third expert, 6 selection', () => {
+   const q = read(QS);
+-  assert.ok((q.match(/^### Q\d+/gm) || []).length >= 10);
+-  assert.ok(/^### Q\d+ \((expert|selection)\)/m.test(q));
++  const n = (q.match(/^### Q\d+/gm) || []).length;
++  const exp = (q.match(/^### Q\d+ \((expert|selection)\)/gm) || []).length;
++  const sel = (q.match(/^### Q\d+ \(selection\)/gm) || []).length;
++  assert.ok(n >= 30, `questions ${n}`);
++  assert.ok(exp * 3 >= n, `expert ${exp} of ${n}`);
++  assert.ok(sel >= 6, `selection ${sel}`);
+   assert.ok(q.split('\n').length < 300);
+ });
+ 
+diff --git a/tools/landed-j4.test.mjs b/tools/landed-j4.test.mjs
+index e49dedc839..467cc68fd9 100644
+--- a/tools/landed-j4.test.mjs
++++ b/tools/landed-j4.test.mjs
+@@ -59,6 +59,17 @@ test('the script has two tests per command and runs', () => {
+   assert.equal(run(['modload', '90', '2', '16']).people, 10);
+ });
+ 
++test('30 or more questions, a third expert, 6 selection', () => {
++  const t = read(Q);
++  const heads = t.match(/^### J\d+ .*$/gm) || [];
++  assert.ok(heads.length >= 30, `${heads.length} questions`);
++  const expert = (t.match(/^### J\d+ \(expert\)/gm) || []).length;
++  const sel = (t.match(/^### J\d+ \(selection\)/gm) || []).length;
++  assert.ok(expert * 3 >= heads.length, `expert ${expert}`);
++  assert.ok(sel >= 6, `selection ${sel}`);
++  assert.ok(t.split('\n').length < 300);
++});
++
+ test('router item and craft map lines point at the unit', () => {
+   assert.match(read(`${PACK}/SKILL.md`), /library\/j4\/index\.md/);
+   const map = read('docs/assessment/craft-map/community.md')
+diff --git a/tools/landed-j9.test.mjs b/tools/landed-j9.test.mjs
+index ad22deb4c4..f2f389c17d 100644
+--- a/tools/landed-j9.test.mjs
++++ b/tools/landed-j9.test.mjs
+@@ -59,11 +59,11 @@ test('the remaining unit sources are registered and cited', () => {
+   }
+ });
+ 
+-test('25 or more questions, a third expert, six selection', () => {
++test('30 or more questions, a third expert, six selection', () => {
+   const qs = ['j9-questions.md', 'j9-questions-2.md']
+     .map((f) => read(path.join('evals/creative-director', f))).join('\n');
+   const heads = qs.match(/^### Q\d+ \[.*$/gm);
+-  assert.ok(heads.length >= 25, `${heads.length}`);
++  assert.ok(heads.length >= 30, `${heads.length}`);
+   const n = (t) => heads.filter((h) => h.includes(`[${t}]`)).length;
+   assert.ok(n('expert') * 3 >= heads.length, `${n('expert')} expert`);
+   assert.ok(n('selection') >= 6);
+diff --git a/tools/landed-m14.test.mjs b/tools/landed-m14.test.mjs
+new file mode 100644
+index 0000000000..10219f915b
+--- /dev/null
++++ b/tools/landed-m14.test.mjs
+@@ -0,0 +1,31 @@
++// Unit M14 (conversion, strategy, performance craft): the exams keep
++// their floor.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { nonEmpty } from './lib/non-empty.mjs';
++
++const PACKS = ['cro-specialist', 'marketing-strategist',
++  'performance-lead'];
++const rd = (p) => fs.readFileSync(p, 'utf8');
++
++for (const pack of PACKS) {
++  const dir = `skills/${pack}`;
++  test(`${pack}: evals hold 30 keyed questions, depth and selection`, () => {
++    const f = `evals/${pack}/m14-questions.md`;
++    const text = rd(f);
++    assert.ok(text.trimEnd().split('\n').length <= 300);
++    const heads = text.match(/^### M14-Q\d+ \((core|expert|selection)\)/gm)
++      || [];
++    assert.ok(heads.length >= 30, `${heads.length} questions`);
++    const n = (k) => heads.filter((h) => h.includes(`(${k})`)).length;
++    assert.ok(n('selection') >= 6, 'selection questions');
++    assert.ok(n('expert') * 3 >= heads.length - 1, 'expert depth');
++    assert.equal((text.match(/Expected answer:/g) || []).length,
++      heads.length);
++    for (const m of nonEmpty(text.matchAll(/^File: `([^`]+)`/gm))) {
++      assert.ok(fs.existsSync(path.join(dir, m[1])), m[1]);
++    }
++  });
++}
+diff --git a/tools/landed-m7.test.mjs b/tools/landed-m7.test.mjs
+index 6de02287b2..bf2ad1d9c2 100644
+--- a/tools/landed-m7.test.mjs
++++ b/tools/landed-m7.test.mjs
+@@ -26,7 +26,6 @@ const PACKS = {
+       'adobe-affinity-and-image-tools'],
+     playbook: 'brief-to-handin',
+     ids: [10600, 10609],
+-    min: 27,
+     // retired with the other generators (R3): the FLUX licence page
+     retired: {
+       10607: 'FLUX licence: other generators are not taught',
+@@ -40,7 +39,6 @@ const PACKS = {
+   },
+   kit: {
+     pack: 'skills/business-kit',
+-    min: 28,
+     retired: { 10650: 'e-invoicing layout: not a thing we make' },
+     topics: ['guideline-to-kit',
+       'email-signature-clients', 'arabic-in-office-tools',
+@@ -88,7 +86,7 @@ for (const [k, c] of Object.entries(PACKS)) {
+     () => {
+       const t = read(c.evals);
+       const n = (t.match(/^### Q\d+$/gm) || []).length;
+-      assert.ok(n >= (c.min ?? 30), `${n} questions`);
++      assert.ok(n >= 30, `${n} questions`);
+       assert.equal((t.match(/^Expected:/gm) || []).length, n);
+       assert.ok((t.match(/Level: expert/g) || []).length * 3 >= n);
+       assert.ok((t.match(/Selection\./g) || []).length >= 6);
+diff --git a/tools/landed-producer-h6.test.mjs b/tools/landed-producer-h6.test.mjs
+index 4edd4a201c..897bcbe33e 100644
+--- a/tools/landed-producer-h6.test.mjs
++++ b/tools/landed-producer-h6.test.mjs
+@@ -41,15 +41,15 @@ test('no foreign market is named', () => {
+   assert.doesNotMatch(text, /\$\s?\d/);
+ });
+ 
+-test('questions: at least 12, a third expert, 2 selection, with keys', () => {
++test('questions: at least 30, a third expert, 6 selection, with keys', () => {
+   const s = rd('evals/film-producer/money-development-questions.md') + '\n'
+     + rd('evals/film-producer/money-development-questions-2.md');
+   const qs = s.split('\n### ').slice(1);
+-  assert.ok(qs.length >= 12, `${qs.length} questions`);
++  assert.ok(qs.length >= 30, `${qs.length} questions`);
+   const kind = (q) => q.split('\n')[0];
+   const expert = qs.filter((q) => /: expert/.test(kind(q)));
+   assert.ok(expert.length * 3 >= qs.length, `${expert.length} expert`);
+-  assert.ok(qs.filter((q) => /: selection/.test(kind(q))).length >= 2);
++  assert.ok(qs.filter((q) => /: selection/.test(kind(q))).length >= 6);
+   for (const q of qs) {
+     assert.match(q, /Answer: /);
+     assert.match(q, /File:\s+`[a-z-]+\.md`/);
+-- 
+2.43.0
+
