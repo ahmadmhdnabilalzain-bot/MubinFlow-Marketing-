@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
