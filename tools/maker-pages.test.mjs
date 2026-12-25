@@ -59,8 +59,12 @@ test('a task that already carries the pages is not sent them twice', () => {
 
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const ACTIONS = actionMap().actions;
-const workful = (ids) => ids.some((x) =>
-  ACTIONS[x.replace('judge:', '')]?.craft);
+const manual = (rows) => (rows ?? []).some(([f]) =>
+  f.startsWith('docs/benchmarks/makers/'));
+const workful = (ids) => ids.some((x) => {
+  const a = ACTIONS[x.replace('judge:', '')];
+  return a?.craft || manual(a?.guides) || manual(a?.judgeGuides);
+});
 const names = (o, of) => Object.entries(o)
   .filter(([, v]) => workful(of(v))).map(([k]) => k).sort();
 
@@ -69,7 +73,7 @@ const names = (o, of) => Object.entries(o)
 const STEPS = ['card-preview', 'cards-preview', 'direct', 'social-describe',
   'social-direct', 'social-lock', 'social-people-read',
   'social-people-rewrite', 'social-picture', 'website-visuals'];
-const DOCS = ['generation-plan', 'website-concept-pictures',
+const DOCS = ['generation-plan', 'sound-pass', 'website-concept-pictures',
   'website-visuals'];
 
 test('only the listed steps get a maker page from the step table', () => {
@@ -108,4 +112,26 @@ test('no render is paid without the model\'s page on its record', () => {
     assert.match(why, /lacks the guide docs\/benchmarks\/makers\//, model);
   }
   assert.throws(() => requiredGuides('a-new-model'), /no maker page/);
+});
+
+test('a maker guide named by an action reaches its step', () => {
+  for (const [action, page] of [['music-sound', 'sound-elevenlabs'],
+    ['picture-layers', 'finish-background']]) {
+    const { k } = sent('no-such-step', { actions: [action] });
+    assert.deepEqual(k.makerPages,
+      [`docs/benchmarks/makers/${page}.md`], action);
+  }
+});
+
+test('a rule page whose check refuses the call is told to the call', () => {
+  const { modules } = json('org/model-door.json');
+  const checked = modules.filter((m) => m.check
+    && m.files.every((f) => f.endsWith('.md')));
+  assert.ok(checked.length >= 2);
+  assert.deepEqual(checked.filter((m) => m.inline !== 'whole')
+    .map((m) => m.id), []);
+  const { text } = sent('write');
+  const page = fs.readFileSync(path.join(ROOT,
+    'docs/standards/ambition-copy.md'), 'utf8').trim().split('\n');
+  assert.ok(text.includes(page.at(-1)));
 });

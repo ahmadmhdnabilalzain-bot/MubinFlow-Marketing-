@@ -20697,7 +20697,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20711,7 +20712,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20725,7 +20727,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20738,7 +20741,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20752,7 +20756,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20766,7 +20771,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20780,7 +20786,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {
@@ -20794,7 +20801,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/maker-pages.test.mjs"
    ]
   },
   {

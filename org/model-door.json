@@ -82,6 +82,7 @@
       "files": [
         "docs/standards/ambition-copy.md"
       ],
+      "inline": "whole",
       "roles": "*",
       "check": {
         "file": "tools/lib/ambition-gate.mjs",

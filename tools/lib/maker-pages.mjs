@@ -2,6 +2,8 @@
 // declared actions, else its step's, name the craft work, and the work
 // and model name the maker's pages in org/craft-handover.json. A missing
 // guide never stops a call (4zo).
+import fs from "node:fs";
+import path from "node:path";
 import { actionContext, actionMap } from "./actions.mjs";
 import { actionsFor } from "./action-steps.mjs";
 import { craftFor, markOf, craftMap } from "./craft-handover.mjs";
@@ -25,15 +27,27 @@ function idsOf(c, order, root) {
     : actions;
 }
 
+const MAKERS = "docs/benchmarks/makers/";
+
+/** The maker manuals an action names beside its craft work. */
+const manualsOf = (ids, map, root) => [...new Set(ids.flatMap((id) => {
+  const a = map.actions[id.replace(/^judge:/, "")];
+  const rows = id.startsWith("judge:") ? a?.judgeGuides ?? a?.guides
+    : a?.guides;
+  return (rows ?? []).map(([f]) => f).filter((f) => f.startsWith(MAKERS));
+}))].map((file) => ({ files: [file], text: `### from ${file}\n${
+  fs.readFileSync(path.join(root, file), "utf8").trim()}` }));
+
 /** { block, files, fixed } of a call: the pages of each work it does,
  * once; `fixed` when the step's row chose them (they are cached). */
 export function makerPages(c, { order, root }) {
   const map = actionMap(root);
   const model = c.renderModel ?? actionContext().model;
   const text = c.actionText ?? c.query ?? "";
+  const ids = idsOf(c, order, root);
   const got = [];
-  for (const work of new Set(idsOf(c, order, root)
-    .map((id) => workOf(id, map)).filter(Boolean))) {
+  for (const work of new Set(ids.map((id) => workOf(id, map))
+    .filter(Boolean))) {
     const made = model ?? craftMap(root).defaultModel[work.split("-")[0]];
     if (text.includes(markOf(work, made))) continue;
     try {
@@ -42,6 +56,9 @@ export function makerPages(c, { order, root }) {
       continue; // 4zo: no guide for this model, the step goes on
     }
   }
+  const has = new Set(got.flatMap((x) => x.files));
+  got.push(...manualsOf(ids, map, root).filter((x) => !has.has(x.files[0])
+    && !text.includes(`### from ${x.files[0]}`)));
   return { block: got.map((x) => x.text).join("\n\n"),
     files: [...new Set(got.flatMap((x) => x.files))],
     fixed: c.askStep === undefined };
