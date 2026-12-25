@@ -93,8 +93,7 @@ function talkGate(r) {
 export function recordProblems(r, content) {
   if (!r || typeof r !== "object") return ["no loop record"];
   const out = [...stepProblems(r), ...talkGate(r),
-    // a rule read carries its talk list; no read, no rule talk
-    ...(r.rules ? talkProblems(r.rules.talks) : [])];
+    ...(r.rules?.talks ? talkProblems(r.rules.talks) : [])];
   if (!r.job) out.push("no job id");
   const segs = r.pool?.segments ?? [];
   if (segs.length === 0 || segs.some((s) => !s.id || !s.sha)) {

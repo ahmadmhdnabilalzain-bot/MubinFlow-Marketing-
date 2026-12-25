@@ -6,7 +6,8 @@ import {
 } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  marketingConsultSteps, marketingReadView, marketingTalkHold,
+  marketingConsultSteps, marketingOpenJob, marketingReadView,
+  marketingTalkHold,
 } from "../../../src/marketing";
 import {
   marketingEnsureTask,
@@ -258,6 +259,63 @@ describe("hand-over: no end without the receiver's word", () => {
     const steps = await marketingConsultSteps(r.ports.store, CLIENT,
       PERIOD);
     expect(steps.map((s) => [s.key, s.by])).toContainEqual([id, MAKER]);
+  });
+});
+
+describe("hand-over: each order holds only its own", () => {
+  const [A, B] = ["C-0042-J001", "C-0042-J002"];
+  /** The client's folder with its two orders. */
+  async function orders(r: M2aRig) {
+    const store = r.ports.store;
+    await store.create("mubinflow-operator", "client-number", {
+      client: "mubinflow-operator", n: 42, owner: CLIENT, at: AT });
+    await store.create(CLIENT, "client-file", { client: CLIENT,
+      number: "C-0042", strict: false, createdAt: AT });
+    for (const title of ["Website", "Social media month"]) {
+      const j = await marketingOpenJob({ store, now: () => AT }, {
+        client: CLIENT, kind: "website", title,
+        by: { kind: "agent", id: "project-manager" } });
+      expect(j, JSON.stringify(j)).toMatchObject({ ok: true });
+    }
+  }
+  /** An order's task that opened the document. */
+  async function ordered(r: M2aRig, job: string) {
+    const task = { id: crypto.randomUUID(), client: CLIENT, jobNumber: job,
+      agent: "copywriter" as never, artifact: "copy-deliverable" as never,
+      step: "start" as const, version: 1, todo: "Write it.",
+      period: PERIOD, createdAt: AT, state: "running" as const,
+      builtFrom: [] };
+    const made = await r.ports.store.create(CLIENT, "task", task);
+    expect(made, JSON.stringify(made)).toMatchObject({ ok: true });
+    const h = { task, host: hostOf(r, task) };
+    expect((await read(h)).ok).toBe(true);
+    return h;
+  }
+  it("a talk for each order, carrying its number", async () => {
+    const r = await held();
+    await orders(r);
+    const a = await ordered(r, A!);
+    await ordered(r, B!);
+    expect((await talks(r)).map((t) => t.jobNumber).sort())
+      .toEqual([A, B]);
+    expect((await finish(a)).ok).toBe(true);
+    const store = r.ports.store;
+    expect(await marketingTalkHold(store, CLIENT, A)).toBeNull();
+    expect(await marketingTalkHold(store, CLIENT, B)).toContain(B);
+  });
+  it("takes the number of an order's own document", async () => {
+    const r = await m2aRig();
+    await orders(r);
+    await storeDoc(r, DOC, 1, "signed-off", signed);
+    const l = await r.ports.store.list(CLIENT, "document",
+      (d) => d.envelope.artifact === DOC);
+    if (!l.ok) throw new Error(l.message);
+    const d = l.records[0]!.record;
+    const w = await r.ports.store.create(CLIENT, "document", { ...d,
+      jobNumber: A!, envelope: { ...d.envelope, version: 2 } });
+    expect(w, JSON.stringify(w)).toMatchObject({ ok: true });
+    await opened(r);
+    expect((await talkOf(r, "copywriter")).jobNumber).toBe(A);
   });
 });
 

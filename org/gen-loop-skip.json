@@ -502,6 +502,12 @@
    ]
   },
   {
+   "why": "a talk about a concept already made: metered; it makes nothing",
+   "files": [
+    "tools/lib/concept-talk.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
@@ -630,6 +636,10 @@
   {
    "why": "chooses what to read before a make; makes nothing",
    "files": ["tools/lib/studies-choice.mjs"]
+  },
+  {
+   "why": "the builder confirms the direction given; makes nothing",
+   "files": ["tools/lib/opening-receipt.mjs"]
   }
  ]
 }

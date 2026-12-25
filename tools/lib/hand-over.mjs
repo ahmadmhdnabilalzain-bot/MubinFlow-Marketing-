@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { roleText } from './lean-door.mjs';
@@ -138,7 +139,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
-    save: () => fs.writeFileSync(file, `${JSON.stringify(order, null, 2)}\n`) };
+    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const done = new Set(order.talks.filter((t) => t.state === 'confirmed')
     .map((t) => t.id));
   const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));

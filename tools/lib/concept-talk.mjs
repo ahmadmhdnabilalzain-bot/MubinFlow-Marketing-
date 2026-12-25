@@ -2,6 +2,7 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { claudeAsk } from './claude-ask.mjs';
+import { stampTalk } from './media-talk.mjs';
 import { doorSeats, laterAnswer, settleSoFar, spokeOf, talkFor, versionTag,
   wasRuled } from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
@@ -45,6 +46,19 @@ async function hearOne(c, j, name, base, deps) {
 /** Moves the matters this judgement touches. { accept } or { reject }
  * where a ruling has ended one; else nothing. */
 export async function hearConcept(c, j, base, deps) {
+  const up = await hearMatters(c, j, base, deps);
+  // the review on file says where the concept's talks stand
+  const review = c.reviews.at(-1)?.abs;
+  const talks = c.talks.talks.filter((t) =>
+    t.id.startsWith(`${base.job}/concept-`));
+  if (review) {
+    stampTalk(review,
+      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+  }
+  return up;
+}
+
+async function hearMatters(c, j, base, deps) {
   for (const name of Object.keys(MATTERS)) {
     const t = await hearOne(c, j, name, base, deps);
     // a ruling is on the version it was made on, not on a later one

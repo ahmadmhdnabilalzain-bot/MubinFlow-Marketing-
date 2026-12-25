@@ -65,7 +65,7 @@ export class ArabicTalks {
         have: (who, u) => (who === WRITER ? seats.writer : seat).ask(
           `The ruling on the text is final:\n${u.answer}\nReply one line: `
           + "you have it, and what you now do."),
-      }, this.now));
+      }, this.now, (x) => this.shelf.put(x)));
     }
   }
 }

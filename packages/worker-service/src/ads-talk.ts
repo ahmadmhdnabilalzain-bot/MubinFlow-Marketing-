@@ -8,10 +8,10 @@ import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkOpen,
   marketingTalkRule, type MarketingTalk,
 } from "@payroll/engine/marketing";
+import { marketingToldCut } from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
-import { marketingToldCut } from "@payroll/marketing/marketing";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -19,7 +19,8 @@ import type { JobEnv } from "./jobs";
 export const ADS_TALKS = "ads-talk";
 const READER = "quality-reviewer", WRITER = "copywriter";
 /** The most a turn of a talk holds. */
-const cut = (s: string) => marketingToldCut(s, 600) || "no words";
+/** A turn holds 600; a longer one is told as cut. */
+const cut = (s: string) => marketingToldCut(s || "no words", 600);
 
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[] };

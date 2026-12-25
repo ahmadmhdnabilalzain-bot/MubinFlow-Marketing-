@@ -3,8 +3,7 @@
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
 import fs from 'node:fs';
-import path from 'node:path';
-import { settle } from './talks.mjs';
+import { keepJson, readKept, settle } from './talks.mjs';
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
@@ -64,11 +63,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
 /** What one piece of work's talk keeps in a file, written after every
  * move, so a run that fails is taken up where it stopped. */
 export function heldFile(file) {
-  const held = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
-  held.save = () => {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify(held, null, 2)}\n`);
-  };
+  const held = readKept(file, {});
+  held.save = () => keepJson(file, held);
   return held;
 }

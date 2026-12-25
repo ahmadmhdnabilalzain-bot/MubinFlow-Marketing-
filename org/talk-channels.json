@@ -10,9 +10,7 @@
   ],
   "tools": "step record not done and order not delivered while a talk is open",
   "floor-write": "the guidelines are not written while a talk is open",
-  "ad-shown": [
-   "no ad is shown to the client while its talk is not confirmed"
-  ],
+  "ad-shown": ["no ad is shown to the client while its talk is not confirmed"],
   "app-reply": [
    "a refused reply is never sent; order delivery and close refused while",
    "the talk is not confirmed"
@@ -41,9 +39,7 @@
    "opener": "the agent that escalates",
    "answerer": "the agent asked",
    "confirm": "the raiser: settled or what is still open",
-   "sites": [
-    "packages/marketing/src/marketing/services/toolhost-misc.ts"
-   ]
+   "sites": ["packages/marketing/src/marketing/services/toolhost-misc.ts"]
   },
   {
    "id": "hand-over",
@@ -125,9 +121,6 @@
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
     "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
-   ],
-   "probe": [
-    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -140,9 +133,6 @@
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
-   ],
-   "probe": [
-    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -162,9 +152,6 @@
     "packages/runner/src/council-member.ts",
     "packages/runner/src/council-members.ts",
     "packages/marketing/src/marketing/services/talks-c.ts"
-   ],
-   "probe": [
-    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -213,9 +200,7 @@
    "opener": "any seat that asks instead of doing the work",
    "answerer": "any agent of org/org.json it names",
    "confirm": "the asker: a SETTLED line of its own, or asks again",
-   "sites": [
-    "tools/lib/open-talk.mjs"
-   ]
+   "sites": ["tools/lib/open-talk.mjs"]
   },
   {
    "id": "loop-review",
@@ -261,18 +246,18 @@
    "road": "tools",
    "gate": "tools",
    "built": true,
-   "opener": "the rule reader",
+   "opener": "the quality reviewer, reading the rules",
    "answerer": "the writer of the piece",
    "confirm": "the reader confirms the mended piece",
    "sites": [
+    "tools/lib/rule-talks.mjs",
     "tools/lib/rule-reader.mjs",
     "tools/lib/card-meaning.mjs",
     "tools/lib/prompt-set.mjs",
     "tools/lib/prompt-write.mjs",
     "tools/lib/card-prompt-write.mjs",
     "tools/prompt-set.mjs",
-    "tools/lib/gen-loop-rules.mjs",
-    "tools/lib/rule-talks.mjs"
+    "tools/lib/gen-loop-rules.mjs"
    ]
   },
   {
@@ -301,9 +286,7 @@
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": [
-    "tools/lib/approval-run.mjs"
-   ]
+   "sites": ["tools/lib/approval-run.mjs"]
   },
   {
    "id": "second-read",
@@ -327,10 +310,7 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": [
-    "tools/lib/page-review.mjs",
-    "tools/lib/page-review-talk.mjs"
-   ]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
   },
   {
    "id": "copy-review",
@@ -389,7 +369,9 @@
     "tools/lib/brief-arabic.mjs",
     "tools/lib/site-gate-lines.mjs",
     "tools/lib/site-arabic-confirm.mjs",
-    "tools/lib/brief-arabic-talk.mjs"
+    "tools/lib/brief-arabic-talk.mjs",
+    "tools/lib/arabic-talk.mjs",
+    "tools/lib/arabic-say.mjs"
    ]
   },
   {
@@ -616,9 +598,7 @@
    "opener": "the creative director, as wish judge",
    "answerer": "the copywriter",
    "confirm": "the judge reads the mended piece and finds no breach",
-   "sites": [
-    "tools/lib/wish-checks.mjs"
-   ]
+   "sites": ["tools/lib/wish-checks.mjs"]
   },
   {
    "id": "document-sheet",
@@ -686,10 +666,7 @@
    "opener": "quality-reviewer",
    "answerer": "creative-director",
    "confirm": "the scorer reads the adjusted idea: settled or still open",
-   "sites": [
-    "tools/lib/website-interaction.mjs",
-    "tools/lib/judge-talk.mjs"
-   ]
+   "sites": ["tools/lib/website-interaction.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "module-review",
@@ -699,10 +676,7 @@
    "opener": "quality-reviewer",
    "answerer": "web-developer",
    "confirm": "the reviewer reads the mended module: settled or open",
-   "sites": [
-    "tools/lib/own-module-step.mjs",
-    "tools/lib/judge-talk.mjs"
-   ]
+   "sites": ["tools/lib/own-module-step.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "interaction-trial",
@@ -712,10 +686,7 @@
    "opener": "creative-director",
    "answerer": "web-developer",
    "confirm": "the director sees the mended trial: settled or open",
-   "sites": [
-    "tools/lib/interaction-trial.mjs",
-    "tools/lib/judge-talk.mjs"
-   ]
+   "sites": ["tools/lib/interaction-trial.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "media-review",
@@ -737,7 +708,7 @@
    "gate": "tools",
    "built": true,
    "opener": "creative-director",
-   "answerer": "logo-designer, business-kit-designer or web-developer",
+   "answerer": "logo-designer or web-developer",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
@@ -756,10 +727,7 @@
    "opener": "creative-director",
    "answerer": "graphic-designer",
    "confirm": "the judge sees the changed lettering: settled or open",
-   "sites": [
-    "tools/lib/lettering-pick.mjs",
-    "tools/lib/judge-talk.mjs"
-   ]
+   "sites": ["tools/lib/lettering-pick.mjs", "tools/lib/judge-talk.mjs"]
   },
   {
    "id": "intake-review",
@@ -924,7 +892,9 @@
    "confirm": "the reviewer's pass of the change, after the maker's",
    "sites": [
     "packages/marketing/src/marketing/services/job-adjust.ts",
-    "packages/marketing/src/marketing/services/talks-s.ts"
+    "packages/marketing/src/marketing/services/talks-s.ts",
+    "tools/lib/adjust-check.mjs",
+    "tools/lib/delivery-cli.mjs"
    ]
   },
   {
@@ -938,6 +908,20 @@
    "sites": [
     "packages/marketing/src/marketing/services/support-answer.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "studies-choice",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "web-developer",
+   "answerer": "creative-director",
+   "confirm": "the developer says it can build from what was given",
+   "sites": [
+    "tools/lib/studies-choice.mjs",
+    "tools/lib/website-build-maker.mjs",
+    "tools/lib/opening-receipt.mjs"
    ]
   },
   {
@@ -972,9 +956,7 @@
  "noTalk": [
   {
    "why": "one yes or no check of a file; nobody is answered",
-   "files": [
-    "packages/reader-panel/src/blind.ts"
-   ]
+   "files": ["packages/reader-panel/src/blind.ts"]
   },
   {
    "why": "measures our library or bench; no maker is answered in the run",
@@ -1113,9 +1095,7 @@
   },
   {
    "why": "the dispatcher of the tools listed in the rows",
-   "files": [
-    "packages/marketing/src/marketing/services/toolhost.ts"
-   ]
+   "files": ["packages/marketing/src/marketing/services/toolhost.ts"]
   },
   {
    "why": [
@@ -1206,7 +1186,6 @@
     "tools/lib/meaning-pick.mjs",
     "tools/lib/motion-gemini.mjs",
     "tools/lib/sector-notes.mjs",
-    "tools/lib/studies-choice.mjs",
     "tools/motion-notes.mjs",
     "tools/template-art.mjs",
     "packages/media-gen/src/index.ts",
@@ -1234,7 +1213,8 @@
     "tools/talk-probes/picture-judge.mjs",
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
-    "tools/talk-probes/people-judge.mjs"
+    "tools/talk-probes/people-judge.mjs",
+    "tools/talk-probes/studies-choice.mjs"
    ]
   },
   {

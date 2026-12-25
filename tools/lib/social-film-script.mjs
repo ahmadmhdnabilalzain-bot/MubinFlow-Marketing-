@@ -144,14 +144,14 @@ export const readScript = ({ ask, brief, script, door = bare }) => door(
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
 export async function writeFilmScript({ ask, write, brief, onFile,
-  door = bare }) {
+  door = bare, kept = {} }) {
   const f = filmOrder(brief);
   let ideas;
   const chosen = await ideaChooser(ask)({ brief, kind: 'cinematic reel of '
     + `${f.seconds.join(' to ')} seconds, one story in shots`,
   opening: false, used: [], request: onFile && 'Start from this filed idea; '
     + `better it if you can: "${onFile}".`, door,
-  onChoice: (x) => { ideas = x; } });
+  onChoice: (x) => { ideas = x; }, ...kept });
   const base = `${chosen}\n<facts>${JSON.stringify(f.facts)}</facts>`;
   let script, why = [];
   for (let n = 0; n < 3; n += 1) {

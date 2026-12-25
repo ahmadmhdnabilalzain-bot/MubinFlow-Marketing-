@@ -346,8 +346,8 @@ test('the real files carry the tools and no shell', () => {
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_check', 'site_look', 'site_speed', 'site_survey',
       'site_workspace',
-      'social_report', 'spend_watch', 'targets_project',
-      'task_update', 'web_capture', 'web_read']);
+      'social_report', 'spend_watch', 'talk_close', 'talk_read',
+      'targets_project', 'task_update', 'web_capture', 'web_read']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });
