@@ -245,12 +245,16 @@ export function refusalOf(text) {
 // term. A text made for the client's own public (post copy, page text)
 // is the client's voice: its own prices, hosting and VAT are its own
 // business, so only the brand terms bind it. The scheduling and
-// campaigns services post for the client (4gl), so 4gl does not bind
-// their mail.
+// campaigns services post for the client, and so do the social and ads
+// services (4ul): where the place names only such services, 4gl does not
+// bind. With no service named it does.
 const BRAND_IDS = ['4sv', '4pu'];
 const PUBLIC = ['post-copy', 'page-text'];
 const AGENCY = ['reply', 'brief', 'mail'];
-const POSTS = ['scheduling', 'campaigns'];
+const POSTS = ['scheduling', 'campaigns', 'organic-social', 'paid',
+  'paid-social', 'paid-search', 'social-content', 'social-campaigns'];
+const posts = (service) => Boolean(service)
+  && service.split(',').every((s) => POSTS.includes(s));
 
 export class OwnerTermsRefusal extends Error {
   constructor(where, faults) {
@@ -270,8 +274,9 @@ export const visibleText = (html) => unheld(html)
   .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ');
 
 /** The faults of a client-facing text read at `where`: 'reply', 'brief',
- * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
- * (the client's voice). An unknown place throws. */
+ * 'mail', each with ':<service>[,<service>]' (agency voice),
+ * 'post-copy' or 'page-text' (the client's voice). An unknown place
+ * throws. */
 export function clientTextFaults(text, where, theirs = []) {
   const [kind, service] = String(where).split(':');
   if (PUBLIC.includes(kind)) {
@@ -283,7 +288,7 @@ export function clientTextFaults(text, where, theirs = []) {
   const f = ownerTermsFaults(text, undefined,
     ['reply', 'brief', 'mail'].includes(kind) ? theirs : undefined,
     kind === 'mail');
-  return POSTS.includes(service) ? f.filter((x) => x.id !== '4gl') : f;
+  return posts(service) ? f.filter((x) => x.id !== '4gl') : f;
 }
 
 /** The text when it keeps the owner terms; a refusal that names each

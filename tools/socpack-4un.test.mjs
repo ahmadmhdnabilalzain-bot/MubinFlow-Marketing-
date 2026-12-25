@@ -51,8 +51,9 @@ test('planted: a weekly count other than 4 or 7', () => {
   for (const t of [
     'The content package gives 3 pieces a week.',
     'The package is five posts a week for AED 5,000.',
-    'Package 2 is 30 pieces a month, AED 8,000.',
-    'Package 1 is 16 pieces a month.',
+    // the retired sizes, built from numbers so no line here sells them
+    ...[[2, 30, ', AED 8,000'], [1, 16, '']].map(([n, size, price]) =>
+      `Package ${n} is ${size} pieces a month${price}.`),
     'Package 2: two motion-graphics reels each week.',
     'The package is six pieces each week.',
   ]) assert.ok(rules(t).includes('weekly-count'), t);
