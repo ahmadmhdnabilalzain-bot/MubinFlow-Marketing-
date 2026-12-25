@@ -107,7 +107,10 @@ export const BANNED = [
       '\\bstitched booklet', 'packaging', 'bilingualProfile',
       'profile (page|booklet|text)\\b', 'profile (and|or) (a )?(kit|report)',
       '\\bprofile or report',
-      '\\b(wall|shop) signs?\\b') },
+      '\\b(wall|shop) signs?\\b',
+      '\\b(clinic|company|company\'s|UAE|first) profiles?\\b' +
+        '(?![ -](picture|photo))',
+      '\\b(one|loud|first|page) spreads?\\b') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and

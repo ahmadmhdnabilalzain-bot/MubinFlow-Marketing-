@@ -7,7 +7,8 @@ check that ran.
 
 - [ ] The job note holds the average version that was left, the chosen
   direction in one sentence and the two studies it was held against.
-- [ ] Rendered pictures of the cover, one spread and both card faces
+- [ ] Rendered pictures of the cover slide, one content
+  slide and both card faces
   exist in the order's scripts; nothing in them copies a studied design.
 
 ## Facts

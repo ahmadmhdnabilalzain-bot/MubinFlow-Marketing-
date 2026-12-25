@@ -20,7 +20,7 @@ Projects come before "how we work". When there are more than six
 projects, the project sheets form an appendix and the main body shows
 a table of them.
 
-## The project sheet (one page each)
+## The project sheet (one slide each)
 
 Client type, scope, value band, duration, location, our role, a photo,
 completion year. Each sheet is `to confirm` item by item: names of
@@ -56,14 +56,14 @@ numbers, measures and unit names must pass the attested-usage check.
   paragraph. Test with the longest Arabic scope.
 - Photographs of sites with people need consent and safety gear
   consistent with the client's own standards; ask the client.
-- Page count is high: use a contents page and section tabs.
+- Slide count is high: use an agenda slide and section slides.
 
 ## Worked mini-example
 
-Fictional fit-out contractor, 90 workers: 28 pages, 9 project sheets in
-an appendix, a table of the 9 on page 12, a safety statement with the
+Fictional fit-out contractor, 90 workers: 28 slides, 9 project slides in
+an appendix, a table of the 9 on slide 12, a safety statement with the
 period, and the ISO line `to confirm` until the client sends the
-certificate. Arabic edition 28 pages, same grid.
+certificate. Arabic edition 28 slides, same grid.
 
 ## When the standard move is wrong
 

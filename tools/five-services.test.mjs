@@ -70,6 +70,13 @@ test('planted: a removed document, pack or name returns', () => {
   assert.deepEqual(fileHits('apps/pay.ts', 'the invoice, the envelope'), []);
   assert.deepEqual(fileHits('skills/business-kit/a.md',
     'the profile picture, a colour profile, sign off, email signature'), []);
+  for (const text of ['a clinic profile', 'studied UAE profiles',
+    'a weak first spread', 'one loud spread', 'per page spread',
+    "a real company's profile", 'the first profile.']) {
+    assert.notDeepEqual(fileHits('skills/business-kit/a.md', text), [], text);
+  }
+  assert.deepEqual(fileHits('skills/logo-designer/a.md',
+    'the spread of round one; heads spread black'), []);
   assert.equal(BANNED.length, 17);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
