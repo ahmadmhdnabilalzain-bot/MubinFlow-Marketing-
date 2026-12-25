@@ -1056,7 +1056,6 @@
    "files": [
     "packages/host-prod/src/search-facts.ts",
     "packages/host-prod/src/search-reach.ts",
-    "packages/package-plan/src/live.ts",
     "packages/worker-service/src/social-script.ts",
     "packages/viewer-av/src/schema-call.ts",
     "packages/vision/src/index.ts",

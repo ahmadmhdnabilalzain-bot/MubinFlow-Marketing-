@@ -39197,6 +39197,21 @@
    ]
   },
   {
+   "id": "org/knowledge-map.json:3449",
+   "file": "org/knowledge-map.json",
+   "line": 3449,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:3453",
    "file": "org/knowledge-map.json",
    "line": 3453,
@@ -39230,21 +39245,6 @@
    "id": "org/knowledge-map.json:3461",
    "file": "org/knowledge-map.json",
    "line": 3461,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3465",
-   "file": "org/knowledge-map.json",
-   "line": 3465,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -44326,20 +44326,6 @@
      "packages/marketing/tests/marketing/services/talk-probes-",
      "b.test.ts"
     ]
-   ]
-  },
-  {
-   "id": "org/talk-unnamed.json:3",
-   "file": "org/talk-unnamed.json",
-   "line": 3,
-   "words": [
-    "\"Callers of claudeAsk that do not yet name their call\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/call-name-scan.test.mjs",
-    "tools/call-name.test.mjs"
    ]
   },
   {
