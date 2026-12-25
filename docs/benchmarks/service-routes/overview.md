@@ -16,7 +16,7 @@ change. No outside page was read: this unit is about our own model.
 Files in this folder:
 - `overview.md` (this): what exists, what is missing, the route
   mechanism, the always-artifact table, price and rounds.
-- `website-route.md`, `logo-route.md`, `profile-kit-route.md`: one
+- `website-route.md`, `logo-route.md`: one
   route each.
 - `host-access-flow.md`: the website host access flow and approvals.
 - `inquiry-and-payment.md`: inquiry, estimate, pay first, change

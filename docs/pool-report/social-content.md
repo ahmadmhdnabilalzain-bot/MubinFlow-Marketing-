@@ -21,19 +21,19 @@ measured.
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 976 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 974 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4298 sources, 23784 KB.
+4296 sources, 23771 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 251 KB |
 | craft | 1499 | 9545 KB |
 | taste | 77 | 230 KB |
-| studies | 2373 | 11973 KB |
+| studies | 2371 | 11960 KB |
 | review-bar | 270 | 1440 KB |
 | order-steps | 46 | 345 KB |
 
@@ -47,7 +47,7 @@ Ingest journal: 976 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1645 sources (9857 KB) are common to every service and copied into this one;
-2365 (12418 KB) are shared with some services; 288 (1519 KB) are this
+2363 (12405 KB) are shared with some services; 288 (1519 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 414 KB | 105921 |
 | review | 269 KB | 68942 |
 | plan | 230 KB | 58825 |
-| study | 531 KB | 135926 |
+| study | 531 KB | 135852 |
 | all | 224 KB | 57360 |
 
 - make opens: rules, craft, taste

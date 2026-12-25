@@ -35,9 +35,6 @@ export const ALLOW = {
     'release queue age: the client\'s own user releases',
   'skills/web-developer/frameworks/gulf-commerce.md':
     'the client\'s own shop marks its orders paid, not us',
-  ['skills/film-producer/library/money-development/'
-    + 'talent-and-buyout-terms.md']:
-    'a talent\'s deposit terms, a supplier cost, not our fee',
   'skills/costing/frameworks/service-costs-2.md':
     'hosting costs kept as history under a "withdrawn" heading (4qt)',
   'skills/operations-manager/examples/change-price-sharjah.md':
