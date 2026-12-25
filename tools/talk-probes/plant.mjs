@@ -7,7 +7,8 @@
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
-import { heldRows, released, told } from './shelf.mjs';
+import path from 'node:path';
+import { folders, heldRows, released, told } from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
@@ -22,11 +23,13 @@ Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
 // `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
-// the yes comes on the second run.
-const unhad = () => Number(/^(?:unhad|stop|late)(\d)$/.exec(mode())?.[1]
-  ?? 0);
+// the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at
+// all, the clock moves on past the first come-back, and nobody releases.
+const unhad = () => Number(/^(?:unhad|stop|late|quiet)(\d)$/
+  .exec(mode())?.[1] ?? 0);
+const quiet = () => mode()?.startsWith('quiet');
 const stops = () => mode()?.startsWith('stop');
-const comes = () => rerun && /^(stop|late)/.test(mode());
+const comes = () => rerun && /^(stop|late|quiet)/.test(mode());
 let agreed = 0;
 let rerun = false;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
@@ -71,6 +74,7 @@ function refusing(v) {
   }
   seen.refused += 1;
   if (stops()) throw new Error('planted: the run stopped here');
+  if (quiet()) return typeof v === 'string' ? '' : { ...v, text: '' };
   return inShape(v, { confirmed: false, words: 'Say it again.' });
 }
 
@@ -131,6 +135,27 @@ export const reading = (fn) => (...a) => {
 
 export const SAME = true;
 
+/** The clock as it stands after `minutes` more; gives back what puts it
+ * right. */
+function movedOn(minutes) {
+  const Real = Date;
+  const now = () => Real.now() + minutes * 60_000;
+  globalThis.Date = class extends Real {
+    constructor(...a) { super(...(a.length ? a : [now()])); }
+    static now() { return now(); }
+  };
+  return () => { globalThis.Date = Real; };
+}
+
+/** The sweep that opens a due row by the clock, where one is named:
+ * TALK_SWEEP=<file>#<export>, called with each folder the probe wrote. */
+async function swept() {
+  const [file, name] = (process.env.TALK_SWEEP ?? '').split('#');
+  if (!file) return;
+  const sweep = (await import(path.resolve(file)))[name];
+  for (const dir of folders()) await sweep(dir);
+}
+
 /** What the step of a probe did after its ruling: `fn` is the flow's own
  * call, `read` the words its gate holds it with ('' where it went on). A
  * call that throws is a step held, in its words. `again` is the same
@@ -144,9 +169,12 @@ export async function step(fn, read = () => '', again) {
     : String(await read(got) ?? '');
   if (again) {
     if (mode()?.startsWith('late')) seen.released += await released();
+    const back = quiet() ? movedOn(11) : undefined;
+    if (back) await swept();
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     rerun = false;
+    back?.();
     seen.told = told();
     seen.left = seen.again ? [] : heldRows().map((r) => r.matter);
   }

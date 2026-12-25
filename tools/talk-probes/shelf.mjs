@@ -15,6 +15,9 @@ if (process.env.TALK_PLANT) {
   };
 }
 
+/** The folders the probe wrote that are still there. */
+export const folders = () => dirs.filter((d) => fs.existsSync(d));
+
 /** `list`, a probe's own talks, as one a release can find. */
 export const onDisk = (list) => {
   lists.push(list);
