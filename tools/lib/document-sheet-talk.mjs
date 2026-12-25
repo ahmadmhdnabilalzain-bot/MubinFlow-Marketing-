@@ -4,6 +4,7 @@
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
+import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const SEATS = { writer: 'client-onboarding',
@@ -35,16 +36,27 @@ export async function sheetTalk(held, id, name, io) {
   // the ruling says what the sheet must still gain
   const rule = (t) => say(t.ruler, RULING,
     dataOf({ turns: t.turns.map((x) => x.text), sheet: held.sheet }));
+  const mend = async (asked) => {
+    const got = await io.mend(held.sheet, `${MEND}\n${dataOf(asked)}`);
+    held.sheet = io.keep(got);
+    await held.save?.();
+  };
   await seatTalk(held.talks, { id, channel: 'document-sheet',
     opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
     say, rule, save: held.save,
+    // held.ruledOn: the sheet each ruling was made on, kept with the talk
+    act: ruledWork({ before: () => held.ruledOn?.[id] ?? held.sheet,
+      now: () => held.sheet, make: async (order) => {
+        (held.ruledOn ??= {})[id] ??= held.sheet;
+        await held.save?.();
+        if (alike(held.sheet, held.ruledOn[id])) {
+          await mend({ ruling: order, points });
+        }
+      } }),
     again: async (words) => {
-      const got = await io.mend(held.sheet,
-        `${MEND}\n${points ? dataOf(points) : dataOf(words)}`);
-      held.sheet = io.keep(got);
-      await held.save?.();
+      await mend(points ?? words);
       return { event: `The mended sheet, ${held.sheet.length} lines.` };
     } });
   const open = talkProblems(held.talks);

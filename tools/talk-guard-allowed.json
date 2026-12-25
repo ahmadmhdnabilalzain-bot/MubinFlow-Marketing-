@@ -75,10 +75,6 @@
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {
-    "file": "tools/lib/comment-reading.mjs",
-    "line": "await seatTalk(talks, { id: keep.id ?? `${service}/reading`,",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
     "file": "tools/lib/social-direct.mjs",
     "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
     "reason": "settle runs `again` where the ruling does not stand." },

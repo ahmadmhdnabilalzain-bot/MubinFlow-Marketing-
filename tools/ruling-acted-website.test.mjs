@@ -13,6 +13,8 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
 const ORDER = 'Cut the second name only.';
 const GONE = 'يحفظه Flow - Clinics و Flow - Brokers.';
 const CUT = 'يحفظه و Flow - Brokers.';
+// the sentence the editor writes on the ruling: the same one is no act
+const AFTER = 'يحفظه Flow - Brokers.';
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
 
@@ -27,10 +29,13 @@ async function legal(stands) {
         ({ id, settled: false, words: 'Not yet.' })) });
     }
     if (step.startsWith('legal-language')) return '{"changes":[]}';
-    if (task.includes(ORDER) && /filed Arabic/.test(system ?? '')) {
-      acted.push(task);
+    if (step === 'talk-legal-check') {
+      return JSON.stringify({ settled: true, words: 'Taken.' });
     }
-    return JSON.stringify({ to: CUT });
+    const ordered = task.includes(ORDER)
+      && /filed Arabic/.test(system ?? '');
+    if (ordered) acted.push(task);
+    return JSON.stringify({ to: ordered ? AFTER : CUT });
   };
   const ctx = { order: {}, seat, cacheDir: tmp() };
   await legalChanges(ctx, facts);
@@ -41,6 +46,7 @@ test('a legal ruling that does not stand is carried out', async () => {
   const stopped = await legal(false);
   assert.equal(stopped.talk.stands, false);
   assert.equal(stopped.acted.length, 1);
+  assert.ok(stopped.talk.acted);
   assert.equal((await legal(true)).acted.length, 0);
 });
 

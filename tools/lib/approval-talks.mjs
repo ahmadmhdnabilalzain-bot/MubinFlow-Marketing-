@@ -4,9 +4,9 @@
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
-import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
+import { LATER, settle, unsettled } from './talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -167,7 +167,8 @@ const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
 export function actOn(run, t) {
   let done = false;
   const maker = run.maker ?? t.to;
-  const act = onNewWork(run.work, async (order, now) => {
+  const work = run.work ?? (() => null);
+  const act = onNewWork(work, async (order, now) => {
     await run.rework(run.artifact, [order], t.asker);
     const got = await spoken(async () => {
       const r = await run.ask({ kind: 'answer', ruling: true, seat: maker,
