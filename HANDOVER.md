@@ -25,7 +25,7 @@ NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
    D, H, N). RULE: code writes no words for an agent; at most two paid takes.
    Then FROZEN: journeys, P counts the calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 84dfa504, joining social 326e4ec3 (accepted).
+   `w-services-only-five` 84dfa504, joining social 326e4ec3 (read).
    Judge 2gWqNddtE8CPqP3A4U: search 6a803c72, logo, website, then SOLD
    against DELIVERED from the real form. Logo T 2gMXHuAxpNHLcRSbgh b1bc579c:
    digital card out (4wy), then names for cards and signatures (4hy). Exams
