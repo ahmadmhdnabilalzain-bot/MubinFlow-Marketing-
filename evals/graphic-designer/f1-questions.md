@@ -53,13 +53,12 @@ Expected answer: At least 1200 x 627 px, ratio 1.91:1, at most 5 MB [S5119].
 File: `library/f1/share-image-matrix.md`
 
 ### Q8 (expert)
-Give the WhatsApp sticker pack limits and the tray icon limits, and what the
-script does with an animated sticker of 430,000 bytes.
+Give the LinkedIn link image floor and size limit, and the Open Graph tags
+that are required.
 
-Expected answer: 3 to 30 stickers; each exactly 512 x 512 px; static at most 100
-KB, animated at most 500 KB; tray icon 96 x 96 px at most 50 KB [S5115]. With
-`--animated`, 430,000 bytes passes; without it, over 100 KB fails. File:
-`library/f1/stickers.md`, `scripts/asset-spec-check.mjs`
+Expected answer: At least 1200 x 627 px, up to 5 MB [S5119]; og:title,
+og:type, og:image and og:url [S5120]. File:
+`library/f1/share-image-matrix.md`, `scripts/asset-spec-check.mjs`
 
 ### Q9 (basic)
 What does Apple require of an iOS app icon master regarding size and corners?

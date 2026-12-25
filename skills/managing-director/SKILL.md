@@ -154,7 +154,6 @@ Account Manager; capacity to the Operations Manager.
 - [Lead the senior team](playbooks/lead-senior-team.md)
 - [Process and tooling](playbooks/process-and-tooling.md)
 - [Org design and succession](playbooks/org-design-and-succession.md)
-- [New services](playbooks/new-services.md): a new line, work outside UAE.
 - [Coaching and storytelling](playbooks/coaching-and-storytelling.md)
 ### Frameworks
 - [Senior method](frameworks/senior-method.md): ending on a next step.
@@ -173,7 +172,7 @@ Account Manager; capacity to the Operations Manager.
 - [Honesty with clients](frameworks/client-honesty.md)
 - [Sector choice](frameworks/sector-choice-and-advice.md): entering a sector.
 - [Arabic and UAE leadership](frameworks/arabic-and-uae-leadership.md)
-- [Synthetic media and awards](frameworks/synthetic-media-and-awards.md)
+- [Synthetic media](frameworks/synthetic-media.md)
 - [Holding statement](frameworks/holding-statement.md): a public incident.
 - [Anti-bribery](frameworks/anti-bribery-and-intermediaries.md)
 ### Templates

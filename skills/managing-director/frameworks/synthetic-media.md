@@ -1,9 +1,9 @@
-# Synthetic media, AI customers and award entries
+# Synthetic media and AI customers
 
 Verified: 2026-12-11
 
 Use when a strategy or a brief asks for a recreated voice or face, AI
-figures that speak as customers, or a plan built around a festival.
+figures that speak as customers.
 Not for the technical making of media; that belongs to the creative
 and generation packs. This file is the Managing Director's gate.
 
@@ -53,31 +53,7 @@ prefer it (a tasting by 22 staff and friends is not a survey), any
 duration or performance claim with no test ("lasts 24 hours"). Keep
 what the file can stand behind: origin, ingredients, dates.
 
-## Award entries
-
-Awards reward results and craft that are true and authorised.
-
-- Enter only after the result exists and is complete; no case film is
-  cut for a result that has not happened.
-- The client authorises the entry in writing and owns the claim; the
-  agency never enters work without the client's permission.
-- The work ran for a normal paying brief, publicly, in the period the
-  rules allow (see [UAE angle](../uae.md) for Dubai Lynx).
-- Results are the client's real figures, shown with their source and
-  period, and not enhanced; no fake or scam material, no ads made only
-  for awards.
-- The agency does not claim an award it has not won; it does not
-  publish "award-winning" ahead of the result.
-- Cost: entry fees and film production are a line in the budget, not
-  a hidden cost of the fee.
-
-Rule for strategies: a plan that sets awards as a goal, or cuts a
-case film before sale, is returned. The strategy states what the
-agency will not promise: sales and awards.
-
 ## Failure modes
 
 - A deceased figure's voice used because "the family agreed".
 - AI avatars as "customers", with the plan hiding it.
-- A case film cut first and a result found to fit it.
-- Award entry without the client's written permission.

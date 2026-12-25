@@ -3,26 +3,30 @@
 Technical questions with keys (4gs). Core, expert, selection (4gx).
 
 ### D77-Q1 (core)
-Name the three components of COM-B.
+What does COM-B say a behaviour needs?
 
-Expected answer: Capability, opportunity, motivation; a gap in any one blocks
-the behaviour.
-File: `library/l3/behaviour-change-campaigns.md`
+Expected: Capability, opportunity and
+motivation; find which is missing before choosing a tactic.
+
+File: `frameworks/behavioural-science.md`
 
 ### D77-Q2 (expert)
-Which of the nine intervention functions creates an expectation of punishment or
-cost, and who should apply it?
+How strong is the evidence for nudges on average?
 
-Expected answer: Coercion; it belongs to the client's authority, not an agency
-message.
-File: `library/l3/behaviour-change-campaigns.md`
+Expected: Contested: one
+meta-analysis found d = 0.45, a re-analysis found no average effect after
+publication bias; treat each as a hypothesis to test.
+
+File: `frameworks/behavioural-science.md`
 
 ### D77-Q3 (selection)
-People want to book but cannot find the form. Persuasion or enablement?
+A client asks for a countdown timer on a permanent offer. Use it?
 
-Expected answer: Enablement (reduce barriers); persuasion targets motivation,
-not a capability or opportunity gap.
-File: `library/l3/behaviour-change-campaigns.md`
+Expected: No:
+scarcity works only when real; a fake countdown erodes trust and may breach
+rules.
+
+File: `frameworks/behavioural-science.md`
 
 ### D77-Q7 (core)
 Name Harvard's five forces.
@@ -83,23 +87,29 @@ the time.
 File: `frameworks/test-and-learn.md`
 
 ### D77-Q16 (core)
-What four outputs can a Stage-Gate gate give?
+What four price questions does the price meter ask, in order?
 
-Expected answer: Go, kill, hold, recycle.
-File: `library/g9/new-offer-stage-gate.md`
+Expected: Too cheap to
+trust, a bargain, getting expensive, too expensive.
+
+File: `library/g9/price-research.md`
 
 ### D77-Q17 (expert)
-Are gates status reviews?
+How are purchase intent answers discounted in the extended price meter?
 
-Expected answer: No; forward-looking resource commitment decisions with
-deliverables and criteria.
-File: `library/g9/new-offer-stage-gate.md`
+Expected: 75
+per cent of definitely, 25 of probably, 10 of might or might not; starting
+factors, not UAE data.
+
+File: `library/g9/price-research.md`
 
 ### D77-Q18 (selection)
-Cafe menu change testable in a week: full stage-gate?
+A client with 20 buyers asks for conjoint. What instead?
 
-Expected answer: No; fast pilot with a success line.
-File: `library/g9/new-offer-stage-gate.md`
+Expected: Interviews and a
+trial; conjoint needs 200 or more respondents.
+
+File: `library/g9/price-research.md`
 
 ### D77-Q19 (core)
 The four Van Westendorp questions?

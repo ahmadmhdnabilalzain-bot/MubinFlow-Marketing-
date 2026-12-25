@@ -148,8 +148,7 @@ Task words, then file (open it before you answer):
   readers", "sample size", "does the dot survive", "which colour" ->
   [test sheet](playbooks/size-test-sheet.md) (Design a test) and
   [pre-hand-off](checklists/pre-handoff.md) (machine stranger test).
-- "check plan", "against which file", "BIMI", "inbox logo", "DNS",
-  "change freeze" -> [check plan](frameworks/check-plan.md).
+- "check plan", "against which file" -> [check plan](frameworks/check-plan.md).
 
 The method (read in this order on a new job):
 - [The logo method](playbooks/logo-method.md): read first; the five

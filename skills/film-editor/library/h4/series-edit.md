@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 A set of films that must feel like one thing: a 30 day Ramadan run, a
 six part brand series, a weekly show with a recap. It adds series
-craft to [long-form](../../../video-editing/long-form.md) and
+craft to
 [batch from a template](../../playbooks/batch-from-a-template.md).
 Ideas, not standards (4gx).
 
@@ -89,4 +89,4 @@ passed the audit before release.
   template ([batch](../../playbooks/batch-from-a-template.md)); it is
   right where there is no story that links the films.
 
-Related: [documentary edit](documentary-edit.md), [index](index.md).
+Related: [index](index.md).

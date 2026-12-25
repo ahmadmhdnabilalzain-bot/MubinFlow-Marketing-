@@ -116,7 +116,6 @@ LEDGER 4a).
 - [Sync and multicamera](sync-and-multicam.md): read for sync, slates, cameras.
 - [Structure](structure.md): read for paper edits, openings, endings.
 - [Rhythm by format](rhythm-by-format.md): read when pacing a format.
-- [Long-form](long-form.md): read for a piece of several minutes or more.
 - [Sound-off and variants](variants-and-sound-off.md): read for muted
   viewing and hook tests.
 - [B-roll and archive](broll-and-archive.md): read when covering words.

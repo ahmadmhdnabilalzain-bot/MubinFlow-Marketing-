@@ -13,11 +13,6 @@ sizes. A mark that scales is a small family, not one drawing
 - Favicon, 16 and 32 px: the mark alone, simplified; no thin
   strokes, no text.
 - App icon: mark alone on a ground; art inside the safe zone.
-- Inbox logo for email (BIMI): its file format and conditions are
-  owned by the `web-developer` pack, file
-  `frameworks/bimi-records.md`. Add a usage row and a
-  check-plan row ([check plan](check-plan.md)); write no BIMI fact
-  here.
 - Avatar (round crop): mark alone, centred, fits a circle.
 - Full lockup: mark and wordmark; on screen never under 80 px wide
   (the kit default is 96 px).

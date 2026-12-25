@@ -40,10 +40,6 @@ Continues copywriter.md.
 - Mentoring and editing other writers: **held**.
   `copywriter/library/l8/copy-operations-and-mentoring.md`
 
-**Awards**
-
-- Award criteria (Cannes, D&AD, Effie): **held**.
-  `copywriter/library/l8/award-jury-copy.md`
 ### Language
 
 **Arabic**
@@ -208,8 +204,7 @@ and
    leadership.
 Adds `playbooks/defend-and-concede.md`,
    `playbooks/writer-designer-pair.md`,
-`playbooks/ghostwriting.md`,
-   `checklists/award-jury-copy.md`.
+`playbooks/ghostwriting.md`.
 
 No topic is a
 UAE-wide gap in the core (hooks, structures, Arabic,

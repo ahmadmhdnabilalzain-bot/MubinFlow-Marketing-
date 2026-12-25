@@ -8,12 +8,6 @@ test("a 1200 x 630 share image of 180 KB passes clean", () => {
   assert.deepEqual(r.warnings, []);
 });
 
-test("a static sticker over 100 KB fails, animated may reach 500 KB", () => {
-  const s = { w: 512, h: 512, bytes: 150 * 1024 };
-  assert.equal(check("sticker", s).ok, false);
-  assert.equal(check("sticker", { ...s, animated: true }).ok, true);
-});
-
 test("edge: 600 x 314 fails and 599 wide fails; 600 x 315 warns", () => {
   assert.equal(check("og", { w: 600, h: 314, bytes: 1 }).ok, false);
   const r = check("og", { w: 600, h: 315, bytes: 1 });

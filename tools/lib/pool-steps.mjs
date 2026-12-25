@@ -30,9 +30,9 @@ export const OWNERS = { "logo-designer": [L], "business-kit": [L],
 const M = "skills/marketing-strategist/playbooks/";
 const P = "skills/social-media-manager/playbooks/";
 export const FILE_OWNERS = {
-  [`${M}annual-plan-360.md`]: [S], [`${M}journey-channel-plan.md`]: [S],
-  [`${M}win-plan.md`]: [S], [`${M}product-concept.md`]: [S],
-  [`${M}team-briefing.md`]: [S], [`${P}schedule-and-publish.md`]: [S],
+  [`${M}journey-channel-plan.md`]: [S],
+  [`${M}win-plan.md`]: [S], [`${M}team-briefing.md`]: [S],
+  [`${P}schedule-and-publish.md`]: [S],
   [`${P}monthly-calendar.md`]: [S],
   [`${P}carousel-and-thumbnail-brief.md`]: [S],
   [`${P}video-brief.md`]: [S], [`${P}boost-handoff.md`]: [C],

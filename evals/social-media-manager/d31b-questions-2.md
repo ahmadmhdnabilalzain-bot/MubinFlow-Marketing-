@@ -56,28 +56,28 @@ Expected: No; give a baseline-based range.
 File: playbooks/instagram-account-stages.md
 
 ### D31b-Q40 (expert)
-How does Effie judge and weight cases?
+What are the five tests of a strong idea?
 
-Expected: Three rounds; four scores per case from the Effie Framework,
-weighted toward results; creative and written case both judged; a category can
-have zero winners.
+Expected: One sentence a stranger repeats, a true insight from the client's
+data, craft in the first second, a mechanic the brand owns, a result with a
+control.
 
-File: frameworks/award-craft.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q41 (expert)
-What is a result-first case?
+What does writing a results note results-first mean?
 
 Expected: Write the results with baseline, period and source first, then the
 insight and idea that lead to them.
 
-File: frameworks/award-craft.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q42 (selection)
-Strong craft with only reach results: enter an effectiveness category?
+Strong craft with only reach results: what is claimed?
 
-Expected: No; keep a case note for the client.
+Expected: Reach only; no business effect.
 
-File: frameworks/award-craft.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q46 (expert)
 What is the stress test of an idea?

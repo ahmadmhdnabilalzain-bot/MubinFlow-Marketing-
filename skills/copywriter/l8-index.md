@@ -29,7 +29,6 @@ File list: [library/l8/index.md](library/l8/index.md).
 - [Writer and designer pair](library/l8/writer-designer-pair.md)
 - [Copy operations and mentoring](library/l8/copy-operations-and-mentoring.md)
 - [Ghostwriting and thought leadership](library/l8/ghostwriting.md)
-- [Award jury criteria](library/l8/award-jury-copy.md)
 
 ## Worked example (invented client)
 

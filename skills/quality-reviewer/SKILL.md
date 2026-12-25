@@ -176,7 +176,6 @@ Frameworks, by topic:
   [Switching](frameworks/inspection-switching.md): tightened, reduced.
   [Plans](frameworks/inspection-tables.md): code letters, Ac/Re.
   [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
-  [Award entry](frameworks/award-entry-hold.md): rows held.
   [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
 - [Expected spend](frameworks/expected-spend.md): a plan priced at its share.
   [Field data](frameworks/field-data-after-launch.md): after a site verdict.

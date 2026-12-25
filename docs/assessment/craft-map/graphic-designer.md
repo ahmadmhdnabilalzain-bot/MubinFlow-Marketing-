@@ -84,7 +84,6 @@ searches, not from every line.
 - Presentation and slide design: held (library/f1/slide-design.md)
 - App icons, store screenshots, favicons, social share images: held
   (library/f1/iconography.md, library/f1/share-image-matrix.md)
-- Stickers, emoji and messaging assets: held (library/f1/stickers.md)
 - Product interface and UI visuals: held (frameworks/product-interface.md,
   ux-writing-and-hierarchy.md)
 - Small-screen and responsive design: held (frameworks/small-screen.md,
@@ -185,9 +184,9 @@ frameworks/retouching.md, photo-direction.md, illustration.md, iconography.md,
 geometric-pattern.md, mockups.md
 
 2. Layout craft: grids, whitespace and density, long documents, slides, email,
-share images, stickers. Topics: 8. Files it would add: frameworks/grids.md,
+share images. Topics: 8. Files it would add: frameworks/grids.md,
 density-and-rhythm.md, long-documents.md, slide-design.md, email-design.md,
-share-image-matrix.md, stickers.md
+share-image-matrix.md
 
 3. Tools without Adobe: Inkscape, Krita, GIMP, Scribus, Figma depth, Canva
 depth. Topics: 6. Files it would add: tools-inkscape.md, tools-krita-gimp.md,

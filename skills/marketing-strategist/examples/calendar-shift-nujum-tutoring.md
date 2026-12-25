@@ -1,9 +1,8 @@
 # Example: calendar shift check, Nujum Tutoring
 
 Invented client for the Calendar shift check in
-[strategy document](../playbooks/strategy-document.md) 3b,
-[roadmap](../playbooks/roadmap-90d.md) 2b and
-[annual plan](../playbooks/annual-plan-360.md) 2. An after-school
+[strategy document](../playbooks/strategy-document.md) 3b and
+[roadmap](../playbooks/roadmap-90d.md) 2b. An after-school
 tutoring centre in Abu Dhabi, AED 240,000 media budget for 2027.
 All figures invented.
 

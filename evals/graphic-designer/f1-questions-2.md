@@ -66,13 +66,11 @@ nothing under 18 pt in a room deck [judgment]. File:
 `library/f1/slide-design.md`
 
 ### Q30 (expert)
-A static sticker is 120,000 bytes at 512 x 512. What does the script
-return, and what do you cut first for an animated one?
+A link preview file is 600 x 314. What does the script return?
 
-Expected answer: Exit 1 with 'over 100 KB' for static; for animated cut frames
-or colours before cutting size, keeping a 1 to 2 second loop at 30 new frames
-a second [judgment].
-File: `scripts/asset-spec-check.mjs`, `library/f1/stickers.md`
+Expected answer: Exit 1: below the 600 x 315 floor; make the 1200 x 630
+master.
+File: `scripts/asset-spec-check.mjs`, `library/f1/share-image-matrix.md`
 
 ### Q31 (selection)
 A clinic wants three doctor portraits for a booking page; the room had mixed
@@ -118,12 +116,12 @@ lantern is the stock cliché and competes with the product. File:
 `library/f1/geometric-pattern.md`
 
 ### Q37 (selection)
-A roastery wants stickers for its customer chat. Choose mascot or logo, static
-or animated, and say why not the others.
+A roastery wants one preview image that survives every crop. Where do the
+key elements go?
 
-Expected answer: A mascot with a model sheet; logos are not forwarded; start
-static or short loops under 500 KB, and keep the pack small (eight) so it can be
-tested. File: `library/f1/stickers.md`
+Expected answer: Inside the central 1000 x 500 px of a 1200 x 630 master,
+tested at 1:1 and 2:1.
+File: `library/f1/share-image-matrix.md`
 
 ### Q38 (selection)
 A board deck is sent ahead and a stage talk is next week. Choose the density of

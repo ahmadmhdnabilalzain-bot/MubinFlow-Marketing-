@@ -54,8 +54,9 @@ One row per rival, per quarter, with the date read:
 - Price: place your package against theirs on scope, not on
   headline. Three of five rivals cheaper for the same scope is a
   signal; one cheaper with less scope is not.
-- Offer gap: a service that two or more rivals sell and clients
-  keep asking for goes to [new services](../../playbooks/new-services.md).
+- Offer gap: a service that two or more rivals sell and clients keep asking
+  for goes to [the service
+  catalogue](../../playbooks/positioning-and-catalogue.md).
 - Message gap: claims all rivals make (all say "data-driven") are
   not worth repeating; say something specific.
 - Threat: a rival signing three of your sector's clients is a

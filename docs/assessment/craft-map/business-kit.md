@@ -52,8 +52,6 @@ searches, not from every line.
 
 ### Large
 **Large format**
-- Social and WhatsApp business kit: held
-  (playbooks/make-social-and-whatsapp-kit.md)
 
 ### Print
 **Print production**

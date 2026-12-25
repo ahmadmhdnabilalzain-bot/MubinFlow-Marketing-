@@ -17,5 +17,4 @@ The files of unit L8. The index with "which file for which brief" is
 - [Writer and designer pair](writer-designer-pair.md)
 - [Copy operations and mentoring](copy-operations-and-mentoring.md)
 - [Ghostwriting and thought leadership](ghostwriting.md)
-- [Award jury criteria](award-jury-copy.md)
 - [Example: case study](l8-case-study-najm.md)

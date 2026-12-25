@@ -90,7 +90,7 @@ shared, pinned or boosted again.
 - A real customer's reaction needs their written consent, in their
   language, that names the use (organic, paid, how long).
 - In the case note say which parts were real, staged or generated
-  ([award craft](award-craft.md)).
+  ([idea tests](idea-tests-and-results-note.md)).
 
 ## Filming in homes and private places
 

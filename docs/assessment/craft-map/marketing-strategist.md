@@ -83,10 +83,6 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   (library/g9/brand-tracking.md)
 - Distinctive assets and consistency: held
   (library/g9/distinctive-assets.md)
-- HELD: Product concept testing (~playbooks/product-concept.md,
-  ~frameworks/concept-generation-and-validation.md)
-- New product and service development: held
-  (library/g9/new-offer-stage-gate.md)
 - Offer and pricing strategy: held
   (library/g9/price-research.md, ~frameworks/offer-pricing.md)
 - HELD: Thought leadership and partners
@@ -115,7 +111,7 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   ai-search/SKILL.md)
 - HELD: Social listening to shape strategy (social-listening/SKILL.md)
 - Multi-location, franchise and local-market planning: held
-  (library/l3/multi-location.md, library/l3/store-plan.md)
+  (library/l3/multi-location.md)
 - HELD: Sector playbooks (industry-playbooks/choosing-a-playbook.md)
 
 ## 4 Planning, budget and measurement
@@ -126,8 +122,7 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   ~frameworks/forecast-peak-budget.md, ~frameworks/one-forecast-and-reserve.md)
 - HELD: Seasonality and calendar planning (~frameworks/seasonality-planning.md,
   uae-market/calendar-moving.md)
-- HELD: 90-day roadmap and annual 360 plan (~playbooks/roadmap-90d.md,
-  ~playbooks/annual-plan-360.md)
+- HELD: 90-day roadmap (~playbooks/roadmap-90d.md)
 - HELD: Sequencing and refresh (~frameworks/sequencing-and-refresh.md,
   ~playbooks/review-refresh.md)
 - HELD: Funnel conversion diagnosis (~frameworks/funnel-conversion-diagnosis.md)
@@ -137,8 +132,6 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   (library/g9/budgeting-method.md)
 - HELD: Competitor analysis and watch (~playbooks/competitor-analysis.md,
   ~playbooks/competitor-watch.md)
-- Marketing operating model: team, agency roster, martech stack: held
-  (library/l3/operating-model.md)
 - Agile marketing, OKRs and planning rhythm: held
   (library/g9/okrs.md)
 - HELD: Evidence reading and keeping promises
@@ -152,9 +145,6 @@ Topics: 77. Held: 77. Thin: 0. Missing: 0.
   (~frameworks/recruitment-and-employer.md)
 - Regulated-sector strategy (health, finance, education): held
   (library/l3/regulated-sector-routine.md)
-- Public-sector and government campaign strategy: held
-  (library/l3/behaviour-change-campaigns.md,
-  library/l3/public-awareness-campaign.md)
 
 ## Choosing the approach
 

@@ -109,9 +109,10 @@ test("6 Router items exist and SKILL.md stays within 250", () => {
 
 // Lines cut with their pages (5di); the header keeps the first counts.
 const CUT = {
-  "film-producer": { T21: "THIN", T22: "HELD", T25: "HELD", T27: "HELD",
-    T37: "HELD", T44: "HELD", T60: "HELD", T64: "HELD", T71: "HELD" },
-  "film-editor": {},
+  "film-producer": { T09: "HELD", T21: "THIN", T22: "HELD", T25: "HELD",
+    T27: "HELD", T37: "HELD", T44: "HELD", T60: "HELD", T64: "HELD",
+    T71: "HELD" },
+  "film-editor": { T05: "HELD" },
 };
 
 test("7 craft map lines for the topics are held", () => {

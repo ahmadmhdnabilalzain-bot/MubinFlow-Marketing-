@@ -833,15 +833,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Easy, Attractive, Social, Timely; revised 2024
-## S9207
-- title: MINDSPACE: influencing behaviour through public policy
-- publisher: Institute for Government and Cabinet Office
-- url: https://www.instituteforgovernment.org.uk/sites/default/files/publications/MINDSPACE.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: messenger, incentives, norms, defaults, salience, priming, affect,
-  commitments, ego
 ## S9208
 - title: The behaviour change wheel: a new method for characterising and
   designing behaviour change interventions
@@ -1116,17 +1107,6 @@
 - supports: margin for a difference is about double; subgroup margins; design
   effect; non-sampling error
 
-## S18307
-- title: Brand valuation: requirements for monetary brand valuation (ISO
-  10668:2010)
-- publisher: ISO
-- url: https://www.iso.org/standard/46032.html
-- published: 2010-09
-- retrieved: 2026-12-14
-- tier: P
-- supports: scope: objectives, bases, approaches, methods, data sourcing,
-  reporting; confirmed 2023; to be revised; ISO/AWI 10668 in development
-
 ## S18308
 - title: Four Actions Framework and Strategy Canvas
 - publisher: Blue Ocean Strategy (Kim and Mauborgne)
@@ -1170,17 +1150,6 @@
 - supports: sample size n = (4 r sigma / delta)^2 at 95 per cent
   confidence and 90 per cent power; A/A tests; ramp-up; primacy and
   newness effects; analyse only users who could see the change
-
-## S19604
-- title: The Stage-Gate Model: An Overview
-- publisher: Stage-Gate International (Robert G. Cooper)
-- url: https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: discovery plus five stages; gate deliverables, criteria and
-  outputs (go, kill, hold, recycle); gates are forward-looking
-  resource decisions; readiness and value criteria
 
 ## S19605
 - title: Van Westendorp Pricing Model: Definition, How It Works,

@@ -10,7 +10,7 @@ const DIR = `${PACK}/library/money-development`;
 const rd = (p) => fs.readFileSync(p, 'utf8');
 const inDir = (f) => rd(path.join(DIR, f));
 const TOPICS = ['schedule-and-float', 'treatment', 'concept-pitch-and-test',
-  'look-book', 'series-bible'];
+  'look-book'];
 const PLAYBOOKS = ['playbook-develop-a-concept'];
 const ALL = [...TOPICS, ...PLAYBOOKS, 'index'].map((n) => `${n}.md`);
 

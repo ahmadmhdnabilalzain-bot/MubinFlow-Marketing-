@@ -73,7 +73,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    references. Covers film-editor T05 to T07, T11, T17, T27, T43,
    T45, T52 to T54. Adds film-editor/frameworks/montage-and-match.md,
    resolve-edit-page.md, premiere-and-ae-reference.md,
-   playbooks/documentary-edit.md, series-edit.md.
+   playbooks/series-edit.md.
 4. U-colour-pipeline-reference (about 18 topics). Needed whenever
    phone HDR, brand colour or a platform re-encode is involved.
    Camera log curve table, ACES by transform, Resolve colour
@@ -117,7 +117,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    budget-lines.md, uae-rate-table.md, talent-and-buyout-terms.md,
    uae-shoot-windows.md, playbooks/stripboard-and-call-sheet.md,
    recce-and-sun-windows.md, set-safety-and-offload.md, templates/
-   treatment.md, look-book.md, series-bible.md.
+   treatment.md, look-book.md.
 8. U-open-generation-stack (about 10 topics). Needed for cost and
    consistency at volume. ComfyUI workflows, ControlNet and
    IP-Adapter, LoRA training with licence-safe data, self-hosted
