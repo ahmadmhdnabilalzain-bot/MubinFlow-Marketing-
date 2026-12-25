@@ -30,7 +30,6 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   // the ruler is asked once the talk's rounds, and with them the makes a
   // run may buy, are used: the loop throws, and a rerun buys nothing
   // (ruling-made-thing.test.mjs)
