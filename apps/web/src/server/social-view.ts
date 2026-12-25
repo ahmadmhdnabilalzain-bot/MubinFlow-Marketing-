@@ -157,7 +157,7 @@ export async function chooseDirection(seat: Seat, client: string,
     "there is no idea waiting for you");
   if (!text.trim()) return no("empty", "say what you would rather");
   await (await node()).fileAct(client, order, { piece: "direction",
-    kind: "direction", text: text.trim().slice(0, 300) },
+    kind: "direction", text: text.trim() },
   new Date().toISOString());
   return yes(true);
 }
