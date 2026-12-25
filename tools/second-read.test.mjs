@@ -91,6 +91,16 @@ const reading = async (i, text) => {
   return { verdict: 'approve', reasons: ['my points are met'] };
 };
 
+// after a second stop the returns still open go up: each is ruled, and the
+// sides say they have it (the account manager is one side of both)
+const ruled = () => says('{"stands":true,"words":"It stands as it is."}');
+const had = () => says('{"confirmed":true,"words":"I have the ruling."}');
+const secondStop = ({ make, back }) => [make(5), back(5), ruled(), had(),
+  had(), ruled(), had()];
+const RETURNS = [['make-return', 'confirmed'], ['make-return', 'confirmed']];
+const talksOf = (order, channel) => order.talks
+  .filter((t) => t.channel === channel).map((t) => [t.channel, t.state]);
+
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
@@ -106,20 +116,23 @@ test('another road: remade once and signed by the final seat', async () => {
   assert.ok(b.order.records.some((r) => r.artifact === BRIEF
     && r.verdict === 'approved'));
   // the signer's own reading of the remake ends the talk
-  assert.deepEqual(b.order.talks.map((t) => [t.channel, t.state]),
+  assert.deepEqual(talksOf(b.order, 'second-read'),
     [['second-read', 'confirmed']]);
-  assert.equal(b.order.talks[0].turns.at(-1).text, 'my points are met');
+  assert.deepEqual(talksOf(b.order, 'make-return'), RETURNS);
+  const read = b.order.talks.find((t) => t.channel === 'second-read');
+  assert.equal(read.turns.at(-1).text, 'my points are met');
 });
 
 test('a second stop files nothing and says so for the owner', async () => {
-  const b = await lastReturn('stop', ROAD,
-    ({ make, back }) => [make(5), back(5)]);
+  const b = await lastReturn('stop', ROAD, secondStop);
   assert.equal(b.code, 1);
   assert.match(b.out, /make-second-stop: managing-director/);
   assert.equal(b.asked.length, 1);
   assert.equal(reads(b.order).length, 1);
   assert.ok(!b.order.records.some((r) => r.artifact === BRIEF));
-  assert.equal(b.order.talks[0].state, 'confirmed');
+  assert.deepEqual(talksOf(b.order, 'second-read'),
+    [['second-read', 'confirmed']]);
+  assert.deepEqual(talksOf(b.order, 'make-return'), RETURNS);
 });
 
 test('a second stop goes its rounds to a ruling both confirm', async () => {
@@ -131,9 +144,8 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
       words: 'Understood.', ...(i.kind === 'rule' ? { stands: false } : {}),
       ...(i.kind === 'have' ? { confirmed: true } : {}) };
   };
-  const b = await lastReturn('rounds', ROAD,
-    ({ make, back }) => [make(5), back(5)], () => {}, seat);
-  const [talk] = b.order.talks;
+  const b = await lastReturn('rounds', ROAD, secondStop, () => {}, seat);
+  const talk = b.order.talks.find((t) => t.channel === 'second-read');
   assert.equal(talk.state, 'confirmed', seen.join(' '));
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   assert.match(b.out, /make-second-stop/);

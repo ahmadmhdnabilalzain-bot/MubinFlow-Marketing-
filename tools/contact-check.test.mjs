@@ -51,7 +51,7 @@ const seat = (findings, { sign = [], fixed = [], have = [],
       if (a.step === 'contact-word') {
         return a.task.includes('"settled"')
           ? json({ settled: true, words: 'I accept it' })
-          : { text: 'I read the pages again.' };
+          : { text: '1. I read the pages again.' };
       }
       if (a.step === 'contact-rule') {
         return json({ stands, words: 'File it as it is.' });

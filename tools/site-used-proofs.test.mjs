@@ -27,7 +27,7 @@ const w = (long) => ({ client: 'c1', store: store(long) });
 
 /** A context as the flow gives it, with an order that is written. */
 const context = (seat) => {
-  const ctx = { order: { talks: [] }, saved: 0, seat,
+  const ctx = { order: { jobNumber: 'J-1', talks: [] }, saved: 0, seat,
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')) };
   ctx.save = () => { ctx.saved += 1; };
   return ctx;

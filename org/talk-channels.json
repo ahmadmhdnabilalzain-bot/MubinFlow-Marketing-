@@ -1085,7 +1085,8 @@
    "sites": [
     "packages/worker-service/src/support-draft.ts",
     "packages/marketing/src/marketing/services/support-answer.ts",
-    "packages/marketing/src/marketing/services/talks-s.ts"
+    "packages/marketing/src/marketing/services/talks-s.ts",
+    "packages/marketing/src/marketing/services/support-asked.ts"
    ]
   },
   {
@@ -1267,6 +1268,7 @@
     "packages/host-prod/src/search-facts.ts",
     "packages/host-prod/src/search-reach.ts",
     "packages/worker-service/src/social-script.ts",
+    "packages/host-prod/src/ads-bidder.ts",
     "packages/viewer-av/src/schema-call.ts",
     "packages/vision/src/index.ts",
     "apps/web/src/app/client/piece/[id]/page.tsx",
@@ -1341,6 +1343,8 @@
     "packages/site-runtime/src/scroll/frame.ts",
     "packages/viewer-frames/src/prompt.ts",
     "packages/web-capture/src/walk-keep.ts",
+    "packages/site-look/src/obey.ts",
+    "packages/site-look/src/read.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
     "tools/lib/client-questions.mjs",

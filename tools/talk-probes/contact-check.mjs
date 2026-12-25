@@ -29,7 +29,7 @@ async function run(signs, findings = []) {
     }
     if (q.step === 'contact-word') {
       return say(q.task.includes('"settled"')
-        ? { settled: true, words: 'I accept it' } : 'I read them again.');
+        ? { settled: true, words: 'I accept it' } : '1. I read them again.');
     }
     if (q.step === 'contact-rule') {
       return say({ stands: true, words: 'File it as it is.' });
