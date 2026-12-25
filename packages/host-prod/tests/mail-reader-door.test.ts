@@ -15,7 +15,8 @@ import {
 const sent: string[] = [];
 const standIn: ModelSession = { run: async (r) => {
   sent.push(r.first);
-  await r.dispatch("reading", { ok: true, lost: false, reason: "" });
+  await r.dispatch("reading", { ok: true, lost: false, reason: "",
+    words: "The sum is the client's own budget." });
   return { reason: "end_turn", costMicros: 0, turns: 1, usage: {} } as never;
 } };
 const records = () => {
