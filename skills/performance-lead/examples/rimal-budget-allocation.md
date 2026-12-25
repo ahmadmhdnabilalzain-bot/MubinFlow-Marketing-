@@ -180,6 +180,5 @@ ROAS 9.0) is as given in scenario briefs.
 | --- | --- | --- |
 | `ppc-specialist` | Writes `paid-media-plan` inside the lines | 2027-02-01 |
 | `seo-specialist` | Plans organic work to the stated roles | 2027-02-01 |
-| `cro-specialist` | Nothing: it audits website pages only | 2027-02-01 |
 | `account-manager` | Shares with Layla; changes need approval | 2027-01-28 |
 | `marketing-analyst` | Issues `measurement-plan` v2 | 2027-02-01 |

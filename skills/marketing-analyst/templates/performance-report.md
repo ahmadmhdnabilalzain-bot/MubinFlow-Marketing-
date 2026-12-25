@@ -49,7 +49,6 @@ Strategist. Playbook:
 | `account-manager` | <use the verdict; nothing is sent> | <YYYY-MM-DD> |
 | `performance-lead` | <decide on the recommendations> | <YYYY-MM-DD> |
 | `marketing-strategist` | <check findings against it> | <YYYY-MM-DD> |
-| `cro-specialist` | <nothing: it audits website pages only> | <YYYY-MM-DD> |
 ```
 
 Fill every field; write "Not known:" and how it will be found where a

@@ -117,7 +117,7 @@ budget and KPI sections for the optimisation plan.
 `marketing-analyst`: KPI tree to events, `measurement-plan` v2.
 `project-manager`: roadmap and plan. `social-media-manager`: calendar.
 `seo-specialist` and `ppc-specialist`: channel sections for their own
-plans. `cro-specialist`: the pages to audit.
+plans.
 `social-media-manager`: voice and boundaries for replies.
 `arabic-editor`: writes the Arabic brand sheet from the signed strategy.
 ```

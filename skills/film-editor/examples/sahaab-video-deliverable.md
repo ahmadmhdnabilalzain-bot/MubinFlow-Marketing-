@@ -144,5 +144,4 @@ The covers carry no outcome claim and no face.
 |---|---|---|
 | `social-media-manager` | Take D1 and D2 as signed off | 2027-06-07 |
 | `ppc-specialist` | Not used in paid this month | - |
-| `cro-specialist` | Nothing: it audits website pages only | - |
 | `web-developer` | Not used on the site this month | - |

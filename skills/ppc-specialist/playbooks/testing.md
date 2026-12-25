@@ -2,8 +2,8 @@
 
 ## Trigger
 
-A hypothesis from the optimisation routine, a creative brief, or a
-CRO idea needs a clean test. You write the plan for a paid-side test and run it.
+A hypothesis from the optimisation routine, a creative brief, or a page idea
+needs a clean test. You write the plan for a paid-side test and run it.
 
 ## Inputs
 

@@ -125,7 +125,7 @@ Each step needs the one before it signed off. Nothing starts early.
 6. **Motion** (LEDGER 4kq). After the approved set, never before: the
    web-developer writes animation concepts (how the layers move,
    scroll and enter), each shown as a short preview, in
-   `website-motion`. Reviewers: quality-reviewer, cro-specialist. The
+   `website-motion`. Reviewer: quality-reviewer. The
    creative-director approves one; it is applied in a build round.
 7. **Build rounds.** The web-developer builds `website-build` from the
    signed copy, pictures and motion. Each round gets one review from

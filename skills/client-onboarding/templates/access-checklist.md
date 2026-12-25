@@ -75,6 +75,5 @@ How and by whom each grant is removed at the end of the contract.
 | `ppc-specialist` | Ad account access: audit | YYYY-MM-DD |
 | `seo-specialist` | Search Console and site access: audit | YYYY-MM-DD |
 | `social-media-manager` | Page and profile access: first post | YYYY-MM-DD |
-| `cro-specialist` | Site preview, to audit the pages | YYYY-MM-DD |
 | `operations-manager` | Seats, tools and capacity for the access | YYYY-MM-DD |
 ```

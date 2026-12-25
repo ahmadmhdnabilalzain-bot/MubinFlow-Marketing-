@@ -166,7 +166,7 @@ File: `library/m14/team-and-commercial.md`
 
 ### M14-Q22 (expert)
 The paid result is flat and tracking changed two weeks ago. Do you hand off to
-the CRO?
+the PPC Specialist?
 
 Expected answer: No. Fix and verify tracking first; no test or comparison is
 sound until then.
@@ -245,6 +245,6 @@ File: `library/m14/video-ctv-audio.md`
 Cost per lead is up 40 per cent with a flat click rate. Where do you look
 first?
 
-Expected answer: The landing page and form via a CRO review, with a hand-off;
-new ad creative would not move a post-click problem.
+Expected answer: The landing page and form via a PPC Specialist review, with a
+hand-off; new ad creative would not move a post-click problem.
 File: `library/m14/funnel-cro-handoff.md`
