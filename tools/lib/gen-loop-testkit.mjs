@@ -45,7 +45,8 @@ export function fakeModel(over = {}, log = []) {
     rule: () => ruled("Keep draft v2."),
     have: () => had('I have the ruling.'),
     ack: () => had('I have the ruling.'),
-    talk: () => had('I have the ruling.'),
+    talk: (c) => (/Rule on this talk/.test(String(c.task))
+      ? ruled('The take is left out.', false) : had('I have the ruling.')),
     ...over };
   return async (c) => {
     log.push(c);

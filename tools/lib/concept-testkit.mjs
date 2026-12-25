@@ -3,6 +3,7 @@
 // creative director's team submits, and scripted answers for the blind
 // bench and the director's review. Nothing here is paid.
 import { JUDGE_SYSTEM } from './bar-judge.mjs';
+import { had } from './had-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { session } from './make-testkit.mjs';
@@ -206,6 +207,9 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     if (task.startsWith('Rule on this talk')) {
       return answered({ ...base,
         text: '{"stands":true,"words":"the narrowing stands"}' });
+    }
+    if (task.startsWith('Say whether you have this ruling')) {
+      return answered({ ...base, text: had('I have the ruling.') });
     }
     // the director takes what the editor changed
     if (task.startsWith('Confirm or not.')) {

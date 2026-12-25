@@ -17,8 +17,8 @@ const AGAIN = { event: 'The work was made again.' };
 /** The ruler's and the sides' moves. `say(agent, { model, system, task })`
  * is one call of that agent's seat and gives its words back. */
 export function upSeats(say) {
-  const seats = sharedSeats(async (agent, task) => say(agent,
-    { ...await agentSeat(agent), task }), RULE_FORM);
+  const seats = sharedSeats(async (agent, task, channel) => say(agent,
+    { ...await agentSeat(agent), task, channel }), RULE_FORM);
   // nothing is remade on such a ruling: the caller stops the work
   return { ...seats, act: null };
 }
@@ -67,10 +67,10 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
   const again = async () => {
     // a maker that says nothing may hand back the fact as { event }
-    if (remake) return (await remake()) || { event: AGAIN };
+    if (remake) return (await remake()) || AGAIN;
     if (!arrived) return LATER;
     arrived = false;
-    return { event: handed ?? AGAIN };
+    return handed ? { event: handed } : AGAIN;
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,

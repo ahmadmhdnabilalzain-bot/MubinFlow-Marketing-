@@ -21,7 +21,8 @@ test('the review talk: managing director against the maker', async () => {
   };
   const c = { talks: { talks: [], save() {} }, doc: at(1, 'First'),
     reviews: [review(1, 'The hero is flat.')] };
-  const deps = { jobsRoot: dir, ask: async () => { throw new Error('no'); } };
+  const deps = { jobsRoot: dir, ask: async () => ({ text:
+    '{"settled":true,"words":"I take the new five."}' }) };
   const base = { job: 'INT-sides' };
   await hearConcept(c, { kind: 'review', directorOk: false,
     whole: ['The hero is flat.'] }, base, deps);
@@ -33,14 +34,17 @@ test('the review talk: managing director against the maker', async () => {
     ['managing-director', 'creative-director']);
   assert.equal(t.state, 'confirmed');
   const by = (kind) => t.turns.find((x) => x.kind === kind).text;
-  assert.match(by('answer'), /"headline":"Second"/);
+  assert.match(t.turns.findLast((x) => x.kind === 'event').text,
+    /website-concept version 2/);
   assert.match(by('confirm'), /I take the new five\./);
 });
 
 test('a preview ruling is handed back to the run', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
   const ask = async ({ task }) => ({ text: task.startsWith('Rule on')
-    ? 'Use the filed screens.' : 'Noted.' });
+    ? '{"stands":false,"words":"Use the filed screens."}'
+    : task.startsWith('Say whether')
+      ? '{"confirmed":true,"words":"I have it."}' : 'Noted.' });
   const talk = previewTalk({ dir, job: 'INT-r', concept: 'c1', ask });
   await talk.heard({ bytes: Buffer.from('a'), round: 1, passed: false,
     plain: ['the hands are wrong'], prompt: 'a desk' });

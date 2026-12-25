@@ -20,6 +20,7 @@ import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { FORM } from './lib/talk-say.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -127,7 +128,7 @@ async function run(reads, more = {}) {
         return { text: JSON.stringify({ stands: more.stands === true,
           words: 'decided by the manager' }) };
       }
-      if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+      if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       if (q.task.startsWith(FORM.confirm)) {
         return { text: '{"settled":false,"words":"it is still wrong"}' };
       }
