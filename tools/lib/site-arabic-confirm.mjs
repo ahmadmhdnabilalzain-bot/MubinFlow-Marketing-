@@ -13,7 +13,9 @@ import { reglossedBody } from './site-copy-gloss.mjs';
 import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
-import { RULE_ASK, settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems, unsettled }
+  from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -134,10 +136,9 @@ function talkOf(run) {
       return answered(ctx, f, t.ruler, 'rule',
         JSON.stringify({ turns: t.turns, open: kept.open }));
     },
-    act: async (order, t) => {
+    act: onNewWork(() => pieces(run.body), async (order, t) => {
       await mend(run, t, `The ruling, which you follow: ${order}`);
-      return { event: 'The ruling was applied.' };
-    },
+    }),
     have: (who, t) => answered(ctx, f, who, 'have',
       `--- the ruling ---\n${t.answer}`) };
 }
@@ -162,8 +163,9 @@ export async function confirmArabic(ctx, f, body, was) {
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
   };
   try {
-    await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,
-      body: next }));
+    const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
+      first, body: next }));
+    if (unsettled(done)) throw new Error('the Arabic talk holds');
   } catch (e) {
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });

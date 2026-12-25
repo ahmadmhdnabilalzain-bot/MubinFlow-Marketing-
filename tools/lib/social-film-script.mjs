@@ -8,8 +8,10 @@ import { buyerFaults, buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { bossTalk, nextTalkId, verdictOf } from './talk-seat.mjs';
+import { askerCheck, bossTalk, nextTalkId, verdictOf }
+  from './talk-seat.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
@@ -190,11 +192,13 @@ async function mendOnce({ ask, write, brief, got, door }, asks) {
   const script = read(await write(task));
   const why = scriptChecks(script, f);
   if (why.length) return why;
+  // read before it is taken: a reading that fails changes nothing
+  const reading = await readScript({ ask, brief, script, door });
   delete got.mendRefused;
   got.first ??= got.script;
   got.firstReading ??= got.reading;
   got.script = script;
-  got.reading = await readScript({ ask, brief, script, door });
+  got.reading = reading;
   return [];
 }
 
@@ -212,18 +216,29 @@ async function mended(a, say, asks) {
     `${HEARD}${event}\nThe director asked: ${asks}\n${ANSWER}`) };
 }
 
-/** The ruling is carried out before it is filed, so no frame is paid for
- * on a script the ruling asked to be mended. */
-async function ruledOn(a, ruling) {
-  const asks = `the manager ruled, and the ruling is final: ${ruling}\nIf `
-    + 'it says to go on as it stands, give the script unchanged.';
-  let why = [];
-  for (let n = 0; n < 3; n += 1) {
-    why = await mendOnce(a, why.length
-      ? `${asks}\nTurned away: ${why.join('; ')}.` : asks);
-    if (!why.length) return ruling;
+/** The writer's one try at what was ruled: the script changes only where
+ * the mend keeps the rules and the director, who asked, takes it. A no
+ * is final: nothing more is bought. */
+async function ruledOn(a, say, ruling, talk) {
+  const { got } = a;
+  if (got.askerNo) return;
+  const { script, reading, mendRefused: turned } = got;
+  const why = await mendOnce(a, 'the manager ruled, and the ruling is '
+    + `final: ${ruling}${turned ? `\nTurned away: ${turned.join('; ')}.`
+      : ''}`);
+  if (why.length) {
+    got.mendRefused = why;
+    throw new Error(`film-script ruling not carried out: the mend broke ${
+      why.join('; ')}: the script is held`);
   }
-  throw new Error(`the ruled script breaks ${why.join('; ')}: it is held`);
+  let taken;
+  try {
+    taken = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm', task),
+      { script: got.script });
+    got.askerNo = !taken;
+  } finally {
+    if (!taken) Object.assign(got, { script, reading });
+  }
 }
 
 /** The director's reading: the buyer's faults where the buyer read it,
@@ -258,14 +273,15 @@ export async function settleScript(a) {
   answer: JSON.stringify(got.script), save,
   read: () => directorReads(got, say),
   again: (asks) => mended(run, say, asks),
-  ...boss, rule: async (talk) => ruledOn(run, await boss.rule(talk)) });
+  // a ruling is met by a new script that keeps the rules, or not at all
+  act: onNewWork(() => got.script, (order, t) => ruledOn(run, say, order, t)),
+  ...boss });
   if (t.state === 'confirmed' && got.unread) {
     delete got.unread;
     await save?.();
   }
   return got;
 }
-
 
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */

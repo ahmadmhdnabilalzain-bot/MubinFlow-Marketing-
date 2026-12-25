@@ -10,11 +10,13 @@ import {
 import {
   CLIENT, PERIOD, askAsClient, approveAsClient, scriptOf,
 } from "../../marketing/tests/marketing/services/m2a-kit";
+import { withUsed } from
+  "../../marketing/tests/marketing/services/used-kit";
 import { openFileHost } from "../src";
 
 const [folder, mode, stop] = process.argv.slice(2) as [string, string, string];
 const r = await openFileHost(folder, { allowInsideRepository: true,
-  scriptFor: (t) => scriptOf(t) });
+  scriptFor: (t) => withUsed(t, scriptOf(t)) });
 if (!r.ok) {
   console.log(JSON.stringify({ refused: r.code }));
   process.exit(2);

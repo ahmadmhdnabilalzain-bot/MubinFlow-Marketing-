@@ -15,7 +15,7 @@ const boss = (text) => (text.includes('did not agree') ? ruled(WORDS, false)
 
 const P = { buyer: { say: 'b' }, today: [{ say: 't' }],
   cost: [{ say: 'c' }], difference: [{ say: 'd' }] };
-const idea = (n) => ({ line: `Line ${n}`, scene: `Scene ${n}`,
+const idea = (n, tag = 'Line') => ({ line: `${tag} ${n}`, scene: `Scene ${n}`,
   contrast: 'three books, one', difference: 'd',
   opens: { who: 'buyer', at: 'workplace' } });
 
@@ -24,9 +24,18 @@ test('the ruling reaches the writer of the ideas', async () => {
   await ideaChooser(async (c) => {
     const answer = boss(c.task);
     if (answer) return { text: answer };
-    if (c.task.includes('<ideas>')) return { text: '{"pick":0,"why":"no"}' };
+    if (c.task.includes('Confirm or not')) {
+      return { text: '{"settled":true,"words":"That is the change."}' };
+    }
+    // the buyer takes none until the writer brings ideas on the ruling
+    if (c.task.includes('<ideas>')) {
+      const pick = c.task.includes('Ruled ') ? 1 : 0;
+      return { text: `{"pick":${pick},"why":"w"}` };
+    }
     tasks.push(c.task);
-    return { text: JSON.stringify({ ideas: [1, 2, 3, 4].map(idea) }) };
+    const tag = c.task.includes(WORDS) ? 'Ruled' : 'Line';
+    return { text: JSON.stringify({ ideas: [1, 2, 3, 4]
+      .map((n) => idea(n, tag)) }) };
   })({ talks: [], brief: { positioning: P }, door: (_s, _r, fn) => fn() });
   assert.ok(tasks.some((t) => t.includes(WORDS)), 'the writer never saw it');
 });

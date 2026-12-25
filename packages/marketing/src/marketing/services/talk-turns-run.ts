@@ -4,16 +4,21 @@
 import type { MarketingWalk } from "./orchestrator";
 import { marketingExecuteStep } from "./orchestrator-run";
 import { marketingSetTask } from "./orchestrator-tasks";
-import type { MarketingWalkEnv } from "./orchestrator-walk";
+import {
+  marketingCollect, type MarketingWalkEnv,
+} from "./orchestrator-walk";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 
 /** Runs each turn that is due: queued, held for payment, or failed with
- * a try left. Returns what ran. */
+ * a try left. A run that ended with its task still open (the process
+ * died in between) is taken up first. Returns what ran. */
 export async function marketingTalkTurns(e: MarketingWalkEnv,
   client: string): Promise<MarketingWalk> {
   const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
     waiting: [], boundReached: false };
   const store = e.ports.store, retries = e.options.retries ?? 1;
+  // no period: only the talks, of whatever period, are taken up
+  await marketingCollect(e, client, "");
   const l = await store.list(client, "task", (t) => t.artifact === "consult"
     && (t.state === "queued" || t.state === "failed"
       || (t.state === "blocked" && t.blockedReason === "payment")));

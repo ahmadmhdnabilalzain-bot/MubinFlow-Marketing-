@@ -1,0 +1,17 @@
+Tool reds of the talk and social film set on 74f8f663e1.
+Real tools and product code, scripted seats; no model, no paid call.
+
+After the mends (act-null, entries, judge, rulings-makers, verdict,
+talks, social order and film):
+not ok 1 - a ruling is applied to the script before the talk ends
+not ok 71 - no row of the allowed list is dead
+not ok 73 - every ruling in tools/ is read
+not ok 74 - no turn in tools/ is written by code
+not ok 75 - no talk in packages/ is written over
+not ok 76 - every ruling in packages/ is read
+not ok 77 - no turn in packages/ is written by code
+# pass 103
+# fail 7
+
+Wider social and scan files: the same names red with and without
+these mends (compared on 74f8f663e1).
