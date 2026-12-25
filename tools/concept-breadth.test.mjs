@@ -176,7 +176,7 @@ test('a new site needs no study, strategy, brand or direction', () => {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { approvals: [{ kind: 'approval', artifact:
-  'website-concept', seat: 'creative-director' }],
+  'website-concept', seat: 'managing-director' }],
   signed: CHAIN, orderVersion: 1, job: 'client',
   // LEDGER 4re: concept steps are asked on a paid order
   orderId: 'o-1', payments: [{ order: 'o-1', paid: true }],
@@ -186,7 +186,7 @@ const order = { approvals: [{ kind: 'approval', artifact:
 const rec = (o) => ({ artifact: 'website-concept', role: 'creative-director',
   kind: 'make', orderFileVersion: 1, points: [], ...o });
 const judged = (r, doc) => refusals(order, rec(r), doc, [],
-  'creative-director').filter((p) => /judgement/.test(p));
+  'managing-director').filter((p) => /judgement/.test(p));
 
 test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({ kind: 'sign-off', reviewFile: GOOD }), []);
@@ -218,7 +218,8 @@ const doc = (over = {}) => ({ body: { landingConcepts: eight(),
   conceptComments: [], sourcesRead: CITED.map((source) => ({ source })),
   conceptReview: { job: 'client', shownToClient: false }, ...over } });
 const flow = (d, r = {}) => refusals(order, rec({ kind: 'sign-off',
-  reviewFile: GOOD, ...r }), d, [], 'creative-director');
+  role: 'managing-director',
+  reviewFile: GOOD, ...r }), d, [], 'managing-director');
 
 test('the clean set is signed through the flow tool', () => {
   assert.deepEqual(flow(doc()), []);
@@ -227,7 +228,7 @@ test('the clean set is signed through the flow tool', () => {
 test('a stored round with none approved is not refused as a make', () => {
   const none = doc({ landingConcepts: eight(() => ({ status: 'rejected' })) });
   assert.deepEqual(refusals(order, rec({ reviewFile: GOOD }), none, [],
-    'creative-director'), []);
+    'managing-director'), []);
   assert.match(flow(none).join(), /0 approved, 5 needed/);
 });
 
@@ -235,14 +236,14 @@ test('our own site\'s made concept needs the bench, and a whole five', () => {
   const own = { ...order, job: 'agency-only' };
   const d = doc({ conceptReview: { job: 'agency-only' } });
   const out = refusals(own, rec({ reviewFile: GOOD }), d, [],
-    'creative-director').join('\n');
+    'managing-director').join('\n');
   assert.match(out, /the blind bench is not recorded/);
   assert.doesNotMatch(out, /no owner go/);
   const four = doc({ landingConcepts: eight((i) => (i === 4
     ? { status: 'rejected' } : {})), conceptReview:
     { job: 'agency-only' } });
   assert.match(refusals(own, rec({ reviewFile: GOOD }), four, [],
-    'creative-director').join(), /4 approved, 5 needed/);
+    'managing-director').join(), /4 approved, 5 needed/);
 });
 
 test('a hero-scene concept (picture only) is not a design (4lj)', () => {
