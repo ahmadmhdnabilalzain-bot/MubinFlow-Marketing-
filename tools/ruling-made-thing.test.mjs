@@ -1,0 +1,83 @@
+// A ruling on a made thing: both paid makes are bought, so the thing is
+// held for the Account Manager and nothing more is bought, on a rerun too.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { generate } from './lib/gen-loop.mjs';
+import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
+import { openGate } from './lib/pre-make.mjs';
+import { ruled } from './lib/had-testkit.mjs';
+
+const judged = (c) => c.task.includes('--- the made thing ---');
+const review = (c) => JSON.stringify({ adjustments: judged(c)
+  ? [{ what: 'the handle is bent', where: 'left', rule: 'bar' }] : [],
+checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
+
+function world() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-made-'));
+  const seen = { asked: '', makes: 0, filed: null, dir };
+  const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
+    premakeConfig: openGate(), shelf: { dir, take: true } }), {
+    config: config(false),
+    model: fakeModel({ review,
+      confirm: () => '{"settled":false,"words":"Still bent."}',
+      adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+        status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
+      rule: (c) => {
+        seen.asked = JSON.stringify(c);
+        return ruled('It is not used.', false);
+      } }),
+    part: { save: (p) => { seen.filed = p.record; }, done: () => {} },
+    render: async () => {
+      seen.makes += 1;
+      return { content: 'made', model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+    } });
+  return { seen, run };
+}
+
+test('ruled no after two makes: held, nothing bought, also on a rerun',
+  async () => {
+    const { seen, run } = world();
+    const held = /held for the Account Manager: made 2 times/;
+    await assert.rejects(run(), held);
+    assert.match(seen.asked, /held for the Account Manager and nothing more/);
+    const { turns } = seen.filed.talks[0];
+    const after = turns.slice(turns.findIndex((x) => x.kind === 'ruling') + 1);
+    assert.deepEqual(after.filter((x) => x.kind === 'answer'), []);
+    await assert.rejects(run(), held);
+    assert.equal(seen.makes, 2);
+    const rows = JSON.parse(fs.readFileSync(path.join(seen.dir,
+      'held.json'), 'utf8'));
+    assert.deepEqual(rows.map((r) => [r.kind, r.to, r.matter]),
+      [['held', 'account-manager', 'job-1/made']]);
+  });
+
+test('a maker whose thing was made again is not told none was bought',
+  async () => {
+    const told = [];
+    let makes = 0;
+    await assert.rejects(generate(job({ kind: 'picture', madeBy: 'gateway',
+      premakeConfig: openGate() }), { config: config(false),
+      model: fakeModel({ review,
+        confirm: () => '{"settled":false,"words":"Still bent."}',
+        // mended rows that give no reason: the maker said nothing
+        adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+          status: 'applied' }], text: `draft v${makes + 1}` }),
+        rule: () => ruled('It is not used.', false),
+        ack: (c) => {
+          told.push({ makes, task: c.task });
+          return 'I straightened the handle.';
+        } }),
+      part: { save: () => {}, done: () => {} },
+      render: async () => {
+        makes += 1;
+        return { content: 'made', model: 'm',
+          files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+      } }), /held for the Account Manager/);
+    const after = told.filter((x) => /the judge holds/.test(x.task));
+    assert.equal(makes, 2);
+    assert.match(after[0].task, /It was made again/);
+  });

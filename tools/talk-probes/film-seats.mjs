@@ -3,7 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
-import { scriptHolds, settleScript } from '../lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',

@@ -79,11 +79,14 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
     ? `Asked before the talk rule and never confirmed. The question: `
       + `"${old.question}" The answer ${old.to} gave then: `
       + `"${old.answer}"` : undefined;
-  const t = marketingTalkOpen({ id, client: old.client,
-    channel: "consult", opener: old.asker, to: old.to,
-    question: then ?? old.question, askerTask: old.askerTask,
-    consultTask: old.consultTask, n: old.n, jobNumber,
-    ...(then ? { event: "opener" as const } : {}) }, now);
+  const same = { id, client: old.client, to: old.to, n: old.n, jobNumber,
+    askerTask: old.askerTask, consultTask: old.consultTask };
+  // what was said then is filed as an event, never as the asker's words
+  const t = then
+    ? marketingTalkOpen({ ...same, channel: "consult", opener: old.asker,
+      question: then, event: "opener" }, now)
+    : marketingTalkOpen({ ...same, channel: "consult", opener: old.asker,
+      question: old.question }, now);
   const { options, ref, jobRef } = old;
   const made = await tx.create(old.client, "consult", { ...t,
     question: old.question, matter: old.id,
