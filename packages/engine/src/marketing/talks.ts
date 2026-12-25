@@ -2,7 +2,9 @@
 // confirmed, or back to open. Only the opener confirms, and only after
 // an answer. Three answers not confirmed send the talk to the lowest
 // manager above both, whose ruling both sides confirm and cannot
-// refuse. Silence, time or a finished task is never a confirmation.
+// refuse. Silence, time or a finished task is never a confirmation. A
+// cancelled task hands the matter back to the opener, to be confirmed or
+// opened again from the start.
 import {
   MARKETING_TALK_ROUNDS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
@@ -55,13 +57,20 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
       answer: i.answered, answeredAt: at };
 }
 
-const ruled = (t: MarketingTalk) =>
-  turnsOf(t).some((x) => x.kind === "ruling");
+/** The turns that count now: from the last cancellation, if any. */
+function since(t: MarketingTalk): MarketingTalkTurn[] {
+  const at = turnsOf(t).map((x) => x.kind).lastIndexOf("cancel");
+  return turnsOf(t).slice(Math.max(at, 0));
+}
+
+export const marketingTalkRuled = (t: MarketingTalk) =>
+  since(t).some((x) => x.kind === "ruling");
 
 /** Who has confirmed since the ruling. */
 function acked(t: MarketingTalk): string[] {
-  const at = turnsOf(t).findIndex((x) => x.kind === "ruling");
-  return turnsOf(t).slice(at + 1).filter((x) => x.kind === "confirm")
+  const now = since(t);
+  const at = now.findIndex((x) => x.kind === "ruling");
+  return now.slice(at + 1).filter((x) => x.kind === "confirm")
     .map((x) => x.by);
 }
 
@@ -69,7 +78,7 @@ function acked(t: MarketingTalk): string[] {
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.state === "confirmed") return [];
   if (t.ruler !== undefined) {
-    if (!ruled(t)) return [t.ruler];
+    if (!marketingTalkRuled(t)) return [t.ruler];
     const have = acked(t);
     return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a));
   }
@@ -105,19 +114,22 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
     return no("a ruling or an open talk cannot be asked again");
   }
   if (by !== t.asker) return no(`only ${t.asker} may ask again`);
-  if (t.channel === "override") {
+  // a decision is not argued; a cancelled task may reopen the matter
+  if (t.channel === "override" && turnsOf(t).at(-1)?.kind !== "cancel") {
     return no("the signer decided: confirm having the decision");
   }
   const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
     state: "open" };
-  const rounds = turnsOf(next).filter((x) => x.kind === "again").length;
+  const rounds = since(next).filter((x) => x.kind === "again").length;
   return yes(rounds < MARKETING_TALK_ROUNDS ? next
     : { ...next, ruler: marketingTalkRuler(t.asker, t.to) });
 }
 
 export function marketingTalkRule(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
-  if (t.ruler === undefined || ruled(t)) return no("no ruling is due");
+  if (t.ruler === undefined || marketingTalkRuled(t)) {
+    return no("no ruling is due");
+  }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at });
@@ -131,4 +143,14 @@ export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
   }
   return yes({ ...t, state: "open",
     ruler: marketingTalkRuler(t.asker, t.to) });
+}
+
+/** A task that carried the talk is cancelled. The talk does not close:
+ * it waits for its opener alone. */
+export function marketingTalkCancel(t: MarketingTalk, by: string,
+  text: string, at: string): MarketingTalkMove {
+  if (t.state === "confirmed") return no("this talk has ended");
+  const { ruler: _r, choice: _c, ...rest } = t;
+  return yes({ ...add(rest, by as Agent, "cancel", text, at),
+    state: "answered", answer: text, answeredAt: at });
 }

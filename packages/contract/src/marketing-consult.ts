@@ -84,7 +84,7 @@ export const MARKETING_TALK_ROUNDS = 3;
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
-  kind: z.enum(["ask", "answer", "again", "confirm", "ruling"]),
+  kind: z.enum(["ask", "answer", "again", "confirm", "ruling", "cancel"]),
   text: said,
   at: Timestamp,
 });
