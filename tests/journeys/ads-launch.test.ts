@@ -8,6 +8,8 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { actAds, allOrderWatch } from "../../packages/host-prod/src";
+import { giveAdFiles }
+  from "../../packages/host-prod/tests/ads-files-kit";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -45,6 +47,8 @@ async function start(lang: Lang, p: Door) {
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
   await saveProfile(w, up.client);
+  // Meta's and TikTok's ads need the client's own picture and film
+  await giveAdFiles(w.h, up.client);
   const at = (ms: number) => { w.clock.set(ms); return w.h.time.iso(); };
   const { client } = up, order = up.order.id;
   return { lang, w, p, env, records, up, client, order, at,
