@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  ADS_ACCOUNT_MINIMUM_NOTE, ADS_MINIMUMS, ADS_NEEDS, adsBudgetRefusal,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_MINIMUMS, ADS_NEEDS,
+  ADS_PLATFORM_NAMES, adsBudgetRefusal,
   adsIdentityOf, adsNeedsNote,
   adsNeedsRefusal, adsOffRefusal, parseMarketingAdsForm,
 } from "../src/index";
@@ -93,6 +94,13 @@ describe("the daily minimum", () => {
     expect(adsBudgetRefusal(150, ["snapchat"])).toBeUndefined();
     expect(why(form(["linkedin"], { monthlyAdBudgetAed: 100 })))
       .toMatch(/^budget: LinkedIn/);
+  });
+});
+
+describe("the name of what we make on Google", () => {
+  it("is Google Search: our writer makes no YouTube ad there", () => {
+    expect(ADS_PLATFORM_NAMES.google).toBe("Google Search");
+    expect(ADS_ACCOUNT_MINIMUM_NOTE).toContain("Google Search");
   });
 });
 
