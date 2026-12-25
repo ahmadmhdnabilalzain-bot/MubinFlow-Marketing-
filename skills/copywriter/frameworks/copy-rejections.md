@@ -71,8 +71,7 @@ labelled "concept, not run" and no results.
 **A real person's grief used as a hook.** A victim's or family's real
 voice or case without informed written consent and the client's
 release. Replace with an invented, labelled dramatisation,
-and offer the consent route only through the client's care team
-([radio copy](../playbooks/radio-copy.md)).
+and offer the consent route only through the client's care team.
 
 **Fake reviews and review rewards.** Reviews written for the business,
 or offered a discount or gift for posting or removing one. Google

@@ -110,9 +110,7 @@
     "motion-design/check-motion-spec", "seo-specialist/check-seo-tooling",
     "trends/check-culture-claims", "zernio/check-zernio-plan"]},
   {"reason": "store or listing fields that no step body holds",
-   "scripts": [
-    "copywriter/radio-check", "copywriter/store-copy-check",
-    "copywriter/title-check"]},
+   "scripts": []},
   {"reason": "a review reply is drafted outside a step body",
    "scripts": [
     "community/reply-lint"]},

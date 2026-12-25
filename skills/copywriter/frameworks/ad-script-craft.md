@@ -1,7 +1,6 @@
 # Ad and video script craft
 
-Use when a reel, ad or film needs a spoken script (UGC orders are held,
-4so: advice only). Explainer
+Use when a reel, ad or film needs a spoken script. Explainer
 and launch shapes: [script shapes](../library/l8/ad-script-shapes.md). The
 fields the script step must return are in the
 [script fields](ad-script-fields.md); the hook bank is
@@ -150,8 +149,7 @@ viewer in it.
 For a creator-to-camera piece, write **beats, not a monologue**: first
 reaction, why I tried it, the demonstration, the honest result, the
 recommendation [V]. Lock the structure and the key messages; leave the
-exact wording to the creator [R] (see
-[creator scripts](../playbooks/creator-scripts.md)).
+exact wording to the creator [R].
 
 ## 7. The call to action
 

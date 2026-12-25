@@ -4,15 +4,6 @@ A grader scores each answer against the file named. Tags: [core],
 [expert] (a third of the set), [selection] (given a brief, which
 approach and why not the others). Technical questions only.
 
-### QL1 [core]: how many characters may an Apple promotional text and a Play
-short description hold?
-Apple promotional text 170, Play short description 80. Read the date and re-
-check, the stores change them. File: library/l8/app-store-copy.md.
-
-### QL2 [core]: why must the app name stay out of the Apple keyword field?
-The app is already searchable by app name and company name, so a repeat wastes
-the 100 bytes. File: library/l8/app-store-copy.md.
-
 ### QL3 [core]: what is the first job of a page on a whole site?
 Each page gets one job and one next step: home routes, service sells, about
 builds trust, pricing reassures, contact converts. File: library/l8/site-
@@ -31,14 +22,6 @@ preview adds a second fact and does not repeat. File: library/l8/email-craft.md.
 ### QL6 [core]: when does a sequence stop?
 The moment its goal is met; a reminder after the order is the commonest flow
 bug. File: library/l8/email-craft.md.
-
-### QL7 [core]: what must a push message have before it is written?
-A trigger and a stop condition: "when X happens, to people in state Y". File:
-library/l8/push-and-chatbot-copy.md.
-
-### QL8 [core]: what must a chatbot say in its greeting?
-That it is a bot and what it can do; never pose as a person. File:
-library/l8/push-and-chatbot-copy.md.
 
 ### QL9 [core]: what must exist before a named case study is written?
 Written consent for the name, logo, quote and every figure, with each figure
@@ -92,6 +75,6 @@ library/l8/copy-operations-and-mentoring.md.
 25 per cent idea, 25 per cent strategy, 50 per cent impact and results [S9704].
 File: library/l8/award-jury-copy.md.
 
-### QL22 [core]: who approves a ghostwritten byline before release?
+### QL22 [expert]: who approves a ghostwritten byline before release?
 The named executive, in writing, on the final text. File:
 library/l8/ghostwriting.md.

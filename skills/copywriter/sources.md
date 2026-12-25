@@ -525,42 +525,6 @@
 - tier: P
 - supports: first description lines seen first, main words in title
   and description, unique description, chapters
-## S84
-- title: Radio Script Guidelines and Sample
-- publisher: National RTAP (rural transit assistance programme, US)
-- url: http://cloud.nationalrtap.org/Portals/9/Images/other_tools/Radio_Script_Guidelines_and_Sample.pdf
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: S
-- supports: 30-second spot is about 75 words; first words heard less
-  clearly; messages need repeating; announcer script layout
-## S85
-- title: Radio Advertising in the UAE
-- publisher: Empire (media agency)
-- url: https://theempire.com/radio-advertising/uae/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: X
-- supports: list of UAE stations offered for advertising
-## S86
-- title: Advertise on UAE Radio Stations
-- publisher: Airtime Arabia
-- url: https://www.airtimearabia.ae/radio-stations
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: X
-- supports: Virgin Radio Dubai 104.4 FM described as an English-language
-  hit music station
-
-## S87
-- title: TikTok creative terms (creative best practices glossary)
-- publisher: TikTok for Business
-- url: https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: native content: natural to TikTok, using its styles and features
-
 ## S88
 - title: About text generation in Meta Ads Manager
 - publisher: Meta Business Help Center
@@ -570,15 +534,6 @@
 - tier: P
 - supports: up to five variations of primary text and headline; English,
   Portuguese and Spanish inputs
-
-## S89
-- title: A cross-language perspective on speech information rate
-- publisher: Language 87(3), Linguistic Society of America (Cambridge Core)
-- url: https://doi.org/10.1353/lan.2011.0057
-- published: 2011-09
-- retrieved: 2026-12-10
-- tier: P
-- supports: seven languages; density and rate correlate negatively
 
 ## S91
 - title: Emaar Properties home page: new launches
@@ -690,25 +645,6 @@
   clickbait with timeframe promises; before-and-after of general cosmetic
   procedures listed as allowed
 
-## S108
-- title: Understanding SC 1.2.2: Captions (Prerecorded)
-- publisher: W3C WAI
-- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: captions for prerecorded audio in video, Level A
-
-## S109
-- title: ICC Advertising and Marketing Communications Code
-- publisher: International Chamber of Commerce
-- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
-- published: 2024
-- retrieved: 2026-12-10
-- tier: P
-- supports: 2024 code covers influencer marketing, AI, environmental claims
-  and marketing to children
-
 ## S110
 - title: About the Meta Ad Library
 - publisher: Meta Business Help Center
@@ -793,34 +729,6 @@
 - tier: P
 - supports: paid partnership tool; no title cards in the first three seconds;
   restricted categories
-## S119
-- title: About the Commercial Content Disclosure setting
-- publisher: TikTok for Business Help
-- url: https://ads.tiktok.com/help
-- published: 2026-04
-- retrieved: 2026-12-11
-- tier: P
-- supports: commercial signals: codes, QR, brand mentions, product
-  recommendations; label duty
-  (the address above is a home page; the page read was not kept)
-## S120
-- title: Add paid product placements, sponsorships and endorsements
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/154235
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: paid mark shows viewers a disclosure for 10 seconds at the start
-## S121
-- title: The Long and the Short (form) of it
-- publisher: System1
-- url: https://system1group.com/
-- published: 2025-06-23
-- retrieved: 2026-12-11
-- tier: S
-- supports: 887 short ads, 92,000 viewers: creator ads hold attention, brand
-  recognition lags; a logo is not a hook
-  (the address above is a home page; the page read was not kept)
 ## S122
 - title: The Upworthy Research Archive
 - publisher: Matias, Munger, Le Quere, Ebersole, Scientific Data
@@ -875,16 +783,6 @@
 - tier: S
 - supports: untrue prize or discount advertising is misleading; executive
   regulation in force 14 October 2023
-## S128
-- title: Branded Content on Instagram
-- publisher: Meta Help Centre
-- url: https://help.instagram.com/128845584325492
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: partner must approve the tag; creators paid off platform;
-  affiliate content takes the label
-
 ## S130
 - title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
 - publisher: Dubai Land Department (RERA)
@@ -914,15 +812,6 @@
 - supports: diagnose the input before drafting (blank, real voice,
   point edit), read taste out of the input, match a writing sample;
   method only, no text copied
-## S133
-- title: Apple Reinvents the Phone with iPhone
-- publisher: Apple Newsroom
-- url: https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/
-- published: 2007-01-09
-- retrieved: 2026-12-11
-- tier: P
-- supports: news-first opening, quote carrying a view, plain subheads;
-  the name built on an existing pattern
 ## S134
 - title: Just Do It (Nike trademark and tagline)
 - publisher: Wikipedia
@@ -932,25 +821,6 @@
 - tier: S
 - supports: the line was coined in 1988 at an agency, a plain command
   with no product claim; used as a studied example
-## S135
-- title: Inverted pyramid (journalism)
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: most important first, detail in falling order, cut from the
-  bottom; method only
-## S136
-- title: Food or feed incidents: recalls and withdrawals
-- publisher: GOV.UK
-- url: https://www.gov.uk/food-feed-incident/what-to-do
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: what a consumer recall notice must hold: product, dates, batch,
-  image, reason, what to do, refund, disposal, where to learn more; posters, web
-  and social named as channels
 ## S137
 - title: CBUAE introduces framework for the regulation of short term credit
   facilities
@@ -1037,15 +907,6 @@
 - tier: P
 - supports: the business description must not exceed 750 characters and
   holds no URLs or HTML; the name is entered as on real-world signage
-## S146
-- title: Emergency help for tourists in the UAE
-- publisher: The Official Platform of the UAE Government (u.ae)
-- url: https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/emergency-help-for-tourists-in-the-uae
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: emergency numbers listed as 999 police, 998 ambulance, 997
-  fire department (civil defence)
 ## S5700
 - title: The framing of decisions and the psychology of choice (Tversky and
   Kahneman)
@@ -1120,15 +981,6 @@
 - tier: X
 - supports: positioning built from competitive alternatives, unique
   attributes, value, best-fit customers and market category
-## S5708
-- title: Product title requirements and guidelines
-- publisher: Amazon Seller Central
-- url: https://sellercentral.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: titles at most 75 characters including spaces; characters ! $ ? _
-  { } ^ not allowed; avoid redundancy; item highlights add 125 characters
 ## S5709
 - title: TikTok reservation in-feed ad specifications
 - publisher: TikTok Ads Help Centre
@@ -1166,15 +1018,6 @@
 - tier: P
 - supports: Kahneman and Tversky's prospect theory as an alternative that
   better accounts for observed decisions
-## S5713
-- title: Product detail page rules
-- publisher: Amazon Seller Central
-- url: https://sellercentral.amazon.com/help/hub/reference/external/G200390640
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: titles at most 75 characters for all product types except media
-  from 27 July 2026; item highlights 125 characters
 ## S5714
 - title: Advertising on TikTok: ad creation preview
 - publisher: TikTok Ads
@@ -1194,15 +1037,6 @@
 - supports: promotional text 170 characters; description 4,000
   characters, plain text; keywords 100 bytes, not repeating app or
   company name; what's new 4,000 characters
-## S9701
-- title: Create and set up your app: store listing limits
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9859152
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: app name 30, short description 80, full description 4,000
-  characters; repetitive or irrelevant keywords can lead to suspension
 ## S9702
 - title: Understanding Success Criterion 3.1.5: Reading Level
 - publisher: W3C Web Accessibility Initiative
@@ -1378,35 +1212,6 @@
 - supports: single sentences per subtitle, two lines for landscape and three
   for vertical video, 37 characters equals about 25 in a 90 per cent 9:16
   region, live word rate 160 to 180 wpm
-## S14107
-- title: About branded content on Facebook, Instagram and Threads
-- publisher: Meta Business Help Center
-- url: https://www.facebook.com/business/help/788160621327601
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: branded content tag and Paid partnership with label, gifted
-  products count, affiliate links need the label, payment off platform,
-  restricted categories need pre-authorisation and age restrictions
-## S14108
-- title: Set age or location restrictions for branded content
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/154235
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: paid promotion setting in YouTube Studio, custom age and country
-  restrictions for branded content, page no longer shows the earlier 10-second
-  message wording
-## S14109
-- title: Add chapters to your videos using timestamps
-- publisher: YouTube Help
-- url: https://support.google.com/youtube/answer/9884579
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: first timestamp 00:00, at least three timestamps in ascending
-  order, 10 second minimum chapter, manual chapters override automatic ones
 ## S14110
 - title: The Four Dimensions of Tone of Voice
 - publisher: Nielsen Norman Group
@@ -1546,16 +1351,6 @@
 - tier: P
 - supports: three broad query categories (know, go, do), empirically validated
   on query logs, long-tail term frequency, repeat queries
-## S14124
-- title: Intellectual property (UAE Government portal)
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/business/Business-laws-and-compliance/intellectual-property
-- published: 2026-10-27
-- retrieved: 2026-12-14
-- tier: P
-- supports: Federal Decree Law 36 of 2021 on trademarks, Ministry of Economy
-  and Tourism registers trademarks online, distinctive signs including names,
-  words, shapes and colours
 ## S14125
 - title: Employing Emiratis in the private sector (UAE Government portal)
 - publisher: UAE Government portal (u.ae)
@@ -1566,16 +1361,6 @@
 - supports: rules for advertising Emiratisation vacancies: no unskilled or
   misleading ads, no reference to policies or benefits without MoHRE approval,
   no government incentive benefits in the ad, Nafis platform
-## S14126
-- title: Media regulation (UAE Government portal)
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/media/media-in-the-uae/media-regulation
-- published: 2025-11-12
-- retrieved: 2026-12-14
-- tier: P
-- supports: UAE Media Council regulation, licence or permit requirements,
-  A'men reporting platform with advertising content category for unauthorised
-  or non-compliant ads, TDRA monitors online advertising of medical products
 ## S17500
 - title: About responsive search ads (Google Ads Help)
 - publisher: Google
@@ -1703,17 +1488,6 @@
 - supports: translated text normally expands; short strings expand most
   (up to 10 characters 200 to 300 per cent, over 70 about 130 per cent,
   IBM figures for European languages); no Arabic rate given
-## S17521
-- title: Product title requirements and guidelines (Amazon Seller Central)
-- publisher: Amazon
-- url: https://sellercentral.amazon.ae/help/hub/reference/external/GYTR6SYGFA5E3EQC
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: titles at most 75 characters including spaces; no promotional
-  phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
-  own applies-to line read United States, so confirm the category on the
-  live form
 ## S20120
 - title: Facebook feed image ad specifications (Meta Ads Guide)
 - publisher: Meta
@@ -1752,21 +1526,6 @@
 - supports: a Spark Ad caption comes from the organic caption, 4 lines shown;
   a non-Spark caption has no clickable links, @ or hashtags; display name one
   line, 20 characters in languages other than Chinese, Japanese, Korean
-## S20124
-- title: Federal Decree-Law 36 of 2021 on Trademarks (English text)
-- publisher: Ministry of Economy and Tourism (moet.gov.ae)
-- url: https://www.moet.gov.ae/documents/20121/376326/Trademarks.pdf/691876a6-2dbb-90b1-f8b1-c52d4dfce538?t=1645596128927
-- published: 2021-09-20
-- retrieved: 2026-12-14
-- tier: P
-- supports: Article 2 what a mark may be (names, words, letters, numbers,
-  shapes, colours, a sound or smell); Article 3 what cannot be registered (no
-  distinctive character, custom names of goods, flags and emblems, religious
-  symbols, misleading geography, a third party's name or trade name without
-  consent, similar to an earlier mark, copies or translations of a well-known
-  mark, the words Registered or Copyright); Article 21 ten years from filing,
-  renewable; cancellation for five years of non-use; English text is a
-  translation hosted by the ministry
 ## S20125
 - title: Federal Decree-Law 33 of 2021, employment relationships (English)
 - publisher: Ministry of Human Resources and Emiratisation (mohre.gov.ae)
@@ -1803,29 +1562,6 @@
 - tier: P
 - supports: NFC composes and reorders by canonical combining class;
   NFKC applies compatibility mappings; Unicode 18.0.0 edition
-
-## S35442
-- title: Submit an app (Required role: Account Holder, Admin, or App Manager)
-- publisher: Apple Developer, App Store Connect Help
-- url: https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: submitting an app version for review needs the Account
-  Holder, Admin or App Manager role; the Marketing role manages
-  marketing materials and artwork (role permissions page)
-
-## S35443
-- title: Add developer account users and manage permissions
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/2528691
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Release to production permission allows publishing to
-  production; Manage store presence edits listing text and graphics
-  but is separate; Admin has all permissions; account owners and
-  admins add users
 
 ## S36610
 - title: About responsive search ads (pinning and Display note)
