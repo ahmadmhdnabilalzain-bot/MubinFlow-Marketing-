@@ -12,7 +12,8 @@ import type { JobPorts, JobResult, WebsiteOrderPorts }
 
 const WHY = "The logo is held: the final seat sent it back three times.";
 const HELD: JobResult = { ok: false, code: "held", message: WHY,
-  held: { order: "WL-15", matter: "logo" } };
+  held: [{ order: "WL-15", matter: "logo", why: WHY,
+    at: "2026-12-21T07:00:00Z" }] };
 
 /** The real store, its leases granted: no run context here. */
 const leased = (store: ReturnType<typeof marketingMemoryStore>) =>
@@ -30,8 +31,8 @@ function world(result: () => JobResult = () => HELD) {
   const website: WebsiteOrderPorts = { orders: async () => ["w1"],
     state: async () => ({ step: "build" }),
     maySpend: async () => ({ ok: true }),
-    release: async (_c, order, words, by) => {
-      released.push([order, words, by]);
+    release: async (_c, order, said) => {
+      released.push([order, said.matter, said.words, said.by]);
     },
     run: async () => { runs += 1; return result(); } };
   const env = { records, settings: SERVICE_DEFAULTS, owner: "t",
@@ -85,7 +86,7 @@ describe("a run that ends held", () => {
       await w.tick(2);
       expect(w.runs()).toBe(2);
       expect(await w.alarms()).toHaveLength(2);
-      expect(w.released).toEqual([["w1",
+      expect(w.released).toEqual([["w1", "logo",
         "The brief is fixed; build it again.", "account-manager"]]);
     });
   it("goes on when the released step succeeds", async () => {

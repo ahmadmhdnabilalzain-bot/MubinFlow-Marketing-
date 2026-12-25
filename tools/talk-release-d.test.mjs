@@ -49,8 +49,10 @@ test('the website port releases the order the answer names', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'release-'));
   const file = path.join(dir, 'talks.json');
   keepJson(file, { talks: [await heldTalk()] });
+  fs.writeFileSync(path.join(dir, 'order.json'), '{}');
   const port = websiteOrderPort('c', { w1: path.join(dir, 'order.json') },
     {}, true);
-  await port.release('c', 'w1', WORDS, 'account-manager');
+  await port.release('c', 'w1', { matter: 'copy-review:1', words: WORDS,
+    by: 'account-manager' });
   assert.ok(!held(readKept(file).talks[0]));
 });

@@ -4,7 +4,7 @@
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
 import { withOutcome } from './run-outcome.mjs';
-import { releaseHeld } from './talk-release.mjs';
+import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
   siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
@@ -174,9 +174,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
-    release: async (c, id, words, by) => {
-      releaseHeld(path.dirname(files[id]), words, by);
-    },
+    release: (c, id, said) => releaseRow(files[id],
+      jobNumberOf(files[id], id), said, makers.floorSeats),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
@@ -249,7 +248,7 @@ function barred(port, files) {
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
   const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
-    () => fn(c, id, step)));
+    () => fn(c, id, step), jobNumberOf(files[id], id)));
   return { ...port, state: wrap(port.state), judge: told(port.judge),
     run: told(port.run) };
 }
