@@ -54,8 +54,8 @@ and checks every answer with zod.
 - The true peak value is read from FFmpeg's `ebur128` filter at its
   default oversampling. It is a measurement, not a delivery check.
 - Platform targets are commonly cited working levels (about -14 LUFS for
-  social and streaming, -16 for podcasts, -23 for EBU R128 broadcast
-  with a -1 dBTP ceiling). Platforms change them and do not publish one
+  social video, with a -1 dBTP ceiling). Platforms change them and do not
+  publish one
   agreed table: check the platform before a delivery. Nothing here claims
   a platform accepts a file.
 - Face hold says whether the face is the same person, not whether it

@@ -22,7 +22,7 @@ export const MARKETING_UTM_PLACEMENTS = ["auto", "feed", "reels",
 export const MARKETING_UTM_LANGUAGES = ["en", "ar", "ur", "hi",
   "bi"] as const;
 /** The formats of an ad name. */
-export const MARKETING_UTM_FORMATS = ["img", "vid", "car", "ugc", "rsa",
+export const MARKETING_UTM_FORMATS = ["img", "vid", "car", "rsa",
   "story"] as const;
 /** The calls to action of an ad name. */
 export const MARKETING_UTM_CTAS = ["book", "shop", "learn", "call",

@@ -2,10 +2,6 @@
 
 Part 4 of 7.
 
-#### `launch-edit-or-publish-by-strategist`
-Launch or edit campaigns, spend or publish (strategy role)
-Person: client.
-
 #### `message-customers-or-rivals`
 Message customers or rivals unreleased
 Person: client.
@@ -283,3 +279,8 @@ Documents: logo-brief, logo-routes, business-kit.
 Row: website-build needs website-motion (signed-off).
 When: the client chose a film or made 3D.
 Holds when in scope: the client's profile says so.
+
+#### `piece-carries-arabic`
+Row: community-rules needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.

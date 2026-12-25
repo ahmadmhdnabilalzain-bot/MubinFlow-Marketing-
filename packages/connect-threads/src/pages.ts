@@ -31,7 +31,7 @@ export const LIMITS = {
 export const PUBLISHES = ["text", "image", "carousel",
   "short-video"] as const;
 const OFF = ["long-video", "story", "shoppable", "infographic",
-  "testimonial", "interactive", "article", "customer-content"] as const;
+  "testimonial", "interactive", "article"] as const;
 export const NOT_OFFERED = ["createCampaign", "updateCampaign",
   "createAudience", "activate", "pause", "setAccountLimit", "boost",
   "readSpend", "readInvoices"] as const;

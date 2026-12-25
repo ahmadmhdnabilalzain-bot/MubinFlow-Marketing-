@@ -62,16 +62,4 @@ export { assertCaptions, checkCues } from "./captions-check";
 export { stamp, toSrt, toVtt } from "./captions-write";
 export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
 
-export * from "./dooh-types";
-export { DOOH_SOURCES } from "./dooh-sources";
-export { DOOH_PROFILES, getDoohProfile } from "./dooh-data";
-export {
-  checkDoohFile, checkDoohMeasured, type DoohCheck,
-} from "./dooh-check";
-export {
-  ARABIC_LETTER_MARGIN, capHeightPx, checkLegibility, CONTRAST_FLOOR,
-  CONTRAST_OUTDOOR, contrastRatio, LETTER_BANDS, letterNeed,
-  physicalCm, pixelsPerMetre, resolutionFor,
-  type LetterNeed, type TextInput, type TextVerdict,
-} from "./dooh-legibility";
 export * from "./market-index";

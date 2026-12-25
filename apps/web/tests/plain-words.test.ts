@@ -121,7 +121,6 @@ describe("service names (LEDGER 4dz)", () => {
   const NAMES = {
     website: ["Website Design & Build", "تصميم وبناء المواقع"],
     logo: ["Logo & Brand Identity", "الشعار والهوية البصرية"],
-    profile: ["Company Profile & Business Kit", "ملف الشركة وأدوات الأعمال"],
   } as const;
   const data = JSON.parse(read("../../org/services.json")) as
     { routes: { id: string; name: string; nameAr?: string }[] };

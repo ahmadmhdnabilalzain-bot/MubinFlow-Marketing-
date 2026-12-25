@@ -23,8 +23,7 @@ export const PUBLISHES = ["image", "short-video"] as const;
 
 /** Not offered: the pages read show no call for them. */
 export const NOT_PUBLISHED = ["carousel", "text", "long-video", "story",
-  "shoppable", "infographic", "interactive", "testimonial", "article",
-  "customer-content"] as const;
+  "shoppable", "infographic", "interactive", "testimonial", "article"] as const;
 
 /** A capability record of this platform (the contract's platform list
  * does not hold `pinterest` yet; a test checks each against the schema

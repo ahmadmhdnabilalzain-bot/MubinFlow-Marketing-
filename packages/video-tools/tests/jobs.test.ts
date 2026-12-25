@@ -42,11 +42,9 @@ describe("video job", () => {
   live("reports loudness per platform", async () => {
     const dir = tmp();
     tone(join(dir, "t.wav"), -19.3);
-    const r = await loudnessReport(join(dir, "t.wav"),
-      ["youtube", "broadcast-eu"]);
+    const r = await loudnessReport(join(dir, "t.wav"), ["youtube"]);
     expect(Math.abs(r.measured.integrated + 23)).toBeLessThan(0.5);
-    expect(r.platforms.map((p) => p.status))
-      .toEqual(["gain-only", "ok"]);
+    expect(r.platforms.map((p) => p.status)).toEqual(["gain-only"]);
   });
 
   live("a refusal is a typed error", async () => {

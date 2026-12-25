@@ -1,5 +1,5 @@
 // What the two video dialects share: they write the owner's sheet B
-// (docs/standards/video-sheets.md, LEDGER 4oz) for live action, UGC,
+// (docs/standards/video-sheets.md, LEDGER 4oz) for live action,
 // cinematic and multi-shot work (4pb). The sheet's parts that the
 // spec carries are written by the grammar (continuity anchors, subject
 // and performance, cinematography, time-coded action and dialogue,

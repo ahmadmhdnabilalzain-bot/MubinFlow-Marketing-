@@ -45,13 +45,12 @@ describe("service order: estimate", () => {
         sheet: { ...sheet, workMicros: 400_000_000 } });
       expect(dear.order.estimate.price).toBe("2000.00");
     });
-  it("a route with no fixed price is refused: no price (4ml)",
+  it("a route that is not sold is refused and nothing is stored",
     async () => {
       const { est, r } = await setup();
       const a: any = await est({ route: "profile", scope: { sector: "x",
         pageCount: 4, languages: ["en"], kitItems: ["card"] } });
-      expect(a).toMatchObject({ ok: false, code: "no-price" });
-      expect(a.message).toContain("no price: the owner sets it");
+      expect(a).toMatchObject({ ok: false });
       expect(((await r.host.ports.store.list(r.client, "service-order")) as
         any).records).toHaveLength(0);
     });

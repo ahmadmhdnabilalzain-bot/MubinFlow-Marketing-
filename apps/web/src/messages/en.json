@@ -316,10 +316,8 @@
       "website": "Website",
       "file": {
         "licence": "Trade licence",
-        "profile": "Company profile",
         "logo": "Logo",
         "licenceHint": "We read it to know your sector.",
-        "profileHint": "A brochure or about-us paper.",
         "logoHint": "A picture file."
       },
       "fileKept": "{n} kept",
@@ -358,7 +356,6 @@
         "short-video": "Short videos",
         "carousel": "Carousels",
         "image": "Pictures",
-        "customer-content": "Customer content (UGC)",
         "text": "Text posts",
         "long-video": "Long videos",
         "infographic": "Infographics",
@@ -492,7 +489,6 @@
         "short-video": "Short video",
         "carousel": "Carousel",
         "image": "Image",
-        "customer-content": "Customer content",
         "text": "Text",
         "long-video": "Long video",
         "infographic": "Infographic",
@@ -1273,8 +1269,7 @@
   },
   "services": {
     "website": "Website Design & Build",
-    "logo": "Logo & Brand Identity",
-    "profile": "Company Profile & Business Kit"
+    "logo": "Logo & Brand Identity"
   },
   "signup": {
     "change": {

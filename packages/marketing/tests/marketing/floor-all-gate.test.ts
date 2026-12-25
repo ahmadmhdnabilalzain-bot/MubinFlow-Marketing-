@@ -169,7 +169,7 @@ describe("a visual piece's approval and release need a pass", () => {
   it("asks nothing of a document that is no visual piece", async () => {
     const w = await world();
     const r = await inTx(w, (tx) =>
-      marketingApproveDocument(tx, args("proposal", "p1")));
+      marketingApproveDocument(tx, args("client-brief", "p1")));
     expect(why(r)).toBe("no such document");
   });
 });

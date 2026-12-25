@@ -52,7 +52,7 @@ export const COST = {
 /** Default daily allowances (the quota page). */
 export const ALLOWANCE = { uploads: 100, otherUnits: 10_000 } as const;
 
-const OFF: MarketingContentKind[] = ["carousel", "image", "customer-content",
+const OFF: MarketingContentKind[] = ["carousel", "image",
   "text", "infographic", "interactive", "testimonial", "article", "story",
   "shoppable"];
 

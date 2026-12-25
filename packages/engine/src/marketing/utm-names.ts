@@ -46,8 +46,8 @@ const hook = pattern(/^[a-z]+$/, "the hook is one word");
 const version = pattern(/^v\d+$/, "the version is v and a number");
 const ratio = pattern(/^(\d+x\d+|a4)$/, "the ratio is like 4x5, a size "
   + "like 300x250, or a4");
-const creativeFormat = pattern(/^(img|vid|car\d{0,2}|doc|ugc|story)$/,
-  "the format is img, vid, car or car01, doc, ugc or story");
+const creativeFormat = pattern(/^(img|vid|car\d{0,2}|doc|story)$/,
+  "the format is img, vid, car or car01, doc or story");
 const audience = pattern(
   /^(broad|lal\d|intr-[a-z-]+|rmk\d+|cust-list|kw-(exact|phrase))$/,
   "the audience is broad, lal1, intr-<topic>, rmk30, cust-list or kw-*");

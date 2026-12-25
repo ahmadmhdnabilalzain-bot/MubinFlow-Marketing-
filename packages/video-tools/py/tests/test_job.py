@@ -49,19 +49,21 @@ def test_beats_match_the_click_track(tmp_path):
 def test_loudness_reads_a_known_tone(tmp_path):
     wav = str(tmp_path / "t.wav")
     tone(wav, -19.3)
-    out = loudness.report(wav, ["youtube", "broadcast-eu"])
+    out = loudness.report(wav, ["youtube"])
     # A -19.3 dBFS sine reads about -23 LUFS.
     assert abs(out["measured"]["integrated"] - (-23.0)) < 0.5
     yt = out["platforms"][0]
     assert yt["status"] == "gain-only"
     assert yt["gainDb"] > 7.0
-    assert out["platforms"][1]["status"] == "ok"
+    near = str(tmp_path / "n.wav")
+    tone(near, -10.3)
+    assert loudness.report(near, ["tiktok"])["platforms"][0]["status"] == "ok"
 
 
 def test_loudness_flags_a_peak_problem(tmp_path):
     wav = str(tmp_path / "t.wav")
     tone(wav, -1.0)
-    out = loudness.report(wav, ["broadcast-eu"])
+    out = loudness.report(wav, ["youtube"])
     assert out["platforms"][0]["gainDb"] < 0
 
 

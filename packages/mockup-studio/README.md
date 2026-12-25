@@ -1,7 +1,7 @@
 # mockup-studio
 
-Our own mockup editor: 46 recipes in 11 families (phones, laptops,
-tablets, monitors, a watch, cards, boxes, bags, garments, signs and
+Our own mockup editor: 42 recipes in 10 families (phones, laptops,
+tablets, monitors, a watch, cards, boxes, bags, garments and
 small props) that put a design on a 3D model with a pose, light,
 backdrop and lens, then export PNG, JPG, MP4 or an HTML embed.
 Licence: CC0 (see `LICENCE.md`). Nothing is copied from another

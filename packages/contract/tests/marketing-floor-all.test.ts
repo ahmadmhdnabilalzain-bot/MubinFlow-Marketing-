@@ -53,7 +53,7 @@ describe("org/reference-floor.json holds the whole list", () => {
   it("a document artifact maps to a kind that exists", () => {
     expect(marketingVisualKindOf("website-build")).toBe("page");
     expect(marketingVisualKindOf("business-kit")).toBe("kit");
-    expect(marketingVisualKindOf("proposal")).toBeNull();
+    expect(marketingVisualKindOf("client-brief")).toBeNull();
     for (const a of Object.keys(org("reference-floor.json").artifacts)) {
       expect(marketingVisualKindOf(a), a).not.toBeNull();
     }

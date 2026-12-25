@@ -40,7 +40,7 @@ export const BeatGrid = z.object({
 export type BeatGrid = z.infer<typeof BeatGrid>;
 
 export const Platform = z.enum(["youtube", "instagram", "tiktok",
-  "facebook", "spotify", "podcast", "broadcast-eu"]);
+  "facebook"]);
 export type Platform = z.infer<typeof Platform>;
 
 const Verdict = z.object({

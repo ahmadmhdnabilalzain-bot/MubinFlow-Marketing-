@@ -46,7 +46,7 @@ export async function Files({ v }: { v: SetupView }) {
     <Field label={t("website")}><Input name="website" type="url"
       inputMode="url" defaultValue={v.website}
       placeholder="https://" /></Field>
-    {(["licence", "profile", "logo"] as const).map((p) =>
+    {(["licence", "logo"] as const).map((p) =>
       <Field key={p} label={t(`file.${p}`)} hint={t(`file.${p}Hint`)}>
         <Input name={p} type="file" className="py-2" />
         {have(p) > 0 ? <Badge tone="accent" className="mt-2">

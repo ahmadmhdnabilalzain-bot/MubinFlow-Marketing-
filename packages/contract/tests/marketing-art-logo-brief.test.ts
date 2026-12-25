@@ -13,6 +13,7 @@ describe("logo-brief", () => {
   });
   it.each([
     ["a use that is not listed", "body.uses.0.use", "billboard"],
+    ["a removed use", "body.uses.0.use", "signage"],
     ["one dated source, not two", "body.arabic.attested.0.sources",
       [good.body.arabic.attested[0].sources[0]]],
     ["a source with a vague date", "body.arabic.attested.0.sources.0.date",

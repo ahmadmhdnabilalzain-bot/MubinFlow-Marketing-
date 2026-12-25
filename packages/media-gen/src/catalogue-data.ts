@@ -61,7 +61,7 @@ export const CATALOGUE: readonly CatalogueRow[] = [
     can: ["text-to-video", "references", "native-audio", "video-edit",
       "extend"],
     secs: { min: 4, max: 30 }, ratios: R6,
-    bestFor: "live action, UGC and cinematic work at 720p",
+    bestFor: "live action and cinematic work at 720p",
     refs: { pics: 20, videos: 5, audios: 5 },
     note: "720p only; no start or end frame; served by the connector, "
       + "not by the REST catalogue (read 2026-12-18)",

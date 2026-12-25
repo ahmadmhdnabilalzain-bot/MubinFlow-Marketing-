@@ -88,7 +88,7 @@ export async function saveFiles(f: FormData) {
   }
   const files: { purpose: string; ref: string }[] = [];
   const k = await kit();
-  for (const purpose of ["licence", "profile", "logo"]) {
+  for (const purpose of ["licence", "logo"]) {
     const up = f.get(purpose);
     if (!(up instanceof File) || up.size === 0) continue;
     const ext = up.name.split(".").pop()?.toLowerCase() ?? "";

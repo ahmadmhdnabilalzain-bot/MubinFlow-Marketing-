@@ -103,7 +103,7 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
 }
 
 const TITLE: Record<Order["route"], string> = { website: "Website",
-  logo: "Logo", profile: "Company profile" };
+  logo: "Logo" };
 
 /** The order and its job, in one transaction: both are kept or neither,
  * so a crash leaves no job without its order and a retry of the same
@@ -154,8 +154,8 @@ function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
 
 /** The client owner pays the estimate in full, before any work.
  *
- * Which services use this: the one-off services sold by estimate (the
- * logo and the company profile), whose order is a service order. The
+ * Which services use this: the one-off service sold by estimate (the
+ * logo), whose order is a service order. The
  * website job is NOT on this path: its order is a sign-up order paid on
  * the checkout page, and its build gate reads that order from the
  * sign-up book (`marketingOrderFacts`, LEDGER 4lt). */

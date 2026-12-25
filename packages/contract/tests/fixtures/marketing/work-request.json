@@ -34,7 +34,7 @@
         "due": "2026-10-22"
       },
       {
-        "item": "Price the challenge and influencers",
+        "item": "Price the challenge and the extra ad budget",
         "owner": "account-manager",
         "due": "2026-10-23"
       },
@@ -77,7 +77,7 @@
           "Omar says the new Ethiopian lot lands next Friday. I",
           "want a proper launch, a series of videos with the",
           "roaster, a gift box idea for Eid and maybe a TikTok",
-          "challenge, and can we get influencers? Please send me",
+          "challenge, and can we spend more on ads? Please send me",
           "something tomorrow. Make it feel premium."
         ]
       }
@@ -137,7 +137,7 @@
         "Layla's brand voice"
       ],
       "exclusions": [
-        "influencers",
+        "any extra ad budget",
         "the TikTok challenge",
         "the Eid gift box idea",
         "any discount claim"
@@ -195,7 +195,7 @@
         "how": "asked of Layla on 2026-10-22"
       },
       {
-        "assumption": "Influencers sit outside the AED 35,000 media budget",
+        "assumption": "Extra ad spend sits outside the AED 35,000 media budget",
         "state": "confirmed",
         "how": "from the proposal, Fees and billing"
       }

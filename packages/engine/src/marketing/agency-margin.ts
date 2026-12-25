@@ -1,6 +1,6 @@
 // Agency margin: what each piece and each client earned over what it
-// cost. Source read (2026-12-10): the `cost-control` playbook and the
-// `agency-scorecard` template of this repository (margin = price minus
+// cost. Source read (2026-12-10): the `cost-control` playbook of this
+// repository (margin = price minus
 // cost; delivery margin as a percent); money in whole fils as in
 // `plan-size.ts`. The cost is the sum of cost entries (their AED
 // amounts, already fixed by the rate on each entry); the price is what

@@ -25,7 +25,7 @@ export const MARKETING_WEB_BLOCKS: WebBlockDescriptor[] = [
       "a PNG.",
     props: obj({
       recipe: pick("device", MARKETING_MODELS.map((m) => m.id),
-        "One of the 46 mockup recipes; a recipe outside them is refused"),
+        "One of the 42 mockup recipes; a recipe outside them is refused"),
       design: str("design.png", "The picture to print on it; must be " +
         "a file of the order (png, jpg or webp)"),
       pose: pick(MARKETING_MODELS[0]!.poses[0]!,

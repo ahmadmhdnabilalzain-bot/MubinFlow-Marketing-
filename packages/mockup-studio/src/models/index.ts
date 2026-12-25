@@ -9,11 +9,10 @@ import { laptopModels } from "./laptop";
 import { phoneModels } from "./phone";
 import { propModels } from "./prop";
 import { screenModels } from "./screens";
-import { signModels } from "./sign";
 
 export const MARKETING_MODELS: readonly MarketingModel[] = [
   ...phoneModels(), ...laptopModels(), ...screenModels(), ...cardModels(),
-  ...boxModels(), ...bagModels(), ...garmentModels(), ...signModels(),
+  ...boxModels(), ...bagModels(), ...garmentModels(),
   ...propModels(),
 ];
 
