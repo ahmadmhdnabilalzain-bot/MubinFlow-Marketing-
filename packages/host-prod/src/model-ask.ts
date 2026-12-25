@@ -10,7 +10,10 @@ import type { Ask } from "./search-doors";
 
 // what a door's seat makes, by the service it files under (4zn)
 const ACTIONS: Record<string, string[]> = {
-  "seo-geo": ["keyword-research", "article-answer"], ads: ["ad-copy"] };
+  "seo-geo": ["keyword-research", "article-answer"],
+  "paid-social": ["ad-copy"] };
+// what a specialist's decision opens, by the decision
+const DECISIONS = { "click-cap": ["ad-bid"] };
 
 type Env = Record<string, string | undefined>;
 export const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -19,15 +22,16 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
-/** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+/** A reader judges; the door opens the pool of the service it reads
+ * for, so it names one where its work has one. */
+export type ReadOpts = Omit<AskOpts, "service"> & { service?: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
   writeCap: (d: string, c: number) => void;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
-  task: string }) => Promise<{ text: string }> };
+  task: string; actions?: string[] }) => Promise<{ text: string }> };
 const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
 
@@ -85,6 +89,23 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root }, () => c.claudeAsk({
+    job, step: role, role, root,
+    ...(o.service ? { service: o.service } : {}) }, () => c.claudeAsk({
     model: "claude-sonnet-5-6", system, task }))).text;
+}
+
+/** A decision a specialist takes, not a text: one metered call on the
+ * seat's own model (org/runtime.json), with the pages its action opens
+ * from that seat's packs. No writing loop. */
+export async function decideOf(env: Env, o: AskOpts &
+{ decision: keyof typeof DECISIONS }): Promise<Ask | null> {
+  const m = await metered(env, o);
+  if (!m) return null;
+  const { u, c, root, job } = m;
+  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
+  return async ({ role, system, task }) => (await u.withUsage({ job,
+    step: role, role, root, service: o.service }, () => c.claudeAsk({
+    model: models[role]!, system, task,
+    actions: DECISIONS[o.decision] }))).text;
 }
