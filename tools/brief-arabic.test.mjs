@@ -12,7 +12,8 @@ import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
   briefArabic, currentArabic, linesOfBody,
 } from './lib/brief-arabic.mjs';
-import { briefWriter } from './lib/brief-arabic-talk.mjs';
+import { briefTalkProblems, briefWriter }
+  from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
@@ -110,4 +111,41 @@ test('the command is in the flow and files the draft', async () => {
   // saved while they talk; the draft is filed only at the end
   assert.equal(writes[0].briefArabic, undefined);
   assert.equal(writes.at(-1).briefArabic.status, BRIEF_ARABIC_STATUS);
+});
+
+test('4ta talks: a lost reading keeps the draft; a writer never content'
+  + ' goes to the seat above', async () => {
+  const f = copyOrder();
+  let order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
+  const calls = [];
+  let down = true;
+  const seat = async ({ seat: who, system, task }) => {
+    calls.push(who);
+    if (who === BRIEF_ARABIC_SEAT && task.startsWith('[')) {
+      return ask([])({ seat: who, task });
+    }
+    if (who === briefWriter() && task.startsWith('[')) {
+      if (down) throw new Error('the writer run failed');
+      return { text: JSON.stringify({ settled: false,
+        words: 'The next step reads as an order.',
+        open: [{ id: 'line-2', why: 'say it as an offer' }] }) };
+    }
+    assert.match(system, /Rule on this talk|have this ruling/);
+    return { text: 'Say the next step as an offer.' };
+  };
+  const deps = { ask: seat, keep: (o) => { order = o; } };
+  await assert.rejects(briefArabic(order, lines, 1, deps), /run failed/);
+  assert.match(briefTalkProblems(order)[0], /not confirmed/);
+  assert.equal(currentArabic(order, lines), null);
+  down = false;
+  calls.length = 0;
+  const r = await briefArabic(order, lines, 1, deps);
+  assert.equal(calls[0], briefWriter(), 'the draft is not bought again');
+  const [talk] = r.order.talks;
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.filter((t) => t.kind === 'again').length, 3);
+  assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
+  assert.equal(r.order.briefArabicDraft, undefined);
+  assert.ok(currentArabic(r.order, lines));
 });

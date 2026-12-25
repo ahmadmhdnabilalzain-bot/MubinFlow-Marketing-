@@ -5,10 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { websiteCopy } from '../lib/site-copy-doc.mjs';
-import { FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
+import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
 
 const LINE = 'contactForm.send.ar';
-const BETTER = 'أرسلوا الطلب';
 
 /** One made-up order; `said(n)`: the writer's n-th reading, or a throw. */
 function world(said) {
@@ -24,7 +23,7 @@ function world(said) {
       open: settled ? [] : [{ id: LINE, why: 'say it is the request' }] });
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
-      return JSON.stringify({ lines: [{ id: LINE, ar: BETTER }] });
+      return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
     }
     if (spec.step.startsWith('arabic-talk-')) {
       return JSON.stringify({ words: 'I have it: the button stays short.' });
@@ -49,7 +48,7 @@ export default async function probe() {
   assert.equal(good.talk().state, 'answered');
   down = false;
   const { document } = await good.run();
-  assert.equal(document.body.contactForm.send.ar, BETTER);
+  assert.equal(document.body.contactForm.send.ar, AR);
   const never = world(() => false);
   await never.run();
   return { block, confirmed: good.talk(), third: never.talk() };
