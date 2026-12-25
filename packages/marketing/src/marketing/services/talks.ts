@@ -109,7 +109,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const l = { records: all.records.filter(({ record: c }) =>
     (marketingTalkBefore(c) ? c.state === "open"
       && !ids.has(marketingTalkAnewId(client, c.id))
-      : c.state !== "confirmed" && !c.noHold) && holds(c, job, order)) };
+      : c.state !== "confirmed") && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `

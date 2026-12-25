@@ -11,6 +11,7 @@ import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId, MarketingContentKind, MarketingPlatformId,
 } from "./marketing-product-ids";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { boundedText } from "./marketing-bounds";
 
 /** The figures of an account in a day. */
@@ -199,6 +200,8 @@ export const MarketingAlarm = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAlarmKind,
   subject: text(1, 80),
+  /** The job the subject belongs to; absent where it has none. */
+  jobNumber: MarketingJobNumber.optional(),
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
