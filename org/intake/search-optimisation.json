@@ -13,13 +13,15 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "en": [
+     "id": "contact",
+     "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer", "en": [
+     "id": "offer",
+     "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
@@ -57,10 +59,7 @@
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
      "en": [
@@ -127,6 +126,16 @@
      "what": "Old names and addresses searched",
      "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
      "inHand": "The list, or none", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -150,7 +159,8 @@
      ]
     },
     {
-     "id": "assets", "en": [
+     "id": "assets",
+     "en": [
       "Which of these do you have, and which are missing: page",
       "copy, case studies, reviews, photos, a logo? Name each."
      ]
@@ -301,9 +311,7 @@
      "inHand": ["Person, contact, speed, system, plans, or no website"],
      "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch", "en": ["By what date should the work begin?"]
-    },
+    {"id": "launch", "en": ["By what date should the work begin?"]},
     {
      "id": "tools", "field": "tools", "required": true,
      "en": [

@@ -323,6 +323,58 @@
      "inHand": "Their aim for the year", "answer": "fact", "ownYes": true,
      "skipIf": {"line": "site", "address": true},
      "notNeeded": "their site shows it", "minWords": 8
+    },
+    {
+     "id": "partner", "field": "partner", "required": true,
+     "en": [
+      "Is there a partner, a family member or anyone else who",
+      "must agree before we go ahead or publish? Name them and",
+      "how to reach them, or say there is none."
+     ],
+     "what": "Who else must agree", "usedBy": ["all/review-decision"],
+     "readFrom": [], "inHand": "Their name and contact, or none",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "openingDate", "field": "openingDate", "required": true,
+     "en": [
+      "If you have not opened yet, what is your opening date?",
+      "If you are already open, say so."
+     ],
+     "what": "The opening date", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "A date, or that they are open",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "payHow", "field": "payHow", "required": true,
+     "en": [
+      "How do your customers pay you today: cash, card, bank",
+      "transfer, a payment link or on delivery?"
+     ],
+     "what": "How customers pay today", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The ways they pay", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "guarantee", "field": "guarantee", "required": true,
+     "en": [
+      "What guarantee, warranty or return terms do you give",
+      "your customers? Say none if you give none."
+     ],
+     "what": "Guarantee and return terms", "usedBy": ["all/copy-deliverable"],
+     "readFrom": [], "inHand": "The terms, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "mailbox", "field": "mailbox", "required": true,
+     "en": [
+      "Who will create your business e-mail address, in whose",
+      "name and on which domain? Or give the one you already", "use."
+     ],
+     "what": "Who creates the business e-mail",
+     "usedBy": ["all/access-checklist"], "readFrom": [],
+     "inHand": "The address, or who creates it", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -408,7 +460,8 @@
      "en": [
       "Your trade licence: which authority and emirate issued",
       "it, its number, its expiry date and the activities it",
-      "covers? Which number may a footer show?"
+      "covers? Which number may a footer show? If it is applied",
+      "for and not yet issued, say so: the order waits until", "you send it."
      ],
      "what": "The trade licence",
      "usedBy": [

@@ -12,13 +12,15 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "en": [
+     "id": "contact",
+     "en": [
       "Who is the one person who approves the logo, and what is",
       "their name and best contact?"
      ]
     },
     {
-     "id": "offer", "en": [
+     "id": "offer",
+     "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
@@ -34,33 +36,36 @@
      "ownYes": false
     },
     {
-     "id": "whyUs", "en": [
+     "id": "whyUs",
+     "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer", "en": [
+     "id": "buyer",
+     "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today", "en": [
+     "id": "today",
+     "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "annoys", "en": ["What annoys them about doing it that way?"]
-    },
-    {
-     "id": "proof", "en": [
+     "id": "proof",
+     "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady", "en": [
+     "id": "notReady",
+     "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
@@ -77,14 +82,25 @@
     {"id": "steps", "skipIf": {"line": "website", "address": true}},
     {"id": "serviceStories", "skipIf": {"line": "website", "address": true}},
     {"id": "onlyPlanned", "skipIf": {"line": "website", "address": true}},
-    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}}
+    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}},
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
+    }
    ]
   },
   {
    "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
-     "id": "references", "en": [
+     "id": "references",
+     "en": [
       "Are there logos or brands you like? A name is enough;",
       "say what you like in each, or say none. Only if you",
       "like: it is never a must."
@@ -100,7 +116,8 @@
      ]
     },
     {
-     "id": "assets", "en": [
+     "id": "assets",
+     "en": [
       "Which of these do you have, and which are missing: an",
       "old mark, brand colours, a tagline, photos of your sign",
       "or cards? Name each."
@@ -254,16 +271,15 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "The kinds and the printer", "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch", "en": ["By what date do you need the final logo?"]
-    }
+    {"id": "launch", "en": ["By what date do you need the final logo?"]}
    ]
   },
   {
    "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
-     "id": "legalName", "en": [
+     "id": "legalName",
+     "en": [
       "What is the exact name on your trade licence, in the",
       "languages you chose? Skip it if it is the same."
      ]
@@ -276,9 +292,7 @@
      "id": "publicPhone",
      "en": ["Which phone and WhatsApp numbers should customers see?"]
     },
-    {
-     "id": "publicEmail", "en": ["Which email address should customers use?"]
-    },
+    {"id": "publicEmail", "en": ["Which email address should customers use?"]},
     {
      "id": "website", "field": "website", "required": true,
      "en": ["What website address goes on your cards?"],
@@ -296,9 +310,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "One or two sentences", "answer": "fact", "ownYes": true
     },
-    {
-     "id": "services", "en": ["List your services, separated by commas."]
-    },
+    {"id": "services", "en": ["List your services, separated by commas."]},
     {
      "id": "licenceNumber", "field": "licenceNumber", "required": false,
      "en": [

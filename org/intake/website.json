@@ -71,10 +71,7 @@
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
      "en": [
@@ -100,6 +97,16 @@
      "inHand": "What stays, what goes and why", "answer": "fact",
      "ownYes": true, "notNeeded": "there is no website today",
      "skipIf": {"line": "site", "is": "none"}
+    },
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -124,7 +131,8 @@
      ]
     },
     {
-     "id": "assets", "en": [
+     "id": "assets",
+     "en": [
       "Which of these do you have, and which are missing: a",
       "logo, brand colours, page text, product or team photos?", "Name each."
      ]
@@ -378,10 +386,7 @@
      "usedBy": ["website/website-build", "website/sop"], "readFrom": [],
      "inHand": "A name, or that we do", "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch",
-     "en": ["By what date do you need the site live?"]
-    },
+    {"id": "launch", "en": ["By what date do you need the site live?"]},
     {
      "id": "enquiries", "field": "enquiries", "required": true,
      "en": [

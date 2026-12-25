@@ -872,6 +872,10 @@
     "Are there logos or brands you like? A name is enough; ",
     "say what you like in each, or say none. Only if you ",
     "like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "logo": {
@@ -1411,6 +1415,10 @@
     "Are there websites you like, even outside your line of ",
     "work? A name is enough; say what you like in each, or ",
     "say none. Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "fx-marquee": {
@@ -2411,6 +2419,10 @@
     "When you search for what you sell, which sites that come ",
     "up do you like? Say what you like in each, or say none. ",
     "Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "intake-search-optimisation": {
@@ -2504,6 +2516,10 @@
     "When you search for what you sell, which sites that come ",
     "up do you like? Say what you like in each, or say none. ",
     "Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "app-client-job": {
@@ -3119,7 +3135,9 @@
    "q.licence": [
     "Your trade licence: which authority and emirate issued ",
     "it, its number, its expiry date and the activities it ",
-    "covers? Which number may a footer show?"
+    "covers? Which number may a footer show? If it is applied ",
+    "for and not yet issued, say so: the order waits until ",
+    "you send it."
    ],
    "q.deliverables": [
     "Here is the exact list of what we will deliver. Please ",
@@ -3229,6 +3247,28 @@
    ],
    "q.yearAhead": [
     "Where do you want the business to be a year from now?"
+   ],
+   "q.partner": [
+    "Is there a partner, a family member or anyone else who ",
+    "must agree before we go ahead or publish? Name them and ",
+    "how to reach them, or say there is none."
+   ],
+   "q.openingDate": [
+    "If you have not opened yet, what is your opening date? ",
+    "If you are already open, say so."
+   ],
+   "q.payHow": [
+    "How do your customers pay you today: cash, card, bank ",
+    "transfer, a payment link or on delivery?"
+   ],
+   "q.guarantee": [
+    "What guarantee, warranty or return terms do you give ",
+    "your customers? Say none if you give none."
+   ],
+   "q.mailbox": [
+    "Who will create your business e-mail address, in whose ",
+    "name and on which domain? Or give the one you already ",
+    "use."
    ]
   }
  }

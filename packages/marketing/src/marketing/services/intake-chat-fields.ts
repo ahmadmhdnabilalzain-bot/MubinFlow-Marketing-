@@ -2,7 +2,7 @@
 // asks the staged questions of the service in its own words; the code
 // holds: the required answers (the sector among them), the scenario
 // that follows from the site fact, the three guardrails (reference
-// sites or a style direction, the assets flag, the confirmed
+// sites, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
   MARKETING_INTAKE_FIELDS,

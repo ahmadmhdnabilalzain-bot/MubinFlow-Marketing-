@@ -13,19 +13,22 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "en": [
+     "id": "contact",
+     "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer", "en": [
+     "id": "offer",
+     "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal", "en": [
+     "id": "goal",
+     "en": [
       "What should people searching for you do next: call,",
       "book, buy or read, and which searches matter most?"
      ]
@@ -50,10 +53,7 @@
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
      "en": [
@@ -67,6 +67,16 @@
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
+    },
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -90,7 +100,8 @@
      ]
     },
     {
-     "id": "assets", "en": [
+     "id": "assets",
+     "en": [
       "Which of these do you have, and which are missing: a",
       "keyword list, service pages, a logo? Name each."
      ]
@@ -130,9 +141,7 @@
      "id": "tools",
      "en": ["Which tools or reports do you already use for keywords?"]
     },
-    {
-     "id": "launch", "en": ["By what date do you need the keyword map?"]
-    }
+    {"id": "launch", "en": ["By what date do you need the keyword map?"]}
    ]
   },
   {
