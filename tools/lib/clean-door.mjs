@@ -71,7 +71,8 @@ const whole = (root, f) => {
 export function caseSites(root = rootOfPool()) {
   const dir = path.join(root, POOL, "cases");
   return fs.existsSync(dir) ? fs.readdirSync(dir)
-    .filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).sort()
+    .filter((f) => f.endsWith(".md") && f !== "finder.md")
+    .map((f) => f.slice(0, -3)).sort()
     : [];
 }
 
@@ -89,10 +90,39 @@ const HEAD = [
   "how a website looks, moves and is built. No other page applies.",
 ];
 
-/** What a clean call of `family` carries, whole: its working pages, the
- * pool's pages and the maker manual. */
+const TABLE = /^## Who opens what[\s\S]*/m;
+
+/** The pages of one entry of the table: a folder whole, or one page. */
+function entryPages(root, entry) {
+  if (!entry.endsWith("/")) return [`${POOL}/${entry}`];
+  const dir = path.join(root, POOL, entry);
+  const pages = fs.existsSync(dir) ? fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".md")).sort() : [];
+  if (!pages.length) throw new CleanRefusal(`${entry} has no page`);
+  return pages.map((f) => `${POOL}/${entry}${f}`);
+}
+
+/** MAP.md's "Who opens what" table for a family, or null on a pool that
+ * has no table. */
+function tablePages(family, root) {
+  const map = path.join(root, POOL, "MAP.md");
+  const table = fs.existsSync(map)
+    && TABLE.exec(fs.readFileSync(map, "utf8"))?.[0];
+  if (!table) return null;
+  const row = table.split("\n").map((l) => l.split("|").map((c) => c.trim()))
+    .find((c) => c[1] === family);
+  if (!row) throw new CleanRefusal(`MAP.md has no row for ${family}`);
+  const pages = row[2].split(",").map((e) => e.trim()).filter(Boolean)
+    .flatMap((e) => entryPages(root, e));
+  return [...new Set([...pages, `${POOL}/cases/finder.md`])];
+}
+
+/** What a clean call of `family` carries, whole: the pages its row of the
+ * table names (else its working pages and the pool's pages), and the
+ * maker manual. */
 export function cleanPrefix(family, root = rootOfPool(), repo = REPO) {
-  const pages = [...HOW[family], ...DOCS].map((d) => `${POOL}/${d}.md`);
+  const pages = tablePages(family, root)
+    ?? [...HOW[family], ...DOCS].map((d) => `${POOL}/${d}.md`);
   const blocks = [...pages.map((f) => [f, whole(root, f)]),
     [NANO, whole(repo, NANO)]];
   return { files: blocks.map(([f]) => f), text: [...HEAD, "",

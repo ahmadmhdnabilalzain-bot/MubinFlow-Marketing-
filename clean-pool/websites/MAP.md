@@ -28,7 +28,9 @@ names has no page yet.
 - films, stills, models made in advance:
   `blender/`
 - Nano Banana 3: prompts, edits, people:
-  `pictures/` client-photos
+  `pictures/` client-photos index layers before-you-pay edits faults
+  left-out light-lens our-road people phone products-places prompt
+  references sizes styles words-in-pictures worked-1 worked-2
 - copywriting, English and Arabic:
   `words/` index arabic beside-pictures buttons-forms case-words
   first-screen length machine-marks machine-marks-arabic one-thing
