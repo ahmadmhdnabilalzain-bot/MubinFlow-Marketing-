@@ -1,8 +1,5 @@
 # Sound on a page
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 No ready sound is in the pool yet: nobody has listened to one for this kit,
 and the seats here cannot hear.
 

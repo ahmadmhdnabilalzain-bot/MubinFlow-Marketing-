@@ -1,8 +1,5 @@
 # A figure that counts once
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 When: one figure that matters and is TRUE, from the client (B20). Count
 once, when seen; never on every scroll past.
 

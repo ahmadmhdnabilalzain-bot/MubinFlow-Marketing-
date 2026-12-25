@@ -1,8 +1,5 @@
 # Drag and throw with no library
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 When: a strip of pictures or rooms. A finger already throws a scrolling
 strip; this gives a mouse the same. A 3D thing turned by the hand is
 `by-hand.md` M6.

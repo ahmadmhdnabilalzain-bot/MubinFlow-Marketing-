@@ -1,8 +1,5 @@
 # React: only when the page holds changing state
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 A brochure page needs no React: the files in this folder cover it at no
 weight or at 34 KB. Use React when the screen is built from data that
 changes under the hand: a booking choice, a basket, a filtered catalogue.

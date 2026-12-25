@@ -1,8 +1,5 @@
 # 3D props (Poly Haven, glTF, 1k textures)
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 **A prop is never the subject of a page.** The subject is the client's own
 product, place, people or work (B15, B16, B18, B20). A prop is for a lighting
 test, for scale, or a small part of a real scene. A library object alone on a

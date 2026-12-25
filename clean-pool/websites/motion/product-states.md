@@ -1,8 +1,5 @@
 # One product, three states: the next one waits, then takes the room
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 When: a client sells a few versions of one thing and the visitor compares
 them. **This moves because** the version seen waiting at the edge comes to
 the front, and its colour takes the room. Case: kombu 13-18 and 25-30.

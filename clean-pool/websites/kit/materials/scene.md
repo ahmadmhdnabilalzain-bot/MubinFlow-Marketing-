@@ -1,8 +1,5 @@
 # One scene with a light, a surface and a model (run at 1440 and 390)
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 This is a lighting test, to check a light, a surface and a shadow. It is not
 a page opening: a real page puts the client's own thing where the plant is.
 

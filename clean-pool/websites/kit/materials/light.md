@@ -1,8 +1,5 @@
 # Light environments for live 3D (HDRI, 1k, about 1.5 MB each)
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 An HDRI here lights and reflects. It is never the page's background: that is
 a stock photo (B15), and a visitor knows it. Code: `scene.md`.
 

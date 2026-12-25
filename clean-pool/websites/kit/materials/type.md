@@ -1,8 +1,5 @@
 # Typefaces, English and Arabic: pick the pair that sounds like the client
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 The seat picks the face for each client (owner's ruling 5cu); a client's own
 fonts come first. Two families at most: one Latin, one Arabic. All twelve
 were set at 104 px beside 18 px, in both scripts, and looked at at 1440 and

@@ -1,8 +1,5 @@
 # Words that arrive in parts, with Arabic kept joined
 
-First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
-A tool page alone makes a template.
-
 When: one headline, once. **Arabic is split by word, never by letter.**
 Never fly letters in (`choose.md`): the parts rise half a line, once.
 By letter, our run broke the joining between letters, and the line came
