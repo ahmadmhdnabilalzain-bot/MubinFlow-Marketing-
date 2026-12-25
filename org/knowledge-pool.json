@@ -686,7 +686,7 @@
   },
   "website/craft": {
    "files": 1670,
-   "bytes": 10885765
+   "bytes": 10885777
   },
   "logo-and-identity/craft": {
    "files": 885,
@@ -11851,9 +11851,9 @@
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "1912d83404014420",
+     "8093f2bde006be7e",
      "craft",
-     10056
+     10068
     ],
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",

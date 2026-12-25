@@ -192,7 +192,7 @@ Built: 0 rows. Partly built: 8. Not built: 1. Rows: 9.
 - Measured by: connect-crm tests; a second reader.
 - Pass line: each lead has an outcome; the median reply time is stated; no
   source is praised on lead count alone.
-- Taught in: .
+- Taught in: no pack file.
 - State: partly built
 - Backed by: packages/connect-crm/package.json
 - Gap: knowledge only; no outcome feed in code. Size M.
