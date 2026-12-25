@@ -2,6 +2,7 @@
 // talk and the reply about to be sent, by meaning, and says whether it
 // may go. One short run with one tool and no reading of packs, so the
 // client waits as little as possible.
+import { quietWatch } from "./quiet";
 import { z } from "zod";
 import type { MarketingWatch } from "@payroll/marketing/marketing";
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
@@ -93,15 +94,14 @@ function reading<I = Parameters<MarketingWatch["read"]>[0]>(
   return async (input: I) => {
     let got: unknown;
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(),
-      cfg.limits.maxSeconds * 1000);
+    const quiet = quietWatch(cfg.limits, () => ctl.abort());
     stats.calls += 1;
     try {
       const end = await cfg.session.run({ system: rules,
         first: asData(what, JSON.stringify(input, null, 1)),
         // a seat with no agent of its own
         model: SONNET, native: [], limits: cfg.limits,
-        signal: ctl.signal, emit: () => {},
+        signal: ctl.signal, emit: () => quiet.heard(),
         tools: [{ name: "reading", description: "Your judgement of the "
           + "reply. Call it once.", inputSchema: { type: "object",
           required: ["ok", "lost", "reason", "words"], properties: {
@@ -122,6 +122,6 @@ function reading<I = Parameters<MarketingWatch["read"]>[0]>(
           end.error ? `: ${end.error}` : ""})`);
       }
       return p.data;
-    } finally { clearTimeout(timer); }
+    } finally { quiet.done(); }
   };
 }

@@ -1386,7 +1386,6 @@
     "packages/web-capture/src/extra-steps.ts",
     "packages/worker-service/src/ads-replies.ts",
     "apps/web/src/server/chat-presence.ts",
-    "apps/web/src/server/earlier-lines.ts",
     "packages/ai-visibility/src/port.ts"
    ]
   },

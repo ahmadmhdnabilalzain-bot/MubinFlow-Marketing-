@@ -41,7 +41,6 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     orchestrator: {
       maxRuns: MONTH_MAX_RUNS, leaseSeconds: 60, parallel: 6 },
     intake: { reader: reader.reader, maxBytes: reader.limits.maxBytes,
-      readerTimeoutMs: (reader.limits.maxFileSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   let world: ReturnType<typeof signupOf> | undefined;

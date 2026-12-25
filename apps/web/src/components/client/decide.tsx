@@ -29,7 +29,7 @@ export async function NoBox({ about, to }: { about: About; to: string }) {
           <input type="hidden" name="period" value={about.period ?? ""} />
         </>}
       <input type="hidden" name="to" value={to} />
-      <WordGuard kind="change">
+      <WordGuard>
         <Area name="comment" required
           aria-label={t("comment")} placeholder={t("commentHint")} />
       </WordGuard>

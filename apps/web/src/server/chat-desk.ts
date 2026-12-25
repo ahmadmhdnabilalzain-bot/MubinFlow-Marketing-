@@ -80,18 +80,23 @@ async function post(d: DeskDeps, client: string, service: string,
 }
 
 /** Stops the running turn so it takes the new words too: only while
- * the record does not hold its words, or they would be said twice. */
+ * the record does not hold its words, or they would be said twice.
+ * True when the turn was restarted so often that the words must wait. */
 async function restart(d: DeskDeps, client: string, service: string,
-  running: Held | undefined) {
-  if (!running?.stop) return;
+  running: Held | undefined): Promise<boolean> {
+  if (!running?.stop) return false;
   const t = await d.records.get<Talk>(DESK, talkKey(client, service));
-  if (!t || (t.run?.restarts ?? 0) >= MAX_RESTARTS) return;
+  if (!t) return false;
+  if ((t.run?.restarts ?? 0) >= MAX_RESTARTS) return true;
   const taken = pending(t).find((x) => x.state === "taken"
     && x.kind === "reply");
-  if (!taken) return;
+  if (!taken) return false;
   const turns = await d.engine.turns(client, service);
-  if (turns.slice(taken.base).some((x) => x.from === "client")) return;
+  if (turns.slice(taken.base).some((x) => x.from === "client")) {
+    return false;
+  }
   running.stop?.("news");
+  return false;
 }
 
 /** A message sent while we work: "are you there?" is answered now;
@@ -102,8 +107,8 @@ async function checkIn(d: DeskDeps, client: string, service: string,
     d.log?.(`chat check-in: ${String(e)}`);
     return { check: false, more: true };
   });
-  if (v.more) await restart(d, client, service, running);
-  if (!v.check) return;
+  const waits = v.more && await restart(d, client, service, running);
+  if (!v.check && !waits) return;
   await edit(d.records, client, service, (t) => {
     const held = t.said.find((x) => x.id === m.id);
     // taken already: the running turn's answer is the reply

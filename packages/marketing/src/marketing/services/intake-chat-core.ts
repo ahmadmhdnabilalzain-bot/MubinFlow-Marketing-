@@ -51,22 +51,21 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
-import { marketingHeldLine } from "./intake-held-line";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 /** What one try of the loop holds, and what the gates say to do next:
- * try again, give up the loop, refuse for the facts, or go on. */
+ * try again, give up the loop, or go on. */
 type Run = { was: State; cur: State; notice: string | undefined;
-  sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[];
+  sa: MarketingSocialAnswers | undefined;
   /** Replies the watch has refused in this turn of the client. */
   /** What the client typed into the order's forms. */
   form: string[];
   refused: number;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
-type Go = "again" | "stop" | "refuse" | "on";
+type Go = "again" | "stop" | "on";
 
 /** What the agent last said: every part of a long reply. */
 function lastSaid(st: State): string {
@@ -135,9 +134,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,
-      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
-        .slice(0, 3), later: (v.later ?? []).map((g) =>
-        marketingChatClean(g)).filter(Boolean).slice(0, 20),
+      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean),
+      later: (v.later ?? []).map((g) => marketingChatClean(g))
+        .filter(Boolean),
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };
@@ -158,23 +157,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return { ...st, study, ...marketingPrefillFromStudy(st, study, at) };
   }
 
-  /** Twice wrong about the files: held with the facts, a coded
-   * refusal; what the agent said is never kept or shown. */
-  async function refuseFacts(cur: State, bad: string[],
-    base: State | null) {
-    const held = { ...cur, ready: false, notice: bad.join("; ")
-      .slice(0, 1200) };
-    const w = await save(held, base);
-    return w.ok ? marketingRefuse("reply-out-of-step", "the reply does not "
-      + "match the files of the record") : failed(w);
-  }
-
   /** The reply against the files' facts, then against the owner terms. */
   function faults(r: Run, t: Turn, files: MarketingTurnFile[]): Go {
     const bad = marketingUploadFaults(t.say, files, r.cur.uploads.length,
       undefined, marketingDistinctFiles(r.cur.uploads).length);
     if (bad.length > 0) {
-      if (++r.wrong > 1) { r.bad = bad; return "refuse"; }
       r.notice = `${bad.join("; ")}. The facts: ${
         marketingFactsText(files)}`;
       return "again";
@@ -286,15 +273,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return keep(st, base);
   }
 
-  /** No turn passed: the record is held, not ready, with the notice. */
+  /** No turn passed: the record is held, not ready, with the notice.
+   * The words stay unanswered, so a later try takes them up. */
   async function hold(r: Run, base: State | null) {
-    const at = await stamp(d.ports);
-    const last = r.cur.turns.at(-1);
-    const line = at && last?.from === "client" ? marketingWordTurns(
-      "agent" as const, marketingHeldLine(last.text), at) : [];
-    const held = { ...r.cur, ready: false, notice: (r.notice
-      ?? "the agent gave no turn").slice(0, 1200),
-    turns: [...r.cur.turns, ...line] };
+    const held = { ...r.cur, ready: false,
+      notice: r.notice ?? "the agent gave no turn" };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
@@ -307,24 +290,28 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const now = await stamp(d.ports);
     const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
       : st0;
-    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
-      bad: [], refused: 0,
+    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw,
+      refused: 0,
       form: await d.form?.(st1.client, st1.order) ?? [] };
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
-      await marketingEarlierTalks(d.ports.store, st1,
-          st1.turns.filter((x) => x.from === "client").at(-1)?.text),
+      await marketingEarlierTalks(d.ports.store, st1),
       st1.service === "paid-social"
         ? `${adsNeedsNote()}\n${adsMediaNote()}` : undefined]
       .filter(Boolean).join("\n") || undefined;
-    for (let n = 0; n < (d.tries ?? 4); n++) {
+    const tries = d.tries ?? 4;
+    const why = new Set<string>();
+    for (let n = 0; n < 2 * tries; n++) {
+      // the chat agent's tries spent: the account manager takes it
+      const takenOver = n >= tries;
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       const input: MarketingIntakeAgentInput = inputOf(
-        await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
-        known);
+        await marketingWithoutRemoved(d.profile, r.cur),
+        takenOver ? [...why].join("\n") : r.notice, r.sa, known);
       d.step?.("studying");
-      const t = await d.agent(input).catch(asError);
+      const t = await d.agent(takenOver ? { ...input, takenOver } : input)
+        .catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
@@ -334,9 +321,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (passed === "on" && d.watch) d.step?.("checking-brief");
       const go = passed === "on" ? await watched(r, t, at) : passed;
       if (go === "safe") return safely(r, at, base);
-      if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
+      if (r.notice) why.add(r.notice);
     }
     return hold(r, base);
   }

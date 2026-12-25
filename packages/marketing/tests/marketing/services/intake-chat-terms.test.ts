@@ -58,11 +58,9 @@ describe("the owner terms at the exit of a chat reply", () => {
     expect(s.ok && s.state.turns.some((t) => t.from === "agent"))
       .toBe(false);
   });
-  it.each([["how much is it?", /price is set yet/],
-    ["كم السعر؟", /لم يُحدَّد السعر/],
-    ["we open at nine", /have your message/]])(
-    "never leaves a client who spoke without an answer: %s",
-    async (words, want) => {
+  it.each(["how much is it?", "كم السعر؟", "we open at nine"])(
+    "says no stock line for a reply the terms refused: %s",
+    async (words) => {
       const rig = await chatRig([() => ({ say: "Hello." }),
         () => ({ say: "Our AI writes it." })]);
       await rig.chat.start(OPEN);
@@ -70,10 +68,7 @@ describe("the owner terms at the exit of a chat reply", () => {
       expect(r.ok).toBe(false);
       const st = await rig.chat.state(CLIENT);
       if (!st.ok) throw new Error("no state");
-      const last = st.record.turns.at(-1)!;
-      expect(last.from).toBe("agent");
-      expect(last.text).toMatch(want);
-      expect(last.text).not.toContain("AI");
+      expect(st.record.turns.at(-1)!.from).toBe("client");
       expect(st.record.ready).toBe(false);
     });
 });

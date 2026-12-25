@@ -56,8 +56,7 @@ export type MarketingIntakeOptions = {
   partChars?: number;
   /** Longest text the verdict on a licence will read. Default: all. */
   maxJudgeChars?: number;
-  /** Milliseconds the reader may take for one file. Default 30000. */
-  readerTimeoutMs?: number;
+
   /** Milliseconds reading the stored table may take. Default 30000. */
   tableTimeoutMs?: number;
   /** Sorts the notes by what each statement is. None: not sorted. */

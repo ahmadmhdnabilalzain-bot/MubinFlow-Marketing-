@@ -8,7 +8,6 @@ import type {
   MarketingReaderReason,
 } from "./intake-types";
 import { marketingIntakeClean, marketingIntakeText } from "./intake-text";
-import { marketingIntakeWithin } from "./intake-time";
 
 /** A file read: its text ready to keep, or the reason it was refused. */
 export type MarketingIntakeRead =
@@ -94,8 +93,10 @@ async function ask(
   s: MarketingIntakeSettings, bytes: Uint8Array, extension: string,
   purpose: MarketingIntakePurpose,
 ): Promise<Said> {
-  const a: unknown = await marketingIntakeWithin(s.readerTimeoutMs,
-    () => s.reader({ bytes, extension, purpose }), null);
+  // no clock over a file: the reader watches its own questions for
+  // silence, so a long file is read to its end
+  const a: unknown = await s.reader({ bytes, extension, purpose })
+    .catch(() => null);
   const r = a as { ok?: unknown; text?: unknown; truncated?: unknown;
     reason?: unknown } | null;
   if (r && r.ok === true && typeof r.text === "string") {
