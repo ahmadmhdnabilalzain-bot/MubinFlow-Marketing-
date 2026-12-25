@@ -207,7 +207,8 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   if (!talk) {
     talk = await judgeTalk(record.talks, { base, channel:
       'interaction-score', opener: 'quality-reviewer',
-    answerer: 'creative-director', about: `the plan held to ${P.PASS}`,
+    answerer: 'creative-director', event: 'answerer',
+    about: `the plan held to ${P.PASS}`,
     atOpen: 'The plan is written.', look, remake, up: talkSeats(ask),
     save: keep });
   }
