@@ -22,7 +22,7 @@ import { heldStart }
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
 } from "./types";
-import { quietWatch } from "./quiet";
+import { quietWatch, toolGuard } from "./quiet";
 
 const SERVER = "agent";
 const NATIVE = { web_search: "WebSearch", web_fetch: "WebFetch" } as const;
@@ -270,8 +270,10 @@ export function sdkSession(exe?: string,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
       ...PIN_ENV }) as Record<string, string>;
     const kept = { cwd: mkdtempSync(path.join(tmpdir(), "runner-")) };
+    // one guard for every connection: a resumed one finds the calls
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
     let again = false;
-    while (await connect(r, f, seen, kept, env, exe) === "silent") {
+    while (await connect(own, f, seen, kept, env, exe) === "silent") {
       again = true;
       r.emit({ kind: "waiting" });
     }
