@@ -1,5 +1,23 @@
 # Closed loop: independent read, part 2
 
+- [1] tools/lib/claude-spawn.mjs
+- [1] tools/lib/concept-repair.mjs
+- [1] tools/lib/gemini-role.mjs
+- [1] tools/lib/governor.mjs
+- [1] tools/lib/lean-door.mjs
+- [1] tools/lib/order-consistency.mjs
+- [1] tools/lib/order-context.mjs
+- [1] tools/lib/past-seats.mjs
+- [1] tools/lib/picture-again.mjs
+- [1] tools/lib/picture-composed.mjs
+- [1] tools/lib/pool-ingest-audit.mjs
+- [1] tools/lib/pool-page.mjs
+- [1] tools/lib/pool-proof.mjs
+- [1] tools/lib/usage-meter.mjs
+- [1] tools/lib/website-paid.mjs
+- [1] tools/lib/website-steps.mjs
+- [1] packages/marketing/src/marketing/services/index.ts
+- [1] packages/reader-panel/src/index.ts
 - [1] packages/media-gen/src/google-common.ts
 - [1] packages/media-gen/src/stt-gemini.ts
 - [U] apps/web/scripts/shoot-social.ts

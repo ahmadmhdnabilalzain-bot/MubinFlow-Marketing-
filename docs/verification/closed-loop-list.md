@@ -5,7 +5,7 @@ has 210 files under `noTalk`; a second search found more files that the
 list does not name. Numbers in [brackets] are the `noTalk` group;
 [U] is a file the list does not name.
 
-Files read: 120. Not yet read: 208.
+Files read: 156. Not yet read: 172.
 
 ## Verdicts
 
@@ -33,6 +33,42 @@ Files read: 120. Not yet read: 208.
 ### TALK, NO ROW (miss 6): chat watch refuses the chat agent's reply
 
 - [2] packages/marketing/src/marketing/services/intake-chat-core.ts
+
+### TALK, NO ROW (miss 7): director's "falls short" verdict on a maker's piece
+
+- [0] tools/floor-all.mjs
+- [0] tools/floor-social.mjs
+
+### borderline: video reader's sheet goes to the analyst seat, no receipt
+
+- [0] tools/lib/study-claude.mjs
+- [0] tools/social-study.mjs
+
+### no new talk: judge inside row concept-judge (back via concept-wire)
+
+- [0] tools/lib/bar-fresh.mjs
+- [0] tools/lib/bar-judge.mjs
+
+### no new talk: judge inside row picture-judge (not a listed site of it)
+
+- [0] tools/floor-gate.mjs
+
+### no: a command or exam over one piece; verdict filed, reaches no maker
+
+- [0] tools/concept-bench.mjs
+- [0] tools/cursors-beat.mjs
+- [0] tools/effects-beat.mjs
+- [0] tools/effects-imagery-judge.mjs
+- [0] tools/interface-beat.mjs
+- [0] tools/lib/door-ab-run.mjs
+- [0] tools/lib/pool-exam-run.mjs
+- [0] tools/logo-beat.mjs
+- [0] tools/mockup-beat.mjs
+- [0] tools/pack-beat.mjs
+- [0] tools/props-judge.mjs
+- [0] tools/scenes-judge.mjs
+- [0] tools/shaders-beat.mjs
+- [0] tools/templates-beat.mjs
 
 ### no: classifier, data or picture tool; code takes the answer
 
@@ -69,6 +105,24 @@ Files read: 120. Not yet read: 208.
 - [5] tools/lib/reference-consumers.mjs
 - [5] tools/lib/search-loop.mjs
 - [5] tools/lib/talk-channels.mjs
+
+### no: live proof, replay, harness or measuring script
+
+- [0] apps/web/scripts/live-chat-player.ts
+- [0] apps/web/scripts/live-security.ts
+- [0] apps/web/scripts/measure-picture-tokens.ts
+- [0] apps/web/scripts/shoot-tiktok-choices.ts
+- [0] apps/web/scripts/u5-guard.ts
+- [0] packages/e2e-agency/src/practice/ask.ts
+- [0] packages/e2e-agency/src/practice/converse.ts
+- [0] packages/e2e-agency/src/practice/planted.ts
+- [0] packages/e2e-agency/src/practice/rejudge.ts
+- [0] tools/converge-replay.mjs
+- [0] tools/lead/replay.mjs
+- [0] tools/lib/live-run-exec.mjs
+- [0] tools/lib/sector-bar-seats-testkit.mjs
+- [0] tools/logo-live-run.mjs
+- [0] tools/seat-sees-website-live.mjs
 
 ### no: one seat or code reads, door only
 
@@ -200,42 +254,6 @@ Files read: 120. Not yet read: 208.
 
 ## Not yet read
 
-- [0] tools/concept-bench.mjs
-- [0] tools/converge-replay.mjs
-- [0] tools/cursors-beat.mjs
-- [0] tools/effects-beat.mjs
-- [0] tools/effects-imagery-judge.mjs
-- [0] tools/floor-all.mjs
-- [0] tools/floor-gate.mjs
-- [0] tools/floor-social.mjs
-- [0] tools/interface-beat.mjs
-- [0] tools/logo-beat.mjs
-- [0] tools/mockup-beat.mjs
-- [0] tools/pack-beat.mjs
-- [0] tools/props-judge.mjs
-- [0] tools/scenes-judge.mjs
-- [0] tools/shaders-beat.mjs
-- [0] tools/templates-beat.mjs
-- [0] tools/social-study.mjs
-- [0] tools/seat-sees-website-live.mjs
-- [0] tools/logo-live-run.mjs
-- [0] tools/lead/replay.mjs
-- [0] tools/lib/bar-fresh.mjs
-- [0] tools/lib/bar-judge.mjs
-- [0] tools/lib/door-ab-run.mjs
-- [0] tools/lib/pool-exam-run.mjs
-- [0] tools/lib/live-run-exec.mjs
-- [0] tools/lib/sector-bar-seats-testkit.mjs
-- [0] tools/lib/study-claude.mjs
-- [0] apps/web/scripts/live-chat-player.ts
-- [0] apps/web/scripts/live-security.ts
-- [0] apps/web/scripts/measure-picture-tokens.ts
-- [0] apps/web/scripts/shoot-tiktok-choices.ts
-- [0] apps/web/scripts/u5-guard.ts
-- [0] packages/e2e-agency/src/practice/ask.ts
-- [0] packages/e2e-agency/src/practice/converse.ts
-- [0] packages/e2e-agency/src/practice/planted.ts
-- [0] packages/e2e-agency/src/practice/rejudge.ts
 - [0] packages/e2e-agency/src/practice/round.ts
 - [0] packages/e2e-agency/src/recorded.ts
 - [0] packages/eval-run/src/pairwise.ts
@@ -270,23 +288,5 @@ Files read: 120. Not yet read: 208.
 - [1] tools/lib/cache-check-static.mjs
 - [1] tools/lib/call-size.mjs
 - [1] tools/lib/card-held.mjs
-- [1] tools/lib/claude-spawn.mjs
-- [1] tools/lib/concept-repair.mjs
-- [1] tools/lib/gemini-role.mjs
-- [1] tools/lib/governor.mjs
-- [1] tools/lib/lean-door.mjs
-- [1] tools/lib/order-consistency.mjs
-- [1] tools/lib/order-context.mjs
-- [1] tools/lib/past-seats.mjs
-- [1] tools/lib/picture-again.mjs
-- [1] tools/lib/picture-composed.mjs
-- [1] tools/lib/pool-ingest-audit.mjs
-- [1] tools/lib/pool-page.mjs
-- [1] tools/lib/pool-proof.mjs
-- [1] tools/lib/usage-meter.mjs
-- [1] tools/lib/website-paid.mjs
-- [1] tools/lib/website-steps.mjs
-- [1] packages/marketing/src/marketing/services/index.ts
-- [1] packages/reader-panel/src/index.ts
 
 Continued in `closed-loop-list-2.md`.
