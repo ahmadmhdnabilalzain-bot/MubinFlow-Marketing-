@@ -52,13 +52,14 @@ export const readBy = async (say, who, material, channel) => verdictOf(
 /** The maker given a direction confirms it, or asks the one who gave it.
  * `material()` is what was given now; `redo(question)` gives it again. */
 export function received(talks, { prefix, channel, maker, director,
-  material, say, redo, save }) {
+  material, say, redo, act, save }) {
   return settle(talks, { id: nextTalkId(talks, prefix), channel,
     opener: maker, answerer: director, about: 'Received and usable?',
     event: 'answerer',
     answer: material(), save,
     read: () => readBy(say, maker, material(), channel),
     again: async (question) => { await redo(question); return material(); },
+    ...act && { act },
     ...bossTalk(say) });
 }
 

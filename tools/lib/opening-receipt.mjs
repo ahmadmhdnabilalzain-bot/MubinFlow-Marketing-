@@ -7,6 +7,7 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { dirOf } from './make-util.mjs';
 import { orderContext } from './order-context.mjs';
+import { cleared, newWords } from './talk-maker.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { settle, unsettled } from './talks.mjs';
@@ -64,7 +65,8 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
   try {
     if (!talk || unsettled(talk)) {
-      talk = await settle(talks, { id: nextTalkId(talks, prefix),
+      const id = nextTalkId(talks, prefix);
+      talk = await settle(talks, { id,
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
         event: 'opener', answer: material, save,
@@ -73,7 +75,11 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
           data('the question', question)}\n\n${data('the material',
           material)}`),
+        act: newWords(talks, id, material, (order) => say(DIRECTOR,
+          'answer', `${ANSWER}\n\n${data('the ruling to follow', order)}`
+          + `\n\n${data('the material', material)}`)),
         ...bossTalk((role, step, task) => say(role, step, task)) });
+      cleared(talk);
     }
   } catch (e) {
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '

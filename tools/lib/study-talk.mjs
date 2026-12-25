@@ -3,6 +3,8 @@
 // verdict closes the report call the analyst makes anyway; the report is
 // handed back only once that talk is confirmed.
 import path from 'node:path';
+import { cleared } from './talk-maker.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
@@ -43,8 +45,14 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
       parts = await sheets(why);
       return material();
     },
+    // a report written before the ruling is not the one handed back
+    act: onNewWork(() => parts, async (order) => {
+      parts = await sheets(order);
+      report = undefined;
+    }),
     ...bossTalk(async (role, step, said, channel) =>
       (await claude({ task: said, role, channel })).text) });
+  cleared(talk);
   const ruled = talk.turns.some((x) => x.kind === 'ruling');
   // taken up after a stop, a ruled talk ends with no report call made:
   // the report is written under the ruling, which ends the matter
