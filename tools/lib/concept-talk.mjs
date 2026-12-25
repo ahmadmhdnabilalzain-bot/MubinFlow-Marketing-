@@ -20,8 +20,13 @@ export const MATTERS = {
       : []),
     read: (j) => j.approved || j.kind === 'review' },
   review: { opener: 'creative-director',
-    faults: (j) => (j.kind === 'review' ? j.whole : []),
-    read: (j) => !!j.approved },
+    faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
+    read: (j) => !!(j.approved || j.directorOk) },
+  // the seat that wrote no direction (`c.seat`): its own matter
+  independent: {
+    faults: (j) => (j.independent?.ok === false
+      ? [j.independent.text] : []),
+    read: (j) => !!j.independent },
 };
 
 const door = (base, deps) => ({ agent, ...q }) => withUsage({
@@ -42,7 +47,7 @@ async function hearOne(c, j, name, base, deps) {
     .map((a) => a.answer).filter(Boolean).join('; ');
   const seats = doorSeats(door(base, deps), RULING);
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
-    opener: m.opener, answerer: MAKER, save: c.talks.save,
+    opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     about: open ? undefined : said, fact: filedAs(version, file),
     read: async (t) => (faults.length ? { settled: false, words: said }
       : seats.reread(t)),

@@ -175,16 +175,19 @@ async function councilMove(t: MarketingTalk, who: string,
   Promise<MarketingTalk | null> {
   const body = `\n\n${talkText(t)}`;
   if (t.ruler !== undefined && !ruled(t)) {
-    const r = await say(chair, `${SYSTEM} You rule as the ${t.ruler}.`,
+    const by = t.ruler;
+    return say(chair, `${SYSTEM} You rule as the ${by}.`,
       "Rule on the ruling the two cannot agree. Answer "
-      + `{"ruling": words}.${body}`, (o) => words(o, "ruling"));
-    return r === null ? null : must(marketingTalkRule(t, t.ruler, r, AT));
+      + `{"ruling": words}.${body}`, (o) => words(o, "ruling"))
+      .then((reply) => reply === null ? null
+        : must(marketingTalkRule(t, by, reply, AT)));
   }
   if (t.state === "open") {
-    const a = await say(chair, SYSTEM, "A seat objects to the ruling. "
+    return say(chair, SYSTEM, "A seat objects to the ruling. "
       + `As the chair, answer: taken or not taken, and why. `
-      + `{"answer": words}.${body}`, (o) => words(o, "answer"));
-    return a === null ? null : must(marketingTalkAnswer(t, who, a, AT));
+      + `{"answer": words}.${body}`, (o) => words(o, "answer"))
+      .then((reply) => reply === null ? null
+        : must(marketingTalkAnswer(t, who, reply, AT)));
   }
   const final = t.ruler !== undefined;
   const got = await say(who === t.to ? chair : who, SYSTEM,
@@ -209,7 +212,8 @@ export async function marketingCouncilTalk(job: string, seat: string,
   Promise<MarketingCouncilTalk> {
   let t = marketingTalkOpen({ id: `council-${seat}`, client: job,
     channel: "council", opener: seat, to: chair, event: "opener",
-    question: ruling }, AT);
+    question: "The chair ruled on this seat's points.",
+    answered: ruling }, AT);
   while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] as string;
     const next = await councilMove(t, who, chair, say);

@@ -28,9 +28,8 @@ import { marketingToolTalkRead } from "./toolhost-talk-view";
 import { marketingTalkGate } from "./talks";
 import {
   marketingHandOverConfirm, marketingHandOverMoved,
-  marketingHandOverRows,
+  marketingHandOverRows, marketingHandOverUndo,
 } from "./talks-a";
-import { marketingHandInTurn } from "./talks-a-held";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -185,31 +184,38 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   // a meeting part is handed in too, though it ends no gate
   const handIn = ends(tool, p.data) || tool === "meeting_contribute";
   const used = (p.data as { used?: MarketingUsedRows }).used ?? [];
-  const run = () => gated(env, tool, p.data, handIn, used);
-  const a = await (handIn
-    ? marketingHandInTurn(env.ports.store, env.run.task, run) : run());
+  const a = await gated(env, tool, p.data, handIn, used);
   return "refused" in a ? a.refused
     : marketingBounded(env, a.done, key, asked?.cursor);
 }
 
 /** The tool itself behind the talks' gates; a hand-in confirms what it
- * used, or is not passed. */
+ * used before it files, or is not passed. */
 async function gated(env: MarketingToolEnv, tool: MarketingToolName,
   data: unknown, handIn: boolean, used: Used) {
+  const no = (why: string) =>
+    ({ refused: marketingToolNo("not-ready", why) });
+  // another client's call is refused by its tool, and reads nothing
+  const mine = handIn && clientOf(data) === env.run.client;
   const held = (ends(tool, data)
     ? await marketingTalkGate(env.ports.store, env.run.task) : null)
-    // another client's call is refused by its tool, and reads nothing
-    ?? (handIn && clientOf(data) === env.run.client
-      ? await notReceived(env, used) : null);
-  if (held !== null) {
-    return { refused: marketingToolNo("not-ready", held) };
+    ?? (mine ? await notReceived(env, used) : null);
+  if (held !== null) return no(held);
+  const was = mine ? await confirmUsed(env, used) : [];
+  // a doubt landed since the check: it says why, and holds the task
+  if (was === null) {
+    return no(await notReceived(env, used) ?? "the hand-over was not kept");
   }
-  const done = await TOOLS[tool](env, data as never);
-  if (handIn && done.ok && !await confirmUsed(env, used)) {
-    return { refused: marketingToolNo("store-failed",
-      "the hand-over was not kept") };
+  let filed = false;
+  try {
+    const done = await TOOLS[tool](env, data as never);
+    filed = done.ok;
+    return { done };
+  } finally {
+    if (!filed) {
+      await marketingHandOverUndo(env.ports.store, env.run.task.client, was);
+    }
   }
-  return { done };
 }
 
 type Used = NonNullable<MarketingUsedRows>;
@@ -224,8 +230,8 @@ async function notReceived(env: MarketingToolEnv, used: Used) {
 
 async function confirmUsed(env: MarketingToolEnv, used: Used) {
   const now = await env.ports.clock.now();
-  return now.ok && marketingHandOverConfirm(env.ports.store, env.run.task,
-    used, now.instant);
+  return now.ok ? marketingHandOverConfirm(env.ports.store, env.run.task,
+    used, now.instant) : null;
 }
 
 /** The cursor of an input, and the input without it. */

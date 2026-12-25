@@ -19,22 +19,10 @@ export function marketingFloorTalkId(...parts: string[]): string {
 }
 
 export type MarketingJudgeTalkDeps = {
-  /** Set where a talk is held outside this call: several runs, one
-   * verdict. */
-  waits?: boolean;
   talks?: MarketingTalkShelf | undefined;
   /** Rules a talk that goes up; without it the talk stays open. */
   seats?: MarketingTalkSeats | undefined;
 };
-
-/** True where a talk on this matter is not ended: the judge's reply
- * then carries `words`, and is asked again without them. */
-export async function marketingFloorTalkWaits(d: MarketingJudgeTalkDeps,
-  id: string): Promise<boolean> {
-  if (d.waits !== undefined) return d.waits;
-  const t = await d.talks?.get(id);
-  return t !== undefined && t.state !== "confirmed" && t.ruler === undefined;
-}
 
 /** The line that asks a blind judge for its words. */
 export const MARKETING_JUDGE_WORDS = 'Add to the same JSON object a key '
@@ -58,8 +46,10 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   if (i.open === undefined) return d.talks?.get(i.id);
   return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
-    opener: MARKETING_FLOOR_JUDGE, answerer: i.maker, open: i.open,
-    at: i.at, words: i.words, mended: i.made, handed: i.made,
+    opener: MARKETING_FLOOR_JUDGE, answerer: i.maker,
+    open: i.open === null ? null : i.words ?? "",
+    ...(i.open === null ? {} : { found: i.open }), at: i.at,
+    words: i.words, mended: i.made, handed: i.made,
     ...(i.made === undefined
       ? { event: `the piece, ${i.version}, was made` } : {}) }, d.seats);
 }

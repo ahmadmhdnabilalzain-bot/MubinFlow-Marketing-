@@ -164,9 +164,11 @@ export function signs(client, artifact, decision = 'pass', version = 1,
         more = (p.output?.pages ?? 1) > page;
       }
     }
+    // as a real signer: it closes what its task names as its own, and
+    // `held`, each in its own words
+    const shut = [...new Set([...held, ...named(r)])];
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      // each earlier reason `held` is closed in the signer's own words
-      decision, ...(held.length ? { closes: held.map((point) => ({ point,
+      decision, ...(shut.length ? { closes: shut.map((point) => ({ point,
         how: 'fixed', words: 'Seen in this version.' })) } : {}),
       openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
@@ -174,6 +176,13 @@ export function signs(client, artifact, decision = 'pass', version = 1,
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
   });
 }
+
+/** The points the run's task names as the signer's own. */
+const named = (r) => {
+  const at = JSON.stringify(r.first ?? '')
+    .split('First close each of your own')[1] ?? '';
+  return [...at.matchAll(/\\?"([a-z]\d+-\d+): /g)].map((m) => m[1]);
+};
 
 /** The business read as a strategist's answer: `n` statements. */
 export const readText = (n = 5) => ['Ambition: the bakery Dubai asks '
