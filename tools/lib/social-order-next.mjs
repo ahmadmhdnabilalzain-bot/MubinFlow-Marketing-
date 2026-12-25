@@ -6,6 +6,7 @@ import path from 'node:path';
 import { withActions } from './actions.mjs';
 import { inParallel } from './parallel.mjs';
 import { PARALLEL } from './social-order-form.mjs';
+import { writtenToSlots } from './social-month-forms.mjs';
 import { gateCopy, postingDays } from './social-order-text.mjs';
 import { languagesOf } from './social-languages.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
@@ -24,8 +25,10 @@ function asked(n, at, firstDay, mix, one) {
   const plan = firstDay ? slotsOf(firstDay, mixOf(n, mix), n) : null;
   const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
   const forms = plan?.map((x) => formWords(x.form));
-  if (!one) return { days, forms };
-  return { days: [days[one.n]], forms: forms && [forms[one.n]] };
+  const want = plan?.map((x) => x.form);
+  if (!one) return { days, forms, want };
+  return { days: [days[one.n]], forms: forms && [forms[one.n]],
+    want: want && [want[one.n]] };
 }
 
 // the set holds one idea: each later piece is told what was said before
@@ -81,7 +84,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   if (win) await k.keep(c, o, 'winners', win);
   // results read for earlier posts join the client's record
   k.mem.results(c, await k.performanceOf?.(c, o), at.slice(0, 7));
-  const { days, forms } = asked(n, at, firstDay, mix, one);
+  const { days, forms, want } = asked(n, at, firstDay, mix, one);
   const notes = [...(one ? earlierLines(k, c, o, one.n) : []),
     ...(one?.comments ?? []).map(noteLine)];
   const brief = await k.briefOf(c, o);
@@ -93,9 +96,11 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const lineOf = (i) => chosen.find((x) => x.n === i)?.line;
   const seeds = [...seedLines(win), ...notes, ...chosen.map((x) => (one
     ? x.line : `For piece ${x.n + 1} (${days[x.n]}): ${x.line}`))];
-  const ask = async () => k.door('social-write', 'copywriter', c, o,
+  const write = async (facts) => k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(brief, days, k.platform,
-      await k.catFor(c, o), seeds, forms));
+      await k.catFor(c, o), [...seeds, ...facts], forms));
+  // the words are held to the slots before anything is made (5dj)
+  const ask = () => (want ? writtenToSlots(write, want) : write([]));
   // one piece at a time, a run that stopped later keeps its words
   const ws = one ? await keptAnswer(path.join(jobDir(k.jobsRoot,
     k.jobOf(o)), 'words', `${c}-${o}-p${one.n + 1}.json`),
