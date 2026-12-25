@@ -7,6 +7,7 @@ import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { boundedData } from "./marketing-product-ids";
+import { MARKETING_INTAKE_LINE } from "./marketing-intake-lines";
 
 /** Every service that has an order conversation: the one a client may
  * order, and the social and paid services of org/services.json. */
@@ -120,6 +121,7 @@ export const MarketingIntakeQuestion = z.strictObject({
   choices: z.array(z.strictObject({ en: marketingData(120),
     ar: marketingData(120) })).min(2).optional(),
   en: Lines, ar: Lines,
+  ...z.object(MARKETING_INTAKE_LINE).partial().shape,
 }).refine((q) => (q.field === undefined) !== (q.records === undefined),
   { message: "a question has a field or records, not both" });
 export type MarketingIntakeQuestion = z.infer<typeof MarketingIntakeQuestion>;
