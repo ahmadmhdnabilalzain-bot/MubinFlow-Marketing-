@@ -27,29 +27,6 @@ Expected: Parity changes with the face; never carry the 1.15 ratio across faces.
 
 File: frameworks/sign-arithmetic.md
 
-### Q4
-Level: senior. Selection: a logo with a gradient on a sign. Cut vinyl or print
-on film?
-
-Expected: Print on film; cut vinyl suits flat colour and a smooth surface.
-
-File: playbooks/make-signage-artwork.md
-
-### Q5
-Level: expert. What do you do when Arabic strokes fall under the maker's
-minimum?
-
-Expected: Thicken, cut a layer, or refuse under 8 pt; the maker's figure rules.
-
-File: playbooks/make-signage-artwork.md
-
-### Q6
-Level: basic. What comes first on any sign or vehicle job?
-
-Expected: The maker's template and spec.
-
-File: playbooks/make-signage-artwork.md
-
 ### Q7
 Level: senior. Selection: a job still taking edits. Do you outline the Arabic?
 
@@ -115,28 +92,6 @@ Expected: At least 60 per cent.
 
 File: playbooks/make-the-stationery.md
 
-### Q16
-Level: expert. Client asks for VAT calculated in the template. Answer?
-
-Expected: Refuse; give plain fields and leave tax logic to the finance tool.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q17
-Level: senior. Selection: a client on a finance system. Word template or a
-layout brief?
-
-Expected: A layout brief; the system makes the document.
-
-File: playbooks/make-invoice-and-quotation.md
-
-### Q18
-Level: basic. Why keep quotation and invoice separate?
-
-Expected: Their terms differ; one file risks the wrong wording.
-
-File: playbooks/make-invoice-and-quotation.md
-
 ### Q19
 Level: senior. Selection: a bilingual room. One deck or two?
 
@@ -179,27 +134,6 @@ Level: basic. How is the Arabic block set?
 Expected: In its own table with dir rtl.
 
 File: playbooks/make-the-email-signature.md
-
-### Q25
-Level: senior. Selection: 48 pages. Saddle stitch or perfect bind?
-
-Expected: Perfect bind, with spine width from the printer.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q26
-Level: expert. Where must a roll-up keep text clear?
-
-Expected: The bottom 200 mm, covered by the stand.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q27
-Level: basic. Page counts for saddle stitch?
-
-Expected: Multiples of 4.
-
-File: playbooks/make-brochures-and-folders.md
 
 ### Q28
 Level: senior. Selection: a small fleet budget. Wrap or side and rear graphics?

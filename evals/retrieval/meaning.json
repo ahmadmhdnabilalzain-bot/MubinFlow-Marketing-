@@ -66,6 +66,17 @@
   ]
  },
  {
+  "id": "m07",
+  "service": "social-content",
+  "q": "can we lay a chart song under our short video",
+  "want": [
+   {
+    "file": "compliance/ip-and-likeness.md",
+    "has": "music"
+   }
+  ]
+ },
+ {
   "id": "m08",
   "service": "social-content",
   "q": "somebody stole the Insta login, how do we get it back",
@@ -149,8 +160,12 @@
  {
   "id": "m15",
   "service": "social-campaigns",
-  "q": "may we text everyone on an old list who never agreed to hear from us",
+  "q": "may an advert follow people who visited our page without asking them",
   "want": [
+   {
+    "file": "compliance/cookies-and-tracking.md",
+    "has": "consent"
+   }
   ]
  },
  {

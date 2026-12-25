@@ -110,10 +110,9 @@ asset can be built, scheduled and held.
 
 ## Spoken claims and media phasing
 
-- **Spoken claims.** A speech, a panel answer or a live stream is an
-  asset: put the script in the claim file, strike unapproved claims,
-  brief one sentence for questions ("our clinical lead will answer
-  that"), and hold any clip until its claims are approved.
+- **Spoken claims.** Words spoken in a film are an asset: put the script in the
+  claim file, strike unapproved claims, and hold the clip until its claims are
+  approved.
 - **Size the phasing.** Weekly budget = total / weeks. Wave 1 runs
   only approved creative, at its planned share of delivery; the rest
   stays held, not moved onto unapproved assets. State the held sum

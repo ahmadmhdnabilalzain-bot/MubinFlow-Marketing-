@@ -2,11 +2,10 @@
 
 Verified: 2026-12-13
 
-Use this index when the work is writing to a Gulf client, persuading and
-negotiating, keeping and growing an account, or talking about money.
-Each file gives the rule, a starting point, when to depart, the trap and
-a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
-`scripts/invoice-aging.mjs`.
+Use this index when the work is writing to a Gulf client, keeping and growing an
+account, or talking about money. Each file gives the rule, a starting point,
+when to depart, the trap and a "Choosing" part. Scripts:
+`scripts/nps-score.mjs`, `scripts/invoice-aging.mjs`.
 
 ## Gulf client craft (M1-03)
 
@@ -52,16 +51,13 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 - [AI talk-tracks](library/g8/ai-talk-tracks.md):
   disclosure, review, objections.
 
-## Worked examples
-
-
 ## Which file for which brief
 
-- First meeting with a family group: gulf-meeting-protocol, then names.
+- First message to a family group: names-and-titles.
 - A gift is offered: gifts-and-hospitality.
 - A ministry or large buyer: large-buyer-procurement.
 - The client changes the ask again: difficult-client, then scope change.
 - Renewal in 120 days: renewal, then qbr.
-- Fees must rise: price-rise-talk.
+
 - An order is unpaid: commercial-basics, "An order not yet paid".
 - A client mark-up arrives: clause-reading.

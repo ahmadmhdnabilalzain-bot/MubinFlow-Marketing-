@@ -73,8 +73,8 @@ step. It checks the clock; it decides nothing.
   so in the thread).
 - Two-person desk (you and the approver): fits a small client and a
   factual error; does not fit anything under adviser gate.
-- Wait and watch: fits a matter with under a handful of mentions and no
-  press; does not fit a post that is spreading by the hour.
+- Wait and watch: fits a matter with under a handful of mentions; does not fit a
+  post that is spreading by the hour.
 - Near alternative: the Managing Director takes it over; it fits
   agency liability, not the client's voice.
 

@@ -72,20 +72,6 @@ Expected: Desktop printers cannot print there when the client prints in house.
 
 File: playbooks/make-the-stationery.md
 
-### Q10
-Level: senior. Why choose brochure sizes from the A series?
-
-Expected: Each size is half the area of the next, so stock is not wasted.
-
-File: playbooks/make-brochures-and-folders.md
-
-### Q11
-Level: expert. Why set bleed per component in a folder?
-
-Expected: The pocket cut needs a larger bleed than the flat brochure.
-
-File: playbooks/make-brochures-and-folders.md
-
 ### Q12
 Level: senior. Selection: a wrap on a fleet van versus a leaflet. Bleed source
 for each?

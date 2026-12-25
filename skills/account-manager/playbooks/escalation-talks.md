@@ -169,12 +169,9 @@ the cause is known.
 
 ## The press rule
 
-The reporter and the public are the client's to answer. You never
-speak to the press for the client or for the agency. Offer the client
-a factual draft (what happened, what is being done, no blame, no
-figure not yet checked) to approve and send; the client releases it.
-Do not delete a public ad or post: deletion looks like concealment and
-destroys evidence; correct or pause as the owner decides.
+We do no PR or press work: a reporter is the client's to answer. Do not delete a
+public ad or post: deletion looks like concealment and destroys evidence;
+correct or pause as the owner decides.
 
 ## Evidence preservation
 

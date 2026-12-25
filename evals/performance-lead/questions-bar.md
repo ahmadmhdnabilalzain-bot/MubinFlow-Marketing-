@@ -269,12 +269,3 @@ Expected: Licence number, health licence and credentials, review counts quoted
   certifications actually held; each needs an approver.
 
 File: frameworks/creative-lever.md
-
-### Q33
-What must an client mailing report show, and why not opens?
-
-Expected: Revenue or qualified outcomes per recipient; opens are unreliable
-  where mail apps preload images (62 per cent of Rimal's opens are Apple
-  Mail).
-
-File: checklists/review-lifecycle.md

@@ -56,18 +56,17 @@ and receive more reporting. You do not agree terms; you hold a
 position for the Managing Director and counsel.
 
 - **Notice**: payment in advance is final; no client notice period or
-  cancellation right is offered or traded; where a law gives the client a
-  right, the law prevails [judgment]. What the agency owes a supplier
-  (a creator, a media owner, a printer) follows that supplier's written
-  terms; notice to a supplier is in writing from a named person.
-- **Intellectual property**: commissioned creative, once paid for,
-  belongs to the client under the contract. The agency keeps its
-  templates, tools, methods and know-how, and the client receives a
-  licence to use them with the delivered work. Third-party material
-  (stock, fonts, music, creator content) keeps its own licence and
-  term; it cannot be assigned. State what the client receives at
-  hand-over. Assigning "everything, templates and tools included"
-  is not on offer from the account manager.
+  cancellation right is offered or traded; where a law gives the client a right,
+  the law prevails [judgment]. What the agency owes a supplier (a media owner, a
+  printer) follows that supplier's written terms; notice to a supplier is in
+  writing from a named person.
+- **Intellectual property**: commissioned creative, once paid for, belongs to
+  the client under the contract. The agency keeps its templates, tools, methods
+  and know-how, and the client receives a licence to use them with the delivered
+  work. Third-party material (stock, fonts, music) keeps its own licence and
+  term; it cannot be assigned. State what the client receives at hand-over.
+  Assigning "everything, templates and tools included" is not on offer from the
+  account manager.
 - **Reporting**: ask what decision the report serves. Ads get a live
   dashboard and a monthly written report; content one report per period;
   name an exception report when a measure moves past a

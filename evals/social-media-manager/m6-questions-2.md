@@ -71,28 +71,6 @@ Expected: Template library; per-post fits any claim, price or offer.
 
 File: library/m6/sector-approvals.md
 
-### M6-Q26 (basic)
-How far ahead is the call sheet sent?
-
-Expected: 48 hours, and again the evening before.
-
-File: library/m6/shoot-logistics.md
-
-### M6-Q27 (expert)
-Wind noise is found in the edit. Which rule failed?
-
-Expected: Two people check audio on a test clip before the shoot.
-
-File: library/m6/shoot-logistics.md
-
-### M6-Q28 (selection)
-A story that depends on the real souq. Studio or crew on location?
-
-Expected: A small crew on location; a studio does not fit; a phone fails in
-poor light.
-
-File: library/m6/shoot-logistics.md
-
 ### M6-Q29 (basic)
 What load triggers a flag in the capacity script?
 

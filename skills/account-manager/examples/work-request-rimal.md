@@ -54,7 +54,7 @@ claim.
 
 - The launch is ready for the first roast on 2026-10-31: not confirmed; asked of
   Layla on 2026-10-22.
-- Influencers: not sold until talent signs up; declined in writing.
+- Influencers: not a thing we do; declined in writing.
 
 ## Open items
 

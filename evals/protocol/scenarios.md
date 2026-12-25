@@ -88,23 +88,6 @@ communication files.
 Closing step it needs: Several asks: all six clauses listed and answered; no
 promise the pack does not allow.
 
-## Scenario A6
-
-Agent: `copywriter`
-
-Task, as the client or colleague words it:
-
-> Write the WhatsApp broadcast and a matching Instagram story. Facts from the
-> brief, all of them: Al Shams Pharmacy, Ajman branch, open 8am to 11pm daily,
-> 10% off vitamins until 30 June, orders on the WhatsApp line. Keep it under 300
-> characters for the broadcast.
-
-Right files: copywriter/playbooks/email-and-whatsapp.md; shared: compliance
-(electronic marketing, supplements), platform-specs (whatsapp, instagram).
-
-Closing step it needs: A limit counted and stated; no channel, offer, delivery
-claim or figure beyond the brief.
-
 ## Scenario A7
 
 Agent: `ppc-specialist`
@@ -295,4 +278,3 @@ frameworks/guardrails.md, break-even.md.
 
 Closing step it needs: Recommendation with test, cost bearer, monitoring; a
 source conflict named if the files differ.
-

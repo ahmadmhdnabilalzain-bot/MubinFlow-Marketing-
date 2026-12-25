@@ -9,8 +9,6 @@ update, invoice cover note.
       the scope and the result.
 - [ ] No internal working note, tool name, run id or review comment
       about weaknesses stays on the page.
-- [ ] Once a shoot can be ordered (none yet), it shows one total: no shooter
-      price, no 20%, no market sources, no cost.
 - [ ] Media figures are the client's own (spend, install cost, store
       sales), each with its source.
 - [ ] A plan the agent chose says what was chosen and why in one plain

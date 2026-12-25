@@ -35,7 +35,9 @@ const PACKS = {
   },
   kit: {
     pack: 'skills/business-kit',
-    topics: ['guideline-to-kit', 'einvoice-layout',
+    min: 28,
+    retired: { 10650: 'e-invoicing layout: not a thing we make' },
+    topics: ['guideline-to-kit',
       'email-signature-clients', 'arabic-in-office-tools',
       'preflight-profiles', 'choosing-process-and-finish-by-item',
       'dtp-tools-and-dielines'],
@@ -81,7 +83,7 @@ for (const [k, c] of Object.entries(PACKS)) {
     () => {
       const t = read(c.evals);
       const n = (t.match(/^### Q\d+$/gm) || []).length;
-      assert.ok(n >= 30, `${n} questions`);
+      assert.ok(n >= (c.min ?? 30), `${n} questions`);
       assert.equal((t.match(/^Expected:/gm) || []).length, n);
       assert.ok((t.match(/Level: expert/g) || []).length * 3 >= n);
       assert.ok((t.match(/Selection\./g) || []).length >= 6);

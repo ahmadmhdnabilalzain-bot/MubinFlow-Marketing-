@@ -19,11 +19,10 @@ logged.
    languages, mandatory lines, regulator wording, deadline and the
    approver. Done when each specialist confirms in writing they can start
    without asking the client.
-2. **Choose the master first.** One master per piece (hero film, key
-   visual, master copy). Select imagery against the brief and the
-   rights: licence term, region, media, usage; creators' and people's
-   consent recorded. Done when the master has a version number and a
-   rights note.
+2. **Choose the master first.** One master per piece (hero film, key visual,
+   master copy). Select imagery against the brief and the rights: licence term,
+   region, media, usage; people's consent recorded. Done when the master has a
+   version number and a rights note.
 3. **Build the adaptation tracker**, one row per asset: channel, format,
    size, duration, language, source master, owner, status, approver,
    due date. Pull sizes and limits from the spec sheet of each placement,

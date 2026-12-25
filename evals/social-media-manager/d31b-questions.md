@@ -150,31 +150,6 @@ Expected: Skip.
 
 File: playbooks/trend-monitoring.md
 
-### D31b-Q22 (expert)
-How does paid use of a creator's Instagram post work technically?
-
-Expected: Partnership ads: the creator gives permission per post and the brand
-can restrict who may tag it with an approved-creator list; the contract clause
-is matched by a platform permission.
-
-File: playbooks/creator-and-ugc-programme.md
-
-### D31b-Q23 (expert)
-What is on the rights ledger?
-
-Expected: Per piece: organic rights and period, paid rights, platform
-permission and date, exclusivity, label check, takedown clause and expiry; a
-reminder 30 days before expiry.
-
-File: playbooks/creator-and-ugc-programme.md
-
-### D31b-Q24 (selection)
-Ad creative is the job: organic-only brief or paid periods first?
-
-Expected: Paid periods and platform permission first.
-
-File: playbooks/creator-and-ugc-programme.md
-
 ### D31b-Q28 (expert)
 What is the moment map?
 

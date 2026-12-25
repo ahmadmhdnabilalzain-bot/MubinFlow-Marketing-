@@ -21,7 +21,7 @@ test('2 evals: three per file, expert and selection tags', () => {
   for (const p of PACKS) {
     const t = rd(`evals/${p}/d17-questions.md`);
     const qs = t.split('### ').slice(1);
-    assert.ok(qs.length >= 27, `${p} has ${qs.length}`);
+    assert.ok(qs.length >= 23, `${p} has ${qs.length}`);
     const exp = qs.filter((q) => /^QD17-\w+ \[expert\]/.test(q)).length;
     const sel = qs.filter((q) => /^QD17-\w+ \[selection\]/.test(q));
     assert.ok(exp * 2 >= qs.length, `${p} expert share`);
