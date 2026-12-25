@@ -202,7 +202,10 @@ async function mendOnce({ ask, write, brief, got, door }, asks) {
 // an event, which the writer hears and answers
 async function mended(a, say, asks) {
   const why = await mendOnce(a, asks);
-  if (!why.length) return `Mended script: ${JSON.stringify(a.got.script)}`;
+  // a mended script is work handed over, not words of the writer's
+  if (!why.length) {
+    return { event: `Mended script: ${JSON.stringify(a.got.script)}` };
+  }
   a.got.mendRefused = why;
   const event = `The mend broke ${why.join('; ')}`;
   return { event, words: await say(WRITER, 'answer',
