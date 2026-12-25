@@ -48,7 +48,8 @@ test('4rd: a handed-up matter taken up is answered by the seat above',
     assert.equal(answer.text, 'Use the second of May.');
   });
 
-test('4rd: a consult never lands in a talk handed to another seat', async () => {
+test('4rd: a consult never lands in a talk handed to another seat',
+  async () => {
   const matrix = loadApprovals(ROOT);
   const seat = seatFor(matrix, 'copy-deliverable');
   const [matter] = Object.values(matrix.matters)

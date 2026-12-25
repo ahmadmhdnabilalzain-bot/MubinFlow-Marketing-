@@ -1491,6 +1491,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
+   "tools/approval-unclear.test.mjs",
    "packages/engine/tests/marketing/lifecycle.test.ts",
    "test: does not list one that exists, or whose gate is shut",
    "tools/website-flow.test.mjs: 4rd: after three returns the seat above",
