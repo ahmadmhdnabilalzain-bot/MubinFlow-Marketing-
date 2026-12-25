@@ -133,11 +133,18 @@ async function passes(ctx, at, steps) {
   return !at.faults?.length;
 }
 
+/** Files that `ctx`'s made thing is held, with why; answers `why`. */
+function held(ctx, shelf, why) {
+  shelf.held({ order: null, matter: madeTalkId(ctx.job),
+    seat: ctx.job.madeBy, why });
+  return why;
+}
+
 async function madeAndJudged(ctx, shelf, sheet, steps) {
   const at = await start(ctx, shelf, sheet, steps);
   if (at.status === "refused") {
-    throw refusal(ctx, `${HELD_FOR}: made ${at.n} times and still faulty: ${
-      named(at.faults)}`, at.made);
+    throw refusal(ctx, held(ctx, shelf, `${HELD_FOR}: made ${at.n} times `
+      + `and still faulty: ${named(at.faults)}`), at.made);
   }
   if (!at.made) await buy(ctx, shelf, at, steps);
   const keep = (status) => shelf.put(at.filed,
@@ -157,6 +164,9 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     .includes(x.kind)).text, where: "the made thing",
     rule: "the make talk" }] : [];
   keep(why ? "refused" : "passed");
-  if (why) throw Object.assign(why, { made: at.made, record: ctx.record });
+  if (why) {
+    held(ctx, shelf, why.message);
+    throw Object.assign(why, { made: at.made, record: ctx.record });
+  }
   return at.made;
 }

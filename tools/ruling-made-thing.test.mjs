@@ -17,7 +17,7 @@ checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
 
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-made-'));
-  const seen = { asked: '', makes: 0, filed: null };
+  const seen = { asked: '', makes: 0, filed: null, dir };
   const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
     premakeConfig: openGate(), shelf: { dir, take: true } }), {
     config: config(false),
@@ -49,6 +49,10 @@ test('ruled no after two makes: held, nothing bought, also on a rerun',
     assert.deepEqual(after.filter((x) => x.kind === 'answer'), []);
     await assert.rejects(run(), held);
     assert.equal(seen.makes, 2);
+    const rows = JSON.parse(fs.readFileSync(path.join(seen.dir,
+      'held.json'), 'utf8'));
+    assert.deepEqual(rows.map((r) => [r.kind, r.to, r.matter]),
+      [['held', 'account-manager', 'job-1/made']]);
   });
 
 test('a maker whose thing was made again is not told none was bought',

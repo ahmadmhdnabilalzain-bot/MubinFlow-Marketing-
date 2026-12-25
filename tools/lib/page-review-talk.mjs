@@ -4,6 +4,7 @@
 // asks again. No build, no answer: the talk stays open.
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
+import { fileHeld } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
@@ -49,5 +50,9 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
   });
+  if (talk.stands === false) {
+    fileHeld(file, { order: jobNumber, matter: talk.id, seat: MAKER,
+      why: `the page is held: ${talk.ruler} ruled it does not stand` });
+  }
   return talk.turns.find((x) => x.kind === 'ruling')?.text;
 }

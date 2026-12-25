@@ -88,5 +88,7 @@ export default async function probe() {
   assert.equal(pageReviewDue(never.read()), true);
   const ruled = await never.run(3);
   assert.match(ruled.returns[0], /^ruling: Mend the first screen/);
+  assert.deepEqual(never.read().approvals.map((r) => [r.kind, r.to, r.seat]),
+    [['held', 'account-manager', 'web-developer']]);
   return { block, confirmed: talk(good), third: talk(never) };
 }

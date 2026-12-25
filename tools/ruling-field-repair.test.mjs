@@ -34,12 +34,22 @@ test('the same passage after a ruling is not filed', async () => {
     return /"verdicts"/.test(t) ? notSettled(task)
       : JSON.stringify({ ...good, words: 'I wrote the passage.' });
   };
-  await assert.rejects(repairField(file, { name: 'x',
+  let calls = 0;
+  const repair = () => repairField(file, { name: 'x',
     why: 'say what the buyer gets', from, never: ['screen'],
     by: 'gulf-reader', said: 'mend it' },
-  { ctx: { order: {}, cacheDir: path.join(dir, 'cache'), seat },
-    gate: async () => ({ approved: true, models: ['claude-x'] }) }),
-  /nothing is filed: .*ruled and not acted on/);
+  { ctx: { order: {}, cacheDir: path.join(dir, 'cache'),
+    seat: (c) => { calls += 1; return seat(c); } },
+  gate: async () => ({ approved: true, models: ['claude-x'] }) });
+  const held = /nothing is filed: .*ruled and not acted on/;
+  await assert.rejects(repair(), held);
+  const rows = () => JSON.parse(fs.readFileSync(file, 'utf8')).approvals;
+  assert.deepEqual(rows().map((r) => [r.kind, r.to, r.matter]),
+    [['held', 'account-manager', 'website-copy:field:x']]);
+  const bought = calls;
+  await assert.rejects(repair(), held);
+  assert.equal(calls, bought, 'a rerun buys nothing');
+  assert.equal(rows().length, 1);
   assert.equal(told, true, 'the writer is handed the ruling');
   assert.equal(JSON.parse(fs.readFileSync(copy, 'utf8')).body.pages[0]
     .english, from.en);
