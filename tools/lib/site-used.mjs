@@ -14,20 +14,21 @@ import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
-// how much of one source document the task shows
-const SHOWN = 6000;
-
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
 const ASK = /own sentence for (.+?): what you took/;
 const ASKINGS = 3;
+const PART = 100_000;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
-export const shown = (body) => {
+/** A source document whole; one over PART is given in numbered parts,
+ * every part in the same task. */
+export const sourceText = (body) => {
   const text = JSON.stringify(body);
-  return text.length <= SHOWN ? text
-    : `${text.slice(0, SHOWN)}\n[cut here: ${text.length} `
-      + `characters, the first ${SHOWN} shown]`;
+  if (text.length <= PART) return text;
+  const n = Math.ceil(text.length / PART);
+  return Array.from({ length: n }, (_, i) => `[part ${i + 1} of ${n}]\n${
+    text.slice(i * PART, (i + 1) * PART)}`).join('\n');
 };
 
 async function sourceOf(w, at) {
@@ -38,7 +39,7 @@ async function sourceOf(w, at) {
   const found = l.records?.[0]?.record;
   if (!found) throw new Error(`hand-over: ${at} cannot be read`);
   return { at, artifact, version: Number(version),
-    maker: found.envelope.author, text: shown(found.body) };
+    maker: found.envelope.author, text: sourceText(found.body) };
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
@@ -193,7 +194,7 @@ const BUILT = (artifact, document) => ({ head: `You built ${artifact}; `
   + 'it goes out in your name. Read it beside the documents it was built '
   + 'from. For each say in your own words, in full, what you took from it',
 own: ' Then say whether your own document says what they say.',
-mine: `## your ${artifact}\n${shown(document.body)}\n\n` });
+mine: `## your ${artifact}\n${sourceText(document.body)}\n\n` });
 const BEFORE = (artifact) => ({ head: `You are about to build ${artifact} `
   + 'from these drafts. For each say in your own words, in full, that you '
   + 'have it and what you take from it', own: '', mine: '' });
