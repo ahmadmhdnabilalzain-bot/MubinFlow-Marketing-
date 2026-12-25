@@ -174,10 +174,12 @@
     "tools/lib/make-concept-run.mjs", "tools/lib/concept-distinct-judge.mjs",
     "tools/lib/concept-distinct-paid.mjs"
    ]},
-  {"id": "cards-review", "road": "tools", "gate": "tools", "built": false,
+  {"id": "cards-review", "road": "tools", "gate": "tools", "built": true,
    "opener": "the ranking seat", "answerer": "the card writer",
    "confirm": "the ranker scores the adjusted card: settled or not",
    "sites": [
+    "tools/lib/cards-review.mjs",
+    "tools/lib/cards-talk.mjs",
     "tools/lib/concept-select.mjs", "tools/lib/concept-cards.mjs"
    ]},
   {"id": "picture-judge", "road": "tools", "gate": "tools", "built": true,
@@ -188,10 +190,11 @@
     "tools/lib/picture-judge.mjs", "tools/lib/make-preview.mjs",
     "tools/lib/preview-run.mjs", "tools/lib/card-preview-run.mjs"
    ]},
-  {"id": "people-judge", "road": "tools", "gate": "tools", "built": false,
+  {"id": "people-judge", "road": "tools", "gate": "tools", "built": true,
    "opener": "the people judge", "answerer": "the picture or film maker",
    "confirm": "the judge confirms the next take",
    "sites": [
+    "tools/lib/people-talk.mjs",
     "tools/lib/people-judge.mjs", "tools/lib/people-read.mjs",
     "tools/lib/social-genfilm-people.mjs",
     "tools/lib/social-genfilm-mend.mjs",
@@ -201,6 +204,7 @@
    "opener": "the creative director", "answerer": "the design seat",
    "confirm": "the director reads the remade direction: settled or not",
    "sites": [
+    "tools/lib/app-look/review.mjs",
     "tools/lib/app-look/directions.mjs", "tools/lib/app-look/build.mjs"
    ]},
   {"id": "film-seats", "road": "tools", "gate": "tools", "built": false,

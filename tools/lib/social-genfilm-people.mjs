@@ -3,6 +3,7 @@
 // judge seat weighs those words against the same bar as a picture. No
 // frame is cut for any model. A shot that looks made never reaches the
 // client; the judge sees shots before captions and screens are laid on.
+import fs from 'node:fs';
 import { meteredAsk } from './people-read.mjs';
 import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
 import { judged } from './people-shoot.mjs';
@@ -75,6 +76,8 @@ export async function shotsLookMade(made, d, keep) {
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
+    await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+      bytes: fs.readFileSync(s.file) });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
@@ -84,7 +87,9 @@ export async function shotsLookMade(made, d, keep) {
   // `keep(shot, why)` says which refused takes stay paid for
   const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;
   d.refusals?.judged({ ok, no: kept });
-  if (!why.length) return '';
+  // a shot with an open talk holds the film, whatever else passed
+  if (!why.length) return (d.talk?.problems(made.filter((s) => !s.absorbed)
+    .map((s) => `film ${s.id}`)) ?? []).join('; ');
   const text = why.join('; ');
   return keep ? { text, no } : `${text} (LEDGER 4zj), so the film is not `
     + 'shown';
