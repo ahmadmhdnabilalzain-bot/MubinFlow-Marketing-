@@ -84,8 +84,8 @@ W & { supportLink?: string } {
  * over the host's records, the agents through the knowledge door. Only
  * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
  * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
-export async function socialOf(h: ProdHost, env: Env):
-Promise<RunnerWiring["social"]> {
+export async function socialOf(h: ProdHost, env: Env,
+  session?: object): Promise<RunnerWiring["social"]> {
   const model = env.MARKETING_SOCIAL_MODEL;
   const base = env.MARKETING_SOCIAL_DIR;
   if (!model || !base) return undefined;
@@ -94,13 +94,14 @@ Promise<RunnerWiring["social"]> {
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; profile: unknown;
-      model: string; base: string; jobsRoot: string; briefOf?: unknown }):
+      model: string; base: string; jobsRoot: string; briefOf?: unknown;
+      session?: object | undefined }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ profile: profileRecords(h),
     records: pgRecords(h.db,
     h.time.iso), model, base, jobsRoot,
-    briefOf: briefOfBook(h) })).ports;
+    briefOf: briefOfBook(h), session })).ports;
 }
 
 /** The rules of the search order's approval, from org/approvals.json:
@@ -158,7 +159,9 @@ const motionNote = (m: { motion: boolean; made3d: boolean }) => !m.motion
 export type WiringSeams = { website?: object; bar?: BarPorts;
   conceptPath?: OrderDeps["conceptPath"];
   /** A walk's stand-in logo makers; production passes none. */
-  logoMakers?: LogoMakers };
+  logoMakers?: LogoMakers;
+  /** The same for the social seats' model session. */
+  session?: object };
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
@@ -174,7 +177,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   if (tools) h.setPart("runner:website-makers", made ? "on" : "not-connected",
     made ? `the makers run on the host's model door; ${motionNote(made)}`
       : "MF_JOBS_ROOT is not set: no website maker is connected");
-  const social = await socialOf(h, env).catch(() => undefined);
+  const social = await socialOf(h, env, seams.session)
+    .catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
