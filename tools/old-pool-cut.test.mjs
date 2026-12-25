@@ -1,0 +1,55 @@
+// Owner rule 5dt: no agent reads the old knowledge pool. There is no
+// switch and no fallback. A seat's prompt carries no passage of it, a
+// seat's tools open none of it, and the code holds no road to it.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { agentIds, poolGrams, poolHits, roadsIn, seatOf }
+  from './lib/old-pool-cut.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const grams = poolGrams(ROOT);
+const tracked = execFileSync('git', ['ls-files', '-z', 'packages/runner/src',
+  'agents'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+
+test('the 23 agents are all here', () => {
+  assert.equal(agentIds(ROOT).length, 23);
+});
+
+test('no seat prompt carries a passage of the old pool', async () => {
+  const bad = [];
+  for (const id of agentIds(ROOT)) {
+    const hits = poolHits(grams, (await seatOf(ROOT, id)).prompt);
+    if (hits.length) bad.push(`${id}: ${hits.length} (${hits[0]})`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('no seat holds a tool that opens the old pool', async () => {
+  const bad = [];
+  for (const id of agentIds(ROOT)) {
+    const { tools } = await seatOf(ROOT, id);
+    const open = tools.filter((t) => ['read', 'glob', 'grep',
+      'knowledge_search'].includes(t));
+    if (open.length) bad.push(`${id}: ${open.join(', ')}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('the runner and the agent files hold no road to it', () => {
+  assert.deepEqual(tracked.flatMap((f) => roadsIn(f, read(f))), []);
+});
+
+test('a planted link of each kind is caught', () => {
+  for (const line of ["join(root, 'skills', id)", '"../../skills/taste"',
+    'read `skills/taste/SKILL.md`', 'knowledge-index/taste.json',
+    "import { Knowledge } from './knowledge';", 'knowledge_search',
+    'org/knowledge-pool.json']) {
+    assert.equal(roadsIn('x.ts', line).length, 1, line);
+  }
+  const passage = [...grams].find(() => true);
+  assert.ok(passage, 'the pool gave no passage to plant');
+});
