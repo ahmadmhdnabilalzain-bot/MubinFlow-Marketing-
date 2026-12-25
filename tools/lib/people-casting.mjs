@@ -13,7 +13,7 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
-import { TAKES } from './people-takes.mjs';
+import { once, TAKES } from './people-takes.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (two takes), edited from the views before it. */
@@ -45,6 +45,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
         role: 'The same person as image 1, unchanged: ' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
       keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
+    // a paid take with no result on file is one of the takes
+    if (last.lost) continue;
     order = await talk.heard({ key, verdict: last.verdict,
       bytes: last.bytes ?? `${n}`, carried: last.carried ?? null });
     if (last.verdict.believed) return { ...last, id: view.id };
@@ -75,47 +77,6 @@ async function cast(o, character, scene) {
   return filePerson(o.dir, character.id, bible, views);
 }
 
-const alive = (pid) => {
-  try { return process.kill(pid, 0); } catch { return false; }
-};
-
-// a claim with no id in it yet is being written; this old, it never was
-const BLANK_MS = 60_000;
-
-/** A claim nobody holds any more. `running` shares one casting inside
- * this process, so our own id on disk is from before a restart. */
-function abandoned(file) {
-  try {
-    const pid = +fs.readFileSync(file, 'utf8');
-    if (pid) return pid === process.pid || !alive(pid);
-    return Date.now() - fs.statSync(file).mtimeMs > BLANK_MS;
-  } catch { return false; }
-}
-
-/** The claim's full path: one casting a person, however spelt. */
-export const claimKey = (dir, id) =>
-  path.resolve(dir, 'cast', `${id}.claim`);
-
-/** Runs `make` while holding the order's claim on this cast id, so two
- * runs never cast the same person side by side. */
-export async function claimed(dir, id, make, wait = 2000) {
-  const file = claimKey(dir, id);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  for (;;) {
-    try {
-      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
-      break;
-    } catch (e) {
-      if (e.code !== 'EEXIST') throw e;
-      if (abandoned(file)) fs.rmSync(file, { force: true });
-      else await new Promise((r) => setTimeout(r, wait));
-    }
-  }
-  try { return await make(); } finally { fs.rmSync(file, { force: true }); }
-}
-
-const running = new Map();
-
 /** A caller that names only a character (a film's speaker) has its
  * missing fields asked of the seat, under its own id. */
 async function written(o, character, scene) {
@@ -132,10 +93,5 @@ export async function personOf(o, given, scene = '') {
   if (!given?.id) throw new Error('no cast id was given: name the '
     + 'character to cast');
   const character = await written(o, given, scene);
-  const key = claimKey(o.dir, character.id);
-  if (!running.has(key)) {
-    running.set(key, claimed(o.dir, character.id,
-      () => cast(o, character, scene)).finally(() => running.delete(key)));
-  }
-  return running.get(key);
+  return once(o.dir, character.id, () => cast(o, character, scene));
 }
