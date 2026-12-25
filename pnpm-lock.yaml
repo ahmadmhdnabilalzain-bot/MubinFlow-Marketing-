@@ -1703,6 +1703,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
       three:
         specifier: 0.187.0
         version: 0.187.0

@@ -27,6 +27,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashedPictures } from './check-visual-evidence.mjs';
@@ -203,7 +204,9 @@ export async function main(argv) {
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
   const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
-    deps: { judge, now: () => new Date().toISOString() },
+    deps: { judge, now: () => new Date().toISOString(),
+      talks: talkShelf(path.dirname(path.resolve(a.out))),
+      seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
     input: { kind: a.kind, subject: a.subject,

@@ -27,13 +27,16 @@ import {
 import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
 import { marketingToldCut } from "./told-cut";
+import {
+  marketingFloorTalk, type MarketingJudgeTalkDeps,
+} from "./talks-n-judge";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
 export type MarketingFloorCapture = {
   files: MarketingFloorFile[]; notes?: string[];
   measures?: { lcpMs: number | null; loadMs: number | null } | null };
-export type MarketingFloorJudgeDeps = {
+export type MarketingFloorJudgeDeps = MarketingJudgeTalkDeps & {
   /** A live capture of a floor site (desktop and phone, and a film). */
   capture: (url: string) => Promise<MarketingFloorCapture>;
   /** The judge seat: one call, metered by the caller. */
@@ -53,6 +56,8 @@ export type MarketingFloorJudgeInput = {
   /** The concept ours is the picture of (LEDGER 4qh): the judge says
    * whether ours matches it; a point not met sends ours back. */
   concept?: string;
+  /** The agent who made ours; a page's is the web developer. */
+  maker?: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -327,6 +332,19 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     originality: original(s.url) }));
   const c = marketingFloorCompare(ours, floor.map((f) => f.scores),
     { ours: original("ours"), floor: floor.map((f) => f.originality) });
+  const at = d.now();
+  const outcome = marketingFloorOutcome(c.falls, i.round,
+    marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
+      .length, reskin.length);
+  const talk = await marketingFloorTalk(d, {
+    id: `floor:${i.job}:${i.kind}:${i.subject}`.slice(0, 120),
+    maker: i.maker ?? (i.kind === "page" ? "web-developer"
+      : "graphic-designer"), version: `round ${i.round}`, at,
+    open: outcome === "pass" ? null : [...c.falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`),
+    ...marks.filter((g) => !g.met).map((g) => `guideline ${g.id} not met`),
+    ...matches.filter((x) => !x.met).map(() => "a concept point not met"),
+    ...reskin.map(() => "a re-skin of a floor site")].join("; ") });
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
@@ -335,9 +353,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
       original("ours"), floor, ...c,
     ...(Object.keys(absent).length > 0 ? { absent } : {}),
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
-    outcome: marketingFloorOutcome(c.falls, i.round,
-      marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
-        .length, reskin.length), at: d.now(),
+    outcome, at, ...(talk ? { talk } : {}),
     ...(matches.length > 0 ? { matches } : {}) });
 }
 

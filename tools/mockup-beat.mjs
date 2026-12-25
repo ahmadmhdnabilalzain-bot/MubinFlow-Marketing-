@@ -7,6 +7,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/mockup-beat.mjs --id hand --page hand-mockup
 //     [--round 1] [--seed n]
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -91,7 +92,9 @@ export async function main(argv) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
-  const v = await marketingMockupJudge({ judge, now: () => new Date()
+  const v = await marketingMockupJudge({ judge,
+    talks: talkShelf(path.join(OUT, 'verdicts')),
+    seats: judgeSeats({ job: JOB }), now: () => new Date()
     .toISOString(), shuffle: shuffler(a.seed === undefined ? undefined
     : Number(a.seed)) }, { mockup: a.id, round: a.round,
     rival: { id: 'horizonx', page: a.page,
