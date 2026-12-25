@@ -101,7 +101,8 @@ it("the website asks the owner's questions in the owner's order", () => {
   expect(q[3]!.slice(0, 5)).toEqual(["domain", "traffic", "maintainer",
     "launch",
     "enquiries"]);
-  expect(q[4]![0]).toBe("licence");
+  expect(q[4]!.slice(0, 1)).toEqual(["legalName"]);
+  expect(q[4]).toContain("licence");
   const feel = marketingIntakeSet("website").stages[1]!.questions
     .find((x) => x.id === "feel")!;
   expect(feel.choices).toHaveLength(3);

@@ -92,7 +92,7 @@ describe("the rules", () => {
       const t = stagedChatRules(svc);
       expect(t).not.toMatch(/take that recommended answer|move on/);
       expect(t).toMatch(/Never take an answer for the client/);
-      expect(t).toMatch(/only when the client says "you decide"/);
+      expect(t).toMatch(/record the choice once they confirm it/);
       expect(t).toMatch(/never for a fact, a file, a licence, a language/);
       expect(t).toMatch(/or a price/);
       expect(t).toMatch(/the order waits/);

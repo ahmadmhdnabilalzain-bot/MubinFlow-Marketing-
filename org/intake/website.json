@@ -109,7 +109,8 @@
      "usedBy": ["website/website-brief"],
      "readFrom": ["site-text", "site-look", "site-tech"],
      "inHand": "What stays, what goes and why", "answer": "fact",
-     "ownYes": true, "notNeeded": "there is no website today"
+     "ownYes": true, "notNeeded": "there is no website today",
+     "skipIf": {"line": "site", "is": "none"}
     }
    ]
   },
@@ -153,6 +154,17 @@
      "usedBy": ["website/creative-direction", "website/website-build"],
      "readFrom": [], "inHand": "Their wish, or that they leave it to us",
      "answer": "taste", "ownYes": false
+    },
+    {
+     "id": "motion", "field": "motion", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How should the site move: live 3D, a film, 3D made in",
+      "advance, or our recommendation and why? Choose before", "payment."
+     ],
+     "what": "How the site moves", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "Their choice: live-3d, film or made-3d",
+     "answer": "taste", "ownYes": true
     }
    ]
   },
@@ -163,14 +175,15 @@
      "id": "pages", "field": "pages", "required": true,
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
-      "Do you need a single high-converting landing page, or",
-      "several pages (services, about, case studies)?"
+      "Do you need one landing page or several? Name each page,",
+      "how many pages and how many products the site holds, and",
+      "the action of each."
      ],
      "what": ["Pages wanted and what each must make a visitor do"],
      "usedBy": ["website/website-brief", "website/website-build"],
-     "readFrom": ["site-text"], "inHand": "Each page and its action",
-     "answer": "fact", "ownYes": true,
-     "touches": ["pageWords", "serviceDetail"]
+     "readFrom": ["site-text"],
+     "inHand": "Each page and action, and the counts", "answer": "fact",
+     "ownYes": true, "touches": ["pageWords", "serviceDetail"]
     },
     {
      "id": "tools", "field": "tools", "required": true,
@@ -196,7 +209,7 @@
      ]
     },
     {
-     "id": "exports", "field": "exports", "required": false,
+     "id": "exports", "field": "exports", "required": true,
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
       "Would you like a video file of a moving scene to keep in your",
@@ -208,11 +221,10 @@
      "what": ["A video file of a moving scene for the hand-off folder"],
      "usedBy": ["website/video-deliverable", "website/website-build"],
      "readFrom": [], "inHand": "Format, width and frame rate, or none",
-     "answer": "fact", "ownYes": true,
-     "notNeeded": "no moving scene file is wanted"
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "testimonials", "field": "testimonials", "required": false,
+     "id": "testimonials", "field": "testimonials", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
       "Has a customer said something we may show? Send their exact",
@@ -224,7 +236,7 @@
      "usedBy": ["website/copy-deliverable", "website/website-build"],
      "readFrom": ["site-text", "google-listing", "social"],
      "inHand": "Exact words, name and agreement", "answer": "fact",
-     "ownYes": true, "notNeeded": "the client has none to show"
+     "ownYes": true
     },
     {
      "id": "prices", "field": "prices", "required": true,
@@ -279,7 +291,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "realPictures", "field": "realPictures", "required": false,
+     "id": "realPictures", "field": "realPictures", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Please send real pictures of your product or place.",
@@ -288,21 +300,22 @@
      "what": "Real pictures of the app, place or product",
      "usedBy": ["website/website-build", "website/design-deliverable"],
      "readFrom": ["site-text"], "inHand": "The pictures, private data removed",
-     "answer": "fact", "ownYes": true,
-     "notNeeded": ["the business sells no app, place or thing to picture"]
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "shop", "field": "shop", "required": false,
+     "id": "shop", "field": "shop", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "What will you sell online: the products, prices,",
-      "pictures, stock, delivery and returns?"
+      "Will the site sell anything? If so: the products and how",
+      "many, prices, pictures, stock, delivery and fee,",
+      "returns, the payment provider, cash on delivery, VAT and",
+      "order notices."
      ],
      "what": ["Products, prices, pictures, stock, delivery, returns"],
      "usedBy": ["website/website-build"],
      "readFrom": ["site-text", "site-tech"],
-     "inHand": "Each of the six, or where the list is", "answer": "fact",
-     "ownYes": true, "notNeeded": "the site sells nothing"
+     "inHand": "Each of these, or that it sells nothing", "answer": "fact",
+     "ownYes": true
     },
     {
      "id": "legalPages", "field": "legalPages", "required": true,
@@ -315,6 +328,55 @@
      "usedBy": ["website/website-build", "website/copy-deliverable"],
      "readFrom": ["site-text"], "inHand": "The text, or who will give it",
      "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "booking", "field": "booking", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Does the site take bookings? If so: the system, each",
+      "service and its length, staff, hours, deposit and",
+      "cancellation rule."
+     ],
+     "what": "Booking system and rules", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "All of these, or no bookings",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "forms", "field": "forms", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which forms do you want: which fields each form asks the",
+      "visitor, where the entries are stored, who sees them,",
+      "and is a customer sign-in needed?"
+     ],
+     "what": "Forms, fields, storage, sign-in",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "Each form's details, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "analytics", "field": "analytics", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which analytics, advertising pixel or cookie choice do",
+      "you want, and in whose account?"
+     ],
+     "what": "Analytics, pixel and cookie choice",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "The tools and owner, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "extras", "field": "extras", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Are there careers or vacancies, team names with roles",
+      "and photos, or a menu or brochure to download? Send them",
+      "or say none."
+     ],
+     "what": "Team, vacancies, downloads", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "The items, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -325,8 +387,10 @@
      "id": "domain", "field": "domain", "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
-      "Which domain name will the site use, where is it",
-      "registered, who can sign in, and is your email on it?"
+      "Which domain name will the site use? If none, the name",
+      "you want plus two spares, who will buy it, in whose name",
+      "and who pays. Where is it registered, who signs in, and",
+      "is e-mail on it?"
      ],
      "what": [
       "The domain: owned by whom, registered where, who signs",
@@ -335,8 +399,7 @@
      "usedBy": ["website/access-checklist", "website/website-build"],
      "readFrom": ["site-tech", "web-search"],
      "inHand": [
-      "Domain, registrar, holder of sign-in, e-mail use, or",
-      "that they have none"
+      "Domain (or wanted names and buyer), registrar, sign-in,", "e-mail"
      ],
      "answer": "fact", "ownYes": true
     },
@@ -379,17 +442,18 @@
      "ownYes": true
     },
     {
-     "id": "hosting", "field": "hosting", "required": false,
+     "id": "hosting", "field": "hosting", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Where is your current site hosted, and who can sign in?",
-      "We do not host it ourselves."
+      "Which hosting or platform will run the site, and who",
+      "signs in? An existing Wix, WordPress or Shopify site:",
+      "stay or move? If none, what will you buy and who does", "it?"
      ],
      "what": ["Where the site is hosted and who signs in; we do not", "host"],
      "usedBy": ["website/access-checklist", "website/website-build"],
-     "readFrom": ["site-tech"], "inHand": "The host and who can sign in",
-     "answer": "fact", "ownYes": true,
-     "notNeeded": "there is no website today"
+     "readFrom": ["site-tech"],
+     "inHand": "Host or plan to buy, who signs in, stay or move",
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "oldAddresses", "field": "oldAddresses", "required": false,
@@ -402,24 +466,23 @@
      "usedBy": ["website/website-build", "website/search-set"],
      "readFrom": ["site-text", "web-search"],
      "inHand": "The list, or that none matter", "answer": "fact",
-     "ownYes": true, "notNeeded": "there is no website today"
+     "ownYes": true, "notNeeded": "there is no website today",
+     "skipIf": {"line": "site", "is": "none"}
+    },
+    {
+     "id": "mapPin", "field": "mapPin", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is the Google Maps location pin of each branch, and",
+      "who will point the domain (without breaking your e-mail", "records)?"
+     ],
+     "what": "Map pins and who points the domain",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "A pin per branch and a name", "answer": "fact", "ownYes": true
     }
    ]
   },
-  {
-   "id": "local-details", "title": {"en": "Local details"},
-   "questions": [
-    {
-     "id": "licence", "source": "web-developer/library/legal/index.md",
-     "en": [
-      "Does the footer need to show a UAE trade licence number,",
-      "a TRN, or a sector permit number (for example a RERA",
-      "permit for property, a DHA licence for a clinic)? We",
-      "only display what you give us."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
