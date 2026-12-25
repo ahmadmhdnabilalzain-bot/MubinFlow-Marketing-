@@ -158,6 +158,13 @@ describe("every way it can go differently", () => {
       expect(marketingLineSkipped({ ...floor(none), sector: "health" },
         line("permits"))).toBe(false);
     });
+  it("the motion closes only on one of the three", () => {
+    const q = line("motion");
+    for (const v of ["whatever looks good", "film or live 3D"]) {
+      expect(marketingLineRefusal(q, v), v).toBeDefined();
+    }
+    expect(marketingLineRefusal(q, "Live 3D, please")).toBeUndefined();
+  });
   it("a password is not kept, and the client is told", () => {
     const x = marketingScrubbed("our password is Hunter2-secret!");
     expect(x.words).toContain(MARKETING_SECRET_MARK);

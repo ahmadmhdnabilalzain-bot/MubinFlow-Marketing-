@@ -59,6 +59,9 @@ export const MARKETING_INTAKE_LINE = {
   /** A story: fewer words than this is not yet in hand. */
   // bound: count: words of one answer
   minWords: z.number().int().min(1).max(60).optional(),
+  /** The answer names exactly one of these. */
+  // bound: id: a choice the later step reads
+  oneOf: z.array(z.string().min(1).max(20)).optional(),
   /** A consent the client may turn down and still pay: what that
    * means is held or dropped by code (the stamp, the statement). */
   mayRefuse: z.boolean().optional(),

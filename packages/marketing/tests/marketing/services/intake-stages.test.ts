@@ -28,6 +28,7 @@ function answers(service: MarketingIntakeService) {
   return [...c.required, ...c.optional].map((field) => ({ field,
     value: field === "site" && c.site ? "none"
       : field === "notReady" ? "nothing"
+        : field === "motion" && service === "website" ? "film"
         : inFull(service, field, `answer for ${field}`) }));
 }
 const turn = (s: MarketingIntakeService, over: object = {}) => () => ({

@@ -119,6 +119,7 @@ export function allOf(service: MarketingIntakeService,
   return [...spoken, ...[...all.required, ...all.optional]
     .filter((f) => !said.has(f)).map((field) => ({ field,
       value: field === "notReady" ? "nothing"
+        : field === "motion" && service === "website" ? "film"
         : field === "testimonials" ? "none"
         : inFull(service, field) }))];
 }

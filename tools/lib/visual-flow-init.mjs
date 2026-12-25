@@ -8,6 +8,7 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
+import { motionFromIntake } from './order-wiring.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
 import { withClientRecord } from './client-memory-hooks.mjs';
 import {
@@ -131,6 +132,7 @@ export function openedOrder(opts) {
       briefVersion: signed?.version, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
+    ...motionFromIntake(signed, opts.job ?? 'client'),
     // An order on a signed intake is always held until a second seat
     // has restated the brief and the client confirmed it (read-back).
     // A stand-in brief has no signed intake, so it is exempt.

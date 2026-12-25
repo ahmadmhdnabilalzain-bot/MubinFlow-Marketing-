@@ -147,23 +147,12 @@
      "id": "motion", "field": "motion", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "What movement, 3D or film do you want on the site? You",
-      "may leave that to us."
-     ],
-     "what": "Movement, 3D and film wanted",
-     "usedBy": ["website/creative-direction", "website/website-build"],
-     "readFrom": [], "inHand": "Their wish, or that they leave it to us",
-     "answer": "taste", "ownYes": false
-    },
-    {
-     "id": "motion", "field": "motion", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
-     "en": [
       "How should the site move: live 3D, a film, 3D made in",
       "advance, or our recommendation and why? Choose before", "payment."
      ],
      "what": "How the site moves", "usedBy": ["website/site-build"],
      "readFrom": [], "inHand": "Their choice: live-3d, film or made-3d",
+     "oneOf": ["live-3d", "film", "made-3d"],
      "answer": "taste", "ownYes": true
     }
    ]

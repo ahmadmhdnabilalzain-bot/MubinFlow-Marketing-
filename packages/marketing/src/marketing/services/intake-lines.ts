@@ -52,6 +52,11 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
       + "why it is needed";
   }
   const yes = MARKETING_YES_WORDS.map(bare).includes(v) || YES.test(v);
+  const dashed = v.replace(/\s+/g, "-");
+  if (q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1) {
+    return `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
+      + "recommend and why, and record their pick";
+  }
   if (v.split(/\s+/).length < (q.minWords ?? 0)) {
     return `"${q.field}" needs the whole story: ask deeper until a `
       + "stranger could write that page from it";
