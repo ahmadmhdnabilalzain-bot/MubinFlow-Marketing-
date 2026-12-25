@@ -65,6 +65,17 @@ const out = (p: Page) => p.waitForFunction(() =>
   !document.querySelector("article:not([hidden])") &&
   !window.walkIn!.stage!.state().travelling);
 const hash = (p: Page) => p.evaluate(() => location.hash);
+/** The camera at rest: the leaves' plates stand still for a few frames. */
+const settled = (p: Page) => p.waitForFunction(() => {
+  const w = window as never as { at?: string; still?: number };
+  const now = [...document.querySelectorAll(".wi-leaf")].map((l) => {
+    const r = l.getBoundingClientRect();
+    return `${Math.round(r.x)},${Math.round(r.y)}`;
+  }).join(" ");
+  w.still = now === w.at ? (w.still ?? 0) + 1 : 0;
+  w.at = now;
+  return w.still >= 3;
+});
 const focused = (p: Page) =>
   p.evaluate(() =>
     (document.activeElement?.textContent ?? "").replace(/\s+/g, " "));
@@ -169,7 +180,7 @@ describe("other ways in", () => {
     await touch("touchEnd");
     await page.waitForFunction(() =>
       window.walkIn!.stage!.state().facing === 1);
-    await page.waitForTimeout(1500);
+    await settled(page);
     await page.touchscreen.tap(195, 600);
     await arrived(page);
     expect(await hash(page)).toBe("#/b");
@@ -178,8 +189,11 @@ describe("other ways in", () => {
   it("changes softly with no travel under reduced motion", async () => {
     const { page } = await open("", { ...LAPTOP,
       reducedMotion: "reduce" });
+    const drawn = (await state(page)).frames;
     await page.getByRole("link", { name: "Product a" }).click();
-    await page.waitForTimeout(150);
+    // the first frame drawn for the walk must already have ended it
+    await page.waitForFunction((n) => location.hash === "#/a"
+      && window.walkIn!.stage!.state().frames > n, drawn);
     expect((await state(page)).travelling).toBe(false);
     await arrived(page);
   });
