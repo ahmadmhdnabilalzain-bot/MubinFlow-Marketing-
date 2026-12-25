@@ -158,7 +158,8 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
   };
   // ruled against: the maker is given the ruling, and only a version not
   // filed before meets it
-  const onRuling = async (order, t) => {
+  // counted: the try is filed before the maker is asked
+  const onRuling = Object.assign(async (order, t) => {
     const made = await remake([...left.length ? left : points,
       `The ruling, which you follow: ${order}`]) ?? {};
     if (!made.version) {
@@ -167,7 +168,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
     const event = filedAs(made.version, made.file);
     return t.turns.some((x) => x.text === event) ? { nothing: true }
       : { event, words: made.words };
-  };
+  }, { counted: true });
   // a new talk is filed open before the maker is paid to mend
   return settle(talks, { id: at, channel, opener, answerer,
     about: points.join('; '), handedOver: true,

@@ -60,3 +60,11 @@ test('died while the ruled maker worked: it is asked again', async () => {
   assert.equal(w.asked.length, 2);
   assert.deepEqual(talkProblems(w.talks), []);
 });
+
+test('a ruled maker that dies every run is asked twice, no more',
+  async () => {
+    const w = world(() => { throw new Error('the run died'); });
+    for (let n = 0; n < 4; n += 1) await w.run().catch(() => {});
+    assert.equal(w.asked.length, 2);
+    assert.equal(talkProblems(w.talks).length, 1);
+  });
