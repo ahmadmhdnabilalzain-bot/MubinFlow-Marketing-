@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingFloorGuidelines } from "../../src/marketing";
 import {
-  checkerOn, FLOOR, floorRoot, goodDraft, onceRefusing, studyOf, verdicts,
-  writerOn,
+  checkerOn, FLOOR, floorRoot, goodDraft, onceRefusing, rulerOn,
+  studyOf, verdicts, writerOn,
 } from "./floor-guide-kit";
 
 describe("the checker", () => {
@@ -15,7 +15,8 @@ describe("the checker", () => {
       const w = writerOn(() => JSON.stringify(goodDraft(sites)));
       const c = checkerOn(onceRefusing({
         "general-speed": "vague: it names no number a gate can read" }));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c, now: () => "2026-12-17T08:00:00Z" });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(2);
@@ -29,24 +30,27 @@ describe("the checker", () => {
       expect(out.status).toBe("accepted");
       if (out.status === "accepted") expect(out.guidelines.rounds).toBe(1);
     });
-  it("holds it for the operator after four rounds back, writing nothing",
+  it("takes a third revision still refused to the ruler, and ends",
     async () => {
       const root = floorRoot();
       const sites = studyOf(root).sites;
-      const w = writerOn(() => JSON.stringify(goodDraft(sites)));
+      const good = JSON.stringify(goodDraft(sites));
+      const w = writerOn(() => good);
       const c = checkerOn((_, k) => verdicts(k.prompt,
         { "general-motion": "below what the files show" }));
+      const ruler = rulerOn();
       const out = await marketingFloorGuidelines({ root, writer: w,
-        checker: c });
-      expect(out.status).toBe("held");
+        checker: c, ruler });
+      expect(out.status).toBe("accepted");
+      // the draft, three revisions, then the writer's confirmation
       expect(w.calls).toHaveLength(5);
-      expect(c.calls.slice(-2).every((k) => k.prompt.includes(
-        "each of 2 items"))).toBe(true);
-      expect(out.costUsd).toBeCloseTo((5 + c.calls.length) * 0.5);
-      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
-        .toBe(false);
-      expect(existsSync(path.join(root, FLOOR, "guidelines-general.md")))
-        .toBe(false);
+      expect(ruler.calls).toHaveLength(1);
+      const talk = out.talks.find((t) => t.id === "general-motion")!;
+      expect(talk.state).toBe("confirmed");
+      expect(talk.turns!.map((t) => t.kind)).toEqual(["ask", "answer",
+        "again", "answer", "again", "answer", "again", "ruling",
+        "confirm", "confirm"]);
+      expect(talk.ruler).toBe("managing-director");
     });
   it("holds a run whose checker leaves a guideline without a verdict",
     async () => {
@@ -55,7 +59,8 @@ describe("the checker", () => {
       const w = writerOn(() => JSON.stringify(goodDraft(sites)));
       const c = checkerOn(() => JSON.stringify({ verdicts: [
         { id: "general-type", ok: true, why: "fine" }] }));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c });
       expect(out.status).toBe("held");
       if (out.status === "held") {
@@ -67,7 +72,7 @@ describe("the checker", () => {
   it("holds a run whose checker refuses without a reason", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
-    const out = await marketingFloorGuidelines({ root,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(), root,
       writer: writerOn(() => JSON.stringify(goodDraft(sites))),
       checker: checkerOn(() => JSON.stringify({ verdicts: [
         { id: "general-type", ok: false, why: "" }] })) });
@@ -77,7 +82,8 @@ describe("the checker", () => {
     async () => {
       const root = floorRoot();
       const w = writerOn(() => new Error("relay down"));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: checkerOn(() => "{}") });
       expect(out.status).toBe("held");
       expect(w.calls).toHaveLength(3);
@@ -92,7 +98,8 @@ describe("the checker", () => {
       const sites = studyOf(root).sites;
       const w = writerOn((n) => n === 0 ? new Error("HTTP 524")
         : JSON.stringify(goodDraft(sites)));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: checkerOn((_, k) => verdicts(k.prompt)) });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(2);
@@ -107,7 +114,8 @@ describe("the checker", () => {
         : JSON.stringify(goodDraft(sites)));
       const c = checkerOn((n, k) => n === 0 ? new Error("HTTP 503")
         : n === 1 ? "Verdicts in words." : verdicts(k.prompt));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c });
       expect(out.status).toBe("held");
       if (out.status === "held") {
@@ -127,7 +135,8 @@ describe("the checker", () => {
     const seen: (number | undefined)[] = [];
     const cReal = c.ask;
     c.ask = (a) => { seen.push(a.maxOutputTokens); return cReal(a); };
-    await marketingFloorGuidelines({ root, writer: w, checker: c });
+    await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w, checker: c });
     expect(asks).toEqual([17_700]);
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((n) => n === undefined)).toBe(true);
@@ -144,7 +153,8 @@ describe("a round back asks only for what changes", () => {
     const w = writerOn((n) => n === 0 ? JSON.stringify(full)
       : JSON.stringify({ general: [fixed], drop: ["general-motion"] }));
     const c = checkerOn(onceRefusing({ "general-speed": "vague" }));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: c });
     expect(w.calls[1]!.prompt).toContain("only the guidelines you change");
     expect(out.status).toBe("held");
@@ -159,7 +169,8 @@ describe("a round back asks only for what changes", () => {
     const w = writerOn((n) => n === 0 ? JSON.stringify(full)
       : JSON.stringify({ general: [fixed] }));
     const c = checkerOn(onceRefusing({ "general-speed": "vague" }));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: c });
     expect(out.status).toBe("accepted");
     if (out.status !== "accepted") return;
