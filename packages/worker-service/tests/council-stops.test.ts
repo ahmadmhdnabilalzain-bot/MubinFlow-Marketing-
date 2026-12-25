@@ -4,6 +4,7 @@
 // once.
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "../src";
+import { queuedMessages } from "../src/client-messages";
 import { runSlot, type JobEnv } from "../src/jobs";
 
 function world() {
@@ -12,9 +13,14 @@ function world() {
   const e = { records, owner: "o", ports: {},
     settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
     host: { ports: { store: { acquireRunLease: yes, renewRunLease: yes,
-      releaseRunLease: yes } } } } as unknown as JobEnv;
+      releaseRunLease: yes, get: async () => ({ ok: false }) } } },
+  } as unknown as JobEnv;
   let now = Date.parse("2026-12-23T08:00:00.000Z");
   let ran = 0;
+  let answered = "1";
+  (e.ports as { clientAnswered?: unknown }).clientAnswered =
+    async () => answered;
+  const answer = () => { answered += "1"; };
   const turn = async (minutes: number, code: "technical" | "held") => {
     now += minutes * 60_000;
     await runSlot(e, { id: "website-order", every: "order" } as never,
@@ -27,7 +33,7 @@ function world() {
   };
   const queue = async () => (await records.list<{ seat: string }>(
     "senior-queue")).map((r) => r.value);
-  return { records, turn, queue };
+  return { records, turn, queue, answer };
 }
 
 describe("a council below its quorum", () => {
@@ -43,6 +49,21 @@ describe("a council below its quorum", () => {
       expect(q).toHaveLength(1);
       expect(q[0]!.seat).toBe("operations-manager");
     });
+});
+
+describe("a technical stop", () => {
+  it("comes back at once on a new answer, and tells the client it is "
+    + "still being tried once it keeps stopping", async () => {
+    const w = world();
+    expect(await w.turn(0, "technical")).toBe(1);
+    w.answer();
+    expect(await w.turn(1, "technical")).toBe(2);
+    expect(await w.turn(1, "technical")).toBe(2);
+    expect(await w.turn(360, "technical")).toBe(3);
+    const sent = await queuedMessages(w.records, "cafe");
+    expect(sent.map((m) => m.key).filter((k) => k.includes("still")))
+      .toHaveLength(1);
+  });
 });
 
 describe("a seat that will not confirm", () => {

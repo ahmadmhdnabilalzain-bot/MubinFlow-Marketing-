@@ -36,6 +36,8 @@ export type JobState = {
   doneSlot?: string; nextTryAt?: string; lastRunAt?: string;
   lastError?: string; lastOk?: string; reported?: boolean;
   /** What stood when a stopped job last failed (stops.ts). */
+  /** Technical stops in a row of this slot. */
+  stops?: number;
   mark?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up";
 };
@@ -196,6 +198,10 @@ async function oneHolder(e: JobEnv, client: string, purpose: string,
   }
 }
 
+/** A technical stop does not sit out its wait past a new answer. */
+const answeredSince = async (e: JobEnv, client: string, s: JobState) =>
+  s.stops !== undefined && await changeMark(e, client) !== s.mark;
+
 /** Runs one job's slot under its lease; null when it is not due, or
  * another process holds it. `free`: the slot spends nothing. */
 export async function runSlot(e: JobEnv, row: JobRow, client: string,
@@ -205,7 +211,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
-  if (rests && was?.nextTryAt !== undefined && was.nextTryAt > at) {
+  if (rests && was?.nextTryAt !== undefined && was.nextTryAt > at
+    && !await answeredSince(e, client, was)) {
     return null;
   }
   if (!free && was?.state === "gave-up" && was.slot === slot
@@ -230,7 +237,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
-    if (next.state === "gave-up") next.mark = await changeMark(e, client);
+    if (next.state === "gave-up" || next.stops) {
+      next.mark = await changeMark(e, client);
+    }
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
     await stopMatter(e, next, r, at);
