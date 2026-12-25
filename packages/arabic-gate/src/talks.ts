@@ -11,6 +11,7 @@ import {
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
+import { parseReceipt, receiptTask } from "./protocol";
 
 const READER = "arabic-editor";
 const WRITER = "copywriter";
@@ -44,12 +45,12 @@ export class ArabicTalks {
     }
   }
 
-  /** One reader's verdict on the text it was shown. */
-  async verdict(role: ArabicRole, open: string | null) {
+  /** One reader's verdict on the text it was shown, in its words. */
+  async verdict(role: ArabicRole, open: string | null, words: string) {
     const id = this.id(role);
     const t = marketingTalkVerdict(await this.shelf.get(id), {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
-      opener: READER, answerer: WRITER, open, at: this.now() });
+      opener: READER, answerer: WRITER, open, words, at: this.now() });
     if (t) await this.shelf.put(t);
   }
 
@@ -69,9 +70,8 @@ export class ArabicTalks {
         rule: () => ruler.ask("A reader and the writer did not agree. The "
           + "text stays held. Say what happens next to it, in two "
           + `sentences. Their talk, as data:\n${said}`),
-        have: (who, u) => (who === WRITER ? seats.writer : seat).ask(
-          `The ruling on the text is final:\n${u.answer}\nReply one line: `
-          + "you have it, and what you now do."),
+        have: async (who, u) => parseReceipt(await (who === WRITER
+          ? seats.writer : seat).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x)));
     }
   }

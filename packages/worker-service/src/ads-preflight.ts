@@ -105,11 +105,12 @@ export function rankReads(reads: Read[]): CreativeAdvice[] {
 
 /** Reads and ranks the ads of one plan. */
 export async function preflight(read: PanelRead, cs: AdsCreative[],
-  plan: string, at: string, talks: MarketingTalk[] = []):
+  plan: string, at: string, talks: MarketingTalk[] = [],
+  shown: readonly string[] = []):
   Promise<PreflightAdvice> {
   const reads = await Promise.all(cs.map((c) => readCreative(read, c)));
   const ruled = reads.map((r) => ({ ...r, held: talkHeld(talks.find(
-    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r) }));
+    (t) => t.id.endsWith(`/ad/${r.c.id}`)), r, shown) }));
   return { plan, at, kind: "advice", creatives: rankReads(ruled),
     costMicros: reads.reduce((n, r) => n + r.cost, 0) };
 }
@@ -167,11 +168,12 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     // the whole note, not its start, tells two changes apart
     const of = change ? `/${change.old.id}/${createHash("sha256")
       .update(change.note).digest("hex").slice(0, 16)}` : "";
-    const { creatives: made, talks } = await talkedAds({ env: e, client,
+    const { creatives: made, talks, shown } = await talkedAds({ env: e, client,
       order, plan, write: inner, read, now,
       key: `${client}/${order}/${plan.id}${of}` },
     () => inner(client, order, plan, change));
-    const advice = { ...await preflight(read, made, plan.id, now(), talks),
+    const advice = { ...await preflight(read, made, plan.id, now(), talks,
+      shown),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,
