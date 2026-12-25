@@ -2,19 +2,17 @@ import { arabicLines } from "../labels";
 import type { Lang } from "../types";
 import type { Template } from "./model";
 import { cardBand, cardType } from "./tpl-card";
-import { letterhead, triFold } from "./tpl-sheets";
+import { letterhead } from "./tpl-sheets";
 
 export type { Template } from "./model";
 export { writeIdml, MIMETYPE } from "./writer";
 export { templatePages, templatePdf } from "./pdf";
-export { PANELS } from "./tpl-sheets";
 
-export const TEMPLATE_IDS = ["card-band", "card-type", "tri-fold",
-  "letterhead"] as const;
+export const TEMPLATE_IDS = ["card-band", "card-type", "letterhead"] as const;
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 const MAKERS: Record<TemplateId, (l: Lang) => Template> = {
-  "card-band": cardBand, "card-type": cardType, "tri-fold": triFold,
+  "card-band": cardBand, "card-type": cardType,
   letterhead };
 
 export const template = (id: TemplateId, lang: Lang): Template =>

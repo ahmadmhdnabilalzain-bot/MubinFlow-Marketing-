@@ -1,16 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { type BusinessKit, FORM_KINDS, KitRefused, buildBusinessKit }
-  from "../src/index";
-import { DATA } from "./forms-data";
+import { type BusinessKit, buildBusinessKit } from "../src/index";
 import { identity, rawSheet } from "./fixtures";
 
-const forms = FORM_KINDS.map((kind) => {
-  const { kind: _k, ...data } = DATA[kind].en as { kind: string };
-  return { kind, data };
-});
 let kit: BusinessKit, classic: BusinessKit;
 beforeAll(async () => {
-  kit = await buildBusinessKit({ identity, sheet: rawSheet, forms });
+  kit = await buildBusinessKit({ identity, sheet: rawSheet });
   classic = await buildBusinessKit({ identity, sheet: rawSheet,
     writer: "classic", logo: false });
 }, 120000);
@@ -41,19 +35,3 @@ describe("HTML writer is the default", () => {
   });
 });
 
-describe("forms", () => {
-  it("builds one per kind and edition, checked", () => {
-    for (const kind of FORM_KINDS) {
-      for (const l of ["en", "ar"]) {
-        expect(paths(kit)).toContain(`forms/${kind}-${l}.pdf`);
-        expect(kit.checks.map((c) => c.name))
-          .toContain(`pdf:form-${kind}-${l}`);
-      }
-    }
-  });
-  it("refuses a form with bad data, naming the field", async () => {
-    await expect(buildBusinessKit({ identity, sheet: rawSheet,
-      forms: [{ kind: "invoice", data: { number: "1" } }] }))
-      .rejects.toBeInstanceOf(KitRefused);
-  });
-});

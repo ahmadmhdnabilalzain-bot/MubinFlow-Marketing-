@@ -12,8 +12,5 @@ export { LABELS, arabicLines, type ArabicLine } from "./labels";
 export { cardPdf, cardPng, letterheadPdf } from "./takumi-cards";
 export { withBleedAndMarks } from "./takumi-print";
 export { justify, justifyParagraph, TATWEEL } from "./kashida";
-export { renderForm, formArabicLines, FORM_KINDS, FORM_LANGS, FORM_LABELS,
-  MAX_ROWS, parseForm, totals, type FormInput, type FormData, type FormKind,
-  type FormLang } from "./forms";
 export { cardPage, nfcRecord, NTAG215_BYTES } from "./card-page";
 export type { Rec, RecBox, RecLine } from "./print";

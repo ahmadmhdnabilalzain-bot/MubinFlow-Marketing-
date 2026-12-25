@@ -29,7 +29,6 @@ import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { qrPrintCheck } from "./print-scan";
-import { type FormRequest, formFiles } from "./kit-forms";
 import { htmlCards, htmlLetterheads, htmlWriterProblem }
   from "./kit-html";
 
@@ -38,7 +37,7 @@ export type Input = { identity: unknown; sheet: unknown;
   logo?: boolean; langs?: Lang[]; front?: Lang;
   /** "html" (default) sets cards and letterheads as HTML and
    *  CSS; "classic" keeps the outline writer. */
-  writer?: Writer; forms?: FormRequest[];
+  writer?: Writer;
   /** A JPEG for the deck's title slide. */
   photo?: Buffer };
 export type BusinessKit = { files: Made[]; checks: Check[];
@@ -184,8 +183,6 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   if (main) files.push(...contactFiles(id, main, other, sheet, held),
     ...await cardFiles(id, vs, inp, notes,
       useHtml ? { held, date } : undefined));
-  if (inp.forms?.length) files.push(...await formFiles(id, sheet, vs,
-    inp.forms, held));
   return files;
 }
 

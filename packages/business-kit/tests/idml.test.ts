@@ -1,18 +1,18 @@
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
 import { allTemplates, templateArabic, templatePdf, writeIdml,
-  MIMETYPE, PANELS, template, TEMPLATE_IDS } from "../src/idml";
+  MIMETYPE, template, TEMPLATE_IDS } from "../src/idml";
 import { MM } from "../src/page";
 import { readZip } from "../src/zip";
 import { identity } from "./fixtures";
 
-const PAGES = { "card-band": 2, "card-type": 2, "tri-fold": 2,
+const PAGES = { "card-band": 2, "card-type": 2, 
   letterhead: 1 };
 const txt = (z: Map<string, Buffer>, n: string) => z.get(n)!.toString();
 
 describe("IDML package", () => {
-  it("makes eight templates: four, in English and Arabic", () => {
-    expect(allTemplates()).toHaveLength(8);
+  it("makes six templates: three, in English and Arabic", () => {
+    expect(allTemplates()).toHaveLength(6);
   });
 
   it.each(allTemplates().map((t) => [t.id, t] as const))(
@@ -98,23 +98,12 @@ describe("IDML package", () => {
     expect(s).toContain('ParagraphDirection="RightToLeftDirection"');
   });
 
-  it("tri-fold panels sum to the sheet and mirror in Arabic", () => {
-    for (const k of ["outside", "inside"] as const) {
-      expect(PANELS[k].reduce((a: number, b) => a + b, 0)).toBe(297);
-    }
-    const en = template("tri-fold", "en"), ar = template("tri-fold", "ar");
-    const f = (t: typeof en) => t.pages[0]!.folds!;
-    expect(f(en)).toEqual([97, 197]);
-    expect(f(ar)).toEqual([100, 200]);
-    expect(PANELS.outside[0]).toBeLessThan(PANELS.outside[1]);
-  });
-
   it("marks the Arabic it carries for the attested-usage check", () => {
-    const lines = templateArabic(template("tri-fold", "ar"));
+    const lines = templateArabic(template("letterhead", "ar"));
     expect(lines.length).toBeGreaterThan(0);
     expect(lines.every((l) => l.check === "attested-usage-pending"))
       .toBe(true);
-    expect(templateArabic(template("tri-fold", "en"))).toHaveLength(0);
+    expect(templateArabic(template("letterhead", "en"))).toHaveLength(0);
   });
 });
 

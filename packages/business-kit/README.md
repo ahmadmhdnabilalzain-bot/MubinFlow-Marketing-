@@ -86,33 +86,6 @@ trial); `align-items: flex-end` lays out differently in the PNG and PDF
 engines, so pieces use `stretch` and `text-align`; the fonts are Bold
 only. Nothing says a native speaker checked the Arabic.
 
-## Repeatable print forms (pdfme)
-
-`renderForm({ identity, sheet, lang, data })` writes one A4 PDF with
-pdfme (pdfme/pdfme, MIT): quotation, invoice, letterhead with a text
-block, certificate. `lang` is `en`, `ar` (the layout mirrors, so the
-lockup, columns and text sit from the right) or `both` (labels in both
-languages, English at the start and Arabic at the end). Colours, type
-and lockup come from the brand-kit identity; the sender's lines come
-from the gated data sheet, so a sheet or identity with no Arabic is
-refused for an Arabic edition. Data is checked by `parseForm` (up to 12
-rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
-
-- Arabic: pdfme joins the letters and sets a line right to left, but
-  it reverses the whole line, so digits and Latin words in an Arabic
-  field would read backwards. `visual()` turns each such run first.
-  Write one language per field where you can.
-- Labels name fields only ("Tax", "Total"). No tax or legal wording,
-  and no claim that a form meets any authority's rules. The Arabic
-  labels are listed by `formArabicLines()` for the attested-usage
-  check; nobody has told a client a native speaker checked them.
-- Read-back: the Arabic strings pass arabic-check's shaping rules; the
-  PDF is rasterised with pdftoppm (skipped where it is missing) and the
-  baseline of a joined word is measured against the same word with
-  joins cut; OCR read-back runs when its data is fetched.
-- Fonts are the registry's, Bold only. Not yet wired into
-  `buildBusinessKit`; no landscape certificate.
-
 ## Not done
 
 - No company profile (not part of the service). No INDD, AI or EPS;

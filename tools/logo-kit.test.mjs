@@ -37,7 +37,7 @@ test('the kit makes cards, signatures and stamps in both languages',
     assert.ok(kit.checks.every((c) => c.ok));
   });
 
-test('the logo order kit is the full kit: signage and the file matrix',
+test('the logo order kit is the full kit: the file matrix',
   { timeout: 240_000 }, async () => {
     const BKK = await import(new URL(
       '../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -46,7 +46,6 @@ test('the logo order kit is the full kit: signage and the file matrix',
     const have = new Set(kit.files.map((f) => f.path));
     const id = BKK.parseIdentity(identityOf(r, sheet));
     const lks = BKK.lockupNames(id);
-    assert.ok([...have].some((p) => p.startsWith('logo/signage/')));
     for (const row of BKK.MATRIX) {
       for (const p of row.paths(id.slug, lks)) {
         // print PDFs wait for Ghostscript and a profile (listed pending)
@@ -149,4 +148,30 @@ test('the kit holds letterhead and presentation, no profile',
       assert.match(page, /letterhead\//, l);
       assert.match(page, /deck\//, l);
     }
+  });
+
+// LEDGER 5dj: the logo service delivers these and nothing else
+const KINDS = {
+  logo: /^(logo|social)\//,
+  'business cards': /^(card|vcard|nfc|qr)\/|^print\/card-/,
+  'email signatures': /^signature\//,
+  stamp: /^stamp\//,
+  letterhead: /^letterhead\/|^print\/letterhead-/,
+  presentation: /^deck\//,
+  guide: /^(guide\/|README\.txt$)/,
+};
+const BANNED = /signage|vehicle|brochure|invoice|quotation|profile\/|^forms\//i;
+
+test('the delivery holds the seven kinds and no other',
+  { timeout: 240_000 }, async () => {
+    const kit = await makeKit(withSvg(), cafeSheet());
+    const zip = buildLogoZip('Zaytoon Cafe', kit.files, ['en', 'ar']);
+    // the signed data sheet is the record the items were built from
+    const paths = zip.listing.map((f) => f.path)
+      .filter((p) => p !== 'data-sheet.json');
+    const kindOf = (p) => Object.keys(KINDS).filter((k) => KINDS[k].test(p));
+    assert.deepEqual(paths.filter((p) => kindOf(p).length !== 1), []);
+    assert.deepEqual(paths.filter((p) => BANNED.test(p)), []);
+    assert.deepEqual([...new Set(paths.flatMap(kindOf))].sort(),
+      Object.keys(KINDS).sort());
   });
