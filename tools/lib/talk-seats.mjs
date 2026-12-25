@@ -58,8 +58,6 @@ export async function settleSoFar(talks, spec) {
   }
 }
 
-export const talkConfirmed = (talks, id) => talks
-  .find((t) => t.id === id && t.state === 'confirmed');
 export { wasRuled };
 /** The manager's words on `t`, or undefined where none was needed. */
 export const rulingOf = (t) => t?.turns

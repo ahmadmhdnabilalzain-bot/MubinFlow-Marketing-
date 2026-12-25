@@ -149,6 +149,7 @@ export function makeTalks(w, artifact, maker, base, deps,
   runAs = artifact) {
   const file = onOrder(deps, base, artifact);
   let signer = null;
+  let reply;
   let up = null;
   const ctx = (seat, doc) => ({ w, base, deps, artifact, runAs, maker,
     file, signer: seat, shared: doc && shownOf(doc) });
@@ -173,7 +174,7 @@ export function makeTalks(w, artifact, maker, base, deps,
     talks: file.talks,
     ruler: () => up,
     returnedBy: heard,
-    signedBy: (seat) => { signer = seat; },
+    signedBy: (seat, text) => { signer = seat; reply = text; },
     spent: async (seat, doc) => {
       try { return await spent(ctx(seat, doc)); } catch (e) {
         return { why: `make-talk: ${artifact}: ${e.message}` };

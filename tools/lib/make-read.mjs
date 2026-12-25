@@ -113,7 +113,7 @@ async function readSigned(w, fileName, order, base, deps) {
     const review = await reviewRead(w, order, got, base, deps);
     if (!review) return;
     spent.push(got.run, review.signed ?? review.run);
-    if (review.signed) talk.signedBy(READ_SIGNER);
+    if (review.signed) talk.signedBy(READ_SIGNER, review.signed.text);
     const why = review.signed ? await talk.end()
       : await talk.returnedBy(READ_SIGNER, review.words);
     if (why) return refuse([why]);

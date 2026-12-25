@@ -32,15 +32,6 @@
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
   {
-    "file": "tools/lib/opening-talk.mjs",
-    "line": "again: (words) => say(WRITER, 'answer',",
-    "reason": "the writer's own reply; the strings are its task" },
-  {
-    "file": "tools/lib/opening-receipt.mjs",
-    "line":
-      "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" },
-  {
     "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
     "reason": "a new sign-off record appended to records; none is replaced" },
@@ -85,6 +76,11 @@
     "file": "tools/lib/social-directions.mjs",
     "line": "await received(talks, {",
     "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/made-talk.mjs",
+    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
+    "reason":
+      "again files the maker's own reply; its literals are the task sent" },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":

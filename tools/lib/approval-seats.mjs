@@ -1,11 +1,11 @@
 // The model call of an approval seat (LEDGER 4rd): one metered call of
 // claudeAsk for the seat, at the model org/runtime.json names for it,
 // refused when another model answered. The answer is plain JSON.
-import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
+import { modelOfSeat } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -38,14 +38,6 @@ const TALK = {
     + 'It is final. Confirm you have it and say what you do.', HAVE_ASK],
 };
 
-export function seatModelOf(root, seat) {
-  const rt = JSON.parse(fs.readFileSync(path.join(root, 'org',
-    'runtime.json'), 'utf8'));
-  const m = rt.models?.[seat];
-  if (!m) throw new Error(`org/runtime.json has no model for ${seat}`);
-  return m;
-}
-
 /** The task text of one call. */
 export function taskOf(i, doc) {
   const seen = (i.positions ?? []).map((p) => `${p.seat} ${p.kind}: `
@@ -76,7 +68,8 @@ const channelOf = (i) => (CONSULTING.includes(i.kind) ? 'approval-consult'
 export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
   const ask = orderAsk(call, order);
   return async (i) => {
-    const model = seatModelOf(root, i.seat);
+    const model = modelOfSeat(i.seat,
+      path.join(root, 'org', 'runtime.json'));
     // a seat of a visual artifact sees its pixels (fix-seat-sees): the
     // pictures ride in the message, after the cached system text
     // (a reading of the piece; the words of a talk need none)
