@@ -1,0 +1,138 @@
+{
+ "v": 1,
+ "refusal": "Sent back. {kind} must say: {holds}.",
+ "empty": {
+  "words": ["", "none", "n/a", "as above", "same"],
+  "rule": "Such a field gives its reason."
+ },
+ "wish": "A wish of taste is no change: say which part, from what to what.",
+ "every": [
+  {
+   "id": "piece",
+   "holds": "the client, order, piece and version it is about"
+  },
+  {
+   "id": "why",
+   "holds": "what is wanted from the reader, and by which step"
+  },
+  {
+   "id": "facts",
+   "holds": "each fact with its source, and the work or where it is"
+  },
+  {
+   "id": "keep",
+   "holds": "what must not change, and the limits that hold"
+  },
+  {"id": "done", "holds": "how both will know it is done"}
+ ],
+ "kinds": {
+  "task": {
+   "is": "a task or hand-over",
+   "points": [
+    {"id": "result", "holds": "the result wanted"},
+    {"id": "material", "holds": "all the material needed"},
+    {"id": "decided", "holds": "what was decided before, and why"},
+    {"id": "open", "holds": "what is still open, and whose it is"}
+   ]
+  },
+  "work": {
+   "is": "work shown",
+   "points": [
+    {
+     "id": "made",
+     "holds": "what was made for each point of the task"
+    },
+    {"id": "choices", "holds": "the choices made, and why"},
+    {"id": "checked", "holds": "what was checked, and how"},
+    {"id": "doubts", "holds": "what is in doubt"},
+    {"id": "undone", "holds": "what was not done"}
+   ]
+  },
+  "question": {
+   "is": "a question",
+   "points": [
+    {"id": "known", "holds": "what is known"},
+    {"id": "tried", "holds": "what was tried"},
+    {"id": "missing", "holds": "the exact thing that is missing"},
+    {"id": "ways", "holds": "the ways seen, and the one preferred"},
+    {"id": "waiting", "holds": "what waits on the answer"}
+   ]
+  },
+  "answer": {
+   "is": "an answer",
+   "points": [],
+   "each": {
+    "field": "answers",
+    "points": [
+     {"id": "question", "holds": "the question being answered"},
+     {"id": "answer", "holds": "the answer to it"},
+     {"id": "reason", "holds": "the reason"},
+     {"id": "effect", "holds": "what it changes in the work"}
+    ]
+   }
+  },
+  "change": {
+   "is": "a change asked",
+   "points": [],
+   "each": {
+    "field": "changes",
+    "points": [
+     {"id": "where", "holds": "exactly where on the piece"},
+     {
+      "id": "wrong",
+      "holds": "what is wrong there, and against what"
+     },
+     {
+      "id": "becomes",
+      "holds": "what it must become, so it can be seen or checked"
+     },
+     {"id": "how", "holds": "how to do it"},
+     {"id": "stays", "holds": "what stays as it is"}
+    ]
+   }
+  },
+  "approval": {
+   "is": "an approval",
+   "points": [
+    {
+     "id": "seen",
+     "holds": "what was checked against each point, and what was seen"
+    },
+    {
+     "id": "conditions",
+     "holds": "each condition, written as a change asked"
+    }
+   ]
+  },
+  "decision": {
+   "is": "a decision",
+   "points": [
+    {"id": "sides", "holds": "the matter as each side sees it"},
+    {"id": "decision", "holds": "what is decided"},
+    {"id": "reason", "holds": "the reason"},
+    {"id": "each", "holds": "what each one does now"},
+    {"id": "falls", "holds": "what falls away"}
+   ]
+  },
+  "disagree": {
+   "is": "not agreeing",
+   "points": [
+    {"id": "point", "holds": "the point not agreed with"},
+    {
+     "id": "ground",
+     "holds": "the ground for that, with its source"
+    },
+    {"id": "harm", "holds": "the harm if it is done"},
+    {"id": "instead", "holds": "what is proposed instead"}
+   ]
+  },
+  "blocked": {
+   "is": "work that cannot go on",
+   "points": [
+    {"id": "stops", "holds": "what stops it, in facts"},
+    {"id": "tried", "holds": "what was tried"},
+    {"id": "needs", "holds": "what is needed, and from whom"}
+   ]
+  }
+ }
+}
