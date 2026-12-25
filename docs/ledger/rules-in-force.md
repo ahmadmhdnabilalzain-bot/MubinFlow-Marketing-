@@ -1614,9 +1614,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   from their public pages, with the source) is listed and matched to ours; a
   capability we lack blocks that service's launch until built and proven, and is
   reported to the owner.
-- 4so: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (5di).
+- 4so: The only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). (Replaced in part by 5di.)
 - 4sp: MubinFlow's audience is UAE businesses of every size, small, mid-sized
   and large; no page, brief or pack for our own brand narrows it to small or
   mid-sized.
