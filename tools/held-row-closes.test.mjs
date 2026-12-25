@@ -126,3 +126,10 @@ test('two ruled documents: one passing leaves the other held', async () => {
   await ruledGated(ctx, 'arabic-brand-sheet', {}, { b: 'باء' });
   assert.equal(rowsAt(file).length, 1, 'the first document is still held');
 });
+
+test('a floor row goes when its silent side comes back', async () => {
+  const road = await ROADS.floor();
+  await road.hold();
+  await road.back();
+  assert.equal(road.rows().length, 0);
+});

@@ -44,12 +44,12 @@ function tell(a, t) {
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
-  if (endedWell(t)) {
-    const root = process.env.MF_JOBS_ROOT;
-    const [matter] = t.id.split('#');
-    if (root && a.job) rowGoneIn(path.join(root, a.job, 'people'), matter);
-    return undefined;
+  // no longer held, so its row goes; a stopped ruling keeps it
+  const root = process.env.MF_JOBS_ROOT;
+  if (t.stopped === undefined && root && a.job) {
+    rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
+  if (endedWell(t)) return undefined;
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }

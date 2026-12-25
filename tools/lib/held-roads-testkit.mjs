@@ -52,7 +52,13 @@ function floor() {
     talkShelf(path.dirname(out)).put(talk);
     holdRuled(a, { id: talk.id });
   };
-  return { stop: async () => judge({ ...await heldTalk('floor:logo'),
+  // asked again and answered: ruled, not yet built on, nothing spent
+  return { back: async () => {
+      const t = await heldTalk('floor:logo');
+      await judge({ ...t, turns: t.turns.filter((x) => !x.refusal
+        && x.kind !== 'event') });
+    },
+    stop: async () => judge({ ...await heldTalk('floor:logo'),
       stands: false, stopped: { at: 'now' } }),
     hold: async () => judge(await heldTalk('floor:logo')),
     close: async () => judge({ ...await heldTalk('floor:logo'),

@@ -41,6 +41,9 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A held talk asked again where its time has come (10 minutes, an
+   * hour, then every six); the talk as it now is. */
+  back?: (t: MarketingTalk, at: string) => Promise<MarketingTalk>;
 };
 export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */
@@ -336,6 +339,10 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   Promise<MarketingTalk | undefined> {
   let was = await shelf.get(v.id);
   let read: MarketingTalkVerdict | null = v;
+  if (was !== undefined && seats?.back && stuck(was)) {
+    was = await seats.back(was, v.at);
+    await shelf.put(was);
+  }
   if (was !== undefined && seats !== undefined) {
     const got = await makersWord(was, v, seats, shelf.put);
     was = got.t;
