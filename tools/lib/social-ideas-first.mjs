@@ -12,7 +12,7 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, bossTalk } from './talk-seat.mjs';
 
@@ -187,8 +187,9 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {
+    const why = [failedTries(talk), left].filter(Boolean).join('; ');
     throw new Error(`talk ${id}: the buyer's ruling is not met or not `
-      + `confirmed; no line is handed on${left ? `: ${left}` : ''}`);
+      + `confirmed; no line is handed on${why ? `: ${why}` : ''}`);
   }
   const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
   // a run taken up at the ruling has no pick yet: the buyer is asked
