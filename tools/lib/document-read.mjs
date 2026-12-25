@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { modelOfAgent }
-  from './agent-model.mjs';
+  from './seat-model.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 

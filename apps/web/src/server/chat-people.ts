@@ -11,7 +11,7 @@ import {
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
 import type { SheetAsk } from "../../../../tools/lib/document-sheet.mjs";
-import { modelOfAgent } from "../../../../tools/lib/agent-model.mjs";
+import { modelOfAgent } from "../../../../tools/lib/seat-model.mjs";
 import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)

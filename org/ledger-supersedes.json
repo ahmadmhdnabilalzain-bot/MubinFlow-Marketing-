@@ -386,13 +386,11 @@
   },
   "4wn": {
    "by": [
-    "5ca"
+    "5ca",
+    "5dj"
    ],
-   "gone": [
-    "AED 5,000",
-    "AED 8,000"
-   ],
-   "why": "no price is set until the builds are done"
+   "gone": "all",
+   "why": "12 and 24 pieces a month; no price is set"
   },
   "4in": {
    "by": [

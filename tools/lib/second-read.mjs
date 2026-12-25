@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
 
