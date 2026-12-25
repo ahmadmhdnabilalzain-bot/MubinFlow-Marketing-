@@ -1099,7 +1099,7 @@
   },
   {
    "name": "the old website order records",
-   "pending": "goes with merge 3",
+   "pending": "goes with the clean-up",
    "paths": [
     "jobs/mubinflow-ae-site/", "jobs/fixtures-own-site/"
    ],
