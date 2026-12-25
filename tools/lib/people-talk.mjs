@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
-  talkFor, talksAt, talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, askedTwice, doorSeats, settleSoFar, spokeOf, talkFor,
+  talksAt, talksUnder, filedAs, TalkWaits, versionTag }
+  from './talk-seats.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';

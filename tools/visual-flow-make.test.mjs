@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
+import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
 import { councilCommand } from './lib/visual-flow-council.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
@@ -388,14 +389,31 @@ test('4rd: the final seat returning it holds the document, filed with '
   const order = read(w.file);
   const steps = [...returnsTo(order, 3),
     submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
-    signs('demo-bakery', 'client-brief', 'return', 4)];
+    signs('demo-bakery', 'client-brief', 'return', 4),
+    // no run is left: each open talk goes up, is ruled and is had
+    says('REJECT: it is not used.'), says('I have it.'), says('Had.'),
+    says('REJECT: it is not used.'), says('I have it.'), says('Had.')];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);
-  assert.match(b.out, /make-held: managing-director, the final seat/);
+  assert.match(b.out, /make-held: managing-director ruled client-brief/);
   assert.doesNotMatch(b.out, /a person decides/);
   assert.deepEqual(read(w.file).records.filter((r) =>
     r.artifact === 'client-brief'), []);
+  assert.deepEqual(orderTalkProblems(read(w.file)), []);
+});
+
+test('an order stopped from outside keeps the sign-off talk open on the '
+  + 'order, and cannot close', async () => {
+  const w = await withRead('stopped');
+  const order = read(w.file);
+  // the maker's mending run is never answered
+  const b = await run('make', w.file, 'client-brief', w.o, inOrder(
+    submits(briefInput(order)),
+    signs('demo-bakery', 'client-brief', 'return')));
+  assert.equal(b.code, 1);
+  assert.match(orderTalkProblems(read(w.file)).join(),
+    /client-brief\/sign-off\/account-manager: .* not confirmed/);
 });
 
 test('a brand is not translated (LEDGER 4pu): the Arabic name is in '

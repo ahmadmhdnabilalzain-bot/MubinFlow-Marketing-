@@ -3,6 +3,7 @@
 // results read attach to them, the next order's agents read the history,
 // a repeated idea or picture is refused. Run under tsx by
 // tools/client-memory-wiring.test.mjs; prints one line of JSON.
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,7 +37,7 @@ function seams(writes, perf, bytes, seen) {
     write: async (b) => { seen.write.push(b); return [queue.shift()]; },
     repair: async (b, p, why) => { seen.repair.push(why);
       return queue.shift() ?? p; },
-    seat: async (b) => { seen.seat.push(b); return { ok: true }; },
+    seat: async (b) => { seen.seat.push(b); return SEAT_YES; },
     revise: async (_b, p) => p };
   return socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram', memory: true,

@@ -1,3 +1,4 @@
+import { marketingFiling } from "./toolhost-types";
 // A move on a stored document, applied through the status machine:
 // the facts it needs are read in the transaction, and the document is
 // replaced there. Nothing here decides who may move it: the engine does.
@@ -95,7 +96,7 @@ export async function marketingMoveStored(env: MarketingToolEnv,
   also?: (tx: MarketingStoreOps, before: Doc, after: MarketingEnvelope) =>
     Promise<ReturnType<typeof marketingRefuse<string>> | null>) {
   const { ports, run } = env;
-  return ports.store.transaction(run.client, async (tx: MarketingStoreOps) => {
+  return marketingFiling(env, async (tx: MarketingStoreOps) => {
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);

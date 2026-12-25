@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
 import { receiptFaults } from './social-receipt.mjs';
+import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { against } from './talk-ruling.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
@@ -118,6 +120,12 @@ const stood = (artifact, at, life, runs) => ({ runs, why: at
 export const currentOf = (doc, life) => doc && doc.record.envelope.version
   > (life.after ?? 0) ? doc : undefined;
 
+const readAgain = (artifact, life, doc, base, deps) => {
+  const { back } = returnedOf(doc.record.envelope, life.signer);
+  return secondRead({ artifact, life, doc, base, deps,
+    reasons: [...back.notes, ...back.blocking] });
+};
+
 /** The maker's runs and the signer's, over the product store; the
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
@@ -129,6 +137,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let revised = false;
   let returns = 0;
   let limit = MAX_RUNS;
+  let raised = false;
   const talk = makeTalks(w, artifact, life.prod, base, deps);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
@@ -163,15 +172,24 @@ export async function makeDoc(w, artifact, first, base, deps) {
       }
     }
     if (!next || runs.length >= limit) {
-      if (at !== 'changes-requested' || !deps.secondRead) {
+      if (at !== 'changes-requested') {
         return stood(artifact, at, life, runs);
       }
-      const { back: why } = returnedOf(doc.record.envelope, life.signer);
-      const read = await secondRead({ artifact, life, doc, base, deps,
-        reasons: [...why.notes, ...why.blocking] });
-      if (read.why) return { runs, why: read.why };
-      // one remake and one reading by the same signer, at the same bar
-      next = read.next;
+      const read = deps.secondRead
+        ? await readAgain(artifact, life, doc, base, deps)
+        : stood(artifact, at, life, runs);
+      if (read.next) {
+        // one remake and one reading by the same signer, at the same bar
+        next = read.next;
+      } else {
+        // our own rounds are spent: the open talks are ruled, and the
+        // ruler of the signer's talk reads one more version, once
+        const up = raised ? {} : await talk.spent(life.signer, doc);
+        if (!up.ruler) return { runs, why: up.why ?? read.why };
+        raised = true;
+        life = { ...life, signer: up.ruler };
+        next = nextOf(doc, life);
+      }
       limit = runs.length + 2;
       returns = 0;
     }
@@ -400,6 +418,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     extra: council?.problems ?? (SITE_DOCS.includes(artifact)
       ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
+  const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
+    jobNumber: opts['job-number'], seat: deps.seat });
+  if (unheard) return refuse([unheard]);
+  order.talks = deps.read(fileName).talks;
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
   if (arabicKept(order.names)) order.names.arKept = true;
@@ -412,6 +434,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   w.usageJob = opts['job-number'];
   try {
     const base = baseOf(order, opts, d, artifact);
+    const refused = against(order.talks, `${artifact}@${life?.after}`);
+    if (refused.length) {
+      base.shared += '\n\nThe version on file does not stand. Answer this '
+        + `in the new version:\n${refused.join('\n')}`;
+    }
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {

@@ -1,5 +1,5 @@
 // A bare verdict is nobody's words (LEDGER 4rd): the seat is asked again,
-// three askings in all, then the matter is held and nothing goes back
+// two askings in all (4k), then the matter is held and nothing goes back
 // empty.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,7 +39,7 @@ test('a return with no reason is asked again, the ask saying a reason is '
   assert.deepEqual(sent, [['the story is thin']]);
 });
 
-test('a seat that never gives a reason: three askings, then held, nothing '
+test('a seat that never gives a reason: two askings, then held, nothing '
   + 'sent back and no talk holds its bare verdict', async () => {
   let asks = 0;
   const sent = [];
@@ -49,7 +49,7 @@ test('a seat that never gives a reason: three askings, then held, nothing '
     ask: async (i) => side(i) ?? (asks += 1, { verdict: 'return',
       reasons: [' '] }) });
   assert.equal(r.status, 'held');
-  assert.equal(asks, 3);
+  assert.equal(asks, 2);
   assert.deepEqual(sent, []);
   assert.deepEqual(talks, []);
   assert.equal(r.records.at(-1).to, 'account-manager');
@@ -66,7 +66,7 @@ test('a consulted seat that gives no reason is asked again, then held',
         consult: { seat: 'copywriter', question: 'tone?' } };
     } });
     assert.equal(r.status, 'held');
-    assert.equal(consults, 3);
+    assert.equal(consults, 2);
     assert.ok(!talks.some((t) => t.turns.some((x) => x.text === 'return')));
   });
 

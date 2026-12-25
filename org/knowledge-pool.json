@@ -844,27 +844,27 @@
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130074
+   "bytes": 6130097
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523677
+   "bytes": 10523700
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571381
+   "bytes": 6571404
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167458
+   "bytes": 11167481
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173745
+   "bytes": 10173768
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 433224
+   "bytes": 433247
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -29669,9 +29669,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "6ddbb6f9f9905fee",
+     "2e3ff4253db35633",
      "order-steps",
-     14766
+     14789
     ],
     "checklists": {
      "monthly-review-checks.md": [

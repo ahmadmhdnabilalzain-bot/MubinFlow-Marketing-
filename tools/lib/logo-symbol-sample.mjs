@@ -62,9 +62,8 @@ export const standInSymbols = (root) => ({
   judge: async () => ({ verdict: 'approve',
     reasons: ['ready to judge (4oj): not judged by an agent'] }),
   read: async () => '',
-  letter: (name) => letterName({ ...name,
-    judge: async () => ({ ok: true,
-      reasons: ['ready to judge (4oj): not judged by an agent'] }),
+  letter: (name) => letterName({ ...name, judge: async () => ({
+    ok: true, reasons: ['ready (4oj): not judged by an agent'] }),
     ask: async (task) => JSON.stringify({
       choice: /^([a-z]+-(?:\d+|all)):/m.exec(task)[1],
       why: 'the stand-in choice of the dry run' }) }),

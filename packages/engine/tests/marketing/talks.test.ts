@@ -148,6 +148,21 @@ describe("a talk whose task is cancelled", () => {
     expect(t.ruler).toBeDefined();
     expect(marketingTalkWaits(t)).toEqual([t.ruler]);
   });
+  it("is a fact of the code, and only the seat's own words are a turn",
+    () => {
+      const said = ok(marketingTalkCancel(opened(), "project-manager",
+        "The client withdrew.", AT));
+      expect(said.cancelled).toEqual(
+        { by: "project-manager", at: AT, after: 1 });
+      expect(said.turns.map((x) => x.text).slice(1))
+        .toEqual(["The client withdrew."]);
+      const silent = ok(marketingTalkCancel(opened(), "project-manager",
+        undefined, AT));
+      expect(silent.turns).toHaveLength(1);
+      expect(marketingTalkWaits(silent)).toEqual(["copywriter"]);
+      expect(ok(marketingTalkAgain(silent, "copywriter", "Why?", AT))
+        .state).toBe("open");
+    });
   it("leaves an ended talk alone", () => {
     const done = ok(marketingTalkConfirm(
       ok(marketingTalkAnswer(opened(), "creative-director", "Yes.", AT)),

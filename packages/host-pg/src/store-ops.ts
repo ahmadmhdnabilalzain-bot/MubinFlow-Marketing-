@@ -3,7 +3,9 @@
 // handle of a transaction (the transaction's connection, the lock
 // already held). Each decision is the in-memory Store's.
 import {
-  marketingCopy, marketingOk, marketingUpgradeStored,
+  marketingCopy, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
+  marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  marketingUpgradeStored,
   type MarketingCollection,
   type MarketingStoreOps, marketingValidRange,
 } from "@payroll/marketing/marketing";
@@ -80,6 +82,15 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       return row ? asRecord(row.record) : null;
     });
     if (bad2) return bad2;
+    if (marketingTalkEmpty(c, k.record)) {
+      return no("invalid-record", MARKETING_TALK_EMPTY);
+    }
+    const talk = version === null
+      ? marketingTalkNamed(c, k.record) : undefined;
+    if (talk !== undefined
+      && !(await db.run(S.recGet, "consult", talk)).rows[0]) {
+      return no("invalid-record", MARKETING_TALK_UNHELD);
+    }
     // no unique key to look for: one statement tries the write, and a
     // refusal is only then looked into
     if (cols.unique === null) {

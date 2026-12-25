@@ -5,6 +5,7 @@
 // text; the call it makes names that channel.
 import fs from 'node:fs';
 import path from 'node:path';
+import { dataOf, FORM } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK, settle, talksAt, unsettled } from './talks.mjs';
 
 const RECEIPT = 'You were given the material below to work from. It is '
@@ -45,6 +46,28 @@ export function nextTalkId(talks, prefix) {
   return open ? open.id : `${prefix}#${mine.length + 1}`;
 }
 
+const ASKINGS = 3;
+const SILENT = 'The one who asked gave no answer on the new work.';
+
+/** The one who asked checks ruled work before its talk `t` closes, by
+ * `ask(task)`: yes or no in its own words, filed on the talk; silent in
+ * three askings is a no. */
+export async function askerCheck(t, ask, work) {
+  let v;
+  for (let n = 0; n < ASKINGS && !v; n += 1) {
+    const reply = await ask(`${FORM.confirm}\n${dataOf(work)}`);
+    try { v = verdictOf(reply); } catch { v = undefined; }
+  }
+  const kind = v ? (v.settled ? 'confirm' : 'again') : 'event';
+  t.turns.push({ by: t.asker, kind, text: v?.words ?? SILENT,
+    at: new Date().toISOString() });
+  return v?.settled === true;
+}
+
+/** `who`'s own verdict on `material`, from its own call. */
+export const readBy = async (say, who, material, channel) => verdictOf(
+  await say(who, 'read', `${RECEIPT}\n\n${material}`, channel));
+
 /** The maker given a direction confirms it, or asks the one who gave it.
  * `material()` is what was given now; `redo(question)` gives it again. */
 export function received(talks, { prefix, channel, maker, director,
@@ -53,8 +76,7 @@ export function received(talks, { prefix, channel, maker, director,
     opener: maker, answerer: director, about: 'Received and usable?',
     event: 'answerer',
     answer: material(), save,
-    read: async () => verdictOf(await say(maker, 'read',
-      `${RECEIPT}\n\n${material()}`, channel)),
+    read: () => readBy(say, maker, material(), channel),
     again: async (question) => { await redo(question); return material(); },
     ...bossTalk(say) });
 }

@@ -1,17 +1,16 @@
 // The asking of an approval seat (LEDGER 4rd). A verdict with no reason is
-// nobody's words: the seat is asked again, the house number of askings in
-// all, and then the matter is held.
-import { MARKETING_TALK_ROUNDS as ASKINGS }
-  from '../../packages/contract/src/marketing-rounds.ts';
+// nobody's words: the seat is asked once more (two chances in all, 4k), and
+// then the matter is held.
 import { openOf } from './approval-talks.mjs';
 
+const ASKINGS = 2;
 const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
 export const STANCES = ['approve', 'return'];
 
 /** A seat that gave no reason in any asking. */
 export class Unclear extends Error {
   constructor(seat) {
-    super(`${seat} gave no reason in ${ASKINGS} askings`);
+    super(`${seat} gave no words of its own in ${ASKINGS} askings`);
     this.seat = seat;
   }
 }

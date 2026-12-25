@@ -18,6 +18,7 @@ const put = (file, text) => {
   fs.writeFileSync(file, text);
   return file;
 };
+
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'spent-'));
 const whole = (t, proceed) => {

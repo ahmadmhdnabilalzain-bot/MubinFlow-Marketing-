@@ -19,7 +19,8 @@ import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had,ruled } from './lib/had-testkit.mjs';
+import { FORM } from './lib/talk-say.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -115,6 +116,7 @@ async function run(reads, more = {}) {
   const asked = [];
   const read = [];
   let n = 0;
+  let ruledOn = '';
   const d = { model: 'm',
     image: async (a) => { sent.push(a); return { png: PNG,
       costUsd: 0.1 }; },
@@ -124,12 +126,22 @@ async function run(reads, more = {}) {
         return standInWriter(q);
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
-        return { text: ruled('The card goes without the picture.', false) };
+        ruledOn = q.task;
+        return { text: JSON.stringify({ stands: more.stands === true,
+          words: 'decided by the manager' }) };
       }
       if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
+      if (q.task.startsWith(FORM.confirm)) {
+        return { text: '{"settled":false,"words":"it is still wrong"}' };
+      }
+      if (q.task.startsWith('The reader holds')) {
+        return { text: 'The lettering is what I could make.' };
+      }
       read.push(q.files.map((f) => f.name));
+      const more1 = Array.isArray(more.read)
+        ? more.read[Math.min(n, 1)] : more.read;
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
-        lines: reads[Math.min(n++, reads.length - 1)] }) };
+        ...more1, lines: reads[Math.min(n++, reads.length - 1)] }) };
     } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
@@ -139,7 +151,11 @@ async function run(reads, more = {}) {
   const file = path.join(out, `talks-${card.id}.json`);
   const talks = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  return { row, sent, asked, read, talks, dir: path.join(out, card.id) };
+  const again = () => previewCard({ ...card, planId: 'call-1' }, { out,
+    order: { brand: { logo: {
+      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
+  return { row, sent, asked, read, talks, again, out, ruledOn,
+    dir: path.join(out, card.id) };
 }
 
 test('references go with the call; one remake fixes it', async () => {
@@ -163,7 +179,7 @@ test('a refusal is a talk the reader confirms in its words', async () => {
   assert.equal(t.state, 'confirmed');
   assert.deepEqual([t.asker, t.to],
     ['quality-reviewer', 'generation-specialist']);
-  assert.match(t.turns[0].text, /Event: .*headline/);
+  assert.match(t.turns[0].text, /"lines"/);
   assert.equal(t.turns.at(-1).by, 'quality-reviewer');
   assert.match(t.turns.at(-1).text, /"lines"/);
 });
@@ -172,16 +188,46 @@ test('a picture that passes first opens no talk', async () => {
   assert.deepEqual((await run([good])).talks, []);
 });
 
-test('still wrong: three rounds, the manager rules, held', async () => {
+test('a reader who refuses for ever costs exactly two', async () => {
   const r = await run([good.slice(1)]);
-  const kinds = r.talks[0].turns.map((x) => x.kind);
-  assert.equal(kinds.filter((x) => x === 'again').length, 3);
-  assert.equal(kinds.filter((x) => x === 'ruling').length, 1);
-  assert.equal(kinds.filter((x) => x === 'confirm').length, 2);
+  const [t] = r.talks;
+  const of = (kind) => t.turns.filter((x) => x.kind === kind);
+  assert.equal(of('again').length, 3);
+  assert.equal(of('ruling').length, 1);
+  assert.equal(of('confirm').length, 2);
+  // what code found is an event, never the reader's words
+  assert.match(of('event')[0].text, /headline/);
+  assert.doesNotMatch(of('ask')[0].text, /Event:|held to/);
   assert.equal(r.row.outcome, 'held');
-  assert.equal(r.row.ruled, true);
-  assert.equal(r.sent.length, 4);
-  assert.match(r.row.reasons[0], /headline/);
+  assert.match(r.row.reasons.join(), /headline.*ruled: decided/);
+  for (let n = 0; n < 2; n += 1) {
+    assert.equal((await r.again()).outcome, 'held');
+  }
+  assert.equal(r.sent.length, 2);
+});
+
+test('the manager lets the better picture stand', async () => {
+  const r = await run([good], { stands: true, read: [
+    { faults: ['the hand is soft'] },
+    { faults: ['the hand is soft', 'the light is flat'] }] });
+  assert.equal(r.row.outcome, 'passed');
+  assert.deepEqual(r.row.reasons, []);
+  assert.equal(r.sent.length, 2);
+  const kept = JSON.parse(fs.readFileSync(
+    path.join(r.out, 'pictures-c1.json'), 'utf8'));
+  assert.equal(kept.pictures.length, 2);
+});
+
+test('a stop between passes buys no third picture', async () => {
+  const r = await run([good.slice(1)]);
+  // as a run that died after the second picture leaves it
+  fs.rmSync(path.join(r.out, 'talks-c1.json'));
+  const file = path.join(r.out, 'pictures-c1.json');
+  const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+  delete kept.verdict;
+  fs.writeFileSync(file, JSON.stringify(kept));
+  await r.again();
+  assert.equal(r.sent.length, 2);
 });
 
 test('the writer call is the render\'s plan id', async () => {
@@ -260,4 +306,33 @@ test('our own site shows a real screen of every product', () => {
     ['broker-home', 'marketing-dashboard', 'projects-project-home']);
   assert.deepEqual(got('a phone with the real client claims screen'),
     ['client-claims', 'marketing-approvals', 'projects-project-home']);
+});
+
+test('no ruling lifts what code holds against a picture', async () => {
+  for (const [lines, why] of [
+    [[...good, 'DET Licence No. 1633999'], /1633999.*records/],
+    [[...good, 'Better than Salesforce'], /another company.*Salesforce/],
+    [[...good, 'AED 99'], /price/], [[...good, 'Smart AI'], /"AI"/],
+    [good.slice(1), /headline.*not exact/]]) {
+    const r = await run([lines], { stands: true });
+    assert.equal(r.row.outcome, 'held', String(why));
+    assert.match(r.row.reasons.join(), why);
+    assert.equal(r.sent.length, 2);
+    // the manager is told before the ruling, as an event
+    assert.match(r.ruledOn, /no ruling lifts.*held/s);
+  }
+});
+
+test('a ruling lets through only what the reader judged', async () => {
+  const r = await run([good], { stands: true,
+    read: { faults: ['the hand is soft'] } });
+  assert.equal(r.row.outcome, 'passed');
+  assert.deepEqual(r.row.reasons, []);
+});
+
+test('the picture code does not hold is the one shown', async () => {
+  // the first has one held fault; the second only the reader's two
+  const r = await run([[...good, 'AED 99'], good], { stands: true,
+    read: [{}, { faults: ['the hand is soft', 'the light is flat'] }] });
+  assert.equal(r.row.outcome, 'passed');
 });

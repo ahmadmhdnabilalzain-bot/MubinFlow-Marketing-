@@ -14,7 +14,8 @@ const AGENTS = JSON.parse(fs.readFileSync(new URL('../org/org.json',
 const run = (o = {}) => writeBrief({ id: 'x:logo-brief', agents: AGENTS,
   facts: { name: 'Demo Bakery' }, write: async () => ({}),
   generate: async () => ({ content: 'A bakery.', held: o.held }),
-  seat: async (q) => ({ verdict: o.verdict ?? 'approve', reasons: ['ok'],
+  seat: async (q) => ({ verdict: o.verdict ?? 'approve',
+    reasons: ['It states the facts of the intake.'],
     by: q.seat }) });
 
 test('stops while review is held', async () => {

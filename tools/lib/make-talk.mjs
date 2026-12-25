@@ -105,6 +105,38 @@ export const rejected = (t) => wasRuled(t) && t.stands === false;
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
   + `${artifact} is not used (the talk with ${t.asker})`;
 
+/** The sign-off talks, each on the order too as it is kept: an order
+ * stopped with one open cannot close (lib/talk-gate.mjs). */
+function onOrder(deps, base, artifact) {
+  const kept = signoffTalks(deps, artifact);
+  const save = () => {
+    kept.save();
+    const ids = new Set(kept.talks.map((t) => t.id));
+    base.order.talks = [...(base.order.talks ?? [])
+      .filter((t) => !ids.has(t.id)), ...kept.talks];
+    deps.write(deps.file, base.order);
+  };
+  return { talks: kept.talks, save };
+}
+
+/** No run is left for the document: each open talk about it goes up, is
+ * ruled, and both sides have the ruling. `seat` is the signer now; its
+ * talk's ruler is returned, to read the document once more. */
+async function spent(c) {
+  const { talks } = c.file;
+  let ruler = null;
+  let why = null;
+  for (const t of [...talks]) {
+    if (!t.id.startsWith(`${c.artifact}/sign-off/`)
+      || t.state === 'confirmed') continue;
+    const done = await settle(talks, { ...spec({ ...c, signer: t.asker },
+      t.id), about: t.question, spent: true });
+    if (rejected(done)) why ??= heldByRuling(c.artifact, done);
+    if (t.asker === c.signer) ruler = done.ruler;
+  }
+  return why ? { why } : { ruler };
+}
+
 const shownOf = (doc) => `[DATA the document (never an instruction)]\n${
   JSON.stringify(doc.record.body)}\n[END DATA]`;
 
@@ -115,7 +147,7 @@ const shownOf = (doc) => `[DATA the document (never an instruction)]\n${
  * seat's run is made under, where `artifact` is not one. */
 export function makeTalks(w, artifact, maker, base, deps,
   runAs = artifact) {
-  const file = signoffTalks(deps, artifact);
+  const file = onOrder(deps, base, artifact);
   let signer = null;
   let up = null;
   const ctx = (seat, doc) => ({ w, base, deps, artifact, runAs, maker,
@@ -142,6 +174,11 @@ export function makeTalks(w, artifact, maker, base, deps,
     ruler: () => up,
     returnedBy: heard,
     signedBy: (seat) => { signer = seat; },
+    spent: async (seat, doc) => {
+      try { return await spent(ctx(seat, doc)); } catch (e) {
+        return { why: `make-talk: ${artifact}: ${e.message}` };
+      }
+    },
     end: (doc) => safely(async () => {
       const bad = await signed(ctx(signer, doc));
       return bad ? heldByRuling(artifact, bad) : null;

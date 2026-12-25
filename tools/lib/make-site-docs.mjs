@@ -39,7 +39,7 @@ const BUILDERS = { 'website-brief': websiteBrief,
   'website-copy': websiteCopy };
 
 export const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
-  jobsRoot: deps.jobsRoot, ask: deps.ask, seat: deps.seat,
+  jobsRoot: deps.jobsRoot, ask: deps.ask, seat: deps.seat, file: deps.file,
   loop: deps.loop, save: () => deps.write?.(deps.file, order),
   cacheDir: path.join(dirOf(deps.file), 'docs',
     'site-cache'),
@@ -85,7 +85,7 @@ async function ensureBuilt(w, order, artifact, base, deps) {
     facts.pages.filter((p) => missingLegal(facts, p)));
   if (left.length > 0) return { bad: left };
   const { faults } = await submitBuilt(w, artifact, built.document, base,
-    back?.version, old ? e.version : 0);
+    back?.version, old ? e.version : 0, ctx);
   if (faults.length > 0) return { bad: faults.map((f) =>
     `make-check: ${f}`) };
   if (back) await answerReturns(ctx, facts, { artifact, points,

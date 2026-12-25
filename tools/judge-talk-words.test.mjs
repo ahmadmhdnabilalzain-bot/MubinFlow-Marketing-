@@ -15,10 +15,11 @@ import os from 'node:os';
 import { mediaTalk } from './lib/media-talk.mjs';
 import { pairTalk } from './lib/pair-talk.mjs';
 import path from 'node:path';
+import { had } from './lib/had-testkit.mjs';
 
 const maker = (t) => t.turns.filter((x) => x.by === t.to
   && x.kind !== 'confirm').map((x) => [x.kind, x.text]);
-const up = upSeats(async () => 'I have it.');
+const up = upSeats(async () => had('I have it.'));
 
 test('the designer answers in the reason it gave', async () => {
   const [first, second] = options('inter', 'Zaytoon');
@@ -28,7 +29,7 @@ test('the designer answers in the reason it gave', async () => {
   let looked = 0;
   const got = await letterName({ name: 'Zaytoon', face: 'inter', talks, up,
     judge: async () => ((looked += 1) > 1
-      ? { ok: true, reasons: ['it keeps both letters'] }
+      ? { ok: true, reasons: ['reads at once'] }
       : { ok: false, reasons: ['thin'] }),
     ask: async () => {
       const [pick, why] = picks.shift();

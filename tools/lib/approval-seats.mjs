@@ -13,9 +13,10 @@ const ACTIONS = ['judge:strategy'];
 
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
-  + '"question":"..."}}. "consult" is only for verdict consult.';
+  + '"question":"..."}}. "consult" is only for verdict consult. "reasons" '
+  + 'is never empty: say why in your own words, on an approve too.';
 const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
-  + '"reasons":["..."]}.';
+  + '"reasons":["..."]}. "reasons" is never empty: your own words.';
 const SAY = 'Reply with JSON only: {"words":"<one or two plain '
   + 'sentences>"}.';
 const DONE = 'Reply with JSON only: {"done":true|false,"words":"<what you '
