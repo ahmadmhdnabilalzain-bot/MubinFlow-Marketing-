@@ -44,9 +44,9 @@ export async function sendTwinsBack(order, cards, d, rec) {
   return swap(cards, got);
 }
 
-const score = async (order, cards, sheet, d, rec, prior) => {
+const score = async (order, cards, sheet, d, rec, prior, notes) => {
   if (!cards.length) return { kept: [], below: [] };
-  const got = await rankCards(order, cards, sheet.text, d, prior);
+  const got = await rankCards(order, cards, sheet.text, d, prior, notes);
   rec.costUsd += got.costUsd;
   return got;
 };
@@ -65,10 +65,10 @@ async function rescored(order, ranked, sheet, d, rec) {
     .map((x) => [x.card.id, x.scores.why]));
   const cards = await adjusted(order, ranked.map((x) => x.card), why, d,
     rec);
-  const got = await score(order, cards, sheet, d, rec);
+  const got = await score(order, cards, sheet, d, rec, undefined, why);
   const out = await talkCards(ranked, why, { cards, got }, {
     adjust: (now, notes) => adjusted(order, now, notes, d, rec),
-    score: (now, prior) => score(order, now, sheet, d, rec, prior),
+    score: (now, prior) => score(order, now, sheet, d, rec, prior, why),
   }, { ...d, writerOf: seatOf(d.models) }, rec.talks ??= []);
   rec.judgeDropped.push(...out.dropped);
   return out.kept;

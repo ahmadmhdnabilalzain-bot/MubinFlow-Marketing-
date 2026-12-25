@@ -210,6 +210,13 @@ function standInRead(task) {
   return JSON.stringify(got);
 }
 
+/** The ranker's yes on a card shown with its own note. */
+function confirmed(task, letter) {
+  const card = task.split(`\n[${letter}]\n`)[1]?.split('\n\n')[0] ?? '';
+  return card.includes('\nYour note on it: ') ? { confirmation:
+    { confirmed: true, words: 'The note is answered.' } } : {};
+}
+
 /** The stand-in `ask`: answers by the kind of call it is given. */
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
@@ -247,7 +254,7 @@ export const standInAsk = (order) => async (q) => {
   const letters = [...q.task.matchAll(/^\[([A-Z])\]$/gm)].map((m) => m[1]);
   const scores = Object.fromEntries(letters.map((l, i) => [l, {
     reads: 5, hero: 5, whole: 5, differs: 5 - (i % 3 === 2),
-    builds: 4, why: `stand-in score ${l}` }]));
+    builds: 4, why: `stand-in score ${l}`, ...confirmed(q.task, l) }]));
   const pairs = letters.flatMap((b, j) => letters.slice(0, j)
     .map((a) => ({ a, b, same: false })));
   return { text: JSON.stringify({ scores, pairs }), costUsd: 0, model };
