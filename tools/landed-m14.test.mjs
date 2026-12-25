@@ -1,5 +1,6 @@
 // Unit M14 (conversion, strategy, performance craft): the exams keep
 // their floor.
+// Run: lab/w-services-landed/landed-m14.txt
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

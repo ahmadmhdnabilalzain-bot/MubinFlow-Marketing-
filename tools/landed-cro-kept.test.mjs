@@ -1,5 +1,6 @@
 // Conversion exams kept after the five services: each old file keeps the
 // questions whose key still stands, word for word; the count is its floor.
+// Run: lab/w-services-landed/landed-cro-kept.txt
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
