@@ -38,33 +38,72 @@ m14: main's pages for choosing a research method, the test platform,
 consent and test branches, prototype tests and UAE benchmarks left with
 their packs of work, so those subjects are gone.
 
-## CRO exam files that stay gone
+## CRO exam files
 
 The agent now has one job: check each page before the client approves a
-website. "Held" counts questions that named only pages the agent still
-has. Several of those pages were rewritten for the new job. The new m14
-exam asks at least one question on every page the agent has.
+website. 16 exam files (322 questions) had left. 67 of them named only
+pages the agent still has. Each was read against its page: 35 are back,
+word for word, in their old files; 32 stay out. Main had no test on
+these files; `tools/landed-cro-kept.test.mjs` now holds each floor.
 
-| File (.md) | Count | Held | Reason |
-|---|---|---|---|
-| d16-questions | 16 | 7 | depth exam: test tools, funnels |
-| d38-questions | 35 | 12 | depth exam: analytics, tests |
-| d38-questions-2 | 35 | 17 | depth exam: tests, payments |
-| d38-questions-3 | 24 | 7 | depth exam: surveys, research |
-| d62-questions | 20 | 4 | depth exam: chat tracking, tests |
-| d62-questions-2 | 23 | 3 | depth exam: tools, research |
-| d85-questions | 9 | 5 | analytics and tool set-up |
-| f5-questions | 19 | 0 | research panels, test engineering |
-| f5-questions-2 | 21 | 0 | research panels, test engineering |
-| j8-questions | 20 | 0 | test statistics |
-| j8-questions-2 | 20 | 0 | test statistics, test programme |
-| questions-bar | 21 | 12 | earlier job, incl. split tests |
-| questions-growthbook-f6 | 10 | 0 | a test tool |
-| questions-tools | 18 | 0 | test and recording tools |
-| questions-tools-2 | 18 | 0 | test and recording tools |
-| senior-website-questions | 13 | 0 | tests on live sites, demo funnel |
+| File (.md) | On main | Back (floor) |
+|---|---|---|
+| d16-questions | 16 | 2 |
+| d38-questions | 35 | 10 |
+| d38-questions-2 | 35 | 13 |
+| d62-questions | 20 | 2 |
+| d62-questions-2 | 23 | 1 |
+| questions-bar | 21 | 7 |
 
-16 files, 322 questions, 67 of them held.
+### Of the 67, the 32 that stay out
+
+| Question | Reason |
+|---|---|
+| d16 Q8, Q9 | page rewritten: research is by task-visitor runs |
+| d16 Q13 | page rewritten: multi-step now from 8 fields, not 6 |
+| d16 Q14 | page rewritten: no test ranking on it now |
+| d16 Q15 | repeat of m14 Q18 |
+| d38 Q18 | page rewritten: 24 by 24 size no longer stated |
+| d38 Q31 | repeat of m14 Q37 |
+| d38 Q42 | repeat of m14 Q38 |
+| d38 Q48 | page rewritten: no drop-in-conversion check |
+| d38 Q60 | page rewritten: 24 by 24 size no longer stated |
+| d38 Q67 | repeat of d38 Q45, which is back |
+| d38 Q73 | page rewritten: no order of evidence now |
+| d38 Q74 | page rewritten: a finding no longer needs a date |
+| d38 Q85 | repeat of d38 Q51, which is back |
+| d38 Q86 | repeat of m14 Q38 |
+| d38 Q92, Q93, Q94 | page rewritten: tools left the page |
+| d62 Q8 | repeat of m14 Q16 |
+| d62 Q10 | outside the job: traffic figures |
+| d62 Q25 | outside the job: advert Quality Score |
+| d62 Q32 | page rewritten: the sweep figures left |
+| d85 Q1, Q2, Q3, Q8, Q9 | page rewritten: tools left the page |
+| bar Q6 | page rewritten: 24 by 24 size no longer stated |
+| bar Q9 | repeat of m14 Q21 |
+| bar Q15 | page rewritten: review now runs the Arabic gate |
+| bar Q16 | page rewritten: no reader count now |
+| bar Q17 | outside the job: conversion log after launch |
+
+Three are "outside the job" although their words are still on the page.
+
+### Files with nothing kept
+
+| File (.md) | Count | Reason |
+|---|---|---|
+| d38-questions-3 | 24 | 7 judged above; rest analytics, research |
+| d85-questions | 9 | tool set-up; those tools left |
+| f5-questions | 19 | research panels, test engineering |
+| f5-questions-2 | 21 | research panels, test engineering |
+| j8-questions | 20 | test statistics |
+| j8-questions-2 | 20 | test statistics, test programme |
+| questions-growthbook-f6 | 10 | a test tool |
+| questions-tools | 18 | test and recording tools |
+| questions-tools-2 | 18 | test and recording tools |
+| senior-website-questions | 13 | tests on live sites, demo funnel |
+
+In the six files that are back, the questions not listed above asked
+about pages that left the agent.
 
 ## Gemini unit d27
 

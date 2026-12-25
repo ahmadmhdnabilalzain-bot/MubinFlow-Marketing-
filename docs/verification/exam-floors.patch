@@ -1,7 +1,7 @@
-From def1d22e5d28ad8e87ffe5f55a7b057f02840ae0 Mon Sep 17 00:00:00 2001
+From ca1dae8a4a488d9a8edf14c97a479ae114e265e8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 09:13:45 +0000
-Subject: [PATCH 1/2] Exam floors back: new questions for the removed ones
+Subject: [PATCH 1/3] Exam floors back: new questions for the removed ones
  [skip ci]
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
@@ -1468,10 +1468,10 @@ index 4edd4a201c..897bcbe33e 100644
 2.43.0
 
 
-From dbde53019063ff0fc955328e8d68feb6d309de13 Mon Sep 17 00:00:00 2001
+From 7ec16b53281b5ae78cfa6282f44783ee55534f04 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 09:16:24 +0000
-Subject: [PATCH 2/2] Conversion exam: written for the agent's one job [skip
+Subject: [PATCH 2/3] Conversion exam: written for the agent's one job [skip
  ci]
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
@@ -1875,6 +1875,344 @@ index 10219f915b..ad7c9ac208 100644
      const n = (k) => heads.filter((h) => h.includes(`(${k})`)).length;
      assert.ok(n('selection') >= 6, 'selection questions');
      assert.ok(n('expert') * 3 >= heads.length - 1, 'expert depth');
+-- 
+2.43.0
+
+
+From aa8d091a787fcd0f16ec9eda023d690beab11c7b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 09:23:04 +0000
+Subject: [PATCH 3/3] Conversion exams: kept questions back, with their floors
+ [skip ci]
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013JoX2ejzLyJih7An4ezfrB
+---
+ evals/cro-specialist/d16-questions.md   | 17 +++++
+ evals/cro-specialist/d38-questions-2.md | 89 +++++++++++++++++++++++++
+ evals/cro-specialist/d38-questions.md   | 77 +++++++++++++++++++++
+ evals/cro-specialist/d62-questions-2.md | 11 +++
+ evals/cro-specialist/d62-questions.md   | 20 ++++++
+ evals/cro-specialist/questions-bar.md   | 24 +++++++
+ tools/landed-cro-kept.test.mjs          | 29 ++++++++
+ 7 files changed, 267 insertions(+)
+ create mode 100644 evals/cro-specialist/d16-questions.md
+ create mode 100644 evals/cro-specialist/d38-questions-2.md
+ create mode 100644 evals/cro-specialist/d38-questions.md
+ create mode 100644 evals/cro-specialist/d62-questions-2.md
+ create mode 100644 evals/cro-specialist/d62-questions.md
+ create mode 100644 evals/cro-specialist/questions-bar.md
+ create mode 100644 tools/landed-cro-kept.test.mjs
+
+diff --git a/evals/cro-specialist/d16-questions.md b/evals/cro-specialist/d16-questions.md
+new file mode 100644
+index 0000000000..de7c609bb3
+--- /dev/null
++++ b/evals/cro-specialist/d16-questions.md
+@@ -0,0 +1,17 @@
++# D16 questions: test platforms, heuristics, funnels, forms (CRO)
++
++Technical questions with keys (4gs). Core, expert, selection (4gx).
++
++### D16-Q7 (core)
++What scale does Nielsen use for severity, and when is it rated?
++
++Expected answer: 0 to 4, rated after the hunt on the merged list, ideally by
++three raters.
++File: `playbooks/heuristic-evaluation.md`
++
++### D16-Q16 (selection)
++Under what condition would you keep more fields?
++
++Expected answer: Regulated or high-value enquiries where qualified-lead rate
++matters more than completions.
++File: `frameworks/form-design-evidence.md`
+diff --git a/evals/cro-specialist/d38-questions-2.md b/evals/cro-specialist/d38-questions-2.md
+new file mode 100644
+index 0000000000..7dfe020d37
+--- /dev/null
++++ b/evals/cro-specialist/d38-questions-2.md
+@@ -0,0 +1,89 @@
++# D38 questions 2: cro-specialist depth wave 7
++
++Technical questions with keys (4gs). Core, expert, selection (4gx).
++
++### D38-Q36 (selection)
++Drop at account creation: which fix?
++
++Expected answer: Guest checkout; or create the account after the order.
++File: `frameworks/friction-and-anxiety.md`
++
++### D38-Q40 (core)
++Where should an error message appear per GOV.UK guidance?
++
++Expected answer: Next to the field and in a summary at the top, with the same
++wording.
++File: `frameworks/microcopy-and-ux-writing.md`
++
++### D38-Q41 (expert)
++A user is not eligible: error message or page?
++
++Expected answer: A page that explains why and what to do next, not an error.
++File: `frameworks/microcopy-and-ux-writing.md`
++
++### D38-Q45 (selection)
++Paid search landing: home page or intent page?
++
++Expected answer: An intent page repeating the searcher's words; not the home
++page.
++File: `frameworks/message-match-and-first-screen.md`
++
++### D38-Q46 (selection)
++Client asks for a countdown that resets: answer?
++
++Expected answer: Decline; use a real end date or none.
++File: `frameworks/offers-and-dark-patterns.md`
++
++### D38-Q51 (core)
++How many questions per page does the GOV.UK pattern start with?
++
++Expected answer: One question per page.
++File: `playbooks/forms-and-lead-flows.md`
++
++### D38-Q52 (selection)
++Service enquiry on mobile: which form shape?
++
++Expected answer: Name and phone plus one qualifying field with WhatsApp as
++alternative.
++File: `playbooks/forms-and-lead-flows.md`
++
++### D38-Q61 (expert)
++Authentication step needs the user to remember a password: when is that allowed?
++
++Expected answer: When another method exists, or a mechanism assists (paste,
++password manager), or the test is object or personal content recognition.
++File: `frameworks/accessibility-for-conversion.md`
++
++### D38-Q62 (core)
++Which CSS approach flips layout for RTL without a second style sheet?
++
++Expected answer: Logical properties such as margin-inline-start.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### D38-Q63 (expert)
++Why does dir=auto need bdi around a Latin name in an Arabic line?
++
++Expected answer: So the name does not pull neighbouring punctuation to the wrong
++end.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### D38-Q68 (expert)
++Ad promises a price the page hides below the fold: what is the fault?
++
++Expected answer: A message-match break; show the price or offer on the first
++screen.
++File: `frameworks/message-match-and-first-screen.md`
++
++### D38-Q69 (core)
++Name two pre-ticked or hidden patterns this agent declines.
++
++Expected answer: Pre-ticked add-ons and hidden fees or a free trial hiding card
++terms.
++File: `frameworks/offers-and-dark-patterns.md`
++
++### D38-Q70 (expert)
++A client wants a before price that never existed. Reply?
++
++Expected answer: Decline; use a real before price held for a stated time or lead
++with value.
++File: `frameworks/offers-and-dark-patterns.md`
+diff --git a/evals/cro-specialist/d38-questions.md b/evals/cro-specialist/d38-questions.md
+new file mode 100644
+index 0000000000..24b8b85042
+--- /dev/null
++++ b/evals/cro-specialist/d38-questions.md
+@@ -0,0 +1,77 @@
++# D38 questions 1: cro-specialist depth wave 7
++
++Technical questions with keys (4gs). Core, expert, selection (4gx).
++
++### D38-Q8 (core)
++After a Baymard 2023 seal study, which seal led and how did a homemade seal
++fare?
++
++Expected answer: The Norton SSL seal led; a homemade seal beat every SSL seal
++except Norton.
++File: `frameworks/trust-and-social-proof.md`
++
++### D38-Q9 (expert)
++A client offers a discount for a Google review. What is the answer and what can
++be done instead?
++
++Expected answer: Decline: incentives for reviews are prohibited; ask by link or
++QR code and reply to reviews.
++File: `frameworks/trust-and-social-proof.md`
++
++### D38-Q10 (selection)
++A small UAE shop with no household name has a card form. Which tactic fits,
++which does not?
++
++Expected answer: Box the card fields distinctly, one or two seals or a padlock
++inside, known payment brands; not a footer row of unfamiliar seals.
++File: `frameworks/trust-and-social-proof.md`
++
++### D38-Q19 (selection)
++A sign-in form blocks paste into the password field. Which criterion does it
++breach and what is the fix?
++
++Expected answer: 3.3.8 Accessible Authentication; allow paste and password
++managers.
++File: `frameworks/accessibility-for-conversion.md`
++
++### D38-Q23 (core)
++Which attribute sets text direction for mixed content in a post, and which
++element wraps a name?
++
++Expected answer: dir="auto" on the container and bdi around the name.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### D38-Q24 (selection)
++Bilingual build: one template or two sites?
++
++Expected answer: One template with logical properties and a language switch; not
++two forked sites.
++File: `frameworks/arabic-rtl-evidence.md`
++
++### D38-Q32 (expert)
++Which button text fits "Continue" and "Save and continue", and when?
++
++Expected answer: Continue when nothing is saved; Save and continue when
++information is saved.
++File: `frameworks/calls-to-action.md`
++
++### D38-Q33 (selection)
++After-hours visit to a service page: what happens to the phone button?
++
++Expected answer: Swap it for WhatsApp or a callback form and state when someone
++answers.
++File: `frameworks/calls-to-action.md`
++
++### D38-Q34 (core)
++What is Baymard's average documented cart abandonment rate and what share was
++just browsing?
++
++Expected answer: 70.22 per cent over 50 studies; 42 per cent of surveyed
++shoppers had abandoned for just browsing.
++File: `frameworks/friction-and-anxiety.md`
++
++### D38-Q35 (expert)
++Top reason for abandonment excluding browsing, and its share?
++
++Expected answer: Extra costs too high (shipping, tax, fees), 40 per cent.
++File: `frameworks/friction-and-anxiety.md`
+diff --git a/evals/cro-specialist/d62-questions-2.md b/evals/cro-specialist/d62-questions-2.md
+new file mode 100644
+index 0000000000..cc3ae219ec
+--- /dev/null
++++ b/evals/cro-specialist/d62-questions-2.md
+@@ -0,0 +1,11 @@
++# D62 questions 2: cro-specialist depth wave 8
++
++Technical questions with keys (4gs).
++
++### D62-Q26 (expert)
++A slide claims "57% of attention is above the fold" and "visitors leave in
++10 to 20 seconds". What caveats does the pack attach?
++
++Expected answer: 57% is NN/g's recent figure, down from 80% in 2010; the 10
++to 20 second window comes from 2010 dwell-time data.
++File: `frameworks/message-match-and-first-screen.md`
+diff --git a/evals/cro-specialist/d62-questions.md b/evals/cro-specialist/d62-questions.md
+new file mode 100644
+index 0000000000..5502723862
+--- /dev/null
++++ b/evals/cro-specialist/d62-questions.md
+@@ -0,0 +1,20 @@
++# D62 questions: cro-specialist depth wave 8
++
++Technical questions with keys (4gs). Core, expert, selection (4gx).
++
++### D62-Q7 (core)
++What penalty does the portal state for misleading prices, and how does
++it change how you rank findings?
++
++Expected answer: Up to two years' imprisonment and a fine up to AED 2
++million for misleading prices or false data; price mismatches rank first.
++It is a ranking reason, not a finding of breach.
++File: `frameworks/claims-cross-check.md`
++
++### D62-Q9 (core)
++Which UAE mobile prefixes does libphonenumber's pattern accept and what
++rule follows?
++
++Expected answer: Nine digits starting 50, 52, 53, 54, 55, 56 or 58
++(`5[02-68]\d{7}`); validate with a library, never hard-code the list.
++File: `uae.md`
+diff --git a/evals/cro-specialist/questions-bar.md b/evals/cro-specialist/questions-bar.md
+new file mode 100644
+index 0000000000..5dae8f7cae
+--- /dev/null
++++ b/evals/cro-specialist/questions-bar.md
+@@ -0,0 +1,24 @@
++# Questions: CRO Specialist, senior-bar build
++
++### Q5: what contrast ratios does WCAG require for text?
++4.5:1, and 3:1 for large text [S96]. File:
++frameworks/accessibility-for-conversion.md.
++### Q7: what can a machine accessibility score not tell you?
++Whether the page is accessible; it finds only part of the problems.
++File: frameworks/accessibility-for-conversion.md.
++### Q8: who runs the screen-reader pass, and what is claimed?
++No person: the accessibility walk reads the tree, and the audit says
++"tree read, no screen reader run".
++File: frameworks/accessibility-for-conversion.md.
++### Q10: what is built before microcopy is rewritten?
++A microcopy inventory: place, text, job, problem, proposal, owner,
++evidence. File: frameworks/microcopy-and-ux-writing.md.
++### Q11: who owns final brand wording and Arabic correctness?
++The copywriter owns the writing; the arabic-editor owns Arabic. File:
++frameworks/microcopy-and-ux-writing.md.
++### Q20: how many reviewers does a heuristic evaluation want?
++Three to five working alone [S101]; one reviewer is labelled. File:
++playbooks/heuristic-evaluation.md.
++### Q21: what grade is an expert review finding?
++C until users or data confirm it. File:
++playbooks/heuristic-evaluation.md.
+diff --git a/tools/landed-cro-kept.test.mjs b/tools/landed-cro-kept.test.mjs
+new file mode 100644
+index 0000000000..fbe01a1ce6
+--- /dev/null
++++ b/tools/landed-cro-kept.test.mjs
+@@ -0,0 +1,29 @@
++// Conversion exams kept after the five services: each old file keeps the
++// questions whose key still stands, word for word; the count is its floor.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++
++const PACK = 'skills/cro-specialist';
++const FLOORS = {
++  'd16-questions': 2,
++  'd38-questions-2': 13,
++  'd38-questions': 10,
++  'd62-questions-2': 1,
++  'd62-questions': 2,
++  'questions-bar': 7,
++};
++
++for (const [name, floor] of Object.entries(FLOORS)) {
++  test(`${name}: ${floor} questions, each naming a page`, () => {
++    const text = fs.readFileSync(`evals/cro-specialist/${name}.md`, 'utf8');
++    const blocks = text.split(/^### /m).slice(1);
++    assert.ok(blocks.length >= floor, `${blocks.length} questions`);
++    for (const b of blocks) {
++      const page = b.replace(/\s+/g, ' ').match(
++        /File: `?((?:frameworks|playbooks)\/[\w-]+\.md|uae\.md)/);
++      assert.ok(page, b.split('\n')[0]);
++      assert.ok(fs.existsSync(`${PACK}/${page[1]}`), page[1]);
++    }
++  });
++}
 -- 
 2.43.0
 
