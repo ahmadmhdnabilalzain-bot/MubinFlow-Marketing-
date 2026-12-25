@@ -78,3 +78,52 @@ talk answered: operations-manager ask: read-back-waiting: the read-back page
   is not made | account-manager answer: left to clear by itself: it clears
   when made
 ```
+
+## Follow-up: a seat that cannot be asked, and the cost shown
+
+25 December 2026, unpaid. The real host and the real `team-decide` step;
+the seats are scripted stand-ins. A seat that gives nothing three turns
+running is decided for by the manager above it; nothing is written in its
+name.
+
+```
+## every seat answers
+turn 1: seats asked: account-manager, operations-manager
+turn 1: delivery: not held
+turn 2: seats asked: none
+turn 2: delivery: not held
+turn 3: seats asked: none
+turn 3: delivery: not held
+talk confirmed, unable none: operations-manager ask | account-manager answer |
+  operations-manager confirm
+## the operations manager cannot be asked
+turn 1: seats asked: account-manager, operations-manager
+turn 1: delivery: not delivered: 1 talk(s) not confirmed:
+  07579e64-2cfd-4a6d-84cd-ad995bbd0fdc (operations-manager with
+  account-manager, job not told, waits for operations-manager)
+turn 2: seats asked: operations-manager
+turn 2: delivery: not delivered: 1 talk(s) not confirmed:
+  07579e64-2cfd-4a6d-84cd-ad995bbd0fdc (operations-manager with
+  account-manager, job not told, waits for operations-manager)
+turn 3: seats asked: operations-manager, managing-director, account-manager
+turn 3: delivery: not held
+talk confirmed, unable operations-manager: operations-manager ask |
+  account-manager answer | managing-director ruling | account-manager confirm
+```
+
+The real preflight, which makes no call
+(`node --import tsx tools/floor-guidelines.mjs --preflight --job
+INT-floor-d`), before and after the talks' calls were counted:
+
+```
+before: worst case USD 27.98 in all; the checker's calls alone USD 22.20
+after:  worst case USD 54.82 in all; the checker's calls alone USD 40.04
+PREFLIGHT passed
+```
+
+The figure is a ceiling: it takes 100 talks, the most one revision can
+change, ruled in each of the two rounds where a talk can go up.
+
+The managing director's ruling seat passes the door, with a stand-in
+model, for each of the five services sold at launch, and is refused with
+none (`packages/runner/tests/floor-seats.test.ts`).

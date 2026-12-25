@@ -4,7 +4,7 @@
 // Matters nobody raised, or decided by their own seat, open no talk.
 import {
   marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
-  type MarketingTeamSeats,
+  MarketingTeamActFailed, type MarketingTeamSeats,
 } from "@payroll/marketing/marketing";
 import {
   carryOut, choiceOf, type DecideDeps,
@@ -48,8 +48,10 @@ function seats(d: DecideDeps, ask: NonNullable<Awaited<ReturnType<
       const c = choiceOf(await say(seat, AGAIN, t), ACTS);
       if (c === null) return null;
       // a matter filed again since is left to its own decision
-      const did = found
-        ? await carryOut(d, found.key, found.value, c) : "noted";
+      const did = found ? await carryOut(d, found.key, found.value, c)
+        .catch((x: unknown) => {
+          throw new MarketingTeamActFailed(String(x));
+        }) : "noted";
       return `${did}: ${c.why}`;
     },
     async confirm(t, seat) {

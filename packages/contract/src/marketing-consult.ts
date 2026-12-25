@@ -97,6 +97,11 @@ export const MarketingConsult = z.strictObject({
   client: MarketingClientId,
   asker: MarketingAgentId,
   to: MarketingAgentId,
+  /** Turns in a row the waiting seat could not be asked. */
+  missed: z.number().int().min(1).optional(),
+  /** Seats that could not be asked: the manager above decided, and
+   * nothing is written in their names. */
+  unable: z.array(MarketingAgentId).optional(),
   askerTask: text(1, 120),
   consultTask: text(1, 120),
   n: z.number().int().min(1),
