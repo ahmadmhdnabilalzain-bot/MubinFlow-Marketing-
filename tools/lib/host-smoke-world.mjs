@@ -31,6 +31,12 @@ export const freePort = () => new Promise((done) => {
   });
 });
 
+/** Lets others pass through `dir`; only ever adds bits (sticky kept). */
+export function addPassage(dir) {
+  const mode = fs.statSync(dir).mode & 0o7777;
+  if (!(mode & 0o001)) fs.chmodSync(dir, mode | 0o011);
+}
+
 /** Runs a PostgreSQL program; it refuses to run as root. */
 function pg(args, opts = {}) {
   const [cmd, ...rest] = process.getuid() === 0
@@ -44,7 +50,7 @@ export async function startPostgres(base) {
   fs.chmodSync(base, 0o711);
   // tools/tmp.mjs makes a private TMPDIR: postgres must pass through it
   if (process.getuid() === 0 && path.dirname(base) === os.tmpdir()) {
-    fs.chmodSync(os.tmpdir(), 0o711);
+    addPassage(os.tmpdir());
   }
   if (process.getuid() === 0) execFileSync('chown', ['postgres', dir]);
   const port = await freePort();
