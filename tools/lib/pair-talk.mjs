@@ -11,22 +11,8 @@ import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
+import { TAKE_ASK, workOf } from './talk-take.mjs';
 
-// the maker confirmed it has the ruling in the talk itself: this asks for
-// the work, under the whole ruling
-const MADE = 'The manager ruled on your piece, and you follow the ruling: '
-  + 'work on it once more now. Reply with one JSON object only: {"takes": '
-  + 'true or false, "words": "what you are changing, or why you will not"}.';
-
-/** The maker's report on the ruled work; no readable one is no work. */
-function workOf(reply) {
-  try {
-    const o = JSON.parse(/\{[\s\S]*\}/.exec(String(reply))[0]);
-    return { takes: o.takes === true, words: String(o.words ?? '').trim() };
-  } catch {
-    return { takes: false, words: String(reply ?? '').trim() };
-  }
-}
 
 const COMMENTS = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g;
 /** A text as it counts: comments and spacing are no change to a piece. */
@@ -48,7 +34,7 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
     const freed = t.turns.filter((x) => x.released).length;
     if (first || had.freed !== freed) {
       const got = workOf(await say(maker, { ...await agentSeat(maker),
-        channel: t.channel, task: `${MADE}\n\n${order}` }));
+        channel: t.channel, task: `${TAKE_ASK}\n\n${order}` }));
       // a refusal or silence is filed and holds the talk until reopened
       if (!got.takes || !got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,

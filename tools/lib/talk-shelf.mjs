@@ -7,6 +7,7 @@ import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
+import { TAKE_ASK, workOf } from './talk-take.mjs';
 
 export function talkShelf(dir) {
   const file = (id) => path.join(dir,
@@ -27,6 +28,10 @@ export function gateShelf(jobsRoot, job) {
 
 const said = (t) => (t.turns ?? [])
   .map((x) => `${x.by} (${x.kind}): ${x.text}`).join('\n');
+
+/** The ruling, then what a person said in releasing each hold. */
+const orderOf = (t) => [t.turns.findLast((x) => x.kind === 'ruling')?.text,
+  ...t.turns.filter((x) => x.released).map((x) => x.text)].join('\n');
 
 const ACTIONS = ['judge:page-layout'];
 
@@ -52,5 +57,8 @@ export function judgeSeats({ job, ask, models, service }) {
     t.channel)) ?? { words: '' },
     have: async (who, t) => haveOf(await call(who, 'The ruling is final: '
       + `${t.answer}\n${HAVE_ASK}`, t.channel)),
+    take: async (t) => workOf(await call(t.to,
+      `${TAKE_ASK}\n\nThe ruling and what followed it, as data:\n${
+        orderOf(t)}`, t.channel)),
   };
 }

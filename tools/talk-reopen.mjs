@@ -1,10 +1,13 @@
-// The answer to a held talk of a beat: a person, or the account manager
-// with the person's answer, releases it with their own words, filed as
-// theirs. The next run of the beat asks again under the same limits.
+// The answer to a held talk of a beat or a floor piece: a person, or the
+// account manager with the person's answer, releases it with their own
+// words, filed as theirs. It is then asked anew under the same limits.
 //   node tools/talk-reopen.mjs <verdict file> --words "..."
 //     [--talk <id>]  (where the file holds more than one held talk)
+// A floor verdict's talk is on its shelf beside it, and its maker is asked
+// at once.
 import 'tsx';
 import { fileURLToPath } from 'node:url';
+import { reopenFloor } from './lib/floor-hold.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 
@@ -23,6 +26,11 @@ export function reopenHeld(file, words, id) {
   return talk.id;
 }
 
+/** One held talk released, wherever its verdict file keeps it. */
+export const reopenAny = ({ file, words, talk }, seats) =>
+  (readKept(file, {}).talk ? reopenFloor(file, words, seats)
+    : reopenHeld(file, words, talk));
+
 export function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) {
@@ -38,7 +46,7 @@ export function parseArgs(argv) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const a = parseArgs(process.argv.slice(2));
-    console.log(`reopened ${reopenHeld(a.file, a.words, a.talk)}`);
+    console.log(`reopened ${await reopenAny(a)}`);
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

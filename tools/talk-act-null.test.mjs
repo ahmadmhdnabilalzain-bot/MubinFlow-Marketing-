@@ -79,7 +79,7 @@ test('every beat fails its command on a ruling against it', () => {
 /** The judges' shelf (talk-shelf.mjs): nothing inside a judge remakes a
  * piece, so a ruled one is never acted there. The two floor gates file it
  * as held for the account manager and exit 3 (floor-ruled-held.test.mjs);
- * a person's words release it, by `floor-gate.mjs reopen`. */
+ * a person's words release it, by `talk-reopen.mjs`. */
 const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
   .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
 

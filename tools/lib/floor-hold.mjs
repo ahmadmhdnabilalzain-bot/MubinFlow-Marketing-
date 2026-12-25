@@ -1,16 +1,15 @@
-// A floor piece the manager ruled against. Nothing inside the judge can
-// remake it, so its talk is held: that is filed on the talk and, once, as
-// the job's held row for the account manager (people/held.json). Only a
-// person's words release it, by `floor-gate.mjs reopen`; the next
-// judgement then judges the piece anew.
+// A floor piece the manager ruled against. The ruling goes to its maker,
+// whose new piece the next judgement reads: the judge's yes ends it. A
+// maker that will not take it, or a new piece still refused, holds the
+// talk: that is filed, once, as the job's held row for the account manager
+// (people/held.json). Only a person's words release it, by
+// `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
-import { talkShelf } from './talk-shelf.mjs';
+import { judgeSeats, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
 
-const NO_REWORK = 'The judge has no rework inside it: the piece is held for '
-  + 'a person.';
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The held row of the job, filed once a talk. */
@@ -33,30 +32,26 @@ function tell(a, t) {
   console.log(`  ${row.why}`);
 }
 
-/** Files the hold of the ruled talk `talk` of the verdict `a`. */
+/** The ruled talk `talk` of the verdict `a`: the row where it is held,
+ * else the ruling for the maker of the next piece. */
 export function holdRuled(a, talk) {
-  const shelf = shelfOf(a.out);
-  const t = shelf.get(talk.id) ?? talk;
-  if (!held(t)) {
-    shelf.put({ ...t, turns: [...t.turns, { by: t.to, kind: 'event',
-      text: NO_REWORK, at: new Date().toISOString(), refusal: true }] });
-  }
-  tell(a, t);
+  const t = shelfOf(a.out).get(talk.id) ?? talk;
+  if (held(t)) return tell(a, t);
+  console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
+    + 'works again to the next judgement');
 }
 
-/** `reopen --out <verdict.json> --words "..."`. */
-export function reopenFloor(argv) {
-  const a = {};
-  for (let i = 0; i < argv.length; i += 2) {
-    if (!['--out', '--words'].includes(argv[i])) {
-      throw new Error(`unknown argument ${argv[i]}`);
-    }
-    a[argv[i].slice(2)] = argv[i + 1];
-  }
-  if (!a.out) throw new Error('--out is required');
-  const id = JSON.parse(fs.readFileSync(a.out, 'utf8')).talk?.id;
-  const t = id && shelfOf(a.out).get(id);
-  if (!t) throw new Error(`${a.out}: its verdict has no kept talk`);
-  shelfOf(a.out).put(reopen(t, a.words));
-  console.log(`reopened ${id}`);
+/** The release of a held floor piece, from its verdict file: the words
+ * are filed and the ruling is put to the maker once more. */
+export async function reopenFloor(out, words, seats) {
+  const v = JSON.parse(fs.readFileSync(out, 'utf8'));
+  const t = v.talk?.id && shelfOf(out).get(v.talk.id);
+  if (!t) throw new Error(`${out}: its verdict has no kept talk`);
+  const freed = reopen(t, words);
+  shelfOf(out).put(freed);
+  const { marketingTalkTake } = await import(
+    '../../packages/engine/src/marketing/index.ts');
+  shelfOf(out).put(await marketingTalkTake(freed,
+    seats ?? judgeSeats({ job: v.job }), new Date().toISOString()));
+  return t.id;
 }
