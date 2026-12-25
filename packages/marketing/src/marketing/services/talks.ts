@@ -15,6 +15,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
+const UNREAD = "the talks between agents could not be read";
 
 /** Why a tool may not end the task now, or null: a talk that waits for
  * this agent on this task. */
@@ -30,7 +31,8 @@ export async function marketingTalkGate(ops: MarketingStore,
   const l = await ops.list(task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
     && marketingTalkWaits(c).includes(task.agent));
-  if (!l.ok || l.records.length === 0) return null;
+  if (!l.ok) return UNREAD;
+  if (l.records.length === 0) return null;
   const t = l.records[0]!.record;
   const mine = t.asker === task.agent && t.state === "answered"
     && t.ruler === undefined;
@@ -56,7 +58,8 @@ async function park(store: MarketingStore, task: MarketingTask):
   Promise<string | null> {
   const l = await store.list(task.client, "consult", (c) =>
     c.askerTask === task.id && c.asker === task.agent && out(c));
-  const t = l.ok ? l.records[0]?.record : undefined;
+  if (!l.ok) return UNREAD;
+  const t = l.records[0]?.record;
   if (t === undefined) return null;
   await store.transaction(task.client, async (tx) => {
     await hold(tx, t, t.turns!.at(-1)!.at);
@@ -77,7 +80,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const l = await ops.list(client, "consult", (c) => c.turns !== undefined
     && c.state !== "confirmed" && (job === undefined
       || c.jobNumber === undefined || c.jobNumber === job));
-  if (!l.ok) return "the talks between agents could not be read";
+  if (!l.ok) return UNREAD;
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `

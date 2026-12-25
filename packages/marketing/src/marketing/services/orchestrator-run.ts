@@ -151,7 +151,8 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   period: string): Promise<number> {
   if (p.runner.collect === undefined) return 0;
   const l = await p.store.list(client, "task",
-    (x) => x.state === "running" && x.period === period);
+    (x) => x.state === "running"
+      && (x.period === period || x.artifact === "consult"));
   if (!l.ok) return 0;
   let n = 0;
   for (const t of l.records) {

@@ -125,28 +125,6 @@ export async function marketingMeetingSettle(tx: Tx, talk: MarketingTalk,
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
 
-/** An action task that ended with its report still owed: the owner is
- * asked again on a talk task, which the orchestrator then runs. */
-export async function marketingMeetingTalksTakeUp(ops: MarketingStoreOps,
-  client: string, now: string): Promise<number> {
-  const l = await ops.list(client, "consult", (c) =>
-    c.channel === "meeting-action" && c.state === "open"
-    && c.ruler === undefined);
-  if (!l.ok) return 0;
-  let taken = 0;
-  for (const { record } of l.records) {
-    const t = await ops.get(client, "task", record.consultTask);
-    if (!t.ok || t.record.artifact !== "meeting-notes"
-      || t.record.state !== "done") continue;
-    const got = await ops.get(client, "consult", record.id);
-    if (!got.ok) continue;
-    const bad = await marketingTalkFollow(ops as Tx, got.record,
-      got.version, { now, period: t.record.period });
-    if (bad === null) taken += 1;
-  }
-  return taken;
-}
-
 export const marketingMeetingClosedOutput = () => marketingOk({
   output: { closed: false, next: "each attendee confirms the decisions "
     + "or records dissent; then the record closes and the actions "
