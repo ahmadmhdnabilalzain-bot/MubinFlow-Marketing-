@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { settle, talkProblems } from './talks.mjs';
-import { talkSystem } from './talk-seat.mjs';
+import { talkSystem } from './talk-system.mjs';
 
 const ORG = new URL('../../org/artifacts.json', import.meta.url);
 /** Who writes the brief, as the org data has it. */

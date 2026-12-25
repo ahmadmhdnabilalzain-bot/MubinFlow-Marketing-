@@ -72,7 +72,8 @@ async function judgeOne(env, brand, row, a) {
       + `explore/${row}` }, ours, theirs });
   await pairTalk(fileVerdict(VERDICTS, v), v, {
     maker: 'business-kit-designer',
-    say: meteredSay({ job: JOB, step: 'pack-beat' }) });
+    say: meteredSay({ job: JOB, step: 'pack-beat',
+      service: 'logo-and-identity' }) });
   console.log(`${row} <- ${brand.id} (${brand.kind}) r${a.round}: `
     + `${v.outcome}; ours ${v.oursOverall} originality ${v.oursOriginality}`
     + ` vs ${v.rivalOriginality}; falls ${v.falls.map((x) => `${x.criterion}`

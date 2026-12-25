@@ -89,7 +89,8 @@
     "tools/lib/concept-testkit.mjs",
     "tools/lib/sector-bar-live-make-testkit.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
-    "tools/lib/motion-model-testkit.mjs"
+    "tools/lib/motion-model-testkit.mjs",
+    "tools/lib/open-talk-testkit.mjs"
    ]
   },
   {
@@ -211,6 +212,10 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "a reader confirms a document it was handed: it makes nothing",
+   "files": ["tools/lib/hand-over.mjs"]
+  },
   {
    "why": "reads a client's chat message or earlier talk; makes nothing",
    "files": [
@@ -494,6 +499,12 @@
    "why": "make-concept passes: metered; not yet via generate()",
    "files": [
     "tools/lib/concept-wire.mjs"
+   ]
+  },
+  {
+   "why": "a talk about a concept already made: metered; it makes nothing",
+   "files": [
+    "tools/lib/concept-talk.mjs"
    ]
   },
   {

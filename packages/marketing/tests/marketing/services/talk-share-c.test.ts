@@ -6,26 +6,13 @@ import { MarketingCouncilRun } from "@payroll/contract";
 import {
   marketingConsultSteps, marketingRunCouncil, marketingTalkHold,
 } from "../../../src/marketing";
-import { input, three } from "../council-kit";
+import { input, member, three } from "../council-kit";
 import {
   ACTIONS, CLIENT, PERIOD, answer, callIdeas, close, closeMeeting,
   confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
   setTask, talkOf, talksOf, tasksOf, walk, type Rig,
 } from "./mt1-kit";
-import { runFor } from "./m2a-kit";
-
-/** A meeting whose chair has closed it; the attendees not yet asked. */
-async function proposed(r: Rig) {
-  const { id } = await callIdeas(r);
-  await walk(r, { only: ["meeting-notes"] });
-  const done = await closeMeeting(r, id);
-  expect(done.ok, done.message).toBe(true);
-  return id;
-}
-
-/** The meeting rig with its chair's close not yet in: the script's
- * close says nothing, so the test makes it. */
-const rig = () => meetingRig(undefined, { silentClose: true });
+import { proposed, rig, run, says, seeded } from "./talk-probes-c";
 
 describe("meeting decisions: each attendee confirms", () => {
   it("keeps the record open, holds delivery, then closes it", async () => {
@@ -171,35 +158,6 @@ describe("through the orchestrator", () => {
 });
 
 describe("council: each seat confirms the chair's ruling", () => {
-  const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
-  const run = (m = three()) => marketingRunCouncil(input, m,
-    { rng: seeded(), judge: "alpha" });
-  const isConfirm = (p: string) => p.startsWith("Confirm the ruling");
-  /** beta answers its confirmations in the order given; the chair and
-   * the ruling answer in words. */
-  const says = (answers: (boolean | Error)[]) => {
-    const m = three();
-    const real = m[1]!.ask.bind(m[1]);
-    let n = 0;
-    m[1]!.ask = async (a) => {
-      if (!isConfirm(a.prompt)) return real(a);
-      const x = answers[Math.min(n++, answers.length - 1)]!;
-      if (x instanceof Error) throw x;
-      return { costUsd: 0, text: JSON.stringify({ confirm: x,
-        words: x ? "Taken." : "My draft was better." }) };
-    };
-    const chair = m[0]!.ask.bind(m[0]);
-    m[0]!.ask = async (a) => {
-      if (a.prompt.startsWith("A seat objects")) {
-        return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
-      }
-      if (a.prompt.startsWith("Rule on")) {
-        return { costUsd: 0, text: '{"ruling": "The five stand."}' };
-      }
-      return chair(a);
-    };
-    return m;
-  };
   const talk = (r: MarketingCouncilRun, seat = "beta") =>
     r.talks!.find((t) => t.seat === seat)!;
 
@@ -241,4 +199,39 @@ describe("council: each seat confirms the chair's ruling", () => {
     expect(r.status).toBe("accepted");
     expect(talk(r).state).toBe("confirmed");
   });
+  it("chairs with a sitting seat where the judge's dropped out",
+    async () => {
+      const m = [member("alpha", { fail: "review" }), member("beta", {
+        vendor: "google" }), member("gamma"), member("delta")];
+      const real = m[2]!.ask.bind(m[2]);
+      let objected = false;
+      m[2]!.ask = async (q) => {
+        if (q.prompt.startsWith("A seat objects")) {
+          return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
+        }
+        return real(q);
+      };
+      const delta = m[3]!.ask.bind(m[3]);
+      m[3]!.ask = async (q) => {
+        if (!q.prompt.startsWith("Confirm the ruling") || objected) {
+          return delta(q);
+        }
+        objected = true;
+        return { costUsd: 0,
+          text: '{"confirm": false, "words": "Mine was better."}' };
+      };
+      const beta = m[1]!.ask.bind(m[1]);
+      m[1]!.ask = async (q) => q.prompt.startsWith("A seat objects")
+        ? { costUsd: 0, text: '{"answer": "Not taken: weaker."}' }
+        : beta(q);
+      const r = await marketingRunCouncil(input, m, { rng: seeded(),
+        judge: "alpha", ownerJudged: true });
+      expect(r.status, r.refusedWhy).toBe("accepted");
+      expect(r.talks!.map((t) => t.seat)).not.toContain("alpha");
+      expect(r.talks!.map((t) => `${t.seat} ${t.state}`).sort())
+        .toEqual(["delta confirmed", "gamma confirmed"]);
+      expect(r.seats[0]!.failures).not.toEqual([]);
+      expect(r.talks!.find((t) => t.seat === "delta")!.turns.map((t) =>
+        t.kind)).toContain("again");
+    });
 });

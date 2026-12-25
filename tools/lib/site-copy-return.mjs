@@ -13,6 +13,7 @@ import { framed, legalRows } from './site-copy-doc.mjs';
 import { completed } from './site-copy-parts.mjs';
 import { withFixed } from './site-copy-fixed.mjs';
 import { reglossedBody } from './site-copy-gloss.mjs';
+import { confirmArabic } from './site-arabic-confirm.mjs';
 import { ignored, pointsOf, routed } from './site-copy-points.mjs';
 import { revisedPage, revisedRow } from './site-return-page.mjs';
 import { LINES_OF, revisedLines } from './site-return-lines.mjs';
@@ -107,10 +108,18 @@ async function corrected(ctx, f, body, a, version) {
   return edited(next, put);
 }
 
+/** `body` with its gloss made and its new Arabic confirmed by the
+ * writer; the brief's records then name every gate run. */
+async function checked(ctx, order, f, was, body, version) {
+  const next = await confirmArabic(ctx, f,
+    await reglossedBody(ctx, f, was, body, version), was);
+  return { ...next, brief: briefOf(order, f, next, ctx) };
+}
+
 /** The document of a version settled by corrections alone. */
 async function settled(ctx, order, f, was, body, ask, version) {
   const next = { ...body, brief: briefOf(order, f, body, ctx) };
-  return framed(order, f, await reglossedBody(ctx, f, was, next, version),
+  return framed(order, f, await checked(ctx, order, f, was, next, version),
     next.legalChanges ?? [], ask.map((u) =>
       `Not changed for ${u.point}: ${u.why}`));
 }
@@ -154,7 +163,7 @@ export async function returnedCopy(order, given, before, seats) {
     brief: briefOf(order, f, body, ctx),
     ...(changes.length ? { legalChanges: changes } : {}) }));
   const document = framed(order, f,
-    await reglossedBody(ctx, f, before.body, fixed, version), changes,
+    await checked(ctx, order, f, before.body, fixed, version), changes,
     [...kept.map((u) => ({ id: u.point, why: u.why })), ...unplaced,
       ...ignored(points, of, body, fixed)]
       .map((u) => `Not changed for ${u.id}: ${u.why}`));

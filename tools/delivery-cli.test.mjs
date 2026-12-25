@@ -142,6 +142,17 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
 });
 
+test('an open talk refuses the approval and holds the launch', () => {
+  const kept = fs.readFileSync(order, 'utf8');
+  fs.writeFileSync(order, JSON.stringify({ ...JSON.parse(kept),
+    talks: [{ id: 't1', asker: 'copywriter', to: 'web-developer',
+      state: 'open', turns: [] }] }));
+  assert.match(run(['approve', order, '--version', '2']),
+    /REFUSED .*t1.*not confirmed/);
+  assert.match(run(['launch', order]), /OPEN .*t1.*not confirmed/);
+  fs.writeFileSync(order, kept);
+});
+
 test('a rebuild files the next version of the build document', () => {
   const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
     .filter((r) => r.artifact === 'website-build').at(-1).buildDir;

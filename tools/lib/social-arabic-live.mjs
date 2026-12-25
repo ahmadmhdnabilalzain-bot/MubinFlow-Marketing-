@@ -4,6 +4,7 @@
 // brand sheet of our site goes before every seat's task, and the brand
 // stays in Latin letters (4pu).
 import fs from 'node:fs';
+import { liveSay } from './arabic-say.mjs';
 import { OWN } from './social-own-order.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
@@ -17,8 +18,14 @@ export const withSheet = (seat, sheet) => (sheet ? { ...seat,
 
 const ours = (o) => o === OWN.order;
 
-export const liveArabicGate = ({ jobsRoot, jobOf }) => async (lines,
-  { o, id }) => {
+export const liveArabicGate = ({ jobsRoot, jobOf }) => {
+  const gate = liveGateOf({ jobsRoot, jobOf });
+  gate.say = ({ o, id }) => liveSay({ job: jobOf(o), jobsRoot, order: o,
+    service: 'social-content', step: `social-arabic-talk-${id}` });
+  return gate;
+};
+
+const liveGateOf = ({ jobsRoot, jobOf }) => async (lines, { o, id }) => {
   const g = await import('../../packages/arabic-gate/src/index.ts');
   const runtime = JSON.parse(fs.readFileSync(
     `${root}org/runtime.json`, 'utf8'));

@@ -10,7 +10,8 @@ import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { returnedCopy } from './lib/site-copy-return.mjs';
 import { answerFaults, reapplied } from './lib/site-return-edits.mjs';
 import { editable, edited } from './lib/site-edit-table.mjs';
-import { FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
+import { ARABIC_SETTLED, FACTS, ORDER, ctxOf, valid }
+  from './lib/site-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'edits-'));
 const F = { ...FACTS, pages: ['Home', 'Contact', 'Privacy'],
@@ -34,6 +35,7 @@ const seats = (answer) => {
   const gated = [];
   return { calls, gated, cacheDir: tmp(), seat: async ({ step, task }) => {
     calls.push(step);
+    if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
     if (step.startsWith('gloss')) return JSON.stringify({ glosses: [
       { key: 'contact', gloss: 'New.' }] });
     return JSON.stringify(answer(task));
@@ -54,7 +56,7 @@ test('exact words are put in by one call, and nothing else moves',
       to: 'راسلونا' }], proposals: [PLURAL], ask: [{ point: 's3',
       why: 'Only the client knows it.' }] }));
     const v2 = (await returnedCopy(ORDER, F, back(doc), s)).document;
-    assert.deepEqual(s.calls, ['edits-v2']);
+    assert.deepEqual(s.calls, ['edits-v2', 'arabic-talk-confirm']);
     assert.deepEqual(s.gated.map((l) => l.ar), ['راسلونا']);
     const page = v2.body.pages.find((p) => p.path === '/contact');
     assert.equal(page.text.en.seoTitle, 'Write to us');

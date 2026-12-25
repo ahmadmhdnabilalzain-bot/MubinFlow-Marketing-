@@ -368,6 +368,7 @@
    "does": "call",
    "artefact": "words",
    "actions": ["film-script"]},
+  "agent-talk": {"does": "judge", "actions": []},
   "social-script-read": {
    "does": "judge",
    "actions": ["film-script", "buyer-reading"]},
@@ -419,6 +420,8 @@
   ["^gloss-", "gloss"],
   ["^arabic-talk-", "arabic-talk"],
   ["^legal-", "legal-pages"],
+  ["(^|-)talk-[a-z]+$", "agent-talk"],
+  ["^social-script-(rule|have)$", "agent-talk"],
   ["^concept-(create|edit)", "concept-new"],
   ["^concept-(fresh|bench)", "concept-judge"],
   ["^social-picture-", "social-picture"],
