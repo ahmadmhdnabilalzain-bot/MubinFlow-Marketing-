@@ -68,7 +68,7 @@ async function make(subject, ratio, gatedFetch, withUsage) {
   // The proxy swaps the dummy key for the real one.
   const key = { authorization: 'Key dummy:dummy' };
   const call = (url, init) => withUsage({ job: 'INT-image-fx',
-    step: 'source', service: 'website', role: 'media-generation',
+    step: 'source', service: 'website', role: 'generation-specialist',
     spend: NO_CAP },
   () => gatedFetch(url,
     { ...init, headers: { ...key, ...init.headers } }));
