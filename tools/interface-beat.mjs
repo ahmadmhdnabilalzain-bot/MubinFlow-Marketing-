@@ -13,6 +13,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { flat } from './lib/horizonx-catalogue.mjs';
+import { meteredSay } from './lib/judge-talk.mjs';
+import { pairTalk } from './lib/pair-talk.mjs';
+import { keepJson, readKept } from './lib/talks.mjs';
 import {
   clip, judgePrompt, normalisePair, orders, overall, parseJudgement,
   rivalFiles, rivalText, unmask, verdictPath,
@@ -98,6 +101,19 @@ async function round(d, p, rival, ours, n, oursIsA) {
     model: r.model, answer: r.text };
 }
 
+/** Files the pair's verdict, keeping its talk, and runs the talk with the
+ * maker: the judge's reasons are answered, not only filed. */
+export async function fileBeat(file, v, say) {
+  const { talks } = readKept(file, {});
+  keepJson(file, { ...v, ...(talks ? { talks } : {}) });
+  const passed = v.outcome === 'ours';
+  return pairTalk(file, v, { maker: 'web-developer', say, passed,
+    channel: 'interface-beat', handed: `verdict of ${v.date}`,
+    words: passed ? 'the blind judge found ours the better'
+      : `the blind judge found: ${v.rounds.map((r) => r.reason)
+        .join(' ')}` });
+}
+
 async function judgePair(d, p, claims, base) {
   const rival = rivalText(root, p.rival, claims);
   const ours = await oursText(p.ours, base);
@@ -107,8 +123,8 @@ async function judgePair(d, p, claims, base) {
   const v = { pair: p.id, rows: p.rows, date: d.now(), rounds,
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
-  fs.mkdirSync(J('lab/w-gap-mcp/verdicts'), { recursive: true });
-  fs.writeFileSync(J(verdictPath(p.id)), `${JSON.stringify(v, null, 1)}\n`);
+  await fileBeat(J(verdictPath(p.id)), v,
+    meteredSay({ job: JOB, step: 'interface-beat' }));
   return v;
 }
 

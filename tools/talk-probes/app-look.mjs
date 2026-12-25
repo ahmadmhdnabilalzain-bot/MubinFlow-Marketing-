@@ -10,6 +10,8 @@ import { newOrder, recordProblems } from '../lib/app-look/order.mjs';
 import { contextOf } from '../lib/app-look/seat.mjs';
 import { standinPage } from '../lib/app-look/standin.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+import { FORM } from '../lib/talk-say.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
   idea: `Idea ${id}.` }));
@@ -28,7 +30,7 @@ async function run(stays) {
   let readings = 0;
   let pages = 0;
   const ask = async ({ task, model }) => {
-    let text = 'I have it.';
+    let text = had('I have it.');
     if (task.includes('Three directions for the look')) {
       readings += 1;
       text = JSON.stringify({ shows: { a: 'A ring.' }, faults: {
@@ -36,9 +38,9 @@ async function run(stays) {
     } else if (task.includes('Your direction:')) {
       pages += 1;
       text = standinPage(`D a, take ${pages}`, '#8a5a00');
-    } else if (task.includes(TALK_FORM.rule)) text = 'Keep the page.';
-    else if (task.includes(TALK_FORM.confirm)) {
-      text = JSON.stringify({ settled: true, words: 'The title reads.' });
+    } else if (task.startsWith(TALK_FORM.rule)) text = 'Keep the page.';
+    else if (task.includes(FORM.confirm)) {
+      text = '{"settled":true,"words":"The title reads whole."}';
     }
     return { text, costUsd: 0, model };
   };

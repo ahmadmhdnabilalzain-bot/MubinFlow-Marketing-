@@ -29,8 +29,8 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   read: async () => LATER, again: async () => LATER,
   rule: async (now) => (await run.ask({ kind: 'rule', seat: now.ruler,
     artifact: run.artifact, positions: log(now) })).words,
-  have: async (who, now) => (await run.ask({ kind: 'have', seat: who,
-    artifact: run.artifact, positions: log(now) })).words,
+  have: (who, now) => run.ask({ kind: 'have', seat: who,
+    artifact: run.artifact, positions: log(now) }),
   ...over });
 
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),

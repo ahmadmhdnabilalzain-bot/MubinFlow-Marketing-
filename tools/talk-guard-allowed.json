@@ -1,10 +1,45 @@
 [
-  { "file": "tools/lib/people-talk.mjs",
-    "line": "if (!dir) return { talks: [], save: () => {} };",
-    "reason": "an in-memory store where there is no folder: nothing kept" },
+ {
+  "file": "tools/approvals-live.mjs",
+  "line": "return { settled: true, words: 'I take the decision.' };",
+  "reason": "Scripted stand-in seats (file header): no agent is called."
+ },
+ {
+  "file": "tools/lib/hand-over.mjs",
+  "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
+  "reason": "The turn is the maker's reply; the literal is its instruction."
+ },
   { "file": "tools/lib/app-look/apply.mjs", "line": "talks: [],",
     "reason": "a new restore record; the applied record keeps its talks" },
   { "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
-    "reason": "a default on a new record; the talks of rec replace it" }
+    "reason": "a default on a new record; the talks of rec replace it" },
+  { "file": "tools/lib/website-makers.mjs",
+    "line": "findings: 0, points: [], talks: [], returns: 0,",
+    "reason":
+      "a new make record; this make talks in the talks.json beside the order" },
+  { "file": "tools/lib/website-motion-maker.mjs",
+    "line": "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
+    "reason": "a new make record; the motion maker runs no talk" },
+  { "file": "tools/w-makers-live.mjs",
+    "line": "points: [], talks: [], returns: 0,",
+    "reason":
+      "a scratch record the live run writes itself; it never held a talk" },
+  { "file": "tools/lib/build-talk.mjs",
+    "line": "await settle(talks, {",
+    "reason":
+      "ruledOn() in build-ruled.mjs reads the ruling off the order; test R16" },
+  { "file": "tools/lib/build-talk.mjs",
+    "line": "again: async (words, t) => {",
+    "reason":
+      "a handover goes as {event}; anything else is the maker's own reply" },
+  { "file": "tools/lib/gap-handover.mjs",
+    "line": "again: (words) => say(researcher, 'answer',",
+    "reason": "the researcher's own reply; the strings are its task" },
+  { "file": "tools/lib/opening-talk.mjs",
+    "line": "again: (words) => say(WRITER, 'answer',",
+    "reason": "the writer's own reply; the strings are its task" },
+  { "file": "tools/lib/opening-receipt.mjs",
+    "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
+    "reason": "the director's own reply; the strings are its task" }
 ]

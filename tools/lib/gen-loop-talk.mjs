@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { onRoster, settle } from './talks.mjs';
+import { HAVE_ASK, onRoster, settle } from './talks.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
@@ -15,7 +15,7 @@ export const TALK_FORM = {
     + 'what you now accept, or what is still open"}.',
   rule: 'Rule on this talk: the reviewer and the maker did not agree. '
     + 'Answer with your decision in a few lines.',
-  have: 'Say in one line that you have this ruling and what you now do.',
+  have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 TALK_FORM.ack = TALK_FORM.have;
 
@@ -30,7 +30,7 @@ export function verdict(text) {
 }
 
 /** The two seats of the talk: the job's maker and the reviewer. */
-function seatsOf(ctx) {
+export function seatsOf(ctx) {
   const { reviewers, makers } = ctx.cfg.talk;
   const maker = [ctx.job.madeBy, usageContext().role].find(onRoster)
     ?? makers[ctx.job.kind];
@@ -41,7 +41,7 @@ function seatsOf(ctx) {
 const ownWords = (id) => fs.readFileSync(
   new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
 
-const ruling = (id, body) => `--- you are ${id}, the manager above both `
+export const ruling = (id, body) => `--- you are ${id}, the manager above both `
   + `---\n${ownWords(id)}\n\n${body}`;
 
 /** The talk about one review's points. `tools.ask` and `tools.applied`

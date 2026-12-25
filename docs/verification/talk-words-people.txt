@@ -1,0 +1,7 @@
+Run: scripted judge (no model, no paid call), the real tools.
+Picture talk words (tools/people-talk-words.test.mjs).
+ok 1 - a remade picture is an event; the judge speaks its verdict
+ok 2 - a yes with no words is asked of the judge, never written for it
+ok 3 - the look itself carries the judge's words
+# pass 3
+# fail 0

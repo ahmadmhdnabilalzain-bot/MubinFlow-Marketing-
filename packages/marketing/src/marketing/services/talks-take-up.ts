@@ -2,11 +2,17 @@
 // an ended, cancelled or finished task never ends or strands a talk.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkBefore, marketingTalkOpen, marketingTalkWaits,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingRefuse, type MarketingStoreOps } from "../ports";
+import {
+  marketingOk, marketingRefuse, type MarketingStore,
+  type MarketingStoreOps,
+} from "../ports";
 import { marketingHandOverLeft } from "./talks-a";
-import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
+import {
+  marketingTalkAnewId, marketingTalkFollow, type MarketingTalkAfter,
+} from "./talks";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -43,14 +49,51 @@ export async function marketingTalksLeftBy(tx: MarketingStoreOps,
   return null;
 }
 
+/** An open question from before the talk rule, never confirmed: its
+ * asker's own words open a new talk on the matter, once, and the
+ * colleague gets the task to answer it. */
+async function anew(tx: Tx, old: MarketingTalk, now: string) {
+  const id = marketingTalkAnewId(old.client, old.id);
+  if ((await tx.get(old.client, "consult", id)).ok) return false;
+  const asked = await tx.get(old.client, "task", old.askerTask);
+  if (!asked.ok) return false;
+  const { jobNumber, period } = asked.record;
+  const t = marketingTalkOpen({ id, client: old.client,
+    channel: "consult", opener: old.asker, to: old.to,
+    question: old.question, askerTask: old.askerTask,
+    consultTask: old.consultTask, n: old.n, jobNumber }, now);
+  const { options, ref, jobRef } = old;
+  const made = await tx.create(old.client, "consult", { ...t,
+    matter: old.id, ...(options ? { options } : {}),
+    ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}) });
+  const got = await tx.get(old.client, "consult", id);
+  if (!made.ok || !got.ok) return false;
+  return await marketingTalkFollow(tx, got.record, got.version,
+    { now, period: period! }) === null;
+}
+
+/** Every such question of a client; how many were asked anew. */
+async function askAnew(store: MarketingStore, client: string,
+  now: string): Promise<number> {
+  const l = await store.list(client, "consult", (c) =>
+    marketingTalkBefore(c) && c.state === "open");
+  let done = 0;
+  for (const { record } of l.ok ? l.records : []) {
+    const r = await store.transaction(client, async (tx) =>
+      marketingOk({ done: await anew(tx as Tx, record, now) }));
+    if (r.ok && r.done) done += 1;
+  }
+  return done;
+}
+
 /** Each talk that waits in a task now done or cancelled (an answer that
  * came as the run ended, a report still owed): asked again on a talk
  * task, which the orchestrator then runs. How many were. */
-export async function marketingTalksTakeUp(ops: MarketingStoreOps,
+export async function marketingTalksTakeUp(ops: MarketingStore,
   client: string, now: string): Promise<number> {
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return 0;
-  let taken = 0;
+  let taken = await askAnew(ops, client, now);
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));

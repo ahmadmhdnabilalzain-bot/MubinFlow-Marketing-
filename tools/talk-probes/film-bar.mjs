@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { comparedWithBar, readBar } from '../lib/film-bar.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
@@ -22,8 +23,9 @@ function bench() {
     if (remake) fs.writeFileSync(out, `take ${takes += 1}`);
     return comparedWithBar({ out, id: 'p1', dir, d: {
       compareBar: counted(async () => ({ aspects: lines(pass) })),
-      barSay: counted(async () =>
-        'Remake the shots that miss a line.') } });
+      barSay: counted(async (_role, step) => (step === 'have'
+        ? had('I have the ruling.')
+        : 'Remake the shots that miss a line.')) } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
     'p1-bar.json'), 'utf8')).talks;
