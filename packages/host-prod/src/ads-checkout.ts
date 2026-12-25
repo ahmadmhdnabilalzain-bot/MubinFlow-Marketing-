@@ -5,7 +5,9 @@
 // form itself is kept by `ads-form`. A form that no longer fits what the
 // form asks today (a Meta goal with no destination) is not carried: the
 // client is asked to fill it.
-import type { MarketingAdsForm } from "@payroll/contract";
+import {
+  adsGoalRefusal, type MarketingAdsForm,
+} from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 
@@ -33,7 +35,9 @@ export function adsFormGate(h: ProdHost) {
       service?: string | undefined }): Promise<string | undefined> => {
       if (o.service !== ADS_SERVICE) return undefined;
       const f = await forms.read(o.id);
-      return f?.client === client ? undefined : FILL_THE_FORM;
+      if (f?.client !== client) return FILL_THE_FORM;
+      // a form saved before a goal was refused is not paid for either
+      return adsGoalRefusal(f.goal, f.platforms.map((p) => p.platform));
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;

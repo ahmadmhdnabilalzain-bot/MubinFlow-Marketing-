@@ -13,9 +13,6 @@ import type { ZernioPortDeps } from "./ads-zernio-port";
 const GOALS = { followers: "engagement", awareness: "awareness",
   visits: "traffic" } as Record<string, string>;
 
-/** Meta's button by goal, never "Learn more"; else "Contact us". */
-const BUTTON: Record<string, string> = { sales: "SHOP_NOW" };
-
 type Need = "image or film" | "film" | "image" | "";
 /** The client's own file each platform's ad is made with. A Reddit
  * film needs a thumbnail, which we do not hold: pictures only. */
@@ -71,7 +68,7 @@ function fieldsOf(x: AdsPlatform, form: MarketingAdsForm, words: string,
   }
   return { body: words, ...(x === "x" ? {} : { headline: name }), ...link,
     ...(x === "meta"
-      ? { callToAction: BUTTON[form.goal] ?? "CONTACT_US" } : {}) };
+      ? { callToAction: "CONTACT_US" } : {}) };
 }
 
 export async function partsOf(d: ZernioPortDeps, client: string,

@@ -81,9 +81,9 @@ describe("the server action", () => {
   });
   it("keeps one record when the form is saved again", async () => {
     const s = await world();
-    await run(form()); await run(form({ goal: "sales" }));
+    await run(form()); await run(form({ goal: "awareness" }));
     expect(await s.orders()).toEqual(["ord-1"]);
-    expect((await s.read("ord-1"))!.goal).toBe("sales");
+    expect((await s.read("ord-1"))!.goal).toBe("awareness");
   });
   it("sends a bad form back with the problem and keeps nothing", async () => {
     const s = await world();
@@ -99,7 +99,8 @@ describe("the server action", () => {
     await run(form());
     await openOrder(state.prod as never, "other-florist", "ord-2");
     state.seat = { client: "other-florist" };
-    expect(await run(form({ goal: "sales" }))).toContain("not-yours");
+    expect(await run(form({ goal: "awareness" })))
+      .toContain("not-yours");
     expect((await s.read("ord-1"))!.goal).toBe("bookings");
   });
 });

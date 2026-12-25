@@ -31,7 +31,7 @@ const FAMILY: Record<string, string[]> = {
   "meta-ads": ["instagram", "facebook"], "tiktok-ads": ["tiktok"],
   "google-ads": ["youtube", "google-business-profile"],
   "linkedin-ads": ["linkedin"], "snapchat-ads": ["snapchat"],
-  "x-ads": ["x"], "reddit-ads": [],
+  "x-ads": ["x"],
 };
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
