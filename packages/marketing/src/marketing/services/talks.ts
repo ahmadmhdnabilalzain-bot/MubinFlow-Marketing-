@@ -2,6 +2,8 @@
 // move, the task where the next agent makes its move; the gate that
 // keeps a task from ending while a talk waits for its agent; and the
 // hold on delivering an order while a talk is not confirmed.
+import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
+  from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkCancel, marketingTalkRuled, marketingTalkWaits,
@@ -94,7 +96,8 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
   const task: MarketingTask = { id, client: t.client, agent: who,
-    artifact: "consult", step: "start", version, key: t.id, todo,
+    artifact: "consult", version, key: t.id, todo,
+    step: marketingIntakeTalk(t) ? MARKETING_TALK_TURN_STEP : "start",
     builtFrom: built, period: at.period, state: "queued",
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);

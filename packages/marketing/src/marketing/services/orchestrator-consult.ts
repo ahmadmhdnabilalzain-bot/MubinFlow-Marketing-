@@ -6,16 +6,16 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 
-/** The talks not ended of a client for a period, as steps for the
- * agents whose move they wait for: a move lost with its run is taken up
- * again, and one whose run ended without it shows as stuck. An opener
- * with another answer still out is not yet due. */
+/** The talks not ended of a client, whatever period they began in, as steps
+ * of this one for the agents whose move they wait for: a move lost with
+ * its run is taken up again, and one whose run ended without it shows as
+ * stuck. An opener with another answer still out is not yet due. */
 export async function marketingConsultSteps(ops: MarketingStoreOps,
   client: string, period: string): Promise<MarketingStep[]> {
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return [];
-  const tasks = await ops.list(client, "task", (t) => t.period === period
-    && t.artifact === "consult");
+  const tasks = await ops.list(client, "task",
+    (t) => t.artifact === "consult");
   if (!tasks.ok) return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
   const notDue = (c: (typeof l.records)[number]["record"]) =>
