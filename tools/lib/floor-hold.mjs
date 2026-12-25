@@ -59,18 +59,34 @@ export function orderFileOf(a) {
 export const underOrder = (file, run) => (file
   ? withOrderFile(file, run) : run());
 
+function checkOrderFile(out, file) {
+  try { JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    throw new Error(`${out}: the verdict names no order file that can be `
+      + `read (${file ?? 'none'}): judge the piece again with `
+      + '--order <order.json>');
+  }
+}
+
+/** What the gateway would refuse the maker's call for, asked for free. */
+async function checkOrderNumber(out, job) {
+  const { capRefusal } = await import('./usage.mjs');
+  const why = capRefusal({ job, step: 'talk-ruling' }, 'anthropic');
+  if (why) {
+    throw new Error(`${out}: the verdict names no order number the maker `
+      + `can be asked under (${why}): judge the piece again with --job`);
+  }
+}
+
 /** The release of a held floor piece, from its verdict file: the words
  * are filed and the ruling is put to the maker once more. */
 export async function reopenFloor(out, words, seats) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
-  // asked before anything is filed: the maker is asked under this order
-  if (!v.orderFile || !fs.existsSync(v.orderFile)) {
-    throw new Error(`${out}: the verdict names no order file that can be `
-      + `read (${v.orderFile ?? 'none'}): judge the piece again with `
-      + '--order <order.json>');
-  }
+  // all checked before anything is filed: the maker is asked under this
+  // order, and its call is booked to this order's number
+  checkOrderFile(out, v.orderFile);
+  if (!seats) await checkOrderNumber(out, v.jobNumber);
   const freed = reopen(t, words);
   shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
