@@ -4,7 +4,8 @@ import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission, onFile, walkAll,
+  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission,
+  onFile, walkAll,
 } from "./m2a-kit";
 
 const ART = "access-checklist";
