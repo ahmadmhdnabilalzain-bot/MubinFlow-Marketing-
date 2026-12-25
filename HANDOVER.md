@@ -1,6 +1,6 @@
 # Handover
 
-owner's order of 24 December ("Update handover every 30 minutes fully").
+Updated: 2026-12-25T16:05Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
