@@ -69,6 +69,9 @@ test('a wrong fact in the brief holds the card set unsigned', async () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /Account Manager.*stock list is not theirs/);
   assert.ok(!read(file).signed.includes('concept-cards'));
+  // the file holds no number of its own: the row names the caller's
+  const [row] = read(file).approvals.filter((x) => x.kind === 'held');
+  assert.equal(row.order, 'job-1');
 });
 
 test('five pictures pass, and the order is ready to be picked from',
