@@ -1,0 +1,167 @@
+// Share C of the closed loop: a meeting closes only when each attendee
+// has confirmed its decisions (or recorded dissent), and each action is
+// done only when the chair has confirmed the owner's report.
+import { describe, expect, it } from "vitest";
+import { marketingConsultSteps, marketingTalkHold }
+  from "../../../src/marketing";
+import {
+  ACTIONS, CLIENT, PERIOD, answer, callIdeas, close, closeMeeting,
+  confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
+  setTask, talkOf, talksOf, tasksOf, walk, type Rig,
+} from "./mt1-kit";
+
+/** A meeting whose chair has closed it; the attendees not yet asked. */
+async function proposed(r: Rig) {
+  const { id } = await callIdeas(r);
+  await walk(r, { only: ["meeting-notes"] });
+  const done = await closeMeeting(r, id);
+  expect(done.ok, done.message).toBe(true);
+  return id;
+}
+
+/** The meeting rig with its chair's close not yet in: the script's
+ * close says nothing, so the test makes it. */
+const rig = () => meetingRig(undefined, { silentClose: true });
+
+describe("meeting decisions: each attendee confirms", () => {
+  it("keeps the record open, holds delivery, then closes it", async () => {
+    const r = await rig();
+    const id = await proposed(r);
+    expect((await meetingOf(r, id)).state).toBe("open");
+    expect(await tasksOf(r, "meeting-action")).toHaveLength(0);
+    const open = await talksOf(r, "meeting-decisions");
+    expect(open).toHaveLength(3);
+    expect(await hold(r)).toContain(open[0]!.id);
+    await confirmDecisions(r, id, ["copywriter", "graphic-designer"]);
+    expect((await meetingOf(r, id)).state).toBe("open");
+    await confirmDecisions(r, id, ["social-media-manager"]);
+    const m = await meetingOf(r, id);
+    expect(m.state).toBe("closed");
+    expect(m.closed?.dissent).toEqual([]);
+    expect(await tasksOf(r, "meeting-action"))
+      .toHaveLength(ACTIONS.length);
+  });
+
+  it("lets no one confirm for another", async () => {
+    const r = await rig();
+    await proposed(r);
+    const [first, second] = await talksOf(r, "meeting-decisions");
+    const other = await moveOf(r, second!.id, second!.asker);
+    const a = await close(other.host, first!.id, true);
+    expect(a.ok).toBe(false);
+    expect((await talkOf(r, first!.id)).state).toBe("answered");
+  });
+
+  it("records dissent, which the chair answers and the attendee "
+    + "confirms", async () => {
+    const r = await rig();
+    const id = await proposed(r);
+    const t = (await talksOf(r, "meeting-decisions")).find((x) =>
+      x.asker === "copywriter")!;
+    const d = await close((await moveOf(r, t.id, "copywriter")).host,
+      t.id, false, "I prefer the first route.");
+    expect(d.ok, d.message).toBe(true);
+    expect((await answer(r, t.id, "creative-director",
+      "Second route, for the deadline.")).ok).toBe(true);
+    await confirmDecisions(r, id);
+    const m = await meetingOf(r, id);
+    expect(m.state).toBe("closed");
+    expect(m.closed?.dissent).toEqual([{ attendee: "copywriter",
+      why: "I prefer the first route." }]);
+  });
+
+  it("goes up after three rounds, ends on the ruling", async () => {
+    const r = await rig();
+    await proposed(r);
+    const t = (await talksOf(r, "meeting-decisions")).find((x) =>
+      x.asker === "copywriter")!;
+    for (let n = 1; n <= 3; n += 1) {
+      const host = (await moveOf(r, t.id, "copywriter")).host;
+      expect((await close(host, t.id, false, `No ${n}.`)).ok).toBe(true);
+      if (n < 3) {
+        await answer(r, t.id, "creative-director", `Yes ${n}.`);
+      }
+    }
+    const ruler = (await talkOf(r, t.id)).ruler!;
+    expect(ruler).toBeDefined();
+    expect((await answer(r, t.id, ruler, "Second route.")).ok).toBe(true);
+    for (const who of ["copywriter", "creative-director"]) {
+      const host = (await moveOf(r, t.id, who)).host;
+      expect((await close(host, t.id, false)).ok).toBe(false);
+      expect((await close(host, t.id, true)).ok).toBe(true);
+    }
+    expect((await talkOf(r, t.id)).state).toBe("confirmed");
+  });
+
+  it("takes up a confirmation whose run was lost", async () => {
+    const r = await rig();
+    await proposed(r);
+    const t = (await talksOf(r, "meeting-decisions"))[0]!;
+    await setTask(r, t.askerTask, "failed");
+    const steps = await marketingConsultSteps(r.ports.store, CLIENT,
+      PERIOD);
+    expect(steps.map((s) => [s.key, s.by])).toContainEqual([t.id, t.asker]);
+  });
+
+  it("refuses a second close while the attendees decide", async () => {
+    const r = await rig();
+    const id = await proposed(r);
+    const again = await closeMeeting(r, id);
+    expect(again.ok).toBe(false);
+  });
+});
+
+describe("meeting actions: the chair confirms the report", () => {
+  const acted = async (r: Rig) => {
+    const id = await proposed(r);
+    await confirmDecisions(r, id);
+    return (await talksOf(r, "meeting-action")).find((x) =>
+      x.to === "copywriter")!;
+  };
+
+  it("holds the owner's finish until reported, then delivery until "
+    + "confirmed", async () => {
+    const r = await rig();
+    const t = await acted(r);
+    const own = await moveOf(r, t.id, "copywriter");
+    const early = await own.host.call("task_update",
+      { client: CLIENT, task: own.task.id, status: "done" }) as
+      { ok: boolean; message: string };
+    expect(early.ok).toBe(false);
+    expect(early.message).toContain("consult_answer");
+    expect((await answer(r, t.id, "copywriter", "Three headlines."))
+      .ok).toBe(true);
+    expect(await hold(r)).toContain(t.id);
+    const chair = await moveOf(r, t.id, "creative-director");
+    expect((await close(chair.host, t.id, true)).ok).toBe(true);
+    expect((await talkOf(r, t.id)).state).toBe("confirmed");
+  });
+
+  it("takes up a report whose action task ended without one", async () => {
+    const r = await rig();
+    const t = await acted(r);
+    await setTask(r, t.consultTask, "done");
+    await walk(r);
+    expect((await talkOf(r, t.id)).state).toBe("confirmed");
+  });
+});
+
+describe("through the orchestrator", () => {
+  it("ends every talk confirmed and holds nothing", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r);
+    const w = await walk(r);
+    expect(w.ok).toBe(true);
+    expect((await meetingOf(r, id)).state).toBe("closed");
+    expect(await confirmed(r)).toBe(true);
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
+  });
+  it("withheld, the meeting stays open and delivery held", async () => {
+    const r = await meetingRig(undefined, { withhold: true });
+    const { id } = await callIdeas(r);
+    await walk(r);
+    expect((await meetingOf(r, id)).state).toBe("open");
+    expect(await marketingTalkHold(r.ports.store, CLIENT))
+      .toContain("waits for");
+  });
+});

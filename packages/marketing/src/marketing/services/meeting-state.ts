@@ -32,8 +32,8 @@ export const closeTask = (m: MarketingMeeting, now: string) =>
 export const actionTask = (m: MarketingMeeting, id: string,
   a: { owner: string; what: string; due: string;
     ref?: { artifact: string; version: number } | undefined },
-  now: string) => meetingTask(m, id, a.owner, MEETING_STEPS.action,
-  meetingActionTodo(m, a.what, a.due), now,
+  now: string, talk?: string) => meetingTask(m, id, a.owner,
+  MEETING_STEPS.action, meetingActionTodo(m, a.what, a.due, talk), now,
   [...(a.ref ? [a.ref as never] : []),
     { artifact: "meeting-notes", version: 1 }]);
 

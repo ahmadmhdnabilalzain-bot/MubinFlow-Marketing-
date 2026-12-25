@@ -56,20 +56,27 @@
    "sites": [
     "packages/marketing/src/marketing/services/revisions.ts"
    ]},
-  {"id": "meeting-decisions", "road": "app", "gate": "app", "built": false,
-   "opener": "the chair", "answerer": "each attendee",
-   "confirm": "each attendee confirms or records dissent",
+  {"id": "meeting-decisions", "road": "app", "gate": "app", "built": true,
+   "opener": "each attendee, asked for the chair's close",
+   "answerer": "the chair",
+   "confirm": "each attendee confirms or records dissent; then it closes",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
     "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
-   ]},
-  {"id": "meeting-action", "road": "app", "gate": "app", "built": false,
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-c.ts",
+    "name": "marketingMeetingSettle"
+   }},
+  {"id": "meeting-action", "road": "app", "gate": "app", "built": true,
    "opener": "the chair", "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
-   ]},
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-c.ts",
+    "name": "marketingActionTalk"
+   }},
   {"id": "council", "road": "app", "gate": "app-delivery", "built": false,
    "opener": "the council chair", "answerer": "each seat",
    "confirm": "each seat confirms the ruling on its points",
