@@ -3,12 +3,15 @@
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
 import fs from 'node:fs';
-import { RULE_ASK, HAVE_ASK, keepJson, readKept, settle } from './talks.mjs';
+import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
+  from './talks.mjs';
+
+export { FULL };
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
-    + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
-    + 'what you now do, or what is still open"}.',
+    + 'Answer one JSON object: {"settled":true|false,"words":"what you now '
+    + `do, or what is still open"}. ${FULL}`,
   rule: `Rule on this talk: the two seats did not agree. ${RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
@@ -44,11 +47,18 @@ export const seatSay = (ask, channel) => async (seat, system, task) =>
   (await ask({ channel, model: modelOfSeat(seat), role: seat,
     step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
+/** What the manager who rules is shown: the matter, the client's brief and
+ * own words, the work and the whole talk. */
+export const ruledCase = (t) => ({ about: t.question,
+  brief: t.seen?.brief ?? 'none on file',
+  clientWords: t.seen?.client ?? 'none on file',
+  work: t.seen?.work ?? t.work ?? t.turns?.find((x) => x.kind === 'answer')
+    ?.text ?? 'none on file',
+  turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
+
 /** The ruling and each side's word that it has it, asked of the seats. */
 export const ruleAndHave = (say) => ({
-  rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf({
-    about: t.question,
-    turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) })),
+  rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf(ruledCase(t))),
   have: (who, t) => say(who, `${DATA} ${FORM.have}`,
     dataOf({ ruling: t.answer })) });
 
@@ -61,8 +71,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
   return settle(talks, { ...spec, again, save,
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
-    rule: rule
-      ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer))),
+    rule: rule ?? ruleAndHave(say).rule,
     have: ruleAndHave(say).have });
 }
 

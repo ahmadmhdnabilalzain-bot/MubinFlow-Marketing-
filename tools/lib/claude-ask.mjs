@@ -15,6 +15,7 @@ import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
+import { modelNow } from "./ruling-model.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
@@ -131,7 +132,8 @@ function warmth(k, system, model) {
  * for the call's actions. */
 export function claudeAsk(o) {
   const why = unnamedProblem(o);
-  return why ? Promise.reject(new Error(why)) : openAsk(o, askOnce);
+  return why ? Promise.reject(new Error(why))
+    : openAsk({ ...o, model: modelNow(o.model) }, askOnce);
 }
 
 /** The one metered call; `invite` tells the seat it may ask. */

@@ -2,11 +2,12 @@
 // kept on file, a talk whose answerer works in a later run, one call for
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
+import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { verdictOf } from './talk-seat.mjs';
+import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { settle, talkRules, unsettled } from './talks.mjs';
+import { FULL, settle, talkRules, unsettled } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
@@ -60,8 +61,7 @@ export async function settleSoFar(talks, spec) {
 
 export { wasRuled };
 /** The manager's words on `t`, or undefined where none was needed. */
-export const rulingOf = (t) => t?.turns
-  ?.findLast((x) => x.kind === 'ruling')?.text;
+export const rulingOf = (t) => (t?.turns && ruledText(t)) || undefined;
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {
@@ -72,12 +72,8 @@ export async function agentSeat(agent) {
   return { agent, model: models[agent], system: buildSystem(agent).text };
 }
 
-const ruledWords = (t) => `--- the matter ---\n${t.question}\n\n--- what `
-  + `was said ---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
-    .join('\n')}`;
-
 const MENDED = 'You were asked to mend these points and have made the work '
-  + 'again. Say in one line what you changed.';
+  + `again. Say what you changed. ${FULL}`;
 
 /** An answer that says nothing is asked once more; then the run stops. */
 export async function askedTwice(ask, read) {
@@ -95,13 +91,13 @@ function spoken(text) {
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
  * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
-  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${ruledWords(t)}`,
+  rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${caseText(t)}`,
     t.channel),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults
   reread: (t) => askedTwice(() => ask(t.asker,
-    `${FORM.confirm}\n\n${ruledWords(t)}`, t.channel), verdictOf),
+    `${FORM.confirm}\n\n${caseText(t)}`, t.channel), verdictOf),
   // the answerer's own line on the work it made again
   mended: (who, t, points) => askedTwice(() => ask(who,
     `${MENDED}\n\n--- the points ---\n${points.join('\n')}\n\n(turn ${
