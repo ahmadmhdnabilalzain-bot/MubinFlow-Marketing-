@@ -86,6 +86,14 @@ describe("the batch path", () => {
       expect(end.batch).toBeUndefined();
       expect(calls).toEqual(["https://api.anthropic.com/v1/messages"]);
     });
+  it("gives a sign of life at every look while it waits", async () => {
+    const c = await conf();
+    const said: string[] = [];
+    await meteredSession({ ...c, sleep: async () => {},
+      batch: { http: seam(3).http, everyMs: 0, keep: c.keep } })
+      .run(req({ emit: (e: { kind: string }) => said.push(e.kind) } as never));
+    expect(said.filter((k) => k === "waiting")).toHaveLength(3);
+  });
   it("a batch that never ends is an error, not a hang", async () => {
     const c = await conf();
     const end = await meteredSession({ ...c, sleep: async () => {},

@@ -1,8 +1,8 @@
 // A run is not ended because it ran long or took many turns: the turn
 // and time figures are what a run is expected to take. Passing one is
-// noted on its record. Only a call with no sign of life is given up on.
+// noted on its record. A silent call is the session's to ask again
+// (sdk-resume.test.ts).
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { QUIET_SECONDS } from "../src/quiet";
 import { END, TASK, fakeHost, make, scripted } from "./kit";
 
 const small = { maxTurns: 2, maxSeconds: 1, maxCostMicros: 1_000_000 };
@@ -37,34 +37,5 @@ describe("a run past its expected figures", () => {
     expect(stopped).toBe(false);
     expect(r.ok && r.run.state).toBe("done");
     expect(end?.long).toBe("past 2 turns and 1 seconds");
-  });
-  it("is left alone while a tool of its own is at work", async () => {
-    vi.useFakeTimers();
-    let stopped = true;
-    const s = scripted(async (req) => {
-      await req.dispatch("platform_read", {});
-      stopped = req.signal.aborted;
-    });
-    const { runner } = make(s, small);
-    const host = fakeHost().host;
-    const going = runner.run(TASK.client, { task: TASK, tools: {
-      ...host, call: async (...a: Parameters<typeof host.call>) => {
-        await new Promise((ok) =>
-          setTimeout(ok, 2 * QUIET_SECONDS * 1000));
-        return host.call(...a);
-      } } });
-    await vi.advanceTimersByTimeAsync(2 * QUIET_SECONDS * 1000);
-    await going;
-    expect(stopped).toBe(false);
-  });
-  it("gives up on a call with no sign of life", async () => {
-    vi.useFakeTimers();
-    const s = scripted((req) => new Promise((ok) => {
-      req.signal.addEventListener("abort",
-        () => ok({ reason: "aborted" }));
-    }));
-    const { r } = await run(s, QUIET_SECONDS * 1000);
-    expect(r.ok && r.run.errorData)
-      .toBe(`no sign of life for ${QUIET_SECONDS} seconds`);
   });
 });

@@ -8,6 +8,9 @@ export type RunEvent =
     limits: RunLimits }
   | { kind: "message"; at: string; role: "assistant" | "system";
     text: string }
+  /** The money spent so far, written while the run goes on. */
+  | { kind: "turn"; at: string; turns: number; usage: RunUsage;
+    costMicros: number }
   | { kind: "tool"; at: string; id: number; name: string; input: unknown;
     answer: string; accepted: boolean; refusal?: string; ms: number;
     images: string[]; packFile?: string }
@@ -65,6 +68,8 @@ export type SessionEvent =
   | { kind: "message"; text: string }
   | { kind: "turn"; turns: number; usage: RunUsage; costMicros: number }
   | { kind: "init"; text: string }
+  /** A look at work a provider holds: the run is alive, nothing said. */
+  | { kind: "waiting" }
   | { kind: "unreached"; name: string; input: unknown; answer: string }
   | { kind: "native"; name: "web_search" | "web_fetch"; input: unknown;
     answer: string };

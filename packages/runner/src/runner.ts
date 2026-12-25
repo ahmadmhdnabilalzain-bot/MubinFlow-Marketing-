@@ -1,6 +1,7 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
-import { past, quietWatch } from "./quiet";
+import { past } from "./quiet";
+import { longWatch, type LongRun } from "./long-run";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -78,6 +79,8 @@ export type RunnerConfig = {
   /** Text put before the first message of every run (the pool segments
    * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
   preamble?: string;
+  /** Told once of a run past an hour or two hundred turns. */
+  onLong?: (a: LongRun) => void;
   /** Told the loop record of each run (LEDGER 4ty). */
   onLoop?: (record: unknown) => void;
 };
@@ -252,16 +255,14 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ctl.abort();
     });
   }
-  const quiet = quietWatch(cfg.limits, (dead) => {
-    stop ??= dead;
-    ctl.abort();
-  });
+  const long = longWatch({ client: t.client, run: t.id,
+    jobNumber: t.jobNumber, agent: t.agent }, cfg.onLong);
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
   // between turns: what the next turn carries is noted; no money cap
   // stops a Claude run (LEDGER 4ui)
   const dispatch: typeof inner = async (name, input) => {
-    const reply = await quiet.during(() => inner(name, input));
+    const reply = await inner(name, input);
     budget.carry(reply.text.length);
     return reply;
   };
@@ -282,8 +283,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
         ? { batch: true as const, runKey: t.id } : {}),
       emit: (e) => {
-        quiet.heard();
         if (e.kind === "message") {
+          long.said(e.text);
           record({ kind: "message", at: new Date().toISOString(),
             role: "assistant", text: e.text });
         } else if (e.kind === "init") {
@@ -300,6 +301,10 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
             accepted: true, ms: 0, images: [] });
         } else if (e.kind === "turn") {
           budget.turn(e.usage);
+          const spent = Math.max(e.costMicros, budget.spentMicros());
+          long.turn(e.turns, spent);
+          record({ kind: "turn", at: new Date().toISOString(),
+            turns: e.turns, usage: e.usage, costMicros: spent });
         }
       } }));
   } catch (e) {
@@ -307,19 +312,19 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
       error: e instanceof Error ? e.message : "threw" };
   }
-  quiet.done();
+  long.done();
   const secs = (Date.now() - t0) / 1000;
   if (stop) end = { ...end, costMicros: Math.max(end.costMicros,
     budget.spentMicros()), usage: end.usage };
   const reason = why(end, end.reason === "finished", stop);
-  const long = past(end.turns, secs, cfg.limits);
+  const over = past(end.turns, secs, cfg.limits);
   const endedAt = await stamp();
   const flag = costFlag(budget.expectedMicros(), end.costMicros, end.turns,
     end.usage, end.cacheWriteTokens ?? 0);
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
     ...(Number.isFinite(budget.expectedMicros())
       ? { expectedCostMicros: budget.expectedMicros() } : {}),
-    ...(flag ? { costFlag: flag } : {}), ...(long ? { long } : {}),
+    ...(flag ? { costFlag: flag } : {}), ...(over ? { long: over } : {}),
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,

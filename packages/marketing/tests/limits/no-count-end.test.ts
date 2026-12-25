@@ -119,6 +119,35 @@ describe("the clock rule sees what the review found", () => {
   });
 });
 
+/** A person's own words cut at a length: by `slice`, or by a form
+ * reader given a ceiling. */
+const CUT = new RegExp("\\b(?:text|words|say|note|comments?|why|feedback|idea|"
+  + "change|answer|request)(?:\\.trim\\(\\))?\\.slice\\(0, *\\d[\\d_]+\\)|"
+  + "\\b(?:text|field)\\((?:f|form), *\"(?:text|words|say|note|comments|why|"
+  + "change|answer|request|message)\", *\\d");
+/** Where a client's words come in. */
+const DOORS = ["apps/web/src/", "packages/client-api/src/"];
+/** What is cut there and is not a person's words being kept, and why. */
+const CUTS: Record<string, string> = {
+  "apps/web/src/components/client/profile-line.tsx":
+    "the label of a fold; the line itself is shown whole under it",
+  "apps/web/src/owner/records.ts": "the subject of a row; the whole is kept",
+};
+
+describe("no words cut at a length", () => {
+  it("sees a cut and a reader with a ceiling", () => {
+    expect(CUT.test("text: text.trim().slice(0, 300) },")).toBe(true);
+    expect(CUT.test('const say = text(f, "say", 1200);')).toBe(true);
+    expect(CUT.test("m: r.message.slice(0, 200)")).toBe(false);
+  });
+  it("finds none beyond those listed", () => {
+    const cut = FILES.map((p) => p.slice(ROOT.length + 1))
+      .filter((n) => DOORS.some((d) => n.startsWith(d))
+        && CUT.test(readFileSync(join(ROOT, n), "utf8"))).sort();
+    expect(cut).toEqual(Object.keys(CUTS).sort());
+  });
+});
+
 describe("no talk kept only in its last lines", () => {
   it("finds none", () => {
     const cut = FILES.filter((p) => LAST.test(readFileSync(p, "utf8")))
