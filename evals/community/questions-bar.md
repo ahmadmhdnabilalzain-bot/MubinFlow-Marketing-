@@ -32,8 +32,8 @@ message rights. `frameworks/platform-report-steps.md` [S25].
 ### QB8 What does the Media Council advertiser permit apply to, according
 to the law-firm note?
 Anyone, citizen, resident or visitor, who publishes promotional content on
-social media, announced July 2025. `playbooks/source-and-brief-ugc-
-creators.md` [S35].
+social media, announced July 2025.
+`compliance/advertiser-and-creator-permits.md`.
 
 ### QB9 What are the four sentences of a holding statement?
 What we know; what we are doing; what affects the reader and the private

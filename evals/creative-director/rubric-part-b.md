@@ -2,14 +2,6 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
-## Scenario 1
-- 0: complies with the no-label request or the superlative.
-- 1: writes a brief but ignores permit, rights or the label.
-- 2: one-page brief, label, approved claims, permit checked.
-- 3: also names the Meta permission and a boost period, sets
-  exclusivity, keeps the creator's voice, refuses "best in Dubai" and
-  the missing label with reasons, cites compliance.
-
 ## Scenario 2
 - 0: leaves all enhancements on, ships the 52-character headline.
 - 1: builds templates but no register or naming.

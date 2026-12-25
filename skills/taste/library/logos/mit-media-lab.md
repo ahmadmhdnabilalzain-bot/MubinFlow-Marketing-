@@ -56,7 +56,7 @@ name underneath in grey; it is ignored within a year.
 - A monogram can fuse two letters into one path; check that each
   letter is still findable.
 - Limit to black and white when the system is the idea.
-- Draw arrows and numerals in the logo's stroke for signage.
+- Draw arrows and numerals in the logo's stroke for signs.
 
 ## Suits and does not suit
 

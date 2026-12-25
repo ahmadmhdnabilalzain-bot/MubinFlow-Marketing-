@@ -106,8 +106,7 @@ pack; this file does not carry its own. Consequences for copy:
    `media-content-standards.md` of the compliance pack.
 6. Social advertisers and creators may need a permit from the National
    Media Authority (formerly the UAE Media Council); see
-   `advertiser-and-creator-permits.md`. Ask the client whether their
-   influencers hold one before you write for them.
+   `advertiser-and-creator-permits.md`.
 
 ## Price and offer wording
 

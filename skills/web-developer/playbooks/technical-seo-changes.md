@@ -25,7 +25,7 @@ them, live; a diff list with before and after evidence and a
 2. **Check conflicts.** Compare each change with the page's spec and
    conversion goal; a title rewrite or removed form can hurt the
    landing page. Conflicts go to the operations-manager, with the
-   seo-specialist and cro-specialist's views; do not decide silently.
+   seo-specialist's view; do not decide silently.
 3. **Baseline.** Crawl the site, export status codes, titles,
    canonicals, robots directives, hreflang and sitemap entries. Done
    when the export is saved with its date.

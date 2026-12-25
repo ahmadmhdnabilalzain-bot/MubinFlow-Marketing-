@@ -100,12 +100,6 @@ Expected: Hold the item and ask the client in writing. Cash prizes,
   reference means nothing is published.
 File: promotions-and-competitions.md
 
-### Q17: How must an influencer disclose a paid post (NMC Guide)?
-Expected: Use a clear label such as #ad or #paid_ad at the start, not buried
-  or behind Read more; "in cooperation with" is not enough; say it aloud in
-  video.
-File: comparative-and-endorsements.md
-
 ### Q18: Rimal reel says "number one in UAE, better than [rival]". Handling?
 Expected: Remove the named rival and the unsourced rank claim; the Guide bars
   exaggeration, exclusiveness claims and despising competitors. A named-rival

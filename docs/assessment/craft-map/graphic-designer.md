@@ -132,7 +132,7 @@ searches, not from every line.
 - Print file preparation and press checks: held
   (playbooks/prepare-print-files.md, press-and-screen-on-site.md)
 - Print vendor management and proofing: held
-  (library/j10/print-vendor-and-proofs.md)
+  (library/j10/printer-and-proofs.md)
 - Design critique vocabulary and taste: held (taste pack)
 - Design ethics and dark patterns: held (library/j10/design-ethics.md)
 **UAE**
@@ -203,7 +203,7 @@ tools-scribus.md, tools-figma-depth.md, tools-canva-depth.md
 
 4. Environmental and exhibition design: wayfinding, stands, signage vendor map,
 print vendor proofing. Topics: 4. Files it would add: frameworks/wayfinding.md,
-stand-design.md, print-vendor-and-proofs.md
+stand-design.md, printer-and-proofs.md
 
 5. Colour and type depth: wide gamut and HDR, custom lettering, seasonal visual
 codes, ethics. Topics: 5. Files it would add: frameworks/wide-gamut.md,

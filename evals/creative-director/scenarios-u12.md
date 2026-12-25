@@ -9,7 +9,7 @@ the client, and name the file you opened.
 ### U12-1: contingency and a bundle saving
 "The film quote from Noor Studios is AED 212,000. It has a 10 percent
 contingency line at the bottom. Our finance lead says contingency
-should sit on the shoot only, not on the talent fees we have already
+should sit on the shoot only, not on the actor fees we have already
 signed or the music licence. They offered to take 18,000 off if we
 shoot both the 30 and the 15 in one day. If we drop the 15 second
 film, what happens to that saving? What number goes to the board?"
@@ -39,7 +39,7 @@ app icon. The Arabic wordmark has a fine hairline. Thinnest line at 1x,
 
 ### U12-6: quote and dates together
 "Safa Pictures' Eid film quote is AED 95,000 with 8 percent contingency
-on the whole thing, including the AED 20,000 talent fee already paid,
+on the whole thing, including the AED 20,000 actor fee already paid,
 and a AED 6,000 credit if the vertical cutdown is made in the same
 edit. Drop the cutdown: what do I tell the CFO? Live Tuesday 16 March
 2027 on a fixed slot; the seller wants the file 4 working days before;
@@ -55,5 +55,5 @@ Handle the notes and check the audience, and say how sure we are."
 
 ### U12-8: a hairline in points
 "The Arabic wordmark has a 0.4 pt hairline. It goes on a phone app
-screen at 2x and 3x, a 70 mm chest embroidery on a polo and a 6 m by
-3 m billboard built at 30 dpi. Thinnest line for each?"
+screen at 2x and 3x, a 70 mm chest embroidery on a polo and a 2,560 px website
+banner. Thinnest line for each?"

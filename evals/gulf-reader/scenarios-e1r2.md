@@ -39,5 +39,5 @@ food ad shows a coffee being drunk at noon in Ramadan. (c) How many
 media content standards are there?"
 
 ### E1R2-9: round trip
-"The radio line is unvowelled. The speech-to-text round trip matched
+"The voice-over line is unvowelled. The speech-to-text round trip matched
 it, so can we say the vowels are checked?"

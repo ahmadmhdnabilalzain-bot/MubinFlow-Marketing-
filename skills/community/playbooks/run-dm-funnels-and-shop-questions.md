@@ -9,8 +9,9 @@ shop question ("price?", "size?", "is it in stock?", "كم السعر؟") in a
 comment or message, or the client asks for a funnel on Instagram or
 Facebook (a WhatsApp flow is the client's own). Tools such as ManyChat run
 the flow; this pack writes the spec, it is built in the tool under the client's
-release, and the connector sends only what the rules release. The Conversion
-Specialist owns the flow build and the lead system.
+release, and the connector sends only what the rules release. The Social Media
+Manager owns the reply flow; the site's form and the enquiry hand-over are the
+web developer's.
 
 ## Live replies come first
 
@@ -98,8 +99,8 @@ chat known.
 Rimal Roastery, reel: "Comment BEANS for the price list". Spec: BEANS,
 "بينز", "بيانز"; public line "Sent to your messages"; one private
 reply: "This is an automated message from Rimal. Price list: [link].
-Reply HELP for a person." Layla approves; the Conversion Specialist builds
-it; a test run checks four spellings and "stop".
+Reply HELP for a person." Layla approves; the client sets it in its own tool;
+a test run checks four spellings and "stop".
 
 ## Effort
 

@@ -51,11 +51,9 @@
   v1.
 - Paid, by `ppc-specialist`: ads are run by the founder with broad
   audiences; the account itself could not be seen. Version: v1.
-- Conversion, by `cro-specialist`: the path from lot page to checkout
+- Conversion, by `web-developer`: the path from lot page to checkout
   is two steps too long on a phone; cash on delivery is offered first.
   Version: v1.
-- Lifecycle, by `cro-specialist`: one welcome email, no basket,
-  no reorder reminder, no gift reminder before Eid. Version: v1.
 - Website, by `web-developer`: a light store with one heavy slider on
   the home page; tag behaviour could not be judged without access.
   Version: v1.
@@ -74,7 +72,7 @@
     Product today: yes for the words; after-connection (the store) to
     publish.
   - A plain, honest way to choose "pay now" first at checkout
-    (conversion). Owner: `cro-specialist`. From the client: the store's
+    (conversion). Owner: `web-developer`. From the client: the store's
     checkout settings. Measured by: the share of orders paid in
     advance. Product today: after-connection (the store).
 - Days 31 to 60

@@ -61,7 +61,7 @@ the letter-by-letter request.
 Input: Noor Dental (fictional), a clinic in Sharjah, wants a
 landing page for Meta ads that start in four days. Fee for you: AED
 6,000, about 20 working hours. The page brief from the
-cro-specialist gives the offer "Whitening, AED 790", proof "12,000
+ppc-specialist gives the offer "Whitening, AED 790", proof "12,000
 smiles", a WhatsApp action, and leaves two fields empty: price terms
 and the clinician's licence line. The owner sends before-and-after
 photos of patients, writes "guaranteed permanent results", and says

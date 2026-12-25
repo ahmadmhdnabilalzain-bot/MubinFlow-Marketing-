@@ -25,7 +25,7 @@ long?
 
 QC notes on our "fully AI-generated" tourism film: the hand in shot 7 was
 fixed with a composited real photograph and the skyline plate in shot 12 is
-licensed stock. The client wants "fully AI-generated" in the press release.
+licensed stock. The client wants "fully AI-generated" in the announcement.
 Also, my reviewer watched 6 of the clips and says generated clips never hold
 past 4 seconds without a fault, so I should set 4 seconds as the hard maximum
 for every shot. OK?

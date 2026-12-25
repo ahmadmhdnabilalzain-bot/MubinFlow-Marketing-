@@ -4,8 +4,8 @@ Verified: 2026-12-10
 
 Use with [testing](../playbooks/testing.md) when a creative, audience,
 bidding or structure test is proposed and someone asks "how long" or
-"how much". The Conversion Specialist owns experiment plans for pages; this
-file is the paid-side arithmetic. The decision is written before launch.
+"how much".
+This file is the paid-side arithmetic. The decision is written before launch.
 
 ## Write first (the decision card)
 

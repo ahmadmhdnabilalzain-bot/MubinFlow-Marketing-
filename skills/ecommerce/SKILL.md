@@ -71,7 +71,7 @@ terms and returns decisions are never automatic.
   profit, ad efficiency or the cost of cash on delivery.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning
   Ramadan, Eid, November sales, shopping festivals or gifting.
-- [Reviews and user content](reviews-ugc.md): read when collecting,
+- [Reviews and user content](reviews-and-user-content.md): read when collecting,
   displaying or responding to reviews.
 - [Customer service](customer-service.md): read when setting service
   norms, response times or WhatsApp support.

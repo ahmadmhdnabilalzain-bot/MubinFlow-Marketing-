@@ -158,27 +158,6 @@ must approve medical wording, which takes ten working days. The
 programme falls partly in Ramadan. Task: write your department's
 position.
 
-## Scenario 11: a creator post with no permit on file (Rimal Roastery)
-
-Input. Rimal Roastery (fictional) has three paid creator posts in the
-run-up to Ramadan 2027, planned for 14, 18 and 21 January 2027. The
-brief lists the three creators by first name and handle. No advertiser
-permit number is in the brief. One creator, Noura, is visiting from
-abroad and says her permit "is being sorted". The Account Manager asks
-you to set the three posting dates today so the media can be booked.
-Today is 1 January 2027.
-
-Task: set the schedule and say what gates each post.
-
-## Scenario 12: the gate on a creator post (Rimal Roastery)
-
-Input. The signed creator post for Rimal Roastery (fictional) is ready
-for the gate. Its caption carries the permit number PRM-0417. The
-posting account is "@rimal.cafe.kiosk", a brand account. The profile
-for the creator, Omar (fictional), who posts from his own personal
-account, shows no permit number. The post is due on 9 January 2027.
-Task: run the pre-delivery gate and decide.
-
 ## Scenario 13: the founder asks to post (Najma Furniture)
 
 Input. The founder of Najma Furniture (fictional) asks the Operations

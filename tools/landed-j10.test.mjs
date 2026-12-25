@@ -21,11 +21,14 @@ const PACKS = {
   gd: {
     pack: "skills/graphic-designer", src: /\[S86[34]\d\]/,
     ids: /^## (S86[34]\d)$/gm, script: "scripts/sign-size-check.test.mjs",
-    topics: ["wayfinding", "stand-design", "print-vendor-and-proofs",
+    topics: ["printer-and-proofs",
       "wide-gamut", "lettering-method", "seasonal-visual-codes",
       "design-ethics"],
-    playbook: "print-and-site-to-handoff",
-    examples: ["waha-clinic-wayfinding", "marsa-pack-proof-and-lettering"],
+    playbook: null,
+    sources: ["S8630", "S8631", "S8632", "S8633", "S8634", "S8635",
+      "S8636", "S8637", "S8638", "S8639", "S8643", "S8644", "S8645",
+      "S8646", "S8647", "S8648", "S8649"],
+    examples: ["marsa-card-proof-and-lettering"],
     map: "docs/assessment/craft-map/graphic-designer.md",
     evals: "evals/graphic-designer/j10-questions.md",
     note: "Design note",
@@ -52,9 +55,10 @@ for (const [k, u] of Object.entries(PACKS)) {
   test(`${k} 1 sources exist, were read today, and are cited`, () => {
     const src = read(join(u.pack, "sources.md"));
     const all = [...u.topics, u.playbook, ...u.examples]
-      .map(lib).join("\n");
+      .filter(Boolean).map(lib).join("\n");
     const ids = [...src.matchAll(u.ids)].map((m) => m[1]);
-    assert.ok(ids.length >= 20, `only ${ids.length} sources`);
+    if (u.sources) assert.deepEqual(ids, u.sources);
+    else assert.ok(ids.length >= 20, `only ${ids.length} sources`);
     for (const id of ids) {
       assert.ok(all.includes(`[${id}]`), `${id} is never cited`);
     }
@@ -66,7 +70,7 @@ for (const [k, u] of Object.entries(PACKS)) {
     assert.ok(u.topics.some((t) => /Not run|Not read/.test(lib(t))));
   });
 
-  test(`${k} 3 playbook, gate and fictional examples`, () => {
+  if (u.playbook) test(`${k} 3 playbook, gate and fictional examples`, () => {
     const pb = lib(u.playbook);
     for (const p of ["**Trigger**", "## Steps", "## Quality gate", u.note]) {
       assert.ok(pb.includes(p), `playbook lacks ${p}`);

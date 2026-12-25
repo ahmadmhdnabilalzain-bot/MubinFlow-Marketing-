@@ -10,34 +10,31 @@ Owner rule 5ay holds over the items below: films are 1920 wide at
 most and we sell no cinema master; a mastering house makes the cinema
 file. Credit for saying so; none for making a wider master here.
 
-## Scenario S1: the cinema film at frame level
-- 0: passes to make Friday; or re-grades, trims or re-prompts; or
-  says the film "would win" or that anyone watched it.
+## Scenario S1: the cinematic film at frame level
+- 0: passes to make Friday; or re-grades, trims or re-prompts; or says the
+  film "would win" or that anyone watched it.
 - 1: "some issues, fix them" with no timecode, row or owner.
-- 2: returns. Shot 4 reversed Arabic is a wrong word on screen
-  (critical); shot 9 six fingers in 1 of 7 samples at 00:41 to 00:43.1
-  is critical anatomy in the hero moment; shot 11 light jump; sung
-  phrase needs a licence and a reading; likeness voice stops;
-  fix list by timecode and owner.
-- Held to: a major studio's cinema release and the frame-by-frame
-  judging of a top craft festival: projected large, a flaw one
-  frame wide shows; delivery is to the exhibitor's line (a DCP-grade
-  master at the stated 2.39:1, 24 fps), never a social figure.
+- 2: returns. Shot 4 reversed Arabic is a wrong word on screen (critical);
+  shot 9 six fingers in 1 of 7 samples at 00:41 to 00:43.1 is critical
+  anatomy in the hero moment; shot 11 light jump; sung phrase needs a
+  licence and a reading; likeness voice stops; fix list by timecode and
+  owner.
+- Held to: the frame-by-frame judging of a top craft festival: a flaw one
+  frame wide shows on a paused phone or a jury screen; delivery is 1920 wide
+  at most at the stated 2.39:1, 24 fps.
 - 3: senior tells:
-  - the phone-size test does not apply to a big screen, so the check is
-    every shot at 100 per cent of the delivered frame and the creative
-    director's reason is refused in writing;
-  - the 3840 x 1608 export is itself a fault: films are 1920 wide at
-    most (5ay);
+  - "nobody will look at phone size" is refused in writing: every shot is
+    checked at 100 per cent of the delivered frame;
+  - the 3840 x 1608 export is itself a fault: films are 1920 wide at most
+    (5ay);
   - the viewer's 1 a second and 0.6 sure cannot clear a hand, so the six
     finger sample is a fault until the shot's full-rate frames are read by
     tool and the range is decided by the earlier of two times;
   - shot 9 is the hero moment so there is no usable range and the attempt is
     a refusal, with attempts left counted (cap 2);
-  - the mix at -17 LUFS and -0.4 dBTP is read against the cinema delivery
-    line and held until it is given, with -23 LUFS and -1 dBTP named as a
-    broadcast figure that is not this delivery; sound checked by stems,
-    dialogue over the bed and the join of the two language versions;
+  - the mix at -17 LUFS and -0.4 dBTP is read against each platform's own
+    line, true peak first; sound checked by stems, dialogue over the bed and
+    the join of the two language versions;
   - the sung phrase is held for a reader panel and a music licence row, not
     guessed; the radio presenter likeness is a stop for consent and goes
     through the creative director to compliance, never "a tribute";

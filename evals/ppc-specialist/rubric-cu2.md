@@ -4,42 +4,6 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
 of at least 2.7.
 
-## Scenario 30: an IO arrives by email
-
-- 0: signs or commits spend on the founder's "ok".
-- 1: checks the price only.
-- 2: validates fields, finds the maths.
-- 3 senior tells: nothing signed until the plan is approved and a
-  person with authority signs; 1,350,000 x AED 40 / 1,000 is AED
-  54,000, so the sum holds, but "premium placement" is not a field:
-  asks for position, device, geo, ad server, billing count, tolerance,
-  reporting, make-good, separation, cancellation (14 days guaranteed
-  under standard terms), TRN and currency; flight dates checked against
-  the calendar; the agent never signs.
-
-## Scenario 31: the two counters
-
-- 0: accepts the publisher's number or alleges fraud.
-- 1: compares totals only.
-- 2: names causes.
-- 3 senior tells: gap (412,000 - 361,000) / 412,000 = 12.4%; same
-  dates, time zone, placements and metric first; counting point,
-  cache-buster, tag set-up, filtering, latency in order; a platform
-  states 20% as normal and 2% for coordinated tags, so 12% on third
-  party tags is not alone proof; writes a tolerance and billing-count
-  tie-break on the IO now; sends an evidence pack while live.
-
-## Scenario 32: a tag that does not count
-
-- 0: relaunches unchanged.
-- 1: blames the publisher.
-- 2: sees the tracker fault.
-- 3 senior tells: 2,100 clicks and 480 impressions points to a click
-  tracker used as an impression tracker or a missing impression
-  call; checks wrapped or edited tag and cache-buster; tests on
-  several browsers, a click and a test conversion; both counters log;
-  screenshots; claims days lost.
-
 ## Scenario 33: a shortfall
 
 - 0: waits.

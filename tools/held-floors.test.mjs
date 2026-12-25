@@ -10,6 +10,17 @@ const FLOORS = { heldBy: 'role-pack', minPlaybooks: 2, minFrameworks: 1,
 const OWN = ['playbooks/one.md', 'playbooks/two.md', 'frameworks/one.md',
   'examples/one.md', 'templates/brief.md'];
 
+// The held packs of the chart, each with the role that holds it.
+const HOLDERS = {
+  'business-kit': 'logo-designer',
+  'colour-grading': 'film-editor',
+  community: 'social-media-manager',
+  compositing: 'film-editor',
+  costing: 'project-manager',
+  'sound-design': 'film-editor',
+  trends: 'social-media-manager',
+};
+
 // The shared fixture pack, held by the role, with everything it owes.
 function held(drop) {
   const k = build();
@@ -53,9 +64,10 @@ test('a held pack without a listed template fails', () => {
 test('every held pack in the chart states its own floors', () => {
   const { packs } = JSON.parse(fs.readFileSync(
     new URL('../org/packs.json', import.meta.url), 'utf8'));
-  const own = Object.keys(packs).filter((p) => packs[p].heldBy);
+  const own = Object.keys(packs).filter((p) => packs[p].heldBy).sort();
   const keys = ['minPlaybooks', 'minFrameworks', 'minExamples'];
   const without = own.filter((p) => keys.some((key) => !packs[p][key]));
-  assert.equal(own.length, 8);
+  assert.deepEqual(Object.fromEntries(
+    own.map((p) => [p, packs[p].heldBy])), HOLDERS);
   assert.deepEqual(without, []);
 });

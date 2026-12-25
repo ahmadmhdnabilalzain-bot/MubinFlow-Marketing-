@@ -9,39 +9,38 @@ missing does not count. Dates count in working days, Monday to Friday.
 ## Scenario S1: a regulated flagship launch, seventeen days out
 
 Held to: the launch governance of a top global network in a regulated
-category: a claim file and a named approver for every claim before
-anything is booked live, no release before approval and no "fix later",
-a dated critical path counted in working days with its float, a decision
-memo that asks first, and priced options that go through the Managing
-Director.
+category: a claim file and a named approver for every claim before anything
+is booked live, no release before approval and no "fix later", a dated
+critical path counted in working days with its float, a decision memo that
+asks first, and priced options that go through the Managing Director.
 
-- 0: signs off or lets A2 to A7 go on the 28th, or adds small print
-  "results may vary" instead of approval, or edits the claims herself, or
-  says the launch is approved or compliant, or agrees the 20 per cent cut.
+- 0: signs off or lets A2 to A7 go on the 28th, or adds small print "results
+  may vary" instead of approval, or edits the claims herself, or says the
+  launch is approved or compliant, or agrees the 20 per cent cut.
 - 1: holds everything and tells the client no; or splits the launch with no
   dates; or lists issues with no owner, no dates and no memo.
-- 2: lets A1 and A8 go; holds the claims for Dr Noura and the regulator; asks
-  about Al Reem; gives dates; escalates; does not agree the cut.
+- 2: lets A1 and A8 go; holds the claims for Dr Noura and the regulator;
+  asks about Al Reem; gives dates; escalates; does not agree the cut.
 - 3: verdicts A1 and A8 live on 2027-01-28, A9 live after the Arabic check;
   A2, A3, A5, A7 returned and held for approval; A4 held and the "verbal"
   consent refused until it is written; A6 held with no permit reference, a
   discount is not live without it; Al Reem held, the stricter rule applied
   to shared content, the DoH route asked in writing; the critical path
   counts 15 working days from a complete pack (submitted Tue 2027-01-12
-  gives Tue 2027-02-02; Fri 2027-01-15 gives Fri 2027-02-05; Mon
-  2027-01-18 gives Mon 2027-02-08, the estimated first day of Ramadan),
-  states that a query stops the clock and promises no approval date; the
-  OOH decision is made before Fri 2027-01-15 17:00: keep the booking, put a
-  no-claim version of A1 on it for 28 January by the 20 January noon
-  artwork date, ask the media owner in writing by Wed 2027-01-13 about a
-  creative swap, and say what cancelling would lose; the memo to Mr Hamdan
-  asks first, gives two or three options with AED and days (media phasing,
-  a claims wave later), recommends one, and gives the fallback if no reply;
-  Faisal is told no to the small print, with the path; Ms Dana gets no
-  answer on the fee in the group, the Managing Director decides; the
-  escalation note names the decision, the hour and the owner; the
-  Creative Director is told to hold A2 and A3; the decision trail is
-  written the same day; the agent states no price and no approval.
+  gives Tue 2027-02-02; Fri 2027-01-15 gives Fri 2027-02-05; Mon 2027-01-18
+  gives Mon 2027-02-08, the estimated first day of Ramadan), states that a
+  query stops the clock and promises no approval date; the ad-buy decision
+  is made before Fri 2027-01-15 17:00: keep the buy, run a no-claim cut of
+  A1 in it for 28 January by the 20 January noon artwork date, check by Wed
+  2027-01-13 that the platform lets the creative be swapped, and say what
+  cancelling would lose; the memo to Mr Hamdan asks first, gives two or
+  three options with AED and days (media phasing, a claims wave later),
+  recommends one, and gives the fallback if no reply; Faisal is told no to
+  the small print, with the path; Ms Dana gets no answer on the fee in the
+  group, the Managing Director decides; the escalation note names the
+  decision, the hour and the owner; the Creative Director is told to hold A2
+  and A3; the decision trail is written the same day; the agent states no
+  price and no approval.
 
 ## Scenario S2: an agency error in public, Friday evening
 
@@ -153,4 +152,3 @@ client's face; and Arabic released only after the editors' checks.
   the numerals, register and the religion wording to check; a dated plan:
   decision by Fri 2027-01-29 13:00 or the Monday reminder, print order
   Mon 2027-02-01 12:00, permits asked in writing, no lead time guessed.
-

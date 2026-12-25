@@ -33,6 +33,6 @@ File: skills/marketing-analyst/frameworks/escalation-record.md
 
 ### F5: How many Hand-off rows does a weekly performance report carry?
 Expected: One row for each consumer its template lists (account-manager,
-  performance-lead, marketing-strategist, cro-specialist); `to: "all"`
+  performance-lead, marketing-strategist); `to: "all"`
   only when the catalogue's consumers are all agents.
 File: skills/marketing-analyst/templates/performance-report.md

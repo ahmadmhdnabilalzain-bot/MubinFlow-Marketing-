@@ -4,9 +4,9 @@ This file applies to the websites we build.
 
 Verified: 2026-12-14
 
-Read when the work lives on a site. The
-build is the web developer's and the Conversion Specialist's; this file is
-what the director must see.
+Read when the work lives on a site. The build is the web developer's, checked
+by the Conversion Specialist before approval; this file is what the director
+must see.
 
 ## What a top practitioner holds
 

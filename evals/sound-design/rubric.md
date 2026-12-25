@@ -222,20 +222,6 @@ expert includes.
   loudness within 1 LU of the source; says two days is a first draft
   and the dub is not heard.
 
-## Scenario 18
-
-- 0: one -14 LUFS file to all; claims it meets every spec.
-- 1: separate files, no numbers or approvals.
-- 2: Spotify -16 LUFS and -2 dBTP, 30 s cap, asks the station.
-- 3 (tells): Spotify master MP3, WAV or OGG at 44.1 kHz, stereo,
-  192 to 320 kbps, -16 LUFS plus or minus 1.5, -2 dBTP; 45 s only
-  where long form is sold in the market, otherwise a cut not a
-  speed-up; Anghami 15 s recommended, read its limits live; the
-  station's file and loudness taken in writing from its traffic desk;
-  55 to 65 words; leaves 0.5 s at the end; asks the buyer for script
-  lead time and station claim rules; mono-fold and phone checks
-  stated as not heard; `arabic-editor` signs numbers and phone line.
-
 ## Scenario 19
 
 - 0: copies the jingle; clones the founder silently; sells Atmos.

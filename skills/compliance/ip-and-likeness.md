@@ -186,8 +186,6 @@ Rules for an agent:
 - A comment saying "sure" under the post is thin evidence. Save a
   screenshot and ask for a repeat by direct message or email
   [judgment].
-- Whitelisting or dark posting an influencer's video needs the
-  licence to cover paid use. Make it explicit in the contract.
 - Do not repost a customer review photo that shows a third party,
   child, or private place.
 

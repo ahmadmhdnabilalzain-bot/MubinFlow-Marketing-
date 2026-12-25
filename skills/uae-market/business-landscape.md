@@ -80,7 +80,7 @@ promising a service in another emirate or on the mainland
 ## Choosing
 
 - Pitch a mainland client: ask the licence type and the emirate first;
-  it sets the permit route and who approves outdoor media.
+  it sets the permit route.
 - Pitch a free-zone client: confirm the licence lets it trade on the
   mainland before promising a mainland activation.
 - Sell to government or government-linked buyers: plan for registration

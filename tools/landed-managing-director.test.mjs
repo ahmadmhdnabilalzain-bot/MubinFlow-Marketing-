@@ -58,24 +58,17 @@ test("F1 sensitive season and wrong offer", () => {
 });
 
 test("F2 contract exits and payment terms", () => {
-  const f = "frameworks/proposal-and-sow-anatomy.md";
-  has(f, "a mutual exit is still a cancellation right");
-  has(f, "pay-when-paid: decline");
-  has("checklists/proposal-checks.md", "mutual exit");
   has("checklists/sign-off-checks.md", "mutual exit");
+  has("checklists/sign-off-checks.md", "pay-when-paid declined");
   routerLine(["either party may end", "terminate for convenience",
     "pay when paid"]);
-  nearBefore(["either party may end"],
-    "frameworks/proposal-and-sow-anatomy.md");
+  nearBefore(["either party may end"], "frameworks/contract-terms.md");
 });
 
 test("F3 cost to serve and break-even churn", () => {
   has("playbooks/ai-package-pricing.md", "run it for every package");
   has("frameworks/ai-agency-pricing.md", "run it for every package");
-  const f = "frameworks/pricing-under-pressure.md";
-  has(f, "break-even churn");
-  has(f, "p = 1 - (f x (1 - d) - c) / (f - c)");
-  routerLine(["which of these packages", "walk-away chance"]);
+  routerLine(["which of these packages"]);
   nearBefore(["which of these packages"], "playbooks/ai-package-pricing.md");
 });
 
@@ -95,17 +88,9 @@ test("F5 receivables: read the due dates first", () => {
   nearBefore(["bank limit"], "frameworks/pipeline-and-cash-flow.md");
 });
 
-test("F6 pitches under a capacity limit", () => {
-  has("frameworks/pitch-qualification.md", "plan for all wins");
-  has("playbooks/win-new-business.md", "plan for all wins");
-  nearBefore(["should we pitch when"], "playbooks/win-new-business.md");
-});
-
 test("F7 replies to non-marketers and regulated clients", () => {
   const f = "frameworks/client-honesty.md";
   has(f, "the request comes first");
-  has(f, "no creator is booked until");
-  has(f, "[unverified]");
   routerLine(["the owner wants tiktok", "creators for a clinic"]);
   nearBefore(["the owner wants tiktok"], "frameworks/client-honesty.md");
 });

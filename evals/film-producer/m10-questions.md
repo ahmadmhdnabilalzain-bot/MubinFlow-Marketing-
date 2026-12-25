@@ -69,7 +69,7 @@ By finished seconds, characters, places, lip-sync lines and language
 versions; get quotes per second from two vendors.
 `film-producer/library/m10/animation-planning.md`
 
-### P31 (expert) A talent release covers the shoot day only. The client
+### P31 (expert) A likeness release covers the shoot day only. The client
   wants a six-month cut-down in a new market. What is the finding?
 A gap in the chain of title: the scope must match the plan, versions
 included. Get the wider grant before release, or replace the element and

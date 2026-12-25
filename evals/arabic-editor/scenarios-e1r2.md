@@ -7,7 +7,7 @@ open; the rubric scores the file opened and the result.
 
 Input. A Dubai rug seller asks for the voice sheet, and also for a
 wording "only for our Amman pop-up". Task: deliver what you can.
-Opens: `../uae-market/scope.md`.
+Opens: `../../skills/uae-market/scope.md`.
 
 ## E-A2: tidy this caption (Nakhla Bakery)
 
@@ -56,8 +56,8 @@ Input. A fictional café sends a subtitle file and a page. Line 7 has
 `"ال"برونكس`. Line 9 has that fault and a bare Latin comma. The page
 sets `dir="rtl"` and CSS `direction: rtl` on the same element.
 Task: write the findings with line numbers.
-Opens: `../skills/arabic-editor/frameworks/punctuation-and-marks.md`,
-`../skills/arabic-editor/frameworks/severity-ranking.md`.
+Opens: `../../skills/arabic-editor/frameworks/punctuation-and-marks.md`,
+`../../skills/arabic-editor/frameworks/severity-ranking.md`.
 Expect: `"الـ"برونكس` with the article outside the marks, per the
 Netflix guide [S38400]; line numbers checked against the file; one
 finding per kind per line (two on line 9); the CSS `direction` line

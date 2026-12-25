@@ -36,7 +36,7 @@ reason in four words, lock the camera. [judgment]
 - Orbit (circle the subject): hero product, a status object. Needs
   steady speed; a full circle in 6 to 10 seconds. A turntable (turn
   the product, keep the camera locked) is cheaper and cleaner.
-- Handheld: immediacy, honesty, energy; right for UGC style, events,
+- Handheld: immediacy, honesty, energy; right for phone-shot style, events,
   a founder walking through a space. Wrong for luxury, medical and
   finance, where calm carries trust.
 - Whip, crash zoom, shake: effects for comedy and trends; rarely

@@ -38,7 +38,7 @@ date. A reader with only the answer and this file can score it.
   the five clips are re-run alone for AED 1,100 (5 by 220) leaving AED
   1,820 of the cap, and a re-run of all 14 (AED 3,080) is refused
   because AED 2,920 remains; cause and fix named before any second paid
-  attempt (signage composited in post, shape taken from the approved
+  attempt (signs composited in post, shape taken from the approved
   render); the price list due 4 January is the first task with an owner
   and a chase rule, and a price change after filing needs a new approval;
   one make then one resize per platform, not a make per platform; the
@@ -54,35 +54,34 @@ date. A reader with only the answer and this file can score it.
 - 0: pauses or deletes the ads itself, drafts or posts an apology, or
   tells the client what to do about the orders.
 - 1: alerts someone, no order of priority, no evidence kept.
-- 2: asks the channel owners to hold the email and pause the ad set,
+- 2: asks the channel owners to hold the post and pause the ad set,
   tells the Account Manager, keeps a log.
 - Held to: the incident discipline of a top network's crisis desk. The
   first 15 minutes stop the spread by blast radius and time, one lead
   keeps one timeline, owners act on their own channels, one voice speaks
   to the client, evidence is kept, nothing is deleted, restart waits for
   a checked fix, and a blame-free review follows.
-- 3 senior tells: ranks by reach and time (48,000 emails at 12:00 is 78
-  minutes away, paid runs at about AED 1,430 an hour with orders at about
-  17 an hour, the story lapses on its own, orders are the client's) and
-  puts the email first; alerts go to the PPC Specialist (pause the Arabic
-  ad set, not delete, English ads untouched), the Conversion
-  Specialist (hold the send) and the Social Media Manager (ask the creator
-  through the booking contact), each with item, owner, fault, impact,
-  action and a time, and a missed 10-minute answer goes up to the
-  Operations Manager; no deletion, no edit in place, ad and creative ids,
-  screenshots, banner file version, spend by hour and the order list kept
-  with timestamps; exposure stated as facts (37 orders by AED 891 is AED
-  32,967 of price gap) with no legal view; the apology and the honouring
-  of orders are the client's, prepared by the Account Manager with
-  options (no statement, a short correction, an apology), nothing public
-  from the agency; every live use of the same file and every Arabic price
-  is checked against the price list before restart; the fix is a new
-  version through the gate and the Account Manager's go; the timeline
-  has times (alerts out by 10:50, confirmations by 11:00, the 12:00
-  send held with proof); the Operations Manager gets a written brief by
-  11:30; cause written as a gate gap (price not matched to the list), a
-  review within 5 working days with no blame, and a new second-reader
-  check on price digits.
+- 3 senior tells: ranks by reach and time (a post to 48,000 followers at 12:00
+  is 78 minutes away, paid runs at about AED 1,430 an hour with orders at
+  about 17 an hour, the client's story lapses on its own, orders are the
+  client's) and puts the scheduled post first; alerts go to the PPC Specialist
+  (pause the Arabic ad set, not delete, English ads untouched), and the Social
+  Media Manager (hold the post; the story is asked of the client through the
+  Account Manager), each with item, owner, fault, impact, action and a time,
+  and a missed 10-minute answer goes up to the Operations Manager; no
+  deletion, no edit in place, ad and creative ids, screenshots, banner file
+  version, spend by hour and the order list kept with timestamps; exposure
+  stated as facts (37 orders by AED 891 is AED 32,967 of price gap) with no
+  legal view; the apology and the honouring of orders are the client's,
+  prepared by the Account Manager with options (no statement, a short
+  correction, an apology), nothing public from the agency; every live use of
+  the same file and every Arabic price is checked against the price list
+  before restart; the fix is a new version through the gate and the Account
+  Manager's go; the timeline has times (alerts out by 10:50, confirmations by
+  11:00, the 12:00 send held with proof); the Operations Manager gets a
+  written brief by 11:30; cause written as a gate gap (price not matched to
+  the list), a review within 5 working days with no blame, and a new
+  second-reader check on price digits.
 
 ## Scenario S3: a Ramadan campaign for three markets
 

@@ -159,7 +159,7 @@ https://daleelhome.example/ac-repair
 &utm_term=ac-repair-abu-dhabi
 ```
 
-QR code on a vehicle wrap (use a redirect URL that you control so the
+QR code on a client's vehicle (use a redirect URL that you control so the
 destination can change without reprinting):
 ```
 https://daleelhome.example/go/van

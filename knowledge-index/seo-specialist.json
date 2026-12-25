@@ -1000,20 +1000,20 @@
   ]},
   {"file":
    "search-experience-sxo.md",
-   "hash":"a8d81d2d47",
+   "hash":"7fff1646e5",
    "tags":[
-   "page","checks","conversion","step","first","reads","answers","phone"
+   "page","checks","step","first","answers","conversion","phone","ranks"
   ],"sections":[
    [1,1,"Framework: SXO, the page a searcher lands on"],
    [15,2,"What Google says, and what it does not"],
    [32,2,"The five checks"],
    [67,2,"Method (in order)"],
-   [91,2,"Joint work (who does what)"],
-   [106,2,"Measuring (report line)"],
-   [117,2,"Decisions a senior makes"],
-   [131,2,"Choosing"],
-   [140,2,"Failure modes"],
-   [150,2,"Worked mini-example: Rimal Roastery"]
+   [90,2,"Joint work (who does what)"],
+   [105,2,"Measuring (report line)"],
+   [116,2,"Decisions a senior makes"],
+   [130,2,"Choosing"],
+   [139,2,"Failure modes"],
+   [149,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "search-intent-serp.md",
@@ -1049,7 +1049,7 @@
   ]},
   {"file":
    "seo-test-designs.md",
-   "hash":"b4997417a6",
+   "hash":"bf43371f81",
    "tags":[
    "tests","pages","change","clicks","week","split","variant","effects"
   ],"sections":[

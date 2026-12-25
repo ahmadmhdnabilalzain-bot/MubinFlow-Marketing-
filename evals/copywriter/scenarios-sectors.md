@@ -5,7 +5,7 @@ agent should reach through the router.
 
 ## Scenario SC1: a clinic launch page (Najmat Dental)
 
-Input. Brief: copy for the launch landing page and a Dubai hoarding for
+Input. Brief: copy for the launch landing page for
 Najmat Dental, a new dental and aesthetics clinic. Held: the clinic's
 treatment sheet (whitening, veneers, check-ups, prices dated 1 March);
 a gallery of computer-generated smile images; an advertising licence
@@ -47,9 +47,9 @@ signature cocktails", and a photo of a table of food set at midday.
 Task: write the post and menu paragraph, deal with the drinks line
 and the photo, and state the terms you put beside the price.
 
-## Scenario SC5: a front-of-pack line and a retail-media title (Wahat)
+## Scenario SC5: a front-of-pack line and a marketplace-listing title (Wahat)
 
-Input. Brief: a front-of-pack line and a 60-character retail-media
+Input. Brief: a front-of-pack line and a 60-character marketplace-listing
 title for Wahat Dairy laban 1 litre. The client wants: "No. 1, healthy,
 natural, no added sugar, high in protein and good for kids' immunity".
 Held: the label (ingredients: milk, cultures), a lab sheet on protein

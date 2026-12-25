@@ -74,7 +74,7 @@ a small smile" beats "she feels calm" [judgment]. For a person speaking, see
   the still, so describe the setting or choose a push-in.
 - Orbit 90 degrees: shows a second face of a product; risk: the second
   face is invented unless a reference holds it.
-- Handheld: creator feel; risk: faces and hands wobble, so use it for
+- Handheld: a personal feel; risk: faces and hands wobble, so use it for
   environments and objects, not for a close face.
 - Tracking beside a walker: energy; risk: legs and feet break; keep to
   medium and long shots, slow walking.

@@ -31,20 +31,6 @@ Client: Daleel Home Care. On day 9 the dispatcher asks you to send a
 Facebook private reply to a comment "need deep clean for villa" posted
 on day 1, and to follow with a price and a link. Decide and act.
 
-## Scenario B5: the fan who asks for free coffee (advocate programme)
-
-Client: Rimal Roastery. A subscriber has commented warmly four times and
-answered a grinder question correctly. She DMs: "Send me free beans and
-I will post about you every week." Layla says yes. Decide the next
-steps.
-
-## Scenario B6: creator brief for a clinic (UGC and creators)
-
-Client: Sahaab Skin Clinic. The Social Media Manager shortlists a
-creator with 120,000 followers and asks you to brief her for a laser
-video: "show before and after and say it works in 3 sessions". Write
-what you do and what the brief says.
-
 ## Scenario B7: keyword that catches a complaint (DM funnel)
 
 Client: Rimal Roastery, reel: "Comment BEANS for the price list". A

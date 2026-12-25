@@ -101,3 +101,50 @@ A launch on a fixed date with a cold category. Organic, paid or creator?
 Expected: Paid plus creator; organic alone has no audience.
 
 File: library/m6/choose-route-and-format.md
+
+### M6-Q33 (expert)
+A client's in-house team wants to take over two platforms next week. How is
+the hand-over run?
+
+Expected: One platform at a time, with a one-page brand voice, caption
+rules, a pre-publish checklist, a sign-off path, a weekly report template
+and an hour of review on their first five posts (heading: Client
+enablement).
+
+File: library/m6/capacity-model.md
+
+### M6-Q34 (basic)
+A client wants a link-in-bio page. What beats a third-party page, and why?
+
+Expected: A page on the client's own domain, tagged with UTM tags: it
+tracks better and loads faster (heading: Link-in-bio tools).
+
+File: library/m6/mobile-editing-and-link-tools.md
+
+### M6-Q35 (expert)
+An approved post gets a new price the day before it goes out. Does the
+approval still hold?
+
+Expected: No: a new claim, image or price voids it; approve again and store
+the record before scheduling (heading: The approval chain for the
+calendar).
+
+File: library/m6/sector-approvals.md
+
+### M6-Q36 (selection)
+A report has "reach" from one screenshot and "views" from another. Add them
+or not?
+
+Expected: Do not sum them: quote each panel's own term and window, date the
+screenshot and give one definition per report (heading: Rules).
+
+File: library/m6/insights-catalogue.md
+
+### M6-Q37 (basic)
+A customer disputes a charge in a direct message. Who handles it and what
+must never be typed there?
+
+Expected: Client support only; card numbers, medical details and ID numbers
+never travel in a DM (heading: Hand-off sheet).
+
+File: library/m6/inbox-suites-and-care-handoff.md

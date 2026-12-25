@@ -1,10 +1,10 @@
 # Optimisation plan template
 
 Artifact `optimisation-plan`. Producer: `performance-lead`. No sign-off:
-it is the weekly decision record, acted on by the SEO, PPC and
-Conversion specialists, the Account Manager, the Project Manager and the
-Web Developer. Method: [weekly review](../playbooks/weekly-review.md).
-Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
+it is the weekly decision record, acted on by the SEO and PPC specialists, the
+Account Manager, the Project Manager and the Web Developer. Method: [weekly
+review](../playbooks/weekly-review.md). Worked example: [Daleel weekly
+plan](../examples/daleel-optimisation-plan.md).
 
 ```
 # Optimisation plan (`optimisation-plan`)
@@ -77,10 +77,10 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
   status.
 
 ## Actions by specialist
-- One block per specialist (`seo-specialist`, `ppc-specialist`,
-  `cro-specialist`), each with four parts: do this week (exact object, exact
-  edit, due date), do not touch, report back (metric, day, format) and
-  dependencies. An empty part says "Nothing to report".
+- One block per specialist (`seo-specialist`, `ppc-specialist`), each with
+  four parts: do this week (exact object, exact edit, due date), do not touch,
+  report back (metric, day, format) and dependencies. An empty part says
+  "Nothing to report".
 
 ## Message for the account manager
 - Verdict: one line.
@@ -97,7 +97,6 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 | --- | --- | --- |
 | `seo-specialist` | Actions in its block | YYYY-MM-DD |
 | `ppc-specialist` | Actions in its block | YYYY-MM-DD |
-| `cro-specialist` | Actions in its block | YYYY-MM-DD |
 | `account-manager` | Takes the message and asks to the client | YYYY-MM-DD |
 | `project-manager` | Updates dates and dependencies | YYYY-MM-DD |
 | `web-developer` | Page or tag work named in a block | YYYY-MM-DD |
