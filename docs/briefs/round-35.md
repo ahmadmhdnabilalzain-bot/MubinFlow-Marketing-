@@ -116,7 +116,7 @@ the product definition (an order is paid before work starts, LEDGER
 in the costing pack. Files: `tools/lib/routes.mjs`,
 `tools/lib/check-routes.mjs`, `tools/lib/product.mjs`,
 `tools/lib/gen-product.mjs`, their tests, `org/release-policy/`,
-`skills/costing-analyst/`, generated output.
+`skills/costing/`, generated output.
 
 ## HW1. Host wiring
 
@@ -191,7 +191,7 @@ an operator page and its test in `apps/web/` outside `host-prod/`,
 
 ## BC1. A business card library by category (LEDGER 4ed)
 
-Build, in `skills/business-kit-designer/`, a library of business card
+Build, in `skills/business-kit/`, a library of business card
 design patterns grouped by business category, using the gallery at
 `https://www.designrush.com/best-designs/print/business-cards` and its
 category pages as inspiration. Read it with the real browser (plain
@@ -217,8 +217,8 @@ category group under `frameworks/card-library-*.md` (under 300
 lines each), one index `frameworks/card-library.md` routed from
 SKILL.md, and a playbook step in the card brief that picks two
 patterns from the client's category before any drawing. Files:
-`skills/business-kit-designer/` only, and `evals/business-kit-
-designer/` if a scenario is added.
+`skills/business-kit/` only, and
+`evals/business-kit/` if a scenario is added.
 
 ## BR1. A brochure and company profile library (LEDGER 4ee)
 
@@ -248,7 +248,7 @@ approach, page order for a company profile (the pack's
 paper and finish, Arabic edition (RTL page order, mirrored folds,
 attested Arabic only, 4cx), print needs (bleed, creep, panel widths
 for tri-fold). Files: `frameworks/brochure-library*.md` in
-`skills/business-kit-designer/` (BC1 owns `card-library*`; add lines
+`skills/business-kit/` (BC1 owns `card-library*`; add lines
 only to SKILL.md and `sources.md`).
 
 ## CF3 also (second case study)
@@ -294,7 +294,7 @@ each opens as a valid zip with the required parts, styles and pages
 listed in the specification; an exported PDF from the existing PDF
 writer matches page count and sizes. Files: `packages/business-kit/`
 (new `idml/` folder and tests), and lines added to
-`skills/business-kit-designer/tools.md`.
+`skills/business-kit/tools.md`.
 
 ## CA1. Cost audit: what we pay for and what we can build (4eh)
 

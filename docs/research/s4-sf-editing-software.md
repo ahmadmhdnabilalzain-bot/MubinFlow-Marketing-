@@ -29,7 +29,7 @@ machine, under what licence?
   and Baselight run headless, for compositing and grading only; Nuke's
   EULA bars service to third parties; Baselight is by quote.
 - Blender is the only one with no licence barrier to server use of its
-  output: a real editor and compositor, but below Resolve. The reserve.
+  output: a real editor and film-editor, but below Resolve. The reserve.
 - A render machine in the UAE region: about $1 an hour (mine, from a
   third-party price file). The licence, not the machine, is the risk.
 
@@ -196,7 +196,8 @@ blender.org developer docs release notes).
   mask, clip, text, adjustment strips; speed, multicam, transitions;
   colour modifiers (balance, curves, hue, white balance); audio
   pitch, echo, equaliser; proxies; FFmpeg encode.
-- Compositor: node based; keying; Stabilize 2D from the Movie Clip
+- Film Editor (compositing): node based; keying; Stabilize 2D from the Movie
+  Clip
   Editor; tracking; Open Image Denoise.
 - Python: `blender -b file.blend --python x.py`; `bpy` sequence
   editor (M, docs.blender.org/api). No X server needed.
@@ -276,7 +277,7 @@ owner wants. I ran nothing: none of this is tested.
 
 ## 11. Ranked recommendation
 
-1. **DaVinci Resolve Studio** on Linux, as the editor, colourist and
+1. **DaVinci Resolve Studio** on Linux, as the editor, film-editor and
    finisher, driven by Python. Reason: the only first-rank product
    with a published program way in, a headless flag, Linux, a Fusion
    page, Fairlight and ACES in one licence at $295. Condition: write

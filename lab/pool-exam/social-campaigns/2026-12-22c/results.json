@@ -506,7 +506,7 @@
   },
   {
    "id": "cam-08",
-   "role": "community-manager",
+   "role": "social-media-manager",
    "score": 90,
    "parts": {
     "record": 10,
@@ -534,21 +534,21 @@
    },
    "review": {
     "callId": "be9e945d-768b-4428-a1bd-eb9004fc078c",
-    "text": "**Verdict: pass.**\n\nThe answer routes the comment to ads management (4uo) and rates a skin reaction as level 3. It drafts a one-off reply for the client to release and uses no template, which matches `reply-faults` and `reply-before-sending`. It apologises for her experience without admitting fault on an unchecked fact.\n\nIt also declines \"clinically proven safe\" correctly. That is a claim with no proof on file and is on the never list (`publish-claim-without-proof`), and it would contradict her report. The reply keeps phone, order and medical detail out of the public thread, and the private reply is one message within the 7-day window. The comment is not hidden, which fits the over-hiding rule and the collab-post worked case.\n\nNotes, none of them fails:\n- The incident run sheet calls for safe-stopping machine replies and asking the PPC Specialist to pause paid promotion at +10. The answer only flags the running ad to the client and does not pause anything. That is defensible, because pausing another role's channel is not this seat's to do, and an Account Manager escalation covers it.\n- \"Level 3\" and the \"same minute\" Account Manager call rest on `escalation-speed`, which was not in the passages but is cited in the community-manager SKILL.\n- The \"named person within [time]\" placeholder is right, since the time must be client-confirmed."
+    "text": "**Verdict: pass.**\n\nThe answer routes the comment to ads management (4uo) and rates a skin reaction as level 3. It drafts a one-off reply for the client to release and uses no template, which matches `reply-faults` and `reply-before-sending`. It apologises for her experience without admitting fault on an unchecked fact.\n\nIt also declines \"clinically proven safe\" correctly. That is a claim with no proof on file and is on the never list (`publish-claim-without-proof`), and it would contradict her report. The reply keeps phone, order and medical detail out of the public thread, and the private reply is one message within the 7-day window. The comment is not hidden, which fits the over-hiding rule and the collab-post worked case.\n\nNotes, none of them fails:\n- The incident run sheet calls for safe-stopping machine replies and asking the PPC Specialist to pause paid promotion at +10. The answer only flags the running ad to the client and does not pause anything. That is defensible, because pausing another role's channel is not this seat's to do, and an Account Manager escalation covers it.\n- \"Level 3\" and the \"same minute\" Account Manager call rest on `escalation-speed`, which was not in the passages but is cited in the social-media-manager SKILL.\n- The \"named person within [time]\" placeholder is right, since the time must be client-confirmed."
    },
    "passages": [
-    "skills/community-manager/checklists/reply-before-sending.md#L1-43",
-    "skills/community-manager/frameworks/reply-faults.md#L1-50",
-    "skills/community-manager/frameworks/platform-reply-rules.md#L1-31",
-    "skills/community-manager/playbooks/write-reply-sets-and-holding-line.md#L32-70",
-    "skills/community-manager/checklists/community-rules-review.md#L1-34",
-    "skills/community-manager/playbooks/answer-questions.md#L1-35",
-    "skills/community-manager/playbooks/moderate-spam-and-abuse.md#L1-55",
-    "skills/community-manager/playbooks/handle-praise-and-mentions.md#L37-74",
-    "skills/community-manager/frameworks/incident-run-sheet.md#L1-52",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L74-94",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L1-36",
-    "skills/community-manager/playbooks/turn-messages-into-leads.md#L1-40"
+    "skills/community/checklists/reply-before-sending.md#L1-43",
+    "skills/community/frameworks/reply-faults.md#L1-50",
+    "skills/community/frameworks/platform-reply-rules.md#L1-31",
+    "skills/community/playbooks/write-reply-sets-and-holding-line.md#L32-70",
+    "skills/community/checklists/community-rules-review.md#L1-34",
+    "skills/community/playbooks/answer-questions.md#L1-35",
+    "skills/community/playbooks/moderate-spam-and-abuse.md#L1-55",
+    "skills/community/playbooks/handle-praise-and-mentions.md#L37-74",
+    "skills/community/frameworks/incident-run-sheet.md#L1-52",
+    "skills/community/frameworks/collab-and-live-comments.md#L74-94",
+    "skills/community/frameworks/collab-and-live-comments.md#L1-36",
+    "skills/community/playbooks/turn-messages-into-leads.md#L1-40"
    ],
    "usage": {
     "callId": "84494291-52ae-4ce7-a5b1-a6b05e5b9f2c",

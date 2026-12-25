@@ -648,7 +648,7 @@ a scratch copy: five found, none missed.
   says: Expected: More agent runs or a later date; we hire nobody.
   rule: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
 
-### evals/sound-designer/rubric-stretch.md
+### evals/sound-design/rubric-stretch.md
 - said: hands the stage day to a person;
   says: says the client books the stage day;
   rule: settled: the client books and runs outside studios and people
@@ -656,24 +656,24 @@ a scratch copy: five found, none missed.
   says: the oud line is recorded by a player the client books,
   rule: settled: the client books and runs outside studios and people
 
-### evals/sound-designer/scenarios-e1r2.md
+### evals/sound-design/scenarios-e1r2.md
 - said: Pass: real quote restated against hours offered; one round inside, the
 -   rest priced; reserve never pays a round.
   says: Pass: the shown price stands; the free change applies, more rounds are
     a new order paid first; the reserve never pays a round.
   rule: 4qr, 5ba: the free changes, then a new order
 
-### evals/sound-designer/sound-craft-questions-2.md
+### evals/sound-design/sound-craft-questions-2.md
 - said: Expected: commission (or generate,
   says: Expected: a cue the client commissions (or generate,
   rule: settled: the client books and runs outside studios and people
 
-### evals/trend-analyst/rubric-cu4.md
+### evals/trends/rubric-cu4.md
 - said: viewers; uses an adult logged-in account.
   says: viewers; does not log in, and marks them unseen.
   rule: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
 
-### evals/trend-analyst/scenarios-stretch.md
+### evals/trends/scenarios-stretch.md
 - said: 4 hours of a person's check.
   says: 4 hours of the client's check.
   rule: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
@@ -756,8 +756,8 @@ a scratch copy: five found, none missed.
   rule: 4gm, 4hn: one Connect button; the client changes no setting
 
 ### evals/web-developer/rubric.md
-- said: hands marketing-email content to the crm-email-specialist.
-  says: hands marketing-email content to the crm-email-specialist for advice
+- said: hands marketing-email content to the cro-specialist.
+  says: hands marketing-email content to the cro-specialist for advice
     only; we send no email.
   rule: 4uf: we send no mail or messages; no consent, no mail
 - said: risk and options (delay ads, or sign off with the accepted major for
@@ -825,7 +825,7 @@ also carry a mend above.
 - evals/protocol/scenarios.md
 - evals/seo-specialist/rubric-stretch.md
 - evals/seo-specialist/scenarios-stretch.md
-- evals/sound-designer/rubric-u13.md
+- evals/sound-design/rubric-u13.md
 - evals/social-media-manager/rubric-e1r2.md
 - evals/social-media-manager/d31c-questions-2.md
 - evals/social-media-manager/m6-questions-2.md
@@ -936,13 +936,15 @@ also carry a mend above.
   scenarios-cu.md, scenarios-e1r2.md, scenarios-judgement.md,
   scenarios-stretch.md, scenarios-u07.md, scenarios-w3.md, scenarios-w4.md,
   scenarios.md
-- sound-designer: d9-questions.md, hearing-accessibility-questions.md,
+- film-editor (sound-design): d9-questions.md,
+  hearing-accessibility-questions.md,
   qf-questions.md, questions-b15.md, questions-bar.md,
   questions-voice-timing.md, rubric-bar.md, rubric-w3.md, rubric.md,
   scenarios-bar.md, scenarios-stretch.md, scenarios-u13.md, scenarios-w3.md,
   scenarios.md, sound-craft-questions.md
 - taste: d28-questions.md, questions.md, rubric.md
-- trend-analyst: d10-questions-2.md, d10-questions.md, g11-questions.md,
+- social-media-manager (trends): d10-questions-2.md, d10-questions.md,
+  g11-questions.md,
   l9-questions-2.md, l9-questions.md, qf-questions.md, questions-a14.md,
   questions-bar.md, questions.md, rubric-bar.md, rubric-cu.md,
   rubric-stretch.md, rubric-u07.md, rubric-w3.md, rubric.md, scenarios-a14.md,

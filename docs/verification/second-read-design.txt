@@ -51,7 +51,7 @@ The full list is the diff of the branch.
 DRAWN AT RANDOM AND READ WHOLE
 First draw, five per topic (dress, code, symbol, black, people).
 emirates-dress-settings, generated-film-for-reels, graphic-designer/uae,
-compositor scenarios, quality-reviewer rubric, motion styles
+film-editor scenarios, quality-reviewer rubric, motion styles
 depth-and-material and type-and-screen, choosing-models, d39 questions,
 logo-identity, brand-kit rubric, film-editor rubric-u10, film brief,
 problem-solving, teamtailor, floor/software, cap-layoutsys, media
@@ -74,7 +74,7 @@ FOUND AND NOT MENDED (for the lead)
    rings. Decide whether 5bd covers 3D geometry.
 2. social-design overlays (arrow, burst, sparkle, scribble) are drawn by
    code; the pack only describes the tool.
-3. costing-analyst service-costs line 151 costs a two-route test sheet;
+3. project-manager service-costs line 151 costs a two-route test sheet;
    five routes changes totals that a test reads.
 4. document-shapes/logo-routes.json allows two routes (4hm: five).
 5. design-foundations check-scale.mjs warns under 44 px; logo mark-checks
@@ -86,7 +86,7 @@ FOUND AND NOT MENDED (for the lead)
    by their own photograph.
 8. evals/social-briefing s06, s17, s28, s40 ask for an Emirati dialect
    voice in reels; README bars a generated one "in an ad".
-9. evals/costing-analyst questions Q7 prices GPT Image 2.6.
+9. evals/costing questions Q7 prices GPT Image 2.6.
 10. graphic-designer and industry-playbooks "before the quote" lines were
     not part of this topic and were not swept.
 

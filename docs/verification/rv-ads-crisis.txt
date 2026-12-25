@@ -20,7 +20,7 @@ the client's message (Arabic):
 the log, with times:
   2026-12-02 19:00 Gulf  paused meta: spend stopped, replies held
   2026-12-02 19:00 Gulf  paused tiktok: spend stopped, replies held
-  2026-12-02 19:00 Gulf  alarm comment-spike/meta level 2; playbook skills/community-manager/playbooks/run-a-comment-crisis.md
+  2026-12-02 19:00 Gulf  alarm comment-spike/meta level 2; playbook skills/community/playbooks/run-a-comment-crisis.md
 
 == the replies door, behind the hold: two new comments arrive ==
 runReplies during the hold: sent=0, held=[{"id":"n1","why":"crisis"},{"id":"n2","why":"crisis"}], actually sent: 0

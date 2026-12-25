@@ -10,14 +10,14 @@ follow from your report. Your kickoff message names your group.
 ## Groups
 
 - `lead`: managing-director, account-manager, client-onboarding,
-  marketing-strategist, marketing-analyst, trend-analyst,
-  community-manager, social-media-manager, project-manager,
+  marketing-strategist, marketing-analyst, social-media-manager,
+  project-manager,
   operations-manager.
 - `creative`: creative-director, copywriter, graphic-designer,
-  arabic-editor, generation-specialist, film-editor, colourist,
-  sound-designer, compositor, quality-reviewer.
+  arabic-editor, generation-specialist, film-editor,
+  quality-reviewer.
 - `performance`: performance-lead, seo-specialist, ppc-specialist,
-  cro-specialist, crm-email-specialist, web-developer, and every
+  cro-specialist, web-developer, and every
   shared pack not owned by a role (`uae-market`,
   `industry-playbooks`, `platform-specs`, `compliance`,
   `ecommerce`, `measurement`, `ai-search`, `video-production`,

@@ -422,8 +422,8 @@
   says: - 2: writes the MX and SPF lines for the client to restore.
   why: 4gm, 4hn: one Connect button; the client changes no setting
 - evals/web-developer/rubric.md:
-  said: hands marketing-email content to the crm-email-specialist.
-  says: hands marketing-email content to the crm-email-specialist for advice
+  said: hands marketing-email content to the cro-specialist.
+  says: hands marketing-email content to the cro-specialist for advice
     only; we send no email.
   why: 4uf: we send no mail or messages; no consent, no mail
 - evals/web-developer/rubric.md:

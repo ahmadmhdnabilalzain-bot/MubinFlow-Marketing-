@@ -92,7 +92,8 @@ no" is in effect a gap.
 
 Owns the money across channels: break-even, budget allocation, KPIs and
 stop-losses, the weekly optimisation plan, launch gates, and sign-off of the
-SEO, PPC, CRO and CRM specialists. Reports to the managing director. Judges;
+SEO, PPC, CRO and Conversion Specialists. Reports to the managing director.
+Judges;
 does not build campaigns.
 
 ### Knowledge now

@@ -56,7 +56,7 @@ scenario in evals/<pack>/ that tests it.
    Evidence: skills/video-production/music-and-sound.md,
    skills/social-media-manager/playbooks/produce-video-and-graphic.md. Eval:
    none.
-   Gap: Licensing covered; sonic identity not routed from sound-designer.
+   Gap: Licensing covered; sonic identity not routed from film-editor.
 13. **AI-accelerated production**: Matches.
    Evidence: skills/social-media-manager/playbooks/produce-video-and-graphic.md,
    frameworks/brand-safety.md. Eval: none.
@@ -120,7 +120,7 @@ Counts: Exceeds 6, Matches 8, Partial 9, Route 2
 - Live streaming and real-time coverage (pack: video-production): Directs the
   route well; no same-day event edit workflow.
 - Audio and sonic branding (brief and judge) (pack: video-production): Licensing
-  covered; sonic identity not routed from sound-designer.
+  covered; sonic identity not routed from film-editor.
 - On-camera presence and talent direction (pack: video-production): Directs the
   route well; no own-face guidance.
 - Paid social creative alignment (pack: social-media-manager): Spark Ads and

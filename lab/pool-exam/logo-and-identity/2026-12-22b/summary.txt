@@ -6,7 +6,7 @@ PASS logo-04 logo-designer 90/100 (not applied: order route)
 PASS logo-05 logo-designer 90/100 (not applied: calligraphy)
 FAIL logo-06 logo-designer 100/100 (reviewer failed it: Fact the passages do not support. The answer says the Open Font Licence "was last read and is still marked unverified." The rule only says t)
 PASS logo-07 logo-designer 100/100
-PASS logo-08 business-kit-designer 100/100
-PASS logo-09 business-kit-designer 100/100
+PASS logo-08 logo-designer 100/100
+PASS logo-09 logo-designer 100/100
 PASS logo-10 logo-designer 100/100
 SERVICE FAIL logo-and-identity 10 cases, mean 96, failed logo-06

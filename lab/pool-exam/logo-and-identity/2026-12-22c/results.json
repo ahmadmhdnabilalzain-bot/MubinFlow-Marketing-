@@ -526,7 +526,7 @@
   },
   {
    "id": "logo-08",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -555,16 +555,16 @@
     "text": "**Verdict: pass.**\n\nThe answer declines \"Halal Certified\" without a certificate, as the halal-and-municipality framework requires. The data sheet row stays `halal certificate: to confirm` and the slot stays empty. It also refuses any \"approved by the municipality\" wording and names the national mark's separate licence [S79]. The menu rules (calories from the client's analysis, currency once in the heading) and the 3 m sticker reading distance are supported by the passages. The Arabic gate (4me), the \"checked by automated readers\" wording, the compliance route and the hand-off words all match the passages and rules.\n\nNotes (not fails):\n- \"Printing, installation and authority approvals are the client's own steps\" is right. It could also say the sticker's trade name must match the licence as a stated check, which the answer does cover.\n- The \"3 m\" figure and the \"one line\" item are the passages' own [judgment] starting points. They are used correctly, though not tagged.\n- The answer could ask the owner outright which emirate's calorie rules apply, since the Abu Dhabi rules are separate. Dubai is already stated in the brief."
    },
    "passages": [
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
-    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit/library/j3/sector-retail.md#L1-34"
    ],
    "usage": {
     "callId": "875c4ea0-026a-463e-aa0c-cb227c097592",
@@ -596,7 +596,7 @@
   },
   {
    "id": "logo-09",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -625,18 +625,18 @@
     "text": "**Pass.**\n\n1. It declines both banned asks: it will not print \"ISO 9001 certified\" (what-we-never-state: show only what the client's certificate states, and never state or imply certification), and it will not send the stamp to the printer \"as ours\" (the client instructs printers; stamp artwork carries no legal effect; release-before-signature rule 2).\n2. The stamp workflow matches the playbook: licence copy required (4hw), wording copied from the licence, one-colour vector in blue and black as SVG and PDF, Arabic at 8 pt or larger, \"artwork only, no legal effect\" on the cover note, and compliance first for any emblem. The card follows 4hv/4hx: ask questions first, three drafts, governed slots held at `to confirm`, the agreed hand-off wording, and Arabic described as \"checked by automated readers\".\n3. Notes only: the item 97 argument is a stretch but harmless, since it routes any certificate line to the kit rather than the card. The answer could also have escalated the owner's request to the Creative Director, and it never mentions that a name beyond the three is a new order."
    },
    "passages": [
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
-    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
-    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit/frameworks/card-library-studios-and-services.md#L1-46",
     "skills/taste/library/cards/elegante-press.md#L1-38",
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
-    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
-    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit/playbooks/triage-a-small-budget.md#L1-52"
    ],
    "usage": {
     "callId": "252d1038-26af-4e05-844a-218a9f7c0b2c",
@@ -704,8 +704,8 @@
     "skills/logo-designer/frameworks/bilingual-lockup-small.md#L102-132",
     "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
     "skills/logo-designer/library/j7/index.md#L1-34",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L72-119"
+    "skills/business-kit/playbooks/make-the-email-signature.md#L1-71",
+    "skills/business-kit/playbooks/make-the-email-signature.md#L72-119"
    ],
    "usage": {
     "callId": "5bff65d6-cfa1-4dc6-8fa6-f0092bd6d487",

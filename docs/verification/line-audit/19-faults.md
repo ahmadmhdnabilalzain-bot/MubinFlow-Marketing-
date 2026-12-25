@@ -38,7 +38,7 @@ Files mended:
 - skills/compliance/trade-marks-uae.md
 - skills/compliance/vat-filing-and-reverse-charge.md
 
-## compositor
+## film-editor
 
 - examples/daleel-composite-pass.md: "Held: 1" with two shots held; now
   Done 1, Held 2.
@@ -72,35 +72,35 @@ Files mended:
 
 Files mended:
 
-- skills/compositor/examples/daleel-composite-pass.md
-- skills/compositor/examples/rimal-composite-pass.md
-- skills/compositor/frameworks/aces-gamut-compression-in-comp.md
-- skills/compositor/frameworks/crop-arithmetic-phone-footage.md
-- skills/compositor/frameworks/licensed-element-log.md
-- skills/compositor/frameworks/merge-filters-and-app-limits.md
-- skills/compositor/frameworks/phone-and-encode-test.md
-- skills/compositor/frameworks/product-truth-and-honest-edits.md
-- skills/compositor/frameworks/who-does-the-work.md
-- skills/compositor/library/h5/clean-and-screen-job.md
-- skills/compositor/library/h5/clean-plates-and-beauty.md
-- skills/compositor/library/h5/element-library.md
-- skills/compositor/library/h5/marsa-sky-and-extension.md
-- skills/compositor/library/h5/qamar-matte-and-clean.md
-- skills/compositor/library/h5/tools-fusion.md
-- skills/compositor/library/h5/tools-nuke.md
-- skills/compositor/library/h5/tools-open-code.md
-- skills/compositor/library/m9/alternatives-rejected.md
-- skills/compositor/library/m9/playbook-finish-pass.md
-- skills/compositor/library/m9/tools-fusion-and-natron-notes.md
-- skills/compositor/playbooks/accept-returned-work.md
-- skills/compositor/playbooks/action-effects-and-the-hit-frame.md
-- skills/compositor/playbooks/cut-out-a-subject.md
-- skills/compositor/playbooks/put-a-product-in-a-scene.md
-- skills/compositor/playbooks/relight-a-shot.md
-- skills/compositor/playbooks/run-many-vendors.md
-- skills/compositor/playbooks/when-not-to-composite.md
-- skills/compositor/playbooks/where-a-cut-out-runs.md
-- skills/compositor/templates/composite-pass.md
+- skills/compositing/examples/daleel-composite-pass.md
+- skills/compositing/examples/rimal-composite-pass.md
+- skills/compositing/frameworks/aces-gamut-compression-in-comp.md
+- skills/compositing/frameworks/crop-arithmetic-phone-footage.md
+- skills/compositing/frameworks/licensed-element-log.md
+- skills/compositing/frameworks/merge-filters-and-app-limits.md
+- skills/compositing/frameworks/phone-and-encode-test.md
+- skills/compositing/frameworks/product-truth-and-honest-edits.md
+- skills/compositing/frameworks/who-does-the-work.md
+- skills/compositing/library/h5/clean-and-screen-job.md
+- skills/compositing/library/h5/clean-plates-and-beauty.md
+- skills/compositing/library/h5/element-library.md
+- skills/compositing/library/h5/marsa-sky-and-extension.md
+- skills/compositing/library/h5/qamar-matte-and-clean.md
+- skills/compositing/library/h5/tools-fusion.md
+- skills/compositing/library/h5/tools-nuke.md
+- skills/compositing/library/h5/tools-open-code.md
+- skills/compositing/library/m9/alternatives-rejected.md
+- skills/compositing/library/m9/playbook-finish-pass.md
+- skills/compositing/library/m9/tools-fusion-and-natron-notes.md
+- skills/compositing/playbooks/accept-returned-work.md
+- skills/compositing/playbooks/action-effects-and-the-hit-frame.md
+- skills/compositing/playbooks/cut-out-a-subject.md
+- skills/compositing/playbooks/put-a-product-in-a-scene.md
+- skills/compositing/playbooks/relight-a-shot.md
+- skills/compositing/playbooks/run-many-vendors.md
+- skills/compositing/playbooks/when-not-to-composite.md
+- skills/compositing/playbooks/where-a-cut-out-runs.md
+- skills/compositing/templates/composite-pass.md
 
 ## copywriter
 
@@ -127,39 +127,39 @@ Files mended:
 
 ## 4K ruling (none anywhere)
 
-- skills/compositor/frameworks/cinema-delivery-exr-acescg.md
-- skills/compositor/frameworks/safe-areas-and-bands.md
-- skills/compositor/frameworks/vendor-package-form.md
+- skills/compositing/frameworks/cinema-delivery-exr-acescg.md
+- skills/compositing/frameworks/safe-areas-and-bands.md
+- skills/compositing/frameworks/vendor-package-form.md
 ## gates-reach single-line mends
 
-- skills/compositor/library/h5/matte-job.md
-- skills/compositor/playbooks/brief-the-desk.md
+- skills/compositing/library/h5/matte-job.md
+- skills/compositing/playbooks/brief-the-desk.md
 - skills/copywriter/SKILL.md
 - skills/copywriter/checklists/arabic-text-hygiene.md
 - skills/copywriter/examples/furniture-offer-vat.md
 
 ## Sweep 7
 
-- skills/compositor/library/m9/comfyui-repair.md line 11: said: "A soft frame
+- skills/compositing/library/m9/comfyui-repair.md line 11: said: "A soft frame
   to enlarge"; now: "A finished still to enlarge for print"; why: Films are
   never upscaled.
-- skills/compositor/library/m9/comfyui-repair.md line 48: said: ESRGAN offered
+- skills/compositing/library/m9/comfyui-repair.md line 48: said: ESRGAN offered
   with no rule, new texture allowed; now: "Make a still at the size needed.
   Upscale only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording
   everywhere (lead, sweep 7 ruling 1).
-- skills/compositor/library/m9/comfyui-repair.md line 74: said: "a one-off
+- skills/compositing/library/m9/comfyui-repair.md line 74: said: "a one-off
   enlargement of a hero still"; now: the same, for print, under the rule above;
   why: Upscaling is for print only.
-- skills/compositor/playbooks/brief-enlarge-and-repair.md line 25: said: no
+- skills/compositing/playbooks/brief-enlarge-and-repair.md line 25: said: no
   rule for stills; now: "Make a still at the size needed. Upscale only a
   finished still, for print past the model's largest size, last, inventing no
   detail; never a face or a film."; why: Upscaling: one wording everywhere
   (lead, sweep 7 ruling 1).
-- skills/compositor/playbooks/brief-enlarge-and-repair.md line 75: said: "Using
+- skills/compositing/playbooks/brief-enlarge-and-repair.md line 75: said: "Using
   an upscaler ... at all"; now: "Using a generation upscaler ... at all"; why:
   It clashed with the print exception.
-- skills/compositor/playbooks/enlarge-and-add-frames.md line 29: said: an
+- skills/compositing/playbooks/enlarge-and-add-frames.md line 29: said: an
   earlier upscaling wording; now: "Make a still at the size needed. Upscale
   only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording

@@ -118,12 +118,12 @@ worded as the client's option; the brand sheet's sign-off by the
 Creative Director becomes the automated reader panel of 4er plus the
 client's confirmation.
 
-### community-manager
+### social-media-manager
 
 Person line:
 playbooks/source-and-brief-ugc-creators.md:31 (shortlist approval).
 
-### costing-analyst
+### project-manager
 
 Teach K09 to K12 (margin, the client price and
 VAT, media rates, Gulf benchmarks) in the pack, from dated public
@@ -143,7 +143,7 @@ examples/visibility-baseline-worked.md (22-24, 66, 73). The
 visibility numbers are pulled by the tools (`ai-visibility`,
 `connect-gbp`, the platform connectors); say which.
 
-### compositor
+### film-editor
 
 Teach K16 (3D and turntable jobs) and K17 (cut-out
 routing, where it runs and what it costs) in new playbooks. Person
@@ -152,7 +152,7 @@ templates/composite-pass.md:33, playbooks cut-out-a-subject:21,
 brief-enlarge-and-repair:37/40, accept-returned-work:11/29/67,
 clean-up-and-remove:58.
 
-### colourist
+### film-editor
 
 Person lines: checklists/pre-handoff.md 13, 21;
 playbooks/calibration-and-viewing.md (rewrite as measured checks:
@@ -160,7 +160,7 @@ scopes, test patterns, delta E against references, since no person
 views); deliver-hdr-or-not.md 33, 42, 63, 81;
 prove-consistency.md:38; client-review-session.md (the client's
 review stays the client's; the agency side is automated);
-evals/colourist/rubric.md:250.
+evals/colour-grading/rubric.md:250.
 
 ### creative-director
 

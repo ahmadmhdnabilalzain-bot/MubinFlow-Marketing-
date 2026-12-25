@@ -45,7 +45,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DgFi6OFBHuV/
   https://www.instagram.com/reel/Dd_mF2ogJFd/
-- Agent and tool: sound-designer on ElevenLabs sound effects.
+- Agent and tool: film-editor on ElevenLabs sound effects.
 - Verdict: Close.
 - Closes with: Effects at USD 0.12 a minute and a mix to LUFS; no cut has been
   mixed here yet.
@@ -62,7 +62,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Piece links: https://www.instagram.com/reel/Df4WRl_N8S8/
   https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/Dgigx1eKexy/
-- Agent and tool: sound-designer; compliance.
+- Agent and tool: film-editor; compliance.
 - Verdict: Gap.
 - Closes with: Not clearable. Original tracks from ElevenLabs music, only once
   the plan covering agency use is in place, and a timed list of what can be
@@ -84,13 +84,13 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Piece links: https://www.instagram.com/reel/De1ALQmIVxz/
   https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DgKpBYDBd2_/
-- Agent and tool: arabic-editor; graphic-designer; compositor or Blender 5.3.
+- Agent and tool: arabic-editor; graphic-designer; film-editor or Blender 5.3.
 - Verdict: Close.
-- Closes with: A shaping test in the compositor and an arabic-editor pass on
+- Closes with: A shaping test in the film editor and an arabic-editor pass on
   every film and card. An app that sets true Arabic type already beats the
   food sector.
 - Proof PT04: Make 10 Arabic headline stills (2K) and 3 kinetic Arabic titles,
-  5 s each at 1080x1920, through the compositor or Blender (EEVEE). Pass:
+  5 s each at 1080x1920, through the film editor or Blender (EEVEE). Pass:
   letters joined and shaped; 20 of 20 test words right; the attested-usage check
   passes 3 of 3 titles; no drift between frames. Estimate USD 0.91.
 
@@ -166,7 +166,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Piece links: https://www.instagram.com/reel/De1ALQmIVxz/
   https://www.instagram.com/reel/DgayiYFA4uc/
   https://www.instagram.com/reel/DQUyVjhjg8E/
-- Agent and tool: sound-designer on ElevenLabs; arabic-editor.
+- Agent and tool: film-editor on ElevenLabs; arabic-editor.
 - Verdict: Gap.
 - Closes with: Formal Modern Standard Arabic; a Gulf dialect only when the
   client asks, and no Emirati-dialect voice in ads. The Arabic gate

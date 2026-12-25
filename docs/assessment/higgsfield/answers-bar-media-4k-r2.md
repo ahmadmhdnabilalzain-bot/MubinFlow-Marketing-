@@ -26,7 +26,7 @@ Each step: owner; AI tool; human check.
 3. Three clips: me; Seedance 2.5 image to video from each accepted
    still, 5 s, 1080p, audio off; reviewer checks frame 0 equals the
    still, last frame holds, one move, no hands.
-4. Arabic voice-over: me for the asset, Sound Designer owns the mix;
+4. Arabic voice-over: me for the asset, Film Editor owns the mix;
    ElevenLabs (Eleven v4); transcript diff against the script, Arabic
    Editor listens, attested-usage voice step.
 5. Lip sync: not needed, voice over shots with no mouth shown.
@@ -34,8 +34,8 @@ Each step: owner; AI tool; human check.
    by shot id with the still; the editor decides.
 7. Captions: Film Editor and Arabic Editor; auto-captions are a first
    pass; the Arabic Editor fixes every line.
-8. Grade: Colourist; no AI; matches the three clips.
-9. Sound, music, mix: Sound Designer; ElevenLabs effects or music;
+8. Grade: Film Editor; no AI; matches the three clips.
+9. Sound, music, mix: Film Editor; ElevenLabs effects or music;
    loudness measured to the platform figure.
 10. Upscale: not planned; 1080p is the delivery size; no 4K.
 11. Review: Quality Reviewer, then the CD, row by row.
@@ -212,10 +212,10 @@ hour, placed as a cutaway before the live door shot.
 
 Brief to the Film Editor: place it where the cut already settles, never
 a hero close-up; conform to 25 fps and say how; check it in the cut at
-full speed beside its neighbours. Brief to the Colourist: the clip is
+full speed beside its neighbours. Brief to the Film Editor: the clip is
 neutral, no baked look, no added grain; bring it to the live grade;
 deflicker before the grade if it shimmers; add matched grain after.
-Brief to the Sound Designer: the clip is silent. The editor wants a
+Brief to the Film Editor: the clip is silent. The editor wants a
 generated ambience: that is your asset, made with ElevenLabs effects or
 from your library, matched to the live room tone, with tails, 4 s plus
 handles; a generated ambience on the clip itself would break the live
@@ -352,7 +352,7 @@ accepted master and has no seed to reproduce it. Plan, in order:
 4. If the edit changes too much, one change only on the second attempt
    (the reference-mode lane, the master frames and the cup as
    references, to test). If neither holds, composite the cup in the
-   edit; that is the Compositor's.
+   edit; that is the Film Editor's.
 5. 9:16: made from the accepted master by Reframe (9:16, with an anchor
    frame), not regenerated (ledger 4df). Get the cost (`get_cost` quotes
    free) before running. Check the cup stays in frame.

@@ -81,11 +81,11 @@ and `docs/verification/<pack>.md`. Nothing else.
 - app-marketing: matrix `skill-matrix-app.md`
 - arabic-editor: matrix `skill-matrix-arabic-editor.md`
 - client-onboarding: matrix `skill-matrix-client-onboarding.md`
-- colourist: matrix `skill-matrix-colourist.md`
-- community-manager: matrix `skill-matrix-community-manager.md`
-- compositor: matrix `skill-matrix-compositor.md`
+- Film Editor (colour-grading): matrix `skill-matrix-colour-grading.md`
+- social-media-manager (community): matrix `skill-matrix-community.md`
+- Film Editor (compositing): matrix `skill-matrix-compositing.md`
 - copywriter: matrix `skill-matrix-copywriter.md`
-- costing-analyst: matrix `skill-matrix-costing-analyst.md`
+- project-manager (costing): matrix `skill-matrix-costing.md`
 - creative-director: matrix `skill-matrix-creative-director.md`
 - cro-specialist: matrix `skill-matrix-cro-specialist.md`
 - film-editor: matrix `skill-matrix-film-editor.md`
@@ -99,8 +99,8 @@ and `docs/verification/<pack>.md`. Nothing else.
 - ppc-specialist: matrix `skill-matrix-ppc-specialist.md`
 - project-manager: matrix `skill-matrix-project-manager.md`
 - seo-specialist: matrix `skill-matrix-seo-specialist.md`
-- sound-designer: matrix `skill-matrix-sound-designer.md`
-- trend-analyst: matrix `skill-matrix-trend-analyst.md`
+- film-editor (sound-design): matrix `skill-matrix-sound-design.md`
+- social-media-manager (trends): matrix `skill-matrix-trends.md`
 
 ## VL7: Gulf government services and Gulf-made cards (Fable)
 

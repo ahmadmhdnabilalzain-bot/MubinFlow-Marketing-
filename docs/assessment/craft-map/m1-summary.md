@@ -3,7 +3,7 @@
 Unit M1 of the craft-map work (`LEDGER.md` 4gt, 4gw). Agents:
 managing-director, marketing-strategist, performance-lead,
 account-manager, client-onboarding, project-manager,
-operations-manager, costing-analyst. One map per agent sits beside
+operations-manager, project-manager. One map per agent sits beside
 this file.
 
 ## Counts per agent
@@ -17,7 +17,7 @@ Topics, then held, thin, missing.
 - client-onboarding: 65 topics; 36 held, 28 thin, 1 missing.
 - project-manager: 70 topics; 40 held, 27 thin, 3 missing.
 - operations-manager: 66 topics; 38 held, 25 thin, 3 missing.
-- costing-analyst: 74 topics; 31 held, 35 thin, 8 missing.
+- project-manager (costing): 74 topics; 31 held, 35 thin, 8 missing.
 
 Total: 574 topics; 299 held, 232 thin, 43 missing.
 
@@ -93,13 +93,13 @@ pricing, price research, discount ladders, cost-to-serve, rises.
 Files: `managing-director/frameworks/contract-terms.md`,
 `negotiation.md`, `liability-and-insurance.md`,
 `collections-and-disputes.md`, `checklists/msa-review.md`,
-`templates/client-ai-policy.md`; `costing-analyst/frameworks/
+`templates/client-ai-policy.md`; `costing/frameworks/
 price-research.md`, `discount-ladder.md`, `cost-to-serve.md`.
 5. **M1-05 Production and licence costing, estimating science (19
 topics).** [CA-1, CA-2] Film budget structure, UAE crew and permit
 tables, talent and usage, music, stock and font licences, print,
 influencer fees, estimate classes, Monte Carlo, calibration,
-contingency, standard costing. Files: `costing-analyst/frameworks/
+contingency, standard costing. Files: `costing/frameworks/
 production-budget-structure.md`, `usage-and-buyouts.md`,
 `licence-costing.md`, `uae-production-rates.md`,
 `estimate-classes.md`, `cost-simulation.md`,

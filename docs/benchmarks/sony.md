@@ -72,10 +72,10 @@ Strict verdicts: nothing was generated in this study.
 - Meme-text and lyric subtitles on video - motion-design, arabic-editor: Can
   today
 - Multi-aspect versions 9:16, 16:9 - film-editor, platform-specs: Can today
-- Trailer grade and finish - colourist, compositor: Close
-- Trailer score and mix - sound-designer, ElevenLabs music: Close (no
+- Trailer grade and finish - film-editor: Close
+- Trailer score and mix - film-editor, ElevenLabs music: Close (no
   generated music in a client piece until the agency plan is in place)
-- Synthetic announcer voice - sound-designer, ElevenLabs: Close
+- Synthetic announcer voice - film-editor, ElevenLabs: Close
 - 3D console renders - generation-specialist, blender: Close
 - Animated feature-grade footage - generation-specialist: Gap
 - Live-action sitcom or film scenes with cast - generation-specialist: Gap

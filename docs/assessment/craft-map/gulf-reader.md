@@ -14,7 +14,8 @@ mapping used for the Gulf; Ogilvy and Wunderman cross-cultural advertising
 texts; UAE Media Council content standards; National Media Council advertising
 guidelines; sociolinguistics of Arabic diglossia (Ferguson, Badawi levels);
 Cannes Lions and Effie regional jury notes; senior cultural consultant and
-sensitivity reader job descriptions; community-manager moderation guides for the
+sensitivity reader job descriptions; social-media-manager moderation guides for
+the
 region.
 
 ## How to read the marks

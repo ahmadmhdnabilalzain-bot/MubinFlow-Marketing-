@@ -13,7 +13,7 @@ The chain: `skills/higgsfield/` (the generator: Seedance 2.5 and 2.0,
 Wan 3.0, Kling 3.0, Cinema Studio 4.0, Genjutsu), `generation-
 specialist/` and `media-generation/` (plan, request sheets, attempt
 cap, judging), `video-production/` (craft), `video-editing/` (cut,
-titles, mix, export), `colourist/`, `compositor/`, `sound-designer/`,
+titles, mix, export), `colour-grading/`, `compositing/`, `sound-design/`,
 `elevenlabs/` (voice, music, effects), `motion-design/` (titles and
 end cards in code), `blender/` (3D product and finishing).
 
@@ -66,7 +66,7 @@ platform re-encodes everything, so the viewer sees about 1080p.
   interchange.md`).
 - Bit depth: generators return an MP4 (or MOV on 2.5 text-to-video,
   `output_format`); the pack gives no bit depth. A 10-bit master made
-  from an 8-bit source still bands (`colourist/frameworks/generated-
+  from an 8-bit source still bands (`colour-grading/frameworks/generated-
   footage-faults.md`: "steps already in an 8-bit source stay").
 
 **Verdict: Close.** Social and web at 1080p: Match. A 4K, 10-bit,
@@ -74,7 +74,7 @@ true-24 hero film: Gap.
 **Closes it.** Measure the native frame rate and bit depth of each
 route on the first paid test and write them into
 `model-parameters.md`; use Seedance 2.0 4k only for a hero cut;
-grain and dither before the final encode (colourist rule); an
+grain and dither before the final encode (film-editor rule); an
 upscale step only after its tool is verified (see 8).
 
 ## 2. Shot length and holding one look across a film
@@ -89,11 +89,11 @@ to end card, because it is one shoot.
   shortest shot is 4 s on Seedance 2.5, so a 1 s cut is made by
   trimming a longer take (`cutting-craft.md`).
 - A look: each shot is a separate generation with its own white point
-  and contrast, even from one prompt (`colourist/frameworks/
+  and contrast, even from one prompt (`colour-grading/frameworks/
   generated-footage-faults.md`). Methods: one style frame and the
   same palette words, fixed model and tier across the set
   (`higgsfield/references-and-consistency.md`); shot matching by the
-  `colourist/playbooks/match-shots.md`; a CDL and LUT with their
+  `colour-grading/playbooks/match-shots.md`; a CDL and LUT with their
   space named (`cdl-and-lut-discipline.md`).
 - No seed on Seedance 2.5 or most film models: a rerun differs
   (`seedance-2-5.md`). A winner cannot be regenerated, only kept.
@@ -101,7 +101,7 @@ to end card, because it is one shoot.
   source) is a listed tell (`higgsfield/judging-output.md`).
 
 **Verdict: Close.** Length is a Match; the look needs the grade to
-rescue it and the colourist pack says some drift is only cured by
+rescue it and the colour-grading pack says some drift is only cured by
 asking the maker for a new take.
 **Closes it.** Generate the whole film on one model and tier from
 one style frame; grade as one film with scopes; keep the hero take
@@ -124,9 +124,9 @@ shot on a real pack with a stand-in only for hands and action.
   after 3 s on long clips; rotations over 90 degrees in 5 s smear
   labels (`prompting-video.md`). Brand colour: no model holds a hex;
   the grade and the renderer fix colour (`product-fidelity.md`).
-- Composite route: `compositor/` says the finished composite is a
+- Composite route: `compositing/` says the finished composite is a
   person's work in a desk tool today; the repository edit suite
-  refuses cut-out, relight and removal (`compositor/tools.md`).
+  refuses cut-out, relight and removal (`compositing/tools.md`).
   `blender/playbook-product.md` can render the exact product from a
   3D model, but a 3D model of a real shoe is not built by the chain.
 - No page or run measures label legibility through a move on our
@@ -138,7 +138,7 @@ is a Gap.
 **Closes it.** A product bench on the first paid test (three
 reference views, 5 s image-to-video, label legible at the last
 frame); shoe and logo laid over the generated plate by a person in a
-desk compositor with the real photograph; a 3D model for hero moves;
+desk film-editor with the real photograph; a 3D model for hero moves;
 generate wide and cut to the real pack for close-ups.
 
 ## 4. People: one face and body, hands, motion of sport and pour
@@ -191,7 +191,7 @@ slow motion that keeps detail and motion blur.
   lenses.md` holds the craft.
 - Slow motion: no high frame rate on Seedance or Wan; the retime
   filter `minterpolate` "tears on real footage and is not offered
-  for client work" (`compositor/tools.md`). A slow-motion look on
+  for client work" (`compositing/tools.md`). A slow-motion look on
   everything is a listed tell (`judging-output.md`). Real slow-mo
   from 120 fps capture has no equivalent here.
 
@@ -210,8 +210,8 @@ lighting designer; the look that sells "premium".
 
 **Chain today.**
 - Listed faults: waxy skin, plastic skin, over-smooth look, banding,
-  flicker, "AI orange and teal" (`colourist/frameworks/generated-
-  footage-faults.md`, `judging-output.md`). The colourist cure is
+  flicker, "AI orange and teal" (`colour-grading/frameworks/generated-
+  footage-faults.md`, `judging-output.md`). The film editor cure is
   grain at 1 to 2 per cent and local contrast; "grain does not make
   pores"; the true cure is a better source.
 - Steam and liquid physics: named as risks; no pack tests them.
@@ -224,6 +224,6 @@ lighting designer; the look that sells "premium".
 **Verdict: Gap** on skin, liquid and steam micro-texture; Close on
 fabric and broad light.
 **Closes it.** Light named in every prompt; macro shots generated as
-plates and enhanced with real texture overlays (a compositor task);
+plates and enhanced with real texture overlays (a film editor task);
 steam and pour as 3D or stock plates where the model fails; the
-colourist rules above; refuse waxy shots rather than paint over them.
+film editor rules above; refuse waxy shots rather than paint over them.

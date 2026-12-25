@@ -43,8 +43,8 @@ can use.
 * **AI-assisted post & QC:** AI rough cuts, captioning, voice, B-roll
   and clip repurposing used with judgement: every AI shot checked for
   warps, drift and brand fit, never shipped raw; provenance kept (C2PA).
-* **Hand-offs to specialists:** Knowing when to send to a colourist,
-  sound designer or VFX/compositor, with a locked cut, EDL/XML/OTIO,
+* **Hand-offs to specialists:** Knowing when to move to the grade,
+   VFX or composite pass, with a locked cut, EDL/XML/OTIO,
   frame-numbered review copy and a note per shot; taking the passes back
   and checking they match the lock.
 

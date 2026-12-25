@@ -33,7 +33,7 @@ Branch `claude/w-three-video-sources`, based on
 `claude/adoring-rubin-ijyjx6`. Push there only; open no pull request.
 
 In scope: `skills/motion-design/`, `skills/film-editor/`,
-`skills/sound-designer/`, `skills/video-editing/`, their `sources.md`,
+`skills/sound-design/`, `skills/video-editing/`, their `sources.md`,
 evals of those packs, the pool files the tools write, and small code in
 `packages/audio-check/` or `packages/studio/` where the gap table
 below proves a gap. Out of scope: everything about websites (a study is
@@ -130,8 +130,8 @@ Then map it: in `org/ledger-map/4vi-launch-terms.json` set the entry
     node --test tools/*.test.mjs   (once, at the end)
 
 Reach proof: ask the pool (`node tools/pool.mjs`, see its help) three
-real briefs as the motion designer, the film editor and the sound
-designer, and show that the new entries come up.
+real briefs as the motion designer, the film editor and the film
+editor, and show that the new entries come up.
 
 Live proof, the same day, on an invented UAE business: pick one new
 style, build one 8 to 10 second film with our own studio from the new

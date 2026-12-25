@@ -86,10 +86,10 @@ plays and likes, not reach, saves or shares.
 ## What the app must be able to make
 
 - Studio still of a collectible or product cut-out on a flat colour field.
-  Agent and tool: graphic-designer with the client's real packshot, compositor
+  Agent and tool: graphic-designer with the client's real packshot, film-editor
   for the composite. Verdict: Can today.
 - Hand-drawn doodles, badges, NEW stickers, logo end-card, festive end-card.
-  Agent and tool: motion-design, compositor, studio composition. Verdict: Can
+  Agent and tool: motion-design, film-editor, studio composition. Verdict: Can
   today.
 - Bilingual caption and tagline twin (English, Arabic; formal MSA unless the
   client asks for a dialect). Agent and tool: copywriter, arabic-editor.
@@ -97,15 +97,15 @@ plays and likes, not reach, saves or shares.
 - Burned-in English and Arabic subtitles in a real font. Agent and tool:
   film-editor, arabic-editor. Verdict: Can today.
 - English female voice-over and an upbeat instrumental bed. Agent and tool:
-  sound-designer on ElevenLabs voice and music. Verdict: Can today for the
+  film-editor on ElevenLabs voice and music. Verdict: Can today for the
   voice; no generated music in a client piece until the agency music plan is
   in place.
 - Gulf Arabic voice-over, when the client asks for the dialect (never an
-  Emirati voice in an ad). Agent and tool: sound-designer on ElevenLabs,
+  Emirati voice in an ad). Agent and tool: film-editor on ElevenLabs,
   checked by the Arabic gate. Verdict: Close (delivery not proven).
 - Macro food or drink reel, 10 to 15 seconds, warm light. Agent and tool:
   generation-specialist on Muse Video 2 or Happy Wan from the real product
-  still; colourist. Verdict: Close (glossy detail and cup logo legibility need
+  still; film-editor. Verdict: Close (glossy detail and cup logo legibility need
   a review pass).
 - Single-character reel such as a get-ready-with-me, one invented young woman,
   voice-over only. Agent and tool: generation-specialist: character still,

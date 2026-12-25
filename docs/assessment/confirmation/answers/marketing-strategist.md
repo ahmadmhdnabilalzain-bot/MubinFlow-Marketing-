@@ -104,7 +104,7 @@ bought or scraped list is refused.
 6. Measure: a holdout is underpowered on under a few thousand, so I
    use before and after with a note.
 
-**Brief to the CRM specialist:** what (consent capture and renewal and
+**Brief to the Conversion Specialist:** what (consent capture and renewal and
 referral flows), who (consented contacts only), when (after the
 compliance owner's answer), channel (email, WhatsApp as consent
 allows), consent basis (a person's confirmation, recorded), and

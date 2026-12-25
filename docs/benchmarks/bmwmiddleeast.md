@@ -63,12 +63,12 @@ beats a plain model post; the car alone gets about 250 likes.
 
 - English and Arabic caption pairs - copywriter, arabic-editor: Can today
 - Carousel layouts with slide text - graphic-designer: Can today
-- Gaming "LOADING" and synthwave reel - motion-design, sound-designer: Close
+- Gaming "LOADING" and synthwave reel - motion-design, film-editor: Close
 - Car stills from client photos or 3D - generation-specialist, blender: Close
 - Car driving film from stills (desert, coast) - generation-specialist: Close
 - Exact model badge, grille, lamp shapes - generation-specialist: Gap
 - Arabic on-screen text in reels - arabic-editor: Close
-- English voice-over, Middle East accent - sound-designer, ElevenLabs: Close
+- English voice-over, Middle East accent - film-editor, ElevenLabs: Close
 - Re-share and credit workflow - social-media-manager: Can today
 
 What closes the gaps:

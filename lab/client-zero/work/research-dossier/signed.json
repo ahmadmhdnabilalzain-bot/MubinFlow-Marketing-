@@ -87,7 +87,7 @@
     "next": "Read Voice of customer and Claims limits; smart, never AI; no superlatives."
    },
    {
-    "to": "trend-analyst",
+    "to": "social-media-manager",
     "by": "2026-12-18",
     "next": "Read Audience and Competitors; judge what fits, including the March swing."
    }
@@ -143,7 +143,7 @@
      "priceAed": "5000.00",
      "contributionAed": {
       "notKnown": "Contribution needs the costing sheet; the 4hi estimate is a planning figure, not a sheet.",
-      "askedOf": "costing-analyst"
+      "askedOf": "project-manager"
      }
     },
     {
@@ -151,55 +151,55 @@
      "priceAed": "8000.00",
      "contributionAed": {
       "notKnown": "As package 1.",
-      "askedOf": "costing-analyst"
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "SEO and GEO (a month)",
      "priceAed": "1500.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst; margin figure not in the brief.",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager; margin figure not in the brief.",
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "Scheduling (a month)",
      "priceAed": "800.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst.",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager.",
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "Paid ads management with daily replies (a month)",
      "priceAed": "3000.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst; ad spend is the client's own.",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager; ad spend is the client's own.",
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "Logo package with cards and stamp (one-off)",
      "priceAed": "1500.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst.",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager.",
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "Website (one-off, this job's service)",
      "priceAed": "2000.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst; charge to this own job not decided (brief question 19).",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager; charge to this own job not decided (brief question 19).",
+      "askedOf": "project-manager"
      }
     },
     {
      "product": "Hosting on Cloudflare (a year)",
      "priceAed": "500.00",
      "contributionAed": {
-      "notKnown": "Held by the costing analyst.",
-      "askedOf": "costing-analyst"
+      "notKnown": "Held by the project manager.",
+      "askedOf": "project-manager"
      }
     },
     {

@@ -40,7 +40,7 @@ the build's media sheet; the web developer never invents the media.
 | Textures, HDRI | generation-specialist, graphic-designer | below |
 | Video loop, hero video | generation-specialist, film-editor | below |
 | Generated pictures | generation-specialist, creative-director | below |
-| Sound | sound-designer | below |
+| Sound | film-editor | below |
 | Motion graphics, Lottie | motion designer in the team | below |
 | Arabic and English words | copywriter, arabic-editor | below |
 | Logo, icons, brand files | graphic-designer | per brand-kit |
@@ -133,7 +133,7 @@ the arabic-editor and gulf-reader, with the attested-usage rule
 8. Arabic-in-scene rules: texture or shaped geometry, never raw
    text objects; Arabic gate and editor; mirrored layouts.
 9. The media request sheet and the per-type specs above, wired to
-   the generation-specialist, film-editor, sound-designer, arabic
+   the generation-specialist, film-editor, arabic
    and copy roles, with licence and fallback on every row.
 10. An awards note: what the judges weigh, no promised score, and
     the client owning the submission and its fee.

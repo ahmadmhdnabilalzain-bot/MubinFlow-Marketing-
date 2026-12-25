@@ -33,14 +33,14 @@ date and `[unverified]`, and your report lists the page.
   settings, app limits), GA4 and Tag Manager as the site build uses
   them, Cloudflare (caching, page rules, image settings), and UAE
   hosting plan limits named in the pack.
-- D43 (S16200+): crm-email-specialist. Sender rules of Google,
+- D43 (S16200+): cro-specialist. Sender rules of Google,
   Microsoft and Yahoo; Salesforce and Zoho lead rotation and
   duplicate rules; Klaviyo and Braze flow, frequency and
   sunset settings; WhatsApp Business template and pricing rules.
 - D44 (S16300+): gulf-reader and quality-reviewer. Every file still
   at 0 or 1 in their tables (a list is at the end of each D37 section),
   then the 2s that lack a dated primary source.
-- D45 (S16400+): generation-specialist and compositor. Files with no
+- D45 (S16400+): generation-specialist and film-editor. Files with no
   source id get one from the vendor's own page (Higgsfield, Gemini,
   ElevenLabs, Runway, Kling, Veo, Nuke, Fusion, Natron, Blender),
   dated, so they can reach 3.
@@ -66,7 +66,7 @@ date and `[unverified]`, and your report lists the page.
   1 October 2026 after 1,000 free a month; a fifth category from
   1 July 2026; rates from 1 January 2027): read Meta's own pricing
   page and bring every pack that prices WhatsApp in line, the
-  costing-analyst rate card included.
+  project-manager rate card included.
 
 - D51 (S17000+): seo-specialist and ai-search files at 2 (D21 left
   every file there). Read Google Search Central, Search Console
@@ -76,7 +76,7 @@ date and `[unverified]`, and your report lists the page.
 - D52 (S17100+): gulf-reader and quality-reviewer, continuing D44:
   the files still at 0 or 1 in their D37 lists, then the 2s. Write
   evals for every file you raise (D44 wrote none).
-- D53 (S17200+): graphic-designer and business-kit-designer,
+- D53 (S17200+): graphic-designer and logo-designer,
   continuing D39: business-kit playbooks without a Verified date,
   j3 and f2 library files, and the graphic 2s that cite no vendor
   or standard page. helpx.adobe.com and docs.midjourney.com refuse
@@ -107,7 +107,7 @@ date and `[unverified]`, and your report lists the page.
   tool files (HyperFrames, Revideo, editly versions read from their
   registries), and design-foundations files at 2 with no vendor page.
 
-- D60 (S17900+): crm-email-specialist, continuing D43: the files it
+- D60 (S17900+): cro-specialist, continuing D43: the files it
   left at 2 (volume-ramp, sales-marketing-sla, salesforce-reference,
   crm-data-model, zoho-reference, platform-braze-moengage,
   flow-timing, whatsapp-template-api) and the two it did not touch
@@ -137,7 +137,7 @@ date and `[unverified]`, and your report lists the page.
   41/42 tables. Settle the regulator's name from its own site
   (packs say National Media Authority; later sources say UAE Media
   Council) and bring every pack that names it in line.
-- D66 (S18500+): social-media-manager and community-manager 2s
+- D66 (S18500+): social-media-manager 2s
   (D31 left most at 2): TikTok Ads Manager help (Spark Ads),
   LIVE eligibility, CapCut terms, X ad pages, Meta and Instagram
   help. Replace "owner decision" in library/f3 with the
@@ -169,7 +169,7 @@ date and `[unverified]`, and your report lists the page.
   catalogue/vendor-reads.md. Fix each kind's own wording to point
   there. Then design-foundations files D59 left at 2 (fonts,
   interface, phone, space, type files it lists).
-- D74 (S19300+): community-manager files at 2 (D66 did not reach
+- D74 (S19300+): social-media-manager files at 2 (D66 did not reach
   them): Meta, Instagram, WhatsApp and Google Business help pages.
 - D75 (S19400+): social-media-manager 2s D66 did not reach, the X
   files included (help.x.com refuses; try the render tool and
@@ -187,7 +187,7 @@ date and `[unverified]`, and your report lists the page.
   [unverified], not invented.
 - D78 (S19700+): graphic-designer playbooks and frameworks D68
   listed as still below 3; score by reading, not by the D13 table.
-- D79 (S19800+): community-manager library j4, j5 and m11 method
+- D79 (S19800+): social-media-manager library j4, j5 and m11 method
   files and playbooks D74 left at 2; for Facebook help, use
   `fetch_content` with the help-centre search page.
 - D80 (S19900+): compliance, uae-market and uae-media-buying files at
@@ -229,7 +229,7 @@ date and `[unverified]`, and your report lists the page.
 - D91 (S21000+): quality-reviewer files D67 left at 2 and the
   review-method files it did not re-read (approach-fit to
   acceptance-sampling): read each and score it honestly.
-- D92 (S21100+): community-manager j5 whatsapp-business-setup and m11
+- D92 (S21100+): social-media-manager j5 whatsapp-business-setup and m11
   comment-section-tactics, content-formats, posts-pins-and-starters
   (TikTok and Instagram pin help; try `fetch_content`).
 

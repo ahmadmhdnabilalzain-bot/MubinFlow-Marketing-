@@ -76,7 +76,7 @@ and almost no editing.
 - Crowd and stage wide shots - generation-specialist: Close
 - Venue exterior at night with the real sign - generation-specialist, blender:
   Close
-- Arabic voice-over (no Emirati dialect) - sound-designer, ElevenLabs: Close
+- Arabic voice-over (no Emirati dialect) - film-editor, ElevenLabs: Close
 - Artist message to camera, lip-sync - generation-specialist: Gap
 - Wrestling or sport action - generation-specialist: Gap
 

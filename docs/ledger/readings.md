@@ -354,7 +354,7 @@ in ledger order:
     four weeks of its own insights, the account's own best hours.
   - The price is the formula, so the owner's AED 300 to 400 is a
     check, not a list price; if the sheet comes out well above it,
-    the costing analyst reports why.
+    the project manager reports why.
   - Each all-in-one package is priced as the sum of its services,
     each at its own formula (no bundle discount, 4ch). Ad spend and
     other pass-throughs stay at cost, outside the sum.
@@ -582,7 +582,7 @@ in ledger order:
 <!-- lead's reading -->
 - **Lead's reading (technical)**: on the 4hi cost estimate (AED 2,175
   and 4,255 a month) the prices are about 2.3 and 1.9 times cost. The
-  costing analyst flags any plan whose cost passes half the price, so
+  project manager flags any plan whose cost passes half the price, so
   the owner sees it before the quote goes out. Cinematic footage is
   most of the cost, so it is the line to watch.
 

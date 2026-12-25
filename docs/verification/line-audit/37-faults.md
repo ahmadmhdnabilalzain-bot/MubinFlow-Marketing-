@@ -59,8 +59,9 @@ One line a fault: file, line after mending, said, now, why.
 - skills/project-manager/examples/daleel-project-plan.md line 172: said:
   risk "Urdu reviewer"; now: Urdu is not Arabic-gated, say so; why: no agency
   step waits for a person.
-- skills/project-manager/examples/maisan-incident.md line 22: said: the CRM
-  and email specialist holds the push; now: the Account Manager asks the
+- skills/project-manager/examples/maisan-incident.md line 22: said: the
+  Conversion
+  Specialist holds the push; now: the Account Manager asks the
   client to hold it; why: we send to no list (4uf).
 - skills/project-manager/examples/maisan-incident.md line 32: said: phone on
   a missing reply; now: alert in app and email; why: agents make no calls.

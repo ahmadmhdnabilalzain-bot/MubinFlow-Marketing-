@@ -98,7 +98,7 @@ price file or without the three plans.
 
 1. Re-cost and present the offer as a team and an outcome fee, with
    an hourly rate card on request and a clear list of what it does not
-   buy. Belongs to: the account manager and the costing analyst
+   buy. Belongs to: the account manager and the project manager
    (agent 28, not built), with the owner's pricing decision.
 2. Write the three missing plans: influencer programme (fees by tier,
    contract, permits, pause clause), local search and maps for all 38
@@ -107,7 +107,7 @@ price file or without the three plans.
    10); local search to the SEO specialist.
 3. Make the Arabic holding line, and the crisis timeline's weekdays, a
    release gate before the opening fortnight: approved by 1 April,
-   Arabic-first and English, dates corrected. Belongs to: the community
+   Arabic-first and English, dates corrected. Belongs to: the social media
    manager and the account manager.
 4. Test every target and every model against its own rule before it
    is shown: the strategy's base case misses its own break-even, the

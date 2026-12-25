@@ -30,7 +30,7 @@ agent's `SKILL.md` router in one step.
   label weights, separate country-code field) from the form
   checklist; cite WCAG 2.2 success criterion 3.3.8 with its text.
 
-## B3: crm-email-specialist (S37500+)
+## B3: cro-specialist (S37500+)
 
 - Gmail and Yahoo rejection and deferral codes: rebuild the table
   from the current primary pages (no DMARC, failed alignment, the
@@ -106,7 +106,7 @@ agent's `SKILL.md` router in one step.
 - App icon spec: ship a mask preview and an on-device check plan;
   maskable safe-zone sizes.
 
-## B11: business-kit-designer (S38300+)
+## B11: logo-designer (S38300+)
 
 - Email signatures: an email-client support table, tenant-level
   roaming signatures, dark-mode logo handling.
@@ -127,7 +127,7 @@ agent's `SKILL.md` router in one step.
   `direction` that duplicates it.
 - Never invent send windows or dates not in the material.
 
-## B13: trend-analyst (S38500+)
+## B13: social-media-manager (S38500+)
 
 - Link G3 for X trends by place, pricing and the search index.
 - Method: replay a draft query against recent search before it
@@ -141,7 +141,7 @@ agent's `SKILL.md` router in one step.
 - Incident order: fix and sandbox test before an outward re-run;
   least privilege first. Numbered checks with a worked case.
 
-## B15: sound-designer (S38700+)
+## B15: film-editor (S38700+)
 
 - IAMF loudness information: the info-type bitmask and the integer
   storage of loudness range.
@@ -164,7 +164,7 @@ agent's `SKILL.md` router in one step.
 
 ## B17: minor topics for passing agents (S38900+)
 
-- colourist: ACES 2.0 tone-scale values, gamut compression
+- Film Editor (colour-grading): ACES 2.0 tone-scale values, gamut compression
   exponent; BT.2408 HLG step; DSCS initialisation.
 - creative-director: UAE Design System layout and colour defaults;
   national accessibility policy indicators; sign-language criteria
@@ -173,7 +173,7 @@ agent's `SKILL.md` router in one step.
   Console impression floor; Product `category` types and attributes.
 - gulf-reader: dialect corpus sizes; CLDR era-code history; where a
   systemic finding is filed.
-- community-manager: template category from content; media-owner
+- social-media-manager (community): template category from content; media-owner
   hide and delete rules; block API limits.
 - Files: those five packs and their evals.
 

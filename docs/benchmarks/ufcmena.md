@@ -76,7 +76,7 @@ Capability: agent and tool: verdict.
 - Lip-sync, English or Arabic: generation-specialist, ElevenLabs: Close
 - Fight clip edit with event audio: film-editor: Close
 - Fighters as AI characters: generation-specialist: Gap
-- Arabic voice-over: sound-designer, ElevenLabs: Close
+- Arabic voice-over: film-editor, ElevenLabs: Close
 - Same-day series turnaround: project-manager: Close
 - Arabic caption copy: arabic-editor: Can today
 

@@ -22,8 +22,8 @@ whole.
 3. Three clips, 4 s each. Owner: me. AI: Seedance 2.5 image to video from the
    accepted still, draft at 480p first. Check: fault catalogue, then the
    viewer's report or a person for motion. I cannot watch motion.
-4. Arabic voice-over, about 6 s. Owner: me for the voice asset; the Sound
-   Designer owns the mix. AI: ElevenLabs or the host's dubbing (`ara`). Check:
+4. Arabic voice-over, about 6 s. Owner: me for the voice asset; the Film
+   Editor owns the mix. AI: ElevenLabs or the host's dubbing (`ara`). Check:
    transcript equals the approved script word for word; a native Gulf listener.
 5. Lip sync: only if a person speaks to camera. Not in this film, so none.
 6. Rough cut. Owner: Film Editor. AI may propose; the editor decides. Check:
@@ -31,8 +31,8 @@ whole.
    accepted still, never a cut.
 7. Captions. Owner: Film Editor and Arabic Editor. Auto-captions are a first
    pass. Check: a person who reads Arabic confirms every line.
-8. Mix and music. Owner: Sound Designer. Grade: Colourist. Composite of the real
-   box: Compositor.
+8. Mix and music. Owner of mix, grade and composite of
+   the real box: Film Editor.
 9. Format, reframe, upscale last. Owner: me or the editor. Check: the provenance
    mark survives.
 10. Disclosure line and credential check. Owner: me writes the line; compliance
@@ -174,17 +174,17 @@ number plate; (3) frame 0 equals the accepted still, one move only; (4) the
 villa equals the client's photograph. Attempts 2.
 
 Ambience: I do not generate it with the clip. Generated ambience under a live
-scene breaks the room. The ambience is the Sound Designer's, matched to the live
+scene breaks the room. The ambience is the Film Editor's, matched to the live
 take.
 
 To the editor: generated clips come out at the model's own rate; you conform to
 25 fps and declare the re-time. Place it as an establishing wide, never a
 close-up of a person. Cut into the middle, not the first or last frames.
 
-To the colourist: neutral on purpose; bring it to the live grade. Deflicker
+To the film editor: neutral on purpose; bring it to the live grade. Deflicker
 before the grade; add matched grain after any upscale.
 
-To the sound designer: the clip carries no audio. Lay room tone from the live
+To the film editor: the clip carries no audio. Lay room tone from the live
 take and one continuous ambience across the join.
 
 The AI disclosure line records this shot. Not in my pack: the estimate; the host

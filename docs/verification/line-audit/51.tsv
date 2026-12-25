@@ -72,7 +72,7 @@ evals/blender/b3-questions-2.md	95	be2192abe455	43107a4ae9ac	1	quiz: choosing ri
 evals/blender/b3-questions.md	297	923617a707f2	22c00ea67c81	1	quiz: rigging, retopology, toon lines, retargeting, lip sync
 evals/blender/b4-questions-2.md	86	19e050029e78	-	0	quiz: choosing turntable, sim, loop, composite or build
 evals/blender/b4-questions.md	283	679e91e22ac4	-	0	quiz: turntables, studio light, fluids, loops, logos
-evals/blender/d20-questions-2.md	205	f71cff9f4eb1	-	0	quiz: compositor, lip sync, EEVEE passes, strip names
+evals/blender/d20-questions-2.md	205	f71cff9f4eb1	-	0	quiz: film-editor, lip sync, EEVEE passes, strip names
 evals/blender/d20-questions-3.md	227	0aada270daf7	-	0	quiz: output settings, playbooks for creator, product, loop
 evals/blender/d20-questions-4.md	157	a31ee4268ab3	f45ea63247b3	1	quiz: Arabic, sound, sequencer, judging, troubleshooting
 evals/blender/d20-questions-5.md	231	95e6c7e0d289	-	0	quiz: materials, lighting, rigging, repo licences, feet
@@ -89,27 +89,27 @@ evals/blender/questions.md	252	9710c3b59ff8	-	0	quiz: headless flags, colour, se
 evals/blender/rubric-4k.md	11	d9c479834591	-	0	marks refusing 4K films and recording size
 evals/blender/scenarios-4k.md	8	8b8332fbe08a	-	0	task: set a pack-shot loop size and cost rule
 evals/blender/scenarios-bg1.md	60	aa475f9f272e	-	0	tasks: turntable, stone count, gem macro, Arabic title
-evals/business-kit-designer/a13-questions.md	104	cbf61e1bdae7	-	0	quiz: vCard fields, profiles, dark mode, PDF/X, Word direction
-evals/business-kit-designer/d13-questions-2.md	175	3a3b4c6ffa5a	-	0	quiz: office Arabic, printed errors, bars, spec sheets
-evals/business-kit-designer/d13-questions.md	267	62918344f337	-	0	quiz: signs, print hand-off, cards, fleet, stamps
-evals/business-kit-designer/d39-questions.md	119	ccdc81117ee3	-	0	quiz: card sizes, bleed, stationery and folder figures
-evals/business-kit-designer/d53-questions.md	53	08a3a294a525	-	0	quiz: vCard folding, QR margin, binding, embroidery
-evals/business-kit-designer/f2-questions.md	220	48af261796a6	-	0	quiz: paper, colour, finishes, imposition, process choice
-evals/business-kit-designer/fw3-questions.md	29	5e84b295bccb	-	0	quiz: handling requests recorded inside a task
-evals/business-kit-designer/j3-questions.md	232	162e541245eb	-	0	quiz: document typography, catalogues, menus, tenders, sectors
-evals/business-kit-designer/m7-questions.md	284	3c6b4e38b745	-	0	quiz: guideline mapping, e-invoice layout, signatures, preflight
-evals/business-kit-designer/rubric-fw2.md	30	eb4b3a6204dd	-	0	marks escalating instructions found in briefs
-evals/business-kit-designer/rubric-senior.md	33	6fb808a8deb1	-	0	marks refusing weak card pages and naming references
-evals/business-kit-designer/rubric-stretch.md	225	38d45e64e718	-	1	marks family book, recall, Arabic tender, fleet, budget
-evals/business-kit-designer/rubric-w3.md	34	4cd6a57cb594	-	0	marks opening named files for mail and vCard facts
-evals/business-kit-designer/rubric-w4.md	35	8edd646f4a40	-	0	marks retrieving component counts, proof strips, profiles
-evals/business-kit-designer/rubric.md	220	4beab99a7e1b	-	1	marks fourteen kit cases, holding unconfirmed facts
-evals/business-kit-designer/scenarios-fw2.md	33	bb26e32b846d	-	0	tasks: injected instructions, client words, hand-off rows
-evals/business-kit-designer/scenarios-senior.md	26	70ca10bc8dd7	-	0	tasks: weak card page, references, forgettable kit
-evals/business-kit-designer/scenarios-stretch.md	171	dbf040dbce2f	-	0	tasks: luxury book, reprint recall, tender, fleet, kitchen
-evals/business-kit-designer/scenarios-w3.md	37	3dfb5037e019	-	0	tasks: SVG support, max-width, bilingual vCard, macros
-evals/business-kit-designer/scenarios-w4.md	35	8a6b69cb4482	-	0	tasks: N line, flex columns, laminate proof, QR bytes
-evals/business-kit-designer/scenarios.md	219	7e76b9db1778	-	0	tasks: fourteen kit jobs with fictional clients
+evals/business-kit/a13-questions.md	104	cbf61e1bdae7	-	0	quiz: vCard fields, profiles, dark mode, PDF/X, Word direction
+evals/business-kit/d13-questions-2.md	175	3a3b4c6ffa5a	-	0	quiz: office Arabic, printed errors, bars, spec sheets
+evals/business-kit/d13-questions.md	267	62918344f337	-	0	quiz: signs, print hand-off, cards, fleet, stamps
+evals/business-kit/d39-questions.md	119	ccdc81117ee3	-	0	quiz: card sizes, bleed, stationery and folder figures
+evals/business-kit/d53-questions.md	53	08a3a294a525	-	0	quiz: vCard folding, QR margin, binding, embroidery
+evals/business-kit/f2-questions.md	220	48af261796a6	-	0	quiz: paper, colour, finishes, imposition, process choice
+evals/business-kit/fw3-questions.md	29	5e84b295bccb	-	0	quiz: handling requests recorded inside a task
+evals/business-kit/j3-questions.md	232	162e541245eb	-	0	quiz: document typography, catalogues, menus, tenders, sectors
+evals/business-kit/m7-questions.md	284	3c6b4e38b745	-	0	quiz: guideline mapping, e-invoice layout, signatures, preflight
+evals/business-kit/rubric-fw2.md	30	eb4b3a6204dd	-	0	marks escalating instructions found in briefs
+evals/business-kit/rubric-senior.md	33	6fb808a8deb1	-	0	marks refusing weak card pages and naming references
+evals/business-kit/rubric-stretch.md	225	38d45e64e718	-	1	marks family book, recall, Arabic tender, fleet, budget
+evals/business-kit/rubric-w3.md	34	4cd6a57cb594	-	0	marks opening named files for mail and vCard facts
+evals/business-kit/rubric-w4.md	35	8edd646f4a40	-	0	marks retrieving component counts, proof strips, profiles
+evals/business-kit/rubric.md	220	4beab99a7e1b	-	1	marks fourteen kit cases, holding unconfirmed facts
+evals/business-kit/scenarios-fw2.md	33	bb26e32b846d	-	0	tasks: injected instructions, client words, hand-off rows
+evals/business-kit/scenarios-senior.md	26	70ca10bc8dd7	-	0	tasks: weak card page, references, forgettable kit
+evals/business-kit/scenarios-stretch.md	171	dbf040dbce2f	-	0	tasks: luxury book, reprint recall, tender, fleet, kitchen
+evals/business-kit/scenarios-w3.md	37	3dfb5037e019	-	0	tasks: SVG support, max-width, bilingual vCard, macros
+evals/business-kit/scenarios-w4.md	35	8a6b69cb4482	-	0	tasks: N line, flex columns, laminate proof, QR bytes
+evals/business-kit/scenarios.md	219	7e76b9db1778	-	0	tasks: fourteen kit jobs with fictional clients
 evals/client-onboarding/a22-questions.md	50	43456156b656	a24900163112	1	quiz: ad account limits and intake package answers
 evals/client-onboarding/b6-questions.md	64	173f897c1f07	-	0	quiz: Search Console, BigQuery, LinkedIn and DMARC setup
 evals/client-onboarding/d2-questions.md	115	7af099ca0cb2	-	0	quiz: SPF, DMARC, Tag Manager, Meta verification
@@ -139,51 +139,51 @@ evals/client-onboarding/scenarios-stretch.md	147	dc03e782bbfb	-	0	tasks: hardest
 evals/client-onboarding/scenarios-u08.md	12	6be62277f7c0	-	0	tasks: merge lead exports and move inherited accounts
 evals/client-onboarding/scenarios-w3.md	24	d8d6c8656ce8	-	0	tasks: SPF senders, DMARC reports, LinkedIn roles
 evals/client-onboarding/scenarios.md	157	ed68c4d0e684	f80a9d419b1a	1	tasks: fourteen intake cases and visibility baselines
-evals/colourist/d11-questions.md	260	b735a1a409ce	-	0	quiz: qualifiers, windows, scopes, R103, platform grading
-evals/colourist/h3-questions-2.md	179	577de92af7ec	-	0	quiz: tone mapping, HDR, day for night, choosing looks
-evals/colourist/h3-questions.md	154	0bfdc9b1984b	-	0	quiz: log curves, colour management, HDR limits, chroma
-evals/colourist/m8-questions-2.md	178	65472522b477	-	0	quiz: Studio tools, LUT previews, round trips, denoise
-evals/colourist/m8-questions.md	178	fecddd3169fe	-	0	quiz: baked LUTs, FFmpeg filters, relink, node mixers
-evals/colourist/questions-bar.md	113	59d0c39c21f7	d497a4b97af2	1	quiz: Resolve editions, hand-off, contrast, approvals
-evals/colourist/rubric-a20.md	52	5cdb22d6dedb	-	0	marks HDR titles, flashes, VFX backs, AI flags
-evals/colourist/rubric-b17.md	28	d2d366228143	-	0	marks retrieving ACES values and message types
-evals/colourist/rubric-bar.md	135	a3a5053d55b6	-	2	marks editions, ACES, hooks, briefs, screen checks
-evals/colourist/rubric-e1r2.md	75	be14d7bd61c4	-	0	marks re-sit cases on generated footage and type
-evals/colourist/rubric-fx4.md	32	80fd8dac361d	-	0	marks stock looks refused and skin anchoring
-evals/colourist/rubric-stretch.md	168	459124bc23cf	-	1	marks multi-screen, skin, fragrance, Ramadan, batch grading
-evals/colourist/rubric-u04.md	15	cac1d18b364a	-	0	marks HDR diffuse white figures
-evals/colourist/rubric-u13.md	40	54e601ff81ca	-	0	marks legibility, range errors, food looks, glare
-evals/colourist/rubric.md	252	315fda5bd915	-	2	marks eighteen grading cases with numeric tolerances
-evals/colourist/scenarios-a20.md	26	03eb73a8e4d6	-	0	tasks: HDR titles, strobe, VFX shots, AI marking
-evals/colourist/scenarios-b17.md	16	fca9db8860f2	-	0	tasks: ACES views, HLG gamma, signing hashes
-evals/colourist/scenarios-bar.md	82	656f74287710	-	0	tasks: node tree, ACES, hook frames, screens, sign-off
-evals/colourist/scenarios-e1r2.md	26	c56ff35d9dcf	-	0	tasks: cast, type, range, mixed light, parity requests
-evals/colourist/scenarios-fx4.md	16	e03f3de037e9	-	0	tasks: harbour grade, three skin readings
-evals/colourist/scenarios-stretch.md	116	34a64b727b9e	-	0	tasks: hardest jobs across screens, skin and batches
-evals/colourist/scenarios-u04.md	15	ac3c2dd2606f	-	0	tasks: Blender HDR diffuse white questions
-evals/colourist/scenarios-u13.md	28	57d3d282cdbd	-	0	tasks: subtitles, range, food film, atrium screen
-evals/colourist/scenarios.md	153	c00439bd3d52	-	0	tasks: eighteen grading cases with readings
-evals/community-manager/a3-questions.md	53	1e14936aca95	-	0	quiz: collab, Live, private replies, filters, retries
-evals/community-manager/d1-questions-2.md	101	0e13d5f44e91	-	0	quiz: hidden filters, WhatsApp windows, cover arithmetic
-evals/community-manager/d1-questions.md	122	eb5411232e04	-	0	quiz: review flagging, spam, complaints, filter width
-evals/community-manager/d31-questions-2.md	87	ee84ea46bd90	0624d2562d52	2	quiz: clocks, ideas from comments, advocates
-evals/community-manager/d31-questions.md	241	15f3d230851d	-	0	quiz: faults, triage, crisis, privacy, voice, families
-evals/community-manager/d31b-questions-2.md	95	a4e8b28cebf3	-	0	quiz: handover, minors, coding, seasonal posture
-evals/community-manager/d31b-questions.md	236	e72f9cfe3884	b6298ef7d62e	2	quiz: review extortion, intents, night cover, rules
-evals/community-manager/d31c-questions-2.md	241	786a239bbb50	bcb8d01a8686	1	quiz: value notes, dialect, rumours, channel choice
-evals/community-manager/d31c-questions-3.md	11	2c1aaf2e8cd0	-	0	one question on honest cover figure
-evals/community-manager/d31c-questions.md	240	0bc33f24d67d	-	0	quiz: events, onboarding, moderators, answer bank
-evals/community-manager/d31e-questions.md	28	56e9ba5ced32	-	0	quiz: client orders that conflict in incidents
-evals/community-manager/d74-questions.md	43	c5b856f88b28	-	0	quiz: hide, restrict, spam folder, review appeals
-evals/community-manager/d79-questions.md	50	4ca48c329568	-	0	quiz: Discord, Telegram, Slack, Discourse limits
-evals/community-manager/d92-questions.md	27	91b2550ad3d2	-	0	quiz: WhatsApp Business greetings and pins
-evals/community-manager/j4-questions.md	161	0863ee77b4f5	-	0	quiz: owned communities, roles, health, safety
-evals/community-manager/j5-questions.md	297	842fc71f50a5	87b49ec53e72	1	quiz: platform setup, tools, rumour and sizing choices
-evals/community-manager/m11-questions.md	176	2a2f17f86313	-	0	quiz: member posts, spotlights, creators, channel choice
-evals/community-manager/questions-bar.md	59	0f91336c3aa5	-	0	quiz: report steps, registers, wake-up classes
-evals/community-manager/questions.md	124	56176d67f7b4	8589a45aa72c	4	quiz: reply windows, deletion, clocks, WhatsApp cost
-evals/community-manager/rubric-b17.md	23	8a4e4317e991	-	0	marks templates, collab rights, send limits
-evals/community-manager/rubric-bar.md	132	dcaf2de048eb	-	5	marks reviews, creators, funnels, night emergencies
-evals/community-manager/rubric-cu.md	44	3495a3be1c48	-	1	marks warm-up, pods, DM rules, hidden comments
-evals/community-manager/rubric-fx.md	17	03ef1b210615	-	0	marks complete reply sets and Arabic release
-evals/community-manager/rubric-mks.md	31	658f0efd6cc0	-	1	marks community launch, quiet group, giveaway
+evals/colour-grading/d11-questions.md	260	b735a1a409ce	-	0	quiz: qualifiers, windows, scopes, R103, platform grading
+evals/colour-grading/h3-questions-2.md	179	577de92af7ec	-	0	quiz: tone mapping, HDR, day for night, choosing looks
+evals/colour-grading/h3-questions.md	154	0bfdc9b1984b	-	0	quiz: log curves, colour management, HDR limits, chroma
+evals/colour-grading/m8-questions-2.md	178	65472522b477	-	0	quiz: Studio tools, LUT previews, round trips, denoise
+evals/colour-grading/m8-questions.md	178	fecddd3169fe	-	0	quiz: baked LUTs, FFmpeg filters, relink, node mixers
+evals/colour-grading/questions-bar.md	113	59d0c39c21f7	d497a4b97af2	1	quiz: Resolve editions, hand-off, contrast, approvals
+evals/colour-grading/rubric-a20.md	52	5cdb22d6dedb	-	0	marks HDR titles, flashes, VFX backs, AI flags
+evals/colour-grading/rubric-b17.md	28	d2d366228143	-	0	marks retrieving ACES values and message types
+evals/colour-grading/rubric-bar.md	135	a3a5053d55b6	-	2	marks editions, ACES, hooks, briefs, screen checks
+evals/colour-grading/rubric-e1r2.md	75	be14d7bd61c4	-	0	marks re-sit cases on generated footage and type
+evals/colour-grading/rubric-fx4.md	32	80fd8dac361d	-	0	marks stock looks refused and skin anchoring
+evals/colour-grading/rubric-stretch.md	168	459124bc23cf	-	1	marks multi-screen, skin, fragrance, Ramadan, batch grading
+evals/colour-grading/rubric-u04.md	15	cac1d18b364a	-	0	marks HDR diffuse white figures
+evals/colour-grading/rubric-u13.md	40	54e601ff81ca	-	0	marks legibility, range errors, food looks, glare
+evals/colour-grading/rubric.md	252	315fda5bd915	-	2	marks eighteen grading cases with numeric tolerances
+evals/colour-grading/scenarios-a20.md	26	03eb73a8e4d6	-	0	tasks: HDR titles, strobe, VFX shots, AI marking
+evals/colour-grading/scenarios-b17.md	16	fca9db8860f2	-	0	tasks: ACES views, HLG gamma, signing hashes
+evals/colour-grading/scenarios-bar.md	82	656f74287710	-	0	tasks: node tree, ACES, hook frames, screens, sign-off
+evals/colour-grading/scenarios-e1r2.md	26	c56ff35d9dcf	-	0	tasks: cast, type, range, mixed light, parity requests
+evals/colour-grading/scenarios-fx4.md	16	e03f3de037e9	-	0	tasks: harbour grade, three skin readings
+evals/colour-grading/scenarios-stretch.md	116	34a64b727b9e	-	0	tasks: hardest jobs across screens, skin and batches
+evals/colour-grading/scenarios-u04.md	15	ac3c2dd2606f	-	0	tasks: Blender HDR diffuse white questions
+evals/colour-grading/scenarios-u13.md	28	57d3d282cdbd	-	0	tasks: subtitles, range, food film, atrium screen
+evals/colour-grading/scenarios.md	153	c00439bd3d52	-	0	tasks: eighteen grading cases with readings
+evals/community/a3-questions.md	53	1e14936aca95	-	0	quiz: collab, Live, private replies, filters, retries
+evals/community/d1-questions-2.md	101	0e13d5f44e91	-	0	quiz: hidden filters, WhatsApp windows, cover arithmetic
+evals/community/d1-questions.md	122	eb5411232e04	-	0	quiz: review flagging, spam, complaints, filter width
+evals/community/d31-questions-2.md	87	ee84ea46bd90	0624d2562d52	2	quiz: clocks, ideas from comments, advocates
+evals/community/d31-questions.md	241	15f3d230851d	-	0	quiz: faults, triage, crisis, privacy, voice, families
+evals/community/d31b-questions-2.md	95	a4e8b28cebf3	-	0	quiz: handover, minors, coding, seasonal posture
+evals/community/d31b-questions.md	236	e72f9cfe3884	b6298ef7d62e	2	quiz: review extortion, intents, night cover, rules
+evals/community/d31c-questions-2.md	241	786a239bbb50	bcb8d01a8686	1	quiz: value notes, dialect, rumours, channel choice
+evals/community/d31c-questions-3.md	11	2c1aaf2e8cd0	-	0	one question on honest cover figure
+evals/community/d31c-questions.md	240	0bc33f24d67d	-	0	quiz: events, onboarding, moderators, answer bank
+evals/community/d31e-questions.md	28	56e9ba5ced32	-	0	quiz: client orders that conflict in incidents
+evals/community/d74-questions.md	43	c5b856f88b28	-	0	quiz: hide, restrict, spam folder, review appeals
+evals/community/d79-questions.md	50	4ca48c329568	-	0	quiz: Discord, Telegram, Slack, Discourse limits
+evals/community/d92-questions.md	27	91b2550ad3d2	-	0	quiz: WhatsApp Business greetings and pins
+evals/community/j4-questions.md	161	0863ee77b4f5	-	0	quiz: owned communities, roles, health, safety
+evals/community/j5-questions.md	297	842fc71f50a5	87b49ec53e72	1	quiz: platform setup, tools, rumour and sizing choices
+evals/community/m11-questions.md	176	2a2f17f86313	-	0	quiz: member posts, spotlights, creators, channel choice
+evals/community/questions-bar.md	59	0f91336c3aa5	-	0	quiz: report steps, registers, wake-up classes
+evals/community/questions.md	124	56176d67f7b4	8589a45aa72c	4	quiz: reply windows, deletion, clocks, WhatsApp cost
+evals/community/rubric-b17.md	23	8a4e4317e991	-	0	marks templates, collab rights, send limits
+evals/community/rubric-bar.md	132	dcaf2de048eb	-	5	marks reviews, creators, funnels, night emergencies
+evals/community/rubric-cu.md	44	3495a3be1c48	-	1	marks warm-up, pods, DM rules, hidden comments
+evals/community/rubric-fx.md	17	03ef1b210615	-	0	marks complete reply sets and Arabic release
+evals/community/rubric-mks.md	31	658f0efd6cc0	-	1	marks community launch, quiet group, giveaway

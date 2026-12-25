@@ -14,9 +14,9 @@ read the platform's own page before you write it.
 
 ## Splits decided by the lead
 
-- WhatsApp: `crm-email-specialist` owns the cost model across all
+- WhatsApp: `cro-specialist` owns the cost model across all
   message categories and the dated UAE rate card;
-  `community-manager` owns service conversations, the AI-reply
+  `social-media-manager` owns service conversations, the AI-reply
   policy and reply design, and links to the cost model.
 - Store platforms: `web-developer` writes Salla, Zid and the site
   builders; the rows for `ecommerce/store-platforms.md` go in your
@@ -44,7 +44,7 @@ read the platform's own page before you write it.
 - One summary row on paid placements in AI answers, linking to
   `ai-search/paid-in-answers.md`.
 
-## crm-email-specialist (1.5 units)
+## cro-specialist (1.5 units)
 
 - Framework `whatsapp-cost-model.md` with a worked monthly cost in
   AED: charging by category, the October 2026 changes, entry-point

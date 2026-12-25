@@ -1,6 +1,6 @@
 # Production: five agents
 
-The Film Editor, the Colourist, the Compositor, the Sound Designer and the
+The Film Editor and the
 Generation Specialist. Together they hold 123 senior-bar points. Before the
 build 73 were matched; now 97 are. Six are still partly open and twenty are a
 person's job by design. This is the group with the most gaps.
@@ -49,7 +49,7 @@ long video: the cut, the hook, captions, versions, delivery and final checks.
 `docs/assessment/bars/film-editor.md`; coverage
 `docs/assessment/coverage/film-editor.md`.
 
-## Colourist
+## Film Editor
 
 **What it does for a client.** It plans and checks the grade: colour pipeline,
 looks, shot matching, skin tones and delivery to each platform.
@@ -83,11 +83,11 @@ looks, shot matching, skin tones and delivery to each platform.
 
 **Verdict: Ready for most work, named gaps.**
 
-**Where it lives.** Pack `skills/colourist/`; bar
-`docs/assessment/bars/colourist.md`; coverage
-`docs/assessment/coverage/colourist.md`.
+**Where it lives.** Pack `skills/colour-grading/`; bar
+`docs/assessment/bars/colour-grading.md`; coverage
+`docs/assessment/coverage/colour-grading.md`.
 
-## Compositor
+## Film Editor
 
 **What it does for a client.** It plans and checks composites: putting a
 product into a scene, titles over film, light and shadow matching, cleaning
@@ -122,11 +122,11 @@ plates, and honest edits.
 **Verdict: Needs a person for core parts.** It writes a senior specification
 and a person does the compositing.
 
-**Where it lives.** Pack `skills/compositor/`; bar
-`docs/assessment/bars/compositor.md`; coverage
-`docs/assessment/coverage/compositor.md`.
+**Where it lives.** Pack `skills/compositing/`; bar
+`docs/assessment/bars/compositing.md`; coverage
+`docs/assessment/coverage/compositing.md`.
 
-## Sound Designer
+## Film Editor
 
 **What it does for a client.** It plans and checks voice, music and mix:
 casting, consent, Arabic dubbing, loudness, stems and delivery to each
@@ -162,9 +162,9 @@ platform.
 
 **Verdict: Ready for most work, named gaps.**
 
-**Where it lives.** Pack `skills/sound-designer/`; bar
-`docs/assessment/bars/sound-designer.md`; coverage
-`docs/assessment/coverage/sound-designer.md`.
+**Where it lives.** Pack `skills/sound-design/`; bar
+`docs/assessment/bars/sound-design.md`; coverage
+`docs/assessment/coverage/sound-design.md`.
 
 ## Generation Specialist
 

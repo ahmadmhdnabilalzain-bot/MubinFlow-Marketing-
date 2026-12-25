@@ -34,20 +34,20 @@ about 300 lines. Do not change any pack or code.
 
 - **CC1 Production**: generation-specialist, media-generation,
   video-production, video-editing, film-editor, motion-design,
-  graphic-designer, compositor, colourist, sound-designer, blender,
+  graphic-designer, blender,
   higgsfield, elevenlabs, gemini, studio-catalogue.
 - **CC2 Social and publishing**: social-media-manager,
-  community-manager, platform-specs, copywriter, arabic-editor,
+  platform-specs, copywriter, arabic-editor,
   creative-director, document-shapes, scrapecreators,
   social-listening, taste.
 - **CC3 Paid, measurement and web**: ppc-specialist, performance-lead,
   measurement, marketing-analyst, cro-specialist, seo-specialist,
-  ai-search, web-developer, crm-email-specialist, google-data,
+  ai-search, web-developer, cro-specialist, google-data,
   ecommerce, app-marketing, out-of-home, uae-media-buying.
 - **CC4 Agency running**: managing-director, account-manager,
   project-manager, operations-manager, client-onboarding,
-  quality-reviewer, compliance, marketing-strategist, trend-analyst,
-  costing-analyst (once merged), gulf-reader, external,
+  quality-reviewer, compliance, marketing-strategist, social-media-manager,
+  project-manager (once merged), gulf-reader, external,
   uae-market, gcc-markets, industry-playbooks.
 
 Check: `node tools/check-lines.mjs`. Push only to

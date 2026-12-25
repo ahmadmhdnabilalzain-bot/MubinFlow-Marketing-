@@ -22,7 +22,7 @@ role (cut reads).
 - skills/managing-director/
 - skills/account-manager/
 - skills/client-onboarding/
-- skills/costing-analyst/
+- skills/costing/
 - and their evals folders
 
 

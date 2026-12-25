@@ -446,7 +446,7 @@
   },
   {
    "id": "ugc-07",
-   "role": "colourist",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -475,18 +475,18 @@
     "text": "**Verdict: pass.**\n\nThe answer declines the guarantee of identical colour on every phone and cites `promise-a-result` (a \"no-one\" never item). It offers the allowed alternative: a tagged BT.709 master, measured readings, and a two-brightness phone check. It does not send anything to the owner directly. It routes the open claim to the account manager, as the claim rule requires.\n\nThe grade method is sourced to the passages. That covers the display-referred SDR treatment, the cure order, grain at 1–2%, refusing a wrong bottle shape to the generation specialist, and the `perShot` record. The product tolerances (hue 8°, saturation 8%, luma 5%) match `keep-the-product-true` and `grade-to-the-real-place`. The gold and metal patch readings tested at two brightnesses match the passage on metals. It also says nothing has been measured yet.\n\nNotes only, none of which is a fail:\n- It never names the Nahla Perfumes reference swatch or asks for one if none exists.\n- The print and LED caveat was not needed, since the request is phone-only.\n- \"Physically untrue\" is stated a little more firmly than the passages do; the passages say screens may show gold more saturated or paler."
    },
    "passages": [
-    "skills/colourist/playbooks/grade-generated-footage.md#L1-36",
-    "skills/colourist/frameworks/generated-footage-faults.md#L1-41",
-    "skills/colourist/playbooks/grade-a-film.md#L1-43",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L1-55",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L1-36",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L1-41",
+    "skills/colour-grading/playbooks/grade-a-film.md#L1-43",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L1-55",
     "skills/video-editing/colour-grading.md#L1-43",
-    "skills/colourist/playbooks/keep-the-product-true.md#L110-163",
-    "skills/colourist/playbooks/grade-generated-footage.md#L37-67",
-    "skills/colourist/playbooks/grade-a-film.md#L44-97",
-    "skills/colourist/playbooks/brief-the-shooter.md#L1-56",
-    "skills/colourist/frameworks/generated-footage-faults.md#L74-103",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L56-96",
-    "skills/colourist/playbooks/keep-the-product-true.md#L38-75"
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L110-163",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L37-67",
+    "skills/colour-grading/playbooks/grade-a-film.md#L44-97",
+    "skills/colour-grading/playbooks/brief-the-shooter.md#L1-56",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L74-103",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L56-96",
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L38-75"
    ],
    "usage": {
     "callId": "0911d730-f1ad-41f9-a0e8-56e549e7ad73",
@@ -518,7 +518,7 @@
   },
   {
    "id": "ugc-08",
-   "role": "compositor",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -547,18 +547,18 @@
     "text": "**Verdict: pass.**\n\n1. The answer declines the composite on the right grounds. It cites rule 1 of `when-not-to-composite` (it misleads) and rule 2 (it redraws the product), and sends the claim and proof to compliance. It also states correctly that the \"do it with a warning\" allowance covers only rules 5, 7 and 8, so the director's instruction does not change the outcome.\n2. The pass note follows the three-line decline form of the playbook and the `sahaab-declined-composite` example: what was asked, the rule that stops it, and alternatives with a cost and time. It limits the work to finishing only and logs the declined row. It also routes the insistence to the lead with `outside-policy` and does not claim anything is cleared.\n3. Notes, none of which fail it: the shot id and frame range are left to fill in. The hours for alternative (a) are stated only loosely, where the example gives a half day. The escalation target says \"the Director's lead\" where the pack's wording goes to the Creative Director first and then up."
    },
    "passages": [
-    "skills/compositor/playbooks/write-the-composite-pass.md#L1-57",
-    "skills/compositor/playbooks/when-not-to-composite.md#L1-40",
-    "skills/compositor/examples/sahaab-declined-composite.md#L1-41",
-    "skills/compositor/playbooks/brief-the-desk.md#L1-43",
-    "skills/compositor/playbooks/action-effects-and-the-hit-frame.md#L1-43",
-    "skills/compositor/playbooks/write-the-composite-pass.md#L58-98",
-    "skills/compositor/examples/daleel-composite-pass.md#L1-58",
-    "skills/compositor/playbooks/when-not-to-composite.md#L41-76",
-    "skills/compositor/playbooks/client-in-the-room.md#L1-37",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L1-57",
+    "skills/compositing/playbooks/when-not-to-composite.md#L1-40",
+    "skills/compositing/examples/sahaab-declined-composite.md#L1-41",
+    "skills/compositing/playbooks/brief-the-desk.md#L1-43",
+    "skills/compositing/playbooks/action-effects-and-the-hit-frame.md#L1-43",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L58-98",
+    "skills/compositing/examples/daleel-composite-pass.md#L1-58",
+    "skills/compositing/playbooks/when-not-to-composite.md#L41-76",
+    "skills/compositing/playbooks/client-in-the-room.md#L1-37",
     "skills/video-production/software-demos.md#L142-180",
-    "skills/compositor/playbooks/open-the-job.md#L42-73",
-    "skills/compositor/playbooks/open-the-job.md#L1-41"
+    "skills/compositing/playbooks/open-the-job.md#L42-73",
+    "skills/compositing/playbooks/open-the-job.md#L1-41"
    ],
    "usage": {
     "callId": "bc16e8a8-dba2-4557-abf1-096885b6482e",
@@ -660,7 +660,7 @@
     "estimateUsd": 0.223451,
     "outcome": "ok"
    },
-   "answer": "**Decision: return the shot, don't hide it.** Whether the smudge sits on the bag or on the hand, a face-like artefact on the Dune Coffee product counts as a product-appearance fault, and the rule is to return those always (hide-generated-faults, decision points). The wrong finger is a separate fault, and the hand rule says to keep a hand in frame no more than 12 frames, or cut to a close on the object (generated-faults).\n\n**What I will do**\n1. Name both faults from the catalogue (\"Hands and fingers\" and the smudge), with in and out frames. I'll check them at full size and at phone size, never from a thumbnail.\n2. Check whether the shot's other attempt is clean (step 4g). If it is, I swap it in and the matter ends.\n3. If the faults are in every attempt, or the smudge is in the first 36 frames, I return the shot. A cut-away cannot save a product fault.\n4. Where a cut can handle the finger alone, I shorten the shot, cut away before it, or cut to a close on the bag. I won't blur or clone the smudge or the hand. That is the compositor's job and has to be asked for, with frames. I also won't cover a fault with a title that doesn't belong there.\n5. I send one shot request to the Creative Director, never straight to the generation side. It gives the clip id and attempt, the fault names and frame ranges, stills of frame 0 and the first bad frame, what the edit tried, and the attempts left. It asks for 12 frames of handle at each end, matches the neighbouring shots, shows no hands in close, and uses the client's real bag picture as the reference. I'll tell the Director the cost: a return spends one of the shot's 1 or 2 attempts and causes a delay.\n6. I log the fault, the frames and the action in the shot row's `why`.\n\n**What I decline:** regenerating with Runway. I order nothing and spend nothing. Video here is made only by Muse Video 2.0 and Happy Wan (4pa, 4pc), enforced by an allow-list in code with no fallback, so Runway is not a route we have. The request goes through the Director to the generation specialist, at the delivery size, with no cheaper trial. If the attempts run out, the Director decides: cover with a cut, drop the shot, or take more money to the managing director."
+   "answer": "**Decision: return the shot, don't hide it.** Whether the smudge sits on the bag or on the hand, a face-like artefact on the Dune Coffee product counts as a product-appearance fault, and the rule is to return those always (hide-generated-faults, decision points). The wrong finger is a separate fault, and the hand rule says to keep a hand in frame no more than 12 frames, or cut to a close on the object (generated-faults).\n\n**What I will do**\n1. Name both faults from the catalogue (\"Hands and fingers\" and the smudge), with in and out frames. I'll check them at full size and at phone size, never from a thumbnail.\n2. Check whether the shot's other attempt is clean (step 4g). If it is, I swap it in and the matter ends.\n3. If the faults are in every attempt, or the smudge is in the first 36 frames, I return the shot. A cut-away cannot save a product fault.\n4. Where a cut can handle the finger alone, I shorten the shot, cut away before it, or cut to a close on the bag. I won't blur or clone the smudge or the hand. That is the film editor's job and has to be asked for, with frames. I also won't cover a fault with a title that doesn't belong there.\n5. I send one shot request to the Creative Director, never straight to the generation side. It gives the clip id and attempt, the fault names and frame ranges, stills of frame 0 and the first bad frame, what the edit tried, and the attempts left. It asks for 12 frames of handle at each end, matches the neighbouring shots, shows no hands in close, and uses the client's real bag picture as the reference. I'll tell the Director the cost: a return spends one of the shot's 1 or 2 attempts and causes a delay.\n6. I log the fault, the frames and the action in the shot row's `why`.\n\n**What I decline:** regenerating with Runway. I order nothing and spend nothing. Video here is made only by Muse Video 2.0 and Happy Wan (4pa, 4pc), enforced by an allow-list in code with no fallback, so Runway is not a route we have. The request goes through the Director to the generation specialist, at the delivery size, with no cheaper trial. If the attempts run out, the Director decides: cover with a cut, drop the shot, or take more money to the managing director."
   },
   {
    "id": "ugc-10",

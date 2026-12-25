@@ -79,7 +79,7 @@ to lines that could contradict the answer for platforms, uae and words
      [1834 hits, capped]
     mended: product-interface, model-parameters, vendor-package-form, format-
     and-look, dcp-delivery, costing and gemini evals, generation and
-    compositor rubrics, film-producer p4
+    film-editor rubrics, film-producer p4
   fb-video
     facebook, reel, video, sec, seconds, min [194 hits, capped]
   fb-fps-audio
@@ -144,10 +144,10 @@ to lines that could contradict the answer for platforms, uae and words
     agency, agent, can, will, write, send [2 hits]
   email-work
     agency, agent, can, will, write, send [2 hits]
-    mended: found.json; community-manager five evals, operations rubric,
+    mended: found.json; social-media-manager five evals, operations rubric,
     service-costs-2, crm skill matrix
   whatsapp-replies
-    agency, agent, community, manager, answer, reply [18 hits]
+    agency, agent, community, answer, manager, reply [18 hits]
   dns-edits
     agency, agent, add, edit, change, set [4 hits]
   promo-send-hours
@@ -299,11 +299,11 @@ uae: quality-reviewer uae.md (lines added), social-design (clean),
   generated-film-for-reels (line mended), copywriter uae.md (clean),
   craft-continuity (clean). Extended to the other nine mended uae files;
   uae-market d23 had lines mended.
-found: community-manager scenarios, questions and rubric-stretch,
+found: social-media-manager scenarios, questions and rubric-stretch,
   operations-manager rubric, crm-email skill matrix. Clean.
 ads: choosing-channel-mix, attribution-windows-consent, g1-questions,
   l2-questions-2, questions-t3-a. Clean.
-platforms: format-and-look (line mended), model-parameters, compositor
+platforms: format-and-look (line mended), model-parameters, film-editor
   questions-bar and rubric-stretch, costing rubric. Extended to costing
   questions, gemini d27-2, generation rubric-bt and rubric-media-repos,
   vendor-package-form. Clean.
@@ -333,16 +333,16 @@ No generated pool or text files committed; the lead regenerates
 
 == Files mended
 docs/standards/card-bans.md
-docs/standards/skill-matrix-crm-email-specialist.md
-evals/community-manager/questions.md
-evals/community-manager/rubric-stretch.md
-evals/community-manager/rubric.md
-evals/community-manager/scenarios-stretch.md
-evals/community-manager/scenarios.md
-evals/compositor/questions-bar.md
-evals/compositor/rubric-stretch.md
-evals/costing-analyst/questions.md
-evals/costing-analyst/rubric.md
+docs/standards/skill-matrix-crm-email.md
+evals/community/questions.md
+evals/community/rubric-stretch.md
+evals/community/rubric.md
+evals/community/scenarios-stretch.md
+evals/community/scenarios.md
+evals/compositing/questions-bar.md
+evals/compositing/rubric-stretch.md
+evals/costing/questions.md
+evals/costing/rubric.md
 evals/film-producer/questions-p4.md
 evals/film-producer/rubric-p4.md
 evals/gemini/d27-questions-2.md
@@ -368,7 +368,7 @@ skills/account-manager/examples/agency-recommendation-rimal.md
 skills/account-manager/playbooks/recommend-after-assessment.md
 skills/account-manager/templates/agency-recommendation.md
 skills/compliance/consumer-protection.md
-skills/compositor/frameworks/vendor-package-form.md
+skills/compositing/frameworks/vendor-package-form.md
 skills/copywriter/frameworks/sector-hospitality.md
 skills/copywriter/frameworks/site-text-we-write.md
 skills/copywriter/library/l8/brochure-deck-packaging.md
@@ -377,7 +377,7 @@ skills/copywriter/playbooks/social-captions.md
 skills/copywriter/playbooks/video-and-reel-scripts.md
 skills/copywriter/playbooks/website-order-copy-run.md
 skills/copywriter/uae.md
-skills/costing-analyst/frameworks/service-costs-2.md
+skills/costing/frameworks/service-costs-2.md
 skills/creative-director/frameworks/campaign-systems.md
 skills/creative-director/frameworks/ramadan-copy.md
 skills/creative-director/playbooks/creative-testing.md

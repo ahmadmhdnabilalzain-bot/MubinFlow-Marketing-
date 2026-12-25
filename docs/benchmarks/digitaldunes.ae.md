@@ -91,18 +91,18 @@ are public Instagram plays and likes, not reach, saves or shares.
   tool: graphic-designer on Nano Banana 3, Flux 3.1 or Muse Image 2; code
   lays the printed words. Verdict: Can today.
 - Agency showreel with kinetic type synced to a beat drop and a proof grid of
-  logos. Agent and tool: film-editor, motion-design, sound-designer; client
+  logos. Agent and tool: film-editor, motion-design; client
   logos need permission. Verdict: Can today.
 - Flat 2D explainer with cut-out assets and an animated car. Agent and tool:
-  motion-design, graphic-designer, compositor. Verdict: Can today.
+  motion-design, graphic-designer, film-editor. Verdict: Can today.
 - Long argued captions with five hashtags and a DM call to action. Agent and
   tool: copywriter. Verdict: Can today.
 - Talking-head lesson with a snap cut and a clone effect. Agent and tool:
-  generation-specialist with an invented host, ElevenLabs voice, compositor.
+  generation-specialist with an invented host, ElevenLabs voice, film-editor.
   Verdict: Close (spoken English on camera; the clone is a composite).
 - Hospitality reels: slow-motion pours, macro coffee, plated food. Agent and
   tool: generation-specialist on Muse Video 2 or Happy Wan from a venue still;
-  colourist.
+  film-editor.
   Verdict: Close (liquids and flame need a review pass).
 - Live-event reels: stage, audience, crew, a comedian's joke. Agent and tool:
   generation-specialist, film-editor. Verdict: Gap (a real event, real audio

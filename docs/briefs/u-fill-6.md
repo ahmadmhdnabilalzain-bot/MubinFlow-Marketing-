@@ -23,8 +23,8 @@ still missing; link what is held.
 
 - M1 (S10000+): `arabic-editor-2.md` units A2, A3 and A4, in the
   order that map gives. Pack: arabic-editor.
-- M2 (S10100+): `crm-email-specialist-2.md` unit E3. Pack:
-  crm-email-specialist. Also the UAE sweep below for this pack
+- M2 (S10100+): `crm-email-2.md` unit E3. Pack:
+  cro-specialist. Also the UAE sweep below for this pack
   (for example `frameworks/platform-braze-moengage.md` names foreign
   data-centre regions as markets).
 - M3 (S10200+): `seo-specialist-2.md` unit S3. Pack: seo-specialist.
@@ -47,24 +47,24 @@ still missing; link what is held.
   daemon; use the native package or the binary) and say what ran.
   Nothing is adopted: the file says the choice is made per agency
   need, and any hosting cost needs the owner.
-- M5 (S10400+): costing-analyst, every topic its map marks THIN or
+- M5 (S10400+): project-manager, every topic its map marks THIN or
   MISSING (estimate classes, ranges and Monte Carlo, calibration,
   parametric and analogy estimates, learning curves, contingency,
   AI and generation pricing mechanics, hosting costs, and the rest).
   Vendor prices are read on the day and dated; no foreign rates.
 - M6 (S10500+): social-media-manager, every topic its map marks THIN
   or MISSING. Plus the UAE sweep for the pack.
-- M7 (S10600+): graphic-designer and business-kit-designer, every
+- M7 (S10600+): graphic-designer and logo-designer, every
   topic their maps mark THIN or MISSING. Plus the UAE sweep.
-- M8 (S10700+): colourist, every topic its map still marks THIN or
+- M8 (S10700+): film-editor, every topic its map still marks THIN or
   MISSING after unit H3 (topics T58 to T61 belong to film-editor
   work already merged; confirm, do not repeat).
-- M9 (S10800+): compositor and generation-specialist, every topic
+- M9 (S10800+): film-editor and generation-specialist, every topic
   their maps mark THIN or MISSING. Plus the UAE sweep.
 - M10 (S10900+): film-producer and film-editor, every topic their
   maps mark THIN or MISSING. UAE crew and kit rates only from a UAE
   source read today, else method and [judgment].
-- M11 (S11000+): community-manager and account-manager, every topic
+- M11 (S11000+): social-media-manager and account-manager, every topic
   their maps mark THIN or MISSING.
 - M13 (S11200+): web-developer, every topic its map still marks thin
   after units W1 to W4, F4 and J10. Read `library/` first; most of
@@ -85,11 +85,11 @@ still missing; link what is held.
 
 - M17 (S11600+): `ppc-specialist-2.md` unit P3 (the three topics
   still THIN after L2). Pack: ppc-specialist. Plus the UAE sweep.
-- M18 (S11700+): the UAE sweep alone for trend-analyst (for example
+- M18 (S11700+): the UAE sweep alone for social-media-manager (for example
   `playbooks/read-ad-library.md`, `frameworks/rights-in-trends.md`,
   `sources.md`). A line telling the agent to decline a foreign
   comparison is a correct decline: keep it. No new topics.
-- M19: sound-designer holds two audio-description pages,
+- M19: film-editor holds two audio-description pages,
   `library/hearing-accessibility/audio-description.md` and
   `library/sound-craft/audio-description.md`. Merge them into the
   first: keep every distinct fact, run note, source and example once;

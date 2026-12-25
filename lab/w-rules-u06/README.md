@@ -3,8 +3,8 @@
 Run on 17 Dec 2026, no paid call (cost USD 0). The checks read the real
 repository: the route files and gap lists, the launch gate, the build-in-
 code brief and package READMEs, the 19 repository studies, the Higgsfield
-and word score files, the lifecycle and meeting contract, the business
-kit designer's card and brochure libraries and sources, every tracked
+and word score files, the lifecycle and meeting contract, the brand identity
+designer's card and brochure libraries and sources, every tracked
 source file (key and subscription scans) and the app's theme.
 
 - `output.txt`: the four test files on the real tree, 69 pass.

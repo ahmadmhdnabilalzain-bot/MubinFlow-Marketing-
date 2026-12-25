@@ -129,7 +129,7 @@ Notes (number = row):
    Arabic-specific check
 18. shape and `artifact_submit`; per-shape test: not traced
 
-Overlaps: transcript comparison and viewer reports: sound-designer,
+Overlaps: transcript comparison and viewer reports: film-editor,
 generation-specialist (CC1). Gulf-reader attested usage: CC4.
 
 ## 6. creative-director
@@ -187,7 +187,7 @@ Notes (number = row):
    traced
 
 Overlaps: contrast and legibility of delivered pieces: graphic-
-designer, compositor (CC1). Look-alike and rights: compliance (CC4).
+designer, film-editor (CC1). Look-alike and rights: compliance (CC4).
 
 ## 7. document-shapes
 

@@ -18,13 +18,13 @@ packs carry what the answers missed, so the next answer passes.
 - PF2: account-manager, client-onboarding, marketing-strategist,
   project-manager.
 - PF3: seo-specialist, ppc-specialist, cro-specialist,
-  crm-email-specialist, performance-lead, social-media-manager,
+  performance-lead, social-media-manager,
   marketing-analyst, web-developer.
-- PF4: colourist, sound-designer, compositor, quality-reviewer,
+- PF4: film-editor, quality-reviewer,
   generation-specialist, film-editor.
 
-managing-director and operations-manager are left to the Costing
-Analyst unit; trend-analyst and community-manager come later.
+managing-director and operations-manager are left to the Project
+Manager unit; social-media-manager comes later.
 
 Your file set: `skills/<agent>/` for your agents only, and
 `evals/<agent>/` only to add questions (never to edit an answer key
@@ -58,7 +58,8 @@ they need in your report.
      account-manager pack to agree with it.
    - arabic-editor: the severity levels in the log example must match
      the severity framework.
-   - colourist: the Arabic contrast figure must be one rule; check
+   - Film Editor (colour-grading): the Arabic contrast figure must be one rule;
+     check
      the worked example against it.
    - social-media-manager: Instagram hashtag count: state the
      platform's current rule with its date and source and drop the

@@ -20,7 +20,7 @@ Usage line (the answer line):
   pool.passage: skills/graphic-designer/playbooks/web-brand-assets-and-icons.md#L1-86 sha 17a4a7e128392945
   pool.passage: docs/benchmarks/logo-identity/02-arabic-english.md#L1-41 sha 118b9e4ea5acb418
   pool.passage: skills/logo-designer/frameworks/arabic-latin-pairing.md#L1-49 sha 35816e4a35642323
-  pool.passage: skills/costing-analyst/frameworks/arabic-client-line.md#L1-30 sha b451a0328a3a1c26
+  pool.passage: skills/costing/frameworks/arabic-client-line.md#L1-30 sha b451a0328a3a1c26
   pool.passage: skills/arabic-editor/playbooks/build-arabic-brand-sheet.md#L1-71 sha ba7226e81083ac5c
   pool.passage: skills/client-onboarding/library/l4/brand-audit.md#L1-48 sha 76d25c412edc86b5
 
@@ -47,7 +47,7 @@ Notes:
   - the website 5-minute change window is absent from this prefix (scoped
     to the website in org/knowledge-map.json).
   - passages: 3 of 6 are on point (arabic-latin-pairing, brand sheet,
-    web-brand-assets); costing-analyst and brand-audit are weak. The
+    web-brand-assets); project-manager and brand-audit are weak. The
     task's words 'Latin only' pulled Arabic passages. Retrieval is a first
     version; ranking by role-owned packs and step kind is the lever.
 

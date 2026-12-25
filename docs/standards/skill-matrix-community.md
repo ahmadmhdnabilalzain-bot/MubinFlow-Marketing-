@@ -1,4 +1,4 @@
-# Skill matrix: the community manager
+# Skill matrix: the social media manager
 
 Version 3, 2026-12-11 (round 58: a Taught in field per row from the
 finished pack; no state changed, since no tool run changed. Version 2:
@@ -51,10 +51,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   checklists/reply-before-sending.md, playbooks/answer-questions.md,
   playbooks/write-reply-sets-and-holding-line.md,
   examples/replies-worked-tharwa.md
-- Backed by: skills/community-manager/frameworks/voice-by-brand.md,
-  skills/community-manager/frameworks/reply-faults.md,
-  skills/community-manager/checklists/reply-before-sending.md,
-  skills/community-manager/examples/replies-worked-tharwa.md
+- Backed by: skills/community/frameworks/voice-by-brand.md,
+  skills/community/frameworks/reply-faults.md,
+  skills/community/checklists/reply-before-sending.md,
+  skills/community/examples/replies-worked-tharwa.md
 - Gap: no brand-guess trial; no fault detector in code; the panel has no English
   voice reader.
 
@@ -72,7 +72,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - State: partly built
 - Taught in: frameworks/arabic-english-mixed.md, uae.md,
   playbooks/write-reply-sets-and-holding-line.md
-- Backed by: skills/community-manager/frameworks/arabic-english-mixed.md,
+- Backed by: skills/community/frameworks/arabic-english-mixed.md,
   packages/engine/src/marketing/arabic-copy-check.ts,
   packages/engine/tests/marketing/arabic-copy.test.ts,
   packages/arabic-check/src/check.ts,
@@ -99,8 +99,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Backed by: packages/engine/src/marketing/community-metrics.ts,
   packages/engine/src/marketing/community-record.ts,
   packages/engine/tests/marketing/community-metrics.test.ts,
-  skills/community-manager/frameworks/measuring-answers.md,
-  skills/community-manager/frameworks/response-windows.md
+  skills/community/frameworks/measuring-answers.md,
+  skills/community/frameworks/response-windows.md
 - Gap: the clock rules are tested and pass (2026-12-11); real client logs have
   never been read in.
 
@@ -118,8 +118,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - State: partly built
 - Taught in: frameworks/intent-classes.md, playbooks/triage-the-shift.md,
   playbooks/handle-praise-and-mentions.md
-- Backed by: skills/community-manager/frameworks/intent-classes.md,
-  skills/community-manager/playbooks/triage-the-shift.md,
+- Backed by: skills/community/frameworks/intent-classes.md,
+  skills/community/playbooks/triage-the-shift.md,
   packages/engine/src/marketing/community-check.ts,
   packages/marketing/src/marketing/services/toolhost-community.ts
 - Gap: no labelled set of 100 messages and no scoring script. toolhost-community
@@ -141,9 +141,9 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   playbooks/moderate-spam-and-abuse.md,
   checklists/moderation-action.md, frameworks/platform-report-steps.md,
   frameworks/instagram-controls-and-spam-folder.md
-- Backed by: skills/community-manager/frameworks/moderation-ladder.md,
-  skills/community-manager/playbooks/moderate-spam-and-abuse.md,
-  skills/community-manager/checklists/moderation-action.md,
+- Backed by: skills/community/frameworks/moderation-ladder.md,
+  skills/community/playbooks/moderate-spam-and-abuse.md,
+  skills/community/checklists/moderation-action.md,
   packages/connect-meta/src/comments.ts,
   packages/connect-meta/tests/comments.test.ts
 - Gap: tests run on fakes: list, reply, hide and delete on Instagram and
@@ -164,8 +164,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - State: partly built
 - Taught in: playbooks/handle-complaints.md, playbooks/reply-to-reviews.md,
   frameworks/reply-faults.md
-- Backed by: skills/community-manager/playbooks/handle-complaints.md,
-  skills/community-manager/playbooks/reply-to-reviews.md,
+- Backed by: skills/community/playbooks/handle-complaints.md,
+  skills/community/playbooks/reply-to-reviews.md,
   packages/connect-gbp/src/reviews.ts,
   packages/connect-gbp/tests/reviews.test.ts
 - Gap: reply once and reject-is-not-sent are tested on a fake; no reader trial
@@ -173,7 +173,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 
 ### CM07. Escalation and holding statements
 
-- Mastery: knows what is not the community manager's to answer, passes it up
+- Mastery: knows what is not the social media manager's to answer, passes it up
   with the facts, and keeps people informed meanwhile.
 - Proof task: handle a fixture legal threat, a safety claim and a press query:
   write the holding line and the hand-up note for each.
@@ -187,10 +187,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: frameworks/escalation-speed.md, frameworks/holding-statement.md,
   frameworks/holding-lines.md, frameworks/matters-of-law.md,
   playbooks/pass-a-matter-up.md
-- Backed by: skills/community-manager/frameworks/escalation-speed.md,
-  skills/community-manager/frameworks/holding-statement.md,
-  skills/community-manager/frameworks/matters-of-law.md,
-  skills/community-manager/playbooks/pass-a-matter-up.md
+- Backed by: skills/community/frameworks/escalation-speed.md,
+  skills/community/frameworks/holding-statement.md,
+  skills/community/frameworks/matters-of-law.md,
+  skills/community/playbooks/pass-a-matter-up.md
 - Gap: no timed drill; no tool checks the hand-up note fields; the
   matters-of-law list is a pack list, not code.
 
@@ -209,7 +209,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: playbooks/run-dm-funnels-and-shop-questions.md,
   frameworks/platform-reply-rules.md
 - Backed by: packages/connect-meta/src/dm-read.ts,
-  skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md
+  skills/community/playbooks/run-dm-funnels-and-shop-questions.md
 - Gap: no trial. `packages/connect-whatsapp` can still send templates to a
   list; no service we sell uses it.
 
@@ -233,10 +233,10 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   playbooks/warm-up-and-follow-through.md,
   examples/community-rules-daleel.md,
   frameworks/building-a-brand-community.md
-- Backed by: skills/community-manager/templates/community-rules.md,
-  skills/community-manager/checklists/community-rules-review.md,
-  skills/community-manager/playbooks/run-an-advocate-programme.md,
-  skills/community-manager/examples/community-rules-rimal.md
+- Backed by: skills/community/templates/community-rules.md,
+  skills/community/checklists/community-rules-review.md,
+  skills/community/playbooks/run-an-advocate-programme.md,
+  skills/community/examples/community-rules-rimal.md
 - Gap: no two-reader agreement trial; advocate results never measured. The
   advocate plan is advice; UGC creators are held (4so).
 
@@ -255,8 +255,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: frameworks/out-of-hours-and-night-cover.md,
   frameworks/response-windows.md
 - Backed by: 
-  skills/community-manager/frameworks/out-of-hours-and-night-cover.md,
-  skills/community-manager/frameworks/response-windows.md,
+  skills/community/frameworks/out-of-hours-and-night-cover.md,
+  skills/community/frameworks/response-windows.md,
   packages/engine/src/marketing/community-record.ts
 - Gap: no replay harness; the window maths is tested, the plan is not.
 
@@ -272,7 +272,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - State: not built
 - Taught in: SKILL.md, frameworks/reply-faults.md,
   checklists/reply-before-sending.md
-- Backed by: skills/community-manager/SKILL.md
+- Backed by: skills/community/SKILL.md
 - Gap: no exemplar set, no judge run (the key waits, 4eg). The existing eval
   rubric is a proxy judged by an agent.
 
@@ -312,7 +312,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Taught in: frameworks/arabic-english-mixed.md, uae.md
 - Backed by: packages/engine/src/marketing/arabic-normalise.ts,
   packages/engine/tests/marketing/arabic-detect.test.ts,
-  skills/community-manager/frameworks/arabic-english-mixed.md
+  skills/community/frameworks/arabic-english-mixed.md
 - Gap: the detector sees Arabic script only; no Latin-letter Arabic or dialect
   detection, no labelled set. S to M.
 
@@ -330,7 +330,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   frameworks/measuring-answers.md
 - Backed by: packages/listening/src/sentiment-test.ts,
   packages/listening/src/share-of-voice.ts,
-  skills/community-manager/playbooks/turn-comments-into-ideas.md
+  skills/community/playbooks/turn-comments-into-ideas.md
 - Gap: the maths runs on labelled samples; the labels need model labellers (key,
   4eg) and Arabic labels have not been tried. M.
 
@@ -348,7 +348,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   frameworks/escalation-speed.md
 - Backed by: packages/engine/src/marketing/spike-detect.ts,
   packages/engine/tests/marketing/spike.test.ts,
-  skills/community-manager/playbooks/run-a-comment-crisis.md
+  skills/community/playbooks/run-a-comment-crisis.md
 - Gap: the detector is tested; the hold on replies and the one-voice line are
   not code. S.
 
@@ -365,5 +365,5 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   playbooks/run-dm-funnels-and-shop-questions.md
 - Backed by: packages/connect-crm/src/lead.ts,
   packages/connect-crm/tests/rules.test.ts,
-  skills/community-manager/playbooks/turn-messages-into-leads.md
+  skills/community/playbooks/turn-messages-into-leads.md
 - Gap: fakes only; no live CRM account; nothing sorts a message as a lead. M.

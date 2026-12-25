@@ -38,8 +38,8 @@ and how `media_render` is built, bounded and recorded;
 With no person in the middle: the generation specialist turns a
 signed generation plan into the stills, shots, voice, music and
 effects it names, each paid request allowed by the plan and
-recorded with its real cost; the film editor, colourist, sound
-designer and compositor turn those into a finished film through
+recorded with its real cost; the film editor
+turns those into a finished film through
 the finishing engine; the result passes its platform's delivery
 profile and the viewer before a reviewer sees it.
 

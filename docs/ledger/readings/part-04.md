@@ -9,11 +9,10 @@ The owner's words are in
 `docs/direction/2026-12-06-owner-direction-41.md`.
 
 - **The roster is the lead's to extend** for the owner's aim.
-  The lead adds six, each with a senior pack of its own: a film
-  editor, a colourist, a sound designer and mixer, a compositor
-  for effects and clean-up (all under the creative director); a
-  trend and culture analyst (under the account manager); a
-  community manager (under the social media manager's lead).
+  The lead adds six seats, each with a senior pack of its own; their
+  work is now with the film editor (effects and clean-up, under the
+  creative director) and the social media manager (under the account
+  manager).
   They are briefed once the units now changing the roster's
   data have merged.
 
@@ -266,12 +265,12 @@ The owner's words are in
 The lead's call under 4av ("add whatever agent you think we need")
 and 4bd. The brief is `docs/briefs/p-roster-eight-agents.md`.
 
-- **Eight new agents**, twenty-six in all: a generation
-  specialist, a film editor, a colourist, a sound designer and
-  mixer and a compositor under the creative director; a quality
+- **Eight new agents**, twenty-six in all then: a generation
+  specialist and finishing seats (now the film editor) under the
+  creative director; a quality
   reviewer under the operations manager, so that the one who
-  judges is outside the department that made the piece; a trend
-  and culture analyst and a community manager under the account
+  judges is outside the department that made the piece; social media
+  seats (now the social media manager) under the account
   manager. The quality reviewer is the eighth, added to the seven
   of 4av and 4be because the owner's plan names a reviewer of
   what was generated and another of the finished film.

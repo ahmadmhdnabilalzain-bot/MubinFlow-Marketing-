@@ -1,10 +1,10 @@
-## 1. The costing analyst's own cost-model, sent to the real host
+## 1. The project manager's own cost-model, sent to the real host
 host answer: {"ok":true,"output":{"ok":true,"artifact":"cost-model","version":1,"status":"in-review"}}
 stored cost-model versions: 1
 items: [{"item":"social-package-1","count":1,"price":"5000.00","cost":"2177.89","costOverHalf":false},{"item":"website","count":1,"price":"2000.00","cost":"517.82","costOverHalf":false},{"item":"logo-identity","count":1,"price":"1500.00","cost":"580.14","costOverHalf":false}]
 totals: {"costTotal":"3275.85","price":"8500.00","margin":"5224.15"}
 signed off: true
-## 2. The costing analyst is asked for an unpriced item, live
+## 2. The project manager is asked for an unpriced item, live
 2-unpriced-probe: REFUSED {"ok":false,"code":"unavailable","message":"run could not take that input"}
 2-unpriced-probe: model ?, turns ?, USD 0.0000, end ?
 probe said: 

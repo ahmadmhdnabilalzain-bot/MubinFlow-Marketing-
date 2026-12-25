@@ -163,7 +163,8 @@ the best-practitioner bar of LEDGER 4gt.
 - T43 Colour correction and match in the edit: HELD.
   library/h4/grade-in-the-edit.md.
   Was thin:
-  video-editing/colour-correction.md; grade lives in the colourist pack, not
+  video-editing/colour-correction.md; grade lives in the colour-grading pack,
+  not
   loaded here.
 - T44 Hand-off to the grade: HELD. playbooks/take-in-the-passes.md,
   video-editing/colour-grading.md.
@@ -191,7 +192,7 @@ the best-practitioner bar of LEDGER 4gt.
   library/h4/resolve-edit-page.md.
   Was thin:
   frameworks/nle-seats-and-routes.md (126 lines),
-  colourist/playbooks/resolve-node-finishing.md; no edit-page manual-depth
+  colour-grading/playbooks/resolve-node-finishing.md; no edit-page manual-depth
   reference.
 - T53 Premiere Pro and After Effects: HELD.
   library/h4/premiere-and-ae-reference.md (vendor pages unread).
@@ -237,7 +238,7 @@ the best-practitioner bar of LEDGER 4gt.
 - T67 Disclosure labels on generated media: HELD.
   compliance/ai-generated-content.md, video-production/ai-video.md.
 - T68 Content credentials and provenance hand-off: HELD. film-editor/sources.md
-  and compositor content-credentials framework; no editor step-by-step.
+  and film-editor content-credentials framework; no editor step-by-step.
   Now: film-editor/library/m10/content-credentials-handoff.md.
 ### UAE
 
@@ -315,6 +316,6 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
    frameworks/montage-and-match.md, playbooks/documentary-edit.md,
    series-edit.md.
 3. Sound in the edit: dialogue premix, music stem edit (T37, T38): shared with
-   the sound-designer unit.
+   the film-editor unit.
 4. Picture and quality tail: grade-in-edit, scopes, upscaling, provenance steps,
    seasonal cut-downs, flash measure (T43, T45, T51, T68, T70, T76).

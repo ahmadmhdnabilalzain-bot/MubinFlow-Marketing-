@@ -73,7 +73,7 @@ as your final message. Add:
 
 ## V-meta
 
-**community-manager**, branch `claude/mb-community-manager`. Read:
+**social-media-manager**, branch `claude/mb-social-media-manager`. Read:
 
 - https://developers.facebook.com/docs/whatsapp/pricing/
 - https://developers.facebook.com/docs/whatsapp/pricing/updates-to-pricing/
@@ -164,7 +164,7 @@ Read:
 - https://www.fcsc.gov.ae/ (population)
 
 **small closes**, branch `claude/mb-small-closes`, packs
-project-manager, client-onboarding and trend-analyst. Read the NMA
+project-manager, client-onboarding and social-media-manager. Read the NMA
 advertiser-permit page above for the lead times.
 
 ## V-media
@@ -183,7 +183,7 @@ Add Nano Banana 3 to `model-families.md` if a page confirms it. Settle
 the clash between the Netflix kashida rule and punctuation-and-marks
 rule 5 by citing the page.
 
-**colourist**, branch `claude/mb-colourist`. Read:
+**film-editor**, branch `claude/mb-film-editor`. Read:
 
 - https://engineering.fb.com/ (HDR Reels posts)
 - https://www.itu.int/rec/R-REC-BT.2100

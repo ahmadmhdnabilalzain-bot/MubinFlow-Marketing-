@@ -73,8 +73,8 @@ Capability: agent and tool: verdict.
   Banana 3: Close
 - Trainer explainer, voice and text: generation-specialist, ElevenLabs: Close
 - Equipment how-to carousel: graphic-designer, Nano Banana 3: Close
-- Warm grade and pink brand look: colourist: Close
-- Electronic music edit on the beat: film-editor, sound-designer: Close
+- Warm grade and pink brand look: film-editor: Close
+- Electronic music edit on the beat: film-editor: Close
 - Hashtag-heavy caption copy: copywriter: Can today
 - Arabic caption version: arabic-editor: Can today
 

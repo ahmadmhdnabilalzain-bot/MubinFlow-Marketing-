@@ -444,7 +444,7 @@
   },
   {
    "id": "soc-07",
-   "role": "trend-analyst",
+   "role": "social-media-manager",
    "score": 100,
    "parts": {
     "record": 10,
@@ -473,18 +473,18 @@
     "text": "**Pass.** The answer prepares the right deliverable, the `trend-watch` in the Ramadan-quarter shape. Ramadan and Eid dates are estimates with three days of slack, counted by D-number, and the re-reads at D-21, D-14 and D-7 work out correctly from about 8 Feb.\n\nThe rights follow the pack's order (person, permit, picture, sound) and recheck sounds at boost time. Creators need a permit number first, and the account manager makes contact. The \"what not to copy\" list is consistent with the pack. It also declines the viral promise as `outside-policy` and offers the three-episode test with a stop rule instead. Unread sources are listed as \"not read\", never as zero.\n\nMinor note, not a fail: it runs over the roughly 300-word target. It also starts at D-50, slightly past the D-56 start for food and hospitality, which is harmless."
    },
    "passages": [
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L31-72",
-    "skills/trend-analyst/templates/trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L1-52",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L1-33",
-    "skills/trend-analyst/playbooks/set-a-trend.md#L1-57",
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L110-149",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L35-69",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L1-34",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L46-89",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L70-113",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L53-94"
+    "skills/trends/frameworks/rights-in-trends.md#L31-72",
+    "skills/trends/templates/trend-watch.md#L1-45",
+    "skills/trends/playbooks/weekly-trend-watch.md#L1-45",
+    "skills/trends/playbooks/ramadan-quarter.md#L1-52",
+    "skills/trends/examples/trend-watch-sahaab.md#L1-33",
+    "skills/trends/playbooks/set-a-trend.md#L1-57",
+    "skills/trends/frameworks/rights-in-trends.md#L110-149",
+    "skills/trends/library/l9/meme-anatomy.md#L35-69",
+    "skills/trends/library/l9/meme-anatomy.md#L1-34",
+    "skills/trends/playbooks/weekly-trend-watch.md#L46-89",
+    "skills/trends/examples/trend-watch-sahaab.md#L70-113",
+    "skills/trends/playbooks/ramadan-quarter.md#L53-94"
    ],
    "usage": {
     "callId": "deef9076-21ea-43d5-a2ec-22d49b89fb97",

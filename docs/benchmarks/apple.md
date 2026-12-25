@@ -76,12 +76,12 @@ so every generated item is Close at best until the lead tests it.
 
 - English one-line captions, credit lines - copywriter: Can today
 - End card with name and handle - graphic-designer, motion-design: Can today
-- Cut, grade and score supplied footage - film-editor, colourist: Can today
+- Cut, grade and score supplied footage - film-editor: Can today
 - Stop-motion, macro and nature shots - generation-specialist, Muse Video 2
   or Happy Wan: Close
 - Telephoto or POV shot of a real place - generation-specialist, Muse Video 2
   or Happy Wan: Close
-- Credited music, beat-matched cuts - sound-designer; ElevenLabs music only
+- Credited music, beat-matched cuts - film-editor; ElevenLabs music only
   once an organisation plan that covers client use is in place: Close
 - Real-phone footage look (the point of the account) - generation-specialist:
   Gap

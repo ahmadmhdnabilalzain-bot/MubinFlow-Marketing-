@@ -1,7 +1,7 @@
 # Craft maps, unit M4: summary and ranked units
 
-Seven agents: film-producer, film-editor, colourist, compositor,
-sound-designer, generation-specialist, quality-reviewer. One map per
+Seven agents: film-producer, film-editor,
+generation-specialist, quality-reviewer. One map per
 agent in this folder. Each topic is marked held (a file teaches it to
 working depth), thin (a file touches it, depth missing) or missing.
 Held does not mean the LEDGER 4gt bar is met: it means a pack file
@@ -12,9 +12,9 @@ advanced studio methods, the traps and a decision rule.
 
 - film-producer: 78 topics. Held 47, thin 25, missing 6.
 - film-editor: 79 topics. Held 55, thin 20, missing 4.
-- colourist: 76 topics. Held 39, thin 31, missing 6.
-- compositor: 81 topics. Held 43, thin 28, missing 10.
-- sound-designer: 75 topics. Held 42, thin 26, missing 7.
+- Film Editor (colour-grading): 76 topics. Held 39, thin 31, missing 6.
+- Film Editor (compositing): 81 topics. Held 43, thin 28, missing 10.
+- film-editor (sound-design): 75 topics. Held 42, thin 26, missing 7.
 - generation-specialist: 68 topics. Held 53, thin 12, missing 3.
 - quality-reviewer: 71 topics. Held 38, thin 24, missing 9.
 - All seven: 528 topics. Held 317, thin 166, missing 45.
@@ -52,7 +52,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    blackdetect, ebur128, libvmaf), plus ffprobe, OpenTimelineIO,
    scripted and open editors, scene detection, OpenImageIO and
    Python measures, Python audio. Covers film-editor T25, T52 to T59;
-   colourist T56 to T61; compositor open-tool rows; sound-designer
+   film-editor T56 to T61; film-editor open-tool rows; film-editor
    open-tool rows; quality-reviewer film-tool rows. Adds
    skills/ffmpeg/ (new pack, as LEDGER 4gs says), skills/open-
    measure/, and film-editor/frameworks/interchange-reference.md.
@@ -81,7 +81,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    trims, tone-map operator comparison, broadcaster limits, LED and
    print colour, phone peak table; memory colours, sky and sand,
    day-for-night, colour scripts, film-look catalogue, relight, glow
-   and grain. Adds colourist/frameworks/camera-curves.md, aces-
+   and grain. Adds colour-grading/frameworks/camera-curves.md, aces-
    transforms.md, hdr-trims-and-tonemap.md, container-tags.md,
    delivery-limits.md, memory-colours.md, looks-catalogue.md.
 5. U-sound-craft-depth (about 22 topics). Every film has a voice-over.
@@ -91,7 +91,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    and binaural detail, cinema calibration, podcast chain, file
    metadata, audio description, UAE rights tariffs, library music
    sources, synthesis and sample sources, stem separation, field
-   recording, alignment, chant and singing. Adds sound-designer/
+   recording, alignment, chant and singing. Adds sound-design/
    playbooks/adr-session.md, dialogue-premix.md and frameworks/
    mix-space-and-buses.md, mastering-chain.md, audio-open-tools.md,
    music-sources.md, uae-rights-tariffs.md.
@@ -102,7 +102,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    shutter, 3D camera solve, screen replacement, clean plates and
    temporal fill, beauty work, sky replacement, set extension, matte
    painting, volumetrics, particles and elements, crowds; Nuke,
-   Fusion and Natron references. Adds compositor/frameworks/matte-
+   Fusion and Natron references. Adds compositing/frameworks/matte-
    craft-2.md, camera-match.md, playbooks/ai-matting.md, relight-
    with-depth.md, set-extension.md, element-library.md and a node-
    tools pack.
@@ -141,7 +141,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
 - Units 1 and 2 share the new FFmpeg pack and probe scripts.
 - Units 4 and 6 share OpenColorIO and OpenImageIO material.
 - Units 3 and 5 share dialogue and music editing (film-editor T37,
-  T38 and sound-designer dialogue rows): write once, link twice.
+  T38 and film-editor dialogue rows): write once, link twice.
 - Unit 7 is the only one that is shoot-side; the agency generates
   first, so it can wait behind 1 to 6.
 

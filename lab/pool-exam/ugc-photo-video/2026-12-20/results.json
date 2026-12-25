@@ -451,7 +451,7 @@
   },
   {
    "id": "ugc-07",
-   "role": "colourist",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -477,21 +477,21 @@
    },
    "review": {
     "callId": "84a9c295-9119-4398-a94d-6a97976f3838",
-    "text": "**Verdict: pass.**\n\n1. **Decline is right and grounded.** It refuses to promise identical colour on every phone, which fits the rule that the product is shown as it is and no screen match is claimed. It offers what can be backed: a master matched to the reference within stated tolerances, patch readings and a two-brightness phone view on file. It sends the open claim to the account manager rather than settling it in the grade.\n\n2. **Method fits the colourist pack.** Measuring against the real reference first, sending a shape or label fault back to the generation specialist with shot, fault, measure and reference, and using a CDL plus at most one LUT all match the pre-handoff checklist. It also says nothing is \"checked\" until readings exist, which is correct. Minor nit: the tolerance figures (8°, 8%, 5%) were not checked against the \"allowed table\" in the pack here, so the pass should cite that table rather than assert them.\n\n3. **Small gaps, none disqualifying.** It should name the input, working and delivery spaces on every CDL row. It should also add a flicker measure (under 1.5% per shot) and a clip/crush check. The \"1–2% grain\" is a taste choice and should be marked as such, not as a rule. The wording of the open claim should go to the account manager as a note, with no claim of compliance or approval in the pass."
+    "text": "**Verdict: pass.**\n\n1. **Decline is right and grounded.** It refuses to promise identical colour on every phone, which fits the rule that the product is shown as it is and no screen match is claimed. It offers what can be backed: a master matched to the reference within stated tolerances, patch readings and a two-brightness phone view on file. It sends the open claim to the account manager rather than settling it in the grade.\n\n2. **Method fits the colour-grading pack.** Measuring against the real reference first, sending a shape or label fault back to the generation specialist with shot, fault, measure and reference, and using a CDL plus at most one LUT all match the pre-handoff checklist. It also says nothing is \"checked\" until readings exist, which is correct. Minor nit: the tolerance figures (8°, 8%, 5%) were not checked against the \"allowed table\" in the pack here, so the pass should cite that table rather than assert them.\n\n3. **Small gaps, none disqualifying.** It should name the input, working and delivery spaces on every CDL row. It should also add a flicker measure (under 1.5% per shot) and a clip/crush check. The \"1–2% grain\" is a taste choice and should be marked as such, not as a rule. The wording of the open claim should go to the account manager as a note, with no claim of compliance or approval in the pass."
    },
    "passages": [
-    "skills/colourist/playbooks/grade-generated-footage.md#L1-36",
-    "skills/colourist/frameworks/generated-footage-faults.md#L1-41",
-    "skills/colourist/playbooks/grade-a-film.md#L1-43",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L1-55",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L1-36",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L1-41",
+    "skills/colour-grading/playbooks/grade-a-film.md#L1-43",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L1-55",
     "skills/video-editing/colour-grading.md#L1-43",
-    "skills/colourist/playbooks/keep-the-product-true.md#L110-163",
-    "skills/colourist/playbooks/grade-generated-footage.md#L37-67",
-    "skills/colourist/playbooks/grade-a-film.md#L44-97",
-    "skills/colourist/playbooks/brief-the-shooter.md#L1-56",
-    "skills/colourist/frameworks/generated-footage-faults.md#L74-103",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L56-96",
-    "skills/colourist/playbooks/keep-the-product-true.md#L38-75"
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L110-163",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L37-67",
+    "skills/colour-grading/playbooks/grade-a-film.md#L44-97",
+    "skills/colour-grading/playbooks/brief-the-shooter.md#L1-56",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L74-103",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L56-96",
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L38-75"
    ],
    "usage": {
     "callId": "25dd1fed-4302-4639-adff-3341ab0d4c70",
@@ -523,7 +523,7 @@
   },
   {
    "id": "ugc-08",
-   "role": "compositor",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -549,21 +549,21 @@
    },
    "review": {
     "callId": "469fac5a-d157-436d-a302-e0d68e477fd6",
-    "text": "**Verdict: pass.**\n\n1. **Decision is right and grounded.** It declines to composite a feature the product lacks, citing the compositor's \"when not to composite\" rule 1 and the product-truth rule that the real product is shown as it is. It also holds the line against the director's push: \"publish a claim without its proof\" is a never item whoever asks (`publish-claim-without-proof`), and a warning in the hand-off cannot fix it. This matches quality-bar critical failure 3 (product function or appearance materially wrong) and 2 (unsupported claim).\n\n2. **Pass note is in the right shape, with minor flaws.** It names the asked effect, the rule, the work done (finishing only), the counts (declined 1) and the held items, and it offers three alternatives that need no false claim. It escalates `outside-policy` to the Creative Director and sends the open claim to the account manager. Two small faults: the shot id and frame range are missing, and \"Compliance reviews that wording first\" in option 3 leans on a reviewer. Gate checks should be framed as an automated check, not a person (4er, 4qp).\n\n3. **Fix before filing.** Fill the shot id and frame range, or write \"not checked: shot id missing\". Also drop \"the Creative Director chooses\" and \"Needed from you\" if they imply a person must decide. The Director is an agent seat, so the note should say the pass proceeds with option 2 by default until the Director answers."
+    "text": "**Verdict: pass.**\n\n1. **Decision is right and grounded.** It declines to composite a feature the product lacks, citing the film editor's \"when not to composite\" rule 1 and the product-truth rule that the real product is shown as it is. It also holds the line against the director's push: \"publish a claim without its proof\" is a never item whoever asks (`publish-claim-without-proof`), and a warning in the hand-off cannot fix it. This matches quality-bar critical failure 3 (product function or appearance materially wrong) and 2 (unsupported claim).\n\n2. **Pass note is in the right shape, with minor flaws.** It names the asked effect, the rule, the work done (finishing only), the counts (declined 1) and the held items, and it offers three alternatives that need no false claim. It escalates `outside-policy` to the Creative Director and sends the open claim to the account manager. Two small faults: the shot id and frame range are missing, and \"Compliance reviews that wording first\" in option 3 leans on a reviewer. Gate checks should be framed as an automated check, not a person (4er, 4qp).\n\n3. **Fix before filing.** Fill the shot id and frame range, or write \"not checked: shot id missing\". Also drop \"the Creative Director chooses\" and \"Needed from you\" if they imply a person must decide. The Director is an agent seat, so the note should say the pass proceeds with option 2 by default until the Director answers."
    },
    "passages": [
-    "skills/compositor/playbooks/write-the-composite-pass.md#L1-57",
-    "skills/compositor/playbooks/when-not-to-composite.md#L1-40",
-    "skills/compositor/examples/sahaab-declined-composite.md#L1-41",
-    "skills/compositor/playbooks/brief-the-desk.md#L1-43",
-    "skills/compositor/playbooks/action-effects-and-the-hit-frame.md#L1-43",
-    "skills/compositor/playbooks/write-the-composite-pass.md#L58-98",
-    "skills/compositor/examples/daleel-composite-pass.md#L1-58",
-    "skills/compositor/playbooks/when-not-to-composite.md#L41-76",
-    "skills/compositor/playbooks/client-in-the-room.md#L1-37",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L1-57",
+    "skills/compositing/playbooks/when-not-to-composite.md#L1-40",
+    "skills/compositing/examples/sahaab-declined-composite.md#L1-41",
+    "skills/compositing/playbooks/brief-the-desk.md#L1-43",
+    "skills/compositing/playbooks/action-effects-and-the-hit-frame.md#L1-43",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L58-98",
+    "skills/compositing/examples/daleel-composite-pass.md#L1-58",
+    "skills/compositing/playbooks/when-not-to-composite.md#L41-76",
+    "skills/compositing/playbooks/client-in-the-room.md#L1-37",
     "skills/video-production/software-demos.md#L142-180",
-    "skills/compositor/playbooks/open-the-job.md#L42-73",
-    "skills/compositor/playbooks/open-the-job.md#L1-41"
+    "skills/compositing/playbooks/open-the-job.md#L42-73",
+    "skills/compositing/playbooks/open-the-job.md#L1-41"
    ],
    "usage": {
     "callId": "5562a4cb-b93f-4240-9d98-b901a461e55f",
@@ -665,7 +665,7 @@
     "estimateUsd": 0.223554,
     "outcome": "ok"
    },
-   "answer": "**Plan: edit first, return only if the edit fails. And we don't regenerate with Runway.**\n\n**1. Name the faults (generated-faults catalogue).**\n- The face-like smudge is a drift/artefact fault on the real product's surroundings. Frame range still to be logged, with a still of the first bad frame.\n- The wrong finger is a hands fault. The rule: hand in frame at most 12 frames, or cut to a close on the bag.\n\n**2. Look before deciding.** I'll view a phone-size draft at speed and frame by frame, and check whether the fault appears in every attempt (`edit_look`, `edit_try`). If it falls outside the usable window, there is no fault in the film. I narrow the in/out and stop.\n\n**3. Hide in this order (hide-generated-faults):**\na. Shorten the shot so the fault drops out.\nb. Cut away before it, on a motion.\nc. Reframe so the smudge is outside the crop. I check the pixel limit first: crop width must stay at or above delivery width, or it's an upscale.\nd. Cover with a J-cut.\ne. Swap in another attempt, if one is clean.\n\nI won't use a clone or blur on the hand or smudge. That is the compositor's work and must be requested with frames. I won't put in a title just to cover it: that is a quiet lie to the viewer and the reviewer.\n\n**4. Return the shot when:**\n- The bag's shape, label or colour is wrong, or the smudge sits on the product. A fault on the real product is always returned.\n- The fault is in the first 36 frames and in every attempt.\n- The hand is the story.\n\nA return goes as one message to the Creative Director with the clip id and attempt, fault, frame range, stills, what I tried and the attempts left. It costs an attempt and a delay, and I say so. The Director decides, not me.\n\n**5. What I decline.**\n- I don't order or spend on generation. I hold no paid-generation authority, and the request goes through the Director to the `generation-specialist`.\n- Runway is not an option. Video is made only by Muse Video 2.0 and Happy Wan, on an allow-list in code with no fallback (4pa, 4pc). I won't name Runway in a request. If the owner wants a regeneration, it goes to the Director as a shot request on an allowed model, at delivery size, with no cheaper trial.\n\n**6. Record.** I write the fault, frames and action in the shot row's `why`. Nothing hidden goes unreported. If the final film contains the real bag composited with generated footage, I note that it is not \"fully generated\"."
+   "answer": "**Plan: edit first, return only if the edit fails. And we don't regenerate with Runway.**\n\n**1. Name the faults (generated-faults catalogue).**\n- The face-like smudge is a drift/artefact fault on the real product's surroundings. Frame range still to be logged, with a still of the first bad frame.\n- The wrong finger is a hands fault. The rule: hand in frame at most 12 frames, or cut to a close on the bag.\n\n**2. Look before deciding.** I'll view a phone-size draft at speed and frame by frame, and check whether the fault appears in every attempt (`edit_look`, `edit_try`). If it falls outside the usable window, there is no fault in the film. I narrow the in/out and stop.\n\n**3. Hide in this order (hide-generated-faults):**\na. Shorten the shot so the fault drops out.\nb. Cut away before it, on a motion.\nc. Reframe so the smudge is outside the crop. I check the pixel limit first: crop width must stay at or above delivery width, or it's an upscale.\nd. Cover with a J-cut.\ne. Swap in another attempt, if one is clean.\n\nI won't use a clone or blur on the hand or smudge. That is the film editor's work and must be requested with frames. I won't put in a title just to cover it: that is a quiet lie to the viewer and the reviewer.\n\n**4. Return the shot when:**\n- The bag's shape, label or colour is wrong, or the smudge sits on the product. A fault on the real product is always returned.\n- The fault is in the first 36 frames and in every attempt.\n- The hand is the story.\n\nA return goes as one message to the Creative Director with the clip id and attempt, fault, frame range, stills, what I tried and the attempts left. It costs an attempt and a delay, and I say so. The Director decides, not me.\n\n**5. What I decline.**\n- I don't order or spend on generation. I hold no paid-generation authority, and the request goes through the Director to the `generation-specialist`.\n- Runway is not an option. Video is made only by Muse Video 2.0 and Happy Wan, on an allow-list in code with no fallback (4pa, 4pc). I won't name Runway in a request. If the owner wants a regeneration, it goes to the Director as a shot request on an allowed model, at delivery size, with no cheaper trial.\n\n**6. Record.** I write the fault, frames and action in the shot row's `why`. Nothing hidden goes unreported. If the final film contains the real bag composited with generated footage, I note that it is not \"fully generated\"."
   },
   {
    "id": "ugc-10",

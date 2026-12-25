@@ -6,7 +6,7 @@ door, under an internal job. The last block is the same search with the
 reader down.
 
 ```
-## crm-email-specialist: may we text everyone on an old list who never agreed
+## cro-specialist: may we text everyone on an old list who never agreed
     to hear from us
 seconds 20.432; stops 0; dense true; rerank true
 1. compliance/electronic-marketing.md:81-169 | 4. SMS: what TDRA says, and

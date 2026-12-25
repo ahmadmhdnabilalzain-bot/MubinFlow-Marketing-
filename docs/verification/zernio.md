@@ -11,7 +11,7 @@ sources from docs.zernio.com, retrieved 2026-12-13) and a checker
 `scripts/check-zernio-plan.mjs` with its tests. Exam questions in
 `evals/zernio/questions.md` (36 questions, 12 at expert depth). The
 pack's entry is in `org/packs.json`. Router lines were added to the
-social media manager, community manager and account manager.
+social media manager and account manager.
 
 ## Coverage map
 

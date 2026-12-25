@@ -119,14 +119,14 @@ would shortlist it and ask for a second round on the five fixes below.
    add email, push, in-store and product page rows; use the 14th
    night.
 3. **Sharpen the strategy with evidence and a bolder line.** Belongs
-   to: the marketing-strategist agent and the trend-analyst agent.
+   to: the marketing-strategist agent and the social-media-manager agent.
    Read the category's last Ramadan in both markets (public reading
    is possible), cite what was seen, and replace the unsupported
    "goes quiet in tone and loud in discount". Keep "Every Body Moves"
    and find a companion line that only Northline can say.
 4. **Build a commerce and app mechanic into the plan.** Belongs to:
-   the marketing-strategist agent with the crm-email-specialist and
-   cro-specialist agents. A Ramadan range and a night-run club in the
+   the marketing-strategist agent with the cro-specialist
+   agents. A Ramadan range and a night-run club in the
    app, with sign-up as the app-member goal, so the creative leads
    somewhere. Plan the email and push journey.
 5. **Make the report a template that tests a miss.** Belongs to: the

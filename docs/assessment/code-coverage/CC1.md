@@ -19,9 +19,9 @@ capabilities only; human judgement was left out.
 | film-editor | 5 | 4 | 2 |
 | motion-design | 9 | 2 | 6 |
 | graphic-designer | 11 | 4 | 3 |
-| compositor | 4 | 1 | 8 |
-| colourist | 6 | 3 | 2 |
-| sound-designer | 8 | 2 | 5 |
+| Film Editor (compositing) | 4 | 1 | 8 |
+| Film Editor (colour-grading) | 6 | 3 | 2 |
+| film-editor (sound-design) | 8 | 2 | 5 |
 | blender | 9 | 2 | 9 |
 | higgsfield | 8 | 2 | 4 |
 | elevenlabs | 2 | 3 | 8 |
@@ -39,13 +39,13 @@ studio-catalogue pack is generated from code and matches it.
 ## Same capability in several packs (build once)
 
 - Speech to text with word times: film-editor, video-editing,
-  video-production (captions), sound-designer, elevenlabs, gemini.
-- Cut-out, relight, removal, enlargement, added frames: compositor,
-  film-editor, graphic-designer, generation-specialist, higgsfield.
-- Dialogue clean-up, isolation, voice changer, dubbing: sound-designer,
+  video-production (captions), elevenlabs, gemini.
+- Cut-out, relight, removal, enlargement, added frames: film-editor,
+  graphic-designer, generation-specialist, higgsfield.
+- Dialogue clean-up, isolation, voice changer, dubbing: film-editor,
   video-editing, elevenlabs.
 - Stabilise, denoise, grade in a mask at finished quality:
-  video-editing, compositor, colourist, blender.
+  video-editing, film-editor, blender.
 - Scene kit renders, terrain, textures: blender, motion-design.
 - Caption file for upload: video-production, film-editor.
 

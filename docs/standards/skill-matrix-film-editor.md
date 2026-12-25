@@ -519,7 +519,7 @@ creator style, the picture side of a dub and AI-assisted post.
   packages/edit/src/narration-join-check.ts,
   packages/edit/tests/narration-join.test.ts
 - Taught in: `picture-side-of-a-dub.md`; the voice side stays with
-  the `sound-designer`.
+  the `film-editor`.
 - Gap: the sync window is not measured against real dubbed shots.
 
 ### F23. AI-assisted post and close-out

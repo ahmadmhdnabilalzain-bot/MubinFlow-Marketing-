@@ -115,7 +115,7 @@ certification or a regulator's acceptance.
   key is deferred, so no agent has run in the product.
 - Closes it: the key, then a one-month rehearsal at 3 times the
   largest package. The cost is the model use, priced by the
-  Costing Analyst (`docs/briefs/costing-analyst.md`).
+  Project Manager (`docs/briefs/costing.md`).
 
 #### E3. Quality of finished work
 **Partly**
@@ -139,7 +139,7 @@ certification or a regulator's acceptance.
 #### E5. Crisis readiness for a trending boycott call
 **Partly**
 - Evidence: `skills/social-listening/crisis-thresholds.md`,
-  `agents/community-manager`, `agents/quality-reviewer`,
+  `agents/social-media-manager`, `agents/quality-reviewer`,
   `skills/operations-manager/playbooks/incident-response.md`,
   `reply-rules` and the "stop" rules; replies hold until a person
   chooses who answers (`org/product.json`, `replies`).
@@ -149,7 +149,7 @@ certification or a regulator's acceptance.
 
 #### E6. Community replies in Arabic dialects, any hour
 **Partly**
-- Evidence: `agents/community-manager`, `agents/arabic-editor`,
+- Evidence: `agents/social-media-manager`, `agents/arabic-editor`,
   `skills/social-listening/arabic-sentiment-research.md`; the
   Gulf Arabic reader agent was decided in `LEDGER.md` 4ce.
 - Gap: no native check on dialect tone; no always-on watcher.

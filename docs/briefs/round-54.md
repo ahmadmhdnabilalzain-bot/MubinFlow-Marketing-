@@ -195,7 +195,7 @@ the thin example. Run the contract and marketing tests.
 
 Files: `skills/{logo-designer,web-developer,quality-reviewer,
 social-media-manager,motion-design,copywriter,measurement,
-marketing-analyst,seo-specialist,crm-email-specialist,ppc-specialist,
+marketing-analyst,seo-specialist,cro-specialist,ppc-specialist,
 performance-lead,account-manager,marketing-strategist}/**`. Rounds
 52 and 53 wrote these packs before their tools landed, and named the
 library and `taste/defaults.md` as plain paths. Now: replace each

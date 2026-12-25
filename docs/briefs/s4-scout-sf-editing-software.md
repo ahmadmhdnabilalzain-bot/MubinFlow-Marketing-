@@ -34,7 +34,7 @@ video and what they cover, licence terms for automated and
 many-client use, price); Avid Media Composer; Foundry Nuke
 (compositing, Python, render licences, price); Autodesk Flame;
 Blackmagic Fusion alone; Blender (sequence editor and
-compositor, Python, licence); and any cloud editing or
+film-editor, Python, licence); and any cloud editing or
 finishing service an application can call that professionals
 use. Add what each takes in and gives out for interchange
 (OpenTimelineIO, FCPXML, AAF, EDL), colour management (ACES,

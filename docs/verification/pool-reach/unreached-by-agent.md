@@ -5,7 +5,7 @@ From `unreached.txt`: 354 files. 297 are pages; 57 are lists of links
 agent named is the one whose craft the page is, a judgement for the
 lead. Nothing is wired.
 
-## community-manager: community-manager (114)
+## social-media-manager (community): social-media-manager (114)
 
 - top level: SKILL, owner-terms, tools, uae
 - checklists/: moderation-action, reply-before-sending
@@ -111,7 +111,7 @@ lead. Nothing is wired.
   product-page, referral-and-affiliate, retention, reviews-ugc,
   seasonal-playbooks, store-structure, uae-landscape
 
-## crm-email-specialist: crm-email-specialist (7)
+## cro-specialist (crm-email): cro-specialist (7)
 
 - checklists/: flow-go-live, governance-review, incident-containment,
   pre-send, signoff-review
@@ -150,7 +150,7 @@ lead. Nothing is wired.
 - frameworks/: inside-an-order
 - playbooks/: standalone-service-orders
 
-## business-kit-designer: business-kit-designer (2)
+## logo-designer (business-kit): logo-designer (2)
 
 - frameworks/: profile-core-order
 - playbooks/: hand-off-to-print
@@ -159,7 +159,7 @@ lead. Nothing is wired.
 
 - library/l1/: google-ads-mechanics, pmax
 
-## platform-specs: crm-email-specialist (2)
+## platform-specs: cro-specialist (2)
 
 - top level: email, sms-segments
 
@@ -167,19 +167,19 @@ lead. Nothing is wired.
 
 - playbooks/: design-to-dev-handoff, whatsapp-lead-handoff
 
-## blender: compositor (1)
+## blender: film-editor (1)
 
-- top level: three-d-compositor-handoffs
+- top level: three-d-film-editor-handoffs
 
-## colourist: colourist (1)
+## film-editor (colour-grading): film-editor (1)
 
 - playbooks/: version-and-hand-off
 
-## compositor: compositor (1)
+## film-editor (compositing): film-editor (1)
 
 - playbooks/: hand-off-to-nuke-and-after-effects
 
-## costing-analyst: costing-analyst (1)
+## project-manager (costing): project-manager (1)
 
 - library/g5/: music-licence-costing
 
@@ -215,11 +215,11 @@ lead. Nothing is wired.
 
 - playbooks/: marketplace-and-feed-seo
 
-## sound-designer: sound-designer (1)
+## film-editor (sound-design): film-editor (1)
 
 - playbooks/: stems-and-hand-off
 
-## trend-analyst: trend-analyst (1)
+## social-media-manager (trends): social-media-manager (1)
 
 - playbooks/: vet-a-sound
 
@@ -227,14 +227,14 @@ lead. Nothing is wired.
 
 - account-manager: account-manager
 - arabic-editor: arabic-editor
-- business-kit-designer: business-kit-designer, docs/benchmarks/business-kit
+- logo-designer (business-kit): logo-designer, docs/benchmarks/business-kit
 - client-onboarding: client-onboarding
-- colourist: colourist
-- community-manager: community-manager
-- compositor: blender, compositor
+- Film Editor (colour-grading): film-editor
+- social-media-manager (community): social-media-manager
+- Film Editor (compositing): blender, film-editor
 - copywriter: copywriter
 - creative-director: creative-director, taste, taste
-- crm-email-specialist: crm-email-specialist
+- cro-specialist (crm-email): cro-specialist
 - cro-specialist: cro-specialist
 - film-editor: ffmpeg, film-editor, video-editing
 - film-producer: film-producer, motion-design, video-production
@@ -252,6 +252,7 @@ lead. Nothing is wired.
 - quality-reviewer: compliance, quality-reviewer
 - seo-specialist: ai-search, seo-specialist
 - social-media-manager: platform-specs, social-media-manager, zernio
-- sound-designer: elevenlabs, sound-designer
-- trend-analyst: scrapecreators, social-listening, trend-analyst
+- film-editor (sound-design): elevenlabs, film-editor
+- social-media-manager (trends): scrapecreators, social-listening,
+  social-media-manager
 - web-developer: web-developer, web-library, website-guide

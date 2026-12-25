@@ -34,7 +34,7 @@ only brief and judge.
 Files: FW/brand-and-art-direction.md; FW/accessible-design.md.
 
 Q6: Cheap properties to animate, and the media feature to respect?
-`transform` and `opacity`, which run on the compositor. Animating
+`transform` and `opacity`, which run on the film editor. Animating
 width, height, top or margin forces layout. Non-essential motion sits
 inside `prefers-reduced-motion: reduce` with a fade or nothing.
 Files: FW/motion-design.md.

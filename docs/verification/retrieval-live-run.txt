@@ -7,16 +7,16 @@ ask: how long can I reply privately to a comment on our reel and what window app
    label: social-content | social media manager | social-media-manager | API and automation limits by platform > Limits by platform (read first) > Comments and messages | a framework on how to make the work | craft
    score 0.03
 2. zernio/rate-limits-and-caps.md#Rate limits and posting caps > Where the comment limits sit
-   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Rate limits and posting caps > Where the comment limits sit | a note on how to make the work | craft
+   label: social-content social-campaigns | zernio | account-manager social-media-manager project-manager | Rate limits and posting caps > Where the comment limits sit | a note on how to make the work | craft
    score 0.02
 3. zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Rate limits
-   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Comments: reading, replying, and the comment-received e… > Rate limits | a note on how to make the work | craft
+   label: social-content social-campaigns | zernio | account-manager social-media-manager project-manager | Comments: reading, replying, and the comment-received e… > Rate limits | a note on how to make the work | craft
    score 0.03
 4. social-media-manager/frameworks/response-matrix.md#Response matrix: who answers what > Worked mini-example
    label: social-content | social media manager | social-media-manager | Response matrix: who answers what > Worked mini-example | a framework on how to make the work | craft
    score 0.02
 5. zernio/comments-api.md#Comments: reading, replying, and the comment-received e… > Traps
-   label: social-content social-campaigns | zernio | account-manager community-manager costing-analyst | Comments: reading, replying, and the comment-received e… > Traps | a note on how to make the work | craft
+   label: social-content social-campaigns | zernio | account-manager social-media-manager project-manager | Comments: reading, replying, and the comment-received e… > Traps | a note on how to make the work | craft
    score 0.02
 
 maker record keeps 5 sections:

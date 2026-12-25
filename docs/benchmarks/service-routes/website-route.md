@@ -27,11 +27,11 @@ Helpers, by what they make:
   (`design-deliverable`).
 - `generation-specialist`: pictures, textures, 3D, loops, from the web
   developer's media request.
-- `film-editor`, `colourist`, `sound-designer`, `compositor`: only when
+- `film-editor`: only when
   the site carries a loop or sound (`video-deliverable`, the passes).
 - `project-manager`: `service-plan`, `service-update`.
 - `account-manager`: client messages, `change-order`.
-- `costing-analyst`: the sheet behind the price.
+- `project-manager`: the sheet behind the price.
 - `arabic-editor` and `gulf-reader`: the attested-usage check (4cx) on
   every Arabic line shown, no waiting for a native reader.
 

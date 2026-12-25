@@ -6,7 +6,7 @@ BUGS FOUND AND FIXED (each has a failing test first)
    by "_blender-bridge/..." while the corpus names it
    "external/_blender-bridge/...". The miss left the section with no
    id, no meta and no embedding, and keep() let any meta-less section
-   pass every scope, so 4,206 sections (over 31 agents) ignored the
+   pass every scope, so 4,206 sections (over the agents) ignored the
    service, segment, channel and kind filters and never reached the
    reviewer's section list (4vc). Fix: look up by the pack's folder
    key; keep() now closes a pack section with no meta (only my-role
@@ -48,7 +48,7 @@ node --test (retrieval, knowledge, pool-retrieve, craft): 109 -> 116 (+7).
 tsc --noEmit (packages/runner): clean. check-lines: ok.
 
 LIVE PROOF (no paid call)
-Local corpus, all 31 agents: pack sections without meta, before 4206 of
+Local corpus, all agents: pack sections without meta, before 4206 of
 297891; after the fix: 0 of 297891.
 node tools/retrieval-score.mjs --filter --label (318 questions):
   overall R@3 54.4  R@5 60.7  R@10 66.0  MRR 0.493

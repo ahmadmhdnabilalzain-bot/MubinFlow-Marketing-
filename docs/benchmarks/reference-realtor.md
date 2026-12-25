@@ -84,17 +84,17 @@ A study, not an order: we never remake a real person's face or voice, we run
 no lip-sync tool on a finished clip, and a listing shows the real home.
 
 - Jokey hook plus tour, 30 to 45 s, beat-cut, speed ramps, radial blur,
-  light leaks: film-editor (rough-cut), compositor and colourist;
-  sound-designer for beat grid. Can today for the edit of supplied
+  light leaks: film-editor (rough-cut and beat
+  grid). Can today for the edit of supplied
   footage. The fast whip transitions with radial blur are an edit
   effect, Close until run.
 - 3D camera-tracked kinetic type on floors and counters, rolling price
   counter, grid of price cards, notification and phone pop-ups: motion-
-  design (HyperFrames) with compositor tracking, or Blender tracking.
+  design (HyperFrames) with film-editor tracking, or Blender tracking.
   Close: the packs describe tracked type; not run on a clip.
 - VFX hooks (flight into a house, garage-to-studio change, building
   growing on a lot, bullet in a pipe, a witch flying): generation-
-  specialist (Muse Video 2 or Happy Wan) and compositor. Close for 3 to
+  specialist (Muse Video 2 or Happy Wan) and film-editor. Close for 3 to
   5 s hooks; Gap to match her scooter shot with the same woman, same home,
   same light across the cut.
 - Creator speaking to camera in a tour, 30 s, American English, with
@@ -104,7 +104,7 @@ no lip-sync tool on a finished clip, and a listing shows the real home.
 - Real house interiors: need the listing's photographs or footage. A
   generated home sold as a real listing is a claim about the thing sold;
   the real photograph is the source. Gap to fake; Can today to edit.
-- Voice-over in American English or Spanish: sound-designer on
+- Voice-over in American English or Spanish: film-editor on
   ElevenLabs. Can today (English); Spanish Close.
 - Music: licensed pop, trap, hip-hop, with vocals: no generated music in
   a client piece until the agency plan; use a licensed track the client

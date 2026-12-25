@@ -97,7 +97,7 @@ Two units were added.
 - Unit 2, picture side of a dub: `frameworks/picture-side-of-a-dub.md`.
   Covers conform arithmetic, lip-sync for a visible mouth, and subtitle
   and on-screen text timing for an Arabic version. The voice side is
-  named as the `sound-designer`'s `sound-pass`.
+  named as the `film-editor`'s `sound-pass`.
 - Evals: `evals/film-editor/questions.md` (six questions),
   `scenarios-3.md` (scenarios 19 and 20) and their entries in
   `rubric.md`.

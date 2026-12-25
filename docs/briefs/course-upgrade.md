@@ -78,18 +78,18 @@ with `pnpm install` if tsx is missing, and commit no lockfile change).
 - **CU4 Ad creative and copy.** Digests b, c. All of
   `skills/creative-director/` and `skills/copywriter/`;
   `skills/compliance/` (ad-policy files only); new
-  `skills/trend-analyst/playbooks/read-ad-library.md` (report its
+  `skills/trends/playbooks/read-ad-library.md` (report its
   router line; CU6 owns that `SKILL.md`).
 - **CU5 Instagram and community.** Digests e, f. All of
-  `skills/social-media-manager/` and `skills/community-manager/`;
+  `skills/social-media-manager/` and `skills/community/`;
   `skills/platform-specs/organic/instagram*`;
   `skills/measurement/kpi-reach-engagement.md` and `benchmarks.md`
   (report router lines for measurement).
 - **CU6 Strategy and innovation.** Digests c, f. All of
-  `skills/marketing-strategist/` and `skills/trend-analyst/` (except
+  `skills/marketing-strategist/` and `skills/trends/` (except
   the CU4 file); `skills/client-onboarding/playbooks/project-setup.md`.
 - **CU7 Analyst, CRM, CRO, web.** Digests c, f. All of
-  `skills/marketing-analyst/`, `skills/crm-email-specialist/`,
+  `skills/marketing-analyst/`, `skills/crm-email/`,
   `skills/cro-specialist/`, `skills/web-developer/`, and
   `skills/seo-specialist/playbooks/migration-protection.md`.
 - **CU8 The channels the courses did not cover.** No digest: this is

@@ -1,0 +1,155 @@
+# Craft map: cro-specialist (part 2)
+
+Continues crm-email.md.
+
+### CRM
+
+**Data and platform**
+
+- CRM data model and objects: **held**.
+  `crm-email/frameworks/crm-data-model.md`
+- CRM set-up, clean-up and deduplication: **held**.
+  `crm-email/playbooks/crm-setup-clean.md`
+- Lead source taxonomy and UTMs in CRM: **held**.
+  `crm-email/frameworks/lead-source-taxonomy.md`
+- HubSpot, Zoho, Salesforce in the UAE: **held**.
+  `crm-email/library/g6/hubspot-reference.md`
+  `crm-email/library/g6/zoho-reference.md`
+  `crm-email/library/g6/salesforce-reference.md`
+- Klaviyo, Mailchimp, Braze, MoEngage: **held**.
+  `crm-email/frameworks/platform-klaviyo-mailchimp.md`,
+  `platform-braze-moengage.md`
+- Platform migration: **held**.
+  `crm-email/playbooks/platform-migration.md`
+- Workflow automation and integrations (Zapier, webhooks): **held**.
+  `crm-email/library/g6/integrations.md`
+- Customer data platforms and identity: **held**.
+  `crm-email/library/g6/identity-and-cdp.md`
+- Conversion feedback to ad platforms: **held**.
+  `crm-email/frameworks/conversions-to-ad-platforms.md`
+- Sales enablement and pipeline reporting: **held**.
+  `crm-email/library/g6/pipeline-reporting.md`
+- Data privacy, consent and preferences: **held**.
+  `crm-email/playbooks/consent-and-preferences.md`,
+  `frameworks/privacy-duties.md`
+- Refused practices and stop rules: **held**.
+  `crm-email/frameworks/refused-practices.md`
+### Measurement
+
+**Reporting**
+
+- Lifecycle reporting and cohorts: **held**.
+  `crm-email/playbooks/lifecycle-report.md`
+- Revenue per recipient and attribution: **held**.
+  `crm-email/library/g6/email-attribution.md`
+- Send-log reconciliation: **held**
+  (`crm-email/playbooks/send-log-reconciliation.md`,
+  `measurement/SKILL.md`, `document-shapes/optimisation-plan.json`)
+- Incrementality and holdout testing: **held**.
+  `crm-email/library/g6/flow-holdouts.md`
+- Benchmarks for UAE sectors: **held** as method.
+  `crm-email/library/e3/uae-benchmarks.md`; no UAE table, as no page
+  read gives definition, sample and date
+- Governance, mentoring and review: **held**.
+  `crm-email/playbooks/mentoring-governance.md`
+- Flow go-live and monitoring: **held**.
+  `crm-email/checklists/flow-go-live.md`
+### UAE
+
+**UAE**
+
+- PDPL, TDRA and electronic marketing rules: **held**.
+  `compliance/electronic-marketing.md`,
+  `crm-email/frameworks/privacy-duties.md`
+- Ramadan, Eid and sale calendars in CRM: **held**.
+  `crm-email/library/e3/crm-calendar-uae.md`
+- WhatsApp-first buying behaviour: **held**. `crm-email/uae.md`
+- Arabic names, salutations and gender in merge fields: **held**.
+  `crm-email/library/e3/arabic-merge-fields.md`
+- Expatriate languages and segment language preference: **held**.
+  `crm-email/library/e3/language-preference.md`
+### Choosing the approach
+
+**Choosing the approach**
+
+- Choosing channel (email, WhatsApp, SMS) for a message: **held**.
+  `crm-email/library/e3/choosing-channel-and-flows.md`
+- Choosing platform for the client's size: **held**.
+  `crm-email/playbooks/small-business-budget.md`,
+  `frameworks/crm-platforms-uae.md`
+- Choosing flow set and sequence length: **held**.
+  `crm-email/library/e3/choosing-channel-and-flows.md`
+- Recording why alternatives were not used: **held**.
+  `crm-email/library/e3/choosing-channel-and-flows.md`
+
+## Tools of a top practitioner
+
+Each: can the agency use it, and is it taught to vendor depth.
+
+- HubSpot (free CRM and Marketing Hub). Use: free tier; paid tiers need the
+owner. Depth: partly. `crm-email/frameworks/crm-platforms-uae.md`; no
+  vendor-depth reference
+- Zoho CRM and Zoho Campaigns. Use: paid, needs the owner. Depth: partly.
+  `crm-email/frameworks/crm-platforms-uae.md`; paid, needs the owner
+- Mailchimp, Klaviyo, Brevo. Use: free tiers; paid needs the owner. Depth:
+  partly. `crm-email/frameworks/platform-klaviyo-mailchimp.md`
+- Braze and MoEngage. Use: paid, needs the owner. Depth: partly.
+  `crm-email/frameworks/platform-braze-moengage.md`; paid, needs the
+  owner
+- WhatsApp Business Platform (Cloud API). Use: free API, per-message cost, needs
+  the owner. Depth: partly.
+  `crm-email/playbooks/whatsapp-marketing.md`; no template-API field
+  reference
+- Google Postmaster Tools and Microsoft SNDS. Use: free. Depth: partly.
+  `crm-email/playbooks/deliverability.md`
+- MXToolbox, mail-tester and DMARC analysers. Use: free tiers. Depth: no. Named
+  only in `crm-email/tools.md`
+- Litmus and Email on Acid. Use: paid, needs the owner. Depth: no. Named only;
+  paid, needs the owner
+- MJML and open HTML email frameworks. Use: open-source. Depth: no. Not taught
+- Zapier, Make and n8n. Use: n8n open-source; others paid. Depth: no. Not taught
+- Twilio and local SMS gateways. Use: paid, needs the owner. Depth: no. Named
+  only; paid, needs the owner
+- Looker Studio and CRM reports. Use: free. Depth: no. Not taught for CRM
+
+## Gaps ranked by UAE client need
+
+1. Unit E1, email build and deliverability depth (13 topics): HTML
+   email
+rendering table, MJML, RTL email build, accessible email, bulk
+   sender rules
+line by line, inbox placement and seeds, spam-filter
+   model, ESP and IP
+choice, send-time method, transactional email,
+   newsletters, revenue
+attribution for email, flow holdouts. Adds
+  
+`frameworks/email-client-rendering.md`, `frameworks/rtl-email-build.md`,
+  
+`frameworks/bulk-sender-thresholds.md`, `frameworks/inbox-placement-tests.md`,
+  
+`playbooks/transactional-and-newsletter.md`,
+`frameworks/email-attribution.md`.
+2. Unit E2, platform references (8 topics):
+HubSpot, Zoho and
+   Salesforce object and workflow references, vendor-depth
+reference
+   per ESP, WhatsApp template-API field reference, identity and CDP,
+  
+pipeline reporting, integrations (Zapier, Make, n8n, webhooks),
+   push and RCS.
+Adds `frameworks/hubspot-reference.md`,
+   `frameworks/zoho-reference.md`,
+`frameworks/salesforce-reference.md`,
+   `frameworks/whatsapp-template-api.md`,
+`playbooks/integrations.md`.
+3. Unit E3, UAE content rules (5 topics): Arabic
+merge-field rules,
+   language-preference capture, Ramadan and Eid send
+calendar, UAE
+   benchmark table, chatbot design and voice or callback. Adds
+  
+`frameworks/arabic-merge-fields.md`, `frameworks/crm-calendar-uae.md`,
+  
+`frameworks/chatbot-design.md`.
+

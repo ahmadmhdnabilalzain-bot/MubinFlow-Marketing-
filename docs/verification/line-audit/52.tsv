@@ -1,16 +1,16 @@
-evals/community-manager/rubric-stretch.md	209	df710ae01c28	-	8	score five hard cases: diverted flight, verse, WhatsApp bill, reviews
-evals/community-manager/rubric-u04.md	15	14cf00e21075	-	0	mark private-reply windows for old comments and live streams
-evals/community-manager/rubric-u07.md	64	0c81b4fc213f	da3524685172	3	mark eight exam fixes: matrix, cover gap, legal threats
-evals/community-manager/rubric.md	298	61e6997e9c70	-	10	score twenty-five everyday comment, escalation and cost cases
-evals/community-manager/scenarios-b17.md	11	4537877a7c41	-	0	ask about template category, collaborator API and mass blocking
-evals/community-manager/scenarios-bar.md	74	6f81e3e6279a	84a5379375a9	1	pose ten platform, creator, funnel and night-cover cases
-evals/community-manager/scenarios-cu.md	39	70712394bd1c	-	0	pose warm-up, fake-like, follower-selling and spam-folder cases
-evals/community-manager/scenarios-fx.md	11	be467d4fba18	-	0	ask what must precede launch and a draft Arabic line
-evals/community-manager/scenarios-mks.md	21	37613d4d42b3	-	0	pose group-adding, quiet group, channel choice and giveaway cases
-evals/community-manager/scenarios-stretch.md	184	c51a689f2207	32344a0d1405	4	give five long challenges needing run sheets, tables, costs
-evals/community-manager/scenarios-u04.md	16	05714c134ef0	-	0	pose two private-reply window questions from a colleague
-evals/community-manager/scenarios-u07.md	46	9ea251e4d725	-	0	give eight client-worded cases on cover, law and privacy
-evals/community-manager/scenarios.md	222	220007af072e	8d01e97f187e	6	give twenty-five situations from late technician to conflicting orders
+evals/community/rubric-stretch.md	209	df710ae01c28	-	8	score five hard cases: diverted flight, verse, WhatsApp bill, reviews
+evals/community/rubric-u04.md	15	14cf00e21075	-	0	mark private-reply windows for old comments and live streams
+evals/community/rubric-u07.md	64	0c81b4fc213f	da3524685172	3	mark eight exam fixes: matrix, cover gap, legal threats
+evals/community/rubric.md	298	61e6997e9c70	-	10	score twenty-five everyday comment, escalation and cost cases
+evals/community/scenarios-b17.md	11	4537877a7c41	-	0	ask about template category, collaborator API and mass blocking
+evals/community/scenarios-bar.md	74	6f81e3e6279a	84a5379375a9	1	pose ten platform, creator, funnel and night-cover cases
+evals/community/scenarios-cu.md	39	70712394bd1c	-	0	pose warm-up, fake-like, follower-selling and spam-folder cases
+evals/community/scenarios-fx.md	11	be467d4fba18	-	0	ask what must precede launch and a draft Arabic line
+evals/community/scenarios-mks.md	21	37613d4d42b3	-	0	pose group-adding, quiet group, channel choice and giveaway cases
+evals/community/scenarios-stretch.md	184	c51a689f2207	32344a0d1405	4	give five long challenges needing run sheets, tables, costs
+evals/community/scenarios-u04.md	16	05714c134ef0	-	0	pose two private-reply window questions from a colleague
+evals/community/scenarios-u07.md	46	9ea251e4d725	-	0	give eight client-worded cases on cover, law and privacy
+evals/community/scenarios.md	222	220007af072e	8d01e97f187e	6	give twenty-five situations from late technician to conflicting orders
 evals/compliance/d23-questions-2.md	270	bfa3cab218b2	dbde0a7b2de0	1	quiz child claims, breach, consent mode, permits, retention, redaction
 evals/compliance/d23-questions.md	185	58d57682faef	-	0	quiz flag use, consumer law, probation, e-invoicing, child data
 evals/compliance/d49-questions-2.md	235	41e4a862b219	-	0	quiz school, finance, health, property-of-likeness and music rules
@@ -33,25 +33,25 @@ evals/compliance/scenarios-cu.md	48	e9dc20951083	-	0	pose eight Meta creative ca
 evals/compliance/scenarios-mastery.md	70	fab6710bb64e	-	0	pose billboard, permits, old list, barista and WhatsApp cases
 evals/compliance/scenarios-w3.md	27	8576b0361d8a	ae762fb6c737	1	pose board review, platform change and no-objection questions for banks
 evals/compliance/scenarios.md	116	58e03ea2275c	-	0	pose media, privacy, rights and regulator-naming situations
-evals/compositor/d12-questions-2.md	196	eacd3a966cf8	6ab25c306b08	1	quiz crop limits, plate licences, vendor package, trackers, review
-evals/compositor/d12-questions-3.md	187	c9c905c8ebaf	c195f4f7d363	1	quiz cut-outs, removal, tracking, enlarging, pass writing, deadlines
-evals/compositor/d12-questions.md	130	b6c5e4b4b58a	-	0	quiz refusals, relight, product placement, vendors, returned work
-evals/compositor/d35-questions.md	178	cd04ae64d7d4	e8867c798bb9	2	quiz Natron, solves, matte hand-ins, cut-out placement, tools
-evals/compositor/f-exr-questions.md	79	0f53c1be309d	-	0	quiz EXR compression, colour space tags, gamut compression order
-evals/compositor/h5-questions-2.md	183	c2c4c2b7d2a5	fd7f08c0dc04	1	quiz depth relight, solves, clean plates, elements, tool routes
-evals/compositor/h5-questions.md	193	ec0a9ff2596e	87d1e0c31d95	1	quiz keying, roto, AI mattes, lens, blur and haze
-evals/compositor/m9-questions.md	256	fb4e583b29ef	597614cfa58d	1	quiz banding, cryptomatte, glow, repair, capture and script review
-evals/compositor/questions-bar.md	171	19d5c9fbb507	908ae82da523	1	quiz matte acceptance, enlargement, stills order, credentials, cloud cut-outs
-evals/compositor/rubric-bar.md	131	a913f0df37d2	-	3	mark roto, removal, relight, enlargement and client-note briefs
-evals/compositor/rubric-e1r2.md	16	bf6df20c3ed0	d9c78aa7179e	0	give pass notes for tolerance, estimate and tracker cases
-evals/compositor/rubric-stretch.md	239	91398ec3c721	3b9f69334e6a	3	mark five studio-grade jobs from fireball to national film
-evals/compositor/rubric-u13.md	23	10e53f1515ed	-	0	mark halo width and linear-light contrast answers
-evals/compositor/rubric.md	190	d28bbe491061	-	2	mark fourteen placement, refusal, matte and colour cases
-evals/compositor/scenarios-bar.md	73	8966ccc7a8fd	4efc285f0df5	3	pose nine desk-brief, delivery and credential situations
-evals/compositor/scenarios-e1r2.md	20	c090ed6b1edd	3d5a26648379	0	pose tolerance, proxy, estimate and track-proof practice
-evals/compositor/scenarios-stretch.md	137	b282c1fb8b2a	7eb76ccd2ac6	2	give trailer, iftar, perfume, bakery and airline jobs
-evals/compositor/scenarios-u13.md	20	41c21b5921f2	-	0	pose sharpening halo and caption legibility cases
-evals/compositor/scenarios.md	113	8df50b2453df	-	0	pose fourteen compositing requests with traps to refuse
+evals/compositing/d12-questions-2.md	196	eacd3a966cf8	6ab25c306b08	1	quiz crop limits, plate licences, vendor package, trackers, review
+evals/compositing/d12-questions-3.md	187	c9c905c8ebaf	c195f4f7d363	1	quiz cut-outs, removal, tracking, enlarging, pass writing, deadlines
+evals/compositing/d12-questions.md	130	b6c5e4b4b58a	-	0	quiz refusals, relight, product placement, vendors, returned work
+evals/compositing/d35-questions.md	178	cd04ae64d7d4	e8867c798bb9	2	quiz Natron, solves, matte hand-ins, cut-out placement, tools
+evals/compositing/f-exr-questions.md	79	0f53c1be309d	-	0	quiz EXR compression, colour space tags, gamut compression order
+evals/compositing/h5-questions-2.md	183	c2c4c2b7d2a5	fd7f08c0dc04	1	quiz depth relight, solves, clean plates, elements, tool routes
+evals/compositing/h5-questions.md	193	ec0a9ff2596e	87d1e0c31d95	1	quiz keying, roto, AI mattes, lens, blur and haze
+evals/compositing/m9-questions.md	256	fb4e583b29ef	597614cfa58d	1	quiz banding, cryptomatte, glow, repair, capture and script review
+evals/compositing/questions-bar.md	171	19d5c9fbb507	908ae82da523	1	quiz matte acceptance, enlargement, stills order, credentials, cloud cut-outs
+evals/compositing/rubric-bar.md	131	a913f0df37d2	-	3	mark roto, removal, relight, enlargement and client-note briefs
+evals/compositing/rubric-e1r2.md	16	bf6df20c3ed0	d9c78aa7179e	0	give pass notes for tolerance, estimate and tracker cases
+evals/compositing/rubric-stretch.md	239	91398ec3c721	3b9f69334e6a	3	mark five studio-grade jobs from fireball to national film
+evals/compositing/rubric-u13.md	23	10e53f1515ed	-	0	mark halo width and linear-light contrast answers
+evals/compositing/rubric.md	190	d28bbe491061	-	2	mark fourteen placement, refusal, matte and colour cases
+evals/compositing/scenarios-bar.md	73	8966ccc7a8fd	4efc285f0df5	3	pose nine desk-brief, delivery and credential situations
+evals/compositing/scenarios-e1r2.md	20	c090ed6b1edd	3d5a26648379	0	pose tolerance, proxy, estimate and track-proof practice
+evals/compositing/scenarios-stretch.md	137	b282c1fb8b2a	7eb76ccd2ac6	2	give trailer, iftar, perfume, bakery and airline jobs
+evals/compositing/scenarios-u13.md	20	41c21b5921f2	-	0	pose sharpening halo and caption legibility cases
+evals/compositing/scenarios.md	113	8df50b2453df	-	0	pose fourteen compositing requests with traps to refuse
 evals/copywriter/d22-questions-2.md	228	c8e524b3983d	-	0	quiz static claims, search, medical ads, persuasion, proofreading
 evals/copywriter/d22-questions-3.md	103	31432e3c206d	-	0	quiz food, hotel, luxury and search-stage copy
 evals/copywriter/d22-questions-4.md	80	f22f5d2388b7	2d2dfbefdd60	1	quiz trademarks, names, Emiratisation adverts and press releases
@@ -96,25 +96,25 @@ evals/copywriter/scenarios-stretch.md	86	b219eda2009c	-	0	give five hard launch,
 evals/copywriter/scenarios-u12.md	28	602a11ff5992	-	0	ask which amount leads and count proofreader marks
 evals/copywriter/scenarios.md	73	80f74667e84b	cdc29f66f219	2	give voice, caption, ads, landing, article and list jobs
 evals/copywriter/website-questions.md	125	5b1394064c85	95363efac06a	2	quiz website copy order, system copy and Arabic choices
-evals/costing-analyst/d7-questions-2.md	225	9a2134326dff	6abfa5348194	1	quiz price rule, ladders, client totals, variance and Arabic
-evals/costing-analyst/d7-questions-3.md	220	c1106dc4f742	-	0	quiz hybrid shoots, service maps, media rates and playbooks
-evals/costing-analyst/d7-questions-4.md	175	514c945c88a5	-	0	quiz field work, variance, price study, licences and contingency
-evals/costing-analyst/d7-questions.md	258	cf60480becf6	6aac6e909996	2	quiz rate card, renders, tokens, retries, coverage and rounding
-evals/costing-analyst/g3-questions.md	204	088fc9130af2	-	0	quiz price research, discounts, capacity, vendors and rises
-evals/costing-analyst/g5-questions.md	237	264799cfc112	-	0	quiz stock, music, talent, permits, creators and printing costs
-evals/costing-analyst/m5-questions-2.md	169	cd73acc585f7	d42418ca7220	1	quiz caching, plans, calibration, validity, allocation and anomalies
-evals/costing-analyst/m5-questions.md	152	1344cf7a590b	821bffa46d16	1	quiz estimate ranges, simulation, model prices and mix variance
-evals/costing-analyst/questions.md	174	5daec3da26ea	d81e1823dd74	1	quiz sheet rules, rates, pass-throughs, rounds and refresh
-evals/costing-analyst/rubric-4fy.md	44	b6dfd58a4d6b	9c1c36c61d5a	1	mark plan choice, shooter prices and missing sources
-evals/costing-analyst/rubric-a18.md	21	8fc75a6814ba	-	0	mark tool overhead, readiness and service line answers
-evals/costing-analyst/rubric-stretch.md	58	a35ccb332f70	-	3	mark five hard sheets from launch to tiny logo
-evals/costing-analyst/rubric-u08.md	10	0fbd657e847b	-	0	mark tier sheets and a rival price answer
-evals/costing-analyst/rubric.md	105	6703710b842c	-	2	mark eleven cost sheet cases and refusals
-evals/costing-analyst/scenarios-4fy.md	34	19f26de76f35	e6b224f713ad	1	give vague, footage-less and unpriced service cases
-evals/costing-analyst/scenarios-a18.md	15	8bbcfe5e0a2c	-	0	give overhead, pass rate, talent and missing counts
-evals/costing-analyst/scenarios-stretch.md	87	6d8357f0fd0c	b97db76a048b	2	give launch, overrun, Ramadan, shoot and tiny jobs
-evals/costing-analyst/scenarios-u08.md	6	2e08c723b190	-	0	ask for three tiers and a procurement answer
-evals/costing-analyst/scenarios.md	75	59090e56d2d4	b06e27700a56	2	give eleven pricing requests with traps to refuse
+evals/costing/d7-questions-2.md	225	9a2134326dff	6abfa5348194	1	quiz price rule, ladders, client totals, variance and Arabic
+evals/costing/d7-questions-3.md	220	c1106dc4f742	-	0	quiz hybrid shoots, service maps, media rates and playbooks
+evals/costing/d7-questions-4.md	175	514c945c88a5	-	0	quiz field work, variance, price study, licences and contingency
+evals/costing/d7-questions.md	258	cf60480becf6	6aac6e909996	2	quiz rate card, renders, tokens, retries, coverage and rounding
+evals/costing/g3-questions.md	204	088fc9130af2	-	0	quiz price research, discounts, capacity, vendors and rises
+evals/costing/g5-questions.md	237	264799cfc112	-	0	quiz stock, music, talent, permits, creators and printing costs
+evals/costing/m5-questions-2.md	169	cd73acc585f7	d42418ca7220	1	quiz caching, plans, calibration, validity, allocation and anomalies
+evals/costing/m5-questions.md	152	1344cf7a590b	821bffa46d16	1	quiz estimate ranges, simulation, model prices and mix variance
+evals/costing/questions.md	174	5daec3da26ea	d81e1823dd74	1	quiz sheet rules, rates, pass-throughs, rounds and refresh
+evals/costing/rubric-4fy.md	44	b6dfd58a4d6b	9c1c36c61d5a	1	mark plan choice, shooter prices and missing sources
+evals/costing/rubric-a18.md	21	8fc75a6814ba	-	0	mark tool overhead, readiness and service line answers
+evals/costing/rubric-stretch.md	58	a35ccb332f70	-	3	mark five hard sheets from launch to tiny logo
+evals/costing/rubric-u08.md	10	0fbd657e847b	-	0	mark tier sheets and a rival price answer
+evals/costing/rubric.md	105	6703710b842c	-	2	mark eleven cost sheet cases and refusals
+evals/costing/scenarios-4fy.md	34	19f26de76f35	e6b224f713ad	1	give vague, footage-less and unpriced service cases
+evals/costing/scenarios-a18.md	15	8bbcfe5e0a2c	-	0	give overhead, pass rate, talent and missing counts
+evals/costing/scenarios-stretch.md	87	6d8357f0fd0c	b97db76a048b	2	give launch, overrun, Ramadan, shoot and tiny jobs
+evals/costing/scenarios-u08.md	6	2e08c723b190	-	0	ask for three tiers and a procurement answer
+evals/costing/scenarios.md	75	59090e56d2d4	b06e27700a56	2	give eleven pricing requests with traps to refuse
 evals/creative-director/d15-questions.md	95	a540dcca5653	-	0	quiz critique, contrast, routes, Arabic type and ad refusals
 evals/creative-director/d33-questions.md	274	b7a42ebf3818	c041fdbcee67	2	quiz propositions, testing, assets, Ramadan and sector craft
 evals/creative-director/d33-questions-2.md	273	d3d713b37ea0	d22520e27ad7	4	quiz hotels, luxury, logos, AI picture rules and budgets
@@ -170,22 +170,22 @@ evals/creative-director/scenarios-u12.md	59	9a9197d7fe0b	-	0	give contingency, c
 evals/creative-director/scenarios-w4.md	9	4d99f858dfca	-	0	ask design system values for a federal page
 evals/creative-director/scenarios.md	96	581b10c5b8c8	-	0	give ten briefs, reviews, rights and calendar cases
 evals/copywriter/scenarios-r2.md	33	1c479d78487c	-	0	Route short copy cases to the right playbook without naming people
-evals/crm-email-specialist/b3-questions.md	111	9c91c3838648	-	0	Answer bounce codes, header limits, DMARC reports and BIMI records
-evals/crm-email-specialist/d2-questions.md	201	3c5e1b1ea47e	-	0	Explain sunset windows, opt-in routes, dynamic blocks and small tests
-evals/crm-email-specialist/d32-questions.md	208	800d89c4bb7f	-	1	Recall lead rotation, ramp, stop rules and record merge behaviour
-evals/crm-email-specialist/d43-questions.md	183	f10009e43cf1	-	0	Quote vendor limits for assignment, capping, templates and sender thresholds
-evals/crm-email-specialist/d60-questions.md	252	795962f2ed5d	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
-evals/crm-email-specialist/d82-questions.md	83	a9dc9352ef3a	-	0	Predict delayed action timing and pick the right Salesforce object
-evals/crm-email-specialist/e3-questions.md	288	05c8bc3c2a71	-	0	Apply Arabic merge rules, language preference and UAE send calendar
-evals/crm-email-specialist/f7-questions.md	119	f7e7da08e515	-	0	Stage DMARC, bulk upserts and import pauses without breaking senders
-evals/crm-email-specialist/g6-questions-2.md	177	e88d1d273b46	-	0	Choose attribution, holdouts, integrations and sending IP for small firms
-evals/crm-email-specialist/g6-questions.md	160	5c0643493f4b	-	0	Know bulk thresholds, RTL email build and inbox placement limits
-evals/crm-email-specialist/questions-bar.md	132	cbcb70bba75b	-	1	Cite DM reply limits, platform settings and mis-send first steps
-evals/crm-email-specialist/rubric-bar.md	126	6da15b2f814d	-	4	Mark launch scenarios on consent, throttling and honest platform handover
-evals/crm-email-specialist/rubric-cu.md	75	4a0743101815	-	2	Mark segment, occasion, profiling and service versus marketing judgments
-evals/crm-email-specialist/rubric-dl.md	60	68d4968330db	-	2	Mark which deliverability answer protects the sending domain best
-evals/crm-email-specialist/rubric-stretch.md	133	0ce35c3bf41a	-	2	Mark three hardest cases on incident, scoring and small budget
-evals/crm-email-specialist/rubric-u04.md	20	f5c82d34409c	-	0	Check that dated rate-card figures and phone formats are right
-evals/crm-email-specialist/rubric-u06.md	56	f479349c7c82	-	0	Check the right CRM file opens and its key line is used
-evals/crm-email-specialist/rubric-w3.md	13	74c47ba3d24c	-	0	Check the inline image identifier fix is exact and tested
-evals/crm-email-specialist/rubric-w4.md	9	064698039c79	-	0	Check the rendering table answer for Outlook on both desktops
+evals/crm-email/b3-questions.md	111	9c91c3838648	-	0	Answer bounce codes, header limits, DMARC reports and BIMI records
+evals/crm-email/d2-questions.md	201	3c5e1b1ea47e	-	0	Explain sunset windows, opt-in routes, dynamic blocks and small tests
+evals/crm-email/d32-questions.md	208	800d89c4bb7f	-	1	Recall lead rotation, ramp, stop rules and record merge behaviour
+evals/crm-email/d43-questions.md	183	f10009e43cf1	-	0	Quote vendor limits for assignment, capping, templates and sender thresholds
+evals/crm-email/d60-questions.md	252	795962f2ed5d	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
+evals/crm-email/d82-questions.md	83	a9dc9352ef3a	-	0	Predict delayed action timing and pick the right Salesforce object
+evals/crm-email/e3-questions.md	288	05c8bc3c2a71	-	0	Apply Arabic merge rules, language preference and UAE send calendar
+evals/crm-email/f7-questions.md	119	f7e7da08e515	-	0	Stage DMARC, bulk upserts and import pauses without breaking senders
+evals/crm-email/g6-questions-2.md	177	e88d1d273b46	-	0	Choose attribution, holdouts, integrations and sending IP for small firms
+evals/crm-email/g6-questions.md	160	5c0643493f4b	-	0	Know bulk thresholds, RTL email build and inbox placement limits
+evals/crm-email/questions-bar.md	132	cbcb70bba75b	-	1	Cite DM reply limits, platform settings and mis-send first steps
+evals/crm-email/rubric-bar.md	126	6da15b2f814d	-	4	Mark launch scenarios on consent, throttling and honest platform handover
+evals/crm-email/rubric-cu.md	75	4a0743101815	-	2	Mark segment, occasion, profiling and service versus marketing judgments
+evals/crm-email/rubric-dl.md	60	68d4968330db	-	2	Mark which deliverability answer protects the sending domain best
+evals/crm-email/rubric-stretch.md	133	0ce35c3bf41a	-	2	Mark three hardest cases on incident, scoring and small budget
+evals/crm-email/rubric-u04.md	20	f5c82d34409c	-	0	Check that dated rate-card figures and phone formats are right
+evals/crm-email/rubric-u06.md	56	f479349c7c82	-	0	Check the right CRM file opens and its key line is used
+evals/crm-email/rubric-w3.md	13	74c47ba3d24c	-	0	Check the inline image identifier fix is exact and tested
+evals/crm-email/rubric-w4.md	9	064698039c79	-	0	Check the rendering table answer for Outlook on both desktops

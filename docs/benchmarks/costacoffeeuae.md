@@ -79,7 +79,7 @@ are public Instagram plays and likes, not reach, saves or shares.
 ## What the app must be able to make
 
 - Seasonal still: cup inside an ornament, glow, bokeh, real cup composited.
-  Agent and tool: graphic-designer with the real cup packshot, compositor.
+  Agent and tool: graphic-designer with the real cup packshot, film-editor.
   Verdict: Can today.
 - Offer post (55 per cent off, free drink) with price, terms and app call to
   action. Agent and tool: graphic-designer, copywriter, arabic-editor for the
@@ -87,19 +87,19 @@ are public Instagram plays and likes, not reach, saves or shares.
 - Pure-graphic meme (error message beside a latte). Agent and tool:
   graphic-designer, copywriter. Verdict: Can today.
 - Logo end-card and kinetic lyric text in a real font. Agent and tool:
-  motion-design, compositor. Verdict: Can today.
+  motion-design, film-editor. Verdict: Can today.
 - Bilingual caption pair and Costa Club app call to action. Agent and tool:
   copywriter, arabic-editor. Verdict: Can today.
 - Hero drink macro with cream pour, 5 to 8 seconds. Agent and tool:
   generation-specialist on Muse Video 2 or Happy Wan from the real drink
-  still; colourist. Verdict: Close (food physics and cream detail need a
+  still; film-editor. Verdict: Close (food physics and cream detail need a
   review pass).
-- Black-and-white to colour reveal on a product. Agent and tool: film-editor,
-  colourist on generated or supplied footage. Verdict: Close (the grade is a
+- Black-and-white to colour reveal on a product. Agent and tool: film-editor
+   on generated or supplied footage. Verdict: Close (the grade is a
   finishing step; the shot comes from generation).
-- Instagram interface composited into a scene. Agent and tool: compositor,
+- Instagram interface composited into a scene. Agent and tool: film-editor,
   Blender compositor. Verdict: Close (needs a clean plate or a generated one).
-- Music bed in place of the trending pop song. Agent and tool: sound-designer
+- Music bed in place of the trending pop song. Agent and tool: film-editor
   on ElevenLabs music, in a client piece only once the plan covering agency
   use is in place. Verdict: Close (trend sounds are not ours to clear; an
   original bed lacks the trend pull).

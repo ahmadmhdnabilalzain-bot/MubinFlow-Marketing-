@@ -14,7 +14,7 @@ distinct items are packs against owner rules:
   Midjourney, Firefly, Hunyuan, LTX, Grok, Soul. Where a passage
   teaches a craft point that holds for any model (framing, motion,
   prompt structure), keep the point and name only the allowed models.
-- 98: AED figures in `skills/costing-analyst/`. R2: pricing is parked
+- 98: AED figures in `skills/costing/`. R2: pricing is parked
   (4qq, 4qy); remove every AED figure, fee, quote, price sheet, x5 or
   x20 and worked fee case; no VAT (4ru). Keep cost-of-making method
   (provider unit prices in USD from the price table) only where R2
@@ -29,7 +29,7 @@ distinct items are packs against owner rules:
 ## Scope
 
 In: `skills/higgsfield`, `skills/media-generation`,
-`skills/costing-analyst`, `skills/motion-design`,
+`skills/costing`, `skills/motion-design`,
 `skills/quality-reviewer`, `skills/film-producer`,
 `skills/film-editor`, `skills/operations-manager`,
 `skills/graphic-designer`, `skills/taste`, their evals, references

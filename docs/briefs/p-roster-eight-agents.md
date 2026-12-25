@@ -18,7 +18,7 @@ your part names.
 Today one agent, the graphic designer, designs, asks for
 generation and makes film. The owner's plan has specialists: an
 expert in generation who gets the first shot right, a film editor
-of the first rank, a colourist, a sound designer, a compositor, a
+of the first rank, a
 reviewer who is not the maker, an analyst who sees what is rising,
 and someone who answers the client's audience.
 
@@ -29,12 +29,12 @@ and someone who answers the client's audience.
 - `generation-specialist`; Generation Specialist;
   creative-director
 - `film-editor`; Film Editor; creative-director
-- `colourist`; Colourist; creative-director
-- `sound-designer`; Sound Designer and Mixer; creative-director
-- `compositor`; Compositor; creative-director
+- `film-editor`; Film Editor; creative-director
+- `film-editor`; Film Editor; creative-director
+- `film-editor`; Film Editor; creative-director
 - `quality-reviewer`; Quality Reviewer; operations-manager
-- `trend-analyst`; Trend and Culture Analyst; account-manager
-- `community-manager`; Community Manager; account-manager
+- `social-media-manager`; Social Media Manager; account-manager
+- `social-media-manager`; Social Media Manager; account-manager
 
 **The path of a piece that is generated.** Documents in order:
 
@@ -70,13 +70,13 @@ and someone who answers the client's audience.
    `lengthSeconds`; `rhythm`; `timelineRef`; `draftRef`;
    `openIssues`.
 5. Three passes, side by side, each needing the signed rough cut
-   and having no signer: `grade-pass` (maker colourist: `look`,
+   and having no signer: `grade-pass` (maker film-editor: `look`,
    `perShot` rows of shot, correction, CDL or LUT by reference,
    `skin`, `consistency` with a before-and-after sheet by
-   reference); `sound-pass` (maker sound-designer: `voice` rows,
+   reference); `sound-pass` (maker film-editor: `voice` rows,
    `effects` rows, `music`, `mix` with the platform's loudness
    target and the measured loudness, `stems` by reference);
-   `composite-pass` (maker compositor, only where the production
+   `composite-pass` (maker film-editor, only where the production
    plan declares `piece-needs-compositing`: `shots` rows of shot,
    work, before and after by reference).
 6. `video-deliverable` (exists): its maker becomes the film
@@ -87,16 +87,16 @@ and someone who answers the client's audience.
 `design-deliverable` keeps its maker and gains the quality
 reviewer as a reviewer.
 
-**Two more documents.** `trend-watch` (new; maker trend-analyst,
+**Two more documents.** `trend-watch` (new; maker social-media-manager,
 reviewer marketing-strategist, signer account-manager; weekly;
 needs the signed research dossier): `window`, `rising` (rows of
 what, kind, where seen, the figures it rests on, first seen, fit
 for the client and why, risk), `passed` (what was fashionable and
 is not for this client, and why), `slots` (ideas for the
 calendar's open slots), `moments` (the Emirates' calendar for the
-next 30 days). The content calendar gains the trend analyst as a
-reviewer. `engagement-log` and `community-rules` pass from the
-social media manager to the community manager.
+next 30 days). The content calendar gains the social media manager as a
+reviewer. `engagement-log` and `community-rules` stay with the
+social media manager.
 
 ## Part R: the roster as data (`claude/p-roster`)
 
@@ -167,21 +167,22 @@ when a result is bad. What each pack must cover, at the least:
   platform; picture lock; captions in Arabic and English; the
   edit suite's tools; the faults seen in generated footage and
   how an edit hides or exposes them.
-- **colourist**: matching exposure and balance from shot to shot;
+- **Film Editor (colour-grading)**: matching exposure and balance from shot to
+  shot;
   skin across the Gulf's range and white and black national
   dress; a look by sector and brand; the faults of generated
   footage (waxy skin, banding, flicker) and their cures; CDL and
   LUT discipline; what a platform's re-encoding does to blacks
   and saturation and how to deliver for it; reading scopes;
   proving consistency.
-- **sound-designer**: a voice for a brand; Gulf Arabic and
+- **film-editor (sound-design)**: a voice for a brand; Gulf Arabic and
   standard Arabic; pace and breath; effects to picture (joins,
   product sounds, interface sounds); choosing, licensing and
   making music; working to the editor's beat grid; the mix
   (speech level, ducking, loudness and peak by platform, how it
   sounds on a phone); silence; films watched with the sound off;
   the rights in sounds that are in fashion for business accounts.
-- **compositor**: mattes and cut-outs; relighting; clean-up and
+- **Film Editor (compositing)**: mattes and cut-outs; relighting; clean-up and
   removal; tracking; putting a real product into a generated
   scene (light, shadow, reflection, perspective, grain);
   graphics over film; enlargement and added frames; when not to
@@ -197,13 +198,13 @@ when a result is bad. What each pack must cover, at the least:
   finished film (opening, pace, sound, captions, end, loudness,
   profile); the share accepted at the first attempt and what to
   do when it falls.
-- **trend-analyst**: what "rising" means (rate of change, not
+- **social-media-manager (trends)**: what "rising" means (rate of change, not
   size) and how it is read from public figures; the life of a
   sound, a format and a subject; fit and risk for a brand;
   culture, calendar and sensitivities in the Emirates; speed (a
   trend used on its day); rights; when not to follow; the weekly
   watch and the calendar's open slots.
-- **community-manager**: replies by intent (a question, a
+- **social-media-manager (community)**: replies by intent (a question, a
   complaint, praise, spam, a crisis); voice by brand; Arabic,
   English and mixed writing; when to pass a matter up and how
   fast; hiding, deleting and reporting; messages that become

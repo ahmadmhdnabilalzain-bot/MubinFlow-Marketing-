@@ -85,7 +85,7 @@ Counts: in 9, part 2, text 6.
 
 Counts: in 11, part 4, text 3.
 
-## compositor
+## film-editor
 
 | Capability | St | File or gap |
 |---|---|---|
@@ -113,7 +113,7 @@ Counts: in 11, part 4, text 3.
 
 Counts: in 4, part 1, text 8.
 
-## colourist
+## film-editor
 
 | Capability | St | File or gap |
 |---|---|---|
@@ -140,7 +140,7 @@ Counts: in 4, part 1, text 8.
 
 Counts: in 6, part 3, text 2.
 
-## sound-designer
+## film-editor
 
 | Capability | St | File or gap |
 |---|---|---|

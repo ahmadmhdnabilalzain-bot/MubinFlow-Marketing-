@@ -84,8 +84,8 @@ Rules and do's and don'ts for this step, chosen by the host from your skills. Th
 - Group: creative
 - You report to: `managing-director`
 - You manage: `graphic-designer`, `copywriter`, `arabic-editor`, `gulf-reader`,
-  `generation-specialist`, `film-producer`, `film-editor`, `colourist`,
-  `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
+  `generation-specialist`, `film-producer`, `film-editor`,
+  `logo-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
   `review-decision`, `website-concept`, `council-record`

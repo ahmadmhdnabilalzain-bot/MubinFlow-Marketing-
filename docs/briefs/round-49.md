@@ -43,14 +43,14 @@ your audit file. Done when `node tools/check-lines.mjs` passes and
 
 Groups:
 - `web`: web, app, cro-specialist, seo-specialist.
-- `brand`: logo, business-kit-designer, graphic-designer,
+- `brand`: logo, logo-designer, graphic-designer,
   creative-director.
 - `words`: copywriter, arabic-editor, gulf-reader,
-  community-manager, social-media-manager.
-- `film`: film-editor, colourist, compositor, sound-designer,
+  social-media-manager.
+- `film`: film-editor,
   generation-specialist.
 - `client`: account-manager, client-onboarding, managing-director,
-  operations-manager, project-manager, costing-analyst.
+  operations-manager, project-manager.
 - `growth`: marketing-strategist, marketing-analyst,
-  performance-lead, ppc-specialist, crm-email-specialist,
-  trend-analyst, quality-reviewer.
+  performance-lead, ppc-specialist, cro-specialist,
+  social-media-manager, quality-reviewer.

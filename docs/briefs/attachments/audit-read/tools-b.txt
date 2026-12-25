@@ -96,7 +96,7 @@ tools/landed-ref-edit.test.mjs
 tools/landed-review-method.test.mjs
 tools/landed-scheduling-bundles.test.mjs
 tools/landed-sound-craft.test.mjs
-tools/landed-sound-designer.test.mjs
+tools/landed-film-editor.test.mjs
 tools/landed-t1.test.mjs
 tools/landed-t2.test.mjs
 tools/landed-t3.test.mjs

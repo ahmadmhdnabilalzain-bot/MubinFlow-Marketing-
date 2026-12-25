@@ -25,7 +25,7 @@ Keys as in `cc4.md` (P = `packages/`, file names omit `.ts`).
 
 Counts: in 9, part 3, text 4.
 
-## trend-analyst
+## social-media-manager
 
 |Capability|Status|File or gap|
 |---|---|---|

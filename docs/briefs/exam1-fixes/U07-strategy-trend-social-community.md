@@ -31,9 +31,9 @@ are decided below and stay.
 ## Files you own
 
 - skills/marketing-strategist/
-- skills/trend-analyst/
+- skills/trends/
 - skills/social-media-manager/
-- skills/community-manager/
+- skills/community/
 - and their evals folders
 
 

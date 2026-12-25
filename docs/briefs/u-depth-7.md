@@ -36,8 +36,8 @@ so the lead can continue them; never leave work unpushed.
   it beats a timeline edit and when it does not. Retry UAE film-crew
   day rates and drone permit lead times from UAE issuing bodies; if
   unreadable, the line stays empty and says so.
-- D31 (S15000+): social-media-manager and community-manager.
-- D32 (S15100+): crm-email-specialist, account-manager and
+- D31 (S15000+): social-media-manager.
+- D32 (S15100+): cro-specialist, account-manager and
   client-onboarding. Two fixes decided by the lead:
   1. No lower fee for a longer term (4ch: price is cost × 5). Remove
      any "term trade" or term discount from account-manager
@@ -53,8 +53,8 @@ so the lead can continue them; never leave work unpushed.
   in Arabic and English (building, street, area, emirate, PO box,
   Makani number), read from the issuing bodies' pages today, with
   traps and a `## Choosing` section.
-- D35 (S15400+): compositor and generation-specialist. Also add to
-  compositor Natron (open-source node compositor: what it does well,
+- D35 (S15400+): film-editor and generation-specialist. Also add to
+  film-editor Natron (open-source node compositor: what it does well,
   where it stops, file interchange with Blender and FFmpeg); and to
   generation-specialist vector animation (Lottie and dotLottie: what
   can be generated, size and playback limits) and code-rendered video
@@ -65,8 +65,8 @@ so the lead can continue them; never leave work unpushed.
 - D38 (S15700+): cro-specialist, marketing-strategist and
   performance-lead. Unbounce and Webflow help pages refuse automated
   reads; their settings stay unclaimed unless you can read them.
-- D39 (S15800+): graphic-designer and business-kit-designer (tables
-  `graphic-designer-d13.md`, `business-kit-designer-d13.md`). Also
+- D39 (S15800+): graphic-designer and logo-designer (tables
+  `graphic-designer-d13.md`, `business-kit-d13.md`). Also
   add to graphic-designer deep items on After Effects (expressions,
   essential graphics templates, render queue settings), Adobe
   Express (brand kits, its limits against the full apps) and

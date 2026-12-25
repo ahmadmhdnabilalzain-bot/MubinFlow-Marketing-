@@ -171,7 +171,7 @@ Every rule has numbers where numbers exist. Script: a checker that
 reads a CSS file and flags type, spacing and tap-target values off
 the pack's scale. Evals: at least 40. Holders: add the pack to the
 "Shared" list in the SKILL.md of web-developer, graphic-designer,
-creative-director, logo-designer, business-kit-designer and
+creative-director, logo-designer and
 cro-specialist (one item each), and an entry in `org/packs.json`
 (kind shared, minTopicFiles 20, minSources 30, minQuestions 40).
 Evals in `evals/design-foundations/`. Sources ids start at S1.

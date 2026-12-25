@@ -6004,26 +6004,26 @@ ok 990 - generation-specialist: questions, router, index, sources, map
   duration_ms: 18.918797
   type: 'test'
   ...
-# Subtest: sound-designer: every file has a Choosing part and a run record
-ok 991 - sound-designer: every file has a Choosing part and a run record
+# Subtest: film-editor: every file has a Choosing part and a run record
+ok 991 - film-editor: every file has a Choosing part and a run record
   ---
   duration_ms: 18.669969
   type: 'test'
   ...
-# Subtest: sound-designer: line and length limits
-ok 992 - sound-designer: line and length limits
+# Subtest: film-editor: line and length limits
+ok 992 - film-editor: line and length limits
   ---
   duration_ms: 0.382067
   type: 'test'
   ...
-# Subtest: sound-designer: playbook has steps, gate, worked examples
-ok 993 - sound-designer: playbook has steps, gate, worked examples
+# Subtest: film-editor: playbook has steps, gate, worked examples
+ok 993 - film-editor: playbook has steps, gate, worked examples
   ---
   duration_ms: 0.228966
   type: 'test'
   ...
-# Subtest: sound-designer: questions, router, index, sources, map
-ok 994 - sound-designer: questions, router, index, sources, map
+# Subtest: film-editor: questions, router, index, sources, map
+ok 994 - film-editor: questions, router, index, sources, map
   ---
   duration_ms: 0.505131
   type: 'test'
@@ -7914,38 +7914,38 @@ ok 1305 - craft map marks each filled topic held with its file
   duration_ms: 0.613508
   type: 'test'
   ...
-# Subtest: compositor: files inside the size and line limits
-ok 1306 - compositor: files inside the size and line limits
+# Subtest: film-editor: files inside the size and line limits
+ok 1306 - film-editor: files inside the size and line limits
   ---
   duration_ms: 13.076759
   type: 'test'
   ...
-# Subtest: compositor: method files carry the 4gt and 4gx parts
-ok 1307 - compositor: method files carry the 4gt and 4gx parts
+# Subtest: film-editor: method files carry the 4gt and 4gx parts
+ok 1307 - film-editor: method files carry the 4gt and 4gx parts
   ---
   duration_ms: 0.80805
   type: 'test'
   ...
-# Subtest: compositor: playbook has steps, gate, two worked examples
-ok 1308 - compositor: playbook has steps, gate, two worked examples
+# Subtest: film-editor: playbook has steps, gate, two worked examples
+ok 1308 - film-editor: playbook has steps, gate, two worked examples
   ---
   duration_ms: 0.197269
   type: 'test'
   ...
-# Subtest: compositor: index, router, sources, questions, map
-ok 1309 - compositor: index, router, sources, questions, map
+# Subtest: film-editor: index, router, sources, questions, map
+ok 1309 - film-editor: index, router, sources, questions, map
   ---
   duration_ms: 17.941116
   type: 'test'
   ...
-# Subtest: compositor: the script and its test exist with two cases each
-ok 1310 - compositor: the script and its test exist with two cases each
+# Subtest: film-editor: the script and its test exist with two cases each
+ok 1310 - film-editor: the script and its test exist with two cases each
   ---
   duration_ms: 0.317741
   type: 'test'
   ...
-# Subtest: compositor: no other country is named in the unit's files
-ok 1311 - compositor: no other country is named in the unit's files
+# Subtest: film-editor: no other country is named in the unit's files
+ok 1311 - film-editor: no other country is named in the unit's files
   ---
   duration_ms: 1.389917
   type: 'test'
@@ -8592,8 +8592,8 @@ ok 1418 - topic files and playbooks have Choosing, rules and a run note
   duration_ms: 9.476297
   type: 'test'
   ...
-# Subtest: no foreign market is named and costing-analyst is named
-ok 1419 - no foreign market is named and costing-analyst is named
+# Subtest: no foreign market is named and project-manager is named
+ok 1419 - no foreign market is named and project-manager is named
   ---
   duration_ms: 1.80182
   type: 'test'
@@ -12814,32 +12814,32 @@ ok 2115 - arabic-editor matrix: summary counts match the rows
   duration_ms: 0.126832
   type: 'test'
   ...
-# Subtest: business-kit-designer matrix: rows, ids in order
-ok 2116 - business-kit-designer matrix: rows, ids in order
+# Subtest: logo-designer matrix: rows, ids in order
+ok 2116 - logo-designer matrix: rows, ids in order
   ---
   duration_ms: 0.071253
   type: 'test'
   ...
-# Subtest: business-kit-designer matrix: every row has every field
-ok 2117 - business-kit-designer matrix: every row has every field
+# Subtest: logo-designer matrix: every row has every field
+ok 2117 - logo-designer matrix: every row has every field
   ---
   duration_ms: 0.243846
   type: 'test'
   ...
-# Subtest: business-kit-designer matrix: every row names a proof and a pass line
-ok 2118 - business-kit-designer matrix: every row names a proof and a pass line
+# Subtest: logo-designer matrix: every row names a proof and a pass line
+ok 2118 - logo-designer matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.119593
   type: 'test'
   ...
-# Subtest: business-kit-designer matrix: state valid, backing files exist
-ok 2119 - business-kit-designer matrix: state valid, backing files exist
+# Subtest: logo-designer matrix: state valid, backing files exist
+ok 2119 - logo-designer matrix: state valid, backing files exist
   ---
   duration_ms: 0.343143
   type: 'test'
   ...
-# Subtest: business-kit-designer matrix: summary counts match the rows
-ok 2120 - business-kit-designer matrix: summary counts match the rows
+# Subtest: logo-designer matrix: summary counts match the rows
+ok 2120 - logo-designer matrix: summary counts match the rows
   ---
   duration_ms: 20.471857
   type: 'test'
@@ -12874,92 +12874,92 @@ ok 2125 - client-onboarding matrix: summary counts match the rows
   duration_ms: 0.171476
   type: 'test'
   ...
-# Subtest: colourist matrix: rows, ids in order
-ok 2126 - colourist matrix: rows, ids in order
+# Subtest: film-editor matrix: rows, ids in order
+ok 2126 - film-editor matrix: rows, ids in order
   ---
   duration_ms: 0.072497
   type: 'test'
   ...
-# Subtest: colourist matrix: every row has every field
-ok 2127 - colourist matrix: every row has every field
+# Subtest: film-editor matrix: every row has every field
+ok 2127 - film-editor matrix: every row has every field
   ---
   duration_ms: 0.088069
   type: 'test'
   ...
-# Subtest: colourist matrix: every row names a proof and a pass line
-ok 2128 - colourist matrix: every row names a proof and a pass line
+# Subtest: film-editor matrix: every row names a proof and a pass line
+ok 2128 - film-editor matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.085728
   type: 'test'
   ...
-# Subtest: colourist matrix: state valid, backing files exist
-ok 2129 - colourist matrix: state valid, backing files exist
+# Subtest: film-editor matrix: state valid, backing files exist
+ok 2129 - film-editor matrix: state valid, backing files exist
   ---
   duration_ms: 0.297096
   type: 'test'
   ...
-# Subtest: colourist matrix: summary counts match the rows
-ok 2130 - colourist matrix: summary counts match the rows
+# Subtest: film-editor matrix: summary counts match the rows
+ok 2130 - film-editor matrix: summary counts match the rows
   ---
   duration_ms: 0.18266
   type: 'test'
   ...
-# Subtest: community-manager matrix: rows, ids in order
-ok 2131 - community-manager matrix: rows, ids in order
+# Subtest: social-media-manager matrix: rows, ids in order
+ok 2131 - social-media-manager matrix: rows, ids in order
   ---
   duration_ms: 0.12459
   type: 'test'
   ...
-# Subtest: community-manager matrix: every row has every field
-ok 2132 - community-manager matrix: every row has every field
+# Subtest: social-media-manager matrix: every row has every field
+ok 2132 - social-media-manager matrix: every row has every field
   ---
   duration_ms: 4.417417
   type: 'test'
   ...
-# Subtest: community-manager matrix: every row names a proof and a pass line
-ok 2133 - community-manager matrix: every row names a proof and a pass line
+# Subtest: social-media-manager matrix: every row names a proof and a pass line
+ok 2133 - social-media-manager matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.112003
   type: 'test'
   ...
-# Subtest: community-manager matrix: state valid, backing files exist
-ok 2134 - community-manager matrix: state valid, backing files exist
+# Subtest: social-media-manager matrix: state valid, backing files exist
+ok 2134 - social-media-manager matrix: state valid, backing files exist
   ---
   duration_ms: 0.278711
   type: 'test'
   ...
-# Subtest: community-manager matrix: summary counts match the rows
-ok 2135 - community-manager matrix: summary counts match the rows
+# Subtest: social-media-manager matrix: summary counts match the rows
+ok 2135 - social-media-manager matrix: summary counts match the rows
   ---
   duration_ms: 0.167872
   type: 'test'
   ...
-# Subtest: compositor matrix: rows, ids in order
-ok 2136 - compositor matrix: rows, ids in order
+# Subtest: film-editor matrix: rows, ids in order
+ok 2136 - film-editor matrix: rows, ids in order
   ---
   duration_ms: 0.06797
   type: 'test'
   ...
-# Subtest: compositor matrix: every row has every field
-ok 2137 - compositor matrix: every row has every field
+# Subtest: film-editor matrix: every row has every field
+ok 2137 - film-editor matrix: every row has every field
   ---
   duration_ms: 0.067963
   type: 'test'
   ...
-# Subtest: compositor matrix: every row names a proof and a pass line
-ok 2138 - compositor matrix: every row names a proof and a pass line
+# Subtest: film-editor matrix: every row names a proof and a pass line
+ok 2138 - film-editor matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.069657
   type: 'test'
   ...
-# Subtest: compositor matrix: state valid, backing files exist
-ok 2139 - compositor matrix: state valid, backing files exist
+# Subtest: film-editor matrix: state valid, backing files exist
+ok 2139 - film-editor matrix: state valid, backing files exist
   ---
   duration_ms: 0.344814
   type: 'test'
   ...
-# Subtest: compositor matrix: summary counts match the rows
-ok 2140 - compositor matrix: summary counts match the rows
+# Subtest: film-editor matrix: summary counts match the rows
+ok 2140 - film-editor matrix: summary counts match the rows
   ---
   duration_ms: 0.107018
   type: 'test'
@@ -12994,32 +12994,32 @@ ok 2145 - copywriter matrix: summary counts match the rows
   duration_ms: 0.118228
   type: 'test'
   ...
-# Subtest: costing-analyst matrix: rows, ids in order
-ok 2146 - costing-analyst matrix: rows, ids in order
+# Subtest: project-manager matrix: rows, ids in order
+ok 2146 - project-manager matrix: rows, ids in order
   ---
   duration_ms: 0.053324
   type: 'test'
   ...
-# Subtest: costing-analyst matrix: every row has every field
-ok 2147 - costing-analyst matrix: every row has every field
+# Subtest: project-manager matrix: every row has every field
+ok 2147 - project-manager matrix: every row has every field
   ---
   duration_ms: 0.05315
   type: 'test'
   ...
-# Subtest: costing-analyst matrix: every row names a proof and a pass line
-ok 2148 - costing-analyst matrix: every row names a proof and a pass line
+# Subtest: project-manager matrix: every row names a proof and a pass line
+ok 2148 - project-manager matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.053601
   type: 'test'
   ...
-# Subtest: costing-analyst matrix: state valid, backing files exist
-ok 2149 - costing-analyst matrix: state valid, backing files exist
+# Subtest: project-manager matrix: state valid, backing files exist
+ok 2149 - project-manager matrix: state valid, backing files exist
   ---
   duration_ms: 26.940808
   type: 'test'
   ...
-# Subtest: costing-analyst matrix: summary counts match the rows
-ok 2150 - costing-analyst matrix: summary counts match the rows
+# Subtest: project-manager matrix: summary counts match the rows
+ok 2150 - project-manager matrix: summary counts match the rows
   ---
   duration_ms: 0.284056
   type: 'test'
@@ -13054,32 +13054,32 @@ ok 2155 - creative-director matrix: summary counts match the rows
   duration_ms: 0.087614
   type: 'test'
   ...
-# Subtest: crm-email-specialist matrix: rows, ids in order
-ok 2156 - crm-email-specialist matrix: rows, ids in order
+# Subtest: cro-specialist matrix: rows, ids in order
+ok 2156 - cro-specialist matrix: rows, ids in order
   ---
   duration_ms: 0.054702
   type: 'test'
   ...
-# Subtest: crm-email-specialist matrix: every row has every field
-ok 2157 - crm-email-specialist matrix: every row has every field
+# Subtest: cro-specialist matrix: every row has every field
+ok 2157 - cro-specialist matrix: every row has every field
   ---
   duration_ms: 0.123441
   type: 'test'
   ...
-# Subtest: crm-email-specialist matrix: every row names a proof and a pass line
-ok 2158 - crm-email-specialist matrix: every row names a proof and a pass line
+# Subtest: cro-specialist matrix: every row names a proof and a pass line
+ok 2158 - cro-specialist matrix: every row names a proof and a pass line
   ---
   duration_ms: 3.80772
   type: 'test'
   ...
-# Subtest: crm-email-specialist matrix: state valid, backing files exist
-ok 2159 - crm-email-specialist matrix: state valid, backing files exist
+# Subtest: cro-specialist matrix: state valid, backing files exist
+ok 2159 - cro-specialist matrix: state valid, backing files exist
   ---
   duration_ms: 0.379774
   type: 'test'
   ...
-# Subtest: crm-email-specialist matrix: summary counts match the rows
-ok 2160 - crm-email-specialist matrix: summary counts match the rows
+# Subtest: cro-specialist matrix: summary counts match the rows
+ok 2160 - cro-specialist matrix: summary counts match the rows
   ---
   duration_ms: 0.129158
   type: 'test'
@@ -13564,62 +13564,62 @@ ok 2240 - social-media-manager matrix: summary counts match the rows
   duration_ms: 0.123878
   type: 'test'
   ...
-# Subtest: sound-designer matrix: rows, ids in order
-ok 2241 - sound-designer matrix: rows, ids in order
+# Subtest: film-editor matrix: rows, ids in order
+ok 2241 - film-editor matrix: rows, ids in order
   ---
   duration_ms: 0.055967
   type: 'test'
   ...
-# Subtest: sound-designer matrix: every row has every field
-ok 2242 - sound-designer matrix: every row has every field
+# Subtest: film-editor matrix: every row has every field
+ok 2242 - film-editor matrix: every row has every field
   ---
   duration_ms: 0.102851
   type: 'test'
   ...
-# Subtest: sound-designer matrix: every row names a proof and a pass line
-ok 2243 - sound-designer matrix: every row names a proof and a pass line
+# Subtest: film-editor matrix: every row names a proof and a pass line
+ok 2243 - film-editor matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.071024
   type: 'test'
   ...
-# Subtest: sound-designer matrix: state valid, backing files exist
-ok 2244 - sound-designer matrix: state valid, backing files exist
+# Subtest: film-editor matrix: state valid, backing files exist
+ok 2244 - film-editor matrix: state valid, backing files exist
   ---
   duration_ms: 0.217062
   type: 'test'
   ...
-# Subtest: sound-designer matrix: summary counts match the rows
-ok 2245 - sound-designer matrix: summary counts match the rows
+# Subtest: film-editor matrix: summary counts match the rows
+ok 2245 - film-editor matrix: summary counts match the rows
   ---
   duration_ms: 0.083879
   type: 'test'
   ...
-# Subtest: trend-analyst matrix: rows, ids in order
-ok 2246 - trend-analyst matrix: rows, ids in order
+# Subtest: social-media-manager matrix: rows, ids in order
+ok 2246 - social-media-manager matrix: rows, ids in order
   ---
   duration_ms: 0.17621
   type: 'test'
   ...
-# Subtest: trend-analyst matrix: every row has every field
-ok 2247 - trend-analyst matrix: every row has every field
+# Subtest: social-media-manager matrix: every row has every field
+ok 2247 - social-media-manager matrix: every row has every field
   ---
   duration_ms: 0.04645
   type: 'test'
   ...
-# Subtest: trend-analyst matrix: every row names a proof and a pass line
-ok 2248 - trend-analyst matrix: every row names a proof and a pass line
+# Subtest: social-media-manager matrix: every row names a proof and a pass line
+ok 2248 - social-media-manager matrix: every row names a proof and a pass line
   ---
   duration_ms: 0.038295
   type: 'test'
   ...
-# Subtest: trend-analyst matrix: state valid, backing files exist
-ok 2249 - trend-analyst matrix: state valid, backing files exist
+# Subtest: social-media-manager matrix: state valid, backing files exist
+ok 2249 - social-media-manager matrix: state valid, backing files exist
   ---
   duration_ms: 0.149536
   type: 'test'
   ...
-# Subtest: trend-analyst matrix: summary counts match the rows
-ok 2250 - trend-analyst matrix: summary counts match the rows
+# Subtest: social-media-manager matrix: summary counts match the rows
+ok 2250 - social-media-manager matrix: summary counts match the rows
   ---
   duration_ms: 0.075444
   type: 'test'

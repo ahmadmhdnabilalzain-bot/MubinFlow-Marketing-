@@ -1,8 +1,8 @@
 # Craft maps, unit M2: summary and ranked units
 
 Eight agents mapped: copywriter, arabic-editor, gulf-reader,
-trend-analyst, marketing-analyst, seo-specialist, ppc-specialist,
-crm-email-specialist. Each map is in this folder (`<agent>.md`, with
+social-media-manager, marketing-analyst, seo-specialist, ppc-specialist,
+cro-specialist. Each map is in this folder (`<agent>.md`, with
 `-2.md` where it ran past 300 lines). No pack file was changed.
 
 ## Counts
@@ -12,11 +12,11 @@ crm-email-specialist. Each map is in this folder (`<agent>.md`, with
 | copywriter | 95 | 49 | 34 | 12 |
 | arabic-editor | 70 | 44 | 20 | 6 |
 | gulf-reader | 67 | 30 | 30 | 7 |
-| trend-analyst | 70 | 37 | 24 | 9 |
+| social-media-manager (trends) | 70 | 37 | 24 | 9 |
 | marketing-analyst | 71 | 50 | 17 | 4 |
 | seo-specialist | 80 | 60 | 20 | 0 |
 | ppc-specialist | 78 | 62 | 15 | 1 |
-| crm-email-specialist | 71 | 48 | 21 | 2 |
+| cro-specialist (crm-email) | 71 | 48 | 21 | 2 |
 | Total | 602 | 380 | 181 | 41 |
 
 ## How the marks were made
@@ -55,7 +55,7 @@ about 10 to 25 topics; the files it adds are in the agent's map.
    (arabic-editor 9 topics, gulf-reader 10 topics). Run as one unit
    of about 19 topics so editor and reader share one term source. The
    reader's sector prompts are marked unverified today.
-4. E1, email build and deliverability depth (crm-email-specialist,
+4. E1, email build and deliverability depth (cro-specialist,
    13 topics): client rendering, RTL email, bulk-sender thresholds,
    inbox placement, send timing, transactional mail.
 5. N1, statistics core (marketing-analyst, 9 topics): regression,
@@ -63,9 +63,9 @@ about 10 to 25 topics; the files it adds are in the agent's map.
    detection. Every monthly report leans on it.
 6. P2, other-channel references (ppc-specialist, 10 topics): TikTok,
    Snapchat, LinkedIn, DV360, Pinterest, X, Reddit.
-7. T1, UAE culture map (trend-analyst, 10 topics): subcultures,
+7. T1, UAE culture map (social-media-manager, 10 topics): subcultures,
    generations, cultural codes, event moments, consumer trends.
-8. E2, CRM platform references (crm-email-specialist, 8 topics).
+8. E2, CRM platform references (cro-specialist, 8 topics).
 9. C2, strategy inputs (copywriter, 9 topics): insight, jobs to be
    done, competitor message map, idea methods.
 10. G2, culture and values for the reader (10 topics): heritage,

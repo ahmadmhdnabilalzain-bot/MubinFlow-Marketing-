@@ -1,6 +1,6 @@
 # Pool use: plan for the live proof
 
-No money has been spent on this plan. Goal: every one of the 31 agents
+No money has been spent on this plan. Goal: every one of the agents
 does one recorded piece of work and names what it worked from
 (`worked: <file> :: <rule>`), checked at the door.
 
@@ -9,7 +9,7 @@ does one recorded piece of work and names what it worked from
 - Done: a loop seat's claim is now checked against what it wrote
   through its tools (`tools/loop-claim.test.mjs` replays a stored run).
 - The door asks for the claims only on a call with guides: a call on an
-  order, or a known step. Checked without spend: all 31 seats get the
+  order, or a known step. Checked without spend: all seats get the
   ask when on an order. A seat in a step with no listed actions gets
   headline guides, so keep every run on a document step.
 
@@ -50,8 +50,8 @@ performance-lead and managing-director are still reached in job 3.
 
 Documents: client-brief, logo-brief, logo-routes, brand-guidelines,
 business-kit, usage-report. New seats (3): client-onboarding,
-logo-designer, business-kit-designer. If the test is only the three
-logo styles (no business kit), business-kit-designer moves to job 3.
+logo-designer. If the test is only the three
+logo styles (no business kit), logo-designer moves to job 3.
 
 ### 3. One small order for an invented UAE business
 
@@ -61,17 +61,17 @@ Seats that only a wider order reaches (13):
 |---|---|---|
 |graphic-designer|assessment-design|marketing, any|
 |social-media-manager|assessment-social, content-calendar|organic social|
-|trend-analyst|trend-watch|organic social|
-|community-manager|community-rules|organic social|
+|social-media-manager (trends)|trend-watch|organic social|
+|social-media-manager (community)|community-rules|organic social|
 |ppc-specialist|assessment-paid|paid ads|
-|crm-email-specialist|assessment-lifecycle|email and messaging|
-|costing-analyst|cost-model|agency only (our own books)|
+|cro-specialist (crm-email)|assessment-lifecycle|email and messaging|
+|project-manager (costing)|cost-model|agency only (our own books)|
 |marketing-analyst|performance-report|marketing, any|
 |film-producer|production-plan|marketing, with video|
 |film-editor|rough-cut, video-deliverable|marketing, with video|
-|colourist|grade-pass|marketing, with video|
-|sound-designer|sound-pass|marketing, with video|
-|compositor|composite-pass|marketing, with video|
+|Film Editor (colour-grading)|grade-pass|marketing, with video|
+|film-editor (sound-design)|sound-pass|marketing, with video|
+|Film Editor (compositing)|composite-pass|marketing, with video|
 
 The order's other documents are what these need first. Conditional
 needs are not counted, so the document count is a lower bound.

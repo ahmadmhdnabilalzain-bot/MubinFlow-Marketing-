@@ -34,7 +34,7 @@ name is a file in that package's `tests/`. "None" means a search of
 | AI textures, procedural models | text | scene-kit BC-C not built |
 | Image to 3D model | text | none |
 | Local grade, stabilise, denoise | text | engine refuses by name |
-| Compositor keying and masks | part | matte pair only |
+| Film Editor keying and masks | part | matte pair only |
 | Motion tracking, stabilise | text | none |
 | Geometry nodes, rigging, grease | text | none; pack teaches Blender |
 | pencil |  |  |

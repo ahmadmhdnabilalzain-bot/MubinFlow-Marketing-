@@ -190,7 +190,7 @@ public behaviour:
   Generate procedurally; make own LUTs with colour-science.
 - **Finish.** Page motion blur exists in HyperFrames (a render option
   in `--help`); true shutter-accurate blur on footage and a
-  colourist-grade pipeline were not found.
+  film-editor-grade pipeline were not found.
 - **Data.** Broadcast-grade animated charts and chart races are
   products; the open libraries give charts, not direction. No chart
   library was found with right-to-left mirroring tested.

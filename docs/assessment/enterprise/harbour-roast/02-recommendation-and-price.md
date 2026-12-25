@@ -183,7 +183,7 @@ Tier chosen: Daily (30 pieces a month), plus the six services above.
 
 ## Blocked by
 
-- The Costing Analyst (agent 28) is not built; I did what it would do
+- The Project Manager (agent 28) is not built; I did what it would do
   by hand. The Claude token rate and the credit price are not read from
   source today.
 - A global buyer needs an hourly rate card (brief question 15). The

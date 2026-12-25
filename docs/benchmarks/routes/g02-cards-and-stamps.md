@@ -9,7 +9,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route
 
-- Tool and model: graphic-designer and compositor from locked
+- Tool and model: graphic-designer and film-editor from locked
   templates; type set by code, not by an image model. Image models
   only for the photographic plate behind the type (GPT Image 2.6 or
   Nano Banana Pro, both strong at text per the catalogue tags).

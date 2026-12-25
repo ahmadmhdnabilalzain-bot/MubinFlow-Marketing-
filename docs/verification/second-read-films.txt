@@ -12,7 +12,7 @@ QUESTIONS, WORDS SEARCHED, WHAT WAS MENDED
   words: cheaper, first choice, "Muse for", held, 4so, trial pass,
   draft, 480p
   mended: media-generation model-parameters and video-from-text,
-  costing-analyst method-and-formula.
+  project-manager method-and-formula.
 2 Picture models
   words: "no other picture model", "Nano Banana 3 only"
   mended: media-generation choosing-models.
@@ -20,11 +20,11 @@ QUESTIONS, WORDS SEARCHED, WHAT WAS MENDED
   words: 4K, 2160, 3840, 4096, 2048, DCP, "cinema master", upscal,
   "never enlarge"
   mended: film-producer (format-and-look, dcp-delivery, cinema trailer,
-  exams P4 and D8), compositor (cinema EXR, enlargement, brief, comfyui,
-  exams, skill matrix), colourist cinema finishing and exam,
+  exams P4 and D8), film-editor (cinema EXR, enlargement, brief, comfyui,
+  exams, skill matrix), film-editor cinema finishing and exam,
   media-generation (parameters, transformations), motion-design
   code-or-generation, quality-reviewer cinema playbook and exam,
-  costing-analyst exams, gemini exam lines on 4K.
+  project-manager exams, gemini exam lines on 4K.
 4 Frame rate, held or repeated frames, on twos, broadcast 25, GIF
   words: 25 fps, 1/50, 8 to 12, on twos, "repeat frames", "hold
   frames", blend, interpolat, gif
@@ -32,7 +32,7 @@ QUESTIONS, WORDS SEARCHED, WHAT WAS MENDED
   frame-rate arithmetic, platform-specs encoding settings and exam,
   social-media-manager vertical cut-downs and exam, video-production
   (camera, phone, capture, worked decision, exam), film-editor (cover
-  versions, intake), compositor enlarge-and-add-frames.
+  versions, intake), film-editor enlarge-and-add-frames.
 5 Speech rate, speech model, request size
   words: 130 to 160, words a second, Multilingual v2, 100,000
   mended: video-production budgets and exam, media-generation (voice,
@@ -56,11 +56,11 @@ QUESTIONS, WORDS SEARCHED, WHAT WAS MENDED
   words: stock footage, stock clip, licensed stock
   mended: media-generation (route decision, shot libraries, request
   sheet, exam), video-editing, video-production, motion-design,
-  trend-analyst, film-editor, film-producer.
+  social-media-manager, film-editor, film-producer.
 11 Sound checking, voices, dialect
   words: by ear, person to hear, listener, Emirati voice
   mended: creative-director review decision, film-editor multicam,
-  gulf-reader exam, trend-analyst.
+  gulf-reader exam, social-media-manager.
 12 App screens in a film; Remotion
   words: rebuild, recapture, Remotion
   mended: motion-design (interface animation, worked decision, exam),
@@ -73,7 +73,7 @@ note, more-sound stock-video-footage). They were not edited.
 FILES DRAWN AT RANDOM
 
 First draw, 5: motion-design code-or-generation, quality-reviewer
-rubric-stretch, compositor rubric-stretch, trend-analyst
+rubric-stretch, film-editor rubric-stretch, social-media-manager
 rights-in-trends, video-editing problem-solving. Two held a fault: a
 line forbidding the allowed 720p resize, and an exam expecting a
 cinema master from us. Both mended.
@@ -127,7 +127,7 @@ CODE TO CHANGE (not touched)
 
 SEEN, NOT THIS LANE
 
-Shoots are not sold, yet: compositor rubric-stretch S3 asks for a
+Shoots are not sold, yet: film-editor rubric-stretch S3 asks for a
 physical shoot; video-production d20 V75 caps a batch by a shoot day.
 
 NOT REACHED
