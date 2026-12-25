@@ -14,6 +14,7 @@ const full = (kind, value = 'the handle on page two is bent left') =>
     : value}`).join('\n');
 
 test('a vague turn is refused, of every kind', () => {
+  assert.ok(kinds.length > 1, 'no kinds read');
   for (const kind of kinds) {
     assert.ok(lineHoles(kind, 'Make it more luxurious.').length, kind);
     assert.ok(lineHoles(kind, '').length, kind);
@@ -21,6 +22,7 @@ test('a vague turn is refused, of every kind', () => {
 });
 
 test('a whole turn of every kind passes, as asked', () => {
+  assert.ok(kinds.length > 1, 'no kinds read');
   for (const kind of kinds) {
     assert.deepEqual(lineHoles(kind, full(kind)), [], kind);
     for (const p of ids(kind)) {

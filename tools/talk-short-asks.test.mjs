@@ -19,16 +19,21 @@ const SHORT = new RegExp([
 const said = (text) => text.replace(/^\s*(\/\/|\/\*\*|\*).*$/gm, '')
   .replace(/['`]\s*\+\s*['`]/g, '');
 
-test('no ask in tools/lib wants a short message', () => {
+const wantsShort = (text) => SHORT.test(said(text));
+const libAsks = () => {
   const dir = new URL('./lib/', import.meta.url);
-  const found = fs.readdirSync(dir)
+  return fs.readdirSync(dir)
     .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'))
-    .filter((f) => SHORT.test(said(fs.readFileSync(new URL(f, dir),
-      'utf8'))));
-  assert.deepEqual(found, []);
+    .filter((f) => wantsShort(fs.readFileSync(new URL(f, dir), 'utf8')));
+};
+
+test('no ask in tools/lib wants a short message', () => {
+  assert.ok(wantsShort("'Answer in a few ' + 'lines.'"), 'a planted one');
+  assert.deepEqual(libAsks(), []);
 });
 
 test('holds() gives every point of the kind, from the one file', () => {
+  assert.ok(pointsOf('approval').length && pointsOf('change').length);
   for (const p of pointsOf('approval')) {
     assert.ok(holds('approval').includes(p.holds), p.id);
   }

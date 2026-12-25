@@ -58,7 +58,11 @@ const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
 async function film(write) {
   const got = { script: SCRIPT, base: '', reading };
   await settleScript({ got, brief: BRIEF, write,
-    ask: async (c) => ({ text: boss(c.task) ?? JSON.stringify(reading) }) });
+    // the director's own reading is a verdict; the buyer's is the reading
+    ask: async (c) => ({ text: boss(c.task)
+      ?? (c.task.includes('Confirm or not')
+        ? '{"settled":false,"words":"The offer is unclear."}'
+        : JSON.stringify(reading)) }) });
   return got;
 }
 
