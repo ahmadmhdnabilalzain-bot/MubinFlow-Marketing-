@@ -148,6 +148,7 @@ async function signed(ctx, pages, stamp, dead) {
   if (!first.why) return none;
   const talk = await signTalk({ file: ctx.file, say }, stamp, {
     why: first.why,
+    work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
     sign: async () => {
       const got = await asked(ctx, audit, pages, dead);
       if (got.yes) return '';
@@ -191,7 +192,7 @@ async function checked(ctx, stamp) {
     open };
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
-  await openFindings({ file: ctx.file }, stamp, open);
+  await openFindings({ file: ctx.file }, stamp, open, pages);
   return { entry };
 }
 
