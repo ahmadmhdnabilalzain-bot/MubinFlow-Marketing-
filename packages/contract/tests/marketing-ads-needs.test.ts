@@ -64,7 +64,9 @@ describe("what a platform needs before a client pays", () => {
 describe("the table", () => {
   it("names the page each need and minimum was read from", () => {
     for (const x of [...ADS_NEEDS, ...Object.values(ADS_MINIMUMS)]) {
-      expect(x.source).toMatch(/^docs\.zernio\.com\/platforms\/\w/);
+      // or the sourced row of the ads specialist, by its number
+      expect(x.source).toMatch(new RegExp("^(docs\\.zernio\\.com/platforms/"
+        + "\\w|skills/ppc-specialist/sources\\.md#S\\d)"));
     }
   });
   it("asks LinkedIn for either role on the page", () => {
@@ -74,10 +76,10 @@ describe("the table", () => {
 });
 
 describe("the daily minimum", () => {
-  it("is TikTok's 20 US dollars in dirhams", () => {
+  it("is TikTok's 50 US dollar campaign floor in dirhams", () => {
     expect(adsBudgetRefusal(2219, ["tiktok"]))
-      .toMatch(/TikTok needs at least AED 74 a day.*AED 2220/);
-    expect(adsBudgetRefusal(2220, ["tiktok"])).toBeUndefined();
+      .toMatch(/TikTok needs at least AED 184 a day.*AED 5520/);
+    expect(adsBudgetRefusal(5520, ["tiktok"])).toBeUndefined();
   });
   it("names the minimum and the month it needs", () => {
     // 37 a day for LinkedIn over two platforms: 37 * 30 * 2

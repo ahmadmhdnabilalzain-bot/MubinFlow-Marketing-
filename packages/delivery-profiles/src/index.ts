@@ -3,7 +3,7 @@
 import { FACEBOOK, TIKTOK } from "./data-facebook-tiktok";
 import { INSTAGRAM } from "./data-instagram";
 import { META_ADS, META_CARDS } from "./data-meta-ads";
-import { GOOGLE_ADS, TIKTOK_ADS } from "./data-other-ads";
+import { GOOGLE_ADS, REDDIT_ADS, TIKTOK_ADS } from "./data-other-ads";
 import {
   LINKEDIN_ADS, SNAPCHAT_ADS, X_ADS,
 } from "./data-li-snap-x-ads";
@@ -31,6 +31,7 @@ export const PROFILES: readonly DeliveryProfile[] = [
   ...INSTAGRAM, ...FACEBOOK, ...TIKTOK, ...YOUTUBE, ...LINKEDIN, ...X,
   ...SNAPCHAT, ...GBP, ...META_ADS, ...META_CARDS, ...TIKTOK_ADS,
   ...GOOGLE_ADS, ...LINKEDIN_ADS, ...SNAPCHAT_ADS, ...X_ADS,
+  ...REDDIT_ADS,
   ...THREADS, ...PINTEREST,
 ];
 

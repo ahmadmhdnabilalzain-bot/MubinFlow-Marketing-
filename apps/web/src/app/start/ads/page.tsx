@@ -41,7 +41,7 @@ const en = {
   googleNote: "On Google your ad is a search ad that sends people to "
     + "your page. It promises no enquiry, booking or sale.",
   minimums: "The least your budget must give each platform: TikTok "
-    + "AED 74 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day.",
+    + "AED 184 a day, LinkedIn AED 37 a day, Snapchat AED 5 a day.",
   filesTop: "We write the ads. The pictures or films are yours: add "
     + "them here.",
   filesAdd: "Add a picture or film",
