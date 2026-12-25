@@ -38,7 +38,7 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
-      return say(t.ruler, 'rule', `${JSON.stringify(
+      return await say(t.ruler, 'rule', `${JSON.stringify(
         { turns: t.turns, open: open() })}\n${RULE_ASK}`);
     },
     // the mend's answer is data, never filed as anyone's words

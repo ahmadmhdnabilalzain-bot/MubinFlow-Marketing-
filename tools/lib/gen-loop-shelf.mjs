@@ -6,6 +6,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fileHeldIn } from "./held-file.mjs";
 import { jobDir, usageContext } from "./usage.mjs";
 
 const sha = (v) => crypto.createHash("sha256").update(v).digest("hex");
@@ -73,6 +74,8 @@ export function shelfOf(job) {
     /** Where one run at a time is held; null where each run buys. */
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,
+    /** The Account Manager's row for a thing held, beside what was made. */
+    held: (row) => dir && fileHeldIn(dir, row),
     /** The counted call was never accepted: it is taken back. */
     tried: (entry) => log({ ...entry, tried: true }),
     /** { n bought over every run, filed: the newest filed thing }. */

@@ -31,9 +31,9 @@ export function verdictOf(text) {
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
 
-/** The seat's model in org/runtime.json. */
-export function modelOfSeat(seat) {
-  const m = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models?.[seat];
+/** The seat's model in org/runtime.json, or in the one at `file`. */
+export function modelOfSeat(seat, file = RUNTIME) {
+  const m = JSON.parse(fs.readFileSync(file, 'utf8')).models?.[seat];
   if (!m) throw new Error(`org/runtime.json has no model for ${seat}`);
   return m;
 }
@@ -63,8 +63,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
     rule: rule
       ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer))),
-    have: (who, t) => say(who, `${DATA} ${FORM.have}`,
-      dataOf({ ruling: t.answer })) });
+    have: ruleAndHave(say).have });
 }
 
 /** What one piece of work's talk keeps in a file, written after every

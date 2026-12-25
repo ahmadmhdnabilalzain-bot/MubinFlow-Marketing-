@@ -17,6 +17,7 @@ import { cutInto, fetchSheets, kindOf, referenceSheets, sameCounts }
 import { barFor } from './lib/sector-bar.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had,ruled } from './lib/had-testkit.mjs';
+import { dropper } from './lib/drop-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const put = (file, text) => {
@@ -248,3 +249,65 @@ test('a build changed after it passed is compared again', async () => {
   assert.deepEqual(await step(w, judge(2)), { ok: true });
   assert.equal(read(w.file).barCompare.length, 2);
 });
+
+/** Four runs of a weak site with a builder that does `plan`, the `at`-th
+ * call dropped once. */
+async function bounced(plan, at) {
+  const w = world();
+  const { calls, may } = dropper(at);
+  const told = [];
+  const threw = [];
+  const maker = async (c) => {
+    told.push(c.differences);
+    may('build');
+    if (plan[told.length - 1] === 'refuse') {
+      return { ok: false, code: 'failed', message: 'no' };
+    }
+    put(path.join(w.dir, 'build', 'index.html'), `<p>${told.length}</p>`);
+    return { records: [{ artifact: 'website-build', buildDir: 'build',
+      finished: `r${told.length}` }], doc: { envelope: { version: 1 },
+      body: {} } };
+  };
+  const flow = { main: async ([, file, rec]) => put(file, JSON.stringify({
+    ...read(file), records: [...read(file).records, read(rec)] })) };
+  const judged = judge(0);
+  const ask = async (q) => {
+    may(q.step);
+    return judged(q);
+  };
+  for (let n = 0; n < 4; n += 1) {
+    await barCompareStep({ file: w.file, jobNumber: 'J1', maker, flow,
+      deps: deps(w, ask) }).catch((e) => threw.push(e.message));
+  }
+  const rows = (read(w.file).approvals ?? []).filter((r) => r.kind === 'held');
+  const held = [...new Set(rows.map((r) => r.seat))].sort().join('+');
+  return { calls, told, rows: rows.length, held, threw };
+}
+
+for (const plan of [['refuse', 'new'], ['new', 'new']]) {
+  test(`bar ${plan.join(' then ')}: a drop at any call ends the same`,
+    async () => {
+      const want = await bounced(plan, 0);
+      assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
+      const bad = [];
+      for (let at = 1; at <= want.calls.n; at += 1) {
+        const got = await bounced(plan, at);
+        const { dropped } = got.calls;
+        const own = got.threw.filter((x) => !/dropped/.test(x));
+        // a repair that died may be charged: it is one of the two
+        // each seat that would be held is held, with no more notes; a
+        // repair that died may be charged and leave the builder held too
+        const same = got.told.length <= BAR_REPAIRS && (dropped === 'build'
+          ? want.held.split('+').every((s) => got.held.includes(s))
+          : got.held === want.held && got.rows <= want.rows
+            && got.told.length === want.told.length);
+        if (!same || own.length) {
+          bad.push(`call ${at} (${dropped}): built ${got.told.length} for ${
+            want.told.length}, held ${got.held}/${got.rows} for ${
+            want.held}/${want.rows} ${own[0] ?? ''}`);
+        }
+      }
+      assert.deepEqual(bad, [], `clean: ${want.held}/${want.rows}, ${
+        want.calls.n} calls`);
+    });
+}
