@@ -20,7 +20,8 @@ vi.mock("../../../tools/lib/gen-loop-config.mjs",
   () => ({ loopConfig: () => ({ reviewHold: { held: false } }) }));
 
 const page = async (service?: string) => (await hostReadBack({})).page({
-  client: "c1", order: "o1", corrections: [], keep: async () => {},
+  client: "c1", order: "o1", corrections: [], talks: [],
+  keep: async () => {},
   facts: { order: service === undefined ? {} : { service } } });
 
 beforeEach(() => { asked.length = 0; });
