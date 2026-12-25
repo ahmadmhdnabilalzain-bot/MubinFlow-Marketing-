@@ -32,15 +32,6 @@
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
   {
-    "file": "tools/lib/build-talk.mjs",
-    "line": "again: async (words, t) => {",
-    "reason":
-      "a handover goes as {event}; anything else is the maker's own reply" },
-  {
-    "file": "tools/lib/gap-handover.mjs",
-    "line": "again: (words) => say(researcher, 'answer',",
-    "reason": "the researcher's own reply; the strings are its task" },
-  {
     "file": "tools/lib/opening-talk.mjs",
     "line": "again: (words) => say(WRITER, 'answer',",
     "reason": "the writer's own reply; the strings are its task" },
@@ -74,11 +65,6 @@
     "line": "again: (_open, t) => mend(run, t),",
     "reason": "The turn is the seat's mended lines." },
   {
-    "file": "tools/lib/talk-seats.mjs",
-    "line": "again: mend, ...up, act: mend, save, spent });",
-    "reason":
-      "mend() files a code fact as an event; the words are the maker's own" },
-  {
     "file": "tools/lib/make-signoff.mjs",
     "line": "round: 1, done: true, talks: [],",
     "reason":
@@ -98,14 +84,5 @@
   {
     "file": "tools/lib/social-directions.mjs",
     "line": "await received(talks, {",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
-    "file": "tools/lib/wish-checks.mjs",
-    "line":
-      "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
-    "reason": "The turn is the writer's own piece, nothing added." },
-  {
-    "file": "tools/lib/wish-checks.mjs",
-    "line": "again: async (words) => set(await mend(cur, [...why, words])),",
-    "reason": "It returns the writer's mended piece alone." }
+    "reason": "settle runs `again` where the ruling does not stand." }
 ]
