@@ -91,9 +91,6 @@ export function designBuildProblems(step, rec, order) {
 /** Why a recorded motion choice is refused. */
 export function motionChoiceProblems(choice, order) {
   const out = [];
-  if (!list(order?.picks).length) {
-    out.push('motion: the pick comes before the choice of motion');
-  }
   if (!MOTIONS.includes(choice?.motion)) {
     out.push(`motion: "${choice?.motion}" is not live-3d, film or made-3d`);
   }

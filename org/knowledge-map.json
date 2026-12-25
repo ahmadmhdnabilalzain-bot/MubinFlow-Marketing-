@@ -3191,6 +3191,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/old-ways.json",
+   "why": "the searches a test runs for what an owner order replaced"
+  },
+  {
    "match": "org/talk-channels.json",
    "why": "the list of talk channels between agents: data a gate reads"
   },
