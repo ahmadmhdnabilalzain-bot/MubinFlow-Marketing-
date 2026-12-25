@@ -22,6 +22,18 @@ for (const [artifact, client] of [['measurement-plan', false],
     } else assert.ok(got.order.signed.includes(artifact));
   });
 
+  test(`${artifact}: a run lost at the asker: asked next, not rewritten`,
+    async () => {
+      const o = await ruledOrder(artifact);
+      const first = run(o, 'die', artifact);
+      assert.ok(!first.talk.acted);
+      const got = run(o, 'yes', artifact);
+      assert.equal(of(got, 'ruled-').length, 0, JSON.stringify(got.step));
+      assert.equal(of(got, 'used-check').length, 1);
+      assert.ok(got.talk.acted, JSON.stringify(got.order.waits));
+      assert.deepEqual(against(got.order.talks, `${artifact}@2`), []);
+    });
+
   test(`${artifact}: unchanged, it stays off the signed list`, async () => {
     const o = await ruledOrder(artifact);
     const got = run(o, 'same', artifact);
