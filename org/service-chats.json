@@ -50,36 +50,6 @@
       "launch": true,
       "open": true,
       "intake": "paid-social"
-    },
-    {
-      "id": "ugc",
-      "name": {
-        "en": "UGC"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
-    },
-    {
-      "id": "photography",
-      "name": {
-        "en": "Photography"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
-    },
-    {
-      "id": "videography",
-      "name": {
-        "en": "Videography"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
     }
   ]
 }

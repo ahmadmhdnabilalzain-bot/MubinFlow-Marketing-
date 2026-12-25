@@ -60,10 +60,6 @@ describe("the guard on a change request", () => {
         message: expect.stringContaining("/client/chat?service=logo") });
     }
   });
-  it("says a later service is coming later, with no link", async () => {
-    const r = await ask("askChange", "We also want photography");
-    expect(r).toMatchObject({ ok: false, code: "coming-later" });
-  });
   it("puts a fact right at once and never uses a round", async () => {
     const r = await ask("askChange", "Our phone number is 050 111 2222");
     expect(r).toMatchObject({ ok: true });

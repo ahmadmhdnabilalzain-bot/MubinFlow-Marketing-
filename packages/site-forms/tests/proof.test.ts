@@ -1,11 +1,11 @@
 // The live proof (4kg): a Sharjah bakery's contact form, English and
-// Arabic, submitted through the real CRM and email connectors, each on
-// its recorded stand-in door. It prints what each door received. Set
+// Arabic, submitted through the real CRM connector and the plain mail
+// door, each on its recorded stand-in. It prints what each door received. Set
 // FORMS_PROOF_OUT to a file to write it; otherwise it only asserts.
 import { writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { FormSpec, renderBlock } from "../src";
-import { DOMAIN, json, post, spec, upsertOk, world } from "./kit";
+import { json, post, spec, upsertOk, world } from "./kit";
 
 const out: string[] = [];
 /** Lines of at most 78 characters: by word, else hard at 78. */
@@ -34,8 +34,8 @@ it("one enquiry through the CRM door and the mail door", async () => {
   const s = FormSpec.parse(spec());
   say("rv-site-forms: form block and submit handler, live scenario");
   say("Form: contact, client demo-bakery (made up), destination both");
-  say("Doors: HubSpot connector on a recorded door; Mailgun connector on "
-    + "a recorded door");
+  say("Doors: HubSpot connector on a recorded door; plain mail door on a "
+    + "recorded send");
   say(); say("1. The block, Arabic (right to left), opening");
   say(renderBlock(s, "ar").slice(0, 220));
   const w = await world();
@@ -45,12 +45,9 @@ it("one enquiry through the CRM door and the mail door", async () => {
   const hub = JSON.parse(dec(w.crm.posts()[0]?.body));
   say("  HubSpot received (upsert on email):");
   shown(hub.inputs[0].properties);
-  const m = w.mail.posts().find((r) => r.url.endsWith("/messages"));
-  const mine = dec(m?.body);
-  say("  Mailgun received a note for orders@demobakery.example from "
-    + `hello@${DOMAIN}; body follows`);
-  for (const l of (mine.match(/name="text"\r\n\r\n([\s\S]*?)\r\n--/)?.[1]
-    ?? "").split("\n")) say("    | " + l.trim());
+  const n = w.mail.sent[0]!;
+  say(`  The mail door was given a note for ${n.to}; body follows`);
+  for (const l of n.text.split("\n")) say("    | " + l.trim());
   expect(a.ok).toBe(true);
   say(); say("3. An Arabic enquiry, a different person");
   const b: any = await w.form.submit(post({ lang: "ar", name: "هدى القاسمي",
@@ -74,8 +71,7 @@ it("one enquiry through the CRM door and the mail door", async () => {
   shown(h.hold);
   expect(h.code).toBe("held");
   say(); say("Doors touched: HubSpot " + w.crm.posts().length
-    + " write(s) for 3 accepted sends; Mailgun "
-    + w.mail.posts().filter((r) => r.url.endsWith("/messages")).length
+    + " write(s) for 3 accepted sends; mail door " + w.mail.sent.length
     + " note(s). Nothing is stored by the handler.");
   if (process.env["FORMS_PROOF_OUT"]) {
     writeFileSync(process.env["FORMS_PROOF_OUT"], out.join("\n") + "\n");

@@ -31,7 +31,6 @@ const BOXES: Record<string, [number, string[]]> = {
   "components/client/site-documents.tsx": [1,
     [WEB + "server/client-docs.ts"]],
   "components/client/help-widget.tsx": [1, [SVC + "help-ticket.ts"]],
-  "components/join/talent-form.tsx": [1, [WEB + "app/join/actions.ts"]],
   "app/support/form.tsx": [1, [SVC + "support-entry.ts"]],
   "app/client/job/[job]/concepts/page.tsx": [2,
     [WEB + "server/data/mine-concepts.ts"]],

@@ -27,7 +27,7 @@ describe("the intake chat's lists", () => {
     expect(org.scenarios).toEqual([...MARKETING_INTAKE_SCENARIOS]);
     expect(org.floor).toBeUndefined();
   });
-  it("every service of org/services.json that is ordered or coming "
+  it("every service of org/services.json that is ordered "
     + "has a question set, and nothing else has one", () => {
     const skip = ["always"];
     const ids = json("org/services.json").services.map(

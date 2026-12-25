@@ -1,8 +1,4 @@
 import { describe, expect, it } from "vitest";
-import {
-  marketingUgcAcceptClock, marketingUgcDeliverClock,
-} from "../../src/marketing/ugc-clocks";
-import { marketingUgcSilent } from "../../src/marketing/ugc-rules";
 import { marketingBackSchedule }
   from "../../src/marketing/schedule-back";
 import { marketingBuildItems } from "../../src/marketing/agency-items";
@@ -11,24 +7,6 @@ import {
 } from "../../src/marketing/agency-load";
 import { marketingFlowFigures } from "../../src/marketing/agency-flow";
 import { marketingWeekBehind } from "../../src/marketing/figures-path";
-
-describe("the creator clocks count Dubai days", () => {
-  // 20:30 UTC on Thursday is already Friday in Dubai.
-  const offeredAt = "2026-12-10T20:30:00.000Z";
-  it("does not warn a day early", () => {
-    // Friday, Monday, Tuesday: two working days after Friday.
-    expect(marketingUgcAcceptClock({ offeredAt, earlierStrikes: 0,
-      now: "2026-12-15T08:00:00.000Z" }).action).toBe("wait");
-    expect(marketingUgcSilent({ acceptedAt: offeredAt,
-      now: "2026-12-15T08:00:00.000Z" })).toBe(false);
-    expect(marketingUgcSilent({ acceptedAt: offeredAt,
-      now: "2026-12-16T08:00:00.000Z" })).toBe(true);
-  });
-  it("still takes a plain date as it is", () => {
-    expect(marketingUgcDeliverClock({ startedAt: "2026-12-07",
-      now: "2026-12-15", earlierStrikes: 0 }).action).toBe("next-creator");
-  });
-});
 
 describe("a milestone", () => {
   it("starts and ends on one day, never after the due date", () => {

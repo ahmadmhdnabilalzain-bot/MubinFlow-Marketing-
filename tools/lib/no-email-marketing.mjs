@@ -8,17 +8,8 @@ import path from 'node:path';
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url)
   .pathname), '../..');
 
-/** Where the campaign sender (packages/connect-email) may be named: the
- * vendor table (off without its key), its ledger type, and the tool
- * host's message door; no order kind, runner step, queue or app file. */
-export const CONNECT_OK = [
-  'packages/host-prod/src/vendors.ts',
-  'packages/host-prod/src/ledger.ts',
-  'packages/host-prod/src/messages-part.ts',
-  // a type-only door: an enquiry note to the client's own mailbox, one
-  // message each, wired to no order kind or runner step
-  'packages/site-forms/src/inbox.ts',
-];
+/** The campaign sender is gone from the repository: nothing may bring
+ * it back under its old names. */
 const CONNECT = new RegExp('marketing-connect-email|createEmailConnector'
   + '|vendors\\.email\\b');
 /** Ids that name a campaign, a newsletter or a bulk send. */
@@ -46,7 +37,7 @@ const walk = (root, dir, out = []) => {
 export function sourceFiles(root = ROOT) {
   const out = [];
   for (const p of fs.readdirSync(path.join(root, 'packages'))) {
-    if (p !== 'connect-email') walk(root, `packages/${p}/src`, out);
+    walk(root, `packages/${p}/src`, out);
   }
   return walk(root, 'apps/web/src', out);
 }
@@ -67,12 +58,12 @@ export function servicesProblems(services) {
   return out;
 }
 
-/** `files` maps path to text. The campaign sender is named nowhere but
- * where it is allowed, and no step or kind is a campaign or a bulk send. */
+/** `files` maps path to text. No file names a campaign sender, and no
+ * step or kind is a campaign or a bulk send. */
 export function wiringProblems(files) {
   const out = [];
   for (const [f, text] of Object.entries(files)) {
-    if (CONNECT.test(text) && !CONNECT_OK.includes(f)) {
+    if (CONNECT.test(text)) {
       out.push(`${f}: wires the campaign sender (connect-email)`);
     }
     if (/runner-steps|queue\.ts|worker-service\/src|order-machines/

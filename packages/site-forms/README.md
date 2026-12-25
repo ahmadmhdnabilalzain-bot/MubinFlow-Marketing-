@@ -2,8 +2,8 @@
 
 A form for a client's built site, and the handler that takes what a
 visitor sends to the client's own CRM or inbox. It uses
-`packages/connect-crm` and `packages/connect-email` through their
-ports and keeps nothing itself.
+`packages/connect-crm` and a plain mail door, both behind ports, and
+keeps nothing itself.
 
 ## Parts
 
@@ -23,8 +23,8 @@ ports and keeps nothing itself.
   seconds, opened over a day ago, more than one link, markup in the
   name or message.
 - `createFormHandler(spec, doors).submit(post)` (`src/submit.ts`).
-- `emailInbox(email, config)` (`src/inbox.ts`): the mail door over the
-  email connector.
+- `plainInbox(send)` (`src/inbox.ts`): the mail door over any send the
+  host has.
 
 ## What `submit` does, in order
 
@@ -69,18 +69,14 @@ carries the visitor's words.
 
 ## The mail door: what to know
 
-The email connector sends marketing mail only: each recipient needs a
-consent record, the domain must be verified, a stop link is needed and
-a weekly cap per address (at most 14) applies. `emailInbox`
-sends the note to the client's own mailbox with the client's written
-authorisation as the record, the list source `own-signups` (the nearest
-allowed value), all-day hours and the cap at 14. So a client's mailbox
-takes at most 14 notes a week through this door; the 15th is a named
-hold (`weekly-cap-reached`). A plain transactional send on the email
-connector would remove that limit; it is the lead's call.
+One plain note to the client's own mailbox: no list, no campaign, no
+template. The door keeps nothing, so acting once per key is the
+transport's job. The platform host stores each note once per key;
+Cloudflare's `send_email` has no key, so a resend there can arrive
+twice.
 
 ## Not here
 
-No live account: the doors are the connectors' recorded stand-ins in
-tests. The runtime block that sets the ids needs a browser; a visitor with
+No live account: the doors are recorded stand-ins in tests. The runtime
+block that sets the ids needs a browser; a visitor with
 scripts off is refused as `invalid-input`.

@@ -1,6 +1,6 @@
-// The landing page build to a made picture: the generation plan of its
-// key may start from the build in progress; the plan written and signed,
-// the web developer's `media_make` is accepted.
+// From the landing page build to a picture: the generation plan of the
+// same key may start from the build in progress; the plan written and
+// signed, the web developer's `media_make` is accepted.
 import { describe, expect, it } from "vitest";
 import {
   marketingCanStart,

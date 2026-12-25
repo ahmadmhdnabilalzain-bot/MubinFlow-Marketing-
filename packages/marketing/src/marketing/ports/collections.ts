@@ -43,7 +43,7 @@ import {
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFirstShotRecord,
   MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
-  MarketingPaidRequest, MarketingUgcRequest, MarketingUgcStrike,
+  MarketingPaidRequest,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
@@ -74,7 +74,6 @@ import {
   MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
-  MarketingTalent,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -198,12 +197,6 @@ export const MARKETING_COLLECTIONS = {
   // A standalone service paid in advance (LEDGER 4dw, 4ea).
   "service-order": def(MarketingServiceOrder, (r) => r.id),
   "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
-  "ugc-request": def(MarketingUgcRequest, (r) => r.id),
-  // Outside talent who signed up (LEDGER 4wc); held under the
-  // operator's own client, never orderable by a client.
-  talent: def(MarketingTalent, (r) => r.id, true),
-  "ugc-strike": def(MarketingUgcStrike, (r) => `${r.creator}/${r.request}`,
-    true),
   "service-price": def(MarketingServicePrice,
     (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public

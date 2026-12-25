@@ -169,6 +169,18 @@ describe("the host and the recommendation", () => {
       expect(said(a)).toMatch(/prices search at AED 137.72 a month; the/);
       expect(said(a)).toMatch(/owner's price is AED 1500.00/);
     });
+  it("refuses a service the table does not price: no price (4ml)",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].services.push({ service: "website",
+          workId: "website-month", name: "Website care",
+          priceForPeriod: "69.78" });
+      })));
+      expect(said(a)).toMatch(/website has no price: the owner sets it/);
+    });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");
     await signAll(r);
@@ -367,8 +379,7 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     const host = await r.run("ppc-specialist", "campaign-build");
     const a = ask(await host.call("release_request", { client: CLIENT,
-      action: "spend-above-envelope-or-add-channel",
-      summary: "More than planned",
+      action: "pay-for-service", summary: "Pay for it",
       amount: "10.00" }));
     expect(said(a)).toMatch(/no budget is entered yet/);
   });
