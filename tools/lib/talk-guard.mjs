@@ -58,6 +58,18 @@ export function namesOf(tree, file, read) {
 }
 
 const worded = (s) => /\p{L}{2,}/u.test(s);
+// an event that tells what a seat did or holds is that seat's speech
+const SEAT = /\bI\b|\b(agreed|confirmed|accepted)\b/iu;
+const speaks = (s) => SEAT.test(s);
+/** `{ event }` with no words of anyone's beside it: a fact of code. */
+const bare = (n) => n.properties.length > 0
+  && n.properties.every((p) => p.key && keyOf(p) === 'event');
+const textOf = (n) => (['StringLiteral', 'TemplateElement']
+  .includes(n.type) ? n.value.raw ?? n.value : null);
+// what hands its argument on as text
+const TURNS = ['String', 'JSON.stringify'];
+const calleeOf = (n) => (n.object
+  ? `${calleeOf(n.object)}.${n.property?.name}` : n.name);
 function returns(n) {
   const out = [];
   each(n, (x) => {
@@ -65,7 +77,8 @@ function returns(n) {
   });
   return out;
 }
-/** What of `n` can end up in the words said. */
+/** What of `n` can end up in the words said. A lone small word after the
+ * first names a field: it is not said. */
 function parts(n, names) {
   const own = (x) => (names.has(x) ? [names.get(x)] : []);
   switch (n.type) {
@@ -82,23 +95,38 @@ function parts(n, names) {
       if (['join', 'split', 'replace'].includes(n.callee.property?.name)) {
         return [n.callee.object];
       }
-      // a lone small word handed to a call names a field: it is not said
-      return [...own(n.callee.name), ...n.arguments.filter((a) =>
-        !(a.type === 'StringLiteral' && /^[a-z-]+$/.test(a.value)))];
+      return [...own(n.callee.name), ...n.arguments.filter((a, i) =>
+        (i === 0 && TURNS.includes(calleeOf(n.callee)))
+        || !(a.type === 'StringLiteral' && /^[a-z-]+$/.test(a.value)))];
     case 'ArrowFunctionExpression': case 'FunctionExpression':
       return [n.body];
     case 'BlockStatement': return returns(n);
     default: return kids(n);
   }
 }
-/** True where the code itself wrote some of these words. */
-export function written(n, names, seen = new Set()) {
+/** True where `test` holds for a text of the code that `n` can say.
+ * `strict`: an event counts as words too. */
+function found(n, names, test, strict, seen = new Set()) {
   if (!n || seen.has(n)) return false;
   seen.add(n);
-  if (n.type === 'StringLiteral') return worded(n.value);
-  if (n.type === 'TemplateElement') return worded(n.value.raw);
-  return parts(n, names).some((c) => written(c, names, seen));
+  const text = textOf(n);
+  if (text !== null) return test(text);
+  if (!strict && n.type === 'ObjectExpression' && bare(n)) {
+    return n.properties.some((p) => found(p.value, names, speaks, true,
+      seen));
+  }
+  return parts(n, names).some((c) => found(c, names, test, strict, seen));
 }
+/** True where the code itself wrote some of these words. */
+export const written = (n, names, strict = false) => found(n, names,
+  worded, strict);
+
+/** A question: nothing was handed over, so an event answers nothing. A
+ * spread may hand over, and the talk rule refuses the event at the run. */
+const onQuestion = (n, m) => m.has('channel') && m.has('opener')
+  && !['event', 'answer', 'handed', 'handedOver', 'fact']
+    .some((k) => m.has(k))
+  && !n.properties.some((p) => p.type === 'SpreadElement');
 
 /** A talk's settings, whole or partly spread in from elsewhere. */
 const isSpec = (n, m) => (m.has('channel') && (m.has('opener')
@@ -124,13 +152,18 @@ export function saidByCode(tree, names) {
     if (n.type !== 'ObjectExpression') return;
     const m = propsOf(n);
     for (const k of turnKeys(n, m)) {
-      if (m.has(k) && written(m.get(k), names)) {
+      const strict = k === 'again' && onQuestion(n, m);
+      if (m.has(k) && written(m.get(k), names, strict)) {
         out.push([m.get(k).loc.start.line, `${k} is code's words`]);
       }
     }
   });
   return out;
 }
+
+// printing reads nothing: the talk goes on to what holds the print
+const printed = (n) => /^(console\.|process\.std(out|err)\.write$)/
+  .test(calleeOf(n.callee) ?? '') || TURNS.includes(calleeOf(n.callee));
 
 const WRAPS = ['AwaitExpression', 'ArrowFunctionExpression',
   'CallExpression', 'ReturnStatement', 'BlockStatement'];
@@ -141,7 +174,8 @@ function dropped(up) {
     if (up[i].type === 'ExpressionStatement') return true;
     // handed to another call, it is read; a thunk handed over is not
     if (up[i].type === 'CallExpression' && up[i + 1]
-      && up[i + 1].type !== 'ArrowFunctionExpression') return false;
+      && up[i + 1].type !== 'ArrowFunctionExpression'
+      && !printed(up[i])) return false;
     if (!WRAPS.includes(up[i].type)) return false;
     // a function with a name hands its value to whoever calls it
     if (up[i].type === 'ArrowFunctionExpression'
