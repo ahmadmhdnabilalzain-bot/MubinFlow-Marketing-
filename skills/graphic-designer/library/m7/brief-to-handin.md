@@ -26,10 +26,8 @@ client's licences (see the pack's design deliverable template).
    when the blurred thumbnail shows groups and one figure.
 4. Set type; if variable, name the instances ([variable fonts](
    variable-fonts.md)). Done when the Arabic range is tested.
-5. If it goes to a press: the spec, three quotes the client
-   collects and the permit pack ([UAE print and
-   sign](uae-print-and-sign-market.md)). Done when lead time is counted back
-   from the date.
+5. If it goes to a press: the spec and three quotes the client
+   collects. Done when lead time is counted back from the date.
 6. If the client lacks Adobe: pick the tool by file chain ([tools](
    adobe-affinity-and-image-tools.md)). Done when the Arabic test
    paragraph is shown.

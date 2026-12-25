@@ -87,9 +87,7 @@ creation and `eleven_v4_turbo` for low latency [S28]. For marketing:
    cannot name a language [S2].
 3. Two or more speakers in one file: dialogue endpoint, see
    [dialogue.md](dialogue.md).
-4. Live phone or agent audio: `eleven_v4_turbo` or Flash; not a service
-   we sell.
-5. The adapter offers no Flash model; a number-heavy line goes on
+4. The adapter offers no Flash model; a number-heavy line goes on
    `eleven_v4` with the numbers written as words [S1][S8].
 
 ## Regions

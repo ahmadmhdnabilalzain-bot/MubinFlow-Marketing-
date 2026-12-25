@@ -1974,21 +1974,22 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"fe93398405",
+   "hash":"d1ba54e0a3",
    "tags":[
-   "client","films","shot","tools","brief","captions","edit","every"
+   "films","client","shot","tools","brief","captions","edit","every"
   ],"sections":[
    [1,1,"Playbook: script, storyboard and edit a video, end to e…"],
    [6,2,"Trigger"],
    [16,2,"What the agent can and cannot do"],
    [29,2,"Steps"],
-   [62,2,"Decision points"],
-   [72,2,"Failure modes"],
-   [79,2,"Worked mini-example"],
-   [91,2,"Platform facts for the direction (read 2026-12-14)"],
-   [100,2,"Advanced method: the shot-list priority"],
-   [107,2,"Traps"],
-   [116,2,"Choosing (additional)"]
+   [62,2,"The client's person on camera"],
+   [76,2,"Decision points"],
+   [86,2,"Failure modes"],
+   [93,2,"Worked mini-example"],
+   [105,2,"Platform facts for the direction (read 2026-12-14)"],
+   [114,2,"Advanced method: the shot-list priority"],
+   [121,2,"Traps"],
+   [130,2,"Choosing (additional)"]
   ]},
   {"file":
    "generated-film-for-reels.md",

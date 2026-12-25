@@ -7,6 +7,7 @@ Read when planning or judging the light of a shot: where the shoot
 happens, what time, which window, which lamp, what to ask a client
 who has only a phone. The agent writes the light plan; a person sets
 it up. Framing is in [framing-composition.md](framing-composition.md).
+Phone settings that hold exposure: [phone-shooting.md](phone-shooting.md).
 
 Verified: 2026-12-06
 
@@ -95,7 +96,8 @@ same shot. [judgment]
   [judgment]
 - Keep the light on the face the same across cuts. A person who is
   warm in shot one and green in shot two needs one white balance set
-  (Apple lists a Lock White Balance setting for video [S27]).
+  ([phone-shooting.md](phone-shooting.md) locks it; Apple lists a
+  Lock White Balance setting for video [S27]).
 - Gold, cream and tan wall colours reflect and tint skin; frame
   against a neutral wall or move the subject a metre away.
 - The colour pass is in the edit: the `video-editing` pack. Say in

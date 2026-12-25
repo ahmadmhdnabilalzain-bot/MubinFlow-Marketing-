@@ -185,32 +185,6 @@ Expected: A stranger makes a card, a post and a slide with only the guide; each
 
 File: brand-guidelines-authoring.md
 
-### Q28
-Level: senior. What does Dubai Municipality's October 2026 guideline cover, and
-what was read?
-
-Expected: Written content, images, logos, animations, promotional displays and
-  interactive elements; only the news page was read, not the full text.
-
-File: uae-print-and-sign-market.md
-
-### Q29
-Level: senior. What must a sign's artwork pack carry for a permit?
-
-Expected: Scaled coloured drawing with height, width and depth, material spec
-  and cross-section, a mock-up on the site, and confirmed wording.
-
-File: uae-print-and-sign-market.md
-
-### Q30
-Level: expert. Selection. Two quotes: '3 days' from one vendor and '5 working
-days from signed proof' from another. How compare?
-
-Expected: Only the second is comparable; ask the first for a lead time from
-  signed proof, in house or outsourced, and the proof type.
-
-File: uae-print-and-sign-market.md
-
 ### Q31
 Level: expert. Selection. A client has no Adobe licence but a printer asking for
 native files. Which tool route?

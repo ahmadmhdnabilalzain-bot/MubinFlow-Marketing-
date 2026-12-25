@@ -161,4 +161,4 @@ The client sends their own clip for an ad. When does the agent refuse it?
 Expected answer: Out of focus at the key moment, faces in shadow, speech
 unintelligible, wrong orientation, under about 1080p, or a person shown
 without a consent form on file. [judgment]
-File: `quality-checklist.md`
+File: `phone-shooting.md`

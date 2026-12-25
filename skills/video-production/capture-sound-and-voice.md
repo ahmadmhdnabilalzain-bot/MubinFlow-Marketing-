@@ -6,7 +6,8 @@ directing a presenter or voice talent. The agent writes the audio
 plan and the direction notes and reads text, levels and transcripts;
 a person records and listens. Mixing, dialogue clean-up, loudness and
 sound design are in the `video-editing` pack. Music and licensing:
-[music-and-sound.md](music-and-sound.md). Synthetic voices: the
+[music-and-sound.md](music-and-sound.md). Phone audio basics:
+[phone-shooting.md](phone-shooting.md). Synthetic voices: the
 `media-generation` pack (`voice.md`, `voice-arabic.md`) and
 [ai-video.md](ai-video.md). Voice consent:
 [permits-and-consent.md](permits-and-consent.md).
