@@ -10,6 +10,8 @@ import os from "node:os";
 import path from "node:path";
 import { register } from "tsx/esm/api";
 import { openMakeHost, runStep } from "./lib/make-host.mjs";
+import { modelOfAgent }
+  from './lib/agent-model.mjs';
 import { startApp } from
   "../packages/web-capture/tests/fixtures/walk-app.mjs";
 
@@ -106,7 +108,7 @@ async function main(target, out) {
     name: "loop-intake-chat", artifact: "client-brief", version: 1,
     period: "2026-12-01-30d", todo, jobNumber: "INT-walk-live",
     service: "website", runsDir: path.join(dir, "runs") },
-  { model: "claude-sonnet-5-6", jobsRoot: dir });
+  { model: modelOfAgent("client-onboarding"), jobsRoot: dir });
   fs.mkdirSync(out, { recursive: true });
   const kept = await save(w, out);
   const calls = res.events.filter((e) => e.kind === "tool")

@@ -547,52 +547,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4fy: The intake agent leads clients who are not marketers (owner, 13 Dec) | -
   **Owner**: most clients are not marketing experts. Asked "motion graphics,
   carousels or static pictures?", many will not answer usefully.
-- 4fz: Ask whether the client needs real footage or photos and has them; offer
-  no shoot until enough talent is registered. Without real footage, make the
-  content from what the client has (website, menu, photos). Think as a real
-  marketing agency would for every such case. When shoots open, a shoot is
-  charged as stated on top of the package, not x 5. (Replaced in part by 4gc,
-  4wc.)
-- 4ga: UGC: a creator network inside the app (owner, 13 Dec) | - **Owner**:
-  user-generated content needs real people reviewing the product on camera. The
-  app gets a sign-up for content creators: their social accounts, their prices
-  for every option (a 30-second review reel, a story only, and so on), age,
-  nationality, availability, postal address (the client ships the product to
-  them) and IBAN. Followers and average engagement are read from their profiles.
-  This builds a creator database. - **Owner**: a client who ticks UGC chooses by
-  groups: follower bands (1,000-5,000, 5,000-10,000, 10,000-20,000,
-  20,000-50,000, 50,000-100,000 and up), nationality and other criteria; the
-  price shown changes with the band. The client picks how many reviews, pays,
-  and the chosen creators' addresses and availability go to the client,
-  automatically. - **Owner** (13 December): nationality stays a filter, as well
-  as language.
-- 4gb: UGC: services, the chat, deadlines and payouts (owner, 13 Dec) | -
-  **Owner**: the client may sell a service (a clinic, say), not a product: then
-  nothing is shipped; the creator books a visit. Client and creator agree the
-  date and how it will go in a chat inside the app that the agency monitors and
-  keeps (owner's answer: in-app chat only; phone numbers and emails are not
-  exchanged). - **Owner**: a creator who does not respond within 3 working days:
-  the client is refunded in full; the creator gets a first warning; a second
-  time, a ban from working with the agency. (This full refund is the one
-  exception to the no-refund rule.) - **Owner**: the UAE advertiser permit is
-  uploaded at sign-up; no sign-up without it. - **Owner** (answer, 13 December):
-  no advance to the creator. The agency holds the client's money. The job goes
-  to several matching creators in the chosen group; the first to accept gets it.
-  Once the content is done and posted, an agent verifies it, then the creator is
-  paid. Creators sign up for clips of up to one minute (not a fixed 30 seconds).
-  - **Owner**: the agency sends every creator a standard UGC brief (dress,
-  make-up where it fits, set-up, how to shoot), written by the agency as the
-  expert.
-- 4gc: Photographers and videographers sign up too (owner, 13 Dec) | -
-  **Owner**: the platform is fully automated, so photographers and videographers
-  sign up like UGC creators. An agent asks them every question needed for the
-  agency to know their prices for any client request. Each uploads sample photos
-  and videos by category; clients see that work on the platform, choose the
-  shooter they like, and the same procedure as UGC follows (4ga, 4gb). -
-  **Owner** (answer, 13 December): the agency's margin on a shoot is a fixed 20%
-  of the shooter's own price. This replaces the fixed AED 2,000 and 4,000 of
-  4fz, which stay only as the agent's sanity check on a quote. The UGC tiers of
-  4ga are unchanged.
 - 4gd: The exams are a job interview; finish them fast (owner, 13 Dec) | -
   **Owner**: an exam is the interview a senior human would sit for the role the
   agent holds: what it knows and how it uses that knowledge, without searching
@@ -789,9 +743,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   platform"
 - 4ho: Offer no WhatsApp marketing for now; Meta's message fees are the client's
   own. (Replaced in part by 4qt, 4ro, 4ru, 4vf, 4un, 4rz.)
-- 4hp: Outside talent: their price plus 20% (owner, 14 Dec) | - **Owner**: UGC
-  creators, photographers, videographers and any other outside talent: whatever
-  their price, the agency adds 20%. That is the whole rule.
 - 4hq: Run paid ads management as one service, daily comment and DM replies
   included. (Replaced in part by 4ro.)
 - 4hr: Offer no email marketing; reply to comments and DMs the moment they
@@ -1304,10 +1255,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4np: Every client page has a help widget: "I'm stuck" and "raise a complaint",
   each opening a ticket on the job with the page, the step and the client's
   words; complaints follow the complaint rules. (Replaced in part by 4rz.)
-- 4nq: "for ugc the client can share a common request as per the criteria he
-  needs so after who ever approves, then the client payment will be released
-  otherwise it will be reversed". Meaning: the client posts one open request
-  with their criteria to all matching creators.
 - 4nr: Sell per job and as our packages, with no cheap entry plan. A monthly
   package is one order per month, billed monthly and paid in full in advance
   (4uo). (Replaced in part by 4uo, 4vf.)
@@ -1614,11 +1561,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4rv: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- 4rw: Five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation and scheduling;
-  SEO, GEO and related services; paid ads campaign management. Each has its own
-  chat (4rk). UGC, photography and videography launch later, after a talent
-  recruiting campaign. (Replaced in part by 4un.)
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -2042,9 +1984,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4wb: 4K (4vz) does not block the launch. Self-serve logo generators (pick
   styles, see many logos, edit in a browser editor, unlimited changes) are not a
   service we sell: those rival rows are an exception, not a gap.
-- 4wc: the launch app has the talent sign-up for UGC creators (4ga, 4gb) and for
-  photographers and videographers (4gc); talent can register. Clients cannot
-  order UGC, influencer or shoot work until enough talent is registered (4so).
 - 4wd: we offer no edit-any-time-in-an-app feature and no studio brief or
   meetings; those rival rows are an exception, not a gap.
 - 4wf: No client can choose a 4K export; the export question names no 4K, and an
@@ -2891,8 +2830,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
   videos, 6 and 6 when they do not choose.
 - 5dk: the service is named "Paid ads management" wherever a client or an agent
-  reads it. It covers Meta (Facebook and Instagram), TikTok, Snapchat, LinkedIn,
-  X, Reddit, and Google with YouTube, each able to build a campaign, paused. No
+  reads it. It covers Meta (Facebook, Instagram), TikTok, Snapchat, LinkedIn, X,
+  Reddit, and Google with YouTube, each able to build a campaign, paused. No
   Pinterest ads.
 - 5dl: every task in the code has one named agent as its owner, or it is
   deleted; a test over the whole list fails when one has none. The three tasks
