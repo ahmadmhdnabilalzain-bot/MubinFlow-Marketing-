@@ -19,7 +19,7 @@ const spoken = (i) => ({
   consult: { stance: 'approve', reasons: ['the tone holds'] },
   answer: { words: 'I cut what I could; the rest carries the offer.' },
   confirm: { settled: true, words: 'I take the decision.' },
-  rule: { words: 'Use the shorter line.' },
+  rule: { stands: true, words: 'Use the shorter line.' },
   have: { confirmed: true, words: 'I have the ruling.' } }[i.kind]);
 
 /** `by[seat]` answers that seat's reviews in turn, then repeats. */

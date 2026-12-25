@@ -16,12 +16,13 @@ import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
 import { fileBeat as templatesFile } from "./templates-beat.mjs";
 import { fileBeat as interfaceFile } from "./interface-beat.mjs";
+import { ruled } from './lib/had-testkit.mjs';
 
 const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const kinds = (t) => t.turns.map((x) => x.kind);
 const yes = JSON.stringify({ settled: true, words: "Mended." });
 const no = JSON.stringify({ settled: false, words: "Still bent." });
-const STOP = '{"proceed":false,"words":"Send it to our own team."}';
+const STOP = ruled('Send it to our own team.', false);
 const judged = (c) => c.task.includes("--- the made thing ---");
 const review = (c, faults) => JSON.stringify({ adjustments: faults,
   checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) });
@@ -71,7 +72,7 @@ test("B: three rounds, never a third make, then the manager rules",
 
 test("B: a ruling to proceed keeps the made thing", async () => {
   const m = await make(() => no,
-    () => '{"proceed":true,"words":"Use it."}');
+    () => ruled('Use it.'));
   assert.equal((await m.run).content, "made");
 });
 

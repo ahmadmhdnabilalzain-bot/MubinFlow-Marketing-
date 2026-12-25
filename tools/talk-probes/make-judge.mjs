@@ -6,6 +6,7 @@ import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel, job } from '../lib/gen-loop-testkit.mjs';
 import { openGate } from '../lib/pre-make.mjs';
+import { ruled } from '../lib/had-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
 const review = (c) => JSON.stringify({ adjustments: judged(c)
@@ -21,7 +22,7 @@ async function run(confirm, proceed) {
     model: counted(fakeModel({ review, confirm,
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
-      rule: () => JSON.stringify({ proceed, words: 'as ruled' }) })),
+      rule: () => ruled('as ruled', proceed) })),
     part: { save: (p) => { filed = p.record; }, done: () => {} },
     render: async () => ({ content: 'made', model: 'm',
       files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
