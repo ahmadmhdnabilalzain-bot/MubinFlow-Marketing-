@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { hearConcept } from './lib/concept-talk.mjs';
+import { previewTalk } from './lib/preview-talk.mjs';
 
 const at = (version, headline) => ({ record: { envelope: { version },
   body: { landingConcepts: [{ headline }] } } });
@@ -34,4 +35,14 @@ test('the review talk: managing director against the maker', async () => {
   const by = (kind) => t.turns.find((x) => x.kind === kind).text;
   assert.match(by('answer'), /"headline":"Second"/);
   assert.match(by('confirm'), /I take the new five\./);
+});
+
+test('a preview ruling is handed back to the run', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
+  const ask = async ({ task }) => ({ text: task.startsWith('Rule on')
+    ? 'Use the filed screens.' : 'Noted.' });
+  const talk = previewTalk({ dir, job: 'INT-r', concept: 'c1', ask });
+  await talk.heard({ bytes: Buffer.from('a'), round: 1, passed: false,
+    plain: ['the hands are wrong'], prompt: 'a desk' });
+  assert.equal(await talk.giveUp(), 'Use the filed screens.');
 });
