@@ -6,7 +6,10 @@ measured.
 
 ## What was upgraded (from git)
 
-58 commits touched the pool's map, scope, cards or door in the last day:
+61 commits touched the pool's map, scope, cards or door in the last day:
+- Ingest the joined page through the pool tool [skip ci]
+- Record the pool ingests of the mended pages [skip ci]
+- Mend the reds of CI shards 3, 5, 7 and 8 [skip ci]
 - Regenerate on the joined head, pool map and index included [skip ci]
 - Settle the joined head after the share merges [skip ci]
 - Mend the lines the review returned and drop two profile studies [skip ci]
@@ -16,23 +19,20 @@ measured.
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
 - Close the talent and UGC rules under 5di; repoint three [skip ci]
-- Regenerate after the joins; keep register kinds under 80 [skip ci]
-- Call the held subject pictures-and-video [skip ci]
-- Retire 4so's talent exception under 5di [skip ci]
 
 Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3408 sources, 18076 KB.
+3407 sources, 18073 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 228 KB |
-| craft | 844 | 5495 KB |
+| craft | 844 | 5494 KB |
 | taste | 141 | 393 KB |
-| studies | 2121 | 10413 KB |
+| studies | 2120 | 10411 KB |
 | review-bar | 244 | 1347 KB |
 | order-steps | 29 | 199 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1645 sources (9854 KB) are common to every service and copied into this one;
-1472 (6907 KB) are shared with some services; 291 (1338 KB) are this service's
+1472 (6907 KB) are shared with some services; 290 (1335 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 322 KB | 82483 |
-| review | 250 KB | 64000 |
-| plan | 205 KB | 52365 |
-| study | 476 KB | 121813 |
-| all | 201 KB | 51437 |
+| make | 322 KB | 82408 |
+| review | 250 KB | 63923 |
+| plan | 204 KB | 52288 |
+| study | 475 KB | 121697 |
+| all | 201 KB | 51361 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 360647 | 90162 |
+| stable door prefix (cached) | 360330 | 90083 |
 | pack list after it | 429 | 107 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

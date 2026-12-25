@@ -7,26 +7,22 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Check, type Identity, buildKit, parseIdentity }
   from "@payroll/marketing-brand-kit";
-import { arabicLines, label, type ArabicLine } from "./labels";
+import { arabicLines, type ArabicLine } from "./labels";
 import { allText } from "./content";
 import { arabicCheck, glyphCheck, heldValues,
   linkCheck, secretCheck } from "./checks";
 import { identityGaps } from "./design";
 import { deckPptx } from "./pptx-out";
 import { type Logo, letterheadDocx } from "./docx-out";
-import { docxCheck, pptxCheck, signatureCheck, vcardCheck }
-  from "./file-checks";
+import { docxCheck, pptxCheck, signatureCheck } from "./file-checks";
+import type { SurfRec } from "./surface-rec";
 import { type View, viewOf } from "./gate";
 import { type Made, cardQr, cardRecs, cards, letterheads } from
   "./kit-print";
 import type { Rec } from "./print";
 import { installGuide, sigRecs, signature } from "./signature";
-import type { SurfRec } from "./surface-rec";
 import { KitRefused, type DataSheet, type Lang, langsOf, parseSheet }
   from "./types";
-import { vcard } from "./vcard";
-import { cardPage, cardRecOf, nfcRecord } from "./card-page";
-import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { qrPrintCheck } from "./print-scan";
 import { htmlCards, htmlLetterheads, htmlWriterProblem }
@@ -91,18 +87,6 @@ function contactFiles(id: Identity, main: View, other: View | undefined,
     out.push({ path: `signature/email-signature-${n}.html`,
       bytes: Buffer.from(html), checks: [signatureCheck(`sig-${n}`, html,
         names), secretCheck(`sig-${n}`, html, held)] });
-    for (const v of [main, ...(other ? [other] : [])]) {
-      const page = cardPage(id, v, main, other, i), pn = v.people[i]!.name;
-      out.push({ path: `card/${n}-${v.lang}.html`, bytes: Buffer.from(page),
-        checks: [cardPageCheck(`${n}-${v.lang}`, page, v.lang, [pn]),
-          secretCheck(`card-${n}-${v.lang}`, page, held)] });
-    }
-    out.push({ path: `nfc/${n}.json`, checks: [], bytes: Buffer.from(
-      nfcRecord(main, other, i)) });
-    const vc = vcard(main, other, i);
-    out.push({ path: `vcard/${n}.vcf`, bytes: Buffer.from(vc),
-      checks: [vcardCheck(`vcard-${n}`, vc, names),
-        secretCheck(`vcard-${n}`, vc, held)] });
   });
   if (main.people.length) out.push({ path: "signature/install.txt",
     bytes: Buffer.from(installGuide(main.name)), checks: [] });
@@ -149,17 +133,14 @@ export function cardRecords(id: Identity, sheet: DataSheet):
   return cardRecs(id, main!, other, cardQr(main!));
 }
 
-/** The records of the digital card pages and the email signatures of a
- * signed sheet, one entry per person, in the sheet's languages (LEDGER
- * 4tb; the card gates read them). */
+/** The records of the email signatures of a signed sheet, one entry
+ * per person, in the sheet's languages (LEDGER 4tb; the card gates read
+ * them). */
 export function surfaceRecords(id: Identity, sheet: DataSheet):
-  { digital: SurfRec[][]; signature: SurfRec[][] } {
-  const vs = sheetViews(sheet);
-  const [main, other] = vs;
-  return { digital: main!.people.map((_, i) => vs.map((v) =>
-    cardRecOf(id, v, i))),
-  signature: main!.people.map((_, i) => sigRecs(id, main!, other, i,
-    sheet.logoUrl)) };
+  { signature: SurfRec[][] } {
+  const [main, other] = sheetViews(sheet);
+  return { signature: main!.people.map((_, i) => sigRecs(id, main!,
+    other, i, sheet.logoUrl)) };
 }
 
 /** Every file of the kit, by the writer asked for. */
@@ -203,10 +184,6 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const arabic = arabicLines(vs.filter((v) => v.lang === "ar")
     .flatMap((v) => [...allText(v), ...v.people.flatMap(
       (p) => [p.name, p.title])]), "client");
-  if (langs.includes("ar")) {
-    arabic.push(...arabicLines([label("saveContact", "ar"),
-      label("scanToSave", "ar")], "label"));
-  }
   return finish(sheet, files, checks, vs, arabic, notes);
 }
 

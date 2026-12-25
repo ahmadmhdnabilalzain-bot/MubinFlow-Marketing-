@@ -15793,7 +15793,7 @@
   },
   {
    "id": "org/rival-gaps/logo.json",
-   "rules": 6,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "\"Card platforms are a separate service we do not offer ",
@@ -15914,7 +15914,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 58,
+   "rules": 57,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17406,47 +17406,6 @@
    ]
   },
   {
-   "id": "packages/business-kit/src/card-art.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "/** Rectangle [x, y, w, h] in the art's units that the ",
-    "repeat must keep"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-band.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-check.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// reads back. A page that fails any of this is never ",
-    "written."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
-   "id": "packages/business-kit/src/card-style.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "// text pair is pushed to at least 4.5:1 (cardPairs lists ",
-    "them, and the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/business-kit/tests/card-design.test.ts"
-   ]
-  },
-  {
    "id": "packages/business-kit/src/checks.ts",
    "rules": 2,
    "kinds": "all",
@@ -17471,8 +17430,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
-    "packages/business-kit/tests/kit.test.ts"
+    "packages/business-kit/tests/kit.test.ts",
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
@@ -17486,8 +17445,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/audit-vcard.test.ts",
-    "packages/business-kit/tests/card-art.test.ts"
+    "packages/business-kit/tests/card-face-plain.test.ts",
+    "packages/business-kit/tests/checks.test.ts"
    ]
   },
   {
@@ -17601,7 +17560,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-design.test.ts",
     "packages/business-kit/tests/outputs.test.ts"
    ]
   },
@@ -17628,8 +17586,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/business-kit/tests/card-art.test.ts",
-    "packages/business-kit/tests/card-design.test.ts"
+    "packages/business-kit/tests/checks.test.ts",
+    "packages/business-kit/tests/fixtures-more.ts"
    ]
   },
   {
@@ -47657,12 +47615,12 @@
     "skills/business-kit/frameworks/card-library-studios-and-",
     "services.md"
    ],
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "- Print: gold as foil or as a spot colour, never a gold ",
-    "tint. ⏎ - Arabic: the page behind the chip must carry ",
-    "Arabic too."
+    "tint. ⏎ - Arabic: Arabic name at least the same optical ",
+    "size as the Latin."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48130,20 +48088,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/m7/digital-business-card.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "held fact never prints, here or in the QR."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/m7/dtp-tools-and-dielines.md",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -48326,9 +48270,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "Use when: a card, signature or QR carries a vCard and you ",
-    "must pick ⏎ Never write the five-component form of RFC ",
-    "6350 for new cards."
+    "Use when: a QR carries a vCard and you must pick ⏎ Never ",
+    "write the five-component form of RFC 6350 for new cards."
    ],
    "check": "review",
    "reasonKey": "guidance",

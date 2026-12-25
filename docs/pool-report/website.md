@@ -5,7 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-58 commits touched the pool's map, scope, cards or door in the last day:
+61 commits touched the pool's map, scope, cards or door in the last day:
+- Ingest the joined page through the pool tool [skip ci]
+- Record the pool ingests of the mended pages [skip ci]
+- Mend the reds of CI shards 3, 5, 7 and 8 [skip ci]
 - Regenerate on the joined head, pool map and index included [skip ci]
 - Settle the joined head after the share merges [skip ci]
 - Mend the lines the review returned and drop two profile studies [skip ci]
@@ -15,9 +18,6 @@ token is counted as four characters unless a line says it was measured.
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
 - Close the talent and UGC rules under 5di; repoint three [skip ci]
-- Regenerate after the joins; keep register kinds under 80 [skip ci]
-- Call the held subject pictures-and-video [skip ci]
-- Retire 4so's talent exception under 5di [skip ci]
 
 Ingest journal: 6536 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.

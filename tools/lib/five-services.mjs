@@ -101,6 +101,9 @@ export const BANNED = [
     '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
   { name: 'items off the logo list', re: words('compliment[ -]?slips?',
     'social([ -]and[ -]whatsapp)?[ -]kit', '(cover|header)[ -]banners?') },
+  { name: 'digital cards', re: words('digital[ -](business[ -])?cards?\\b',
+    'digital[ -]?card[ -]?page', 'wallet[ -]pass', '\\bnfc (record|tag|chip)',
+    '\\bvcard/') },
   // words the billing code and the other services use rightly
   { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
     re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',

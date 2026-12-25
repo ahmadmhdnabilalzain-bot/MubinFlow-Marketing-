@@ -663,8 +663,8 @@
    "bytes": 14797184
   },
   "logo-and-identity/studies": {
-   "files": 2121,
-   "bytes": 10663414
+   "files": 2120,
+   "bytes": 10660995
   },
   "social-content/studies": {
    "files": 2371,
@@ -680,7 +680,7 @@
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5627130
+   "bytes": 5626007
   },
   "social-content/craft": {
    "files": 1499,
@@ -704,7 +704,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 203739
+   "bytes": 203729
   },
   "social-content/order-steps": {
    "files": 46,
@@ -752,7 +752,7 @@
   },
   "logo-and-identity/review-bar": {
    "files": 244,
-   "bytes": 1379633
+   "bytes": 1379626
   },
   "social-content/review-bar": {
    "files": 270,
@@ -772,7 +772,7 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 233582
+   "bytes": 233275
   },
   "pictures-and-video/rules": {
    "files": 27,
@@ -11617,9 +11617,9 @@
     "card-bans.md": [
      "Card bans: 100 things top brands never do in bu...",
      "The owner's flagship blacklist for business car...",
-     "ed05125281d20dfa",
+     "249727a8ea0d2497",
      "rules",
-     15350
+     15043
     ],
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
@@ -11771,9 +11771,9 @@
     "skill-matrix-business-kit.md": [
      "Skill matrix: the brand identity designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "29463c7d0a5a7c63",
+     "93b73af93834f166",
      "craft",
-     20057
+     19944
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
@@ -14233,17 +14233,17 @@
     "SKILL.md": [
      "Business kit",
      "As `logo-designer` you design each printed or d...",
-     "224e1ac3a164c898",
+     "a6411289cfff19bc",
      "order-steps",
-     13920
+     13910
     ],
     "checklists": {
      "pre-handoff.md": [
       "Checklist: before a kit job goes to the Creativ...",
       "Every item passes or fails on evidence. A pass...",
-      "4bc836e2630876d0",
+      "c97687f8ce494f37",
       "review-bar",
-      2523
+      2516
      ],
      "review-check.md": [
       "Checklist: reviewing a kit someone else made",
@@ -14315,23 +14315,23 @@
      "card-library-commerce.md": [
       "Framework: card library, shops, food and person...",
       "Verified: 2026-12-11",
-      "5a334c832af318b4",
+      "fda44bb5bf2c4f91",
       "craft",
-      7034
+      6965
      ],
      "card-library-studios-and-services.md": [
       "Framework: card library, studios, advisory, fie...",
       "Verified: 2026-12-11",
-      "4fa38b202c83853e",
+      "1ebfacb61a42d6eb",
       "craft",
-      8121
+      7275
      ],
      "card-library-uae-sectors.md": [
       "Framework: card library, UAE sectors",
       "Verified: 2026-12-11",
-      "b5901247e8acc7fc",
+      "839272f5c6e64973",
       "craft",
-      11230
+      11161
      ],
      "card-library.md": [
       "Framework: card production notes by category, i...",
@@ -14371,9 +14371,9 @@
      "print-arithmetic.md": [
       "Framework: print arithmetic",
       "Verified: 2026-12-13",
-      "d3073ecc66199035",
+      "010ac2515738524f",
       "craft",
-      3444
+      3384
      ],
      "printed-arabic-bars-check.md": [
       "Framework: reading kashida reports and printed...",
@@ -14550,13 +14550,6 @@
        "studies",
        3117
       ],
-      "digital-business-card.md": [
-       "Digital business card: page, QR, vCard and NFC tag",
-       "Verified: 2026-12-17 (the pack's own kit writer...",
-       "fe58385d776f193b",
-       "studies",
-       2293
-      ],
       "dtp-tools-and-dielines.md": [
        "DTP tools without Adobe, and vendor dielines",
        "Verified: 2026-12-14 (Scribus 1.6.1 installed a...",
@@ -14623,9 +14616,9 @@
       "index.md": [
        "Kit mapping, documents, signatures, preflight a...",
        "Verified: 2026-12-14",
-       "2754afa33e6fee69",
+       "60cb1df4911beb28",
        "studies",
-       2946
+       2823
       ],
       "office-cloud-fonts.md": [
        "Office cloud fonts: policy, minimum builds, and...",
@@ -14644,9 +14637,9 @@
       "vcard-property-registry.md": [
        "vCard registry: which property, parameter and v...",
        "Verified: 2026-12-14 (IANA registry, last updat...",
-       "0ea18d0a524840b9",
+       "ec961611e73927b4",
        "studies",
-       9783
+       9764
       ],
       "word-direction-elements.md": [
        "Word direction elements in the file format",
@@ -14703,9 +14696,9 @@
      "make-the-business-card.md": [
       "Playbook: make the business card",
       "Verified: 2026-12-14 (Wikipedia pages on ISO 21...",
-      "811242b9e71f16bf",
+      "70c4656c9bff236e",
       "craft",
-      10370
+      10352
      ],
      "make-the-deck.md": [
       "Playbook: make the presentation and pitch deck",
@@ -14736,11 +14729,11 @@
       3872
      ],
      "make-the-vcard-and-qr.md": [
-      "Playbook: make the vCard and the QR code",
+      "Playbook: make the QR code and the vCard it may...",
       "Verified: 2026-12-14 (RFC 6350 and the Denso Wa...",
-      "5ec5136a8e779e49",
+      "cf71f46b2b69556c",
       "craft",
-      10535
+      10607
      ],
      "open-the-kit-job.md": [
       "Playbook: open the kit job",
@@ -14780,9 +14773,9 @@
      "triage-a-small-budget.md": [
       "Playbook: triage a small-budget kit",
       "A very small business wants a full kit on a tin...",
-      "98803f762fab68b5",
+      "bd145aa29b35bd9a",
       "craft",
-      4929
+      4920
      ]
     },
     "sources.md": [
@@ -14810,17 +14803,17 @@
      "review-kit-item-proof.md": [
       "Review: kit item proof",
       "One page per item, before it goes to the Creati...",
-      "5f22806080100a80",
+      "f5f20311b57c3fe3",
       "studies",
-      1869
+      1885
      ]
     },
     "tools.md": [
      "Tools",
      "Verified: 2026-12-11",
-     "675ed50751aad5f0",
+     "06d55555c4676d61",
      "craft",
-     7128
+     7117
     ],
     "uae.md": [
      "The UAE angle for the kit",

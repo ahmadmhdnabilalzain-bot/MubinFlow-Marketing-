@@ -37,7 +37,7 @@ const T = {
       + 'with '
       + 'bleed and crop marks', 'signature/: your e-mail signature',
       'stamp/: your company stamp as vector files, round and rectangular, '
-      + 'in blue and in black', 'card/ and vcard/: your digital card',
+      + 'in blue and in black',
       'data-sheet.json: the details we used, as you confirmed them',
       'letterhead/: your letterhead as Word files, to type your letters in; '
       + 'its print-ready PDF files are in print/',
@@ -86,7 +86,10 @@ const T = {
     introPlain: A('intro_plain'),
     nav: 'English',
     made: A('made'),
-    inside: AL('inside'), print: AL('print'), sig: AL('sig'),
+    // inside_5 names the digital card the logo order no longer makes (4wy):
+    // it stays in the approved set until that set is judged again
+    inside: AL('inside').filter((l) => !l.includes('vcard/')),
+    print: AL('print'), sig: AL('sig'),
     stamp: AL('stamp'), dos: AL('dos'), donts: AL('donts'),
     h: AL('h'),
   },

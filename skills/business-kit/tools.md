@@ -19,7 +19,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 - Use: from the data sheet and brand tokens, writes the card
   and letterhead (print PDF with bleed), deck (PPTX), email
-  signature (HTML), vCard 4.0 and QR with a scan-back test, in Arabic and
+  signature (HTML) and QR with a scan-back test, in Arabic and
   English editions.
 - Limits: the package is built by its own unit; use what it exposes and
   report what is missing. It never writes into a layout a fact that is not

@@ -1,7 +1,7 @@
 // The kit of a chosen logo route (LEDGER 4rs): the route becomes the
 // brand kit's identity (its mark as filled shapes, its palette, the
 // trade name in English and Arabic), and the business kit builds cards,
-// email signatures, vcards and the rest from the client's signed data
+// email signatures and the rest from the client's signed data
 // sheet in both languages, with every one of its own checks; to these
 // the stamps are added. Nothing is paid for here.
 import fs from 'node:fs';
@@ -135,7 +135,7 @@ export async function makeKit(route, sheet, pictures = {}) {
     { path: 'logo/print-colours.txt', bytes: Buffer.from(colourSheet(
       colourRows(markColours(route, sheet.tradeName.en), route.spec))) }];
   // the card bans (LEDGER 4tb): every face of every card, every fault
-  // ... and the digital card pages and email signatures (ruling 1)
+  // ... and the email signatures (ruling 1)
   const ds = KIT.parseSheet(sheet), store = !!ds.store;
   const bans = [cardBansGate(KIT.cardRecords(identity, ds), store),
     surfaceBansGate(KIT.surfaceRecords(identity, ds), store)];
@@ -143,6 +143,6 @@ export async function makeKit(route, sheet, pictures = {}) {
   const ban = (f) => ({ name: `card bans: ${f}`, ok: false });
   const checks = [...kit.checks.map((c) => ({ name: c.name, ok: c.ok })),
     ...(faults.length ? faults.map(ban) : [{ name: 'card bans: every '
-      + 'card face, card page and signature passes', ok: true }])];
+      + 'card face and signature passes', ok: true }])];
   return { files, checks, manifest: kit.manifest };
 }

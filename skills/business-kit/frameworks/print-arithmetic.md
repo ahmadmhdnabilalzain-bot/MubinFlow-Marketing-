@@ -43,8 +43,7 @@ L and 46 at Q (byte mode, from the standard's table [S83]
 14 / 73 = 0.19 mm: it never fits a card. A short link of 40 bytes is
 version 3, 29 modules, 0.48 mm: it fits. Name, mobile and email only,
 about 120 bytes, is version 7, 45 modules, 0.31 mm: it does not. So a
-card QR carries a short link, never a vCard; the vCard sits behind
-the link or on the digital card page.
+card QR carries a short link, never a vCard.
 If the box is counted with its quiet zone inside the 14 mm (four
 modules each side), the modules available are 35 less 8, so version 2
 (25 modules, 33 with the zone, 0.42 mm): 26 bytes at level M. Keep

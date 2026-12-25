@@ -3,10 +3,10 @@
 Verified: 2026-12-14 (IANA registry, last updated 2026-01-13, RFC 6350
 and RFC 9554 read today; no phone was run here).
 
-Use when: a card, signature or QR carries a vCard and you must pick
+Use when: a QR carries a vCard and you must pick
 the property for a role, a second language, a building address or a
 sort key; or a reader drops a line. Not for: folding, QR sizing and the
-scan test (see [vCard and QR](../../playbooks/make-the-vcard-and-qr.md)).
+scan test (see [QR and vCard](../../playbooks/make-the-vcard-and-qr.md)).
 
 Map: component counts from "Component counts"; the registry from "The
 registry"; what to write from "Choose by

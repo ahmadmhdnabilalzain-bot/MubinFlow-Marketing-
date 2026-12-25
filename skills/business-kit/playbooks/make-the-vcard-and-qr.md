@@ -1,11 +1,12 @@
-# Playbook: make the vCard and the QR code
+# Playbook: make the QR code and the vCard it may hold
 
 Verified: 2026-12-14 (RFC 6350 and the Denso Wave QR pages read today).
 
 ## Trigger
 
-A card, signature, deck or sign carries a QR or a digital contact file.
-The code writes the file; you decide its content and prove it.
+A printed card, deck or sign carries a QR, with a vCard inside it when
+the contact is the point. The code writes it; you decide its content and
+prove it. No `.vcf` file, digital card page or tag is delivered.
 
 ## Inputs
 
@@ -167,7 +168,7 @@ phone keeps.
 
 ## Output
 
-SVG code, `.vcf` file, and the decode log, delivered with the item.
+SVG code and the decode log, delivered with the item.
 
 ## Failure modes
 

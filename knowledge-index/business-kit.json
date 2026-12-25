@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h9129b9e484",
+   "hash":"ha9418cac48",
    "tags":[
    "playbook","frameworks","library","arabic","files","cards","print",
    "read"
@@ -137,7 +137,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"h8b2e5c79df",
+   "hash":"h62dc894b8e",
    "tags":[
    "arabic","fonts","limits","marks","client","open","file","word"
   ],"sections":[
@@ -178,7 +178,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"hd5469ed815",
+   "hash":"hcdd4e8aa42",
    "tags":[
    "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
@@ -316,9 +316,9 @@
   ]},
   {"file":
    "card-library-commerce.md",
-   "hash":"h0f5b6028ef",
+   "hash":"h1c5f63b8c8",
    "tags":[
-   "arabic","colour","stock","finish","card","type","layout","print"
+   "arabic","colour","stock","finish","type","card","layout","print"
   ],"sections":[
    [1,1,"Framework: card library, shops, food and personal care"],
    [7,2,"When to use it"],
@@ -342,13 +342,13 @@
    [146,3,"G2 Equipment silhouette"],
    [155,3,"G3 Soft palette for restorative work"],
    [164,2,"Choosing"],
-   [172,2,"Traps"]
+   [171,2,"Traps"]
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"h6caba6a2e2",
+   "hash":"h65549cb7d2",
    "tags":[
-   "arabic","stock","colour","card","print","finish","type","layout"
+   "arabic","stock","colour","card","finish","type","layout","print"
   ],"sections":[
    [1,1,"Framework: card library, studios, advisory, field servi…"],
    [5,2,"When to use it"],
@@ -360,28 +360,26 @@
    [56,2,"Advisory"],
    [58,3,"A1 Slate, gold line, soft-touch"],
    [67,3,"A3 Two-tone with a bold back"],
-   [76,3,"A5 Digital companion"],
-   [85,2,"Home and field services"],
-   [87,3,"M1 Emergency line first"],
-   [98,3,"M2 Magnet card"],
-   [107,3,"M4 Kraft and trade colour"],
-   [116,3,"M5 Appointment slip"],
-   [125,2,"Technology and start-ups"],
-   [127,3,"K1 Transparent edge"],
-   [136,3,"K2 NFC plus print"],
-   [145,3,"K3 Mono and one colour"],
-   [154,3,"K4 Founder card, short"],
-   [163,2,"Eco and sustainable brands"],
-   [165,3,"E1 Recycled stock, one ink"],
-   [174,3,"E2 Seed or plant card"],
-   [183,3,"E3 Kraft with deep colour"],
-   [192,3,"E5 Blind emboss on natural paper"],
-   [201,2,"Choosing"],
-   [210,2,"Traps"]
+   [76,2,"Home and field services"],
+   [78,3,"M1 Emergency line first"],
+   [89,3,"M2 Magnet card"],
+   [98,3,"M4 Kraft and trade colour"],
+   [107,3,"M5 Appointment slip"],
+   [116,2,"Technology and start-ups"],
+   [118,3,"K1 Transparent edge"],
+   [127,3,"K3 Mono and one colour"],
+   [136,3,"K4 Founder card, short"],
+   [145,2,"Eco and sustainable brands"],
+   [147,3,"E1 Recycled stock, one ink"],
+   [156,3,"E2 Seed or plant card"],
+   [165,3,"E3 Kraft with deep colour"],
+   [174,3,"E5 Blind emboss on natural paper"],
+   [183,2,"Choosing"],
+   [191,2,"Traps"]
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"h15c9233d2a",
+   "hash":"hc8230e504a",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -413,7 +411,7 @@
    [203,3,"T3 Product silhouette mark"],
    [213,3,"T5 Mini card for a sample set"],
    [223,2,"Choosing"],
-   [232,2,"Traps"]
+   [231,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
@@ -493,16 +491,16 @@
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"h8842567514",
+   "hash":"had96062941",
    "tags":[
-   "modules","version","bytes","capacity","print","card","level","days"
+   "modules","version","bytes","capacity","print","level","card","days"
   ],"sections":[
    [1,1,"Framework: print arithmetic"],
    [5,2,"When to use"],
    [12,2,"QR version from payload and modules"],
-   [53,2,"Ramadan and Eid capacity in a schedule"],
-   [65,2,"Traps"],
-   [69,2,"Choosing"]
+   [52,2,"Ramadan and Eid capacity in a schedule"],
+   [64,2,"Traps"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "printed-arabic-bars-check.md",
@@ -903,18 +901,6 @@
    [71,2,"Quality gate"]
   ]},
   {"file":
-   "digital-business-card.md",
-   "hash":"hd76ec975c3",
-   "tags":[
-   "page","card","client","vcard","needs","counts","fits","holds"
-  ],"sections":[
-   [1,1,"Digital business card: page, QR, vCard and NFC tag"],
-   [16,2,"The page"],
-   [30,2,"The NFC tag"],
-   [42,2,"Proof"],
-   [49,2,"Choosing"]
-  ]},
-  {"file":
    "dtp-tools-and-dielines.md",
    "hash":"h6dc8211eac",
    "tags":[
@@ -1067,7 +1053,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"h520e31e44b",
+   "hash":"h58b3bef357",
    "tags":[
    "read","mail","file","signature","clients","script","check",
    "ghostscript"
@@ -1075,7 +1061,7 @@
    [1,1,"Kit mapping, documents, signatures, preflight and tools…"],
    [12,2,"The job, brief to hand-in"],
    [16,2,"Topics"],
-   [49,2,"What was run here"]
+   [47,2,"What was run here"]
   ]},
   {"file":
    "office-cloud-fonts.md",
@@ -1109,7 +1095,7 @@
   ]},
   {"file":
    "vcard-property-registry.md",
-   "hash":"hb8ee901f5e",
+   "hash":"hf64ec7428e",
    "tags":[
    "component","s34401","value","language","street","names","reader",
    "type"
@@ -1229,7 +1215,7 @@
   ]},
   {"file":
    "make-the-business-card.md",
-   "hash":"ha3d2d0d04d",
+   "hash":"h01d7433ccf",
    "tags":[
    "card","faces","client","sheet","done","arabic","sizes","line"
   ],"sections":[
@@ -1326,23 +1312,23 @@
   ]},
   {"file":
    "make-the-vcard-and-qr.md",
-   "hash":"ha38d23adf0",
+   "hash":"h6b4948266c",
    "tags":[
-   "altid","lines","code","name","arabic","language","card","form"
+   "altid","lines","code","name","arabic","card","language","form"
   ],"sections":[
-   [1,1,"Playbook: make the vCard and the QR code"],
+   [1,1,"Playbook: make the QR code and the vCard it may hold"],
    [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [15,2,"Steps"],
-   [72,2,"Bilingual names: ALTID and LANGUAGE on each line"],
-   [108,2,"Sorting and the three name forms"],
-   [154,2,"Decision points"],
-   [162,2,"Quality gate"],
-   [168,2,"Output"],
-   [172,2,"Failure modes"],
-   [179,2,"Effort"],
-   [183,2,"Choosing"],
-   [193,2,"Sourced figures and traps"]
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [73,2,"Bilingual names: ALTID and LANGUAGE on each line"],
+   [109,2,"Sorting and the three name forms"],
+   [155,2,"Decision points"],
+   [163,2,"Quality gate"],
+   [169,2,"Output"],
+   [173,2,"Failure modes"],
+   [180,2,"Effort"],
+   [184,2,"Choosing"],
+   [194,2,"Sourced figures and traps"]
   ]},
   {"file":
    "open-the-kit-job.md",
@@ -1436,7 +1422,7 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"h99c34ddeec",
+   "hash":"h394a181a45",
    "tags":[
    "item","budget","idea","number","never","price","printing","carries"
   ],"sections":[
@@ -1475,7 +1461,7 @@
   ]},
   {"file":
    "review-kit-item-proof.md",
-   "hash":"h893ea5e0f8",
+   "hash":"h6026a8f909",
    "tags":[
    "fails","pass","checked","item","proof","sheet","line","name"
   ],"sections":[

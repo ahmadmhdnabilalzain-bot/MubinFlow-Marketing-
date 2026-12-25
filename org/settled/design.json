@@ -1083,26 +1083,10 @@
 {
 "question": "Does a logo order include a digital card page?",
 "answer": "No. The logo service makes no digital cards or wallet passes.",
-"condition": [
-"The business kit, ordered as its own service, may write a card",
-"page."
-],
+"condition": "",
 "authority": "Owner LEDGER 4wy (newer than 4tb ruling 1)",
 "date": "2026-12-21",
-"places": [
-{
-"file": "skills/business-kit/library/m7/digital-business-card.md",
-"line": 1,
-"says": "how to make one",
-"becomes": "add: never inside a logo order"
-},
-{
-"file": "docs/standards/card-bans.md",
-"line": 16,
-"says": "gates apply where made",
-"becomes": "holds"
-}
-]
+"places": []
 },
 {
 "question": "Which PDF standard goes to the printer?",

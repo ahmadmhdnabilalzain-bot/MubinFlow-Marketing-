@@ -29,13 +29,16 @@ test('the kit makes cards, signatures and stamps in both languages',
     const kit = await makeKit(withSvg(), cafeSheet());
     const paths = kit.files.map((f) => f.path);
     for (const p of ['print/card-1-front-en.pdf', 'print/card-1-back-ar.pdf',
-      'signature/email-signature-1.html', 'vcard/1.vcf',
+      'signature/email-signature-1.html',
       'stamp/stamp-round-blue.svg', 'stamp/stamp-rect-black.svg',
       'logo/svg/zaytoon-cafe-arabic-colour.svg',
       'logo/svg/zaytoon-cafe-bilingual-colour.svg',
       'logo/route-lockup.svg']) assert.ok(paths.includes(p), p);
     assert.ok(kit.checks.length > 10);
     assert.ok(kit.checks.every((c) => c.ok));
+    // 4wy: no digital card page, tag record or contact file
+    assert.deepEqual(paths.filter((p) => /^(card|nfc|vcard)\/|\.vcf$/
+      .test(p)), []);
   });
 
 test('the logo order kit is the full kit: the file matrix',
@@ -157,7 +160,7 @@ test('the kit holds letterhead and presentation, no profile',
 // what the client is shown on the logo screen.
 const KINDS = {
   logo: /^(logo|social)\//,
-  'business-cards': /^(card|vcard|nfc|qr)\/|^print\/card-/,
+  'business-cards': /^qr\/|^print\/card-/,
   'email-signatures': /^signature\//,
   stamp: /^stamp\//,
   letterhead: /^letterhead\/|^print\/letterhead-/,
