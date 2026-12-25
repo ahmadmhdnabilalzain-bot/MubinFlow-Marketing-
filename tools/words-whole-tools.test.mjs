@@ -1,5 +1,6 @@
 // Nothing said is cut (LEDGER 5dp): a new cut of text in a tool fails here
 // unless tools/lib/words-whole.mjs names the file and who reads the line.
+import { contentOf } from './lib/site-client.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -36,4 +37,10 @@ test('a planted cut is found', () => {
     assert.ok(cuts(line), line);
   }
   assert.equal(cuts('list.slice(-1)'), false);
+});
+
+test('the client\'s order page gives a long document whole', () => {
+  const long = `${'x'.repeat(90_000)}END-OF-DOCUMENT`;
+  const { text } = contentOf('website-brief', { summary: long });
+  assert.ok(text.includes(long));
 });

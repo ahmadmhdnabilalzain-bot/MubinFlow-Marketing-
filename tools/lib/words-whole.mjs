@@ -66,8 +66,6 @@ export const CUTS = [
       'lib/pool-exam-run.mjs']),
   ...rows('the first words of a search query, not anyone\'s ask; the '
     + 'search', ['lib/concept-rivals.mjs']),
-  ...rows('a view of a filed document that says what is left out; the '
-    + 'client on the order page', ['lib/site-client.mjs']),
   ...rows('a test\'s error tail; a developer',
     ['lib/site-ruled-order-testkit.mjs']),
   ...rows('test data: a page\'s meta description; a search engine',
