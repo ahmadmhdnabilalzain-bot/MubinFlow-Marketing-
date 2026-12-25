@@ -1,70 +1,73 @@
 # Handover
 
-Updated: 2026-12-25T06:13Z (lead). Written whole every 30 minutes, by the
-owner's order of 24 December ("Update handover every 30 minutes fully").
+Updated: 2026-12-25T19:32Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dl, 25 Dec, the owner asleep)
+## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
 
-Four tasks for the night, then STOP and wait for his fifth. One to three:
-proof, merge, the same proof on `main`; then four. No service is run.
-NO ONE runs host-prod/tests/six-orders.test.ts: it starts the REAL model
-client in a cloud session (about 25 runs tonight, told him; Q mends and
-counts: 2fvRRW9QgeY1ubgwwe, `w-talks-q2`). Not on main.
-1. THE 23 AGENTS (5de, 5dh). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23`
-   2f11b2fa (three reviews in), whole run going. Main 918e661a94 was green
-   in all tests: a red of ours is ours. No agent: verification/org-23.
+THREE MERGES (19:10Z): 1 = 23 agents, PR 69; 2 = loops + services, frozen,
+M's branch; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
+NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
+7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
+1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
+   merged into this branch; merge when PR 69 is green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   4746f476. RULE: code writes no words for an agent; missing = refused.
-   To join: c2 d647f312 (engine part, C goes on), b2 25ed710a, l 21ac0874,
-   then d2, e, f, k, j2 (open faults of the tools review), n2 (the apps/web
-   build is BROKEN at 4746f476: tsx in tools/lib/talks.mjs), q2; `npm run
-   build` must pass; then FROZEN. Tools reviewer reads the unread callers.
-   Red list: H, docs/verification/loop-reds.md. P recounts on the join.
-3. FIVE SERVICES (5di to 5dk): joined on `w-services-only-five` bf0e05ff
-   (2gAiQEg8oUhH1EZipz, tools and org reds); packages and apps reds and
-   landing-page-build out: 2dcDznHVwUcBBfXqFQ `w-services-reds`. To join:
-   review-clear c841079c, ads (builds an upload for the client's ad
-   picture, refused before payment without), packages 65c8e165 (tests and
-   a scrub of packaging, signs, menus in the packs going on).
+   80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
+   starts the change; 21 talks to clear). ONE RULE: stands:false hands its
+   words to the maker, one rework, asker checks, else HELD, account manager
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe c1f09619,
+   B H 2eNy3j6D6s93EfmEuV d6ce8fec. THEN I
+   2dcDznHVwUcBBfXqFQ 62d31f38, L 2cfnmfnfSwqDsyZ7KA 35240370, G
+   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
+   2fsMdCezphqDxnGJ29 a52986f1, J j3 9207c8ca, T 2gMXHuAxpNHLcRSbgh de1fa0cc, N
+   2dfyTdusDqehizQ4Sg 6f08afb5, K 2e6PQSRBPrWR6T2pZc 07d8db96 yes, D
+   2ecpFHfEvD3gRVAPpR c1e086c5, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
+   2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
+   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
+   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 dd007de5 (tools judge).
+3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
+   `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
+   yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
+   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw d0ecdcfc. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
-frozen loops, then services; the eight names out of this file; done briefs
-deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held: ads,
-service chats, social start, logo, brand guide; HIS DECISION: do we make
-ad pictures; main's older faults: picture-machine image, social calendar.
+5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
+   w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
+   `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
+   study of the 53 websites. His website order and all old trials go.
+   THEN (5dn) small tests, one at a time, by his word, each run twice.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` d2b2da5e, services in; reds
+with CI 2fJsWnxv1b2qqWE2mW. Then freeze (R reads), briefs deleted, proof.
+HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
+HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
+is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
+5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: compare only, p2.
+5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
+2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
+old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
+order) 2gAiQEg8oUhH1EZipz, content L; 5dv: T; 5dw: payment door.
+JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
   used: `node tools/clean-pool-entry.mjs list`.
-- GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
-  ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
-  6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
+- GUIDES, claude/w-make-*. Read, yes of a judge: speed 46b5d1f41,
+  materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
   LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
   words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR (ten mends).
-- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
-  and client-photos pages accepted; its after-test on my word only.
-- DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
-  waits for the one hash and my word.
-- BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
-  first six (at most 10 dollars), then stops for the lead.
-- Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
-  w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
-- ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
-  dollars to prove the guide (5cm against 5cs). Never assume yes.
-Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
-3D IS MADE meanwhile (5cm), and later none without its filed reason.
-Claude is Sonnet 5.6 and Opus 5.6 only
-(5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
+- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
+  2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
+- Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
+Asked, open: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
+PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 
@@ -92,7 +95,6 @@ Claude is Sonnet 5.6 and Opus 5.6 only
   that page is public.
 
 TO ASK HIM with the prices: a post after its free round; working days.
-
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
@@ -117,11 +119,10 @@ TO ASK HIM with the prices: a post after its free round; working days.
    - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
-3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
-   Marketing only (advice: all three; the other two need his permission
-   to change their repositories). His lists: docs/standards/app-look*.md.
+3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
+   (advice) or Marketing only. His lists: docs/standards/app-look*.md.
 4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
-   55 to 60 dollars left to pay (18 more if two pages are rewritten).
+   55 to 60 dollars left (18 more if two pages are rewritten).
    Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
    Site order 2cdbKbznsfPMquDmZo ff238fa86; rehearsal
    2en9pm8Py52AdNsojz 2eff2ce51; live 3D 2dA6Ng8JydKWHCLXun 1689a21bd;
@@ -139,7 +140,7 @@ TO ASK HIM with the prices: a post after its free round; working days.
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
-- Never join `claude/w-measured-costs`. OPEN: adsListen, a film's music.
+- Never join `claude/w-measured-costs`.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
@@ -224,7 +225,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5dm. A push of notes alone: [skip ci].
+- next ledger number: 5dt. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
@@ -241,8 +242,7 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volume of ours: mf-site-study (140 GB, our recordings).
-- No Anthropic API until go-live (4us).
+- Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
 
 ## Reporting to the owner
 

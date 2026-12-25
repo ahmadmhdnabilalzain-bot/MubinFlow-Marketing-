@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 22,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ build` must pass; then FROZEN. Tools reviewer ",
-    "reads the unread callers."
+    "(4zr). ⏎ only; never touch its online demo). It still ",
+    "lists parts as example"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29388,12 +29388,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// the turn, and refuses with the reason when it must. A ",
-    "refused turn ⏎ * a longer one is sent back to the agent, ",
-    "never cut. */"
+    "refused turn ⏎ /** The brief's \"Still to settle\" is the ",
+    "system's, never the agent's: it"
    ],
    "check": "code",
    "evidence": [
@@ -29476,25 +29476,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-chat-floor.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* longer one is sent back to the agent, never cut. */"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/intake-chat-",
-     "found.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/intake-reade",
-     "r-stories.test.ts"
-    ]
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -29531,7 +29512,7 @@
     "packages/marketing/src/marketing/services/intake-chat-pr",
     "ofile.ts"
    ],
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// never asks it again, and files what the client gives ",
@@ -30830,12 +30811,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/revisions.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// the count is read from what was kept, never from ",
-    "memory. ⏎ * ceiling). A longer change is refused in words, ",
-    "never cut. */"
+    "memory."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31274,6 +31254,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-unclosed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// called into it and the team is told once by name. The ",
+    "count never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks.ts",
    "rules": 2,
    "kinds": "all",
@@ -31296,8 +31291,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// cut is told where it happens, never silent (owner rule ",
-    "4za)."
+    "// Words are never cut (owner rule 4za, \"no cap shapes an ",
+    "answer\"). The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32028,11 +32023,9 @@
     "// (web-capture) never signs in, submits or leaves the ",
     "client's hosts;"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
    ]
   },
   {
