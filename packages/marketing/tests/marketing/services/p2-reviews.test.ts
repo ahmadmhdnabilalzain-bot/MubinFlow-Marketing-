@@ -174,21 +174,23 @@ const ok = (a: { ok: boolean; message?: string }) =>
   expect(a.ok, a.message).toBe(true);
 
 /** The talk on a point of the third return: the manager rules on it, and
- * the side that did not rule confirms it. */
+ * the other side confirms the ruling. Who opened the talk and decided it
+ * confirms nothing of their own. */
 async function ruled(r: Rig, point: string) {
   const find = async () => (await talks(r, "return")).find(
     (t) => t.question.startsWith(`${point}:`))!;
   const t = await find();
   expect(t.ruler).toBe("managing-director");
   ok(await (await moveOf(r, t.id, t.ruler!)).host.call("consult_answer",
-    { client: CLIENT, consult: t.id, stands: true,
-      answer: "Give the basis, it stands." }));
+    { client: CLIENT, consult: t.id, answer: "Give the basis, it stands." }));
   expect((await find()).state).not.toBe("confirmed");
-  // who opened it and ruled on it confirms nothing: the other side does
-  expect(t.asker).toBe(t.ruler);
-  ok(await (await moveOf(r, t.id, t.to)).host.call("talk_close",
-    { client: CLIENT, talk: t.id, settled: true,
-      words: "I have the ruling." }));
+  for (const who of [t.asker, t.to]) {
+    const a = await (await moveOf(r, t.id, who)).host.call("talk_close",
+      { client: CLIENT, talk: t.id, settled: true,
+        words: "I have the ruling." });
+    const own = who === t.asker && who === t.ruler;
+    expect(a.ok, a.message).toBe(!own);
+  }
   expect((await find()).state).toBe("confirmed");
 }
 
