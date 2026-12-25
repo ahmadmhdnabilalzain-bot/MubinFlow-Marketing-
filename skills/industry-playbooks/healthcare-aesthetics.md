@@ -172,9 +172,9 @@ patient. The cost per booking will rise as spend scales.
   retargeting, review requests, doctor video, monthly landing-page
   tests. At AED 260: 96 bookings, 69 attend, 33 treated, about
   AED 139,000 revenue, AED 84,000 gross profit; matches the goal of 95.
-- Larger, AED 60,000 and above: multi-branch geo splits, Arabic and
-  English tracks, CRM with recall flows. At AED 350 per booking:
-  171 bookings, 59 treated, about AED 248,000 revenue.
+- Larger, AED 60,000 and above: multi-branch geo splits, Arabic and English
+  tracks. At AED 350 per booking: 171 bookings, 59 treated, about AED 248,000
+  revenue.
 
 ## The first 90 days
 

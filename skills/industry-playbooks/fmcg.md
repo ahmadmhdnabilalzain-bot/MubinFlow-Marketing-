@@ -55,8 +55,8 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Test comprehension per language with the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`); do not use a machine
   translation on pack or in print.
-- Community retail (traditional trade, community events) reaches
-  groups that modern-trade ads miss; plan these as separate lines.
+- Community retail (traditional trade) reaches groups that modern-trade ads
+  miss.
 - See [uae-market](../uae-market/SKILL.md) `languages.md`.
 
 ## Measures and benchmarks
@@ -83,7 +83,7 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
   [compliance](../compliance/SKILL.md), `food-supplements-cosmetics.md`.
 - Price, "free" and dated claims: `consumer-protection.md`,
   `free-delivery-and-dated-claims.md`.
-- Draws, gifts and sampling offers: `promotions-and-competitions.md`.
+- Draws and gift offers: `promotions-and-competitions.md`.
 - Comparisons and creators: `comparative-and-endorsements.md`,
   `advertiser-and-creator-permits.md`.
 - Children and health claims: `media-content-standards.md`.
@@ -109,17 +109,15 @@ assumptions [judgment].
 
 ## What a budget buys [judgment]
 
-- Small, AED 30,000 to 80,000 a month: retail media, social, one
-  retailer promotion, sampling in a few stores.
-- Medium, AED 100,000 to 300,000: add video, outdoor, many
-  retailers.
+- Small, AED 30,000 to 80,000 a month: social ads and search.
+- Medium, AED 100,000 to 300,000: add video.
 - Large: national, multi-language, panel tracking and a lift study.
 
 ## The first 90 days
 
 1. Weeks 1 to 2: audit distribution, out-of-stocks, pack and listings;
    get sell-out access.
-2. Weeks 3 to 8: retail media tests, one social route, sampling pilot.
+2. Weeks 3 to 8: one social route.
 3. Weeks 9 to 12: read rate of sale and share; plan Ramadan and Eid.
 
 ## How it goes wrong
@@ -129,16 +127,13 @@ assumptions [judgment].
 - Clicks counted as brand proof. Signal: no sell-out change.
 - Machine-translated pack text. Signal: the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) flags it.
-- Sampling without a script. Signal: samples, no sales.
 - A claim beyond the pack. Signal: compliance flag at review.
 - Price promotion trains the shopper to wait. Signal: promo share rises
   and base sales fall.
 
 ## Hand-offs
 
-creative-director, copywriter and graphic-designer
-`frameworks/sector-fmcg.md`; ecommerce and platform-specs for tiles;
-ppc-specialist and measurement for retail media and lift;
-video-production for product and sampling film;
-retail-and-online-stores.md and food-and-delivery.md for related
-sector facts.
+creative-director, copywriter and graphic-designer `frameworks/sector-fmcg.md`;
+ecommerce and platform-specs for tiles; ppc-specialist and measurement for lift;
+video-production for product film; retail-and-online-stores.md and
+food-and-delivery.md for related sector facts.

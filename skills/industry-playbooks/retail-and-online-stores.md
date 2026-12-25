@@ -31,9 +31,8 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Meta catalogue and conversion ads; Google Shopping and brand
-  search; email and WhatsApp flows (the fastest margin); creators with
-  permits; marketplace listing for reach.
+- Carry: Meta catalogue and conversion ads; Google Shopping and brand search;
+  marketplace listing for reach.
 - Waste: paying to reach people who never see a product; broad
   prospecting with no retargeting pool; cash-on-delivery orders with no
   confirmation call.
@@ -111,10 +110,9 @@ only the marketing consequence is stated here.
 
 - Chain: session, product view, add to cart, checkout, paid order,
   reorder.
-- KPIs: blended efficiency (revenue divided by all marketing spend;
-  Rimal's target is 4 or more), contribution after returns and
-  refusals, cash-on-delivery refusal rate, 90-day reorder rate, email
-  share of revenue.
+- KPIs: blended efficiency (revenue divided by all marketing spend; Rimal's
+  target is 4 or more), contribution after returns and refusals,
+  cash-on-delivery refusal rate, 90-day reorder rate.
 - Track contribution after the 14 per cent refusal (AED 53.59 an order,
   share 0.3883 of revenue); a "good" ROAS can lose
   money once failed deliveries are counted [judgment].
@@ -129,11 +127,10 @@ only the marketing consequence is stated here.
   to 17 January 2027 [S28]; the 2027 retail calendar has 19 events [S27].
 - Post-Ramadan categories: personal care and Eid fashion, gifts
   [S14].
-- What to shift: stock and creative eight weeks ahead of Ramadan;
-  budget toward 9 pm to 11 pm and the midday burst during it [S12];
-  gift offers with a "delivered by" date two weeks before Eid; slow
-  prospecting after the festival ends on 17 January and rely on
-  email for the reorder window [judgment].
+- What to shift: stock and creative eight weeks ahead of Ramadan; budget toward
+  9 pm to 11 pm and the midday burst during it [S12]; gift offers with a
+  "delivered by" date two weeks before Eid; slow prospecting after the festival
+  ends on 17 January [judgment].
 - Store traffic: tourist-heavy malls peak in the cooler months
   (October to April) [judgment]; run store-visit offers then, and
   online-only offers in summer when residents travel.
@@ -152,7 +149,7 @@ only the marketing consequence is stated here.
   `map-of-regulators.md`.
 - Discount and "was price" claims: [consumer
   protection](../compliance/SKILL.md), file `consumer-protection.md`.
-- Influencer content needs the advertiser permit [S7]; see
+- Paid posts about the shop need the advertiser permit [S7]; see
   [permits](../compliance/SKILL.md), file `advertiser-and-creator-permits.md`.
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
@@ -209,8 +206,6 @@ here are net of VAT, as in the ecommerce pack.
 
 - Ad spend rises while contribution falls: refusals, returns and free
   delivery eat margin. Check order-level margin first.
-- The list is never emailed: revenue left on the table; 9,400 contacts
-  with one welcome email is the fixture example.
 - Stock outs during a gifting peak waste the ad budget.
 - Marketplace price undercut: a reseller lists Rimal's bag below the
   store price. Signal: store conversion falls while marketplace rank

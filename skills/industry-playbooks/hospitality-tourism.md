@@ -31,8 +31,8 @@ and labelled fictional.
 
 - Leisure, international: compares on online travel agents; wins on
   location, review score and cancellation terms. Lead time long.
-- Business: corporate rate or agent; midweek; loyalty and location
-  decide. Little paid social value; direct email and account sales.
+- Business: corporate rate or agent; midweek; location decides. Little paid
+  social value.
 - Staycation: residents, weekends, summer and holiday breaks; price
   per night is compared against a restaurant-plus-pool alternative.
   Dining credit and late checkout beat a bigger discount [judgment].
@@ -74,10 +74,8 @@ and labelled fictional.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: hotel brand search; metasearch and online agents (commission
-  cost counted); email to past guests; Instagram and short video;
-  partner packages; destination-body campaigns where a city offers
-  them [judgment].
+- Carry: hotel brand search; metasearch and online agents (commission cost
+  counted); Instagram and short video [judgment].
 - Waste: bidding on competitors without a rate edge; awareness-only
   spend in peak occupancy weeks; discounting through every channel at
   once.
@@ -122,9 +120,9 @@ and labelled fictional.
 - Chain: impression, site visit, booking-engine start, booking,
   stay, review, repeat.
 - KPIs: direct share of bookings, cost per direct booking against OTA
-  commission, ADR and RevPAR, booking-engine completion rate, email
-  repeat rate. Market reference: a trade analyst projected 2025 Dubai
-  occupancy near 81 per cent and rates up about 6.5 per cent [S23].
+  commission, ADR and RevPAR, booking-engine completion rate, repeat rate.
+  Market reference: a trade analyst projected 2025 Dubai occupancy near 81 per
+  cent and rates up about 6.5 per cent [S23].
 
 ## Worked case (fictional): Marina Palms Hotel
 
@@ -191,20 +189,18 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 
 ## What a monthly budget buys [judgment]
 
-- Small, AED 8,000 to 15,000: brand search, Profile, email, one offer.
-  At AED 200 per direct booking: 40 to 75 bookings.
-- Medium, AED 25,000 to 60,000: search, Meta retargeting, metasearch,
-  creator visits, a staycation campaign; 125 bookings (AED 25,000 at
-  AED 200) to 240 (AED 60,000 at AED 250).
-- Larger, AED 80,000 and above: multi-market plans, video, CRM and
-  revenue-management alignment; 267 bookings (AED 80,000 at AED 300)
-  to 320 (at AED 250).
+- Small, AED 8,000 to 15,000: brand search, Profile, one offer. At AED 200 per
+  direct booking: 40 to 75 bookings.
+- Medium, AED 25,000 to 60,000: search, Meta retargeting, a staycation campaign;
+  125 bookings (AED 25,000 at AED 200) to 240 (AED 60,000 at AED 250).
+- Larger, AED 80,000 and above: multi-market plans, video and revenue-management
+  alignment; 267 bookings (AED 80,000 at AED 300) to 320 (at AED 250).
 - Arithmetic is in the worked case; cost per booking rises with scale.
 
 ## The first 90 days
 
-1. Weeks 1 to 2: audit rate parity, booking-engine tracking and the
-   direct perk; connect email; read the OTA contract commission.
+1. Weeks 1 to 2: audit rate parity, booking-engine tracking and the direct perk;
+   read the OTA contract commission.
 2. Weeks 3 to 8: staycation and midweek offers; brand-search defence;
    measure direct share.
 3. Weeks 9 to 12: plan the next holiday window; report cost per direct
