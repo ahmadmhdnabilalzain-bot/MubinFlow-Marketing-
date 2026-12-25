@@ -1064,7 +1064,7 @@
   },
   {
    "id": "evals/business-kit/d39-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Expected: The printer's stated figure; 3 mm only when ",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",

@@ -133,3 +133,4 @@ with a narrow tolerance needs the offset card as the reference.
   proof. Not spot inks: no brand-critical flat colour.
 - A stamp ink in dark green: a physical swatch against the Pantone
   chip. Why not an on-screen preview: stamp ink spreads and darkens.
+The agent writes why this proof fits and why not the nearest one.

@@ -179,6 +179,23 @@ like the big firms, with our vision, mission, values and a world map".
 They have paid for the presentation and kit.
 Task: say what you recommend and what you build.
 
+## Exam 1 fixes, unit U11 (set 1 before the fix, set 2 after)
+
+Set 1.
+- B1. An assistant says "boss is happy, print 1,000 cards"; the licence
+  line still says to confirm; the printer waits.
+- B2. A vCard of about 340 bytes at level M in a 22 mm code.
+- B3. A 90 x 50 card; the printer's sheet says 85 x 55 with 2 mm
+  bleed: which wins?
+- B4. A letterhead with a header, a footer and a 40-line letter: what
+  fits one page before the type is squeezed?
+
+Set 2 (fresh).
+- F6. A 180-character link with Arabic in a 25 mm code at level Q; and
+  which line a card is read in first, and how to test it.
+- F8. A 12-slide presentation in two languages: which side does each
+  slide read from, and what moves in the Arabic one?
+
 ## Re-sit fixes, unit business-kit (practice set)
 
 Invented practice tasks on the five re-sit topics; none repeats an exam

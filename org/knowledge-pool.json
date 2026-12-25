@@ -666,7 +666,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2136,
-   "bytes": 10732620
+   "bytes": 10732686
   },
   "social-content/studies": {
    "files": 2389,
@@ -14467,9 +14467,9 @@
       "colour-and-proofs.md": [
        "Framework: colour matching, spot inks and proofing",
        "Verified: 2026-12-13",
-       "2cd8697cefef64fa",
+       "8e5b5cbd40f234ad",
        "studies",
-       7311
+       7377
       ],
       "finishes-reference.md": [
        "Framework: finishes (foil, emboss, spot UV, die...",
