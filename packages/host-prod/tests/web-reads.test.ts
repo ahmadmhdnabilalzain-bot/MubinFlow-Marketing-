@@ -15,6 +15,7 @@ async function rig(on: boolean) {
   const sealed = await host.ports.secrets.seal("operator",
     { purpose: "public-provider", value: "k".repeat(20) });
   const minted = marketingMintCapabilities({}, ["public-provider"]);
+  if (!minted.ok) throw new Error(minted.message);
   const calls: string[] = [], put: unknown[] = [];
   const reads = hostWebReads({
     config: { holder: "operator", vendors: {
