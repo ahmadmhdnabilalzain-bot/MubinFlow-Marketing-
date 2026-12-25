@@ -73,11 +73,17 @@ function spent(t) {
     || now.some((x) => x.refusal);
 }
 
+/** True where the one asked to confirm said nothing and the talk is held. */
+export const silentHeld = (t) => t.state !== 'confirmed'
+  && sinceRelease(t).some((x) => x.refusal);
+
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
  * alarm and nothing else; the caller saves what it gets. */
 export function reopen(t, words, by = 'person') {
-  if (t.state !== 'confirmed' || t.stands !== false || t.acted || !spent(t)) {
+  const ruledHeld = t.state === 'confirmed' && t.stands === false
+    && !t.acted && spent(t);
+  if (!ruledHeld && !silentHeld(t)) {
     throw new Error(`talk ${t.id} is not held: nothing to reopen`);
   }
   const text = String(words ?? '').trim();

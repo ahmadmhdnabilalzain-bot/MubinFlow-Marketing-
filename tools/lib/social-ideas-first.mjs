@@ -163,7 +163,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
         return;
       }
       taken = await askerCheck(t, (task) => say('creative-director',
-        'confirm', task), { idea: offered[n - 1] });
+        'confirm', task), { idea: offered[n - 1] }, save);
       if (taken) a = said;
     } finally {
       if (!taken) offered = was;

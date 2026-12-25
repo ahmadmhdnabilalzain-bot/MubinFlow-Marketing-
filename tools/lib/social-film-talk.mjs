@@ -73,7 +73,7 @@ async function ruledOn(a, say, ruling, talk) {
   let taken;
   try {
     taken = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm', task),
-      { script: got.script });
+      { script: got.script }, a.save);
   } finally {
     if (!taken) Object.assign(got, { script, reading });
   }

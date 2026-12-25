@@ -113,7 +113,8 @@ async function lock(stands) {
     fs.mkdirSync(path.dirname(at), { recursive: true });
     fs.writeFileSync(`${at}.png`, 'picture');
     fs.writeFileSync(`${at}.json`, '{"verdict":{"believed":true}}');
-    const t = talk(stands, () => JSON.stringify({ head: {}, person: {} }));
+    const t = talk(stands, (n) => JSON.stringify({ head: { n },
+      person: {} }));
     const got = await lockStep({ w: { design: {} }, dir, model: 'm',
       take: '0123456789ab', talks: [],
       ask: async (q) => ({ text: t.maker(q.task) }),
