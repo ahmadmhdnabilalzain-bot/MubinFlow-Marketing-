@@ -5,7 +5,7 @@ has 210 files under `noTalk`; a second search found more files that the
 list does not name. Numbers in [brackets] are the `noTalk` group;
 [U] is a file the list does not name.
 
-Files read: 298. Not yet read: 30.
+Files read: 328. Not yet read: 0.
 
 ## Verdicts
 
@@ -39,12 +39,16 @@ Files read: 298. Not yet read: 30.
 - [0] tools/floor-all.mjs
 - [0] tools/floor-social.mjs
 
+### TALK, NO ROW (miss 9): prompt of the create pass the editor seat rewrites
+
+- [U] tools/lib/create-pass.mjs
+
 ### borderline: video reader's sheet goes to the analyst seat, no receipt
 
 - [0] tools/lib/study-claude.mjs
 - [0] tools/social-study.mjs
 
-### no new talk: CLI or door shape of a listed row (guide-research, cards-review)
+### no new talk: CLI or door of a listed row (guide-research, cards-review)
 
 - [U] tools/guide-gaps.mjs
 - [U] tools/lib/card-write.mjs
@@ -53,12 +57,23 @@ Files read: 298. Not yet read: 30.
 
 - [U] tools/lib/logo-brief.mjs
 
-### no new talk: harness or CLI of a listed row (approval, floor-guide, loop-review)
+### no new talk: door shape or caller of a listed row (rule-read, arabic)
+
+- [U] tools/lib/rule-door.mjs
+- [U] tools/lib/social-arabic-live.mjs
+
+### no new talk: harness of a listed row (approval, floor-guide, loop-review)
 
 - [U] tools/approvals-live.mjs
 - [U] tools/approvals-scenario.mjs
 - [U] tools/floor-guidelines.mjs
 - [U] tools/gen-loop-session-scenario.mjs
+
+### no new talk: judge and writer of row people-judge (not a listed site)
+
+- [U] tools/lib/people-casting.mjs
+- [U] tools/lib/people-door.mjs
+- [U] tools/lib/people-verdict.mjs
 
 ### no new talk: judge inside row concept-judge (back via concept-wire)
 
@@ -103,6 +118,20 @@ Files read: 298. Not yet read: 30.
 - [U] tools/lib/concept-testkit.mjs
 - [U] tools/lib/cost-flag.mjs
 - [U] tools/lib/craft-lines.mjs
+
+### no: cases, meter/ledger, test kit, scenario or cron entry
+
+- [U] tools/lib/social-seat-guides-cases.mjs
+- [U] tools/lib/spend-cost-report.mjs
+- [U] tools/lib/spend.mjs
+- [U] tools/lib/usage-anthropic.mjs
+- [U] tools/lib/usage-kind.mjs
+- [U] tools/lib/usage-watch.mjs
+- [U] tools/live/web-assemble/site-docs-make-testkit.mjs
+- [U] tools/prompt-door-scenario.mjs
+- [U] tools/prompt-pair-scenario.mjs
+- [U] tools/retrieval-live.mjs
+- [U] tools/scheduler-tick.mjs
 
 ### no: catalogue, sizing, record shape or client act; no agent matter
 
@@ -173,6 +202,14 @@ Files read: 298. Not yet read: 30.
 ### no: command a person runs over one piece
 
 - [0] tools/cd-judge.mjs
+
+### no: door, metering, payment hold or dry-run plumbing
+
+- [U] tools/lib/model-door.mjs
+- [U] tools/lib/motion-model-testkit.mjs
+- [U] tools/lib/outsider-door.mjs
+- [U] tools/lib/pay-first.mjs
+- [U] tools/lib/people-render.mjs
 
 ### no: exam, eval, pilot data or run harness; verdict reaches no maker
 
@@ -251,42 +288,5 @@ Files read: 298. Not yet read: 30.
 - [1] tools/lib/call-size.mjs
 - [1] tools/lib/claude-ask.mjs
 - [1] tools/lib/claude-spawn.mjs
-- [1] tools/lib/gemini-role.mjs
-- [1] tools/lib/governor.mjs
-- [1] tools/lib/lean-door.mjs
-- [1] tools/lib/usage-meter.mjs
-- [1] tools/lib/usage.mjs
-
-### no: model session, queue, search or door plumbing
-
-- [U] packages/queue/src/metered-session.ts
-- [U] packages/queue/src/sim/day.ts
-- [U] packages/queue/src/vendor-data.ts
-- [U] packages/rival-find/src/live-search.ts
-- [U] packages/runner/src/door-session.ts
-
-### no: one seat or code reads, door only
-
-- [2] packages/host-prod/src/search-facts.ts
-- [2] packages/intake-reader/src/session.ts
-- [2] packages/package-plan/src/live.ts
-- [2] packages/viewer-av/src/schema-call.ts
-- [2] packages/vision/src/index.ts
-- [2] tools/lib/logo-correct.mjs
-
-### no: one seat or layer maker, code gates the answer
-
-- [5] tools/lib/social-genfilm-parts.mjs
-- [5] tools/lib/social-layers.mjs
-
-### no: own HTTP, store or mail function; no agent answered
-
-- [5] packages/connect-crm/src/zoho-token.ts
-- [5] packages/connect-meta/src/ad-library.ts
-- [5] packages/connect-shopify/src/read.ts
-- [5] packages/domain-connect/src/doh.ts
-- [5] packages/edit-remote/src/gateway.ts
-- [5] packages/engine/src/marketing/spend-watch.ts
-- [5] packages/host-prod/src/commerce-order-mail.ts
 
 Continued in `closed-loop-list-2.md`.

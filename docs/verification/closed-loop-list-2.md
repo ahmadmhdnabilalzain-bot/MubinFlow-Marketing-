@@ -1,5 +1,42 @@
 # Closed loop: independent read, part 2
 
+- [1] tools/lib/gemini-role.mjs
+- [1] tools/lib/governor.mjs
+- [1] tools/lib/lean-door.mjs
+- [1] tools/lib/usage-meter.mjs
+- [1] tools/lib/usage.mjs
+
+### no: model session, queue, search or door plumbing
+
+- [U] packages/queue/src/metered-session.ts
+- [U] packages/queue/src/sim/day.ts
+- [U] packages/queue/src/vendor-data.ts
+- [U] packages/rival-find/src/live-search.ts
+- [U] packages/runner/src/door-session.ts
+
+### no: one seat or code reads, door only
+
+- [2] packages/host-prod/src/search-facts.ts
+- [2] packages/intake-reader/src/session.ts
+- [2] packages/package-plan/src/live.ts
+- [2] packages/viewer-av/src/schema-call.ts
+- [2] packages/vision/src/index.ts
+- [2] tools/lib/logo-correct.mjs
+
+### no: one seat or layer maker, code gates the answer
+
+- [5] tools/lib/social-genfilm-parts.mjs
+- [5] tools/lib/social-layers.mjs
+
+### no: own HTTP, store or mail function; no agent answered
+
+- [5] packages/connect-crm/src/zoho-token.ts
+- [5] packages/connect-meta/src/ad-library.ts
+- [5] packages/connect-shopify/src/read.ts
+- [5] packages/domain-connect/src/doh.ts
+- [5] packages/edit-remote/src/gateway.ts
+- [5] packages/engine/src/marketing/spend-watch.ts
+- [5] packages/host-prod/src/commerce-order-mail.ts
 - [5] packages/host-prod/src/film-part.ts
 
 ### no: ports for seats whose talks have rows
@@ -98,6 +135,17 @@
 - [2] tools/lib/client-dossier.mjs
 - [5] tools/lib/client-questions.mjs
 
+### no: test cases, test kit, live-run harness, cache or cost plumbing
+
+- [U] tools/lib/plan-trace-cases.mjs
+- [U] tools/lib/preview-cost.mjs
+- [U] tools/lib/preview-preflight.mjs
+- [U] tools/lib/preview-testkit.mjs
+- [U] tools/lib/prompt-cache.mjs
+- [U] tools/lib/prompt-pair-testkit.mjs
+- [U] tools/lib/sector-bar-live-make-testkit.mjs
+- [U] tools/lib/social-motion-files-film-cases.mjs
+
 ### no: test kit with scripted seats
 
 - [U] packages/marketing/tests/marketing/council-kit.ts
@@ -165,33 +213,3 @@
 
 ## Not yet read
 
-- [U] tools/lib/create-pass.mjs
-- [U] tools/lib/model-door.mjs
-- [U] tools/lib/motion-model-testkit.mjs
-- [U] tools/lib/outsider-door.mjs
-- [U] tools/lib/pay-first.mjs
-- [U] tools/lib/people-casting.mjs
-- [U] tools/lib/people-door.mjs
-- [U] tools/lib/people-render.mjs
-- [U] tools/lib/people-verdict.mjs
-- [U] tools/lib/plan-trace-cases.mjs
-- [U] tools/lib/preview-cost.mjs
-- [U] tools/lib/preview-preflight.mjs
-- [U] tools/lib/preview-testkit.mjs
-- [U] tools/lib/prompt-cache.mjs
-- [U] tools/lib/prompt-pair-testkit.mjs
-- [U] tools/lib/rule-door.mjs
-- [U] tools/lib/sector-bar-live-make-testkit.mjs
-- [U] tools/lib/social-arabic-live.mjs
-- [U] tools/lib/social-motion-files-film-cases.mjs
-- [U] tools/lib/social-seat-guides-cases.mjs
-- [U] tools/lib/spend-cost-report.mjs
-- [U] tools/lib/spend.mjs
-- [U] tools/lib/usage-anthropic.mjs
-- [U] tools/lib/usage-kind.mjs
-- [U] tools/lib/usage-watch.mjs
-- [U] tools/live/web-assemble/site-docs-make-testkit.mjs
-- [U] tools/prompt-door-scenario.mjs
-- [U] tools/prompt-pair-scenario.mjs
-- [U] tools/retrieval-live.mjs
-- [U] tools/scheduler-tick.mjs
