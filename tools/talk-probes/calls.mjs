@@ -3,6 +3,7 @@
 // of the talks, in the order they happen, with the size of what it was
 // given and gave; otherwise it does nothing.
 import fs from 'node:fs';
+import { plant } from './plant.mjs';
 
 /** A sentence that only a talk asks: its answer, read, ruling or confirm,
  * word for word from the code (a knowledge pack may use the same words
@@ -40,14 +41,17 @@ function note(args, out) {
 }
 
 /** `fn` as a counted stand-in; a call that throws answered nothing. */
-export const counted = (fn) => (...args) => {
-  const r = fn(...args);
-  if (typeof r?.then !== 'function') {
-    note(args, r);
-    return r;
-  }
-  return r.then((v) => {
-    note(args, v);
-    return v;
-  });
+export const counted = (made) => {
+  const fn = plant(made);
+  return (...args) => {
+    const r = fn(...args);
+    if (typeof r?.then !== 'function') {
+      note(args, r);
+      return r;
+    }
+    return r.then((v) => {
+      note(args, v);
+      return v;
+    });
+  };
 };

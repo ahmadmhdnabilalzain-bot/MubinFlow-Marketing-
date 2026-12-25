@@ -1,0 +1,19 @@
+// One channel's probe under a planted ruling, in a process of its own.
+// Prints one line: PLANT {ruled, reached, files, talk, error}.
+import 'tsx';
+import { seen } from './plant.mjs';
+
+const [id] = process.argv.slice(2);
+let talk;
+let error;
+try {
+  const probe = (await import(`./${id}.mjs`)).default;
+  talk = (await probe()).third;
+} catch (e) {
+  error = `${e.name}: ${e.message}`.slice(0, 300);
+}
+process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
+  reached: seen.reached, files: [...seen.files], error,
+  talk: talk && { stands: talk.stands, acted: talk.acted,
+    state: talk.state } })}\n`);
+process.exit(0);
