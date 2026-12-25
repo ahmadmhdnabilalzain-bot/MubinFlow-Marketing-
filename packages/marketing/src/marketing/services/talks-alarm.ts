@@ -68,8 +68,11 @@ export async function marketingTalkStuck(store: MarketingStore,
   client: string, stuck: string, says: string,
   at: { now: string; period: string | undefined }): Promise<boolean> {
   const id = marketingKeyedId("talk", client, "stuck", stuck);
+  const period = at.period;
   const r = await store.transaction(client, async (tx) => {
     if ((await tx.get(client, "consult", id)).ok) return marketingOk({});
+    // no period, no task: left for the pass that has one
+    if (period === undefined) return marketingOk({});
     const t = marketingTalkOpen({ id, client, channel: "escalation",
       opener: "account-manager", to: "operations-manager",
       question: marketingToldCut(says, 400), noHold: true }, at.now);
@@ -78,9 +81,8 @@ export async function marketingTalkStuck(store: MarketingStore,
     if (!w.ok || !got.ok) {
       return marketingRefuse("store-failed", "not told");
     }
-    if (at.period === undefined) return marketingOk({});
     return await marketingTalkFollow(tx as Tx, got.record, got.version,
-      { now: at.now, period: at.period }) ?? marketingOk({});
+      { now: at.now, period }) ?? marketingOk({});
   });
   return r.ok;
 }
