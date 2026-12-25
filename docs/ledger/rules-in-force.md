@@ -2799,3 +2799,20 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   work that does one of them is stopped, not only advised against; a website
   step without the clean pool opened does not go on; what is missing may be
   brought in from the old pool, held against the cases.
+- 5cp: the clean website pool holds a full working guide for live 3D (three.js,
+  shaders), for animation, for Blender and for Nano Banana 3, and one kit of
+  every tool, library and ready material a website needs, each tried here, free
+  for commercial use, not cheap to look at, with how to use it; the seats that
+  make 3D, films and pictures are given theirs before they start. A library that
+  helps may be added (GSAP stays out, 4ep).
+- 5cq: ONE session on Fable 5.2 may raise the clean pool, that job only; every
+  other seat stays on Sonnet 5.6 and Opus 5.6 (5bm). The clean website pool also
+  holds a security guide and a copywriting guide (words that read as a person
+  wrote them), served to the seats that build and that write.
+- 5cr: the clean website pool holds the technical standard of the best
+  companies' sites (loading, streaming, caching, security), measured, and
+  checked by code before delivery; and the hosting guide for the client's own
+  company, given as a PDF with every website.
+- 5cs: nothing enters the clean pool unless it was tried for real, used by an
+  agent on a job with the result looked at, and read by a second reader; a file
+  without that record, or changed since, fails the check.

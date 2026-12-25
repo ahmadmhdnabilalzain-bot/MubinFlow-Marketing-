@@ -357,7 +357,7 @@
     "packages/contract/src/marketing-client-arabic.ts:",
     "marketingClientLine"
    ],
-   "test": "tests/journeys/website-launch.test.ts:website launch journey",
+   "test": "tests/journeys/website-launch-walk.ts:website launch journey",
    "live": "docs/verification/w-arabic-gate.txt",
    "unit": "W-M2",
    "status": "proven",

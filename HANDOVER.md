@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T22:03Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T22:42Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -25,16 +25,22 @@ his morning. He then picks the next subject. No new old-pool reading.
   about 160 faults mended; JOINED with finder, rules and store (da21f3367).
 - HOW-TO JOINED (129a50994): how-to-think, how-to-build, how-to-move; two
   concepts for two unlike firms read whole by the lead and accepted.
-- STORE 5cb7800c3 DONE: sheets from the app's own private storage; the lead
-  fills staging after b (docs/verification/clean-pool/store.md there).
-- DOOR 2gGuUdgGoSbJAAd6Tj 7982cdd00: gate built; closes studies choice,
-  interaction index, agent files; rewrites tests that demanded the old
-  bar (door-tests.md, the lead reads each). Then the live proof on two
-  invented businesses, at most 10 Claude calls, after the lead's word.
-- CHEAP LOOKS 2fXQKsK8mej718dWpP 90f862b47: list C1 to C113 being mended
-  and extended, code checks made, reviewer by eye and gates to come. EXAM
-  2h8mbnDrnYyNx9sKv6 e5240cb86: 47 pieces, answers hidden from the
-  builder; eye run approved once the reviewer stands.
+- STORE JOINED: sheets come from the app's own private storage; the lead
+  fills staging (docs/verification/clean-pool/store.md).
+- 5cp, his newest order: three working guides (brief w-clean-pool-making):
+  2cvSqbjkouBDFxWoxZ claude/w-make-3d (three.js), 2hBYo7KRZM45uJYybX
+  claude/w-make-blender, 2eb935Cr4Z9qFP4P54 claude/w-make-pictures (Nano
+  Banana 3, whole). The door serves each to its seat.
+- DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
+  running; owes door-tests.md (the lead reads each changed test), then the
+  live proof on two invented businesses, 10 Claude calls, on my word.
+- CHEAP LOOKS code 2fXQKsK8mej718dWpP dab102466: three rejected screens
+  stopped; closing three gaps (delivery, whole site, edits) and the cost
+  ($0.33 a look). The LIST is 2h6vEg2TPHVr8PMwfr, claude/w-cheap-list.
+  EXAM 2h8mbnDrnYyNx9sKv6: 47 pieces, runs once both are final.
+- REVIEWS (4vd): pool tools done, 13 holes mended, JOINED. meaning-check
+  d675f0f3c four faults mended, closing five more (2fvepiTLo27m64jyK7);
+  page-code 2dS25kaZgzUkARcjmB; rule-order, no-operator 2cuHdLbLvM5ngWkNJD.
 - TRIAL JOIN 2hFUgCaqgBywcKBgrd: the waiting branches on a side branch.
 - THEN the lead reads what the seats made, joins all (pictures.json: keys
   of both sides), settles a private place for the pictures, merges, tells him.
@@ -114,11 +120,10 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: 64b183793 is running on GitHub; the next push carries the website
-  journey split in two tests (en 200 + 106 s, ar 199 + 113 s here, 480 s
-  each, no check dropped) and the clean pool. Its slowness on GitHub is NOT
-  explained; best guess: 3D drawn without a graphics card. If journeys (2)
-  is red, send its log to 2fcmHqKT2ComYMwMTz. Merge when green (4bb).
+- PR 69: 07a9f9307 ran: reds are small and mended here (database version,
+  font server busy, two lists). journeys (2): the site check leaves the
+  page while the 3D model loads and calls it a fault; 2fcmHqKT2ComYMwMTz
+  mends it on claude/w-red-tools-2. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
   (hunt-website, last hole of the payment gate open: an unpaid month's
