@@ -57,7 +57,7 @@ function pieceOf(p) {
 /** What the answer says of the piece's format and length. */
 export function saidOf(text) {
   const at = /format(?:_and_length|_length|_and_framing)?["*]*\s*:?\s*/i;
-  const line = (text.split(at)[1] ?? '')
+  const line = (text.split(at)[1] ?? '').slice(0, 200)
     .split(/\n\s*(?:##|\*\*|- \w+:|"\w+":)/)[0].replace(/\s+/g, ' ');
   const own = /^\W*duration_s\W+([\d.]+)/im.exec(text);
   const mins = /(\d+)\s*min(?:ute)?s?\s*(?:and\s*)?(\d+)\s*s/i.exec(line);

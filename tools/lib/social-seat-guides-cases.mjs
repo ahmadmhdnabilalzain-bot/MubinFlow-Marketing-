@@ -88,7 +88,7 @@ async function seat(name, fn) {
   const had = readUsage(jobDir).length;
   let error = '';
   // the stub's answer is no real answer: the seat may refuse it
-  await fn().catch((e) => { error = String(e.message); });
+  await fn().catch((e) => { error = String(e.message).slice(0, 200); });
   const lines = readUsage(jobDir).slice(had)
     .filter((l) => l.outcome !== 'pending' && l.pool);
   out[name] = { error, text: sent[from] ?? '',

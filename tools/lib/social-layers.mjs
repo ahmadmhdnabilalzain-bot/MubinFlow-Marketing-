@@ -199,6 +199,7 @@ export async function makeLayers({ motion, work, ctx, doors, files }) {
     }
     return sources([]);
   } catch (e) {
-    return fail(`${motion.component}: ${String(e?.message ?? e)}`);
+    return fail(`${motion.component}: ${String(e?.message ?? e)
+      .slice(0, 400)}`);
   }
 }

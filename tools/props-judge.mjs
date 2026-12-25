@@ -131,9 +131,9 @@ export async function judgePair({ ask, compare, criteria, shuffle, id,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
     whole: { ours: at('ours').whole, rival: at('rival').whole },
     falls: c.falls, outcome: outcomeOf(c.falls, at('rival').whole),
-    reasons: { ours: wrapLines(String(at('ours').reason)),
-      rival: wrapLines(String(at('rival').reason)),
-      verdict: wrapLines(a.verdict) }, at: now() };
+    reasons: { ours: wrapLines(String(at('ours').reason).slice(0, 700)),
+      rival: wrapLines(String(at('rival').reason).slice(0, 700)),
+      verdict: wrapLines(a.verdict.slice(0, 700)) }, at: now() };
 }
 
 /** The viewer of the rival's page: a crop of its desktop shot. */

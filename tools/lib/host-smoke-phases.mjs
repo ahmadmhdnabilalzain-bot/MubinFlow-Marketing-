@@ -202,7 +202,7 @@ function quiet(c) {
     .filter((l) => l.includes('"level":"error"'));
   c.check(errors.length === 0, `no step of any host failed `
     + `(${errors.length} error lines)`);
-  if (errors.length) c.say(errors[0]);
+  if (errors.length) c.say(errors[0].slice(0, 600));
 }
 
 export async function phases(c) {

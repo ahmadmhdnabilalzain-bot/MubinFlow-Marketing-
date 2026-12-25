@@ -218,7 +218,7 @@ function refusalOf(base, code, fix) {
   fs.mkdirSync(base.runsDir, { recursive: true });
   fs.writeFileSync(file, `${code}\n\n${fix.map((f, i) => `${i + 1}. ${f}`)
     .join('\n\n')}\n`);
-  return `${code}: ${fix.join(' | ')} (every reason, in `
+  return `${code}: ${fix.join(' | ').slice(0, 900)} (every reason, in `
     + `full: ${rel(file)})`;
 }
 

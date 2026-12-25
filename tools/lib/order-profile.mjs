@@ -273,4 +273,4 @@ export function profileGaps(order) {
 
 /** Why a paid step of this order is refused; [] when it may run. */
 export const profileRefusals = (order) => profileGaps(order).map((x) =>
-  `the client's profile does not hold "${x}" (4zq)`);
+  `the client's profile does not hold "${x.slice(0, 160)}" (4zq)`);

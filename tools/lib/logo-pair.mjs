@@ -126,7 +126,7 @@ export async function logoPairJudge(d, i) {
     rivalScores: t, oursOriginality: at('ours').originality,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? 'win' : 'lose',
-    reasons: { ours: wrapLines(at('ours').reason),
-      rival: wrapLines(at('rival').reason),
-      verdict: wrapLines(a.verdict) }, at: d.now() };
+    reasons: { ours: wrapLines(at('ours').reason.slice(0, 700)),
+      rival: wrapLines(at('rival').reason.slice(0, 700)),
+      verdict: wrapLines(a.verdict.slice(0, 700)) }, at: d.now() };
 }

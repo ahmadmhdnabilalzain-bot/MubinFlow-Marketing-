@@ -60,7 +60,8 @@ export async function trackSubject(film, subject) {
     return { error: miss ? 'OpenCV is not installed on this machine '
       + '(pip install opencv-python-headless); the subject cannot be '
       + 'followed, so nothing is reframed'
-      : `the subject could not be followed: ${String(e.message)}` };
+      : `the subject could not be followed: ${String(e.message)
+        .slice(0, 300)}` };
   }
 }
 

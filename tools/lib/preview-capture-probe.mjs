@@ -69,7 +69,7 @@ export async function captureFaults(ms = 150000) {
       || /ReferenceError|is not defined/.test(out);
     return bad ? [`the floor capture path failed on a local page `
       + `(am-38): ${out.trim().split('\n').slice(-3).join(' | ')
-        || 'no picture was filed'}`] : [];
+        .slice(0, 300) || 'no picture was filed'}`] : [];
   } finally {
     server.close();
     fs.rmSync(dir, { recursive: true, force: true });

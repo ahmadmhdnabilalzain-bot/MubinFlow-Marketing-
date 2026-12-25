@@ -18,7 +18,7 @@ const mod = (rel) => import(new URL(rel, here).href);
 const ffmpeg = (args) => {
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
     { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
 };
 
 /** `o`: { ctx (the call context of a paid door), metered (step, fn) }

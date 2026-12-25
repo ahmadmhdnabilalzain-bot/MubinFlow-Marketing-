@@ -55,7 +55,7 @@ export function runProbe(url, out) {
       clearTimeout(t);
       const last = buf.trim().split('\n').slice(-1)[0];
       resolve({ ok: code === 0 && !/^failed/.test(last),
-        why: last });
+        why: last.slice(0, 160) });
     });
   });
 }

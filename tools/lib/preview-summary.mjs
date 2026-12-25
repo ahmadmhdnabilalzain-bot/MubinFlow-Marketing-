@@ -52,7 +52,7 @@ export function summaryLines(s) {
     + `judge calls; USD ${s.costUsd} (estimate ${s.estimateUsd}, team `
     + `notice at ${s.noticeAtUsd})`];
   for (const h of s.held) out.push(`  HELD ${h.concept} after ${h.rounds} `
-    + `round(s): ${h.reasons.join('; ')}`);
+    + `round(s): ${h.reasons.join('; ').slice(0, 300)}`);
   if (s.outcome === 'none passed') {
     out.push('  NONE PASSED: the step is not signed; the next step decides'
       + `${s.best ? `; best image ${s.best.image} (${s.best.concept}, `

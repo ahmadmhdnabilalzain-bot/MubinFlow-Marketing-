@@ -53,7 +53,7 @@ function fitted(from, to, seconds) {
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-stream_loop', '-1',
     '-i', from, '-t', String(seconds), '-b:a', '128k', to],
   { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
 }
 
 /** The bed for this film: { file, track, beats?, bpm?, confidence? },

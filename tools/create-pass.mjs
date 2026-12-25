@@ -33,10 +33,10 @@ export function dry(orderFile) {
   const study = intake.websiteStudy
     ?? json(path.join(docs, 'assessment-website.json')).body ?? {};
   const leaders = read(path.join(root,
-    'docs/references/owner-concepts/gemini-five.md'));
+    'docs/references/owner-concepts/gemini-five.md')).slice(0, 6000);
   const create = createTask({ vision: '[PLACEHOLDER: the client\'s own '
-    + 'words, verbatim]', leaders, brief: JSON.stringify(brief),
-    study: JSON.stringify(study), n: 5 });
+    + 'words, verbatim]', leaders, brief: JSON.stringify(brief)
+    .slice(0, 9000), study: JSON.stringify(study).slice(0, 9000), n: 5 });
   const edit = editTask({ concepts: [{ id: 'concept-1', headline: '...',
     lead: '...' }], rules: [NAMES_NOTE, SIGNED_NOTE, DESIGN_NOTE, STATUS,
     FOOTER, PALETTE], facts: { brand: order.brand, signed: order.signed } });

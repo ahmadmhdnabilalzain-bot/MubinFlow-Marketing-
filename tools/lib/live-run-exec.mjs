@@ -84,7 +84,7 @@ export function proofText(row, calls, { dry, jobs, why, fail }) {
         + `${l.basis}` : "missing"}`,
       `  door: agent=${l?.agent ?? "none"} packs=`
         + `${l?.packs?.length ?? 0} delivered=${l?.delivered ?? false}`,
-      `  answer: ${c.text.replace(/\s+/g, " ")}`);
+      `  answer: ${c.text.replace(/\s+/g, " ").slice(0, 400)}`);
   }
   return `${out.join("\n")}\n`;
 }

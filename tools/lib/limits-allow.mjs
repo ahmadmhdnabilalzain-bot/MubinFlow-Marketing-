@@ -46,7 +46,8 @@ export const ALLOW = [
     ['floor-mend.mjs', 'lines[at].length > 80'],
     ['web-enums.mjs', 'w.length > 78'], ['workflow-gaps.mjs', 'wrapText'],
     ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
-    ['logo-pair.mjs', 'w.slice(0, n)'],
+    ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],
+    ['logo-pair.mjs', 'at(\'rival\')'],
     ['site-icons.mjs', 'name.length > 12'],
     ['captions-cues.mjs', 'words.slice(0, i)'],
   ]),
@@ -79,6 +80,13 @@ export const ALLOW = [
     ['app-lessons.mjs', 'scrub(comment, terms)'],
     // the profile's `why` field holds 400; a longer one is refused there
     ['document-sheet.mjs', 'why.slice(0, 400)'],
+  ]),
+  ...stays('a provider or tool error body, quoted in an error message', [
+    ['fal-scribe.mjs', 'const words ='],
+    ['genfilm-proof-doors.mjs', 'r.stderr'],
+    ['motion-gemini.mjs', 'const said ='],
+    ['motion-gemini.mjs', 'raw.slice'], ['probe-jobs.mjs', 'last.slice'],
+    ['live-run-exec.mjs', 'c.text'], ['comment-take.mjs', 'e.message'],
   ]),
   ...stays('our own tools: a report of ours, no order or client', [
     ['bar-fresh.mjs', 'FRESH_TASK_CAP'],
