@@ -5,6 +5,7 @@
 // creative director's. The logo wins only when code, not the judge,
 // finds no point and no summary short of the rival's. Nothing here
 // calls a model: the judge is given in.
+import { versionOf } from './pair-talk.mjs';
 import { clicheRubric } from './logo-ban-cliche.mjs';
 
 /** The points a still logo with a name can be judged on. */
@@ -119,7 +120,8 @@ export async function logoPairJudge(d, i) {
   const o = scoresOf(at('ours'), kind), t = scoresOf(at('rival'), kind);
   const c = d.compare(o, [t], { ours: at('ours').originality,
     floor: [at('rival').originality] });
-  return { kind, logo: i.logo, row: i.row, round: i.round, rival: i.rival,
+  return { version: versionOf(...by.ours.map((f) => f.bytes)),
+    kind, logo: i.logo, row: i.row, round: i.round, rival: i.rival,
     judge: r.model, costUsd: r.costUsd, shown: order, ours: o,
     rivalScores: t, oursOriginality: at('ours').originality,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,

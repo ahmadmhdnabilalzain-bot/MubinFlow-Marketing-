@@ -8,3 +8,8 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
 /** Still this matter's talk: not confirmed, or ruled and not acted on.
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
+
+/** A judge's verdict a gate may exit 0 on: a pass whose talk with the
+ * maker, where it has one, holds nothing. */
+export const passes = (v) => v.outcome === 'pass'
+  && (v.talk === undefined || !unsettled(v.talk));
