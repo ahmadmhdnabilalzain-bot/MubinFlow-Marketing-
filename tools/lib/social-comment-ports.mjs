@@ -12,6 +12,7 @@ import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { makeDirections } from './social-directions.mjs';
+import { orderTalks } from './talk-seat.mjs';
 import { writeBrief } from './social-order-text.mjs';
 import { withUsage } from './usage.mjs';
 import { refuseByWishes } from './wish-checks.mjs';
@@ -54,6 +55,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
   // the reader and the maker of a talk are each metered as themselves
   const seat = (client, role, step, o) => (r) => metered(client,
     r.role ?? role, step, o, () => ask(r));
+  const talkSay = (c, o) => async (role, step, task) => (await seat(c, role,
+    `social-talk-${step}`, o)({ model, system: '', task, step: 'make' }))
+    .text;
   const readOne = async (row) => {
     const told = row.order
       ? await briefOf(row.client, row.order).catch(() => ({})) : {};
@@ -99,7 +103,8 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     },
     directions: async (c, o) => makeDirections({ model,
       brief: await briefOf(c, o),
-      ask: seat(c, 'marketing-strategist', 'social-direction', o) }),
+      ask: seat(c, 'marketing-strategist', 'social-direction', o),
+      say: talkSay(c, o), ...orderTalks(base, c, o) }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
       wishes: liveWishes(await readBook(profile, c)),
