@@ -672,3 +672,7 @@ Line numbers are those of the text as read.
   emirate's authority for the page of the day;"; now "have the client ask their
   landlord or the emirate's authority for the page of the day;". Why: nobody of
   ours contacts real people.
+- skills/managing-director/frameworks/consult-answer.md, title and lines
+  3-22: said a `consult_answer` is at most 600 characters and to count to
+  that; now says one turn holds up to 6,000 characters (protocol 9b) and
+  drops the counting. Why: a talk turn is no longer cut at 600.
