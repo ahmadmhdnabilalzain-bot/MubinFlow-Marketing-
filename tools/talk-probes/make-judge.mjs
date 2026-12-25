@@ -4,8 +4,8 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
-import { config, fakeModel, job } from '../lib/gen-loop-testkit.mjs';
-import { openGate } from '../lib/pre-make.mjs';
+import { config, fakeModel } from '../lib/gen-loop-testkit.mjs';
+import { pictureJob } from '../lib/judge-make-testkit.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
@@ -17,8 +17,7 @@ const verdict = (settled) => () => JSON.stringify({ settled,
 
 async function run(confirm, proceed) {
   let filed;
-  const made = generate(job({ kind: 'picture', madeBy: 'gateway',
-    premakeConfig: openGate() }), { config: config(false),
+  const made = generate(pictureJob(), { config: config(false),
     model: counted(fakeModel({ review, confirm,
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),

@@ -4,12 +4,16 @@ import { LATER, ruleOf } from './talks.mjs';
 
 const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
   + 'work stands.';
+/** Filed on a talk when a person has its ruling asked for again. */
+export const PERSON_ASKS = 'A person had the ruling asked for again.';
 
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
- * and after them nothing more is bought. */
+ * and after them nothing more is bought until a person asks again. */
 export async function ruling(r, t, spec, at) {
-  const asked = (x) => x.turns.filter((y) => y.text === RULE_AGAIN).length;
+  const asked = (x) => x.turns
+    .slice(x.turns.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
+    .filter((y) => y.text === RULE_AGAIN).length;
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
   if (asked(t) >= 2) {
