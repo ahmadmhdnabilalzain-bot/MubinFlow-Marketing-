@@ -58,6 +58,8 @@ export const twice = (f: () => unknown) => times(f, 2);
  * three times at most, when they miss, and the best stand. A big job takes
  * few `runs`, so the guard stays short. For a `heavy` job a path twice as
  * slow is not run: its time is twice the time of the job.
+ * A control run with `slower` 4 shows the guard catches a 4x slowdown; 2x is
+ * not caught on a fast machine.
  */
 export function guard(small: () => unknown, big: () => unknown, base: number,
   runs = 5, heavy = false, slower = 2) {
