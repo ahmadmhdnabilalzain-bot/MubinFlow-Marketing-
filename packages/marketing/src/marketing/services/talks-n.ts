@@ -85,10 +85,15 @@ export async function marketingIntakeJudged(store: MarketingStore,
   ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
   const id = intakeId(c.client, c.order);
+  // the refusal is the reviewer's turn: its gaps, else its words
+  const refusal = c.gaps.join("; ").trim() || c.words?.trim();
+  if (!c.enough && !refusal) {
+    throw new Error("the reviewer gave no words on what is missing");
+  }
   let t = marketingTalkVerdict(await kept(store, c.client, id), { id,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at, words: c.words,
-    open: c.enough ? null : c.gaps.join("; ") || "the brief is not enough" });
+    open: c.enough ? null : refusal! });
   // the talk holds its own order's delivery and no other
   if (t) t = { ...t, order: c.order };
   let enough = c.enough;
@@ -183,9 +188,11 @@ export async function marketingAttemptAnswered(env: MarketingToolEnv,
 }
 
 /** The reviewer's verdict on an attempt: a refusal opens the talk or
- * asks again; an acceptance confirms it. */
+ * asks again; an acceptance confirms it. `said` is the refusal in the
+ * reviewer's words; the cause and the attempt are an event beside it. */
 export async function marketingAttemptVerdict(env: MarketingToolEnv,
-  a: MakeAttempt, refused: string | null, words?: string):
+  a: MakeAttempt, refused: { cause: string; said: string } | null,
+  words?: string):
   Promise<void> {
   const id = marketingAttemptTalkId(env.run.client, a.piece, a.asset);
   const was = await stored(env, a);
@@ -194,8 +201,9 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
-    open: refused === null ? null : clip(`Attempt ${a.attempt} of asset `
-      + `${a.asset}, piece ${a.piece}, is refused: ${refused}`) });
+    open: refused === null ? null : clip(refused.said),
+    ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
+      + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;
   const fresh = was === undefined || was.state === "confirmed";
   await follow(env, fresh ? { ...t, askerTask: env.run.task.id,
