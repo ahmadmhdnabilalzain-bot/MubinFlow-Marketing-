@@ -15,6 +15,17 @@ compliment slip.
 Signed data sheet, identity files, the printer's sheet, the envelope
 maker's dieline and window position, the client's word processor.
 
+## What the client must give
+
+For the letterhead of the logo service:
+
+- the confirmed logo;
+- company details: legal name, address, phone, email and website, and
+  the licence number or TRN only if they are to be shown;
+- the languages wanted: English, Arabic or both.
+
+It is delivered as a Word file and a print-ready PDF in each language.
+
 ## Steps
 
 1. Letterhead, A4 210 x 297 mm: mark at the top, a details line or

@@ -47,7 +47,7 @@ function rig(over: Partial<Seams> = {}) {
 }
 const slot: Slot = { id: "s1", date: "2027-01-05", time: "19:30" };
 const one = async () => {
-  const [spec] = await planPackage("four-a-week", writer, {}, ["x"],
+  const [spec] = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"]);
   return pieceOf(spec!, "instagram");
 };
@@ -112,7 +112,7 @@ describe("one piece", () => {
   });
 
   it("refuses a missing cover on a film", async () => {
-    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+    const specs = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"]);
     const reel = pieceOf(specs.find((s) => s.kind === "reel")!, "tiktok");
     const bare = { ...reel, cover: null };
@@ -145,7 +145,7 @@ describe("one piece", () => {
   });
 
   it("keeps YouTube for films", async () => {
-    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+    const specs = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"]);
     const pic = specs.find((s) => s.kind === "picture")!;
     const p = pieceOf(pic, "youtube");
@@ -161,38 +161,38 @@ describe("one piece", () => {
   });
 });
 
-describe("a period of 16 posts from a package plan", () => {
-  it("schedules all sixteen, each on its own day", async () => {
-    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+describe("a period of 12 posts from a package plan", () => {
+  it("schedules all twelve, each on its own day", async () => {
+    const specs = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"]);
-    expect(specs).toHaveLength(16);
+    expect(specs).toHaveLength(12);
     const nets: Network[] = ["instagram", "tiktok", "youtube"];
     let f = 0;
     const pieces = specs.map((s) => pieceOf(s, s.kind === "reel"
       || s.kind === "motion" ? nets[f++ % 3]! : "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
-    const slots = periodSlots(PERIOD, 16);
+    const slots = periodSlots(PERIOD, 12);
     const { c, seams, log } = rig();
     const out = await postPeriod(pieces, approvals, slots, seams);
-    expect(out.filter((r) => r.ok)).toHaveLength(16);
-    expect(new Set(slots.map((s) => s.date)).size).toBe(16);
-    expect(log.rows.size).toBe(16);
+    expect(out.filter((r) => r.ok)).toHaveLength(12);
+    expect(new Set(slots.map((s) => s.date)).size).toBe(12);
+    expect(log.rows.size).toBe(12);
     const total = Object.values(c).reduce((n, x) => n + x.sent.length, 0);
-    expect(total).toBe(16);
+    expect(total).toBe(12);
     for (const s of slots) {
       expect(s.date >= "2027-01-01" && s.date <= "2027-01-31").toBe(true);
     }
   });
 
-  it("one refusal leaves the other fifteen scheduled", async () => {
-    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+  it("one refusal leaves the other eleven scheduled", async () => {
+    const specs = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"]);
     const pieces = specs.map((s) => pieceOf(s, "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
     pieces[3] = { ...pieces[3]!, file: bytes("tampered") };
-    const out = await postPeriod(pieces, approvals, periodSlots(PERIOD, 16),
+    const out = await postPeriod(pieces, approvals, periodSlots(PERIOD, 12),
       rig().seams);
-    expect(out.filter((r) => r.ok)).toHaveLength(15);
+    expect(out.filter((r) => r.ok)).toHaveLength(11);
     expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
   });
 });
@@ -230,7 +230,7 @@ describe("posting-only scope", () => {
 
 describe("a story (4nm)", () => {
   const story = async () => {
-    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+    const specs = await planPackage("three-a-week", writer, {}, ["x"],
       ["en"], 1);
     return pieceOf(specs.find((s) => s.kind === "story")!, "instagram");
   };

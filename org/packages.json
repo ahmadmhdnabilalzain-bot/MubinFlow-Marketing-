@@ -1,5 +1,5 @@
 {
-  "note": ["Two social packages as data (4hi, 4hj, 4pa, 4wn).",
+  "note": ["Two social packages as data (4hi, 4hj, 4pa, 5dj).",
     "Counts are per month."],
   "weeksPerMonth": 4,
   "costBasis": {
@@ -16,19 +16,19 @@
   "packages": [
     {
       "id": "social-package-1",
-      "perPeriod": { "static": 4, "carousel": 4, "motion": 4,
-        "cinematic": 4 },
-      "piecesPerMonth": 16,
-      "ledger": ["4hi", "4hj", "4wn"]
+      "perPeriod": { "static": 3, "carousel": 3, "motion": 3,
+        "cinematic": 3 },
+      "piecesPerMonth": 12,
+      "ledger": ["4hi", "4hj", "5dj"]
     },
     {
       "id": "social-package-2",
-      "perPeriod": { "static": 6, "carousel": 8, "motion": 8,
-        "cinematic": 8 },
-      "videoChoice": { "total": 16, "default": { "motion": 8,
-        "cinematic": 8 } },
-      "piecesPerMonth": 30,
-      "ledger": ["4hi", "4hj", "4wn"]
+      "perPeriod": { "static": 6, "carousel": 6, "motion": 6,
+        "cinematic": 6 },
+      "videoChoice": { "total": 12, "default": { "motion": 6,
+        "cinematic": 6 } },
+      "piecesPerMonth": 24,
+      "ledger": ["4hi", "4hj", "5dj"]
     }
   ],
   "services": [

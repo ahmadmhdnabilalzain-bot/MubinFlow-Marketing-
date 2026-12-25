@@ -5,6 +5,7 @@ import { drawnSample } from './lib/lettering-sample.mjs';
 import { makeKit, KitRefused, identityOf } from './lib/logo-kit.mjs';
 import { drawRoute, OFFERED } from './lib/logo-routes.mjs';
 import { buildLogoZip } from './lib/logo-zip.mjs';
+import { guidePage } from './lib/logo-guide.mjs';
 
 const mark = OFFERED[0];
 const route = () => drawnSample({ mark: mark.id, font: 'inter', layout: 'side',
@@ -127,3 +128,25 @@ test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {
   assert.equal(f.family, 'IBM Plex Sans Arabic');
   assert.ok(F.shape(f.id, 'سدرة').cmds.length > 0);
 });
+
+// LEDGER 5dj: the logo kit holds the letterhead and the presentation in
+// the client's languages, no company profile, and its guide says so
+test('the kit holds letterhead and presentation, no profile',
+  { timeout: 240_000 }, async () => {
+    const kit = await makeKit(withSvg(), cafeSheet());
+    const paths = kit.files.map((f) => f.path);
+    assert.deepEqual(paths.filter((p) => p.startsWith('profile/')), []);
+    for (const l of ['en', 'ar']) {
+      for (const p of [`letterhead/letterhead-${l}.docx`,
+        `print/letterhead-${l}.pdf`, `deck/deck-${l}.pptx`]) {
+        assert.ok(paths.includes(p), p);
+      }
+    }
+    const zip = buildLogoZip('Zaytoon Cafe', kit.files, ['en', 'ar']);
+    assert.ok(zip.listing.some((f) => f.path === 'deck/deck-en.pptx'));
+    for (const l of ['en', 'ar']) {
+      const page = guidePage(l, 'Zaytoon Cafe');
+      assert.match(page, /letterhead\//, l);
+      assert.match(page, /deck\//, l);
+    }
+  });

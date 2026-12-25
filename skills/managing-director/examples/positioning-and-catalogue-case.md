@@ -52,7 +52,7 @@ appointment" as the measure.
 Five services, each at the owner's price: website, logo and brand kit,
 social content (scheduling inside it), SEO and GEO, and paid
 ads with replies. Email and CRM is not sold: advice only. Social
-content is sold as the two packages (16 or 30 pieces, no VAT charged),
+content is sold as the two packages (12 or 24 pieces, no VAT charged),
 one free round per piece. No diagnostic, bundle or tier. No price is set
 yet (5ca): ask the owner and state no figure.
 

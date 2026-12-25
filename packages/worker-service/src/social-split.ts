@@ -1,13 +1,13 @@
-// The video split of a package-2 order (LEDGER 4wn): of its 16
+// The video split of a package-2 order (LEDGER 5dj): of its 12
 // videos a month the client chooses how many are motion reels and how
-// many cinematic reels, any split that adds up; 8 and 8 when they do
+// many cinematic reels, any split that adds up; 6 and 6 when they do
 // not choose. Kept beside the order's facts; the calendar, the cost
 // estimate and the capacity check all read it.
 import type { ServiceRecords } from "./records";
 import type { Mix } from "./social-calendar";
 
 export const SPLIT = "social-split";
-export const VIDEOS = 16;
+export const VIDEOS = 12;
 const key = (c: string, o: string) => `${c}/${o}`;
 
 export type Split = { motion: number; cinematic: number };

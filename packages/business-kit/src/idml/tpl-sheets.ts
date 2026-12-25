@@ -1,4 +1,4 @@
-// A tri-fold, an eight-page A4 company profile and a letterhead.
+// A tri-fold and a letterhead.
 import type { Lang } from "../types";
 import type { Frame, PageSpec, Template } from "./model";
 import { base, lab, maker, ph } from "./tpl-common";
@@ -45,27 +45,6 @@ export function triFold(lang: Lang): Template {
     frames: panelFrames(lang, k, row(k)) });
   return { ...b, pages: [page("Outside", "outside"),
     page("Inside", "inside")] };
-}
-
-const HEADS = (l: Lang): string[] => [lab("profile", l), lab("about", l),
-  lab("services", l), ph("Proof"), ph("How we work"), lab("team", l),
-  lab("credentials", l), lab("contact", l)];
-
-export function profileA4(lang: Lang): Template {
-  const b = base("profile-a4", "Company profile, A4, 8 pages", lang,
-    [210, 297], true, NOTE);
-  const m = maker(b.rtl, 210);
-  const pages: PageSpec[] = HEADS(lang).map((h, i) => ({
-    name: String(i + 1), w: 210, h: 297, frames: i === 0 ? [
-      m.rect(-3, -3, 216, 150, "Primary", "Cover field"),
-      m.text(15, 160, 180, 30, "Display", h, "Cover title"),
-      m.text(15, 195, 180, 12, "Subhead", ph("Name and year"),
-        "Cover line")] : [
-      m.text(15, 15, 180, 14, "Heading", h, "Page heading"),
-      m.text(15, 35, 180, 235, "Body", ph("Text"), "Body"),
-      m.text(15, 278, 180, 6, "Small", ph("Company") + "  " + String(i + 1),
-        "Folio")] }));
-  return { ...b, pages };
 }
 
 export function letterhead(lang: Lang): Template {

@@ -35,6 +35,38 @@
       "playbook": "make-the-business-card.md"
     },
     {
+      "id": "letterhead",
+      "owner": "logo-designer",
+      "after": "logo",
+      "deliverable": "Word and print-ready PDF",
+      "clientMustGive": [
+        "confirmed logo",
+        "company details",
+        "languages wanted"
+      ],
+      "excluded": [
+        "printing"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-stationery.md"
+    },
+    {
+      "id": "presentation",
+      "owner": "logo-designer",
+      "after": "logo",
+      "deliverable": "PowerPoint",
+      "clientMustGive": [
+        "confirmed logo",
+        "what the business does",
+        "languages wanted"
+      ],
+      "excluded": [
+        "presenting it"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-deck.md"
+    },
+    {
       "id": "stamp",
       "owner": "logo-designer",
       "after": "logo",

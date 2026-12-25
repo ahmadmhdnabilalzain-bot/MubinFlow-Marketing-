@@ -47,7 +47,7 @@ your own. Models and failure modes:
    ../frameworks/pricing-models.md); default to a package with a
    three-period minimum.
 7. **Offer the two social-media packages** (LEDGER 4hi, 4wn): package 1,
-   16 pieces in the period; package 2, 30 pieces (the client picks the
+   12 pieces in the period; package 2, 24 pieces (the client picks the
    videos); no VAT charged. No price is set yet (5ca): ask the owner and
    state no figure. You do not work out a price per client for these; a
    discount or a change to the price is the owner's. Done when the
@@ -118,7 +118,7 @@ the agency cannot stand behind.
 1. **List the wish list** and get each part's sheet. Price the whole
    list: the owner's fixed price. If it is three times the budget, say so and
    show it as "later", not "no".
-2. **Offer the two packages**, 16 or 30 pieces a month (4wn), each from
+2. **Offer the two packages**, 12 or 24 pieces a month (4wn), each from
    its own sheet with cash by period, and the rest of the list as a later
    stage.
 3. **Cash by period**: fee plus media plus anything at cost, for each

@@ -1,7 +1,7 @@
 # Cost model (`cost-model`)
 
 > Illustration of the method only, not a package we sell: we sell
-> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+> 12 or 24 pieces a month, and reels run 30 to 45 s (up to 60).
 
 - Client: Tamar Bakery (fictional)
 - Version: v1, 2027-01-20

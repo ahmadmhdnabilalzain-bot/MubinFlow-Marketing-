@@ -8,6 +8,21 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "service-chats": {
+   "name.logo": [
+    "Logo, cards, signatures, stamps, letterhead ",
+    "and presentation"
+   ]
+  },
+  "logo-guide": {
+   "inside_7": [
+    "letterhead/: your letterhead as Word files, to type your ",
+    "letters in"
+   ],
+   "inside_8": [
+    "deck/: your presentation as PowerPoint files"
+   ]
+  },
   "app-start-ads": {
    "lawNote": [
     "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
@@ -396,6 +411,12 @@
    ]
   },
   "app-start-social": {
+   "three-posts-a-week": [
+    "Three posts a week"
+   ],
+   "six-posts-a-week": [
+    "Six posts a week"
+   ],
    "price-later": [
     "The price is shown before you pay."
    ],
@@ -484,6 +505,11 @@
    ]
   },
   "logo": {
+   "msg.delivery": [
+    "Your logo kit is ready to download. It holds your logo, ",
+    "business cards, email signature, letterhead, presentation, ",
+    "stamp artwork and guides for your domain registrar and host."
+   ],
    "msg.working-time": [
     "We are now working on {what}. We expect it in {time}."
    ],
@@ -708,12 +734,12 @@
     "Save the day"
    ],
    "start.split": [
-    "Your 16 videos"
+    "Your 12 videos"
    ],
    "start.split.hint": [
-    "Choose how many of your 16 videos a month are ",
+    "Choose how many of your 12 videos a month are ",
     "motion reels and how many are cinematic reels. They must add up ",
-    "to 16. We use 8 and 8 if you do not choose."
+    "to 12. We use 6 and 6 if you do not choose."
    ],
    "start.split.motion": [
     "Motion reels"

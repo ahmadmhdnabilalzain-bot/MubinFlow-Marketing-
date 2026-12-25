@@ -1,7 +1,7 @@
-// The kit's HTML/CSS writer path: profile pages, card faces and
+// The kit's HTML/CSS writer path: card faces and
 // letterheads set by Takumi (shaped Arabic, kashida justification),
 // each file read back by the same kind of checks as the classic path.
-// The classic outline writer stays in kit-print.ts and profile-pdf.ts.
+// The classic outline writer stays in kit-print.ts.
 import { PDFDocument } from "pdf-lib";
 import type { Check, Identity } from "@payroll/marketing-brand-kit";
 import { allowedColours, done, secretCheck } from "./checks";
@@ -10,12 +10,8 @@ import { pdfCheck } from "./file-checks";
 import type { View } from "./gate";
 import { mm } from "./page";
 import { type Made, type QrPlan } from "./kit-print";
-import { label } from "./labels";
 import { A4_MM, CARD_MM, cardHtml, cardPdf, letterheadHtml,
   letterheadPdf } from "./takumi-cards";
-import { dataUri } from "./look";
-import { type Justified, bilingualProfile, pageHtml }
-  from "./takumi-profile";
 import { SLUG_MM, withBleedAndMarks } from "./takumi-print";
 import { fontsFor, htmlToPdf, measureHeight, pxOfMm } from "./takumi";
 
@@ -65,41 +61,6 @@ async function htmlChecks(id: Identity, name: string, html: string,
   held: string[], wMm: number, hMm: number): Promise<Check[]> {
   return [htmlColours(id, name, html), secretCheck(name, html, held),
     await htmlInside(id, name, html, wMm, hMm)];
-}
-
-/** The profile page of one edition, and the two page bilingual file
- *  when both editions are built. */
-export async function htmlProfiles(id: Identity, vs: View[],
-  held: string[], date: string, photo?: Buffer,
-  detail?: Buffer): Promise<Made[]> {
-  const t = tokensOf(id), fonts = fontsFor(t.body, t.heading);
-  const look = {
-    ...(photo ? { hero: dataUri("image/jpeg", photo) } : {}),
-    ...(detail ? { detail: dataUri("image/jpeg", detail) } : {}) };
-  const out: Made[] = [];
-  for (const v of vs) {
-    const stats: Justified = { lines: 0, bars: 0, short: 0 };
-    const html = pageHtml(id, v, stats, look);
-    const title = `${v.name}: ${label("profile", v.lang)}`;
-    const pdf = await titled(await htmlToPdf(html, fonts, 210, 297),
-      title, v.name, date);
-    const l = v.lang, name = `profile-${l}`;
-    out.push({ path: `profile/profile-${l}.pdf`, bytes: pdf, checks: [
-      await pdfCheck(name, pdf, 1, mm(210), mm(297)),
-      ...await htmlChecks(id, name, html, held, 210, 297),
-      done(`kashida:${name}`, stats.short ? [`${name}: ${stats.short} ` +
-        "Arabic lines the font cannot stretch to the column"] : [],
-      [`${stats.lines} justified lines`])] });
-  }
-  const en = vs.find((v) => v.lang === "en");
-  const ar = vs.find((v) => v.lang === "ar");
-  if (en && ar) {
-    const p = await bilingualProfile(id, en, ar, date, look);
-    out.push({ path: "profile/profile-bilingual.pdf", bytes: p.pdf,
-      checks: [await pdfCheck("profile-bilingual", p.pdf, 2, mm(210),
-        mm(297))] });
-  }
-  return out;
 }
 
 const PT = 25.4 / 72;

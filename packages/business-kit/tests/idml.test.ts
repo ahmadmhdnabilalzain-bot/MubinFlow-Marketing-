@@ -7,12 +7,12 @@ import { readZip } from "../src/zip";
 import { identity } from "./fixtures";
 
 const PAGES = { "card-band": 2, "card-type": 2, "tri-fold": 2,
-  "profile-a4": 8, letterhead: 1 };
+  letterhead: 1 };
 const txt = (z: Map<string, Buffer>, n: string) => z.get(n)!.toString();
 
 describe("IDML package", () => {
-  it("makes ten templates: five, in English and Arabic", () => {
-    expect(allTemplates()).toHaveLength(10);
+  it("makes eight templates: four, in English and Arabic", () => {
+    expect(allTemplates()).toHaveLength(8);
   });
 
   it.each(allTemplates().map((t) => [t.id, t] as const))(
@@ -109,20 +109,12 @@ describe("IDML package", () => {
     expect(PANELS.outside[0]).toBeLessThan(PANELS.outside[1]);
   });
 
-  it("the 8-page profile is facing and spreads pair after the cover", () => {
-    const z = readZip(writeIdml(template("profile-a4", "en")));
-    expect([...z.keys()].filter((k) => k.startsWith("Spreads/")))
-      .toHaveLength(5);
-    expect(txt(z, "Resources/Preferences.xml")).toContain(
-      'FacingPages="true"');
-  });
-
   it("marks the Arabic it carries for the attested-usage check", () => {
-    const lines = templateArabic(template("profile-a4", "ar"));
-    expect(lines.length).toBeGreaterThan(3);
+    const lines = templateArabic(template("tri-fold", "ar"));
+    expect(lines.length).toBeGreaterThan(0);
     expect(lines.every((l) => l.check === "attested-usage-pending"))
       .toBe(true);
-    expect(templateArabic(template("profile-a4", "en"))).toHaveLength(0);
+    expect(templateArabic(template("tri-fold", "en"))).toHaveLength(0);
   });
 });
 

@@ -9,10 +9,6 @@ returns the kit or throws `KitRefused` with every reason at once;
 
 ## What it writes (English and Arabic, built natively)
 
-- Company profile: multi-page A4 PDF (outlined text, so Arabic keeps
-  its joins everywhere) and DOCX with real styles. Sections follow the
-  sector (trade, contracting, professional services, hospitality,
-  health).
 - Business card faces (90 x 50 mm, 5 mm safe) and A4 letterhead: print
   PDF with 3 mm bleed and trim marks through the brand kit's page writer. A
   CMYK file marked PDF/X-3 by Ghostscript is added when the host has
@@ -34,7 +30,7 @@ Arabic edition and names the line.
 ## Checks, run on the written files
 
 Glyph coverage in the registered fonts; Arabic joined and right to
-left; palette-only colours; ink inside margins; links (https web,
+left; palette-only colours; links (https web,
 mailto, international tel); no held value in any file; PDF page count
 and size; DOCX and PPTX read back (direction, text, slide budget);
 signature size, width, links, alt text and no script or tracking
@@ -69,8 +65,6 @@ bidirectional lines (digits and Latin inside Arabic stay in order),
 and writes a vector PDF with embedded fonts or a PNG. No browser.
 
 - `takumi.ts`: fonts from the registry, HTML to PDF or PNG.
-- `takumi-profile.ts`: `bilingualProfile` makes a two-page A4 PDF,
-  English then Arabic, each built from its own gated view.
 - `takumi-cards.ts`: card face (PDF, PNG) and letterhead (PDF).
 - `kashida.ts`: justified Arabic with kashida, method from
   aliftype/raqim-kashida (MIT), our own TypeScript. Stretches go
@@ -90,9 +84,7 @@ Limits found: one Latin face and one Arabic face per piece (Takumi
 falls back by script; naming several families did not resolve in the
 trial); `align-items: flex-end` lays out differently in the PNG and PDF
 engines, so pieces use `stretch` and `text-align`; the fonts are Bold
-only. The profile pages here are not yet wired into `buildBusinessKit`
-(the outline profile stays the kit's default). Nothing says a native
-speaker checked the Arabic.
+only. Nothing says a native speaker checked the Arabic.
 
 ## Repeatable print forms (pdfme)
 
@@ -123,7 +115,8 @@ rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
 
 ## Not done
 
-- No IDML, INDD, AI or EPS; no PDF/X-1a or X-4 (the brand kit's X-3
+- No company profile (not part of the service). No INDD, AI or EPS;
+  no PDF/X-1a or X-4 (the brand kit's X-3
   only); no spot-colour layers; no stamp or seal artwork; no
   brochure, folder, roll-up or social kit.
 - The registered fonts are Bold only, so body text is set in Bold.

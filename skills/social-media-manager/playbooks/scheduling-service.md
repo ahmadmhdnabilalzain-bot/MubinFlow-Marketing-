@@ -3,9 +3,9 @@
 The agency schedules and publishes each signed-off piece through the
 client's connected accounts at the best UAE times (LEDGER 4ul, 4un).
 This is the second half of the content creation and scheduling
-service; it is not a separate purchase. Packages, per month: 16
-pieces (4 static posts, 4 carousels, 4 motion reels, 4 cinematic
-reels) or 30 (6 static posts, 8 carousels, 16 videos, 8 and 8 by
+service; it is not a separate purchase. Packages, per month: 12
+pieces (3 static posts, 3 carousels, 3 motion reels, 3 cinematic
+reels) or 24 (6 static posts, 6 carousels, 12 videos, 6 and 6 by
 default). Every piece, posts included, is also shared as a
 story. The ads management service is a different service (4un).
 
@@ -135,26 +135,29 @@ is posting only; the monthly note exists.
 ## Worked example: Lulwa Bakery, January 2027 (invented client)
 
 Five accounts: Instagram, TikTok, Facebook, LinkedIn, YouTube. The
-agency makes 16 signed-off pieces for four weeks (Mon 4 to Sun 31
-Jan), four a week: the 16-piece package (4 static, 4 carousels, 4
-motion reels, 4 cinematic reels). No account insights yet, so every slot is
+agency makes 12 signed-off pieces for four weeks (Mon 4 to Sun 31
+Jan), three a week: the 12-piece package (3 static, 3 carousels, 3
+motion reels, 3 cinematic reels). No account insights yet, so every slot is
 "starting hours" (weekday evenings for leisure, lunch for Facebook,
 afternoon for LinkedIn). Times are Gulf Standard Time.
 
-| Day | Piece | Platform and time |
-|-|-|-|
-| Tue | reel | Instagram 19:30, TikTok 20:00, YouTube 20:30 |
-| Wed | carousel | Facebook 12:30, LinkedIn 15:30 |
-| Thu | reel | Instagram 19:30, TikTok 20:00 |
-| Sun | static | Instagram 20:00, Facebook 20:00 |
+| Week | Tue | Wed | Thu |
+|-|-|-|-|
+| 1 and 3 | reel | carousel | reel |
+| 2 | reel | static | static |
+| 4 | carousel | static | reel |
 
-That is 9 platform posts a week, 36 in the month, from 16 pieces. At
-the end of week 4 the account has its own four weeks: the check finds
-Instagram Thursday 19:30 at 5.1% reach per follower against a median
-of 3.9% (31% above, on 4 posts, so not yet a move) and keeps the
-grid. Month note: 36 planned, 35 on time, 1 late by 20 minutes (a
-tool delay), 0 failed. Each of the 16 pieces also went out as a story.
-The month is the 16-piece package, paid in full in advance, no VAT
-charged.
+A reel goes to Instagram 19:30, TikTok 20:00 and YouTube 20:30; a
+carousel to Facebook 12:30 and LinkedIn 15:30; a static to Instagram
+and Facebook 20:00.
+
+That is 6 reels, 3 carousels and 3 statics: 30 platform posts in the
+month from 12 pieces. At the end of week 4 the account has its own four
+weeks: the check finds Instagram Thursday 19:30 at 5.1% reach per
+follower against a median of 3.9% (31% above, on 3 posts, so not yet a
+move) and keeps the grid. Month note: 30 planned, 29 on time, 1 late by
+20 minutes (a tool delay), 0 failed. Each of the 12 pieces also went out
+as a story. The month is the 12-piece package, paid in full in advance,
+no VAT charged.
 
 Effort: about two hours to set up a month, then 10 minutes a post.

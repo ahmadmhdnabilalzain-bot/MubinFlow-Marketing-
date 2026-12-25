@@ -26,12 +26,12 @@ export type SocialForm = {
   platforms: { platform: string; handle: string }[];
   /** The preset goal the client chose. */
   goal: string;
-  /** 1 = 16 pieces a month, 2 = 30 (4wn). */
+  /** 1 = 12 pieces a month, 2 = 24 (5dj). */
   package: 1 | 2;
   /** The first publishing day, a Gulf date, at least 5 UAE working
    * days after payment (4wm, 4xb). */
   firstDay?: string;
-  /** Package 2 only: how the 16 videos split (4wn). */
+  /** Package 2 only: how the 12 videos split (5dj). */
   videoSplit?: { motion: number; cinematic: number };
   /** What the open briefing conversation collected. */
   answers: {
@@ -68,7 +68,7 @@ export async function readSocialForm(r: ServiceRecords, client: string,
   return r.get<SocialForm>(FORM_COLLECTION, `${client}/${order}`);
 }
 
-/** The pieces of a package's month (4wn): 16 or 30. A month is made
+/** The pieces of a package's month (5dj): 12 or 24. A month is made
  * whole, so the period's days do not change the count. */
 export const piecesForPackage = (pkg: 1 | 2, _days?: number) =>
   PKG(pkg).piecesPerMonth;
@@ -90,7 +90,7 @@ export type SocialFormInput = {
   goal: string; package: number;
   /** The first publishing day the client chose (4wm). */
   firstDay?: string;
-  /** Package 2: motion and cinematic reels of the 16 videos (4wn). */
+  /** Package 2: motion and cinematic reels of the 12 videos (5dj). */
   videoSplit?: { motion: number; cinematic: number };
   /** `["en"]` when left out; `["ar"]` or `["en", "ar"]` if asked. */
   languages?: string[];
