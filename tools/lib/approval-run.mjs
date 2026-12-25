@@ -11,9 +11,7 @@ import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
   openOf, raise } from './approval-talks.mjs';
-
-const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
-const STANCES = ['approve', 'return'];
+import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
 
 function assertAgent(seat, agents) {
   if (PERSON_WORDS.includes(seat) || !agents.has(seat)) {
@@ -28,16 +26,6 @@ function file(run, rec) {
   return row;
 }
 
-async function askConsult(run, seat, want) {
-  const a = await run.ask({ kind: 'consult', seat: want.seat,
-    asker: seat, artifact: run.artifact, question: want.question,
-    positions: run.records });
-  if (!STANCES.includes(a.stance)) {
-    throw new Error(`approval: consult stance "${a.stance}" is not allowed`);
-  }
-  return a;
-}
-
 /** The asker's next reading says what it made of the answer: it asks the
  * same colleague again, or has what it needs. */
 async function heard(run, seat, r) {
@@ -45,7 +33,7 @@ async function heard(run, seat, r) {
   if (!t) return;
   const again = r.verdict === 'consult' && r.consult?.seat === t.to;
   await judged(run, t, { settled: !again, words: again ? r.consult.question
-    : (r.reasons ?? []).join('; ') || r.verdict });
+    : (r.reasons ?? []).join('; ') });
 }
 
 async function consult(run, seat, want) {
@@ -57,7 +45,7 @@ async function consult(run, seat, want) {
   const talk = openOf(run, 'approval-consult', seat)
     ?? await raise(run, 'approval-consult', seat, want.seat, want.question);
   const a = await askConsult(run, seat, want);
-  await answered(run, talk, (a.reasons ?? []).join('; ') || a.stance);
+  await answered(run, talk, a.reasons.join('; '));
   const rec = file(run, { kind: 'consult', seat: want.seat, asker: seat,
     question: want.question, verdict: a.stance, reasons: a.reasons ?? [],
     costUsd: a.costUsd ?? 0 });
@@ -74,11 +62,7 @@ function escalate(run, seat, why) {
 /** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
 async function review(run, seat) {
   for (;;) {
-    const r = await run.ask({ kind: 'review', seat, artifact: run.artifact,
-      positions: run.records, consults: run.consults });
-    if (!VERDICTS.includes(r.verdict)) {
-      throw new Error(`approval: verdict "${r.verdict}" is not allowed`);
-    }
+    const r = await askReview(run, seat);
     await heard(run, seat, r);
     if (r.verdict !== 'consult') return r;
     await consult(run, seat, r.consult);
@@ -99,9 +83,8 @@ async function passed(run, seat, words) {
 }
 
 /** The seat sends it back: the same talk asks again, or one opens. */
-async function sentBack(run, seat, reasons, verdict) {
-  // a seat that gave no reason said its verdict, and only that
-  const words = reasons.join('; ') || verdict;
+async function sentBack(run, seat, reasons) {
+  const words = reasons.join('; ');
   const t = openOf(run, 'approval-return', seat);
   if (!t) return raise(run, 'approval-return', seat, run.maker, words);
   await judged(run, t, { settled: false, words });
@@ -134,12 +117,12 @@ async function atSeat(run, seat) {
     }
     if (r.verdict === 'approve') {
       file(run, { kind: 'approval', verdict: 'approve', ...base });
-      await passed(run, seat, base.reasons.join('; ') || r.verdict);
+      await passed(run, seat, base.reasons.join('; '));
       return { signed: seat };
     }
     file(run, { kind: 'return', verdict: 'return', ...base });
     returns++;
-    await sentBack(run, seat, base.reasons, r.verdict);
+    await sentBack(run, seat, base.reasons);
     if (run.stopOnReturn) return { returned: seat };
     await run.rework(run.artifact, r.reasons ?? [], seat);
     await remade(run, seat);
@@ -177,9 +160,9 @@ async function afterHold(run, seat, opts) {
   run.consults = [];
   const r = await review(run, seat);
   const ok = r.verdict === 'approve';
-  if (ok) await passed(run, seat, (r.reasons ?? []).join('; ') || r.verdict);
+  if (ok) await passed(run, seat, r.reasons.join('; '));
   else await judged(run, openOf(run, 'second-read', seat), { settled: false,
-    words: (r.reasons ?? []).join('; ') || r.verdict });
+    words: r.reasons.join('; ') });
   file(run, { kind: ok ? 'approval' : 'return', seat,
     verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
     costUsd: r.costUsd ?? 0, consults: [] });
@@ -196,7 +179,7 @@ async function takenUp(run) {
     if (!colleague) { await answerOpen(run, t); continue; }
     const a = await askConsult(run, t.asker,
       { seat: t.to, question: t.turns.at(-1).text });
-    await answered(run, t, (a.reasons ?? []).join('; ') || a.stance);
+    await answered(run, t, a.reasons.join('; '));
   }
 }
 
@@ -219,6 +202,19 @@ export async function approve(opts) {
     maker: opts.maker ?? makerOf(artifact), talks: opts.talks ?? [],
     save: opts.save,
     open: (id) => run.talks.find((t) => t.id === id) };
+  try {
+    return await climb(run, opts);
+  } catch (e) {
+    if (!(e instanceof Unclear)) throw e;
+    // nothing goes back on a bare verdict: the matter waits
+    file(run, { kind: 'held', seat: e.seat, to: 'account-manager',
+      verdict: 'held', reasons: [e.message] });
+    return { status: 'held', by: e.seat, records: run.records };
+  }
+}
+
+async function climb(run, opts) {
+  const { artifact, matrix } = run;
   await takenUp(run);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
@@ -227,8 +223,7 @@ export async function approve(opts) {
     // a decision of the seat above answers what was handed up to it
     for (const t of heldTalks(run.talks, artifact).filter((x) => x.to === seat
       && x.id.includes(':up:'))) {
-      await answered(run, t, run.records.at(-1).reasons.join('; ')
-        || run.records.at(-1).verdict);
+      await answered(run, t, run.records.at(-1).reasons.join('; '));
     }
     if (r.returned) return { status: 'returned', by: r.returned,
       records: run.records };

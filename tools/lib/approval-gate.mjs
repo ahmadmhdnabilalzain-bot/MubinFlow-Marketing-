@@ -86,7 +86,11 @@ export async function decideOnOrder(order, subject, opts) {
   // the version decided on, taken by the caller before the run
   const kept = r.records.map((x) => (x.kind === 'approval' && opts.docMark
     ? { ...x, docMark: opts.docMark } : x));
-  order.approvals = [...(order.approvals ?? []), ...kept];
+  // the Account Manager is told of one held matter once
+  const told = (x) => x.kind === 'held' && (order.approvals ?? []).some((o) =>
+    o.kind === 'held' && o.artifact === x.artifact && o.seat === x.seat);
+  order.approvals = [...(order.approvals ?? []),
+    ...kept.filter((x) => !told(x))];
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }

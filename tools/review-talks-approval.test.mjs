@@ -30,7 +30,7 @@ test('the asker is shown the answer it is asked to confirm', async () => {
     'no call showed the asker the colleague\'s answer');
 });
 
-test('a handed-up matter taken up is answered by the seat above',
+test('4rd: a handed-up matter taken up is answered by the seat above',
   async () => {
     const matrix = loadApprovals(ROOT);
     const seat = seatFor(matrix, 'copy-deliverable');
@@ -42,13 +42,13 @@ test('a handed-up matter taken up is answered by the seat above',
       ask: async (i) => {
         if (i.kind === 'answer') return { words: 'Use the second of May.' };
         if (i.kind === 'confirm') return { settled: true, words: 'Taken.' };
-        return { verdict: 'approve', reasons: [] };
+        return { verdict: 'approve', reasons: ['It reads well.'] };
       } });
     const answer = talks[0].turns.find((x) => x.kind === 'answer');
     assert.equal(answer.text, 'Use the second of May.');
   });
 
-test('a consult never lands in a talk handed to another seat', async () => {
+test('4rd: a consult never lands in a talk handed to another seat', async () => {
   const matrix = loadApprovals(ROOT);
   const seat = seatFor(matrix, 'copy-deliverable');
   const [matter] = Object.values(matrix.matters)
@@ -64,9 +64,9 @@ test('a consult never lands in a talk handed to another seat', async () => {
       if (i.kind === 'answer') return { words: 'Senior: use May.' };
       if (i.kind === 'confirm') return { settled: true, words: 'Taken.' };
       reviews += 1;
-      return reviews === 1 ? { verdict: 'consult', reasons: [],
+      return reviews === 1 ? { verdict: 'consult', reasons: ['It reads well.'],
         consult: { seat: colleague, question: 'Which month?' } }
-        : { verdict: 'approve', reasons: [] };
+        : { verdict: 'approve', reasons: ['It reads well.'] };
     } });
   const up = talks.find((t) => t.id.includes(':up:'));
   assert.ok(!up.turns.some((x) => x.text.includes('Colleague')));

@@ -51,7 +51,9 @@ export function taskOf(i, doc) {
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
   const ways = i.closing === true ? ' This is your closing reading of '
     + 'it: approve, or return it with what is still open.' : '';
-  return `${head}${ways}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
+  const again = i.unclear === true ? ' Your last answer gave no reason. '
+    + 'Give it in "reasons": what is wrong, or why it passes.' : '';
+  return `${head}${ways}${again}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}\n\n${form}`;
 }
 
