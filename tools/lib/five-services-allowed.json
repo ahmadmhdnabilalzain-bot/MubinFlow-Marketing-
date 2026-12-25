@@ -219,11 +219,6 @@
     "- Ours today: `skills/app-marketing` (st",
     "ore listing, product page"]
   ],
-  "docs/plan/rival-units.md": [
-   ["record",
-    "`packages/connect-email` through their p",
-    "orts."]
-  ],
   "docs/plan/w-converge-spec.md": [
    ["record",
     "proposal-draft review` 33116 over 33000)",
@@ -767,14 +762,8 @@
   ],
   "org/knowledge-pool.json": [
    ["generated",
-    "\"Company profile: what it holds, in what",
-    " order\","],
-   ["generated",
     "\"03. Marks that scale: favicon to billbo",
     "ard\","],
-   ["generated",
-    "\"Route: company profile and business kit",
-    ", sold a...\","],
    ["generated",
     "\"uae-print-vendors.md\": ["],
    ["generated",
@@ -837,12 +826,6 @@
     "\"why\": \"Closed by 5di: the agency sells ",
     "no talent or UGC work\","],
    ["ruling",
-    "\"why\": \"Closed by 5di: the agency sells ",
-    "no talent or UGC work\","],
-   ["ruling",
-    "\"why\": \"Closed by 5di: the agency sells ",
-    "no talent or UGC work\","],
-   ["ruling",
     "\"tools/leftovers.test.mjs: 4gj, 4gk UGC ",
     "is a service\""],
    ["ruling",
@@ -857,11 +840,6 @@
     "ervice mail is sent\""],
    ["ruling",
     "\"tools/no-email-marketing.test.mjs\""]
-  ],
-  "org/ledger-map/4vi-launch-terms.json": [
-   ["ruling",
-    "\"why\": \"Closed by 5di: the agency sells ",
-    "no talent or UGC work\","]
   ],
   "org/ledger-map/5di.json": [
    ["ruling",
@@ -957,10 +935,7 @@
     "uae-print-vendors.md\","],
    ["generated",
     "\"file\": \"skills/business-kit/library/f2/",
-    "uae-print-vendors.md\","],
-   ["generated",
-    "\"file\": \"skills/business-kit/playbooks/m",
-    "ake-social-and-whatsapp-kit.md\","]
+    "uae-print-vendors.md\","]
   ],
   "org/rival-gaps/logo.json": [
    ["third",
@@ -4100,23 +4075,6 @@
     "delete n.sheet.continuity; // the ugc st",
     "retch needs sheet B too"]
   ],
-  "tools/packs-match-rules.test.mjs": [
-   ["fixture",
-    "+ 'talent-and-buyout-terms.md']:"]
-  ],
-  "tools/period-model-allow.mjs": [
-   ["fixture",
-    "'skills/crm-email/library/g6/wire-baraka",
-    "-studio-leads.md':"],
-   ["fixture",
-    "'skills/crm-email/playbooks/dm-funnels.m",
-    "d':"]
-  ],
-  "tools/period-model.test.mjs": [
-   ["fixture",
-    "'skills/costing/examples/tamar-cost-mode",
-    "l.md',"]
-  ],
   "tools/pool-fix-role.test.mjs": [
    ["fixture",
     "['4so', /Outside talent \\(UGC, photograp",
@@ -4152,16 +4110,6 @@
    ["fixture",
     "// markets outside the UAE, and UGC or s",
     "hoots until talent is"]
-  ],
-  "tools/rules-u01.test.mjs": [
-   ["fixture",
-    "// for UGC and one for SEO alone cannot ",
-    "be added in owned files"]
-  ],
-  "tools/rules-u06.test.mjs": [
-   ["fixture",
-    "// ---- 4ed, 4ee: card and brochure libr",
-    "aries: words, links, no images ----"]
   ],
   "tools/settled-lines.test.mjs": [
    ["fixture",
