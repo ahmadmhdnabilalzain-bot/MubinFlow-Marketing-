@@ -12,25 +12,35 @@ const moves = (t) => t.turns.map((x) => x.kind).filter((k) => k !== 'event');
 const out = (rec) => [...rec.readerDropped, ...rec.judgeDropped]
   .map((x) => x.id);
 const count = (t, kind) => moves(t).filter((k) => k === kind).length;
+const TALK = 'INT-talk-drop/drops-1-sector-led-quality-reviewer';
+const AGAIN = 'INT-talk-drop/drops-1-again-sector-led-quality-reviewer';
+const idsOf = (rec) => drops(rec).map((t) => t.id);
+/** One card dropped, and it is in none of the six kept. */
+const stoodDropped = (rec) => {
+  assert.deepEqual(out(rec), ['card-s-3']);
+  assert.equal(rec.kept.length, 6);
+  assert.equal(rec.kept.filter((k) => k.id === 'card-s-3').length, 0);
+};
 
 test('an agreeing writer costs two calls, and the drop stands',
   async () => {
     const { rec, asked } = await run();
-    assert.ok(drops(rec).length);
+    assert.deepEqual(idsOf(rec), [TALK]);
     for (const t of drops(rec)) {
       assert.equal(t.state, 'confirmed');
       assert.deepEqual(moves(t), ['ask', 'answer', 'confirm']);
       assert.notEqual(t.asker, t.to);
     }
     // one call each way for a set, never one for each card
-    assert.equal(asked.length, drops(rec).length * 2);
-    assert.ok(out(rec).every((id) => !rec.kept.some((k) => k.id === id)));
+    assert.equal(asked.length, 2);
+    stoodDropped(rec);
   });
 
 test('a writer who objects and wins gets the card judged again',
   async () => {
     const agreed = await run();
     const { rec } = await run({ agrees: false, stands: false });
+    assert.deepEqual(idsOf(rec), [TALK, AGAIN]);
     for (const t of drops(rec)) {
       assert.equal(t.state, 'confirmed');
       assert.equal(t.stands, false);
@@ -39,22 +49,24 @@ test('a writer who objects and wins gets the card judged again',
         marketingTalkRuler(t.asker, t.to));
     }
     // judged again, and no card written for it
-    assert.ok(drops(rec).some((t) => t.id.includes('-again-')));
-    assert.equal(rec.drafted <= agreed.rec.drafted, true);
+    assert.equal(agreed.rec.drafted, 16);
+    assert.equal(rec.drafted, 16);
   });
 
 test('a writer who objects and loses leaves the drop standing',
   async () => {
     const { rec } = await run({ agrees: false, stands: true });
+    assert.deepEqual(idsOf(rec), [TALK]);
     for (const t of drops(rec)) {
       assert.equal(count(t, 'answer'), 3);
       assert.equal(t.stands, true);
     }
-    assert.ok(out(rec).every((id) => !rec.kept.some((k) => k.id === id)));
+    stoodDropped(rec);
   });
 
 test('a dropper who says no closes nothing: the talk goes on', async () => {
   const { rec } = await run({ agrees: true, yes: false, stands: true });
+  assert.deepEqual(idsOf(rec), [TALK]);
   for (const t of drops(rec)) {
     assert.equal(count(t, 'answer'), 3);
     assert.equal(count(t, 'ruling'), 1);

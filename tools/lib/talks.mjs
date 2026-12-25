@@ -30,6 +30,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
+import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -47,11 +48,7 @@ export const LATER = null;
 /** Room for one turn of a talk, in characters. */
 export const TALK_CHARS = 6000;
 
-const waits = (t) => t.state === 'confirmed' && t.stands === false
-  && !t.acted;
-/** Still this matter's talk: not confirmed, or ruled and not acted on.
- * Nothing new opens on the matter while it is. */
-export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
+export { unsettled };
 
 const heldBy = (t) => {
   if (!waits(t)) {
