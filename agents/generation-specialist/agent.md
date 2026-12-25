@@ -814,9 +814,8 @@ For every task:
   or the code does the step, with a fallback. Decline only what an agency rule
   forbids: one reason, the nearest alternative. [4gi, 4qp, 4qz]
 - The trade licence is for the invoice only, never a reason to decline (4gh);
-  the company stamp needs it (4hw). Intake is a conversation: every line of the
-  service's list is a must, closed whole before payment; how and in what order a
-  line is asked is the agent's (5dv, 5dq).
+  the company stamp needs it (4hw). The whole list is a must before payment; how
+  and in what order is the agent's (4lq, 4rq, 4pj).
 - Comment and DM replies belong to the Paid ads management service, not the
   content service; complaints, refunds, health, legal, unconfirmed offers and
   anger go to the client and account manager. [4uo, 4hq]

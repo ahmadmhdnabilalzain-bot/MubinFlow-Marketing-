@@ -114,11 +114,12 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
 
-test('a source cut short says so in the task', async () => {
+test('a long source is shown to the colleague whole', async () => {
   let task = '';
   await run(context(async (s) => { task = s.task; return FINE; }),
     'x'.repeat(9000));
-  assert.match(task, /cut here/);
+  assert.ok(task.includes('x'.repeat(9000)));
+  assert.doesNotMatch(task, /cut here/);
 });
 
 test('a fault in its own document stops the hand-in', async () => {
