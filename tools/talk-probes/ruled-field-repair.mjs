@@ -37,7 +37,10 @@ export default async function probe() {
   await step(() => repairField(file, { name: 'x',
     why: 'say what the buyer gets', from,
     never: ['screen'], by: 'gulf-reader', said: 'mend it' },
-  { ctx: { order: {}, cacheDir: path.join(dir, 'cache'), seat },
+  // the order is read from disk each run, as the command does
+  { ctx: { order: JSON.parse(fs.readFileSync(file, 'utf8')),
+    jobNumber: 'J-1', seat,
+    cacheDir: path.join(dir, 'cache') },
     gate: async () => ({ approved: true, models: ['claude-x'] }) }),
     undefined, SAME).catch((e) => e);
   return { third: JSON.parse(fs.readFileSync(file, 'utf8')).talks?.[0] };

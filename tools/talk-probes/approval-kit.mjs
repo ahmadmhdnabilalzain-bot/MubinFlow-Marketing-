@@ -22,7 +22,8 @@ const spoken = (i) => ({
   answer: { words: 'I cut what I could; the rest carries the offer.' },
   confirm: { settled: true, words: 'I take the decision.' },
   rule: { stands: true, words: 'Use the shorter line.' },
-  have: { confirmed: true, words: 'I have the ruling.' } }[i.kind]);
+  have: { confirmed: true, words: 'I have the ruling.' },
+  same: { same: false, words: 'A new matter.' } }[i.kind]);
 
 /** `by[seat]` answers that seat's reviews in turn, then repeats. */
 export const seats = (by) => async (i) => (i.kind === 'review'
@@ -32,7 +33,8 @@ export const seats = (by) => async (i) => (i.kind === 'review'
 /** A review and a consult only read; `rework` is what makes. */
 const reads = (ask) => {
   const look = reading(ask);
-  return (i) => (['review', 'consult'].includes(i.kind) ? look : ask)(i);
+  return (i) => (['review', 'consult', 'same'].includes(i.kind)
+    ? look : ask)(i);
 };
 
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,

@@ -39,8 +39,14 @@ function run({ takes, lost },
     return { text: `The report.\nSHEETS: ${JSON.stringify({ settled,
       words: settled ? 'I report from these.' : 'What is the hook?' })}` };
   };
+  // the report written to a ruling was never written before: it is the
+  // step going on, not a make done over
+  const real = counted(claude);
+  const first = reading(real);
   const done = studyReport({ dir, stills: [],
-    sheets: reading(counted(sheets)), claude: counted(claude),
+    sheets: reading(counted(sheets)),
+    claude: (i) => (i.task.includes('The ruling on the reel sheets')
+      ? first : real)(i),
     task: (parts) => `report on ${parts[0].text}` });
   const talks = () => JSON.parse(fs.readFileSync(
     path.join(dir, 'talks.json'), 'utf8'));

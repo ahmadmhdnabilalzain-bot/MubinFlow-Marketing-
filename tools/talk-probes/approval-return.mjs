@@ -3,7 +3,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { back, matrix, ok, run, seats } from './approval-kit.mjs';
-import { SAME, step } from './plant.mjs';
+import { step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -12,6 +12,8 @@ const ROW = { kind: 'sign-off', role: 'creative-director',
 /** An approval the flow holds, with what its talks still wait for. */
 const heldWords = (talks) => (r) => (r.status === 'held'
   ? `held: ${talkProblems(talks).join('; ')}` : '');
+
+const prior = () => 3;
 
 export default async function probe() {
   const open = [];
@@ -27,9 +29,10 @@ export default async function probe() {
   // the director returns three times, the seat above signs, the director
   // never is content: the matter goes up to a ruling
   const never = [];
-  await step(() => run({ talks: never, ask: seats({
-    'creative-director': [back], 'managing-director': [ok] }) }),
-  heldWords(never), SAME);
+  const over = (o) => run({ talks: never, ask: seats({
+    'creative-director': [back], 'managing-director': [ok] }), ...o });
+  // the next run counts the returns on file, as the real command does
+  await step(() => over(), heldWords(never), () => over({ prior }));
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };
 }
