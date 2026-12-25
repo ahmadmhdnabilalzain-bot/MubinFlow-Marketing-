@@ -12,6 +12,7 @@ A new scene: read when, place, setup, camera, light, materials, models, loading,
 phones, budget, then only what the idea needs, then done.
 
 - [when.md](when.md): When to use live 3D, and with what thing (D1)
+- [scene-code.md](scene-code.md): Placing, contact, scroll views, posters
 - [setup.md](setup.md): Setting three.js up with no build step (D2)
 - [camera.md](camera.md): Scene, camera, lens, framing and redraw (D3)
 - [light.md](light.md): Light: environment, key and contact shadow (D4, D5)
