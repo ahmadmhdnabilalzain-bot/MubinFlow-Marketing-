@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
+import { LATER } from './talks.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -40,7 +41,9 @@ export async function mediaTalk({ a, text, returned, say }) {
     opener: a.role, answerer: a.maker, event: 'opener',
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
-    up: upSeats(say), save });
+    // no code asks for the next take, so none can be shown to carry the
+    // ruling: the talk holds and is never recorded as acted
+    up: { ...upSeats(say), act: async () => LATER }, save });
   return { talk, line: talkLine(talk) };
 }
 

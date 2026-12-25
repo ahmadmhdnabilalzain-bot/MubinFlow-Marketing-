@@ -20,6 +20,8 @@ test('a ruling to stop is not undone by judging again', async () => {
     got = await run(true);
   }
   assert.match(reviewTalkFault(got.line), /stops the work/);
+  // no new take can be shown to meet it: held, never recorded as acted
+  assert.ok(!got.talk.acted);
   const after = await run(false);
   assert.match(reviewTalkFault(after.line), /stops the work/);
 });
