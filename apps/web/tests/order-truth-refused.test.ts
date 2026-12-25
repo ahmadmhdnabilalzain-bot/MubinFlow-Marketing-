@@ -8,7 +8,7 @@ import { CLIENT, jobWorld, seedBrief } from "./job-world";
 
 let w: Awaited<ReturnType<typeof jobWorld>>;
 beforeAll(async () => {
-  w = await jobWorld({ brief: false, price: false });
+  w = await jobWorld({ list: true, brief: false, price: false });
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 

@@ -1434,7 +1434,7 @@
       "law_1": "وحيثما يمنحك القانون حقًّا، يسري القانون."
     },
     "checkoutHeld": {
-      "listNotComplete": "Finish your order's questions before you pay.",
+      "listNotComplete": "Finish the questions for your order before paying.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
       "tierChange": "New order",

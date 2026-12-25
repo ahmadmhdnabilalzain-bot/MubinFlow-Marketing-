@@ -85,9 +85,10 @@ export const TEST_PRICE = "2500.00";
 
 /** The world: the kit, the seats, the job and the sign-up order. With
  * `brief: false` the brief is unconfirmed; with `price: false` no price
- * is set (LEDGER 4re, 4qq). */
+ * is set (LEDGER 4re, 4qq). With `list: true` the order's intake list is
+ * filed too, one answer short while the brief is unconfirmed (5dp). */
 export async function jobWorld(o: { brief?: boolean;
-  price?: boolean } = {}) {
+  price?: boolean; list?: boolean } = {}) {
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
@@ -127,9 +128,10 @@ export async function jobWorld(o: { brief?: boolean;
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
   await seedNeeds(kit, j.job.number, o.brief !== false);
-  // with `brief: false` one answer of the list is still owed
-  await giveList(kit.ports.store, CLIENT, orderId, "website",
-    o.brief === false ? ["goal"] : []);
+  if (o.list) {
+    await giveList(kit.ports.store, CLIENT, orderId, "website",
+      o.brief === false ? ["goal"] : []);
+  }
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };

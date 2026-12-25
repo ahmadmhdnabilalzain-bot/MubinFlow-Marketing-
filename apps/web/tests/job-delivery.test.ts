@@ -19,7 +19,7 @@ import {
 // until all three records exist.
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
-beforeAll(async () => { w = await jobWorld(); }, 120_000);
+beforeAll(async () => { w = await jobWorld({ list: true }); }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 const form = (o: Record<string, string>) => {
   const f = new FormData();
