@@ -1158,6 +1158,7 @@
     "work itself"
    ],
    "files": [
+    "tools/lib/talk-seat.mjs",
     "packages/host-prod/src/ads-doors.ts",
     "packages/host-prod/src/ads-edit.ts",
     "packages/host-prod/src/website-makers.ts",
@@ -1209,6 +1210,11 @@
     "agent is reached"
    ],
    "files": [
+    "tools/talk-probes/approval-kit.mjs",
+    "tools/talk-probes/interaction-score.mjs",
+    "tools/talk-probes/interaction-trial.mjs",
+    "tools/talk-probes/module-review.mjs",
+    "tools/talk-probes/rule-read.mjs",
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
@@ -1228,6 +1234,8 @@
     "scripted"
    ],
    "files": [
+    "tools/count-talk-calls.mjs",
+    "tools/lib/talk-crash-kit.mjs",
     "tools/gen-loop-session-scenario.mjs",
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",
