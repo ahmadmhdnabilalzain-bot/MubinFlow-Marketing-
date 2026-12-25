@@ -1,0 +1,7 @@
+Talk words, live run of the real functions. The model seats are scripted;
+no paid call was made, so no real model wrote these words.
+Real: intake chat functions, media_make through the tool host, the floor
+judge and its talk. An answer and a confirmation show what that seat
+returned. The opening "ask" and "again" lines are findings the host
+puts together from the judge's scores, as before this change.
+
