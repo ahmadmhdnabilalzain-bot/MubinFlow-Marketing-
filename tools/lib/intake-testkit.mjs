@@ -11,7 +11,11 @@ export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
     pages: f('One landing page'), tools: f('WhatsApp'),
     language: f('English and Arabic'), domain: f('Not yet'),
     launch: f('1 February'), enquiries: f('WhatsApp, Mariam'),
-    licence: f('Trade licence shown as given') };
+    licence: f('Trade licence shown as given'),
+    motion: f('Calm, no movement'), prices: f('Shown from AED'),
+    pageWords: f('We write them'), serviceDetail: f('Cakes to order'),
+    legalPages: f('Privacy and terms'), traffic: f('Instagram'),
+    maintainer: f('Mariam') };
 }
 
 /** The list the client confirmed, with its hash. */

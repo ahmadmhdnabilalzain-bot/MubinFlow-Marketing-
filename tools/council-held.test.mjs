@@ -30,9 +30,7 @@ function openOrder(name, change = {}, noRead = false) {
       'What sets it apart': 'Small batches baked the same morning.',
       'Legal pages': 'The standard legal pages under UAE rules.',
       },
-    floor: { ...websiteAnswers(), ...Object.fromEntries(['motion', 'prices',
-      'pageWords', 'serviceDetail', 'legalPages', 'traffic', 'maintainer']
-      .map((k) => [k, { value: 'Given.', at: '2026-12-16T09:00:00.000Z' }])) },
+    floor: websiteAnswers(),
     ...change }));
   const order = path.join(dir, `${name}-order.json`);
   init(order, { intake, job: 'client', client: 'demo-bakery',

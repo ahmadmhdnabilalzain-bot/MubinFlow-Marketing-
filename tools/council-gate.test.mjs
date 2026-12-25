@@ -405,7 +405,7 @@ test('a run refused in round 2 resumes without asking round 1 again',
     globalThis.__fail = 'beta:draft';
     process.exitCode = 0;
     await councilCommand(f, opts, deps());
-    assert.equal(process.exitCode, 1);
+    assert.equal(process.exitCode, 75, 'held as technical, comes back');
     const first = [...globalThis.__asks];
     assert.equal(first.filter((x) => x.endsWith(':brainstorm')).length, 3);
     // second run: the fault is gone; round 1 and the draft answers that
@@ -490,7 +490,7 @@ test('a run held at the third slip keeps its answers, and a run again '
   globalThis.__slip = ['alpha', 'beta', 'gamma'];
   process.exitCode = 0;
   await councilCommand(f, opts, deps());
-  assert.equal(process.exitCode, 1, 'the third slip holds the run');
+  assert.equal(process.exitCode, 75, 'the third slip holds the run');
   const held = [...globalThis.__asks];
   assert.equal(held.filter((x) => x.endsWith(':brainstorm')).length, 3);
   globalThis.__asks = [];
