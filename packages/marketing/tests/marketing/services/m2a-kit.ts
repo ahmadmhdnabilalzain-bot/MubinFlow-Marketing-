@@ -163,16 +163,16 @@ export function onFile<T>(t: MarketingTask, artifact: string, given: T): T {
   return given;
 }
 
-function callsFor(t: MarketingTask, todo: Todo) {
+function callsFor(t: MarketingTask, todo: Todo, cites: typeof onFile) {
   const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
   const ref = { artifact: todo.artifact, version: todo.version };
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      onFile(t, todo.artifact, sawOnly(t, submission(todo.artifact,
+      cites(t, todo.artifact, sawOnly(t, submission(todo.artifact,
         todo.version, row?.signOff === null ? "draft" : "for-review"))) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
-      onFile(t, todo.artifact, submission(todo.artifact, todo.version + 1,
+      cites(t, todo.artifact, submission(todo.artifact, todo.version + 1,
         "for-review", CLIENT, false, answersOf(t.todo))) }];
     case "review": return [{ tool: "review_record" as const,
       input: { client, ref, verdict: "agree",
@@ -196,11 +196,14 @@ function callsFor(t: MarketingTask, todo: Todo) {
   }
 }
 
-/** The script of an agent on a task: what the step asks, done once. */
-export function scriptOf(t: MarketingTask): MarketingScript {
+/** The script of an agent on a task: what the step asks, done once.
+ * `sampled` leaves each document its sample's own citations. */
+export function scriptOf(t: MarketingTask,
+  sampled = false): MarketingScript {
   const todo: Todo = { step: t.step, artifact: t.artifact,
     version: t.version };
-  return { calls: callsFor(t, todo) as MarketingScript["calls"],
+  const cites: typeof onFile = sampled ? (_t, _a, g) => g : onFile;
+  return { calls: callsFor(t, todo, cites) as MarketingScript["calls"],
     usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 },
     actualCost: 1000 };
 }

@@ -92,13 +92,34 @@ export function operatorCosts() {
   return t as never;
 }
 
+/** As an agent reading a refusal would: a citation that is not on file
+ * gives way to the version its task names, if any, and the document is
+ * sent again. */
+async function dispatched(t: MarketingTask,
+  r: Parameters<ModelSession["run"]>[0],
+  tool: Parameters<typeof r.dispatch>[0], input: unknown) {
+  const out = await r.dispatch(tool, input as never);
+  const lost = /builds on (.+), which is not on file/.exec(
+    JSON.stringify(out))?.[1];
+  if (!lost) return;
+  const e = (input as { document: { envelope: { builtFrom:
+    { artifact: string; version: number }[] } } }).document.envelope;
+  const gone = e.builtFrom.filter((c) =>
+    lost.split(", ").includes(`${c.artifact} v${c.version}`));
+  e.builtFrom = [...e.builtFrom.filter((c) => !gone.includes(c)),
+    ...(t.builtFrom ?? []).filter((f) => gone.some((c) =>
+      c.artifact === f.artifact && !e.builtFrom.some((h) =>
+        h.artifact === f.artifact && !gone.includes(h))))];
+  await r.dispatch(tool, input as never);
+}
+
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
   opts: { excess?: number } = {}):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
-    for (const c of withUsed(t, scriptOf(t))!.calls) {
+    for (const c of withUsed(t, scriptOf(t, true))!.calls) {
       // the sample rules send alone, which only a level 2 release may
       const doc = (c.input as { document?: { body?: {
         machineBoundaries?: { sendAlone: unknown[] } } } }).document;
@@ -151,7 +172,7 @@ export function scripted(seen: MarketingTask[] = [],
           }
         }
       }
-      await r.dispatch(c.tool, c.input);
+      await dispatched(t, r, c.tool, c.input);
     }
     return { reason: "finished", turns: 2, costMicros: 1000,
       usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 } };
