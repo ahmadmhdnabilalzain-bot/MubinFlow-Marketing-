@@ -92,7 +92,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
     : await ops.get(client, "job", job);
   const order = got?.ok ? got.record.order : null;
   const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed" && holds(c, job, order));
+    && c.state !== "confirmed" && !c.noHold && holds(c, job, order));
   if (!l.ok) return UNREAD;
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "

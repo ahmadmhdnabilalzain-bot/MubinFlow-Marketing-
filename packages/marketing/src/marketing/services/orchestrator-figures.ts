@@ -29,7 +29,8 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   client: string, period: string, now: string): Promise<MarketingStep[]> {
   const out: MarketingStep[] = [];
   const alarms = await ops.list(client, "alarm", (a) =>
-    a.answer === undefined && a.closedAt === undefined);
+    a.answer === undefined
+    && (a.closedAt === undefined || a.escalatedAt !== undefined));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
     out.push({ kind: "start", artifact: "escalation", version: 1, period,
       key: marketingAlarmStepKey(a), by: a.escalatedAt === undefined

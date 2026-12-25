@@ -6,10 +6,11 @@ import {
   marketingAlarmKey, MARKETING_ALARM_CALLERS, MARKETING_NOTE_CALLERS,
   type MarketingAlarmAnswerInput, type MarketingLearningNoteInput,
 } from "@payroll/contract";
-import { marketingOk } from "../ports";
+import { marketingOk, marketingRefuse } from "../ports";
 import {
   marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
 } from "./figures-learning";
+import { marketingAlarmAnswered } from "./talks-alarm";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -41,9 +42,17 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("internal", "no clock");
   const by = run.agent as "account-manager" | "operations-manager";
-  const r = await marketingAnswerAlarm(ports.store, run.client, i.kind,
-    i.subject, now.instant, by, i.answer);
-  if (!r.ok) return marketingToolNo("already-decided", r.why);
+  // the answer and the move of its talk are stored together
+  const r = await ports.store.transaction(run.client, async (tx) => {
+    const w = await marketingAnswerAlarm(tx, run.client, i.kind,
+      i.subject, now.instant, by, i.answer);
+    if (!w.ok) return marketingRefuse("already-decided", w.why);
+    const bad = by !== "operations-manager" ? null
+      : await marketingAlarmAnswered(tx, got.record, i.answer.words,
+        { now: now.instant, period: run.task.period });
+    return bad ?? marketingOk({});
+  });
+  if (!r.ok) return marketingToolNo("already-decided", r.message);
   return marketingOk({ output: { answered: true, kind: i.kind,
     subject: i.subject, by, notice: NOTICE } });
 }

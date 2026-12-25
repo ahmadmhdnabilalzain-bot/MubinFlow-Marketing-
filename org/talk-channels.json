@@ -42,6 +42,23 @@
    "sites": ["packages/marketing/src/marketing/services/toolhost-misc.ts"]
   },
   {
+   "id": "alarm-up",
+   "road": "app",
+   "gate": "app-delivery",
+   "built": true,
+   "opener": "account-manager, of an alarm not answered in time",
+   "answerer": "operations-manager",
+   "confirm": "the account manager: settled or what is still open",
+   "sites": [
+    "packages/marketing/src/marketing/services/talks-alarm.ts",
+    "packages/marketing/src/marketing/services/toolhost-figures.ts",
+    "packages/worker-service/src/figures-alarm.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts"
+   ]
+  },
+  {
    "id": "hand-over",
    "road": "app",
    "gate": "app",
