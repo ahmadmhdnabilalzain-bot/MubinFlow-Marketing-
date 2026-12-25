@@ -14,9 +14,7 @@ if (!folder) throw new Error("usage: add-search-order.ts <folder>");
 const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));
 const matter = approvals.matters.performance;
-const rules = { seat: matter.seat as string, escalateTo:
-  approvals.escalation[matter.seat] as string,
-maxReturns: approvals.maxReturns as number };
+const rules = { seat: matter.seat as string };
 const ev = [{ url: "https://demo-bakery.example/" }];
 const F: Record<string, { id: string; level: "high" | "medium";
   owner: string; count: number; evidence: typeof ev }[]> = {

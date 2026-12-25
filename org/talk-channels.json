@@ -689,6 +689,34 @@
     "packages/reader-panel/src/reader.ts",
     "packages/reader-panel/src/blind.ts"
    ]
+  },
+  {
+   "id": "read-back-page",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "account-manager",
+   "answerer": "client-onboarding",
+   "confirm": "the account manager: OK on the rewritten page",
+   "probe": "packages/host-prod/tests/talk-share-p.test.ts",
+   "sites": [
+    "packages/host-prod/src/read-back-talk.ts",
+    "packages/host-prod/src/read-back-wiring.ts"
+   ]
+  },
+  {
+   "id": "search-change-set",
+   "road": "app",
+   "gate": "app",
+   "built": true,
+   "opener": "the senior seat",
+   "answerer": "seo-specialist",
+   "confirm": "the senior seat: approves the answered set",
+   "probe": "packages/host-prod/tests/talk-share-p.test.ts",
+   "sites": [
+    "packages/worker-service/src/search-talk.ts",
+    "packages/host-prod/src/search-doors.ts"
+   ]
   }
  ],
  "noTalk": [
@@ -800,8 +828,6 @@
    ],
    "files": [
     "packages/host-prod/src/ads-maker.ts",
-    "packages/host-prod/src/read-back-wiring.ts",
-    "packages/host-prod/src/search-doors.ts",
     "packages/host-prod/src/search-facts.ts",
     "packages/host-prod/src/search-reach.ts",
     "packages/package-plan/src/live.ts",
