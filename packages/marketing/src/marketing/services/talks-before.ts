@@ -6,7 +6,7 @@
 import {
   marketingTalkBefore, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { type MarketingStoreOps } from "../ports";
+import { type MarketingNotify, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 
 /** The id of the talk that asks an old question anew. */
@@ -65,4 +65,21 @@ export async function marketingTalkOldPast(ops: MarketingStoreOps,
       && await named(ops, c) === undefined)) past.add(c.id);
   }
   return past;
+}
+
+/** A lost asker's task is damaged data: the order stays held, and the
+ * operator is told once, by the talk and every order it holds. */
+export async function marketingTalkOldLost(ops: MarketingStoreOps,
+  notify: MarketingNotify, c: MarketingTalk) {
+  if ((await ops.get(c.client, "task", c.askerTask)).ok) return;
+  const jobs = await ops.list(c.client, "job");
+  const held: string[] = [];
+  for (const { record: j } of jobs.ok ? jobs.records : []) {
+    if (!await shipped(ops, c.client, j.number)) {
+      held.push(j.order ?? j.number.toLowerCase());
+    }
+  }
+  await notify.put(c.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [c.id, ...held],
+    idempotencyKey: `talk-task-lost-${c.id}` });
 }

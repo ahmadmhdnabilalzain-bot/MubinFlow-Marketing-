@@ -113,3 +113,21 @@ for (const state of ['open', 'answered']) {
     assert.equal(task.ok && task.record.period, '2026-12-21-31d');
   });
 }
+
+const { marketingMemoryNotify } = await at(
+  'marketing/src/marketing/memory/notify.ts');
+
+test('a lost asker task is told once, by talk and order', async () => {
+  const { store, delivered, later } = await world('open', { lost: true });
+  await delivered();
+  await later();
+  const notify = marketingMemoryNotify(
+    { now: async () => ({ ok: true, instant: NOW }) },
+    () => crypto.randomUUID());
+  await marketingTalksTakeUp(store, C, NOW, notify);
+  await marketingTalksTakeUp(store, C, NOW, notify);
+  const l = await notify.list(C, { kind: 'operator' });
+  assert.equal(l.ok && l.items.length, 1);
+  assert.equal(l.items[0].kind, 'operator-advice');
+  assert.deepEqual(l.items[0].refersTo, [ID, 'o-next']);
+});
