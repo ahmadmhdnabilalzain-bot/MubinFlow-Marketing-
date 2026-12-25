@@ -21,6 +21,8 @@ export const talkProblems = (talks) => (talks ?? [])
   .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
     + 'confirmed');
 
+export const LATER = Symbol('not yet');
+
 const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);
@@ -33,8 +35,8 @@ async function opened(r, talks, spec, at) {
   if (had >= 0) return had;
   talks.push(r.marketingTalkOpen({ id: spec.id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
-    question: words(spec.about, 'about'),
-    answered: words(spec.answer, 'answer') }, at()));
+    question: words(spec.about, 'about'), answered: spec.answer === undefined
+      ? undefined : words(spec.answer, 'answer') }, at()));
   return talks.length - 1;
 }
 
@@ -42,20 +44,23 @@ async function opened(r, talks, spec, at) {
 async function move(r, t, spec, at) {
   const ruled = (t.turns ?? []).some((x) => x.kind === 'ruling');
   if (t.ruler && !ruled) {
-    return r.marketingTalkRule(t, t.ruler, words(await spec.rule(t),
-      'the ruling'), at());
+    const rule = await spec.rule(t);
+    return rule === LATER ? rule
+      : r.marketingTalkRule(t, t.ruler, words(rule, 'the ruling'), at());
   }
   const who = r.marketingTalkWaits(t)[0];
   if (t.ruler) {
-    return r.marketingTalkConfirm(t, who, words(await spec.have(who, t),
-      who), at());
+    const line = await spec.have(who, t);
+    return line === LATER ? line
+      : r.marketingTalkConfirm(t, who, words(line, who), at());
   }
   if (t.state === 'open') {
-    const open = t.turns.at(-1).text;
-    return r.marketingTalkAnswer(t, t.to, words(await spec.again(open, t),
-      t.to), at());
+    const said = await spec.again(t.turns.at(-1).text, t);
+    return said === LATER ? said
+      : r.marketingTalkAnswer(t, t.to, words(said, t.to), at());
   }
   const v = await spec.read(t, t.answer);
+  if (v === LATER) return v;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
@@ -72,6 +77,7 @@ export async function settle(talks, spec,
   const i = await opened(r, talks, spec, at);
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
+    if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
     spec.save?.();
