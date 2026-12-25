@@ -29,19 +29,11 @@ export type WorkspaceDeps = {
   runner?: BuildRunner;
 };
 
-/** The starter sites the `seed` act runs (LEDGER 5dt): code files only,
- * named `starters/<name>`. No advice page and no other folder of the old
- * pool can be asked for. */
+/** The starter sites the `seed` act copies, named `starters/<name>`:
+ * working code of `packages/site-workspace/starters` (LEDGER 5dt). */
 export function workspaceStarters(root: string): PackSource {
-  const all = packSource([{ id: "starters",
-    dir: path.join(root, "skills", "web-developer", "templates") }]);
-  const ok = (from: string) => /^starters\/[a-z0-9-]+$/.test(from);
-  return {
-    files: (from) => ok(from)
-      ? all.files(from)?.filter((f) => !f.rel.endsWith(".md")) ?? null
-      : null,
-    read: (from, rel) => all.read(from, rel),
-  };
+  return packSource([{ id: "starters",
+    dir: path.join(root, "packages", "site-workspace", "starters") }]);
 }
 
 /** The part, or null when it is off. */

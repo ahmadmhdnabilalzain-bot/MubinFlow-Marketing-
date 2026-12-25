@@ -1,0 +1,6 @@
+public/poster-wide.webp and poster-tall.webp: renders of this project's
+own demo scene of Camera_01 by Rajil Jose Macatangay, Poly Haven,
+CC0 1.0, lit with studio_small_09 by Sergej Majboroda, Poly Haven,
+CC0 1.0. Replace them with your own stills.
+Code in this folder: project code. three.js and the Basis transcoder
+copied at build time: MIT and Apache-2.0 respectively.

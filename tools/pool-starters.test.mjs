@@ -1,25 +1,25 @@
-// The starter sites are the one thing of the old pool a tool still runs
-// (LEDGER 5dt): its names match the folders, and nothing else can be
-// asked for.
+// The starter sites are working code of the site workspace (LEDGER 5dt):
+// no page of the old pool is among them or can be asked for.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const DIR = path.join(ROOT, 'skills/web-developer/templates');
+const DIR = path.join(ROOT, 'packages/site-workspace/starters');
 
 test('the seed source gives starter code and nothing else', async () => {
   const { workspaceStarters } = await import(
     '../packages/host-prod/src/workspace-part.ts');
   const src = workspaceStarters(ROOT);
   for (const from of ['web-developer/templates/spatial-starter',
-    'starters/../library', 'website-guide/x', 'starters']) {
+    'starters/../src', 'website-guide/x', 'starters']) {
     assert.equal(src.files(from), null, from);
   }
   const got = src.files('starters/spatial-starter');
   assert.ok(got.length > 0);
-  assert.deepEqual(got.filter((f) => f.rel.endsWith('.md')), []);
+  assert.deepEqual(got.filter((f) => f.rel.endsWith('.md')
+    && !f.rel.endsWith('LICENCE.md')), []);
 });
 
 test('the tool names every starter folder', async () => {
