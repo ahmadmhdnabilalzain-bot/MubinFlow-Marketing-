@@ -100,8 +100,12 @@ function held(id: string, set: string) {
 const OF: Record<string, keyof typeof SETS> = { W: "website", L: "logo",
   S: "social", K: "search", P: "ads" };
 
+/** Ruled out by the lead: app installs are no goal and we hold no
+ * customer lists. The client is told, so no question is left. */
+const NOT_DONE = ["P4", "P7"];
+
 const answered = (id: string, service: keyof typeof SETS) =>
-  SETS[OF[id[0]!] ?? service]
+  NOT_DONE.includes(id) || SETS[OF[id[0]!] ?? service]
     .filter((s) => ONLY[id]?.includes(s) ?? true).every((s) => held(id, s));
 
 describe("the played clients", () => {
