@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T19:20Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T19:32Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
@@ -57,7 +57,7 @@ JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
   used: `node tools/clean-pool-entry.mjs list`.
-- GUIDES, claude/w-make-*. ACCEPTED: speed 46b5d1f41,
+- GUIDES, claude/w-make-*. Read, yes of a judge: speed 46b5d1f41,
   materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
   LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
