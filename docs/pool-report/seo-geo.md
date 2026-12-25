@@ -5,7 +5,7 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-81 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
 - Join: regenerated [skip ci]
 - Regenerate after the four approved package picks [skip ci]
 - Regenerate after joining logo [skip ci]
