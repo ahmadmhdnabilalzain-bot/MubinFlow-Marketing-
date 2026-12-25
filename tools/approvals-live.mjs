@@ -38,6 +38,7 @@ function askFor(mode, returned) {
   return async (i) => {
     if (i.kind === 'consult') return { stance: 'return',
       reasons: ['the layout hides the offer'] };
+    if (i.kind === 'answer') return { words: 'I remade it on that point.' };
     if (i.kind === 'confirm') {
       return { settled: true, words: 'I take the decision.' };
     }

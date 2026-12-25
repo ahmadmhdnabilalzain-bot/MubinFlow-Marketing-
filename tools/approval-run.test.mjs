@@ -112,7 +112,8 @@ test('4rd: the final seat decides; three returns hold it', async () => {
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,
     talks, ask: script({ 'review:managing-director': [v('doubt'),
       v('return'), v('return'), v('return')],
-    'answer:performance-lead': [words()],
+    // the maker says what it made of each of the three remakes
+    'answer:performance-lead': [words(), words(), words(), words()],
     'rule:managing-director': [words()],
     'have:managing-director': [words()],
     'have:performance-lead': [words()] }) });

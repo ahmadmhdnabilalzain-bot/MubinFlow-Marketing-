@@ -9,8 +9,8 @@ import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
-import { answered, finishTalks, handUp, heldTalks, judged, makerOf, openOf,
-  raise } from './approval-talks.mjs';
+import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
+  openOf, raise } from './approval-talks.mjs';
 
 const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
 const STANCES = ['approve', 'return'];
@@ -107,9 +107,8 @@ async function sentBack(run, seat, reasons) {
   return openOf(run, 'approval-return', seat);
 }
 
-const remade = (run, seat) => answered(run,
-  openOf(run, 'approval-return', seat), 'The version now on file is my '
-  + 'answer to your reasons.');
+const remade = (run, seat) => answerOpen(run,
+  openOf(run, 'approval-return', seat));
 
 async function atSeat(run, seat) {
   const top = nextSeat(run.matrix, seat) === null;
@@ -172,8 +171,7 @@ async function afterHold(run, seat, opts) {
   const talk = await raise(run, 'second-read', seat, run.maker,
     roadLine(seat, choice));
   await run.rework(run.artifact, [roadLine(seat, choice), ...why], seat);
-  await answered(run, talk, 'I took that road; the version now on file '
-    + 'is my answer.');
+  await answerOpen(run, talk);
   await remade(run, seat);
   run.consults = [];
   const r = await review(run, seat);
@@ -188,16 +186,16 @@ async function afterHold(run, seat, opts) {
   return ok ? end('signed-off') : end('held', { secondStop: true });
 }
 
-/** A talk left open by an earlier run is answered by what stands now. A
- * matter handed up waits for the seat above's own words. */
+/** A talk left open by an earlier run is answered now by the seat it
+ * waits for. A matter handed up waits for the seat above's own words. */
 async function takenUp(run) {
   for (const t of heldTalks(run.talks, run.artifact)) {
     if (t.state !== 'open' || t.id.includes(':up:')) continue;
     const colleague = t.channel === 'approval-consult';
-    const a = colleague && await askConsult(run, t.asker,
+    if (!colleague) { await answerOpen(run, t); continue; }
+    const a = await askConsult(run, t.asker,
       { seat: t.to, question: t.turns.at(-1).text });
-    await answered(run, t, a ? (a.reasons ?? []).join('; ') || a.stance
-      : 'The version now on file is my answer.');
+    await answered(run, t, (a.reasons ?? []).join('; ') || a.stance);
   }
 }
 
