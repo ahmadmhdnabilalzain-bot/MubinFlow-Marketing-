@@ -108,10 +108,10 @@ export async function marketingTalkOldStuck(ops: MarketingStoreOps,
       ? `it names ${Object.values(c.was).join(" and ")}, not on the roster`
       : `the task of ${c.asker}, which asked it, is lost`;
     const releases = c.was !== undefined && job === undefined;
-    const ask = releases
+    const next = releases
       ? " Confirm with what you found and what happens now." : "";
     out.push({ talk: c, releases,
-      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.${ask}` });
+      says: `Talk ${c.id} holds delivery: ${why}. Orders: ${held}.${next}` });
   }
   return out;
 }
