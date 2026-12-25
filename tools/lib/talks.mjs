@@ -10,11 +10,18 @@
 //   again(words, talk)  the answerer answers what is still open
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
+// Every turn is on file as it happens: written whole to a file beside and
+// renamed over (`keepJson`), read back by `readKept`, so a run that dies
+// goes on from the last turn. `work()`, where given, is filed with the
+// turn: what the caller must have to go on.
+//
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import fs from 'node:fs';
+import path from 'node:path';
 import { tsImport } from 'tsx/esm/api';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -35,6 +42,28 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
   : talks.filter((t) => t.state !== 'confirmed')
     .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
       + 'confirmed'));
+
+/** What `file` keeps; `empty` where there is none. A file that cannot
+ * be read may hold a talk, so nothing starts over on it. */
+export function readKept(file, empty) {
+  if (!fs.existsSync(file)) return empty;
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+    throw new Error(`talk: ${file} is half written or broken (${e.message}); `
+      + 'mend it by hand, nothing is started over', { cause: e });
+  }
+}
+
+/** Files `value` whole: a reader meets the old file or the new one. */
+export function keepJson(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+}
+
+/** The talks filed at `file` (a list), and how they are saved. */
+export function talksAt(file) {
+  const talks = readKept(file, []);
+  return { talks, save: () => keepJson(file, talks) };
+}
 
 const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
@@ -69,8 +98,13 @@ async function opened(r, talks, spec, at) {
     question: words(spec.about, 'about'), answered: spec.answer === undefined
       ? undefined : words(spec.answer, 'answer') }, at())) - 1;
   // opening is a move too: a run that fails here finds the talk filed
-  await spec.save?.();
+  await kept(talks, i, spec);
   return i;
+}
+
+async function kept(talks, i, spec) {
+  if (spec.work) talks[i] = { ...talks[i], work: spec.work() };
+  await spec.save?.();
 }
 
 /** The one next move of a talk, made by the seat it waits for; LATER
@@ -115,7 +149,7 @@ export async function settle(talks, spec,
     if (m === LATER) break;
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
     talks[i] = m.talk;
-    await spec.save?.();
+    await kept(talks, i, spec);
   }
   return talks[i];
 }
