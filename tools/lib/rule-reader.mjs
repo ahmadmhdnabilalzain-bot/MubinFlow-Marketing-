@@ -22,7 +22,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { file, finishTalk, letStand, takeUp } from "./rule-filed.mjs";
+import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
 import { answerRead, carryRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
@@ -116,7 +116,10 @@ const wholePlan = (ctx, drafts) => new Map(drafts.length
 const open = (r) => r.findings.length > 0
   || r.answers.some((a) => a.breaks);
 
-const toMend = (state) => [...state.values()].filter((s) =>
+/** The drafts this round reads: all but those a waiting ruling settled. */
+const live = (state) => [...state.values()].filter((s) => !s.done);
+
+const toMend = (state) => live(state).filter((s) =>
   !s.last.setAside && !letStand(s) && open(s.last));
 
 /** The writer's new draft, with the ruling's own words where one stands. */
@@ -174,8 +177,10 @@ function apply(state, got) {
   }
 }
 
+const UNREAD = { findings: [], answers: [], setAside: null };
+
 const recordOf = (ctx, s) => {
-  const r = s.last;
+  const r = s.last ?? UNREAD;
   const status = r.setAside ? "set-aside"
     : openReads(s.talks) || (open(r) && !letStand(s)) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
@@ -199,13 +204,12 @@ export async function mendRound(given) {
     for (const s of state.values()) file(given.kept, s);
     await given.save?.();
   } };
-  for (const s of state.values()) takeUp(o.kept, s);
-  for (const s of state.values()) await finishTalk(o, s);
-  const all = () => [...state.values()].map((s) => s.draft);
+  for (const s of state.values()) await opening(o, s);
+  const all = () => live(state).map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
   for (const s of toMend(state)) await raiseRead(o, s);
   // a talk left open on a draft that now reads clean: the reader ends it
-  for (const s of state.values()) {
+  for (const s of live(state)) {
     if (!openReads(s.talks) || s.last.setAside
       || open(s.last)) continue;
     await answerRead(o, s);
@@ -215,7 +219,8 @@ export async function mendRound(given) {
     await mendOnce(o, ctx, state, toMend(state));
   }
   await carryRuled(o, ctx, state);
-  for (const s of state.values()) await finishTalk(o, s);
+  // without a folder there is no held row to file after the round
+  for (const s of o.kept ? live(state) : []) await finishTalk(o, s);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }

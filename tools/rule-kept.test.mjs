@@ -11,6 +11,7 @@ import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { writeSet } from './lib/prompt-set.mjs';
+import { mendRound } from './lib/rule-reader.mjs';
 import { releaseHeld } from './lib/talk-release.mjs';
 
 /** The held row is on file, and the account manager releases it. */
@@ -121,4 +122,44 @@ test('a held prompt set run again writes and reads nothing', async () => {
   const second = [];
   await run(true, second);
   assert.deepEqual([...new Set(second)], ['talk']);
+});
+
+/** A round on a draft that brings `talks` on its record, filing nothing. */
+const carried = async (yes, seen, talks) => {
+  const read = reader(yes, seen, 'marked live');
+  const out = await mendRound({ sections: SECTIONS, role: 'copywriter',
+    ask: async (r) => ({ text: read(r), model: 'claude-opus-5-6' }),
+    write: async (d) => { seen.push('write'); return d; },
+    drafts: [{ id: 'c1', text: 'Ours, marked live.', talks }] });
+  return out.get('c1').record;
+};
+
+/** `talks` as the account manager's release leaves them on a record. */
+const afterRelease = (talks) => {
+  const dir = tmp();
+  const file = path.join(dir, 'talks.json');
+  fs.writeFileSync(file, JSON.stringify(talks));
+  releaseHeld(dir, 'The answer has come: ask again.', 'account-manager');
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+};
+
+test('a draft brought with a ruled talk is not written again', async () => {
+  const first = await carried(false, []);
+  assert.equal(first.status, 'blocked');
+  // still held: not even asked; released: only the missing yes is asked
+  for (const [talks, status, asked] of [
+    [structuredClone(first.talks), 'blocked', []],
+    [afterRelease(first.talks), 'clear', ['talk']]]) {
+    const seen = [];
+    assert.equal((await carried(true, seen, talks)).status, status);
+    assert.deepEqual([...new Set(seen)], asked);
+  }
+});
+
+test('an old ruling does not let a new draft\'s fault stand', async () => {
+  const seen = [];
+  const ruledBefore = (await carried(true, [])).talks;
+  const got = await carried(true, seen, ruledBefore);
+  assert.ok(got.history.length > 0);
+  assert.ok(seen.includes('write'), 'the fault is mended, not let stand');
 });

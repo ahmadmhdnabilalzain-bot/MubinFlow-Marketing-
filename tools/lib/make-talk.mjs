@@ -202,11 +202,17 @@ async function finishing(c, had) {
   const { base, deps, artifact, file } = c;
   const rows = () => JSON.stringify(base.order.approvals ?? []);
   const before = rows();
+  // only what still lacks a yes, or holds a row: a ruled talk both sides
+  // have is the flow's own to act on
+  const rowed = new Set((base.order.approvals ?? []).map((r) => r.matter));
+  const open = new Set(file.talks.filter((t) => t.id
+    .startsWith(`${artifact}/sign-off/`)
+    && (t.state !== 'confirmed' || rowed.has(t.id))).map((t) => t.id));
   try {
     await unfinished({ talks: file.talks, save: file.save, on: base.order,
       order: base.order.jobNumber ?? base.order.orderId,
       matter: artifact,
-      of: (t) => t.id.startsWith(`${artifact}/sign-off/`),
+      of: (t) => open.has(t.id),
       ...upSeats(seatsOf(c), RULE), ...(had ? { have: had } : {}) });
     return null;
   } catch (e) {
