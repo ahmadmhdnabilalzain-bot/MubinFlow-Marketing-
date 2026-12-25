@@ -79,8 +79,11 @@ test("a batch of two requests carries the rules in both", async () => {
         { custom_id: "a", params: params() },
         { custom_id: "b", params: params("Own.") }] }) }));
   } finally { s.restore(); }
-  for (const r of JSON.parse(s.sent[0].init.body).requests) {
-    assert.match(JSON.stringify(r.params.system), /Rules that bind you on every call/);
+  const { requests } = JSON.parse(s.sent[0].init.body);
+  assert.equal(requests.length, 2);
+  for (const r of requests) {
+    assert.match(JSON.stringify(r.params.system),
+      /Rules that bind you on every call/);
   }
 });
 

@@ -1394,9 +1394,6 @@
  "tools/vitest-config.test.mjs": [
   "source-search:68f934b819"
  ],
- "tools/w-door-batch.test.mjs": [
-  "loop-only:47477e6863"
- ],
  "tools/web-assemble-fx.test.mjs": [
   "every:bd0088e859"
  ],
