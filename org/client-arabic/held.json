@@ -687,6 +687,63 @@
     "Is the public wording for your cards and documents approved ",
     "for use? We need your yes before you pay."
    ],
+   "q.cardPeople": [
+    "Who goes on the business cards and e-mail signatures? For ",
+    "each: name, title, and own phone and e-mail if they have ",
+    "them. Put ; between people. Three names are included."
+   ],
+   "q.cardPeopleAr": [
+    "If you chose Arabic: write each of those names and titles ",
+    "in Arabic, in the same order, with ; between people."
+   ],
+   "q.cardFaces": [
+    "Business cards with one face or two? In English and Arabic ",
+    "the card has two faces, one for each language."
+   ],
+   "q.cardQr": [
+    "A QR code on the cards that opens your website? Yes or no."
+   ],
+   "q.cardSize": [
+    "The cards are 90 x 50 mm, the standard size. Do you approve ",
+    "that size? If you need another, write it."
+   ],
+   "hold.people": [
+    "Before you pay: name at least one person for the business ",
+    "cards and e-mail signatures, with their title."
+   ],
+   "line.people": [
+    "each name and title on the cards"
+   ],
+   "hold.people-apart": [
+    "Before you pay: write each person as name then title, with ",
+    "; between people and no other comma in a title."
+   ],
+   "hold.faces": [
+    "Before you pay: cards with one face or two?"
+   ],
+   "hold.qr": [
+    "Before you pay: a QR code on the cards that opens your ",
+    "website? Yes or no."
+   ],
+   "hold.qr-web": [
+    "Before you pay: a QR code needs your website. Give its ",
+    "address, or say no QR code."
+   ],
+   "hold.size": [
+    "Before you pay: the cards are 90 x 50 mm. Do you approve ",
+    "that size?"
+   ],
+   "hold.size-other": [
+    "Before you pay: we make cards of 90 x 50 mm only; another ",
+    "size is not made yet. Do you approve 90 x 50 mm?"
+   ],
+   "people.card": [
+    "Business card and e-mail signature for: {name}, {title}"
+   ],
+   "people.more": [
+    "Three names are included. The editable card template lets ",
+    "you or any print shop add more."
+   ],
    "stamp.words": [
     "Stamp, reading exactly: {words}"
    ],
@@ -1263,6 +1320,9 @@
    ],
    "fact.sector": [
     "what kind of business you are"
+   ],
+   "fact.names-on-the-cards": [
+    "the names and titles for your business cards"
    ],
    "fact.services": [
     "your list of services"

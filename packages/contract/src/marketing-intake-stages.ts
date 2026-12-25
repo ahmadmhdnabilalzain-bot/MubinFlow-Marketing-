@@ -54,7 +54,8 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
               "publicPhone", "publicEmail", "website", "about",
               "services", "licenceNumber", "aboutAr", "servicesAr",
               "addressAr", "authorityAr",
-              "stampYes", "wordingApproved", "licence"] },
+              "stampYes", "cardPeople", "cardPeopleAr", "cardFaces",
+              "cardQr", "cardSize", "wordingApproved", "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",

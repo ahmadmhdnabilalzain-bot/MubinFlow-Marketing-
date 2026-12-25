@@ -22,12 +22,18 @@ const OPEN = (service: MarketingIntakeService) => ({ client: CLIENT,
   order: "o-1", service });
 const ask = (say: string) => () => ({ say });
 
+// the card questions of a logo order take only an answer of their kind
+const CARD: Record<string, string> = {
+  cardPeople: "Salma Al Mansoori, Founder", cardFaces: "two",
+  cardQr: "no", cardSize: "yes" };
+
 /** An answer for every question of a service's set. */
 function answers(service: MarketingIntakeService) {
   const c = MARKETING_INTAKE_FIELDS[service];
   return [...c.required, ...c.optional].map((field) => ({ field,
     value: field === "site" && c.site ? "none"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+      : field === "notReady" ? "nothing"
+      : CARD[field] ?? `answer for ${field}` }));
 }
 const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
   say: `Shall I send this? ${READBACK}`, floor: answers(s), brief: BRIEF,
@@ -65,9 +71,11 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
     if (!h.ok) throw new Error(h.message);
     const signed = MarketingSignedIntake.parse(h.signed);
     expect(signed.service).toBe(service);
-    // a logo list also says whether the stamp is in the delivery
+    // a logo list also names who gets a card, and says whether the
+    // stamp is in the delivery
     expect(signed.deliverables.list).toEqual([...LIST,
-      ...(service === "logo-identity" ? [marketingClientLine(
+      ...(service === "logo-identity" ? ["Business card and e-mail "
+        + `signature for: ${CARD["cardPeople"]}`, marketingClientLine(
         "intake-logo-identity.stamp.waits").en] : [])]);
     expect(signed.benchmarks).toHaveLength(1);
   });

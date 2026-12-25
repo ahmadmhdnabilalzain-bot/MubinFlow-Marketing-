@@ -17,6 +17,7 @@ const floor = Object.fromEntries(Object.entries({
   publicAddress: "Al Quoz 3, Dubai", publicPhone: "+971 4 555 0182",
   publicEmail: "hello@zaytoon-cafe-dubai.com",
   about: "Coffee.", services: "Coffee",
+  cardPeople: "Salma Al Mansoori, Founder",
   feel: "warm", offer: "Coffee", goal: "warm", whyUs: "beans",
 }).map(([k, value]) => [k, { value }]));
 

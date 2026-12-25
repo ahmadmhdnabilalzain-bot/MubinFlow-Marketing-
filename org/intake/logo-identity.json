@@ -413,6 +413,56 @@
      ]
     },
     {
+     "id": "cardPeople",
+     "field": "cardPeople",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Who goes on the business cards and e-mail signatures? For",
+      "each: name, title, and own phone and e-mail if they have",
+      "them. Put ; between people. Three names are included."
+     ]
+    },
+    {
+     "id": "cardPeopleAr",
+     "field": "cardPeopleAr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If you chose Arabic: write each of those names and titles",
+      "in Arabic, in the same order, with ; between people."
+     ]
+    },
+    {
+     "id": "cardFaces",
+     "field": "cardFaces",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Business cards with one face or two? In English and Arabic",
+      "the card has two faces, one for each language."
+     ]
+    },
+    {
+     "id": "cardQr",
+     "field": "cardQr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "A QR code on the cards that opens your website? Yes or no."
+     ]
+    },
+    {
+     "id": "cardSize",
+     "field": "cardSize",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "The cards are 90 x 50 mm, the standard size. Do you",
+      "approve that size? If you need another, write it."
+     ]
+    },
+    {
      "id": "wordingApproved",
      "field": "wordingApproved",
      "required": false,

@@ -76,7 +76,10 @@ function qrItem(q: Qr, x: number, y: number, side: number, hex: string):
 }
 
 export type CardOpts = { qr?: Qr; qrSideMm?: number;
-  face?: "front" | "back" };
+  face?: "front" | "back";
+  /** The front of a one-language two-face card: the logo alone, large,
+   * so that the two faces differ (ban 8). */
+  logoOnly?: boolean };
 
 /** Sets a line and records it (millimetres) for the card gates. */
 function put(rec: Rec, role: RecLine["role"], face: Face, heading: Face,
@@ -126,6 +129,20 @@ function contactLines(t: Tokens, v: View, i: number, x: number,
   return out;
 }
 
+/** The logo alone, centred on the main colour. */
+function logoFace(id: Identity, v: View, rec: Rec, ground: string,
+  fg: string): Piece {
+  const [tw, th] = CARD, h = mm(14);
+  const wide = lockupItems(id, v.lang, 0, 0, h, fg, false, true).width;
+  const art = lockupItems(id, v.lang, (mm(tw) - wide) / 2,
+    (mm(th) - h) / 2, h, fg, false, true).items;
+  rec.boxes.push(boxOf("logo", inMm(art)));
+  for (const hex of [ground, fg]) rec.cmyk[hex] = cmykOf(hex);
+  const page: Page = { w: mm(tw), h: mm(th), items: [bgFor(ground, tw, th),
+    ...art], clip: clipOf(tw, th) };
+  return { page, art, trim: CARD, rec, minTypePt: 12 };
+}
+
 /** One face of a card: 90 x 50 mm, trim coordinates in points. The
  * front is the main colour with the reversed lockup; the back is paper,
  * with the QR clear of the type. No band, rule, border or pattern is
@@ -145,6 +162,7 @@ export function cardFace(id: Identity, v: View, i: number,
   const rec: Rec = { face: dark ? "front" : "back", dir: v.dir,
     lang: v.lang, trimMm: [tw, th], ground, lines: [], boxes: [],
     cmyk: {}, vector: true, alpha: false };
+  if (o.logoOnly) return logoFace(id, v, rec, ground, fg);
   const art: Item[] = [], plate: Item[] = [];
   const lock = flushTo(lockupItems(id, v.lang, x, mm(6), mm(7.5), fg, rtl,
     true).items, x, rtl);

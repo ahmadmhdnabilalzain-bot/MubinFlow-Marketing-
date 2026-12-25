@@ -3,6 +3,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
+import { MARKETING_FLOOR_SECTORS } from "@payroll/contract";
 import { parseSheet } from "../../business-kit/src/types";
 import { logoSheet, type Asked, type SheetInput } from "../src/logo-sheet";
 
@@ -24,6 +25,7 @@ const floor = () => ({
   website: "https://zaytoon-cafe-dubai.com",
   about: "Slow-roasted coffee and a home-style breakfast.",
   services: "Specialty coffee, Emirati breakfast, Catering",
+  cardPeople: "Salma Al Mansoori, Founder, +971 50 555 0101",
 });
 const made = (more: Record<string, string> = {}) => sheetFrom({
   floor: { ...floor(), ...more }, sector: "hospitality",
@@ -52,6 +54,14 @@ describe("the fact sheet from the intake", () => {
     const r = sheetFrom({ floor: f, sector: undefined });
     expect(r).toEqual({ ok: false, missing: ["sector",
       "public email", "services"] });
+  });
+
+  // the form records its own sector words; none may stop a paid order
+  it.each(MARKETING_FLOOR_SECTORS)("takes the form's sector %s", (sector) => {
+    const r = sheetFrom({ floor: floor(), sector,
+      confirmedAt: "2026-12-24T03:00:00Z" });
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    if (r.ok) expect(() => parseSheet(r.sheet)).not.toThrow();
   });
 
   it("asks which language rather than assuming one", () => {

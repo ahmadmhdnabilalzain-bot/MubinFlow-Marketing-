@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Check, type Identity, buildKit, parseIdentity }
   from "@payroll/marketing-brand-kit";
+import { cardTemplates } from "./card-template";
 import { arabicLines, type ArabicLine } from "./labels";
 import { allText } from "./content";
 import { arabicCheck, glyphCheck, heldValues,
@@ -17,7 +18,7 @@ import { type Logo, letterheadDocx } from "./docx-out";
 import { docxCheck, pptxCheck, signatureCheck } from "./file-checks";
 import type { SurfRec } from "./surface-rec";
 import { type View, viewOf } from "./gate";
-import { type Made, cardQr, cardRecs, cards, letterheads } from
+import { type Made, backOf, cardQr, cardRecs, cards, letterheads } from
   "./kit-print";
 import type { Rec } from "./print";
 import { installGuide, sigRecs, signature } from "./signature";
@@ -104,7 +105,7 @@ async function cardFiles(id: Identity, vs: View[], inp: Input,
   notes: string[], html?: { held: string[]; date: string }):
   Promise<Made[]> {
   const front = vs.find((v) => v.lang === inp.front) ?? vs[0]!;
-  const back = vs.find((v) => v !== front);
+  const back = backOf(front, vs.find((v) => v !== front));
   const plan = cardQr(front);
   const made = html ?
     await htmlCards(id, front, back, plan, html.held, html.date) :
@@ -130,7 +131,7 @@ const sheetViews = (sheet: DataSheet) =>
 export function cardRecords(id: Identity, sheet: DataSheet):
   { front: Rec; back?: Rec }[] {
   const [main, other] = sheetViews(sheet);
-  return cardRecs(id, main!, other, cardQr(main!));
+  return cardRecs(id, main!, backOf(main!, other), cardQr(main!));
 }
 
 /** The records of the email signatures of a signed sheet, one entry
@@ -161,6 +162,7 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   }
   if (useHtml) files.push(...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
+  if (main?.people.length) files.push(...cardTemplates(id, vs));
   if (main) files.push(...contactFiles(id, main, other, sheet, held),
     ...await cardFiles(id, vs, inp, notes,
       useHtml ? { held, date } : undefined));

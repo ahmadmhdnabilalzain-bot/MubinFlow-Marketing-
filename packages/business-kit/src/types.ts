@@ -37,6 +37,10 @@ export type Sector = (typeof SECTORS)[number];
 export const sheetSchema = z.object({
   /** The client's answer (LEDGER 5bf): what the kit is made in. */
   languages: z.array(z.enum(["en", "ar"])).min(1).optional(),
+  /** The client's card choices (4hv): faces of a one-language card
+   * (two languages always take two), and no QR code. */
+  cardFaces: z.union([z.literal(1), z.literal(2)]).optional(),
+  cardQr: z.boolean().optional(),
   sector: z.enum(SECTORS),
   legalName: both,
   tradeName: both.optional(),

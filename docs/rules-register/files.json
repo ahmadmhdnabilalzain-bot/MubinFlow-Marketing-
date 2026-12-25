@@ -14493,7 +14493,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 33,
+   "rules": 34,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -17436,12 +17436,12 @@
   },
   {
    "id": "packages/business-kit/src/gate.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// Nothing is guessed: a missing Arabic line refuses the ",
-    "edition. ⏎ /** A phone number as it must sit in a line of ",
-    "text: in Arabic text its"
+    "edition. ⏎ /** Card choices (4hv), only when the client ",
+    "gave them. */"
    ],
    "check": "code",
    "evidence": [
@@ -17491,6 +17491,18 @@
    "evidence": [
     "packages/business-kit/tests/kashida.test.ts",
     "packages/business-kit/tests/takumi-readback.test.ts"
+   ]
+  },
+  {
+   "id": "packages/business-kit/src/kit-print.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* second face only when the client asked for two (4hv). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/look.test.ts"
    ]
   },
   {
@@ -26500,16 +26512,17 @@
   },
   {
    "id": "packages/host-prod/src/logo-sheet.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "// the client's own Arabic lines, only when Arabic is ",
-    "chosen"
+    "/** The form's own sector words in the kit's: a client is ",
+    "never asked ⏎ // the client's own Arabic lines, only when ",
+    "Arabic is chosen"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/logo-sheet.test.ts",
-    "packages/host-prod/tests/logo-stamp-order.test.ts"
+    "packages/host-prod/tests/logo-order-delivered.test.ts",
+    "packages/host-prod/tests/logo-sheet.test.ts"
    ]
   },
   {

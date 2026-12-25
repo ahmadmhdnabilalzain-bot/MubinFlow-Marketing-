@@ -42,7 +42,7 @@ export async function logoBansGate(d) {
     stroke: async () => [...await strokeFaults(none(d.master), 'mark'),
       ...(d.wordmark ? await wordmarkWeightFaults(d.wordmark, d.spec) : [])],
     size: () => sizeFaults(none(d.master)),
-    lockup: () => lockupFaults(files),
+    lockup: () => lockupFaults(files, d.languages),
     surface: () => surfaceFaults({ light: d.light, dark: d.dark }),
     kit: () => kitFaults(files, d.manifest),
     guide: () => guideFaults(d.guide),

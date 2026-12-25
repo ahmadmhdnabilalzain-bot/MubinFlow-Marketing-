@@ -35,13 +35,16 @@ const ANSWERS: Record<string, string> = {
   about: "Slow-roasted coffee and breakfast.",
   services: "Coffee, Breakfast",
   licenceNumber: "1184357, Dubai Department of Economy and Tourism",
-  licence: "Yes, the names match" };
+  licence: "Yes, the names match",
+  cardPeople: "Salma Al Mansoori, Founder", cardFaces: "two",
+  cardQr: "no", cardSize: "yes" };
 // the Arabic lines the files print, as this client wrote them
 const ARABIC: Record<string, string> = {
   aboutAr: "قهوة محمصة على مهل وفطور إماراتي",
   servicesAr: "قهوة مختصة، فطور إماراتي",
   addressAr: "مستودع ٤، شارع ٨، القوز ٣، دبي",
-  authorityAr: "دائرة الاقتصاد والسياحة بدبي" };
+  authorityAr: "دائرة الاقتصاد والسياحة بدبي",
+  cardPeopleAr: "سلمى المنصوري، المؤسسة" };
 const LIST = ["Logo in English and Arabic", "Business cards"];
 
 /** `typed` is what the client wrote; the agent records `more` on top. */

@@ -86,6 +86,7 @@ export const libraryOf = (ids) => ids.map((id) => ({ id,
 export async function kitBanFaults(files, route, sheet, slug, extra = {}) {
   const d = { ...kitDelivery(files, route, sheet, slug), ...extra };
   d.library ??= [];
+  d.languages ??= sheet.languages;
   return (await logoBansGate(d)).faults;
 }
 

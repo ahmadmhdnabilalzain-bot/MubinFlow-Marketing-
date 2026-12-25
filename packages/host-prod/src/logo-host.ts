@@ -10,6 +10,7 @@ import { logoEvents, openFact, queueClientMessage, type LogoMakers,
   type ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { logoSheet } from "./logo-sheet";
+import { keepLogoZip } from "./logo-zip";
 import { serviceHost } from "./service-host";
 
 const lib = (f: string) => import(pathToFileURL(path.resolve(
@@ -26,7 +27,7 @@ export type Given = { fact: string; text: string }[];
 const FIELD: Record<string, string> = { "language": "language",
   "public address": "publicAddress", "public phone": "publicPhone",
   "public email": "publicEmail", "about the business": "about",
-  "services": "services" };
+  "services": "services", "names on the cards": "cardPeople" };
 
 function withGiven(floor: Record<string, string>, given: Given) {
   const out = { ...floor };
@@ -85,11 +86,15 @@ async function askForFact(h: ProdHost, records: ServiceRecords,
 }
 
 export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
-  jobsRoot: string): Promise<LogoMakers> {
+  jobsRoot: string,
+  /** A walk's stand-in agents; a live order builds the metered ports. */
+  stand?: (dir: string) => object): Promise<LogoMakers> {
   const { hostMakers } = await lib("logo-host-makers.mjs");
   const { orderPorts } = await lib("logo-ports-order.mjs");
   const events = logoEvents(records);
   return hostMakers({ records, root: path.join(jobsRoot, "logo"),
+    // the client's download reads a kept file: without one, no link
+    keepZipFile: keepLogoZip,
     events: (c: string, o: string) => events.list(c, o),
     sheetOf: async (c: string, o: string) => {
       const given = (await events.list(c, o))
@@ -99,7 +104,7 @@ export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
       return made;
     },
     ports: (dir: string, x: { brief: object; sheet: object;
-      order: string; signed?: object }) => orderPorts({ dir,
+      order: string; signed?: object }) => stand?.(dir) ?? orderPorts({ dir,
       job: `logo-${x.order}`, brief: x.brief, sheet: x.sheet,
       signed: x.signed }) }) as LogoMakers;
 }

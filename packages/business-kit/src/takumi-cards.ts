@@ -43,6 +43,17 @@ export type Face = "front" | "back";
 /** The front is the main colour with the reversed lockup; the back is
  *  paper. No arc, device, background image or ruled band (4tb card
  *  bans 12, 20, 86): the card is ground, lockup and text. */
+/** The logo alone, centred on the main colour: the front of a
+ * one-language two-face card (ban 8: the faces differ). */
+export function logoCardHtml(id: Identity, v: View): string {
+  const t = tokensOf(id);
+  const [w, h] = CARD_MM.map(pxOfMm) as [number, number];
+  return `<div dir="${v.dir}" lang="${v.lang}" style="display:flex;` +
+    `width:${w}px;height:${h}px;background-color:${t.primary};` +
+    `align-items:center;justify-content:center">` +
+    `${mark(id, v, 64, onGround(t, t.primary))}</div>`;
+}
+
 export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
   face: Face = qr ? "back" : "front"): string {
   const t = tokensOf(id), p = v.people[i]!, dark = face === "front";
@@ -94,9 +105,10 @@ export function letterheadHtml(id: Identity, v: View): string {
 }
 
 export async function cardPdf(id: Identity, v: View,
-  i: number, qr?: CardQr, face?: Face): Promise<Uint8Array> {
+  i: number, qr?: CardQr, face?: Face,
+  html = cardHtml(id, v, i, qr, face)): Promise<Uint8Array> {
   const t = tokensOf(id);
-  return htmlToPdf(cardHtml(id, v, i, qr, face), fontsFor(t.body, t.heading),
+  return htmlToPdf(html, fontsFor(t.body, t.heading),
     CARD_MM[0], CARD_MM[1]);
 }
 

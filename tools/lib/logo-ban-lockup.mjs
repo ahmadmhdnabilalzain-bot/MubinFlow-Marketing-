@@ -11,9 +11,12 @@ export const LOCKUP_FILES = ['logo-horizontal-en.svg',
   'logo-horizontal-ar.svg', 'logo-stacked-en.svg', 'logo-stacked-ar.svg',
   'mark-only.svg', 'app-icon.svg', 'wordmark-en.svg', 'wordmark-ar.svg'];
 
-/** Item 105: every lockup is there. */
-export function lockupSetFaults(files) {
-  return LOCKUP_FILES.filter((f) => !files[f]).map((f) => fault(105,
+/** Item 105: every lockup is there. A client who did not choose Arabic
+ * gets no Arabic file (5bf), so none is asked of their kit. */
+export function lockupSetFaults(files, langs) {
+  const owed = (f) => !/-ar\.svg$/.test(f) || !langs
+    || langs.includes('ar');
+  return LOCKUP_FILES.filter((f) => owed(f) && !files[f]).map((f) => fault(105,
     'missing', `${f} is not in the kit`));
 }
 
@@ -84,8 +87,8 @@ export async function presenceFaults(en, ar) {
 }
 
 /** Every lockup fault of a kit's files. */
-export async function lockupFaults(files) {
-  return [...lockupSetFaults(files), ...stackedFaults(files),
+export async function lockupFaults(files, langs) {
+  return [...lockupSetFaults(files, langs), ...stackedFaults(files),
     ...await appIconFaults(files['app-icon.svg']),
     ...await presenceFaults(files['wordmark-en.svg'],
       files['wordmark-ar.svg'])];

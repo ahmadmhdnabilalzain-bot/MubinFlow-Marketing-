@@ -41,7 +41,7 @@ export type QrPlan = { qr: Qr; sideMm: number; svg: Made };
 
 /** The card QR: the site address, 10 to 14 mm, read back. */
 export function cardQr(v: View): QrPlan | null {
-  if (!v.web) return null;
+  if (!v.web || v.noCardQr) return null;
   // the address with its scheme first; a longer one is encoded without
   // https:// (phone cameras open a bare domain) so the code, at error
   // correction M (the floor), still fits the owner's 14 mm
@@ -60,6 +60,10 @@ export function cardQr(v: View): QrPlan | null {
   return { qr: q, sideMm, svg: text("qr/site.svg", svg, [check]) };
 }
 
+/** A second face in the same language carries the logo alone. */
+const frontOf = (front: View, back: View) => ({ face: "front" as const,
+  ...(front === back ? { logoOnly: true } : {}) });
+
 /** What each card face is made of, for the card gates (LEDGER 4tb):
  * per confirmed person, the front and the back. No file is written. */
 export function cardRecs(id: Identity, front: View, back: View | undefined,
@@ -67,9 +71,14 @@ export function cardRecs(id: Identity, front: View, back: View | undefined,
   const face = (v: View, i: number) => cardFace(id, v, i, plan ? { qr:
     plan.qr, qrSideMm: plan.sideMm, face: "back" } : { face: "back" }).rec!;
   return front.people.map((_, i) => back ? {
-    front: cardFace(id, front, i, { face: "front" }).rec!,
+    front: cardFace(id, front, i, frontOf(front, back)).rec!,
     back: face(back, i) } : { front: face(front, i) });
 }
+
+/** The back face's view: the other language; a one-language card has a
+ * second face only when the client asked for two (4hv). */
+export const backOf = (front: View, other: View | undefined) =>
+  other ?? (front.cardFaces === 2 ? front : undefined);
 
 /** Card faces for each confirmed person: in two languages, front in one
  * and back in the other with the QR; in one language, one face in it. */
@@ -86,7 +95,7 @@ export async function cards(id: Identity, front: View,
       `${front.people[i]!.name} card`, false, notes));
       continue;
     }
-    const f = cardFace(id, front, i, { face: "front" });
+    const f = cardFace(id, front, i, frontOf(front, back));
     const b = cardFace(id, back, i, { ...qr, face: "back" });
     out.push(...await printFiles(`card-${n}-front-${front.lang}`, f,
       `${front.people[i]!.name} card front`, false, notes),

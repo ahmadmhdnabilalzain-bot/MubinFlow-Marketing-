@@ -153,6 +153,7 @@ export * from "./marketing-intake-chat";
 export * from "./marketing-intake-needs";
 export * from "./marketing-intake-stages";
 export * from "./marketing-logo-stamp";
+export * from "./marketing-logo-people";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";
 export * from "./marketing-lesson";

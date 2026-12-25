@@ -11,6 +11,7 @@ import type { View } from "./gate";
 import { mm } from "./page";
 import { type Made, type QrPlan } from "./kit-print";
 import { A4_MM, CARD_MM, cardHtml, cardPdf, letterheadHtml,
+  logoCardHtml,
   letterheadPdf } from "./takumi-cards";
 import { SLUG_MM, withBleedAndMarks } from "./takumi-print";
 import { fontsFor, htmlToPdf, measureHeight, pxOfMm } from "./takumi";
@@ -115,8 +116,10 @@ export async function htmlCards(id: Identity, front: View,
     for (const [v, side, q] of faces) {
       const name = back ? `card-${i + 1}-${side}-${v.lang}`
         : `card-${i + 1}-${v.lang}`;
-      const html = cardHtml(id, v, i, q, side);
-      out.push(await sheetOf(id, await cardPdf(id, v, i, q, side), name,
+      const logoOnly = side === "front" && back === front;
+      const html = logoOnly ? logoCardHtml(id, v)
+        : cardHtml(id, v, i, q, side);
+      out.push(await sheetOf(id, await cardPdf(id, v, i, q, side, html), name,
         `${v.people[i]!.name} card ${back ? side : ""}`.trim(), v.name,
         date, [w, h],
         html, await htmlChecks(id, name, html, held, w, h)));

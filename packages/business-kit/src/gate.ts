@@ -17,6 +17,8 @@ export type View = {
     email?: string }[];
   credentials: { kind: string; name: string; body: string;
     number?: string }[];
+  /** Card choices (4hv), only when the client gave them. */
+  cardFaces?: 1 | 2; noCardQr?: boolean;
   held: string[]; sector: DataSheet["sector"];
 };
 
@@ -113,6 +115,8 @@ export function viewOf(s: DataSheet, lang: Lang): View {
   if (s.store) v.store = true;
   if (s.whatsapp) v.whatsapp = s.whatsapp;
   if (s.web) v.web = s.web;
+  if (s.cardFaces) v.cardFaces = s.cardFaces;
+  if (s.cardQr === false) v.noCardQr = true;
   if (s.hours) v.hours = p(s.hours, "opening hours");
   if (miss.length) throw new KitRefused(miss);
   return v;

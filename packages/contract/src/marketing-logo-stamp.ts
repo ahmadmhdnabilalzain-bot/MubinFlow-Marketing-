@@ -4,6 +4,8 @@
 // writes them into the list the client approves; nothing is cleared
 // that the approved list does not hold word for word.
 import { marketingClientLine } from "./marketing-client-arabic";
+import { marketingCardHolds, marketingCardLineHeads, marketingCardLines }
+  from "./marketing-logo-people";
 
 const say = (id: string) =>
   marketingClientLine(`intake-logo-identity.${id}`).en;
@@ -57,7 +59,7 @@ export function marketingStampWords(floor: LogoFloor, langs: LogoLangs):
 const stampHead = () => say("stamp.words").split("{words}")[0]!;
 const ours = () =>
   [stampHead(), say("stamp.waits"), say("stamp.long"),
-    say("health.stated")];
+    say("health.stated"), ...marketingCardLineHeads()];
 
 export const marketingStampLine = (floor: LogoFloor, langs: LogoLangs):
 string | undefined => {
@@ -118,7 +120,7 @@ export function marketingLogoLines(floor: LogoFloor, langs: LogoLangs,
   const long = !line && marketingStampWords(floor, langs) !== undefined;
   const stamp = line && yes(floor["stampYes"] ?? "") ? line
     : say(long ? "stamp.long" : "stamp.waits");
-  return [stamp, ...(sector === "health"
+  return [...marketingCardLines(floor), stamp, ...(sector === "health"
     && yes(floor["wordingApproved"] ?? "") ? [say("health.stated")] : [])];
 }
 
@@ -162,6 +164,9 @@ export function marketingLogoHolds(floor: LogoFloor, langs: LogoLangs,
   if ((names && !marketingLogoNameParts(names).en)
     || (langs && !langs.includes("en"))) out.push(say("hold.english"));
   if (langs?.includes("ar")) out.push(...arabicOwed(floor, typed));
+  const has = flat(typed);
+  out.push(...marketingCardHolds(floor, !!langs?.includes("ar"), yes,
+    (s) => mostlyArabic(s) && has.includes(flat(s))));
   if (sector === "health" && !yes(floor["wordingApproved"] ?? "")) {
     out.push(say("hold.health"));
   }

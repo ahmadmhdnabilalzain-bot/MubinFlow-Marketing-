@@ -12,7 +12,7 @@ const H = await import(new URL(
   '../../packages/marketing/src/marketing/services/zip-guide-html.ts',
   import.meta.url).href);
 
-export const CARD_MM = [85, 55];
+export const CARD_MM = [90, 50];
 export const BLEED_MM = 3;
 export const GUIDE_PATHS = ['guide/index.html', 'guide/ar/index.html'];
 
@@ -41,8 +41,9 @@ const T = {
       'data-sheet.json: the details we used, as you confirmed them',
       'letterhead/: your letterhead as Word files, to type your letters in; '
       + 'its print-ready PDF files are in print/',
-      'deck/: your presentation as PowerPoint files'],
-    print: ['Business card size: 85 x 55 mm, with 3 mm bleed on every side '
+      'deck/: your presentation as PowerPoint files',
+      'template/: an editable card in your colours, to add a name (SVG)'],
+    print: ['Business card size: 90 x 50 mm, with 3 mm bleed on every side '
       + '(the PDF files carry crop marks).', 'Send the print/ PDF files '
       + 'to your printer as they are. Ask for 350 gsm uncoated or silk '
       + 'board for cards unless you prefer another stock.',
@@ -89,7 +90,10 @@ const T = {
     // inside_5 names the digital card the logo order no longer makes (4wy):
     // it stays in the approved set until that set is judged again
     inside: AL('inside').filter((l) => !l.includes('vcard/')),
-    print: AL('print'), sig: AL('sig'),
+    // the approved set still states the old card size: that line is left
+    // off until the set is judged again; the template line is English only
+    print: AL('print').filter((l) => !/85 ?[×x] ?55/.test(l)),
+    sig: AL('sig'),
     stamp: AL('stamp'), dos: AL('dos'), donts: AL('donts'),
     h: AL('h'),
   },

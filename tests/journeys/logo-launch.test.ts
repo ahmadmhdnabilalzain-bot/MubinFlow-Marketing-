@@ -23,6 +23,7 @@ import {
 } from "../../packages/contract/src";
 import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
+import { standInLogoPorts } from "./logo-ports-standin";
 import { confirmLogoBrief, payAndStart, signUp, world, type World }
   from "./world";
 import { wholeTurn } from
@@ -35,8 +36,12 @@ const SAY: Record<Lang, string[]> = {
     "Shop sign, boxes and Instagram.", "Confirmed"],
   ar: ["نخبز كعكًا مخصصًا.", "دافئ وودود ومرح قليلًا.",
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
+// what both languages' files print, in the client's own words
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
-  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي",
+  authorityAr: "دائرة الاقتصاد والسياحة بدبي",
+  cardPeopleAr: "نور الحداد، المالكة" };
+// the logo form's own questions, one answer each
 const FLOOR = (l: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
@@ -51,13 +56,19 @@ const FLOOR = (l: Lang) => [
   { field: "usages", value: l === "en" ? "Shop sign, boxes, Instagram"
     : "لافتة المحل والعلب وإنستغرام" },
   { field: "language", value: "English and Arabic" },
-  { field: "approver", value: "Noor approves within a day" },
-  { field: "files", value: "SVG and PNG" },
-  { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence 1234567, Dubai" },
-  // what both languages' files print, in the client's own words
-  { field: "services", value: "Custom cakes, Cupcakes" },
-  ...Object.entries(OWN_ARABIC).map(([field, value]) =>
+  ...Object.entries({ approver: "Noor approves within a day",
+    files: "SVG and PNG", launch: "Sunday 3 January",
+    legalName: "Demo Bakery LLC / مخبز ديمو ذ.م.م",
+    publicAddress: "Al Quoz 3, Dubai", publicPhone: "+971 4 555 0182",
+    publicEmail: "hello@demo-bakery-dubai.com",
+    website: "https://demo-bakery-dubai.com",
+    about: "A home bakery with custom cakes.",
+    services: "Custom cakes, Cupcakes", stampYes: "yes",
+    licenceNumber: "1234567, Dubai Department of Economy and Tourism",
+    licence: "Yes, the names match",
+    cardPeople: "Noor Al Haddad, Owner, +971 50 555 0101, "
+      + "noor@demo-bakery-dubai.com",
+    cardQr: "yes", cardSize: "yes", ...OWN_ARABIC }).map(([field, value]) =>
     ({ field, value }))];
 const LIST = ["logo", "business cards", "email signature", "stamp"];
 
@@ -116,7 +127,8 @@ const walk = (lang: Lang) => async () => {
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
   process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
     os.tmpdir(), "ll-zips-"));
-  const w = await world({ madeLogos: true });
+  const w = await world({
+    logoPorts: standInLogoPorts("Demo Bakery") });
   const rec = pgRecords(w.db, w.h.time.iso);
   // 1. sign-up by e-mail code, then the logo-and-identity service
   const up = await signUp(w, "logo-identity");
@@ -176,6 +188,7 @@ const walk = (lang: Lang) => async () => {
   // 4. the concepts shown, each mailed with its page
   const work = await logoWorkOf(rec, client, order.id);
   expect(work.sets[0]!.concepts).toHaveLength(5);
+  const [one, two, three] = work.sets[0]!.concepts.map((c) => c.id);
   const seen = new Set<string>();
   const read = async (why: string) => {
     for (const m of await queuedMessages(rec, client)) {
@@ -193,14 +206,14 @@ const walk = (lang: Lang) => async () => {
   // 5. the pick, changeable for five minutes, then locked
   const act = (a: Parameters<typeof logoAct>[4], min: number) =>
     logoAct(env, ev, client, order.id, a, at(min));
-  expect(await act({ kind: "pick", concept: "c1-1" }, 1))
+  expect(await act({ kind: "pick", concept: one! }, 1))
     .toEqual({ ok: true });
-  expect(await act({ kind: "pick", concept: "c1-2" }, 3))
+  expect(await act({ kind: "pick", concept: two! }, 3))
     .toEqual({ ok: true });
   await step("pick window open", 4);
-  expect(await act({ kind: "pick", concept: "c1-3" }, 8))
+  expect(await act({ kind: "pick", concept: three! }, 8))
     .toMatchObject({ ok: false, code: "pick-locked" });
-  say("picked c1-1, changed to c1-2 at +3; a third pick at +8 is locked");
+  say(`picked ${one}, changed to ${two} at +3; a third pick at +8 is locked`);
   t.did("pick");
   // 6. the kit made, checked, approved by the seat, shown
   await step("kit, gates, approval", 9);
@@ -238,11 +251,12 @@ const walk = (lang: Lang) => async () => {
   const top = [...new Set(dl!.paths.map((p) => p.split("/")[0]!))];
   const readme = dl!.read("README.txt");
   for (const d of top.filter((x) => x !== "README.txt")) {
-    expect(readme, `README names ${d}`).toContain(`${d}/`);
+    const named = dl!.paths.includes(d) ? d : `${d}/`;
+    expect(readme, `README names ${d}`).toContain(named);
   }
   expect(ARABIC.test(readme)).toBe(true);
-  for (const part of ["logo/", "business-cards/", "signature/",
-    "stamp/"]) {
+  for (const part of ["logo/", "print/card-1-", "signature/",
+    "stamp/", "letterhead/", "deck/", "template/", "guide/"]) {
     expect(dl!.paths.some((p) => p.startsWith(part)), part).toBe(true);
   }
   expect(dl!.paths.filter((p) => p.startsWith("stamp/"))).toHaveLength(4);

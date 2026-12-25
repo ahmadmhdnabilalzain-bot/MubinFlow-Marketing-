@@ -24,6 +24,7 @@ import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
 import { asMade } from "./made-logos";
+import { hostLogoMakers } from "../../packages/host-prod/src/logo-host";
 import { noPicture } from "./no-picture";
 import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
@@ -66,7 +67,9 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
    * cards, which every order the app opens takes. */
   conceptPath?: "cards" | "council";
   /** Logo work the client is told of (see made-logos.ts). */
-  madeLogos?: boolean } = {}) {
+  madeLogos?: boolean;
+  /** The host's real logo kit maker, with these stand-in agents. */
+  logoPorts?: (dir: string) => object } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -104,7 +107,9 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   { conceptPath: o.conceptPath ?? "council",
     // while judging is held (4ts) a real logo order only waits, so the
     // walks give the stand-ins the host itself never imports
-    logoMakers: o.madeLogos ? asMade(records, standIns) : standIns,
+    logoMakers: o.logoPorts
+        ? await hostLogoMakers(h, records, jobsRoot, o.logoPorts)
+        : o.madeLogos ? asMade(records, standIns) : standIns,
     ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
