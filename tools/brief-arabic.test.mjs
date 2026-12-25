@@ -12,6 +12,7 @@ import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
   briefArabic, currentArabic, linesOfBody,
 } from './lib/brief-arabic.mjs';
+import { briefWriter } from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
@@ -32,8 +33,11 @@ function copyOrder() {
 }
 const MARK = '\u0645\u0644\u062e\u0635 ';
 // a stub seat: Arabic word first, the English line kept for names
+const SETTLED = JSON.stringify({ settled: true,
+  words: 'Each line says what was meant.', open: [] });
 const ask = (seats) => async ({ seat, task }) => {
   seats.push(seat);
+  if (seat !== BRIEF_ARABIC_SEAT) return { text: SETTLED };
   return { text: JSON.stringify(JSON.parse(task).map((l) =>
     `${MARK}${l}`)) };
 };
@@ -54,7 +58,9 @@ test('the step drafts through the Arabic seat and queues it', async () => {
   const r = await briefArabic(order, lines, wait.version,
     { ask: ask(seats), names: NAMES });
   assert.equal(r.problems, undefined, String(r.problems));
-  assert.ok(seats.length > 0 && seats.every((s) => s === BRIEF_ARABIC_SEAT));
+  // the Arabic seat drafts, then the brief's writer reads it once
+  assert.deepEqual([...new Set(seats)], [BRIEF_ARABIC_SEAT, briefWriter()]);
+  assert.equal(seats.at(-1), briefWriter());
   assert.equal(r.briefArabic.status, BRIEF_ARABIC_STATUS);
   assert.equal(r.order.arabicQueue.at(-1).kind, 'brief-arabic');
   assert.equal(r.order.arabicQueue.at(-1).status, 'queued');
@@ -101,6 +107,7 @@ test('the command is in the flow and files the draft', async () => {
     ask: ask(seats), log: async () => {},
     read: (p) => JSON.parse(fs.readFileSync(p, 'utf8')),
     write: (p, o) => writes.push(o) });
-  assert.equal(writes.length, 1);
-  assert.equal(writes[0].briefArabic.status, BRIEF_ARABIC_STATUS);
+  // saved while they talk; the draft is filed only at the end
+  assert.equal(writes[0].briefArabic, undefined);
+  assert.equal(writes.at(-1).briefArabic.status, BRIEF_ARABIC_STATUS);
 });

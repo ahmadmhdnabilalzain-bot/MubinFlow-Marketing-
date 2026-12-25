@@ -190,7 +190,8 @@ async function briefArabicCmd(file, order, opts, deps) {
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names });
+    wait.version ?? 1, { ...withAsk(opts, deps), names,
+      keep: (o) => deps.write(file, o) });
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',

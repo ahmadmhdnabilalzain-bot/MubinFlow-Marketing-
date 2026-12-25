@@ -150,15 +150,16 @@
     "tools/lib/site-copy-points.mjs", "tools/lib/site-doc-file.mjs",
     "tools/site-field-repair.mjs"
    ]},
-  {"id": "arabic-pass", "road": "tools", "gate": "tools", "built": false,
-   "opener": "the English writer", "answerer": "the Arabic seat",
+  {"id": "arabic-pass", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the writer of the piece", "answerer": "the Arabic seat",
    "confirm": "the writer confirms the Arabic says what was meant",
    "sites": [
     "tools/lib/site-copy-doc.mjs", "tools/lib/site-first-screen.mjs",
     "tools/lib/site-contact-form.mjs", "tools/lib/site-lines-arabic.mjs",
     "tools/lib/site-sheet-doc.mjs", "tools/lib/site-copy-gloss.mjs",
     "tools/lib/site-turns.mjs", "tools/lib/site-home.mjs",
-    "tools/lib/site-faq.mjs", "tools/lib/brief-arabic.mjs"
+    "tools/lib/site-faq.mjs", "tools/lib/brief-arabic.mjs",
+    "tools/lib/site-arabic-confirm.mjs", "tools/lib/brief-arabic-talk.mjs"
    ]},
   {"id": "site-legal", "road": "tools", "gate": "tools", "built": false,
    "opener": "the legal check", "answerer": "the Arabic seat",
