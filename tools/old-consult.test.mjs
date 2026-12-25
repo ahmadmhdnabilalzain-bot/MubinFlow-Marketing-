@@ -23,9 +23,27 @@ const CLIENT = 'mubinflow-ae-site';
 const OLD = '51a09cff-b0de-4715-863a-c17b334f6c50';
 const NOW = '2026-12-25T09:00:00.000Z';
 
-async function site(t) {
+/** The same journal with the old consult's asker changed to an id no
+ * roster holds, the line's checksum made again. */
+async function invent(dir, seat) {
+  const { canonTop, sumTop } = await at('host-file/src/canon.ts');
+  const file = path.join(dir, 'store/mubinflow-ae-site.jsonl');
+  const lines = fs.readFileSync(file, 'utf8').split('\n').map((raw) => {
+    if (!raw.includes(OLD)) return raw;
+    const { sum: _s, ...rest } = JSON.parse(raw);
+    for (const o of rest.ops) {
+      const [c, r] = o.args;
+      if (c === 'consult' && r.id === OLD) r.asker = seat;
+    }
+    return canonTop({ ...rest, sum: sumTop(rest) });
+  });
+  fs.writeFileSync(file, lines.join('\n'));
+}
+
+async function site(t, seat) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'old-consult-'));
   fs.cpSync(SITE, path.join(dir, 'copy.store'), { recursive: true });
+  if (seat) await invent(path.join(dir, 'copy.store'), seat);
   const r = await openFileHost(path.join(dir, 'copy.store'), {
     allowInsideRepository: true, clock: { now: () => NOW } });
   assert.ok(r.ok, `${r.code}: ${r.message}`);
@@ -100,4 +118,12 @@ test('only a record of before 25 December is read old', async () => {
   const read = (w) => marketingUpgradeStored('consult', old(w)).turns;
   assert.equal(read('2026-12-25T00:00:00.000Z'), undefined);
   assert.deepEqual(read('2026-12-24T19:59:59.000Z'), []);
+});
+
+test('a seat no roster holds never stops the store opening', async (t) => {
+  const { store } = await site(t, 'ghost-seat');
+  const got = await store.get(CLIENT, 'consult', OLD);
+  assert.equal(got.ok && got.record.was.asker, 'ghost-seat');
+  assert.match(await hold.marketingTalkHold(store, CLIENT) ?? '',
+    new RegExp(`${OLD}.*ghost-seat`));
 });

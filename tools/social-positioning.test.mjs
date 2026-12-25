@@ -2,7 +2,7 @@
 // for it before a word is written; a campaign that lands no filed
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
-import { readingSeat } from './lib/had-testkit.mjs';
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import { rankHits } from './lib/social-claims.mjs';
 import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
@@ -123,10 +123,10 @@ test('what the buyer found wrong reaches the writer before a picture',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p, r) => { why.push(...r); order.push('repair');
           return { ...p, caption: { en: 'Copy no order twice.' } }; } },
-      stranger: async () => null, talkSeat: readingSeat,
+      stranger: async () => null,
       buyer: async () => (reads++ ? { wantsMore: true }
         : { silly: ['a bride in tears'] }),
       pictures: async () => { order.push('picture');

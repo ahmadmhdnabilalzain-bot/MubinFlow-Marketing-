@@ -3,6 +3,7 @@
 // (4sm): the writer, the repair and the seat are scripted; the studio's
 // own refusal runs for real, the render and the picture are stand-ins
 // that write small files (the real render is the test's last case).
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,7 +34,7 @@ function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
     repair: async (_b, p, reasons) => { log.repairs.push(reasons);
       return fix ? fix(p) : p; },
     seat: async (_b, _p, _who, film) => { log.seat.push(film);
-      return { ok: true }; },
+      return SEAT_YES; },
     revise: async (_b, p) => p };
   const pictures = async (o) => { log.picture.push(o.ratio);
     return { bytes: standInPng(65), standIn: true }; };

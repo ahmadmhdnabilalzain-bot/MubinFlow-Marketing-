@@ -7,9 +7,15 @@ import { uae } from './make-util.mjs';
 /** A run's time; now, when it names none. */
 const timeOf = (at) => uae(at ? Date.parse(at) : Date.now());
 
+/** The talks on `artifact` the order keeps confirmed: a record names
+ * them. An open one stays on the order, which holds the approval. */
+const talksOn = (order, artifact) => (order.talks ?? []).filter((t) =>
+  t.state === 'confirmed' && t.id.split(':')[1] === artifact);
+
 /** The step records of a made document: one for each run, a signer's
  * return as `changes-asked` and the last as `approved`. */
 export function recordsOf(order, artifact, runs, files) {
+  const talks = talksOn(order, artifact);
   let round = 0;
   let returns = 0;
   return runs.map((r) => {
@@ -18,7 +24,7 @@ export function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], talks: [], returns, done: true,
+      points: [], talks, returns, done: true,
       decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),

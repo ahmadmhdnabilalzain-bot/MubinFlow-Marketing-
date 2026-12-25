@@ -128,6 +128,15 @@ describe("the delivery hold is per order", () => {
     await talk(r, "t-x");
     expect(await held(r, "C-0001-J001")).toContain("t-x");
   });
+  it("lets an order with no job yet by another job's talk", async () => {
+    const r = await m2aRig();
+    await talk(r, "t-b", "C-0001-J002");
+    await talk(r, "t-x");
+    const why = await marketingTalkHold(r.ports.store, CLIENT, undefined,
+      "order-new");
+    expect(why).toContain("t-x");
+    expect(why).not.toContain("t-b");
+  });
   it("records the order of the task that opened it", async () => {
     const r = await m2aRig();
     const h = await runFor(r, "copywriter", "start", "copy-deliverable");

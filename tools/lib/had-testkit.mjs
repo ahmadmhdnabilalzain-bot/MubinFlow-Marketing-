@@ -21,15 +21,3 @@ export const ruleSeat = (q, words) => {
   return /"stands"|"confirmed"/.test(asked) ? toTalk(asked, words, false)
     : JSON.stringify({ words });
 };
-
-/** The talk seat of a social order: the director takes a version only
- * where it is shown no fault; other moves as `toTalk`. */
-export const readingSeat = async (task) => {
-  const asked = String(task);
-  if (!asked.startsWith('You were handed a piece')) {
-    return toTalk(asked, 'The best version goes on.');
-  }
-  const clean = asked.includes('"faults":[]');
-  return JSON.stringify({ settled: clean,
-    words: clean ? 'I take it.' : 'It is not there yet.' });
-};

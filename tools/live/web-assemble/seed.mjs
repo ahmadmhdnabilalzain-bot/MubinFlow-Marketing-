@@ -78,7 +78,9 @@ export function seedOrder(out, given = {}) {
     'website-motion-choice', 'brand-guidelines'];
   const order = { client: ME.client, sector: 'food-drink',
     brand: { kind: 'existing', name: ME.name }, orderVersion: 1,
-    // no Arabic is written here: the trade name stays in Latin letters
+    // the client's language answer (5bf): an English page; no Arabic is
+    // written here, so the trade name stays in Latin letters
+    languages: ['en'],
     names: { en: ME.name, ar: ME.name, arKept: true },
     orderId: 'o-stand-in',
     job: 'C-0001-J001', jobNumber: 'INT-w-reach-web-assemble',

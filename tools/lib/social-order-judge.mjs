@@ -16,9 +16,17 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { settle } from './talks.mjs';
-import { nextTalkId } from './talk-seat.mjs';
-import { readerTalk } from './social-reader-talk.mjs';
+import { LATER, settle } from './talks.mjs';
+import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+
+/** The reader's turn on a version: its own replies, as they came. With
+ * none (only our checks spoke) it has not acted, and the talk waits. */
+export function readerVerdict({ why, cold, heard }) {
+  const said = heard.filter((a) => a && a.unread === undefined);
+  return said.length ? { settled: !why.length && !cold.length,
+    words: said.map((a) => JSON.stringify(a)).join('\n') } : LATER;
+}
 
 export function judgingDoors(k) {
   const {
@@ -31,8 +39,12 @@ export function judgingDoors(k) {
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => withPiece(w,
       () => stranger({ w, files })));
-  const coldLook = async (c, o, w) => (stranger && lay
-    && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
+  const coldLook = async (c, o, w, heard) => {
+    if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
+    const reply = await look(c, o, w);
+    heard?.push(reply);
+    return strangerFaults(reply);
+  };
   // every script is read, a reel's and a story's too, and a reading
   // once given is not paid for again
   const reading = async (c, o, w, b) => {
@@ -91,13 +103,15 @@ export function judgingDoors(k) {
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
         b.positioning, set), ...tourFaults(cur));
       let cold = [], read = null;
+      const heard = [];
       if (!why.length) {
         read = await buyerLook(c, o, cur, b);
-        cold = [...await coldLook(c, o, cur), ...buyerFaults(read)];
+        heard.push(read);
+        cold = [...await coldLook(c, o, cur, heard), ...buyerFaults(read)];
         if (cold.length && buyerNo(read)) noes++;
       }
       tried.push({ w: cur, why, cold });
-      return { why, cold, read, set };
+      return { why, cold, read, set, heard };
     };
     // a repair mends the piece, it does not swap the chosen idea, unless
     // the idea itself missed or the buyer said no twice
@@ -134,10 +148,12 @@ export function judgingDoors(k) {
       const say = talkSay(c, o);
       await readerTalk({ ...talksOf(c, o), say, id, shown: () => cur,
         view: () => j,
-        redo: async (ruled) => {
+        redo: async (said) => {
           // an unreadable buyer is no reason to write again
-          if (ruled || !(j.read?.unread !== undefined
-            && j.cold.length === 1)) await mend(j, tries++, ruled);
+          // a ruling, or a refusal with no fault named, goes to the writer
+          if (said || !(j.read?.unread !== undefined && j.cold.length === 1)) {
+            await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
+          }
           j = await judge();
         } });
     }
@@ -146,6 +162,27 @@ export function judgingDoors(k) {
       things: j.set.things, passed: j.set.passed });
     filed(c, o, { piece: id, left: best.left });
     return best;
+  };
+  const readerTalk = ({ c, o, id, shown, view, redo }) => {
+    const { talks, save } = talksOf(c, o);
+    const words = () => JSON.stringify(shown().design?.copy
+      ?? shown().caption);
+    return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
+      channel: 'stranger-buyer', opener: 'creative-director',
+      answerer: 'copywriter', event: 'answerer',
+      about: `Piece ${id} was handed to the reader.`, answer: words(), save,
+      read: async () => readerVerdict(view()),
+      again: async (said) => {
+        const faulted = view().why.length || view().cold.length;
+        await redo(faulted ? undefined : said);
+        return words();
+      },
+      // only a new version meets the ruling
+      act: onNewWork(words, async (order) => {
+        await redo(order);
+        return words();
+      }),
+      ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)
   const designed = (c, o, w0, ...rest) => inRuleStep(

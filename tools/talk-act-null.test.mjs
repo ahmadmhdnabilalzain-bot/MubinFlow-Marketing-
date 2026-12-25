@@ -22,11 +22,17 @@ const stops = (rows) => {
 
 const SETS = {
   'lib/card-preview-talk.mjs': ['lib/card-preview-run.mjs',
-    /fileRow\(card, k, k\.faults\)/],
+    /paid\.verdict\?\.stands \? heldOf\(shown\)/],
+  'lib/concept-bar-talk.mjs': ['lib/concept-bar-talk.mjs',
+    /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
+  // the ruling stops the work: the source is held for every user of it
+  'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
+  'lib/preview-talk.mjs': ['lib/preview-run.mjs',
+    /if \(ruling\) \{\s*return \{ kind: 'ruled'/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
   'lib/preview-talk.mjs': ['lib/preview-run.mjs',
     /if \(ruling\) \{\s*return \{ kind: 'ruled'/],

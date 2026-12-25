@@ -156,7 +156,9 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
+    const job = run.task.jobNumber;
     const w = await tx.create(run.client, "task", { id: key,
+      ...(job === undefined ? {} : { jobNumber: job }),
       client: run.client, agent: i.to as never, artifact: "escalation",
       todo, step: "start", version: 1, key: key.slice(0, 36),
       builtFrom: i.ref ? [i.ref] : [], period: run.task.period,

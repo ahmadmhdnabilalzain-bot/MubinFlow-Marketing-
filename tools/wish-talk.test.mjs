@@ -3,19 +3,13 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const check = (w) => wishFaults([SEE], w);
 const DIRECTOR = 'It keeps the wish now.';
-const WRITER = 'I swapped the banned word.';
-const say = async (seat, system) => {
-  if (system.includes('did not agree')) return ruled('Drop it.', false);
-  if (system.includes('you have this ruling')) return had('I have it.');
-  return system.includes('Confirm or not')
-    ? JSON.stringify({ settled: true, words: DIRECTOR }) : WRITER;
-};
+const say = async (seat, system) => (system.includes('Confirm or not')
+  ? JSON.stringify({ settled: true, words: DIRECTOR }) : 'I have it.');
 
 test('code finds the breach as an event; the seats speak for themselves',
   async () => {
@@ -24,8 +18,9 @@ test('code finds the breach as an event; the seats speak for themselves',
       check, held, say, mend: async () => ({ caption: 'Come and try it' }) });
     const turns = held.talks[0].turns.map((x) => [x.kind, x.by, x.text]);
     assert.deepEqual(turns.map((x) => x[0]), ['event', 'answer', 'confirm']);
-    // the writer's turn is what the writer said, never text code made
-    assert.deepEqual(turns[1].slice(1), ['copywriter', WRITER]);
+    // the writer's turn is the mended work itself
+    assert.deepEqual(turns[1].slice(1), ['copywriter',
+      JSON.stringify(['Come and try it'])]);
     assert.deepEqual(turns[2].slice(1), ['creative-director', DIRECTOR]);
     assert.equal(held.talks[0].state, 'confirmed');
   });

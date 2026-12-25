@@ -20,23 +20,23 @@ const RULING = 'Rule on this talk: the writer and the second reader of a '
 const pointsOf = (c) => ({ lost: c.lost ?? [], wrong: c.wrong ?? [] });
 const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 
-/** `io`: { check(sheet) -> the reader's answer, mend(sheet, asked) ->
+/** `io`: { check(sheet) -> the reader's answer and its own `said`,
+ * mend(sheet, asked) ->
  * the writer's lines, keep(raw) -> the facts code keeps, ask }. `held`:
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
 export async function sheetTalk(held, id, name, io) {
   let points;
   const read = async () => {
-    points = pointsOf(await io.check(held.sheet));
-    return clean(points) ? { settled: true,
-      words: 'Nothing is lost or wrong.' }
-      : { settled: false, words: `Lost or wrong: ${JSON.stringify(points)}` };
+    const got = await io.check(held.sheet);
+    points = pointsOf(got);
+    return { settled: clean(points), words: got.said };
   };
   const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain
   const rule = (t) => say(t.ruler, RULING,
     dataOf({ turns: t.turns.map((x) => x.text), sheet: held.sheet }));
   await seatTalk(held.talks, { id, channel: 'document-sheet',
-    opener: SEATS.checker, answerer: SEATS.writer,
+    opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
     say, rule, save: held.save,

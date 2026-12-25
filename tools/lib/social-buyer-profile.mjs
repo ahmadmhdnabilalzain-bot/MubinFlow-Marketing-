@@ -6,6 +6,7 @@ import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { remember } from './client-dossier.mjs';
 import { received } from './talk-seat.mjs';
+import { followRuling } from './follow-ruling.mjs';
 import { OURS, positioningForOrder }
   from './client-dossier-positioning.mjs';
 import { marketingDossierData }
@@ -94,11 +95,14 @@ export function drafter({ ask, research, model, brief, say, talks = [],
       return { ...bare(brief), findings: found };
     };
     let got = await write('');
-    await received(talks, { prefix: 'stranger-buyer/positioning',
+    const redo = async (asked) => { got = await write(`\n${asked}`); };
+    await followRuling(await received(talks, {
+      prefix: 'stranger-buyer/positioning',
       channel: 'stranger-buyer', maker: 'copywriter',
       director: 'marketing-strategist', say, save,
       material: () => JSON.stringify(got),
-      redo: async (q) => { got = await write(`\nThe writer asks: ${q}`); } });
+      redo: (q) => redo(`The writer asks: ${q}`) }),
+    (words) => redo(`The ruling to follow: ${words}`));
     return got;
   };
 }

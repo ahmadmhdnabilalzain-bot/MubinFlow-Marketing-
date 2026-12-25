@@ -20,7 +20,8 @@ export const MATTERS = {
     faults: (j) => (j.kind === 'gate' ? j.fix.filter((f) => UNLIKE.test(f))
       : []),
     read: (j) => j.approved || j.kind === 'review' },
-  review: { opener: 'creative-director',
+  // signed by the managing director: never the maker itself (5de)
+  review: { opener: 'managing-director',
     faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
     read: (j) => !!(j.approved || j.directorOk) },
   // the seat that wrote no direction (`c.seat`): its own matter
