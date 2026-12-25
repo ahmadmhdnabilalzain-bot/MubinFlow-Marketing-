@@ -181,9 +181,9 @@ topics): whole-site copy,
    email craft, push and in-app, chatbot scripts, app
 store copy,
    case studies, white papers, brochures and decks, employer brand,
-  
+
 packaging copy. Adds `playbooks/site-copy.md`,
-  
+
 `playbooks/case-study-and-white-paper.md`,
    `playbooks/app-store-copy.md`,
 `playbooks/push-and-chatbot-copy.md`,
@@ -194,11 +194,11 @@ rhetoric, humour,
    rhythm, Arabic saj and poetic devices, bilingual lockup
 copy,
    billboard craft, speeches, accessibility of language. Adds
-  
+
 `frameworks/story-craft.md`, `frameworks/rhetoric-and-rhythm.md`,
-  
+
 `frameworks/humour.md`, `frameworks/arabic-saj-and-wordplay.md`,
-  
+
 `playbooks/billboard-and-speech.md`.
 5. Unit C5, working practice (7 topics):
 defending copy, taking

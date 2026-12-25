@@ -40,6 +40,9 @@ searches, not from every line.
 
 ### Testing
 **Statistics**
+- Test statistics, power and MDE: held (measurement/test-statistics.md)
+- Bayesian and sequential methods: held
+  (marketing-analyst/library/g7/bayesian-reading.md)
 
 ### Pages
 **Page design**

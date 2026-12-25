@@ -77,7 +77,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   Now: library/money-development/schedule-and-float.md.
   playbooks/compress-the-chain.md; no dependency chart, float or resource
   levelling.
-- T12 Shoot-day order, stripboard, day-out-of-days: HELD. Now: .
+- T12 Shoot-day order, stripboard, day-out-of-days: HELD.
   video-production/preproduction.md; no stripboard or cast-day method.
 - T13 Post schedule and lock dates: HELD. video-editing/cut-stages.md; no
   Now: library/money-development/schedule-and-float.md.
@@ -89,18 +89,18 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 **Budget**
 
 - T16 Line-item budget, top sheet, above and below the line: HELD. tools.md
-  cost Now: . sheet, scripts/price-lines.mjs (four tiers); no full AICP-style
+  cost sheet, scripts/price-lines.mjs (four tiers); no full AICP-style
   line list or fringes.
 - T17 Contingency, insurance and completion cover: HELD. One passing mention
-  Now: . in uae.md; no method or amounts.
+ in uae.md; no method or amounts.
 - T18 Attempt and take budgets for generated work: HELD.
   frameworks/takes-and-attempt-budget.md.
 - T19 Estimate scoping to the brief: HELD.
   playbooks/scope-a-brief-to-the-estimate.md.
 - T20 Payment terms, deposits, overage and kill fees: HELD. SKILL.md states
-  the Now: . price rules; no contract-term craft.
+  the price rules; no contract-term craft.
 
-- T23 Shortlisting and briefing a vendor or shooter: HELD. Now: .
+- T23 Shortlisting and briefing a vendor or shooter: HELD.
   film-producer/tools.md "A shoot"; no vendor scorecard.
 - T24 Briefing a director of photography, lens plan: HELD.
   frameworks/camera-and-lens-language.md.
@@ -139,7 +139,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   Method in library/money-development; no UAE figure found: still thin. lead
   times or zone detail. Now: Wave six tried on 2026-12-14; no UAE source
   readable: . Still thin.
-- T40 Heat, humidity, dust, sun windows by month: HELD. Now: .
+- T40 Heat, humidity, dust, sun windows by month: HELD.
   camera-movement-and-lenses.md "UAE's practical problems"; no monthly
   shoot-window table.
 - T41 Ramadan, prayer times, holiday scheduling: HELD. film-producer/uae.md,
@@ -151,9 +151,9 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 **Set**
 
 - T43 Set management, call sheets, set protocol: HELD. preproduction.md; no
-  Now: . call-sheet form or radio protocol.
+ call-sheet form or radio protocol.
 - T45 Continuity and script supervision: HELD. video-production/continuity.md.
-- T46 Data offload, verification and backup (DIT): HELD. Now: .
+- T46 Data offload, verification and backup (DIT): HELD.
   video-editing/media-management.md ingest; no on-set offload and checksum
   routine.
 - T47 Capture format, codec, frame-rate policy: HELD.
@@ -171,7 +171,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   media-generation/references-consistency.md.
 - T53 Hybrid shoot plus generation plan: HELD. Decision lives in
   generation-specialist composite-or-generate.md, not loaded here; producer
-  has no hybrid schedule. Now: .
+  has no hybrid schedule.
 ### Post
 
 **Review**
@@ -220,7 +220,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   Now: film-producer/library/m10/sector-plans.md.
 - T73 Documentary, event and live coverage: HELD.
   video-production/format-methods-stories.md, live.md; no multi-camera event
-  plan. Now: .
+  plan.
 - T74 Animation and motion-led production planning: HELD. motion-design pack not
   loaded; no planning method for 2D/3D animation.
   Now: film-producer/library/m10/animation-planning.md.

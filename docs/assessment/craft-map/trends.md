@@ -304,9 +304,9 @@ triangulation, sentiment and share of voice,
    who is driving a trend, Google
 Trends parameter reference.
    Adds `frameworks/platform-trend-lists.md`,
-  
+
 `frameworks/trend-statistics.md`, `frameworks/trend-forecasting.md`,
-  
+
 `playbooks/read-news-and-forums.md`.
 3. Unit T3, activation craft (9 topics):
 creator partnership, trend
@@ -315,9 +315,9 @@ capture, meme anatomy,
    diffusion and tipping point, trend effect measurement,
 competitor
    category map, insight from trends. Adds
-  
+
 `playbooks/creator-trend-partnership.md`, `frameworks/meme-anatomy.md`,
-  
+
 `playbooks/trend-to-insight.md`.
 4. Unit T4, analysis methods (6 topics):
 semiotics, scenarios, horizon

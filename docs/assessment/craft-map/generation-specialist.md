@@ -51,7 +51,8 @@ it meets the bar of LEDGER 4gt.
   media-generation/product-fidelity.md.
 - T06 Layered posters and design from generation: HELD.
   playbooks/layered-poster.md.
-- T07 Upscaling and print size: HELD. frameworks/makers-finish.md. **Video**
+- T07 Upscaling and print size: HELD. frameworks/makers-finish.md.
+**Video**
 
 - T08 Choosing a video model (Seedance, Kling, Veo, Wan, others): HELD.
   playbooks/choose-the-model.md, frameworks/makers-video*.md.
@@ -136,6 +137,8 @@ it meets the bar of LEDGER 4gt.
   frameworks/accept-rows.md.
 - T41 Fault catalogue and causes: HELD. frameworks/fault-catalogue.md,
   fault-causes*.md.
+- T42 Prompt method and evidence: HELD. frameworks/prompt-method*.md,
+  prompt-method-evidence.md.
 - T43 Judging output and scoring: HELD. media-generation/judging.md,
   scoring-sheet.md.
 - T44 Automated checks on generated media (flicker, identity): HELD.
