@@ -228,12 +228,33 @@ test("G: a losing round after a ruling is a new talk, heard again",
     assert.equal(talksIn(file).length, 1);
     assert.equal(process.exitCode, 1);
     process.exitCode = 0;
-    // changed: the ruling is met, and the new fault is heard
+    // changed but still losing is the judge's no: held, nothing opens
     await templatesFile(file, v(6, "crowded phone", "two"), up);
-    const [met, next] = talksIn(file);
-    assert.ok(met.acted);
+    const [held, more] = talksIn(file);
+    assert.equal(held.acted, undefined);
+    assert.equal(more, undefined);
+    assert.equal(process.exitCode, 1);
+    process.exitCode = 0;
+  });
+
+test("G: once the judge confirms the change, a new fault is heard",
+  async (t) => {
+    const file = tmp(t);
+    const v = (round, weak, version, outcome = "lose") => ({ template: "a",
+      round, version, outcome, rival: { slug: "r" },
+      reasons: { verdict: [weak] } });
+    const say = async (who, c) => (c.task.includes('"settled"')
+      ? '{"settled": true, "words": "It is right now."}' : up(who, c));
+    for (const n of [1, 2, 3, 4]) {
+      await templatesFile(file, v(n, "type", "one"), say);
+    }
+    await templatesFile(file, v(5, "type", "two", "win"), say);
+    assert.ok(talksIn(file)[0].acted);
+    await templatesFile(file, v(6, "crowded phone", "two"), say);
+    const [, next] = talksIn(file);
     assert.equal(next.state, "open");
     assert.match(next.turns.at(-1).text, /crowded phone/);
+    process.exitCode = 0;
   });
 
 /** One chat ask on a job folder; `verdict` reads the changed answer. */

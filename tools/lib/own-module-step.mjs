@@ -14,6 +14,7 @@ import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -130,13 +131,27 @@ async function wordsOf({ ctx, deps, models }, faults, made) {
   return words;
 }
 
+/** The reviewer's own yes or no on the module written after a ruling. */
+const checked = ({ ctx, deps, models }, t, made, order, save) =>
+  askerCheck(t, async (task) => (await asked(ctx, deps, 'quality-reviewer',
+    models.review, ['judge:live-3d-scene'], `${task}\n${JSON.stringify({
+      ruling: order, need: made.need.what, module: made.code })}`)).text,
+  made.code, save);
+
 /** A ruling against the module: the developer writes it again with the
- * ruling's words, and only other code meets it. `box.now` is the module. */
-const onModule = (run, box, faults) => onNewWork(() => box.now.code,
-  async (order) => {
+ * ruling's words. Only a module that builds otherwise (comments are not
+ * code) and that the reviewer confirms meets it. `box.now` is the module. */
+const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
+  async (order, t) => {
     const told = [`The ruling, which you follow: ${order}`, ...faults()];
+    const before = box.now.js;
     box.now = await remade(run, box.now.need, told);
-    return box.now.words || wordsOf(run, told, box.now);
+    const words = box.now.words || await wordsOf(run, told, box.now);
+    if (box.now.js !== before
+      && !await checked(run, t, box.now, order, save)) {
+      throw new Error(t.turns.at(-1).text);
+    }
+    return words;
   });
 
 /** The reviewer's talk with the web developer over one module. */
@@ -152,7 +167,7 @@ async function moduleTalk(run, first, kept) {
   };
   const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
     step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
-  onModule(run, box, () => faults));
+  onModule(run, box, () => faults, kept.save));
   const spec = {
     base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
@@ -167,9 +182,16 @@ async function moduleTalk(run, first, kept) {
   try {
     return { talk: await judgeTalk(kept.talks, spec), made: box.now };
   } catch (e) {
-    if (!e.faults) throw e;
+    const talk = latestTalk(kept.talks, spec.base);
+    if (!e.faults) return held(talk, box, e);
     return spent(run, kept, { base: spec.base, up, box, why: e.message });
   }
+}
+
+/** A ruled module that was not met stays held; any other stop is thrown. */
+function held(talk, box, e) {
+  if (!(talk?.stands === false && !talk.acted)) throw e;
+  return { talk, made: box.now };
 }
 
 /** The developer's tries are spent: the version that works stands, and the
@@ -177,9 +199,13 @@ async function moduleTalk(run, first, kept) {
 async function spent(run, kept, { base, up, box, why }) {
   inject(run.file, box.now.id, box.now.js);
   const { id } = latestTalk(kept.talks, base);
-  const talk = await raiseNow(kept.talks, id, { up, save: kept.save,
-    fact: `The developer's ${TRIES} tries are spent: ${why}` });
-  return { talk, made: box.now };
+  try {
+    const talk = await raiseNow(kept.talks, id, { up, save: kept.save,
+      fact: `The developer's ${TRIES} tries are spent: ${why}` });
+    return { talk, made: box.now };
+  } catch (e) {
+    return held(latestTalk(kept.talks, base), box, e);
+  }
 }
 
 /** Each module's talk, then the passed ones filed: the faults left. */

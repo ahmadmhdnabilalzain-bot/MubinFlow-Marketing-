@@ -6,34 +6,42 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pairTalk } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { fileBeat, oursOf } from './interface-beat.mjs';
 
 const ORDER = 'Set the headline in the heavier face.';
 
-function seats(t) {
+function seats(t, { maker = true, asker = true } = {}) {
   const asked = [];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-ruled-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const say = async (agent, c) => {
     asked.push({ agent, task: c.task });
+    if (c.task.startsWith('The manager ruled')) {
+      return JSON.stringify({ confirmed: maker,
+        words: maker ? 'I will set it heavier.' : 'I will not.' });
+    }
+    if (c.task.includes('"settled"')) {
+      return JSON.stringify({ settled: asker, words: asker
+        ? 'It reads well now.' : 'Still thin.' });
+    }
     if (c.task.startsWith('Rule on')) {
       return JSON.stringify({ stands: false, words: ORDER });
     }
     if (c.task.includes('confirm')) {
       return '{"confirmed": true, "words": "understood"}';
     }
-    return 'I will set it heavier.';
+    return 'noted';
   };
   return { file: path.join(dir, 'row.json'), say, asked };
 }
 const handed = (asked) => asked.filter((x) => x.agent === 'logo-designer'
-  && x.task.includes(ORDER) && !x.task.includes('"confirmed"'));
+  && x.task.startsWith('The manager ruled'));
 const lost = (round, version) => ({ round, version, outcome: 'lose',
   reasons: { verdict: ['weak type'] } });
 
-async function ruled(t) {
-  const s = seats(t);
+async function ruled(t, answers) {
+  const s = seats(t, answers);
   fs.writeFileSync(s.file, '{}');
   let talk;
   const run = async (v) => {
@@ -93,4 +101,44 @@ test('a live reply alone never makes the interface a new piece', async () => {
   assert.notEqual(first.text, later.text);
   assert.equal(first.version, later.version);
   assert.notEqual(first.version, (await of('at 10:00', 'search')).version);
+});
+
+const win = (version) => ({ ...lost(9, version), outcome: 'win' });
+const checks = (asked) => asked.filter((x) => x.agent === 'creative-director'
+  && x.task.includes('"settled"'));
+
+test('the one who asked reads the changed piece again', async (t) => {
+  const s = await ruled(t);
+  assert.ok((await s.run(win('two'))).acted);
+  assert.equal(checks(s.asked).length, 1);
+});
+
+test('a changed piece that still loses stays held', async (t) => {
+  const s = await ruled(t);
+  assert.equal((await s.run(lost(9, 'two'))).acted, undefined);
+  assert.equal((await s.run(win('three'))).acted, undefined);
+  stopIfRuled(await s.run(win('four')));
+  assert.equal(process.exitCode, 1);
+  process.exitCode = 0;
+});
+
+test('the asker\'s no holds the piece for good', async (t) => {
+  const s = await ruled(t, { asker: false });
+  assert.equal((await s.run(win('two'))).acted, undefined);
+  assert.equal((await s.run(win('three'))).acted, undefined);
+  assert.equal(checks(s.asked).length, 1);
+});
+
+test('a maker that refuses leaves the ruling open', async (t) => {
+  const s = await ruled(t, { maker: false });
+  assert.equal((await s.run(win('two'))).acted, undefined);
+  assert.equal((await s.run(win('three'))).acted, undefined);
+  assert.equal(handed(s.asked).length, 1);
+});
+
+test('comments and spacing do not make a new piece', async () => {
+  const { versionOf } = await import('./lib/pair-talk.mjs');
+  assert.equal(versionOf('<p>a</p>'), versionOf('<p>a</p>\n<!-- x -->\n'));
+  assert.equal(versionOf('a { }'), versionOf('a /* y */ { }'));
+  assert.notEqual(versionOf('<p>a</p>'), versionOf('<p>b</p>'));
 });

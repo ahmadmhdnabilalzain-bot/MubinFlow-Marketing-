@@ -1,36 +1,51 @@
 // The pair-judge channel (org/talk-channels.json): the judge's talk with
 // the maker of a library piece, kept in the piece's verdict file. A
 // losing round leaves it open; the next round is the maker's new version.
-// A ruling against the piece is handed to the maker, and only a version
-// not judged before meets it; `v.version` says which one was judged.
+// A ruling against the piece is handed to the maker. It is met only when
+// the maker takes it on, a version not judged before comes (`v.version`),
+// and the judge confirms that version; else the piece stays held.
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
-import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
+import { HAVE_ASK, haveOf, keepJson, LATER, readKept, unsettled }
+  from './talks.mjs';
 
 const MADE = 'The manager ruled on your piece, and you follow the ruling. '
-  + 'Say in one line what you will change.';
+  + HAVE_ASK;
+
+const COMMENTS = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g;
+/** A text as it counts: comments and spacing are no change to a piece. */
+const counts = (p) => (typeof p === 'string'
+  ? p.replace(COMMENTS, '').replace(/\s+/g, ' ').trim() : p);
 
 /** A judged piece's fingerprint, over its texts and bytes. */
-export const versionOf = (...parts) => parts.reduce((h, p) => h.update(p),
-  createHash('sha256')).digest('hex').slice(0, 16);
+export const versionOf = (...parts) => parts.reduce((h, p) => h
+  .update(counts(p)), createHash('sha256')).digest('hex').slice(0, 16);
 
-/** `rec.ruledOn` keeps what was ruled on and what the maker answered. */
-function onNewPiece({ rec, base, version, maker, say, save }) {
+/** `rec.ruledOn` keeps what was ruled on and what the maker answered.
+ * `check(t, work)` is the judge's own reading of the new version. */
+function onNewPiece({ rec, base, version, maker, say, check, save }) {
   let seen = rec.ruledOn?.[base]?.version;
   return onNewWork(() => seen, async (order, t) => {
     const had = rec.ruledOn?.[base];
     if (had?.talk !== t.id) {
       const said = await say(maker, { ...await agentSeat(maker),
         channel: t.channel, task: `${MADE}\n\n${order}` });
-      rec.ruledOn = { ...rec.ruledOn,
-        [base]: { talk: t.id, version, said } };
+      const got = haveOf(said);
+      rec.ruledOn = { ...rec.ruledOn, [base]: { talk: t.id, version,
+        said: got.confirmed ? got.words : '' } };
       save();
       return LATER;
     }
-    if (!version || !had.version || version === had.version) return LATER;
+    // a maker that did not take the ruling on leaves it open
+    if (!had.said || !version || !had.version
+      || version === had.version) return LATER;
+    if (!await check(t, { ruling: order, maker: had.said })) {
+      throw new Error(t.turns.at(-1).text);
+    }
     seen = version;
     return had.said;
   });
@@ -67,8 +82,13 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
     return had;
   }
-  const up = upSeats(say,
-    onNewPiece({ rec, base, version: v.version, maker, say, save }));
+  // a version still found wanting is the judge's no, in its filed words
+  const check = (t, work) => askerCheck(t, async (task) => (passed
+    ? say(opener, { ...await agentSeat(opener), channel: t.channel,
+      task: `${task}\n${JSON.stringify({ ...work, finding: words })}` })
+    : JSON.stringify({ settled: false, words })), work, save);
+  const up = upSeats(say, onNewPiece({ rec, base, version: v.version, maker,
+    say, check, save }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));
@@ -77,12 +97,13 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     answerer: maker, event: 'opener', handed,
     about: `${handed} was handed over to be judged beside the rival's.`,
     look, up, save };
-  const waited = had?.stands === false && !had.acted;
-  let talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });
-  // the piece that met the ruling was found wanting on new points
-  if (waited && talk.acted && !passed
-    && !talk.turns.some((x) => x.text === words)) {
-    talk = await judgeTalk(rec.talks, { ...spec, reopen: true });
+  let talk;
+  try {
+    talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });
+  } catch (e) {
+    talk = latestTalk(rec.talks, base);
+    if (!(talk?.stands === false && !talk.acted)) throw e;
+    console.log(`held: ${e.message}`);
   }
   save();
   return talk;

@@ -32,10 +32,14 @@ const page = (t) => {
     + 'height:200px;background:#123">lamp</button></body></html>');
   return { dir, file };
 };
-const run = (t, code, score = 95, mended = code) => {
+const run = (t, code, score = 95, mended = code, yes = true) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
+    if (c.task.includes('"settled"')) {
+      return { costUsd: 0, text: JSON.stringify({ settled: yes,
+        words: yes ? 'Safe now.' : 'Still unsafe.' }) };
+    }
     if (c.task.startsWith('Rule on')) return { costUsd: 0, text:
       ruled('not safe enough', false) };
     if (c.task.includes('you have this ruling')) {
@@ -82,8 +86,23 @@ test('under 90 three times: ruled, and the same code is never filed',
       .map((x) => x.by).sort(), ['quality-reviewer', 'web-developer']);
   });
 
-test('a ruled module written again in other code is filed', async (t) => {
+const OTHER = GOOD.replace('#123', '#456') === GOOD
+  ? `${GOOD}\ndocument.title = 'mended';` : GOOD.replace('#123', '#456');
+
+test('a comment alone is no new module', async (t) => {
   const r = run(t, GOOD, 60, `${GOOD}\n// mended`);
+  assert.match((await r.go()).join(), /ruled and not acted on/);
+  assert.deepEqual(catalogue(r.dir), []);
+});
+
+test('other code the reviewer still refuses is not filed', async (t) => {
+  const r = run(t, GOOD, 60, OTHER, false);
+  assert.match((await r.go()).join(), /Still unsafe/);
+  assert.deepEqual(catalogue(r.dir), []);
+});
+
+test('other code the reviewer confirms is filed', async (t) => {
+  const r = run(t, GOOD, 60, OTHER);
   assert.deepEqual(await r.go(), []);
   assert.equal(catalogue(r.dir)[0].id, 'a-lamp');
   const [talk] = JSON.parse(fs.readFileSync(path.join(r.dir,

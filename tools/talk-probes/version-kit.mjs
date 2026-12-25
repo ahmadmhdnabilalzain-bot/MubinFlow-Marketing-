@@ -20,9 +20,14 @@ export const temp = (t, name) => {
 export const upWords = (task) => (task.startsWith('Rule on')
   ? '{"stands":false,"words":"stop it here"}' : had('I have the ruling.'));
 
-/** As upWords, and a maker asked to make answers as a maker, not with
- * a confirmation. */
-export const makerWords = (task) => (task.startsWith('The manager ruled')
-  ? 'I will move it.' : upWords(task));
+/** As upWords; a maker told of the ruling takes it on in its own words,
+ * and the judge asked to check the new work says yes. */
+export const makerWords = (task) => {
+  if (task.startsWith('The manager ruled')) {
+    return '{"confirmed": true, "words": "I will move it."}';
+  }
+  return task.includes('"settled"')
+    ? '{"settled": true, "words": "It is right now."}' : upWords(task);
+};
 
 export const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
