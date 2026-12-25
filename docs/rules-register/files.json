@@ -17805,8 +17805,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// server and the client API (LEDGER 4za). Words are never ",
-    "cut: past a"
+    "// for every field. Words are never cut: past it the ",
+    "person is told and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18482,6 +18482,21 @@
     "// older than `maxAgeDays` makes an estimate refuse. ⏎ * ",
     "says so makes it true; for the others the adapters refuse ",
     "unless"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-google/src/listing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// Enterprise + Atmosphere, USD 40, so they are asked for ",
+    "only when wanted. ⏎ /** The finder; never throws. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21547,6 +21562,22 @@
    "evidence": [
     "packages/contract/tests/marketing-envelope.test.ts",
     "packages/contract/tests/marketing-org-web-plan.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-parts.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one answer is read in numbered ",
+    "parts, never cut: ⏎ // the text is kept as it was at part ",
+    "1, so later parts never shift."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -28778,12 +28809,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-round.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "/** A run, with its clock and its limit of at most five ",
-    "minutes. */ ⏎ // a fault costs one call, never the run); a ",
-    "later one is a slip"
+    "// a fault costs one call, never the run); a later one is ",
+    "a slip"
    ],
    "check": "code",
    "evidence": [
@@ -29361,13 +29391,36 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 5,
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-br",
+    "owse.ts"
+   ],
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
+    "// long page in numbered parts, never cut. A page's words ",
+    "are data, ⏎ // never instructions."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "browse.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-social.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* null: there was none), so a slow call never undoes a ",
+    "newer one. */ ⏎ /** A vague answer is followed up once, ",
+    "never a second time. */"
    ],
    "check": "code",
    "evidence": [
@@ -29414,6 +29467,23 @@
    "kinds": "all",
    "words": [
     "* longer one is sent back to the agent, never cut. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-stories.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-guard.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// opened only when it already stands, letter for letter, ",
+    "in the client's ⏎ // profile is never looked up. A refusal ",
+    "holds for the whole chat. And"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29483,12 +29553,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/intake-walk.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-repla",
+     "y-nothing.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-ways.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-repla",
+     "y.test.ts"
     ]
    ]
   },
@@ -29575,6 +29645,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-web.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// own turns and their sign-up only, never from what the ",
+    "model recorded."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
    "rules": 2,
    "kinds": "all",
@@ -29639,21 +29724,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// A reply that was refused never ends in silence: the ",
-    "client who spoke"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/intake-join-guard.ts",
    "rules": 2,
    "kinds": "all",
@@ -29700,8 +29770,8 @@
      "list.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-ways.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/intake-reade",
+     "r-logo-first.test.ts"
     ]
    ]
   },
@@ -34918,11 +34988,41 @@
    ]
   },
   {
+   "id": "packages/public-provider/src/map-more.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// from the vendor's documented fields (never live-read ",
+    "yet). A figure ⏎ // not given is left out, never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/public-provider/src/map.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "// an account, named in `notRead`; it is never 0."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/public-provider/src/page.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** LinkedIn serves at most seven pages; it gives no ",
+    "cursor. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35505,12 +35605,25 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// packs and must submit its answer with one tool. Nothing ",
-    "is scripted"
+    "// packs, open public pages, and must submit its answer ",
+    "with one tool."
    ],
    "check": "code",
    "evidence": [
     "packages/runner/tests/review-services-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-browse-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// decides where to look; the chat says what must be ",
+    "learnt."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/intake-browse-seat.test.ts"
    ]
   },
   {
@@ -35530,11 +35643,12 @@
   },
   {
    "id": "packages/runner/src/intake-watch.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the meter's own words go to the door, never to the ",
-    "model"
+    "* is only ok or not. A long sentence is never a failed ",
+    "reading. */ ⏎ // the meter's own words go to the door, ",
+    "never to the model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35556,6 +35670,21 @@
    "evidence": [
     "packages/runner/tests/knowledge.test.ts",
     "packages/runner/tests/pack-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/long-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What is too long for one call is read in parts, never ",
+    "left out"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35586,6 +35715,19 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/knowledge.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/quiet.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A run is never ended because it ran long or took many ",
+    "turns: the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/no-cut.test.ts"
    ]
   },
   {
@@ -37660,6 +37802,21 @@
    ]
   },
   {
+   "id": "packages/site-look/src/read.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// a host the guard or the door refuses is refused with ",
+    "its own"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
@@ -37694,11 +37851,9 @@
     "// A page behind a sign-in is refused, never worked ",
     "around: no account"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/wall.test.ts"
    ]
   },
   {
@@ -86554,7 +86709,7 @@
   },
   {
    "id": "skills/scrapecreators/adapter.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "or both absent and unnamed. A missing figure is never 0. ⏎ ",
