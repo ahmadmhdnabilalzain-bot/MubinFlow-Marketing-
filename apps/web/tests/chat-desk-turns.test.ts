@@ -98,6 +98,23 @@ describe("news while a turn runs", () => {
   });
 });
 
+describe("news past the restarts", () => {
+  it("waits for the running turn, and the client is told so", async () => {
+    const w = world(9);
+    await w.say("m0", "a bakery");
+    void w.desk.run("c1", "website");
+    for (const n of [1, 2, 3, 4]) {
+      await soon();
+      await w.say(`m${n}`, `point ${n}`);
+      void w.desk.run("c1", "website");
+    }
+    await soon();
+    const v = await w.view();
+    expect(v.extras.map((e) => e.code)).toContain("still-here");
+    expect(v.extras.map((e) => e.text)).toContain("point 4");
+  });
+});
+
 describe("the order of the talk", () => {
   it("drops the status lines and places the question", async () => {
     const w = world(1);
