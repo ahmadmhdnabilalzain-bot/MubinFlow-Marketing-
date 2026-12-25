@@ -48,3 +48,19 @@ test('planted: a build whose filed moments lack one is refused',
     assert.ok(gone);
     assert.match(got.refusal.message, /"on press" moment is missing/);
   });
+
+test('4px: the moments call carries the one order context', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'moments-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const intake = path.join(dir, 'signed-intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ brief: { Scope: 'Brief X.' },
+    deliverables: { list: ['Home page deliverable.'] } }));
+  let asked = '';
+  await momentsFor({ order: { intake: { kind: 'chat', file: intake },
+    records: [] }, file: path.join(dir, 'o.json') }, { live: true,
+    momentsAsk: async (x) => {
+      asked = x.task;
+      return { text: JSON.stringify({ moments: all }), costUsd: 0 };
+    } }, 'build');
+  assert.match(asked, /Home page deliverable/);
+});

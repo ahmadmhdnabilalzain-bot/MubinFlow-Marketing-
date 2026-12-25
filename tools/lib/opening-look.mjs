@@ -11,6 +11,7 @@ import { conceptOf } from './concept-of.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { openingOf } from './visual-flow-amend.mjs';
+import { orderContext } from './order-context.mjs';
 import { MOMENTS, momentFaults, MOMENTS_TASK, NAMES }
   from './opening-moments.mjs';
 import { SONNET }
@@ -78,7 +79,7 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
   try {
     if (!kept || still(kept).length) {
       const ask = caller(ctx, deps, seat, calls);
-      const task = `${MOMENTS_TASK}\n\n${data(
+      const task = `${MOMENTS_TASK}\n\n${orderContext(ctx.order)}\n\n${data(
         'the concept', JSON.stringify(conceptOf(ctx.order, deps.read)
           ?? null))}${plan}${Object.keys(owned).length
         ? `\n\n${data('the owner\'s own words: they are the "does" of those '
