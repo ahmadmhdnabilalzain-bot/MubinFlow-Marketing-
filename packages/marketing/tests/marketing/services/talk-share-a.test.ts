@@ -162,7 +162,8 @@ describe("hand-over: no end without the receiver's word", () => {
     expect(no.message).toContain("version 2");
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
     expect((await read(h, 2)).ok).toBe(true);
-    expect((await finish(h)).ok).toBe(true);
+    expect((await finish(h, [row(), row(2, "Version 2 changes my tone.")]))
+      .ok).toBe(true);
     const all = await talks(r);
     expect(all.map((t) => [t.ref?.version, t.state]).sort())
       .toEqual([[1, "confirmed"], [2, "confirmed"]]);
@@ -221,7 +222,8 @@ describe("hand-over: no end without the receiver's word", () => {
       const { h } = await opened(r);
       const t = await talkOf(r, "copywriter");
       await close(h.host, t.id, false, "Which tone?");
-      expect((await finish(await reading(r, MAKER))).ok).toBe(true);
+      // the maker uses no other's document here, so it sends no rows
+      expect((await finish(await reading(r, MAKER), [])).ok).toBe(true);
     });
   it("goes up after three rounds and ends on both confirming", async () => {
     const r = await held();
