@@ -99,9 +99,15 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
     { ...await agentSeat(a.role), task, channel: t.channel }),
   { ruling: order, review });
   // an accepted take is not marked: a run that dies here asks again
-  if (!yes) keep();
+  if (!yes) {
+    keep();
+    // two takes are paid in all, the first and this: held, no third
+    t.turns.push({ by: t.to, kind: 'event', refusal: true,
+      text: 'No further take is bought: two are made.',
+      at: new Date().toISOString() });
+  }
   return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
-// each take the asker reads is a paid make: two, then held
+// a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
