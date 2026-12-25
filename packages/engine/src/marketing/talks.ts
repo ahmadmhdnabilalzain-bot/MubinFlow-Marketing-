@@ -42,8 +42,6 @@ export type MarketingTalkStart = {
   opener: string; to: string; question: string;
   askerTask?: string; consultTask?: string; n?: number;
   jobNumber?: string | undefined;
-  /** Holds no delivery: the matter is no part of one. */
-  noHold?: true;
   /** A talk that starts with its answer (a version handed over, a
    * decision made): the answer, in words. */
   answered?: string;
@@ -62,7 +60,6 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
     askerTask: i.askerTask ?? i.id, consultTask: i.consultTask ?? i.id,
     n: i.n ?? 1, question: i.question,
     ...(i.jobNumber === undefined ? {} : { jobNumber: i.jobNumber }),
-    ...(i.noHold ? { noHold: true as const } : {}),
     state: "open", askedAt: at,
     turns: [{ by: i.event ? t0(i.to) : t0(i.opener),
       kind: i.event ? "event" : "ask", text: i.question, at }] };
