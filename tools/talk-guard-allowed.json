@@ -98,5 +98,19 @@
   {
     "file": "tools/lib/wish-checks.mjs",
     "line": "again: async (words) => set(await mend(cur, [...why, words])),",
-    "reason": "It returns the writer's mended piece alone." }
+    "reason": "It returns the writer's mended piece alone." },
+  {
+    "file": "tools/lib/social-film-script.mjs",
+    "line":
+      "await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-film-script.mjs",
+    "line": "again: (asks) => mended({ ...a, door },",
+    "reason": "Returns the writer's script, or an event: no speech." },
+  {
+    "file": "tools/lib/made-talk.mjs",
+    "line": "about: faults.map((f) => f.what).join('; '), read, again,",
+    "reason":
+      "again files the maker's own reply; its literals are the task sent" }
 ]

@@ -33,8 +33,8 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 const OWN = 'Say the hour before I take it.';
 const say = (confirmed, words) => JSON.stringify({ confirmed, words });
 
-async function run({ takes, stands, changes, reads: answer }) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-words-'));
+async function run({ takes, stands, changes, reads: answer, dir = fs
+  .mkdtempSync(path.join(os.tmpdir(), 'reader-words-')) }) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
   const paid = [];
@@ -94,7 +94,7 @@ test('a director who says no in words is not filed as a yes', async () => {
   const r = await run({ takes: 1, stands: true, changes: true,
     reads: (n) => (n === 1 ? say(false, OWN)
       : 'No. I do not take this version.') });
-  await assert.rejects(r.done, /unclear/);
+  await assert.rejects(r.done, /not confirmed/);
   // the first no, then three asks and held
   assert.equal(r.asks.length, 4);
   assert.equal(yes(r).length, 0);
@@ -122,5 +122,18 @@ test('the director\'s no holds against a reading that passes', async () => {
 test('a yes while its own faults stand is unclear', async () => {
   const r = await run({ takes: 99, stands: true, changes: true,
     reads: () => say(true, 'Take it.') });
-  await assert.rejects(r.done, /unclear/);
+  await assert.rejects(r.done, /not confirmed/);
+});
+
+test('a silent director is asked three times over all runs', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-silent-'));
+  const silent = { takes: 1, stands: true, changes: true, dir,
+    reads: () => 'I will look later.' };
+  let asked = 0;
+  for (let n = 0; n < 2; n += 1) {
+    const r = await run(silent);
+    await assert.rejects(r.done, /not confirmed/);
+    asked += r.asks.length;
+  }
+  assert.equal(asked, 3);
 });

@@ -21,6 +21,7 @@ import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
+import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
@@ -142,6 +143,7 @@ async function sendBack(ctx, entry) {
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
     await ruled(ctx, 'no repair is left for the builder');
+    pageHeld(ctx.file, ctx.jobNumber);
     if (passed(ctx, entry)) return { ok: true };
     return failed(`${why}; it goes back to the seats named`);
   }
@@ -150,6 +152,7 @@ async function sendBack(ctx, entry) {
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');
+      pageHeld(ctx.file, ctx.jobNumber);
       if (passed(ctx, entry)) return { ok: true };
     }
     return again;
@@ -162,7 +165,7 @@ async function sendBack(ctx, entry) {
 /** Past the comparison, in a run of its own, the reviewer judges the
  * page and files the verdict approval needs; what falls short goes to
  * the builder. */
-async function reviewed(ctx) {
+export async function reviewed(ctx) {
   const why = blocked(readOrder(ctx.file), ctx.deps);
   if (!pageReviewDue(readOrder(ctx.file))) {
     return { ok: true, note: `${BAR}: not due` };

@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { fileHeld } from './held-file.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -125,6 +126,13 @@ export async function buildRuled(ctx, kind, fact) {
   for (const t of open) {
     const { say, ...up } = seatsOf(ctx);
     refused(await raiseNow(talks, t.id, { fact, up, save }));
+  }
+  // no build is left: what was ruled not to stand is held
+  for (const t of talks.filter((x2) => x2.channel === CHANNEL
+    && x2.id.startsWith(`${kind}/`) && x2.stands === false)) {
+    fileHeld(ctx.file, { order: ctx.jobNumber, matter: t.id, seat: t.to,
+      why: `${kind} is held: ${t.ruler} ruled the build does not stand and `
+        + 'no further build is made' });
   }
 }
 
