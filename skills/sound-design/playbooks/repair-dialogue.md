@@ -76,7 +76,7 @@ machine cannot read stays `not checked`.
 ## When to stop
 
 If the cure needs more than 12 dB of noise cut, or the transcript still
-misses a word, stop and ask for a re-record or [ADR](foley-and-adr-request.md).
+misses a word, stop and ask for a new take.
 Do not make a clone of the speaker to hide a bad take: no real
 voice is cloned.
 

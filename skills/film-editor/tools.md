@@ -103,9 +103,7 @@ Probe every export (size, rate, duration, bytes, loudness, true peak) with
 the host's probe; measure loudness on the exported file, not the mix.
 The platform's or station's delivery spec decides the figure
 ([platform-specs](../platform-specs/SKILL.md)). The rule is in the sound-design
-pack's loudness documents (
-`../sound-design/frameworks/broadcast-loudness-documents.md`) and its
-loudness by destination (
+pack's loudness by destination (
 `../sound-design/frameworks/levels-ducking-and-bands.md`). Check true
 peak on the master before the encode: encoding adds up to 1 dB of
 overshoot, so a -1 dBTP ceiling after the encode means about -2 dBTP
