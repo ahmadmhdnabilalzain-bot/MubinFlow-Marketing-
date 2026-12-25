@@ -103,7 +103,7 @@ const profile = (client: string) => ({ client, names: { en: "Demo Bakery",
   "not-regulated", value: false, source: "licence-activity",
   tableVersion: 1, sectors: [], decidedAt: "2026-12-06T09:00:00Z" },
 languages: ["en", "ar"], links: [{ kind: "website",
-  url: "https://demo.example" }], cameBy: "proposal", sample: true });
+  url: "https://demo.example" }], sample: true });
 
 describe("SOC-07: the writer's brief is the signed document", () => {
   it("is read from the client-brief document; none signed, none read",

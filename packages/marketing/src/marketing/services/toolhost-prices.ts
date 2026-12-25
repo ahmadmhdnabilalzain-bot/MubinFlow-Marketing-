@@ -143,25 +143,6 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
   return null;
 }
 
-export type SoldItem = { item: string; count: number; price: string };
-
-/** The refusal for a cost model that prices an item at anything but
- * the owner's fixed price times its count, or that sells an item with
- * no price (4ml): a price is never worked out from cost. */
-export function marketingCostModelPriceCheck(items: readonly SoldItem[]):
-  string | null {
-  for (const x of items) {
-    const fixed = marketingFixedPriceFils(x.item);
-    if (!fixed.ok) return `the cost model sells ${x.item}: ${fixed.message}`;
-    if (fils(x.price) !== fixed.fils * x.count) {
-      return `the cost model prices ${x.item} at AED ${x.price}; the `
-        + `owner's price is AED ${money(fixed.fils * x.count)} for `
-        + `${x.count}: a price is never the cost times a number`;
-    }
-  }
-  return null;
-}
-
 const strings = (v: unknown, out: string[] = []): string[] => {
   if (typeof v === "string") out.push(v);
   else if (Array.isArray(v)) v.forEach((x) => strings(x, out));

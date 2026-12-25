@@ -55,24 +55,18 @@ describe("an assumed value is graded and shown as assumed", () => {
     expect(marketingShowField(marketingReadField({}, "z"))).toContain("not");
   });
   it("is not returned as an unsourced value", () => {
-    const r = marketingBriefReview({ cameBy: "self-serve", body: body(),
+    const r = marketingBriefReview({ body: body(),
       stated: "", observed: "A baby store" });
     expect(r).toMatchObject({ ok: true });
   });
   it("is shown beside the standing, not hidden in it", () => {
-    const r = marketingBriefReview({ cameBy: "self-serve", body: body(),
+    const r = marketingBriefReview({ body: body(),
       stated: "", observed: "A baby store" });
     expect(r.ok && r.standing.assumed?.map((a) => a.field))
       .toContain("budget.mediaMonthly");
-    const none = marketingBriefReview({ cameBy: "self-serve",
-      body: { a: 1, questionsForClient: { notApplicable: "x" } },
+    const none = marketingBriefReview({ body: { a: 1, questionsForClient: { notApplicable: "x" } },
       stated: "", observed: "" });
     expect(none.ok && "assumed" in none.standing).toBe(false);
-  });
-  it("is returned for a proposal client, whose terms are fixed", () => {
-    const r = marketingBriefReview({ cameBy: "proposal", body: body(),
-      stated: "", observed: "" });
-    expect(r.ok).toBe(false);
   });
 });
 

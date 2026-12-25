@@ -290,13 +290,13 @@
       "id": "change-sender-authentication",
       "what": "Change sender authentication",
       "person": "client",
-      "from": []
+      "from": ["docs/standards/hand-offs.md"]
     },
     {
       "id": "contact-anyone-who-opted-out",
       "what": "Contact anyone who opted out",
       "person": "no-one",
-      "from": []
+      "from": ["docs/standards/hand-offs.md"]
     },
     {
       "id": "change-site-prices-legal-or-settings",

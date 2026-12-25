@@ -17,9 +17,6 @@ import paidSearch from "../../../../../org/intake/paid-search.json";
 import searchKeywords from "../../../../../org/intake/search-keywords.json";
 import searchOptimisation
   from "../../../../../org/intake/search-optimisation.json";
-import emailAndMessaging
-  from "../../../../../org/intake/email-and-messaging.json";
-import conversion from "../../../../../org/intake/conversion.json";
 import logoIdentity from "../../../../../org/intake/logo-identity.json";
 
 const RAW: Record<MarketingIntakeService, unknown> = {
@@ -30,8 +27,6 @@ const RAW: Record<MarketingIntakeService, unknown> = {
   "paid-search": paidSearch,
   "search-keywords": searchKeywords,
   "search-optimisation": searchOptimisation,
-  "email-and-messaging": emailAndMessaging,
-  "conversion": conversion,
   "logo-identity": logoIdentity,
 };
 

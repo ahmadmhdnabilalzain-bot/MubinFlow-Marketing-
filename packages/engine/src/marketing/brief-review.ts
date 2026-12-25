@@ -11,7 +11,6 @@ import { marketingBriefAssumed } from "./brief-assumed";
 export const BRIEF_FAULT_CODES = [
   "unsourced-value", "observed-as-stated", "already-answered",
   "no-question", "question-without-gap", "recorded-question",
-  "proposal-not-known",
 ] as const;
 /** A reason a brief is returned. */
 export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
@@ -19,27 +18,15 @@ export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
 export type BriefFault = { code: BriefFaultCode; field: string;
   why: string };
 
-/** What the brief is read against: how the client came and what the
- * client wrote (stated). `observed` is the study's public text, kept
+/** What the brief is read against: what the client wrote (stated). `observed` is the study's public text, kept
  * for readers that have it; no rule needs it yet. */
-export type BriefReadInput = { cameBy: "self-serve" | "proposal";
+export type BriefReadInput = {
   body: unknown; stated: string; observed: string;
   /** What the client entered at set-up (sums): it also sources a figure. */
   entered?: string;
   /** The brief fields already recorded from the site, profiles or
    * licence (`LEDGER.md` 4bp): a question on one is refused. */
   recorded?: readonly string[] };
-
-/** The fields a proposal fixes: a proposal client's brief is returned
- * while any of them is "not known". */
-export const BRIEF_PROPOSAL_FIELDS = [
-  "businessGoal", "goalTargetCeilingLeadDefinition.metric",
-  "goalTargetCeilingLeadDefinition.baselineValue",
-  "goalTargetCeilingLeadDefinition.targetValue",
-  "goalTargetCeilingLeadDefinition.targetDate",
-  "goalTargetCeilingLeadDefinition.costCeiling",
-  "budget.mediaMonthly", "budget.agencyFee",
-] as const;
 
 /** Fields only the client states: a known value must be in the client's
  * notes. The others (a licence, a phone) may come from a file or a
@@ -157,16 +144,6 @@ BriefFault[] {
   return [...missing, ...stale, ...redundant];
 }
 
-function proposalFaults(i: BriefReadInput): BriefFault[] {
-  if (i.cameBy !== "proposal") return [];
-  const fields = [...marketingBriefAsks(i.body).map((a) => a.field),
-    ...marketingBriefAssumed(i.body).map((a) => a.field)];
-  return fields.filter((f) =>
-    BRIEF_PROPOSAL_FIELDS.some((p) => marketingSameField(p, f)))
-    .map((field) => ({ code: "proposal-not-known" as const, field,
-      why: "a proposal client's brief is complete against the proposal" }));
-}
-
 /** The standing, with what is assumed shown beside it. */
 function withAssumed(body: unknown): BriefStanding {
   const assumed = marketingBriefAssumed(body);
@@ -175,12 +152,12 @@ function withAssumed(body: unknown): BriefStanding {
 }
 
 /** The brief read: its faults, or its standing when it is signable. A
- * self-serve brief that is `awaiting-client` is signable. */
+ * brief that is `awaiting-client` is signable. */
 export function marketingBriefReview(i: BriefReadInput):
   { ok: true; standing: BriefStanding } | { ok: false;
     faults: BriefFault[] } {
   const faults = [...valueFaults(i), ...evidenceFaults(i),
-    ...questionFaults(i.body, i.recorded ?? []), ...proposalFaults(i)];
+    ...questionFaults(i.body, i.recorded ?? [])];
   return faults.length > 0 ? { ok: false, faults }
     : { ok: true, standing: withAssumed(i.body) };
 }

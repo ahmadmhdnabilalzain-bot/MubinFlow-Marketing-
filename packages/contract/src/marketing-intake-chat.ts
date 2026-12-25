@@ -28,10 +28,6 @@ export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
   "organic-social", "search-optimisation", "paid-social"] as const;
 export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
 export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
-/** Services shown at sign-up as coming: not yet open to order (the
- * ones org/services.json marks as not available, sold to a client). */
-export const MARKETING_SIGNUP_COMING = ["conversion"] as const;
-
 /** One chat for each service of a client (LEDGER 4rw, 4rk): the
  * website's keeps the client's own key, the others the client and the
  * service. `ref` is a client, or `client/service`. */

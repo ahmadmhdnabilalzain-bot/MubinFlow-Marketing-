@@ -16,19 +16,15 @@
   "paid": "social-campaigns",
   "paid-social": "social-campaigns",
   "paid-search": "social-campaigns",
-  "email-and-messaging": "social-campaigns",
   "search-optimisation": "seo-geo",
   "search-keywords": "seo-geo",
-  "conversion": "website",
   "ugc": "ugc-photo-video",
   "photography": "ugc-photo-video",
   "videography": "ugc-photo-video",
   "social": "social-content"
  },
  "ignore": [
-  "always",
-  "agency-only",
-  "standalone"
+  "always"
  ],
  "services": {
   "website": {
