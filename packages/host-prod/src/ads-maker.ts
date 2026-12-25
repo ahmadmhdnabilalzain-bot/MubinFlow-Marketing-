@@ -23,7 +23,9 @@ export type Brief = { business: string; sector: string; goals: string;
   tone: string; positioning?: MarketingPositioning;
   /** From the client's profile (4zq): what they gave, what they refuse. */
   clientFacts?: { about: string; say: string }[];
-  mustNotSay?: string[] };
+  mustNotSay?: string[];
+  /** The examples they named (5dv), as one block. */
+  clientExamples?: string };
 
 /** The profile's lines of a writer's task; "" when there are none. */
 const profileLines = (b: Brief) => [
@@ -120,6 +122,7 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       + `Languages: ${form.languages.join(", ")}\nPlatforms: `
       + plan.platforms.map((p) => p.platform).join(", ")
       + marketingPositioningBlock(b.positioning) + profileLines(b)
+      + (b.clientExamples ? `\n\n${b.clientExamples}` : "")
       + (change ? `\n\nWrite this ad again. It reads now: `
         + `${[change.old.text.en, change.old.text.ar].filter(Boolean)
           .join(" / ")}\n${change.from === "reader"

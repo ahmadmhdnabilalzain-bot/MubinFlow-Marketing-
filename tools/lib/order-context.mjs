@@ -3,6 +3,8 @@
 // study and the business read, as one fenced block of data. The same
 // text goes to the maker and to the creative director's review.
 import fs from 'node:fs';
+import { marketingExamplesBlock }
+  from '../../packages/contract/src/marketing-examples.ts';
 import { liveOnly } from './live-only.mjs';
 import { guardContext } from './context-guard.mjs';
 import path from 'node:path';
@@ -138,7 +140,8 @@ export function orderContext(order, opts = {}) {
     + `never copied as names; they win over the brief): ${
       p.amendments}\nClient history (what this client already `
     + 'received, its results and the bar to beat; never repeat it): '
-    + `${p.history}\nSector patterns (the only values of a concept's `
+    + `${p.history}\n${marketingExamplesBlock(intakeOf(order).benchmarks)}`
+    + `\nSector patterns (the only values of a concept's `
     + `\`sectorPattern\`): ${p.patterns}\n${wishesOf(order)}`
     + `${orderProfileBlock(order, { room: 12_000 }).trim()}\n`
     + `${lessonContext(serviceFolder(), 'website')}[END DATA]`

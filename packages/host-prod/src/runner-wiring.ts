@@ -183,7 +183,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
-    profile: (c) => profileDoors(h).block(c) }),
+    profile: profileDoors(h).services["search-optimisation"] }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);

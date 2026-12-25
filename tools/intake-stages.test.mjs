@@ -14,8 +14,8 @@ import { intakeSet, listHash, requiredFields, signedIntakeProblems }
   from './lib/intake-gate.mjs';
 import { confirmedList, signedIntake } from './lib/intake-testkit.mjs';
 import { assetPlan } from './lib/assets-plan.mjs';
-import { benchmarkOut, benchmarkRecords, captureBenchmarks, intakeFields,
-  withClientBenchmarks } from './lib/client-benchmarks.mjs';
+import { benchmarkRecords, intakeFields }
+  from './lib/client-benchmarks.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -133,15 +133,6 @@ test('a handle stays a handle: no page, no made-up address', () => {
   const recs = benchmarkRecords(s);
   assert.equal(recs[0].url, undefined);
   assert.equal(recs[0].handle, '@pulse.studio');
-  assert.equal(recs[0].dir, null);
-  const tmp = fs.realpathSync(os.tmpdir());
-  const clone = fs.mkdtempSync(path.join(tmp, 'refs-'));
-  const seen = [];
-  const r = captureBenchmarks(recs, { refDir: clone,
-    run: (a) => { seen.push(a); return 0; } });
-  assert.equal(seen.length, 1);
-  assert.equal(r.results[0].kept, 'handle');
-  assert.equal(r.ok, true);
   const bad = (b) => problems(signedFor('website', { benchmarks: [b] }));
   assert.match(bad({ handle: '@x', like: 'y' }), /a reference is a web/);
   assert.match(bad({ handle: '@x', url: 'https://x.example/',
@@ -150,34 +141,7 @@ test('a handle stays a handle: no page, no made-up address', () => {
     /a reference is a web/);
 });
 
-test('captures go into the private references clone, never here', () => {
-  const rec = benchmarkRecords(signedFor('website'))[0];
-  const clone = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),
-    'refs-'));
-  assert.ok(benchmarkOut(clone, rec).startsWith(clone));
-  assert.throws(() => benchmarkOut(path.join(root, 'lab', 'x'), rec),
-    /private references repository/);
-  assert.throws(() => benchmarkOut(clone, { ...rec, dir: '../out' }),
-    /private references repository/);
-  const seen = [];
-  const ok = captureBenchmarks([rec], { refDir: clone,
-    run: (args) => { seen.push(args); return 0; } });
-  assert.equal(ok.ok, true);
-  assert.ok(seen[0].includes('tools/capture.mjs'.split('/').join(path.sep))
-    || seen[0].some((a) => a.endsWith('capture.mjs')));
-  assert.equal(seen[0][seen[0].indexOf(rec.url) + 1], '--out');
-  const bad = captureBenchmarks([rec], { refDir: clone, run: () => 3 });
-  assert.equal(bad.ok, false);
-  assert.match(bad.results[0].error, /capture exited 3/);
-});
-
-test('client benchmarks sit beside the floor and never change it', () => {
-  const floor = { pictures: ['p1', 'p2'], sector: 'food-drink' };
-  const order = { benchmarks: benchmarkRecords(signedFor('website')) };
-  const r = withClientBenchmarks(floor, order);
-  assert.deepEqual({ pictures: r.pictures, sector: r.sector }, floor);
-  assert.equal(r.client[0].floor, false);
-  assert.deepEqual(withClientBenchmarks(floor, {}).client, []);
+test('client examples never touch the floor', () => {
   for (const f of ['floor-gate.mjs', 'floor-median.mjs', 'floor-run.mjs',
     'floor-cli.mjs', 'visual-floor-cli.mjs', 'reference-index.mjs']) {
     const src = fs.readFileSync(path.join(root, 'tools', 'lib', f), 'utf8');

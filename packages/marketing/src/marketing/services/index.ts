@@ -243,3 +243,4 @@ export * from "./library";
 export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
+export * from "./examples-of";
