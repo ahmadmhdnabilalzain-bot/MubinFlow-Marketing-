@@ -35,6 +35,8 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
     case "rounds-limit": return "A piece has used the feedback rounds in "
       + `your proposal (${what}). There is no third round; tell us what `
       + "to adjust in the concept you picked and we will do it now.";
+    case "talk-held": return `A matter of yours is waiting on our team `
+      + `(${what}). Your account manager has been told.`;
   }
 }
 

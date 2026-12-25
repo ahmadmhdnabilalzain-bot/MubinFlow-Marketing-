@@ -144,7 +144,8 @@ export async function moveOf(r: Rig, id: string, agent: string) {
 
 export const answer = async (r: Rig, id: string, by: string,
   text: string) => ask(await (await moveOf(r, id, by)).host.call(
-  "consult_answer", { client: CLIENT, consult: id, answer: text }));
+  "consult_answer", { client: CLIENT, consult: id, answer: text,
+    ...((await talkOf(r, id)).ruler === by ? { stands: true } : {}) }));
 
 export const close = async (host: Host, id: string, settled: boolean,
   words = "Agreed.") => ask(await host.call("talk_close",

@@ -10,18 +10,20 @@ import type { Seat } from "./read-back-website";
 import type { jobsEnv, RunnerStep } from "./runner-steps";
 import { decideMatters, type DecideDeps } from "./team-decide";
 
-export type TeamSeat = DecideDeps["seat"];
+/** The seat for a client's matter of one service. */
+export type TeamSeat = (client: string, service: string) =>
+  Promise<Seat | null>;
 type Env = Record<string, string | undefined>;
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 
 export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
   const c = await import(pathToFileURL(path.join(REPO,
     "tools/lib/gen-loop-config.mjs")).href) as Config;
-  return async (client) => {
+  return async (client, service) => {
     // a config with no switch is held
     if (c.loopConfig().reviewHold?.held !== false) return null;
-    const read = await readerOf(env,
-      { job: `INT-team-${client}`, channel: "team-queue" });
+    const read = await readerOf(env, { job: `INT-team-${client}`,
+      channel: "team-queue", service });
     if (!read) return null;
     const seat: Seat = async (a) => ({ text: await read({ role: a.seat,
       system: a.system, task: a.task }) });
@@ -33,7 +35,14 @@ export function teamDecideStep(h: ProdHost,
   envOf: () => ReturnType<typeof jobsEnv>, seat: TeamSeat): RunnerStep {
   return { id: "team-decide", everyMs: 5 * 60_000, run: () => {
     const env = envOf(), at = h.time.iso();
-    return decideMatters({ records: env.records, at, seat,
+    // the door reads for the order's service; a matter with no order
+    // is read as the website's
+    const of = async (client: string, order?: string) => {
+      const o = order === undefined ? undefined
+        : await h.ports.store.get(client, "signup-order", order);
+      return seat(client, (o?.ok && o.record.service) || "website");
+    };
+    return decideMatters({ records: env.records, at, seat: of,
       host: env.host, store: h.ports.store, retry: askRetry,
       owner: async (client, about) => {
         const tell = env.ports.tellOperations;

@@ -51,7 +51,10 @@ export type JobResult =
     /** The step was made without a picture, every one being refused:
      * the client is told once. */
     composed?: true }
-  | { ok: false; code: "not-connected" | "failed"; message: string };
+  | { ok: false; code: "not-connected" | "failed"; message: string }
+  /** The run ended held: it is not tried again until answered. */
+  | { ok: false; code: "held"; message: string;
+    held: { order: string | null; matter: string } };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -164,6 +167,10 @@ export interface WebsiteOrderPorts {
   /** Asks the spend rule before a paid step; a refusal holds it. */
   maySpend(client: string, order: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** The answer to a held run's alarm: the order's held talks start
+   * again with these words. Absent: the order keeps none. */
+  release?(client: string, order: string, words: string, by: string):
+  Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;
