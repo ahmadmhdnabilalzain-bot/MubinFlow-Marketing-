@@ -1,6 +1,7 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asRuling } from './ruling-model.mjs';
+import { waits } from './talk-state.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 
 /** How often a seat that answers nothing readable is asked, in all. H's
@@ -120,9 +121,10 @@ export const STOPPED = 'The ruling does not let this version stand: it is not '
   + 'taken on as it is.';
 
 /** True where a ruling stopped the work: the talk is over and what it was
- * about is still not to be taken on. */
-export const stopped = (t) => t.stands === false
-  && t.turns.some((x) => x.text === STOPPED);
+ * about is still not to be taken on. STOPPED reads a record filed before
+ * `stopped` was kept on the talk. */
+export const stopped = (t) => t.stands === false && (t.stopped !== undefined
+  || t.turns.some((x) => x.text === STOPPED));
 
 /** A maker's answer that leaves the doubt on its document standing. */
 export const AGREED = ' agrees it is wrong: ';
@@ -172,7 +174,7 @@ export const silentHeld = (t) => t.state !== 'confirmed'
 export const held = (t) => silentHeld(t) || (t.ruler !== undefined
   && rulerAsks(t) >= 2
   && !t.turns.some((x) => x.kind === 'ruling'))
-  || (t.state === 'confirmed' && t.stands === false && !t.acted && spent(t));
+  || (waits(t) && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
@@ -252,11 +254,13 @@ export async function carryOut(r, t, spec, at, file) {
   // ruling waits for one that does
   if (act === undefined && !spec.rule) return LATER;
   if (spent(t)) return LATER;
+  // nobody acts on it: the work stops, and nothing is filed as acted
+  if (!act) return r.marketingTalkStopped(t, at());
   const order = orderOf(t);
   const now = act?.counted ? noted(t, TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
-    const said = act ? await act(order, now) : { event: STOPPED };
+    const said = await act(order, now);
     if (said === LATER) {
       if (now !== t) await file(t);
       return LATER;

@@ -3,6 +3,7 @@
 // reading of the new version confirms. The talk is kept on the order.
 import fs from 'node:fs';
 import path from 'node:path';
+import { waits } from './talk-state.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -69,8 +70,7 @@ export async function composedTalk(ctx) {
   const store = onOrder(file);
   const had = talksUnder(store.talks, talkId(step)).at(-1);
   // a ruling still to be acted on is taken up again, not passed over
-  if (!had || (had.state === 'confirmed'
-    && (had.stands !== false || had.acted))) return had;
+  if (!had || (had.state === 'confirmed' && !waits(had))) return had;
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
     const { model, system } = await agentSeat(agent);
