@@ -11,12 +11,25 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const book = JSON.parse(fs.readFileSync(
   path.join(root, 'org/packages.json'), 'utf8'));
 
-// Sums and examples where 16 or 30 is not a package of ours.
+// Phrases where 16 or 30 counts something that is not a package of ours.
+// Each is named, so that a new one has to be added here with its reason.
 const OTHER = new RegExp([
-  String.raw`6 \+ 6 \+ 6 \+ 12 = 30|micro-creators \(10 to 30`,
+  // a costing sum of a sample job's stills, not a month's pieces
+  String.raw`6 \+ 6 \+ 6 \+ 12 = 30`,
+  // how many creators a campaign recruits
+  String.raw`micro-creators \(10 to 30`,
+  // a client's shop, its product photos: a sample case in an exam
   String.raw`sells 30 pieces|product set 30 pieces|Jewels: 30 pieces`,
+  // the sample jewellery case again, quoting what that client asked
   String.raw`the 30 pieces and the "40|"30 pieces a week"`,
-  String.raw`then remove it; 30 pieces|; 16 videos\.`,
+  // a test client's own order of stock, in a removal example
+  String.raw`then remove it; 30 pieces`,
+  // videos a study counted on a rival's page
+  String.raw`; 16 videos\.`,
+  // pictures of a study still to be looked at
+  String.raw`all 30 pieces were viewed`,
+  // a reviewer's proof task: a sample of work, not a package
+  String.raw`sample thirty pieces from a batch`,
 ].join('|'));
 
 const N = '(?<![\\d:.x])';
@@ -38,9 +51,13 @@ const hits = (text) => [...flat(text).matchAll(OLD_SIZE)]
   .map((m) => flat(text).slice(Math.max(0, m.index - 30), m.index + 40))
   .filter((around) => !OTHER.test(around));
 
-const DIRS = ['skills', 'evals', 'agents', 'org/settled', 'packages',
-  'apps/web/src', 'tools', 'docs/plan/capacity.md'];
-const SKIP = /node_modules|\/dist\/|package-sizes\.test|social-measure/;
+const DIRS = ['skills', 'evals', 'agents', 'org', 'packages', 'apps',
+  'tools', 'docs/plan/capacity.md', 'docs/standards'];
+// Records of what was true on their date, not descriptions of a package
+// today: social-measure.json (runs made before 5dj) and the two ledger
+// files, which quote the owner's earlier rules and follow LEDGER.md.
+const SKIP = new RegExp(['node_modules', '/dist', '\\.next', 'social-measure',
+  'package-sizes\\.test', 'org/ledger-(scope|supersedes)\\.json'].join('|'));
 const KIND = /\.(ts|tsx|mjs|js|json|md)$/;
 
 function files(rel) {

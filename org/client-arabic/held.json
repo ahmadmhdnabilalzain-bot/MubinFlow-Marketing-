@@ -31,6 +31,30 @@
    ]
   },
   "app-logo": {
+   "gets": [
+    "You get"
+   ],
+   "part.logo": [
+    "Your logo and its files"
+   ],
+   "part.business-cards": [
+    "Business cards"
+   ],
+   "part.email-signatures": [
+    "Email signatures"
+   ],
+   "part.stamp": [
+    "Company stamp"
+   ],
+   "part.letterhead": [
+    "Letterhead"
+   ],
+   "part.presentation": [
+    "Presentation"
+   ],
+   "part.guide": [
+    "A guide to using them"
+   ],
    "brief-title": [
     "Your logo brief: please check it"
    ],
@@ -505,6 +529,10 @@
    ]
   },
   "logo": {
+   "auto.kit": [
+    "your logo, cards, signatures, stamp, letterhead and ",
+    "presentation"
+   ],
    "msg.delivery": [
     "Your logo kit is ready to download. It holds your logo, ",
     "business cards, email signature, letterhead, presentation, ",

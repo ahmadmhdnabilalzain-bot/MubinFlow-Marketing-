@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
@@ -150,17 +151,29 @@ test('the kit holds letterhead and presentation, no profile',
     }
   });
 
-// LEDGER 5dj: the logo service delivers these and nothing else
+// LEDGER 5dj: the logo service delivers these and nothing else. Three
+// lists must be one: the package's steps, what the delivery holds and
+// what the client is shown on the logo screen.
 const KINDS = {
   logo: /^(logo|social)\//,
-  'business cards': /^(card|vcard|nfc|qr)\/|^print\/card-/,
-  'email signatures': /^signature\//,
+  'business-cards': /^(card|vcard|nfc|qr)\/|^print\/card-/,
+  'email-signatures': /^signature\//,
   stamp: /^stamp\//,
   letterhead: /^letterhead\/|^print\/letterhead-/,
   presentation: /^deck\//,
   guide: /^(guide\/|README\.txt$)/,
 };
 const BANNED = /signage|vehicle|brochure|invoice|quotation|profile\/|^forms\//i;
+const json = (p) => JSON.parse(fs.readFileSync(
+  new URL(`../${p}`, import.meta.url), 'utf8'));
+const STEPS = json('org/logo-package.json').steps.map((s) => s.id).sort();
+
+test('the client is shown one line for each step of the package', () => {
+  const lines = Object.keys(json('org/client-arabic/held.json')
+    .lines['app-logo']).filter((k) => k.startsWith('part.'));
+  assert.deepEqual(lines.map((k) => k.slice(5)).sort(), STEPS);
+  assert.deepEqual(Object.keys(KINDS).sort(), STEPS);
+});
 
 test('the delivery holds the seven kinds and no other',
   { timeout: 240_000 }, async () => {
@@ -172,6 +185,5 @@ test('the delivery holds the seven kinds and no other',
     const kindOf = (p) => Object.keys(KINDS).filter((k) => KINDS[k].test(p));
     assert.deepEqual(paths.filter((p) => kindOf(p).length !== 1), []);
     assert.deepEqual(paths.filter((p) => BANNED.test(p)), []);
-    assert.deepEqual([...new Set(paths.flatMap(kindOf))].sort(),
-      Object.keys(KINDS).sort());
+    assert.deepEqual([...new Set(paths.flatMap(kindOf))].sort(), STEPS);
   });

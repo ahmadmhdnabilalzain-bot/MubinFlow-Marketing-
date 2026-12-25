@@ -146,7 +146,8 @@ const KEYWORDS = { 'confirmed logo': /confirmed logo/i,
   'QR link': /qr link|its link/i,
   'trade licence copy': /trade licence/i, shape: /shape/i,
   'company details': /legal name/i, 'languages wanted': /languages/i,
-  'what the business does': /services/i };
+  'what the business does': /services/i,
+  'signature details': /name, title/i, 'mail apps': /mail apps/i };
 
 /** What is wrong with a package file, against the playbooks and sources.
  * `files` reads a path; `price` is the package price in AED. */

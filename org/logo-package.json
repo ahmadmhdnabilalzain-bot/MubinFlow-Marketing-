@@ -35,6 +35,23 @@
       "playbook": "make-the-business-card.md"
     },
     {
+      "id": "email-signatures",
+      "owner": "logo-designer",
+      "after": "logo",
+      "gate": "the signature files are in the kit",
+      "deliverable": "HTML signature",
+      "clientMustGive": [
+        "confirmed logo",
+        "signature details",
+        "mail apps"
+      ],
+      "excluded": [
+        "access to the mailbox"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-email-signature.md"
+    },
+    {
       "id": "letterhead",
       "owner": "logo-designer",
       "after": "logo",
@@ -94,6 +111,19 @@
       ],
       "pack": "business-kit",
       "playbook": "make-the-stamp-artwork.md"
+    },
+    {
+      "id": "guide",
+      "owner": "logo-designer",
+      "after": "logo",
+      "gate": "the guide is in the kit in each language",
+      "deliverable": "guide pages on using the files",
+      "clientMustGive": [],
+      "excluded": [
+        "training"
+      ],
+      "pack": "logo-designer",
+      "playbook": "write-the-usage-guide.md"
     }
   ]
 }
