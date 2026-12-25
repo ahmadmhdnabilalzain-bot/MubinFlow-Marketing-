@@ -1,0 +1,97 @@
+// The host's gate where a reader and the writer never agree: the manager
+// above both rules, both confirm, and the talk is in the store, so a
+// stopped run is taken up where it stood.
+import { describe, expect, it } from "vitest";
+import { marketingFixture, marketingGateActions }
+  from "@payroll/marketing/marketing";
+import { hostGate } from "../src/gate";
+import { freshDb, host, CLIENT, START } from "./kit";
+
+const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
+const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
+const LINE = "مرحباً بكم في مخبزنا";
+const USE = { reason: "finished" as const, turns: 1, costMicros: 1,
+  usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+
+/** Every reader fails the piece; the ruler and the parties say their
+ * words. `stop` names a seat call that dies once. */
+function session(said: string[], stop?: { at: string }) {
+  return { run: async (r: any) => {
+    const reader = /^Reader: (\S+)/.exec(r.system)?.[1];
+    const seat = /^Seat: (\S+)/.exec(r.system)?.[1];
+    if (seat !== undefined) {
+      if (stop?.at === seat) {
+        stop.at = "";
+        throw new Error("the run stopped");
+      }
+      said.push(seat);
+      await r.dispatch("submit_words", { words: `${seat} has said it.` });
+      return USE;
+    }
+    const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",
+      risk: "none" }];
+    await r.dispatch(reader === "compare" ? "submit_comparison"
+      : "submit_reading", reader === "compare"
+      ? { drift: false, points: [] } : reader === "back-translation"
+        ? { verdict: "failed", findings: f, english: ["Welcome"] }
+        : { verdict: "failed", findings: f });
+    return USE;
+  } };
+}
+
+async function world() {
+  const h = await host(await freshDb(), { session: session([]) });
+  const post = { id: ID, client: CLIENT, platform: "x", kind: "text",
+    builtFrom: [{ artifact: "client-brief", version: 1 }], media: [],
+    words: LINE, dueAt: START, state: "ready", platformFields: {} };
+  await h.ports.store.create(CLIENT, "post", post as never);
+  await h.ports.store.create(CLIENT, "action", { ...marketingFixture(
+    "action"), id: AID, client: CLIENT, carriesArabic: true, platform: "x",
+  payload: { type: "post", ref: ID, hash: "a".repeat(64) } } as never);
+  return h;
+}
+
+function run(h: Awaited<ReturnType<typeof world>>, s: unknown) {
+  const g = hostGate({ session: s as never, model: "m",
+    store: h.ports.store });
+  return marketingGateActions(h.ports.store, CLIENT, [AID], { ...g,
+    ports: { ...g.ports, rewrite: async () => [`${LINE} دائماً`] } }, START);
+}
+
+async function talks(h: Awaited<ReturnType<typeof world>>) {
+  const l = await h.ports.store.list(CLIENT, "consult",
+    (t) => t.channel === "reader-panel");
+  if (!l.ok) throw new Error(l.message);
+  return l.records.map((r) => r.record);
+}
+
+describe("the host's gate when the panel never agrees", () => {
+  it("has the manager above both rule, and both confirm", async () => {
+    const h = await world();
+    const said: string[] = [];
+    expect((await run(h, session(said))).ok).toBe(false);
+    const all = await talks(h);
+    expect(all).toHaveLength(3);
+    for (const t of all) {
+      expect(t.state).toBe("confirmed");
+      expect(t.turns.filter((x) => x.kind === "ruling").map((x) => x.by))
+        .toEqual(["creative-director"]);
+      expect(t.turns.filter((x) => x.kind === "confirm").map((x) => x.by)
+        .sort()).toEqual([t.asker, t.to].sort());
+    }
+    expect(said.filter((s) => s === "creative-director")).toHaveLength(3);
+    await h.close();
+  });
+  it("takes a stopped talk up again with no second ruling", async () => {
+    const h = await world();
+    const said: string[] = [];
+    const s = session(said, { at: "copywriter" });
+    await run(h, s).catch(() => undefined);
+    const cut = (await talks(h)).filter((t) => t.state !== "confirmed");
+    expect(cut.length).toBeGreaterThan(0);
+    await run(h, s);
+    expect((await talks(h)).every((t) => t.state === "confirmed")).toBe(true);
+    expect(said.filter((x) => x === "creative-director")).toHaveLength(3);
+    await h.close();
+  });
+});

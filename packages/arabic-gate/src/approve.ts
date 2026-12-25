@@ -22,6 +22,7 @@ import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import { ArabicTalks } from "./talks";
 
 /** A seat: who answers, on which model, and how a task reaches it.
@@ -35,6 +36,8 @@ export type MarketingApprovalDeps = {
   editor: MarketingSeat; second: MarketingSeat; writer: MarketingSeat;
   /** Rules a talk that goes up; without it the talk stays open. */
   ruler?: MarketingSeat;
+  /** Where the talks are kept; without it they end with the run. */
+  talks?: MarketingTalkShelf;
   runTools?: (l: readonly MarketingArabicLine[]) =>
     Promise<MarketingToolRun[]>;
   now?: () => string;
@@ -192,7 +195,7 @@ export async function marketingArabicApproved(
   let drift: MarketingArabicFinding[] = [];
   let base = input.lines;
   const rounds: Round[] = [];
-  const talks = new ArabicTalks(input.subject, now);
+  const talks = new ArabicTalks(input.subject, now, d.talks);
   let held: string | undefined;
   const earlier: string[] = [];
   for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
@@ -243,7 +246,7 @@ export async function marketingArabicApproved(
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }
-  if (held !== undefined) await talks.finish(d);
+  if (held !== undefined || await talks.wentUp()) await talks.finish(d);
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
   const approved = held === undefined;

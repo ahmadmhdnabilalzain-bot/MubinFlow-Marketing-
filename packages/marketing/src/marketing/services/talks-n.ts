@@ -8,6 +8,7 @@ import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
+  type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -34,6 +35,17 @@ async function save(store: MarketingStore, t: MarketingTalk) {
     return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
       w.message);
   });
+}
+
+/** A shelf in the store, under `client`: for the talks of a gate that
+ * reads one client's piece, so that a restart takes them up. */
+export function marketingStoreTalks(store: MarketingStore, client: string):
+  MarketingTalkShelf {
+  return { get: (id) => kept(store, client, id),
+    put: async (t) => {
+      const w = await save(store, { ...t, client });
+      if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+    } };
 }
 
 // ---- intake-review -------------------------------------------------

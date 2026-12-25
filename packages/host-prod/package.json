@@ -52,6 +52,7 @@
     "@payroll/marketing-piece-make": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",
+    "@payroll/marketing-reader-panel": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-signup": "workspace:*",
     "@payroll/marketing-site-booking": "workspace:*",
