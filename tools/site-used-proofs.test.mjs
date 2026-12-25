@@ -39,7 +39,9 @@ const run = (ctx, long) => usedRows(ctx, w(long), 'website-brief',
 const seats = (log, verdicts) => async (s) => {
   log.push(s);
   if (s.step === 'used-website-brief') return DOUBT;
-  if (s.step === 'used-answer') return 'The menu is on the page, top left.';
+  if (s.step === 'used-answer') {
+    return json({ wrong: false, words: 'The menu is on the page, top left.' });
+  }
   if (s.step === 'used-read') return json(verdicts.shift()
     ?? { settled: false, words: 'Still no menu.' });
   if (s.step === 'used-rule') return 'The menu is named in the brief.';
@@ -114,6 +116,41 @@ test('a ruling nobody confirms holds the hand-in', async () => {
   const got = await run(ctx);
   assert.match(got.hold, /not confirmed/);
 });
+
+// words alone never close a doubt the maker owns to
+test('the maker agrees it is wrong: the order holds, nothing bought twice',
+  async () => {
+    const log = [];
+    const say = seats(log, [{ settled: true, words: 'Fine by me.' }]);
+    const ctx = context(async (s) => (s.step === 'used-answer'
+      ? (log.push(s), json({ wrong: true, words: 'You are right.' }))
+      : say(s)));
+    const got = await run(ctx);
+    assert.match(got.hold, /web-developer agrees .*wrong.*You are right/);
+    assert.notEqual(ctx.order.talks[0].state, 'confirmed');
+    const paid = log.length;
+    assert.match((await run(ctx)).hold, /agrees/);
+    assert.equal(log.length, paid);
+  });
+
+test('the manager rules the source must be corrected: the order holds',
+  async () => {
+    const say = seats([], []);
+    const got = await run(context(async (s) => (s.step === 'used-rule'
+      ? 'REJECT: the source is to be corrected.' : say(s))));
+    assert.match(got.hold, /managing-director ruled .*corrected/);
+  });
+
+test('a maker that never answers in shape holds after three askings',
+  async () => {
+    let asked = 0;
+    const say = seats([], []);
+    const ctx = context(async (s) => (s.step === 'used-answer'
+      ? (asked += 1, 'hm') : say(s)));
+    assert.match((await run(ctx)).hold, /web-developer .*no readable answer/);
+    await run(ctx);
+    assert.equal(asked, 3);
+  });
 
 test('a wrong fact the client gave holds for the Account Manager',
   async () => {

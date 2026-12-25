@@ -108,8 +108,38 @@ async function onOrder(ctx, agent, source, words) {
     again: async () => LATER });
 }
 
+// an answer that leaves the doubt standing: the producer's reading of it
+// cannot close the talk
+const AGREED = ' agrees it is wrong: ';
+const UNREAD = ' gave no readable answer';
+const RULING = '\n\nStart your ruling with REJECT if the document must be '
+  + 'corrected before anything is built on it, else ACCEPT.';
+
+/** The maker's answer to a doubt, in its own words, and whether it
+ * agrees; three askings at most. */
+async function answerOf(ctx, source, told) {
+  for (let n = 0; n < ASKINGS; n += 1) {
+    const text = await say(ctx, source.maker, 'used-answer', 'A colleague '
+      + `questions your document.\n\n${told}\n\nAnswer one JSON object: `
+      + '{"wrong":true|false (true: the point is right and your document '
+      + 'must be corrected),"words":"your answer"}.');
+    let got;
+    try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
+    catch { got = null; }
+    const words = String(got?.words ?? '').trim();
+    if (typeof got?.wrong === 'boolean' && words) {
+      return got.wrong ? `${source.maker}${AGREED}${words}` : words;
+    }
+  }
+  return `${source.maker}${UNREAD} in ${ASKINGS} askings`;
+}
+
+const stands = (answer) => String(answer).includes(AGREED)
+  || String(answer).includes(UNREAD);
+
 /** The doubt to the source's maker and back until the producer confirms
- * (three rounds, then the manager): the producer's last words. */
+ * (three rounds, then the manager): `{ words }`, the producer's last, or
+ * `{ why }` the source may not be built on. */
 async function talked(ctx, agent, source, doubt) {
   const told = `${source.at}\n${source.text}`;
   const turns = (t) => t.turns.map((x) => `${x.by}: ${x.text}`).join('\n');
@@ -118,17 +148,23 @@ async function talked(ctx, agent, source, doubt) {
     id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save,
-    again: (_q, t) => say(ctx, source.maker, 'used-answer', 'A colleague '
-      + `questions your document. Answer the point.\n\n${told}\n\n${
-        turns(t)}`),
-    read: async (t) => verdictOf(await say(ctx, agent, 'used-read',
-      `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
-      + 'true|false,"words":"one line: what you now take from it, or what '
-      + 'is still wrong"}.')),
+    again: (_q, t) => answerOf(ctx, source, `${told}\n\n${turns(t)}`),
+    read: async (t) => (stands(t.answer) ? LATER
+      : verdictOf(await say(ctx, agent, 'used-read',
+        `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
+        + 'true|false,"words":"one line: what you now take from it, or '
+        + 'what is still wrong"}.'))),
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
-      task)) });
-  return talk.state === 'confirmed'
-    ? talk.turns.findLast((x) => x.by === agent).text : undefined;
+      step === 'rule' ? `${task}${RULING}` : task)) });
+  if (talk.state !== 'confirmed') {
+    return { why: stands(talk.answer) ? talk.answer
+      : 'the talk with its maker is not confirmed' };
+  }
+  const ruling = talk.turns.findLast((x) => x.kind === 'ruling');
+  if (/^\s*REJECT/i.test(ruling?.text ?? '')) {
+    return { why: `${ruling.by} ruled it must be corrected: ${ruling.text}` };
+  }
+  return { words: talk.turns.findLast((x) => x.by === agent).text };
 }
 
 const taskOf = (artifact, document, sources) =>
@@ -166,11 +202,12 @@ export async function producerSays(ctx, artifact, agent, document,
   const rows = [];
   for (const [i, said] of got.said.entries()) {
     const { artifact: name, version } = sources[i];
-    const words = said.wrong
-      ? await talked(ctx, agent, sources[i], said.words) : said.words;
-    if (!words) {
-      return hold(ctx, artifact, `${tell} still calls ${said.at} wrong, and `
-        + `the talk with its maker is not confirmed: ${said.words}`);
+    const { words, why } = said.wrong
+      ? await talked(ctx, agent, sources[i], said.words)
+      : { words: said.words };
+    if (why) {
+      return hold(ctx, artifact, `${tell} still calls ${said.at} wrong `
+        + `(${said.words}); ${why}`);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });

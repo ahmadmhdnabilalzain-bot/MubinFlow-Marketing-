@@ -31,7 +31,9 @@ export function standInSeat(log, dieAt = null) {
     if (step === 'headline-ar') return json({ arabic: AR });
     // the producer's own sentence on each document it built from
     // a doubt's talk: the maker answers, the producer takes the answer
-    if (step === 'used-answer') return 'The page states it at the top.';
+    if (step === 'used-answer') {
+      return json({ wrong: false, words: 'The page states it at the top.' });
+    }
     if (step === 'used-read') {
       return json({ settled: true, words: 'I now build on the answer.' });
     }
