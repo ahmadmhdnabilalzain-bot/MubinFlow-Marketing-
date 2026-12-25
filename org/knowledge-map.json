@@ -3273,6 +3273,14 @@
    "why": "the list of talk channels between agents: data a gate reads"
   },
   {
+   "match": "org/talk-work.json",
+   "why": "which row hands each step's result on: data a gate reads"
+  },
+  {
+   "match": "org/talk-unnamed.json",
+   "why": "callers not yet naming a channel: data a gate reads"
+  },
+  {
    "match": "org/deliverable-rubrics.json",
    "why": "source of the reviewers' rubric page, which the pool carries"
   },

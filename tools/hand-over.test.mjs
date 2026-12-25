@@ -19,7 +19,7 @@ function world() {
   fs.writeFileSync(file, JSON.stringify({ records: [
     { ...made, kind: 'make' },
     directorSignOff({}, { ...made, role: 'creative-director' },
-      { version: 2, model: 'opus' })] }));
+      { version: 2, model: 'stand-in' })] }));
   return { file, order: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 const usable = (c) => JSON.stringify({ 'website-copy':

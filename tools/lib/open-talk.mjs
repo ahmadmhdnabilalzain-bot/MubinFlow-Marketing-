@@ -113,7 +113,8 @@ const ownWords = (id) => `You are the ${agents().find((a) => a.id === id)
 async function colleague(t, who, task) {
   const model = json('org/runtime.json').models[who];
   if (!model) throw new Error(`org/runtime.json has no model for ${who}`);
-  const r = await withUsage({ role: who, step: `${t.seat.step}-talk` },
+  const r = await withUsage({ role: who, step: `${t.seat.step}-talk`,
+    service: usageContext().service },
     () => openAsk({ model, system: ownWords(who), task, step: 'talk' },
       t.send, [...t.chain, t.seat.id]));
   t.spent += r.costUsd ?? 0;
