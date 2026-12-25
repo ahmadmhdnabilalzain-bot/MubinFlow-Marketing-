@@ -72,6 +72,11 @@ export const ADS_NEEDS: readonly AdsNeed[] = [
     ask: "The link of your film on your own YouTube channel",
     help: "Open the film on YouTube and copy its address.",
     source: page("google-ads/demand-gen") },
+  { platform: "youtube", field: "youtube-own", kind: "yes",
+    ask: "Is this film yours to advertise?",
+    help: "Answer yes only if you own it, or have the right to use "
+      + "everything in it in an advert.",
+    source: page("google-ads/demand-gen") },
   { platform: "youtube", field: "youtube-site", kind: "link",
     ask: "The website address a click on the ad opens",
     help: "It begins https://",

@@ -8,7 +8,7 @@ import {
 } from "../src/index";
 
 const FILM = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-const OK = { "youtube-film": FILM,
+const OK = { "youtube-film": FILM, "youtube-own": "yes",
   "youtube-site": "https://bakery.example/" };
 
 describe("YouTube", () => {
@@ -42,8 +42,13 @@ describe("YouTube", () => {
       expect(why).toMatch(/YouTube needs this answer first/);
       expect(why).toContain("film");
     });
+  it("has the client confirm the film is theirs to advertise", () => {
+    const why = adsNeedsRefusal(["youtube"], { ...OK, "youtube-own": "no" });
+    expect(why).toContain("yours to advertise");
+  });
   it("needs the website address too", () => {
-    expect(adsNeedsRefusal(["youtube"], { "youtube-film": FILM }))
+    expect(adsNeedsRefusal(["youtube"],
+      { "youtube-film": FILM, "youtube-own": "yes" }))
       .toContain("website");
     expect(adsNeedsRefusal(["youtube"], OK)).toBeUndefined();
     expect(adsIdentityOf(["youtube"], OK)).toEqual({});

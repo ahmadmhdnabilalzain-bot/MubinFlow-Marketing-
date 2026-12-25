@@ -38,6 +38,7 @@ const fields = (goal: Goal, platforms: Platform[]) => ({
     "reddit-pixel": "yes", "reddit-profile": "yes", "meta-page": "yes",
     "tiktok-identity": "yes", "x-payment": "yes",
     "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+    "youtube-own": "yes",
     "youtube-site": "https://bakery.example/" },
   ...(goal === "enquiries" || goal === "bookings"
     ? { destination: FORM_DESTINATION } : {}) });
@@ -50,6 +51,7 @@ const record = (goal: Goal, p: Platform): MarketingAdsForm => ({
   package: { tier: null, price: null },
   destination: FORM_DESTINATION,
   accounts: { "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
+    "youtube-own": "yes",
     "youtube-site": "https://bakery.example/" } });
 
 const deps = { business: async () => ({ name: "Demo Bakery",
@@ -75,7 +77,10 @@ async function made(goal: Goal, p: Platform): Promise<boolean> {
     : "image" as const };
   const build = p === "youtube"
     ? (d: ZernioPortDeps, c: string, _o: string,
-      fm: MarketingAdsForm, ad: never) => youtubeParts(d, c, fm, ad)
+      fm: MarketingAdsForm, ad: object) => youtubeParts(d, c, fm, { ...ad,
+        film: "https://youtu.be/dQw4w9WgXcQ" } as never, {
+        platform: "youtube", adAccountId: "a", dailyAed: 19, days: 30,
+        totalAed: 570, bid: { aed: 1, why: "w" } })
     : partsOf;
   const parts = await build(deps, CLIENT, "o-1", form, { id: "c",
     platform: p, text: { en: "Fresh bread", ar: "" }, media } as never);

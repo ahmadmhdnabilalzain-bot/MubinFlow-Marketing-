@@ -19,10 +19,12 @@ const ACCOUNTS = {
   "youtube-site": "https://bakery.example/menu" };
 const plan = { platform: "youtube" as const, accountRef: "1234567890",
   adAccountId: "acc-1", startDate: "2026-12-07", days: 30,
-  dailyAed: 19, totalAed: 570 };
+  dailyAed: 19, totalAed: 570,
+  bid: { aed: 1.5, why: "visits for a bakery, small daily budget" } };
 const creative = (en: string, ar = "") => [{ id: "c1",
   platform: "youtube", text: { en, ar },
-  media: { kind: "image", file: "a/logo.png" } }];
+  media: { kind: "image", file: "a/logo.png" },
+  film: ACCOUNTS["youtube-film"] }];
 
 function world(o: { accounts?: object; languages?: string[] } = {}) {
   const sent: Req[] = [];
@@ -79,7 +81,7 @@ describe("the YouTube writer", () => {
         longHeadlines: ["Fresh bread daily"],
         descriptions: ["Fresh bread daily"],
         budgetAmount: 19, bidStrategy: "LOWEST_COST_WITH_BID_CAP",
-        bidAmount: 2, countries: ["AE"], languages: ["en"],
+        bidAmount: 1.5, countries: ["AE"], languages: ["en"],
         startDate: "2026-12-07T00:00:00+04:00",
         endDate: "2027-01-05T23:59:59+04:00" });
       // a second run carries the same key: the service makes one
@@ -94,9 +96,25 @@ describe("the YouTube writer", () => {
     expect(body.descriptions).toEqual(["Fresh bread", "خبز طازج"]);
     expect(body.languages).toEqual(["en", "ar"]);
   });
+  it("sends the film the client approved, not a later form's", async () => {
+    const w = world({ accounts: { ...ACCOUNTS,
+      "youtube-film": "https://youtu.be/AAAAAAAAAAA" } });
+    await w.build();
+    expect(JSON.parse(w.sent[0]!.body!).youtubeVideoId).toBe("dQw4w9WgXcQ");
+  });
+  it("makes nothing without the specialist's click cap", async () => {
+    const w = world();
+    const { bid: _bid, ...none } = plan;
+    expect(await w.build(creative("Fresh bread"), none as never))
+      .toMatchObject({ ok: false, why: expect.stringContaining(
+        "click") });
+    expect(w.sent).toEqual([]);
+  });
   it("sends nothing without a film, or with words over 90", async () => {
-    const bare = world({ accounts: { "youtube-site": "https://a.example" } });
-    expect(await bare.build()).toMatchObject({ ok: false, mend: "media" });
+    const bare = world();
+    const [c] = creative("Fresh bread");
+    expect(await bare.build([{ ...c!, film: "" }]))
+      .toMatchObject({ ok: false, mend: "media" });
     const long = world();
     expect(await long.build(creative("a".repeat(91))))
       .toMatchObject({ ok: false, mend: "long" });

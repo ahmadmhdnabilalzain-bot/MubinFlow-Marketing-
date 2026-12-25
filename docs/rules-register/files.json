@@ -15603,7 +15603,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 35,
+   "rules": 36,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -27819,6 +27819,18 @@
    "evidence": [
     "packages/host-prod/tests/ads-platforms.test.ts",
     "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-youtube-parts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the film is the approved ad's own, never a later form's"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts"
    ]
   },
   {
