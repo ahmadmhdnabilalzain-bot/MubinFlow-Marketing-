@@ -3,8 +3,8 @@
 Steps 1 to 10 of the social workflow (LEDGER 4ez) as one call.
 
 `runSocialChain(input, seams)` takes the client's site address, its
-Instagram handle and the package (`twice-a-week` 9, `four-a-week` 17,
-`daily` 30 posts) and runs, each step on the previous step's output:
+Instagram handle and the package (`three-a-week` 12,
+`six-a-week` 24 posts) and runs, each step on the previous step's output:
 
 1. `shop`: shop-read reads the site into a `ClientProfile`.
 2. `rivals`: rival-find takes its brief from the profile (categories

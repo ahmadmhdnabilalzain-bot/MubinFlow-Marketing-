@@ -14,7 +14,7 @@
     {
       "id": "logo",
       "name": {
-        "en": "Logo and identity (business cards, email signatures, stamps)"
+        "en": "Logo, cards, signatures, stamps, letterhead and presentation"
       },
       "route": "/client/chat?service=logo",
       "launch": true,

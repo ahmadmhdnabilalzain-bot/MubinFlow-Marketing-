@@ -3,7 +3,7 @@
 ## Trigger
 
 Once per order for a social-media client: the calendar is planned
-for the package ordered (16 or 30 pieces a month, 4uk; work is per
+for the package ordered (12 or 24 pieces a month, 4uk; work is per
 order, 4nr). It runs when the `marketing-strategy`,
 `content-pillars` and `brand-guidelines` are signed, and nothing is
 generated for it. A later order, or a campaign added, runs it again.
@@ -79,18 +79,18 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The two packages: 16 and 30 pieces a month
+## The two packages: 12 and 24 pieces a month
 
 A package client buys a monthly count (LEDGER 4uk), and the calendar
 fills it exactly. Never plan more than the account's sizing gives. Plan
-the package ordered, once (16 or 30 pieces).
+the package ordered, once (12 or 24 pieces).
 
 | Package | Static | Carousels | Motion | Cinematic | A month |
 |---|---|---|---|---|---|
-| 1 | 4 | 4 | 4 | 4 | 16 |
-| 2 | 6 | 8 | 8 | 8 | 30 |
+| 1 | 3 | 3 | 3 | 3 | 12 |
+| 2 | 6 | 6 | 6 | 6 | 24 |
 
-Package 2 has 16 videos: 8 and 8 unless the client picks another split.
+Package 2 has 12 videos: 6 and 6 unless the client picks another split.
 A motion reel is motion graphics; a cinematic reel is realistic footage.
 Mark each row with the package that holds it (package 2 only, or both).
 Spread each type evenly over the weeks. Every piece, posts included, is

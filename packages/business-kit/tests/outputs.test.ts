@@ -11,7 +11,7 @@ import { cardFace, letterhead, printPdf, BLEED, CARD, SAFE } from
   "../src/print";
 import { CARD_MM } from "../src/takumi-cards";
 import { chunks, deckPptx, MAX_CHARS } from "../src/pptx-out";
-import { profileDocx } from "../src/docx-out";
+import { letterheadDocx } from "../src/docx-out";
 import { encode, qrSvg } from "../src/qr";
 import { mm, rect } from "../src/page";
 import { sections } from "../src/content";
@@ -189,7 +189,7 @@ describe("print pieces", () => {
 describe("docx and deck checks", () => {
   it("flags a DOCX with no right-to-left markup for an Arabic edition",
     async () => {
-      const docx = await profileDocx(identity, en);
+      const docx = await letterheadDocx(identity, en);
       const c = docxCheck("d", docx, "ar", ["Kuthban Contracting LLC"]);
       expect(c.ok).toBe(false);
       expect(c.detail.join(" ")).toMatch(/right-to-left paragraph/);

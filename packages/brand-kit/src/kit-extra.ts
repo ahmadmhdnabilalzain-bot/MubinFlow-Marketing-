@@ -23,7 +23,6 @@ import { type PrintProfile, bundledProfile } from "./print-profile";
 import { gsVersion } from "./print-run";
 import { render } from "./raster";
 import { KitRefused } from "./refs";
-import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
 import { coverFiles } from "./covers";
 import { mockupPaths, MOCKUP_REFUSED } from "./mockups";
@@ -144,7 +143,7 @@ export async function buildKitFull(raw: unknown,
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
     ...socialFiles(id), ...coverFiles(id),
     ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
-    ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
+    ...await vectorPrintFiles(id, lks),
     ...pr.files, ...noteFiles(id, lks)];
   // no scene is drawn: the picture seat photographs the mark on things
   const pictureSeat = mockupPaths(id.slug).map((path) =>

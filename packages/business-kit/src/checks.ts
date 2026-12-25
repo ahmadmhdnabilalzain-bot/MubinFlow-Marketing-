@@ -6,8 +6,6 @@ import { type Check, type Identity, shape, loadRegistry }
   from "@payroll/marketing-brand-kit";
 import { type Tokens, tokensOf } from "./design";
 import type { View } from "./gate";
-import { type Page } from "./page";
-import { bbox_ } from "./page-geom";
 import { runs } from "./typeset";
 import { telUri } from "./vcard";
 import type { DataSheet } from "./types";
@@ -53,35 +51,6 @@ export function arabicCheck(id: Identity, lines: string[]): Check {
 export function allowedColours(id: Identity): Set<string> {
   return new Set([...id.palette.map((c) => c.hex.toUpperCase()),
     "#000000", "#FFFFFF"]);
-}
-
-/** Every fill is a palette colour, black or white. */
-export function colourCheck(id: Identity, pages: Page[]): Check {
-  const ok = allowedColours(id), bad = new Set<string>();
-  for (const p of pages) for (const i of p.items) {
-    if (!ok.has(i.hex.toUpperCase())) bad.add(i.hex);
-  }
-  return done("colours-in-palette", [...bad].map(
-    (h) => `${h} is not in the palette`), ["palette only"]);
-}
-
-/** Ink stays inside the margin box; wide bands and rules are skipped. */
-export function insideCheck(name: string, pages: Page[], margin: number):
-  Check {
-  const bad: string[] = [];
-  pages.forEach((p, n) => {
-    for (const it of p.items) {
-      const b = bbox_(it.cmds);
-      if (!b) continue;
-      if (b.x1 - b.x0 >= p.w * 0.8 || b.y1 - b.y0 >= p.h * 0.8) continue;
-      if (b.x0 < margin - 0.5 || b.x1 > p.w - margin + 0.5 ||
-        b.y0 < margin / 2 || b.y1 > p.h - margin / 2) {
-        bad.push(`page ${n + 1}: ink leaves the margin box`);
-        break;
-      }
-    }
-  });
-  return done(name, bad, [`${pages.length} pages`]);
 }
 
 /** Addresses work: https web, mailto, international tel. */

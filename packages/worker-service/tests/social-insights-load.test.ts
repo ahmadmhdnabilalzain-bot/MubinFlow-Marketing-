@@ -80,13 +80,13 @@ describe("the making load (4wn)", () => {
     await r.put("social-order", "a/1", rec({ mix: MIX2 }));
     await r.put("social-order", "b/1", rec({ mix: MIX1 }));
     await r.put("social-order", "c/1", rec({ mix: MIX1, making: {
-      paidAt: "x", deadline: "d", total: 16, made: 16, shownAt: "y" } }));
+      paidAt: "x", deadline: "d", total: 12, made: 12, shownAt: "y" } }));
     await r.put("social-order", "d/1", rec({ mix: MIX1, closed: true }));
     const all = await queueLoad(r, "none/0", 12);
-    // package 2 default split: 6 + 12 + 16 + 48 = 82; package 1: 4 + 6
-    // + 8 + 24 = 42
-    expect(all).toEqual({ ahead: 124, perHour: 12 });
-    expect((await queueLoad(r, "a/1", 12)).ahead).toBe(42);
+    // package 2 default split: 6 + 9 + 12 + 36 = 63; package 1: 3 + 4.5
+    // + 6 + 18 = 31.5
+    expect(all).toEqual({ ahead: 94.5, perHour: 12 });
+    expect((await queueLoad(r, "a/1", 12)).ahead).toBe(31.5);
   });
   it("a month part made counts only what is left", async () => {
     const r = memoryRecords();

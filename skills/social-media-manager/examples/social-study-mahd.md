@@ -1,8 +1,8 @@
 # Example: the social study for Mahd Nursery Furniture
 
 Invented client. Beds, cots and changing units sold online in the UAE.
-Plan: the 30-piece package, planned once (the
-16-piece package is its subset). The client asked for Arabic. Read on
+Plan: the 24-piece package, planned once (the
+12-piece package is its subset). The client asked for Arabic. Read on
 2026-12-11.
 
 ## The five rivals (from the stored list of the category)
@@ -55,11 +55,11 @@ host's reader.
 The bar is above both on hook, cover, pace and voice. Level with the
 best on every attribute would fail.
 
-## The plan, 30 pieces
+## The plan, 24 pieces
 
-6 posts, 8 carousels, 8 motion-graphics reels and 8 cinematic
+6 posts, 6 carousels, 6 motion-graphics reels and 6 cinematic
 reels (the default video split); each with a hook and a cover (see
-[the packages](../playbooks/monthly-calendar.md)). The 16-piece
+[the packages](../playbooks/monthly-calendar.md)). The 12-piece
 package is a list of these rows. Two carousels fill the
 safety-question gap; four reels are in Arabic first.
 

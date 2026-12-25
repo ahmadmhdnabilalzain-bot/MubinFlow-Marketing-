@@ -15,15 +15,15 @@ const { ownerTermsFaults } = await import('./lib/owner-terms-gate.mjs');
 const ids = (t) => ownerTermsFaults(t).map((f) => f.id);
 
 test('the two content packages may be told', () => {
-  assert.deepEqual(ids('The package is AED 5,000 for 16 pieces a month.'),
+  assert.deepEqual(ids('The package is AED 5,000 for 12 pieces a month.'),
     []);
-  assert.deepEqual(ids('Our larger package: AED 8,000 a month, 30 pieces.'),
+  assert.deepEqual(ids('Our larger package: AED 8,000 a month, 24 pieces.'),
     []);
 });
 
 test('no other price is told', () => {
   for (const t of ['The logo package price is AED 1,500.',
-    'The package price is AED 9,000 for 30 pieces.',
+    'The package price is AED 9,000 for 24 pieces.',
     'The website fee is AED 5,000.',
     'We can give you a discount on the AED 5,000 package.']) {
     assert.ok(ids(t).includes('4qq/4qy'), t);

@@ -94,8 +94,8 @@ export function creativesFrom(text: string, plan: AdsPlan,
     descriptions: list(a!.descriptions) } : undefined;
     const bad = adWordsWhy({ en, ar, ...(search ? { search } : {}) },
       never, chosen) ?? (tooLong(p.platform, en, ar)
-      ? `too long for ${en && ar ? "the two languages of " : ""}this `
-        + "platform" : null);
+      ? en && ar ? "too long for the two languages of this platform"
+      : "too long for this platform" : null);
     if (bad) return { ok: false, why: `the creative maker's `
       + `${p.platform} ad did not pass: ${bad}` };
     out.push({ id: `cr-${p.platform}`, platform: p.platform,

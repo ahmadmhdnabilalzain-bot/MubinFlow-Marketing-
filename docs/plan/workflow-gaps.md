@@ -602,7 +602,7 @@ All journeys: 22 open, 104 proven.
   - test: none found
   - gap: the pool has one segment, social-campaigns, "scheduling and
     campaign management"; 4un makes two services. Ads knowledge is spread over
-    ppc-specialist, platform-specs and social-media-manager and must be tagged
+    ppc-specialist, platform-specs and the community pack and must be tagged
     to the ads service, and scheduling knowledge to the content service,
     through ingest
 - **CAM-25** packages and prices of the ads service: open, unit owner (4ro)

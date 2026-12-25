@@ -35,6 +35,55 @@
       "playbook": "make-the-business-card.md"
     },
     {
+      "id": "email-signatures",
+      "owner": "logo-designer",
+      "after": "logo",
+      "gate": "the signature files are in the kit",
+      "deliverable": "HTML signature",
+      "clientMustGive": [
+        "confirmed logo",
+        "signature details",
+        "mail apps"
+      ],
+      "excluded": [
+        "access to the mailbox"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-email-signature.md"
+    },
+    {
+      "id": "letterhead",
+      "owner": "logo-designer",
+      "after": "logo",
+      "deliverable": "Word and print-ready PDF",
+      "clientMustGive": [
+        "confirmed logo",
+        "company details",
+        "languages wanted"
+      ],
+      "excluded": [
+        "printing"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-stationery.md"
+    },
+    {
+      "id": "presentation",
+      "owner": "logo-designer",
+      "after": "logo",
+      "deliverable": "PowerPoint",
+      "clientMustGive": [
+        "confirmed logo",
+        "what the business does",
+        "languages wanted"
+      ],
+      "excluded": [
+        "presenting it"
+      ],
+      "pack": "business-kit",
+      "playbook": "make-the-deck.md"
+    },
+    {
       "id": "stamp",
       "owner": "logo-designer",
       "after": "logo",
@@ -62,6 +111,19 @@
       ],
       "pack": "business-kit",
       "playbook": "make-the-stamp-artwork.md"
+    },
+    {
+      "id": "guide",
+      "owner": "logo-designer",
+      "after": "logo",
+      "gate": "the guide is in the kit in each language",
+      "deliverable": "guide pages on using the files",
+      "clientMustGive": [],
+      "excluded": [
+        "training"
+      ],
+      "pack": "logo-designer",
+      "playbook": "write-the-usage-guide.md"
     }
   ]
 }

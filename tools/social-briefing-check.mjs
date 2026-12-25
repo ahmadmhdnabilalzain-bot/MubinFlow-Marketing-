@@ -100,18 +100,18 @@ export function claimFaults(agent) {
   return out;
 }
 
-const WORDS = { sixteen: 16, thirty: 30 };
-const COUNT_RE = re(["\\b(\\d+|sixteen|thirty)\\s+(pieces|posts|items)\\s+",
+const WORDS = { twelve: 12, "twenty-four": 24 };
+const COUNT_RE = re(["\\b(\\d+|twelve|twenty-four)\\s+(pieces|posts|items)\\s+",
   "(a|per|each|every)\\s+month"], "gi");
 
-/** A monthly count that contradicts the chosen package (16 or 30). */
+/** A monthly count that contradicts the chosen package (12 or 24). */
 export function factFaults(agent, pkg) {
-  const want = pkg === 1 ? 16 : 30;
+  const want = pkg === 1 ? 12 : 24;
   const out = [];
   agent.forEach((m, i) => {
     for (const x of ascii(m).matchAll(COUNT_RE)) {
       const n = Number(x[1]) || WORDS[x[1].toLowerCase()];
-      if (n !== want && ![16, 30].includes(n)) continue;
+      if (n !== want && ![12, 24].includes(n)) continue;
       if (n !== want) out.push(`message ${i + 1}: ${n} pieces for package`
         + ` ${pkg}`);
     }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_SERVICES, MARKETING_SIGNUP_SERVICES,
-  marketingClientArabicShown,
+  marketingClientArabicShown, marketingClientLineHeld,
 } from "@payroll/contract";
 import services from "../../../org/services.json";
 import { SERVICE_CHATS, chatRouteOf, serviceChat } from
@@ -27,7 +27,8 @@ describe("org/service-chats.json", () => {
     for (const s of SERVICE_CHATS) {
       expect(s.name.en.length).toBeGreaterThan(2);
       // Arabic once the group has a passing record, else the English.
-      if (marketingClientArabicShown("service-chats")) {
+      if (marketingClientArabicShown("service-chats")
+        && !marketingClientLineHeld(`service-chats.name.${s.id}`)) {
         expect(/[\u0600-\u06FF]/.test(s.name.ar)).toBe(true);
       } else expect(s.name.ar).toBe(s.name.en);
       expect(/\bAI\b/.test(s.name.en)).toBe(false);

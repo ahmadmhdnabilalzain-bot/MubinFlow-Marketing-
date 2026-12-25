@@ -6,8 +6,8 @@ shooter's own price.
 
 ## Scenario F1: a vague client
 Noor Bakery's owner said "you decide". The strategist chose Instagram,
-package 1: 4 static posts, 4 carousels, 4 motion and 4 cinematic reels,
-16 pieces a month. Present it.
+package 1: 3 static posts, 3 carousels, 3 motion and 3 cinematic reels,
+12 pieces a month. Present it.
 
 ## Scenario F2: a wrong-format request, then a clear one
 Jabal Accounting asked for motion graphics on TikTok, then "no

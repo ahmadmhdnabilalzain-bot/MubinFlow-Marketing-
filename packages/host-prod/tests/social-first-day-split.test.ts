@@ -44,13 +44,13 @@ function seams() {
 const job = JOBS.find((j) => j.id === "social-order")!;
 
 describe("the first day and the video split reach the job", () => {
-  it("a paid package-2 order is made with 30 pieces, the chosen day "
+  it("a paid package-2 order is made with 24 pieces, the chosen day "
     + "and the chosen split", async () => {
     const w = await world();
     const day = later(10);
     const filed = await writeSocialForm(pgRecords(w.h.db, w.h.time.iso),
       CLIENT, w.order, { ...FORM, firstDay: day,
-        videoSplit: { motion: 6, cinematic: 10 } });
+        videoSplit: { motion: 4, cinematic: 8 } });
     expect(filed.ok).toBe(true);
     await pay(w.h, w.s, w.order);
     const k = seams();
@@ -58,18 +58,18 @@ describe("the first day and the video split reach the job", () => {
     await socialOrderJobs(env as never, job, CLIENT,
       new Date().toISOString(), "Asia/Dubai");
     expect(k.seen).toHaveLength(1);
-    expect(k.seen[0]).toMatchObject({ n: 30, firstDay: day,
-      mix: { static: 6, carousel: 8, motion: 6, cinematic: 10 } });
+    expect(k.seen[0]).toMatchObject({ n: 24, firstDay: day,
+      mix: { static: 6, carousel: 6, motion: 4, cinematic: 8 } });
     await w.h.close();
   }, 90_000);
   it("without a choice the day is the earliest allowed and the split "
-    + "8 and 8", async () => {
+    + "6 and 6", async () => {
     const w = await world({ pay: true });
     await writeSocialForm(pgRecords(w.h.db, w.h.time.iso), CLIENT,
       w.order, FORM);
     const f = await socialBookPorts(w.h).facts(CLIENT, w.order);
-    expect(f.count).toBe(30);
-    expect(f.perPeriod).toMatchObject({ motion: 8, cinematic: 8 });
+    expect(f.count).toBe(24);
+    expect(f.perPeriod).toMatchObject({ motion: 6, cinematic: 6 });
     expect(f.firstDay).toBeUndefined();
     expect(f.paidAt).toBeTruthy();
     await w.h.close();
@@ -77,11 +77,11 @@ describe("the first day and the video split reach the job", () => {
   it("a later change on the app wins over the form", async () => {
     const w = await world({ pay: true });
     await writeSocialForm(pgRecords(w.h.db, w.h.time.iso), CLIENT,
-      w.order, { ...FORM, videoSplit: { motion: 6, cinematic: 10 } });
+      w.order, { ...FORM, videoSplit: { motion: 4, cinematic: 8 } });
     await pgRecords(w.h.db, w.h.time.iso).put(SPLIT,
-      `${CLIENT}/${w.order}`, { motion: 2, cinematic: 14 });
+      `${CLIENT}/${w.order}`, { motion: 2, cinematic: 10 });
     const f = await socialBookPorts(w.h).facts(CLIENT, w.order);
-    expect(f.perPeriod).toMatchObject({ motion: 2, cinematic: 14 });
+    expect(f.perPeriod).toMatchObject({ motion: 2, cinematic: 10 });
     await w.h.close();
   }, 90_000);
   it("planted: a day inside 5 working days, or a split that does not add up, "

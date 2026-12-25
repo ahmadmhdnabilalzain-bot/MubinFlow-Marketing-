@@ -93,10 +93,10 @@ describe("the checks", () => {
     expect(code({ package: 3 })).toBe("bad-package");
     expect(code({ package: 0 })).toBe("bad-package");
   });
-  it("sizes the month: 16 for package 1, 30 for package 2 (4wn)", () => {
-    expect(piecesForPackage(1, 28)).toBe(16);
-    expect(piecesForPackage(2, 28)).toBe(30);
-    expect(piecesForPackage(2, 90)).toBe(30);
+  it("sizes the month: 12 for package 1, 24 for package 2 (5dj)", () => {
+    expect(piecesForPackage(1, 28)).toBe(12);
+    expect(piecesForPackage(2, 28)).toBe(24);
+    expect(piecesForPackage(2, 90)).toBe(24);
   });
   it("takes a first day 5 working days after now and package 2's split (4wm, "
     + "4wn)", () => {
@@ -107,8 +107,8 @@ describe("the checks", () => {
     expect(code({ firstDay: "2026-12-28" })).toBe("ok");
     expect(code({ firstDay: "2026-12-25" })).toBe("bad-first-day");
     expect(code({ firstDay: "soon" })).toBe("bad-first-day");
-    expect(code({ videoSplit: { motion: 6, cinematic: 10 } })).toBe("ok");
-    expect(code({ videoSplit: { motion: 5, cinematic: 10 } }))
+    expect(code({ videoSplit: { motion: 4, cinematic: 8 } })).toBe("ok");
+    expect(code({ videoSplit: { motion: 5, cinematic: 8 } }))
       .toBe("bad-split");
     const c = checkSocialForm({ ...ok, videoSplit: { motion: 8,
       cinematic: 8 } } as never, now);
@@ -211,8 +211,8 @@ describe("the page", () => {
     for (const g of SOCIAL_GOALS) expect(h).toContain(`value="${g}"`);
     expect(h).toContain('name="package" value="1"');
     expect(h).toContain('name="package" value="2"');
-    expect(plain(h)).toContain("Four posts a week");
-    expect(plain(h)).toContain("Seven posts a week");
+    expect(plain(h)).toContain("Three posts a week");
+    expect(plain(h)).toContain("Six posts a week");
   });
   it("shows the price of each package last, and no other price (4vf)",
     async () => {
@@ -312,7 +312,7 @@ describe("words put in the address", () => {
   it("leaves the refusal's rule in the page's own words", async () => {
     fresh();
     expect(plain(await html({ e: "bad-split" })))
-      .toContain("They must add up to 16");
+      .toContain("They must add up to 12");
   });
 });
 
