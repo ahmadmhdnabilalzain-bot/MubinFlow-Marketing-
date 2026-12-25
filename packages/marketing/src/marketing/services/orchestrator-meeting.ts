@@ -47,7 +47,7 @@ async function waiting(e: MarketingWalkEnv, client: string,
   if (!t.ok) return [];
   const retries = e.options.retries ?? 1;
   const out: MarketingTask[] = [];
-  const gate = stepGate(e.ports, e.deps, "meeting-notes");
+  const gate = stepGate(e.ports, e.deps);
   for (const { record: x } of t.records) {
     if (gate && await marketingResumePaid(e.ports.store, client, x.id,
       period, gate)) {

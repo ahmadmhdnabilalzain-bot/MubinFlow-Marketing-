@@ -11,7 +11,6 @@ import {
   MarketingCharge, MarketingPlanApproval, marketingOrderPlanKey,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingFreeBeforePayment } from "./pre-payment";
 import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
@@ -51,17 +50,16 @@ async function paidOrder(store: MarketingStore, client: string,
 }
 
 /** May an agent step on this document run? The one rule over the whole
- * step walk: nothing runs for a period that is not paid, and the study
- * that is paid for (or given free) is not stopped. */
+ * step walk: nothing runs for a period that is not paid but the turns of
+ * the first chat's talk (LEDGER 5dw). */
 export async function marketingStepGate(store: MarketingStore,
   gate: (client: string, period: string) => Promise<SpendVerdict>,
-  s: { client: string; period: string; artifact: string; task?: string }):
+  s: { client: string; period: string; task?: string }):
   Promise<SpendVerdict> {
   if ((await gate(s.client, s.period)).ok) return { ok: true };
   if (s.task && await marketingFreeTalkTurn(store, s.client, s.task)) {
     return { ok: true };
   }
-  if (await marketingFreeBeforePayment(store, s)) return { ok: true };
   return gate(s.client, s.period);
 }
 

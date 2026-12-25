@@ -30538,26 +30538,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/pre-payment.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A request the client files is bought work, never part ",
-    "of the study. */"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/study-to-pay",
-     "ment.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/unpaid-steps",
-     ".test.ts"
-    ]
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/prepublish-check.ts",
    "rules": 1,
    "kinds": "all",
