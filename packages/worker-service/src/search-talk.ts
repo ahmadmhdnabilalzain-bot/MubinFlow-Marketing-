@@ -86,8 +86,8 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
         r.seat);
       return { settled: last.verdict === "approved", words: said(last) };
     },
-    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
-      .call(p, set(), open)),
+    again: (open) => took(o, MAKER, () =>
+      door(p.answer, "answer the notes").call(p, set(), open)),
     rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
       .call(p, set(), t)),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),

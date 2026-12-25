@@ -41,5 +41,15 @@
     "reason": "the writer's own reply; the strings are its task" },
   { "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" }
+    "reason": "the director's own reply; the strings are its task" },
+  { "file": "tools/lib/open-talk.mjs",
+    "line": "again: (words, x) =>",
+    "reason": "the colleague's own reply; the literal is its instruction" },
+  { "file": "tools/lib/open-talk.mjs",
+    "line": "await settle(list, { ...spec(t, talk), save });",
+    "reason":
+      "the ruling is shown to the asker before work goes on (open-talk.test)" },
+  { "file": "packages/worker-service/src/search-talk.ts",
+    "line": "again: (open) => took(o, MAKER, () =>",
+    "reason": "the maker's own words (took); the literal names a missing port" }
 ]

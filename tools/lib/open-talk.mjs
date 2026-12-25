@@ -156,7 +156,8 @@ async function verdict(t, talk) {
 const spec = (t, talk) => ({ id: talk.id, channel: 'open-talk',
   opener: talk.asker, answerer: talk.to, about: talk.question,
   read: (x) => verdict(t, x),
-  again: (words, x) => colleague(t, x.to, brief(t, x, 'Answer it.')),
+  again: (words, x) =>
+    colleague(t, x.to, brief(t, x, 'Answer it.')),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + 'rule on it in a few lines.')),
   have: async (who, x) => (who === t.seat.id
