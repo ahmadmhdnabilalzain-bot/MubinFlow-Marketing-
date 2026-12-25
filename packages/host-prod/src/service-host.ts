@@ -19,7 +19,7 @@ import { lockedOut, readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
-export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
+export function serviceHost(h: ProdHost, site = h.launch):
   ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
   const gate = spendGates(h.ports.store, h.time.ms).walk;

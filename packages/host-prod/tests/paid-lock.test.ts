@@ -5,9 +5,10 @@ import { describe, expect, it } from "vitest";
 import { queuedMessages, TEAM_MATTERS }
   from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
+import { machinesOf, orderStarter } from "../src/order-machines";
 import { serviceHost } from "../src/service-host";
 import { CLIENT } from "./kit";
-import { made, unpaid } from "./unpaid-doors-kit";
+import { everyDoor, made, unpaid } from "./unpaid-doors-kit";
 
 async function read(w: Awaited<ReturnType<typeof unpaid>>) {
   const r = pgRecords(w.h.db, w.h.time.iso);
@@ -24,6 +25,7 @@ const walk = (w: Awaited<ReturnType<typeof unpaid>>) =>
 describe("the launch lock on a paid client", () => {
   it("holds the walk and tells the client and the team, once", async () => {
     const w = await unpaid("website");
+    w.h.launch = undefined;
     await walk(w);
     expect((await read(w)).told).toBe(0);
     expect((await read(w)).matter).toBeUndefined();
@@ -37,6 +39,32 @@ describe("the launch lock on a paid client", () => {
     expect(now.told).toBe(1);
     expect(now.matter).toMatchObject({ seat: "operations-manager",
       kind: "launch-lock" });
+    await w.h.close();
+  }, 120_000);
+  it.each(["website", "organic-social", "logo-identity", "paid-social",
+    "search-optimisation"])("%s: the order starter asks no machine",
+    async (service) => {
+      const w = await unpaid(service);
+      w.h.launch = undefined;
+      await w.s.callback(w.ev.body, w.ev.signature);
+      let asked = 0;
+      const machines = (await machinesOf(w.h, w.wiring, "w")).map((m) =>
+        ({ ...m, owns: () => { asked += 1; return true; } }));
+      const r = await orderStarter(w.h, machines)(CLIENT, w.order);
+      expect(r).toMatchObject({ ok: true, message: expect.stringContaining(
+        "4cg") });
+      expect(asked).toBe(0);
+      expect((await read(w)).told).toBe(1);
+      await w.h.close();
+    }, 120_000);
+  // the order's own brief may be filed to its folder: no maker is called
+  it.each(["website", "organic-social", "logo-identity", "paid-social",
+    "search-optimisation"])("%s: no road reaches a maker", async (service) => {
+    const w = await unpaid(service);
+    w.h.launch = undefined;
+    await w.s.callback(w.ev.body, w.ev.signature);
+    await everyDoor(w, "paid-locked");
+    expect(made).toEqual({ model: 0, fetch: 0, steps: [] });
     await w.h.close();
   }, 120_000);
 });

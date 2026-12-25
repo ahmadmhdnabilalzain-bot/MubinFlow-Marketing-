@@ -11,7 +11,6 @@ import { marketingFixture } from "@payroll/marketing/marketing";
 import { runJobs } from "@payroll/marketing-worker-service";
 import { hostServices, machinesOf, orderStarter, wiringOf } from "../src";
 import { adsFormStore } from "../src/ads-form";
-import { BUILD_DONE } from "../src/owner-site";
 import { jobsEnv } from "../src/runner-steps";
 import { searchFormRecords, writeSearchForm } from "../src/search-form";
 import { serviceHost } from "../src/service-host";
@@ -125,7 +124,7 @@ type World = Awaited<ReturnType<typeof unpaid>>;
 
 /** A walk places its run and waits, so a worker runs beside it. */
 export async function walk(w: World, owner: string) {
-  const going = serviceHost(w.h, BUILD_DONE).walk({ client: CLIENT,
+  const going = serviceHost(w.h).walk({ client: CLIENT,
     period: w.period, owner, maxRuns: 1, parallel: 1 });
   let done = false;
   void going.finally(() => { done = true; });
@@ -139,7 +138,7 @@ export async function walk(w: World, owner: string) {
 
 /** Every queue kind, the clock's passes, the walk, the order starter
  * and the jobs table: all that can start work for the order. */
-export async function everyDoor(w: World) {
+export async function everyDoor(w: World, owner = "unpaid") {
   const kinds = Object.keys(w.h.queue.handlers).filter((k) =>
     k !== "agent-run" && k !== "payment-callback" && k !== "finish-act");
   for (const kind of kinds) {
@@ -148,9 +147,9 @@ export async function everyDoor(w: World) {
         platform: "x", post: "p" } });
   }
   await putPasses(w.h);
-  await serviceHost(w.h, BUILD_DONE).runDue!();
+  await serviceHost(w.h).runDue!();
   for (let i = 0; i < 6; i += 1) await w.round();
-  const walked = await walk(w, "unpaid");
+  const walked = await walk(w, owner);
   await (orderStarter(w.h, await machinesOf(w.h, w.wiring, "w")))(CLIENT,
     w.order);
   await runJobs(jobsEnv(w.h, w.wiring, "w"), CLIENT, w.h.time.iso());
