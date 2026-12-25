@@ -9,7 +9,7 @@
    "id": "taste-references",
    "questions": [
     {
-     "id": "logoFiles", "field": "logoFiles", "required": false,
+     "id": "logoFiles", "field": "logoFiles", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Please send the best copy of your logo, or tell me there", "is none."
@@ -21,8 +21,7 @@
      ],
      "readFrom": ["site-look", "site-text"],
      "inHand": ["The files, or a clear statement that there are none"],
-     "answer": "fact", "ownYes": true,
-     "notNeeded": "there is no logo: we make one"
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "brandColours", "field": "brandColours", "required": true,
@@ -182,6 +181,67 @@
      "what": "The exact list of what they get and do not",
      "usedBy": ["all/client-brief", "all/onboarding-pack"], "readFrom": [],
      "inHand": "The list, read and agreed", "answer": "record", "ownYes": true
+    },
+    {
+     "id": "people", "field": "people", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which people appear in what we make or use, has each",
+      "agreed, and for a child, their guardian? Are men, women",
+      "and faces allowed?"
+     ],
+     "what": "People shown and their consent", "usedBy": ["all/project-plan"],
+     "readFrom": [],
+     "inHand": [
+      "Names with consent, guardians, what may be shown, or no", "people"
+     ],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "aiMedia", "field": "aiMedia", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "May we use pictures, film or voice made with AI: all,",
+      "only some (which), or none?"
+     ],
+     "what": "AI-made media allowed", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "All, the ones named, or none",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "rights", "field": "rights", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "For fonts, music, pictures or an old logo you hand us:",
+      "who made each, and do you own it or hold a licence to", "use it?"
+     ],
+     "what": "Right to use what they hand over",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": ["Each item with maker and licence, or nothing handed over"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "priceVat", "field": "priceVat", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Prices we may show: with or without VAT, in AED, and",
+      "valid until when? Or say no prices are shown."
+     ],
+     "what": "VAT and validity of shown prices",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": "The VAT basis and date, or no prices", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "brands", "field": "brands", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which brands or branches are in this order: is there",
+      "more than one brand? Name each and what differs, or say", "one only."
+     ],
+     "what": "Several brands or branches in one order",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": "Each named, or one only", "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -244,6 +304,66 @@
      "usedBy": ["all/onboarding-pack", "all/access-checklist"], "readFrom": [],
      "inHand": ["Their yes to what happens next, accounts included"],
      "answer": "consent", "ownYes": true
+    },
+    {
+     "id": "reports", "field": "reports", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who receives our reports, and how do we reach your",
+      "approver: which channel, what hours, which language do", "we talk in?"
+     ],
+     "what": "Report recipient and how to reach the approver",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": "Name, channel, hours and language", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "arabicCheck", "field": "arabicCheck", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who writes the Arabic and who on your side checks it",
+      "before it goes out?"
+     ],
+     "what": "Who writes and checks Arabic", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "A name for each", "answer": "fact",
+     "ownYes": true, "notNeeded": "Arabic is not chosen",
+     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+    },
+    {
+     "id": "dateAgreed", "field": "dateAgreed", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What start date do you expect? If we cannot meet your",
+      "date, do we agree a new date, or is the order not taken?"
+     ],
+     "what": "Start date and what happens if missed",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": "A start date and their choice", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "term", "field": "term", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "For a monthly service: how many months, when does it",
+      "start, how does it renew and what notice stops it? Say",
+      "one-off if it is not monthly."
+     ],
+     "what": "Term, renewal and stop notice", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "Months, start, renewal, notice, or one-off",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "calendar", "field": "calendar", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "The calendar for the whole term: offers, events and",
+      "occasions to keep or skip in each following month? With",
+      "no news later we use what is in hand."
+     ],
+     "what": "Calendar for the whole term", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "Items by month, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },

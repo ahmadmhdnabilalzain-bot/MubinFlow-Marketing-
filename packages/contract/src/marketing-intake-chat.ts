@@ -123,8 +123,6 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
-  /** Lines the client's own reason leaves out (LEDGER 5dq). */
-  notNeeded: z.array(marketingData(40)).optional(),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */

@@ -14,8 +14,8 @@ import { marketingIntakeSet }
 import { marketingScrubbed, MARKETING_SECRET_MARK }
   from "../../../src/marketing/services/intake-scrub";
 import {
-  marketingIntakeLine, marketingIntakeOpen, marketingLineLeftOutRefusal,
-  marketingLineRefusal,
+  marketingIntakeLine, marketingIntakeOpen, marketingLineRefusal,
+  marketingLineSkipped,
 } from "../../../src/marketing/services/intake-lines";
 
 const AT = "2026-12-25T10:00:00.000Z";
@@ -129,25 +129,44 @@ describe("every way it can go differently", () => {
     const r = say(chat(), [{ field: "offer", value: "I don't know yet" }]);
     expect(r.ok).toBe(false);
   });
-  it("'you decide' settles taste, never a fact or a consent", () => {
-    const taste = fields("website").find((q) => q.answer === "taste")!;
-    expect(marketingLineRefusal(taste, "you decide")).toBeUndefined();
-    for (const q of fields("website").filter((x) => x.answer !== "taste")) {
-      expect(marketingLineRefusal(q, "you decide")).toBeDefined();
+  it("'you decide' is never an answer, taste or fact", () => {
+    for (const q of fields("website")) {
+      expect(marketingLineRefusal(q, "you can decide")).toBeDefined();
     }
   });
+  it("non-answers close nothing", () => {
+    for (const v of ["yes we do", "Yes, sure", "I will send them next week",
+      "later please", "not yet, I have questions", "I refuse", "maybe",
+      "-", "?", "whatever you think"]) {
+      expect(marketingLineRefusal(line("domain"), v), v).toBeDefined();
+    }
+    expect(marketingLineRefusal(line("domain"), "none, we buy x.ae"))
+      .toBeUndefined();
+  });
+  it("a line is left out only by its rule on the client's own answer",
+    () => {
+      const q = line("oldAddresses");
+      const floor = (e: object) => ({ service: "website" as const,
+        sector: "software", floor: { site: e as never } });
+      const none = { value: "none", at: AT };
+      expect(marketingLineSkipped(floor(none), q)).toBe(false);
+      expect(marketingLineSkipped(floor({ ...none, said: "0" }), q))
+        .toBe(true);
+      expect(marketingLineSkipped(floor({ value: "a.ae", at: AT,
+        said: "0" }), q)).toBe(false);
+      expect(marketingLineSkipped(floor(none), line("permits"))).toBe(true);
+      expect(marketingLineSkipped({ ...floor(none), sector: "health" },
+        line("permits"))).toBe(false);
+    });
   it("a password is not kept, and the client is told", () => {
     const x = marketingScrubbed("our password is Hunter2-secret!");
     expect(x.words).toContain(MARKETING_SECRET_MARK);
     expect(x.words).not.toContain("Hunter2");
   });
-  it("a sector we may not advertise freely: the permit cannot be left out",
-    () => {
-      expect(marketingLineLeftOutRefusal(line("licence"), "health"))
-        .toBeDefined();
-      expect(marketingIntakeOpen(chat("website", { sector: "health" })))
-        .toContain("licence");
-    });
+  it("a sector we may not advertise freely: the permit is asked", () => {
+    expect(marketingIntakeOpen(chat("website", { sector: "health" })))
+      .toContain("permits");
+  });
   it("a file that cannot be opened closes nothing", () => {
     const st = chat("website", { uploads: [{ name: "a.ai", ref: "f-1",
       read: false, summary: "could not be opened", at: AT }] });

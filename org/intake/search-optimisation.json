@@ -129,6 +129,17 @@
      "usedBy": ["search-optimisation/measurement-plan"], "readFrom": [],
      "inHand": "An amount in AED and the measure", "answer": "fact",
      "ownYes": false
+    },
+    {
+     "id": "oldNames", "field": "oldNames", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Old business names or old addresses people still search",
+      "for? Or none."
+     ],
+     "what": "Old names and addresses searched",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "The list, or none", "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -212,16 +223,17 @@
      "id": "listing", "field": "listing", "required": true,
      "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
-      "Do you have a Google Business Profile? Who holds it, and",
-      "has it had trouble?"
+      "Your Google Business Profile: who holds it, its",
+      "category, shopfront or service area, photos, who replies",
+      "to reviews, duplicates, and has it had trouble?"
      ],
      "what": ["Google listing: exists, who holds it, trouble with it"],
      "usedBy": [
       "search-optimisation/search-set", "search-optimisation/access-checklist"
      ],
      "readFrom": ["google-listing", "web-search"],
-     "inHand": "Yes or no in words, holder and trouble", "answer": "fact",
-     "ownYes": true
+     "inHand": ["Holder, category, area, photos, replies, duplicates"],
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "words", "field": "words", "required": true,
@@ -252,16 +264,52 @@
      "id": "experts", "field": "experts", "required": true,
      "source": "seo-specialist/playbooks/first-90-days.md",
      "en": [
-      "Who are your experts, and which awards, papers or press",
-      "mention you?"
+      "Who is the named author or expert on articles, do they",
+      "agree, who checks facts, and which awards, papers or",
+      "press mention you?"
      ],
      "what": ["Proof of knowledge: experts, papers, awards, press"],
      "usedBy": [
       "search-optimisation/copy-deliverable", "search-optimisation/search-set"
      ],
      "readFrom": ["site-text", "web-search"],
-     "inHand": "The names and items, or none", "answer": "fact",
+     "inHand": "The names, consent and checker, or none", "answer": "fact",
      "ownYes": false
+    },
+    {
+     "id": "noSite", "field": "noSite", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "If you have no website: do we build a website first, or",
+      "listing only?"
+     ],
+     "what": "Search without a website",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Their choice, or they have a website", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "directories", "field": "directories", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "May we list your business in directories and ask other",
+      "sites in your name, and from which e-mail?"
+     ],
+     "what": "Listing and asking in their name",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Yes with the e-mail, or no", "answer": "consent",
+     "ownYes": true
+    },
+    {
+     "id": "volume", "field": "volume", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How many months of search work, and how many pages and",
+      "articles a month, have you agreed?"
+     ],
+     "what": "Term and pages or articles a month",
+     "usedBy": ["search-optimisation/seo-audit"], "readFrom": [],
+     "inHand": "Months and counts", "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -269,16 +317,17 @@
    "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "developer", "field": "developer", "required": false,
+     "id": "developer", "field": "developer", "required": true,
      "source": "seo-specialist/playbooks/migration-protection.md",
      "en": [
-      "Who changes your website, which system is it built on,",
-      "and is a redesign or move planned?"
+      "Who changes and puts our changes on your site (developer",
+      "and contact), how fast in days, which system, does it",
+      "allow edits, and is a redesign planned? Or say you have", "no website."
      ],
      "what": ["Who changes it, the system, any rebuild or move planned"],
      "usedBy": ["search-optimisation/search-set"], "readFrom": ["site-tech"],
-     "inHand": "Person, system and plans", "answer": "fact", "ownYes": true,
-     "notNeeded": "there is no website"
+     "inHand": ["Person, contact, speed, system, plans, or no website"],
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "launch", "source": "seo-specialist/playbooks/first-90-days.md",
@@ -312,20 +361,7 @@
     }
    ]
   },
-  {
-   "id": "local-details", "title": {"en": "Local details"},
-   "questions": [
-    {
-     "id": "licence", "source": "seo-specialist/playbooks/local-seo.md",
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your pages (for example a trade licence",
-      "or a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
