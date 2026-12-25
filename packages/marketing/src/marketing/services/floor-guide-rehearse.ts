@@ -152,7 +152,7 @@ export async function marketingFloorRehearse(i: { root: string;
         return JSON.stringify({ general: [gl("rh-type-0", "type",
           sitesOf(known).slice(0, 2).map((s) => s.id), 0,
           "Body text is fixed to be plainly readable now.")],
-        say: "I made the body text line readable.",
+        words: "I made the body text line readable.",
         ...(fix ? {} : overfill(p)) });
       }
       return /write only the general/.test(p) ? JSON.stringify({

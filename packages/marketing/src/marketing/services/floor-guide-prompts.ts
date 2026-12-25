@@ -81,7 +81,7 @@ export const FLOOR_VERDICT_SHAPE =
   '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 
 /** What a round back adds to its answer, in the writer's own words. */
-const SAY = 'Add "say": one sentence, in your words, on what you changed. ';
+const SAY = 'Add "words": one sentence, in your words, on what you changed. ';
 
 const TODO = "Answer with the JSON object only, in full: ";
 
@@ -92,10 +92,10 @@ export type FloorBack = { draft: string; why: string[];
 
 export const FLOOR_PATCH_SHAPE = `{"general":[${GUIDELINE}],`
   + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}],`
-  + '"drop":["ids to remove"],"say":"..."}';
+  + '"drop":["ids to remove"],"words":"..."}';
 /** A round back answered with the whole draft. */
 export const FLOOR_REDO_SHAPE = `${FLOOR_DRAFT_SHAPE.slice(0, -1)},`
-  + '"say":"..."}';
+  + '"words":"..."}';
 
 const LIMITS = "Change at most "
   + `${MARKETING_FLOOR_LIMITS.patchMax} guidelines. At most `
@@ -194,19 +194,19 @@ export function floorJson(text: string): unknown {
   throw new Error("the answer holds no JSON object");
 }
 
-/** An answer without the writer's own `say`, which is read apart. */
+/** An answer without the writer's own `words`, which is read apart. */
 function floorBody(text: string): unknown {
-  const { say: _say, ...rest } = floorJson(text) as { say?: unknown };
+  const { words: _w, ...rest } = floorJson(text) as { words?: unknown };
   return rest;
 }
 
 /** The writer's words on its revision; a round back must carry them. */
 export function readFloorSaid(text: string): string {
-  const say = (floorJson(text) as { say?: unknown }).say;
-  if (typeof say !== "string" || say.trim() === "") {
-    throw new Error("no say: give one sentence on what you changed");
+  const got = (floorJson(text) as { words?: unknown }).words;
+  if (typeof got !== "string" || got.trim() === "") {
+    throw new Error("no words: give one sentence on what you changed");
   }
-  return say.trim().slice(0, 300);
+  return got.trim().slice(0, 300);
 }
 
 /** The writer's draft, or throws with why the shape is wrong. */

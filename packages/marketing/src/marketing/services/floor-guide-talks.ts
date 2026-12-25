@@ -207,7 +207,7 @@ const clip = (s: string, n = 600) => s.length > n ? s.slice(0, n) : s;
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
-const HAVE = '{"have":[{"id":"...","say":"..."}]}';
+const HAVE = '{"have":[{"id":"...","words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
   schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
@@ -234,7 +234,7 @@ const readRulings = (ids: string[]) => (text: string) => {
 };
 const readHave = (ids: string[]) => (text: string) => {
   const h = parse(text, z.object({ have: z.array(z.object({
-    id: z.string(), say: z.string().trim().min(1) })) })).have;
+    id: z.string(), words: z.string().trim().min(1) })) })).have;
   covers(ids, h.map((x) => x.id));
-  return new Map(h.map((x) => [x.id, x.say]));
+  return new Map(h.map((x) => [x.id, x.words]));
 };

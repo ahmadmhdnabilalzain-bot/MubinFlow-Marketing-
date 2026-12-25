@@ -45,7 +45,7 @@ export type MarketingTalkVerdict = {
   /** What the opener still finds open; null when it is content. */
   open: string | null;
   /** The opener's words from the call this verdict was read from. */
-  said?: string | undefined;
+  words?: string | undefined;
   /** The answerer's words on what it changed: its answer. */
   mended?: string | undefined;
   /** The answerer's words on the piece it hands over: where no talk is
@@ -90,8 +90,8 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   if (v.open !== null) {
     return took(marketingTalkAgain(t, t.asker, clip(v.open), v.at));
   }
-  return spoke(v.said)
-    ? took(marketingTalkConfirm(t, t.asker, clip(v.said), v.at)) : t;
+  return spoke(v.words)
+    ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
 }
 
 /** A seat's words, asked once more where it gave none. */

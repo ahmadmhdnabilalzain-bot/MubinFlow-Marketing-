@@ -20,21 +20,21 @@ const spoken = (t: { turns: { text: string }[] }) => t.turns.map((x) =>
 describe("talk words are the agent's own", () => {
   it("confirms with the opener's words and no others", () => {
     const t = marketingTalkVerdict(answered(), { ...v, open: null,
-      said: "Two lines reads well now." })!;
+      words: "Two lines reads well now." })!;
     expect(t.state).toBe("confirmed");
     expect(t.turns.at(-1)!.text).toBe("Two lines reads well now.");
   });
   it("does not confirm a pass that came with no words", () => {
     for (const said of [undefined, "  "]) {
       const t = marketingTalkVerdict(answered(), { ...v, open: null,
-        ...(said === undefined ? {} : { said }) })!;
+        ...(said === undefined ? {} : { words: said }) })!;
       expect(t.state).toBe("answered");
       expect(spoken(t)).not.toContain("settled by my verdict");
     }
   });
   it("files a machine fact as an event that answers nothing", () => {
     const t = marketingTalkVerdict(opened(), { ...v, open: null,
-      said: "Good.", event: "attempt 2 was made" })!;
+      words: "Good.", event: "attempt 2 was made" })!;
     expect(t.state).toBe("open");
     expect(kinds(t)).toEqual(["ask", "event"]);
   });
@@ -58,9 +58,9 @@ describe("talk words are the agent's own", () => {
   it("opens with the maker's piece only where the maker spoke", async () => {
     const shelf = marketingTalkMemory();
     expect(await marketingTalkJudged(shelf, { ...v, open: null,
-      said: "Good.", event: "the piece, round 1" })).toBeUndefined();
+      words: "Good.", event: "the piece, round 1" })).toBeUndefined();
     const t = await marketingTalkJudged(shelf, { ...v, open: null,
-      said: "Good.", handed: "Here it is: two lines." });
+      words: "Good.", handed: "Here it is: two lines." });
     expect(t!.state).toBe("confirmed");
     expect(spoken(t!)).toContain("Here it is: two lines.");
   });

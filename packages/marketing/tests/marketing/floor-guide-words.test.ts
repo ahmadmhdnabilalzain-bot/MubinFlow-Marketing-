@@ -48,14 +48,14 @@ describe("floor-guide talk words", () => {
       prompts.push(a.prompt);
       const r = await ask(a);
       const j = JSON.parse(r.text) as Record<string, unknown>;
-      delete j["say"];
+      delete j["words"];
       return { ...r, text: JSON.stringify(j) };
     };
     const out = await marketingFloorGuidelines({ root, now: NOW,
       writer: mute, ruler: rulerOn(),
       checker: checkerOn(onceRefusing({ "general-speed": VAGUE })) });
     expect(out.status).toBe("held");
-    expect(prompts.some((p) => p.includes("say"))).toBe(true);
+    expect(prompts.some((p) => p.includes('"words"'))).toBe(true);
   });
   it("does not record a pruned guideline as passed", async () => {
     const { root, d } = set();
