@@ -60,7 +60,8 @@ export type MarketingTalkCloseInput =
 /** The channels on which the app holds talks between agents. */
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
-  "meeting-decisions", "meeting-action", "council"] as const;
+  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "team-queue"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
 /** After this many answers not confirmed, the talk goes up. */
 export const MARKETING_TALK_ROUNDS = 3;

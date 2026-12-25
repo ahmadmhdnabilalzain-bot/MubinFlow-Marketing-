@@ -127,30 +127,33 @@
   {
    "id": "floor-guide",
    "road": "app",
-   "gate": "app-delivery",
-   "built": false,
-   "opener": "the creative director",
-   "answerer": "the checking seat",
-   "confirm": "the checker confirms the revised guidelines",
+   "gate": "floor-write",
+   "built": true,
+   "opener": "the checking seat that refuses",
+   "answerer": "the creative director",
+   "confirm": "the checker passes the revision; ruled after three",
    "sites": [
     "packages/marketing/src/marketing/services/floor-guide.ts",
     "packages/runner/src/floor-seats.ts",
     "packages/marketing/src/marketing/services/floor-guide-parts.ts",
     "packages/marketing/src/marketing/services/floor-guide-rehearse.ts",
-    "packages/marketing/src/marketing/services/floor-guide-pre.ts"
+    "packages/marketing/src/marketing/services/floor-guide-pre.ts",
+    "packages/marketing/src/marketing/services/floor-guide-talks.ts"
    ]
   },
   {
    "id": "team-queue",
    "road": "app",
    "gate": "app-delivery",
-   "built": false,
-   "opener": "the agent that raised a matter",
+   "built": true,
+   "opener": "the seat whose matter it is",
    "answerer": "the senior seat",
-   "confirm": "the raiser confirms the decision",
+   "confirm": "that seat confirms the decision; ruled after three",
    "sites": [
     "packages/host-prod/src/team-decide.ts",
-    "packages/host-prod/src/team-decide-step.ts"
+    "packages/host-prod/src/team-decide-step.ts",
+    "packages/host-prod/src/team-talk.ts",
+    "packages/marketing/src/marketing/services/talks-d.ts"
    ]
   },
   {
