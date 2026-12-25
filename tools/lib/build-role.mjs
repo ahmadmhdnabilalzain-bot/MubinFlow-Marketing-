@@ -173,8 +173,7 @@ function headLines(id, org) {
   return [...wrap(`Title: ${a.title} (${code(id)})`, '- '),
     ...wrap(`Group: ${a.group}`, '- '),
     ...wrap(`You report to: ${boss}`, '- '),
-    ...wrap(`You manage: ${list(a.manages)}`, '- '),
-    `- Your pack: \`skills/${id}/SKILL.md\``];
+    ...wrap(`You manage: ${list(a.manages)}`, '- ')];
 }
 
 // The short head of the section: who, reports to, what the role makes
@@ -191,33 +190,7 @@ function summaryLines(id, data) {
   return lines;
 }
 
-// The pack router: where to look, own pack first. It leads the body.
-export function routerLines(id, shared) {
-  return ['## Pack router', '',
-    ...wrap(`Read \`skills/${id}/SKILL.md\` to its last line, match the task's`
-      + ' words to its Router lines, open the file that fits. Shared packs'
-      + ' (`skills/<name>/SKILL.md`), open when the task touches them:'
-      + ` ${codes(shared)}.`, ''), '',
-    ...wrap('Then open the playbook for this task type (the Router line'
-      + ' that names it) before any framework or checklist; frameworks'
-      + ' support a playbook, they do not replace it.', ''), '',
-    'For every task:',
-    ...wrap('Name the task type. Open its playbook now, even if you opened'
-      + ' it earlier in this session. Work its steps in order. Run its'
-      + ' quality gate and the owner rules against your answer. End the'
-      + ' answer with one line, `Opened for this task:`, listing the pack'
-      + ' files you opened for it.', '- '),
-    ...wrap('Before you state an exact value (a number, limit, date,'
-      + ' version, code, clause, field or role name, format detail), search'
-      + ' your pack and the shared packs for it; use the pack\'s value and'
-      + ' name the file. None there: say "not in the pack", mark it'
-      + ' unverified, or check it with a tool you have.', '- ')];
-}
-
 const HABITS = [
-  ['Read', 'Call `read` with the path alone, no offset or limit, one file a'
-    + ' call; read on past a cut. A search finds the place; reading is what'
-    + ' you rely on. Reopen for each new question.'],
   ['Sources', 'Use the facts of the brief and the signed sheets; the rest is'
     + ' "not known", with who is asked. Date a ranking or version, or'
     + ' drop it.'],
@@ -227,13 +200,12 @@ const HABITS = [
     + ' answer each. A recommendation: how tested, who pays, what is'
     + ' monitored.'],
   ['Before sending', 'Recompute each figure; check each recommendation'
-    + ' against your own stated rules and pack; tag or drop an unsourced'
-    + ' figure. Sources disagree: name it, say which governs and why, offer'
+    + ' against your own stated rules; tag or drop an unsourced figure.'
+    + ' Sources disagree: name it, say which governs and why, offer'
     + ' options.'],
-  ['Exact values', 'Before an exact value (number, limit, date, version,'
-    + ' code, clause, field or role name), search your pack and shared packs'
-    + ' for it; use theirs and name the file. None: "not in the pack",'
-    + ' unverified, or check with a tool.'],
+  ['Exact values', 'An exact value (number, limit, date, version, code,'
+    + ' clause, field or role name) comes from the task, a signed document'
+    + ' or a tool; none: say it is not known.'],
 ];
 
 // The habits that shape every answer; the long form is section 3a.

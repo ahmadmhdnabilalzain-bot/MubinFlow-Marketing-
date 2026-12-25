@@ -125,8 +125,6 @@ const HOST = rows("optional", [
     "Playwright's own"],
   ["CHROME_PATH", "Chromium that Lighthouse drives", "no vitals gate"],
   ["LIGHTHOUSE_BIN", "the Lighthouse command", "no vitals gate"],
-  ["RERANK_PYTHON", "Python of the knowledge reranker",
-    "searches keep word order only"],
   ["MARKETING_PAID_JOBS", "folder that records paid renders not yet "
     + "collected; on a disk that survives a restart",
     "a live host refuses paid renders"],

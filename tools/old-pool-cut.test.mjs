@@ -12,7 +12,8 @@ import { agentIds, poolGrams, poolHits, roadsIn, seatOf }
 const ROOT = path.resolve(import.meta.dirname, '..');
 const grams = poolGrams(ROOT);
 const tracked = execFileSync('git', ['ls-files', '-z', 'packages/runner/src',
-  'agents'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+  'agents'], { cwd: ROOT, encoding: 'utf8' }).split('\0')
+  .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 test('the 23 agents are all here', () => {
@@ -51,5 +52,5 @@ test('a planted link of each kind is caught', () => {
     assert.equal(roadsIn('x.ts', line).length, 1, line);
   }
   const passage = [...grams].find(() => true);
-  assert.ok(passage, 'the pool gave no passage to plant');
+  assert.equal(poolHits(grams, `You are a seat. ${passage}.`).length, 1);
 });

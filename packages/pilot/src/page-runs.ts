@@ -35,16 +35,13 @@ function attempt(a: Attempt, n: number, pictures: string[]): string {
       start.at)}.</p>${fold("The task as the agent was given it",
       verbatim(start.task))}` : "")
     + (end ? `<p>${end.turns} turns, ${end.seconds.toFixed(1)} seconds, `
-      + `${usd(end.costMicros)}.</p>${fold("Pack files read ("
-      + `${end.packFilesRead.length})`, verbatim(
-        end.packFilesRead.join("\n")))}` : "")
+      + `${usd(end.costMicros)}.</p>` : "")
     + `<p>${calls.length} tool calls.</p>${calls.map((c) =>
       tool(c, pictures)).join("")}`
     + (said.length ? fold("What the agent wrote between calls",
       said.map((m) => verbatim(m.text)).join("")) : "")
     + (start ? fold("Technical: system prompt, tools, limits",
-      kv({ tools: start.tools, skills: start.skills,
-        limits: start.limits }) + verbatim(start.system)) : "")
+      kv({ tools: start.tools, limits: start.limits }) + verbatim(start.system)) : "")
     + "</div>";
 }
 

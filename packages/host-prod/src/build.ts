@@ -30,7 +30,6 @@ import { buildConnectors, type Built } from "./connectors";
 import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
-import { searchPart } from "./search-part";
 import { healthPort } from "./health";
 import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
@@ -80,11 +79,6 @@ export type HostDeps = {
   /** For a test only: stands in for the model that reads a mail which
    * states a sum (5ca). The real host gives none. */
   mailReader?: MarketingMailReader;
-  /** What the knowledge search has on this machine (search-part.ts). */
-  search?: import("./search-part").SearchState;
-  /** Set by the real commands: a making or reviewing step stops when
-   * the knowledge search cannot run in full. */
-  strictSearch?: boolean;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -354,7 +348,6 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     tools: { ...toolParts(d, ports, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
-    ...(d.strictSearch ? { strictSearch: true } : {}),
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,
@@ -370,7 +363,6 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
-  searchPart(parts, d.search);
   return { finishing, operator, alerts, queue, terms, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },

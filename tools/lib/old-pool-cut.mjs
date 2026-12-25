@@ -6,10 +6,15 @@ import path from 'node:path';
 const PASSAGE = 8;
 /** Where the old pool lies. */
 export const POOL = ['skills', 'knowledge-index'];
-/** Texts that are not the old pool though a pack may quote them. */
-const OURS = ['LEDGER.md', 'org', 'clean-pool'];
+/** Texts that are not the old pool though a pack may quote them: the
+ * owner's rules, the org data, and the code that writes an agent's file
+ * (a pack's owner terms are copies of these, not their source). */
+const OURS = ['LEDGER.md', 'org', 'clean-pool', 'tools/lib',
+  'packages/contract/src', 'tools/build-agents.mjs'];
 
-const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+// a name in back ticks is an identifier, not a passage
+const words = (text) => text.replace(/`[^`\n]*`/g, ' ').toLowerCase()
+  .match(/[\p{L}\p{N}]+/gu) ?? [];
 
 function grams(text) {
   const w = words(text);
@@ -45,7 +50,12 @@ export function poolGrams(root) {
   return out;
 }
 
-export const poolHits = (held, text) => grams(text).filter((g) => held.has(g));
+/** Sentences the generator writes from the org data that a pack also
+ * happens to say. */
+const OUR_SENTENCES = new Set(['when the piece is a video signed off']);
+
+export const poolHits = (held, text) => grams(text)
+  .filter((g) => held.has(g) && !OUR_SENTENCES.has(g));
 
 export const agentIds = (root) => fs.readdirSync(path.join(root, 'agents'))
   .filter((id) => fs.existsSync(path.join(root, 'agents', id, 'agent.md')))

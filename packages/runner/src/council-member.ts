@@ -1,9 +1,9 @@
 // Council members on Claude. Rounds 1 to 3 go through the runner: the
 // member is one of the agency's own agents (`agents/<id>/agent.md`),
-// so its packs are reachable by `read`, and the intake and the notes
+// and the intake and the notes
 // reach it through the one tool a host answers (`artifact_read`), the
 // way work reaches an agent in a client job. Its last message is its
-// answer. The blind bench is a plain question with no packs: a judge
+// answer. The blind bench is a plain question: a judge
 // that holds none of the agency's habits.
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,7 +28,7 @@ import { PIN_ENV, pinned, takenFrom }
 import { cleanEnv } from "./env";
 import { heldStart }
   from "../../../tools/lib/no-live-model.mjs";
-import { serviceIds } from "./pack-scope";
+import { serviceIds } from "./services";
 import { createRunner } from "./runner";
 import { sdkSession } from "./sdk-session";
 import type { ModelSession, RunEvent } from "./types";
@@ -250,7 +250,6 @@ export function marketingClaudeCouncilMember(
         + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
       return { text: lastMessage(events),
         costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
-        filesRead: end?.kind === "end" ? end.packFilesRead : [],
         ...(end?.kind === "end" ? { units: runUnits(end.usage) } : {}),
       } as MarketingCouncilAnswer;
     },

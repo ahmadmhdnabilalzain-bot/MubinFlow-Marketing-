@@ -16,12 +16,12 @@ describe("the standards in a first message", () => {
   it("is in the maker's and the reviewer's, the same block", () => {
     const block = marketingStandardsFor("post", ROOT);
     for (const t of [make, review]) {
-      expect(buildFirstMessage(ROOT, t, "")).toContain(block);
+      expect(buildFirstMessage(ROOT, t)).toContain(block);
     }
   });
   it("is not in the task of a piece the judge does not score", () => {
     expect(standardsPreload(ROOT, TASK)).toBe("");
-    expect(buildFirstMessage(ROOT, TASK, "")).not.toContain("STANDARDS");
+    expect(buildFirstMessage(ROOT, TASK)).not.toContain("STANDARDS");
   });
 });
 
@@ -39,7 +39,7 @@ describe("the sector's guidelines reach the maker at run time (4ol)", () => {
   });
   it("gives the general guidelines only when the task has no sector",
     () => {
-      expect(buildFirstMessage(ROOT, make, "")).not.toContain(
+      expect(buildFirstMessage(ROOT, make)).not.toContain(
         sectorOf("food-drink"));
     });
 });
@@ -55,7 +55,7 @@ describe("a dental brief (4ol)", () => {
   it("carries the health guidelines and not the food-drink ones", () => {
     const sector = marketingBriefSector(marketingBriefFacts(dental as never));
     expect(sector).toBe("health");
-    const msg = buildFirstMessage(ROOT, { ...make, sector: sector! }, "");
+    const msg = buildFirstMessage(ROOT, { ...make, sector: sector! });
     for (const id of ids("health")) expect(msg).toContain(id);
     for (const id of ids("food-drink")) expect(msg).not.toContain(id);
   });

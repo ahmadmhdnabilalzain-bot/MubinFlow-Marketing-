@@ -121,8 +121,6 @@ own (its value); the part that uses it is "not connected" without it.
   Playwright's own.
 - `CHROME_PATH`: Chromium that Lighthouse drives. Without it: no vitals gate.
 - `LIGHTHOUSE_BIN`: the Lighthouse command. Without it: no vitals gate.
-- `RERANK_PYTHON`: Python of the knowledge reranker. Without it: searches keep
-  word order only.
 - `MARKETING_PAID_JOBS`: folder that records paid renders not yet collected;
   on a disk that survives a restart. Without it: a live host refuses paid
   renders.
