@@ -16,8 +16,16 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
-import { settle } from './talks.mjs';
+import { LATER, settle } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
+
+/** The reader's turn on a version: its own replies, as they came. With
+ * none (only our checks spoke) it has not acted, and the talk waits. */
+export function readerVerdict({ why, cold, heard }) {
+  const said = heard.filter((a) => a && a.unread === undefined);
+  return said.length ? { settled: !why.length && !cold.length,
+    words: said.map((a) => JSON.stringify(a)).join('\n') } : LATER;
+}
 
 export function judgingDoors(k) {
   const {
@@ -30,8 +38,12 @@ export function judgingDoors(k) {
   const look = (c, o, w, files) => door('social-stranger',
     'creative-director', c, o, () => withPiece(w,
       () => stranger({ w, files })));
-  const coldLook = async (c, o, w) => (stranger && lay
-    && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
+  const coldLook = async (c, o, w, heard) => {
+    if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
+    const reply = await look(c, o, w);
+    heard?.push(reply);
+    return strangerFaults(reply);
+  };
   // every script is read, a reel's and a story's too, and a reading
   // once given is not paid for again
   const reading = async (c, o, w, b) => {
@@ -90,13 +102,15 @@ export function judgingDoors(k) {
       if (stranger || buyer) why.push(...ideaFaults(cur.campaign,
         b.positioning, set), ...tourFaults(cur));
       let cold = [], read = null;
+      const heard = [];
       if (!why.length) {
         read = await buyerLook(c, o, cur, b);
-        cold = [...await coldLook(c, o, cur), ...buyerFaults(read)];
+        heard.push(read);
+        cold = [...await coldLook(c, o, cur, heard), ...buyerFaults(read)];
         if (cold.length && buyerNo(read)) noes++;
       }
       tried.push({ w: cur, why, cold });
-      return { why, cold, read, set };
+      return { why, cold, read, set, heard };
     };
     // a repair mends the piece, it does not swap the chosen idea, unless
     // the idea itself missed or the buyer said no twice
@@ -154,12 +168,7 @@ export function judgingDoors(k) {
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
-      read: async () => {
-        const all = [...view().why, ...view().cold];
-        // taken: the reader's own reply on this version, as it came
-        return { settled: !all.length, words: all.join('; ')
-          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
-      },
+      read: async () => readerVerdict(view()),
       again: async () => { await redo(); return words(); },
       ...bossTalk(talkSay(c, o)) });
   };
