@@ -103,13 +103,11 @@ export async function approvePlan(w: World, client: string, order: string) {
 }
 
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
-  (platform) => ({ platform, adAccount: null })), goal: "enquiries",
+  (platform) => ({ platform, adAccount: null })), goal: "visits",
 emirates: ["dubai", "sharjah"],
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
-monthlyAdBudgetAed: 18000, tier: null,
-destination: { kind: "instant-form", pageId: "100200300",
-  formId: "400500600", link: "https://bakery.example/enquire" } });
+monthlyAdBudgetAed: 18000, tier: null });
 
 const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "for families in Dubai"], ["goal", "Enquiries by message, AED 40 each"],
