@@ -154,7 +154,9 @@ function pictureMaker(step, deps) {
       refs: [ctx.model ?? null, ...refsKey(refs)] } },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
       `${id}-${q.step}`),
-    { config: deps.loop, render: async ({ plan, stage, planId }) => {
+    { config: deps.loop,
+      folder: { job: ctx.jobNumber, root: deps.jobsRoot },
+      render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const draft = promptOf(plan);
       const pic = await paid.render([id, stage, draft, ctx.model,

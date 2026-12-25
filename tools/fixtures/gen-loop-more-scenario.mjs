@@ -69,7 +69,8 @@ async function plan(title, config) {
       text: "Cot" }, { t: 2, picture: "room", voice: "A cot for every "
       + "night", text: "" }] });
   return { status: 200, body: JSON.stringify({ content: [{ text }] }) }; };
-  const w = liveWriter({ key: "k", direction: "d", post, loop: { config } });
+  const w = liveWriter({ key: "k", direction: "d", post, loop: { config },
+    folder: { dir: path.join(tmp, `plan-${title}`) } });
   const out = await w.write({ id: "r1", kind: "reel", durationS: 18,
     slides: null, language: "en", topic: "safe cots" }).catch((e) => e);
   say(`PLAN ${title}: model calls ${sent.join(",")}; ${out.hook
@@ -82,6 +83,7 @@ async function model3d(title, config) {
     `INT-more-3d-${title}`), 100);
   const r = await makeModel3d("a baby cot", `J-3d-${title}`, {
     service: "website", config,
+    folder: { dir: path.join(tmp, `3d-${title}`) },
     premake: unpausedGate(), ask: (a) => withUsage({ job: `INT-more-3d-${
       title}`, step: `model-3d-${a.step}`, role: "generation-specialist",
     service: "website" }, () => claudeAsk(a)),
