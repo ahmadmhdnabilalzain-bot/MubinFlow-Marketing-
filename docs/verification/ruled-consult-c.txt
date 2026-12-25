@@ -12,3 +12,7 @@ After: 4 pass, 0 fail.
 Approval, social, logo, strategy and film suites: 343 of 344 pass. The
 red (visual-flow-make, 'final seat returning it') is red without this
 change. Talk guard: same 48 finding lines before and after.
+
+Planted ruling (tools/talk-row.mjs from claude/w-review-loops-tools):
+PASS for chat-reply, loop-review, approval-consult (with this branch's
+files), and open-talk and ruled-ideas on core 90b123eb2e.
