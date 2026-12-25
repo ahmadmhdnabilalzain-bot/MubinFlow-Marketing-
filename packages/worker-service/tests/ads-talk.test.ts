@@ -35,6 +35,8 @@ function reader(ruling: "clear" | "stop" = "stop", dead = () => false) {
   return { read, asked };
 }
 
+const FORM = async () => ({ goal: "more walk-ins" });
+
 function door(versions: string[], read: PanelRead) {
   const r = rig();
   const notes: string[] = [];
@@ -42,7 +44,7 @@ function door(versions: string[], read: PanelRead) {
     async (_c, _o, _p, change) => {
       if (change) notes.push(`${change.from}: ${change.note}`);
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
-    }, read, () => START), () => START);
+    }, read, FORM, () => START), () => START);
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
   /** A person's "try again", put on the record. */
@@ -299,6 +301,7 @@ describe("the manager who rules on an ad", () => {
     await d.preview.show(C, ORDER, PLAN).catch(() => undefined);
     expect(seen.length).toBeGreaterThan(0);
     for (const part of ["sell more bread", "keep it warm, please", BAD,
+      "goal: more walk-ins",
       "The signed brief"]) {
       expect(seen[0]).toContain(part);
     }
