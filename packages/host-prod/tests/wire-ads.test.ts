@@ -3,7 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
   adsDoorsOf, adsFormStore, liftAds, metaInputsOf, wiringOf,
@@ -32,6 +32,10 @@ const ANSWER = JSON.stringify({ ads: [{ platform: "meta",
 /** A client with an ads order, its signed brief, and the order's job. */
 async function world() {
   const h = await host(await freshDb());
+  // the till sells only what is connected: the Zernio connector is on
+  Object.assign(h.config.vendors.zernio, { on: true, live: true,
+    keySecret: "k" });
+  vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
   const s = await hostServices(h).signup();
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:

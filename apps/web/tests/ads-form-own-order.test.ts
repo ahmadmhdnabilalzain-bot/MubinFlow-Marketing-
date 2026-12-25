@@ -31,7 +31,7 @@ function form(order: string) {
     // the destination the goal needs (the page, its form, the pixel)
     "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire",
-    "pixel-id": "700800900", "pixel-event": "PURCHASE" })) f.append(k, v);
+ })) f.append(k, v);
   return f;
 }
 async function run(f: FormData) {

@@ -30,7 +30,10 @@ const FORM_DESTINATION = { kind: "instant-form", pageId: "100200300",
 const fields = (goal: Goal, platforms: Platform[]) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
   goal, emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 6000, tier: null,
+  monthlyAdBudgetAed: 6000, tier: null, accounts: {
+    "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "linkedin-page": "107655573", "linkedin-admin": "yes",
+    "reddit-pixel": "yes", "reddit-profile": "yes" },
   ...(goal === "enquiries" || goal === "bookings"
     ? { destination: FORM_DESTINATION } : {}) });
 
@@ -44,7 +47,9 @@ const record = (goal: Goal, p: Platform): MarketingAdsForm => ({
 
 const deps = { business: async () => ({ name: "Demo Bakery",
   site: "https://bakery.example" }),
-address: async () => "https://files.example/a" } as unknown as
+address: async () => "https://files.example/a",
+shape: async () => ({ width: 1080, height: 1920, bytes: 1 }) } as
+unknown as
 ZernioPortDeps;
 
 /** Whether the platform's writer makes an ad for this goal. */

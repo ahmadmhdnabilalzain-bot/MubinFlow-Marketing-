@@ -3,11 +3,11 @@
 // times the client saves the form before payment. The record holds the
 // client's own ad budget apart from our fee, and no price (4ro).
 import {
-  MarketingAdsForm, parseMarketingAdsForm,
+  adsIdentityOf, MarketingAdsForm, parseMarketingAdsForm,
   type MarketingAdsForm as AdsForm,
 } from "@payroll/contract";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { pgKeyValue } from "./kv";
+import { pgKeyValue, pgRecords } from "./kv";
 
 export type AdsFormSaved = { ok: true; record: AdsForm }
 | { ok: false; code: "invalid" | "not-yours"; why: string };
@@ -51,7 +51,8 @@ AdsFormStore {
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
         package: { tier: i.tier, price: null },
-        ...(i.destination ? { destination: i.destination } : {}) });
+        ...(i.destination ? { destination: i.destination } : {}),
+        ...(i.accounts ? { accounts: i.accounts } : {}) });
       const body = JSON.stringify(record);
       // an order belongs to the client that opened it: the first save
       // claims it in one insert, so two clients cannot both open it
@@ -64,6 +65,9 @@ AdsFormStore {
           code: "not-yours", why: "this order is another client's" };
         await kv.put(order, body);
       }
+      // what the campaign writer reads for this order
+      await pgRecords(db, now).put("ads-identity", `${client}/${order}`,
+        adsIdentityOf(i.platforms.map((x) => x.platform), i.accounts));
       return { ok: true, record };
     },
   };
