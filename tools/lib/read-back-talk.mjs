@@ -4,7 +4,10 @@
 // account manager has confirmed it, or the manager above both has ruled
 // and both have it.
 import { onNewWork } from './talk-ruling.mjs';
-import { dataOf, modelOfSeat, seatTalk } from './talk-say.mjs';
+import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
+  from './talk-say.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { unsettled } from './talk-state.mjs';
 
 export const ASKER = 'account-manager';
 
@@ -22,6 +25,11 @@ const parse = (text) => {
 const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
   theAccountManagerSays: why })}` : task);
 
+/** The state a finished run filed, where its talk is still owed. */
+export const owedState = (r) => (r?.talks?.some(unsettled) && r.factsHash
+  ? { key: r.factsHash, talks: r.talks,
+    got: { summary: r.summary, facts: r.facts } } : {});
+
 /** `io`: { seat, system, task, actions, faults(got) -> what code finds
  * wrong with it, key }. `state`: { key, talks, got }, saved by
  * `deps.hold`, so a run that fails is taken up where it stopped. Returns
@@ -29,6 +37,11 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
 export async function pageTalk(io, deps, state) {
   // the page is read anew where the facts changed; the talks are kept
   state.talks ??= [];
+  const hold = () => deps.hold?.(state);
+  // the talk on file comes before the page: only its word is asked
+  await unfinished({ talks: state.talks, save: hold, order: io.order,
+    matter: 'read-back', of: (t) => t.channel === 'read-back',
+    material: () => state.got?.summary, ...ruleAndHave(sayOf(deps)) });
   // each change of facts is a new reading: its page is confirmed on its
   // own, also where the facts are ones seen before
   if (state.key !== io.key) Object.assign(state, { key: io.key,
@@ -41,7 +54,6 @@ export async function pageTalk(io, deps, state) {
       task: askedAgain(io.task, why) })).text);
     return got?.summary && got.facts ? got : undefined;
   };
-  const hold = () => deps.hold?.(state);
   state.got ??= await page('');
   if (!state.got) return {};
   await hold();
