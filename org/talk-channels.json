@@ -39,11 +39,12 @@
    "id": "hand-over",
    "road": "app",
    "gate": "app",
-   "built": false,
+   "built": true,
    "opener": "the receiver of a version",
    "answerer": "the maker of it",
    "confirm": "the receiver: received and usable, or a question back",
    "sites": [
+    "packages/marketing/src/marketing/services/talks-a.ts",
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts"
    ]

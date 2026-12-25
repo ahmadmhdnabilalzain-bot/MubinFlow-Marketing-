@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingConsultSteps, marketingTalkHold }
   from "../../../src/marketing";
-import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import { CLIENT, handOversOf, m2aRig, runFor } from "./m2a-kit";
 import { answer, asked, call, close, done, moveOf, Q, talkOf }
   from "./talk-kit";
 
@@ -121,6 +121,11 @@ async function walk(confirms: boolean) {
   let asked = false;
   const results: unknown[] = [];
   const r = await m2aRig({ script: (t) => {
+    // the hand-overs a task names are confirmed first
+    const handed = handOversOf(t);
+    if (handed.length > 0 && !t.todo.startsWith("You asked")) {
+      return { calls: handed } as never;
+    }
     if (t.artifact === "consult") {
       return { calls: [{ tool: "consult_answer", input: { client: CLIENT,
         consult: t.key, answer: "Warm." } }] } as never;
@@ -143,7 +148,8 @@ async function walk(confirms: boolean) {
     period: "2026-12-01-31d" });
   expect(w.ok).toBe(true);
   const l = await r.ports.store.list(CLIENT, "consult");
-  results.push(...(l.ok ? l.records.map((x) => x.record.state) : []));
+  results.push(...(l.ok ? l.records.filter((x) => x.record.channel
+    === "consult").map((x) => x.record.state) : []));
   return { r, states: results,
     hold: await marketingTalkHold(r.ports.store, CLIENT) };
 }
