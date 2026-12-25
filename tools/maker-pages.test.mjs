@@ -2,11 +2,16 @@
 // keeps reading that model's guide, no other step does, and nothing of
 // the old pool.
 import test from 'node:test';
+import { filmJudges, looksRealDoor, shotsLookMade }
+  from './lib/social-genfilm-people.mjs';
+import { tempDir } from './lib/cards-test-kit.mjs';
+import { generateWith } from './lib/gen-loop-ports.mjs';
+import { speakFilm } from './lib/social-genfilm-speech.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { doorOf } from './lib/usage.mjs';
+import { doorOf, gatedCommand, withUsage, writeCap } from './lib/usage.mjs';
 import { withActions, actionMap, ROOT } from './lib/actions.mjs';
 import { recordFaults, requiredGuides } from './lib/prompt-record.mjs';
 import { systemWith, messageOf } from './lib/prompt-cache.mjs';
@@ -135,3 +140,61 @@ test('a rule page whose check refuses the call is told to the call', () => {
     'docs/standards/ambition-copy.md'), 'utf8').trim().split('\n');
   assert.ok(text.includes(page.at(-1)));
 });
+
+test('the step that orders a spoken line reads ElevenLabs, words kept',
+  async () => {
+    const key = process.env.ELEVENLABS_API_KEY;
+    process.env.ELEVENLABS_API_KEY = 'test-only';
+    const line = 'The first tray is out at six.';
+    const seen = [];
+    const loop = (kind, prompt, build, more) => generateWith({ kind,
+      id: 'job:voice', service: 'social', madeBy: 'gateway', ...more,
+      task: prompt }, async (c) => {
+      seen.push(c.task);
+      throw new Error('seen enough');
+    }, { folder: { job: 'job', root: tempDir('voice-') } });
+    try {
+      await assert.rejects(speakFilm({ text: line, voice: 'v',
+        language: 'en' }, { o: { via: 'loop' }, loop }), /seen enough/);
+    } finally { process.env.ELEVENLABS_API_KEY = key ?? ''; }
+    assert.match(seen[0], /### from docs\/benchmarks\/makers\/sound-elev/);
+    assert.ok(seen[0].includes(line) && /Keep every word/.test(seen[0]));
+  });
+
+test('a film\'s judge reads the film model\'s guide, not the stills page',
+  async () => {
+    const root = tempDir('judge-');
+    const dir = path.join(root, 'internal', 'INT-judge');
+    fs.mkdirSync(dir, { recursive: true });
+    writeCap(dir, 1);
+    let got;
+    const send = (c) => gatedCommand({ provider: 'anthropic',
+      model: c.model, estimateUsd: 0.01 }, async (k) => {
+      got = k;
+      return { costUsd: 0.001, units: {}, requestId: 'r', text: '{}' };
+    });
+    const judge = (more) => withUsage({ job: 'INT-judge', root }, () =>
+      filmJudges({ job: 'INT-judge', dir: root, send }).ask({
+        channel: 'people-judge', step: 'judge', task: 'Judge.',
+        files: [], ...more }));
+    await judge({});
+    assert.ok(got.makerPages.some((f) => /video-happy-wan/.test(f)));
+    assert.ok(!got.makerPages.some((f) => /picture-/.test(f)), 'stills');
+    await judge({ renderModels: ['muse_video_2_0', 'kling-4'] });
+    assert.ok(got.makerPages.some((f) => /video-muse/.test(f)));
+    assert.ok(got.makerPages.some((f) => /video-kling/.test(f)));
+  });
+
+test('a shot is judged with the guide of the model it was made on',
+  async () => {
+    const asked = [];
+    const looks = looksRealDoor({ model: 'judge',
+      watch: async () => ({ youngest: 30, seen: ['a baker at the door'] }),
+      ask: async (c) => {
+        asked.push(c);
+        return { text: '{"believed": true}' };
+      } });
+    await shotsLookMade([{ id: 's1', file: import.meta.filename,
+      seconds: 4, model: 'kling-4' }], { looksReal: looks }).catch(() => {});
+    assert.deepEqual(asked[0].renderModels, ['kling-4']);
+  });

@@ -99,6 +99,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
         seen: await judges.watch(t.file) });
       const names = JSON.stringify(takes.map((t) => t.model));
       const r = await judges.ask({ channel: 'people-judge', step: 'judge',
+        renderModels: takes.map((t) => t.model),
         task: 'Judge the test take against the cast sheet and place in the '
           + 'pictures: face, light and acting. A viewer wrote what each '
           + 'model\'s take '

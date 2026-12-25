@@ -42,12 +42,15 @@ const manualsOf = (ids, map, root) => [...new Set(ids.flatMap((id) => {
  * once; `fixed` when the step's row chose them (they are cached). */
 export function makerPages(c, { order, root }) {
   const map = actionMap(root);
-  const model = c.renderModel ?? actionContext().model;
+  // a judge of takes from several models reads each one's page
+  const models = c.renderModels
+    ?? [c.renderModel ?? actionContext().model];
   const text = c.actionText ?? c.query ?? "";
   const ids = idsOf(c, order, root);
   const got = [];
-  for (const work of new Set(ids.map((id) => workOf(id, map))
-    .filter(Boolean))) {
+  const works = new Set(ids.map((id) => workOf(id, map)).filter(Boolean));
+  for (const [work, model] of [...works].flatMap((w) =>
+    models.map((m) => [w, m]))) {
     const made = model ?? craftMap(root).defaultModel[work.split("-")[0]];
     if (text.includes(markOf(work, made))) continue;
     try {
