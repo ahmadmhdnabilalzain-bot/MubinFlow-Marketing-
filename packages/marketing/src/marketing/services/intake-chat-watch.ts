@@ -44,7 +44,10 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   sold: string[] };
 export type MarketingWatchVerdict = { ok: boolean;
   /** The client has given up, or is too angry to be sold to. */
-  lost: boolean; reason: string };
+  lost: boolean; reason: string;
+  /** The watcher's own sentence on the reply it read; a rewrite is not
+   * confirmed without it. */
+  words: string };
 export type MarketingWatchNotice = { client: string; order: string;
   service: MarketingIntakeService; reason: string; turn: number };
 export type MarketingWatch = {

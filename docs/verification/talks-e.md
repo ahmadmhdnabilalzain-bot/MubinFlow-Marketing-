@@ -91,3 +91,40 @@ test and `review-seo-ads` pass, except one contract case
 export), and its `signs()` helper cannot settle an earlier reason on a
 second return. With both put right in a scratch copy only, all 18 of its
 tests pass, the three-return ones included.
+
+## The second number (2026-12-25)
+
+Three rounds, then the manager above both. Run through the real engine
+and the real card read; the seats are stand-ins, no paid call, so this
+is not a real-agent run.
+
+```
+engine: may the managing director decide in its place?
+  after 0 returns: wrong-actor
+  after 1 returns: wrong-actor
+  after 2 returns: wrong-actor
+  after 3 returns: yes
+
+the cards' last read, a writer that will not mend:
+  talk rule-read:card-b-1: confirmed
+    quality-reviewer ask
+    copywriter answer
+    quality-reviewer again
+    copywriter answer
+    quality-reviewer again
+    copywriter answer
+    quality-reviewer again
+    managing-director ruling
+    quality-reviewer confirm
+    copywriter confirm
+  cards dropped: 1; stand-in calls: 14
+```
+
+- Guard: `tools/rounds-one-number.test.mjs` fails on another number of
+  rounds or returns in packs, evals, standards or code.
+- The picture step's second read: `tools/picture-remake.test.mjs`.
+- Every caller of the fresh read wires its seat:
+  `tools/second-read-wiring.test.mjs`.
+- `readySteps` deleted with its scenario, test and filed output: it had
+  no caller in an order's flow.
+

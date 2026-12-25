@@ -3,6 +3,7 @@
 // No model call, no spend: nothing here imports a door. Prints what a
 // plan names: the shots, and the craft lines (CAM ids) it used with
 // each line's rule. Usage: node tools/craft-dry-run.mjs [--out file]
+import 'tsx';
 import fs from 'node:fs';
 import { filmRefusal, planShots, shotPrompt }
   from './lib/social-genfilm-plan.mjs';

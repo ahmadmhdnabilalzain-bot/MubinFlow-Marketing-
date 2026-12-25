@@ -12,6 +12,7 @@
 // comes back). Nothing is spent.
 //   node --import tsx tools/social-doors-live.mjs [file]
 // Writes the run to docs/verification/gs-social-doors.txt.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

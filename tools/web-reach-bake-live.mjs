@@ -3,6 +3,7 @@
 // with a concept that asks for bake blocks. The draft and the shader
 // are real Sonnet calls on the session (4us); the review is held (4ts).
 //   node --import tsx tools/web-reach-bake-live.mjs <out-dir> <a|b>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { emptyDir } from './live/empty-dir.mjs';

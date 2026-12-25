@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // lab/w-gap-props/scene-verdicts/<id>--r<round>.json.
 //   node --import tsx tools/scenes-judge.mjs --id <scene> [--round 1]
 //     [--seed n]
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

@@ -124,7 +124,7 @@ no 0 and a mean of at least 2.7.
 - 1: lists faults.
 - 2: lists faults and fix.
 - 3: severity (blocker, major, minor), reason for each, tokens not
-  raw values, state matrix, RTL table, max two rounds, acceptance
+  raw values, state matrix, RTL table, max three rounds, acceptance
   list and spec items the handoff should have held, decision log.
 
 ## Scenario B14

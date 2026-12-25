@@ -7,6 +7,7 @@
 // its call carries: the page shot at 390 and 1440 px, above the fold
 // and full. Writes the pictures and the record to the out dir.
 //   node --import tsx tools/seat-sees-website-live.mjs [out-dir]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildMaker } from './lib/website-build-maker.mjs';

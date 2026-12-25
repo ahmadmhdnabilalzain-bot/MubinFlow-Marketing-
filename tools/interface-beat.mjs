@@ -6,6 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // verdict goes to lab/w-gap-mcp/verdicts/<pair>.json.
 //   node --import tsx tools/interface-beat.mjs [--pair id] [--seed n]
 // MF_JOBS_ROOT defaults to lab/w-gap-mcp/jobs (job INT-interface-beat).
+import 'tsx';
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';

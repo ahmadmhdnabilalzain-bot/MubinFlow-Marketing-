@@ -1,5 +1,6 @@
 // Runs the real compare with the film bar (comparedWithBar): the judge's
 // talk with the maker, held over films and remakes.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

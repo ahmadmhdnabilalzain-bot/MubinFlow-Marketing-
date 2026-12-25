@@ -12,15 +12,15 @@ import { marketingToldCut } from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
+import { ownWords } from "./own-words";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
 
 export const ADS_TALKS = "ads-talk";
 const READER = "quality-reviewer", WRITER = "copywriter";
-/** The most a turn of a talk holds. */
 /** A turn holds 600; a longer one is told as cut. */
-const cut = (s: string) => marketingToldCut(s || "no words", 600);
+const cut = (s: string) => marketingToldCut(s, 600);
 
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[] };
@@ -38,6 +38,20 @@ const lost = (r: Read) => r.readings.some((x) => x.verdict === "failed");
 function moved(m: ReturnType<typeof marketingTalkAgain>): MarketingTalk {
   if (!m.ok) throw new Error(`the ads talk refused a move: ${m.why}`);
   return m.talk;
+}
+
+const whys = (r: Read) => r.readings.map((x) => x.why.trim())
+  .filter(Boolean).join("; ");
+
+/** The reader's reading of the rewrite, in its own words. */
+async function reread(o: AdsTalkRun, ad: AdsCreative) {
+  return ownWords(async () => {
+    const r = await readCreative(o.read, ad);
+    if (lost(r)) throw new Error("the reader of the ad gave no reading: "
+      + "its talk with the writer is not confirmed");
+    return r;
+  }, (r) => r.readings.some((x) => !x.clear && !x.why.trim()) ? ""
+    : whys(r), "the reader of the ad");
 }
 
 /** The writer's next version of one ad, its answer in the talk. */
@@ -68,13 +82,10 @@ async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
       state.creatives[n] = c;
       state.talks[i] = answered(t, c, at);
     } else {
-      const r = await readCreative(o.read, state.creatives[n]!);
-      if (lost(r)) throw new Error("the reader of the ad gave no reading: "
-        + "its talk with the writer is not confirmed");
+      const r = await reread(o, state.creatives[n]!);
       const open = points(r);
       t = moved(open ? marketingTalkAgain(t, t.asker, cut(open), at)
-        : marketingTalkConfirm(t, t.asker, cut(r.readings.map((x) =>
-          x.why).join("; ")), at));
+        : marketingTalkConfirm(t, t.asker, cut(whys(r)), at));
       state.talks[i] = t;
     }
     await save();
@@ -87,12 +98,12 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
   let t = state.talks[i]!;
   const at = o.now(), history = t.turns!.map((x) =>
     `${x.by} ${x.kind}: ${x.text}`).join("\n");
-  const seat = async (role: string, question: string) => {
+  const seat = (role: string, question: string) => ownWords(async () => {
     const r = await o.read({ role, question, material: history });
     if (r.verdict === "failed") throw new Error("the talk on the ad got "
       + "no answer: it is not confirmed");
     return r;
-  };
+  }, (r) => r.why, "the seat on the ad's talk");
   if (!t.turns!.some((x) => x.kind === "ruling")) {
     const r = await seat("You are the manager above the writer and the "
       + "reader of a paid ad. Your ruling is final.", "May the ad as last "

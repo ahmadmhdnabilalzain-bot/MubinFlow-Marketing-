@@ -8,7 +8,8 @@ import { marketingWatched }
 import { spendGates } from "../src/spend-gate";
 import { readWork } from "../src/work";
 
-const BAD = { ok: false, lost: false, reason: "it asks again" };
+const BAD = { ok: false, lost: false, reason: "it asks again",
+  words: "I have read it and this is my finding." };
 const AT = "2026-12-07T09:00:00.000Z";
 
 async function raised() {

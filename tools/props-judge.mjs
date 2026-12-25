@@ -11,6 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // Theirs: the viewer of the capture, cut from the desktop shot held in
 // the references clone. The verdict goes to
 // lab/w-gap-props/verdicts/<id>--r<round>.json, the answers beside it.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';

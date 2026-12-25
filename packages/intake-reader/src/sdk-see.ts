@@ -17,6 +17,8 @@ import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
+import { heldStart }
+  from "../../../tools/lib/no-live-model.mjs";
 
 type Block = Record<string, unknown>;
 
@@ -66,15 +68,17 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
     let text = ""; let cost = 0; let used = model;
     let units = claudeUnits({});
     try {
+      const env = cleanEnv(process.env, { HOME: home,
+        CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...PIN_ENV });
       const q = query({ prompt: once(r), options: { model,
         systemPrompt: sdkSystem(r.system), tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,
         abortController: abort,
         settings: { disableBundledSkills: true },
-        env: cleanEnv(process.env, { HOME: home,
-          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...PIN_ENV }),
-        ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+        env,
+        ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
+        ...heldStart(exe, env) } });
       for await (const m of q) {
         const x = m as Record<string, any>;
         if (x["type"] !== "result") continue;

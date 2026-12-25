@@ -1,5 +1,6 @@
 // Runs the real legalChanges for the site-legal channel: the Arabic
 // editor's proposed edit, read by the writer of the copy.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

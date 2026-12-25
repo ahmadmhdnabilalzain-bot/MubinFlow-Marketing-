@@ -142,7 +142,8 @@ function once(read: PanelRead): PanelRead {
     const k = JSON.stringify(q), had = kept.get(k);
     if (had) return { ...had, costMicros: 0 };
     const r = await read(q);
-    if (r.verdict !== "failed") kept.set(k, r);
+    // a wordless answer is not kept: it is asked for again
+    if (r.verdict !== "failed" && r.why.trim()) kept.set(k, r);
     return r;
   };
 }
