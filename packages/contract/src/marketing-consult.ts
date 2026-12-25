@@ -132,6 +132,12 @@ export const MarketingConsult = z.strictObject({
   noHold: z.literal(true).optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
+  /** The ruling's outcome: false, the maker acts on it first. */
+  stands: z.boolean().optional(),
+  /** When the maker acted on a ruling that did not stand. */
+  acted: Timestamp.optional(),
+  /** Work was handed over as the talk opened: a new version may be. */
+  handed: z.literal(true).optional(),
   answer: said.optional(),
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,

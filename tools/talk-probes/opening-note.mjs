@@ -2,7 +2,7 @@
 // opening, the director confirms or asks again.
 import 'tsx';
 import { counted } from './calls.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,7 +19,7 @@ async function run(settled) {
       text = JSON.stringify({ settled, words: settled ? 'accepted'
         : 'the room is missing' });
     }
-    if (c.task.startsWith('Two of our agents')) text = 'Keep the room.';
+    if (c.task.startsWith('Two of our agents')) text = ruled('Keep the room.');
     if (c.task.startsWith('Say whether you have')) {
       text = had('I keep the room.');
     }

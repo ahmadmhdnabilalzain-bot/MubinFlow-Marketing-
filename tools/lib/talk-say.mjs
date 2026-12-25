@@ -3,14 +3,13 @@
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
 import fs from 'node:fs';
-import { HAVE_ASK, keepJson, readKept, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, keepJson, readKept, settle } from './talks.mjs';
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
     + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
     + 'what you now do, or what is still open"}.',
-  rule: 'Rule on this talk: the two seats did not agree. Answer with '
-    + 'your decision in a few lines.',
+  rule: `Rule on this talk: the two seats did not agree. ${RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 

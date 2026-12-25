@@ -9,7 +9,7 @@ import path from 'node:path';
 import { runWire } from '../lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead,
@@ -32,7 +32,7 @@ async function run(takes) {
       text = JSON.stringify({ settled: takes(readings),
         words: takes(readings) ? 'taken' : 'give my lead back' });
     } else if (task.startsWith('Rule on this talk')) {
-      text = 'REJECT: the director\'s five stand.';
+      text = ruled('the director\'s five stand.', false);
     } else if (task.includes('THE COUNCIL')) {
       text = JSON.stringify({ concepts: five('Baked before the city') });
     }

@@ -1,5 +1,5 @@
 // The scratch order, seat and builder of the build-match step's tests.
-import { had } from './had-testkit.mjs';
+import { had, ruled } from './had-testkit.mjs';
 import './open-hold-for-tests.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,9 +32,9 @@ export function world(over = {}) {
 
 export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
   asked.push(q);
-  if (q.task.includes('"proceed"')) {
+  if (q.task.includes('"stands"')) {
     return { model: 'claude-opus-5-6', costUsd: 0,
-      text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+      text: ruled('My ruling.', proceed) };
   }
   if (q.task.includes('you have this ruling')) {
     return { model: 'claude-opus-5-6', costUsd: 0,

@@ -3,7 +3,8 @@
 // beside the words, never the words themselves.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAdjustmentReviewed, marketingIntakeJudged,
+  marketingAdjustmentReviewed, marketingIntakeAsked,
+  marketingIntakeJudged,
 } from "../../../src/marketing";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { ask, judge, make, maker, mkRig, reviewer } from "./mk-kit";
@@ -72,5 +73,47 @@ describe("the refusal of a paid attempt", () => {
     const [t] = await talks(r.ports.store, "attempt-judge");
     expect(spoken(t)).toEqual(["The light is cold."]);
     expect(events(t).join(" ")).toContain("prompt-fault");
+  });
+});
+
+describe("the manager's ruling on a draft brief", () => {
+  const at = { client: CLIENT, order: "ord-1",
+    at: "2026-12-26T09:00:00.000Z" };
+  const ruled = async (enough: boolean) => {
+    const r = await m2aRig();
+    const store = r.ports.store;
+    const ruler = {
+      rule: async () => ({ enough, words: "Name who it is for." }),
+      have: async () => ({ confirmed: true, words: "Understood." }) };
+    let j = { enough: false, held: null as string | null };
+    for (let n = 1; n <= 4; n += 1) {
+      await marketingIntakeAsked(store, { ...at, words: `Draft ${n}.` });
+      j = await marketingIntakeJudged(store, { ...at, enough: false,
+        gaps: ["no audience"], words: "Still none." }, ruler);
+    }
+    const talk = async () => (await talks(store, "intake-review"))[0];
+    return { store, j, talk };
+  };
+  it("files the ruling in the manager's words, with what stands",
+    async () => {
+      const yes = await ruled(true);
+      expect(yes.j).toEqual({ enough: true, held: null });
+      const t = await yes.talk();
+      expect(t.stands).toBe(true);
+      expect(t.turns.find((x: any) => x.kind === "ruling").text)
+        .toBe("Name who it is for.");
+    });
+  it("waits for the maker's own act where it does not stand", async () => {
+    const no = await ruled(false);
+    expect(no.j.enough).toBe(false);
+    expect(no.j.held).not.toBeNull();
+    expect((await marketingIntakeAsked(no.store, at)).silent).toBe(true);
+    const asked = await marketingIntakeAsked(no.store,
+      { ...at, words: "I named who it is for." });
+    expect(asked).toEqual({ open: ["Name who it is for."], silent: false });
+    expect((await no.talk()).acted).toBe(at.at);
+    const j = await marketingIntakeJudged(no.store, { ...at, enough: true,
+      gaps: [], words: "Named now." });
+    expect(j).toEqual({ enough: true, held: null });
   });
 });

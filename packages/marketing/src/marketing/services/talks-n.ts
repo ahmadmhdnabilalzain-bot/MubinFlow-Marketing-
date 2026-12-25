@@ -6,7 +6,8 @@
 // confirms or asks again; the third refusal goes up.
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
-  marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
+  marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
+  marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -68,7 +69,17 @@ export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
     at: string }): Promise<{ open: string[]; silent: boolean }> {
   const t = await kept(store, c.client, intakeId(c.client, c.order));
-  if (!t || t.state === "confirmed") return { open: [], silent: false };
+  if (!t) return { open: [], silent: false };
+  // ruled not to stand: the maker's words on what it did are its act
+  if (marketingTalkDue(t)) {
+    const words = c.words?.trim();
+    const acted = words
+      ? marketingTalkActed(t, { words: clip(words, 600) }, c.at) : null;
+    if (!acted?.ok) return { open: [], silent: true };
+    await save(store, acted.talk);
+    return { open: [t.answer!], silent: false };
+  }
+  if (t.state === "confirmed") return { open: [], silent: false };
   const asked = t.turns!.filter((x) => x.by === INTAKE_ASKS
     && (x.kind === "ask" || x.kind === "again")).at(-1);
   const next = marketingTalkMended(t, c.words ?? "", c.at);
@@ -99,19 +110,17 @@ export async function marketingIntakeJudged(store: MarketingStore,
   let enough = c.enough;
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
-    const got: { enough?: boolean } = {};
     const seats: MarketingTalkSeats = { have: ruler.have,
       rule: async (x) => {
         const r = await ruler.rule(x);
-        got.enough = r.enough;
-        return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
+        return { words: r.words, stands: r.enough };
       } };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
       const w = await save(store, x);
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
     });
-    // a ruling stored before this run is read from its own words
-    enough = got.enough ?? t.answer?.startsWith("Enough:") ?? false;
+    // a ruling stored before this run says whether the brief stands
+    enough = t.stands === true;
   }
   if (t) await save(store, t);
   const held = marketingTalkHeld([t]);
