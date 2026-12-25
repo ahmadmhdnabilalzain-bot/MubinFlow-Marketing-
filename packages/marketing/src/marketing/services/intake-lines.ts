@@ -9,12 +9,25 @@ import {
 import {
   MARKETING_YES_WORDS, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
+import {
+  marketingPathWords, marketingSaysNone, marketingServiceWaits,
+} from "./service-order";
+
+/** A line that a "none" cannot close: the service needs the thing. */
+export type MarketingIntakeAsked = MarketingIntakeQuestion
+  & { waitsFor?: string };
+
+const NOTHING = { logo: false, site: false };
 
 /** The line that records `field`, or none. */
-export const marketingIntakeLine = (service: MarketingIntakeService,
-  field: string): MarketingIntakeQuestion | undefined =>
-  marketingIntakeSet(service).stages.flatMap((s) => s.questions)
-    .find((q) => q.field === field);
+export function marketingIntakeLine(service: MarketingIntakeService,
+  field: string): MarketingIntakeAsked | undefined {
+  const q = marketingIntakeSet(service).stages.flatMap((s) => s.questions)
+    .find((x) => x.field === field);
+  return q && field === "logoFiles"
+    && marketingServiceWaits(service, NOTHING).includes("logo")
+    ? { ...q, waitsFor: service } : q;
+}
 
 const bare = (s: string) => s.normalize("NFC").toLowerCase()
   .replace(/[\s.!,?\u061b\u060c]+$/g, "").trim();
@@ -33,9 +46,14 @@ const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
 const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 
 /** Why this answer does not close the line; nothing when it does. */
-export function marketingLineRefusal(q: MarketingIntakeQuestion,
+export function marketingLineRefusal(q: MarketingIntakeAsked,
   value: string): string | undefined {
   const v = bare(value);
+  if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
+    return `"${q.field}" stays open. ${marketingPathWords([q.waitsFor],
+      NOTHING)} Tell the client this in plain words, keep every answer `
+      + "they have given, and start the logo questions now";
+  }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `

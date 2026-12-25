@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { expect } from "vitest";
 import { hostServices } from "../src";
+import { haveLogo } from "./logo-in-hand-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { readSocialForm, socialFormRecords, writeSocialForm }
   from "../src/social-form";
@@ -24,6 +25,7 @@ export async function world(opts: { brief?: boolean; pay?: boolean;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
   const s = await hostServices(h).signup();
+  await haveLogo(h);
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 12, owner: CLIENT, at });

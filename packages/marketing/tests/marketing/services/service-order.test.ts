@@ -1,5 +1,6 @@
 // What must exist before each service (LEDGER 4lu, 5dq): one table,
 // read by the talk, the list and the payment door.
+import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingIntakeLine, marketingLineRefusal,
@@ -61,7 +62,8 @@ describe("the talk, when the website is insisted on first", () => {
 type Rec = Record<string, unknown>;
 const store = (chats: Record<string, Rec>) => ({
   get: async (_c: string, kind: string, key: string) => {
-    const found = Object.entries(chats).find(([s]) => key.endsWith(s));
+    const found = Object.entries(chats).find(([s]) => key
+      === marketingChatKey("c", s as "website"));
     return kind === "intake-chat" && found
       ? { ok: true, record: found[1] } : { ok: false };
   },
