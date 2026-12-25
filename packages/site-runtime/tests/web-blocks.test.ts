@@ -1,14 +1,16 @@
 import { readdirSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import * as rt from "../src/index";
-// blocks the whole-site build hosts itself name "tools/web-runtime"
-import * as siteFilm from "../../../tools/lib/web-runtime/media/site-film";
-import { ADAPTERS } from "../../../tools/lib/web-runtime/registry.mjs";
 import {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
   type JsonSchema,
 } from "../src/web-blocks";
 import { WEB_B_BLOCKS } from "../src/web-b/catalogue";
+
+const REGISTRY = "../../../tools/lib/web-runtime/registry.mjs";
+const adapters = (await import(path.resolve(import.meta.dirname, REGISTRY)))
+  .ADAPTERS as Record<string, [string, string]>;
 
 const folders = readdirSync(new URL("../src/web-b", import.meta.url),
   { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
@@ -35,23 +37,25 @@ describe("the web-b descriptors", () => {
     }
   });
   it("every mount is an exported function and budgets are numbers", () => {
-    // where each block's mount is exported, by the package it names
-    const hosts: Record<string, unknown[]> = {
-      "@payroll/marketing-site-runtime": Object.values(rt)
-        .filter((v) => v && typeof v === "object"),
-      "tools/web-runtime": [siteFilm],
-    };
+    const all = Object.values(rt).filter((v) => v && typeof v === "object");
     for (const d of WEB_B_BLOCKS) {
-      const ok = (hosts[d.package] ?? []).some((ns) =>
-        typeof (ns as Record<string, unknown>)[d.mount] === "function");
+      // A block of the page runtime is mounted by its adapter there.
+      const ok = d.package === "tools/web-runtime"
+        ? adapters[d.id]?.[1] === d.mount
+        : all.some((ns) =>
+          typeof (ns as Record<string, unknown>)[d.mount] === "function");
       expect(ok, d.id).toBe(true);
       expect(typeof d.budget.gzipBytes).toBe("number");
     }
   });
-  it("a block the tool runtime hosts is the one it mounts", () => {
+  it("the adapter of a page runtime block is really exported", async () => {
     for (const d of WEB_B_BLOCKS) {
       if (d.package !== "tools/web-runtime") continue;
-      expect((ADAPTERS as Record<string, string[]>)[d.id]?.[1]).toBe(d.mount);
+      const file = path.resolve(import.meta.dirname, REGISTRY, "..",
+        adapters[d.id]![0]);
+      // by path: the typecheck of this package does not reach into tools/
+      const ns = await import(file) as Record<string, unknown>;
+      expect(typeof ns[d.mount], d.id).toBe("function");
     }
   });
   it("the package lists the same blocks as WEB_BLOCKS", () => {
