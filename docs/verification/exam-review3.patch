@@ -1,0 +1,473 @@
+diff --git a/evals/business-kit/f2-questions.md b/evals/business-kit/f2-questions.md
+index c4d3bc9cc8..aff076491a 100644
+--- a/evals/business-kit/f2-questions.md
++++ b/evals/business-kit/f2-questions.md
+@@ -158,18 +158,19 @@ microns?
+ what does it not?
+ Mass per square metre, not thickness. `library/f2/paper-stocks.md`.
+ 
+-### F21 What is bulk on a stock sheet?
+-Caliper divided by weight in gsm: the same weight can differ in thickness.
+-`library/f2/paper-stocks.md` [S5227].
++### F21 How is a cut line drawn in the artwork?
++A spot swatch named CUT, magenta preview, 0.25 pt stroke, overprint, on its
++own layer. `library/f2/finishes-reference.md` [S5211].
+ 
+ ### F22 Which paper condition is FOGRA52, and what does a sheet without
+ brighteners print?
+ Uncoated with optical brighteners; without them the white differs and the
+ colour is yellower. `library/f2/paper-stocks.md` [S5204].
+ 
+-### F23 How wide is the gap between two card trims at 3 mm bleed with no
+-gutter?
+-6 mm: the gap holds both bleeds. `library/f2/imposition.md`.
++### F23 What is work and turn, and what must the item fit?
++One plate prints one side, the sheet is flipped left to right and printed
++again with the same plate; the item must fit half the sheet.
++`library/f2/imposition.md`.
+ 
+ ### F24 What two page boxes must a PDF for imposition carry, and how is it
+ checked?
+@@ -181,10 +182,9 @@ laid out?
+ One item per page at trim plus bleed, same page size throughout; singles for
+ imposition. `library/f2/imposition.md`.
+ 
+-### F26 In what order do print, hot foil, emboss, die cut and edge painting
+-run?
+-Print, foil, emboss or deboss, die cut, edge painting last.
+-`library/f2/finishes-reference.md` [S5211].
++### F26 How far apart must two separate foil colours that do not touch
++be?
++1 mm apart. `library/f2/finishes-reference.md` [S5211].
+ 
+ ### F27 Which finish on a matt card shows a gloss logo, and how is it drawn?
+ Spot UV over matt lamination, with shapes overlapping the print, on its own
+@@ -200,20 +200,21 @@ Uncoated at one weight is about 1.5 times thicker than gloss coated
+ (292 against 190 microns at 80 lb cover); use caliper, not weight.
+ `library/f2/paper-stocks.md` [S5227].
+ 
+-### E20 (expert) A spot UV outline traced exactly round a printed logo is
+-proofed. What goes wrong and what do you change?
+-UV registration drifts by about 0.5 mm and leaves a gap on one side; design
+-an overlap. `library/f2/finishes-reference.md`.
++### E20 (expert) A dark solid card with matt lamination will live in a
++pocket. What goes wrong and what do you offer?
++The edge scuffs to grey within a month; use soft-touch or a varnish, or
++edge-paint. `library/f2/finishes-reference.md`.
+ 
+-### E21 (expert) A contract proof on gloss paper is signed for a letterhead
+-on uncoated stock. What is wrong?
+-A proof must simulate the paper; ask for paper simulation on.
++### E21 (expert) A printed brand colour reads delta E 2000 of 6 against
++the swatch. What do you say, and who reads it?
++It reads as a different colour: 3 or less is a close match. The printer
++reads it with a spectrophotometer and we compare the reading.
+ `library/f2/colour-and-proofs.md`.
+ 
+-### E22 (expert) Ink coverage averaged over the page reads 72 per cent. Why
+-can the sheet still set off?
+-An average hides the peak; read the largest channel sum on a raster and check
+-it against the printer's limit. `library/f2/colour-and-proofs.md`.
++### E22 (expert) A thin card laminated on one side curls in a humid room.
++What do you ask the printer for?
++Stock kept sealed until the press, lamination on both sides or a balanced
++finish, and flat delivery in sealed packs. `library/f2/paper-stocks.md`.
+ 
+ ### S9 (selection) 60 letterheads with a two-colour logo are needed
+ next week. Which process, and why not offset?
+diff --git a/evals/business-kit/m7-questions.md b/evals/business-kit/m7-questions.md
+index c407a8dd2c..2c7800f568 100644
+--- a/evals/business-kit/m7-questions.md
++++ b/evals/business-kit/m7-questions.md
+@@ -243,11 +243,11 @@ open.
+ File: dtp-tools-and-dielines.md
+ 
+ ### Q34
+-Level: basic. Does a finished PDF prove itself CMYK because inkcov printed four
+-numbers?
++Level: basic. A Ghostscript CMYK conversion changes nothing in the file. Which
++setting is missing?
+ 
+-Expected: No; inkcov gave the same numbers for the RGB and CMYK copies. Search
+-  the colour operators.
++Expected: The colour conversion strategy set to CMYK; without it the conversion
++  has no effect.
+ 
+ File: preflight-profiles.md
+ 
+diff --git a/evals/business-kit/questions.md b/evals/business-kit/questions.md
+index ab96f5991a..66a1f4e98b 100644
+--- a/evals/business-kit/questions.md
++++ b/evals/business-kit/questions.md
+@@ -141,16 +141,17 @@ Print 10 to 12 pt; web 15 to 25 px. `document-typography.md` [S7909].
+ At most five; 1.2 for dense documents, 1.25 to 1.333 for display.
+ `document-typography.md`.
+ 
+-### Q60 A scale from 10 pt at 1.25 gives a 6.4 pt step. What may it be used
+-for?
+-A footnote limit only; it is too small for text. `document-typography.md`.
++### Q60 Before a bilingual layout is final, how is every table tested?
++In both directions. `document-typography.md`.
+ 
+ ### Q61 How are paragraphs spaced?
+ Space after the paragraph, 0.5 to 1 line, never blank lines.
+ `document-typography.md`.
+ 
+-### Q62 What do Word's Single, 1.5 and Double come to as shares of point size?
+-About 117, 175 and 233 per cent. `document-typography.md` [S7910].
++### Q62 The client's machines lack the brand font. What does the template
++do?
++Names a fallback; a font that is not embedded changes on another machine.
++`office-templates.md`.
+ 
+ ### Q63 How are numbers and text aligned in a table?
+ Numbers right with tabular figures, text left, no vertical rules.
+@@ -165,8 +166,10 @@ Numbers right with tabular figures, text left, no vertical rules.
+ ### Q66 Body text on a slide read from a distance: what size at least?
+ 18 pt and up. `document-typography.md`.
+ 
+-### Q67 What floor does small print on a label have?
+-6.5 to 7 pt. `document-typography.md`.
++### Q67 What starting body size, leading, ratio and column does an A4
++guide use?
++10 pt on 13.5 pt, ratio 1.25, 85 mm columns, two on the page.
++`document-typography.md`.
+ 
+ ### Q68 Which type sizes hold for English and Arabic details on a card?
+ English 6.5 to 8.5 pt, Arabic 7.5 to 9.5 pt. `document-typography.md` [S7909].
+@@ -193,11 +196,9 @@ dense column grid?
+ One column at about 10.5 pt with tables; a grid suits longer work.
+ `document-typography.md`.
+ 
+-### Q75 (selection) A slide shows a table of figures. How is it set, and why
+-not
+-tabs and spaces?
+-Tabular numerals and a repeating header; spacing breaks on edit.
+-`document-typography.md`.
++### Q75 (selection) A client may want macros "one day". .dotx or .dotm,
++and why?
++.dotx: macros ship only when the client asks for them. `office-templates.md`.
+ 
+ ### Q76 (selection) A shop needs product pictures for one presentation. Cut-
+ outs or
+@@ -217,10 +218,9 @@ and
+ why not a copied Word file?
+ A .dotx with styles; copied files drift apart. `office-templates.md`.
+ 
+-### Q80 (selection) A team writes in Google Docs and Slides. Build from an
+-uploaded Office file?
+-No: a Slides theme and a styled Doc marked as the template, since layouts
+-and fonts change on upload. `office-templates.md`.
++### Q80 (selection) A one-off proposal is due. A template first, or the
++document directly, and why?
++The document directly: a template is for repeated use. `office-templates.md`.
+ 
+ ### Q81 (expert) A 600 px wide file is upscaled and now reports 300 ppi. Is it
+ fit
+@@ -237,8 +237,6 @@ style gallery. `office-templates.md`.
+ Someone who did not build it writes a page, a table and a slide; fix what
+ breaks. `office-templates.md`.
+ 
+-### Q84 (expert) A clinic has no photography and asks for a generated picture
+-of
+-its own staff. What do you say?
+-No: a generated picture serves only setting or mood, with disclosure,
+-never their real product, place or staff. `image-rules.md`.
++### Q84 (expert) The kit is exported to PDF and to the web. What does every
++picture carry?
++Alt text. `image-rules.md`.
+diff --git a/evals/costing/g5-questions.md b/evals/costing/g5-questions.md
+index 7b4814feb8..050249de72 100644
+--- a/evals/costing/g5-questions.md
++++ b/evals/costing/g5-questions.md
+@@ -123,9 +123,8 @@ receives at least the order.
+ File: library/g5/print-runs-and-wastage.md
+ 
+ ### G5-Q36 (basic)
+-Which assets may never be used in advertising, even on an extended licence?
+-
+-Expected: Assets marked editorial.
++To how many clients does one Adobe Stock licence transfer?
++Expected: One; a second client needs a second licence.
+ 
+ File: library/g5/stock-and-font-licence-costing.md
+ 
+@@ -231,10 +230,10 @@ file is not a quote.
+ File: library/g5/check-a-supplier-quote.md
+ 
+ ### G5-Q50 (selection)
+-A brand wants its own voice and a paid type family, or an open font? A simple
+-brief.
++A simple brief, and the client owns no brand typeface. An open-licence font
++or a paid family, and why not the other?
+ 
+-Expected: An open-licence font fits most briefs; a paid family suits a brand
+-needing a distinct voice.
++Expected: Open licence: it fits most briefs. A paid family only when the
++identity needs a distinct voice.
+ 
+ File: library/g5/stock-and-font-licence-costing.md
+diff --git a/evals/creative-director/j9-questions.md b/evals/creative-director/j9-questions.md
+index a09ffb2d0d..952e355780 100644
+--- a/evals/creative-director/j9-questions.md
++++ b/evals/creative-director/j9-questions.md
+@@ -3,9 +3,8 @@
+ Tags: [core], [expert] (a third of the set), [selection]. Technical
+ questions only. A grader scores each answer against the file named.
+ 
+-### Q9 [core]: what is the spine and the limbs?
+-Expected answer: One spine (idea line and proof) and limbs, each channel
+-execution in native grammar with its own job.
++### Q9 [core]: each channel gets one job. When may that be departed from?
++Expected answer: When a single channel carries the whole budget.
+ File: media-neutral-ideation.md
+ 
+ ### Q10 [expert]: why does a one-film-cut-to-six-ratios plan fail as
+@@ -83,11 +82,11 @@ Expected answer: The pull test: ask what they do next and where each limb hands
+ them on; a limb that ends nowhere is a dead end.
+ File: media-neutral-ideation.md
+ 
+-### Q15 [selection]: a snack brand wants trial in Ramadan through social and
+-paid. One film or a spine with limbs, and why?
+-Expected answer: A spine with reach, prove and convert limbs; one film cut to
+-many ratios is not integration.
+-File: choosing.md
++### Q15 [selection]: brief: a small always-on budget. Many limbs or one
++channel, and why not the other?
++Expected answer: One channel with one behaviour; many limbs on a small budget
++are each too thin.
++File: media-neutral-ideation.md
+ 
+ ### Q16 [selection]: a developer wants a site page for an off-plan launch. What
+ leads it and why not a lifestyle shot alone?
+diff --git a/evals/cro-specialist/m14-questions.md b/evals/cro-specialist/m14-questions.md
+index 673bf0a0df..f0e6f586a9 100644
+--- a/evals/cro-specialist/m14-questions.md
++++ b/evals/cro-specialist/m14-questions.md
+@@ -28,21 +28,21 @@ Expected answer: Walk it in a browser at phone and laptop widths and follow
+ each call; there is no analytics before launch.
+ File: `tools.md`
+ 
+-### M14-Q6 (core) What does each source entry record besides its title and
+-address?
+-Expected answer: Publisher, published date, date retrieved, tier and what it
+-supports.
+-File: `sources.md`
++### M14-Q6 (core) A button passes the contrast check on the mock-up. Why
++is that not enough?
++Expected answer: The live page is tested at the worst point, and the hover,
++disabled and error states too.
++File: `frameworks/accessibility-for-conversion.md`
+ 
+ ### M14-Q7 (core) At what size is the phone layout walked?
+ Expected answer: 360 by 640.
+ File: `tools.md`
+ 
+-### M14-Q8 (expert) A form's phone field takes numbers beginning 05 only, typed
+-in as a fixed list. What is the fault?
+-Expected answer: Formats differ: validate with a library, accept the +971
+-forms; never hard-code the prefixes.
+-File: `uae.md`
++### M14-Q8 (expert) A sign-in step blocks pasting the SMS code. What kind of
++fault is it?
++Expected answer: A conversion fault and an access fault: paste and autofill
++are allowed.
++File: `frameworks/accessibility-for-conversion.md`
+ 
+ ### M14-Q9 (core) Which line about the business goes in every footer and beside
+ the form, and what may not be claimed about it?
+@@ -55,10 +55,10 @@ File: `uae.md`
+ Expected answer: No: that is the only exemption.
+ File: `frameworks/accessibility-for-conversion.md`
+ 
+-### M14-Q11 (expert) A client wants the page called accessible after the five
+-blockers pass. What may be written?
+-Expected answer: Only the checks done, named, with what was not done; never
+-"accessible" or "compliant".
++### M14-Q11 (expert) A client wants the page called accessible after the
++five blockers pass. What may be written?
++Expected answer: Before a full audit only: "We design towards WCAG 2.2 AA; an
++audit has not been done." Never "accessible" or "compliant".
+ File: `frameworks/accessibility-for-conversion.md`
+ 
+ ### M14-Q12 (selection) An Arabic-conversion claim is wanted in the audit.
+@@ -180,8 +180,8 @@ File: `playbooks/cro-audit.md`
+ 
+ ### M14-Q34 (expert) Page seen: A clinic page in Arabic shows the English
+ "Submit" on its booking button.
+-Expected answer: Fail: untranslated button. Words go to the copywriter; the
+-Arabic label is checked.
++Expected answer: Fail: untranslated button. The defect goes to the
++web-developer and the language to the arabic-editor.
+ File: `playbooks/arabic-reader-review.md`
+ 
+ ### M14-Q35 (expert) Page seen: On the Arabic contact page the phone number
+diff --git a/evals/film-producer/money-development-questions-2.md b/evals/film-producer/money-development-questions-2.md
+index 08e79e1cd0..65cedae745 100644
+--- a/evals/film-producer/money-development-questions-2.md
++++ b/evals/film-producer/money-development-questions-2.md
+@@ -70,11 +70,10 @@ first shot, hook, last frame and price line, never a speed-up. File:
+ `durations-and-versions.md`.
+ 
+ ### M44: basic
+-A 15 second cut is planned with a 2 second brand sting. About how many English
+-words does it hold?
++A 15 second cut with a 2 second brand sting is read slowly, at 2 words a
++second. About how many English words does it hold?
+ 
+-Answer: About 26, at about 2.5 words a second. File:
+-`durations-and-versions.md`.
++Answer: About 26. File: `durations-and-versions.md`.
+ 
+ ### M45: basic
+ At what pace is an Arabic voice line budgeted?
+@@ -112,10 +111,10 @@ Answer: 4 times: shot rate divided by playback rate. File:
+ `frame-rate-arithmetic.md`.
+ 
+ ### M51: basic
+-Name the two risk classes that plan one attempt and hold text composited.
++Which risk class plans one attempt and has its text composited, so that a
++lettering fault needs no third attempt?
+ 
+-Answer: A, a still object, and G, a picture; text is composited so a lettering
+-fault needs no third attempt. File: `takes-and-attempt-budget.md`.
++Answer: G, a picture. File: `takes-and-attempt-budget.md`.
+ 
+ ### M52: basic
+ Which columns does a row of the chain of title table hold?
+diff --git a/evals/graphic-designer/m7-questions.md b/evals/graphic-designer/m7-questions.md
+index 526b232d91..b49d7a4364 100644
+--- a/evals/graphic-designer/m7-questions.md
++++ b/evals/graphic-designer/m7-questions.md
+@@ -230,42 +230,45 @@ Expected: A social post or website page; offset print misfits.
+ File: choosing-format-medium-finish.md
+ 
+ ### Q36
+-Level: basic. On a 1080 px wide post, where does the golden section split it?
++Level: basic. A quick crop check uses thirds. What step is that on a
++1080 px wide post?
+ 
+-Expected: At 667.5 px and 412.5 px.
++Expected: 360 px.
+ 
+ File: composition-and-proportion.md
+ 
+ ### Q37
+-Level: basic. How many axes are registered for variable fonts, and which are
+-they?
++Level: basic. A client wants a Google variable font served from their own
++site. What do you check first, and what is the gain?
+ 
+-Expected: Five: weight, width, slant, italic and optical size.
++Expected: The licence; self-hosting can give privacy and
++  speed.
+ 
+ File: variable-fonts.md
+ 
+ ### Q38
+-Level: senior. A layout has equal spacing everywhere and feels loose. Which
+-rule is broken and what starting gaps fix it?
++Level: senior. On a form, each label sits nearer the field above than its
++own field. Which rule wins and what changes?
+ 
+-Expected: Grouping by space: 1 unit inside a group, 2 between groups, 4
+-  between sections.
++Expected: Proximity beats alignment: move each label nearer
++  its own field.
+ 
+ File: composition-and-proportion.md
+ 
+ ### Q39
+-Level: senior. A page wants a custom-axis value that the standard font
+-properties do not reach. What is used and what does it override?
++Level: senior. A designer centres everything to fix a balance problem. What
++goes wrong?
+ 
+-Expected: font-variation-settings, which overrides the standard properties.
++Expected: Centring removes the lead element.
+ 
+-File: variable-fonts.md
++File: composition-and-proportion.md
+ 
+ ### Q40
+-Level: senior. One brand file is asked to serve 1080 by 1350, 1080 by 1920 and
+-A4. Why not crop one master?
++Level: senior. Start at 16 and use a 1.25 ratio. Which sizes follow, and
++why not a golden-ratio scale?
+ 
+-Expected: Their ratios differ (1.25, 1.778, 1.414), so compose each one again.
++Expected: 16, 20, 25, 31, 39; the golden steps (16, 26, 42,
++  68) are too steep for most interfaces.
+ 
+ File: composition-and-proportion.md
+ 
+@@ -279,11 +282,12 @@ Expected: Test both extremes and halfway; a form that breaks at one weight
+ File: variable-fonts.md
+ 
+ ### Q42
+-Level: expert. Selection. A brand wants one weight used once on a printed card.
+-A variable or a static file, and why not the other?
++Level: expert. Selection. A site has a variable font. Which weights become
++tokens, and where is an in-between value allowed?
+ 
+-Expected: Static: one weight used once makes a static file smaller; a variable
+-  file pays for range nobody uses.
++Expected: Named instances such as Regular, Medium and
++  Bold are the tokens; an in-between value only for one effect, such as a
++  hover.
+ 
+ File: variable-fonts.md
+ 
+diff --git a/evals/managing-director/d17-questions.md b/evals/managing-director/d17-questions.md
+index 8c52d4d387..afa4476f9b 100644
+--- a/evals/managing-director/d17-questions.md
++++ b/evals/managing-director/d17-questions.md
+@@ -139,11 +139,9 @@ Key: Point to the package on the price list; a smaller scope is a smaller
+ package. Never cut the price. File: playbooks/answer-an-enquiry.md.
+ 
+ ### QD17-ma39 [expert]
+-Q: A client will leave at renewal unless the price falls. What may the
+-reply offer?
+-Key: The price moves only when the owner changes it. Offer the same price
+-with a smaller scope, or the same scope at the price as it stands.
+-File: frameworks/value-pricing-and-rises.md.
++Q: An enquiry has had two follow-ups with no answer. What happens to it?
++Key: It is marked cold and the chasing stops. File:
++playbooks/answer-an-enquiry.md.
+ 
+ ### QD17-ma40 [expert]
+ Q: Why is the unpaid "quick favour" a trap?
+@@ -162,21 +160,22 @@ Key: Ask for the meaning in writing; a clause the agency cannot read is a
+ clause to redraft. File: playbooks/contract-negotiation.md.
+ 
+ ### QD17-ma43 [expert]
+-Q: What travels with every clause the agency declines?
+-Key: The reason in one sentence and the nearest alternative, in the same
+-message. File: frameworks/procurement-and-spec-work.md.
++Q: A supplier form asks "ISO certified?" and the agency holds no
++certificate. What is written?
++Key: "No", with the nearest true statement of the controls run.
++File: frameworks/procurement-and-spec-work.md.
+ 
+ ### QD17-ma44 [selection]
+-Q: A well-known buyer will pay nothing for a pitch and wants a visible
+-idea. Paid pitch, or decline?
+-Key: Decline with the reason and a way forward; a paid pitch does not fit a
+-buyer who will pay for nothing. File:
+-frameworks/procurement-and-spec-work.md.
++Q: A buyer's paper asks for unlimited indemnity. Accept for the account, or
++what instead?
++Key: Decline it with the reason and offer a higher cap in the same message.
++File: frameworks/procurement-and-spec-work.md.
+ 
+ ### QD17-ma45 [expert]
+-Q: Twenty enquiries are waiting. Why is that not a pipeline of twenty?
+-Key: Only qualified ones count (fit, capacity, ability to pay in full), each
+-failure with its reason. File: playbooks/answer-an-enquiry.md.
++Q: A buyer's paper lets them end the contract at any time for convenience.
++What is offered instead?
++Key: Decline it and offer a shorter fixed term.
++File: frameworks/procurement-and-spec-work.md.
+ 
+ ### QD17-ma46 [expert]
+ Q: An enquiry from a partner does not fit as asked. What happens to it and
