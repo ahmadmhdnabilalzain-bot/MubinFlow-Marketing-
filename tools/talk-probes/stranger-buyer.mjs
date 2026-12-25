@@ -33,11 +33,17 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 
 // recorded stand-ins: the buyer's answer, a mend of the writer, one line
 // for a ruling; `lost` fails the writer, as a run that dies would
-async function run({ takes, lost }) {
+/** The director's own reply on a version, by what it was shown. */
+const director = (task) => JSON.stringify(task.includes('"faults":[]')
+  ? { settled: true, words: 'I take it.' }
+  : { settled: false, words: 'Say who it is for.' });
+
+export async function run({ takes, lost, stands = true, sent = [] }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-talk-'));
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   let reads = 0;
-  const writer = async (_b, was) => {
+  const writer = async (_b, was, to) => {
+    sent.push([to].flat().join(' '));
     if (lost) throw new Error('the writer run failed');
     return { ...was, caption: { en: `${was.caption.en} ` } };
   };
@@ -51,8 +57,11 @@ async function run({ takes, lost }) {
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
-    talkSay: () => counted(async (_role, step) => (step === 'have'
-      ? had('I have the ruling.') : ruled('The second version goes.'))) });
+    talkSay: () => counted(async (_role, step, task) => {
+      if (step === 'read') return director(task);
+      return step === 'have' ? had('I have the ruling.')
+        : ruled('The second version goes.', stands);
+    }) });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks };
 }

@@ -1,6 +1,7 @@
 // 4zd: the opening piece stands on the main contrast and opens on the
 // buyer at work; what the client refused does not come back; a buyer who
 // does not see their business sends it back to the ideas.
+import { readingSeat } from './lib/had-testkit.mjs';
 import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -115,6 +116,7 @@ test('a buyer who does not see their business sends it to the ideas',
         revise: async (_b, p, why) => { calls.push(why);
           return { ...p, caption: { en: 'Typed once, done.' } }; } },
       stranger: async () => null,
+      talkSeat: readingSeat,
       buyer: async () => (reads++ ? null : { myBusiness: false }),
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
@@ -164,6 +166,7 @@ test('a repair is told to keep the chosen idea', async () => {
     agents: { write: async () => [post], seat: async () => ({ ok: true }),
       repair: async (_b, p, r) => { why = r; return p; } },
     stranger: async () => null,
+    talkSeat: readingSeat,
     buyer: async () => (reads++ ? null : { memorable: false }),
     ideas: async () => 'CHOSEN IDEA',
     pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
@@ -225,6 +228,7 @@ test('the words kept after the last repair are read by the buyer too',
         repair: async (_b, p) => ({ ...p, caption: {
           en: `${p.caption.en} More.` } }), revise: async (_b, p) => p },
       stranger: async () => null,
+      talkSeat: readingSeat,
       buyer: async () => (reads++, { memorable: false }),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
       standIns: true });

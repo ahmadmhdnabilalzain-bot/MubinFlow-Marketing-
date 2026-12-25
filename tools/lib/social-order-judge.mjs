@@ -17,7 +17,8 @@ import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
 import { settle } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { nextTalkId } from './talk-seat.mjs';
+import { readerTalk } from './social-reader-talk.mjs';
 
 export function judgingDoors(k) {
   const {
@@ -100,7 +101,7 @@ export function judgingDoors(k) {
     };
     // a repair mends the piece, it does not swap the chosen idea, unless
     // the idea itself missed or the buyer said no twice
-    const mend = async (j, tries) => {
+    const mend = async (j, tries, ruled) => {
       const keep0 = idea;
       let anew = '';
       if (!locked && (backToIdeas(j.read) || noes >= 2)) {
@@ -108,7 +109,7 @@ export function judgingDoors(k) {
           kind: cur.kind, passed: cur.campaign?.idea });
         if (anew) idea = anew;
       }
-      const all = [...j.why, ...j.cold];
+      const all = [...j.why, ...j.cold, ...ruled ? [ruled] : []];
       const to = anew ? `That idea is over (${all.join('; ')}). ${anew}`
         : [...all.map((x) => `design: ${x}`), ...(keep0 ? ['Keep this '
           + `idea, its scene and its cover line: ${keep0}`] : [])];
@@ -130,13 +131,13 @@ export function judgingDoors(k) {
     // what a reader faults is a talk with the writer, ended only by the
     // reader taking a version or by the ruling of the manager above both
     if (j.cold.length) {
-      await readerTalk({ c, o, id, shown: () => cur,
+      const say = talkSay(c, o);
+      await readerTalk({ ...talksOf(c, o), say, id, shown: () => cur,
         view: () => j,
-        redo: async () => {
+        redo: async (ruled) => {
           // an unreadable buyer is no reason to write again
-          if (!(j.read?.unread !== undefined && j.cold.length === 1)) {
-            await mend(j, tries++);
-          }
+          if (ruled || !(j.read?.unread !== undefined
+            && j.cold.length === 1)) await mend(j, tries++, ruled);
           j = await judge();
         } });
     }
@@ -145,23 +146,6 @@ export function judgingDoors(k) {
       things: j.set.things, passed: j.set.passed });
     filed(c, o, { piece: id, left: best.left });
     return best;
-  };
-  const readerTalk = ({ c, o, id, shown, view, redo }) => {
-    const { talks, save } = talksOf(c, o);
-    const words = () => JSON.stringify(shown().design?.copy
-      ?? shown().caption);
-    return settle(talks, { id: nextTalkId(talks, `stranger-buyer/${id}`),
-      channel: 'stranger-buyer', opener: 'creative-director',
-      answerer: 'copywriter', event: 'answerer',
-      about: `Piece ${id} was handed to the reader.`, answer: words(), save,
-      read: async () => {
-        const all = [...view().why, ...view().cold];
-        // taken: the reader's own reply on this version, as it came
-        return { settled: !all.length, words: all.join('; ')
-          || JSON.stringify({ buyer: view().read ?? null, faults: all }) };
-      },
-      again: async () => { await redo(); return words(); },
-      ...bossTalk(talkSay(c, o)) });
   };
   // the designer and the readers of a post read one rule prefix (4vc)
   const designed = (c, o, w0, ...rest) => inRuleStep(

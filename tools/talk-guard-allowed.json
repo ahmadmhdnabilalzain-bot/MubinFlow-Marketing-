@@ -82,18 +82,8 @@
     "reason":
       "mended() hands work over as {event}, or files the writer's reply" },
   {
-    "file": "tools/lib/wish-checks.mjs",
-    "line": "again: writerMoves(run),",
-    "reason": "the writer's own reply; the text is a data tag (wish-talk.test)"
-  },
-  {
     "file": "tools/lib/read-back-talk.mjs",
     "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
     "reason": "`again` acts on the ruling (read-back-page-talk.test)"
-  },
-  {
-    "file": "tools/lib/talk-seats.mjs",
-    "line": "again: mend, ...up, act: mend, save, spent });",
-    "reason": "words are the maker's own; the fixed text is the event"
   }
 ]

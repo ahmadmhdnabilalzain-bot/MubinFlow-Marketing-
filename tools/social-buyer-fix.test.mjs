@@ -12,7 +12,7 @@ import { notOwn } from './lib/social-refused.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
 import { writeBrief } from './lib/social-order-text.mjs';
 import { buyerReader } from './lib/social-buyer.mjs';
-import { toTalk } from './lib/had-testkit.mjs';
+import { readingSeat } from './lib/had-testkit.mjs';
 
 const l = (say) => ({ say, source: 'test' });
 const P = { buyer: l('A mother in Sharjah ordering a birthday cake'),
@@ -50,8 +50,7 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
         campaign: /IDEA/.test(req) ? { ...p.campaign, idea: 'Your own cake' }
           : p.campaign, caption: { en: 'Baked this morning.' } })) },
     buyer: async () => (calls.buyer++, answer), stranger: async () => null,
-    talkSeat: async (...a) => toTalk(JSON.stringify(a)
-      .replaceAll('\\"', '"'), 'The best version goes on.'),
+    talkSeat: readingSeat,
     ideas: async (a) => { calls.ideas.push(a);
       const n = calls.ideas.length;
       a.onChoice?.({ idea: { line: `Line ${n}`,
