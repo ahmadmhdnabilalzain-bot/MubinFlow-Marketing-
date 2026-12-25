@@ -5,6 +5,7 @@ import {
   marketingTalkWaits, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingTalkTask } from "./talks-unclosed";
 
 /** The talks not ended of a client, whatever period they began in, as steps
  * of this one for the agents whose move they wait for: a move lost with
@@ -16,7 +17,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   if (!l.ok) return [];
   // whatever period it was asked in: a talk does not end with a month
   const tasks = await ops.list(client, "task",
-    (t) => t.artifact === "consult");
+    marketingTalkTask);
   if (!tasks.ok) return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
   const notDue = (c: (typeof l.records)[number]["record"]) =>
@@ -30,8 +31,12 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
       if (who === c.asker && c.state === "answered" && notDue(c)) continue;
       const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);
       if (task?.agent !== who) continue;
-      steps.set(task.id, { kind: "start", artifact: "consult" as never,
-        version: task.version, period, key: task.key ?? c.id, by: who });
+      // an escalation's task has the id it was made with, told here
+      const step: MarketingStep & { task?: string } = { kind: "start",
+        artifact: task.artifact as never, version: task.version, period,
+        key: task.key ?? c.id, by: who,
+        ...(task.artifact === "escalation" ? { task: task.id } : {}) };
+      steps.set(task.id, step);
     }
   }
   return [...steps.values()];
