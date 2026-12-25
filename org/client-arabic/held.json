@@ -1394,7 +1394,7 @@
    ],
    "q.extras": [
     "Are there careers or vacancies, team names with roles ",
-    "and photos, or a menu or brochure to download? Send them ",
+    "and photos, or a menu or price list to download? Send them ",
     "or say none."
    ],
    "q.mapPin": [
@@ -2123,7 +2123,7 @@
     "account?"
    ],
    "q.promotions": [
-    "Giveaways, competitions, influencers or paid ",
+    "Giveaways, competitions or paid ",
     "partnerships: which do you want, or none?"
    ],
    "q.complaints": [
@@ -3121,7 +3121,7 @@
     "and faces allowed?"
    ],
    "q.aiMedia": [
-    "May we use pictures, film or voice made with AI: all, ",
+    "May we use generated pictures, film or voice: all, ",
     "only some (which), or none?"
    ],
    "q.rights": [

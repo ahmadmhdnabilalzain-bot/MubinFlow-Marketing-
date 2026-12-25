@@ -107,7 +107,7 @@ describe("every way it can go differently", () => {
       expect(line("branches", s).required).toBe(true);
     }
   });
-  it("two services at once: a shared line is the same line in both",
+  it("two orders together: a common line is the same line in both",
     () => {
       const [a, b] = [fields("website"), fields("organic-social")];
       const other = new Map(b.map((q) => [q.field, q.answer]));

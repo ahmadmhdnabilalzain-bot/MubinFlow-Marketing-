@@ -360,7 +360,7 @@
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Are there careers or vacancies, team names with roles",
-      "and photos, or a menu or brochure to download? Send them",
+      "and photos, or a menu or price list to download? Send them",
       "or say none."
      ],
      "what": "Team, vacancies, downloads", "usedBy": ["website/site-build"],
