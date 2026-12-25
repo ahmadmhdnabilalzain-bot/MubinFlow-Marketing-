@@ -2,7 +2,7 @@
 // picture, the writer makes it again, the reader confirms. Stand-ins.
 import 'tsx';
 import { counted } from './calls.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -32,7 +32,8 @@ async function run(ok, dies = false) {
   let made = 0;
   const ask = async (q) => {
     if (q.prompting) return standInWriter(q);
-    if (q.task.startsWith(TALK_FORM.rule)) return { text: 'REJECT: held.' };
+    if (q.task.startsWith(TALK_FORM.rule)) return {
+      text: ruled('held.', false) };
     if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
     n += 1;
     return { costUsd: 0, text: JSON.stringify({ faults: [], ...same,

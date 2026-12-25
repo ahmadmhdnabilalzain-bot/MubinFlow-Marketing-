@@ -28,7 +28,7 @@ const seat = (read) => async ({ step, task }) => {
   }
   const words = 'Keep the line as the writer has it.';
   return JSON.stringify(step.startsWith('talk-have')
-    ? { confirmed: true, words } : { words });
+    ? { confirmed: true, words } : { stands: true, words });
 };
 
 /** The writer answered version 2; the reviewer has not looked yet. */

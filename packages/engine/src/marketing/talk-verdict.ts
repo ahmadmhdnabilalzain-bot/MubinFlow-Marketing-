@@ -8,7 +8,8 @@ import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkEvent,
-  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkDue, marketingTalkOpen, marketingTalkRefused,
+  marketingTalkRule,
   marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
@@ -178,7 +179,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
 export function marketingTalkHeld(talks: readonly (MarketingTalk
   | undefined)[]): string | null {
   const open = talks.filter((t): t is MarketingTalk =>
-    t !== undefined && t.state !== "confirmed");
+    t !== undefined && (t.state !== "confirmed" || marketingTalkDue(t)));
   return open.length === 0 ? null : `${open.length} talk(s) not `
     + `confirmed: ${open.map((t) => `${t.id} (${t.asker} with ${t.to}, `
       + `waits for ${marketingTalkWaits(t).join(", ")})`).join("; ")}`;

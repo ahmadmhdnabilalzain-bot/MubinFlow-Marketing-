@@ -8,7 +8,7 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { HAVE_ASK, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const OPENER = 'creative-director';
@@ -20,8 +20,7 @@ const ready = (kind, stamp) => `Build ${stamp} is ready to compare for ${
 const handed = (t) => t.turns.findLast((x) => x.kind === 'event')?.text;
 
 const RULE = 'Rule on this talk: the comparing seat and the answering seat '
-  + 'did not agree after three rounds. Answer with your decision in a few '
-  + 'lines.';
+  + 'did not agree after three rounds. ' + RULE_ASK;
 const HAVE = 'Say whether you have this ruling and what you now do. '
   + HAVE_ASK;
 

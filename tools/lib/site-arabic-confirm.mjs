@@ -13,7 +13,7 @@ import { reglossedBody } from './site-copy-gloss.mjs';
 import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -114,7 +114,7 @@ async function reading({ ctx, f, body, kept, first }, t) {
   return { settled: a.settled, words: a.words };
 }
 
-const FORMS = { rule: ' Answer one JSON object {"words"}.', have: '' };
+const FORMS = { rule: ` ${RULE_ASK}`, have: '' };
 
 /** A seat's whole answer to one move of the talk; it must give words. */
 const answered = (ctx, f, role, move, task) => seatRepaired(ctx,
@@ -131,10 +131,12 @@ function talkOf(run) {
     answer: JSON.stringify(lines), save, read: (t) => reading(run, t),
     again: (_open, t) => mend(run, t),
     rule: async (t) => {
-      const { words: said } = await answered(ctx, f, t.ruler, 'rule',
+      return answered(ctx, f, t.ruler, 'rule',
         JSON.stringify({ turns: t.turns, open: kept.open }));
-      await mend(run, t, `The ruling, which you follow: ${said}`);
-      return said;
+    },
+    act: async (order, t) => {
+      await mend(run, t, `The ruling, which you follow: ${order}`);
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => answered(ctx, f, who, 'have',
       `--- the ruling ---\n${t.answer}`) };

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -37,10 +37,12 @@ export function arabicSpec({ id, writer, about, shown, save, read, mend,
     answerer: ARABIC_SEAT, about, answer: shown, save, read,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
-      const said = await say(t.ruler, 'rule', JSON.stringify(
-        { turns: t.turns, open: open() }));
-      await mend(`The ruling, which you follow: ${said}`, t);
-      return said;
+      return say(t.ruler, 'rule', `${JSON.stringify(
+        { turns: t.turns, open: open() })}\n${RULE_ASK}`);
+    },
+    act: async (order, t) => {
+      await mend(`The ruling, which you follow: ${order}`, t);
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => say(who, 'have', `--- the ruling ---\n${t.answer}`) };
 }

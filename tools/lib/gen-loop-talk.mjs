@@ -6,15 +6,15 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { HAVE_ASK, onRoster, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, onRoster, settle } from './talks.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
     + 'Answer one JSON object: {"settled":true|false,"words":"one line: '
     + 'what you now accept, or what is still open"}.',
-  rule: 'Rule on this talk: the reviewer and the maker did not agree. '
-    + 'Answer with your decision in a few lines.',
+  rule: `Rule on this talk: the reviewer and the maker did not agree. ${
+    RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 TALK_FORM.ack = TALK_FORM.have;
@@ -78,12 +78,14 @@ export async function reviewTalk(ctx, review, first, tools) {
       return `${row.outcome}: ${row.reason || what}`;
     },
     rule: async (t) => {
-      const words = await say(t.ruler, 'rule', ctx.models.review,
+      return say(t.ruler, 'rule', ctx.models.review,
         ruling(t.ruler, shown()));
-      if ((await mend(words)).outcome === 'refused') {
+    },
+    act: async (order) => {
+      if ((await mend(order)).outcome === 'refused') {
         throw new LoopRefusal('the ruling was not applied');
       }
-      return words;
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
