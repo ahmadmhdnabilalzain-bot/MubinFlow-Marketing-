@@ -148,13 +148,22 @@ async function numberOf(r: AdsRun) {
   return job?.number ?? r.order;
 }
 
+/** The talk's id: the order and the matter, or, past the longest id a
+ * talk takes, a hash of the order, so two orders never share one. */
+export function capTalkId(order: string, matter: string) {
+  const id = `${order}/click-cap/${matter}`;
+  if (id.length <= 120) return id;
+  const of = createHash("sha256").update(order).digest("hex");
+  return `click-cap/${of.slice(0, 32)}/${matter}`;
+}
+
 /** A new matter's talk, opened on the specialist's own reason. */
 function opened(r: AdsRun, matter: string,
   lines: AdsPlatformPlan[], number: string): Kept {
   return { asked: {},
     caps: Object.fromEntries(lines.map((l) => [l.platform, l.bid!])),
     talk: marketingTalkOpen({
-      id: `${r.order}/click-cap/${matter}`.slice(-120), client: r.client,
+      id: capTalkId(r.order, matter), client: r.client,
       channel: "click-cap", opener: LEAD, to: SPECIALIST,
       jobNumber: number, event: "answerer",
       question: "A click cap was set for the ad plan.",
@@ -186,8 +195,10 @@ async function release(o: Run) {
 
 /** The order's alarm for a held talk; the team's list where no door is
  * joined. */
-async function alarm(o: Run, why: string) {
+async function alarm(o: Run, error: string) {
   const { r } = o;
+  // the reason goes whole, on the one line these fields take
+  const why = error.replace(/\s+/g, " ").trim();
   if (r.p.capDoor) {
     if (!await r.p.capDoor.held(r.client, o.kept.talk,
       `order ${o.kept.talk.jobNumber}, the click cap: ${why}`, r.at)) {
@@ -197,7 +208,7 @@ async function alarm(o: Run, why: string) {
   }
   await fileMatter(r.e, `${r.client}/${r.order}/ads-click-cap/held`, {
     client: r.client, order: r.order, kind: "ads-held",
-    reasons: [`order ${o.kept.talk.jobNumber}: ${why}`.slice(0, 200)],
+    reasons: [`order ${o.kept.talk.jobNumber}: ${why}`],
     at: r.at });
 }
 

@@ -7,7 +7,9 @@ import { confirmCaps } from "../../worker-service/src/ads-cap-talk";
 import { adsDoorsOf } from "../src";
 import { CLIENT, freshDb, host } from "./kit";
 
-const ORDER = "demo-bakery-2026-12-20-30d";
+// as long as an order id gets, and a reason past one screen
+const ORDER = `demo-bakery-${"long-".repeat(16)}30d`;
+const DOWN = `service down:\n${"the line stayed busy, ".repeat(30)}end`;
 const at = (h: number) => `2026-12-20T${String(6 + h).padStart(2, "0")}`
   + ":00:00.000Z";
 
@@ -16,7 +18,7 @@ async function rig() {
   const seat = { down: true, asked: 0 };
   const ads = await adsDoorsOf(h, { ask: async () => {
     seat.asked += 1;
-    if (seat.down) throw new Error("service down");
+    if (seat.down) throw new Error(DOWN);
     return '{"confirmed": true, "words": "I accept it."}';
   } });
   const job = { number: "C-0001-J001" };
@@ -42,7 +44,7 @@ describe("a held click-cap talk on the real host", () => {
     async () => {
       const r = await rig();
       for (const hour of [0, 1, 2]) {
-        await expect(r.pass(hour)).rejects.toThrow("service down");
+        await expect(r.pass(hour)).rejects.toThrow("service down:");
       }
       await expect(r.pass(3)).rejects.toThrow("asked 3 times");
       expect(r.seat.asked).toBe(3);
@@ -52,6 +54,10 @@ describe("a held click-cap talk on the real host", () => {
       expect(alarms[0]).toMatchObject({ kind: "talk-held", shelf: "ads" });
       expect(alarms[0]!.figures).toContain(`order ${r.number},`);
       expect(alarms[0]!.figures).not.toContain(ORDER);
+      // the alarm says why, nothing cut (5dp)
+      const why = DOWN.replace("\n", " ");
+      expect(alarms[0]!.figures)
+        .toBe(`order ${r.number}, the click cap: ${why}`);
       expect(await r.e.records.get(TEAM_MATTERS,
         `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();
       r.seat.down = false;

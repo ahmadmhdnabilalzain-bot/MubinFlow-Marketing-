@@ -7,3 +7,10 @@ stand-in that throws, then accepts. No live platform, no paid call.
  ✓ tests/ads-cap-door.test.ts > a held click-cap talk on the real host > is 
       Tests  1 passed (1)
 ```
+
+Second run: a long order id, a two-line service error.
+
+```
+ ✓ tests/ads-cap-door.test.ts > a held click-cap talk on the real host > is 
+ads tests: host-prod 269 passed, worker-service 461 passed
+```
