@@ -22,8 +22,10 @@ async function word(o, seat, task) {
   return jsonOf(a.text, `the ${seat} words`).words;
 }
 
-const step = (o, s, over) => settle(s.talks, {
-  id: `rule-read:${s.draft.id}`, channel: 'rule-read', opener: READER,
+const idOf = (s) => `rule-read:${s.draft.id}`;
+
+const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
+  id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save,
   read: async () => LATER, again: async () => LATER,
   rule: async (t) => word(o, t.ruler, 'Two agents under you have not '
@@ -41,7 +43,9 @@ const faultsOf = (r) => (r.findings.length ? r.findings
 export async function raiseRead(o, s) {
   if (s.draft.by === READER) return;
   s.about = faultsOf(s.last);
-  await step(o, s, {});
+  // an ended talk never swallows a later raise, though the words match
+  const ended = s.talks.at(-1)?.state === 'confirmed';
+  await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
 }
 
 /** The writer's corrected draft is its answer. */
