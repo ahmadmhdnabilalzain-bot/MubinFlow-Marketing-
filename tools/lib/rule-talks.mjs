@@ -7,7 +7,6 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
 
 export const READER = 'quality-reviewer';
-/** Mends before the manager above rules: the talk's three rounds. */
 
 const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
   + x.text).join('\n');
