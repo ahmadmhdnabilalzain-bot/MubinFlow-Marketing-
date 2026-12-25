@@ -16,7 +16,6 @@ import {
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
-import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -146,7 +145,7 @@ async function resumeOpener(tx: Tx, t: MarketingTalk):
     && c.askerTask === t.askerTask && c.asker === t.asker
     && c.state === "answered" && c.group !== (t.group ?? "-"));
   const q = await tx.replace(t.client, "task", { ...rest, state: "queued",
-    todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer!,
+    todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer ?? "",
       pick, t.group ?? t.id, (t.group !== undefined ? 1 : 0)
         + (also.ok ? also.records.length : 0)) }, got.version);
   return q.ok;
@@ -244,12 +243,12 @@ export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
     c.state !== "confirmed"
     && (c.askerTask === task.id || c.consultTask === task.id));
   if (!l.ok) return marketingRefuse("store-failed", l.message);
-  const text = marketingToldCut(`The task ${task.id} was cancelled: ${note}`
-    + " Confirm the cancellation, or ask again to open the matter.", 600);
+  // the seat's own words or none: no turn is written in its name
+  const words = note.trim() === "" ? undefined : note;
   // the colleagues of one question share the opener's one task
   const groups = new Map<string, string>();
   for (const { record, version } of l.records) {
-    const m = marketingTalkCancel(record, by, text, now);
+    const m = marketingTalkCancel(record, by, words, now);
     if (!m.ok) continue;
     const askerTask = record.group && groups.get(record.group);
     const bad = await marketingTalkFollow(tx,

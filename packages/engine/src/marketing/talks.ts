@@ -71,8 +71,7 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
 
 /** The turns that count now: from the last cancellation, if any. */
 function since(t: MarketingTalk): MarketingTalkTurn[] {
-  const at = t.turns.map((x) => x.kind).lastIndexOf("cancel");
-  return t.turns.slice(Math.max(at, 0));
+  return t.turns.slice(t.cancelled?.after ?? 0);
 }
 
 export const marketingTalkRuled = (t: MarketingTalk) =>
@@ -145,7 +144,9 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
   }
   if (by !== t.asker) return no(`only ${t.asker} may ask again`);
   // a decision is not argued; a cancelled task may reopen the matter
-  if (t.channel === "override" && t.turns.at(-1)?.kind !== "cancel") {
+  const cancelled = t.cancelled !== undefined
+    && since(t).every((x) => x.kind === "cancel");
+  if (t.channel === "override" && !cancelled) {
     return no("the signer decided: confirm having the decision");
   }
   const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
@@ -182,9 +183,12 @@ export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
 /** A task that carried the talk is cancelled. The talk does not close:
  * it waits for its opener alone. */
 export function marketingTalkCancel(t: MarketingTalk, by: string,
-  text: string, at: string): MarketingTalkMove {
+  words: string | undefined, at: string): MarketingTalkMove {
   if (t.state === "confirmed") return no("this talk has ended");
   const { ruler: _r, choice: _c, ...rest } = t;
-  return yes({ ...add(rest, by as Agent, "cancel", text, at),
-    state: "answered", answer: text, answeredAt: at });
+  const next = { ...rest, state: "answered" as const,
+    cancelled: { by: by as Agent, at, after: t.turns.length } };
+  return yes(words === undefined ? next
+    : { ...add(next, by as Agent, "cancel", words, at),
+      answer: words, answeredAt: at });
 }

@@ -118,7 +118,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       // talk gives the task its next run.
       const given = back.ok ? back.records.reduce((n, { record: c }) => n
         + c.turns.filter((x) => x.kind === "answer"
-          || x.kind === "ruling" || x.kind === "cancel").length
+          || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
         // a hand-over's first answer is the version itself
         - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
       return decide(tx, client, got.record, got.version,

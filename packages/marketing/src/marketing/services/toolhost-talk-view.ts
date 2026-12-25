@@ -23,6 +23,8 @@ function whole(parts: readonly MarketingTalk[]) {
     ...(first.options ? { options: first.options } : {}),
     documents: (first.refs ?? (first.ref ? [first.ref] : []))
       .map((r) => `${r.artifact}@${r.version}`),
+    cancelled: parts.flatMap((p) => p.cancelled === undefined ? []
+      : [{ with: p.to, by: p.cancelled.by, at: p.cancelled.at }]),
     turns: parts.flatMap((p) => p.turns.map((x, step) =>
       ({ ...x, with: p.to, step })))
       // the question of a talk of several is said once
