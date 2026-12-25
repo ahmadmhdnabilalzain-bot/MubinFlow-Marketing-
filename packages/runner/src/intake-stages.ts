@@ -196,7 +196,7 @@ export function stagedChatRules(
     + "outside our five services (website, logo and identity, social "
     + "content, search, paid ads) is said plainly to be one we do not "
     + "do. We do not run app-install ads and we do not build audiences "
-    + "from customer lists: say so in one sentence to a client who asks, "
+    + "from customer lists: say so to a client who asks, "
     + "and offer ads on Meta, TikTok and the other platforms for visits, "
     + "enquiries, bookings and sales.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "

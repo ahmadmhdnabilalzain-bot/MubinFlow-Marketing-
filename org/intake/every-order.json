@@ -201,10 +201,10 @@
      "id": "aiMedia", "field": "aiMedia", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "May we use pictures, film or voice made with AI: all,",
+      "May we use pictures, film or voice made with smart tools: all,",
       "only some (which), or none?"
      ],
-     "what": "AI-made media allowed", "usedBy": ["all/project-plan"],
+     "what": "Smart-made media allowed", "usedBy": ["all/project-plan"],
      "readFrom": [], "inHand": "All, the ones named, or none",
      "answer": "fact", "ownYes": true
     },
