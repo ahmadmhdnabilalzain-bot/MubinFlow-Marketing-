@@ -35,7 +35,7 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.left ? { left: [...p.left] } : {}) });
 
 type Verdict = { piece: SocialPiece }
-  | { reasons: string[]; unprepared?: boolean };
+  | { reasons: string[]; unprepared?: boolean; held?: boolean };
 
 /** The gates of words first, then the senior seat; a piece the seat
  * mends is read by the gates again. */
@@ -62,13 +62,15 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
     if (no) return no;
     const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
+    // a talk holds it: a make would answer nothing
+    if (a.held) return { reasons: a.reasons, held: true };
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
   const no = held();
   if (no) return no;
   const last = await judge(c, cur);
   return last.ok ? { piece: last.piece ?? cur }
-    : { reasons: last.reasons };
+    : { reasons: last.reasons, ...(last.held ? { held: true } : {}) };
 }
 
 const queueKey = (c: Ctx, p: PieceState) =>
