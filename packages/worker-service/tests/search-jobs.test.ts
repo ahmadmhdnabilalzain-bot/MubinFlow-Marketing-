@@ -185,7 +185,7 @@ describe("a search talk that cannot move", () => {
     const r = rig({
       approve: async (_set, seat) => ({ seat, at: "", notes: ["drop it"],
         verdict: "returned" as const }),
-      answer: async () => ({ words: " " }) });
+      answer: async () => ({ words: " ", drop: [] }) });
     const store = marketingMemoryStore();
     (r.e as unknown as { host: { ports: { store: unknown } } })
       .host.ports.store = store;
