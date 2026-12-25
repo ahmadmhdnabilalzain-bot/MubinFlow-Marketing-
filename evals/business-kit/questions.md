@@ -1,4 +1,4 @@
-# Questions: business-kit-designer, unit J3 (document types and sectors)
+# Questions: business kit, unit J3 (document types and sectors)
 
 Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why

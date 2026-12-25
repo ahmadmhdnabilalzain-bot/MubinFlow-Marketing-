@@ -212,7 +212,7 @@ Sound is built as separate tracks: dialogue, effects, music, and a
 continuous room tone so angle changes feel continuous. One rule: the
 model's audio is off in the field; each shot prompt still names its
 own sound in a line and says "no music, no speech" as an exclusion;
-the bed is laid by the sound designer in finishing, never by the
+the bed is laid by the film editor in finishing, never by the
 model. Why name it: a prompt that names the sound gives a better
 sound than one that does not (`../frameworks/sound-method.md`). Hand the editor
 a spotting list.

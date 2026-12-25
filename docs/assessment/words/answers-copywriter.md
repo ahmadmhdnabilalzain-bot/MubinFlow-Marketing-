@@ -435,7 +435,7 @@ review, approved), reviewer and date.
 **What I cannot do.** Open the design file (the agent works from the
 exported frame list and the designer places the text); run the
 five-reader test (I write three questions for a person to ask, or hand
-to the CRO Specialist); validate input rules (Web Developer); promise
+to the Conversion Specialist); validate input rules (Web Developer); promise
 a call time dispatch has not confirmed; release anything.
 
 Pack files used: `frameworks/ux-writing-and-content-design.md`,

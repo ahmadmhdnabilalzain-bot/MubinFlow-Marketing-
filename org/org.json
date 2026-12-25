@@ -13,7 +13,6 @@
         "creative-director",
         "performance-lead"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -27,7 +26,6 @@
         "marketing-analyst",
         "social-media-manager"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -36,7 +34,6 @@
       "group": "leadership",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Client Intake & Onboarding Agent",
       "placedBy": "lead"
     },
     {
@@ -45,7 +42,6 @@
       "group": "leadership",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Strategy Agent",
       "placedBy": "owner"
     },
     {
@@ -54,7 +50,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": "Project Manager Agent",
       "placedBy": "owner"
     },
     {
@@ -67,7 +62,6 @@
         "web-developer",
         "quality-reviewer"
       ],
-      "pipelineAgent": "Operations Agent",
       "placedBy": "owner"
     },
     {
@@ -85,7 +79,6 @@
         "film-editor",
         "logo-designer"
       ],
-      "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
     },
     {
@@ -94,7 +87,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": "Copywriter Agent",
       "placedBy": "owner"
     },
     {
@@ -103,7 +95,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": "Graphic Designer Agent",
       "placedBy": "owner"
     },
     {
@@ -112,7 +103,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -121,7 +111,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -130,7 +119,6 @@
       "group": "creative",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Social Media Manager Agent",
       "placedBy": "owner"
     },
     {
@@ -143,7 +131,6 @@
         "ppc-specialist",
         "cro-specialist"
       ],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -152,7 +139,6 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "SEO Specialist Agent",
       "placedBy": "owner"
     },
     {
@@ -161,7 +147,6 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "PPC Specialist Agent",
       "placedBy": "owner"
     },
     {
@@ -170,7 +155,6 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "Email/CRM Agent",
       "placedBy": "lead"
     },
     {
@@ -179,7 +163,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": "Web Developer Agent",
       "placedBy": "owner"
     },
     {
@@ -188,7 +171,6 @@
       "group": "operations",
       "reportsTo": "account-manager",
       "manages": [],
-      "pipelineAgent": "Analytics Agent",
       "placedBy": "owner"
     },
     {
@@ -197,7 +179,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
@@ -206,7 +187,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
@@ -215,7 +195,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     },
     {
@@ -224,7 +203,6 @@
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {
@@ -233,7 +211,6 @@
       "group": "operations",
       "reportsTo": "operations-manager",
       "manages": [],
-      "pipelineAgent": null,
       "placedBy": "lead"
     }
   ],

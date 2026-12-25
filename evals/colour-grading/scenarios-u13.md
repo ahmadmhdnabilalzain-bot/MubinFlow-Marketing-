@@ -1,4 +1,4 @@
-# Scenarios U13: legibility, range, food, glare (colourist)
+# Scenarios U13: legibility, range, food, glare (colour-grading)
 
 Each scenario gives the full input. The agent has only the pack.
 Set 1 was run before the fix, then again after. Set 2 was written

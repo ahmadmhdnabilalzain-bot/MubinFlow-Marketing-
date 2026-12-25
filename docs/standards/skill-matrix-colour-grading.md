@@ -1,4 +1,4 @@
-# Skill matrix: the colourist
+# Skill matrix: the film editor
 
 Version 3, 2026-12-11 (round 58 finishing pass; version 2 was round 49,
 version 1 round 39).
@@ -59,8 +59,8 @@ C13 to C18 are new.
   each channel mean, with no clipping. Reference: the ASC CDL method
   of primary correction and published shot-matching practice.
 - State: built
-- Backed by: skills/colourist/playbooks/match-shots.md,
-  skills/colourist/frameworks/measures-and-tolerances.md,
+- Backed by: skills/colour-grading/playbooks/match-shots.md,
+  skills/colour-grading/frameworks/measures-and-tolerances.md,
   packages/edit/src/grade.ts,
   packages/edit/tests/colour.test.ts
 - Taught in: the three passes and the match steps in `match-shots.md`;
@@ -81,8 +81,8 @@ C13 to C18 are new.
   10 shots; automated readers find 0 shifted tones. Reference: published
   skin-tone work from film and photography colour science.
 - State: partly built
-- Backed by: skills/colourist/frameworks/skin-tone-range.md,
-  skills/colourist/playbooks/skin-and-dress.md,
+- Backed by: skills/colour-grading/frameworks/skin-tone-range.md,
+  skills/colour-grading/playbooks/skin-and-dress.md,
   packages/edit/src/look.ts,
   packages/edit/tests/look.test.ts
 - Taught in: skin lines per person in `skin-tone-range.md`; white and
@@ -102,8 +102,8 @@ C13 to C18 are new.
   the same numbers; the readers rank it on brief in 3 of 3 sectors.
   Reference: public sector campaigns, read for grade technique only.
 - State: partly built
-- Backed by: skills/colourist/playbooks/build-a-look.md,
-  skills/colourist/frameworks/looks-by-sector.md,
+- Backed by: skills/colour-grading/playbooks/build-a-look.md,
+  skills/colour-grading/frameworks/looks-by-sector.md,
   packages/finish/src/grade-look.ts,
   packages/edit/src/lut.ts
 - Taught in: the build steps in `build-a-look.md`; starting points by
@@ -124,7 +124,7 @@ C13 to C18 are new.
   applied once changes the chart and not the skin patch in the mask
   test. Reference: the published ASC CDL and OpenColorIO documents.
 - State: built
-- Backed by: skills/colourist/frameworks/cdl-and-lut-discipline.md,
+- Backed by: skills/colour-grading/frameworks/cdl-and-lut-discipline.md,
   packages/edit/src/cdl.ts,
   packages/edit/src/lut.ts,
   packages/edit/tests/interchange.test.ts,
@@ -145,8 +145,8 @@ C13 to C18 are new.
   every chart patch; every export names its space. Reference: the
   published OpenColorIO configs and the ACES documentation.
 - State: partly built
-- Backed by: skills/colourist/frameworks/colour-pipeline.md,
-  skills/colourist/frameworks/two-engines.md,
+- Backed by: skills/colour-grading/frameworks/colour-pipeline.md,
+  skills/colour-grading/frameworks/two-engines.md,
   packages/edit/src/blender-ocio.ts,
   packages/edit/tests/blender-job.test.ts
 - Taught in: spaces and order of work in `colour-pipeline.md`; both
@@ -165,7 +165,7 @@ C13 to C18 are new.
   shadow remains; the reviewer finds 0 moves made by eye alone.
   Reference: published broadcast legal-range practice.
 - State: partly built
-- Backed by: skills/colourist/frameworks/reading-scopes.md,
+- Backed by: skills/colour-grading/frameworks/reading-scopes.md,
   packages/finish/src/grade-measure.ts,
   packages/finish/tests/proof.test.ts
 - Taught in: reading a frame by its measures in `reading-scopes.md`;
@@ -185,8 +185,8 @@ C13 to C18 are new.
   shake falls by 40 per cent; every unfixed clip carries a measure.
   Reference: published artefact catalogues from the model makers.
 - State: partly built
-- Backed by: skills/colourist/frameworks/generated-footage-faults.md,
-  skills/colourist/playbooks/grade-generated-footage.md,
+- Backed by: skills/colour-grading/frameworks/generated-footage-faults.md,
+  skills/colour-grading/playbooks/grade-generated-footage.md,
   packages/finish/src/denoise-apply.ts,
   packages/finish/src/stabilise-apply.ts,
   packages/edit/tests/colour.test.ts
@@ -208,8 +208,8 @@ C13 to C18 are new.
   of the target on the probe's report. Reference: the published
   broadcast grading-room recommendations.
 - State: not built
-- Backed by: skills/colourist/playbooks/calibration-and-viewing.md,
-  skills/colourist/checklists/review-check.md
+- Backed by: skills/colour-grading/playbooks/calibration-and-viewing.md,
+  skills/colour-grading/checklists/review-check.md
 - Taught in: targets, the calibration request and the phone check in
   `calibration-and-viewing.md`; how a live look review is prepared in
   `client-review-session.md`.
@@ -226,8 +226,8 @@ C13 to C18 are new.
   decision cites the platform's own rule in 5 of 5 briefs.
   Reference: the platforms' published HDR upload requirements.
 - State: partly built
-- Backed by: skills/colourist/frameworks/hdr-and-wide-gamut.md,
-  skills/colourist/playbooks/deliver-hdr-or-not.md,
+- Backed by: skills/colour-grading/frameworks/hdr-and-wide-gamut.md,
+  skills/colour-grading/playbooks/deliver-hdr-or-not.md,
   packages/finish/src/picture-check.ts
 - Taught in: the decision and the SDR fallback in `deliver-hdr-or-
   not.md`; sources, gamut and the platform table in `hdr-and-wide-
@@ -244,8 +244,8 @@ C13 to C18 are new.
   after re-encode; the file passes its profile. Reference: the
   platforms' published encode settings.
 - State: partly built
-- Backed by: skills/colourist/frameworks/platform-re-encoding.md,
-  skills/colourist/playbooks/deliver-for-platforms.md,
+- Backed by: skills/colour-grading/frameworks/platform-re-encoding.md,
+  skills/colour-grading/playbooks/deliver-for-platforms.md,
   packages/delivery-profiles/tests/check.test.ts
 - Taught in: levels and tags for the re-encode in `platform-re-
   encoding.md`; the delivery steps in `deliver-for-platforms.md`;
@@ -265,8 +265,8 @@ C13 to C18 are new.
   in 5 of 5 shots, or the shot is marked ungraded. Reference: a
   published product-photography colour guide.
 - State: partly built
-- Backed by: skills/colourist/playbooks/keep-the-product-true.md,
-  skills/colourist/playbooks/grade-to-the-real-place.md,
+- Backed by: skills/colour-grading/playbooks/keep-the-product-true.md,
+  skills/colour-grading/playbooks/grade-to-the-real-place.md,
   packages/finish/src/grade-measure.ts
 - Taught in: when colour is a claim, and when to apply no look, in
   `keep-the-product-true.md`; the place and hour in `grade-to-the-
@@ -285,8 +285,8 @@ C13 to C18 are new.
   balance across shots falls on every channel. Reference: published
   grade-review practice in colour finishing.
 - State: partly built
-- Backed by: skills/colourist/playbooks/prove-consistency.md,
-  skills/colourist/checklists/pre-handoff.md,
+- Backed by: skills/colour-grading/playbooks/prove-consistency.md,
+  skills/colour-grading/checklists/pre-handoff.md,
   packages/finish/src/grade-frames.ts,
   packages/finish/tests/finish-clip.test.ts
 - Taught in: the before-and-after sheet and spread in `prove-
@@ -295,7 +295,7 @@ C13 to C18 are new.
 
 ## Rows added in round 49
 
-What a senior colourist in a UAE agency owns that the first twelve
+What a senior film-editor in a UAE agency owns that the first twelve
 rows did not hold: legal levels for each screen, words that stay
 readable over a grade, the Gulf's light, a look kept across a
 campaign, the grade's record, and a check that runs with no person.
@@ -312,8 +312,8 @@ campaign, the grade's record, and a check that runs with no person.
   shot; each file passes its profile. Reference: EBU R 103 on legal
   signal range and each platform's published settings.
 - State: partly built
-- Backed by: skills/colourist/frameworks/measures-and-tolerances.md,
-  skills/colourist/playbooks/deliver-for-platforms.md,
+- Backed by: skills/colour-grading/frameworks/measures-and-tolerances.md,
+  skills/colour-grading/playbooks/deliver-for-platforms.md,
   packages/edit/src/stats.ts,
   packages/delivery-profiles/src/broadcast-data.ts
 - Taught in: legal range and clip and crush shares in `measures-and-
@@ -333,7 +333,7 @@ campaign, the grade's record, and a check that runs with no person.
   contrast figure is recorded per card. Reference: WCAG 2.2 contrast
   ratios and the screen operators' legibility pages.
 - State: partly built
-- Backed by: skills/colourist/checklists/review-check.md,
+- Backed by: skills/colour-grading/checklists/review-check.md,
   packages/edit/src/layers-check.ts,
   packages/delivery-profiles/src/dooh-legibility.ts
 - Taught in: contrast over a grade, in Arabic and English, in `arabic-
@@ -354,9 +354,9 @@ campaign, the grade's record, and a check that runs with no person.
   of 5 shots. Reference: public architectural and place photography,
   read for colour only.
 - State: partly built
-- Backed by: skills/colourist/uae.md,
-  skills/colourist/playbooks/grade-to-the-real-place.md,
-  skills/colourist/frameworks/looks-by-sector.md,
+- Backed by: skills/colour-grading/uae.md,
+  skills/colour-grading/playbooks/grade-to-the-real-place.md,
+  skills/colour-grading/frameworks/looks-by-sector.md,
   packages/finish/src/picture-check.ts
 - Taught in: light, dress, season and screens in `uae.md`; the place
   steps in `grade-to-the-real-place.md`; sector starts in `looks-by-
@@ -375,8 +375,8 @@ campaign, the grade's record, and a check that runs with no person.
   of 255 of the approved frame. Reference: published look-book and
   LUT management practice from colour finishing.
 - State: partly built
-- Backed by: skills/colourist/playbooks/build-a-look.md,
-  skills/colourist/templates/grade-pass.md,
+- Backed by: skills/colour-grading/playbooks/build-a-look.md,
+  skills/colour-grading/templates/grade-pass.md,
   packages/edit/src/cdl.ts,
   packages/edit/src/lut.ts,
   packages/finish/src/grade-look.ts
@@ -397,7 +397,7 @@ campaign, the grade's record, and a check that runs with no person.
   has a version and a reason. Reference: a published studio guide to
   grade versioning.
 - State: partly built
-- Backed by: skills/colourist/checklists/pre-handoff.md,
+- Backed by: skills/colour-grading/checklists/pre-handoff.md,
   packages/edit/src/edl.ts,
   packages/edit/tests/interchange.test.ts,
   packages/edit/src/render-gate.ts
@@ -417,7 +417,7 @@ campaign, the grade's record, and a check that runs with no person.
   grew blocks delivery; the report says "checked by automated
   readers". Reference: `docs/standards/automated-review.md`.
 - State: partly built
-- Backed by: skills/colourist/checklists/review-check.md,
+- Backed by: skills/colour-grading/checklists/review-check.md,
   packages/edit/src/review.ts,
   packages/viewer-frames/src/questions.ts,
   packages/finish/src/grade-measure.ts
@@ -446,8 +446,8 @@ where it is taught; neither has a proof that has run.
   engine refuses is listed with where it goes (never a person of ours,
   4er). Reference: the published Resolve and ACES documentation.
 - State: partly built
-- Backed by: skills/colourist/playbooks/resolve-node-finishing.md,
-  skills/colourist/playbooks/secondary-grading.md,
+- Backed by: skills/colour-grading/playbooks/resolve-node-finishing.md,
+  skills/colour-grading/playbooks/secondary-grading.md,
   packages/finish/src/grade-look.ts
 - Taught in: the node order and ACES set-up in
   `resolve-node-finishing.md`; windows, keys, tracking and the
@@ -468,9 +468,9 @@ where it is taught; neither has a proof that has run.
   holds skin and contrast on a phone-size crop. Reference: published
   platform cover and safe-area guides.
 - State: partly built
-- Backed by: skills/colourist/playbooks/brief-the-shooter.md,
-  skills/colourist/playbooks/hook-and-cover-frame.md,
-  skills/colourist/playbooks/variants-and-same-day.md,
+- Backed by: skills/colour-grading/playbooks/brief-the-shooter.md,
+  skills/colour-grading/playbooks/hook-and-cover-frame.md,
+  skills/colour-grading/playbooks/variants-and-same-day.md,
   packages/edit/src/cdl.ts
 - Taught in: the brief to send in `brief-the-shooter.md`; the first
   frame and cover in `hook-and-cover-frame.md`; ratios and stored

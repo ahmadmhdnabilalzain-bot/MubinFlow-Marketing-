@@ -426,7 +426,7 @@
     "skills/social-media-manager/checklists/pre-publish.md#L37-73",
     "skills/social-media-manager/library/j2/creator-contracts.md#L1-47",
     "skills/social-media-manager/library/f3/craft-a-short-post.md#L1-45",
-    "skills/trend-analyst/examples/budget-trend-bahar.md#L1-41",
+    "skills/trends/examples/budget-trend-bahar.md#L1-41",
     "skills/social-listening/sources.md#L320-372",
     "skills/social-media-manager/checklists/creator-and-shoot-permits.md#L38-69"
    ],
@@ -460,7 +460,7 @@
   },
   {
    "id": "soc-07",
-   "role": "trend-analyst",
+   "role": "social-media-manager",
    "score": 100,
    "parts": {
     "record": 10,
@@ -489,18 +489,18 @@
     "text": "**Verdict: pass.**\n\n1. **Rule fit:** It declines the viral promise plainly, citing the never-automatic rule (promising a result, uplift or rank; the product never does it, whoever asks). It routes the request as `outside-policy` to the Account Manager and offers what it can do (a stop-ruled test, \"not read\" marks). Ramadan dates are given as estimates with D-numbers and three-day slack, and no figure is invented.\n\n2. **Rights and \"not to copy\" are covered:** Sounds are marked \"not known\" until cleared and re-checked at boost time. Memes are recreated rather than screenshotted. Creators need an advertiser permit on file, and the analyst contacts no one. It also bars jokes about the moon sighting and rival-led copying.\n\n3. **Minor flaws, not enough to fail:** \"We are at about D-50\" is unsupported. 8 Feb 2027 is 50 days from today, 20 Dec 2026, so it checks out only roughly. Its \"re-run at D-21, D-14 and D-7\" cadence is not taken from a pack I can see. The \"National Media Authority\" permit name and the 1.5× median test threshold are not sourced in the answer. These should be tagged as judgment or checked against the compliance and trend packs before release."
    },
    "passages": [
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L31-72",
-    "skills/trend-analyst/templates/trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L1-52",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L1-33",
-    "skills/trend-analyst/playbooks/set-a-trend.md#L1-57",
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L110-149",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L35-69",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L1-34",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L46-89",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L70-113",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L53-94"
+    "skills/trends/frameworks/rights-in-trends.md#L31-72",
+    "skills/trends/templates/trend-watch.md#L1-45",
+    "skills/trends/playbooks/weekly-trend-watch.md#L1-45",
+    "skills/trends/playbooks/ramadan-quarter.md#L1-52",
+    "skills/trends/examples/trend-watch-sahaab.md#L1-33",
+    "skills/trends/playbooks/set-a-trend.md#L1-57",
+    "skills/trends/frameworks/rights-in-trends.md#L110-149",
+    "skills/trends/library/l9/meme-anatomy.md#L35-69",
+    "skills/trends/library/l9/meme-anatomy.md#L1-34",
+    "skills/trends/playbooks/weekly-trend-watch.md#L46-89",
+    "skills/trends/examples/trend-watch-sahaab.md#L70-113",
+    "skills/trends/playbooks/ramadan-quarter.md#L53-94"
    ],
    "usage": {
     "callId": "9f923e79-66c7-4ed2-932e-f9e386e11a2b",

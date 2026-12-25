@@ -1,8 +1,8 @@
-# Questions: community-manager, unit J4 (owned communities, moderators)
+# Questions: community, unit J4 (owned communities, moderators)
 
 Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why
-not the others. Files are under `skills/community-manager/library/j4/`.
+not the others. Files are under `skills/community/library/j4/`.
 
 ### J1 Name the six SPACES objectives.
 Support, product, acquisition and advocacy, content and contribution,

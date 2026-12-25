@@ -70,7 +70,7 @@ labelled.
 
 - Test fails and the client wants sentiment charts anyway: to the
   marketing analyst and the account manager, with the confusion table.
-- A crisis threshold is crossed: to the community manager and the
+- A crisis threshold is crossed: to the social media manager and the
   account manager at once ([crisis thresholds](crisis-thresholds.md)).
 - A request to collect private groups, profile people or store
   personal data: decline and tell the account manager.

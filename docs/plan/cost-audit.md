@@ -20,7 +20,7 @@ client in one month (fictional, a mid package):
 Totals are for **10 clients**. Prices move; each line names where its
 price came from. A line marked "not read" means no price page was read
 in this task, so its figure is a planning range only and must be
-re-read before it is used (the costing analyst's rule: a cached price
+re-read before it is used (the project manager's rule: a cached price
 is not the rate).
 
 ## The inventory

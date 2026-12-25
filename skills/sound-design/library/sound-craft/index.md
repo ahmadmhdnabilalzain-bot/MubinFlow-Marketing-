@@ -71,5 +71,5 @@ any paid suite. See each file.
 
 ## Questions
 
-Evals: `evals/sound-designer/sound-craft-questions.md`.
+Evals: `evals/sound-design/questions.md`.
 

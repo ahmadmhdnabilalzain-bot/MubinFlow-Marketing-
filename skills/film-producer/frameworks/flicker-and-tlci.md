@@ -115,10 +115,10 @@ colour for camera by TLCI-2012, not CRI [S38805]. The index is Qa from
 EBU Tech 3355 (March 2017 edition): only the 18 coloured patches of a
 24-patch chart are scored; k = 3.16 and p = 2.4 are fixed; Qa = 50 is
 set by a daylight fluorescent tube (colour error 3.16), the watershed
-between lights a colourist can correct and lights not [S38805].
+between lights a film editor can correct and lights not [S38805].
 A fixture sheet with no TLCI means a chart frame at the venue. More on
-CRI versus TLCI: the `colourist` pack, `library/h3/chroma-and-illuminants.md`,
-section "CRI and TLCI".
+CRI versus TLCI: the `colour-grading` pack,
+`library/h3/chroma-and-illuminants.md`, section "CRI and TLCI".
 
 The Qa scale has two labellings, by use [S38805]. Bars overlap; the
 positions below are read from the printed chart (Figure 4) [judgment]:
@@ -132,7 +132,7 @@ positions below are read from the printed chart (Figure 4) [judgment]:
 | 40 to 50 | Hard to get anything right | Mediocre |
 | 0 to 30 | Too hard, not worth trying | Bad to very bad |
 
-Film-style: cut and mixed, scored by colourists in 2012. Live: scored
+Film-style: cut and mixed, scored by grading artists in 2012. Live: scored
 by television professionals in 2015. Use the film-style column for a
 film or ad: footage is graded and cut with other lights.
 

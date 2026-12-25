@@ -1,11 +1,11 @@
 {
-  "_from": "skills/costing-analyst/examples/tamar-cost-model.md",
+  "_from": "skills/costing/examples/tamar-cost-model.md",
   "envelope": {
     "artifact": "cost-model",
     "client": "Tamar Bakery (fictional)",
     "version": 1,
     "date": "2027-01-20",
-    "author": "costing-analyst",
+    "author": "project-manager",
     "status": "draft",
     "builtFrom": [
       {
@@ -17,7 +17,7 @@
     "openItems": [
       {
         "item": "Confirm the rate of the voice provider",
-        "owner": "costing-analyst",
+        "owner": "project-manager",
         "due": "2027-01-22"
       }
     ],
@@ -30,11 +30,6 @@
       {
         "to": "managing-director",
         "next": "Sign off the model",
-        "by": "2027-01-23"
-      },
-      {
-        "to": "project-manager",
-        "next": "Read the mix before the plan is set",
         "by": "2027-01-23"
       }
     ]

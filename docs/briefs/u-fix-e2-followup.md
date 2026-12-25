@@ -39,16 +39,16 @@ touch.
    its current output. If the script no longer prints a pct line,
    remove it and say why in one sentence.
 4. **Photosensitivity pointer.** In `skills/quality-reviewer/`, where
-   flashing or video checks are listed, name the colourist pack file
+   flashing or video checks are listed, name the colour-grading pack file
    `frameworks/photosensitivity-flash-tests.md` in plain text.
 5. **Loudness pointer.** In
    `skills/creative-director/frameworks/short-form-loudness.md`, name
-   sound-designer's `broadcast-loudness-documents.md` in plain text as
+   film-editor's `broadcast-loudness-documents.md` in plain text as
    the full source of broadcast levels.
-6. **Compositor evals.** Add `evals/compositor/f-exr-questions.md`
+6. **Film Editor evals.** Add `evals/compositing/f-exr-questions.md`
    with 8 questions and expected answers on OpenEXR compression choice,
    colour header fields and ACES gamut compression, each pointing to
-   the compositor file that answers it. Use only what those files say.
+   the film editor file that answers it. Use only what those files say.
 7. **Compliance evals.** Add `evals/compliance/f5-questions.md` with
    10 questions on SMS sender IDs and hours, performers' and recording
    rights, trade mark opposition, minors, content provenance labels and
@@ -62,18 +62,18 @@ touch.
    and other government fees are priced at the issuer's published
    figure; printing and other bought-in services use the three-source
    rule. Make `field-work-card` and `pass-through-lines` in
-   `skills/costing-analyst/` say this the same way, with one worked
+   `skills/costing/` say this the same way, with one worked
    line each.
 10. **Funnel definitions.** `skills/marketing-strategist/` file
     `funnel-conversion-diagnosis.md` and `skills/marketing-analyst/`
     file `frameworks/cohort-ltv-funnel.md` describe open and closed
     funnels. Make them agree with the cro-specialist funnel-analysis
     playbook, and name that playbook in plain text.
-11. **Craft map.** Add the six new business-kit-designer library files
+11. **Craft map.** Add the six new logo-designer library files
     (library/m7 vCard registry, email client support tables, Office
     cloud fonts, Word direction elements, Ghostscript PDF/X switches;
     library/f2 print condition data sets) to
-    `docs/assessment/craft-map/business-kit-designer.md`.
+    `docs/assessment/craft-map/business-kit.md`.
 12. **Pin-rule source.** The RSA pin rule now reads "headline 1 or
     description 1; headline 2 is Search only". Google's RSA help page
     behind S30220 in `skills/platform-specs/sources.md` states it. Open

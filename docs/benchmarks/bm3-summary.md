@@ -68,7 +68,7 @@ AI characters the client accepts (4cq).
    packshots, compositing the real product, Arabic type in a real
    font, and a quality-reviewer pass on every food shot.
 5. Speed on a meme or a dated moment (a game parody, National Day,
-   a seasonal drink). Close it with a trend-analyst feed into a ready
+   a seasonal drink). Close it with a trend researcher feed into a ready
    template set so a 4:5 meme or a 9:16 offer ships in hours.
 
 ## Run record

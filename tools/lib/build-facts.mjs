@@ -78,8 +78,8 @@ const classLine = (c) => `${code(c.id)}, owned by ${code(c.owner)}:`
 export function otherClassLines(id, classes, arts, org, packs) {
   const others = classes.filter((c) => c.owner !== id && c.inProduct !== false);
   const near = neighbours(id, arts, org);
-export function otherClassLines(id, classes, arts, org,
-  packs) {
+  const inside = others.filter((c) => fromPacks(packs, id)(c)
+    && c.kind !== 'protective');
   const prot = others.filter((c) => c.kind === 'protective'
     && (fromPacks(packs, id)(c) || near.has(c.owner)));
   const lines = ['### Classes of other roles', ''];

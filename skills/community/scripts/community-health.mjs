@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Four checks a community lead makes before a report or a rota.
+// Four checks to make on a community before a report or a rota.
 //   health <members> <active30> <joined30> <activated7> <posts>
 //          <memberPosts>      member counts over the last 30 days
 //   stickiness <dau> <mau>    daily over monthly active members

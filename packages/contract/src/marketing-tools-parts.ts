@@ -18,8 +18,8 @@ import { MarketingMakeKey } from "./marketing-tools-make";
 export const MARKETING_PARTS_CALLERS = {
   brand_kit: ["graphic-designer"],
   ad_build: ["ppc-specialist"],
-  reply_send: ["community-manager"],
-  comment_moderate: ["community-manager"],
+  reply_send: ["social-media-manager"],
+  comment_moderate: ["social-media-manager"],
   hour_to_post: ["social-media-manager"],
 } as const;
 

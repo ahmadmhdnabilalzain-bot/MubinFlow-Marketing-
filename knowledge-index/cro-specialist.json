@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"925eb3d02c",
+   "hash":"8281374af1",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
   ],"sections":[
-   [14,1,"CRO Specialist"],
+   [14,1,"Conversion Specialist"],
    [24,2,"Start here: a client's words, then the file"],
    [64,2,"Operating principles"],
    [83,2,"Definition of done"],
@@ -351,11 +351,11 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"98057cb688",
+   "hash":"02005b5858",
    "tags":[
    "page","read","events","tools","testing","sites","free","client's"
   ],"sections":[
-   [1,1,"Tools the CRO Specialist operates"],
+   [1,1,"Tools the Conversion Specialist operates"],
    [9,2,"Analytics: Google Analytics 4"],
    [26,2,"Heatmaps and recordings"],
    [56,2,"Surveys"],
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "experiment-plan-rimal-roastery.md",
-   "hash":"bb5602b619",
+   "hash":"fcb10c03e9",
    "tags":[
    "variants","delivery","page","week","event","sessions","checks",
    "client"
@@ -454,7 +454,7 @@
    [103,2,"Quality assurance"],
    [110,2,"Read-out"],
    [118,2,"Open items"],
-   [125,2,"Hand-off"]
+   [126,2,"Hand-off"]
   ]},
   {"file":
    "landing-page-spec-rawda-open-day.md",
@@ -585,7 +585,7 @@
   ]},
   {"file":
    "analytics-for-cro.md",
-   "hash":"b482d86d8c",
+   "hash":"9a63b00d69",
    "tags":[
    "events","consent","data","funnels","reading","conversion","against",
    "banner"
@@ -2106,7 +2106,7 @@
   ]},
   {"file":
    "usability-tests-and-interviews.md",
-   "hash":"7292a11183",
+   "hash":"d30e0a6bcb",
    "tags":[
    "runs","task","round","note","page","findings","group","visitors"
   ],"sections":[
@@ -2180,7 +2180,7 @@
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"56dc6c7547",
+   "hash":"1df2f2caf2",
    "tags":[
    "dates","test","variants","yyyy-mm-dd","changes","check","name",
    "client"

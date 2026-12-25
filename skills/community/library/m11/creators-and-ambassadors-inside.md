@@ -51,7 +51,7 @@ from "Contract points"; choice from "Choosing".
    [holding lines](../../frameworks/holding-lines.md); the Account
    Manager and the client decide.
 
-## Contract points the community manager must know
+## Contract points to know before replying
 
 Not drafted by you. When a brief says any of these, check it is
 written and the Account Manager has it: where the creator may post in

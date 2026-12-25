@@ -35,7 +35,7 @@ that are merged again later (the matte as a grey clip).
   looks harder at its edge. Note which space each step used.
 - HD video is described by the BT.709 primaries [S25]; keep every layer
   in one space and convert on purpose; the grade's colour management is
-  the Colourist's, so state your working space in the pass.
+  the grade pass's, so state your working space in the pass.
 - Chroma subsampling (4:2:0) halves colour resolution in each
   direction [S27]. A key or a matte pulled from such footage has a
   soft colour edge; pull edges from luma, or work from a better source.

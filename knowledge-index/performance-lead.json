@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"84d597fdaa",
+   "hash":"550eb1dbb0",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -425,9 +425,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"957a2fc187",
+   "hash":"d62b26dbe2",
    "tags":[
-   "booked","jobs","cent","dhabi","diary","week","report","search"
+   "booked","jobs","cent","dhabi","diary","week","search","test"
   ],"sections":[
    [1,1,"Optimisation plan (optimisation-plan)"],
    [12,2,"Week and verdict"],
@@ -439,9 +439,9 @@
    [107,2,"Boundaries this week"],
    [118,2,"Tests and lead quality"],
    [129,2,"Actions by specialist"],
-   [156,2,"Message for the account manager"],
-   [164,2,"Open items"],
-   [173,2,"Hand-off"]
+   [153,2,"Message for the account manager"],
+   [161,2,"Open items"],
+   [170,2,"Hand-off"]
   ]},
   {"file":
    "layali-fashion-peak-day.md",
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"e0274c645c",
+   "hash":"2de855a1e6",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -780,7 +780,7 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"63bb37cab3",
+   "hash":"ea8f9bc604",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
@@ -817,9 +817,9 @@
   ]},
   {"file":
    "testing-roadmap.md",
-   "hash":"3a14500d90",
+   "hash":"00b98e98b5",
    "tags":[
-   "testing","read","weeks","conversions","lead","month","page","rules"
+   "testing","read","weeks","conversion","lead","month","page","rules"
   ],"sections":[
    [1,1,"Prioritising a testing roadmap"],
    [13,2,"Score each candidate test"],
@@ -1270,7 +1270,7 @@
   ]},
   {"file":
    "funnel-cro-handoff.md",
-   "hash":"c9d2dde2bc",
+   "hash":"eee3b557d0",
    "tags":[
    "page","result","test","cost","channels","ease","paid","tracking"
   ],"sections":[
@@ -1654,10 +1654,10 @@
   ]},
   {"file":
    "seo-paid-programme.md",
-   "hash":"a9abd44c8b",
+   "hash":"9b15a206ec",
    "tags":[
-   "paid","organic","page","queries","tests","specialist","clicks",
-   "conversions"
+   "paid","organic","page","queries","tests","specialist","conversions",
+   "clicks"
   ],"sections":[
    [1,1,"Playbook: run SEO and paid search as one programme"],
    [16,2,"Choosing"],
@@ -1715,9 +1715,9 @@
   ]},
   {"file":
    "underperformance-diagnosis.md",
-   "hash":"13f5b70238",
+   "hash":"dbac8b8bb7",
    "tags":[
-   "layer","leads","conversions","creative","page","times","tracking",
+   "conversions","layer","leads","creative","page","times","tracking",
    "click"
   ],"sections":[
    [1,1,"Playbook: diagnose underperformance"],
@@ -1731,25 +1731,25 @@
   ]},
   {"file":
    "weekly-review.md",
-   "hash":"5a70e4089c",
+   "hash":"3b8b28c35d",
    "tags":[
-   "days","read","weekly","cent","conversion","judgment","lead","count"
+   "days","read","weekly","conversion","cent","judgment","lead","count"
   ],"sections":[
    [1,1,"Playbook: the weekly performance review"],
-   [17,2,"Steps"],
-   [120,2,"Decision rules"],
-   [132,2,"Quality gate"],
-   [137,2,"Output example"],
-   [141,2,"Choosing"],
-   [152,2,"More traps"],
-   [161,2,"Failure modes"],
-   [170,2,"Effort"]
+   [18,2,"Steps"],
+   [121,2,"Decision rules"],
+   [133,2,"Quality gate"],
+   [138,2,"Output example"],
+   [142,2,"Choosing"],
+   [153,2,"More traps"],
+   [162,2,"Failure modes"],
+   [171,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[
   {"file":
    "budget-allocation.md",
-   "hash":"384fbcbedf",
+   "hash":"77717703c1",
    "tags":[
    "yyyy-mm-dd","test","allocation","budget","client","role","applicable",
    "count"
@@ -1758,10 +1758,10 @@
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"5103b9d206",
+   "hash":"17bc60219e",
    "tags":[
-   "dates","yyyy-mm-dd","weekly","channel","acted","block","client",
-   "applicable"
+   "dates","weekly","yyyy-mm-dd","channel","client","acted","applicable",
+   "block"
   ],"sections":[
    [1,1,"Optimisation plan template"]
   ]}

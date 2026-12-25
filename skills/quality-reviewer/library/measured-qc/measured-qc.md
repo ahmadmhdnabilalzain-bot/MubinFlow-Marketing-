@@ -137,11 +137,11 @@ Two facts decide whether a grade survives: the range and the tags.
   inside the legal band. A YMAX of 255 on a limited tag is a clip to name.
 - The four tags: colour range, matrix, transfer, primaries. BT.709 for
   HD SDR; HDR needs a PQ or HLG transfer and BT.2020 primaries and is not
-  judged by a script here (the colourist pack).
+  judged by a script here (the colour-grading pack).
   Untagged is a fail (section 1).
 
 Trap: `signalstats` reports the file's samples, not what a phone will do
-to them in its HDR to SDR mapping. A phone HDR clip needs the colourist
+to them in its HDR to SDR mapping. A phone HDR clip needs the film editor
 route, not this check.
 
 ## 5. Sound sync: how far is too far
@@ -204,7 +204,7 @@ more. Re-measure after the final encode, not on the edit master
   Hz tone read -59.5 dB broadband and -61.3 dB in the band, 1.8 dB apart:
   hum. White noise alone read -58.8 dB and -93.7 dB, 35 dB apart: clean.
   Rule [judgment]: a band within 6 dB of the broadband RMS says the gap is
-  mostly hum. The fix belongs to the sound designer
+  mostly hum. The fix belongs to the film editor
   ([diagnosis](../../../video-editing/diagnosis-sound.md)).
 - Sibilance and phase: a harsh "s" shows as a spike in the 5 to 9 kHz
   band; mono-compatibility is read with `pan=mono|c0=0.5*c0+0.5*c1`

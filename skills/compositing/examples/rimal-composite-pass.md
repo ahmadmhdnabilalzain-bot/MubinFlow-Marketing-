@@ -6,7 +6,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-03-09
-- Author: `compositor`
+- Author: `film-editor`
 - Status: in review
 - Built from: `production-plan` v1 (signed off, declares
   piece-needs-compositing for shots S2 and S5), `generation-plan` v1
@@ -72,7 +72,7 @@ Labels and records:
   platform before release.
 - Content Credentials: Not known: the generated plates carried a
   manifest; the bench re-render of S2, S5 and S7 carries none that is
-  confirmed. `film-editor` finds out at the host's signing step.
+  confirmed. The edit pass finds out at the host's signing step.
 - Source of truth for the product: supplied photographs `P-0041` to
   `P-0045` (250 g Ethiopia bag, five angles).
 
@@ -105,9 +105,9 @@ Labels and records:
 | Blind viewers read bag crimp in S2 | `creative-director` | 2027-03-11 |
 | Phone-size banding test on S7 | `film-editor` | 2027-03-11 |
 | Credentials state of S2, S5, S7 | `film-editor` | 2027-03-11 |
+| Place files for S2, S5, S7 by frame range | `film-editor` | 2027-03-10 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | Place files for S2, S5, S7 by frame range | 2027-03-10 |
 | `creative-director` | Note the blind read on S2 | 2027-03-11 |

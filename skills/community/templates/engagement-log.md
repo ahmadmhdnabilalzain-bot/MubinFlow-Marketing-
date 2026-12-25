@@ -15,7 +15,7 @@ details in the client's system, never here.
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Sign-off: `account-manager`, <YYYY-MM-DD>
@@ -75,6 +75,7 @@ labelled indicative and shows counts, not percentages.
 
 Rows: each escalation still open, each rule to add or retire, each FAQ
 line to write, each question that should become content (with its count).
+Your own next step, the ideas and FAQ lines for the calendar, goes here.
 
 ## Hand-off
 
@@ -84,5 +85,5 @@ line to write, each question that should become content (with its count).
 Rows:
 - `account-manager`: the escalations that need a person.
 - `marketing-analyst`: read the weekly summary.
-- `social-media-manager`: the ideas list and FAQ lines.
+
 ```

@@ -131,7 +131,7 @@ Each value below was read again on the Help page named; the figures in
   launch; review the hidden queue daily for the first week.
 - Restrict before block. Restrict a heckler first: the person sees
   nothing change, you keep control, and nothing becomes a story.
-  Escalate to block, by the community-manager pack's moderation ladder,
+  Escalate to block, by the community pack's moderation ladder,
   only on a documented pattern.
 
 ## Choosing

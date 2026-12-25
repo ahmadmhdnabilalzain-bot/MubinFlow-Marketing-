@@ -75,7 +75,7 @@ Add to every generated shot placed beside live footage:
   neighbours (the agent cannot watch motion): same light direction,
   grain and speed; owner the Film Editor.
 - Audio-off test: the shot still reads with the sound muted; and its
-  sound, if any, is replaced by the Sound Designer's ambience.
+  sound, if any, is replaced by the Film Editor's ambience.
 
 ## A pass rule on a small sample
 

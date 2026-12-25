@@ -13,7 +13,7 @@ Counted runs for the three services, with worked prices, are in
 offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 
 ## Logo and identity
-- Claude runs: Logo Designer (brief, routes, files), Creative
+- Claude runs: Brand Identity Designer (brief, routes, files), Creative
   Director review, Arabic Language Editor and Gulf Arabic Reader when
   the mark carries Arabic, Quality Reviewer; each with a token budget
   ([budgets](token-budgets.md)).
@@ -35,7 +35,7 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - Rounds: two included on the delivered pages, never a line.
 
 ## Company profile and business kit
-- Claude runs: Business Kit Designer (profile, kit), Copywriter and
+- Claude runs: Brand Identity Designer (profile, kit), Copywriter and
   Arabic Language Editor and Gulf Arabic Reader for Arabic, Graphic
   Designer, Quality Reviewer; scaled by page count and kit items.
 - Generation: one still per page that needs a picture, per language

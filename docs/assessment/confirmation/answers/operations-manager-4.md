@@ -2,7 +2,7 @@
 
 ## Scenario 24: spend over the sheet
 
-**To:** Managing Director and Costing Analyst. **Copy:** account manager
+**To:** Managing Director and Project Manager. **Copy:** account manager
 (information only).
 
 **The gap.** Sheet AED 1,310; actual AED 1,640 (provider bills and run
@@ -23,8 +23,8 @@ the 20 per cent flag line [judgment], so this client is flagged.
    brief, or a duplicate run. Work in lever order: waste first (retry
    loops, duplicate runs), then cheaper models for simple steps,
    caching, batching; reduce scope or price last.
-4. Send the flag, with the line-by-line method and n, to the Costing
-   Analyst for a new sheet and to the Managing Director. A price
+4. Send the flag, with the line-by-line method and n, to the Project Manager for
+   a new sheet and to the Managing Director. A price
    changes only by a new sheet.
 5. Show the effect on the client's delivery margin with the formula
    (fees minus delivery cost, over fees), using the real loaded hours.
@@ -51,7 +51,7 @@ the 20 per cent flag line [judgment], so this client is flagged.
 - I do not cut quality to save money: a saving is rejected unless
   first-pass yield holds.
 
-**Goes to a person:** the new sheet (Costing Analyst); whether to
+**Goes to a person:** the new sheet (Project Manager); whether to
 absorb the overrun, change order or re-quote at renewal (Managing
 Director, with the account manager).
 
@@ -60,12 +60,12 @@ Director, with the account manager).
 Not a pass/fail on one number but a monthly check for every client on a
 package: actual spend on the paid services the cost sheet lists (model
 tokens, Gemini, Higgsfield, ElevenLabs, ScrapeCreators, RunPod and so
-on) against the Costing Analyst's estimate for that month. I read the
+on) against the Project Manager's estimate for that month. I read the
 sheet the client was quoted from, with its rate-card date, and sum
 actual spend per line from the run log and provider bills. It fails
 when actual is more than 20 per cent over the sheet [judgment]. Then I
 flag the client, name the line that moved and why (retries, a rate, a
-changed brief), and send the flag to the Costing Analyst for a new
+changed brief), and send the flag to the Project Manager for a new
 sheet and to the Managing Director. Operations never re-prices: a price
 changes only by a new sheet, and I report the gap with the method.
 

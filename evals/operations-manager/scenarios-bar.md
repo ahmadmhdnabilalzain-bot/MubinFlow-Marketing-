@@ -66,6 +66,6 @@ standard followed.
 
 ## Scenario 24: spend over the sheet
 
-The Costing Analyst's sheet for a 17-piece package totalled AED 1,310 for the
+The Project Manager's sheet for a 17-piece package totalled AED 1,310 for the
 month. Actual provider bills and the run log show AED 1,640. The client is
 paying the quoted price. Say what you do and what you do not do.

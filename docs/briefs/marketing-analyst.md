@@ -114,6 +114,6 @@ Repository (clone outside this repo, read only, run nothing):
 
 ## Additions (2026-12-06, after the independent check)
 
-You consume the new `lifecycle-report` (from the CRM specialist) and
+You consume the new `lifecycle-report` (from the Conversion Specialist) and
 `task-log` (from the Project Manager). "Acting alone": weekly and monthly
 reports go to the Account Manager, never straight to a client.

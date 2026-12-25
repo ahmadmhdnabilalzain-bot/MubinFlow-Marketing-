@@ -78,7 +78,7 @@
         "by": "2027-01-12"
       },
       {
-        "to": "crm-email-specialist",
+        "to": "cro-specialist",
         "next": {
           "$lines": [
             "Use the events; plan the reminder flow"
@@ -99,15 +99,6 @@
           ]
         },
         "by": "2027-01-12"
-      },
-      {
-        "to": "cro-specialist",
-        "next": {
-          "$lines": [
-            "Use `generate_lead` as the test metric"
-          ]
-        },
-        "by": "2027-01-19"
       },
       {
         "to": "social-media-manager",
@@ -202,7 +193,7 @@
             "Decide on a no-show reminder flow"
           ]
         },
-        "owner": "crm-email-specialist",
+        "owner": "cro-specialist",
         "cadence": "quarterly"
       }
     ],

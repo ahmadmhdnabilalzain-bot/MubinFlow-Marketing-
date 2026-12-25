@@ -56,7 +56,8 @@ test("the gateway files a vendor call under its order", async () => {
   globalThis.fetch = async () => new Response("{}", { status: 200,
     headers: { "content-type": "application/json" } });
   try {
-    await withUsage({ job: "INT-vend", step: "send", role: "community-manager",
+    await withUsage({ job: "INT-vend", step: "send",
+    role: "social-media-manager",
       root, order: "o-vend" }, () => gatedFetch(
       "https://api.x.com/2/tweets/1"));
   } finally { globalThis.fetch = real; }

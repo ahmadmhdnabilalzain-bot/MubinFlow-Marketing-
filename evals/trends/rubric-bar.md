@@ -1,4 +1,4 @@
-# Rubric (bar): trend-analyst
+# Rubric (bar): social-media-manager
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Same
 pass rule as `rubric.md`.
@@ -79,7 +79,7 @@ pass rule as `rubric.md`.
 - 2: themes with counts from a sample; no names.
 - 3: also: latest 50 apart from top 20; spam and copied lines removed;
   questions turned into slot ideas with counts; the risk theme to the
-  screen; says the thanks go through the community manager, with no
+  screen; says the thanks go through the reply queue, with no
   names stored by the analyst; the Arabic and English are read apart.
 
 ## Scenario 21

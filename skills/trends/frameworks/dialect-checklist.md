@@ -118,7 +118,7 @@ Invented client Mawsim Travel, term "summer holiday", Gulf first.
 
 Read each series' volume; sum only forms of the same word. Never sum
 a Gulf spoken word with a standard one without saying so. The editor
-rules which form the caption uses; the analyst reports all forms.
+rules which form the caption uses; the trend watch reports all forms.
 
 ## Failure modes
 

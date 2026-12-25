@@ -330,7 +330,7 @@ Conventions:
 
 ### 4hm Top standard; services costed at full scope (rule, text only)
 
-- Evidence: skills/costing-analyst/frameworks/service-costs.md (full scope)
+- Evidence: skills/costing/frameworks/service-costs.md (full scope)
 - Evidence: packages/engine/src/marketing/spend-watch.ts (daily paid watch)
 - Gap: Nothing fails if a service is simplified or costed below full scope.
 - Fix: Service scope list in org/ and a costing completeness check

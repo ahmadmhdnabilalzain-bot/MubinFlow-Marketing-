@@ -1,4 +1,4 @@
-# Assessment C, performance (CRO specialist, file 4 of 4)
+# Assessment C, performance (Conversion Specialist, file 4 of 4)
 
 See file 1 for the scoring caveat, the method and the summary.
 
@@ -35,7 +35,7 @@ edits a live site.
 
 ### Senior benchmark (sources)
 
-- Specs: CRO specialist, school group, multi-site CMS
+- Specs: Conversion Specialist, school group, multi-site CMS
   (https://ae.linkedin.com/jobs/view/4491689744); CRO content manager,
   e-commerce, hypotheses and copy tests
   (https://ae.linkedin.com/jobs/view/4492690845); digital growth manager,

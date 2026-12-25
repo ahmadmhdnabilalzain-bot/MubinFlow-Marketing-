@@ -1,4 +1,4 @@
-# Scenarios: community-manager, stretch test
+# Scenarios: community, stretch test
 
 Five challenges at the level of the best community teams of the world's
 flag carriers, luxury houses and hospital groups, not a local agency.

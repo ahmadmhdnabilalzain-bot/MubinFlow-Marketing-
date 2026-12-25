@@ -4,8 +4,8 @@ ROLE: WORKER
 
 Read `CLAUDE.md` ("Worker" and "Everyone") and
 `docs/standards/knowledge-pack.md`. Files in scope: `skills/
-platform-specs/`, `skills/compliance/`, `skills/trend-analyst/`,
-`evals/trend-analyst/`, `evals/platform-specs/`, `evals/compliance/`.
+platform-specs/`, `skills/compliance/`, `skills/trends/`,
+`evals/trends/`, `evals/platform-specs/`, `evals/compliance/`.
 
 1. **Hashtags.** `platform-specs/organic/instagram.md` gives the
    platform ceiling (30). Keep the ceiling and add the working rule
@@ -17,7 +17,7 @@ platform-specs/`, `skills/compliance/`, `skills/trend-analyst/`,
    pack is working guidance, not legal advice, and that regulated
    claims go to the client's counsel. No claim of compliance,
    certification or regulator acceptance.
-3. **Trend S14.** Read `docs/assessment/confirmation/trend-analyst.md`
+3. **Trend S14.** Read `docs/assessment/confirmation/trends.md`
    (S14 and "three weakest answers"). Make the pack and its eval
    agree on when the search rule counts as met near the floor: one
    worked example in the pack, and the eval's expected answer matched

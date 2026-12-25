@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"231663ad74",
+   "hash":"29eb3f1267",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
   ],"sections":[
-   [15,1,"Costing Analyst"],
+   [15,1,"Costing"],
    [17,2,"Role in brief"],
-   [29,2,"Operating principles"],
-   [69,2,"Definition of done"],
-   [76,2,"Acting alone"],
-   [87,2,"Escalate"],
-   [99,2,"Task words, then file"],
-   [131,2,"Router"]
+   [28,2,"Operating principles"],
+   [68,2,"Definition of done"],
+   [75,2,"Acting alone"],
+   [86,2,"Escalate"],
+   [98,2,"Task words, then file"],
+   [130,2,"Router"]
   ]},
   {"file":
    "g3-index.md",
-   "hash":"01b987231a",
+   "hash":"8b5820055b",
    "tags":[
-   "price","cost","discounts","frameworks","price-research","script",
+   "cost","price","discounts","frameworks","price-research","script",
    "term","test"
   ],"sections":[
    [1,1,"G3 index: price research, discounts, cost to serve, ven…"],
@@ -98,9 +98,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8af535e400",
+   "hash":"5bc7265d61",
    "tags":[
-   "pricing","price","page","read","check","dollars","node","rate"
+   "pricing","price","page","read","check","cost","dollars","node"
   ],"sections":[
    [1,1,"Tools"],
    [34,2,"Choosing"]
@@ -155,7 +155,7 @@
   ]},
   {"file":
    "hybrid-shoot-surf.md",
-   "hash":"ee07c33d86",
+   "hash":"b851378a49",
    "tags":[
    "films","months","hero","line","shoot","client","costed","talent"
   ],"sections":[
@@ -212,7 +212,7 @@
   ]},
   {"file":
    "price-study-gulf-clinic.md",
-   "hash":"ea33fc139b",
+   "hash":"73a8053e9b",
    "tags":[
    "variant","discount","price","sheet","step","clinic","films","package"
   ],"sections":[
@@ -239,7 +239,7 @@
   ]},
   {"file":
    "tamar-cost-model.md",
-   "hash":"4f1733d97b",
+   "hash":"1df2d9cc52",
    "tags":[
    "rate","card","cost","fictional","period","read","social-package-1",
    "dated"
@@ -251,11 +251,11 @@
    [36,2,"Total and price"],
    [40,2,"Listed apart"],
    [44,2,"Open items"],
-   [50,2,"Hand-off"]
+   [51,2,"Hand-off"]
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"dfadf9224a",
+   "hash":"9e136c2b48",
    "tags":[
    "periods","films","costed","client","method","three","carousels",
    "count"
@@ -286,7 +286,7 @@
   ]},
   {"file":
    "variance-split-no-coverage.md",
-   "hash":"feb06dfaf4",
+   "hash":"0d9410bfbe",
    "tags":[
    "film","sheet","plan","basis","claude","rate","class","lines"
   ],"sections":[
@@ -303,10 +303,10 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-client-line.md",
-   "hash":"cacefa57a2",
+   "hash":"6ee3fe1aca",
    "tags":[
-   "digits","line","english","arabic","client's","costing","counts",
-   "client"
+   "digits","line","english","arabic","client's","counts","client",
+   "costing"
   ],"sections":[
    [1,1,"The client line, in Arabic and English"],
    [12,2,"Read an Arabic brief as written"],
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "coverage-and-film-seconds.md",
-   "hash":"12aad105a3",
+   "hash":"962f6e6bc4",
    "tags":[
    "film","seconds","take","shots","delivered","generates","plates",
    "ratio"
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "deliverable-to-service-map.md",
-   "hash":"12c48d61a5",
+   "hash":"2538f94a7e",
    "tags":[
    "seconds","generation","film","post","line","still","read","client"
   ],"sections":[
@@ -412,9 +412,9 @@
   ]},
   {"file":
    "discount-ladder.md",
-   "hash":"c5d70ec1f6",
+   "hash":"8919df1c17",
    "tags":[
-   "sheet","cost","discounts","ladders","lines","term","periods","falls"
+   "sheet","discounts","cost","ladders","lines","term","periods","falls"
   ],"sections":[
    [1,1,"Discounts, ladders by cost and disguised discounts"],
    [15,2,"Ladders from the cost curve"],
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "hybrid-shoot-and-quotes.md",
-   "hash":"1048a40ad6",
+   "hash":"968296c712",
    "tags":[
    "line","price","generated","quote","second","shoot","agency","sheet"
   ],"sections":[
@@ -573,7 +573,7 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"0842e785fc",
+   "hash":"3f928ae8f6",
    "tags":[
    "read","page","free","rate","month","prices","second","account"
   ],"sections":[
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"54b741645b",
+   "hash":"786715b00c",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "service-costs.md",
-   "hash":"8ab4aa2e08",
+   "hash":"d8d279b1d1",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
@@ -671,7 +671,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"70c57c709b",
+   "hash":"42f15b0f32",
    "tags":[
    "lines","never","route","arabic","costed","counted","month","content"
   ],"sections":[
@@ -687,17 +687,17 @@
   ]},
   {"file":
    "service-run-counts.md",
-   "hash":"a22cf242b9",
+   "hash":"7dde025aea",
    "tags":[
    "counts","page","arabic","runs","stills","lines","build","copy"
   ],"sections":[
    [1,1,"Run counts for logo, website and kit work"],
    [14,2,"Logo and identity: runs, USD"],
-   [31,2,"Website: runs, USD"],
-   [47,2,"Business kit and profile: runs, USD"],
-   [61,2,"When a playbook has no counted run"],
-   [67,2,"Failure modes"],
-   [73,2,"Choosing"]
+   [32,2,"Website: runs, USD"],
+   [48,2,"Business kit and profile: runs, USD"],
+   [62,2,"When a playbook has no counted run"],
+   [68,2,"Failure modes"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "shared-and-fixed-costs.md",
@@ -731,9 +731,9 @@
   ]},
   {"file":
    "token-budgets.md",
-   "hash":"7d91f61b7d",
+   "hash":"011bbffa26",
    "tags":[
-   "steps","counts","token","film","turn","runs","manager","model"
+   "steps","counts","token","film","turn","editor","runs","manager"
   ],"sections":[
    [1,1,"Token counts"],
    [14,2,"Counting method"],
@@ -748,10 +748,10 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"a3ac464727",
+   "hash":"a878296b0b",
    "tags":[
    "generation","costing","rate","card","sheet","cinematic","seconds",
-   "agents"
+   "parts"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
@@ -776,7 +776,7 @@
   ]},
   {"file":
    "variance-split.md",
-   "hash":"abcd8b99b9",
+   "hash":"4e0f1fd099",
    "tags":[
    "sheet","rate","seconds","line","bill","basis","parts","usage"
   ],"sections":[
@@ -948,7 +948,7 @@
   ]},
   {"file":
    "production-budget-structure.md",
-   "hash":"f2a775f1a5",
+   "hash":"b9769ac928",
    "tags":[
    "line","talent","rules","contingency","quote","shoot","starting",
    "client"
@@ -991,7 +991,7 @@
   ]},
   {"file":
    "uae-crew-and-permit-rates.md",
-   "hash":"389e4298ad",
+   "hash":"7cda588f0c",
    "tags":[
    "crew","permits","production","rule","film","page","applicant",
    "applies"
@@ -1252,9 +1252,9 @@
   ]},
   {"file":
    "model-craft-and-documents.md",
-   "hash":"94956de80d",
+   "hash":"523909c99d",
    "tags":[
-   "sheet","cost","lines","price","models","scripted","spreadsheet",
+   "cost","sheet","lines","price","models","scripted","spreadsheet",
    "test"
   ],"sections":[
    [1,1,"Spreadsheet models, scripted models and documents"],
@@ -1400,7 +1400,7 @@
   ]},
   {"file":
    "cost-the-post-mix.md",
-   "hash":"2cacba017a",
+   "hash":"d9e6e1baf9",
    "tags":[
    "cost","post","film","lines","plan","count","done","month"
   ],"sections":[
@@ -1454,10 +1454,9 @@
   ]},
   {"file":
    "fit-a-package-to-a-budget.md",
-   "hash":"2ffc453d16",
+   "hash":"27accaa7bc",
    "tags":[
-   "costing","client","line","package","brief","budget","ceiling",
-   "counts"
+   "cost","client","line","package","brief","budget","ceiling","counts"
   ],"sections":[
    [1,1,"Playbook: fit a package to a budget"],
    [3,2,"Trigger"],
@@ -1489,7 +1488,7 @@
   ]},
   {"file":
    "refresh-rate-card.md",
-   "hash":"9fc2169a03",
+   "hash":"ad61654e57",
    "tags":[
    "read","date","page","card","price","sheet","line","rate"
   ],"sections":[
@@ -1523,9 +1522,10 @@
  {"dir":"templates","files":[
   {"file":
    "cost-model.md",
-   "hash":"ea1967f869",
+   "hash":"260390e112",
    "tags":[
-   "costing","item","line","price","yyyy-mm-dd","counts","next","client"
+   "costs","item","line","price","yyyy-mm-dd","counts","client",
+   "cost-model"
   ],"sections":[
    [1,1,"Template: cost-model"]
   ]},

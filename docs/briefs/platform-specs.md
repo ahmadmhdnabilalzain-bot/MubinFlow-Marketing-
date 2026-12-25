@@ -1,7 +1,7 @@
 # Brief: `platform-specs` (shared pack)
 
 Used by the copywriter, graphic designer, social media manager, PPC
-specialist, CRM specialist and creative director.
+specialist, Conversion Specialist and creative director.
 Branch: `claude/kb-platform-specs`.
 Build to `docs/standards/knowledge-pack.md` (section 4 for a shared
 pack). Minimums are in `org/packs.json`.

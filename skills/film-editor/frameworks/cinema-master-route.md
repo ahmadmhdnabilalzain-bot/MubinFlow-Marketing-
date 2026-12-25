@@ -35,7 +35,7 @@ past 1920 wide.
 
 82 dB is a level measured in the room as Leq(m), the same basis a
 cinema contractor publishes [S32]; it is not LUFS. We have no Leq(m) meter: the
-`sound-designer` notes the sales house's number on the mix, the mastering
+sound pass notes the sales house's number on the mix, the mastering
 house measures it on its stage, and the editor passes the stems and asks
 for the reading with the file.
 A trailer is mixed lower than a feature's loud peaks: ask the sales

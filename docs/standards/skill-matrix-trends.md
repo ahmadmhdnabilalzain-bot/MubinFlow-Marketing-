@@ -1,4 +1,4 @@
-# Skill matrix: the trend analyst
+# Skill matrix: the social media manager
 
 Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
@@ -54,7 +54,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - State: built
 - Backed by: packages/engine/src/marketing/trend-rate.ts,
   packages/engine/tests/marketing/trend-rate.test.ts,
-  skills/trend-analyst/frameworks/what-rising-means.md
+  skills/trends/frameworks/what-rising-means.md
 - Gap: Six tests read and pass (ratio with counts and span, too few, new from
   nothing, repeats and the client dropped). Never run on live public posts.
 
@@ -74,8 +74,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Backed by: packages/engine/src/marketing/trend-screen.ts,
   packages/engine/src/marketing/trend-screen-data.ts,
   packages/engine/tests/marketing/trend-screen.test.ts,
-  skills/trend-analyst/frameworks/sensitivity-screen.md,
-  skills/trend-analyst/frameworks/fit-and-risk.md
+  skills/trends/frameworks/sensitivity-screen.md,
+  skills/trends/frameworks/fit-and-risk.md
 - Gap: Twenty-three tests read and pass, about 16 labelled cases in English and
   Arabic, not 40; the labels and word lists are the pack's own; no outside
   review.
@@ -97,7 +97,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Backed by: packages/listening/src/query-test.ts,
   packages/listening/src/stats.ts, packages/listening/tests/listening.test.ts,
   skills/social-listening/query-testing.md,
-  skills/trend-analyst/frameworks/social-search.md
+  skills/trends/frameworks/social-search.md
 - Gap: testQuery is built and its tests pass (80 of 100, one draw refused). The
   100 hand labels have no source: a person is out (4er) and no machine labeller
   exists; only fixtures run.
@@ -159,9 +159,9 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - State: partly built
 - Backed by: packages/engine/src/marketing/trend-call.ts,
   packages/engine/src/marketing/trend-check.ts,
-  skills/trend-analyst/playbooks/ride-a-trend.md,
-  skills/trend-analyst/playbooks/when-not-to-follow.md,
-  skills/trend-analyst/frameworks/trend-life.md,
+  skills/trends/playbooks/ride-a-trend.md,
+  skills/trends/playbooks/when-not-to-follow.md,
+  skills/trends/frameworks/trend-life.md,
   packages/engine/tests/marketing/trend-rules.test.ts
 - Gap: trend-rules tests cover the call and its stop; no planner panel exists
   and, under 4er, none can be paid.
@@ -181,8 +181,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - State: partly built
 - Backed by: packages/engine/src/marketing/rights-check.ts,
   packages/engine/tests/marketing/rights-gate.test.ts,
-  skills/trend-analyst/playbooks/vet-a-sound.md,
-  skills/trend-analyst/frameworks/rights-in-trends.md
+  skills/trends/playbooks/vet-a-sound.md,
+  skills/trends/frameworks/rights-in-trends.md
 - Gap: The check covers permits and renewal dates (11 tests), not sound
   licences; terms drift and are read by hand; no TikTok sound library is read.
 
@@ -200,7 +200,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - State: partly built
 - Backed by: packages/connect-meta/src/ad-library.ts,
   packages/connect-meta/tests/ad-library.test.ts,
-  skills/trend-analyst/playbooks/read-ad-library.md,
+  skills/trends/playbooks/read-ad-library.md,
   skills/scrapecreators/ad-libraries.md
 - Gap: Reads are tested on fakes; insight quality is not scored; no run-length
   check from dates is asserted.
@@ -221,7 +221,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Backed by: packages/engine/src/marketing/gulf-calendar-dates.ts,
   packages/engine/src/marketing/gulf-calendar-moving.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  skills/trend-analyst/playbooks/moments-next-30-days.md
+  skills/trends/playbooks/moments-next-30-days.md
 - Gap: Table and moving-date tests read and pass; the index runs over any date
   range. It covers dated moments only; search-interest reading is not wired
   (Google Trends).
@@ -241,8 +241,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   checklists/trend-watch-review.md, examples/trend-watch-rimal.md,
   examples/trend-watch-sahaab.md, playbooks/set-a-trend.md.
 - State: not built
-- Backed by: skills/trend-analyst/templates/trend-watch.md,
-  skills/trend-analyst/examples/trend-watch-sahaab.md
+- Backed by: skills/trends/templates/trend-watch.md,
+  skills/trends/examples/trend-watch-sahaab.md
 - Gap: No panel, no reference reports, no trial; a machine panel (reader-panel)
   could rank on recorded answers but none has been built for trend watches.
 

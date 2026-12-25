@@ -1,27 +1,17 @@
 {
   "note": [
     "The knowledge door (LEDGER 4sk). Every model call of an agent",
-    "names a role; the door resolves it to a roster agent, loads the",
+    "names a roster agent; the door loads the",
     "agent's packs (agents/<id>/agent.md 'skills') and the rule modules",
     "bound to it, and refuses the call if any is missing or empty.",
     "A module with 'check' also judges the agent's output before it is",
     "'inline' modules are put into the call whole.",
     "Every module goes to every agent (LEDGER 4su).",
-    "uncheckedSeats: a blind judge's reasons are never client copy, so",
-    "the output checks do not read them; it still gets every rule."
+    "A blind judge's reasons are never client copy: its call says",
+    "`blind`, so the output checks do not read them; it still gets",
+    "every rule."
   ],
   "version": 1,
-  "aliases": {
-    "arabic-seat": "arabic-editor",
-    "media-generation": "generation-specialist",
-    "intake": "client-onboarding",
-    "motion-notes": "film-editor",
-    "ai-visibility": "marketing-analyst",
-    "judge": "creative-director"
-  },
-  "uncheckedSeats": [
-    "judge"
-  ],
   "modules": [
     {
       "id": "mistakes-of-agents",

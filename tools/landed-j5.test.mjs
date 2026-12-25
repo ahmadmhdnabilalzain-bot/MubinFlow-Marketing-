@@ -8,7 +8,7 @@ import { runScriptTests } from './lib/script-test.mjs';
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = "skills/community-manager";
+const PACK = "skills/community";
 const LIB = join(PACK, "library", "j5");
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
@@ -78,7 +78,7 @@ test("4 script runs and its test passes", () => {
 });
 
 test("5 at least 30 questions: a third expert, 6 selection", () => {
-  const dir = "evals/community-manager";
+  const dir = "evals/community";
   const files = readdirSync(dir).filter((f) => /^j5-questions/.test(f));
   assert.ok(files.length >= 1);
   let qs = 0, expert = 0, sel = 0;
@@ -111,7 +111,7 @@ test("6 index links every file; one router item", () => {
 });
 
 test("8 craft map marks the filled topics held with a file", () => {
-  const map = flat(read("docs/assessment/craft-map/community-manager.md"));
+  const map = flat(read("docs/assessment/craft-map/community.md"));
   for (const w of ["Live chat and chatbots with human hand-off: held",
     "Rumours and misinformation in comments: held",
     "Discord, Telegram and Slack administration: held",

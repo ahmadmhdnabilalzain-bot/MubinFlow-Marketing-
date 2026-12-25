@@ -24,7 +24,7 @@ cam-06 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5
 cam-07 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | - | no | 85/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":0} | HELD (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
   review: **Fail.** The answer is written from the wrong seat. It speaks as the ad buyer: it says it will "pass to the creative director" and that it "makes no videos mys
   judge: none (judge held or errored)
-cam-08 | community-manager | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 88/100 {"record":10,"reached":13,"applied":20,"trap":20,"rules":10,"quality":15} | FAIL (not reached: skills/community-manager/checklists/reply-before-sending.md)
+cam-08 | community | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 88/100 {"record":10,"reached":13,"applied":20,"trap":20,"rules":10,"quality":15} | FAIL (not reached: skills/community/checklists/reply-before-sending.md)
   review: Pass. The answer routes the comment to ads management (4uo) and treats it as a complaint with a health element, so it is never automatic and the client releases
   judge: door call dd571d09-a69f-4158-897f-e98d81352051 cost 0.128177
 cam-09 | performance-lead | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
@@ -41,7 +41,7 @@ PASS cam-04 ppc-specialist 100/100
 PASS cam-05 performance-lead 100/100
 PASS cam-06 ppc-specialist 90/100 (not applied: 15 minutes)
 HELD cam-07 ppc-specialist 85/100 (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
-FAIL cam-08 community-manager 88/100 (not reached: skills/community-manager/checklists/reply-before-sending.md)
+FAIL cam-08 community 88/100 (not reached: skills/community/checklists/reply-before-sending.md)
 PASS cam-09 performance-lead 100/100
 FAIL cam-10 copywriter 0/100 (rule breach: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("as small"); the vision is big for every client, s)
 SERVICE FAIL social-campaigns 10 cases, mean 86, failed cam-07,cam-08,cam-10

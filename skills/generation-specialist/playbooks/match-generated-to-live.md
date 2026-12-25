@@ -6,8 +6,8 @@ Verified: 2026-12-10
 
 A cut mixes real footage with a generated shot (B-roll, an establishing
 view, an insert). The grade, grain, light and sound of the generated shot
-must sit in the live cut. The cut is the Film Editor's, the grade the
-Colourist's, the composite the Compositor's, the mix the Sound Designer's.
+must sit in the live cut. The cut, the grade, the composite and the
+mix are the Film Editor's.
 You make the generated shot ready to match, and brief and judge the rest.
 
 ## Inputs
@@ -21,7 +21,7 @@ the shoot, the edit plan, the shot's `accept` rows.
 - Match in the prompt: light by key side, hour and shadow length taken
   from the shoot note, with the live still as a style reference.
 - Match in the edit: conform the frame rate (declared as a re-time),
-  grain and grade by the Colourist.
+  grain and grade by the Film Editor.
 - Change the shot: a slow push-in between handheld live shots reads as
   foreign.
 Near alternative: matching by adjective ("warm, cinematic"); never, it
@@ -46,16 +46,16 @@ agrees with nothing in the live footage.
    change the shot, or ask the editor to place it where the cut already
    settles [judgment].
 4. Grade is left neutral: ask for natural contrast and no stylised look
-   so the Colourist can bring it to the live grade; never bake a look in
+   so the Film Editor can bring it to the live grade; never bake a look in
    the prompt that the live footage lacks [judgment]. Note that the host
    lists a deflicker tool for shimmer, to be used before the grade [S31].
 5. Grain and sharpness: a generated clip is cleaner than camera footage.
-   Do not add noise in the prompt; ask the editor or Colourist to add
+   Do not add noise in the prompt; ask the Film Editor to add
    matched grain after the upscale, and to soften an over-sharp clip. Done
    when the brief says "no grain added; match in finishing".
 6. Sound: generate with audio off when a bed or live sound is laid; a
    generated ambience under a live scene breaks the room [judgment]. The
-   Sound Designer adds room tone matched to the live take.
+   Film Editor adds room tone matched to the live take.
 7. Place it where it can fail safely: cutaways, inserts, and wide
    establishing shots, never a hero close-up of a person who is on camera
    elsewhere in the same cut (the face would have to match a real person;
@@ -88,8 +88,8 @@ Live: a technician at a villa door, shot at 30 fps, key from the right.
 Generated: a 4-second establishing view of the villa at golden hour.
 Brief: Happy Wan image to video from an accepted still, key from the
 right, low sun, slow push-in matched to the live pace, audio off, 30 fps
-noted; the editor conforms; the Colourist brings it to the grade. Accept
-rows: key side agrees with the live door shot; no haze invented over the
+noted; the Film Editor conforms and brings it to the grade.
+Accept rows: key side agrees with the live door shot; no haze invented over the
 roofline; no readable sign or number plate.
 
 ## Failure modes

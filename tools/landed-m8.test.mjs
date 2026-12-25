@@ -1,16 +1,16 @@
-// Checks that unit M8 landed (LEDGER 4gt, 4gw, 4gx): the colourist
+// Checks that unit M8 landed (LEDGER 4gt, 4gw, 4gx): the colour-grading
 // tools and hand-off library, its script, evals, index, router item,
 // sources and craft map lines. It checks only this unit's own work.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkCube } from '../skills/colourist/scripts/lut-check.mjs';
+import { checkCube } from '../skills/colour-grading/scripts/lut-check.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/colourist';
+const PACK = 'skills/colour-grading';
 const LIB = path.join(PACK, 'library/m8');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -22,8 +22,8 @@ const REFERENCE = ['resolve-node-tree', 'resolve-studio-colour-tools',
 const OTHER = ['playbook-grade-handoff-and-qc',
   'example-rimal-recut-handoff'];
 const ALL = [...REFERENCE, ...OTHER];
-const QFILES = ['evals/colourist/m8-questions.md',
-  'evals/colourist/m8-questions-2.md'];
+const QFILES = ['evals/colour-grading/m8-questions.md',
+  'evals/colour-grading/m8-questions-2.md'];
 const TOPICS = ['T19', 'T52', 'T53', 'T55', 'T56', 'T58', 'T59', 'T60',
   'T61', 'T63', 'T76'];
 
@@ -104,7 +104,7 @@ test('sources S10700 to S10706 sit in the pack sources file', () => {
 });
 
 test('craft map marks each filled topic held with its file', () => {
-  const map = read('docs/assessment/craft-map/colourist.md');
+  const map = read('docs/assessment/craft-map/colour-grading.md');
   for (const t of TOPICS) {
     const re = `^- ${t} .*?(?=\\n- T\\d\\d |\\n\\*\\*|\\n#)`;
     const m = map.match(new RegExp(re, 'ms'));

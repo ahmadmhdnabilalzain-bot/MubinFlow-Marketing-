@@ -11,15 +11,15 @@ import { fileURLToPath } from 'node:url';
 const skills = fileURLToPath(new URL('../../', import.meta.url));
 const SCRIPTS = [
   'arabic-editor/scripts/sector-claims-scan.mjs',
-  'community-manager/scripts/coordination-flags.mjs',
-  'community-manager/scripts/rates.mjs',
-  'community-manager/scripts/reply-lint.mjs',
+  'community/scripts/coordination-flags.mjs',
+  'community/scripts/rates.mjs',
+  'community/scripts/reply-lint.mjs',
   'cro-specialist/scripts/consent-reach.mjs',
   'logo-designer/scripts/logo-checks.mjs',
   'marketing-strategist/scripts/mix-floor.mjs',
   'performance-lead/scripts/multiple-tests.mjs',
-  'trend-analyst/scripts/check-culture-claims.mjs',
-  'trend-analyst/scripts/check-trend-signal.mjs',
+  'trends/scripts/check-culture-claims.mjs',
+  'trends/scripts/check-trend-signal.mjs',
   'video-production/scripts/flash-screen.mjs',
 ];
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'entry-')));

@@ -66,5 +66,5 @@ double hit at the join. Cut the tail and let the crossfade carry it.
   lead line, which will repeat audibly.
 - **Tempo change** fits a gap under about 5 per cent; does not fit voice
   or live-played material.
-- **New track or the sound designer** fits any brief where the first two routes
+- **A new track from the sound pass** fits any brief where the first two routes
   need a visible seam; do not make a seam audible to save a search.

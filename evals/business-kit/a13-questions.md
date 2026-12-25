@@ -1,4 +1,4 @@
-# Questions: business-kit-designer, unit A13
+# Questions: business kit, unit A13
 
 Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why

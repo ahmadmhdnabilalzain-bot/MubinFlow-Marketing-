@@ -1,4 +1,4 @@
-# Questions: business-kit-designer, fix wave 3 (R17, recorded requests)
+# Questions: business kit, fix wave 3 (R17, recorded requests)
 
 Technical questions only. Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why

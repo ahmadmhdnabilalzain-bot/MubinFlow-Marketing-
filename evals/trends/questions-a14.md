@@ -1,4 +1,4 @@
-# Questions: trend-analyst, fix wave after exam 2 (A14)
+# Questions: social-media-manager, fix wave after exam 2 (A14)
 
 Factual questions an agent must answer from the pack.
 

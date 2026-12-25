@@ -47,7 +47,7 @@ place is a reference or a composite, never invented.
 - Box: composite. The label and any print on the box must read and the
   colour must be exact, so the ladder's first rung applies: generate the
   scene and the hand with an empty place, then lay the real photograph of
-  the box in (matte, shadow, reflection) through the Compositor.
+  the box in (matte, shadow, reflection) through the Film Editor.
   If the client's photograph is a clean cut-out and the box has no
   legible print in the hero crop, reference generation is allowed and
   the composite is the named fall-back.
@@ -100,7 +100,7 @@ place is a reference or a composite, never invented.
 - GPT Image 2.6: 1.75 credits a picture ([S35] pricing page, read
   2026-12-10; the page does not say at which quality or size). One master,
   two attempts worst case: 3.5 credits, about USD 0.17. Compositing and
-  typesetting are the Compositor's and Designer's time, not credits.
+  typesetting are the Film Editor's and Designer's time, not credits.
 - Host estimate for the exact body: to be run and dated before spend.
 
 ### Accept rows (reviewer's, by looking)

@@ -6,9 +6,11 @@ const OPUS = 'claude-opus-5-6';
 // LEDGER 4hg (managing director, final-prompt writers) and 4lf
 // (client onboarding; 5bn moved the account manager to Sonnet).
 // and 4na (the creative director, on Opus for good).
+// 5dh: the eight by name, the strategist and quality reviewer with them.
 const OPUS_SET = ['client-onboarding',
-  'creative-director', 'generation-specialist', 'graphic-designer',
-  'managing-director', 'sound-designer'];
+  'creative-director', 'film-editor', 'generation-specialist',
+  'graphic-designer', 'managing-director', 'marketing-strategist',
+  'quality-reviewer'];
 
 const models = JSON.parse(
   fs.readFileSync('org/runtime.json', 'utf8')).models;

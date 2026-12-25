@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit B3 (codes, headers, reports, BIMI)
+# Questions: crm-email, unit B3 (codes, headers, reports, BIMI)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

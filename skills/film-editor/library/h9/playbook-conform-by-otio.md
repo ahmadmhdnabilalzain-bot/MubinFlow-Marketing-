@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Brief to hand-in. Use it when a locked cut goes to colour, sound or a
-compositor, or when a change list must be applied to a cut.
+compositing tool, or when a change list must be applied to a cut.
 
 ## Brief
 
@@ -45,7 +45,7 @@ Hand-in: `.otio`, the exported file, the reference render, the note.
 ## Worked example (invented)
 
 Najma Dates, a Dubai maker of date gifts, has a 30 s Ramadan film cut
-in an open editor and sent to a freelance colourist on Resolve. The cut
+in an open editor and sent to a freelance grading artist on Resolve. The cut
 has 14 clips at 24 fps; two clips came from a phone at 30 fps. The
 checker printed a warning for the mixed rate. The editor exported an
 EDL (picture only, so no audio loss mattered), read it back (14 events,

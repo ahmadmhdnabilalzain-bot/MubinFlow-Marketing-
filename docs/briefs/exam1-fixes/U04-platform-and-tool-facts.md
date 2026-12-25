@@ -23,11 +23,11 @@ read and cited.
 - skills/performance-lead/frameworks/automation-governance.md
 - skills/ppc-specialist/frameworks/google-lead-signals.md
 - skills/measurement/offline-events-to-ga4.md
-- skills/crm-email-specialist/uae.md
-- skills/crm-email-specialist/frameworks/whatsapp-cost-model.md
-- skills/crm-email-specialist/playbooks/crm-setup-clean.md
-- skills/community-manager/checklists/reply-before-sending.md
-- skills/community-manager/tools.md
+- skills/crm-email/uae.md
+- skills/crm-email/frameworks/whatsapp-cost-model.md
+- skills/crm-email/playbooks/crm-setup-clean.md
+- skills/community/checklists/reply-before-sending.md
+- skills/community/tools.md
 - skills/blender/colour-ocio-aces.md
 - skills/quality-reviewer/uae.md
 - skills/seo-specialist/frameworks/structured-data.md

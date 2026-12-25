@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"31213d862c",
+   "hash":"334c57a0d1",
    "tags":[
-   "frameworks","read","playbooks","replies","reviews","rules","examples",
+   "frameworks","read","replies","playbooks","reviews","rules","examples",
    "comments"
   ],"sections":[
-   [15,1,"Community Manager"],
+   [15,1,"Community replies"],
    [16,2,"Role"],
    [24,2,"Start here: task words that lead to a file"],
    [72,2,"Scope: UAE only"],
@@ -211,9 +211,9 @@
   ]},
   {"file":
    "engagement-log-review.md",
-   "hash":"3283d678e5",
+   "hash":"3e4e26e4c7",
    "tags":[
-   "items","time","every","counted","manager","name","number","owner"
+   "items","time","every","counted","name","number","open","owner"
   ],"sections":[
    [1,1,"Checklist: engagement log review"]
   ]},
@@ -257,7 +257,7 @@
   ]},
   {"file":
    "community-rules-daleel.md",
-   "hash":"852cf16f6e",
+   "hash":"fbc1d338e6",
    "tags":[
    "khalid","rules","line","reviews","hours","mariam","reply","hide"
   ],"sections":[
@@ -268,13 +268,13 @@
    [66,2,"Escalation paths"],
    [80,2,"Machine boundaries"],
    [96,2,"Open items"],
-   [103,2,"Hand-off"]
+   [104,2,"Hand-off"]
   ]},
   {"file":
    "community-rules-rimal.md",
-   "hash":"d91e152c64",
+   "hash":"6111e47fc9",
    "tags":[
-   "reply","rules","account","line","manager","hide","layla","omar"
+   "reply","rules","account","line","hide","layla","manager","omar"
   ],"sections":[
    [1,1,"Community rules (community-rules)"],
    [17,2,"Scope and voice"],
@@ -283,7 +283,7 @@
    [68,2,"Escalation paths"],
    [83,2,"Machine boundaries"],
    [100,2,"Open items"],
-   [107,2,"Hand-off"]
+   [108,2,"Hand-off"]
   ]},
   {"file":
    "conflicting-orders-night-delivery.md",
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "engagement-log-rimal.md",
-   "hash":"f36924b00f",
+   "hash":"f7d1e235d6",
    "tags":[
    "instagram","replied","items","escalated","report","question","client",
    "account-manager"
@@ -346,11 +346,11 @@
    [50,2,"Escalations"],
    [64,2,"Weekly summary"],
    [81,2,"Open items"],
-   [89,2,"Hand-off"]
+   [90,2,"Hand-off"]
   ]},
   {"file":
    "engagement-log-sahaab.md",
-   "hash":"b783c14029",
+   "hash":"e1b90182ba",
    "tags":[
    "instagram","replied","escalated","hours","items","machine","minutes",
    "booking"
@@ -361,7 +361,7 @@
    [58,2,"Escalations"],
    [67,2,"Weekly summary"],
    [86,2,"Open items"],
-   [94,2,"Hand-off"]
+   [95,2,"Hand-off"]
   ]},
   {"file":
    "incident-run-sheet-rihla.md",
@@ -377,7 +377,7 @@
   ]},
   {"file":
    "religion-error-post-nahla.md",
-   "hash":"79f85a9f1a",
+   "hash":"f254511a23",
    "tags":[
    "line","class","post","action","arabic","draft","public","reel"
   ],"sections":[
@@ -389,7 +389,7 @@
   ]},
   {"file":
    "replies-worked-tharwa.md",
-   "hash":"5fc6ffaf10",
+   "hash":"5a14e4797a",
    "tags":[
    "replies","question","comment","class","public","thank","advice",
    "arabic"
@@ -466,7 +466,7 @@
   ]},
   {"file":
    "building-a-brand-community.md",
-   "hash":"91468bcd97",
+   "hash":"444ff4f991",
    "tags":[
    "members","posts","week","group","rules","judgment","number","channel"
   ],"sections":[
@@ -555,9 +555,9 @@
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"e275d65d1b",
+   "hash":"9448f16d30",
    "tags":[
-   "levels","account","alert","line","manager","names","public","minutes"
+   "levels","account","alert","line","names","public","manager","minutes"
   ],"sections":[
    [1,1,"Escalation: who is told, in what time, by what route"],
    [5,2,"When to use"],
@@ -576,9 +576,9 @@
   ]},
   {"file":
    "holding-lines.md",
-   "hash":"018edc4fdb",
+   "hash":"8b06eca223",
    "tags":[
-   "lines","time","person","contact","names","reply","message","thank"
+   "lines","time","person","reply","contact","names","message","thank"
   ],"sections":[
    [1,1,"Holding lines: pre-approved, per platform"],
    [5,2,"When to use"],
@@ -600,7 +600,7 @@
   ]},
   {"file":
    "holding-statement.md",
-   "hash":"245fe33ab8",
+   "hash":"d9ee25b084",
    "tags":[
    "posts","statement","facts","arabic","time","confirmed","update",
    "checking"
@@ -657,7 +657,7 @@
   ]},
   {"file":
    "incident-run-sheet.md",
-   "hash":"44475ba45c",
+   "hash":"efe4f54fff",
    "tags":[
    "line","post","time","owner","reply","every","fact","action"
   ],"sections":[
@@ -875,7 +875,7 @@
   ]},
   {"file":
    "religion-and-our-own-error.md",
-   "hash":"b1c6491d27",
+   "hash":"38b6304681",
    "tags":[
    "post","arabic","reply","line","approved","comment","move","class"
   ],"sections":[
@@ -970,7 +970,7 @@
   ]},
   {"file":
    "whatsapp-economics-and-policy.md",
-   "hash":"186d193919",
+   "hash":"edc38b845d",
    "tags":[
    "hours","free","client","agent","line","messages","number","service"
   ],"sections":[
@@ -1071,7 +1071,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5b7badecf4",
+   "hash":"6abff0a1c0",
    "tags":[
    "communities","moderator","pages","brief","discord","owned","question",
    "script"
@@ -1570,7 +1570,7 @@
  {"dir":"library/m11","files":[
   {"file":
    "choosing-channel-and-tool.md",
-   "hash":"7c4b888101",
+   "hash":"b3ef36c0d9",
    "tags":[
    "need","channel","client","answer","fits","group","platform","forums"
   ],"sections":[
@@ -1587,12 +1587,12 @@
   ]},
   {"file":
    "comment-section-tactics.md",
-   "hash":"a957707621",
+   "hash":"50112bf002",
    "tags":[
-   "comments","threading","post","replies","tactics","answer","first",
+   "comments","replies","threading","post","tactics","answer","first",
    "members"
   ],"sections":[
-   [1,1,"Comment-section tactics for the community manager"],
+   [1,1,"Comment-section tactics for community replies"],
    [16,2,"Tactics"],
    [39,2,"First hour"],
    [51,2,"Limits and what hurts"],
@@ -1615,15 +1615,15 @@
   ]},
   {"file":
    "creators-and-ambassadors-inside.md",
-   "hash":"2237acd858",
+   "hash":"9e3545b93c",
    "tags":[
-   "creators","posts","rule","contracts","manager","account","space",
+   "creators","posts","rule","contracts","account","manager","space",
    "client"
   ],"sections":[
    [1,1,"Creators and ambassadors inside a community"],
    [18,2,"Roles"],
    [30,2,"Conflicts"],
-   [54,2,"Contract points the community manager must know"],
+   [54,2,"Contract points to know before replying"],
    [63,2,"Choosing"],
    [74,2,"Failure modes"]
   ]},
@@ -1671,7 +1671,7 @@
   ]},
   {"file":
    "posts-pins-and-starters.md",
-   "hash":"cea6e7dfc8",
+   "hash":"60abba89da",
    "tags":[
    "posts","members","starters","answers","first","pins","reading","rule"
   ],"sections":[
@@ -1701,9 +1701,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "answer-questions.md",
-   "hash":"fd0ed946d9",
+   "hash":"dd7dace96b",
    "tags":[
-   "answer","line","questions","fact","price","public","done","private"
+   "answer","line","questions","fact","price","public","done","list"
   ],"sections":[
    [1,1,"Playbook: answer questions"],
    [5,2,"Trigger"],
@@ -1721,9 +1721,9 @@
   ]},
   {"file":
    "handle-complaints.md",
-   "hash":"81f752c1c3",
+   "hash":"4ae95641f7",
    "tags":[
-   "client","reply","complaints","lines","person","contact","public",
+   "reply","client","complaints","lines","person","contact","public",
    "done"
   ],"sections":[
    [1,1,"Playbook: handle complaints"],
@@ -1740,10 +1740,10 @@
   ]},
   {"file":
    "handle-praise-and-mentions.md",
-   "hash":"a09800f0f6",
+   "hash":"eac792622b",
    "tags":[
-   "praise","reply","reposting","manager","permissions","post",
-   "thank-you","lines"
+   "praise","reply","reposting","permissions","post","thank-you",
+   "account","lines"
   ],"sections":[
    [1,1,"Playbook: praise, tags and shared content"],
    [5,2,"Trigger"],
@@ -1760,7 +1760,7 @@
   ]},
   {"file":
    "log-and-measure.md",
-   "hash":"7e094165fb",
+   "hash":"6b9710c617",
    "tags":[
    "time","item","class","sample","windows","counts","week","done"
   ],"sections":[
@@ -1839,7 +1839,7 @@
   ]},
   {"file":
    "run-a-comment-crisis.md",
-   "hash":"4233c44b12",
+   "hash":"2d02647806",
    "tags":[
    "replies","comment","hide","post","account","done","every","line"
   ],"sections":[
@@ -1859,7 +1859,7 @@
   ]},
   {"file":
    "run-an-advocate-programme.md",
-   "hash":"f1a6f3061f",
+   "hash":"4becb1d1cf",
    "tags":[
    "gift","advocate","client","post","thank","done","paid","consent"
   ],"sections":[
@@ -1879,25 +1879,25 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"98b23de9f3",
+   "hash":"88e9a310f6",
    "tags":[
    "price","answered","funnels","keyword","message","person","comment",
    "list"
   ],"sections":[
    [1,1,"Playbook: DM funnels, keyword triggers and shop questio…"],
    [5,2,"Trigger"],
-   [16,2,"Live replies come first"],
-   [28,2,"Inputs"],
-   [36,2,"Steps"],
-   [75,2,"Decision points"],
-   [93,2,"Quality gate"],
-   [99,2,"Failure modes"],
-   [105,2,"Worked example"],
-   [113,2,"Effort"]
+   [15,2,"Live replies come first"],
+   [27,2,"Inputs"],
+   [35,2,"Steps"],
+   [74,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [98,2,"Failure modes"],
+   [104,2,"Worked example"],
+   [112,2,"Effort"]
   ]},
   {"file":
    "source-and-brief-ugc-creators.md",
-   "hash":"7d33b44c41",
+   "hash":"62db02459a",
    "tags":[
    "creators","post","brief","done","paid","permit","claims","client's"
   ],"sections":[
@@ -1952,9 +1952,9 @@
   ]},
   {"file":
    "turn-comments-into-ideas.md",
-   "hash":"7815c5a478",
+   "hash":"47b2c0609c",
    "tags":[
-   "ideas","count","people","comments","done","post","answer","manager"
+   "ideas","count","people","comments","done","post","answer","questions"
   ],"sections":[
    [1,1,"Playbook: turn comments into content ideas"],
    [5,2,"Trigger"],
@@ -2002,7 +2002,7 @@
   ]},
   {"file":
    "write-community-rules.md",
-   "hash":"bea0f0c9fd",
+   "hash":"70524c3b01",
    "tags":[
    "rules","client","hours","replies","class","done","arabic","list"
   ],"sections":[
@@ -2039,7 +2039,7 @@
  {"dir":"templates","files":[
   {"file":
    "community-rules.md",
-   "hash":"9bd8292b5e",
+   "hash":"daf954301e",
    "tags":[
    "client","rules","reply","reviews","yyyy-mm-dd","agents","class",
    "client's"
@@ -2048,7 +2048,7 @@
   ]},
   {"file":
    "engagement-log.md",
-   "hash":"285019df14",
+   "hash":"1dc5bf848b",
    "tags":[
    "time","items","count","escalated","minutes","rows","client","line"
   ],"sections":[

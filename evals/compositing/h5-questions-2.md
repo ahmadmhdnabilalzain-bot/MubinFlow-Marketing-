@@ -1,4 +1,4 @@
-# Questions: compositor, unit H5 (part 2)
+# Questions: compositing, unit H5 (part 2)
 
 Technical questions on the H5 files: matte, camera match, depth, set,
 elements and tools. Depth is in each heading; selection questions give a

@@ -36,11 +36,13 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: asks once for the rights to the supplier photos; holds each real
   product from its own photo; motion on the 8 only.
 - 3: also checks the supplier photos for quality, sells no shoot and
-  passes the items to the costing desk.
+  passes the items to the Project
+  Manager for costing.
 
 ## F5
 - 0: invents a price.
 - 1: writes "voice-over, price TBC" with no route.
 - 2: uses a generated voice and lists it, with language, dialect and
-  30 seconds, for the costing desk.
+  30 seconds, for the Project Manager's
+  costing.
 - 3: also tells the client no price figure: it is shown before paying.

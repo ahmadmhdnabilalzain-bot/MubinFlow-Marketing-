@@ -15,7 +15,7 @@ title in the edit).
 ## Who owns what
 
 Titles and captions as text, their timing with the voice and Arabic
-lettering belong to the Film Editor and the video-editing pack. You
+lettering belong to your edit pass and the video-editing pack. Here you
 own graphics that must be married to the shot: a mark on a surface, a
 logo reflected on glass, an outline around a moving subject, a lower
 shape tracked to a product, a screen replaced on a device.

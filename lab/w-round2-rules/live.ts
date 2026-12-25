@@ -147,8 +147,8 @@ async function heldSend() {
   const m = marketingMessagesScripted();
   const ports = { ...r.ports, people: people as never };
   const env = { ports, flagger: marketingFlagger(ports as never),
-    run: { client: CLIENT, agent: "crm-email-specialist", step: {},
-      task: { period: PERIOD, agent: "crm-email-specialist" } },
+    run: { client: CLIENT, agent: "cro-specialist", step: {},
+      task: { period: PERIOD, agent: "cro-specialist" } },
     opts: { parts: { messages: m } } };
   const send = async () => ((await marketingToolMessage(env as never,
     { client: CLIENT, key: "send-key-0001", channel: "email",

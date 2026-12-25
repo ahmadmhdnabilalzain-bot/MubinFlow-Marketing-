@@ -1,6 +1,6 @@
 // Spike and crisis detection on comments. Thresholds from
 // skills/social-listening/crisis-thresholds.md and
-// skills/community-manager/playbooks/run-a-comment-crisis.md, read
+// skills/community/playbooks/run-a-comment-crisis.md, read
 // 2026-12-10, all marked [judgment] there: alert when any one signal
 // trips, escalate on two. Volume: an hour above 3 times the baseline
 // hourly mean, or above its 95th percentile for 3 hours in a row.

@@ -21,7 +21,7 @@ Read when naming, referencing and handing over stems.
    document. Record length, level and loudness of each.
 5. Write the sound-pass: voice, effects, music, mix, stems, rights,
    what was not checked.
-6. Hand to the `film-editor` with the cues, the offsets and anything
+6. Take into your edit pass, with the cues, the offsets and anything
    that depends on the picture (a line placed after a title).
 7. For a language version: the voice stem changes, the others do not;
    say which stems are common.
@@ -34,7 +34,7 @@ director signs voice and mix.
 
 ## Decision points
 
-- A stem with a lip-sync need: ask the editor to place it; you give the
+- A stem with a lip-sync need: place it in the edit pass at the
   frame.
 - A re-cut after hand-off: new version; re-run the grid and the fit.
 - A mixdown for broadcast: the specification's file type and the
@@ -56,8 +56,8 @@ director signs voice and mix.
 
 ## Failure modes
 
-- Stems that do not start at 0: the film editor's timeline drifts.
-- A stem with the limiter baked in: the editor cannot remix.
+- Stems that do not start at 0: the edit timeline drifts.
+- A stem with the limiter baked in: nobody can remix it.
 - Names that drop the language: the wrong version ships.
 
 **Effort:** 15 minutes.

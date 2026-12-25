@@ -46,7 +46,7 @@ route, hours range and the hour at which it is due.
 Count how much of a shot is faulty before spending an hour:
 frames 30 to 55 are 26 frames; 26 of 60 is 43 per cent, over a
 quarter: change the shot (a new range or a new plate); no filter
-repairs it. Ask the Film Editor for a different range, or the
+repairs it. Find a different range in your edit pass, or ask the
 Creative Director for a plate.
 
 ### The usual shots
@@ -62,7 +62,7 @@ Creative Director for a plate.
 - A noon window wanted as night: the bench refuses relight. Order a
   new lamp-lit plate first. Failing that, a window and light
   change takes 4 to 6 hours: plan the middle, 5.0, as the one figure
-  every worked clock uses. A grade by the Colourist alone is not
+  every worked clock uses. A grade pass alone is not
   enough: it cannot move the light in the room.
 - A hand with extra fingers over a quarter of the shot: change the
   shot; no repair filter.

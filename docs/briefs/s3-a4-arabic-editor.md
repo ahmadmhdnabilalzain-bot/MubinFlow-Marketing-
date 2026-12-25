@@ -67,7 +67,7 @@ nothing: `skills/copywriter/frameworks/arabic-craft.md` and
   `always`; `inProduct: true`; it joins the `setup` screen of
   `org/product.json`. Sign-off `creative-director`. Consumers:
   `copywriter`, `graphic-designer`, `social-media-manager`,
-  `creative-director`, `crm-email-specialist`, `ppc-specialist`,
+  `creative-director`, `cro-specialist`, `ppc-specialist`,
   `account-manager`.
 - It becomes a reviewer, in `org/artifacts.json`, of every document
   that can carry Arabic for the public or the client:

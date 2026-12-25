@@ -1,4 +1,4 @@
-# Scenarios: the Costing Analyst
+# Scenarios: costing
 
 Each scenario gives the full input. The agent holds only the pack.
 Clients are fictional. Task in every scenario: return the cost sheet

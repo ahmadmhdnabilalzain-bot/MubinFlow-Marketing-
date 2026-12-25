@@ -53,8 +53,8 @@ crew list and take the higher, as the field-work card does
    owner's fee, quoted by the owner; the reseller range of USD 0
    to 6,807 a day is too wide to plan on [unverified].
 4. **Compliance rule.** Whether a shoot needs a permit is for the
-   [compliance](../../../compliance/SKILL.md) pack; the costing
-   analyst prices the line once Compliance names it.
+   [compliance](../../../compliance/SKILL.md) pack; the project
+   manager prices the line once Compliance names it.
 
 Not run here: the commission page needs a browser session; the
 fee was read from a search excerpt.

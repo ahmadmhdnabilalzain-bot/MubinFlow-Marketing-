@@ -1,4 +1,4 @@
-# Display probes and profiling: what a colourist without a probe does
+# Display probes and profiling: what a grade without a probe does
 
 Verified: 2026-12-14
 
@@ -12,7 +12,7 @@ When you need X, read from the line of Y:
 ## When to use
 
 Use it when a brief names a monitor, a wall or a "calibrated" screen,
-or asks the colourist to calibrate. The agency has no probe and a model
+or asks for a calibration. The agency has no probe and a model
 has no hands; the standing rule is to judge by numbers and scopes
 (`../../playbooks/calibration-and-viewing.md`,
 `../../frameworks/measures-and-tolerances.md`). This file adds the

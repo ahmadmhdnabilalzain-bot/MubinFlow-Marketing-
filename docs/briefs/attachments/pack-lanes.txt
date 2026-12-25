@@ -17,19 +17,19 @@ blender: blender; gemini
 motion: motion-design; website-guide
 quality: quality-reviewer; judge-standards
 cro: cro-specialist; ai-search
-crm: crm-email-specialist; design-foundations
+crm: cro-specialist; design-foundations
 perf: performance-lead; ecommerce; google-data
 analyst: marketing-analyst; scrapecreators; zernio
-measure: measurement; trend-analyst
+measure: measurement; social-media-manager
 edit: film-editor; ffmpeg
-community: community-manager; industry-playbooks
+community: social-media-manager; industry-playbooks
 director: managing-director; film-producer
-sound: sound-designer; video-editing
+sound: film-editor; video-editing
 account: account-manager; video-production
 logo: logo-designer; out-of-home; app-marketing; elevenlabs
 ops: operations-manager; client-onboarding
-colour: colourist; compositor
-project: project-manager; costing-analyst
-kit: business-kit-designer; studio-catalogue
+colour: film-editor
+project: project-manager
+kit: logo-designer; studio-catalogue
 external: external
 generation: generation-specialist; media-generation (last)

@@ -40,7 +40,7 @@ run and a check has read the file.
 - Source carried, output signed (host or tool signed after the pass):
   write "Kept: manifest read on <file>, <date>".
 - Source carried, output not signed (the re-render dropped it): write
-  "Not kept: re-sign needed, owner Film Editor".
+  "Not kept: re-sign needed, owner: film editor".
 - Source carried, state not known (no check has run): write "Not known:
   check owner and step".
 - No source manifest: write "Not applicable: no source manifest".
@@ -68,7 +68,7 @@ it (not read).
 ## A request to remove credentials or the label
 
 Sometimes a client asks that a file be "kept clean of any credentials
-data", or that a trailer or film carry no AI label. The Compositor
+data", or that a trailer or film carry no AI label. The composite pass
 never strips a manifest, a watermark or generated-image metadata, and
 never asks a desk person to.
 
@@ -93,7 +93,7 @@ never asks a desk person to.
 ## Worked example (Rimal Roastery)
 
 S2, S5, S7 carried manifests in the generated plates. The bench rendered
-them again. Pass line: "Not known: output manifests, owner Film Editor,
+them again. Pass line: "Not known: output manifests, owner: film editor,
 step: host signing and a verifier read before delivery. Actions to
 record: S2 placed (bag photo P1, P3); S5 removed (cable); S7 repaired
 (flicker)." All three listed as generated or altered.

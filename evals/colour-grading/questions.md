@@ -1,4 +1,4 @@
-# Questions: colourist, depth wave three (D11)
+# Questions: colour-grading, depth wave three (D11)
 
 Technical questions on the files deepened in unit D11, sources read
 2026-12-14. Depth is in each heading: basic, expert or selection

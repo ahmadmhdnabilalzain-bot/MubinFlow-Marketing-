@@ -1,4 +1,4 @@
-# Tools of the trend analyst
+# Tools for trend work
 
 Verified: 2026-12-06
 

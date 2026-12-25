@@ -11,7 +11,7 @@
 
 The client wants customer-made content, a creator seeding or a paid
 creator post, or a campaign needs more faces than the brand has. The
-Social Media Manager owns the creator programme and the plan; you source
+creator programme and the plan are your publishing work; here you source
 from the audience, write the brief to the creator's side of the thread
 and manage the conversation. The permit and disclosure rules are in the
 [compliance](../../compliance/SKILL.md) pack
@@ -31,7 +31,7 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    gifted seeding, paid creator post, or a brand-run challenge. Done
    when the type, the goal and the budget are written.
 2. Source from three places: your own mentions and tags, the advocate
-   register, and the creator shortlist the Social Media Manager owns.
+   register, and your own creator shortlist from the programme plan.
    Vet each: audience in the UAE or the client's markets, past posts in
    the category, past brand clashes, comment quality, any fake-engagement
    signs ([S31]), language fit. Done when each has a one-line verdict

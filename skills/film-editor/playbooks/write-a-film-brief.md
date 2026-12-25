@@ -42,7 +42,7 @@ character sheets from the `generation-specialist`. The shared
    time (`../frameworks/reading-time.md`)). Done when each line has two
    frames.
 6. Write the sound as the film's music: bed, spot sounds with frames,
-   silence with frames, loudness target. Done when a sound designer can
+   silence with frames, loudness target. Done when the sound pass can
    build it with no question.
 7. Name the place: one real place, the hour and the light, with a
    reference. A city cut (road, lift, bridge, door) is the category's

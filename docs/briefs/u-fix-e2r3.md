@@ -133,11 +133,11 @@ pack named; cite that pack's source number, do not add new facts.
   40, `variants-and-sound-off.md` about 89, `sound-finishing.md`
   about 50, `skills/film-editor/checklists/passes-and-lock-check.md`
   about 21 say "within 0.5 LU". Check each against the
-  sound-designer pack (R 128 QC ±0.2 LU; ±1.0 LU where the target is
+  sound-design pack (R 128 QC ±0.2 LU; ±1.0 LU where the target is
   not practically achievable; 0.5 LU only in an old revision). Where
   the line is A/B level matching rather than QC, say so.
 - SPF: `skills/web-developer/playbooks/domains-dns-hosting.md` about
-  line 56, `skills/crm-email-specialist/playbooks/deliverability.md`
+  line 56, `skills/crm-email/playbooks/deliverability.md`
   about 23 and `library/g6/bulk-sender-thresholds.md` about 27: add
   that SPF is checked, and aligned, on the Return-Path domain (see
   client-onboarding `setup-domain-email.md` section 3).

@@ -13,12 +13,12 @@ const outer = { job: 'INT-a', root: '/jobs', service: 'social-content',
 
 test('the same job inherits its folder, service and order', () => {
   const got = withUsage(outer, () => withUsage({ job: 'INT-a',
-    step: 'social-picture', role: 'media-generation', root: undefined },
+    step: 'social-picture', role: 'generation-specialist', root: undefined },
   usageContext));
   assert.equal(got.root, '/jobs');
   assert.equal(got.service, 'social-content');
   assert.equal(got.order, 'order-a');
-  assert.equal(got.role, 'media-generation');
+  assert.equal(got.role, 'generation-specialist');
 });
 
 test('a step and a role are never inherited', () => {

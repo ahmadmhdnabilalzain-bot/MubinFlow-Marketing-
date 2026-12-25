@@ -80,8 +80,8 @@ Two minutes a question; ten minutes to add a FAQ line with the client.
 Every answer is logged with its FAQ line id. At the weekly review rank
 FAQ ids by use; the top five become a pinned comment, a highlight or a
 caption line, which removes the question at source. A line used 10
-times in a week with no pinned answer is a content gap, sent to the
-social manager.
+times in a week with no pinned answer is a content gap, put on your
+publishing list.
 
 ## Traps
 

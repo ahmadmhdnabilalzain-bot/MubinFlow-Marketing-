@@ -48,8 +48,8 @@ a2 is clean to frame 39: 30 frames, short of 36, and the banner is the
 same fault again. a3 gives 52 - 8 + 1 = 45 clean frames. For 36: in 8, out
 43. For 24: in 10, out 33. The join at 95/96 and 131/132 is looked at frame
 by frame, and the attempt's start (it settles) is inside the 8 frames used
-as handle. a3 is ungraded: the `colourist` is asked for that shot. The
-pour hit at frame 112 followed the old action: the `sound-designer` re-times
+as handle. a3 is ungraded: that shot goes back through the grade pass. The
+pour hit at frame 112 followed the old action: the sound pass re-times
 it to a3's action; picture does not move for sound.
 
 All other shots are looked at for lettering, since the intake missed this

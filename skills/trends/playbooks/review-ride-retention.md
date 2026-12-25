@@ -91,7 +91,7 @@ hours first seen to posted.
 ```
 # Ride review, <client>, <month YYYY-MM>
 
-- Author: `trend-analyst`; version v<n>, YYYY-MM-DD
+- Author: `social-media-manager`; version v<n>, YYYY-MM-DD
 - Window: first to last day read, Gulf time
 - Sources read / not read: one line each, with why
 

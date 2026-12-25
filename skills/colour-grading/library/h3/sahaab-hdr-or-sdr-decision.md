@@ -59,7 +59,7 @@ tagged with the SDR HD set passed `colour-check.mjs tags` ("tags ok");
 a 10-bit HLG test clip tagged bt2020, arib-std-b67, bt2020nc also passed,
 as it should, since it is a consistent HDR set; delivering that file
 to the SDR-only destination would still be wrong, which the script
-cannot see: the route decision is the colourist's.
+cannot see: the route decision is the grade's.
 
 ## What this example teaches
 

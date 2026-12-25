@@ -83,8 +83,8 @@ const PIC_RE = new RegExp('gpt[- ]?image|\\bimagen\\b|midjourney|ideogram'
 export const REF_BANNER = /Reference only\. Not a route/;
 // Not a route: a licence or label fact, not a picture to order.
 export const PIC_KEPT = {
-  'skills/compositor/library/m9/comfyui-repair.md': 'licence of weights',
-  'skills/compositor/library/h5/clean-plates-and-beauty.md':
+  'skills/compositing/library/m9/comfyui-repair.md': 'licence of weights',
+  'skills/compositing/library/h5/clean-plates-and-beauty.md':
     'licence of a model not to be used',
   'skills/graphic-designer/library/d78/vendor-reads.md':
     'platform labelling of generated pixels (a reading, not a route)',

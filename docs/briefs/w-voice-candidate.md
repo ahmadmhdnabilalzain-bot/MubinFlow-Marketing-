@@ -24,7 +24,7 @@ voice shortlist. Done when:
 3. **Samples.** The same four Emirati lines (a greeting, a price in
    dirhams, a product name, a call to action; write them, plain and
    true, no superlatives) spoken by Audar Flash and by the two best
-   Emirati voices in `skills/sound-designer/frameworks/`
+   Emirati voices in `skills/sound-design/frameworks/`
    `gulf-voice-shortlist.md` through our ElevenLabs connection
    (`packages/media-gen` eleven-speak; at most 1 USD of ElevenLabs
    use in total). Commit them as MP3 to `lab/voice-ab/` with names
@@ -41,18 +41,18 @@ voice shortlist. Done when:
 ## Scope
 
 In: the files named above. Out: every other file, including
-`engines/`, `packages/`, `skills/sound-designer/SKILL.md`.
+`engines/`, `packages/`, `skills/sound-design/SKILL.md`.
 
 ## Checks to run
 
-`node tools/validate-pack.mjs skills/sound-designer`,
+`node tools/validate-pack.mjs skills/sound-design`,
 `node tools/check-lines.mjs`, `npm run check`.
 
 ## Decisions made (all units)
 
 - Ideas come from open repositories named below. Read the README
   for the idea; copy no code, wording or sound files. Name each once
-  as an idea source in `skills/sound-designer/sources.md`.
+  as an idea source in `skills/sound-design/sources.md`.
 - Extend what exists; do not duplicate. Map the named files first
   and say in the report what you reused.
 - One correct path: no silent fallback; refuse with a reason.
@@ -61,7 +61,7 @@ In: the files named above. Out: every other file, including
 - Lines at most 80 characters, files under about 300 lines,
   functions under about 30. Packs follow
   `docs/standards/knowledge-pack.md`; evals go in new files only.
-- `skills/sound-designer/SKILL.md` belongs to another worker: do not
+- `skills/sound-design/SKILL.md` belongs to another worker: do not
   edit it; put the routing line you want in your report and the
   lead adds it.
 - `pnpm install --frozen-lockfile`, never `npm install`.

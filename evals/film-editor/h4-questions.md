@@ -156,5 +156,5 @@ The 40-minute one; cut the testimonial on the timeline.
 ### H39 (selection) Thirty daily films against three one-offs. Template?
 Template for thirty; build the three separately. `series-edit.md`.
 
-### H40 (selection) Colour is the brand: editor's match or colourist?
-Colourist; the editor's balance is a labelled guide. `grade-in-the-edit.md`.
+### H40 (selection) Colour is the brand: editor's match or the grade?
+The grade; the editor's balance is a labelled guide. `grade-in-the-edit.md`.

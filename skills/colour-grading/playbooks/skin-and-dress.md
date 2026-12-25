@@ -51,11 +51,11 @@ consent), `brand-guidelines`, the shots' readings.
   region (hue and saturation qualifier, soft edge, window within the
   6-point limit); then re-read the skin line. If the skin hue stays
   off the line by more than 10 degrees, it is a retake or a send-back
-  (Film Editor), not a stronger grade. See the worked case below.
+  (in your edit pass), not a stronger grade. See the worked case below.
 - Someone is lit worse than the others in the generated shot: grade
   them in a window by up to 6 per cent of range; more is a retake.
 - Hijab, sheyla and ghutra edges: keep edges clean; do not sharpen
-  them to hide a poor matte (send that to the compositor).
+  them to hide a poor matte (take that to your composite pass).
 - A person looks lighter or darker after the look: undo; the look
   must not change who they are.
 
@@ -76,7 +76,7 @@ Emirati people (agency reading until the official text is found).
   say so, and never promise "whiter".
 - Cloth share lost above 2 per cent of its area: the grade can only
   make the flat patch a neutral light grey-white. Above 5 per cent
-  ask the Film Editor for another take, a cutaway or a shaded frame;
+  go back to your edit for another take, a cutaway or a shaded frame;
   when only one take exists, say the limit is the light.
 - Never lower the frame to save the cloth: it drags the face under
   its band. Window the cloth only.

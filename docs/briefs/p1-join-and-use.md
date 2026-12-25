@@ -130,6 +130,6 @@ merged.
 
 ## Out of scope, both parts
 
-Publishing; the application; the roster's new agents (the trend
-analyst joins the review of the win plan in a later unit);
+Publishing; the application; the roster's new agents (the social media
+manager joins the review of the win plan in a later unit);
 `HANDOVER.md`, `LEDGER.md`.

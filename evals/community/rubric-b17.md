@@ -1,4 +1,4 @@
-# Rubric B17 (community-manager)
+# Rubric B17 (community)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.

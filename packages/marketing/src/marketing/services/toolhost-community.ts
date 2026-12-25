@@ -1,4 +1,4 @@
-// `reply_send` and `comment_moderate`: the community manager acts
+// `reply_send` and `comment_moderate`: the social media manager acts
 // within the client's signed community rules. A reply of a listed
 // class is the class the policy lets stand alone (or by a standing
 // release); a reply outside the list is the class a person releases.

@@ -299,7 +299,7 @@
     },
     "productionAndBudget": {
       "estimate": {
-        "notKnown": "Cost in AED not priced: it waits for the approved concept. Picture spend is capped at USD 5 for the site set (4kt) and paused (4kx); the costing-analyst prices the build."
+        "notKnown": "Cost in AED not priced: it waits for the approved concept. Picture spend is capped at USD 5 for the site set (4kt) and paused (4kx); the project-manager prices the build."
       },
       "options": [
         {

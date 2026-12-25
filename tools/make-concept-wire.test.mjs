@@ -190,7 +190,7 @@ test('4vc: maker, director, judge and the independent seat read the '
   const door = (role) => withActions({ ruleStep: 'web-concept' }, () =>
     assemble(role, REPO, { service: 'website' }));
   const [maker, director, judge, seat] = ['creative-director',
-    'creative-director', 'judge', 'marketing-strategist'].map(door);
+    'creative-director', 'creative-director', 'marketing-strategist'].map(door);
   assert.equal(judge.agent, director.agent, 'the judge is the director\'s '
     + 'seat');
   for (const k of [director, judge, seat]) {

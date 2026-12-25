@@ -1,4 +1,4 @@
-# Questions: colourist, unit H3 (colour pipeline reference), part 2
+# Questions: colour-grading, unit H3 (colour pipeline reference), part 2
 
 Continuation of `h3-questions.md`: expert and selection questions.
 

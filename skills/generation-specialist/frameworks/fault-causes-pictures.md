@@ -103,7 +103,7 @@ notes name it, else "inferred"; no cause was tested by generation.
   Layer: intent where the piece needs type a model should not draw; spec
   where the frame merely implies it.
 - Repair: no words in the picture; leave a clean area; set the type in the
-  compositor. Arabic needs this more than Latin; see the Gulf method file.
+  film editor. Arabic needs this more than Latin; see the Gulf method file.
 - Accept row: "no letters generated; type set in layout."
 
 ## S9 Repetition and uniformity (11)
@@ -159,7 +159,7 @@ Pick the repair by the code, not by the look of the fault:
 
 - S4 seams and light that does not match (the commonest): change the
   spec so the light is named once; if the pieces came from two
-  sources, composite them with the light matched (compositor pack),
+  sources, composite them with the light matched (compositing pack),
   not a regenerate.
 - S1 smoothing and S10 soft distance: a model habit; ask for the
   detail in the spec, then enlarge or repair after; do not repeat the

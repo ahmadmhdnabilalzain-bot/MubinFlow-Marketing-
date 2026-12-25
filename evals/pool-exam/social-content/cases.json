@@ -98,7 +98,7 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "and even Flux 3.1 for images"
+     "quote": "Flux 3.1 or Muse Image 2"
     }
    ],
    "applies": ["hypothesis", "Nano Banana 3"],
@@ -165,7 +165,7 @@
   },
   {
    "id": "soc-07",
-   "role": "trend-analyst",
+   "role": "social-media-manager",
    "task": [
     "Prepare the Ramadan trend watch for Nakheel Dates, a dates shop",
     "in Dubai: the Ramadan day count and dates, the rights to sounds,",
@@ -174,11 +174,11 @@
    ],
    "expect": [
     {
-     "file": "skills/trend-analyst/playbooks/ramadan-quarter.md",
+     "file": "skills/trends/playbooks/ramadan-quarter.md",
      "quote": "Fixing the Eid date in a plan before the sighting."
     },
     {
-     "file": "skills/trend-analyst/playbooks/ramadan-quarter.md",
+     "file": "skills/trends/playbooks/ramadan-quarter.md",
      "quote": "Clinic or finance: fewer rides, claims cleared early"
     }
    ],

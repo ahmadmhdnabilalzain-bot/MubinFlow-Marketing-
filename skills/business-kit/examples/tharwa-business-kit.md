@@ -2,7 +2,7 @@
 
 - Client: Tharwa Advisory (fictional)
 - Version: v1, 2027-03-01
-- Author: `business-kit-designer`
+- Author: `logo-designer`
 - Status: draft
 - Built from: `brand-guidelines` v1, `logo-routes` v1, `client-brief` v1
 - Sign-off: `creative-director`, Not known: date, set when the creative

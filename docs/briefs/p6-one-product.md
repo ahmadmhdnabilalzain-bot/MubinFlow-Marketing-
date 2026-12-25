@@ -93,12 +93,12 @@ One tool each, through the tool host, with contract input,
 protocol text, counts, agent files and packs' `tools.md`:
 `brand_kit` (graphic designer: builds the kit from a signed
 identity decision; refusals as the package gives them),
-`message_send` (CRM and email specialist: an email or WhatsApp
+`message_send` (Conversion Specialist: an email or WhatsApp
 campaign from a signed plan, consent checked, through the ports;
 the release rules for sends bind it), `ad_build` (PPC specialist:
 a paid campaign from a signed paid-media plan, made paused; the
 release rules for spend bind switching on), `reply_send` and
-`comment_moderate` (community manager: within the client's reply
+`comment_moderate` (social media manager: within the client's reply
 rules; outside them a person releases), `hour_to_post` (social
 media manager: the computed hour with its route). Each refuses
 other callers, acts once, and is walked in a scripted test.

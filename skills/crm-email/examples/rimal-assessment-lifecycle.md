@@ -4,7 +4,7 @@
 
 - Client: Rimal Roastery (fictional; the pages are invented)
 - Version: v1, 2026-12-06
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `client-brief` v1
 - Sign-off: `performance-lead`, 2026-12-07

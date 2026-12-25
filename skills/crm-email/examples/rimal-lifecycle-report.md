@@ -4,7 +4,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-04
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `lifecycle-map` v1
 - Sign-off: `performance-lead`, 2027-02-05
@@ -81,8 +81,8 @@
 | Item | Owner | Due |
 |---|---|---|
 | Fund the Arabic F2 template | Layla (founder) | 2027-02-12 |
-| Start the 10 per cent F2 holdout | `crm-email-specialist` | 2027-02-08 |
-| Re-read the Ramadan forecast | `crm-email-specialist` | 2027-02-06 |
+| Start the 10 per cent F2 holdout | `cro-specialist` | 2027-02-08 |
+| Re-read the Ramadan forecast | `cro-specialist` | 2027-02-06 |
 
 ## Hand-off
 | To | What they do next | By |

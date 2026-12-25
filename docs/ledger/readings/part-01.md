@@ -13,8 +13,8 @@ repository had a base. All later work is on the integration branch
 
 The owner's three lists were merged into one roster in `org/org.json`.
 Three placements are the lead's: Client Intake and Onboarding reports
-to the Account Manager; the CRO Specialist and the Email, CRM and
-Automation Specialist report to the Performance Marketing Lead.
+to the Account Manager; the CRO Specialist and the Conversion
+Specialist report to the Performance Marketing Lead.
 
 ### 3c. Public repository rules applied here (2026-12-06)
 

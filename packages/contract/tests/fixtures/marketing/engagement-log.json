@@ -1,11 +1,11 @@
 {
-  "_from": "skills/community-manager/examples/engagement-log-rimal.md",
+  "_from": "skills/community/examples/engagement-log-rimal.md",
   "envelope": {
     "artifact": "engagement-log",
     "client": "Daleel Home Care",
     "version": 1,
     "date": "2027-04-18",
-    "author": "community-manager",
+    "author": "social-media-manager",
     "status": "draft",
     "builtFrom": [
       {

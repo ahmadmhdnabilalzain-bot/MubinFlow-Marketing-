@@ -1,4 +1,0 @@
-## 1. The costing analyst, live
-1-costing-analyst: model claude-sonnet-5-5, turns 20, USD 0.4392, end finished
-stored cost-model versions: 0
-## 2. The costing analyst is asked for an unpriced item, live

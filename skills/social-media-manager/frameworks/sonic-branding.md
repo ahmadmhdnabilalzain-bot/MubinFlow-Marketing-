@@ -4,7 +4,7 @@
 
 Use when briefing music, voice-over and sound effects for any video,
 and when a client asks for "a sound of our own". The craft belongs to
-the sound-designer pack; this agent briefs, chooses sources and checks
+the sound-design pack; this agent briefs, chooses sources and checks
 rights. Do not add music to a post only because a trend uses it.
 
 ## The sonic identity, in four parts
@@ -55,7 +55,7 @@ speaks Emirati in an ad.
    with its licence on file.
 3. Voice-over: the agent cannot hear a file; the speech-to-text read-back checks
   pace, names and Arabic dialect, and loudness is measured (see the
-   sound-designer pack). Write "not checked" where not heard.
+   sound-design pack). Write "not checked" where not heard.
 4. Synthetic voices: use the app's voice tools only where permitted,
    label as AI where required [S77][S43], and never clone a person's
    voice without written consent.

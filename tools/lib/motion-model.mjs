@@ -74,7 +74,7 @@ async function raw(o, at) {
   const had = new Set(lines().map((l) => l.callId));
   // the two paid calls are this job's: metered, capped and on its record
   const got = await withUsage({ job: o.job, step: 'website-motion',
-    role: 'media-generation', service: 'website', root: o.root,
+    role: 'generation-specialist', service: 'website', root: o.root,
     spend: o.spend }, () => makeModel3d(o.what, `${o.job}:model`, {
     ask: o.ask, service: 'website', call: o.deps.modelCall,
     get: o.deps.modelGet, config: o.deps.loopConfig, views: o.views,

@@ -24,18 +24,18 @@ each file what was run. Do not download and run other binaries.
 - H1 (S6800+): M4 unit 2, U-measured-qc.
   Packs: quality-reviewer (wire VMAF and the measures it needs).
 - H2 (S6900+): M4 unit 5, U-sound-craft-depth.
-  Packs: sound-designer.
+  Packs: film-editor.
 - H3 (S7000+): M4 unit 4, U-colour-pipeline-reference.
-  Packs: colourist.
+  Packs: film-editor.
 - H4 (S7100+): M4 unit 3, U-edit-craft-and-seats.
   Packs: film-editor (Resolve, Premiere and Final Cut stay hand-over
   routes, 4bv: teach them to manual depth for that, no purchase).
 - H5 (S7200+): M4 unit 6, U-compositing-craft.
-  Packs: compositor.
+  Packs: film-editor.
 - H6 (S7300+): M4 unit 7, U-producer-money-and-development.
   Packs: film-producer.
 - H7 (S7400+): M4 units 8 and 10, open generation stack, hearing
-  and accessibility. Packs: generation-specialist, sound-designer
+  and accessibility. Packs: generation-specialist, film-editor
   (accessibility files only).
 - H8 (S7500+): M4 unit 9, U-review-method-and-language.
   Packs: quality-reviewer (after H1 merges; different files).

@@ -217,7 +217,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   tries counted as images.
 - Files: logo-designer `logo-method`, `build-the-routes`,
   `present-the-routes`, `run-the-revision-rounds`, `short-guidelines`;
-  business-kit-designer; costing `service-run-counts`. [estimate]
+  business-kit; costing `service-run-counts`. [estimate]
 
 ## Totals, USD; old (report 6) in brackets
 | Service | Month, Fable | Month, mix | Once, Fable | Once, mix |

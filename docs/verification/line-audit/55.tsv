@@ -96,12 +96,12 @@ evals/platform-specs/scenarios-cu.md	9	13abaac89c8f	-	0	Set Instagram spec quest
 evals/platform-specs/scenarios-cu8.md	21	ab5920d9a023	-	0	Set advert spec jobs for the channel upgrade
 evals/platform-specs/scenarios-w3.md	54	b6c118d19d8e	-	0	Set platform fact lookups for the retrieval test
 evals/platform-specs/scenarios.md	10	ca63f1cb1c45	-	0	Set SMS messages whose segment count must be worked
-evals/pool-exam/logo-and-identity/cases.json	277	f5f768b0dad8	95078e93043b	7	Grade pooled logo orders against live rules and pack quotes
-evals/pool-exam/seo-geo/cases.json	273	12a7d41610fa	e6f5d7b633d4	4	Grade pooled search and answer-engine orders against live rules
-evals/pool-exam/social-campaigns/cases.json	279	009e28dc3060	eac7eb063e6d	7	Grade pooled campaign orders against live rules and pack quotes
-evals/pool-exam/social-content/cases.json	276	d2c3741c673c	8bef02d7bae6	1	Grade pooled social content orders, packages priced as ruled
+evals/pool-exam/logo-and-identity/cases.json	277	95078e93043b	3527b37b57a9	9	Grade pooled logo orders against live rules and pack quotes
+evals/pool-exam/seo-geo/cases.json	273	e6f5d7b633d4	d12ebd1009df	5	Grade pooled search and answer-engine orders against live rules
+evals/pool-exam/social-campaigns/cases.json	279	eac7eb063e6d	6fd347a92918	8	Grade pooled campaign orders against live rules and pack quotes
+evals/pool-exam/social-content/cases.json	280	8bef02d7bae6	2365add714eb	2	Grade pooled social content orders, packages priced as ruled
 evals/pool-exam/ugc-photo-video/cases.json	271	416eacefd7b1	e99f4b3dd252	1	Grade pooled photo and video orders with ruled video models
-evals/pool-exam/website/cases.json	278	d047fccde4d2	2cb15186e031	5	Grade pooled website orders against standards and copy rules
+evals/pool-exam/website/cases.json	278	2cb15186e031	682805e7d355	7	Grade pooled website orders against standards and copy rules
 evals/ppc-specialist/a5-questions.md	43	5c9c3d73499c	-	0	Key PPC fix wave answers on caps and approvals
 evals/ppc-specialist/d14-questions-2.md	228	60cad7438382	-	0	Key second half of PPC depth review on methods
 evals/ppc-specialist/d14-questions.md	213	ea6dcd8bbd4f	-	0	Key attribution, bidding and incrementality depth for PPC

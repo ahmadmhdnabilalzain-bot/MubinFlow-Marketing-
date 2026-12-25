@@ -77,7 +77,7 @@ under `evals/marketing-strategist/` (`scenarios-bar.md`, `rubric-bar.md`,
 ### 14. Lifecycle, CRM and retention strategy
 - Before: Partial. Files: frameworks/growth-models.md; ecommerce retention.md
 - After: Matches. frameworks/lifecycle-strategy.md (new); build handed to the
-  CRM specialist; scenarios-bar B3; QB6, QB7
+  Conversion Specialist; scenarios-bar B3; QB6, QB7
 
 ### 15. Funnel and conversion diagnosis
 - Before: Partial. Files: playbooks/situation-analysis.md (no site step)

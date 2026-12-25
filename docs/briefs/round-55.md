@@ -144,7 +144,7 @@ not copy any brand's DESIGN.md.
 ### MKS1: open marketing method packs, compared
 
 Files: `skills/{cro-specialist,ecommerce,app-marketing,
-community-manager,client-onboarding,trend-analyst,social-listening,
+social-media-manager,client-onboarding,social-listening,
 out-of-home}/**` and their `evals/`. Read coreyhaines31/marketingskills
 (MIT) for method. For each of our eight packs, list what it covers
 that ours lacks, then add only what is a real gap, in our words,

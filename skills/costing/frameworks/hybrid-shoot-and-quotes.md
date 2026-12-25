@@ -22,7 +22,7 @@ generated seconds, not 40, and its shots are only the generated ones.
 - Happy Wan on the generated shots, as above.
 - Start stills for the generated shots only (one a shot).
 - Claude film run, once: the grade and the edit of the whole film
-  are counted once, with the Colourist run when it passes 30 s.
+  are counted once, with the grade run when it passes 30 s.
 - Voice in each language on the delivered 40 seconds; the Gemini
   read of the whole cut.
 - Music: none generated when the client's licensed track is wanted;
@@ -60,7 +60,7 @@ exists only in a shoot budget kept apart from the sheet
 For a supplier's quote (the client's production house, a permit, a
 licence) a handling or production fee is a margin by another name,
 and the price rule is the owner's fixed price with nothing added (LEDGER 4ml).
-The costing desk adds no fee, leaves no line for one and works out no
+The costing work adds no fee, leaves no line for one and works out no
 figure for one. A client who asks why: those lines are passed on at
 cost. The sheet stays the owner's fixed price.
 

@@ -82,6 +82,5 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `managing-director` | Sign off the report | 2027-03-05 |
-| `project-manager` | Read the spend before the next step starts | 2027-03-05 |
-| `costing-analyst` | Set the spend against the cost model | 2027-03-08 |
+| `project-manager` | Read the spend; set it against the model | 2027-03-05 |
 | `account-manager` | No change of price to tell the client | 2027-03-05 |

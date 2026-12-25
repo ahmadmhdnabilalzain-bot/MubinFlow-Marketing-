@@ -1,4 +1,4 @@
-# Questions: costing-analyst, unit G5
+# Questions: costing, unit G5
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

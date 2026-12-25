@@ -137,21 +137,18 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
     paid report.
   - Dependencies: Mariam (dispatcher) keeps the daily booked-jobs sheet.
 - `cro-specialist`:
-  - Do this week: Nothing to report: no change.
-  - Do not touch: the Urdu and Arabic copy test until it is read.
-  - Report back: the copy test read, 2026-08-28, as a note.
-  - Dependencies: the paid split must hold.
+  - Do this week: draft the review-request message for Khalid (owner);
+    the client sends it itself (we sell no messaging campaigns).
+  - Do not touch: the Urdu and Arabic copy test until it is read; the
+    customer list.
+  - Report back: the copy test read, 2026-08-28, as a note; the draft,
+    2026-08-24, in the shared plan.
+  - Dependencies: the paid split must hold; Khalid's confirmation.
 - `seo-specialist`:
   - Do this week: Nothing to report: no change.
   - Do not touch: the Abu Dhabi page edit until the paid cut is read.
   - Report back: Nothing to report.
   - Dependencies: Nothing to report.
-- `crm-email-specialist`:
-  - Do this week: draft the review-request message for Khalid (owner);
-    the client sends it itself (we sell no messaging campaigns).
-  - Do not touch: the customer list.
-  - Report back: the draft, 2026-08-24, in the shared plan.
-  - Dependencies: Khalid's confirmation.
 
 ## Message for the account manager
 
@@ -176,8 +173,7 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 | --- | --- | --- |
 | `seo-specialist` | Holds the page edit | 2026-08-22 |
 | `ppc-specialist` | Actions in its block | 2026-08-24 |
-| `cro-specialist` | Reads the copy test | 2026-08-28 |
-| `crm-email-specialist` | Drafts the review message | 2026-08-24 |
+| `cro-specialist` | Drafts the message; reads copy test | 2026-08-24 |
 | `account-manager` | Takes the message and asks to the client | 2026-08-22 |
 | `project-manager` | Moves the target CPA review to 2026-08-28 | 2026-08-22 |
 | `web-developer` | Nothing to report: no work this week | 2026-08-22 |

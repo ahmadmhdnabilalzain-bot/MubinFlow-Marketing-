@@ -44,8 +44,8 @@ picks by the brief, not by habit (4gx).
 
 ## Units
 
-- D1 (S12000+): social-media-manager and community-manager.
-- D2 (S12100+): crm-email-specialist, account-manager and
+- D1 (S12000+): social-media-manager.
+- D2 (S12100+): cro-specialist, account-manager and
   client-onboarding.
 - D3 (S12200+): seo-specialist and ai-search.
 - D4 (S12300+): web-developer (creative web at the top, 4gv: 3D,

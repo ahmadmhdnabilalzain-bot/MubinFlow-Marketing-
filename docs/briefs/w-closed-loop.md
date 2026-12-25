@@ -81,8 +81,15 @@ finished task is never a confirmation.
     rule and the same gate. Every agent's instructions tell it how to
     confirm, in the shared protocol source, in few words.
 13. The talk with the client is not part of this unit.
-14. Records stored before today still read: an old answered consult is
-    shown as answered, not confirmed, and blocks nothing already closed.
+14. The old way is gone, not tolerated (the owner, 25 December: "make
+    sure that the old scenario will never happen again. So it has to be
+    removed totally or replaced fully"). A talk with no confirmation holds
+    the work whatever its age: no record, version number, missing field,
+    switch or default lets it through. The old code path, its tests,
+    settings, texts and guides are deleted in the same commit.
+    And the way back is shut in code at run time, not by a list alone:
+    the door that calls an agent, and the store call that makes a task for
+    an agent, refuse a call that belongs to no talk.
 15. Never skip, loosen or quarantine a test; never raise a size limit.
 
 ## First, the list

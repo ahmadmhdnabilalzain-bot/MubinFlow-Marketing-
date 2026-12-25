@@ -82,13 +82,13 @@ Branch `claude/mb-platform-specs`. About 150 minutes.
    - Microsoft Advertising and Apple Ads;
    - YouTube and connected TV;
    - audio (Spotify, Anghami), including the true-peak and loudness
-     rows the sound-designer pack lists as unverified;
+     rows the sound-design pack lists as unverified;
    - ChatGPT ads and Google AI Mode ads, where formats are published;
    - Meta Advantage+ creative output specs;
    - DOOH (common sizes, loop, file rules), consistent with the
      out-of-home pack.
 2. Read the merged packs first: ecommerce, ai-search, app-marketing,
-   uae-media-buying, out-of-home and sound-designer.
+   uae-media-buying, out-of-home and film-editor.
 3. Revise `refresh-procedure.md` to name each new file. Schedule the
    90-day paid refresh due in early March 2027.
 
@@ -109,7 +109,7 @@ delivery. Add the 3D and motion side, each topic tested on `bpy`
 - grease pencil;
 - Arabic and right-to-left text in 3D (shaping, fonts, the
   limits);
-- the compositor's hand-offs: render passes, camera match, product
+- the film editor's hand-offs: render passes, camera match, product
   renders into live scenes.
 
 Every script you show must run headless. Record the exact `bpy`

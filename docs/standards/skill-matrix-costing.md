@@ -1,4 +1,4 @@
-# Skill matrix: the costing analyst
+# Skill matrix: the project manager
 
 Version 2, 2026-12-11 (round 58 finishing pass).
 Owner directions: `LEDGER.md` 4en (mastery, a
@@ -30,7 +30,7 @@ Tools named here:
 - **run costs** (`tools/run-costs.mjs`): what runs cost, by role,
   document and stage, from run logs.
 - **A provider page set**: the provider price pages the pack lists in
-  `skills/costing-analyst/sources.md`, read on the day.
+  `skills/costing/sources.md`, read on the day.
 
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
@@ -66,7 +66,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   frameworks/price-rule.md
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
-  skills/costing-analyst/frameworks/method-and-formula.md
+  skills/costing/frameworks/method-and-formula.md
 - Gap: none for the arithmetic.
 - Reference: the owner's fixed price table (4hj, 4ho, 4hq, 4ml).
 
@@ -85,7 +85,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/rates-table.test.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
-  skills/costing-analyst/frameworks/rate-card.md
+  skills/costing/frameworks/rate-card.md
 - Gap: none for the table. Reading the live price page is row K03.
 
 ### K03. Reading a provider price page
@@ -100,8 +100,8 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - State: partly built
 - Taught in: tools.md, sources.md, playbooks/refresh-rate-card.md
 - Backed by: packages/web-read/src/read.ts,
-  skills/costing-analyst/sources.md,
-  skills/costing-analyst/playbooks/refresh-rate-card.md
+  skills/costing/sources.md,
+  skills/costing/playbooks/refresh-rate-card.md
 - Gap: no run against five live pages; no comparison with the
   estimate call; pages that need a login are not readable.
 - Reference: each provider's published pricing page.
@@ -120,8 +120,8 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   frameworks/deliverable-to-service-map.md
 - Backed by: packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
-  skills/costing-analyst/frameworks/retries-and-rejects.md,
-  skills/costing-analyst/checklists/cost-sheet-checks.md
+  skills/costing/frameworks/retries-and-rejects.md,
+  skills/costing/checklists/cost-sheet-checks.md
 - Gap: the parts add up and a part missing or stale is refused
   (tests pass). No test or code shows retries as their own line or
   applies a reject rate; that is written by hand. The retry rate is a
@@ -139,7 +139,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - Taught in: frameworks/shared-and-fixed-costs.md
 - Backed by: packages/engine/src/marketing/cost-spread.ts,
   packages/engine/tests/marketing/cost-spread.test.ts,
-  skills/costing-analyst/frameworks/shared-and-fixed-costs.md
+  skills/costing/frameworks/shared-and-fixed-costs.md
 - Gap: none for the arithmetic.
 - Reference: the largest remainder method of apportionment.
 
@@ -157,10 +157,10 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   playbooks/estimate-from-an-inquiry.md,
   frameworks/service-route-lines.md, examples/, templates/,
   checklists/cost-sheet-checks.md
-- Backed by: skills/costing-analyst/playbooks/estimate-a-package.md,
-  skills/costing-analyst/playbooks/cost-the-post-mix.md,
-  skills/costing-analyst/examples/package-daily.md,
-  skills/costing-analyst/templates/review-cost-sheet.md
+- Backed by: skills/costing/playbooks/estimate-a-package.md,
+  skills/costing/playbooks/cost-the-post-mix.md,
+  skills/costing/examples/package-daily.md,
+  skills/costing/templates/review-cost-sheet.md
 - Gap: the sheet is a template filled by the agent. Code sizes what a
   budget holds from the stored records (plan-size, plan-sizing: 17
   engine tests and the marketing sizing tests pass) but does not
@@ -176,7 +176,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   and its date are on the sheet.
 - State: partly built
 - Taught in: frameworks/currency-and-rounding.md, uae.md
-- Backed by: skills/costing-analyst/frameworks/currency-and-rounding.md,
+- Backed by: skills/costing/frameworks/currency-and-rounding.md,
   packages/engine/src/marketing/money-views.ts
 - Gap: the conversion exists and is exact: `marketingUsdToFils` turns
   provider cost times a factor into fils, half up, in one step, and
@@ -195,7 +195,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - State: partly built
 - Taught in: playbooks/monthly-variance-check.md, tools.md
 - Backed by: tools/run-costs.mjs, tools/run-costs.test.mjs,
-  skills/costing-analyst/playbooks/monthly-variance-check.md
+  skills/costing/playbooks/monthly-variance-check.md
 - Gap: the tool reads cost; it does not compare with a sheet or flag a
   10 percent move. The marketing meter records each paid call in
   dirhams once and settles a piece to the fil (meter tests pass), so
@@ -215,7 +215,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - Taught in: frameworks/price-rule.md
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
-  skills/costing-analyst/playbooks/monthly-variance-check.md
+  skills/costing/playbooks/monthly-variance-check.md
 - Gap: no trial on a real month; no agent tool exposes the margin
   function, so the pack teaches the reading and the proof is the
   engine's.
@@ -274,6 +274,6 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   package is placed above, inside or below the range with the figure.
 - State: partly built
 - Taught in: frameworks/uae-benchmarks.md
-- Backed by: skills/costing-analyst/sources.md
+- Backed by: skills/costing/sources.md
 - Gap: taught from two dated tier X pages; no reading tool and no
   placement check. One page behind a sign-in was not read.

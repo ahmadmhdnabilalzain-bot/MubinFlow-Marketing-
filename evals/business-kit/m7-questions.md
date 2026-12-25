@@ -1,8 +1,8 @@
-# Questions (M7, kit mapping, documents, preflight): business-kit-designer
+# Questions (M7, kit mapping, documents, preflight): business kit
 
 Answer from the pack alone. Each shows the expected answer and file.
 Level: basic, senior or expert. Selection questions are marked.
-Files are under skills/business-kit-designer/library/m7/.
+Files are under skills/business-kit/library/m7/.
 
 ### Q1
 Level: basic. Why build a mapping table before any kit layout?

@@ -31,7 +31,7 @@ the cent. It returns no price, which is the owner's (4ml). A negative
 quantity is refused. Use it to check a spreadsheet, not replace it:
 run both; a difference is a bug in one.
 
-Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
+Run the tests: `node --test skills/costing/scripts/*.test.mjs`.
 
 ## Documents
 

@@ -1,4 +1,4 @@
-# Questions: CRO Specialist, senior-bar build
+# Questions: Conversion Specialist, senior-bar build
 
 ### Q1: why can an SEO test not split by visitor?
 A crawler sees one version; showing it a different one is cloaking;

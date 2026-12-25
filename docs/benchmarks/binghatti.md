@@ -92,7 +92,7 @@ or no way to hold the quality yet. Nothing was generated for this study.
   needs the client's site footage; film-editor, motion-design date type,
   blender reveal. Can today for the edit and the type; the footage is the
   client's.
-- Orchestral-electronic score, 120 BPM, cuts on beat: sound-designer on
+- Orchestral-electronic score, 120 BPM, cuts on beat: sound-design on
   ElevenLabs music (no client piece until the plan that covers agency use
   is in place), film-editor beat grid. Close: not run on a real cut.
 - Event coverage (stage, signing, lasers): real event footage. The edit
@@ -104,7 +104,8 @@ or no way to hold the quality yet. Nothing was generated for this study.
   rights; not available to generate or use without a licence.
 - Car-to-tower and watch-to-tower morphs and macro on a luxury watch:
   generation-specialist (Muse Video 2 or Happy Wan image-to-video from
-  the product's picture) plus compositor to keep the product true. Close; a real
+  the product's picture) plus compositing to keep the product true. Close; a
+  real
   named watch must be composited, not generated.
 - Arabic and Latin logo end card, date stamps, title cards: motion-
   design plus arabic-editor. Can today.

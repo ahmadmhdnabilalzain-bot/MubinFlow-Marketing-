@@ -1,4 +1,4 @@
-# Questions (senior bar): colourist
+# Questions (senior bar): colour-grading
 
 Answer from the pack alone. Each shows the expected answer and file.
 

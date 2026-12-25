@@ -395,7 +395,7 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: the colour rendering index (CRI) was not intended for
   television; the TLCI mimics a camera and display to score a light;
-  its output gives colourists hue-sector advice
+  its output gives graders hue-sector advice
 
 ## S7000
 - title: ALEXA Log C Curve: Usage in VFX

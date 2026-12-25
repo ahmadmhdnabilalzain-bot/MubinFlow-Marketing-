@@ -33,7 +33,7 @@ protocol is the rule unless a decision below says otherwise.
    onboarding agent's messages outside the intake flow follow the
    protocol's rule for it; where a class contradicts it, the class
    changes.
-2. **Real-world work (4fz, 4gc)**: the costing analyst's cost model
+2. **Real-world work (4fz, 4gc)**: the project manager's cost model
    carries field-work lines (shoot at the shooter's price + 20%; other
    real-world services at the higher end of three dated UAE sources;
    UGC creators at the 4ga tiers; none x 5). The project manager books
@@ -54,7 +54,7 @@ protocol is the rule unless a decision below says otherwise.
    signed marketing strategy when the service bought is the logo alone;
    make that need conditional in the way the lifecycle files already
    express conditions (if they cannot, say so and leave it).
-6. **A colourist, sound designer or compositor fix** names the open
+6. **A film editor fix** names the open
    item it answers: give the envelope a field for it if the contract
    package defines the envelope; otherwise add the rule to the protocol
    section on the envelope. Keep every existing test green; add a test.

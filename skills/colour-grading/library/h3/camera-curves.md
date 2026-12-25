@@ -112,7 +112,7 @@ vendor statements.
   deliverable.
 - A phone shot for a social post: do not ask for log. A phone's HLG or
   standard clip survives the platform re-encode (`platform-re-
-  encoding.md`); log on a phone needs a transform and a colourist
+  encoding.md`); log on a phone needs a transform and a grade
   and gains nothing on a small screen.
 - A phone log clip for a hero film, cut with cinema clips: Apple Log
   is the one to take, with the transform, and shot in the daylight

@@ -1,4 +1,4 @@
-// Price research sums for the costing analyst. Each command prints its
+// Price research sums for the project manager. Each command prints its
 // inputs, its working and its answer. Usage:
 //   node price-research.mjs vw survey.csv
 //     columns: too_cheap,cheap,expensive,too_expensive (one row each)

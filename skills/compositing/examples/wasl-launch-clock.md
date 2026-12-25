@@ -25,7 +25,7 @@ Method: fix the last steps first (checks and encodes 8 hours, spare
   The patch is 20 to 40 minutes; with grain, the 100 per cent check
   and a preview encode it is 1 to 2 hours: 1.5 hours.
 - Shot 4, an extra thumb in frames 14 to 22: 9 of 48 is 19 per
-  cent, under a quarter. The Film Editor is asked for another range
+  cent, under a quarter. The edit pass is searched for another range
   first; if none, a tracked still of the good hand over the bad
   frames, 1.5 hours. A filter does not repair it.
 - Shot 5, a noon street wanted as night: the bench cannot relight.

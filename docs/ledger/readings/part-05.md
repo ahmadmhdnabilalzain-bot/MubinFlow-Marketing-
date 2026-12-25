@@ -140,7 +140,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 
 ### 4ch. A costing agent (owner, 2026-12-10)
 
-- **Decided**: a 28th agent, the Costing Analyst (`costing-analyst`),
+- **Decided**: a 28th agent, the Project Manager (`project-manager`),
   under the Operations Manager. For each package offered it lists
   every API call the package needs (models, providers, counts, sizes,
   lengths, expected retries) and prices it from the providers' stated
@@ -153,7 +153,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   are billed on top at cost, and whether a package has a minimum
   price. Until answered, the quote lists them as separate lines
   marked "to be confirmed", and no minimum is applied.
-- Brief: `docs/briefs/costing-analyst.md` (unit CA1), started after
+- Brief: `docs/briefs/costing.md` (unit CA1), started after
   GR1 merges, because both units add an agent to the same files.
 - **Owner, same day**: "so anthropic api / gemini / higgsfield /
   elevenlabs / scrapecreator / run / and any other cost should be
@@ -234,9 +234,9 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 - **Meaning**: the selling price is the cost sheet x 5 (4ch) with no
   floor. A package of 9, 17 or 30 pieces (4ci) is 9, 17 or 30
   posts; a picture, a carousel, a story or a film each counts as one
-  post. The Costing Analyst costs each client's actual mix of post
+  post. The Project Manager costs each client's actual mix of post
   types, so a film-heavy plan prices higher than a picture-heavy
-  one. Brief: `docs/briefs/costing-analyst.md`.
+  one. Brief: `docs/briefs/costing.md`.
 
 ### 4cm. "Big clients" means quality of work (owner, 2026-12-10)
 

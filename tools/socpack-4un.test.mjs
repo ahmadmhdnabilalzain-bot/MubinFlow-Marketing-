@@ -83,7 +83,7 @@ test('planted: the old revision and price terms', () => {
 
 test('planted: community material without the ads label', () => {
   const bare = '# Playbook: answer questions\n\n## Trigger\n\nA comment.\n';
-  const f = 'skills/community-manager/playbooks/answer-questions.md';
+  const f = 'skills/community/playbooks/answer-questions.md';
   assert.equal(labelFaults(f, bare).length, 1);
   const tagged = bare.replace('questions\n',
     'questions\n\n> Part of the ads management service (LEDGER 4uo).\n');

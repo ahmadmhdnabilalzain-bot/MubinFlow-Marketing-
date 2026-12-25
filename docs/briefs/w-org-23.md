@@ -57,8 +57,8 @@ agent that takes them.
    `arabic-editor`, `client-onboarding` with `account-manager` and
    `performance-lead` with its specialists stay separate agents.
 6. **Models.** `film-editor` runs on `claude-opus-5-6`, because it now
-   writes the sound prompts and prompt writers are on Opus (4hg). The
-   other four stay on `claude-sonnet-5-6`. Change nobody else's model.
+   writes the sound prompts and every prompt writer has that model (4hg).
+   The other four stay on `claude-sonnet-5-6`. Change nobody else's model.
 7. **The eight names are nowhere**, the owner's word of 25 December 2026:
    "the 8 agents you removed shouldnt exist anywhere in the code"; "i dont
    wanna see the old organization chart or 31 agents anywhere else ever".

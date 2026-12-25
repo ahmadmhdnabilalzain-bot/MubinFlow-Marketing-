@@ -1,5 +1,5 @@
 // Checks that unit H3 landed (LEDGER 4gt, 4gw, 4gx): the colour pipeline
-// reference of the colourist pack, its playbooks and examples, the
+// reference of the colour-grading pack, its playbooks and examples, the
 // colour check script, the evals, the index, the router item and the
 // craft map lines.
 import test from 'node:test';
@@ -7,12 +7,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkTags, contrast, parseColour } from
-  '../skills/colourist/scripts/colour-check.mjs';
+  '../skills/colour-grading/scripts/colour-check.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/colourist';
+const PACK = 'skills/colour-grading';
 const LIB = path.join(PACK, 'library/h3');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -102,7 +102,7 @@ test('the script and its test exist and the script judges a limit', () => {
 });
 
 test('at least 30 questions: a third expert, 6 selection, all keyed', () => {
-  const dir = 'evals/colourist';
+  const dir = 'evals/colour-grading';
   const files = fs.readdirSync(dir).filter((f) =>
     /^h3-questions(-\d)?\.md$/.test(f));
   assert.ok(files.length >= 1);
@@ -132,7 +132,7 @@ test('the index links every file and the router has one item', () => {
 });
 
 test('the craft map marks the topics held with their files', () => {
-  const map = read('docs/assessment/craft-map/colourist.md');
+  const map = read('docs/assessment/craft-map/colour-grading.md');
   const topics = ['T01', 'T04', 'T05', 'T09', 'T11', 'T12', 'T14', 'T15',
     'T16', 'T21', 'T22', 'T24', 'T27', 'T29', 'T30', 'T33', 'T38', 'T39',
     'T43', 'T44', 'T45', 'T49', 'T50', 'T51', 'T64', 'T71'];

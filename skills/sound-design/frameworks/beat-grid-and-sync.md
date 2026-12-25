@@ -49,8 +49,8 @@ reads a grid from a file in `src/audio.ts`. The research note
 
 ## Who moves what
 
-- The cut is the film editor's. You send the grid (bpm, first beat,
-  beat frames) as an aid; the editor moves cuts to the beats that
+- The cut is your edit pass's. Set down the grid (bpm, first beat,
+  beat frames) as an aid; the cut moves to the beats that
   matter. Ask for a cut moved by 1 to 3 frames before you bend music.
 - Music is stretched only within about 3 per cent of its tempo, a
   tempo change you can not hear; beyond that, choose another track or
@@ -73,7 +73,7 @@ reads a grid from a file in `src/audio.ts`. The research note
 - A track with a steady tempo: fit cuts to the grid and keep the
   tempo; do not stretch. A track with a tempo drift: map it by
   hand or choose another; a rigid grid on a drifting track slips.
-- A cut off the grid by more than 3 frames: ask the editor, never bend
+- A cut off the grid by more than 3 frames: re-cut it, never bend
   the music; a small move (1 to 3 frames) fits a hit with a lead.
 - A loop for an in-store screen: end on a pause, crossfade the loop
   point; a hard loop clicks.
@@ -117,5 +117,5 @@ spend. Sound before picture is "early", after is "late". [S35007]
 
 Mini-example: track at 100 bpm, 30 fps: a beat every 18 frames. The
 reveal sits at frame 126, which is beat 7 exactly; the riser (36
-frames) therefore starts at frame 90, and the film editor keeps the cut
+frames) therefore starts at frame 90, and the edit keeps the cut
 on 126.

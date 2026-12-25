@@ -22,8 +22,8 @@ frames of the cuts) and a list of cuts to nudge.
    the beat. Done when you hold a list of cuts off the beat with the
    distance in frames.
 5. Choose what matters: the hook cut, the reveal, the end. Done when
-   those are on a beat or the film editor gives a reason.
-6. Send the editor the list: nudge cuts of 1 to 3 frames only where
+   those are on a beat or the cut has a reason.
+6. List for your edit pass: nudge cuts of 1 to 3 frames only where
    the picture allows; do not ask for a cut that breaks a shot.
 7. Place riser, hit and tail on the grid; the riser ends on the reveal
    frame.
@@ -54,7 +54,7 @@ frames of the cuts) and a list of cuts to nudge.
 - A grid from the wrong first beat: everything is off by a fixed
   amount.
 - Rounding beats frame by frame instead of from the exact time: drift.
-- Asking the editor to cut on the beat after picture lock without a
+- Re-cutting on the beat after picture lock without a
   list of the specific cuts.
 
 **Effort:** 15 to 30 minutes.

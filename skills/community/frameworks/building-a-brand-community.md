@@ -138,7 +138,7 @@ counts ([measuring answers](measuring-answers.md)).
 
 ## Hand-offs
 
-Content ideas from members go to the Social Media Manager
+Content ideas from members go on your publishing list
 ([comments to ideas](../playbooks/turn-comments-into-ideas.md)).
 Leads go through
 [messages to leads](../playbooks/turn-messages-into-leads.md).

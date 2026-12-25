@@ -15,7 +15,7 @@ import { runScriptTests } from './lib/script-test.mjs';
 
 const PACK = 'skills/ffmpeg';
 const read = (p) => fs.readFileSync(p, 'utf8');
-const HOLDERS = ['film-editor', 'colourist', 'compositor', 'sound-designer',
+const HOLDERS = ['film-editor', 'colour-grading', 'compositing', 'sound-design',
   'generation-specialist', 'quality-reviewer', 'creative-director',
   'graphic-designer', 'social-media-manager'];
 const TOPICS = fs.readdirSync(PACK)

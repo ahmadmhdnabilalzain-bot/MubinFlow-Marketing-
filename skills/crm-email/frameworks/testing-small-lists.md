@@ -92,8 +92,8 @@ Platform settings to know before a test [S12122] [S12123]:
    say the result is directional. [judgment]
 8. Platform "send combinations to the whole list" modes are not tests;
    use them only to learn a likely winner for next time.
-9. Log every test: hypothesis, sample, result, decision. The CRO
-   specialist's `experiment-plan` holds the design for shared tests.
+9. Log every test: hypothesis, sample, result, decision. The Conversion
+   Specialist's `experiment-plan` holds the design for shared tests.
 
 ## Worked mini-example
 

@@ -36,7 +36,7 @@ what comes back so the work is repeatable and checkable.
   tracking; works as a plug-in in After Effects, Nuke (OFX), Fusion
   (OFX) and others, or standalone [S34]. Choose when the track is the
   hard part (a badge on a van door, a screen insert).
-- **Blender** compositor: the pack's route for product-in-scene and 3D
+- **Blender compositor**: the pack's route for product-in-scene and 3D
   passes ([blender](../../blender/SKILL.md)); headless, so the agent can
   drive it; the one desk tool this agent can run through the engine.
 

@@ -16,7 +16,7 @@ The grade-pass template holds the look and its reason, and its
 "Rejected alternatives" field under "Look"
 (`../../templates/grade-pass.md`); this file says how to fill that field:
 the record of what was considered and refused, so a reviewer, a client
-or the next colourist can see why, and does not re-propose the same
+or the next grade can see why, and does not re-propose the same
 thing. It follows
 the pack's "Choosing" rule: a method is chosen for a kind of brief, and
 the others are named with the reason they do not fit. The record

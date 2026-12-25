@@ -1,8 +1,8 @@
 # Blender ecosystem: gap map and adoption list
 
 Survey of 2026-12-21 (W-BLENDER-SURVEY). Question: what exists in the Blender
-world that skills/blender lacks, above all for the film editor, compositor,
-colourist, sound designer and generation specialist finishing social videos, and
+world that skills/blender lacks, above all for the film editor
+ and generation specialist finishing social videos, and
 for the website and logo 3D work. Public pages only; nothing installed, run or
 adopted.
 
@@ -98,7 +98,7 @@ Each area: what the pack holds, what is missing, and which items fill it.
 - Fill with: R10, R11, R12, R28. Each needs a temp-override test.
 
 ### Sound
-- Have: sound-in-blender.md and the sound designer packs; graph.sound_to_samples
+- Have: sound-in-blender.md and the film editor packs; graph.sound_to_samples
   in character-lipsync.md; BPM arithmetic.
 - Missing: beat detection from an audio file into markers; a licence rule for
   free sound libraries (CC0 and CC-BY only); a Python loudness measure;
@@ -248,7 +248,7 @@ header); asset download; knowledge only (a pack file written in our words).
    Linux pod: UI-ONLY operator until a script run passes; CPU.
 
 17. Licence rule for free sound [R06]
-   Step: Knowledge only: sound designer uses a Freesound result only when tagged
+   Step: Knowledge only: film editor uses a Freesound result only when tagged
    CC0 or CC-BY, records name and author, refuses the rest. The add-on is not
    adopted.
    Linux pod: RULE only, nothing runs.

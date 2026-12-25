@@ -25,7 +25,7 @@ The exam 1 re-sit showed, across many agents:
    every `agents/<id>/agent.md`, straight after `## House habits`,
    with these rules, each one line or two, each ending with its
    ledger id in brackets:
-   - Price = the costing analyst's API cost sheet x 5, in AED (4ch,
+   - Price = the project manager's API cost sheet x 5, in AED (4ch,
      4bh). No margin floor, discount, fee review or retention offer
      changes it. If a brief gives other costs (people, hours), quote
      sheet x 5, name the gap, raise it with the owners.

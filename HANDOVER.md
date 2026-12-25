@@ -1,23 +1,34 @@
 # Handover
 
-Updated: 2026-12-24T23:50Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T03:12Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## FREEZE (24 Dec, 16:20Z)
+## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
 
-Until PR 69 is green and merged only mends of the main check are joined;
-then the waiting branches a few at a time, each run whole first.
+One thing at a time, confirmed facts only, "done" only after the lead's own
+proof; he asked for more sub-sessions for speed (01:40Z).
+- THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
+  39f3a6b9 + docs, records, reviews, packfix 2a63d234; 18 red; 5dh.
+  Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
+  gone-names), guides 2gWqNddtE8CPqP3A4U.
+- THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+  2e184c9d holds c-l, 71 red (list asked, J I P mend); rest next. Branches
+  w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
+  any agent any matter; reader R proves the list. Old way deleted and shut
+  at run time; regenerate agents/ at the join (talk_close). His order
+  02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
+  each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
+- THEN: the lead reviews and joins both, clears this file of the eight
+  names, deletes the briefs, makes PR 69 green, proves it to him on that
+  version, merges ("merge it"), checks `main`, sends him the new chart.
 
-## THE ORDER IN FORCE (5cn, 5co, 5cp to 5cy)
+## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
-WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION. Told 23:41Z: best
-estimate this afternoon, UAE time, 25 December, no promise. He picks the
-next subject after it. Sessions: prefix session_013JoX.
+All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
@@ -31,26 +42,15 @@ next subject after it. Sessions: prefix session_013JoX.
   2hKLrfyvKazbrxJKRR (ten mends).
 - RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
   and client-photos pages accepted; its after-test on my word only.
-- Materials 2fX2m6hhRoXxjGSoP8 looks for real restaurant and Arabic-first
-  sites to study; the lead chooses.
 - DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
   waits for the one hash and my word.
 - BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
   first six (at most 10 dollars), then stops for the lead.
-- 5cv: website pictures by Nano Banana 3 only, people too, layers; never
-  by code (B14 goes first). Brief w-site-one-picture-maker.
-- 5cw: every service's agent keeps asking till sure, then payment, then no
-  question. The staged questions still stand in code. Brief w-open-talk.
-- 5cx: what is replaced is deleted. Brief w-clear-out (part 1: a list).
-- 5cy: his audit in two parts before the confirmation: the split, then
-  every blacklist line attacked. Brief w-ban-attack, three shares.
-- 5cu: the agent picks the font: 2fcmHqKT2ComYMwMTz.
+- Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
+  w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
 - ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
   dollars to prove the guide (5cm against 5cs). Never assume yes.
-- REVIEWS: meaning-check, rule-order, page-code f5ce49da27 finished; open:
-  no-operator b257413a4. TRIAL JOIN 2hFUgCaqgBywcKBgrd takes them in order.
-- THEN the lead reads what the seats made, fills staging with the sheets
-  (docs/verification/clean-pool/store.md), joins, merges, tells him.
+- TRIAL JOIN 2hFUgCaqgBywcKBgrd takes the reviewed branches in order.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
@@ -224,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cz. A push of notes alone: [skip ci].
+- next ledger number: 5di. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

@@ -1,6 +1,6 @@
-# D74 questions: community-manager platform help reads (2026-12-14)
+# D74 questions: community platform help reads (2026-12-14)
 
-Sources: S19300 to S19307 in `skills/community-manager/sources.md`.
+Sources: S19300 to S19307 in `skills/community/sources.md`.
 
 1. (expert) A rota says "hide the abusive comment from the laptop". What
    is wrong? Answer: hand-hide exists only in the iOS or Android app, on

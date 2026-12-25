@@ -5,12 +5,12 @@ const L = (a) => Object.fromEntries(a.map((f) => [f]));
 export const VAT_KEPT = {
   // the file states the rule itself: we charge none
   rule: L([
-  'skills/costing-analyst/examples/fit-to-budget-bakehouse.md',
-  'skills/costing-analyst/frameworks/arabic-client-line.md',
-  'skills/costing-analyst/frameworks/client-price-and-vat.md',
-  'skills/costing-analyst/frameworks/reverse-costing-and-vat.md',
-  'skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md',
-  'skills/costing-analyst/uae.md',
+  'skills/costing/examples/fit-to-budget-bakehouse.md',
+  'skills/costing/frameworks/arabic-client-line.md',
+  'skills/costing/frameworks/client-price-and-vat.md',
+  'skills/costing/frameworks/reverse-costing-and-vat.md',
+  'skills/costing/playbooks/fit-a-package-to-a-budget.md',
+  'skills/costing/uae.md',
   'skills/industry-playbooks/website-order.md',
   'skills/managing-director/uae.md',
   'skills/uae-market/money.md',
@@ -27,7 +27,7 @@ export const VAT_KEPT = {
   'skills/client-onboarding/library/l4/sector-onboarding-variants.md',
   'skills/client-onboarding/playbooks/takeover-baseline.md',
   'skills/client-onboarding/uae.md',
-  'skills/community-manager/examples/replies-worked-tharwa.md',
+  'skills/community/examples/replies-worked-tharwa.md',
   'skills/compliance/consumer-protection.md',
   'skills/copywriter/examples/furniture-offer-vat.md',
   'skills/copywriter/examples/tharwa-article.md',
@@ -83,9 +83,9 @@ export const VAT_KEPT = {
   // a supplier, platform or authority charge: our cost, not our price
   supplier: L([
   'skills/compliance/property-advertising-permits.md',
-  'skills/costing-analyst/frameworks/currency-and-rounding.md',
-  'skills/costing-analyst/frameworks/uae-benchmarks.md',
-  'skills/costing-analyst/library/m5/fx-and-foreign-vendor-vat.md',
+  'skills/costing/frameworks/currency-and-rounding.md',
+  'skills/costing/frameworks/uae-benchmarks.md',
+  'skills/costing/library/m5/fx-and-foreign-vendor-vat.md',
   'skills/industry-playbooks/real-estate.md',
   'skills/performance-lead/checklists/agency-vendor-contract.md',
   'skills/ppc-specialist/frameworks/billing.md',

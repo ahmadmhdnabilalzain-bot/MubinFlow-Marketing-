@@ -8,7 +8,7 @@ applying a LUT, and keeping a pipeline's tags honest.
 When you need X, read from the line of Y:
 - BT.601 to BT.709 or any matrix change: "Matrix and primaries".
 - HDR to SDR: "Tone mapping".
-- A LUT from the colourist: "Applying a LUT".
+- A LUT from the film editor: "Applying a LUT".
 - Which filter: "Choosing between zscale and colorspace".
 
 ## Choosing between zscale and colorspace
@@ -86,14 +86,14 @@ with a viewer, and check that brand colours stay within a tolerance
 (a sampled-pixel comparison, not a feeling).
 
 Depart when: the client supplied an SDR grade alongside the HDR: use
-it. The colourist's grade beats an automatic map every time
+it. The film editor's grade beats an automatic map every time
 [judgment]. Trap: tone mapping with the wrong input tags: the chain
 assumes the transfer is PQ or HLG as tagged, so an untagged HDR file
 comes out dark and flat.
 
 ## Applying a LUT
 
-A 3D LUT from the colourist is applied with `lut3d`:
+A 3D LUT from the film editor is applied with `lut3d`:
 
 ```sh
 cat > tint.cube <<'C'
@@ -141,7 +141,7 @@ colour-tags-and-range.md are the repair.
 - Rule: tag, convert once, tag again at the end.
 - Default: zscale chain to BT.709 SDR for HDR sources, `hable`,
   `desat=0`.
-- Depart when: the client provides an SDR grade; the colourist's LUT.
+- Depart when: the client provides an SDR grade; the film editor's LUT.
 - Trap: tone mapping an SDR file; the chain brightens nothing and
   desaturates.
 

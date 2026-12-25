@@ -2,7 +2,7 @@
 
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-05-11
-- Author: `sound-designer`
+- Author: `film-editor`
 - Status: draft
 - Built from: `rough-cut` v1 (signed off); `generation-plan` v1 (signed
   off, voice and effects assets accepted); `creative-brief` v1;
@@ -105,12 +105,12 @@ Reference is the store place under c0207/snd/.
 
 | Item | Owner | Due |
 |---|---|---|
-| Voice test on V1 and V2: transcript | `sound-designer` | 2027-05-12 |
-| Phone-fold read-back at low level | `sound-designer` | 2027-05-12 |
+| Voice test on V1 and V2: transcript | `film-editor` | 2027-05-12 |
+| Phone-fold read-back at low level | `film-editor` | 2027-05-12 |
+| Place mixdown; E3 stays at 340 | `film-editor` | 2027-05-12 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Place mixdown; E3 stays at 340 | 2027-05-12 |
 | `quality-reviewer` | Read back against notHeard | 2027-05-12 |

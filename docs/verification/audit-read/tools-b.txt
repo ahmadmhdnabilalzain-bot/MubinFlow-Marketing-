@@ -96,7 +96,7 @@ d681a3fdb4ac tools/landed-ref-edit.test.mjs
 277b9d0cf52f tools/landed-review-method.test.mjs
 b072a8ef665a tools/landed-scheduling-bundles.test.mjs
 a5ee0ba3d431 tools/landed-sound-craft.test.mjs
-b4d73a77a6e4 tools/landed-sound-designer.test.mjs
+b4d73a77a6e4 tools/landed-sound-design.test.mjs
 35ef5272781e tools/landed-t1.test.mjs
 56b357fe14bd tools/landed-t2.test.mjs
 b8ebd87fcdd2 tools/landed-t3.test.mjs

@@ -43,7 +43,7 @@ honesty rule are in
 ## What to write back
 - Per item: pass, or the timecode and the fault in a few words.
 - The file checksum read, the passes run, the date and the result.
-- A fault returns to the sound designer. All pass lifts the hold.
+- A fault returns to the film editor. All pass lifts the hold.
   Where the read-back fails and the fault cannot be fixed, the line
   is avoided or left out and the client is told which and why.
   Until the result is on record the spot is `held: read-back`,

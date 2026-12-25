@@ -46,7 +46,7 @@ A generated track asked at 100 bpm measured 50 bpm with confidence 6;
 beats looked half as often as the hits. Check: clear hi-hat hits at
 every other measured beat. Decision: use 100; write both numbers; 30
 fps gives a beat every 18 frames; three cuts were within 2 frames of a
-beat and two were not; the editor was given the two with the distance.
+beat and two were not; the two went to the edit with the distance.
 
 ## 6. The voice is a default voice (Rimal Roastery)
 

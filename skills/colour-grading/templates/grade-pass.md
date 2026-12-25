@@ -2,7 +2,7 @@
 
 One per film, made after the `rough-cut` is signed and beside the
 sound pass and any composite pass. It has no signer: the quality
-reviewer and the Film Editor read it; the `video-deliverable` needs
+reviewer reads it, and your edit pass uses it; the `video-deliverable` needs
 it. It stays inside the agency. Fill every field. Where something does
 not apply write "Not applicable:" and why; where it is not yet known
 write "Not known:" and how it will be found. Playbook:
@@ -14,7 +14,7 @@ block heading for heading.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `colourist`
+- Author: `film-editor`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `rough-cut` v<n> (signed off, required);
   `generation-plan` v<n> where the film is generated; `production-plan`
@@ -76,11 +76,11 @@ person it went to; or "Not applicable:" and why.
 |------|-------|-----|
 Questions, dependencies and risks; owner an agent id or a named person's
 role; due YYYY-MM-DD. What was not seen or measured: "not checked".
+Taking the graded shots into the final is your own next pass: an item.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-`film-editor` (takes the graded shots into the final);
 `quality-reviewer` (reads the grade for the review of the film).
 ```
 A Hand-off row holds no condition; By is a date or left blank.

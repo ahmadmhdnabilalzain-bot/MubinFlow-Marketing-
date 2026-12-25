@@ -81,8 +81,8 @@ phones, task "book a plumber for Thursday morning", success when the
 success screen shows in under 60 seconds with no help, matching the ad's
 promise; English readers and desktop are separate groups; (3) form
 analytics per field (time, error, abandon) exported by a person or the
-web-developer role; the A/B and its verdict belong to the CRO
-specialist, and I supply a variant that differs in one thing, form
+web-developer role; the A/B and its verdict belong to the Conversion
+Specialist, and I supply a variant that differs in one thing, form
 length. Until a person runs it I report "heuristic review only", and I
 ask the copywriter and `compliance` whether "one minute" may stay in the
 ad.

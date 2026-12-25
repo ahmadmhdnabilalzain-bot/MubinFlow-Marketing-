@@ -1,4 +1,4 @@
-# Questions: trend-analyst
+# Questions: social-media-manager
 
 Factual questions an agent must answer from the pack.
 

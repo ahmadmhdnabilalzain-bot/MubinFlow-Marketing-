@@ -1,4 +1,4 @@
-# Rubric U13 (colourist)
+# Rubric U13 (colour-grading)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.

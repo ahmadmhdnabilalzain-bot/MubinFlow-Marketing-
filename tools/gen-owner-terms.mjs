@@ -12,12 +12,12 @@ import { PATTERNS, TERM_TEXTS } from './lib/owner-terms-gate.mjs';
 
 // Packs whose owner-terms.md has its own text around the block.
 export const TERMS_PACKS = ['social-media-manager', 'quality-reviewer',
-  'sound-designer'];
+  'sound-design'];
 // Packs of a role that takes client orders: the file is only the block
 // and a short reading note; the link is a line of the pack's SKILL.md.
-export const ORDER_PACKS = ['community-manager', 'copywriter',
+export const ORDER_PACKS = ['community', 'copywriter',
   'ppc-specialist', 'performance-lead', 'generation-specialist',
-  'film-editor', 'logo-designer', 'business-kit-designer',
+  'film-editor', 'logo-designer', 'business-kit',
   'web-developer', 'seo-specialist'];
 export const ALL_PACKS = [...TERMS_PACKS, ...ORDER_PACKS];
 export const LINK = '- [Owner terms](owner-terms.md): refund, cancel, one '

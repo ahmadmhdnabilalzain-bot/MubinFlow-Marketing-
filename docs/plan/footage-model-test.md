@@ -243,7 +243,7 @@ account).
 
 The result goes to the generation-specialist pack as a per-shot model
 choice: for each kind of shot, which model to use, with the scores and
-the date of the test. The costing analyst prices each shot on the
+the date of the test. The project manager prices each shot on the
 chosen model, while the quote stays on the worst case (Seedance 2.5 at
 USD 1 a second). A new test is run again when either model is
 updated.

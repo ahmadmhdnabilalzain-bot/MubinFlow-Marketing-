@@ -139,7 +139,7 @@ evidence: frameworks/fault-catalogue.md; frameworks/accept-rows.md;
 senior: matches AI shots into live footage (grade, grain, fps, sound).
 agent: plate-and-composite for a product; finishing order. No rule for
   blending generated B-roll into a live-action cut; compositing is the
-  Compositor's; Blender finishing arriving.
+  Film Editor's; Blender finishing arriving.
 rating: Partial
 evidence: playbooks/composite-or-generate.md; tools.md; no hybrid file.
 

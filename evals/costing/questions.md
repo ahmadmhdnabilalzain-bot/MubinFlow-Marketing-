@@ -1,10 +1,10 @@
-# Costing Analyst questions
+# Costing questions
 
 Factual questions an agent must answer from the pack. Answers carry
 the file that holds them.
 
 ### Q1
-Does the costing desk set a selling price? No: pricing is parked
+Does the costing work set a selling price? No: pricing is parked
 (4qq, 4qy); the sheet shows cost only, in USD. File:
 frameworks/method-and-formula.md.
 
@@ -151,7 +151,7 @@ File: playbooks/refresh-rate-card.md.
 
 ### Q29
 "Set up the rate card so a reader can trust it." Per-row provenance,
-snapshot with SHA-256, Costing Analyst the only editor with a script
+snapshot with SHA-256, Project Manager the only editor with a script
 check, expiry date read + 30 days, a change-log line per edit.
 File: playbooks/refresh-rate-card.md.
 

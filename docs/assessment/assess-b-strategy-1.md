@@ -1,6 +1,6 @@
 # Assessment B: strategy and insight against a 20-year senior
 
-Group B: marketing-strategist, marketing-analyst, trend-analyst,
+Group B: marketing-strategist, marketing-analyst, trends,
 quality-reviewer. Branch as checked out: the integration branch at
 commit 4aac5655. Assessed 2026-12-10.
 

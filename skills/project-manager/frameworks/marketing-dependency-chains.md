@@ -145,7 +145,7 @@ Link every dependent task to it so the plan moves when the input does.
 
 Advice only: not a service we sell.
 
-`lifecycle-map` (crm-email-specialist) -> `copy-deliverable` ->
+`lifecycle-map` (cro-specialist) -> `copy-deliverable` ->
 `email-campaign`; add `design-deliverable` before the campaign only
 when the email carries designed assets. The campaign needs the
 `measurement-plan` for its tracking.

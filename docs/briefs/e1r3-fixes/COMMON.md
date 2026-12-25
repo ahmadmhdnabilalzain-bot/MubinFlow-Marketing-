@@ -57,7 +57,7 @@ the task:
 Read `LEDGER.md` at each id. Correct any line in your pack that says
 otherwise, keeping the surrounding method.
 
-- Price: the costing analyst's cost sheet x 5, in AED; no discount,
+- Price: the project manager's cost sheet x 5, in AED; no discount,
   floor or fee review moves it (4ch, 4bh). A generation line carries
   at most 1 / 0.9 of its unit cost (4de). The campaigns service's
   own work (audit, build, launch, optimise, report) is cost x 20;

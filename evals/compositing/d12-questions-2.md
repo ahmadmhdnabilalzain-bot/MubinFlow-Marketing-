@@ -1,4 +1,4 @@
-# Questions: compositor, depth unit D12 (second set)
+# Questions: compositing, depth unit D12 (second set)
 
 Technical questions with keys (4gs); a third are selection questions.
 

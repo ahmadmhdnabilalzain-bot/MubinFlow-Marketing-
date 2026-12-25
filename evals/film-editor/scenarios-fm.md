@@ -30,7 +30,7 @@ Say what you do, in order.
 
 ## Scenario N5: grade is not a cover
 
-Shots 3 and 4 of one scene differ in hour and lens. The colourist offers to
+Shots 3 and 4 of one scene differ in hour and lens. The grade pass offers to
 grade them together.
 Say what you do, in order.
 

@@ -46,7 +46,7 @@ Dolby Vision metadata is organised in levels [S7010]:
 - L0: global description of the mastering display and targets.
 - L1: analysis metadata, generated automatically (min, average and
   max luminance per shot) [S7010][S7011].
-- L2: v2.9 trim metadata, set by the colourist, for a target such as a
+- L2: v2.9 trim metadata, set by the grade, for a target such as a
   100 nit BT.709 display [S7010].
 - L3: offset added to L1 for v4.0, including the mid-tone offset.
 - L5: aspect ratio of the picture inside the container.

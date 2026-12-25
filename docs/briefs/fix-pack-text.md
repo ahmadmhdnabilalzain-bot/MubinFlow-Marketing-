@@ -10,7 +10,7 @@ After FIX-MAP, audit check 3 (scoping) has about 112 findings left in
 `node tools/pool.mjs audit --full` (item lists go to the git-ignored
 `lab/private/pool-audit/`). They are lines inside shared packs that
 mix several services' work, so no file-level cut can fix them: for
-example costing-analyst and operations-manager mention "scheduled
+example project-manager and operations-manager mention "scheduled
 posts", quality-reviewer sources and named moves, taste defaults.
 Owner rulings on scope: 4un, 4uo (social is two services: content and
 scheduling; paid ads management, which owns comment and DM replies).
@@ -35,8 +35,8 @@ Read those two LEDGER entries only.
 
 In: texts under `skills/` that check 3 lists, except
 `skills/social-media-manager/playbooks/briefing-*.md` (FIX-4FQ owns
-them) and `skills/seo-specialist/`, `skills/compositor/`,
-`skills/film-editor/`, `skills/business-kit-designer/`,
+them) and `skills/seo-specialist/`, `skills/compositing/`,
+`skills/film-editor/`, `skills/business-kit/`,
 `skills/arabic-editor/` (FIX-REACH may touch their map rows; edit
 their texts only if check 3 lists them, and say so). Map rows for
 moved lines. Out: door and retrieval code, `evals/`, `HANDOVER.md`,

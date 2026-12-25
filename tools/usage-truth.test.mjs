@@ -21,7 +21,7 @@ let root, dir;
 const body = (max) => JSON.stringify({ contents: [{ parts: [{
   text: "x".repeat(400) }] }], generationConfig: { maxOutputTokens: max } });
 const call = (max = 1000) => withUsage({ job: "INT-truth", step: "review",
-  role: "ai-visibility", root },
+  role: "marketing-analyst", use: "engine-measure", root },
 () => gatedFetch(NEON, { method: "POST", body: body(max) }));
 const answer = (usageMetadata, status = 200) => async () =>
   new Response(JSON.stringify({ usageMetadata }), { status,
@@ -122,7 +122,7 @@ test("a call with no output limit is held at the model's ceiling",
     writeCap(dir, 0.5);
     globalThis.fetch = answer({});
     const bare = withUsage({ job: "INT-truth", step: "s",
-      role: "ai-visibility", root }, () =>
+      role: "marketing-analyst", use: "engine-measure", root }, () =>
       gatedFetch(NEON, { method: "POST", body: JSON.stringify({
         contents: [{ parts: [{ text: "hi" }] }] }) }));
     await assert.rejects(bare, /may cost up to/);

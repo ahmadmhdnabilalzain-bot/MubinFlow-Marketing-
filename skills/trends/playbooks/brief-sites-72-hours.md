@@ -53,9 +53,8 @@ part changes. Keep names of staff out; use the role.
    result. Done when it is named with its hour.
 3. Write the pack and sheet. Done when no site needs to ask what the
    task is.
-4. Hand to the account manager; copy `social-media-manager`,
-   `copywriter` and, for Arabic, `arabic-editor`. Done when the
-   message states the hours left.
+4. Hand to the account manager; copy `copywriter` and, for Arabic,
+   `arabic-editor`. Done when the message states the hours left.
 5. At hour 24 and hour 60, read the sheet. Done when each site is
    made, dropped or late, with the reason.
 

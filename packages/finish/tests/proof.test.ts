@@ -142,8 +142,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     const tlQuiet = await keep(film(-40, []));
     const tlPlain = await keep(film(GAIN, []));
     const editor = await r.run("film-editor", "rough-cut");
-    const colour = await r.run("colourist", "grade-pass");
-    const sound = await r.run("sound-designer", "sound-pass");
+    const colour = await r.run("film-editor", "grade-pass");
+    const sound = await r.run("film-editor", "sound-pass");
     const maker = await r.run("film-editor", "video-deliverable");
     // Refusals of film_finish, each once.
     expect(said(await colour.call("film_finish", fin("grade", "key-grade-0",

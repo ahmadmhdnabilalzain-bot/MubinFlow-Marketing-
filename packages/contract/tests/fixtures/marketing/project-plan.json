@@ -186,7 +186,7 @@
         },
         {
           "id": "D5",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "signer": "performance-lead"
         }
       ],
@@ -368,14 +368,14 @@
         {
           "id": "T24",
           "task": "lifecycle-map",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "days": 3,
           "class": "build"
         },
         {
           "id": "T25",
           "task": "content-calendar build",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "days": 5,
           "class": "build"
         }
@@ -779,7 +779,7 @@
       },
       {
         "deliverable": "D5 email",
-        "r": "crm-email-specialist",
+        "r": "cro-specialist",
         "a": "performance-lead",
         "c": [
           "copywriter"

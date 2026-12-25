@@ -26,7 +26,7 @@ pipeline text is `frameworks/colour-pipeline.md`.
 - ACEScct: log-like with a toe, AP1, break point 0.0078125; for
   grading controls, transient, never a delivery or archive file
   [S7003]. Above the break it equals ACEScc; below it the toe makes
-  lifted shadows "milk" more like a film scan, which colourists asked
+  lifted shadows "milk" more like a film scan, which graders asked
   for [S7003]. The ACEScct value of mid grey is 0.4136 (checked below).
 - ACEScc: pure log, no toe; use where a system needs it. Resolve
   offers both ACEScc and ACEScct as grading spaces [S7010].

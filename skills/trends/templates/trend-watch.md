@@ -1,9 +1,9 @@
 # Template: trend-watch
 
-Produced by the Trend and Culture Analyst, every week, for each
+Produced by the Social Media Manager, every week, for each
 client with a signed research dossier. The Marketing Strategist
-reviews it; the Account Manager signs it off. The Social Media
-Manager, Creative Director and Copywriter read it. Playbook:
+reviews it; the Account Manager signs it off. The Creative Director
+and Copywriter read it. Playbook:
 [weekly trend watch](../playbooks/weekly-trend-watch.md). The whole
 structure sits in the block below.
 
@@ -12,7 +12,7 @@ structure sits in the block below.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `trend-analyst`
+- Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `research-dossier` v<n>;
   `trend-watch` v<n> of last week when it exists
@@ -66,10 +66,11 @@ structure sits in the block below.
 
 ## Open items
 | Item | Owner | Due |
+|------|-------|-----|
+| <place rides and slots, your next step> | `social-media-manager` | <date> |
 
 ## Hand-off
 | To | What they do next | By |
-| `social-media-manager` | <place rides and slots> | <YYYY-MM-DD> |
 | `creative-director` | <judge the rides and the slot ideas> | <YYYY-MM-DD> |
 | `copywriter` | <write the lines, in their language> | <YYYY-MM-DD> |
 ```

@@ -1,11 +1,11 @@
 {
-  "_from": "skills/sound-designer/examples/sound-pass-rimal-film.md",
+  "_from": "skills/sound-design/examples/sound-pass-rimal-film.md",
   "envelope": {
     "artifact": "sound-pass",
     "client": "Rimal Roastery (fictional)",
     "version": 1,
     "date": "2027-02-11",
-    "author": "sound-designer",
+    "author": "film-editor",
     "status": "draft",
     "builtFrom": [
       {
@@ -17,7 +17,7 @@
     "openItems": [],
     "handOff": [
       {
-        "to": "film-editor",
+        "to": "quality-reviewer",
         "next": "Take the mix and the stems into the final"
       }
     ]

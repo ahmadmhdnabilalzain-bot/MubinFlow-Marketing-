@@ -2,7 +2,7 @@
 
 Use when the Account Manager needs words to send a client after a
 costing: a package, a fit to a budget, a question about a licence.
-The costing desk writes the line; the Account Manager sends it, and
+The Project Manager writes the line; the Account Manager sends it, and
 the client's authorised user releases anything the client signs.
 The line is checked by automated readers before it leaves the desk.
 It carries counts, with no VAT line. Pricing is parked (4qq, 4qy): it

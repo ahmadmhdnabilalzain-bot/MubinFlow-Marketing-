@@ -1,4 +1,4 @@
-# Scenarios (course upgrade): trend-analyst
+# Scenarios (course upgrade): social-media-manager
 
 Fictional clients and figures only.
 

@@ -40,7 +40,7 @@ File: `skills/gulf-reader/frameworks/attested-usage.md`.
   GR2 and not yet checked (`git log` on these files shows it):
   `skills/copywriter/checklists/arabic-calques-and-surfaces.md`,
   `skills/arabic-editor/checklists/place-names-gender-numbers.md`,
-  `skills/community-manager/playbooks/write-reply-sets-and-holding-line.md`,
+  `skills/community/playbooks/write-reply-sets-and-holding-line.md`,
   `skills/creative-director/frameworks/ownable-idea-and-hero-story.md`,
   and `skills/gulf-reader/`. Fix what fails in those files. Results in
   `docs/assessment/arabic-proof/first-run.md`. Gemini cap USD 2.

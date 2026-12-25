@@ -323,7 +323,7 @@ client to the provider, shown to the client in the estimate as
 separate lines, and not multiplied by five (the owner's ruling on
 third-party costs, `LEDGER.md` 4ch). [judgment, from that ruling]
 
-Size guide (for the costing analyst to price from its rate card):
+Size guide (for the project manager to price from its rate card):
 
 - **S**: an embed or one API call chain with the pack's existing
   connector or a plain embed. Less than one agent session.

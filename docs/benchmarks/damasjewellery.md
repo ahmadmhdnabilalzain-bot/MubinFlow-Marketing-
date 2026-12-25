@@ -89,24 +89,24 @@ golden hour, or a model entering a boutique.
 - Macro jewellery stills and clips in a campaign palette.
   generation-specialist (Muse Video 2 or Happy Wan; Nano Banana 3,
   Flux 3.1 or Muse Image 2 for stills),
-  colourist for the grade. Close: generation gives mood and
+  colour-grading for the grade. Close: generation gives mood and
   background; the exact piece must come from the client's real
   photographs, because texture, stone count and proportion matter.
 - Desert and golden-hour scenes behind real product.
-  generation-specialist with compositor. Close.
+  generation-specialist with film editor. Close.
 - Moodboard flat-lays and carousel layouts. graphic-designer.
   Close.
 - Collection copy in Arabic and English, hook captions; formal Arabic
   unless the client asks Gulf. copywriter with arabic-editor. Can
   today; the Arabic passes the gate.
 - Arabic kinetic type and subtitles on interview reels.
-  film-editor, compositor, arabic-editor. Close: timing and
+  film-editor, compositing, arabic-editor. Close: timing and
   right-to-left shaping need review on every film.
 - Podcast clips from a long interview: cut, caption, title,
   end card. film-editor. Close: no proof run on supplied footage.
-- Voice-over in calm Arabic for boutique films. sound-designer on
+- Voice-over in calm Arabic for boutique films. sound-design on
   ElevenLabs. Close: a licensed voice and a pronunciation check.
-- Music bed and holiday jazz. sound-designer with the music
+- Music bed and holiday jazz. sound-design with the music
   tools. Close: none in a client piece before the ElevenLabs plan
   covering agency use is in place.
 - Aerial factory opener and gimbal boutique walk. Gap for

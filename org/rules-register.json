@@ -31113,6 +31113,155 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5db",
+   "source": {
+    "ledger": "5db",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I dont want random stuff going on in the sub sessions. We ",
+    "finish step by step.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Kept by the lead at each start of a session."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dc",
+   "source": {
+    "ledger": "5dc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So i want confirmed answers only from now on which are ",
+    "100% accurate.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Kept by the lead in each answer to the owner."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dd",
+   "source": {
+    "ledger": "5dd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"English only for now\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Nothing is left to build; the map row is closed."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5de",
+   "source": {
+    "ledger": "5de",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"apply this new organization chart and merge it.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The 23 agents everywhere, and the test over every file."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5df",
+   "source": {
+    "ledger": "5df",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure the communication between agents is a loop and ",
+    "not a one way line. there shouldnt be a single case where ",
+    "they dont finish their conversation without a final ",
+    "confirmation on any matter they talk to each other with\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One talk record, its gate and the list of channels."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dg",
+   "source": {
+    "ledger": "5dg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Why shall we put a limit on the type of conversation? Why ",
+    "cant it be open ended like real human company team?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Open talk in the app and the tools; the one-way call ",
+    "refused."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5dh",
+   "source": {
+    "ledger": "5dh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yes do the switch to opus\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The two agents on Opus, and a test that holds the eight by ",
+    "name."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

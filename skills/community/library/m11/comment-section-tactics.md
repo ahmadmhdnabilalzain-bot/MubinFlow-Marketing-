@@ -1,6 +1,6 @@
-# Comment-section tactics for the community manager
+# Comment-section tactics for community replies
 
-Use when a client's post draws comments and the community manager
+Use when a client's post draws comments and the social media manager
 decides how the brand behaves under it: seeding, first replies,
 threading, pins, closing. Not for moderation (see the
 [ladder](../../frameworks/moderation-ladder.md)) or the Social Media
@@ -56,7 +56,7 @@ still applies.
 - Giveaways that require comment, tag and follow need the client's
   permit position checked with the compliance pack first; see the
   [UAE file](../../uae.md). Not decided here.
-- Reply pods or bought comments: never. See the social-media-manager
+- Reply pods or bought comments: never. See the social-media
   pack's rejected tactics.
 - Instagram gives the business comment filter, restrict and per-post
   comment controls beside pins [S21101]; set them before a launch post.

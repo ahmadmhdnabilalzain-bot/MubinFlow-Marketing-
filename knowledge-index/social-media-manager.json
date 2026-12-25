@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"27940fcff3",
+   "hash":"8cf82d6f8a",
    "tags":[
    "read","playbooks","frameworks","posts","client","briefs","calendars",
    "report"
   ],"sections":[
-   [11,1,"Social Media Manager and Content Creator"],
+   [11,1,"Social Media Manager"],
    [12,2,"Role"],
    [25,2,"Start here: task words that lead to a file"],
    [54,2,"Operating principles"],
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "crisis-severity.md",
-   "hash":"a2a9b0f6ee",
+   "hash":"7daf0d405d",
    "tags":[
    "level","post","replies","account","rating","client","comments",
    "times"
@@ -897,7 +897,7 @@
   ]},
   {"file":
    "funnel-content.md",
-   "hash":"3293751471",
+   "hash":"ff1dd88eb3",
    "tags":[
    "posts","reach","action","trust","content","sales","audience","client"
   ],"sections":[
@@ -952,7 +952,7 @@
   ]},
   {"file":
    "launch-sequence.md",
-   "hash":"498a4dc51e",
+   "hash":"6205b8fdb2",
    "tags":[
    "minus","posted","first","creators","paid","launch","product",
    "release"
@@ -1044,7 +1044,7 @@
   ]},
   {"file":
    "rejected-tactics.md",
-   "hash":"cd491eba06",
+   "hash":"98b02f131a",
    "tags":[
    "engagement","replace","s160","comment","posts","spam","creator",
    "follow"
@@ -1074,7 +1074,7 @@
   ]},
   {"file":
    "response-matrix.md",
-   "hash":"76aecf6aaf",
+   "hash":"1d3f39a549",
    "tags":[
    "replies","answers","hour","levels","publicly","comment","hide",
    "matrix"
@@ -1204,7 +1204,7 @@
   ]},
   {"file":
    "sonic-branding.md",
-   "hash":"fbb26149fc",
+   "hash":"2d1ebf5ddb",
    "tags":[
    "tracks","music","voice","licence","checks","sound","account",
    "business"
@@ -1425,10 +1425,10 @@
   ]},
   {"file":
    "meta-business-suite-map.md",
-   "hash":"d168c40baf",
+   "hash":"09a7ba60e0",
    "tags":[
    "access","business","agency","account","full","partner","portfolio",
-   "tools"
+   "person"
   ],"sections":[
    [1,1,"Meta Business Suite: assets, roles and partner access"],
    [9,2,"When to use, and when not"],
@@ -1629,18 +1629,18 @@
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"b53122c8fc",
+   "hash":"d24184ae3d",
    "tags":[
    "assets","brand","colour","fame","category","creator","name",
    "uniqueness"
   ],"sections":[
    [1,1,"Distinctive assets for feed work"],
    [9,2,"When to use, and when not"],
-   [16,2,"The method: fame and uniqueness"],
-   [26,2,"Rules: rule, start, depart, trap"],
-   [43,2,"Run here"],
-   [50,2,"Choosing"],
-   [61,2,"Quality gate"]
+   [17,2,"The method: fame and uniqueness"],
+   [27,2,"Rules: rule, start, depart, trap"],
+   [44,2,"Run here"],
+   [51,2,"Choosing"],
+   [62,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1672,9 +1672,9 @@
   ]},
   {"file":
    "new-platform-test.md",
-   "hash":"b2350043ba",
+   "hash":"f1a7757ec9",
    "tags":[
-   "platform","gates","date","client","watches","enter","fail","hours"
+   "platform","gates","date","watches","client","enter","fail","hours"
   ],"sections":[
    [1,1,"New-platform test: should the client enter?"],
    [9,2,"When to use, and when not"],
@@ -1705,7 +1705,7 @@
   ]},
   {"file":
    "plan-the-strategy-layer.md",
-   "hash":"0df0d9e3ba",
+   "hash":"ebb10b8b34",
    "tags":[
    "plan","arrow","split","done","tree","year","budget","bursts"
   ],"sections":[
@@ -1850,7 +1850,7 @@
   ]},
   {"file":
    "capacity-model.md",
-   "hash":"89a83ad7c4",
+   "hash":"dd6419e84e",
    "tags":[
    "hours","week","client","posts","start","team","capacity","cent"
   ],"sections":[
@@ -1948,9 +1948,9 @@
   ]},
   {"file":
    "mobile-editing-and-link-tools.md",
-   "hash":"ae2caa9593",
+   "hash":"997fa1f13a",
    "tags":[
-   "read","editing","editor","licence","tools","arabic","pages","master"
+   "read","editing","licence","tools","arabic","editor","pages","master"
   ],"sections":[
    [1,1,"Mobile editing tools and link-in-bio"],
    [8,2,"When to use, and when not"],
@@ -2356,7 +2356,7 @@
   ]},
   {"file":
    "instagram-account-stages.md",
-   "hash":"a56a9235d3",
+   "hash":"3c6e7b0254",
    "tags":[
    "follower","weeks","account","stage","reach","stories","profile",
    "cadence"
@@ -2376,7 +2376,7 @@
   ]},
   {"file":
    "listening-to-ideas.md",
-   "hash":"4d0fc140b6",
+   "hash":"0c2f027a75",
    "tags":[
    "questions","comments","counts","answer","content","reading","ideas",
    "topic"
@@ -2395,7 +2395,7 @@
   ]},
   {"file":
    "live-and-event-coverage.md",
-   "hash":"d5af782f98",
+   "hash":"43157c9878",
    "tags":[
    "live","banked","posts","event","hours","items","time","approver"
   ],"sections":[
@@ -2418,7 +2418,7 @@
   ]},
   {"file":
    "live-selling-show.md",
-   "hash":"e29ec870a5",
+   "hash":"bca418f12c",
    "tags":[
    "show","client","live","stock","orders","products","hosts","price"
   ],"sections":[
@@ -2512,7 +2512,7 @@
   ]},
   {"file":
    "platform-gbp.md",
-   "hash":"79e42322a1",
+   "hash":"125b275fd6",
    "tags":[
    "posts","profile","reviews","offers","address","business","photos",
    "name"
@@ -2534,7 +2534,7 @@
   ]},
   {"file":
    "platform-instagram.md",
-   "hash":"ae27d85c33",
+   "hash":"85d0d2dc20",
    "tags":[
    "reels","post","accounts","reach","stories","comments","trial",
    "instagram"
@@ -2683,7 +2683,7 @@
   ]},
   {"file":
    "platform-whatsapp.md",
-   "hash":"761d2dd843",
+   "hash":"37c49a6d7d",
    "tags":[
    "business","channels","window","service","free","platform","messaging",
    "message"
@@ -2885,7 +2885,7 @@
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",
-   "hash":"924bea6387",
+   "hash":"24a47150fe",
    "tags":[
    "comment","flow","replies","keyword","posts","shop","whatsapp",
    "orders"
@@ -2900,7 +2900,7 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"4a0fab7517",
+   "hash":"68663aef73",
    "tags":[
    "post","rivals","reads","account","best","client","client's","study"
   ],"sections":[

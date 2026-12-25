@@ -5,7 +5,7 @@ Invented UAE businesses; no real client, figure or person.
 ## Dar Al Noor Dental, Dubai: a clock that held
 
 A patient's photo of a wrongly dated reminder goes round at 14:00. Roles:
-Account Manager owns the words; the Community Manager is fact keeper; the
+Account Manager owns the words; the Social Media Manager is fact keeper; the
 clinic manager approves, her deputy is the owner; the clinic's adviser reads
 anything on patient data. 14:10 acknowledged, scheduled posts frozen; 14:40
 holding line drafted; 14:55 written yes; 15:05 posted under the error. The

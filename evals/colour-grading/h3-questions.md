@@ -1,4 +1,4 @@
-# Questions: colourist, unit H3 (colour pipeline reference), part 1
+# Questions: colour-grading, unit H3 (colour pipeline reference), part 1
 
 Technical questions on the H3 files. Depth is in each heading: basic,
 expert or selection (given a brief, which approach and why not the
@@ -30,7 +30,7 @@ Expected answer: about 70 to 76 on S-Log3, V-Log, Log C3 and Canon Log 2
 What are ACEScct's primaries and why does it have a toe?
 
 Expected answer: AP1 primaries; the toe below the 0.0078125 break point
-makes lifted shadows behave like a film scan, which colourists asked for;
+makes lifted shadows behave like a film scan, which graders asked for;
 above the break it equals ACEScc [S7003]. File:
 `library/h3/aces-transforms.md`
 

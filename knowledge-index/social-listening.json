@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"cf6e4fab5d",
+   "hash":"4a52feaeca",
    "tags":[
    "reading","testing","queries","arabic","sentiment","posts","tool",
    "listening"
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "crisis-thresholds.md",
-   "hash":"18d6939329",
+   "hash":"cb81136cc4",
    "tags":[
    "alerts","hour","posts","level","read","client","signals","account"
   ],"sections":[
@@ -105,7 +105,7 @@
   ]},
   {"file":
    "privacy-and-terms.md",
-   "hash":"a7080496c3",
+   "hash":"c14185fb69",
    "tags":[
    "data","post","collecting","private","account","client","public",
    "name"
@@ -276,7 +276,7 @@
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
-   "hash":"c7cbdacb41",
+   "hash":"39234e87c8",
    "tags":[
    "reviews","read","items","arabic","counting","client","line","report"
   ],"sections":[

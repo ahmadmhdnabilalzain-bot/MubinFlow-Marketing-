@@ -93,7 +93,7 @@ Capability, agent and tool, verdict, and what closes a gap:
 
 - Property tour, 60 s, real footage, slow moves, music: needs the
   client's footage or photographs. With footage: film-editor assembles,
-  colourist grades, sound-designer adds music (ElevenLabs music), end card
+  colour-grading grades, sound-design adds music (ElevenLabs music), end card
   by motion-design. Close (editing path exists; nothing run on a real
   tour yet). From photographs only: generation-specialist on Muse Video 2
   or Happy Wan, per-room push-ins of 4 to 8 s. Close to Gap: a
@@ -102,7 +102,7 @@ Capability, agent and tool, verdict, and what closes a gap:
   visualisation is labelled. Test: one 8-shot tour from 8 photographs.
 - CGI virtual staging (furniture appearing in an empty room):
   generation-specialist (Nano Banana 3 to furnish the still, Muse Video 2
-  or Happy Wan for the build-in) plus compositor. Close. Must keep the
+  or Happy Wan for the build-in) plus compositing. Close. Must keep the
   room's geometry; label as visualisation.
 - Off-plan CGI render fly-through (waterfront towers, boat, water):
   blender (3D) or Muse Video 2 or Happy Wan. Gap for a true tower from
@@ -121,11 +121,11 @@ Capability, agent and tool, verdict, and what closes a gap:
   overlay; Driven does not use it.
 - Logo watermark, QR end card, logo reveal: graphic-designer plus
   motion-design. Can today.
-- Music bed (piano and strings, lo-fi, funk groove): sound-designer on
+- Music bed (piano and strings, lo-fi, funk groove): sound-design on
   ElevenLabs music, once the plan that covers agency use is in place.
   Close: licensed-track feel is unproven; no track is matched to cuts at
   118 BPM yet.
-- English voice-over, warm female or male: sound-designer on ElevenLabs
+- English voice-over, warm female or male: sound-design on ElevenLabs
   voice. Can today for English; human or synthetic is not told by ear.
 - Interview series (studio set, glitch title, two people talking):
   needs real people or two AI characters talking; Gap for dialogue with

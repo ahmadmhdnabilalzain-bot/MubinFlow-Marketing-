@@ -110,7 +110,7 @@ test('4uf: the client-send path is defined nowhere', () => {
   const at = ['org/artifacts.json', 'org/artifact-actions.json',
     'org/approvals.json', 'org/services.json', 'org/product.json',
     'org/release-policy/standing.json', 'org/release-policy/copywriter.json',
-    'org/release-policy/crm-email-specialist.json',
+    'org/release-policy/cro-specialist.json',
     'org/lifecycle/execution.json', 'org/lifecycle/production.json',
     'org/lifecycle/reporting.json',
     ...['lifecycle', 'org', 'policy', 'product', 'stage-convert', 'tools',

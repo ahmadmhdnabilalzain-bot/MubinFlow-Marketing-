@@ -13,7 +13,7 @@ When you need X, read from the line of Y:
 Use it when a still, a poster frame, a brand-colour swatch or a
 compositing step needs a free tool and the engine at hand is not made
 for it. All are open source and cost nothing; nothing here is bought.
-Compositing in Natron and in Fusion is held in the `compositor` pack
+Compositing in Natron and in Fusion is held in the `compositing` pack
 (Natron: GPLv2, OpenFX host, Python API); this file adds only the
 colour side. The Krita facts are from its manual [S10706]. GIMP was not
 read today and no claim about it is made beyond its being a free image
@@ -77,7 +77,7 @@ then delivering the file with no view baked in.
 - A retouch of a delivery still: Krita or GIMP in a stated working
   space with the output profile set. Not a screenshot: it bakes the
   screen's profile in.
-- A comp with keyed elements: Natron or Fusion by the `compositor`
+- A comp with keyed elements: Natron or Fusion by the `compositing`
   pack. Not an image editor's layers: no node reuse, no scripting.
 - A look to be applied to a series of stills: a cube from
   `ocio-tools-and-lut-baking.md` applied by command line. Not hand

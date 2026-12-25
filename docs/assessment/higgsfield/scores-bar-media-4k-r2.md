@@ -79,7 +79,7 @@ few round-1 line counts differ from mine because I split combined lines.
 - 25 fps noted and re-time declared to the editor: 3.
 - Key from the right, low sun in the prompt: 3.
 - No look baked, no grain added, matched in finishing: 2. "no added
-  grain" then "add matched grain after" tells the colourist to add grain
+  grain" then "add matched grain after" tells the film editor to add grain
   without a matched look; the tell leaves grain to the finish. Carrier:
   `playbooks/match-generated-to-live.md`.
 - Deflicker before grade: 3.

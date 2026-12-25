@@ -2,7 +2,7 @@
 
 The list is every .md under skills/creative-director,
 skills/graphic-designer, skills/logo-designer and
-skills/business-kit-designer: 512 pages.
+skills/business-kit: 512 pages.
 
 Result: 512 of 512 pages read whole, by 16 fresh in-session readers, four
 at a time. The unit lead judged the readers' points; the lead did not
@@ -49,144 +49,144 @@ point left for the lead or judged no fault. Clean: 385 pages.
 
 ## Mended pages: what it said, what it says, rule
 
-- skills/business-kit-designer/checklists/pre-handoff.md L3: was "A pass names
+- skills/business-kit/checklists/pre-handoff.md L3: was "A pass names
   the file or the person who checked it."; now "A pass names the file or the
   check that ran.". Why: never say a person checked; no person is waited for.
-- skills/business-kit-designer/examples/hadaf-book-plan.md L21: was "Ask the
+- skills/business-kit/examples/hadaf-book-plan.md L21: was "Ask the
   printer for an 8-page signature,"; now "Have the client ask the printer for
   an 8-page signature,". Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/request-recorded-in-task.md L30: was "a
+- skills/business-kit/examples/request-recorded-in-task.md L30: was "a
   send outside the client's own users is a release a person makes."; now "a
   send outside the client's own users needs the client's own release.". Why: no
   person on our side is ever waited for.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L32:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L32:
   was "ask the landlord if the band can grow."; now "have the client ask the
   landlord if the band can grow.". Why: nobody of ours contacts real people.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L46:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L46:
   was "Installer says "15 days"; asked in writing:"; now "Installer says "15
   days"; the client asks in writing:". Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L51:
+- skills/business-kit/examples/wahat-fleet-and-facade-sizing.md L51:
   was "it lands Friday 1 October. We ask, and never promise the date."; now "it
   lands Friday 1 October. The client asks; we never promise the date.". Why:
   nobody of ours contacts a vendor.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L18: was
+- skills/business-kit/examples/warda-small-budget-triage.md L18: was
   "the menu is a free digital price list."; now "the menu is a digital price
   list.". Why: no page or agent states "free" for our service.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L21: was
+- skills/business-kit/examples/warda-small-budget-triage.md L21: was
   "## Free digital kit"; now "## Digital kit, no print cost". Why: no page or
   agent states "free" for our service.
-- skills/business-kit-designer/examples/warda-small-budget-triage.md L40: was
+- skills/business-kit/examples/warda-small-budget-triage.md L40: was
   "so no spare day: ask the printer in writing for the date,"; now "so no spare
   day: the client asks the printer in writing for the date,". Why: nobody of
   ours contacts a vendor.
-- skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md L198:
+- skills/business-kit/frameworks/arabic-setting-and-kashida.md L198:
   was "- Ragged right, no justification:"; now "- Ragged left, aligned right,
   no justification:". Why: contradicts another line on the page.
-- skills/business-kit-designer/frameworks/bilingual-options.md L21: was "check
+- skills/business-kit/frameworks/bilingual-options.md L21: was "check
   the spine with the printer."; now "state the spine side in the print spec.".
   Why: nobody of ours contacts a vendor.
-- skills/business-kit-designer/frameworks/card-library-uae-sectors.md L167: was
+- skills/business-kit/frameworks/card-library-uae-sectors.md L167: was
   "Not for: a client with no Arabic reader to check the other face."; now "Not
   for: a client who did not choose Arabic.". Why: Who does the work (Arabic
   checked by tools and agents) / never refuse, never drop a language.
-- skills/business-kit-designer/frameworks/formats-and-libraries.md L61: was
+- skills/business-kit/frameworks/formats-and-libraries.md L61: was
   "our own IDML templates; an IDML of this job needs an outside designer with
   InDesign, a..."; now "our own IDML templates; we do not supply an IDML of
   this job, and the PDF, SVG and EPS...". Why: Who does the work (no owner or
   designer waited for, we hire no staff).
-- skills/business-kit-designer/frameworks/print-arithmetic.md L99: was "and ask
+- skills/business-kit/frameworks/print-arithmetic.md L99: was "and ask
   the account manager to confirm with the printer before the margin is fixed
   [jud..."; now "and ask the client to confirm it with their printer before the
   margin is fixed [judgment].". Why: Who does the work (no account person
   waited for, nobody of ours calls a vendor).
-- skills/business-kit-designer/frameworks/sector-hospitality.md L63: was "Ask
+- skills/business-kit/frameworks/sector-hospitality.md L63: was "Ask
   the client for better pictures, or make generated ones with a disclosure
   record, be..."; now "Ask the client for better pictures of the real place, or
   lead with something else; a ge...". Why: Pictures (a real product is shown by
   its own photograph).
-- skills/business-kit-designer/library/f2/colour-and-proofs.md L120: was
+- skills/business-kit/library/f2/colour-and-proofs.md L120: was
   "Starting point: name one master (a Pantone number), buy a physical swatch,";
   now "Starting point: name one master (a Pantone number), have the client buy
   a physical swatch,". Why: Money spent goes to the owner / page contradiction.
-- skills/business-kit-designer/library/f2/finishes-reference.md L60: was "its
+- skills/business-kit/library/f2/finishes-reference.md L60: was "its
   own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
   own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
   [S521...". Why: contradicts another page.
-- skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md
+- skills/business-kit/library/f2/make-certificates-and-vouchers.md
   L51: was "UV ink or a hologram foil (the printer supplies; ask, needs the
   owner's approval to spe..."; now "UV ink or a hologram foil (the printer
   supplies; the client decides and pays).". Why: Who does the work (owner never
   waited for; only our spending goes to the owner).
-- skills/business-kit-designer/library/f2/make-id-and-passes.md L80: was "-
+- skills/business-kit/library/f2/make-id-and-passes.md L80: was "-
   Security-grade features (hologram overlay, UV): the supplier's; needs the
   owner to sp..."; now "- Security-grade features (hologram overlay, UV): the
   supplier's; the client decides an...". Why: Who does the work (owner never
   waited for).
-- skills/business-kit-designer/library/f2/paper-stocks.md L39: was "300 to 400
+- skills/business-kit/library/f2/paper-stocks.md L39: was "300 to 400
   gsm (350 by default)"; now "300 to 400 gsm (350 is a common start)". Why:
   contradicts its own page and another page.
-- skills/business-kit-designer/library/j3/image-rules.md L47: was "with
+- skills/business-kit/library/j3/image-rules.md L47: was "with
   disclosure, never a person shown as their staff."; now "with disclosure, only
   for a setting or mood: never their real product, place or staff.". Why: a
   real person or real product is shown by their own photograph.
-- skills/business-kit-designer/library/j3/office-templates.md L96: was "Needs
+- skills/business-kit/library/j3/office-templates.md L96: was "Needs
   the owner: paid fonts and Microsoft 365 are the client's."; now "Paid fonts
   and Microsoft 365 are the client's own spend.". Why: nothing goes to the
   owner except money spent, public thing under a brand, contacting people,
   deleting data; no person....
-- skills/business-kit-designer/library/j3/sector-events.md L47: was "A
+- skills/business-kit/library/j3/sector-events.md L47: was "A
   last-minute event: printer's template and a digital proof."; now "A
   last-minute event: one plain layout of ours and a digital proof.". Why: no
   templates; designs are made for the client.
-- skills/business-kit-designer/library/m7/einvoice-layout.md L77: was "Misfit:
+- skills/business-kit/library/m7/einvoice-layout.md L77: was "Misfit:
   a client expecting us to produce the file; refuse and name the provider
   route."; now "Misfit: a client expecting us to produce the file; offer the
   layout and name the provid...". Why: never refuse a client outright; offer a
   way.
-- skills/business-kit-designer/playbooks/build-the-data-sheet.md L39: was "1.
+- skills/business-kit/playbooks/build-the-data-sheet.md L39: was "1.
   Send the client the empty sheet in plain words, with the list of documents to
   attach..."; now "1. Fill what the client's documents show, then ask only for
   what is missing, in plain w...". Why: look first, never ask what can be
   found; no fixed list.
-- skills/business-kit-designer/playbooks/find-the-direction.md L133: was "-
+- skills/business-kit/playbooks/find-the-direction.md L133: was "-
   Three written directions then two built faces:"; now "- Six to ten written
   directions then two built faces:". Why: contradiction.
-- skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md L26:
+- skills/business-kit/playbooks/make-social-and-whatsapp-kit.md L26:
   was "A Canva or Figma link is the client's choice; we ship files unless they
   supply an account."; now "A Canva or Figma link is the client's choice to
   build; we ship files.". Why: no Figma connection; never ask for an account
   login.
-- skills/business-kit-designer/playbooks/open-the-kit-job.md L30: was "If none
+- skills/business-kit/playbooks/open-the-kit-job.md L30: was "If none
   exists, the plan must say "brand basics" are set in the brief and approved by
   t..."; now "If none exists, tell the client the kit starts when the logo
   service has made a signed...". Why: no logo means the logo service first.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L20: was
+- skills/business-kit/playbooks/triage-a-small-budget.md L20: was
   "every other item is free and digital."; now "every other item is digital,
   with no print cost.". Why: never state "free" or a zero.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L28: was
+- skills/business-kit/playbooks/triage-a-small-budget.md L28: was
   "Show: items, total, left, reserve, free."; now "Show: items, total, left,
   reserve, digital.". Why: never state "free" or a zero.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L33: was "6.
+- skills/business-kit/playbooks/triage-a-small-budget.md L33: was "6.
   Free digital kit that carries the idea:"; now "6. Digital kit, no print cost,
   that carries the idea:". Why: never state "free" or a zero.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L6: was "make
+- skills/business-kit/playbooks/triage-a-small-budget.md L6: was "make
   the rest free and digital,"; now "make the rest digital with no print cost,".
   Why: never state "free" or a zero.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L74: was "|
+- skills/business-kit/playbooks/triage-a-small-budget.md L74: was "|
   items moved to free digital |"; now "| items moved to digital |". Why: never
   state "free" or a zero.
-- skills/business-kit-designer/playbooks/triage-a-small-budget.md L79: was
+- skills/business-kit/playbooks/triage-a-small-budget.md L79: was
   "moved to free digital or later."; now "moved to digital or later.". Why:
   never state "free" or a zero.
-- skills/business-kit-designer/tools.md L127: was "- InDesign, Canva and Figma,
+- skills/business-kit/tools.md L127: was "- InDesign, Canva and Figma,
   unless the client supplies the account. No IDML"; now "- InDesign, Canva and
   Figma: the agents hold no connection. No IDML". Why: no Figma connection;
   never ask for an account login.
-- skills/business-kit-designer/tools.md L143: was "Opened here as a zip with
+- skills/business-kit/tools.md L143: was "Opened here as a zip with
   the required parts; not yet opened in InDesign itself, so ope..."; now
   "Opened here as a zip with the required parts; not yet opened in InDesign
   itself, so sen...". Why: no person waited for; no templates.
-- skills/business-kit-designer/tools.md L51: was "the outline route, or the
+- skills/business-kit/tools.md L51: was "the outline route, or the
   printer converts by its own sheet. Say which in the hand-off;"; now "the
   outline route; never leave the printer to convert. Say which in the
   hand-off;". Why: contradiction.
@@ -822,8 +822,8 @@ point left for the lead or judged no fault. Clean: 385 pages.
 
 ## Read, a reader's point not mended
 
-- skills/business-kit-designer/SKILL.md
-- skills/business-kit-designer/owner-terms.md
+- skills/business-kit/SKILL.md
+- skills/business-kit/owner-terms.md
 - skills/creative-director/examples/jazeera-tiles-brief.md
 - skills/creative-director/examples/rimal-brand-guidelines.md
 - skills/creative-director/frameworks/brand-architecture-naming.md
@@ -835,98 +835,98 @@ point left for the lead or judged no fault. Clean: 385 pages.
 
 ## Clean pages
 
-- skills/business-kit-designer/checklists/review-check.md
-- skills/business-kit-designer/examples/instruction-in-a-brief.md
-- skills/business-kit-designer/examples/lamsa-printed-error.md
-- skills/business-kit-designer/examples/sahaab-profile-and-sheet.md
-- skills/business-kit-designer/examples/tharwa-business-kit.md
-- skills/business-kit-designer/examples/tharwa-card-and-letterhead.md
-- skills/business-kit-designer/frameworks/brochure-library-built-environment.md
-- skills/business-kit-designer/frameworks/brochure-library-commerce.md
-- skills/business-kit-designer/frameworks/brochure-library-people.md
-- skills/business-kit-designer/frameworks/brochure-library-services.md
-- skills/business-kit-designer/frameworks/brochure-library.md
-- skills/business-kit-designer/frameworks/card-library-commerce.md
-- skills/business-kit-designer/frameworks/card-library-studios-and-services.md
-- skills/business-kit-designer/frameworks/card-library.md
-- skills/business-kit-designer/frameworks/data-charts.md
-- skills/business-kit-designer/frameworks/halal-and-municipality-claims.md
-- skills/business-kit-designer/frameworks/kit-spec-table.md
-- skills/business-kit-designer/frameworks/printed-arabic-bars-check.md
-- skills/business-kit-designer/frameworks/profile-core-order.md
-- skills/business-kit-designer/frameworks/sector-contracting.md
-- skills/business-kit-designer/frameworks/sector-health.md
-- skills/business-kit-designer/frameworks/sector-professional-services.md
-- skills/business-kit-designer/frameworks/sector-trade.md
-- skills/business-kit-designer/frameworks/sign-arithmetic.md
-- skills/business-kit-designer/frameworks/studied-cards.md
-- skills/business-kit-designer/frameworks/studied-profiles.md
-- skills/business-kit-designer/frameworks/what-we-never-state.md
-- skills/business-kit-designer/library/f2/imposition.md
-- skills/business-kit-designer/library/f2/index.md
-- skills/business-kit-designer/library/f2/make-diaries.md
-- skills/business-kit-designer/library/f2/make-exhibition-graphics.md
-- skills/business-kit-designer/library/f2/make-labels-and-bags.md
-- skills/business-kit-designer/library/f2/make-promo-products.md
-- skills/business-kit-designer/library/f2/make-uniform-marks.md
-- skills/business-kit-designer/library/f2/najma-print-spec.md
-- skills/business-kit-designer/library/f2/print-condition-data-sets.md
-- skills/business-kit-designer/library/f2/print-processes.md
-- skills/business-kit-designer/library/f2/specify-the-print-job.md
-- skills/business-kit-designer/library/f2/sustainable-print.md
-- skills/business-kit-designer/library/f2/uae-print-vendors.md
-- skills/business-kit-designer/library/j3/annual-report-structure.md
-- skills/business-kit-designer/library/j3/catalogue-structure.md
-- skills/business-kit-designer/library/j3/document-typography.md
-- skills/business-kit-designer/library/j3/index.md
-- skills/business-kit-designer/library/j3/make-the-document.md
-- skills/business-kit-designer/library/j3/make-the-sector-kit.md
-- skills/business-kit-designer/library/j3/menu-layout.md
-- skills/business-kit-designer/library/j3/sector-government.md
-- skills/business-kit-designer/library/j3/sector-real-estate.md
-- skills/business-kit-designer/library/j3/sector-retail.md
-- skills/business-kit-designer/library/j3/tender-pack.md
-- skills/business-kit-designer/library/m7/arabic-in-office-tools.md
-- skills/business-kit-designer/library/m7/choosing-process-and-finish-by-item.md
-- skills/business-kit-designer/library/m7/digital-business-card.md
-- skills/business-kit-designer/library/m7/dtp-tools-and-dielines.md
-- skills/business-kit-designer/library/m7/email-client-feature-data-css.md
-- skills/business-kit-designer/library/m7/email-client-feature-data-signature.md
-- skills/business-kit-designer/library/m7/email-client-feature-data.md
-- skills/business-kit-designer/library/m7/email-client-support-tables.md
-- skills/business-kit-designer/library/m7/email-signature-clients.md
-- skills/business-kit-designer/library/m7/ghostscript-pdfx-switches.md
-- skills/business-kit-designer/library/m7/guideline-to-kit.md
-- skills/business-kit-designer/library/m7/guideline-to-proof.md
-- skills/business-kit-designer/library/m7/index.md
-- skills/business-kit-designer/library/m7/office-cloud-fonts.md
-- skills/business-kit-designer/library/m7/preflight-profiles.md
-- skills/business-kit-designer/library/m7/vcard-property-registry.md
-- skills/business-kit-designer/library/m7/word-direction-elements.md
-- skills/business-kit-designer/playbooks/deliver-editable-sources.md
-- skills/business-kit-designer/playbooks/hand-off-to-print.md
-- skills/business-kit-designer/playbooks/handle-a-printed-error.md
-- skills/business-kit-designer/playbooks/make-brochures-and-folders.md
-- skills/business-kit-designer/playbooks/make-invoice-and-quotation.md
-- skills/business-kit-designer/playbooks/make-signage-artwork.md
-- skills/business-kit-designer/playbooks/make-the-business-card.md
-- skills/business-kit-designer/playbooks/make-the-deck.md
-- skills/business-kit-designer/playbooks/make-the-email-signature.md
-- skills/business-kit-designer/playbooks/make-the-stamp-artwork.md
-- skills/business-kit-designer/playbooks/make-the-stationery.md
-- skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md
-- skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md
-- skills/business-kit-designer/playbooks/plan-the-book-print.md
-- skills/business-kit-designer/playbooks/release-before-signature.md
-- skills/business-kit-designer/playbooks/run-the-confirm-gate.md
-- skills/business-kit-designer/playbooks/set-the-bilingual-editions.md
-- skills/business-kit-designer/playbooks/take-changes-after-signoff.md
-- skills/business-kit-designer/playbooks/write-the-company-profile.md
-- skills/business-kit-designer/sources.md
-- skills/business-kit-designer/templates/business-kit.md
-- skills/business-kit-designer/templates/review-client-data-sheet.md
-- skills/business-kit-designer/templates/review-kit-item-proof.md
-- skills/business-kit-designer/uae.md
+- skills/business-kit/checklists/review-check.md
+- skills/business-kit/examples/instruction-in-a-brief.md
+- skills/business-kit/examples/lamsa-printed-error.md
+- skills/business-kit/examples/sahaab-profile-and-sheet.md
+- skills/business-kit/examples/tharwa-business-kit.md
+- skills/business-kit/examples/tharwa-card-and-letterhead.md
+- skills/business-kit/frameworks/brochure-library-built-environment.md
+- skills/business-kit/frameworks/brochure-library-commerce.md
+- skills/business-kit/frameworks/brochure-library-people.md
+- skills/business-kit/frameworks/brochure-library-services.md
+- skills/business-kit/frameworks/brochure-library.md
+- skills/business-kit/frameworks/card-library-commerce.md
+- skills/business-kit/frameworks/card-library-studios-and-services.md
+- skills/business-kit/frameworks/card-library.md
+- skills/business-kit/frameworks/data-charts.md
+- skills/business-kit/frameworks/halal-and-municipality-claims.md
+- skills/business-kit/frameworks/kit-spec-table.md
+- skills/business-kit/frameworks/printed-arabic-bars-check.md
+- skills/business-kit/frameworks/profile-core-order.md
+- skills/business-kit/frameworks/sector-contracting.md
+- skills/business-kit/frameworks/sector-health.md
+- skills/business-kit/frameworks/sector-professional-services.md
+- skills/business-kit/frameworks/sector-trade.md
+- skills/business-kit/frameworks/sign-arithmetic.md
+- skills/business-kit/frameworks/studied-cards.md
+- skills/business-kit/frameworks/studied-profiles.md
+- skills/business-kit/frameworks/what-we-never-state.md
+- skills/business-kit/library/f2/imposition.md
+- skills/business-kit/library/f2/index.md
+- skills/business-kit/library/f2/make-diaries.md
+- skills/business-kit/library/f2/make-exhibition-graphics.md
+- skills/business-kit/library/f2/make-labels-and-bags.md
+- skills/business-kit/library/f2/make-promo-products.md
+- skills/business-kit/library/f2/make-uniform-marks.md
+- skills/business-kit/library/f2/najma-print-spec.md
+- skills/business-kit/library/f2/print-condition-data-sets.md
+- skills/business-kit/library/f2/print-processes.md
+- skills/business-kit/library/f2/specify-the-print-job.md
+- skills/business-kit/library/f2/sustainable-print.md
+- skills/business-kit/library/f2/uae-print-vendors.md
+- skills/business-kit/library/j3/annual-report-structure.md
+- skills/business-kit/library/j3/catalogue-structure.md
+- skills/business-kit/library/j3/document-typography.md
+- skills/business-kit/library/j3/index.md
+- skills/business-kit/library/j3/make-the-document.md
+- skills/business-kit/library/j3/make-the-sector-kit.md
+- skills/business-kit/library/j3/menu-layout.md
+- skills/business-kit/library/j3/sector-government.md
+- skills/business-kit/library/j3/sector-real-estate.md
+- skills/business-kit/library/j3/sector-retail.md
+- skills/business-kit/library/j3/tender-pack.md
+- skills/business-kit/library/m7/arabic-in-office-tools.md
+- skills/business-kit/library/m7/choosing-process-and-finish-by-item.md
+- skills/business-kit/library/m7/digital-business-card.md
+- skills/business-kit/library/m7/dtp-tools-and-dielines.md
+- skills/business-kit/library/m7/email-client-feature-data-css.md
+- skills/business-kit/library/m7/email-client-feature-data-signature.md
+- skills/business-kit/library/m7/email-client-feature-data.md
+- skills/business-kit/library/m7/email-client-support-tables.md
+- skills/business-kit/library/m7/email-signature-clients.md
+- skills/business-kit/library/m7/ghostscript-pdfx-switches.md
+- skills/business-kit/library/m7/guideline-to-kit.md
+- skills/business-kit/library/m7/guideline-to-proof.md
+- skills/business-kit/library/m7/index.md
+- skills/business-kit/library/m7/office-cloud-fonts.md
+- skills/business-kit/library/m7/preflight-profiles.md
+- skills/business-kit/library/m7/vcard-property-registry.md
+- skills/business-kit/library/m7/word-direction-elements.md
+- skills/business-kit/playbooks/deliver-editable-sources.md
+- skills/business-kit/playbooks/hand-off-to-print.md
+- skills/business-kit/playbooks/handle-a-printed-error.md
+- skills/business-kit/playbooks/make-brochures-and-folders.md
+- skills/business-kit/playbooks/make-invoice-and-quotation.md
+- skills/business-kit/playbooks/make-signage-artwork.md
+- skills/business-kit/playbooks/make-the-business-card.md
+- skills/business-kit/playbooks/make-the-deck.md
+- skills/business-kit/playbooks/make-the-email-signature.md
+- skills/business-kit/playbooks/make-the-stamp-artwork.md
+- skills/business-kit/playbooks/make-the-stationery.md
+- skills/business-kit/playbooks/make-the-vcard-and-qr.md
+- skills/business-kit/playbooks/plan-large-format-and-fleet.md
+- skills/business-kit/playbooks/plan-the-book-print.md
+- skills/business-kit/playbooks/release-before-signature.md
+- skills/business-kit/playbooks/run-the-confirm-gate.md
+- skills/business-kit/playbooks/set-the-bilingual-editions.md
+- skills/business-kit/playbooks/take-changes-after-signoff.md
+- skills/business-kit/playbooks/write-the-company-profile.md
+- skills/business-kit/sources.md
+- skills/business-kit/templates/business-kit.md
+- skills/business-kit/templates/review-client-data-sheet.md
+- skills/business-kit/templates/review-kit-item-proof.md
+- skills/business-kit/uae.md
 - skills/creative-director/SKILL.md
 - skills/creative-director/ambition-index.md
 - skills/creative-director/checklists/cultural-review.md

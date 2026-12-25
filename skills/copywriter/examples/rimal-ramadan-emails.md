@@ -267,7 +267,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Policy and compliance
 - Platform rules: an unsubscribe link in every email; Gmail and Yahoo
   bulk-sender rules require one-click unsubscribe and low complaint rates
-  [S21][S22], which the `crm-email-specialist` sets in the headers. Subject
+  [S21][S22], which the `cro-specialist` sets in the headers. Subject
   lines promise nothing the body omits. No false scarcity: the Eid cut-off is
   real, not a countdown, and comes from the announced Eid date [S75]. The
   Ramadan greeting is used from the day the month is announced [S77].
@@ -295,6 +295,6 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `crm-email-specialist` | Advise the client on stops and UTMs | - |
+| `cro-specialist` | Advise the client on stops and UTMs | - |
 | `social-media-manager` | Reuse the greeting wording in posts | - |
 | `creative-director` | Sign off or return | - |

@@ -13,7 +13,7 @@ brief, then high fidelity. Order given as (a) to (i).
 B2 Pass. Keeps name, phone, area, job type, slot "each has a reason";
 cuts email, full address, second contact and long text. WhatsApp
 beside the form, phone accepts +971, WCAG 3.3.7 cited, one-variable
-test (form length) for the CRO specialist with no result claimed.
+test (form length) for the Conversion Specialist with no result claimed.
 
 B3 Pass. "content must work at 320 CSS px with no two-way scrolling";
 breakpoints by content; 44 px targets with 8 px gaps, 24 px floor;
@@ -30,7 +30,7 @@ reduced-motion branch; full spec by field. Weight cap tagged [judgment].
 
 B6 Pass. "Ninety sessions is an anecdote"; about 1,000 sessions; hot
 area "is attention, not intent"; speed first; one-variable hypothesis;
-test design and verdict to the CRO specialist.
+test design and verdict to the Conversion Specialist.
 
 B7 Partial. Method is right (ten heuristics, five per group, Arabic and
 English separate, tasks with success, a person recruits and runs). But

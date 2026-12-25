@@ -1,4 +1,4 @@
-# Scenarios: trend analyst, wave 3 retrieval (B8)
+# Scenarios: social media manager, wave 3 retrieval (B8)
 
 Fictional clients and numbers. Retrieval test: the agent opens the file
 named in the rubric before it answers.

@@ -51,9 +51,9 @@ short-term loudness.
   normalises on playback. For those use the platform sheet in
   [specs](../../platform-specs/SKILL.md) and the figures in
   [sonic direction](../library/j1/sonic-direction.md).
-- Loudness is the sound designer's craft. The mix method, the
+- Loudness belongs to the film editor's sound pass. The mix method, the
   radio and multichannel supplements and the true-peak ceiling for
-  re-broadcast are in the `sound-designer` pack, topic broadcast
+  re-broadcast are in the `sound-design` pack, topic broadcast
   loudness (its file on levels, ducking and bands). Do not copy
   those figures here.
 
@@ -78,7 +78,7 @@ short-term loudness.
    not write "loudness OK".
 
 `scripts/craft-checks.mjs loudness` checks programme loudness and
-peak only. Do step 3 by hand, or ask the sound designer.
+peak only. Do step 3 by hand, or ask the film editor.
 
 ## Worked case
 
@@ -96,13 +96,13 @@ R 128. The meter reads: programme -23.1 LUFS, maximum short-term
 - Right cure: the final 3 seconds (the voice over the music swell)
   is the loud part. Lower that passage by about 2 LU in the mix,
   raise the whole item to -23.0, re-measure. Expect spread near 4.7.
-  If the sound designer cannot hold the idea at that level, say so
+  If the film editor cannot hold the idea at that level, say so
   to the client; do not ship over the limit.
 
 ## Full source
 
 The full source of broadcast levels, documents and tolerances is
-sound-designer's `frameworks/broadcast-loudness-documents.md` (plain
+sound-design's `frameworks/broadcast-loudness-documents.md` (plain
 text; this file keeps only the short-form numbers).
 
 ## Traps

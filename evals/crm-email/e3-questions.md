@@ -1,4 +1,4 @@
-# Questions: crm-email-specialist, unit E3 (UAE content rules)
+# Questions: crm-email, unit E3 (UAE content rules)
 
 Answer from the pack alone. Technical questions only. Levels: basic,
 expert, selection (given a brief, which approach, why not the others).

@@ -41,7 +41,7 @@ encoding were a pure power of 1/g, a slope s on encoded values equals
 s to the power g in linear light, a power p stays p, and an offset has
 no clean equivalent [judgment]. BT.709 is not a pure power [S10], so
 this is a guide only. A grade made on display-referred values and
-applied in a scene-linear compositor will not match. Blender's Color
+applied in a scene-linear node compositor will not match. Blender's Color
 Balance node has an Offset/Power/Slope (ASC-CDL) type that takes the
 same ten numbers [S19]; whether it sees linear or encoded values
 depends on the node tree [unverified]. Ask for the space. Prefer converting the

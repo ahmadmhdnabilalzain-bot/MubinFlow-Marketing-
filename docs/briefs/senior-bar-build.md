@@ -127,9 +127,9 @@ shared-pack gaps; sources you could not read.
   direction 58, every bullet. Branch `claude/bar-social-media-manager`.
 - Owning packs for craft bullets: film editing and retention editing
   (`film-editor`), carousel and static design (`graphic-designer`),
-  sound and music (`sound-designer`), generated media
-  (`generation-specialist`), DM funnels on WhatsApp (`crm-email-
-  specialist`), comments and listening (`community-manager`,
+  sound and music (`film-editor`), generated media
+  (`generation-specialist`), DM funnels on WhatsApp (`cro-specialist
+  `), comments and listening (`social-media-manager`,
   `social-listening`). Social-media-manager still owns the strategy,
   the brief and the judgement for each, and owns outright: platform-
   native storytelling, full-funnel content, social SEO, trend use,
@@ -187,7 +187,7 @@ Branch for each: `claude/bar-<agent>`.
   search for captions and on-screen text is owned here at the word
   level. Mentoring and editing other writers is a playbook here.
 
-### BB6 trend-analyst
+### BB6 social-media-manager
 
 - Add the "by" hour in Gulf time to every call and a re-read date for
   every watch row (template and checklist), owned formats and creator

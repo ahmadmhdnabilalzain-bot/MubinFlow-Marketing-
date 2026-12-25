@@ -133,7 +133,7 @@ or cinema gives its own sheet, that sheet governs.
   hold.
 - Check the music tail ends inside the card: a bed that runs past
   the last frame is cut, a bed that stops before the card leaves a
-  dead hold. The sound designer owns the tail.
+  dead hold. The film editor owns the tail.
 - State the card's share of the film and weigh it against the story:
   `end-card share` = hold / film length. A hold that fits the reading
   can still take a fifth of a short film; say so, and name the choice

@@ -46,7 +46,7 @@ Ingest journal: 370 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10660 KB) are common to every service and copied into this one;
+1796 sources (10659 KB) are common to every service and copied into this one;
 215 (1358 KB) are shared with some services; 95 (708 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77869 |
+| make | 304 KB | 77867 |
 | review | 220 KB | 56300 |
 | plan | 183 KB | 46919 |
-| study | 288 KB | 73761 |
+| study | 288 KB | 73762 |
 | all | 181 KB | 46233 |
 
 - make opens: rules, craft, taste

@@ -1,4 +1,4 @@
-# Rubric (exam 1 fixes, U08): costing-analyst
+# Rubric (exam 1 fixes, U08): costing
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
