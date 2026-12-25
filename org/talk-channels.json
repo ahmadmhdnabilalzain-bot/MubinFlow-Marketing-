@@ -243,9 +243,9 @@
     "tools/lib/build-match-compare.mjs", "tools/lib/build-match-command.mjs",
     "tools/lib/sector-bar-step.mjs"
    ]},
-  {"id": "screen-choice", "road": "tools", "gate": "tools", "built": false,
+  {"id": "screen-choice", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the second viewer",
-   "confirm": "the director confirms the second reading",
+   "confirm": "the director takes the reading or asks for another choice",
    "sites": [
     "tools/lib/screen-choice.mjs", "tools/lib/screen-choice-command.mjs"
    ]},
