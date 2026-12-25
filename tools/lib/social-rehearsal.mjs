@@ -8,7 +8,6 @@ import path from 'node:path';
 import { OWN, openOwnOrder, ownProfile } from './social-own-order.mjs';
 import { openRun, shape } from './social-run.mjs';
 import { standIns } from './social-rehearsal-standins.mjs';
-import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import { execFileSync } from 'node:child_process';
 import { loopWriter, ReviewHeld } from './social-loop.mjs';
@@ -36,7 +35,7 @@ async function setup(folder, fakes, say) {
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
       arabicGate: standInArabic, catalogue: 'CATALOGUE',
-      designer: fakes.designer, talkStandIn: standInTalk } });
+      designer: fakes.designer, talkAsk: fakes.talkAsk } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 
@@ -122,11 +121,12 @@ function handedOver(folder, rec, say) {
 
 /** The stop the real run meets today: the writer's own loop, on the
  * committed config, with a fake seat (no model call). */
-async function realWriter(records, say) {
+async function realWriter(records, say, dir) {
   const facts = await records.get('social-facts', `${C}/${O}`);
   const ask = async (c) => ({ text: '[]', model: c.model });
   try {
-    await loopWriter(ask)(facts.brief, ['2026-12-28'], 'instagram', '',
+    const write = loopWriter(ask, { folder: { dir } });
+    await write(facts.brief, ['2026-12-28'], 'instagram', '',
       [], ['a post (kind post)']);
     say('real writer: the review is not held');
   } catch (e) {
@@ -147,7 +147,7 @@ export async function rehearse(say) {
   const rec = await drive(run, say);
   await report(run, rec, fakes, say);
   handedOver(folder, rec, say);
-  await realWriter(run.records, say);
+  await realWriter(run.records, say, folder);
   const good = Boolean(rec.delivered) && rec.pieces.length === OWN.count
     && rec.pieces.every((p) => p.status === 'approved');
   say(good ? 'RESULT: every piece approved and handed over.'

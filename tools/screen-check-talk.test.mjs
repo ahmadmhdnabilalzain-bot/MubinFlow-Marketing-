@@ -1,0 +1,77 @@
+// The second viewer's reason is a talk: the strategist opens it with its
+// own reason, the director answers with a new choice, and only the
+// strategist confirms. After three the manager rules, and the order goes
+// on or stops by that ruling.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import 'tsx';
+import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
+
+const product = { name: 'Projects', does: 'runs building work',
+  screens: [{ id: 'home', bytes: Buffer.from('home') }] };
+const DIRECTOR = 'creative-director';
+const CHECKER = 'marketing-strategist';
+
+/** The checker passes from round `from`; the manager says `proceed`. */
+function seats(from, proceed = true) {
+  const seen = [];
+  let round = 0;
+  const ask = async (q) => {
+    seen.push(q);
+    if (q.seat === 'choose') {
+      round += 1;
+      return { text: JSON.stringify({ views: ['home'],
+        why: `I chose home, try ${round}.` }) };
+    }
+    if (q.seat === 'read') return { text: '{"says":"runs something"}' };
+    if (q.seat === 'check') {
+      return { text: JSON.stringify({ why: `Reason ${round}.`,
+        verdict: round >= from ? 'right' : 'vague' }) };
+    }
+    if (q.task.includes('proceed')) {
+      return { text: JSON.stringify({ proceed, words: 'My ruling.' }) };
+    }
+    if (q.task.includes('"ruling"')) return { text: 'I have the ruling.' };
+    return { text: '{"settled":true,"words":"I take these views."}' };
+  };
+  return { seen, ask };
+}
+const check = (got) => got.talks.find((t) => t.id
+  === 'screen-check/Projects');
+const lines = (t) => t.turns.map((x) => [x.kind, x.by, x.text]);
+
+test('the checker opens, the director answers, the checker confirms',
+  async () => {
+    const got = await chooseViews(product, { ask: seats(2).ask });
+    assert.deepEqual(lines(check(got)), [
+      ['ask', CHECKER, 'Reason 1.'],
+      ['answer', DIRECTOR, 'I chose home, try 2.'],
+      ['confirm', CHECKER, 'Reason 2.']]);
+    assert.deepEqual(got.views, ['home']);
+  });
+
+test('a right first reading opens no checker talk', async () => {
+  const s = seats(1);
+  const got = await chooseViews(product, { ask: s.ask });
+  assert.equal(check(got), undefined);
+  assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 1);
+});
+
+test('after three the manager rules to go on', async () => {
+  const s = seats(99);
+  const got = await chooseViews(product, { ask: s.ask });
+  const t = check(got);
+  assert.equal(t.turns.filter((x) => x.kind === 'again').length, 3);
+  assert.equal(t.turns.filter((x) => x.kind === 'confirm').length, 2);
+  assert.equal(t.state, 'confirmed');
+  assert.equal(s.seen.filter((q) => q.seat === 'choose').length, 4);
+  assert.deepEqual(got.views, ['home']);
+  assert.deepEqual(choiceProblems([got], ['Projects']), []);
+});
+
+test('after three the manager rules to stop', async () => {
+  const got = await chooseViews(product, { ask: seats(99, false).ask });
+  assert.equal(check(got).state, 'confirmed');
+  assert.deepEqual(got.views, []);
+  assert.match(choiceProblems([got], ['Projects']).join(), /stranger/);
+});

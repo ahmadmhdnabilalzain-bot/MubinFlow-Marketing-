@@ -21,7 +21,7 @@ import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
 import {
-  marketingTalkTask, marketingUnclosedRuns, MARKETING_TALK_UNCLOSED_TURNS,
+  marketingTalkTask, marketingTalkTurns,
 } from "./talks-unclosed";
 import { marketingToldCut } from "./told-cut";
 
@@ -156,10 +156,10 @@ retries: number, now: string): Promise<Step> {
     || task.state === "failed";
   // a talk still owed has its own turns, whatever the retries
   const owed = marketingTalkTask(task)
-    ? await marketingUnclosedRuns(tx, task) : 0;
-  const spent = owed >= MARKETING_TALK_UNCLOSED_TURNS;
-  if (!spent && ((open && (runs <= retries || owed > 0))
-    || (task.state === "done" && owed > 0))) {
+    ? await marketingTalkTurns(tx, task) : undefined;
+  const begun = owed?.begun === true;
+  if (!owed?.spent && ((open && (runs <= retries || begun))
+    || (task.state === "done" && begun))) {
     return say({ kind: "run", task });
   }
   if (open || task.state === "done") {

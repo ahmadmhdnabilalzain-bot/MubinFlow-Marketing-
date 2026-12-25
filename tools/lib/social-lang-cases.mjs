@@ -1,6 +1,5 @@
 // The real order seams on the stand-ins, for the language tests: our
 // own order in the languages given, `tweak` changing a stand-in first.
-import { standInTalk } from './social-talk-standin.mjs';
 import './own-site-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,7 +30,7 @@ export async function orderIn(languages, tweak = () => {}) {
     arabicGate: async (lines) => { gate.push(lines.length);
       return { approved: true, lines, record: {} }; },
     catalogue: 'CATALOGUE', designer: fakes.designer,
-    talkStandIn: standInTalk });
+    talkAsk: fakes.talkAsk });
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const make = async (mix) => {
     const count = Object.values(mix).reduce((a, x) => a + x, 0);

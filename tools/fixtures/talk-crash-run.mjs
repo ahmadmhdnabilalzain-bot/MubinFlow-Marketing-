@@ -126,8 +126,9 @@ async function loop() {
         .includes('answer');
       return JSON.stringify(verdict(done));
     } });
-  const got = await withUsage({ job: 'INT-crash', step: 'line', service: 'logo',
-    role: 'copywriter', root: DIR }, () => generate(kit.job(),
+  const got = await withUsage({ job: 'INT-crash', step: 'line',
+    role: 'copywriter', service: 'website', root: DIR },
+  () => generate(kit.job(),
     { config: kit.config(false), model, render: kit.fakeRender() }));
   fs.writeFileSync(at('out.txt'), got.content);
 }
