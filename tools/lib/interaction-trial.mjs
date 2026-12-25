@@ -2,6 +2,7 @@
 // frame by frame, and judged by the creative director against the plan
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
@@ -14,7 +15,7 @@ import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { talkProblems } from './talks.mjs';
+import { LATER, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
@@ -99,6 +100,24 @@ export async function look(ctx, deps, plan, file, n) {
 const TEAM = 'interaction: the ruling stops the trial: it goes to our '
   + 'own team, never to the client';
 
+/** Only a page unlike the one ruled on meets the ruling. */
+const newPage = (dir, file) => () => {
+  const mark = path.join(dir, 'ruled-page.sha256');
+  const now = createHash('sha256').update(fs.readFileSync(file))
+    .digest('hex');
+  if (!fs.existsSync(mark)) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(mark, now);
+    return LATER;
+  }
+  return fs.readFileSync(mark, 'utf8') === now ? LATER
+    : { event: 'A new page was built on the ruling.' };
+};
+
+/** What the next build is told while the ruling waits for its page. */
+const waits = (t) => `interaction: the ruling stops the trial until a new `
+  + `page meets it: ${t.turns.findLast((x) => x.kind === 'ruling').text}`;
+
 /** The director's and the sides' calls of a ruling. */
 const talkSeats = (ctx, deps) => upSeats(meteredSay({ job: ctx.jobNumber,
   step: 'website-interaction-trial', root: deps.jobsRoot,
@@ -121,7 +140,7 @@ export function trialOf(ctx, deps, plan) {
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     const { talks, save } = kept;
-    if (ruledStop(latestTalk(talks, base))) return [TEAM];
+    const before = latestTalk(talks, base);
     let faults = [];
     const look1 = async () => {
       const n = fs.existsSync(dir)
@@ -131,19 +150,24 @@ export function trialOf(ctx, deps, plan) {
       faults = got;
       return { settled: !got.length, words: got.reply };
     };
+    // the ruled work was made again: one look says whether it passes
+    const after = async () => ((await look1()).settled ? [] : [TEAM]);
     let talk;
     try {
+      if (ruledStop(before) && before.acted) return await after();
       talk = await judgeTalk(talks, { base, channel: 'interaction-trial',
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
-        up: talkSeats(ctx, deps), save });
+        up: { ...talkSeats(ctx, deps), act: newPage(dir, file) },
+        save });
+      if (ruledStop(talk) && talk.acted) return await after();
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
       if (!e.message.startsWith('interaction:')) throw e;
       return [e.message];
     }
-    if (ruledStop(talk)) return [TEAM];
+    if (ruledStop(talk)) return (judged = [waits(talk)]);
     judged = talk.state === 'confirmed' ? []
       : [...faults, ...talkProblems([talk])];
     return judged;
