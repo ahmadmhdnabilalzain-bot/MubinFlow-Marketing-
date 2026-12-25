@@ -37,8 +37,8 @@ const CRAFT_WORDS = {
     "ai visibility", "serp", "backlinks?", "llm", "answer engine"),
   "social-campaigns": words("ads?", "paid", "ppc", "campaigns?",
     "bidding", "retargeting", "audiences?", "schedul\\w*"),
-  "ugc-photo-video": words("ugc", "photos?", "photography", "video",
-    "videos", "film", "footage", "shoot", "videography"),
+  "pictures-and-video": words("photos?", "photography",
+    "pictures?", "video", "videos", "film", "footage"),
 };
 const WEB = new RegExp("\\b(webgl|hero (section|image|video)|"
   + "breakpoints?|core web vitals|lighthouse|sticky header|nav(igation)? "

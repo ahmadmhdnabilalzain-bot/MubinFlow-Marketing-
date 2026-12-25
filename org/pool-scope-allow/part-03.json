@@ -11,7 +11,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "stop rule: hold scheduled posts in a crisis"
@@ -26,7 +26,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-content",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "hand-off to another role, no how-to taught"
@@ -37,7 +37,7 @@
       "text": [
         "- Google Business Profile posts can be sched"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -47,7 +47,7 @@
         "- Posts can be scheduled and repeated weekly",
         "- Weekly offer: Offer post with title, dates"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -58,7 +58,7 @@
         "- A scheduler that sends PNG fails the feed",
         "bytes go there, not to the media endpoint. A"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -67,7 +67,7 @@
       "text": [
         "and posts can be scheduled from the composer"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -76,7 +76,7 @@
       "text": [
         "- Daily scheduling: Threads cap is 250 posts"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -86,7 +86,7 @@
         "- The scheduler says \"posted\" while the post",
         "hand. Not worth promising scheduled public p"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -95,7 +95,7 @@
       "text": [
         "publish, schedule or upload by API, or for f"
       ],
-      "services": ["social-campaigns", "ugc-photo-video"],
+      "services": ["social-campaigns", "pictures-and-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -126,7 +126,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "checklist or gate item, not a how-to"

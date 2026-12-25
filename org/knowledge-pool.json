@@ -661,42 +661,42 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2651,
-   "bytes": 14877449
+   "files": 2654,
+   "bytes": 14896568
   },
   "logo-and-identity/studies": {
-   "files": 2136,
-   "bytes": 10736053
+   "files": 2137,
+   "bytes": 10738277
   },
   "social-content/studies": {
-   "files": 2386,
-   "bytes": 12319082
+   "files": 2389,
+   "bytes": 12338201
   },
   "social-campaigns/studies": {
-   "files": 2487,
-   "bytes": 12851826
+   "files": 2490,
+   "bytes": 12870945
   },
   "website/craft": {
-   "files": 1616,
-   "bytes": 10441633
+   "files": 1604,
+   "bytes": 10369676
   },
   "logo-and-identity/craft": {
-   "files": 847,
-   "bytes": 5669708
+   "files": 845,
+   "bytes": 5660520
   },
   "social-content/craft": {
-   "files": 1514,
-   "bytes": 9879922
+   "files": 1502,
+   "bytes": 9807965
   },
   "seo-geo/craft": {
-   "files": 888,
-   "bytes": 6104978
+   "files": 886,
+   "bytes": 6095790
   },
   "social-campaigns/craft": {
-   "files": 1516,
-   "bytes": 9984939
+   "files": 1504,
+   "bytes": 9912982
   },
-  "ugc-photo-video/craft": {
+  "pictures-and-video/craft": {
    "files": 1427,
    "bytes": 9616688
   },
@@ -720,21 +720,21 @@
    "files": 42,
    "bytes": 287447
   },
-  "ugc-photo-video/order-steps": {
+  "pictures-and-video/order-steps": {
    "files": 34,
-   "bytes": 243888
+   "bytes": 243891
   },
   "website/rules": {
    "files": 32,
    "bytes": 276440
   },
-  "ugc-photo-video/studies": {
+  "pictures-and-video/studies": {
    "files": 854,
    "bytes": 4973376
   },
   "seo-geo/studies": {
-   "files": 728,
-   "bytes": 4146229
+   "files": 729,
+   "bytes": 4148453
   },
   "social-content/rules": {
    "files": 33,
@@ -768,7 +768,7 @@
    "files": 281,
    "bytes": 1516636
   },
-  "ugc-photo-video/review-bar": {
+  "pictures-and-video/review-bar": {
    "files": 263,
    "bytes": 1460210
   },
@@ -776,7 +776,7 @@
    "files": 29,
    "bytes": 234426
   },
-  "ugc-photo-video/rules": {
+  "pictures-and-video/rules": {
    "files": 27,
    "bytes": 198311
   },
@@ -800,7 +800,7 @@
    "files": 77,
    "bytes": 235742
   },
-  "ugc-photo-video/taste": {
+  "pictures-and-video/taste": {
    "files": 41,
    "bytes": 133771
   }
@@ -37054,7 +37054,7 @@
       "Tie sound to picture and keep approved music",
       "Read when a late cut moves a shot, or a client...",
       "67cf870297450ac0",
-      "craft",
+      "studies",
       2224
      ],
      "trending-sound-request.md": [
@@ -37220,14 +37220,14 @@
      "Studio catalogue: Picture (part 2)",
      "Generated from the families of packages/studio...",
      "3775634ba8bb804c",
-     "craft",
+     "studies",
      8745
     ],
     "picture.md": [
      "Studio catalogue: Picture",
      "Generated from the families of packages/studio...",
      "33637313f14c0348",
-     "craft",
+     "studies",
      8150
     ],
     "recipes-2.md": [
