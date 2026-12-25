@@ -57,16 +57,19 @@ describe("no word of a talk is filled in", () => {
 });
 
 describe("after a ruling", () => {
-  it("is not closed by a no, and is not ruled twice", async () => {
+  it("rules again on a no, three times, then calls no one", async () => {
     const talks: MarketingTalk[] = [];
     const no = seats({ have: async () => ({ confirmed: false,
       words: "I cannot do that." }) });
     await expect(run(talks, no.s)).rejects
       .toThrow(/has not confirmed.*I cannot do that/);
     expect(talks[0]!.turns!.filter((t) => t.kind === "confirm")).toEqual([]);
+    expect(no.asked.filter((x) => x === "rule")).toHaveLength(3);
     const yes = seats();
-    expect((await run(talks, yes.s)).state).toBe("confirmed");
-    expect(yes.asked).not.toContain("rule");
+    for (let n = 0; n < 10; n += 1) {
+      await expect(run(talks, yes.s)).rejects.toThrow(/I cannot do that/);
+    }
+    expect(yes.asked).toEqual([]);
   });
   it("asks only who has not answered, after a run that stopped",
     async () => {

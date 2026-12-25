@@ -1,3 +1,4 @@
+import { marketingTalkRetry } from "@payroll/engine/marketing";
 // The ad-reading talk: a point the reader raises goes to the writer, and
 // only the reader's pass on the rewrite confirms it. Runs the real
 // preview door with stand-in seats; no paid call.
@@ -44,7 +45,14 @@ function door(versions: string[], read: PanelRead) {
     }, read, () => START), () => START);
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
-  return { r, notes, preview, talks };
+  /** A person's "try again", put on the record. */
+  const retry = async () => {
+    const key = `${C}/${ORDER}/${PLAN.id}`;
+    const was = (await r.records.get<AdsTalks>(ADS_TALKS, key))!;
+    await r.records.put(ADS_TALKS, key, { ...was,
+      talks: was.talks.map((t) => marketingTalkRetry(t, START)) });
+  };
+  return { r, notes, preview, talks, retry };
 }
 const turns = (t: AdsTalks["talks"][number], kind: string) =>
   t.turns!.filter((x) => x.kind === kind);
@@ -160,16 +168,18 @@ describe("the reader's receipt of a ruling on an ad", () => {
     };
     return read;
   };
-  it("closes nothing on silence, and takes it up from there", async () => {
+  it("closes nothing on silence; only a try again restarts", async () => {
     let on = true;
     const d = door(["Stuff in Dubai."], receipt("failed", () => on));
-    await expect(d.preview.show(C, ORDER, PLAN)).rejects
-      .toThrow(/not confirmed/);
+    const run = () => d.preview.show(C, ORDER, PLAN);
+    await expect(run()).rejects.toThrow(/not confirmed/);
     expect(turns((await d.talks())[0]!, "confirm").map((x) => x.by))
       .toEqual(["copywriter"]);
     const written = d.notes.length;
     on = false;
-    await d.preview.show(C, ORDER, PLAN);
+    await expect(run()).rejects.toThrow(/gave no words when asked/);
+    await d.retry();
+    await run();
     const [t] = await d.talks();
     expect(t!.state).toBe("confirmed");
     expect(d.notes).toHaveLength(written);
@@ -241,4 +251,32 @@ describe("no turn of the ad talk is written by code", () => {
     }
     expect(seen.asked).toBe(spent);
   });
+});
+
+describe("a silent seat on the ad's talk", () => {
+  /** `mute` says which question gets no words; `asked` counts them. */
+  const silent = (mute: string) => {
+    const seen = { asked: 0 };
+    const base = reader("clear").read;
+    const read: PanelRead = async (q) => {
+      const r = await base(q);
+      if (!q.question.includes(mute)) return r;
+      seen.asked += 1;
+      return { ...r, why: " " };
+    };
+    return { seen, read };
+  };
+  for (const [seat, mute] of [["writer", "work by it"],
+    ["manager", "May the ad"]] as const) {
+    it(`asks a silent ${seat} three times over ten runs`, async () => {
+      const { read, seen } = silent(mute);
+      // a reader that is never content takes the talk to the manager
+      const stubborn = door(["Stuff in Dubai."], read);
+      for (let n = 0; n < 10; n += 1) {
+        await expect(stubborn.preview.show(C, ORDER, PLAN)).rejects
+          .toThrow();
+      }
+      expect(seen.asked).toBe(3);
+    });
+  }
 });
