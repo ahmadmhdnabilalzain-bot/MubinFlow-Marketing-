@@ -319471,6 +319471,221 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/judge-standards.md",
+   "sha": "fb5f188ba94eac62",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "org/cd-rubric.json",
+   "sha": "05e81fe767aabeb5",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/creative-director/checklists/review-bar.md",
+   "sha": "2b77baa87f3bb398",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/judge-standards/SKILL.md",
+   "sha": "8c7ceda5deaf2c0d",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/rubric-by-deliverable.md",
+   "sha": "670f23651c4bda22",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-25",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "pictures-and-video"
+   ]
   }
  ]
 }

@@ -955,26 +955,26 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"h3da220f0ee",
+   "hash":"h7e438c4483",
    "tags":[
    "checked","hold","client","once","colour","first","voice","arabic"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
-   [15,2,"social-piece"],
-   [21,2,"film"],
-   [33,2,"logo"],
-   [44,2,"brand-deck"],
-   [53,2,"business-kit"],
-   [62,2,"pictures"],
-   [71,2,"copy"],
-   [80,2,"proposal"],
-   [91,2,"plan"],
-   [103,2,"audit"],
-   [114,2,"change-set"],
-   [122,2,"report"],
-   [137,2,"reply"],
-   [147,2,"brief"]
+   [14,2,"social-piece"],
+   [20,2,"film"],
+   [32,2,"logo"],
+   [43,2,"brand-deck"],
+   [52,2,"business-kit"],
+   [61,2,"pictures"],
+   [70,2,"copy"],
+   [79,2,"proposal"],
+   [90,2,"plan"],
+   [102,2,"audit"],
+   [113,2,"change-set"],
+   [121,2,"report"],
+   [136,2,"reply"],
+   [146,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",
