@@ -397,6 +397,20 @@
     "it(\"walks every method of the three services with arbitrary values",
     "\","]
   ],
+  "org/intake/website.json": [
+   ["client",
+    "\"and photos, or a menu or brochure to download? Send them",
+    "\","]
+  ],
+  "packages/marketing/tests/marketing/services/intake-ways.test.ts": [
+   ["subset",
+    "it(\"two services at once: a shared line is the same line in both",
+    "\","]
+  ],
+  "org/client-arabic/held.json": [
+   ["client",
+    "\"and photos, or a menu or brochure to download? Send them \","]
+  ],
   "packages/contract/src/marketing-product-service-order.ts": [
    ["subset","/** The two services sold alone. */"]
   ],
