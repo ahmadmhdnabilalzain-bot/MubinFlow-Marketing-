@@ -27,16 +27,32 @@ blacklist/tools.md  tried -  read -  used -  missing: tried read used
 blacklist/type.md  tried -  read -  used -  missing: tried read used
 blacklist/whole-page.md  tried -  read -  used -  missing: tried read used
 blacklist/words.md  tried -  read -  used -  missing: tried read used
+blender/camera.md  tried -  read -  used -  missing: tried read used
+blender/clear-ground.md  tried -  read -  used -  missing: tried read used
+blender/export.md  tried -  read -  used -  missing: tried read used
+blender/faults.md  tried -  read -  used -  missing: tried read used
+blender/from-photo.md  tried -  read -  used -  missing: tried read used
+blender/index.md  tried -  read -  used -  missing: tried read used
+blender/look.md  tried -  read -  used -  missing: tried read used
+blender/not-yet.md  tried -  read -  used -  missing: tried read used
+blender/photo-test.md  tried -  read -  used -  missing: tried read used
+blender/place.md  tried -  read -  used -  missing: tried read used
+blender/render.md  tried -  read -  used -  missing: tried read used
+blender/run.md  tried -  read -  used -  missing: tried read used
+blender/studio.md  tried -  read -  used -  missing: tried read used
+blender/tracing.md  tried -  read -  used -  missing: tried read used
+blender/turned.md  tried -  read -  used -  missing: tried read used
+blender/when.md  tried -  read -  used -  missing: tried read used
 build/arabic.md  tried -  read -  used -  missing: tried read used
 build/base.md  tried -  read -  used -  missing: tried read used
 build/clip-mask.md  tried -  read -  used -  missing: tried read used
 build/enquire.md  tried -  read -  used -  missing: tried read used
 build/film.md  tried -  read -  used -  missing: tried read used
-build/frame.md  tried -  read -  used -  missing: tried read used
+build/frame.md  tried kY7Ezh  read -  used -  missing: read used
 build/index.md  tried -  read -  used -  missing: tried read used
 build/phone.md  tried -  read -  used -  missing: tried read used
 build/reduced-motion.md  tried -  read -  used -  missing: tried read used
-build/review.md  tried -  read -  used -  missing: tried read used
+build/review.md  tried kY7Ezh  read -  used -  missing: read used
 build/scroll-scene.md  tried -  read -  used -  missing: tried read used
 build/states.md  tried -  read -  used -  missing: tried read used
 build/type.md  tried -  read -  used -  missing: tried read used
@@ -102,19 +118,23 @@ cases/zentry.md  tried -  read 64jyK7  used -  missing: tried used
 cases/zettajoule.md  tried -  read Dnysax  used -  missing: tried used
 concept/brief.md  tried FxWoxZ  read -  used -  missing: read used
 concept/concepts.md  tried -  read -  used -  missing: tried read used
-concept/frame.md  tried -  read -  used -  missing: tried read used
+concept/frame.md  tried kY7Ezh  read -  used -  missing: read used
 concept/grid-and-tools.md  tried FxWoxZ  read -  used -  missing: read used
-concept/hurry.md  tried -  read -  used -  missing: tried read used
+concept/hurry.md  tried kY7Ezh  read -  used -  missing: read used
 concept/idea.md  tried FxWoxZ  read -  used -  missing: read used
 concept/index.md  tried -  read -  used -  missing: tried read used
 concept/live-or-prepared.md  tried -  read -  used -  missing: tried read used
 concept/missing.md  tried FxWoxZ  read -  used -  missing: read used
 concept/no-case.md  tried -  read -  used -  missing: tried read used
 concept/pictures.md  tried -  read -  used -  missing: tried read used
-concept/proof.md  tried -  read -  used -  missing: tried read used
+concept/proof.md  tried kY7Ezh  read -  used -  missing: read used
 concept/story.md  tried -  read -  used -  missing: tried read used
-concept/type.md  tried -  read -  used -  missing: tried read used
+concept/type.md  tried kY7Ezh  read -  used -  missing: read used
 facts.json  tried -  read -  used -  missing: tried read used
+hosting/companies.md  tried -  read -  used -  missing: tried read used
+hosting/index.md  tried -  read -  used -  missing: tried read used
+hosting/look.md  tried -  read -  used -  missing: tried read used
+hosting/make.md  tried -  read -  used -  missing: tried read used
 kit/materials/cursors.md  tried jGSoP8  read -  used -  missing: read used
 kit/materials/devices.md  tried jGSoP8  read -  used -  missing: read used
 kit/materials/icons.md  tried jGSoP8  read -  used -  missing: read used
@@ -127,7 +147,7 @@ kit/materials/scene.md  tried jGSoP8  read -  used -  missing: read used
 kit/materials/sounds.md  tried jGSoP8  read -  used -  missing: read used
 kit/materials/textures.md  tried jGSoP8  read -  used -  missing: read used
 kit/materials/type.md  tried jGSoP8  read -  used -  missing: read used
-motion/at-rest.md  tried -  read -  used -  missing: tried read used
+motion/at-rest.md  tried kY7Ezh  read -  used -  missing: read used
 motion/by-hand.md  tried -  read -  used -  missing: tried read used
 motion/camera.md  tried -  read -  used -  missing: tried read used
 motion/canvas.md  tried 1QdhGq  read -  used -  missing: read used
@@ -149,7 +169,42 @@ motion/three-and-film.md  tried 1QdhGq  read -  used -  missing: read used
 motion/vector-and-timelines.md  tried 1QdhGq  read -  used -  missing: read used
 motion/words.md  tried -  read -  used -  missing: tried read used
 pictures.json  tried uJYybX  read -  used -  missing: read used
+pictures/before-you-pay.md  tried -  read -  used -  missing: tried read used
 pictures/client-photos.md  tried -  read -  used -  missing: tried read used
+pictures/edits.md  tried -  read -  used -  missing: tried read used
+pictures/faults.md  tried -  read -  used -  missing: tried read used
+pictures/index.md  tried -  read -  used -  missing: tried read used
+pictures/layers.md  tried -  read -  used -  missing: tried read used
+pictures/left-out.md  tried -  read -  used -  missing: tried read used
+pictures/light-lens.md  tried -  read -  used -  missing: tried read used
+pictures/our-road.md  tried -  read -  used -  missing: tried read used
+pictures/people.md  tried -  read -  used -  missing: tried read used
+pictures/phone.md  tried -  read -  used -  missing: tried read used
+pictures/products-places.md  tried -  read -  used -  missing: tried read used
+pictures/prompt.md  tried -  read -  used -  missing: tried read used
+pictures/references.md  tried -  read -  used -  missing: tried read used
+pictures/sizes.md  tried -  read -  used -  missing: tried read used
+pictures/styles.md  tried -  read -  used -  missing: tried read used
+pictures/words-in-pictures.md  tried -  read -  used -  missing: tried read used
+pictures/worked-1.md  tried -  read -  used -  missing: tried read used
+pictures/worked-2.md  tried -  read -  used -  missing: tried read used
+security/backups.md  tried YgDZXN  read -  used -  missing: read used
+security/checking.md  tried YgDZXN  read -  used -  missing: read used
+security/cookies.md  tried YgDZXN  read -  used -  missing: read used
+security/dependencies.md  tried YgDZXN  read -  used -  missing: read used
+security/domain-mail.md  tried YgDZXN  read -  used -  missing: read used
+security/errors.md  tried YgDZXN  read -  used -  missing: read used
+security/forms-code.md  tried YgDZXN  read -  used -  missing: read used
+security/forms.md  tried YgDZXN  read -  used -  missing: read used
+security/headers.md  tried YgDZXN  read -  used -  missing: read used
+security/hosts.md  tried YgDZXN  read -  used -  missing: read used
+security/index.md  tried YgDZXN  read -  used -  missing: read used
+security/keys.md  tried YgDZXN  read -  used -  missing: read used
+security/payments.md  tried YgDZXN  read -  used -  missing: read used
+security/personal-data.md  tried YgDZXN  read -  used -  missing: read used
+security/sign-in.md  tried YgDZXN  read -  used -  missing: read used
+security/third-party.md  tried YgDZXN  read -  used -  missing: read used
+security/uploads.md  tried YgDZXN  read -  used -  missing: read used
 sheets/anduril.json  tried -  read -  used -  missing: tried read used
 sheets/anima-wellness.json  tried -  read -  used -  missing: tried read used
 sheets/artis-milky-way.json  tried -  read -  used -  missing: tried read used
@@ -213,6 +268,12 @@ sheets/vibrant-wellness.json  tried -  read -  used -  missing: tried read used
 sheets/zentry.json  tried -  read -  used -  missing: tried read used
 sheets/zettajoule.json  tried -  read -  used -  missing: tried read used
 speed/first-content.md  tried -  read -  used -  missing: tried read used
+speed/heavy-pages.md  tried -  read -  used -  missing: tried read used
+speed/hosts.md  tried -  read -  used -  missing: tried read used
+speed/index.md  tried -  read -  used -  missing: tried read used
+speed/measured.md  tried -  read -  used -  missing: tried read used
+speed/not-yet.md  tried -  read -  used -  missing: tried read used
+speed/settings.md  tried -  read -  used -  missing: tried read used
 standard/cases-share.md  tried -  read -  used -  missing: tried read used
 standard/rules.md  tried -  read -  used -  missing: tried read used
 times.json  tried -  read -  used -  missing: tried read used

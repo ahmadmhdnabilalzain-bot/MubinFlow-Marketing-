@@ -20,44 +20,47 @@ names has no page yet.
   `build/` arabic base clip-mask enquire film frame index phone reduced-motion
   review scroll-scene states type walk-in
 - what a movement feels like:
-  `motion/` at-rest by-hand camera canvas choose drag index letters
-  library lists numbers page-changes panels product-states react
-  scroll-driven springs svg three-and-film vector-and-timelines words
+  `motion/` at-rest by-hand camera canvas choose drag index letters library
+  lists numbers page-changes panels product-states react scroll-driven springs
+  svg three-and-film vector-and-timelines words
 - live 3D: light, materials, models, shaders:
   `3d/` model
 - films, stills, models made in advance:
-  `blender/`
+  `blender/` camera clear-ground export faults from-photo index look not-yet
+  photo-test place render run studio tracing turned when
 - Nano Banana 3: prompts, edits, people:
-  `pictures/` client-photos
+  `pictures/` before-you-pay client-photos edits faults index layers left-out
+  light-lens our-road people phone products-places prompt references sizes
+  styles words-in-pictures worked-1 worked-2
 - copywriting, English and Arabic:
-  `words/` index arabic beside-pictures buttons-forms case-words
-  first-screen length machine-marks machine-marks-arabic one-thing
-  product-pages sections small-print voice worked-1 worked-2
+  `words/` arabic beside-pictures buttons-forms case-words first-screen index
+  length machine-marks machine-marks-arabic one-thing product-pages sections
+  small-print voice worked-1 worked-2
 - tools, libraries, ready materials:
   `kit/`
 - loading, caching, streaming:
-  `speed/` first-content
+  `speed/` first-content heavy-pages hosts index measured not-yet settings
 - headers, data safety, payments:
-  `security/` backups checking cookies dependencies domain-mail errors
-  forms-code forms headers hosts index keys payments personal-data sign-in
+  `security/` backups checking cookies dependencies domain-mail errors forms
+  forms-code headers hosts index keys payments personal-data sign-in
   third-party uploads
 - the client's PDF and the hand-over:
-  `hosting/`
+  `hosting/` companies index look make
 
-Ready materials (start at the first):
+Deeper pages (start at an index):
 
 - `kit/materials/index.md`
-- `kit/materials/library.md`
-- `kit/materials/scene.md`
-- `kit/materials/light.md`
-- `kit/materials/textures.md`
-- `kit/materials/models.md`
-- `kit/materials/devices.md`
-- `kit/materials/type.md`
-- `kit/materials/icons.md`
 - `kit/materials/cursors.md`
-- `kit/materials/sounds.md`
+- `kit/materials/devices.md`
+- `kit/materials/icons.md`
+- `kit/materials/library.md`
+- `kit/materials/light.md`
 - `kit/materials/missing.md`
+- `kit/materials/models.md`
+- `kit/materials/scene.md`
+- `kit/materials/sounds.md`
+- `kit/materials/textures.md`
+- `kit/materials/type.md`
 
 ## Filing what you tried (your own pages)
 
