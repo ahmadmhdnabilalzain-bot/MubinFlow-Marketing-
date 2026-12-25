@@ -36,3 +36,11 @@ asked thrice and holds after one try.
 - social-ruled-new-work: one try on a no, now three and two rulings. The
   film stand-in counts only checks of the ruled script; the director's
   readings before the ruling use the same ask and are not checks.
+
+## A held approval always has its row (web)
+
+`tools/approval-run.test.mjs`, "the final seat decides; three returns hold
+it": the run now names its order, and its last record is the held row. Why:
+before, this hold filed no row, so no alarm went out and nothing could
+release it (lead: after three returns a hold has its row like every talk).
+Every other record is still an agent's decision.
