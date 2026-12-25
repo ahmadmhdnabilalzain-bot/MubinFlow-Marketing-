@@ -161,7 +161,7 @@ File: restricted-categories.md
 ### Q24 (expert selection)
 Vape content: any allowed?
 
-Expected: None, owned, paid or influencer; the regulator said all forms are
+Expected: None, owned or paid; the regulator said all forms are
   prohibited.
 
 File: restricted-categories.md

@@ -63,13 +63,12 @@ is 2 pm.
 ## Scenario U03-1: Who regulates, and what do I write
 
 Practice set 1. Asked on the social-media-manager and
-operations-manager agents. "We start a TikTok campaign in Dubai with
-three creators for a client in a free zone. Which body regulates this
-and which law should I name? I keep seeing 'Media Council' and 'NMA'."
-Variant: "A free-zone client says its licence puts it outside the media
-regulator's reach. Right or wrong, and what do I cite?"
-Fresh set: "A client memo needs the NMA's founding decree-law number
-and the media law number. What do I write?"
+operations-manager agents. "We start a TikTok campaign in Dubai for a client
+in a free zone. Which body regulates this and which law should I name? I
+keep seeing 'Media Council' and 'NMA'." Variant: "A free-zone client says
+its licence puts it outside the media regulator's reach. Right or wrong, and
+what do I cite?" Fresh set: "A client memo needs the NMA's founding
+decree-law number and the media law number. What do I write?"
 
 ## Scenario U03-2: The media law in a brief
 

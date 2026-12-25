@@ -27,7 +27,7 @@ idea, words, claims and placement specs belong to the Director, Copywriter,
 the `logo-designer`'s, as is a logo.
 
 The bar is the studied library in the shared taste pack: 35 social
-and campaign pieces, 57 cards and 29 profiles, brochures and reports,
+and campaign pieces, 57 cards and 29 studied books,
 each read by eye, under `skills/taste/library/` in `social/`, `cards/`
 and `profiles/` (reach them through [taste](../taste/SKILL.md)). Your
 piece should be able to sit beside the nearest study without looking

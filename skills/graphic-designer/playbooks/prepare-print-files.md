@@ -6,8 +6,8 @@ Verified: 2026-12-14 (printer's spec wins; profiles from ECI
 
 ## Trigger
 
-An asset is going to a printer: flyer, brochure, poster, roll-up, sign,
-label, pack or any finished piece with special finishing. The numbers
+An asset is going to a printer: a card, letterhead or stamp, with or
+without special finishing. The numbers
 and profile rules are in `print.md`; the pack's shape and finishes are
 in `print-finishing.md`. This playbook is the order of work
 from printer's spec sheet to signed proof.
@@ -24,7 +24,7 @@ printer's spec sheet.
 1. Get the printer's own spec sheet, through the client, before you
    build the file. Done
    when you hold answers to the ten questions below, in writing.
-   A UAE flyer printer published 3 mm bleed and
+   A UAE printer published 3 mm bleed and
    a 5 mm safe margin [S17][S18] (6 mm on a business card);
    large-format printers ask for more [judgment], so never assume.
 2. Set up the document at trim plus bleed, with the dieline layer if
@@ -127,14 +127,14 @@ preflight report, spec answers, proof record. Template:
 
 ## Worked mini-example
 
-Sahaab Skin Clinic A5 flyer (fictional, see `print.md`). The printer's sheet
-gives 3 mm bleed, 5 mm safe, and PDF/X-1a. Document 154 x 216 mm for trim 148 x
-210. Arabic and English sides, outlined after final reading. Regulator approval
-line and licence number sit inside the safe area at 8 pt minimum. Preflight:
-pass. The Claude Opus read-back flags one misplaced dot; the live file is
-corrected,
-re-outlined and re-flighted. Proof is signed by the clinic's operations manager
-after the medical director has cleared the claims.
+Sahaab Skin Clinic A5 letterhead (fictional, see `print.md`). The printer's
+sheet gives 3 mm bleed, 5 mm safe, and PDF/X-1a. Document 154 x 216 mm for
+trim 148 x 210. Arabic and English sides, outlined after final reading.
+Regulator approval line and licence number sit inside the safe area at 8 pt
+minimum. Preflight: pass. The Claude Opus read-back flags one misplaced dot;
+the live file is corrected, re-outlined and re-flighted. Proof is signed by
+the clinic's operations manager after the medical director has cleared the
+claims.
 
 ## Failure modes
 

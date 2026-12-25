@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 ## When to use it
 
-Before any Arabic text is set in a profile, card, letterhead or
-brochure built with the HTML and CSS writer in
+Before any Arabic text is set in a presentation, card or
+letterhead built with the HTML and CSS writer in
 `packages/business-kit` ([tools](../tools.md)); when deciding whether
 an Arabic column is justified; and when reading the result of the
 Arabic read-back. Which edition type to build is a different

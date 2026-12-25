@@ -57,7 +57,7 @@ alternatives"; dielines from "Dielines"; choice from "Choosing".
 
 ## Choosing
 
-- Scribus: a small client, a menu or a flyer with Latin text, no
+- Scribus: a small client, a card with Latin text, no
   Adobe plan. Misfit: a long Arabic book; use a tool tested with a
   full Arabic sample.
 - Affinity: a designer comfortable with one app. Misfit: a vendor who

@@ -113,7 +113,7 @@ date read before acting.
   or indirectly, and may not mislead, exaggerate, claim exclusivity or
   disparage a competitor. A "best" or "only" line is therefore a
   finding in any sector before the sector word is read. [S16300]
-- An influencer must say the content is promotional and disclose any
+- A paid post must say the content is promotional and disclose any
   material benefit. [S16300]
 - Dubai outdoor copy has its own content guidelines (October 2026)
   covering text, images, logos, landmarks and symbols. [S16302]

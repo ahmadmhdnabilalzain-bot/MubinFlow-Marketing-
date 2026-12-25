@@ -4,8 +4,8 @@ Verified: 2026-12-13
 
 ## When to use
 
-Use it when a brand colour must match across card, letterhead, folder,
-sign, uniform and screen; when a printer asks "which profile, which
+Use it when a brand colour must match across card, letterhead,
+stamp, slide and screen; when a printer asks "which profile, which
 proof"; and when a client says "the red looks different". It extends
 the colour step of [hand off to print](../../playbooks/hand-off-to-print.md).
 
@@ -116,10 +116,10 @@ The proof must simulate the paper; ask for paper simulation on.
 
 ## Across processes
 
-The same orange on a card (offset), a polo (embroidery thread), a van
-(vinyl) and a screen will differ. Starting point: name one master (a
+The same orange on a card (offset), a letterhead (office laser), a stamp
+(ink) and a screen will differ. Starting point: name one master (a
 Pantone number), have the client buy a physical swatch, ask each maker for the
-nearest thread, vinyl or ink to the swatch, approve each maker's sample against
+nearest ink or toner to the swatch, approve each maker's sample against
 the swatch under D50, and write the accepted difference in the brief. A brand
 with a bold colour accepts a near match across materials; one
 with a narrow tolerance needs the offset card as the reference.
@@ -129,10 +129,7 @@ with a narrow tolerance needs the offset card as the reference.
 - A first-time client with a bright brand orange, 5,000 offset cards:
   a spot orange, a wet proof or press check. Not a CMYK build: the
   orange is outside the gamut; not a soft proof alone.
-- A 300-copy company brochure with photographs: CMYK, digital contract
+- A 300-copy letterhead run with a photograph: CMYK, digital contract
   proof. Not spot inks: no brand-critical flat colour.
 - Sixty embroidered polos in dark green: a physical thread swatch
   against the Pantone chip. Not an on-screen thread preview.
-- A van with a gradient: print on the wrap's own vinyl; approve a
-  sample. Not a paper proof; the vinyl changes colour.
-The agent writes why this proof fits and why not the nearest one.

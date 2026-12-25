@@ -89,7 +89,7 @@ Fixture client 1 in `docs/standards/fixture-clients.md`.
    three actual pages here, with the date.
 6. The work must make true: a doctor you can trust is easy to book.
 7. Looks wrong: before-and-after pictures, outcome claims, a price
-   shouted as a sale, an influencer face where Dr Reem should be.
+   shouted as a sale, a stranger's face where Dr Reem should be.
 8. Open: Not known: which treatments carry the highest margin (ask
    Faisal through the account manager).
 

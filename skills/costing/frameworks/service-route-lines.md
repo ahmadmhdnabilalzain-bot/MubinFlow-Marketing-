@@ -34,16 +34,6 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   host, gateway and shop are the client's own, never a line.
 - Rounds: two included on the delivered pages, never a line.
 
-## Business kit
-- Claude runs: Brand Identity Designer (kit), Copywriter and
-  Arabic Language Editor and Gulf Arabic Reader for Arabic, Graphic
-  Designer, Quality Reviewer; scaled by page count and kit items.
-- Generation: one still per page that needs a picture, per language
-  edition only where the picture changes.
-- Print files by the agency's own tools; printing and paper are a
-  line kept apart ([apart](pass-through-lines.md)).
-- Rounds: two included on pages and items, never a line.
-
 ## Scheduling (posting a client's content, LEDGER 4gq)
 - Access: one connected account per platform, posting rights only;
   priced at the scheduling API's per-account month rate
@@ -75,7 +65,7 @@ A fourth route line, a cost shown to the client, or a
 revision line or allowance for the included rounds.
 
 ## Choosing
-- Website, logo, profile and kit: one block per route; the included
+- Website and logo: one block per route; the included
   rounds are never a line. Does not fit: a monthly social package
   ([estimate a package](../playbooks/estimate-a-package.md)).
 - Provider fees (domain, host, gateway, shop): never a line.

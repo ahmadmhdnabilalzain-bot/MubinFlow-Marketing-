@@ -574,12 +574,6 @@
 "becomes": "room 28, reading 18"
 },
 {
-"file": "skills/business-kit/frameworks/brochure-library-services.md",
-"line": 117,
-"says": "18 pt on screen",
-"becomes": "holds (reading)"
-},
-{
 "file": "skills/graphic-designer/frameworks/screens-at-distance.md",
 "line": 39,
 "says": "28 pt room",
@@ -612,12 +606,6 @@
 {
 "file": "skills/business-kit/library/j3/document-typography.md",
 "line": 24,
-"says": "45 to 90",
-"becomes": "45 to 75"
-},
-{
-"file": "skills/business-kit/library/j3/make-the-document.md",
-"line": 79,
 "says": "45 to 90",
 "becomes": "45 to 75"
 },
@@ -961,12 +949,6 @@
 "becomes": "add: not roadside billboards"
 },
 {
-"file": "skills/business-kit/playbooks/plan-large-format-and-fleet.md",
-"line": 34,
-"says": "8.33 mm per m",
-"becomes": "holds for signs and vehicles"
-},
-{
 "file": "skills/out-of-home/glance-reading.md",
 "line": 31,
 "says": "vendor tables",
@@ -982,35 +964,10 @@
 ]
 },
 {
-"file": "skills/logo-designer/library/j7/signage-and-livery.md",
-"line": 46,
-"says": "Signs: 4 mm of cap height per metre of viewing distance.",
-"becomes": "Name the surface; the sign maker figure governs."
-},
-{
 "file": "skills/logo-designer/library/j7/playbook-apply-the-mark.md",
 "line": 59,
 "says": "Worked sign: 133 mm letters at 4 mm per metre.",
 "becomes": "Same as the answer for signs."
-},
-{
-"file": "skills/business-kit/playbooks/make-signage-artwork.md",
-"line": 98,
-"says": "Road-sign rule: 30 to 40 ft per inch of letter height.",
-"becomes": "Do not apply to shop or vehicle signs; use 25 mm per 3 m."
-},
-{
-"file":
-"skills/business-kit/examples/wahat-fleet-and-facade-sizing.md",
-"line": 25,
-"says": "Height = distance x 2.78, x 2.08 or x 8.33.",
-"becomes": "25 mm per 3 m; road-sign rules are not used."
-},
-{
-"file": "skills/business-kit/library/j3/sector-retail.md",
-"line": 25,
-"says": "Window headline at least 100 mm from 3 m.",
-"becomes": "No change; a headline may exceed the floor."
 },
 {
 "file": "skills/graphic-designer/scripts/sign-size-check.mjs",
@@ -1120,24 +1077,6 @@
 ],
 "date": "2026-12-23",
 "places": [
-{
-"file": "skills/business-kit/playbooks/write-the-company-profile.md",
-"line": 23,
-"says": "short 6 to 8",
-"becomes": "short 8 printed; 6 for PDF"
-},
-{
-"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
-"line": 23,
-"says": "4, 8 or 12",
-"becomes": "holds"
-},
-{
-"file": "skills/business-kit/frameworks/profile-core-order.md",
-"line": 39,
-"says": "Short profile: 6 to 8 pages.",
-"becomes": "8 to 12 stitched; 6 only folded or PDF."
-}
 ]
 },
 {
@@ -1154,28 +1093,10 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit/library/f2/make-exhibition-graphics.md",
-"line": 37,
-"says": "800 x 2000 standard",
-"becomes": "the maker size; default 850"
-},
-{
 "file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 28,
 "says": "850 x 2000",
 "becomes": "holds"
-},
-{
-"file": "skills/business-kit/library/f2/make-exhibition-graphics.md",
-"line": 114,
-"says": "The maker page hides about 70 to 100 mm.",
-"becomes": "Keep as source; the maker template governs."
-},
-{
-"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
-"line": 31,
-"says": "850 x 2,000 mm, bottom 200 mm free.",
-"becomes": "No change."
 }
 ]
 },
@@ -1628,12 +1549,6 @@
 "line": 84,
 "says": "Silhouette named by 5 of 5 test readers.",
 "becomes": "Say 5 of 5 automated reads."
-},
-{
-"file": "skills/business-kit/frameworks/sign-arithmetic.md",
-"line": 24,
-"says": "Two people judge the parity at distance.",
-"becomes": "Judged on the rendered mock-up by automated readers."
 }
 ]
 },
@@ -1714,12 +1629,6 @@
 "becomes": "5 mm unless the printer says otherwise."
 },
 {
-"file": "skills/business-kit/frameworks/brochure-library.md",
-"line": 54,
-"says": "Live type at least 3 mm inside the trim.",
-"becomes": "5 mm unless the printer says otherwise."
-},
-{
 "file": "skills/business-kit/frameworks/card-library.md",
 "line": 52,
 "says": "3 mm is the floor for other kit items.",
@@ -1747,25 +1656,6 @@
 "date": "2026-12-11",
 "places": [
 {
-"file": "skills/business-kit/frameworks/brochure-library.md",
-"line": 46,
-"says": "Perfect bound is over 48 pages.",
-"becomes": "No change."
-},
-{
-"file":
-"skills/business-kit/frameworks/brochure-library-built-environment.md",
-"line": 16,
-"says": "A 32 to 40 page piece filed as perfect bound.",
-"becomes": "Stitched or bound as the printer confirms."
-},
-{
-"file": "skills/business-kit/frameworks/brochure-library-people.md",
-"line": 41,
-"says": "A 40 page piece filed as perfect bound.",
-"becomes": "Stitched or bound as the printer confirms."
-},
-{
 "file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 97,
 "says": "Saddle stitch is for 4 to 12 pages; more need perfect binding.",
@@ -1776,24 +1666,6 @@
 "line": 55,
 "says": "Stitchable up to 64 pages.",
 "becomes": "Keep; a limit of the machine, not the default."
-},
-{
-"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
-"line": 84,
-"says": "48 or more pages is perfect bound.",
-"becomes": "Over 48, as the printer sheet confirms."
-},
-{
-"file": "skills/business-kit/playbooks/plan-the-book-print.md",
-"line": 136,
-"says": "Stitching works best at 64 pages or fewer.",
-"becomes": "Keep as the source; 48 is our default."
-},
-{
-"file": "skills/business-kit/playbooks/plan-the-book-print.md",
-"line": 138,
-"says": "A second printer: 8 to 60 pages, 100 at most.",
-"becomes": "Keep as the source; the printer sheet decides."
 },
 {
 "file": "skills/business-kit/library/f2/make-diaries.md",
@@ -2431,12 +2303,6 @@
 "authority": "Brochure library, the stricter of two studio judgments",
 "date": "2026-12-24",
 "places": [
-{
-"file": "skills/business-kit/frameworks/brochure-library.md",
-"line": 68,
-"says": "Above about 5 mm.",
-"becomes": "No change."
-},
 {
 "file": "skills/business-kit/scripts/print-checks.mjs",
 "line": 56,

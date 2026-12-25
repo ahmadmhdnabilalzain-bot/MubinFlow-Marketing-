@@ -101,7 +101,7 @@ File: healthcare-advertising.md
 Branded injectable offer: allowed?
 
 Expected: Not on the working rule: advertise the consultation and the
-  clinician; no brand, unit price or influencer; EDE route first.
+  clinician; no brand or unit price; EDE route first.
 
 File: healthcare-advertising.md
 

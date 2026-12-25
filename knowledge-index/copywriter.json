@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"61fd268502",
+   "hash":"bd004ded03",
    "tags":[
    "frameworks","read","playbooks","copy","arabic","examples","claims",
-   "checks"
+   "wording"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
@@ -622,10 +622,10 @@
   ]},
   {"file":
    "sahaab-landing-page.md",
-   "hash":"731b8e4825",
+   "hash":"6179a2b8de",
    "tags":[
-   "doctor","arabic","book","consultation","page","planned","approval",
-   "skin"
+   "doctor","arabic","book","consultation","planned","page","skin",
+   "approval"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -857,7 +857,7 @@
   ]},
   {"file":
    "editing-passes.md",
-   "hash":"61501d5fc7",
+   "hash":"0e9b17b919",
    "tags":[
    "pass","sentence","editing","voice","passes","read","words","line"
   ],"sections":[
@@ -1615,7 +1615,7 @@
   ]},
   {"file":
    "long-vs-short-copy.md",
-   "hash":"0f521a26d8",
+   "hash":"cc19693940",
    "tags":[
    "copy","long","short","page","price","cent","proof","read"
   ],"sections":[
@@ -2311,13 +2311,13 @@
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"a701a820a5",
+   "hash":"63634e88d3",
    "tags":[
-   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
+   "claim","yyyy-mm-dd","name","words","asset","found","applicable",
    "client"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [145,2,"Notes on filling it in"]
+   [144,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",

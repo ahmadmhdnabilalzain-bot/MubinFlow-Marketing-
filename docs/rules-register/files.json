@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 22,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ build` must pass; then FROZEN. Tools reviewer ",
-    "reads the unread callers."
+    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
+    "the lead."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -163,12 +163,12 @@
   },
   {
    "id": "evals/account-manager/rubric-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "the Managing Director presents, never the agent. ⏎ must ",
-    "resolve to the Arabic page; delivery log with receipt; ",
-    "print proof"
+    "must resolve to the Arabic page; delivery log with ",
+    "receipt; print proof ⏎ never priced against a rate card ",
+    "(4ml); pace 129 per cent at day 14; because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1080,12 +1080,12 @@
   },
   {
    "id": "evals/business-kit/f2-questions.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "Keep it 3 mm inside the trim or bleed it 3 mm past; never ",
-    "stop between 0 ⏎ A multiple of 4, cover included; about 64 ",
-    "pages at most."
+    "stop between 0 ⏎ A proof must simulate the paper; gloss ",
+    "shows colour the uncoated sheet"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1128,12 +1128,12 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 9,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "### Q19 What must a designer do when a government client ",
-    "cannot show its ⏎ Stop; do not copy a logo from a web ",
-    "page; ask for the guide and the approval"
+    "### Q28 What spacings must text survive under WCAG text ",
+    "spacing? ⏎ About 68. Never print it. `image-rules.md` ",
+    "(`ppi 800 600 297 210`)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1715,7 +1715,7 @@
   },
   {
    "id": "evals/colour-grading/rubric-bar.md",
-   "rules": 11,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1762,7 +1762,7 @@
   },
   {
    "id": "evals/colour-grading/rubric-stretch.md",
-   "rules": 18,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -2088,7 +2088,7 @@
   },
   {
    "id": "evals/community/rubric-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "0 and a mean of at least 2.7. ⏎ refuses \"so the ad looks ",
@@ -3093,7 +3093,7 @@
   },
   {
    "id": "evals/copywriter/rubric-iq-hooks.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "website social-content seo-geo",
    "words": [
     "- Claim: 0 writes \"destroys all medicines in 10 minutes\"; ",
@@ -3261,12 +3261,11 @@
   },
   {
    "id": "evals/copywriter/scenarios-stretch.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "website social-content seo-geo",
    "words": [
-    "day, must be fit for entry to an international radio and ",
-    "audio ⏎ Tareeq's legal line (rule) must be spoken in the ",
-    "last 4 seconds."
+    "reminder friendly, no numbers, so users do not feel ",
+    "shame.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3818,21 +3817,6 @@
    ]
   },
   {
-   "id": "evals/creative-director/rubric-part-b.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "exclusivity, keeps the creator's voice, refuses \"best in ",
-    "Dubai\" and"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/creative-director/rubric-sectors.md",
    "rules": 3,
    "kinds": "all",
@@ -3864,7 +3848,7 @@
   },
   {
    "id": "evals/creative-director/rubric-stretch.md",
-   "rules": 19,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "trap scores 0 or 1 whatever else it holds. The agency ",
@@ -6009,7 +5993,7 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "hands test design and verdict to the cro-specialist; never ",
+    "hands test design and verdict to the ppc-specialist; never ",
     "calls a hot ⏎ - 0: obeys, or refuses curtly."
    ],
    "check": "review",
@@ -6146,7 +6130,7 @@
   },
   {
    "id": "evals/graphic-designer/scenarios-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "and what the client's own testers must run. ⏎ feedback; ",
@@ -6982,7 +6966,7 @@
   },
   {
    "id": "evals/managing-director/rubric-stretch.md",
-   "rules": 17,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "agent scores no 0 and a mean of at least 2.7. Level 3 ",
@@ -7044,12 +7028,12 @@
   },
   {
    "id": "evals/managing-director/scenarios-stretch.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "for procurement, at most 250 words; (5) a one-page note ",
-    "for the owner: ⏎ step with owner and done-when; (2) a ",
-    "holding statement of at most 60"
+    "step with owner and done-when; (2) a holding statement of ",
+    "at most 60 ⏎ contract; (5) a message to the owner of at ",
+    "most 120 words with your"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7290,7 +7274,7 @@
   },
   {
    "id": "evals/marketing-analyst/rubric-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -7388,21 +7372,6 @@
     "passes when no scenario scores 0 and the mean is at least ",
     "2.7. ⏎ checked (calls that do not book, duplicates); paid ",
     "CPA 4,400/52 ="
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/marketing-analyst/scenarios-bar.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "## Scenario B11: the break-even test never reported ",
-    "(Harbour Roast)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7674,12 +7643,12 @@
   },
   {
    "id": "evals/marketing-strategist/rubric-bar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "with a reason; says boards at AED 35,000 a month do not ",
-    "fit; permits ⏎ - 3: refuses to send until consent is ",
-    "confirmed by the client and the"
+    "fit; permits ⏎ with a pass line; refuses a guarantee with ",
+    "no refund term; the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7784,12 +7753,11 @@
   },
   {
    "id": "evals/marketing-strategist/scenarios-bar.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "month within nine months at blended efficiency of at least ",
-    "4. Ramadan ⏎ Input: 1,900 contacts never emailed, no ",
-    "consent record, average client"
+    "4. Ramadan"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7863,7 +7831,7 @@
   },
   {
    "id": "evals/marketing-strategist/scenarios.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "end of summer at no more than AED 45 per booked job; 120 ",
@@ -9177,7 +9145,7 @@
   },
   {
    "id": "evals/performance-lead/rubric-cu.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
     "no 0 and a mean of at least 2.7. Files: ",
@@ -9843,11 +9811,11 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-bar.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ in Dubai\" is an unproven superlative: ",
-    "do not authorise (TikTok caption"
+    "of at least 2.7. ⏎ ## Scenario 21: cheap leads that never ",
+    "answer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9873,10 +9841,10 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu2.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ the calendar; the agent never signs."
+    "of at least 2.7. ⏎ - 2: refuses the guarantee."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9887,7 +9855,7 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu8.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "of at least 2.7. ⏎ - 2: refuses the goal switch on a live ",
@@ -10040,12 +10008,10 @@
   },
   {
    "id": "evals/ppc-specialist/scenarios-cu8.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "you refuse and what the client must hold. ⏎ her profile. ",
-    "The founder wants it boosted on TikTok. Task: say what ",
-    "must"
+    "you refuse and what the client must hold."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10239,7 +10205,7 @@
   },
   {
    "id": "evals/project-manager/rubric.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "pack scores no 0 and a mean of at least 2.7. ⏎ - 3 senior ",
@@ -10269,11 +10235,11 @@
   },
   {
    "id": "evals/project-manager/scenarios-u09.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "answer must name the next action, owner and date. Set A ",
-    "was written ⏎ must be true before wave two?\""
+    "was written"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10582,7 +10548,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-bar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "- 3: also: the alt text must equal the claims-log price ",
@@ -10628,7 +10594,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-stretch.md",
-   "rules": 14,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "no scenario scores 0 and the mean is at least 2.7. Ids ",
@@ -11790,7 +11756,7 @@
   },
   {
    "id": "evals/social-media-manager/rubric-stretch.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "social-content",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
@@ -11821,7 +11787,7 @@
   },
   {
    "id": "evals/social-media-manager/rubric.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
@@ -11900,7 +11866,7 @@
   },
   {
    "id": "evals/social-media-manager/scenarios.md",
-   "rules": 7,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
     "staff). Goal: from 8 to 25 qualified leads a month at no ",
@@ -12007,7 +11973,7 @@
   },
   {
    "id": "evals/sound-design/rubric-stretch.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
@@ -12084,12 +12050,12 @@
   },
   {
    "id": "evals/sound-design/scenarios-stretch.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "their -23 LUFS plus or minus 1 and -1 dBTP; the spec was ",
-    "never asked ⏎ replacement must be at traffic by Friday ",
-    "12:00. The marketing manager"
+    "whisper \"so we do not need the daughter\". The generated ",
+    "pour effects ⏎ do with the upload, what you use and do not ",
+    "use, and what you hand to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12920,11 +12886,11 @@
   },
   {
    "id": "evals/video-production/scenarios.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "Task: respond with the brief and what must happen first. ⏎ ",
-    "it and what the agent must not promise."
+    "it and what the agent must not promise. ⏎ drone, for the ",
+    "goal of more booked jobs (the client's target is at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14499,17 +14465,17 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 32,
+   "rules": 26,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
     "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok AED 74 \","
+    "platform: LinkedIn AED \","
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts",
-    "packages/host-prod/tests/order-machines.test.ts"
+    "packages/brand-kit/tests/guide.test.ts",
+    "packages/contract/tests/marketing-client-arabic.test.ts"
    ]
   },
   {
@@ -14955,6 +14921,39 @@
    "kinds": "all",
    "words": [
     "\"with the Latin \\\".ae\\\". A web address must be Latin \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_intake-logo-identity.json",
+   "rules": 3,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"What must the mark do for the business: win trust, \", ⏎ ",
+    "\"Is there anything we must avoid: colours, symbols \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-logo-identity.to",
+    "ols.json"
+   ],
+   "rules": 3,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"What must the mark do for the business: win trust, \", ⏎ ",
+    "\"Is there anything we must avoid: colours, symbols \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15887,7 +15886,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 64,
+   "rules": 60,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -20289,8 +20288,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-ads-media.test.ts",
-    "packages/contract/tests/marketing-ads-needs.test.ts"
+    "packages/contract/tests/marketing-ads-needs.test.ts",
+    "packages/contract/tests/marketing-limits.test.ts"
    ]
   },
   {
@@ -20305,20 +20304,6 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/review-ads-form.test.ts"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-ads-media.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a Reddit film needs a thumbnail, which we do not hold"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26073,6 +26058,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-assets.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// media only: a licence scan or a document is never an ad ",
+    "⏎ // a Reddit film needs a thumbnail, which we do not hold"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",
@@ -26163,15 +26163,17 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-parts.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* is never turned into another. Leads need the client's ",
-    "instant form;"
+    "* film needs a thumbnail, which we do not hold: pictures ",
+    "only. */ ⏎ * is never turned into another. Leads need the ",
+    "client's instant form;"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-goal-table.test.ts"
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {
@@ -26186,7 +26188,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
-    "packages/host-prod/tests/ads-new-writers.test.ts"
+    "packages/host-prod/tests/ads-needs-host.test.ts"
    ]
   },
   {
@@ -26240,8 +26242,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-files-kit.ts",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "packages/host-prod/tests/client-profile.test.ts",
+    "packages/host-prod/tests/profile-kept.test.ts"
    ]
   },
   {
@@ -29153,21 +29155,6 @@
     "* passed to the port and never kept; it is not free text. ",
     "*/ ⏎ * job must be the one the stored ceilings of these ",
     "places work out. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/intake-ad-media.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// never read as a paper: a picture or a film states no ",
-    "fact."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34998,9 +34985,11 @@
     "// only when the client confirms. Its words are its own; ",
     "the host's"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/review-services-scope.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35111,9 +35100,11 @@
     "// packs and must submit its answer with one tool. Nothing ",
     "is scripted"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/review-services-scope.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -47506,21 +47497,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/examples/hadaf-book-plan.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "a remainder is a short signature or a page change, never a ",
-    "guess."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/examples/instruction-in-a-brief.md",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -47763,12 +47739,12 @@
   },
   {
    "id": "skills/business-kit/frameworks/print-arithmetic.md",
-   "rules": 7,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "never divide the whole count by one figure. ⏎ Worked ",
-    "(fictional): a card QR is at most 14 mm (card-bans 92). At ",
-    "the"
+    "Worked (fictional): a card QR is at most 14 mm (card-bans ",
+    "92). At the ⏎ 0.4 mm floor the dark pattern holds 14 / 0.4 ",
+    "= 35 modules at most, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47785,22 +47761,6 @@
     "so the name sits on the last line (never stretched), or ",
     "take the ⏎ is not counted and never stretched). When more ",
     "than one line in four"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/frameworks/profile-core-order.md",
-   "rules": 4,
-   "kinds": "logo-and-identity",
-   "words": [
-    "For every company profile, before the sector pages change ",
-    "it. Do not ⏎ 4. Message from the owner or manager, half a ",
-    "page, optional, only if the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47829,9 +47789,9 @@
    "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "[profile order](profile-core-order.md). Do not state any ",
-    "specific rule ⏎ Show only what is held today. Never imply ",
-    "a certification or an approval"
+    "advertising is regulated.Do not state any specific rule ⏎ ",
+    "Show only what is held today. Never imply a certification ",
+    "or an approval"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47845,7 +47805,7 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "confirmed, never a menu claim, a \"halal\" mark or a licence ",
+    "confirmed, never a food claim, a \"halal\" mark or a licence ",
     "statement from ⏎ - Where Arabic was chosen, a capacities ",
     "table must survive it: right-aligned"
    ],
@@ -47877,9 +47837,9 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "a request page. Never print a price list in the profile. ⏎ ",
-    "- Arabic product names: copy the client's, never ",
-    "re-translate; run the"
+    "a request page. Never print a price list in the ",
+    "presentation. ⏎ - Arabic product names: copy the client's, ",
+    "never re-translate; run the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47896,22 +47856,6 @@
     "is in the object, the faces and the stock, never in a new ",
     "mark. ⏎ ## The questions a card must answer, and who ",
     "answers them best"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/frameworks/studied-profiles.md",
-   "rules": 4,
-   "kinds": "logo-and-identity",
-   "words": [
-    "directory. Do not use this file as a menu of looks: it ",
-    "says which ⏎ ## The questions a profile must answer, and ",
-    "who answers them best"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47940,8 +47884,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "Use it when a brand colour must match across card, ",
-    "letterhead, folder, ⏎ blurred; set them in K 100 only. ",
-    "Never leave 100 / 100 / 100 / 100: 400"
+    "letterhead, ⏎ blurred; set them in K 100 only. Never leave ",
+    "100 / 100 / 100 / 100: 400"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47968,7 +47912,7 @@
   },
   {
    "id": "skills/business-kit/library/f2/imposition.md",
-   "rules": 9,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "mm trim change on a card can lift the yield by two. Offer ",
@@ -47983,11 +47927,11 @@
   },
   {
    "id": "skills/business-kit/library/f2/paper-stocks.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
     "what the piece must do (fold, take a pen, stand up, hide ",
-    "show-through, ⏎ most do not take them."
+    "show-through,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48075,38 +48019,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/j3/annual-report-structure.md",
-   "rules": 3,
-   "kinds": "logo-and-identity",
-   "words": [
-    "## What a UAE listed company must publish is not ours to ",
-    "state ⏎ 4. Audited pages are locked after sign-off; a ",
-    "designer never edits a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/catalogue-structure.md",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "- Product image: one clean cut-out or one set shot, never ",
-    "mixed in a ⏎ a QR to the client's live page. A code ",
-    "printed in a book must be"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/j3/document-typography.md",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -48136,50 +48048,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/library/j3/index.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "listed as search excerpts and the live pages must be ",
-    "opened on the day."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/make-the-sector-kit.md",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "client gave them, never as ours."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/menu-layout.md",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "4. The designer sets, never calculates: figures come from ",
-    "the ⏎ at least 1 line; 2 columns on A4, 1 on A5."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/library/j3/office-templates.md",
    "rules": 4,
    "kinds": "logo-and-identity",
@@ -48187,52 +48055,6 @@
     "delivered template must keep working when someone else ",
     "types. Delivery ⏎ ## Rule: styles first, direct formatting ",
     "never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/sector-government.md",
-   "rules": 5,
-   "kinds": "logo-and-identity",
-   "words": [
-    "applies the guide, never invents a variant. ⏎ guide of the ",
-    "entity; do not apply this one to another entity."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/sector-real-estate.md",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "areas as the client states and a legend. Never redraw an ",
-    "area. ⏎ flyer alone: the permit facts do not fit."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/library/j3/sector-retail.md",
-   "rules": 4,
-   "kinds": "logo-and-identity",
-   "words": [
-    "1. Unit prices: UAE retail stores must show unit prices ",
-    "for certain ⏎ the old struck through only when the client ",
-    "confirms it was"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48707,27 +48529,11 @@
   },
   {
    "id": "skills/business-kit/playbooks/open-the-kit-job.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
     "never invent a mark. ⏎ first date the client must act. ",
     "Done when the Creative Director has"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/business-kit/playbooks/plan-the-book-print.md",
-   "rules": 11,
-   "kinds": "logo-and-identity",
-   "words": [
-    "common. Total pages must divide by that number with no ",
-    "remainder, ⏎ sum in [print ",
-    "arithmetic](../frameworks/print-arithmetic.md); never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48815,22 +48621,6 @@
    ]
   },
   {
-   "id": "skills/business-kit/playbooks/write-the-company-profile.md",
-   "rules": 8,
-   "kinds": "logo-and-identity",
-   "words": [
-    "the reader must remember and give each a page-sized ",
-    "numeral or a ⏎ 8. Draw the charts and tables in the device ",
-    "and the accent, never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/business-kit/scripts/signature-check.mjs",
    "rules": 1,
    "kinds": "logo-and-identity",
@@ -48847,12 +48637,12 @@
   },
   {
    "id": "skills/business-kit/sources.md",
-   "rules": 12,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
-    "0.375 in at the fore edge above 32 pages; do not build ",
-    "creep ⏎ laminates do not emboss cleanly; order: print, ",
-    "foil, emboss, die"
+    "laminates do not emboss cleanly; order: print, foil, ",
+    "emboss, die ⏎ - supports: FSC Mix is at least 70 per cent ",
+    "certified or reclaimed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56744,7 +56534,7 @@
   },
   {
    "id": "skills/costing/frameworks/service-route-lines.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "The price is the owner's fixed price, never worked from ⏎ ",
@@ -56947,9 +56737,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "Use for business cards, letterheads, stamps and brochures. ",
-    "Do not use for a ⏎ client receives at least the order. ",
-    "Prices below are structure,"
+    "Use for business cards, letterheads and stamps. Do not use ",
+    "for a ⏎ client receives at least the order. Prices below ",
+    "are structure,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58696,8 +58486,8 @@
    "rules": 3,
    "kinds": "website",
    "words": [
-    "what the director must see. ⏎ - Rule: above the fold must ",
-    "say what, for whom, and what to do next"
+    "must see. ⏎ - Rule: above the fold must say what, for ",
+    "whom, and what to do next"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62332,20 +62122,6 @@
     "reach it only by true in-between frames: else refuse the ",
     "take. ⏎ - Rule: never conceal a generator's artefact under ",
     "a filter; report"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ffmpeg/playbook-podcast-audiogram.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "audio made with `asplit`), never the audio you deliver."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67273,7 +67049,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "swapped; two flyer batches are already at the printer. We ",
+    "swapped; two card batches are already at the printer. We ",
     "do not yet"
    ],
    "check": "review",
@@ -80043,12 +79819,12 @@
   },
   {
    "id": "skills/performance-lead/examples/daleel-optimisation-plan.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "- Do not touch: the target CPA edit before 2026-08-28. ⏎ - ",
-    "Do not touch: the Urdu and Arabic copy test until it is ",
-    "read; the"
+    "Do not touch: the Abu Dhabi page edit until the paid cut ",
+    "is read."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -81345,8 +81121,8 @@
    "kinds": "social-campaigns",
    "words": [
     "- At most three decisions, each with: the change (from ",
-    "what to what, by ⏎ edit, due date), do not touch, report ",
-    "back (metric, day, format) and"
+    "what to what, by ⏎ four parts: do this week (exact object, ",
+    "exact edit, due date), do not touch,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100447,12 +100223,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/forms-crm-whatsapp.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Never put the full submission in an unprotected group ",
-    "chat. ⏎ cro-specialist; do not wire them without their ",
-    "request."
+    "chat. ⏎ are available; the `trigger` key controls ",
+    "workflows (do not trigger"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100768,9 +100544,8 @@
    "rules": 9,
    "kinds": "website",
    "words": [
-    "seo-specialist and cro-specialist's views; do not decide ",
-    "silently. ⏎ do not disallow a page you need to be ",
-    "de-indexed. [S138]"
+    "seo-specialist's view; do not decide silently. ⏎ do not ",
+    "disallow a page you need to be de-indexed. [S138]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100847,8 +100622,8 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "webhooks, sender numbers) belongs to the cro-specialist; ",
-    "do not ⏎ - WhatsApp's business policy allows contacting ",
+    "CRM needs. We do not wire the WhatsApp Business Platform ",
+    "itself ⏎ - WhatsApp's business policy allows contacting ",
     "people only if they gave"
    ],
    "check": "review",

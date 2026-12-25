@@ -27,7 +27,7 @@ and `assessment-social`; you consume `content-pillars`, `creative-direction`,
   cancellation is raised: 'refund', 'cancel mid-month', 'we will not
   renew', 'prorate'.
 - [Scope](uae.md): read when a brief names another country: 'also run
-  it in X', 'what are the influencer rules there', 'published rule for
+  it in X', 'what are the ad rules there', 'published rule for
   another country'. Decline means stop.
 - [Video brief](templates/video-brief.md): read to fill, not describe:
   'show the brief', 'fill in the template', 'give me the brief for',

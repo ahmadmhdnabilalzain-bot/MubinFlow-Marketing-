@@ -73,7 +73,7 @@ carries its warning: read ISO 15930 before claiming anything.
 
 - Hex and RGB only: fits a screen-only brand. Does not fit anything
   printed; why not: a screen colour specifies no ink.
-- CMYK start plus a printer's proof: fits packaging, flyers and
+- CMYK start plus a printer's proof: fits cards, letterheads and
   stationery. Near alternative, a spot colour: fits one or two
   colours on a long run or a sign, when the client signs a swatch;
   why not by default, it adds a plate and a paid library.

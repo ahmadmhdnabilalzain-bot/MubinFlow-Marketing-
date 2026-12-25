@@ -10,7 +10,7 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
   specialty food differ: perfume and gifts are occasion-led; coffee and
   food are replenishment-led [judgment].
 - Triggers: running out; payday; Eid, Ramadan and December gifting; a
-  festival sale; an influencer or friend recommendation.
+  festival sale; a friend's recommendation.
 - Decision time [judgment]: replenishment, minutes; first purchase of a
   brand, one to seven days over two or three touches; gifts, one to
   three weeks before the date.

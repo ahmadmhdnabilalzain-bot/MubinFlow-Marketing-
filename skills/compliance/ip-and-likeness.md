@@ -1,6 +1,6 @@
 Verified: 2026-12-06
 
-# Intellectual property: marks, copyright, music, stock, AI, UGC
+# Intellectual property: marks, copyright, music, stock, AI, reposts
 
 Scope: federal UAE law on trade marks and copyright, and what an
 agent does before publishing anything it did not create. AI imagery,
@@ -173,7 +173,7 @@ Rules for an agent:
 - Live event filming: music playing in the shot is still a use.
   Ask for cleared tracks or turn it down in the edit [judgment].
 
-## 6. UGC, reposts and influencer content
+## 6. Reposts and customer content
 
 - Re-sharing inside a platform's own share tool is the platform's
   licence question; reposting a file to the brand's account is a
@@ -268,7 +268,7 @@ Pick the clearance route by the asset type [judgment].
   editorial-only never for an advert; log source, number, expiry.
 - Music: platform commercial library, or a track licensed in writing;
   a trending consumer sound is not cleared for brand use.
-- UGC repost: creator's written permission naming asset, channels and
+- Customer repost: creator's written permission naming asset, channels and
   paid use, plus every visible person's [S81] Art 45.
 - Landmark as the hook (Burj Khalifa, Dubai Mall): Emaar's written
   approval first, or a generic skyline instead [S90].
