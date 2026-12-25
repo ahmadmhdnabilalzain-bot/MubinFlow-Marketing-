@@ -108,11 +108,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
-  async function review(st: State, at: string) {
+  async function review(st: State, at: string, answered?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const open = await marketingIntakeAsked(d.ports.store,
-      { ...talk, version: st.briefVersion });
+    const { open, owed } = await marketingIntakeAsked(d.ports.store,
+      { ...talk, answered });
+    if (owed) return { error: undefined, owed: open.join("; ") };
     const v = await d.reviewer({ ...reviewInput(
       await marketingWithoutRemoved(d.profile, st)),
     ...(open.length ? { open } : {}) }).catch(asError);
@@ -203,11 +204,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   /** The brief's own checks, then the reviewer's yes. */
-  async function checked(r: Run, at: string): Promise<Go> {
+  async function checked(r: Run, t: Turn, at: string): Promise<Go> {
     const g = marketingChatProblems(r.cur, true);
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
-    const v = await review(r.cur, at);
+    const v = await review(r.cur, at, t.answered);
+    if ("owed" in v) { r.notice = `the reviewer's point is open: ${v.owed}. `
+      + "Mend it, and say in `answered` what you changed"; return "again"; }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
@@ -326,7 +329,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch
       ? ask(r, t, { ...r.cur, ready: true }) : undefined;
-    return k === "review" ? checked(r, at) : k;
+    return k === "review" ? checked(r, t, at) : k;
   }
 
   /** The chat of a client that is still open. */

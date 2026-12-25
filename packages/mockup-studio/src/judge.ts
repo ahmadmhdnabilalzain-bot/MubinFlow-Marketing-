@@ -4,6 +4,7 @@
 // shown blind and in a random order. Ours wins only when code, not
 // the judge, finds no point and no summary short of the rival's. The
 // judge itself is a port: nothing here pays for a call.
+import { marketingMakerSaid } from "@payroll/engine/marketing";
 import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
   type MarketingFloorScores } from "@payroll/contract";
 import {
@@ -30,6 +31,8 @@ export type MarketingMockupInput = {
   ours: File[]; theirs: File[];
   /** The agent who made ours. */
   maker?: string;
+  /** The maker's own sentence on what it made or mended. */
+  said: string;
 };
 export type MarketingMockupVerdict = {
   mockup: string; round: number; rival: MarketingMockupInput["rival"];
@@ -115,6 +118,7 @@ async function ask(d: MarketingMockupDeps, task: string, files: File[]) {
 
 export async function marketingMockupJudge(d: MarketingMockupDeps,
   i: MarketingMockupInput): Promise<MarketingMockupVerdict> {
+  marketingMakerSaid(i.said);
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
   const by = { ours: i.ours, rival: i.theirs };
   const files = { A: by[order[0]!].map((f, n) => blind("A", n, f)),
@@ -146,8 +150,7 @@ async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
     id: `mockup:${i.mockup}`.slice(0, 120), client: "mubinflow-floor",
     channel: "floor-judge", opener: "creative-director",
     answerer: i.maker ?? "graphic-designer", at: d.now(),
-    mended: `the mended piece, round ${i.round}`,
-    handed: `the mockup, round ${i.round}`,
+    mended: i.said, handed: i.said,
     open: falls.length === 0 ? null : falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }, d.seats);
   return talk ? { talk } : {};

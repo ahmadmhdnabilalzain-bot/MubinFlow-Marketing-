@@ -46,7 +46,7 @@ const judge = async ({ files }) => {
 
 let n = 0;
 const args = (kind = 'pictures') => ({ kind, job: 'INT-c', subject: 'c0',
-  sector: 'software', round: 1, seed: 3, ours: [PIC],
+  sector: 'software', round: 1, seed: 3, ours: [PIC], said: 'what I made',
   out: path.join(tmp, `v${n++}.json`) });
 const judgement = (s, kind) => floorVerdict(args(kind), {
   ensure: async () => {}, capturePage: s.capturePage, judge }).catch((e) => {

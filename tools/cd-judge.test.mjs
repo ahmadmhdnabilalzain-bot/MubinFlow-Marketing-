@@ -217,7 +217,8 @@ test('the call needs a kind, a brief, a language and the piece', () => {
 });
 
 test('floor-all asks the rubric of every kind it covers', () => {
-  const base = ['--kind', 'page', '--job', 'j', '--subject', 's', '--out',
+  const base = ['--said', 'what I made',
+    '--kind', 'page', '--job', 'j', '--subject', 's', '--out',
     'o', '--ours', 'a.png'];
   assert.throws(() => allArgs(base), /--brief is required/);
   assert.throws(() => allArgs([...base, '--brief', 'b']), /--piece/);
@@ -225,12 +226,13 @@ test('floor-all asks the rubric of every kind it covers', () => {
   assert.throws(() => allArgs(pg), /--business and --copy/);
   assert.equal(allArgs([...pg, '--business', 'B', '--copy', 'c']).lang,
     'en');
-  const post = ['--kind', 'post', '--job', 'j', '--subject', 's', '--out',
+  const post = ['--said', 'what I made',
+    '--kind', 'post', '--job', 'j', '--subject', 's', '--out',
     'o', '--ours', 'a.png', '--brief', 'b', '--piece', 'p'];
   assert.throws(() => allArgs(post), /--business and --copy/);
   assert.equal(allArgs([...post, '--business', 'B', '--copy', 'c'])
     .copy.length, 1);
   // a kind the rubric does not cover is judged as before
-  assert.equal(allArgs(['--kind', 'logo', '--job', 'j', '--subject', 's',
-    '--out', 'o', '--ours', 'a.png']).kind, 'logo');
+  assert.equal(allArgs(['--said', 'what I made', '--kind', 'logo',
+    '--job', 'j', '--subject', 's', '--out', 'o', '--ours', 'a.png']).kind, 'logo');
 });

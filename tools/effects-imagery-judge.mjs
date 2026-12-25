@@ -64,10 +64,15 @@ export function parseArgs(argv) {
   const a = { runs: 3, firstRound: 6 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--effect', '--piece', '--runs', '--first-round'].includes(k)) {
+    if (['--effect', '--piece', '--runs', '--first-round', '--said']
+      .includes(k)) {
       a[k.slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())]
         = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
+  }
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
   }
   a.runs = Number(a.runs); a.firstRound = Number(a.firstRound);
   return a;
@@ -128,7 +133,7 @@ export async function main(argv) {
         return { text: x.text, costUsd: x.costUsd, model: x.model };
       }, seat) };
       const v = await m.marketingEffectPairJudge(d, { effect: p.effect,
-        round, rival: { id: rival.id, name: rival.name, piece: piece.key,
+        round, said: a.said, rival: { id: rival.id, name: rival.name, piece: piece.key,
           url: piece.url },
         ours: bytes(dir, mine), theirs: bytes(held, theirs) });
       run.push(v);
@@ -141,7 +146,7 @@ export async function main(argv) {
       seats: judgeSeats({ job: JOB }) }, {
       id: `pair:${p.effect}:${rival.id}`, maker: 'web-developer',
       open: holds(run) ? null : 'the piece does not hold against theirs',
-      version: `round ${a.firstRound + a.runs - 1}`,
+      said: a.said,
       at: new Date().toISOString() });
     rec.runs = rec.runs.filter((x) => x.pair !== name);
     rec.runs.push({ pair: name, runs: run, medians: medians(run),

@@ -5,8 +5,9 @@ import { drawStage, parseArgs, rivalStill } from './mockup-beat.mjs';
 test('mockup beat needs an id and a page and refuses unknown flags', () => {
   assert.throws(() => parseArgs(['--id', 'hand']), /required/);
   assert.throws(() => parseArgs(['--x']), /unknown argument/);
-  assert.deepEqual(parseArgs(['--id', 'a', '--page', 'b']),
-    { round: 1, id: 'a', page: 'b' });
+  assert.deepEqual(parseArgs(['--said', 'what I made',
+    '--id', 'a', '--page', 'b']),
+    { round: 1, id: 'a', page: 'b', said: 'what I made' });
 });
 
 test('a page with no capture is refused, not guessed', () => {

@@ -157,7 +157,8 @@ test('the judge tool judges only pictures it can read', () => {
   const gone = { ...e, [ids[1]]: [path.join(dir, 'gone.png')] };
   assert.throws(() => picturesOf(KIND, gone, dir), /not on this machine/);
   assert.throws(() => parseArgs(['--kind', 'nothing', '--job', 'INT-x',
-    '--subject', 's', '--out', 'o', '--ours', 'a.png']), /no reference/);
+    '--subject', 's', '--out', 'o', '--ours', 'a.png',
+    '--said', 'what I made']), /no reference/);
   assert.throws(() => parseArgs(['--kind', KIND]), /--job is required/);
 });
 

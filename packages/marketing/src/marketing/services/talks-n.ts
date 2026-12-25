@@ -61,16 +61,23 @@ export type MarketingIntakeRuler = {
 const intakeId = (client: string, order: string) =>
   marketingKeyedId("talk", client, "intake-review", order);
 
-/** Before the reviewer reads: the revised brief is the onboarding
- * agent's answer. Returns the points still open, for the reviewer. */
+/** Before the reviewer reads: what the onboarding agent says it mended
+ * (`answered`, of its own turn) is its answer. `open`: the points still
+ * open, for the reviewer; `owed`: the agent has yet to answer them. */
 export async function marketingIntakeAsked(store: MarketingStore,
-  c: { client: string; order: string; version: number; at: string }):
-  Promise<string[]> {
+  c: { client: string; order: string; at: string;
+    answered?: string | undefined }):
+  Promise<{ open: string[]; owed: boolean }> {
   const t = await kept(store, c.client, intakeId(c.client, c.order));
-  if (!t || t.state === "confirmed") return [];
-  await save(store, marketingTalkMended(t,
-    `I revised the brief (version ${c.version})`, c.at));
-  return [t.turns!.at(-1)!.text];
+  if (!t || t.state === "confirmed") return { open: [], owed: false };
+  const open = [t.turns!.filter((x) => x.by === INTAKE_ASKS).at(-1)!.text];
+  if (t.state !== "open" || t.ruler !== undefined) {
+    return { open, owed: false };
+  }
+  const words = c.answered?.trim();
+  if (!words) return { open, owed: true };
+  await save(store, marketingTalkMended(t, words, c.at));
+  return { open, owed: false };
 }
 
 /** The reviewer's verdict moves the talk; it says whether the brief
@@ -152,12 +159,12 @@ const stored = (env: MarketingToolEnv, a: MakeAttempt) =>
 export async function marketingAttemptAnswered(env: MarketingToolEnv,
   a: MakeAttempt): Promise<void> {
   const t = await stored(env, a);
+  // the redo's own reason is the answer; no reason, no answer
   if (!t || t.state !== "open" || t.ruler !== undefined
-    || t.to !== env.run.agent) return;
+    || t.to !== env.run.agent || !a.why) return;
   // made from another task: the one asking for it is done, or it would
   // pay for the same thing again
-  await follow(env, marketingTalkMended(t,
-    `I made attempt ${a.attempt}`, a.at),
+  await follow(env, marketingTalkMended(t, a.why, a.at),
   t.consultTask === env.run.task.id ? undefined : t.consultTask);
 }
 

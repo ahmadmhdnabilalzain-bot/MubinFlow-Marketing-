@@ -124,13 +124,13 @@ async function writePrompt(c, i, d, k) {
 }
 
 /** The judge's verdict on the PNG, filed with each round's. */
-async function judge(c, i, d, k, png) {
+async function judge(c, i, d, k, png, said) {
   const out = path.join(i.tmp, `verdict-${c.id}-${k.round}.json`);
   const verdict = await d.floor({ job: i.job, subject: c.id,
-    round: k.round, sector: i.sector, ours: [png], concept:
+    round: k.round, sector: i.sector, ours: [png], said, concept:
       conceptText(c), out });
-  const said = `${out}.answers.txt`;
-  const text = fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : '';
+  const file = `${out}.answers.txt`;
+  const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   k.verdicts.push({ round: k.round, verdict });
   k.calls.judge += 1;
   if (text) fs.appendFileSync(path.join(k.dir, 'verdict.json.answers.txt'),
@@ -232,7 +232,8 @@ async function make(c, i, d, k) {
   fs.writeFileSync(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  return { png };
+  // the writer's own words on what it handed over
+  return { png, said: w.prompt.slice(0, 300) };
 }
 
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
@@ -247,7 +248,7 @@ async function oneRound(c, i, d, k) {
   const m = await make(c, i, d, k);
   if (!m.png) return m;
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
-  const j = await judge(c, i, d, k, m.png);
+  const j = await judge(c, i, d, k, m.png, m.said);
   spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);

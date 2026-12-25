@@ -29,6 +29,17 @@ export function marketingTalkMemory(): MarketingTalkShelf {
     put: (t) => { kept.set(t.id, t); } };
 }
 
+/** The maker's own sentence on the work it hands over, sent in the call
+ * that hands it over. None is written for it: without one it is refused,
+ * to be asked again. */
+export function marketingMakerSaid(said: string | undefined): string {
+  if (said === undefined || said.trim() === "") {
+    throw new Error("`said` is missing: the maker's own sentence on what "
+      + "it made or mended. Send it with the work");
+  }
+  return said.trim();
+}
+
 const clip = (s: string, n = 600) => {
   const t = s.trim();
   return t.length === 0 ? "(no words)" : t.slice(0, n);

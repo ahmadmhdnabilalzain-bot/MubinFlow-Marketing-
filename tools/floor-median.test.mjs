@@ -60,7 +60,7 @@ test('runs that judged different references are refused', () => {
 
 test('--runs is a whole number from 1 to 9', () => {
   const base = ['--kind', 'ui-component', '--job', 'INT-x', '--subject',
-    's', '--out', 'o', '--ours', 'a.png'];
+    's', '--out', 'o', '--ours', 'a.png', '--said', 'what I made'];
   assert.equal(parseArgs([...base, '--runs', '3']).runs, '3');
   assert.throws(() => parseArgs([...base, '--runs', '0']), /--runs/);
   assert.throws(() => parseArgs([...base, '--runs', '2.5']), /--runs/);

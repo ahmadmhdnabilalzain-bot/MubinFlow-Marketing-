@@ -1,7 +1,7 @@
 // The talks of the floor judges (channel `floor-judge`, engine
-// talk-verdict.ts). The piece the maker hands over is the first answer;
-// the creative director's verdict confirms it or asks again, and the
-// mended piece, judged again, is the next answer. Give the same shelf to
+// talk-verdict.ts). What the maker says of the piece it hands over is the
+// first answer; the creative director's verdict confirms it or asks again,
+// and its sentence on the mended piece is the next one. Give the same shelf to
 // the next round's judging, or the talk cannot be carried.
 import {
   marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
@@ -28,11 +28,10 @@ export type MarketingJudgeTalkDeps = {
  * verdict says nothing about the maker's work. */
 export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   i: { id: string; maker: string; open: string | null | undefined;
-    version: string; at: string }): Promise<MarketingTalk | undefined> {
+    said: string; at: string }): Promise<MarketingTalk | undefined> {
   if (i.open === undefined) return d.talks?.get(i.id);
   return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
     opener: MARKETING_FLOOR_JUDGE, answerer: i.maker, open: i.open,
-    at: i.at, mended: `the mended piece, ${i.version}`,
-    handed: `the piece, ${i.version}` }, d.seats);
+    at: i.at, mended: i.said, handed: i.said }, d.seats);
 }

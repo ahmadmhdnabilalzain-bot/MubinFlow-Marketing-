@@ -69,6 +69,7 @@ const READ: SessionTool[] = [
 
 const Turn = z.object({
   say: z.string().min(1),
+  answered: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
@@ -101,6 +102,9 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   // `remember` is asked for every turn: left out, what they said is lost
   inputSchema: { type: "object", required: ["say", "remember"], properties: {
     say: str, ...stagedReplyProps(st.service),
+    answered: { type: "string", description: "Required while a point of "
+      + "the reviewer's is open (the notice says so): what you changed "
+      + "for it, in one sentence. The client never sees it." },
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:

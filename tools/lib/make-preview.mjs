@@ -73,7 +73,7 @@ export function seamsOf(order, opts, deps) {
     assertNoModelJudge(order, 'the floor judge');
     return gate({ judgeBy: order.judgeBy, kind: 'pictures', job: a.job,
       subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
-      concept: a.concept, out: a.out,
+      concept: a.concept, said: a.said, out: a.out,
       context: withPool(orderContext(order), POOL()) });
   }));
   return { model, one: deps.previewOne ?? previewOne,

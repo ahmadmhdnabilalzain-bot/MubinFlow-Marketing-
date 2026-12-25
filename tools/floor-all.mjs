@@ -62,7 +62,7 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector', '--order', '--arabic'];
+  '--lang', '--business', '--sector', '--order', '--arabic', '--said'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -102,6 +102,10 @@ export function parseArgs(argv) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   if (a.ours.length === 0) throw new Error('--ours names the pictures');
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
+  }
   if (a.sector !== undefined) referencesOf(a.kind, a.sector);
   checkRubricArgs(a);
   if (referencesOf(a.kind, a.sector).length === 0) {
@@ -210,7 +214,7 @@ export async function main(argv) {
       seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
-    input: { kind: a.kind, subject: a.subject,
+    input: { kind: a.kind, subject: a.subject, said: a.said,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',

@@ -27,7 +27,7 @@ export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
   const talk = await m.marketingFloorTalk({ talks, seats }, {
     id: m.marketingFloorTalkId('visual', input.kind, input.subject),
     maker: input.maker ?? (input.kind === 'page' ? 'web-developer'
-      : 'graphic-designer'), version: input.version, at: verdict.at,
+      : 'graphic-designer'), said: input.said, at: verdict.at,
     open: verdict.outcome === 'pass' ? null : [...verdict.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`),
     ...verdict.aspectFalls.map((f) => `${f.aspect} falls short`)].join('; ')

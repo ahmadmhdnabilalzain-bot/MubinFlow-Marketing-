@@ -29,12 +29,16 @@ export function parseArgs(argv) {
   const a = { round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--look', '--tech', '--round', '--seed', '--url']
+    if (['--look', '--tech', '--round', '--seed', '--url', '--said']
       .includes(k)) a[k.slice(2)] = argv[++i];
     else throw new Error(`unknown argument ${k}`);
   }
   a.round = Number(a.round);
   if (!a.look && !a.tech) throw new Error('give --look or --tech');
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
+  }
   return a;
 }
 
@@ -93,7 +97,7 @@ export async function judgeLook(a, row, d) {
   // the judge is given the film's note, never frames (LEDGER 4ox)
   if (!theirs) return { skipped: 'no laid-out seconds in the recording' };
   const ours = await stillsOfOurs(row, dir);
-  const v = await d.judgePair({ effect: row.id, round: a.round,
+  const v = await d.judgePair({ effect: row.id, round: a.round, said: a.said,
     rival: { id: 'horizonx', name: 'HorizonX', piece: path.basename(url),
       url }, ours: ours.map(bytes), dir, theirs: [{ name: 'rival-motion.webm',
       bytes: new Uint8Array(fs.readFileSync(J(cap, 'motion.webm'))) }] });

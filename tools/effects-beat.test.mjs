@@ -30,8 +30,9 @@ test('4nh: a later round is kept beside the earlier one, in order', () => {
 });
 
 test('4nh: the arguments are read, an unknown one refused', () => {
-  assert.deepEqual(parseArgs(['--effect', 'orb', '--round', '2']),
-    { effect: 'orb', round: 2 });
+  assert.deepEqual(parseArgs(['--said', 'what I made',
+    '--effect', 'orb', '--round', '2']),
+    { effect: 'orb', round: 2, said: 'what I made' });
   assert.throws(() => parseArgs(['--nope']), /unknown argument/);
 });
 

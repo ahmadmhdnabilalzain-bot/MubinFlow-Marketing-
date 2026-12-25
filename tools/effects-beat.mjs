@@ -74,9 +74,13 @@ export function parseArgs(argv) {
   const a = { round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--effect', '--piece', '--round', '--seed'].includes(k)) {
+    if (['--effect', '--piece', '--round', '--seed', '--said'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
+  }
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
   }
   a.round = Number(a.round);
   return a;
@@ -139,7 +143,7 @@ export async function main(argv) {
     const v = await m.marketingEffectPairJudge(d, { effect: p.effect,
       round: a.round, rival: { id: rival.id, name: rival.name,
         piece: piece.key, url: piece.url },
-      ours, theirs: bytesOf(dir, theirs) });
+      said: a.said, ours, theirs: bytesOf(dir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
     console.log(`${p.effect} vs ${rival.id}/${piece.key} r${a.round}: `

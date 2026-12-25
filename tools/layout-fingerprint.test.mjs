@@ -152,7 +152,8 @@ test('floor-gate.mjs sends a re-skinned page back before any paid call',
     const r = spawnSync('node', ['--import', 'tsx', path.join(root,
       'tools/floor-gate.mjs'), '--kind', 'page', '--job', 'INT-floor',
     '--subject', 'v1', '--sector', 'software', '--round', '1',
-    '--ours-dir', dir, '--out', out], { encoding: 'utf8', cwd: root,
+    '--ours-dir', dir, '--out', out,
+    '--said', 'what I made'], { encoding: 'utf8', cwd: root,
       env: { ...process.env, MF_GEMINI_RELAY: 'http://127.0.0.1:9' } });
     assert.equal(r.status, 3, r.stderr);
     const v = JSON.parse(fs.readFileSync(out, 'utf8'));

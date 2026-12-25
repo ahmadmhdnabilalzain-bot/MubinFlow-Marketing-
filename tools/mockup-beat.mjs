@@ -23,11 +23,15 @@ export function parseArgs(argv) {
   const a = { round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--id', '--page', '--round', '--seed'].includes(k)) {
+    if (['--id', '--page', '--round', '--seed', '--said'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
   if (!a.id || !a.page) throw new Error('--id and --page are required');
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
+  }
   a.round = Number(a.round);
   return a;
 }
@@ -97,7 +101,7 @@ export async function main(argv) {
     talks: talkShelf(path.join(OUT, 'verdicts')),
     seats: judgeSeats({ job: JOB }), now: () => new Date()
     .toISOString(), shuffle: shuffler(a.seed === undefined ? undefined
-    : Number(a.seed)) }, { mockup: a.id, round: a.round,
+    : Number(a.seed)) }, { mockup: a.id, round: a.round, said: a.said,
     rival: { id: 'horizonx', page: a.page,
       url: `https://horizonx.so/mockups/${a.page}` },
     ours: [file(mine)], theirs: [file(theirs)] });

@@ -46,10 +46,14 @@ export function parseArgs(argv) {
   const a = { round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--id', '--round', '--seed'].includes(k)) a[k.slice(2)] = argv[++i];
+    if (['--id', '--round', '--seed', '--said'].includes(k)) a[k.slice(2)] = argv[++i];
     else throw new Error(`unknown argument ${k}`);
   }
   if (!a.id) throw new Error('--id names the scene');
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
+  }
   a.round = Number(a.round);
   return a;
 }
@@ -86,7 +90,7 @@ export async function main(argv) {
       + `${r.text}\n`);
     return r;
   }, seat) };
-  const v = await m.marketingEffectPairJudge(d, { effect: a.id,
+  const v = await m.marketingEffectPairJudge(d, { effect: a.id, said: a.said,
     round: a.round, rival: { id: 'horizonx', name: 'HorizonX',
       piece: 'card', url: `https://horizonx.so/explore/${a.id}` },
     ours: mine[a.id].map((f, i) => ({ name: `ours-${i + 1}.jpg`,

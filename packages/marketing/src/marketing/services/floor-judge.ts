@@ -7,6 +7,7 @@
 // capture's own measures, never from the model. Code compares (the
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
+import { marketingMakerSaid } from "@payroll/engine/marketing";
 import { EYE_QUESTION }
   from "../../../../../tools/lib/eye-question.mjs";
 import {
@@ -58,6 +59,8 @@ export type MarketingFloorJudgeInput = {
   concept?: string;
   /** The agent who made ours; a page's is the web developer. */
   maker?: string;
+  /** The maker's own sentence on what it made or mended. */
+  said: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -302,6 +305,7 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
 /** Judges ours beside three floor sites and returns the verdict. */
 export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   i: MarketingFloorJudgeInput): Promise<MarketingFloorVerdict> {
+  marketingMakerSaid(i.said);
   marketingEnsureReferences({ pack: ["creative-director"],
     guidelines: true });
   const { got: caps, sites, notes } = await captureThree(d, i.sector);
@@ -339,7 +343,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const talk = await marketingFloorTalk(d, {
     id: marketingFloorTalkId("floor", i.job, i.kind, i.subject),
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
-      : "graphic-designer"), version: `round ${i.round}`, at,
+      : "graphic-designer"), said: i.said, at,
     open: outcome === "pass" ? null : [...c.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`),
     ...marks.filter((g) => !g.met).map((g) => `guideline ${g.id} not met`),

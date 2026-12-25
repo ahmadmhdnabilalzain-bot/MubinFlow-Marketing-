@@ -7,6 +7,7 @@
 // call. Code compares (the contract), so the verdict is the same
 // whoever reads it; a reference with no pictures is "not seen" and
 // blocks the pass. The judge is a port: the model call is given in.
+import { marketingMakerSaid } from "@payroll/engine/marketing";
 import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_CRITERIA,
   MARKETING_FLOOR_PICTURE_POINTS, MarketingVisualVerdict,
@@ -51,6 +52,8 @@ export type MarketingVisualJudgeInput = {
   arabic?: boolean;
   /** The agent who made ours; a page's is the web developer. */
   maker?: string;
+  /** The maker's own sentence on what it made or mended. */
+  said: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -150,6 +153,7 @@ const low = (a: number | null, b: number | null) => a === null ? b
 /** Judges ours beside every reference of its kind that has pictures. */
 export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   i: MarketingVisualJudgeInput): Promise<MarketingVisualVerdict> {
+  marketingMakerSaid(i.said);
   marketingEnsureReferences({ pack: ["creative-director"],
     guidelines: true, evidence: true });
   const st = marketingVisualState(i.kind, i.evidence, i.unreachable);
@@ -224,7 +228,7 @@ async function finish(d: MarketingVisualJudgeDeps,
     `${f.criterion} ${f.ours} under ${f.floor}`),
   ...aspectFalls.map((f) => `${f.aspect} falls short`)];
   const talk = await marketingFloorTalk(d, {
-    id: marketingFloorTalkId("visual", i.kind, i.subject), version: i.version,
+    id: marketingFloorTalkId("visual", i.kind, i.subject), said: i.said,
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
       : "graphic-designer"), at,
     open: pass ? null : falls.length ? falls.join("; ") : undefined });

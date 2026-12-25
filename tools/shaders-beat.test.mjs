@@ -7,9 +7,11 @@ import {
 import { captureOf, parseArgs } from './shaders-beat.mjs';
 
 test('arguments: a look or a technique is needed, nothing unknown', () => {
-  assert.deepEqual(parseArgs(['--look', 'a-b-001']),
-    { round: 1, look: 'a-b-001' });
-  assert.equal(parseArgs(['--tech', 'fluid', '--round', '3']).round, 3);
+  assert.deepEqual(parseArgs(['--said', 'what I made',
+    '--look', 'a-b-001']),
+    { round: 1, look: 'a-b-001', said: 'what I made' });
+  assert.equal(parseArgs(['--said', 'what I made',
+    '--tech', 'fluid', '--round', '3']).round, 3);
   assert.throws(() => parseArgs([]), /--look or --tech/);
   assert.throws(() => parseArgs(['--look', 'x', '--bogus']), /unknown/);
 });

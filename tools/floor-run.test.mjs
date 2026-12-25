@@ -50,7 +50,8 @@ test('our pictures are stills with no measures', () => {
 
 test('the tool needs its kind, job, subject, sector and out', () => {
   const ok = ['--kind', 'pictures', '--job', 'INT-x', '--subject', 'c1',
-    '--sector', 'software', '--out', 'v.json', '--ours', 'a.png', 'b.png'];
+    '--sector', 'software', '--out', 'v.json', '--said', 'what I made',
+    '--ours', 'a.png', 'b.png'];
   assert.deepEqual(parseArgs(ok).ours, ['a.png', 'b.png']);
   assert.throws(() => parseArgs(ok.slice(2)), /--kind is required/);
   assert.throws(() => parseArgs(['--kind', 'film', ...ok.slice(2)]),

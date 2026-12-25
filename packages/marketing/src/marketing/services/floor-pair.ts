@@ -6,6 +6,7 @@
 // The effect wins only when code, not the judge, finds no point and no
 // summary short of the rival's (marketingFloorCompare). Everything paid
 // is a port: the judge is given in.
+import { marketingMakerSaid } from "@payroll/engine/marketing";
 import { z } from "zod";
 import {
   MARKETING_FLOOR_CRITERIA, MarketingConsult, MarketingFloorScores,
@@ -37,6 +38,8 @@ export type MarketingEffectPairInput = {
   ours: MarketingFloorFile[]; theirs: MarketingFloorFile[];
   /** The agent who made ours. */
   maker?: string;
+  /** The maker's own sentence on what it made or mended. */
+  said: string;
 };
 
 /** A reason as lines of at most 76 characters (the repository keeps
@@ -147,6 +150,7 @@ async function ask(d: MarketingEffectPairDeps, task: string,
 /** Judges one pair and returns the filed verdict. */
 export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   i: MarketingEffectPairInput): Promise<MarketingEffectPairVerdict> {
+  marketingMakerSaid(i.said);
   marketingEnsureReferences({ pack: ["creative-director"] });
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
   const by = { ours: i.ours, rival: i.theirs };
@@ -162,7 +166,7 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   const when = d.now();
   const talk = await marketingFloorTalk(d, {
     id: marketingFloorTalkId("pair", i.effect, i.rival.id),
-    maker: i.maker ?? "web-developer", version: `round ${i.round}`,
+    maker: i.maker ?? "web-developer", said: i.said,
     at: when, open: c.falls.length === 0 ? null : c.falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") });
   return MarketingEffectPairVerdict.parse({ effect: i.effect,

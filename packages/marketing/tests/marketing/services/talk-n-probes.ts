@@ -38,10 +38,10 @@ export const INTAKE_RULER: MarketingIntakeRuler = {
   have: RULER.have,
 };
 export async function intakeRound(r: Rig, enough: boolean, n: number,
-  ruler?: MarketingIntakeRuler) {
+  ruler?: MarketingIntakeRuler, answered = "I mended the brief") {
   const c = { client: CLIENT, order: "ord-1", at: AT };
-  const open = await marketingIntakeAsked(r.ports.store,
-    { ...c, version: n });
+  const { open } = await marketingIntakeAsked(r.ports.store,
+    { ...c, version: n, answered });
   const j = await marketingIntakeJudged(r.ports.store, { ...c, enough,
     gaps: enough ? [] : ["no audience is named"] }, ruler);
   return { ...j, open };
@@ -138,9 +138,11 @@ const floorDeps = (n: number): MarketingFloorJudgeDeps => ({
       model: "gemini-test" };
   } });
 export const floorRound = (round: number, score: number,
-  more: Partial<MarketingFloorJudgeDeps>) => marketingFloorJudge(
+  more: Partial<MarketingFloorJudgeDeps>,
+  said = `The piece for round ${round}`) => marketingFloorJudge(
   { ...floorDeps(score), ...more }, { job: "INT-floor", kind: "page",
-    subject: "v1", round, sector: "software", ours: cap("ours") });
+    subject: "v1", round, sector: "software", ours: cap("ours"),
+    said });
 export async function floorProbe(): Promise<Shown> {
   const talks = marketingTalkMemory();
   const first = await floorRound(1, 5, { talks });

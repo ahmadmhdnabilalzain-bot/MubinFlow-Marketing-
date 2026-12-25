@@ -150,8 +150,9 @@ test('every library cursor has a source file the rows can name', () => {
 });
 
 test('the beat tool reads its arguments and builds the rival address', () => {
-  assert.deepEqual(parseArgs(['--cursor', 'silky', '--round', '3']),
-    { round: 3, cursor: 'silky' });
+  assert.deepEqual(parseArgs(['--said', 'what I made',
+    '--cursor', 'silky', '--round', '3']),
+    { round: 3, cursor: 'silky', said: 'what I made' });
   assert.throws(() => parseArgs(['--nope']), /unknown argument/);
   assert.equal(rivalUrl({ cursor: 'silky' }),
     'https://horizonx.so/cursors/silky');

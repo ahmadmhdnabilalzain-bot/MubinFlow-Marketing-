@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x
 //     --subject <concept id> --sector "<the client's sector>" --round 1
 //     --ours a.png [b.png ...] --out verdict.json [--seed n]
+//     --said "<the maker's own sentence on what it made or mended>"
 //   node --import tsx tools/floor-gate.mjs --kind page --job INT-x
 //     --subject v<n> --sector "..." --round 1 --ours-url <http://...>
 //     (a page served on this machine; or --ours-dir <capture folder>)
@@ -47,12 +48,17 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order',
+      '--said'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
   for (const k of ['kind', 'job', 'subject', 'sector', 'out']) {
     if (!a[k]) throw new Error(`--${k} is required`);
+  }
+  if (!a.said?.trim()) {
+    throw new Error('--said is required: your own sentence on what '
+      + 'you made or mended');
   }
   if (!['pictures', 'page'].includes(a.kind)) {
     throw new Error('--kind is pictures or page');
@@ -164,7 +170,7 @@ export async function floorVerdict(a, d = {}) {
     capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(withContext(judge, a.context), seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
-      subject: a.subject, round, sector: a.sector, ours,
+      subject: a.subject, round, sector: a.sector, ours, said: a.said,
       ...(a.concept ? { concept: a.concept } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))

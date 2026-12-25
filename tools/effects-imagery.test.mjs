@@ -43,7 +43,8 @@ test('4na: arguments are checked, a wrong set or flag throws', () => {
   assert.throws(() => parseArgs(['--env', 'nope']));
   assert.throws(() => parseArgs(['--wat']));
   assert.throws(() => judgeArgs(['--wat']));
-  assert.equal(judgeArgs(['--runs', '3']).runs, 3);
+  assert.equal(judgeArgs(['--runs', '3',
+    '--said', 'what I made']).runs, 3);
 });
 
 const run = (outcome, ours, rival, at = '2026-12-18T09:00:00.000Z') => ({

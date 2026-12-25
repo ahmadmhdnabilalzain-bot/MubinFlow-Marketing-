@@ -136,7 +136,8 @@ test('an unknown sector, kind or aspect throws, no fallback', () => {
     /unknown sector dentistry/);
   assert.throws(() => parseArgs(['--kind', 'page', '--job', 'j',
     '--subject', 's', '--out', 'o.json', '--sector', 'dentistry',
-    '--ours', 'a.png']), /unknown sector dentistry/);
+    '--ours', 'a.png', '--said', 'what I made']),
+  /unknown sector dentistry/);
 });
 
 test('an aspect returns the pictures of that aspect only', () => {
