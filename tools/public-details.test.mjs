@@ -88,5 +88,5 @@ test('an earlier intake without the answer is refused in plain words',
   () => {
     const s = { artifact: 'client-brief', service: 'website', floor: {} };
     assert.match(signedIntakeProblems(s).join('\n'),
-      /public details are missing .*the chat can ask for them/);
+      /public details are missing: .*the chat can ask for them/);
   });
