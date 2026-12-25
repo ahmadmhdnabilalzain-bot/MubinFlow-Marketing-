@@ -182,7 +182,7 @@
   },
   {
    "path": "clean-pool/websites/3d/index.md",
-   "sha256": "3e215b4b7da06229e3b4a1938b2d7430dc9d64bf995eca441977ba2f37d512cb",
+   "sha256": "f53c0134dc3dd8a372ace283a83e25e7e361ce101a23101acd72252f24d36c0c",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
@@ -190,7 +190,7 @@
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "runSha": "",
    "outSha": ""
   },
@@ -268,7 +268,7 @@
   },
   {
    "path": "clean-pool/websites/3d/loses.md",
-   "sha256": "e483c981dd64dff2cbbed3a1bdab40dcf35a8c6bca06011f7a080de54b34b211",
+   "sha256": "80afdeac8323757d59a0849df08d05d7dfac90f8909377fcfd5c6afd04a9da55",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
@@ -276,7 +276,7 @@
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "runSha": "",
    "outSha": ""
   },
@@ -368,6 +368,24 @@
    "spent": [],
    "date": "2026-12-24",
    "runSha": "de0721bcd3de94f3bdb8c68289417fd2c28e36be8e10c340c32a9db6a976bb27",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/3d/scene-code.md",
+   "sha256": "03c339f94f982fb6bf22e0001c205e8e1b5e21ef551542e1c30b098551473c1b",
+   "writer": [
+    "session_013JoX2cvSqbjkouBDFxWoxZ"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-3d-live/tried-code.md",
+    "commit": "6b0efcad838de7705516b228d513ac7d92851239",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-25",
+   "runSha": "2aac33c6436ba6aecb92f6c47333a3696c7f6f51f8f05b919bb6840f7f7f0b72",
    "outSha": ""
   },
   {
@@ -2261,7 +2279,7 @@
   },
   {
    "path": "clean-pool/websites/MAP.md",
-   "sha256": "e16385ef068872f3dfbc59db472299e77c377bcb4b218afbf2b1fbec06d459b8",
+   "sha256": "670c3b3a9a426d96e56d378f39fbc5531fb63e263cafdb2833a00edce56e0f2f",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2frjvC9Vsj5nDnysax",
@@ -2271,7 +2289,7 @@
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "runSha": "",
    "outSha": ""
   },
