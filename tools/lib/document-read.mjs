@@ -10,8 +10,9 @@ import { modelOfAgent }
 
 const root = path.resolve(import.meta.dirname, '../..');
 
-/** The metered seat call of the sheet's two seats. */
-export const sheetAsk = ({ system, task }) => claudeAsk({
+/** The metered seat call of the sheet's two seats, each on its own
+ * agent's model. `call` stands in for the model in a test. */
+export const sheetAsk = ({ role, system, task }, call = claudeAsk) => call({
   model: modelOfAgent(role), system, task });
 
 export async function readFileText(file) {

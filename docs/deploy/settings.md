@@ -58,6 +58,7 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is
   not offered.
 - `MARKETING_SOCIAL`: `on` runs the social content order. Without it: off.
+  It replaces `MARKETING_SOCIAL_MODEL`, which is no longer read.
 - `MARKETING_SOCIAL_DIR`: folder of the social pictures. Without it: social
   orders are not made.
 - `MARKETING_SEARCH_OUT`: folder of the search order's reports. Without it:
@@ -170,6 +171,7 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_DEV_SIGNIN`: development sign-in, refused in production. Without
   it: off.
 - `MARKETING_CHAT`: `on` lets the agents hold the chats. Without it: off.
+  It replaces `MARKETING_CHAT_MODEL`, which is no longer read.
 - `MARKETING_CHAT_STANDIN`: stand-in chat (development). Without it: off.
 - `MARKETING_CHAT_STANDIN_SECONDS`: stand-in reply delay (development).
   Without it: 0.

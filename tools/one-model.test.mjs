@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sheetAsk } from './lib/document-read.mjs';
 import { BILLED_NOT_SPOKEN, USES_THE_PAIR, WRITES_AN_ID }
   from './lib/model-places.mjs';
 
@@ -92,4 +93,11 @@ test('planted: each road to another model is found', () => {
   assert.deepEqual(faults('tools/x.mjs',
     'const on = env.MARKETING_CHAT === "on";\nenv.MARKETING_MODEL_FOLDER'),
   []);
+});
+
+test('the fact sheet\'s writer and checker ask on their own models', () => {
+  const on = (role) => sheetAsk({ role, system: 's', task: 't' },
+    (q) => q.model);
+  assert.equal(on('client-onboarding'), 'claude-opus-5-6');
+  assert.equal(on('account-manager'), 'claude-sonnet-5-6');
 });
