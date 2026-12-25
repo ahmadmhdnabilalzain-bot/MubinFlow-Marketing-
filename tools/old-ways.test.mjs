@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { compile, DATA, due, flatten, kept, ordersFrom, ROOT, rowFaults, rowHits,
-  str, treeHits, unrowed } from './lib/old-ways.mjs';
+import { compile, DATA, due, flatten, kept, ordersFrom, ROOT, rowFaults,
+  rowHits, str, treeHits, unrowed } from './lib/old-ways.mjs';
 import { fileHits } from './lib/five-services.mjs';
 
 const { rows } = DATA;
