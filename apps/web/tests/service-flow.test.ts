@@ -75,11 +75,11 @@ describe("sign-up takes each of the five services", () => {
         expect(kinds).toContain(s);
       }
     });
-  it("still refuses a service that is coming, and an unknown one",
+  it("refuses a service we no longer sell, and an unknown one",
     async () => {
       const a = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "conversion");
-      expect(a).toMatchObject({ ok: false, code: "service-coming" });
+      expect(a).toMatchObject({ ok: false, code: "bad-service" });
       const b = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "nonsense");
       expect(b).toMatchObject({ ok: false, code: "bad-service" });

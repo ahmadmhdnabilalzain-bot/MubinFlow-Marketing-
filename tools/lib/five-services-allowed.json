@@ -478,6 +478,12 @@
    ["refused",
     "+ \"|signage|sign ?board|packaging\");"]
   ],
+  "apps/web/src/messages/en.json": [
+   ["the brochure or about-us paper a client gives us, not a service",
+    "\"profile\": \"Company profile\","],
+   ["the brochure or about-us paper a client gives us, not a service",
+    "\"profileHint\": \"A brochure or about-us paper.\","]
+  ],
   "apps/web/tests/new-work.test.ts": [
    ["refused",
     "it.each([\"a flyer please\", \"Can you also",

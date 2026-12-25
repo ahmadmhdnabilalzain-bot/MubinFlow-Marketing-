@@ -190,9 +190,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   PowerPoint or Slides (no such app on the host) and design is not scored.
   Size M.
 
-### K07. QR that scans, and a vCard inside it
+### K07. QR that scans
 
-- Mastery: a contact code that reads back to the exact payload, large
+- Mastery: a printed code that reads back to the exact payload, large
   enough, dark on light, with a quiet zone.
 - Proof task: write the card QR; decode the SVG and compare the
   payload; damage the code and see it fail.
@@ -201,8 +201,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   damaged code and the changed payload both fail; no level L passes.
 - State: built
 - Backed by: packages/business-kit/src/qr.ts,
-  packages/business-kit/tests/qr.test.ts,
-  skills/business-kit/playbooks/make-the-vcard-and-qr.md
+  packages/business-kit/tests/qr.test.ts
 - Gap: None for the code (qr tests pass, decode equals payload). A
   phone camera read is not part of the test.
 

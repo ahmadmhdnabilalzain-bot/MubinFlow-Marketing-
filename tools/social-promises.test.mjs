@@ -9,7 +9,11 @@ import { takesStory } from '../packages/connect-zernio/src/rules.ts';
 const read = (f) => fs.readFileSync(f, 'utf8');
 const lines = (g) => JSON.parse(read(`org/client-arabic/groups/${g}.json`));
 const text = (v) => [v].flat().join('');
-const SAID = ['org/client-arabic/groups/social.json',
+// a line not yet judged in Arabic is held, in English, in held.json (4wa)
+const line = (g, id) => text(lines(g).en[id]
+  ?? JSON.parse(read('org/client-arabic/held.json')).lines[g]?.[id]);
+const SAID = ['org/client-arabic/held.json',
+  'org/client-arabic/groups/social.json',
   'org/client-arabic/groups/social-report-roi.json',
   'org/client-arabic/groups/app-start-social.json',
   'apps/web/src/server/content-zip.ts',
@@ -30,8 +34,7 @@ test('the story words name exactly the platforms that get one', () => {
   const named = ['instagram', 'facebook', 'tiktok', 'linkedin', 'x',
     'snapchat', 'youtube', 'threads'].filter(takesStory);
   assert.deepEqual(named, ['instagram', 'facebook']);
-  const said = text(lines('app-start-social').en[
-    'tick-where-you-want-to-post']);
+  const said = line('app-start-social', 'tick-where-you-want-to-post');
   assert.match(said, /On Instagram and Facebook, each post is also shared/);
   const page = read('apps/web/src/app/start/social/page.tsx')
     .replace(/"\s*\+\s*"/g, '');
@@ -39,7 +42,7 @@ test('the story words name exactly the platforms that get one', () => {
 });
 
 test('delivery says the approved posts are scheduled', () => {
-  const s = lines('social').en;
-  assert.match(text(s['lines.delivery']), /schedule each one on the acc/);
-  assert.match(text(s['guide.own']), /Once you approve a post, we sche/);
+  assert.match(line('social', 'lines.delivery'),
+    /schedule each one on the acc/);
+  assert.match(line('social', 'guide.own'), /Once you approve a post, we sche/);
 });
