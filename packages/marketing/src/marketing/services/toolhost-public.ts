@@ -13,6 +13,9 @@ import { marketingMeasuresOf } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
 import {
+  MARKETING_FIGURES_NOT_READ, marketingPriceStale,
+} from "./price-stale";
+import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
   type MarketingToolReason,
 } from "./toolhost-types";
@@ -53,9 +56,13 @@ async function used(env: MarketingToolEnv) {
 
 const who = (i: MarketingPublicReadInput) => `${i.platform}/${i.handle}`;
 
-function refused(code: string, message: string): MarketingToolAnswer {
+async function refused(env: MarketingToolEnv,
+  i: MarketingPublicReadInput, code: string,
+  message: string): Promise<MarketingToolAnswer> {
+  await marketingPriceStale(env.ports, env.run.client, i.platform, message);
   return marketingToolNo(REASON[code] ?? "source-refused",
-    `the source said (${code}): ${message}`.slice(0, 400));
+    `the source said (${code}): ${message}. ${MARKETING_FIGURES_NOT_READ}`
+      .slice(0, 400));
 }
 
 /** The figures a post list left out, by name, for the answer. */
@@ -116,7 +123,7 @@ async function readAccount(env: MarketingToolEnv,
   const { run, ports } = env;
   const r = await ports.publicFigures.account(run.client,
     { platform: i.platform, handle: i.handle });
-  if (!r.ok) return refused(r.code, r.message);
+  if (!r.ok) return refused(env, i, r.code, r.message);
   const a = MarketingPublicAccount.safeParse(r.account);
   if (!a.success || a.data.platform !== i.platform
     || a.data.handle !== i.handle) {
@@ -142,7 +149,7 @@ async function readPosts(env: MarketingToolEnv,
   const max = Math.min(i.max ?? 0, left);
   const r = await ports.publicFigures.posts(run.client, { platform:
     i.platform, handle: i.handle, since: i.since as string, max });
-  if (!r.ok) return refused(r.code, r.message);
+  if (!r.ok) return refused(env, i, r.code, r.message);
   const parsed = r.posts.slice(0, max).map((p) =>
     MarketingPublicPost.safeParse(p));
   const posts = parsed.flatMap((p) => p.success ? [p.data] : []);

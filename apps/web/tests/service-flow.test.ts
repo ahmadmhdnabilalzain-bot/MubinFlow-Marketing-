@@ -28,7 +28,7 @@ afterAll(async () => { await w?.kit.close(); });
 const LAUNCH = SERVICE_CHATS.filter((s) => s.launch);
 const GUARD = (service: MarketingIntakeService) => ({
   sector: { words: "A home bakery", id: "food-drink" },
-  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  benchmarks: [],
   assets: { copy: true, photos: false, logo: false },
   deliverables: [`Your ${service}, as agreed`] });
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",

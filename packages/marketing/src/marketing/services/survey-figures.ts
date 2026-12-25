@@ -4,6 +4,7 @@
 import {
   MarketingPublicAccount, MarketingPublicPost, type MarketingPlatform,
 } from "@payroll/contract";
+import { marketingPriceStale } from "./price-stale";
 import { marketingKeepAll } from "./survey-keep";
 import type { SurveyPorts } from "./survey";
 
@@ -15,6 +16,9 @@ export async function marketingSurveyFigures(ports: SurveyPorts,
   client: string, platform: MarketingPlatform, handle: string, at: string) {
   if (!(await ports.publicFigures.can(client, platform))) return false;
   const a = await ports.publicFigures.account(client, { platform, handle });
+  if (!a.ok) {
+    await marketingPriceStale(ports, client, platform, a.message);
+  }
   const acc = a.ok ? MarketingPublicAccount.safeParse(a.account) : null;
   if (acc?.success !== true) return false;
   await marketingKeepAll(ports.store, client, "public-account", [{

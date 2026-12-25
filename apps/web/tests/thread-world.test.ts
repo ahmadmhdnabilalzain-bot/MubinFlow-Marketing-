@@ -315,7 +315,8 @@ describe("ninety thousand characters in a chat", () => {
       expect(mine.match(/cooler/g)!.length).toBeGreaterThanOrEqual(20_000);
     });
   it("takes files with a note past the guard (5dp)", async () => {
-    const r = await postFiles(w.owner, `adjust:${w.job}`, { id: "big-note",
+    const r = await postFiles(w.owner as never, `adjust:${w.job}`, {
+      id: "big-note",
       text: "cooler ".repeat(20_000).trim() },
     [{ name: "note.txt", bytes: new TextEncoder().encode("opening hours") }]);
     expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
