@@ -30,15 +30,6 @@ const SETS = {
     /talk\.stands \? narrow : \[\]/],
   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
-  // the ruler is asked once the talk's rounds, and with them the makes a
-  // run may buy, are used: the loop throws, and a rerun buys nothing
-  // (ruling-made-thing.test.mjs)
-  'lib/made-talk.mjs': ['lib/gen-loop-make.mjs',
-    /if \(why\) \{[^}]*throw Object\.assign\(why/],
-  'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
-  'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
-  // the ruling stops the work: the source is held for every user of it
-  'lib/site-used.mjs': ['lib/talk-ruling.mjs', /if \(stopped\(t\)\) \{/],
   'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework

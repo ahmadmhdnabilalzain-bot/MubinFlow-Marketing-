@@ -7,7 +7,7 @@ import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { say } from './site-used.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { laid, onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 
@@ -31,6 +31,21 @@ const wordsOf = (due) => due.map((t) => [
 const WRITE = 'A manager ruled that your document cannot stay as it is. '
   + 'Change the body so that it does what the ruling says, and nothing '
   + 'else. Answer one JSON object {"body"}: the whole body, the same keys.';
+
+/** The version the ruling was made on, where the talk names it. */
+const ruledVersion = (t) => Number(/@v?(\d+)/.exec(t.id)?.[1] ?? 0);
+
+/** How often the one who asked has answered new work since the ruling. */
+const answered = (t) => t.turns
+  .slice(t.turns.findLastIndex((x) => x.kind === 'ruling') + 1)
+  .filter((x) => x.by === t.asker && (x.kind === 'again' || x.refusal))
+  .length;
+
+/** True where `version` was filed on the ruling and has had no answer yet,
+ * as a run that died leaves it: it is judged next, not written again. */
+export const unjudged = (due, version) => due.length > 0
+  && due.every((t) => ruledVersion(t) > 0
+    && version - ruledVersion(t) > answered(t));
 
 const keysOf = (o) => Object.keys(o ?? {}).sort().join();
 
@@ -70,29 +85,34 @@ export async function rewritten({ ctx, facts, order, record, words }) {
   return gated(ctx, record.body, said.body);
 }
 
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
 /** Runs `make(words)` for the rulings `due` on a document. Each talk
  * closes only where a new body was filed and its asker says yes; two
  * tries over all runs, then it holds. `left` are the talks still held. */
 export async function remade({ ctx, due, read, make }) {
-  const before = (await read()).body;
+  const filed = (await read()).envelope.version;
+  const before = (await read(unjudged(due, filed)
+    ? ruledVersion(due[0]) : undefined)).body;
   const words = wordsOf(due);
   let made;
   let now;
   const left = [];
+  let why;
   for (const { id, asker } of due) {
     let accepted;
+    // a try that fails leaves the talk held, never a loose error
     const talk = await settle(ctx.order.talks, { id, save: ctx.save,
       act: onNewWork(() => accepted ?? before, async (_order, t) => {
         made ??= await make(words);
         now = (await read()).body;
-        if (same(now, before)) return undefined;
+        if (laid(now) === laid(before)) return undefined;
         const ask = (task) => say(ctx, asker, 'used-check', task);
         if (await askerCheck(t, ask, now, ctx.save)) accepted = now;
         return undefined;
-      }) });
+      }) }).catch((e) => {
+      why ??= e.message;
+      return ctx.order.talks.find((t) => t.id === id);
+    });
     if (unsettled(talk)) left.push(talk);
   }
-  return { made, left };
+  return { made, left, why };
 }

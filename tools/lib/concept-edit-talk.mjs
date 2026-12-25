@@ -55,6 +55,7 @@ export async function takeEdit(job, before, after, file, tools) {
   const talk = await settle(file.talks, {
     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
     opener: OPENER, answerer: EDITOR, save: file.save, event: 'opener',
+    material: () => JSON.stringify(dirs),
     about: `the editor changed concept ${edited.map((e) => e.concept)
       .join(', ')}`,
     handed: 'The concepts were edited as shown.',

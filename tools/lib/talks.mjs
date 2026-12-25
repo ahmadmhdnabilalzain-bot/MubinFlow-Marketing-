@@ -142,6 +142,15 @@ export function haveOf(reply) {
       ? { unread: true } : {}) };
 }
 
+/** May a door keep `answer` to `asked`? A ruling or confirmation that
+ * cannot be read is not kept: asking again must reach the seat. */
+export function keepable(asked, answer) {
+  if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
+  if (!asked.includes(HAVE_ASK)) return true;
+  const h = haveOf(answer);
+  return !h.unread && h.words !== '';
+}
+
 export const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);
@@ -220,24 +229,14 @@ function answerOf(r, t, said, at) {
   return r.marketingTalkAnswer(noted, t.to, words(said.words, t.to), at());
 }
 
-/** `spec` whose `rule` sees what the channel shows the manager:
- * `spec.seen()` gives { brief, client, work }. */
-async function shownTo(t, spec) {
-  const seen = await spec.seen?.();
-  return seen && spec.rule
-    ? { ...spec, rule: (x) => spec.rule({ ...x, seen }) } : spec;
-}
-
 /** The one next move of a talk, made by the seat it waits for; LATER
  * where that seat has not acted. */
 async function move(r, t, spec, at, file) {
   const ruled = (t.turns ?? []).some((x) => x.kind === 'ruling');
   if (t.ruler && !ruled) {
-    return ruling(r, t, await shownTo(t, spec), at);
+    return ruling(r, t, spec, at);
   }
-  if (t.ruler) {
-    return confirmHad(r, t, await shownTo(t, spec), at, file);
-  }
+  if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);

@@ -11,6 +11,7 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksUnder, wasRuled } from './talk-seats.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 const JUDGE = 'creative-director';
 const MAKER = 'generation-specialist';
@@ -18,8 +19,8 @@ const RULING = ' A picture below the floor is never used, whatever you '
   + 'rule: say what is made in its place.';
 
 const spentAsk = (refused) => `The creative director holds: ${refused}\n`
-  + 'Event: your remakes are spent, no further picture is made. Answer in '
-  + 'a few lines.';
+  + 'Event: your remakes are spent, no further picture is made. '
+  + holds('answer');
 
 /** The manager's words where the talk was ruled; the run acts on it. */
 const rulingOf = (t) => (wasRuled(t)
@@ -54,7 +55,10 @@ export function previewTalk({ dir, job, concept, ask }) {
       store.save);
     return took ? { words } : { nothing: true };
   }, { counted: true });
+  // the last picture read in this run; after a restart that is said
+  let last = 'No picture was read in this run: the talk holds its verdicts.';
   const spec = (id, about) => ({ id, channel: 'picture-judge',
+    material: () => last,
     opener: JUDGE, answerer: MAKER, about, save: store.save, act,
     ...seats, handedOver: true });
   return {
@@ -64,6 +68,8 @@ export function previewTalk({ dir, job, concept, ask }) {
     async heard({ bytes, round, passed, plain, judged, prompt }) {
       const version = `${round}-${createHash('sha256').update(bytes)
         .digest('hex')}`;
+      last = { text: prompt ?? judged,
+        files: [{ name: 'preview.png', bytes }] };
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
       const fact = passed ? filedAs(version)

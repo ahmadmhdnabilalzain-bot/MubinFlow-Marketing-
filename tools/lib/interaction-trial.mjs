@@ -3,6 +3,7 @@
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
 import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
@@ -104,12 +105,18 @@ export async function look(ctx, deps, plan, file, n) {
 const TEAM = 'interaction: the ruling stops the trial: it goes to our '
   + 'own team, never to the client';
 
+/** The page's text without comments and spacing: what a visitor's page is
+ * made of. A change to a comment alone is no new work. */
+const made = (page) => String(page)
+  .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
+  .replace(/\s+/g, ' ').trim();
+
 /** Only a page unlike the one ruled on meets the ruling, and only once the
  * director accepts it by `judge`; a no holds the talk. */
 const newPage = (dir, file, judge) => async (order, t) => {
   const mark = path.join(dir, 'ruled-page.sha256');
   const page = fs.existsSync(file) ? fs.readFileSync(file) : '';
-  const now = createHash('sha256').update(page).digest('hex');
+  const now = createHash('sha256').update(made(page)).digest('hex');
   if (!fs.existsSync(mark)) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(mark, now);
@@ -128,6 +135,7 @@ const waits = (t) => `interaction: the ruling stops the trial until a new `
  * order and its file, for the Account Manager. */
 function holdFor(ctx, talk) {
   if (!ruledStop(talk) || talk.acted) return;
+  if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
     seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
       + 'held: no further page is due and none met the ruling' });
@@ -182,6 +190,8 @@ export function trialOf(ctx, deps, plan) {
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
+        material: () => fileWork(`${HANDED} The plan: ${
+          JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
           act: newPage(dir, file, async () => JSON.stringify(await look1())) },
         save });
@@ -193,6 +203,7 @@ export function trialOf(ctx, deps, plan) {
     }
     if (ruledStop(talk)) {
       const no = talk.turns.some((x) => x.refusal);
+      if (no) holdFor(ctx, talk);
       return (judged = [no ? TEAM : waits(talk)]);
     }
     judged = talk.state === 'confirmed' ? []
@@ -219,8 +230,9 @@ export function trialOf(ctx, deps, plan) {
         holdFor(ctx, open);
         return false;
       }
-      const talk = await raiseNow(kept.talks, open.id, { up: seats,
-        save: kept.save, fact: `No further page will be generated: ${why}` });
+      const talk = await raiseNow(kept.talks, open.id, { up: { ...seats,
+        material: () => `The page: ${why}` }, save: kept.save,
+      fact: `No further page will be generated: ${why}` });
       holdFor(ctx, talk);
       return talk.stands === true;
     },

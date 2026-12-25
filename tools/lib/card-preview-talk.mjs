@@ -9,6 +9,7 @@ import { dataOf, FORM, verdictOf } from './talk-say.mjs';
 import { heldOf } from './card-preview-paid.mjs';
 import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 export const READER = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -23,7 +24,7 @@ const facts = (paid) => paid.pictures.map((p, n) => {
       held.join('; ')})` : ''}`;
 }).join(' | ');
 const spent = (words) => `The reader holds: ${words}\nEvent: both paid `
-  + 'pictures are made and no third is bought. Answer in a few lines.';
+  + `pictures are made and no third is bought. ${holds('answer')}`;
 
 /** An empty answer is asked once more; a second stops the talk. The
  * check's faults go beside each task. */
@@ -51,6 +52,7 @@ export function talkCard(card, k, paid, d, remake) {
   return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
     channel: 'card-preview', opener: READER, answerer: MAKER,
     save: store.save, about: first.said,
+    material: () => JSON.stringify(fresh ?? first),
     fact: `held to the records: ${first.faults.join('; ')}`, act: null,
     again: async (words) => {
       fresh = await remake();

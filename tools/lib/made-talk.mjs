@@ -9,6 +9,7 @@ import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { settle, unsettled } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 export const HELD_FOR = 'held for the Account Manager';
 const MADE_ON_RULING = 'It was made again on the ruling.';
@@ -26,7 +27,7 @@ const NONE = 'it is held for the Account Manager and nothing more is '
   + 'bought.';
 
 // what a maker with no words yet is told: what did happen, never more
-const ASK = 'Answer the judge in a few lines.';
+const ASK = `Answer the judge. ${holds('answer')}`;
 const SPENT = `Event: no further make is bought. ${ASK}`;
 const AGAIN = `Event: It was made again. ${ASK}`;
 const SAME = 'Event: the sheet is unchanged, so nothing was made again. '
@@ -47,7 +48,7 @@ function ruledRemake(ctx, make, seats, reviewer) {
     if (!make.unread()) {
       if (!make.left()) return { nothing: true };
       try {
-        await make.again(`The ruling, which you follow: ${order}`);
+        await make.rebuy(`The ruling, which you follow: ${order}`);
       } catch (e) {
         return { nothing: true, why: e.message };
       }
@@ -61,8 +62,8 @@ function ruledRemake(ctx, make, seats, reviewer) {
 }
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
- * `make`: { left(), unread(), read(faults), made(), sheet(), again(points) }:
- * `again` buys a new version where one is left: { words, bought }, or null;
+ * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
+ * `rebuy` buys a new version where one is left: { words, bought }, or null;
  * `unread()` stays true, over runs, until `read` files the judge's verdict. */
 export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
@@ -79,7 +80,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     return v;
   });
   const again = async (points) => {
-    const got = await make.again(points);
+    const got = await make.rebuy(points);
     if (got?.words) return got.words;
     const what = got?.bought ? AGAIN : got ? SAME : SPENT;
     return put(maker, 'ack', `--- the judge holds ---\n${points}\n\n${what}`);
@@ -87,6 +88,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const act = ruledRemake(ctx, make, seats, reviewer);
   return settle(talks, {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
+    material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
     // a talk taken up keeps its question: a made thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again,

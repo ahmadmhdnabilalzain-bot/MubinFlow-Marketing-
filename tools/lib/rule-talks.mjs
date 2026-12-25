@@ -30,6 +30,7 @@ const idOf = (s) => `rule-read:${s.draft.id}`;
 const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save, handedOver: true,
+  material: () => s.draft.text,
   read: async () => LATER, again: async () => LATER,
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
@@ -115,7 +116,8 @@ export async function carryRead(o, s, mend, clear) {
       { draft: s.draft.text }, o.save);
     return good ? did : { nothing: true };
   };
-  await step(o, s, { act: Object.assign(act, { counted: true }) }, t.id);
+  const marked = Object.assign(act, { counted: true, free: true });
+  await step(o, s, { act: marked }, t.id);
 }
 
 export const openReads = (talks) => talkProblems(talks).length > 0;

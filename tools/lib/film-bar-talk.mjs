@@ -9,6 +9,7 @@ import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
 import { LATER, settle } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
+import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
 
 export const OPENER = 'creative-director';
@@ -76,6 +77,7 @@ function spec(a, talkId) {
     // the question and the hand-over are facts, nobody's speech
     event: 'answerer', about: `film ${film} compared with the bar`,
     handed: `film ${film}`, save,
+    material: () => fileWork(`film ${film}`, a.out),
     read: async () => {
       // the judge reads the film the makers changed, not this one again
       if (a.changed) return LATER;

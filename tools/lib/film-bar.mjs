@@ -58,7 +58,7 @@ export async function comparedWithBar({ out, id, dir, d, shots = [],
   const save = () => keepJson(path.join(dir, name), record);
   save();
   const fault = () => barFault(record, out, bar);
-  const said = await barTalk({ record, dir, id, bar, d, save, shots, fault,
+  const said = await barTalk({ record, out, dir, id, bar, d, save, shots, fault,
     held, changed: false });
   if (said.hold) throw said.hold;
   return said.remake ? { remake: true }

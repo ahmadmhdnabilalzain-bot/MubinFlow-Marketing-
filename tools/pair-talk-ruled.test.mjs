@@ -115,20 +115,27 @@ test('the one who asked reads the changed piece again', async (t) => {
   assert.equal(checks(s.asked).length, 1);
 });
 
-test('a changed piece that still loses stays held', async (t) => {
+test('the asker\'s no sends the work back once more', async (t) => {
   const s = await ruled(t);
   assert.equal((await s.run(lost(9, 'two'))).acted, undefined);
-  assert.equal((await s.run(win('three'))).acted, undefined);
+  assert.ok((await s.run(win('three'))).acted);
+});
+
+test('a changed piece that still loses twice stays held', async (t) => {
+  const s = await ruled(t);
+  assert.equal((await s.run(lost(9, 'two'))).acted, undefined);
+  assert.equal((await s.run(lost(9, 'three'))).acted, undefined);
   stopIfRuled(await s.run(win('four')));
   assert.equal(process.exitCode, 1);
   process.exitCode = 0;
 });
 
-test('the asker\'s no holds the piece for good', async (t) => {
+test('the asker\'s second no holds the piece for good', async (t) => {
   const s = await ruled(t, { asker: false });
-  assert.equal((await s.run(win('two'))).acted, undefined);
-  assert.equal((await s.run(win('three'))).acted, undefined);
-  assert.equal(checks(s.asked).length, 1);
+  for (const v of ['two', 'three', 'four', 'five']) {
+    assert.equal((await s.run(win(v))).acted, undefined);
+  }
+  assert.equal(checks(s.asked).length, 2);
 });
 
 test('a maker that refuses leaves the ruling open', async (t) => {
@@ -164,9 +171,10 @@ test('after a reopen the maker hears the words and the judge reads again',
     const answers = { asker: false };
     const s = await ruled(t, answers);
     assert.equal((await s.run(win('two'))).acted, undefined);
+    assert.equal((await s.run(win('three'))).acted, undefined);
     answers.asker = true;
     reopenHeld(s.file, 'Look once more.');
-    assert.ok((await s.run(win('three'))).acted);
+    assert.ok((await s.run(win('four'))).acted);
     assert.match(handed(s.asked).at(-1).task, /Look once more/);
     process.exitCode = 0;
   });

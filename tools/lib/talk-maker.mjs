@@ -34,7 +34,7 @@ export function newWords(talks, id, first, ask, check, save) {
       { work: h.words }, save)) return undefined;
     made = h.words;
     return made;
-  });
+  }, { free: true });
 }
 
 /** `talk` of a site that runs it itself: where it still holds the work,

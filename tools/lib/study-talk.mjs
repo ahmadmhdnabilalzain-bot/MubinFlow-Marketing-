@@ -8,10 +8,12 @@ import { onNewWork } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
+import { holds } from './talk-say.mjs';
 
 const VERDICT = 'Last, on a line of its own, say whether the reel sheets '
   + 'are enough to report from, or what the video reader must look at '
-  + 'again and why: SHEETS: {"settled":true|false,"words":"one line"}';
+  + 'again and why: SHEETS: {"settled":true|false,"words":"…"} '
+  + holds('approval', 'change');
 
 /** The report call and the verdict that closes it. */
 async function write(claude, task, stills) {
@@ -40,7 +42,7 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
     channel: 'study-sheet', opener: 'marketing-analyst',
     answerer: 'film-editor', event: 'answerer',
     about: `${parts.length} reel sheets handed over to report from`,
-    answer: material(), save, read,
+    answer: material(), material, save, read,
     again: async (why) => {
       parts = await sheets(why);
       return material();

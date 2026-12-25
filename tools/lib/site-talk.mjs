@@ -3,6 +3,7 @@
 // manager above both, and the record on the order file.
 import { seatRepaired } from './site-seat.mjs';
 import { RULE_ASK, HAVE_ASK, talkProblems } from './talks.mjs';
+import { holds } from './talk-say.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => typeof v === 'string' && v.trim() !== '';
@@ -57,8 +58,8 @@ export function readerOf(ctx, facts, { system, step }, pending) {
           answer: x.id === t.id ? answer : x.answer }));
       const said = await seatRepaired(ctx, { role: t.asker, step, facts,
         system: `${system} Answer one JSON object {"verdicts":[{"id",`
-          + '"settled":true|false,"words"}]}: `words` is one line, what you '
-          + 'accept or what is still open.',
+          + '"settled":true|false,"words"}]}. In each entry: '
+          + holds('approval', 'change'),
         task: JSON.stringify(items) }, verdictFaults(items));
       for (const i of items) {
         const v = said.verdicts.find((x) => x.id === i.id);

@@ -85,7 +85,8 @@ export async function confirmEdits(ctx, f, changes, check) {
     const t = await settle(talks, { id, channel: 'site-legal',
       opener: OPENER, answerer: ANSWERER, event: 'answerer',
       about: `Proposed edit of the ${c.page} legal text. Filed: ${c.from}`,
-      answer: c.to, read: async () => null, ...moves(c, id) });
+      answer: c.to, material: () => c.to, read: async () => null,
+      ...moves(c, id) });
     if (t.state !== 'confirmed') waiting.add(t.id);
   }
   const ask = readerOf(ctx, f, { system: ASK, step: 'talk-legal-read' },
@@ -96,7 +97,8 @@ export async function confirmEdits(ctx, f, changes, check) {
       out.push(c);
       continue;
     }
-    const t = await settle(talks, { id, read: ask, ...moves(c, id) });
+    const t = await settle(talks, { id, read: ask, material: () => c.to,
+      ...moves(c, id) });
     const open = talkProblems([t]);
     if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });

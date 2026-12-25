@@ -17,3 +17,8 @@ export const passes = (v) => v.outcome === 'pass'
 /** Every word the manager ruled, the answers to questions among them. */
 export const ruledText = (t) => [...new Set(t.turns
   .filter((x) => x.kind === 'ruling').map((x) => x.text))].join('\n');
+
+/** The asker's own readable "no" to ruled work: it sends the work back
+ * and holds nothing by itself. Silence is filed as an event, and holds. */
+export const askerNo = (t, x) => x.refusal === true && x.kind === 'again'
+  && x.by === t.asker;

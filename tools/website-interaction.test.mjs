@@ -73,8 +73,11 @@ test('planted: under 90 after the ruled rework: to our team', async (t) => {
   const rows = JSON.parse(fs.readFileSync(ctx.file)).approvals;
   assert.deepEqual(rows.map((r) => [r.kind, r.to]),
     [['held', 'account-manager']]);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
-    [...RULED, 'review']);
+  // the reviewer's no sends the free rework back; after two noes the
+  // manager answers once more, one rework follows, and no more
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3), [...RULED,
+    'review', 'adjust', 'review', 'rule', 'have', 'have', 'adjust',
+    'review']);
 });
 
 test('planted: the ruled rework passes and the plan goes on', async (t) => {
@@ -87,12 +90,33 @@ test('planted: the ruled rework passes and the plan goes on', async (t) => {
   assert.match(yes.text, /"score":92/);
 });
 
+const heldRows = (ctx) => (JSON.parse(fs.readFileSync(ctx.file)).approvals
+  ?? []).filter((r) => r.kind === 'held' && r.to === 'account-manager');
+
+test('planted: a remake that fails on the ruling holds with a row',
+  async (t) => {
+    const count = (calls) => calls.filter((c) => c.name === 'adjust').length;
+    const d = deps(list, { review: () => ({ score: 70, adjustments: [{
+      what: 'x', where: 'y', rule: 'z' }] }), adjust: (calls) => {
+      if (count(calls) > 2) throw new Error('interaction: the seat died');
+      return { ...planOf(), note: `take ${count(calls)}` };
+    } });
+    const { ctx } = scratch(t);
+    const got = await interactionStep(ctx, d);
+    assert.equal(got.ok, false);
+    assert.equal(heldRows(ctx).length, 1);
+  });
+
 test('planted: no new plan on the ruling is held, not acted', async (t) => {
   const d = under(false, 4);
-  const got = await interactionStep(scratch(t).ctx, d);
+  const { ctx } = scratch(t);
+  const got = await interactionStep(ctx, d);
+  assert.equal(heldRows(ctx).length, 1);
   assert.equal(got.ok, false);
   assert.match(got.message, /not acted on/);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3), RULED);
+  // both tries are used in this run
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
+    [...RULED, 'adjust']);
 });
 
 test('planted: the owner\'s hold keeps the plan from being final',

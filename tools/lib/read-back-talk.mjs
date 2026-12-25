@@ -61,7 +61,7 @@ export async function pageTalk(io, deps, state) {
     channel: 'read-back', opener: ASKER, answerer: io.seat,
     event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task}`,
-    handed: 'The page is written.', shown, say: sayOf(deps),
+    handed: 'The page is written.', shown, material: shown, say: sayOf(deps),
     save: hold, again,
     // only a page that changed meets a ruling against it
     act: onNewWork(() => state.got, async (order) => { await again(order); }),

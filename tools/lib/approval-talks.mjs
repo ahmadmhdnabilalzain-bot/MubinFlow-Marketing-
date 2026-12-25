@@ -4,9 +4,9 @@
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
+import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { LATER, settle, unsettled } from './talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -42,37 +42,16 @@ async function spoken(ask) {
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
-/** A consult ruled against the document: the maker reworks it on the whole
- * ruling and the one who asked reads the changed one; a no leaves the
- * ruling unmet. With no maker to rework it (`run.work` shows what stands)
- * the talk waits. */
-function remadeOn(run) {
-  if (!run.work) return async () => LATER;
-  const made = onNewWork(run.work, async (order, t) => {
-    await run.rework(run.artifact, [order], t.asker);
-  });
-  const read = async (t) => JSON.stringify(verdict(await run.ask({
-    kind: 'review', seat: t.asker, artifact: run.artifact,
-    positions: [...run.records, ...log(t)], consults: [],
-    closing: true })) ?? null);
-  return Object.assign(async (order, t) => {
-    const did = await made(order, t);
-    if (did === LATER || did.nothing) return did;
-    return await askerCheck(t, () => read(t), {}, run.save)
-      ? did : { nothing: true };
-  }, { counted: true });
-}
-
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
+  material: () => run.work?.() ?? run.artifact,
   read: async () => LATER, again: async () => LATER,
   rule: (now) => run.ask({ kind: 'rule', seat: now.ruler,
     artifact: run.artifact, positions: log(now) }),
   have: (who, now) => run.ask({ kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
-  ...over,
-  ...(t.channel === 'approval-consult' ? { act: remadeOn(run) } : {}) });
+  ...over });
 
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
   run.now);
@@ -82,6 +61,30 @@ const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
 export const openOf = (run, channel, seat) => heldTalks(run.talks,
   run.artifact).find((t) => t.channel === channel && t.asker === seat
   && t.state !== 'confirmed' && !t.id.includes(':up:'));
+
+const consults = (run, seat) => run.talks.filter((t) => t.channel
+  === 'approval-consult' && t.id.split(':')[1] === run.artifact
+  && t.asker === seat);
+
+/** How many of `seat`'s consults a ruling has closed. */
+export const decided = (run, seat) => consults(run, seat)
+  .filter((t) => t.ruler && t.state === 'confirmed').length;
+
+/** What a consult would only say again, or null. A matter that went up is
+ * not put to the colleague again: the same words stop, new ones go up. */
+export function ruledOn(run, seat, want) {
+  const mine = consults(run, seat);
+  const gone = mine.find((t) => t.to === want.seat && t.ruler);
+  if (!gone) {
+    const open = openOf(run, 'approval-consult', seat)?.to === want.seat;
+    return !open && run.asked.has(`${want.seat}\n${want.question}`)
+      ? { stop: true } : null;
+  }
+  const had = mine.some((t) => (t.to === want.seat || t.to === gone.ruler)
+    && (t.turns ?? []).some((x) => x.by === seat
+      && x.text === want.question));
+  return had || gone.ruler === seat ? { stop: true } : { up: gone.ruler };
+}
 
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
@@ -154,26 +157,40 @@ export async function answerOpen(run, t) {
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
 }
 
+/** The asker's reading of the piece the maker changed. */
+const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
+  kind: 'review', seat: t.asker, artifact: run.artifact,
+  positions: [...run.records, ...log(t)], consults: [],
+  closing: true })) ?? null);
+
 /** A ruling's words go to the rework. It is acted only where the work
  * is new and the maker then says so: `confirmed`, asked three times. */
 export function actOn(run, t) {
   let done = false;
-  const work = run.work ?? (() => null);
-  const act = onNewWork(work, async (order) => {
+  const maker = run.maker ?? t.to;
+  const act = onNewWork(run.work, async (order, now) => {
     await run.rework(run.artifact, [order], t.asker);
     const got = await spoken(async () => {
-      const r = await run.ask({ kind: 'answer', ruling: true, seat: t.to,
+      const r = await run.ask({ kind: 'answer', ruling: true, seat: maker,
         asker: t.asker, artifact: run.artifact, question: order });
       const words = String(r?.words ?? '').trim();
       return typeof r?.confirmed === 'boolean' && words
         && { confirmed: r.confirmed, words };
     });
     done = got?.confirmed === true;
-    return got?.words ?? '';
+    // words are filed under who said them, never under the answerer
+    if (maker === t.to || !got) return got?.words ?? '';
+    now.turns.push({ by: maker, kind: 'answer', text: got.words,
+      at: run.now() });
+    return '';
   });
   return step(run, t, { act: Object.assign(async (order, now) => {
     const got = await act(order, now);
-    return done ? got : { nothing: true, why: got?.why };
+    if (!done) return { nothing: true, why: got?.why };
+    // one who consulted reads the changed piece; a no leaves it unmet
+    return t.channel !== 'approval-consult'
+      || await askerCheck(now, () => changed(run, now), {}, run.save)
+      ? got : { nothing: true };
   }, { counted: true }) });
 }
 

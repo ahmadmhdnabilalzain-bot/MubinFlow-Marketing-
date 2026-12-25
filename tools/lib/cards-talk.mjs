@@ -8,13 +8,15 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './talk-say.mjs';
 
 const RANKER = 'graphic-designer';
 const RULING = ' stands true: the card is shown; stands false: it '
   + 'is dropped).';
 const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
   + 'writer\'s adjustment was refused by the code gates, so it is out. '
-  + 'Answer one JSON object: {"settled":true|false,"words":"one line"}.';
+  + 'Answer one JSON object: {"settled":true|false,"words":"…"}. '
+  + holds('approval', 'question');
 
 const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
   step: 'concept-talk', role: agent, service: 'website',
@@ -58,10 +60,12 @@ function talkOn({ state, mend, d, talks }, id, note) {
   // the writer's side is the card as it wrote it
   const answer = () => JSON.stringify(card());
   const role = d.writerOf(card()).role;
+  const up = doorSeats(door(d), RULING);
   return settleSoFar(talks, { id: `${d.job}/card-${id}`,
     channel: 'cards-review',
     opener: RANKER, answerer: role, about: note, handed: answer(),
-    read: async () => {
+    material: answer,
+    read: async (t) => {
       if (state.gone.has(id)) {
         return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
           system: 'You ranked concept cards. Answer JSON only.',
@@ -72,15 +76,18 @@ function talkOn({ state, mend, d, talks }, id, note) {
         throw new TalkWaits('the ranker did not score it');
       }
       const low = state.got.below.find((x) => x.id === id);
-      const up = passed(state).find((x) => x.card.id === id);
-      return { settled: !low,
-        words: low ? low.faults.join('; ') : JSON.stringify(up.scores) };
+      // below the mark, the ranker says its own no to every fault
+      if (low) {
+        return { settled: false, words: await up.holds(t, low.faults) };
+      }
+      const at = passed(state).find((x) => x.card.id === id);
+      return { settled: true, words: JSON.stringify(at.scores) };
     },
     again: async (words) => {
       await mend([id, words]);
       return { event: answer() };
     },
-    ...doorSeats(door(d), RULING),
+    ...up,
     act: null });
 }
 

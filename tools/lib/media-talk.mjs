@@ -3,6 +3,7 @@
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
 import { createHash } from 'node:crypto';
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -76,9 +77,13 @@ const takeOf = (media) => media.reduce((h, f) => h.update(
   fs.existsSync(f) ? fs.readFileSync(f) : ''), createHash('sha256'))
   .digest('hex');
 
+/** A talk's id as part of a file name: each ruling keeps its own files. */
+const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
+
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
-const newTake = (mark, a, say, review) => async (order, t) => {
+const newTake = (marks, a, say, review) => async (order, t) => {
+  const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
   const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
   if (now === seen) return LATER;
@@ -112,11 +117,12 @@ export async function mediaTalk({ a, text, returned, say }) {
   const talk = await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
+    material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, review)), save });
   holdFor(a, talk);
-  const asked = `${mark}-ask`;
+  const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }

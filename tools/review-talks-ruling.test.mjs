@@ -260,3 +260,44 @@ test('a page talk files no words under a seat that did not say them',
     assert.ok(talk.turns.some((x) => x.kind === 'event'
       && /^New \[build sha256:[0-9a-f]+\]\.$/.test(x.text)));
   });
+
+test('a second ruling on the step is not met by the take it was made on, '
+  + 'and gets its own ask', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-two-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const media = path.join(dir, 'a.png');
+  fs.writeFileSync(media, 'take one');
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+    role: 'creative-director', maker: 'film-editor', media: [media] };
+  let words = 'Show the shop.';
+  const say = async (_agent, { task }) => {
+    if (task.includes('"stands"')) return ruled(words, false);
+    if (task.includes('"settled"')) {
+      return JSON.stringify({ settled: true, words: 'I have looked.' });
+    }
+    if (task.startsWith('The manager ruled')) {
+      return `Ask made for: ${task.split('\n')[1]}`;
+    }
+    return had('I have it.');
+  };
+  const run = () => mediaTalk({ a, returned: true, say,
+    text: 'Judged.\nVerdict: returned' });
+  const toRuling = async () => {
+    let got;
+    for (let i = 0; i < 8 && !got?.line.includes(' stopped'); i += 1) {
+      got = await run();
+    }
+    return got;
+  };
+  await toRuling();
+  fs.writeFileSync(media, 'take two');
+  assert.ok((await run()).talk.acted);
+  words = 'Take the price off.';
+  const first = (await run()).talk.id;
+  const second = await toRuling();
+  assert.match(second.line, /Ask made for: Take the price off\./);
+  assert.doesNotMatch(second.line, /Ask made for: Show the shop/);
+  const again = await run();
+  assert.ok(!again.talk.acted, `untouched take closed ${first}`);
+  assert.match(reviewTalkFault(again.line), /stops the work/);
+});

@@ -7,10 +7,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { rowOn } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
-import { LATER, settle, TALK_CHARS } from './talks.mjs';
+import { LATER, settle } from './talks.mjs';
+import { holds } from './talk-say.mjs';
+
+// how much of one source document the task shows
+const SHOWN = 6000;
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -20,9 +25,9 @@ const CLIENT_GIVEN = new Set(['client-brief']);
 
 export const shown = (body) => {
   const text = JSON.stringify(body);
-  return text.length <= TALK_CHARS ? text
-    : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
-      + `characters, the first ${TALK_CHARS} shown]`;
+  return text.length <= SHOWN ? text
+    : `${text.slice(0, SHOWN)}\n[cut here: ${text.length} `
+      + `characters, the first ${SHOWN} shown]`;
 };
 
 async function sourceOf(w, at) {
@@ -47,8 +52,11 @@ export async function say(ctx, role, step, task) {
     ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, role, task);
 }
 
-function hold(ctx, artifact, why) {
+function hold(ctx, artifact, why, seat) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
+  // said for the Account Manager: the row the host tells them from
+  rowOn(ctx.order, { order: ctx.order.jobNumber,
+    matter: `used/${artifact}`, seat, why });
   ctx.save();
   return { hold: why };
 }
@@ -105,6 +113,7 @@ async function onOrder(ctx, agent, source, words) {
   if (talks.some((t) => t.id === handOver(source, agent))) return;
   return settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
+    material: () => source.text,
     about: `${source.at} was handed to ${agent}.`,
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
@@ -162,13 +171,12 @@ async function talked(ctx, agent, source, doubt) {
   const talk = await settle(talks, {
     id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,
-    about: doubt, save: ctx.save,
+    about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, now) => makerSays(ctx, source, now),
     read: async (t) => (disowned(t) ? LATER
       : verdictOf(await say(ctx, agent, 'used-read',
         `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
-        + 'true|false,"words":"one line: what you now take from it, or '
-        + 'what is still wrong"}.'))),
+        + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
     // a ruling waits for the source's writer (site-ruled.mjs)
     act: async () => LATER,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
@@ -183,20 +191,20 @@ async function talked(ctx, agent, source, doubt) {
 
 const BUILT = (artifact, document) => ({ head: `You built ${artifact}; `
   + 'it goes out in your name. Read it beside the documents it was built '
-  + 'from. For each say in one sentence of your own what you took from it',
+  + 'from. For each say in your own words, in full, what you took from it',
 own: ' Then say whether your own document says what they say.',
 mine: `## your ${artifact}\n${shown(document.body)}\n\n` });
 const BEFORE = (artifact) => ({ head: `You are about to build ${artifact} `
-  + 'from these drafts. For each say in one sentence of your own that you '
+  + 'from these drafts. For each say in your own words, in full, that you '
   + 'have it and what you take from it', own: '', mine: '' });
 
 /** `document` null: the work is not built yet. */
 const taskOf = (artifact, document, sources) => {
   const t = document ? BUILT(artifact, document) : BEFORE(artifact);
   return `${t.head}, or \`wrong\` true and what is wrong in it.${t.own} `
-    + 'Answer one JSON object: {"<name@version>":{"words":"one sentence",'
+    + 'Answer one JSON object: {"<name@version>":{"words":"…",'
     + '"wrong":false},"own":{"wrong":false,"words":"what is wrong in yours, '
-    + `if true"}}.\n\n${t.mine}${
+    + `if true"}}. ${holds('approval', 'change')}\n\n${t.mine}${
       sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
 };
 
@@ -210,17 +218,17 @@ export async function producerSays(ctx, artifact, agent, document,
   const tell = `for the Account Manager: ${agent}`;
   if (!got) {
     return hold(ctx, artifact, `${tell} gave no sentence on ${
-      names.join(', ')} in ${ASKINGS} askings (${artifact})`);
+      names.join(', ')} in ${ASKINGS} askings (${artifact})`, agent);
   }
   if (got.own.wrong) {
     return hold(ctx, artifact, `${tell} says its own ${artifact} is `
-      + `wrong: ${got.own.words}`);
+      + `wrong: ${got.own.words}`, agent);
   }
   const given = got.said.find((s, i) => s.wrong
     && CLIENT_GIVEN.has(sources[i].artifact));
   if (given) {
     return hold(ctx, artifact, `${tell} says a fact the client gave is `
-      + `wrong (${given.at}): ${given.words}`);
+      + `wrong (${given.at}): ${given.words}`, agent);
   }
   const rows = [];
   for (const [i, said] of got.said.entries()) {
@@ -234,7 +242,7 @@ export async function producerSays(ctx, artifact, agent, document,
       : await talked(ctx, agent, sources[i], doubt);
     if (why) {
       return hold(ctx, artifact, `${tell} may not build on ${said.at} `
-        + `(${doubt ?? said.words}); ${why}`);
+        + `(${doubt ?? said.words}); ${why}`, agent);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });

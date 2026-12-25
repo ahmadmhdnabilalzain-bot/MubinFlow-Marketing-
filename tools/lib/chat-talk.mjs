@@ -54,6 +54,7 @@ export async function replyTalk(o) {
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
+    material: () => text,
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
@@ -66,7 +67,7 @@ export async function replyTalk(o) {
       if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
         cfg.models.review, TALK_FORM.confirm, task),
       { ruling: order, reply: text }, save)) text = was;
-    }),
+    }, { free: true }),
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,

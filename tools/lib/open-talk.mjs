@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, whole }
+import { keepJson, readKept, FULL, settle, talkRules, TALK_CHARS, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -157,6 +157,8 @@ async function verdict(t, talk) {
 /** After three rounds: the manager rules, both say they have it. */
 const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   opener: talk.asker, answerer: talk.to, about: talk.question,
+  material: () => `The question: ${talk.question}\nThe answer so far: ${
+    list.find((x) => x.id === talk.id)?.answer ?? talk.answer ?? 'none'}`,
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, `Answer it. ${FULL}`)),
@@ -205,6 +207,11 @@ async function talkWith(t, ask) {
 /** Why a question cannot be put; null when it can. */
 function refusal(t, ask) {
   if (ask.to === t.seat.id) return 'you cannot ask yourself';
+  // the same words to the same colleague move nothing: no call is paid
+  const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
+    && x.to === ask.to
+    && x.question === ask.question.trim().slice(0, TALK_CHARS));
+  if (had) return `you asked that already and have ${ask.to}'s answer`;
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }

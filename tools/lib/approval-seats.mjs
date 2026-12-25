@@ -14,11 +14,17 @@ const ACTIONS = ['judge:strategy'];
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
   + '"question":"..."}}. "consult" is only for verdict consult. "reasons" '
-  + 'is never empty: say why in your own words, on an approve too.';
+  + 'is never empty: say why in your own words, on an approve too. Give '
+  + 'your whole list in one go: every matter you have on this piece. A '
+  + 'piece that has not changed since you read it takes no further matter.';
+const SAME = 'Reply with JSON only: {"same":true|false,"which":<the number '
+  + 'of the ruling, when same>,"words":"<your own words>"}.';
 const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}. "reasons" is never empty: your own words.';
 const SAY = 'Reply with JSON only: {"words":"<one or two plain '
   + 'sentences>"}.';
+const REMADE = 'Reply with JSON only: {"words":"<the whole changed '
+  + 'document>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'
   + '"<what you now do, or what is still open>"}.';
 
@@ -32,6 +38,12 @@ const TALK = {
       i.seat}: ${i.question}. Answer what is open.`, SAY]),
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
     + `${i.decision}. Does it settle your matter?`, CONFIRM],
+  remake: (i) => [`You are ${i.seat}. You made ${i.artifact}. The manager `
+    + `ruled on it: ${i.question} Give the whole document, changed as `
+    + 'ruled.', REMADE],
+  same: (i) => [`You are ${i.seat}. You ruled on ${i.artifact}; the rulings `
+    + `are below. ${i.asker} now brings: ${i.question} By its meaning, not `
+    + 'its words, is this a matter you have already ruled on?', SAME],
   rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
     + `on ${i.artifact} after three rounds. Give your ruling.`, RULE_ASK],
   have: (i) => [`You are ${i.seat}. The ruling on ${i.artifact} is above. `

@@ -119,6 +119,19 @@ test('a returner who does not take the new version holds it', async () => {
   assert.match(r.out, /did not take the work on the ruling/);
 });
 
+const dies = () => () => { throw new Error('the line dropped'); };
+
+test('a run lost at the asker: the filed version is asked about, not made',
+  async () => {
+    const [a, b] = await play('ruled-die',
+      (o) => [...toRuling(o), anew(o, 5), dies()],
+      () => [signs('demo-bakery', 'client-brief', 'pass', 5), answer(true)]);
+    assert.ok(!a.talk.acted, a.out);
+    assert.equal(told(b), 0, 'the maker is not asked again');
+    assert.ok(b.talk.acted, b.out);
+    assert.deepEqual(talkProblems([b.talk]), []);
+  });
+
 const sendBack = () => says('VERDICT: returned\nSCORE: 40/100\nToo thin.');
 /** `make business-read` twice: three returns, then a fourth on which the
  * manager rules against the read, then `after`. */
