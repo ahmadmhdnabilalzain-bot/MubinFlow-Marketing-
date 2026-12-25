@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0ff084de2f",
+   "hash":"h0ff084de2f",
    "tags":[
    "reads","film","gemini","note","record","calling","client's","limits"
   ],"sections":[
@@ -15,7 +15,7 @@
   ]},
   {"file":
    "boundaries.md",
-   "hash":"883202c841",
+   "hash":"h883202c841",
    "tags":[
    "arabic","claude","films","gemini","cropped","goes","muse","note"
   ],"sections":[
@@ -25,7 +25,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"c92e4a7b0d",
+   "hash":"hc92e4a7b0d",
    "tags":[
    "retry","limit","project","blocked","model","errors","image","billing"
   ],"sections":[
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "figures-in-code.md",
-   "hash":"3c1ba43021",
+   "hash":"h3c1ba43021",
    "tags":[
    "note","code","figures","measures","question","times","boundaries",
    "check"
@@ -54,7 +54,7 @@
   ]},
   {"file":
    "files-api.md",
-   "hash":"b16548b5e9",
+   "hash":"hb16548b5e9",
    "tags":[
    "files","upload","pages","video","hours","inline","request","read"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "interactions-api.md",
-   "hash":"ef144e9798",
+   "hash":"hef144e9798",
    "tags":[
    "interactions","models","call","output","store","type","read","true"
   ],"sections":[
@@ -85,7 +85,7 @@
   ]},
   {"file":
    "long-media.md",
-   "hash":"ef27887fb9",
+   "hash":"hef27887fb9",
    "tags":[
    "token","hour","long","video","second","audio","pages","film"
   ],"sections":[
@@ -100,7 +100,7 @@
   ]},
   {"file":
    "note-recipe.md",
-   "hash":"0eed75085d",
+   "hash":"h0eed75085d",
    "tags":[
    "note","film","figures","judgment","sections","time","call","claude"
   ],"sections":[
@@ -112,7 +112,7 @@
   ]},
   {"file":
    "platform-map.md",
-   "hash":"c1fce56a95",
+   "hash":"hc1fce56a95",
    "tags":[
    "model","carbon","default","gemini","gemini-3","hydrogen","neon",
    "output"
@@ -129,7 +129,7 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"4a92eee675",
+   "hash":"h4a92eee675",
    "tags":[
    "note","film","file","unchanged","client","figures","kept","stored"
   ],"sections":[
@@ -140,7 +140,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"802ed9a6c6",
+   "hash":"h802ed9a6c6",
    "tags":[
    "google","docs","tier","supports","https","retrieved","published",
    "publisher"
@@ -191,7 +191,7 @@
   ]},
   {"file":
    "synthid.md",
-   "hash":"b41568a07b",
+   "hash":"hb41568a07b",
    "tags":[
    "marks","generated","file","check","client","made","records","cannot"
   ],"sections":[
@@ -208,7 +208,7 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"e3b291f6ba",
+   "hash":"he3b291f6ba",
    "tags":[
    "client","generated","google","content","data","client's","read",
    "record"
@@ -226,7 +226,7 @@
   ]},
   {"file":
    "thinking-and-output.md",
-   "hash":"a93dc48924",
+   "hash":"ha93dc48924",
    "tags":[
    "tokens","thinking","levels","output","model","cost","answer",
    "default"
@@ -242,7 +242,7 @@
   ]},
   {"file":
    "viewer-method.md",
-   "hash":"deb58601dd",
+   "hash":"hdeb58601dd",
    "tags":[
    "answer","film","judgment","model","viewer","question","confidence",
    "times"
@@ -257,7 +257,7 @@
   ]},
   {"file":
    "watch-and-hear.md",
-   "hash":"0f08af4c34",
+   "hash":"h0f08af4c34",
    "tags":[
    "film","high","read","pages","tokens","medium","resolution","audio"
   ],"sections":[

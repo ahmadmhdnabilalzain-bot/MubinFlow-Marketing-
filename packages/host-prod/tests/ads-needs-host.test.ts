@@ -61,7 +61,7 @@ describe("the till and our connections", () => {
       "reddit", "snapchat", "tiktok", "x"]);
     await forms.save(CLIENT, "o-1", fields(["meta", "google"]));
     expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
-      .toBe("Google: not available yet. Untick it to go on");
+      .toBe("Google Search: not available yet. Untick it to go on");
   });
   it("refuses a saved form that lacks an answer now asked", async () => {
     const { h, forms } = await world(true);

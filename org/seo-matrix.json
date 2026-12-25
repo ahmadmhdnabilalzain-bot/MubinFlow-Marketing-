@@ -279,11 +279,6 @@
      "kind": "pack",
      "path": "skills/seo-specialist/playbooks/link-building.md",
      "needle": "link"
-    },
-    {
-     "kind": "pack",
-     "path": "skills/seo-specialist/playbooks/digital-pr-data-studies.md",
-     "needle": "PR"
     }
    ]
   },
@@ -536,7 +531,7 @@
    "ours": [
     {
      "kind": "pack",
-     "path": "skills/cro-specialist/SKILL.md",
+     "path": "skills/web-developer/playbooks/landing-page-build.md",
      "needle": "landing"
     }
    ]

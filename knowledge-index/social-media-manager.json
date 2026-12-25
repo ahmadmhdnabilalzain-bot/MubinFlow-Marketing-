@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a2a3e2fae4",
+   "hash":"ha2a3e2fae4",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
    "idea"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"912f2dc0ff",
+   "hash":"h912f2dc0ff",
    "tags":[
    "orders","rounds","terms","work","client","never","hours","refund"
   ],"sections":[
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ca7f3ba83a",
+   "hash":"hca7f3ba83a",
    "tags":[
    "supports","published","tiers","retrieved","title","https","publisher",
    "linkedin"
@@ -308,7 +308,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d053ef7c84",
+   "hash":"hd053ef7c84",
    "tags":[
    "posts","read","tools","reports","page","limits","account","instagram"
   ],"sections":[
@@ -328,7 +328,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"ff9181d306",
+   "hash":"hff9181d306",
    "tags":[
    "compliance","pack","posting","read","check","content","dates",
    "working"
@@ -350,7 +350,7 @@
  {"dir":"checklists","files":[
   {"file":
    "calendar-review.md",
-   "hash":"ec5d201233",
+   "hash":"hec5d201233",
    "tags":[
    "post","case","every","name","hook","calendar","date","header"
   ],"sections":[
@@ -362,7 +362,7 @@
   ]},
   {"file":
    "pre-publish.md",
-   "hash":"4e7c5c7500",
+   "hash":"h4e7c5c7500",
    "tags":[
    "post","approved","content","live","matches","right","approvals",
    "check"
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"3055ed102d",
+   "hash":"h3055ed102d",
    "tags":[
    "weekly","posts","verdict","every","metric","report","account","angle"
   ],"sections":[
@@ -387,7 +387,7 @@
   ]},
   {"file":
    "review-win-plan.md",
-   "hash":"97698a6bec",
+   "hash":"h97698a6bec",
    "tags":[
    "client","document","figure","line","social","failure","leader",
    "marks"
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "video-brief-review.md",
-   "hash":"7d70a5497d",
+   "hash":"h7d70a5497d",
    "tags":[
    "first","hook","brief","every","film","frame","list","planned"
   ],"sections":[
@@ -410,7 +410,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-social-sahaab.md",
-   "hash":"f4caf12b74",
+   "hash":"hf4caf12b74",
    "tags":[
    "posts","read","bookings","profile","arabic","counts","evidence",
    "grade"
@@ -428,7 +428,7 @@
   ]},
   {"file":
    "content-calendar-rimal.md",
-   "hash":"de67eeee88",
+   "hash":"hde67eeee88",
    "tags":[
    "date","posts","roast","instagram","idea","full","gifting","action"
   ],"sections":[
@@ -446,7 +446,7 @@
   ]},
   {"file":
    "crisis-holding-pair-zaitoon.md",
-   "hash":"022f1d3809",
+   "hash":"h022f1d3809",
    "tags":[
    "kitchen","owner","pair","release","reply","agent","counsel","level"
   ],"sections":[
@@ -460,7 +460,7 @@
   ]},
   {"file":
    "crisis-tharwa.md",
-   "hash":"272e3b1fd4",
+   "hash":"h272e3b1fd4",
    "tags":[
    "rule","post","correct","date","account","hessa","change","checked"
   ],"sections":[
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "launch-sequence-ward-ember.md",
-   "hash":"6795548439",
+   "hash":"h6795548439",
    "tags":[
    "client","minus","final","reel","first","founder","window","candles"
   ],"sections":[
@@ -490,7 +490,7 @@
   ]},
   {"file":
    "publishing-log-daleel.md",
-   "hash":"8db0ef34c4",
+   "hash":"h8db0ef34c4",
    "tags":[
    "publishing","checks","client","dispatcher","instagram","link",
    "mariam","release"
@@ -507,7 +507,7 @@
   ]},
   {"file":
    "ramadan-eid-pairs-habbat.md",
-   "hash":"0ccf835f4c",
+   "hash":"h0ccf835f4c",
    "tags":[
    "march","monday","dispatch","last","make","tuesday","week","arrives"
   ],"sections":[
@@ -520,7 +520,7 @@
   ]},
   {"file":
    "social-report-daleel.md",
-   "hash":"48c62b6022",
+   "hash":"h48c62b6022",
    "tags":[
    "reach","reel","facebook","week","instagram","owner","posts","tiktok"
   ],"sections":[
@@ -536,7 +536,7 @@
   ]},
   {"file":
    "social-study-mahd.md",
-   "hash":"a8f125e7a6",
+   "hash":"ha8f125e7a6",
    "tags":[
    "rivals","posts","arabic","read","reels","client","video","captions"
   ],"sections":[
@@ -551,7 +551,7 @@
   ]},
   {"file":
    "video-brief-sahaab.md",
-   "hash":"533156e44b",
+   "hash":"h533156e44b",
    "tags":[
    "reem","seconds","caption","card","frames","hook","story","arabic"
   ],"sections":[
@@ -571,7 +571,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-production.md",
-   "hash":"2c79ceeee7",
+   "hash":"h2c79ceeee7",
    "tags":[
    "generation","tools","clips","production","agent","arabic","checks",
    "voice"
@@ -587,7 +587,7 @@
   ]},
   {"file":
    "ai-prompt-cards-social.md",
-   "hash":"42141075a6",
+   "hash":"h42141075a6",
    "tags":[
    "cards","posts","model","reaches","three","best","give","label"
   ],"sections":[
@@ -604,7 +604,7 @@
   ]},
   {"file":
    "angle-log.md",
-   "hash":"2efa857ebe",
+   "hash":"h2efa857ebe",
    "tags":[
    "angle","post","lost","entry","read","reason","hook","median"
   ],"sections":[
@@ -624,7 +624,7 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"f7f872a70f",
+   "hash":"hf7f872a70f",
    "tags":[
    "posting","limits","read","replying","messaging","page","automation",
    "comments"
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "arabic-register.md",
-   "hash":"b871059260",
+   "hash":"hb871059260",
    "tags":[
    "arabic","platform","page","copy","dialect","latin","letters",
    "register"
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "best-time-to-post.md",
-   "hash":"b839c0e174",
+   "hash":"hb839c0e174",
    "tags":[
    "post","slots","account","test","time","median","friday","lift"
   ],"sections":[
@@ -670,7 +670,7 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"9bcc432339",
+   "hash":"h9bcc432339",
    "tags":[
    "language","posting","arabic","client","caption","audience","both",
    "platform"
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "brand-safety.md",
-   "hash":"8bbc71bfaa",
+   "hash":"h8bbc71bfaa",
    "tags":[
    "content","consent","posts","generated","labels","paid","person",
    "real"
@@ -707,7 +707,7 @@
   ]},
   {"file":
    "campaign-idea.md",
-   "hash":"c0e0f767da",
+   "hash":"hc0e0f767da",
    "tags":[
    "idea","social","taste","first","campaign","library","line","posts"
   ],"sections":[
@@ -725,7 +725,7 @@
   ]},
   {"file":
    "content-matrix.md",
-   "hash":"66a963dc0b",
+   "hash":"h66a963dc0b",
    "tags":[
    "pillars","reach","formats","posts","three","cell","order","series"
   ],"sections":[
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "crisis-severity.md",
-   "hash":"948c4447f7",
+   "hash":"h948c4447f7",
    "tags":[
    "level","post","client","rating","replies","account","comments",
    "times"
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "dm-platform-limits.md",
-   "hash":"0f8a456ccd",
+   "hash":"h0f8a456ccd",
    "tags":[
    "reply","comment","person","messages","instagram","hours","reading",
    "s41021"
@@ -778,7 +778,7 @@
   ]},
   {"file":
    "engagement-tactics.md",
-   "hash":"758f4b5c03",
+   "hash":"h758f4b5c03",
    "tags":[
    "posts","engagement","limits","replies","comments","answer","question",
    "saves"
@@ -796,7 +796,7 @@
   ]},
   {"file":
    "format-by-kpi.md",
-   "hash":"b859ff5997",
+   "hash":"hb859ff5997",
    "tags":[
    "reels","carousels","reach","post","first","format","survey","slide"
   ],"sections":[
@@ -813,7 +813,7 @@
   ]},
   {"file":
    "funnel-content.md",
-   "hash":"515caba9bd",
+   "hash":"h515caba9bd",
    "tags":[
    "posts","reach","action","trust","content","sales","audience","client"
   ],"sections":[
@@ -831,7 +831,7 @@
   ]},
   {"file":
    "hashtags-and-keywords.md",
-   "hash":"2e7ebdc7aa",
+   "hash":"h2e7ebdc7aa",
    "tags":[
    "tags","arabic","caption","post","keywords","spelling","three",
    "variants"
@@ -850,7 +850,7 @@
   ]},
   {"file":
    "hooks.md",
-   "hash":"7b9258b005",
+   "hash":"h7b9258b005",
    "tags":[
    "hooks","first","post","case","open","creative","judgment","list"
   ],"sections":[
@@ -868,7 +868,7 @@
   ]},
   {"file":
    "idea-tests-and-results-note.md",
-   "hash":"d68b283b5e",
+   "hash":"hd68b283b5e",
    "tags":[
    "results","note","idea","words","baseline","business","series",
    "strong"
@@ -887,7 +887,7 @@
   ]},
   {"file":
    "launch-sequence.md",
-   "hash":"85665d941f",
+   "hash":"h85665d941f",
    "tags":[
    "minus","posted","first","launch","product","cent","release","claims"
   ],"sections":[
@@ -909,7 +909,7 @@
   ]},
   {"file":
    "localisation.md",
-   "hash":"1285f02355",
+   "hash":"h1285f02355",
    "tags":[
    "arabic","variants","same","english","offer","hook","language",
    "posting"
@@ -926,7 +926,7 @@
   ]},
   {"file":
    "proof-and-holdout.md",
-   "hash":"7708a0d493",
+   "hash":"h7708a0d493",
    "tags":[
    "weeks","test","area","control","lift","group","work","cent"
   ],"sections":[
@@ -944,7 +944,7 @@
   ]},
   {"file":
    "ranking-signals.md",
-   "hash":"6c3a5f57d4",
+   "hash":"h6c3a5f57d4",
    "tags":[
    "post","platforms","claims","page","read","test","account","content"
   ],"sections":[
@@ -961,7 +961,7 @@
   ]},
   {"file":
    "reels-scorecard.md",
-   "hash":"9fb997cbb3",
+   "hash":"h9fb997cbb3",
    "tags":[
    "reels","time","watch","like","send","rate","reach","read"
   ],"sections":[
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "rejected-tactics.md",
-   "hash":"b3b7bef27d",
+   "hash":"hb3b7bef27d",
    "tags":[
    "engagement","replace","s160","comment","spam","follow","followers",
    "growth"
@@ -990,7 +990,7 @@
   ]},
   {"file":
    "repurposing.md",
-   "hash":"a6a48ea2f4",
+   "hash":"ha6a48ea2f4",
    "tags":[
    "platform","post","caption","cover","same","account","content","every"
   ],"sections":[
@@ -1007,7 +1007,7 @@
   ]},
   {"file":
    "response-matrix.md",
-   "hash":"1d3f39a549",
+   "hash":"h1d3f39a549",
    "tags":[
    "replies","answers","hour","levels","publicly","comment","hide",
    "matrix"
@@ -1026,7 +1026,7 @@
   ]},
   {"file":
    "retention-analytics.md",
-   "hash":"bf97523141",
+   "hash":"hbf97523141",
    "tags":[
    "post","step","reading","audience","hook","median","view","link"
   ],"sections":[
@@ -1044,7 +1044,7 @@
   ]},
   {"file":
    "retention-engineering.md",
-   "hash":"dd2937ea3e",
+   "hash":"hdd2937ea3e",
    "tags":[
    "first","reading","seconds","hook","sound","captions","frame","line"
   ],"sections":[
@@ -1061,7 +1061,7 @@
   ]},
   {"file":
    "series.md",
-   "hash":"21d5f7a0bc",
+   "hash":"h21d5f7a0bc",
    "tags":[
    "series","social","library","taste","episode","verdict","episodes",
    "first"
@@ -1081,7 +1081,7 @@
   ]},
   {"file":
    "setting-labels.md",
-   "hash":"3650222489",
+   "hash":"h3650222489",
    "tags":[
    "brand","content","scripts","toggle","label","menu","quality","s39603"
   ],"sections":[
@@ -1089,7 +1089,7 @@
   ]},
   {"file":
    "site-coverage.md",
-   "hash":"3506619ecb",
+   "hash":"h3506619ecb",
    "tags":[
    "reads","pages","site","assessment","coverage","every","host","kind"
   ],"sections":[
@@ -1097,7 +1097,7 @@
   ]},
   {"file":
    "social-metrics.md",
-   "hash":"32805a1c9d",
+   "hash":"h32805a1c9d",
    "tags":[
    "post","views","definitions","follower","report","metrics","reach",
    "change"
@@ -1120,7 +1120,7 @@
   ]},
   {"file":
    "social-seo.md",
-   "hash":"2e61216510",
+   "hash":"h2e61216510",
    "tags":[
    "terms","post","search","arabic","keyword","caption","ranking",
    "accounts"
@@ -1137,7 +1137,7 @@
   ]},
   {"file":
    "sonic-branding.md",
-   "hash":"2d1ebf5ddb",
+   "hash":"h2d1ebf5ddb",
    "tags":[
    "tracks","music","voice","licence","checks","sound","account",
    "business"
@@ -1152,7 +1152,7 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"270f70a62a",
+   "hash":"h270f70a62a",
    "tags":[
    "drafts","editor","expert","posts","client","staff","accounts","label"
   ],"sections":[
@@ -1167,7 +1167,7 @@
   ]},
   {"file":
    "studied-social.md",
-   "hash":"7008802795",
+   "hash":"h7008802795",
    "tags":[
    "patterns","work","price","study","idea","index","results","colour"
   ],"sections":[
@@ -1188,7 +1188,7 @@
   ]},
   {"file":
    "trend-forecasting.md",
-   "hash":"39ac3eec4a",
+   "hash":"h39ac3eec4a",
    "tags":[
    "trend","account","skip","client","joins","peaks","weekly","sound"
   ],"sections":[
@@ -1206,7 +1206,7 @@
   ]},
   {"file":
    "vertical-cutdowns.md",
-   "hash":"b75b90f6ae",
+   "hash":"hb75b90f6ae",
    "tags":[
    "reels","story","caption","cover","rate","frame","instagram","safe"
   ],"sections":[
@@ -1221,7 +1221,7 @@
  {"dir":"library/f3","files":[
   {"file":
    "accessibility-settings.md",
-   "hash":"c896b3b11d",
+   "hash":"hc896b3b11d",
    "tags":[
    "text","caption","file","read","rule","video","image","flash"
   ],"sections":[
@@ -1234,7 +1234,7 @@
   ]},
   {"file":
    "audio-clips.md",
-   "hash":"00c06039a6",
+   "hash":"h00c06039a6",
    "tags":[
    "clips","speaker","talk","captions","platform","audio","fits","line"
   ],"sections":[
@@ -1252,7 +1252,7 @@
   ]},
   {"file":
    "build-platform-presence.md",
-   "hash":"d2b790f295",
+   "hash":"hd2b790f295",
    "tags":[
    "platform","brief","file","client","facts","pilot","access","account"
   ],"sections":[
@@ -1269,7 +1269,7 @@
   ]},
   {"file":
    "caption-rules.md",
-   "hash":"2fc38004b7",
+   "hash":"h2fc38004b7",
    "tags":[
    "caption","rules","line","first","breaks","fits","post","trap"
   ],"sections":[
@@ -1283,7 +1283,7 @@
   ]},
   {"file":
    "craft-a-short-post.md",
-   "hash":"6df7493270",
+   "hash":"h6df7493270",
    "tags":[
    "caption","beat","clip","model","text","sheet","check","flag"
   ],"sections":[
@@ -1298,7 +1298,7 @@
   ]},
   {"file":
    "craft-fanar-optics.md",
-   "hash":"2182623734",
+   "hash":"h2182623734",
    "tags":[
    "step","clip","caption","question","screen","book","child's",
    "optometrist"
@@ -1317,7 +1317,7 @@
   ]},
   {"file":
    "humour-and-memes.md",
-   "hash":"654993692b",
+   "hash":"h654993692b",
    "tags":[
    "joke","brand","brand's","fits","format","playbooks","rule","template"
   ],"sections":[
@@ -1331,7 +1331,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e0c3c074aa",
+   "hash":"he0c3c074aa",
    "tags":[
    "read","posts","platform","caption","depth","script","clips","craft"
   ],"sections":[
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "meta-business-suite-map.md",
-   "hash":"09a7ba60e0",
+   "hash":"h09a7ba60e0",
    "tags":[
    "access","business","agency","account","full","partner","portfolio",
    "person"
@@ -1358,7 +1358,7 @@
   ]},
   {"file":
    "pacing-models.md",
-   "hash":"3688896ecd",
+   "hash":"h3688896ecd",
    "tags":[
    "seconds","beat","fits","rules","starting","depart","frameworks",
    "hooks"
@@ -1374,7 +1374,7 @@
   ]},
   {"file":
    "platform-linkedin-depth.md",
-   "hash":"af714251c1",
+   "hash":"haf714251c1",
    "tags":[
    "pages","posts","read","admin","clients","roles","because","deck"
   ],"sections":[
@@ -1388,7 +1388,7 @@
   ]},
   {"file":
    "platform-x-depth.md",
-   "hash":"5bedda2aca",
+   "hash":"h5bedda2aca",
    "tags":[
    "posts","communities","lists","rules","accounts","public","clips",
    "lives"
@@ -1402,7 +1402,7 @@
   ]},
   {"file":
    "presence-zahra-kitchen.md",
-   "hash":"7228627195",
+   "hash":"h7228627195",
    "tags":[
    "weekly","group","step","zahra","orders","rules","account","client"
   ],"sections":[
@@ -1420,7 +1420,7 @@
   ]},
   {"file":
    "story-arcs.md",
-   "hash":"f3dda0288f",
+   "hash":"hf3dda0288f",
    "tags":[
    "rule","depart","fits","posts","start","trap","beats","obstacle"
   ],"sections":[
@@ -1435,7 +1435,7 @@
  {"dir":"library/j2","files":[
   {"file":
    "budget-split.md",
-   "hash":"453dec93f3",
+   "hash":"h453dec93f3",
    "tags":[
    "split","paid","brand","organic","starting","quarter","boost",
    "buckets"
@@ -1451,7 +1451,7 @@
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"f8e1aea3a4",
+   "hash":"hf8e1aea3a4",
    "tags":[
    "assets","brand","colour","fame","category","uniqueness","audit",
    "feed"
@@ -1466,7 +1466,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"43e8773829",
+   "hash":"h43e8773829",
    "tags":[
    "read","plan","yearly","layer","sources","strategy","across","budget"
   ],"sections":[
@@ -1477,7 +1477,7 @@
   ]},
   {"file":
    "kpi-tree.md",
-   "hash":"65268f4293",
+   "hash":"h65268f4293",
    "tags":[
    "tree","levels","outcome","booked","client","started","behaviour",
    "fits"
@@ -1492,7 +1492,7 @@
   ]},
   {"file":
    "new-platform-test.md",
-   "hash":"f1a7757ec9",
+   "hash":"hf1a7757ec9",
    "tags":[
    "platform","gates","date","watches","client","enter","fail","hours"
   ],"sections":[
@@ -1509,7 +1509,7 @@
   ]},
   {"file":
    "plan-the-strategy-layer.md",
-   "hash":"cea4b787f5",
+   "hash":"hcea4b787f5",
    "tags":[
    "plan","arrow","done","split","tree","year","budget","bursts"
   ],"sections":[
@@ -1524,7 +1524,7 @@
   ]},
   {"file":
    "voice-chart.md",
-   "hash":"a1bd17f57a",
+   "hash":"ha1bd17f57a",
    "tags":[
    "platform","brand","chart","humour","lines","arabic","band","sample"
   ],"sections":[
@@ -1541,7 +1541,7 @@
   ]},
   {"file":
    "yearly-arc.md",
-   "hash":"1eb43a8f17",
+   "hash":"h1eb43a8f17",
    "tags":[
    "burst","base","month","weeks","yearly","sales","dates","four"
   ],"sections":[
@@ -1558,7 +1558,7 @@
   ]},
   {"file":
    "yearly-plan-qamar-gifts.md",
-   "hash":"0c1d94bd56",
+   "hash":"h0c1d94bd56",
    "tags":[
    "bursts","gifts","tested","weeks","orders","base","shop","yearly"
   ],"sections":[
@@ -1576,7 +1576,7 @@
  {"dir":"library/m6","files":[
   {"file":
    "account-recovery.md",
-   "hash":"7b6c0b4f0d",
+   "hash":"h7b6c0b4f0d",
    "tags":[
    "account","admin","emails","roles","access","client","recovery","code"
   ],"sections":[
@@ -1594,7 +1594,7 @@
   ]},
   {"file":
    "accounts-handover-dar-clinic.md",
-   "hash":"5cfc0b1fd7",
+   "hash":"h5cfc0b1fd7",
    "tags":[
    "admins","agency","clinic","hand-over","post","roles","accounts",
    "asset"
@@ -1605,7 +1605,7 @@
   ]},
   {"file":
    "audience-model.md",
-   "hash":"cb09c79fdb",
+   "hash":"hcb09c79fdb",
    "tags":[
    "audience","platform","language","account","panel","comments","fits",
    "followers"
@@ -1620,7 +1620,7 @@
   ]},
   {"file":
    "capacity-model.md",
-   "hash":"a948c1e8f3",
+   "hash":"ha948c1e8f3",
    "tags":[
    "hours","week","client","start","team","capacity","cent","counts"
   ],"sections":[
@@ -1635,7 +1635,7 @@
   ]},
   {"file":
    "choose-route-and-format.md",
-   "hash":"66db2ca931",
+   "hash":"h66db2ca931",
    "tags":[
    "fits","misfit","organic","format","route","paid","carousel","series"
   ],"sections":[
@@ -1649,7 +1649,7 @@
   ]},
   {"file":
    "inbox-suites-and-care-handoff.md",
-   "hash":"1c904a3d54",
+   "hash":"h1c904a3d54",
    "tags":[
    "inbox","client","reply","sheet","owner","first","hand-off","social"
   ],"sections":[
@@ -1666,7 +1666,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1ebc90ec29",
+   "hash":"h1ebc90ec29",
    "tags":[
    "read","account","script","sources","audience","capacity","examples",
    "format"
@@ -1678,7 +1678,7 @@
   ]},
   {"file":
    "insights-catalogue.md",
-   "hash":"7d60295fc3",
+   "hash":"h7d60295fc3",
    "tags":[
    "panel","view","reading","insights","page","need","post","traps"
   ],"sections":[
@@ -1692,7 +1692,7 @@
   ]},
   {"file":
    "mobile-editing-and-link-tools.md",
-   "hash":"997fa1f13a",
+   "hash":"h997fa1f13a",
    "tags":[
    "read","editing","licence","tools","arabic","editor","pages","master"
   ],"sections":[
@@ -1711,7 +1711,7 @@
   ]},
   {"file":
    "sector-approvals.md",
-   "hash":"38b01965d3",
+   "hash":"h38b01965d3",
    "tags":[
    "approvals","regulator","claim","chain","compliance","record",
    "calendar","client"
@@ -1726,7 +1726,7 @@
   ]},
   {"file":
    "secure-and-hand-over-accounts.md",
-   "hash":"7311e9d041",
+   "hash":"h7311e9d041",
    "tags":[
    "admins","agency","client","recovery","roles","accounts","hand-over",
    "sheet"
@@ -1745,7 +1745,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "assess-new-client.md",
-   "hash":"86ca583098",
+   "hash":"h86ca583098",
    "tags":[
    "post","read","count","profile","links","look","client","client's"
   ],"sections":[
@@ -1772,7 +1772,7 @@
   ]},
   {"file":
    "boost-handoff.md",
-   "hash":"57ef4d45a8",
+   "hash":"h57ef4d45a8",
    "tags":[
    "paid","boost","trigger","posts","days","jobs","weekly","client"
   ],"sections":[
@@ -1789,7 +1789,7 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"9d9510d095",
+   "hash":"h9d9510d095",
    "tags":[
    "never","arabic","question","posting","price","promise","asks","first"
   ],"sections":[
@@ -1809,7 +1809,7 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"9bb5f0f63d",
+   "hash":"h9bb5f0f63d",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
@@ -1845,7 +1845,7 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"b2cef0e499",
+   "hash":"hb2cef0e499",
    "tags":[
    "offer","voice","never","price","client","asks","generated","piece"
   ],"sections":[
@@ -1863,7 +1863,7 @@
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",
-   "hash":"5da093d7cd",
+   "hash":"h5da093d7cd",
    "tags":[
    "slide","text","thumbnails","read","words","agent","brand","carousels"
   ],"sections":[
@@ -1879,7 +1879,7 @@
   ]},
   {"file":
    "community-management.md",
-   "hash":"3b2a581dc2",
+   "hash":"h3b2a581dc2",
    "tags":[
    "rule","review","comments","replies","window","account","answer",
    "client"
@@ -1897,7 +1897,7 @@
   ]},
   {"file":
    "competitor-and-benchmark-watch.md",
-   "hash":"304091c9f4",
+   "hash":"h304091c9f4",
    "tags":[
    "read","post","rivals","client's","visible","dates","never","accounts"
   ],"sections":[
@@ -1913,7 +1913,7 @@
   ]},
   {"file":
    "content-package-handoff.md",
-   "hash":"7bfe835247",
+   "hash":"h7bfe835247",
    "tags":[
    "files","posted","client","caption","connected","done","item","packs"
   ],"sections":[
@@ -1930,7 +1930,7 @@
   ]},
   {"file":
    "content-system-and-batching.md",
-   "hash":"a85bf5d1db",
+   "hash":"ha85bf5d1db",
    "tags":[
    "month","slots","review","hours","post","video","weekly","batch"
   ],"sections":[
@@ -1948,7 +1948,7 @@
   ]},
   {"file":
    "crisis.md",
-   "hash":"568c4e7f53",
+   "hash":"h568c4e7f53",
    "tags":[
    "replies","client","account","level","post","stop","time","person"
   ],"sections":[
@@ -1970,7 +1970,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"d1ba54e0a3",
+   "hash":"hd1ba54e0a3",
    "tags":[
    "films","client","shot","tools","brief","captions","edit","every"
   ],"sections":[
@@ -1989,7 +1989,7 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"e7eb125ad0",
+   "hash":"he7eb125ad0",
    "tags":[
    "shots","film","second","line","words","name","scene","beat"
   ],"sections":[
@@ -1997,7 +1997,7 @@
   ]},
   {"file":
    "inbox-and-dms.md",
-   "hash":"3f85570aab",
+   "hash":"h3f85570aab",
    "tags":[
    "reply","client's","person","booking","hours","message","price",
    "service"
@@ -2014,7 +2014,7 @@
   ]},
   {"file":
    "instagram-account-stages.md",
-   "hash":"7c26435311",
+   "hash":"h7c26435311",
    "tags":[
    "follower","weeks","account","stage","reach","stories","profile",
    "cadence"
@@ -2034,7 +2034,7 @@
   ]},
   {"file":
    "listening-to-ideas.md",
-   "hash":"c221a6670a",
+   "hash":"hc221a6670a",
    "tags":[
    "questions","comments","counts","answer","content","reading","ideas",
    "topic"
@@ -2053,7 +2053,7 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"15d97cd044",
+   "hash":"h15d97cd044",
    "tags":[
    "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
@@ -2075,7 +2075,7 @@
   ]},
   {"file":
    "paid-social-creative.md",
-   "hash":"ae8da13ab4",
+   "hash":"hae8da13ab4",
    "tags":[
    "hook","posts","organic","boosted","creative","paid","branded",
    "claims"
@@ -2092,7 +2092,7 @@
   ]},
   {"file":
    "platform-facebook.md",
-   "hash":"d63c1139a2",
+   "hash":"hd63c1139a2",
    "tags":[
    "pages","post","reels","business","facebook","scheduling","access",
    "days"
@@ -2113,7 +2113,7 @@
   ]},
   {"file":
    "platform-gbp.md",
-   "hash":"125b275fd6",
+   "hash":"h125b275fd6",
    "tags":[
    "posts","profile","reviews","offers","address","business","photos",
    "name"
@@ -2135,7 +2135,7 @@
   ]},
   {"file":
    "platform-instagram.md",
-   "hash":"373d27f742",
+   "hash":"h373d27f742",
    "tags":[
    "reels","post","accounts","reach","stories","comments","trial",
    "instagram"
@@ -2160,7 +2160,7 @@
   ]},
   {"file":
    "platform-linkedin.md",
-   "hash":"9c802033e9",
+   "hash":"h9c802033e9",
    "tags":[
    "posts","page","executive","admin","comment","linkedin","document",
    "member"
@@ -2184,7 +2184,7 @@
   ]},
   {"file":
    "platform-pinterest.md",
-   "hash":"e5eda78ffb",
+   "hash":"he5eda78ffb",
    "tags":[
    "pins","arabic","weeks","board","first","pinterest","title",
    "description"
@@ -2203,7 +2203,7 @@
   ]},
   {"file":
    "platform-snapchat.md",
-   "hash":"3ec56f53e9",
+   "hash":"h3ec56f53e9",
    "tags":[
    "profile","spotlight","seconds","snap","public","tiktok","business",
    "posting"
@@ -2222,7 +2222,7 @@
   ]},
   {"file":
    "platform-strategy.md",
-   "hash":"06bf0a0307",
+   "hash":"h06bf0a0307",
    "tags":[
    "platform","client","posts","pieces","week","cadence","plan",
    "capacity"
@@ -2243,7 +2243,7 @@
   ]},
   {"file":
    "platform-threads.md",
-   "hash":"e3200a60f0",
+   "hash":"he3200a60f0",
    "tags":[
    "posts","threads","replies","instagram","limit","arabic","carousels",
    "characters"
@@ -2262,7 +2262,7 @@
   ]},
   {"file":
    "platform-tiktok.md",
-   "hash":"234fbe737d",
+   "hash":"h234fbe737d",
    "tags":[
    "post","content","video","tiktok","sounds","brand","hook","account"
   ],"sections":[
@@ -2284,7 +2284,7 @@
   ]},
   {"file":
    "platform-x.md",
-   "hash":"48b8338065",
+   "hash":"h48b8338065",
    "tags":[
    "post","reply","automation","service","account","reading","audience",
    "client"
@@ -2307,7 +2307,7 @@
   ]},
   {"file":
    "platform-youtube.md",
-   "hash":"bed3261bc6",
+   "hash":"hbed3261bc6",
    "tags":[
    "shorts","video","chapters","vertical","thumbnail","title","first",
    "seconds"
@@ -2330,7 +2330,7 @@
   ]},
   {"file":
    "produce-video-and-graphic.md",
-   "hash":"99ad5f8f23",
+   "hash":"h99ad5f8f23",
    "tags":[
    "video","file","graphic","template","asset","text","notes",
    "production"
@@ -2349,7 +2349,7 @@
   ]},
   {"file":
    "profile-and-search.md",
-   "hash":"2879ad955d",
+   "hash":"h2879ad955d",
    "tags":[
    "names","links","account","handle","profile","brand","posts","search"
   ],"sections":[
@@ -2368,7 +2368,7 @@
   ]},
   {"file":
    "repurposing-flywheel.md",
-   "hash":"d40633d81c",
+   "hash":"hd40633d81c",
    "tags":[
    "clips","moment","pillar","asset","platform","every","brief",
    "repurposing"
@@ -2388,7 +2388,7 @@
   ]},
   {"file":
    "schedule-and-publish.md",
-   "hash":"f95729da40",
+   "hash":"hf95729da40",
    "tags":[
    "post","times","tool","live","scheduling","check","publish","item"
   ],"sections":[
@@ -2407,7 +2407,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"6d04e0cc0f",
+   "hash":"h6d04e0cc0f",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2426,7 +2426,7 @@
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"02f7d46e50",
+   "hash":"h02f7d46e50",
    "tags":[
    "release","client","approval","post","standing","claims","rule",
    "approver"
@@ -2450,7 +2450,7 @@
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",
-   "hash":"b8109dd8b4",
+   "hash":"hb8109dd8b4",
    "tags":[
    "comment","replies","flow","keyword","posts","orders","shop","leads"
   ],"sections":[
@@ -2464,7 +2464,7 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"0254beaa0a",
+   "hash":"h0254beaa0a",
    "tags":[
    "post","rivals","reads","account","best","client","client's","study"
   ],"sections":[
@@ -2490,7 +2490,7 @@
   ]},
   {"file":
    "stories.md",
-   "hash":"d900200542",
+   "hash":"hd900200542",
    "tags":[
    "stories","frame","sticker","poll","link","highlights","instagram",
    "questions"
@@ -2510,7 +2510,7 @@
   ]},
   {"file":
    "trend-monitoring.md",
-   "hash":"426465956e",
+   "hash":"h426465956e",
    "tags":[
    "trends","skip","posts","weekly","arabic","list","items","page"
   ],"sections":[
@@ -2529,7 +2529,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"13a8108fdc",
+   "hash":"h13a8108fdc",
    "tags":[
    "brief","platform","reel","sound","claims","craft","done","length"
   ],"sections":[
@@ -2548,7 +2548,7 @@
   ]},
   {"file":
    "weekly-report.md",
-   "hash":"18097da1c3",
+   "hash":"h18097da1c3",
    "tags":[
    "weekly","report","change","metric","posts","date","platform","read"
   ],"sections":[
@@ -2570,7 +2570,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-social.md",
-   "hash":"45fb829d57",
+   "hash":"h45fb829d57",
    "tags":[
    "read","item","findings","looked","glance","manager","three",
    "yyyy-mm-dd"
@@ -2579,7 +2579,7 @@
   ]},
   {"file":
    "content-calendar.md",
-   "hash":"9706b63012",
+   "hash":"h9706b63012",
    "tags":[
    "post","client","date","assets","monthly","slots","name","yyyy-mm-dd"
   ],"sections":[
@@ -2587,7 +2587,7 @@
   ]},
   {"file":
    "publishing-log.md",
-   "hash":"eda8e4f3e5",
+   "hash":"heda8e4f3e5",
    "tags":[
    "publish","post","yyyy-mm-dd","bullet","file","name","reads","release"
   ],"sections":[
@@ -2595,7 +2595,7 @@
   ]},
   {"file":
    "social-report.md",
-   "hash":"d132fa5263",
+   "hash":"hd132fa5263",
    "tags":[
    "date","weekly","client","metric","numbers","report","angle","names"
   ],"sections":[
@@ -2603,7 +2603,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"ff0afef478",
+   "hash":"hff0afef478",
    "tags":[
    "seconds","brief","lines","captions","cut-downs","language","shot",
    "client"

@@ -18,6 +18,8 @@ apply write "Not applicable:" and why.
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
   superseded
+- Depth (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance, as the
+  client picked; each concept below moves within it.
 - Built from: `website-visuals` v<n> (signed off, required)
 - Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD

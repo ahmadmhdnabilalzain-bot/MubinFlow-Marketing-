@@ -33,8 +33,8 @@ searches, not from every line.
 **Core stationery**
 - Business cards (library by sector): held (frameworks/card-library*.md,
   playbooks/make-the-business-card.md)
-- Letterhead, envelopes, compliments slip: held
-  (playbooks/make-the-stationery.md)
+- Letterhead and presentation: held
+  (playbooks/make-the-letterhead.md, playbooks/make-the-deck.md)
 - Email signature: held (playbooks/make-the-email-signature.md,
   library/m7/email-signature-clients.md); client support tables and the
   right-to-left wrapper in library/m7/email-client-support-tables.md
