@@ -33,7 +33,8 @@ const json = (body) => ({ text: JSON.stringify(body), costUsd: 0,
   model: 'fake' });
 /** Seats answering by step. `sign`: the director's answers in turn;
  * `fixed`: the specialist's on a mended page; `have`: each side's. */
-const seat = (findings, { sign = [], fixed = [], have = [] } = {}) => {
+const seat = (findings, { sign = [], fixed = [], have = [],
+  proceed = true } = {}) => {
   const calls = [];
   const take = (list, other) => (list.length ? list.shift() : other);
   const q = [[...sign], [...fixed], [...have]];
@@ -46,7 +47,15 @@ const seat = (findings, { sign = [], fixed = [], have = [] } = {}) => {
       if (a.step === 'contact-confirm') {
         return json(take(q[1], { settled: true, words: 'I accept it' }));
       }
-      if (a.step === 'contact-rule') return { text: 'File it as it is.' };
+      // the mender's own line, then the opener's own yes on it
+      if (a.step === 'contact-word') {
+        return /names no fault/.test(a.task)
+          ? json({ settled: true, words: 'I accept it' })
+          : { text: 'I read the pages again.' };
+      }
+      if (a.step === 'contact-rule') {
+        return json({ proceed, words: 'File it as it is.' });
+      }
       if (a.step === 'contact-have') {
         return json(take(q[2], { confirmed: true, words: 'I have it' }));
       }
@@ -169,6 +178,46 @@ test('after three rounds the Managing Director rules', async () => {
   assert.equal(talk.ruler, 'managing-director');
   assert.equal(talk.state, 'confirmed');
   assert.equal(read(file).contactChecks[0].signedBy, 'managing-director');
+});
+
+/** Builds again and again, the specialist never content, to a ruling. */
+async function untilRuled(proceed) {
+  const file = order({ 'en/index.html': SITE['en/index.html'] });
+  const fault = { page: 'en/index.html', problem: 'Vague call',
+    evidence: 'Go', recommendation: 'Say Call us', owner: 'copywriter' };
+  const no = { settled: false, words: 'still vague' };
+  let last;
+  for (let n = 0; n < 6; n += 1) {
+    const o = read(file);
+    if (n) o.records.push({ artifact: 'website-build', buildDir: 'b' });
+    fs.writeFileSync(file, JSON.stringify(o));
+    last = await run(file,
+      seat([fault], { fixed: [no, no, no], proceed }));
+  }
+  return { last, talks: talksOf(file) };
+}
+
+test('a ruling to proceed lets the next build go with that fault',
+  async () => {
+    const { last, talks } = await untilRuled(true);
+    assert.ok(talks.some((t) => t.ruler && t.state === 'confirmed'));
+    assert.deepEqual(last, { ok: true });
+  });
+
+test('a ruling to stop keeps that fault open on the next build',
+  async () => {
+    const { last } = await untilRuled(false);
+    assert.equal(last.ok, false);
+    assert.equal(last.findings[0].page, 'en/index.html');
+  });
+
+test('a ruling to stop refuses the signature', async () => {
+  const file = order(ONE);
+  const r = await run(file,
+    seat([], { sign: [NO, NO, NO, NO], proceed: false }));
+  assert.equal(r.ok, false);
+  assert.match(r.message, /signature was stopped/);
+  assert.equal(read(file).contactChecks, undefined);
 });
 
 test('a no after the ruling closes nothing', async () => {

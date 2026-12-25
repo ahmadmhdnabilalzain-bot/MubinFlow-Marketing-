@@ -7,8 +7,8 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { seatModelOf } from './approval-seats.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
-import { closeFindings, openFindings, SIGNER, signTalk, SPECIALIST }
-  from './contact-talk.mjs';
+import { closeFindings, letGo, openFindings, ruledOn, SIGNER, signTalk,
+  SPECIALIST } from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -125,6 +125,9 @@ async function signed(ctx, pages, stamp, dead) {
     return { refused: `the talk on the signature is not confirmed (${
       talk.id})` };
   }
+  if (ruledOn(talk).startsWith('stop:')) {
+    return { refused: `the signature was stopped (${ruledOn(talk).slice(6)})` };
+  }
   return { audit, by: talk.ruler ?? SIGNER };
 }
 
@@ -141,12 +144,15 @@ async function checked(ctx, stamp) {
   await closeFindings({ file: ctx.file, say }, stamp, pages);
   const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
-  const failed = dead.length || made.audit.findings.length;
+  const talks = list(readOrder(ctx.file).contactTalks);
+  const open = made.audit.findings.filter((f) => !letGo(talks, f));
+  const failed = dead.length || open.length;
   const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
-    at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit };
+    at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
+    open };
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
-  await openFindings({ file: ctx.file }, stamp, made.audit.findings);
+  await openFindings({ file: ctx.file }, stamp, open);
   return { entry };
 }
 
@@ -169,5 +175,6 @@ export async function contactStep(ctx) {
     return held.length ? { ok: false, code: 'failed', told: true,
       message: held.join('; ') } : { ok: true };
   }
-  return { ok: false, findings: [...entry.facts, ...entry.audit.findings] };
+  return { ok: false, findings: [...entry.facts,
+    ...entry.open ?? entry.audit.findings] };
 }

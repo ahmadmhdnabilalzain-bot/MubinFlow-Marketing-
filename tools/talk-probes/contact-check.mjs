@@ -27,7 +27,13 @@ async function run(signs, findings = []) {
       return say(signs.shift() ? { sign: true }
         : { sign: false, why: 'a page was missed' });
     }
-    if (q.step === 'contact-rule') return say('File it as it is.');
+    if (q.step === 'contact-word') {
+      return say(/names no fault/.test(q.task)
+        ? { settled: true, words: 'I accept it' } : 'I read them again.');
+    }
+    if (q.step === 'contact-rule') {
+      return say({ proceed: true, words: 'File it as it is.' });
+    }
     if (q.step === 'contact-have') {
       return say({ confirmed: true, words: 'I have it' });
     }

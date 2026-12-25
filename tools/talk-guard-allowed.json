@@ -16,5 +16,8 @@
     "reason": "a new restore record; the applied record keeps its talks" },
   { "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
-    "reason": "a default on a new record; the talks of rec replace it" }
+    "reason": "a default on a new record; the talks of rec replace it" },
+  { "file": "tools/lib/contact-talk.mjs",
+    "line": "again: async (_, t) => (t.turns.some((x) => x.text",
+    "reason": "an event the code states: the build was made again" }
 ]

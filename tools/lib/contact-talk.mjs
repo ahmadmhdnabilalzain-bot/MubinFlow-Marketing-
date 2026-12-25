@@ -6,10 +6,11 @@
 //     the specialist's own yes on the mended page
 // After three rounds the manager above both rules; a side that says no to
 // the ruling closes nothing.
+import { ruling, RULE_FORM } from './judge-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { verdictOf } from './talk-say.mjs';
-import { mendTalk } from './talk-seats.mjs';
+import { mendTalk, upSeats } from './talk-seats.mjs';
 import { LATER, settle, talkRules } from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -44,10 +45,13 @@ const haveOf = (say, refusals) => async (who, t) => {
   return LATER;
 };
 
+/** The seats of a contact talk: the mender's own line and the opener's
+ * own yes as on every road, the ruling and the word on it as here. */
 const above = (say, refusals) => ({
-  rule: (t) => say(t.ruler, 'contact-rule', 'Two of our agents did not '
-    + 'agree after three rounds. You are the manager above both. Say in a '
-    + `few lines what is done now. ${DATA}\n\n${turnsOf(t)}`),
+  ...upSeats((who, task) => say(who, 'contact-word', task)),
+  rule: async (t) => ruling(await say(t.ruler, 'contact-rule', 'Two of '
+    + 'our agents did not agree after three rounds. You are the manager '
+    + `above both. ${DATA}${RULE_FORM}\n\n${turnsOf(t)}`)),
   have: haveOf(say, refusals),
 });
 
@@ -80,6 +84,15 @@ export async function signTalk({ file, say }, stamp, { why, sign, again }) {
   return talk;
 }
 
+/** The manager's decision on a talk: `proceed: …`, `stop: …` or none. */
+export const ruledOn = (t) => (t.turns ?? [])
+  .findLast((x) => x.kind === 'ruling')?.text ?? '';
+
+/** True where a ruling already lets the page go with this fault. */
+export const letGo = (talks, f) => talks.some((t) => t.to === f.owner
+  && t.asker === SPECIALIST && t.state === 'confirmed'
+  && ruledOn(t).startsWith('proceed:') && t.question.includes(`${f.page}: `));
+
 const wordsOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
 const openFor = (talks, who) => talks.findLast((t) => t.to === who
   && t.asker === SPECIALIST && t.state !== 'confirmed');
@@ -88,33 +101,37 @@ const madeAgain = (stamp) => `[build ${stamp}] made again`;
 /** The specialist's own reading of the mended pages, per open talk. */
 export async function closeFindings({ file, say }, stamp, pages) {
   const kept = store(file);
-  const refusals = [];
+  const refusals = [], read = [];
   for (const who of ['web-developer', 'copywriter']) {
     const open = openFor(kept.talks, who);
     if (!open || open.question.startsWith(`[build ${stamp}]`)) continue;
-    await settle(kept.talks, { id: open.id, save: kept.save,
+    read.push(await settle(kept.talks, { id: open.id, save: kept.save,
       again: async (_, t) => (t.turns.some((x) => x.text
-        === madeAgain(stamp)) ? LATER : madeAgain(stamp)),
+        === madeAgain(stamp)) ? LATER : { event: madeAgain(stamp) }),
       read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
         'You named these faults. Read the mended pages and say whether '
         + `each is put right. ${DATA} Answer one JSON object only: `
         + '{"settled":true|false,"words":"one line: what you accept, or '
         + `what is still open"}.\n\n${turnsOf(t)}\n\n${
           JSON.stringify(pages)}`)),
-      ...above(say, refusals) });
+      ...above(say, refusals) }));
   }
   await keepRefusals(kept, refusals);
+  return read;
 }
 
 /** One talk for each who must answer; none while one is still open. */
 export async function openFindings({ file }, stamp, findings) {
   const kept = store(file);
+  const opened = [];
   for (const who of ['web-developer', 'copywriter']) {
     const mine = list(findings).filter((f) => f.owner === who);
     if (!mine.length || openFor(kept.talks, who)) continue;
-    await settle(kept.talks, { id: `${CHANNEL}:${who}@${stamp}`,
+    opened.push(await settle(kept.talks, { id: `${CHANNEL}:${who}@${stamp}`,
       channel: CHANNEL, opener: SPECIALIST, answerer: who, save: kept.save,
+      event: 'answerer',
       about: `[build ${stamp}] ${mine.map(wordsOf).join(' | ')}`,
-      again: async () => LATER });
+      again: async () => LATER }));
   }
+  return opened;
 }
