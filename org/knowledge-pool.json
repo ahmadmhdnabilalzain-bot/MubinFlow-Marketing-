@@ -807,9 +807,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "b48c1d7105f2603f",
+   "b3c9a5875aef0190",
    "rules",
-   319255
+   319252
   ],
   "docs": {
    "benchmarks": {
@@ -10897,7 +10897,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "086bf7e8bf033084",
+     "b7644d02a6cd7583",
      "order-steps",
      32900
     ]
