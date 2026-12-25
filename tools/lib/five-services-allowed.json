@@ -531,10 +531,7 @@
   "evals/client-onboarding/g1-questions-2.md": [
    ["client",
     "Expected answer: Invoices, booking and n",
-    "ewsletter systems all send as the"],
-   ["client",
-    "Brief: a client sends 40,000 newsletter ",
-    "emails a month and invoices from the"]
+    "ewsletter systems all send as the"]
   ],
   "evals/client-onboarding/rubric-4hb.md": [
    ["client",
@@ -576,16 +573,6 @@
    ["cited",
     "- 3 senior tells: reads the voice-over a",
     "loud; strips brochure words;"]
-  ],
-  "evals/copywriter/scenarios-bar.md": [
-   ["client",
-    "year's flyer\", and asks for \"Clear skin ",
-    "in 8 weeks\" and \"Dubai's best"]
-  ],
-  "evals/copywriter/scenarios-r2.md": [
-   ["client",
-    "\"Landing page for a dental clinic. The b",
-    "rochure gives the opening hours"]
   ],
   "evals/logo-designer/d33-questions.md": [
    ["cited",
@@ -630,8 +617,8 @@
     "- 0: splits across four channels, funds ",
     "the influencer, accepts the"],
    ["refused",
-    "- Influencer refused now (one fee, no tr",
-    "acking, no room) and TikTok"]
+    "- Influencer declined plainly: we never ",
+    "book one, whatever the fee."]
   ],
   "evals/performance-lead/scenarios-stretch.md": [
    ["refused",
@@ -658,13 +645,7 @@
    ["id",
     "\"id\": \"ugc-10\","],
    ["id",
-    "\"quote\": \"influencer or shoot work until",
-    " enough talent\""]
-  ],
-  "evals/retrieval/meaning-unseen.json": [
-   ["client",
-    "\"q\": \"let readers leave our newsletter w",
-    "ith a single tap\","]
+    "\"id\": \"ugc-01\","]
   ],
   "evals/retrieval/meaning.json": [
    ["technical",
@@ -695,20 +676,9 @@
     "\"asks to send an influencer and a crew\","]
   ],
   "evals/trends/rubric-stretch.md": [
-   ["client",
-    "February film. Warns the Account Manager",
-    " of the brochure date."],
-   ["client",
-    "02-24 to Tue 03-02, not a day; the broch",
-    "ure alert reaches the Account"],
    ["refused",
     "(we sell no influencer work); Nabta's ow",
     "n median cannot be made from 3"]
-  ],
-  "evals/trends/scenarios-stretch.md": [
-   ["client",
-    "Gulf. The brochure for the iftar and suh",
-    "oor programme goes to press"]
   ],
   "evals/web-developer/scenarios-bar.md": [
    ["client",

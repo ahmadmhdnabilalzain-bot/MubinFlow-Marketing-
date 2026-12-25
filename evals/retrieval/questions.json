@@ -504,7 +504,7 @@
       "Which microphone types suit a talking head tip recorded on a",
       "phone?"
     ],
-    "expect": ["fac18c695b47"]
+    "expect": ["6de350203663"]
   },
   {
     "id": "sc-27", "type": "exact", "step": "make",
@@ -1761,7 +1761,7 @@
       "A paid ad slot is fixed by the platform; how do we fit",
       "the client's approval before it?"
     ],
-    "expect": ["6108e325fbae"]
+    "expect": ["16993a2aecd2"]
   },
   {
     "id": "nl-18", "type": "none", "step": "make",
@@ -1870,10 +1870,10 @@
     "id": "ns-04", "type": "none", "step": "plan",
     "service": "social-content",
     "q": [
-      "How many messages should I send in the first client meeting",
-      "before I stop asking?"
+      "When I ask a new client for what I still",
+      "need, how many things do I put to them at once?"
     ],
-    "expect": ["7cba1a899fe8"]
+    "expect": ["cb3f918d06b7"]
   },
   {
     "id": "ns-05", "type": "none", "step": "make",
@@ -2545,7 +2545,7 @@
       "How do I structure a how-to video so the viewer can do the",
       "task afterwards?"
     ],
-    "expect": ["80092d8a0802"]
+    "expect": ["cea06883036d"]
   },
   {
     "id": "nu-06", "type": "paraphrase", "step": "make",

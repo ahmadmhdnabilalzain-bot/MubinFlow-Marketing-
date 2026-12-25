@@ -4,10 +4,11 @@ A grader scores each answer against the file named. Tags: [core],
 [expert] (a third of the set), [selection] (given a brief, which
 approach and why not the others). Technical questions only.
 
-### QL23 [expert]: why are Arabic Apple keywords tight even at 100 bytes?
-UTF-8 Arabic letters take about two bytes each, so an Arabic word spends more of
-the budget than a Latin one; count bytes, not characters. File: library/l8/app-
-store-copy.md.
+### QL23 [expert]: a UAE job page on the client's website: may it ask
+applicants for a fee, or say "UAE nationals only"?
+Never a fee. Nationals only where the client's adviser cites a rule that
+allows it; otherwise the page states the skill, not the person. File:
+library/l8/careers-page.md.
 
 ### QL24 [expert]: a case study has a result but the customer will not confirm
 the baseline. What now?
@@ -57,8 +58,8 @@ library/l8/website-case-study.md.
 ### QL34 [expert]: a role requires a "native speaker" of a language. Risk and
 action?
 It can exclude eligible people and carries legal risk; state the language skill
-as a requirement and take wording to the client's adviser. File: library/l8/job-
-ads.md.
+as a requirement and take wording to the client's adviser. File:
+library/l8/careers-page.md.
 
 ### QL35 [expert]: an executive has no real view. Ghostwrite an op-ed?
 No. A thought-leadership piece needs a position that can be disagreed with; use
