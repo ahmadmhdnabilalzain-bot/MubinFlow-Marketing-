@@ -137,8 +137,9 @@ export const Messages = z.strictObject({
       text: z.string() })) })),
 });
 export type Messages = z.infer<typeof Messages>;
+/** A chat takes words of any length; long ones are kept in parts. */
 export const MessageBody = z.strictObject({
-  text: z.string().trim().min(1).max(CLIENT_WORDS_MAX) });
+  text: z.string().trim().min(1) });
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({

@@ -1889,8 +1889,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000
+                    "minLength": 1
                   },
                   "chat": {
                     "type": "string",
@@ -2210,8 +2209,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000
+                    "minLength": 1
                   }
                 },
                 "required": [
@@ -3314,8 +3312,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000
+                    "minLength": 1
                   }
                 },
                 "required": [

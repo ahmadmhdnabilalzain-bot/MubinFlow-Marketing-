@@ -51,7 +51,19 @@ describe("a client's long words", () => {
   });
 });
 
+/** A chat takes words of any length, in parts: its box holds no send
+ * back (5dp). */
+const CHAT_BOXES = ["app/client/chat/page.tsx",
+  "components/client/talk-composer.tsx",
+  "components/client/talk-files.tsx"];
+
 describe("every box a client types in", () => {
+  it("of the main chat has no guard, so no send is held", () => {
+    for (const f of CHAT_BOXES) {
+      expect(readFileSync(resolve(import.meta.dirname, "../src", f),
+        "utf8")).not.toContain("WordGuard");
+    }
+  });
   it("is under the guard that keeps the words and says what to do", () => {
     const src = resolve(import.meta.dirname, "../src");
     const dirs = ["components/client", "app/client", "app/support"];
@@ -61,7 +73,8 @@ describe("every box a client types in", () => {
       const t = readFileSync(join(src, f), "utf8");
       const count = (x: string) => t.split(x).length - 1;
       return count("<Textarea") > count("<WordGuard>")
-        && !f.endsWith("components/client/form.tsx");
+        && !f.endsWith("components/client/form.tsx")
+        && !CHAT_BOXES.includes(f);
     });
     expect(bare).toEqual([]);
   });

@@ -5,7 +5,6 @@ import { useRef, useState, type FormEvent } from "react";
 import { uploadTalk } from "../../app/client/talk/actions";
 import type { TalkWords } from "../../lib/talk-words";
 import { Button, Textarea } from "../app";
-import { WordGuard } from "./word-guard";
 
 export function TalkFiles({ talk, words, labels }: { talk: string;
   words: TalkWords;
@@ -35,9 +34,7 @@ export function TalkFiles({ talk, words, labels }: { talk: string;
     <input type="file" name="files" multiple required
       aria-label={labels.files}
       className="min-h-11 w-full min-w-0 text-sm" />
-    <WordGuard>
-      <Textarea name="text" dir="auto" aria-label={labels.say} />
-    </WordGuard>
+    <Textarea name="text" dir="auto" aria-label={labels.say} />
     {state === "bad" ? <p role="alert"
       className="app-t-small text-app-bad">{words.notSent}</p> : null}
     <Button type="submit" variant="secondary" disabled={state === "going"}>

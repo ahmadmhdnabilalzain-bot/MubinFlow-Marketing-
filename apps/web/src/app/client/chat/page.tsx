@@ -33,8 +33,6 @@ import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk, placed } from "../../../server/chat-desk-host";
-import { WordGuard }
-  from "../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("clientChat");
 
@@ -153,10 +151,8 @@ export default async function Messages({ searchParams }: {
         <form action={sendThread} className="grid gap-2">{svcField}
           <input type="hidden" name="chat" value="facts" />
           <input type="hidden" name="job" value={teamQ.job} />
-          <WordGuard>
-            <Textarea name="text" dir="auto" required
-              aria-label={t("say")} placeholder={t("say")} />
-          </WordGuard>
+          <Textarea name="text" dir="auto" required
+            aria-label={t("say")} placeholder={t("say")} />
           <Button type="submit">{t("sendIntake")}</Button>
         </form></Card> : null}
       {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
@@ -169,10 +165,8 @@ export default async function Messages({ searchParams }: {
           : <form action={sendThread} className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
             <input type="hidden" name="job" value={th.reply.job ?? ""} />
-            <WordGuard>
-              <Textarea name="text" dir="auto" required
-                aria-label={t("say")} placeholder={t("say")} />
-            </WordGuard>
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
             <Button type="submit">{t("sendIntake")}</Button>
           </form>}
         {th.reply.chat === "readback" ? <form action={sendThread}>
