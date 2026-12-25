@@ -61,3 +61,42 @@ framer and barely for the laundry.
   readers do not.
 - In T2, run the five concepts as five different HARD sums, since
   readers given one order converge on one object.
+
+## Round three: the client's own fact, and five hard sums
+
+Text under test (commit after 787b1f32d): a device is not filed until
+it holds a fact only this client has, or names which is missing; T2's
+five concepts rest on five different hard sums. Two new trades the pool
+never names (a tyre and battery shop, a spice and coffee shop). Per
+trade: two readers on the new text, one on the text before it. Each
+wrote the five concepts in two lines each, then the advised one whole:
+`r3-<trade>-<new-1|new-2|present>.md`. One blind judge, letters only.
+
+| Run | Tyre: invention, distinct of 5 | Spice: the same |
+|---|---|---|
+| present | 5, 4 | 4, 4 |
+| new 1 | 4, 3 | 6, 5 |
+| new 2 | 6, 5 | 5, 5 |
+
+Plainly:
+1. A little better, not clearly: the mean moves from 4.5 to 5.25 and
+   the count of truly different concepts from 4 to 4.5, on six runs.
+   One reader on the new text did worst of its three.
+2. Nothing above 6. All three spice readers, new text and old, advised
+   the same thing (a quantity worked out on the shop's own scale or
+   bag): "the first thing anyone would think of", though it IS the
+   buyer's hard sum. The hard sum and the obvious device can be one.
+3. "No concept holds a single real fact from its firm": true, and the
+   test cannot show otherwise. An invented firm has no facts, so each
+   reader could only name the fact that is missing; all did. Whether
+   the rule lifts a concept can be seen only on an order with a real
+   interview behind it.
+4. The judge twice found a better idea among a reader's five than the
+   one it advised. Choosing among the five is weaker than finding
+   them.
+
+So: the pages now make readers reach the buyer's hard sum and name the
+missing fact. They do not yet make the device surprising, and they do
+not make the reader advise its best one. The limit is no longer in
+these two pages alone: it is the fact from the client, which only the
+interview brings.
