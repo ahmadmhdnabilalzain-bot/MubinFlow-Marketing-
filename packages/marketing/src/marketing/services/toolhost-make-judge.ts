@@ -48,7 +48,8 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     to === "accepted" ? "used" : "waste", i.cause);
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);
+  // the input's shape holds a note on every refusal
   await marketingAttemptVerdict(env, next, to === "accepted" ? null
-    : `${i.cause}${i.note ? `: ${i.note}` : ""}`, i.words);
+    : { cause: i.cause!, said: i.words?.trim() || i.note! }, i.words);
   return madeAnswer(next, rows.map((x) => x === a ? next : x), [], false);
 }
