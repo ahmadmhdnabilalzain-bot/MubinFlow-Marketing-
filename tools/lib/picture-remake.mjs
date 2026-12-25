@@ -12,10 +12,8 @@ import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
 import { openCall } from './paid-job.mjs';
-import { composeStep } from './picture-composed.mjs';
 import { excused, isOutage } from './picture-outage.mjs';
-import { otherModels } from './picture-models.mjs';
-import { asksClient, freshRead, roadLine } from './second-read.mjs';
+import { toLead } from './picture-lead.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
   r.artifact === step && r.kind === 'make');
@@ -87,16 +85,14 @@ async function makeOne(deps, ask) {
   }
 }
 
-async function remake({ file, step, order, made, flow, jobNumber, deps,
-  sign }, points) {
-  if (!deps.make) return otherWays({ file, step, flow, jobNumber, deps,
-    sign, made }, points);
+async function remake({ file, step, order, made, flow, jobNumber,
+  deps }, points) {
+  if (!deps.make) return toLead({ file, step }, points);
   // the one remake is on the order before it is paid: a failed or
-  // unconnected one is never paid again, the other ways follow
+  // unconnected one is never paid again
   const now = readOrder(file);
   if (now.remakeTried?.includes(step)) {
-    return otherWays({ file, step, flow, jobNumber, deps, sign, made },
-      points);
+    return toLead({ file, step }, points);
   }
   writeOrderFile(file, { ...now,
     remakeTried: [...(now.remakeTried ?? []), step] });
@@ -116,79 +112,10 @@ async function remake({ file, step, order, made, flow, jobNumber, deps,
     + 'remade once, waits for the creative director\'s second review' };
 }
 
-/** One new picture with another model, told why the others were refused.
- * The model is on the order before it is paid, so each is tried once.
- * False when this one gave no picture to judge. */
-async function withModel({ file, step, flow, jobNumber, deps }, model,
-  points) {
-  const order = readOrder(file);
-  writeOrderFile(file, { ...order, modelsTried: { ...order.modelsTried,
-    [step]: [...order.modelsTried?.[step] ?? [], model] } });
-  try {
-    const out = await makeOne(deps, { step, order, file, jobNumber, model,
-      guidelines: guidelinesOf(premakeConfig()),
-      remake: { points, previous: [] } });
-    if (out?.refused) {
-      if (!out.outage || excused(file, step, model)) {
-        writeOrderFile(file, { ...readOrder(file),
-          modelsTried: order.modelsTried ?? {} });
-      }
-      return out;
-    }
-    return out?.ok !== false && await fileRemade(file, step,
-      out.records[0], flow, roundOf(order, step) + 1) === null;
-  } catch (e) {
-    console.warn(`${step}: ${model} made no picture: ${e.message}`);
-    return false;
-  }
-}
-
-/** Refused after the remake: the other models in turn, one a pass, then
- * the step without the picture. It never stays held. */
-async function otherWays(ctx, points) {
-  const { file, step, deps, made, sign, flow } = ctx;
-  const tried = () => readOrder(file).modelsTried?.[step] ?? [];
-  const left = () => (deps.make && !made?.composed
-    ? otherModels().filter((m) => !tried().includes(m)) : []);
-  for (let model = left()[0]; model; model = left()[0]) {
-    const got = await withModel(ctx, model, points);
-    if (got?.refused) return notYet(step, got);
-    if (got) {
-      return { ok: false, code: 'not-connected', message: `${step}: made `
-        + `with ${model}, waits for the creative director's review` };
-    }
-  }
-  return composeStep({ file, step, sign, fileRemade: (rec) => fileRemade(
-    file, step, rec, flow, rec.round) }, points);
-}
-
-/** Refused twice: the shared fresh read picks the road the next maker is
- * told, or the question only the client can answer (LEDGER 4er). */
-async function afterSecond(ctx, points) {
-  const { file, step, deps } = ctx;
-  if (!deps.secondRead) return otherWays(ctx, points);
-  const order = readOrder(file);
-  const had = (order.approvals ?? []).find((a) => a.kind === 'second-read'
-    && a.artifact === step);
-  let choice = had;
-  if (!had) {
-    ({ choice } = await freshRead({ artifact: step, order,
-      seat: 'creative-director', reasons: points, ask: deps.secondRead,
-      root: deps.root, job: ctx.jobNumber }));
-    writeOrderFile(file, order);
-  }
-  if (choice.road === 'ask-client' && !had?.answer) {
-    return { ok: false, code: 'failed', message: asksClient(choice) };
-  }
-  const line = had?.answer ? `The client answered "${had.words}": ${
-    had.answer}` : roadLine('creative-director', choice);
-  return otherWays(ctx, [line, ...points]);
-}
-
 /** `ctx`: { file, step, order, made, review, flow, jobNumber, deps,
  * sign }; `sign(made)` signs the step as the director's seat does. */
 export async function afterChanges(ctx) {
   const points = pointsOf(ctx.review);
   if (roundOf(ctx.order, ctx.step) < 2) return remake(ctx, points);
-  return afterSecond(ctx, points);
+  return toLead(ctx, points);
 }

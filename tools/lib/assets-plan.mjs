@@ -3,15 +3,15 @@
 // only for missing photos, with the model the generation plan chose,
 // the logo service first for a missing logo; whatever is made in place
 // of the client's own is marked as a placeholder for the client.
-import { PICTURE_MODELS } from './picture-models.mjs';
+import { websiteModelReason } from './website-picture-rule.mjs';
 
 /** The plan for an order's `assetsMissing`; throws when the flag is
  * not recorded for each of copy, photos and logo. */
 export function assetPlan(assetsMissing, pictureModel = null) {
-  if (pictureModel !== null && !PICTURE_MODELS.includes(pictureModel)) {
-    throw new Error(`${pictureModel} is not an allowed picture model: `
-      + PICTURE_MODELS.join(', '));
-  }
+  // a website order's pictures (5cv)
+  const other = pictureModel === null ? null
+    : websiteModelReason(pictureModel);
+  if (other) throw new Error(other);
   const kinds = ['copy', 'photos', 'logo'];
   if (!assetsMissing || kinds.some((k) => typeof assetsMissing[k]
     !== 'boolean')) {

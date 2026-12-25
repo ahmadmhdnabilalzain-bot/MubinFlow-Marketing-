@@ -191,13 +191,11 @@ test('missing assets lead to placeholders, pictures by the plan', () => {
   const none = { copy: true, photos: true, logo: true };
   const got = (model) => assetPlan(none, model)
     .map((x) => [x.kind, x.model, x.mark]);
-  for (const model of ['nano_banana_3', 'flux_3_1', 'muse_image_2']) {
-    assert.deepEqual(got(model), [['copy', null, true],
-      ['photos', model, true], ['logo', null, false]]);
-  }
+  assert.deepEqual(got('nano_banana_3'), [['copy', null, true],
+    ['photos', 'nano_banana_3', true], ['logo', null, false]]);
   // until the plan chooses, no model is named for it
   assert.equal(got()[1][1], null);
-  assert.throws(() => assetPlan(none, 'z-image'), /not an allowed/);
+  assert.throws(() => assetPlan(none, 'flux_3_1'), /Nano Banana 3 only/);
   assert.throws(() => assetPlan({ copy: true }), /not recorded/);
   assert.throws(() => assetPlan(undefined), /not recorded/);
 });

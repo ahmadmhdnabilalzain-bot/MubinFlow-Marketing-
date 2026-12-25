@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
 import { paidImage } from './paid-job.mjs';
 import { MODELS } from './people-door.mjs';
-import { FIRST_MODEL } from './picture-models.mjs';
+import { websiteModelReason, WEBSITE_MODEL }
+  from './website-picture-rule.mjs';
 import { screenFolders } from './preview-screens.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3/edit';
@@ -180,7 +181,10 @@ export async function makeImage(i, d = {}) {
     r.bytes));
   const bad = uploads.find((u) => u.ok === false);
   if (bad) throw new Error(`reference refused: ${bad.message}`);
-  const maker = MODELS[i.model ?? FIRST_MODEL];
+  // every caller is a website picture (5cv)
+  const other = i.model ? websiteModelReason(i.model) : null;
+  if (other) throw new Error(other);
+  const maker = MODELS[WEBSITE_MODEL];
   const op = m.planFalEndpoint(maker.edit, { prompt: i.prompt,
     aspect_ratio: RATIO, ...maker.body(SIZE), ...maker.concept,
     output_format: 'png' }, {

@@ -191,7 +191,8 @@ async function sheetOf(c: Ctx, isRedo: boolean):
   const put = await env.ports.files.put(env.run.client,
     { purpose: "request-sheet", extension: "json", bytes:
       new TextEncoder().encode(JSON.stringify(marketingMakeSheet(asset,
-        route, prompt, [...files, ...first], seed))) });
+        route, prompt, [...files, ...first], seed,
+        env.run.agent === "web-developer"))) });
   return put.ok ? { ref: put.ref, prompt, seed, refs }
     : marketingToolNo("store-failed", put.message);
 }

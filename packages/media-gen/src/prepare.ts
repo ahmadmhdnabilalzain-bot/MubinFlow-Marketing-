@@ -17,6 +17,8 @@ import { falAdapter } from "./adapter-fal";
 import { falVoice } from "./fal-speech";
 import { chooseVideo } from "./video-routing";
 import { pictureModelFor, whyNotAllowed } from "./gen-models";
+import { isWebsite, websiteModelReason }
+  from "../../../tools/lib/website-picture-rule.mjs";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
@@ -50,7 +52,8 @@ async function route(r: MarketingMediaRequest,
   const kind = r.kind === "image" ? "picture" : "video";
   let model = r.model, routed = false;
   if (model === "auto" && kind === "picture") {
-    model = pictureModelFor(sheet.job, r.asked); routed = true;
+    model = pictureModelFor(sheet.job, r.asked, sheet.service);
+    routed = true;
   } else if (model === "auto") {
     const roles = (sheet.references ?? []).map((x) => x.role);
     const c = chooseVideo({ roles,
@@ -60,7 +63,8 @@ async function route(r: MarketingMediaRequest,
     if (!c.ok) return refuse(c.message);
     model = c.model; routed = true;
   }
-  const bad = whyNotAllowed(kind, model);
+  const bad = whyNotAllowed(kind, model) ?? (kind === "picture"
+    && isWebsite(sheet.service) ? websiteModelReason(model) : null);
   if (bad) return refuse(bad);
   return marketingOk({ request: { ...r, model }, routed });
 }

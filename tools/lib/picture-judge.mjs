@@ -59,7 +59,7 @@ export async function signStep({ file, step, flow }, made,
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
   fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }),
-  ...(made.composed ? { composed: true } : {}) }, null, 2));
+ }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
@@ -180,11 +180,6 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     + 'connected');
   const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
     signStep({ file, step, flow }, m, by);
-  // a composition holds no picture to judge: only its sign-off is owed
-  if (made.composed) {
-    const done = await sign(made);
-    return done.ok ? { ok: true, composed: true } : done;
-  }
   let r;
   try {
     r = await reviewOf(order, step, made, file, { jobNumber, deps });
@@ -194,7 +189,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!approvedFor(r.text, r.version)) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
-      jobNumber, deps, sign });
+      jobNumber, deps });
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   return sign(made, { model, reviewFile: r.out });

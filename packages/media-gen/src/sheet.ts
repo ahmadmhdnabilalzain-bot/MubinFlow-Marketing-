@@ -29,6 +29,9 @@ const Voice = z.strictObject({
 export const Sheet = z.strictObject({
   sheet: z.literal(1),
   kind: z.enum(["image", "video", "voice", "music", "sound"]),
+  /** The service the piece belongs to; a website picture is Nano
+   * Banana 3 only (5cv). */
+  service: z.enum(["website", "social"]).optional(),
   /** What the piece is for; the host's model setting reads it. */
   purpose: z.enum(["draft", "finished"]).optional(),
   /** The prompt; for a voice, the words to be spoken. */

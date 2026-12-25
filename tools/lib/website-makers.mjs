@@ -16,7 +16,8 @@ import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { secondReading } from './prompt-write.mjs';
-import { FIRST_MODEL, PICTURE_MODELS } from './picture-models.mjs';
+import { websiteModelReason, WEBSITE_MODEL }
+  from './website-picture-rule.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,14 +94,10 @@ async function reviewed(draft, planId, brief, ask, model) {
  * stand-ins replace the real seams). */
 function pictureMaker(step, deps) {
   const make = async (ctx, paid) => {
-    // a stand-in picture seam renders the first model only, unless the
-    // caller names what else it takes: nothing is paid for the rest
-    const joined = deps.pictureModels
-      ?? (deps.image ? [FIRST_MODEL] : PICTURE_MODELS);
-    if (ctx.model && !joined.includes(ctx.model)) {
-      return { ok: false, code: 'not-connected',
-        message: `${step}: no picture seam for ${ctx.model}` };
-    }
+    // 5cv: a website picture is Nano Banana 3, whoever named another
+    const other = ctx.model ? websiteModelReason(ctx.model) : null;
+    if (other) return { ok: false, code: 'failed',
+      message: `${step}: ${other}` };
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: `${step}: the order holds no filed concept` };
@@ -166,7 +163,7 @@ function pictureMaker(step, deps) {
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
-        model: ctx.model ?? FIRST_MODEL, route: 'fal' };
+        model: ctx.model ?? WEBSITE_MODEL, route: 'fal' };
     } });
     const r = await made(task, step);
     if (r.held) return { ok: false, code: 'not-connected', message:

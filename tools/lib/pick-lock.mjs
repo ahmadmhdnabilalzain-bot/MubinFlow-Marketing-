@@ -157,11 +157,6 @@ export const storePicks = (store, now) => ({
       && r.topic !== 'complaint' && r.topic !== 'payment');
     return l.ok ? l.records.map((x) => x.record) : [];
   },
-  changeAsks: async (client, jobNumber) => {
-    const l = await store.list(client, 'job-adjustment',
-      (r) => r.jobNumber === jobNumber);
-    return l.ok ? l.records.map((x) => x.record) : [];
-  },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',
       (r) => r.jobNumber === jobNumber);

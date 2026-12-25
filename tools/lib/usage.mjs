@@ -34,6 +34,7 @@ import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
+import { websiteCallReason } from "./website-picture-rule.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { passedOf } from "./set-marks.mjs";
@@ -628,6 +629,10 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
+  // 5cv: the one door every paid website picture passes
+  const other = websiteCallReason(c.service ?? c.services
+    ?? readService(dir), modelOf(r));
+  if (other) fail(`job ${c.job ?? "none"}: ${other}`);
   // a render names the pool-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {

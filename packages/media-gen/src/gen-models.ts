@@ -3,6 +3,8 @@
 // place that picks a model; nothing falls back to another model.
 import craft from "../../../org/craft-handover.json";
 import list from "../../../org/gen-models.json";
+import { isWebsite, WEBSITE_MODEL }
+  from "../../../tools/lib/website-picture-rule.mjs";
 
 export type GenKind = "picture" | "video";
 type Entry = { id: string; names: string[] };
@@ -28,10 +30,12 @@ export function whyNotAllowed(k: GenKind, name: string): string | null {
 }
 
 /** The model for a picture nobody named one for, by its kind (4zm):
- * the craft table's row, or its larger model past what it covers. */
+ * the craft table's row, or its larger model past what it covers. A
+ * website picture is Nano Banana 3 whatever its kind (5cv). */
 export function pictureModelFor(job: string | undefined,
-  asked: { width?: number | undefined; height?: number | undefined }):
-string {
+  asked: { width?: number | undefined; height?: number | undefined },
+  service?: string): string {
+  if (isWebsite(service)) return WEBSITE_MODEL;
   if (job !== "people") return craft.defaultModel.picture;
   const p = craft.pictureModels.people;
   const pixels = (asked.width ?? 0) * (asked.height ?? 0);

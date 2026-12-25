@@ -1,6 +1,5 @@
 // A picture call the gateway did not send says nothing about the model:
-// no model is counted as tried, the one remake is kept, and the step is
-// not composed without its picture. Stand-ins only.
+// the one remake is kept and no try is counted. Stand-ins only.
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,20 +33,19 @@ const refusals = [
   async () => ({ ok: false, code: 'failed', message: WHY }),
 ];
 
-for (const [n, rounds] of [[1, [1]], [2, [1, 2]]]) {
-  test(`round ${n}: a refused call is neither a try nor a composition`,
+for (const rounds of [[1]]) {
+  test('a refused call is not a try',
     async () => {
       for (const make of refusals) {
         const { file, o } = order(rounds);
         const r = await afterChanges({ file, step: STEP, order: o,
           made: o.records.at(-1), review: REVIEW, flow, deps: { make },
-          sign: async () => { throw new Error('signed'); } });
+          });
         assert.equal(r.ok, false);
         assert.equal(r.code, 'not-connected');
         assert.match(r.message, /usage refused/);
         const after = JSON.parse(fs.readFileSync(file, 'utf8'));
         assert.deepEqual(after.remakeTried ?? [], []);
-        assert.deepEqual(after.modelsTried?.[STEP] ?? [], []);
       }
     });
 }

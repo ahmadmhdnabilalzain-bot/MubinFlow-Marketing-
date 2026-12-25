@@ -61,10 +61,11 @@ export const marketingPictureAsk = (a: MarketingGenerationAsset) => ({
 /** The request sheet, version 1, as the media package reads it. */
 export function marketingMakeSheet(a: MarketingGenerationAsset,
   r: MakeRoute, prompt: string, references: { file: string; role?: string }[],
-  seed: number) {
+  seed: number, website = false) {
   const v = settingOf(a, "voice");
   const need = settingOf(a, "need") ?? "";
   return { sheet: 1, kind: r.makes, purpose: "finished", prompt,
+    ...(website || need === "site-imagery" ? { service: "website" } : {}),
     ...(references.length ? { references } : {}),
     ...(r.makes === "voice" && v ? { voice: { id: v, language:
       settingOf(a, "language") === "ar" ? "ar" : "en",

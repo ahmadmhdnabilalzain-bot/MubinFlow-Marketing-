@@ -1,7 +1,6 @@
-// A provider outage says nothing about a picture model: the model is not
-// counted as tried, the one remake is kept, and nothing is composed
-// without its picture. The same outage three times does count, so a
-// step is never held for good. Stand-ins only.
+// A provider outage says nothing about the picture model: it is not
+// counted as a try and the one remake is kept. The same outage three times
+// does count. Stand-ins only.
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,7 +38,7 @@ const pass = (file, o, make) => afterChanges({ file, step: STEP,
   order: o, made: o.records.at(-1), review: REVIEW, flow,
   deps: { make }, sign: async () => { throw new Error('signed'); } });
 
-for (const rounds of [[1], [1, 2]]) {
+for (const rounds of [[1]]) {
   test(`round ${rounds.length}: an outage is neither a try nor a `
     + 'composition', async () => {
     for (const why of DOWN) {
@@ -50,25 +49,10 @@ for (const rounds of [[1], [1, 2]]) {
         assert.equal(r.code, 'not-connected', why);
         assert.match(r.message, /provider was out/);
         assert.deepEqual(read(file).remakeTried ?? [], []);
-        assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
       }
     }
   });
 }
-
-test('the third outage of one model counts it as tried', async () => {
-  const { file, o } = order([1, 2]);
-  const asked = [];
-  const make = async (a) => {
-    asked.push(a.model);
-    throw new Error(DOWN[0]);
-  };
-  await pass(file, o, make);
-  await pass(file, o, make);
-  assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
-  await pass(file, o, make).catch(() => {});
-  assert.deepEqual(read(file).modelsTried[STEP], [asked[0]]);
-});
 
 test('a refused picture or a bad request is not an outage', () => {
   for (const why of ['image call failed: fal HTTP 422: the request was '
@@ -77,9 +61,9 @@ test('a refused picture or a bad request is not an outage', () => {
   }
 });
 
-test('a paid picture not settled: no try counted, no other model asked',
+test('a paid picture not settled: no try counted, nothing more asked',
   async () => {
-    for (const rounds of [[1], [1, 2]]) {
+    for (const rounds of [[1]]) {
       const { file, o } = order(rounds);
       let asked = 0;
       const r = await pass(file, o, async () => {
@@ -91,7 +75,6 @@ test('a paid picture not settled: no try counted, no other model asked',
       assert.match(r.message, /not settled/);
       assert.equal(asked, 1);
       assert.deepEqual(read(file).remakeTried ?? [], []);
-      assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
       assert.equal(read(file).outages, undefined);
     }
   });

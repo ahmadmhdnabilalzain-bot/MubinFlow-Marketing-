@@ -17,7 +17,6 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
-import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
@@ -139,10 +138,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
   /** The client's agreed concept adjustments join the order through
    * `amend` (LEDGER 4rq); after the lock only the picked concept's. */
   const takeAdjusts = async (c, id) => {
-    if (picks?.changeAsks) {
-      takePictureAsks(files[id], await picks.changeAsks(c,
-        jobNumberOf(files[id], id)));
-    }
     if (!picks?.adjustments) return;
     const list = await picks.adjustments(c, jobNumberOf(files[id], id));
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
@@ -186,7 +181,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { secondRead: askSenior,
+        deps: makers[JUDGE] && {
           root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
           make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
