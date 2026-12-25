@@ -57,6 +57,51 @@ test('a changed take meets the ruling once the asker says so', async () => {
   assert.ok(got.talk.turns.some((x) => x.text === 'I have looked.'));
 });
 
+/** A media review ruled to be redone, its asker accepting every take;
+ * `onYes` runs as the asker says so. */
+async function ruledMedia(t, onYes = () => {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-yes-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const media = path.join(dir, 'a.png');
+  fs.writeFileSync(media, 'take one');
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+    role: 'creative-director', maker: 'film-editor', media: [media] };
+  const file = path.join(dir, 'INT-r-s.talks.json');
+  const say = async (_agent, { task }) => {
+    if (task.includes('"stands"')) return ruled('Show the shop.', false);
+    if (!task.includes('"settled"')) return had('I have it.');
+    onYes(file);
+    return JSON.stringify({ settled: true, words: 'I have looked.' });
+  };
+  const run = () => mediaTalk({ a, returned: true, say,
+    text: 'Judged.\nVerdict: returned' });
+  let got;
+  for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
+    got = await run();
+  }
+  return { run, media, file };
+}
+
+test('the same file is not met, whatever the asker would say', async (t) => {
+  const { run } = await ruledMedia(t);
+  assert.ok(!(await run()).talk.acted);
+});
+
+test('a run that dies on an accepted take still closes it', async (t) => {
+  let kept;
+  const { run, media, file } = await ruledMedia(t, (talks) => {
+    if (kept) return;
+    kept = fs.readFileSync(talks);
+    fs.rmSync(talks);
+    fs.mkdirSync(talks);
+  });
+  fs.writeFileSync(media, 'take two');
+  await assert.rejects(run(), /EISDIR|directory/);
+  fs.rmdirSync(file);
+  fs.writeFileSync(file, kept);
+  assert.ok((await run()).talk.acted);
+});
+
 test('no judged channel opens a new talk over a ruling to stop', async () => {
   const talks = [];
   // as upSeats gives them with no rework: the ruling is held

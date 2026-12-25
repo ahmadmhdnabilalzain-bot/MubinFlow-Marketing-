@@ -177,3 +177,37 @@ test('sheet: a run that dies after the mend still acts', async () => {
   assert.equal(mends, 1);
   assert.ok(held.talks[0].acted);
 });
+
+test('comment reading: a saved new reading is not read again', async () => {
+  const talks = [];
+  let held;
+  let asked = 0;
+  let dead = false;
+  let filed = [];
+  const run = () => readComment({ comment: 'make it bolder', piece: 'p',
+    told: {}, service: 'website', model: 'm',
+    keep: { talks, id: 'c/1', reading: held,
+      hold: async (r) => { held = r; },
+      save: async () => {
+        if (!dead && JSON.stringify(held).includes('title')) {
+          dead = true;
+          throw new Error('the run died');
+        }
+        filed = structuredClone(talks);
+      } },
+    ask: async (q) => {
+      if (!q.task.includes('"earlierWishes"')) {
+        return { text: ofTask(q.system, q.task) };
+      }
+      const ruled = q.task.includes(RULED);
+      if (ruled) asked += 1;
+      return { text: JSON.stringify({
+        about_piece: [ruled ? 'title' : 'colour'] }) };
+    } });
+  await assert.rejects(run(), /the run died/);
+  // a new run has only what was saved
+  talks.splice(0, talks.length, ...structuredClone(filed));
+  await run();
+  assert.equal(asked, 1);
+  assert.ok(talks[0].acted);
+});
