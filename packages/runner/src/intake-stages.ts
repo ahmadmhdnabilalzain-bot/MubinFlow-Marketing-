@@ -185,6 +185,17 @@ export function stagedChatRules(
     + "as said. A choice between directions "
     + "or routes is worded in everyday words, never as a number to reply "
     + "with alone.",
+    "When the case is not plain: an agency, or a person who is not the "
+    + "owner, is asked whose business it is and who approves; several "
+    + "brands or branches are each named with what differs; a web "
+    + "address given as an example or a rival is a reference or a "
+    + "rival, never the client's own `site`; a page, picture or file "
+    + "that is not the client's, or is empty, private or will not open, "
+    + "is not used, and you say so and ask for the right one; a date we "
+    + "cannot meet is said at once, with the earliest we can; a thing "
+    + "outside our five services (website, logo and identity, social "
+    + "content, search, paid ads) is said plainly to be one we do not "
+    + "do.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "
