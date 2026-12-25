@@ -1,55 +1,53 @@
 # Handover
 
-Updated: 2026-12-25T19:32Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T20:30Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
-`claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
-(draft, watched). The owner must never repeat himself (4zr).
+`claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
+never repeat himself (4zr).
 
 ## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
 
-THREE MERGES (19:10Z): 1 = 23 agents, PR 69; 2 = loops + services, frozen,
-M's branch; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
+THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
+69), main's own check 51843490795 runs (its search part takes about an
+hour); 2 = loops + services, frozen, only repairs; 3 = first chat, 5dp
+rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
-   merged into this branch; merge when PR 69 is green. More: org-23.md.
-2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
-   starts the change; 21 talks to clear). ONE RULE: stands:false hands its
-   words to the maker, one rework, asker checks, else HELD, account manager
-   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe c1f09619,
-   B H 2eNy3j6D6s93EfmEuV d6ce8fec. THEN I
-   2dcDznHVwUcBBfXqFQ 62d31f38, L 2cfnmfnfSwqDsyZ7KA 35240370, G
-   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
-   2fsMdCezphqDxnGJ29 a52986f1, J j3 9207c8ca, T 2gMXHuAxpNHLcRSbgh de1fa0cc, N
-   2dfyTdusDqehizQ4Sg 6f08afb5, K 2e6PQSRBPrWR6T2pZc 07d8db96 yes, D
-   2ecpFHfEvD3gRVAPpR c1e086c5, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
-   2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
-   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
-   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 dd007de5 (tools judge).
-3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
-   yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
-   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw d0ecdcfc. NO ORDER IS WALKED.
+MERGE 2. Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop` de20ea3b; app K
+   2e6PQSRBPrWR6T2pZc `w-talks-k` 03ab0a09; D 2ecpFHfEvD3gRVAPpR settles
+   the 7 files both changed on `w-talks-d`; M 2f4mwkwaPS2J9Z1aG4
+   `w-join-23-loops` fa4ad706 joins all, then a whole GitHub check, R
+   2dFZnQpwKynzTo4UMo reads, proof, merge. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC `w-review-loops-tools` fddb18e7,
+   tools/talk-unhad.test.mjs: 50 of 56 kinds hold. TO COME: L
+   2cfnmfnfSwqDsyZ7KA l6 e80513c8 (five of the six) and concept-edit; G
+   2epCbE78tq3qrkVhCi 4dd357e1 (patch), concept-judge, rich, buyer,
+   strategy; web 2cfYPrHtCimGnQSWG1 (7 reds, media review); J
+   2h9orvwKfzN3Su1HbN 5959beb6, ff0a4510; H 2eNy3j6D6s93EfmEuV (alarm of
+   missing client words); E 2fsMdCezphqDxnGJ29 bbd548de; Q
+   2fvRRW9QgeY1ubgwwe 0cbf17c7; C 2fg5y8GQYiGh914xG7 (floor-all, reopen); N
+   2dfyTdusDqehizQ4Sg 4a5f3df4 in; journeys CI 2fJsWnxv1b2qqWE2mW. T and I
+   cannot start (no free machine): their mends went to web, L, C.
+   JUDGES: app 2ejzLyJih7An4ezfrB, F 2g7pXfwnPEeM5j28bC, B
+   2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3, P 2gFGW8LK3XUjhKjAKr.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5484ce4e; browser 2cubj9sbXTYXePY6LW
+   778bc4b5; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
+   9d5bb7de; payment door 2eRR9MBAvVreW15gMw d6da6bbf; examples
+   2gAiQEg8oUhH1EZipz a39a5686; no limits 2fnRiF7RtmfAjEJtiw e174a72d; Q
+   `w-full-talks-c` d0483284; H 2fe7b6f7; L `w-talk-door` 2582e2b5; C
+   `w-built-from` bd3ab292; pool cut 2gWqNddtE8CPqP3A4U b3180484; p2
+   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p; map
+   2ghZ3bdpHXz6ykAPau. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
    `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
    study of the 53 websites. His website order and all old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
-JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` d2b2da5e, services in; reds
-with CI 2fJsWnxv1b2qqWE2mW. Then freeze (R reads), briefs deleted, proof.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: compare only, p2.
-5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
-2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
-old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
-order) 2gAiQEg8oUhH1EZipz, content L; 5dv: T; 5dw: payment door.
-JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -157,7 +155,7 @@ green and merged". Tell him only when every line is on `main`:
 - [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
 - [ ] no refused rule offered as active: hunts joined, page reading
       passed with its hidden faults found, line audit exits 0
-- [ ] pull request 69 green and merged
+- [x] pull request 69 green and merged
 - [ ] he has the second-supplier proposal and a fresh pool file
 
 ## Rules that are easy to break
@@ -196,7 +194,7 @@ stops before anything is paid.
 4. Check the connections with one small request each. Keys do not move
    with the account: missing ones by the secure form, never in chat.
 5. Make the two tasks at minutes 12 and 42 that rewrite this file, the
-   lead notes and the chat record. Subscribe to pull request 69.
+   lead notes and the chat record. Watch the open pull request.
 6. Sessions of the former account cannot be reached: their work is on
    the branches named here; start each open unit again from its brief.
 
@@ -225,7 +223,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5dt. A push of notes alone: [skip ci].
+- next ledger number: 5dy. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
