@@ -99,3 +99,34 @@ pass. Of the first build's refusals, each was removed from the code in turn
   to 87. Refused: the blacklist pages holding newer entries, and pages with
   an edited line (scroll-scene, concept index, story, finder).
 - `list` writes `docs/verification/clean-pool/pages.md`, one line a file.
+
+## Joined with the shape branch at 14a0964ad
+
+- A page in `websites/pictures/` is a file of the pool; what `.gitignore`
+  keeps out there (the fetched pictures) is not. Before, the whole folder
+  was skipped, so a page filed there would have been checked by nothing.
+- `status`: files 165, rows 165, tried 32, read 54, served 0, servedDraft
+  86. Blacklist pages the shape worker reworded are untried.
+
+## The five branches joined
+
+- f66df096a, e48c99a48, 24a2c2077, fec337987 and 013d7354a (the words
+  branch's later tip, links mended). No flat page is left (5cx).
+- Raise's edits to `motion/arrival.md` are in `motion/panels.md`.
+- Register: a record is kept only where the file's hash still matches.
+  Files 216, tried 50, read 51, served in draft 101.
+- A backticked value with `;` is a CSS snippet, not a setting.
+
+## "used" records itself
+
+- The door calls `noteOpened(jobDir, { root, artifact, seat, files })`.
+- Acceptance is read from the flow's order file: a flow-made work (a make
+  record with its stamp) that another seat marked `approved`. A later
+  `changes-asked` undoes it; only the accepted attempt's openings count.
+- `node tools/clean-pool-entry.mjs uses <order.json> <jobDir>` files them
+  in `uses.jsonl`: page, hash, two seat ids, a hashed job, a time. No
+  other text, so no client name.
+- A use holds only for the hash it was filed against.
+- Limit, printed by `status`: it shows the page was opened and the work
+  accepted, not that the page shaped the work.
+- Not yet wired: the door does not call `noteOpened`, so used stays 0.

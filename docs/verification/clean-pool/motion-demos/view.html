@@ -1,0 +1,25 @@
+<link rel=stylesheet href=base.css>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.5s;
+  animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.row.big .card{width:100%}
+::view-transition-old(*),::view-transition-new(*){height:100%;width:100%;
+  object-fit:none;object-position:0 0;overflow:clip}
+.card{view-transition-name:var(--n)}
+a{color:#d9a441;display:inline-block;min-height:48px}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*){animation:none}
+  @view-transition{navigation:none}}
+</style>
+<h1>The same things, new places</h1>
+<p><button id=t>Change layout</button> <a href=view2.html>Open one</a></p>
+<div class=row id=r><div class=card style=--n:a>A</div>
+<div class=card style=--n:b>B</div><div class=card style=--n:c>C</div></div>
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+t.onclick=()=>{const change=()=>{r.classList.toggle('big');
+    r.append(r.firstElementChild);};
+  if(!document.startViewTransition||calm.matches)return change();
+  document.startViewTransition(change);};
+</script>

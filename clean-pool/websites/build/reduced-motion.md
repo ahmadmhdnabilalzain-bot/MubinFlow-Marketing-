@@ -1,5 +1,8 @@
 # Building: reduced motion
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H8. Reduced motion
 Under `prefers-reduced-motion:reduce`: tall scroll tracks become plain
 stacked parts; no masks, view transition, film autoplay or pointer

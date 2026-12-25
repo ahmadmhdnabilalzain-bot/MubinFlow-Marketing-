@@ -1,16 +1,21 @@
 # Movement: a thing turned or switched by the hand
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## M6. A thing turned by the hand, with weight
 
 When: a real model the visitor should examine (H5).
 1. A drag turns it 0.008 radians a pixel; on release it keeps the last
-   speed, capped at 0.12 a frame, losing 6 per cent each frame.
+   speed, capped at 0.12 a step, losing 6 per cent each 1/60 s of TIME.
 2. `touch-action:pan-y`, so a vertical swipe still scrolls the page.
 ```js
-let turn=0,speed=0,held=null,raf=0;
-function draw(){raf=0;if(held===null){turn+=speed;speed*=.94;}
+let turn=0,speed=0,held=null,raf=0,last=0;
+function draw(now){raf=0;const f=last?Math.min((now-last)/16.7,6):1;
+  last=now;if(held===null){turn+=speed*f;speed*=.94**f;}
   spin.rotation.y=turn;renderer.render(scene,camera);
-  if(held!==null||Math.abs(speed)>.0005)raf=requestAnimationFrame(draw);}
+  if(held!==null||Math.abs(speed)>.0005)raf=requestAnimationFrame(draw);
+  else last=0;}
 function ask(){if(!raf)raf=requestAnimationFrame(draw);}
 c.addEventListener('pointerdown',e=>{held=e.clientX;speed=0;
   c.setPointerCapture(e.pointerId);ask();});

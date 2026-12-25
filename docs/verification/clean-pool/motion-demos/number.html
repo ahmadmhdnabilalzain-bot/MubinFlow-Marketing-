@@ -1,0 +1,17 @@
+<link rel=stylesheet href=base.css>
+<style>
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.num{font-size:96px;font-variant-numeric:tabular-nums;
+  transition:--n 1.2s cubic-bezier(.2,.8,.2,1);counter-reset:n var(--n)}
+.num::after{content:counter(n)}
+.num.on{--n:240}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.num{transition:none}}
+</style>
+<h1>A figure that counts once</h1><div class=tall></div>
+<p><span class=num id=m aria-hidden=true></span><span class=sr>240</span></p>
+<p>stand-in figure; on a site only the client's own</p><div class=tall></div>
+<script>new IntersectionObserver((l,o)=>{for(const e of l)
+  if(e.isIntersecting){m.classList.add('on');o.disconnect();}},
+  {threshold:1}).observe(m);</script>

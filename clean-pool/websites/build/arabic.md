@@ -1,5 +1,8 @@
 # Building: Arabic, mirrored
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H12. Arabic, mirrored
 None of the 54 cases is in Arabic: this comes from our own measured page.
 1. `<html lang="ar" dir="rtl">`, formal Modern Standard Arabic, checked by

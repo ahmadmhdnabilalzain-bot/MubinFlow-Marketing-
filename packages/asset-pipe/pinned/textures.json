@@ -1,0 +1,278 @@
+[
+ {
+  "id": "tex:Travertine009",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Travertine009"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Travertine009_1K-JPG.zip"
+    ],
+    "sha": "09fa1ce1cd590e87ed4053864ebaf0186718fba6373559a8458eb4fa6146fdb7",
+    "take": [
+     "Travertine009_1K-JPG_Color.jpg",
+     "Travertine009_1K-JPG_NormalGL.jpg",
+     "Travertine009_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Travertine005",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Travertine005"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Travertine005_1K-JPG.zip"
+    ],
+    "sha": "cf10df1546e7b6b24d677a68a262b3b78bf7b2548bc2c6e34a534b65004a7462",
+    "take": [
+     "Travertine005_1K-JPG_Color.jpg",
+     "Travertine005_1K-JPG_NormalGL.jpg",
+     "Travertine005_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Marble012",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Marble012"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Marble012_1K-JPG.zip"
+    ],
+    "sha": "b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43",
+    "take": [
+     "Marble012_1K-JPG_Color.jpg",
+     "Marble012_1K-JPG_NormalGL.jpg",
+     "Marble012_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Marble016",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Marble016"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Marble016_1K-JPG.zip"
+    ],
+    "sha": "3740ddfd7d355b8bd5d89a36a854070b9fdf5780e11a7c2c35b5d13c56ff64ee",
+    "take": [
+     "Marble016_1K-JPG_Color.jpg",
+     "Marble016_1K-JPG_NormalGL.jpg",
+     "Marble016_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Onyx015",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Onyx015"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Onyx015_1K-JPG.zip"
+    ],
+    "sha": "6d46ffbd0800b3153588feeff81861561e2b2932ce1400102d5c58f54f7e1d89",
+    "take": [
+     "Onyx015_1K-JPG_Color.jpg",
+     "Onyx015_1K-JPG_NormalGL.jpg",
+     "Onyx015_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Leather037",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Leather037"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Leather037_1K-JPG.zip"
+    ],
+    "sha": "7ec86a1e5e4a1a8ddf1db9bf999dd3f495eaa109b72406d7ff2eb65f1b6775fc",
+    "take": [
+     "Leather037_1K-JPG_Color.jpg",
+     "Leather037_1K-JPG_NormalGL.jpg",
+     "Leather037_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Wood096",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Wood096"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Wood096_1K-JPG.zip"
+    ],
+    "sha": "3aa0d5cddd866f5993c03a1a9bb036c1f7e82695cdf40f765cbea9faf91684ef",
+    "take": [
+     "Wood096_1K-JPG_Color.jpg",
+     "Wood096_1K-JPG_NormalGL.jpg",
+     "Wood096_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:WoodFloor051",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/WoodFloor051"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=WoodFloor051_1K-JPG.zip"
+    ],
+    "sha": "3f493484eab1ec5e1c466b90e515003b286fc6d7f84ff8ff6485900bfc26cef5",
+    "take": [
+     "WoodFloor051_1K-JPG_Color.jpg",
+     "WoodFloor051_1K-JPG_NormalGL.jpg",
+     "WoodFloor051_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Plaster007",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Plaster007"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Plaster007_1K-JPG.zip"
+    ],
+    "sha": "75c7d96a8e60c4c5073767508e34e88c73677a3641e40bb8aaa0f1d6674391c0",
+    "take": [
+     "Plaster007_1K-JPG_Color.jpg",
+     "Plaster007_1K-JPG_NormalGL.jpg",
+     "Plaster007_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Fabric030",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Fabric030"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Fabric030_1K-JPG.zip"
+    ],
+    "sha": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0",
+    "take": [
+     "Fabric030_1K-JPG_Color.jpg",
+     "Fabric030_1K-JPG_NormalGL.jpg",
+     "Fabric030_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Fabric062",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Fabric062"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Fabric062_1K-JPG.zip"
+    ],
+    "sha": "9d7a17762001afdd369cd1cad4d698b5dfa7e8bc527d9c9a4a8c0470f8a16a6d",
+    "take": [
+     "Fabric062_1K-JPG_Color.jpg",
+     "Fabric062_1K-JPG_NormalGL.jpg",
+     "Fabric062_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tex:Metal009",
+  "kind": "texture",
+  "source": "ambientcg",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://docs.ambientcg.com/license/",
+  "files": [
+   {
+    "to": [
+     "tex/Metal009"
+    ],
+    "url": [
+     "https://ambientcg.com/get?file=Metal009_1K-JPG.zip"
+    ],
+    "sha": "1b1970219b40fe707e7194b28702f1a65b0d227bbea56da69dfbc8d8b5cfcb5e",
+    "take": [
+     "Metal009_1K-JPG_Color.jpg",
+     "Metal009_1K-JPG_NormalGL.jpg",
+     "Metal009_1K-JPG_Roughness.jpg"
+    ]
+   }
+  ]
+ }
+]

@@ -70,20 +70,18 @@ A case is borrowed for how it works, never copied (B2).
 | Accountant, business set-up | montfort | none close: steps |
 |  | google-cloud-healthcare |  |
 | Event company | moncler-mondogenius, vibrant-wellness | none close: show |
+| Salon or barber | casa-momo, m2-clinic | none close: person, booking |
+| Perfume or oud | dior-rouge-dior, santioni-spirits | none close: object |
+| Abaya or tailoring | forge-automotive, dior-dioriviera | none close: craft |
+| Car rental | rivian, lightship, kombu | none close: choose, price |
+| Property broker | bbf, springs, explore-primland | none close: list, map |
+| Urgent call-out | rivian, pebble, lightship | none close: act at once |
+| Restaurant with tables | good-meat, casa-momo, kombu | none close: booking |
 
 ## When no case is near
 
-A concept is owed whatever the business. Three steps:
-
-1. Name the need, not the trade: take its row under "By need".
-2. Name the one thing this business can show that no other can: its own
-   place, hands, stock, proof or before and after. Ask for it if missing.
-3. Let the movement come out of that thing: find the effect below that
-   behaves the same way, and make it from the client's own material.
-
-Worked line: a water tank cleaner: take a booking; only they can show their
-own tank jobs, before and after; a band of light passes and the silt is gone
-(the way of m2-clinic, pictures 11-16).
+A concept is owed whatever the business: `concept/no-case.md` gives the
+steps, and what to borrow for each trade marked "none close".
 
 ## By need
 
@@ -111,7 +109,6 @@ own tank jobs, before and after; a band of light passes and the silt is gone
 ## By movement
 
 Time is the case's own figure; pictures are its sheet numbers.
-
 | Effect | Case | Time | Pictures |
 |---|---|---|---|
 | Camera dives between rooms | kriss-ai | about 2.3 s | 19-24 |
@@ -147,4 +144,4 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Doors part on the scroll | anduril | follows wheel | 19-24 |
 | Season spreads on a map | explore-primland | about 1.5 s | 21-28 |
 | Camera circles a model at sea | hanwha-ocean | with the hand | 7 |
-| A place turns into data | terminal-industries | about 80 s of hand | 19-24 |
+| Real place becomes data | terminal-industries | about 80 s of hand | 19-24 |

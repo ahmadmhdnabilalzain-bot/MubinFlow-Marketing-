@@ -111,6 +111,7 @@ Take this:
 Go further: let the visitor pick a shade and see the same lipstick turn that
 colour, with price, before "shop now".
 Not ours:
-- A scroll that drives the camera and the cap (B26).
+- A scroll taken from the visitor while the camera and cap move (B26).
+  The same scene following the native scroll is wanted.
 - Product notes too small to read on a film (B11).
 - A pill button as page furniture; ours uses depth and big type (B4).

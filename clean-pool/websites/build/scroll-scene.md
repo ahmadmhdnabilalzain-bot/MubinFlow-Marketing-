@@ -1,5 +1,8 @@
 # Building: a scene tied to the native scroll
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H2. A scene tied to the native scroll, both ways
 When: a change the visitor drives.
 1. A tall wrapper (300vh) holds a `position:sticky; top:0; height:100svh`
@@ -17,8 +20,8 @@ scale(calc(.6 + var(--p,0)*.4))}</style>
 <script>
 const track=document.querySelector('.track');let queued=false;
 function draw(){queued=false;const r=track.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,
-    -r.top/(r.height-track.firstElementChild.offsetHeight)));
+  const h=r.height-track.firstElementChild.offsetHeight;
+  const p=Math.min(1,Math.max(0,-r.top/h));
   track.style.setProperty('--p',p.toFixed(4));}
 function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
 addEventListener('scroll',ask,{passive:true});

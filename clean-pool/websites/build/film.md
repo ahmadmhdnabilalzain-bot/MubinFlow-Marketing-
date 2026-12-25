@@ -1,5 +1,8 @@
 # Building: film in a page
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H6. Film in a page
 When: T6 said film. 1080p and 720p only, never 4K (B22).
 1. Make two files: 1080p for wide screens, 720p for phones, H.264,

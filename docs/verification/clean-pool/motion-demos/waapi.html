@@ -1,0 +1,21 @@
+<link rel=stylesheet href=base.css>
+<style>ul{list-style:none;padding:0;max-width:420px}
+li{background:#2a231e;border:1px solid #6d5c4a;padding:12px;margin-top:8px}
+</style>
+<h1>A list that moves, not jumps</h1><button id=s>Sort</button>
+<ul id=l><li data-v=3>Third</li><li data-v=1>First</li>
+<li data-v=4>Fourth</li><li data-v=2>Second</li></ul>
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let dir=1;
+s.onclick=()=>{const items=[...l.children];
+  const before=new Map(items.map(e=>[e,e.getBoundingClientRect().top]));
+  items.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+  items.sort((a,b)=>dir*(a.dataset.v-b.dataset.v)).forEach(e=>l.append(e));
+  dir=-dir;if(calm.matches)return;
+  items.forEach((e,i)=>e.animate(
+    [{translate:`0 ${before.get(e)-e.getBoundingClientRect().top}px`},
+     {translate:'0 0'}],
+    {duration:500,delay:i*40,easing:'cubic-bezier(.2,.8,.2,1)',
+     fill:'backwards'}));};
+</script>

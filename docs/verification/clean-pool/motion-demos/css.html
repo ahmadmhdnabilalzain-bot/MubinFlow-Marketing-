@@ -1,0 +1,19 @@
+<link rel=stylesheet href=base.css>
+<style>
+/* spring by linear(): damped, one overshoot, sampled by spring.mjs */
+:root{--spring:linear(0, 0.088, 0.284, 0.509, 0.715, 0.876, 0.987, 1.052, 
+1.079, 1.082, 1.071, 1.053, 1.034, 1.018, 1.006, 0.999, 0.995, 0.993, 
+0.993, 0.995, 0.996, 0.998, 0.999, 1.000, 1)}
+@keyframes rise{from{translate:0 48px;opacity:.2}to{translate:0 
+0;opacity:1}}
+.card{animation:rise .9s var(--spring) both;
+  animation-delay:calc(var(--i)*90ms)}
+.card{transition:scale .7s var(--spring)}
+.card:active{scale:.96}
+@media (prefers-reduced-motion:reduce){
+  .card{animation:none;transition:none}}
+</style>
+<h1>Parts settle into place</h1>
+<div class=row><div class=card style=--i:0>One</div>
+<div class=card style=--i:1>Two</div>
+<div class=card style=--i:2>Three</div></div>

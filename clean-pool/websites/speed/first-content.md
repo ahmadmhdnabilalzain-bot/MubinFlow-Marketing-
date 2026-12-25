@@ -1,5 +1,8 @@
 # Speed: first content within 2.5 s
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H7. Speed: first content within 2.5 s
 1. Words and poster need no script to appear. Scripts at the end or
    `type="module"`; three only on the screen that uses it.

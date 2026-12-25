@@ -1,5 +1,8 @@
 # Building: a clip mask that grows
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H3. A clip mask that grows
 When: one world opens into the next.
 1. H2's markup and script with `.track{height:250vh}`; `overflow:hidden`

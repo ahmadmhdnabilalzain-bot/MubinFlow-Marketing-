@@ -1,5 +1,8 @@
 # Live 3D: a real model: light, material, shadow, load
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H5. A real 3D model: light, material, shadow, load
 When: T6 said live 3D. The model is the client's thing (B16, C63).
 1. Order of loading: the page's words and a poster picture first; then

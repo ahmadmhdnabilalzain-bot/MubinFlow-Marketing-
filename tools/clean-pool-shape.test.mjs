@@ -78,3 +78,9 @@ test('a folder of four pages needs an index', () => {
   assert.match(problems({ ...four, 'MAP.md': map }),
     /build: no index\.md/);
 });
+
+test('a map may name pages in a wrapped list', () => {
+  const list = '# The map\n`blacklist/` intro words\n## Files\n'
+    + '- banned:\n  `blacklist/` index\n  type\n- `cases/*.md`\n';
+  assert.equal(problems({ 'MAP.md': list }), '');
+});

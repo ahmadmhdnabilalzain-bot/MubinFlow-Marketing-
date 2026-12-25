@@ -48,15 +48,16 @@ Write each concept as this card. An empty line means it is not ready.
 
 7. First screen as one picture, by Nano Banana 3 with the real logo and
    screens (R11), with its reason on file (T5).
-8. Words for the first screen: headline of 2-4 words, one line, one action
+8. Words for the first screen: a hook (2-4 words is the aim), one plain
+   line under it (trade, place, for whom: `concept/frame.md`), one action
    named by what happens ("Book a lesson"), never "Learn more" (B34).
 9. What we still need from the client, asked by name. Until answered, mark
    each assumption [CLIENT] in the card; never let it pass as fact.
 
 Figures: first content within 2.5 s (R22); no loader holding the action,
 even where a case opens slower (B27). A scene change about 2 s, text in
-under 1 s (`standard/cases-share.md`). Menus and hovers:
-take the nearest case's time.
+under 1 s (`standard/cases-share.md`). Menus and hovers: take the nearest case's
+time.
 Goes wrong: a hover that is the only way to learn something (B29); a
 "pointer" moment on a phone left blank (C100); sound that starts itself.
 Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble

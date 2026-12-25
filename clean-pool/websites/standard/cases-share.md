@@ -35,8 +35,6 @@ range to know, not a standard. Seconds, lowest, middle, highest.
   (sea-shepherd-no-fishing-net), 60.5, 260 (casa-momo).
 - Body or small text named, at 1920 wide, px, 28 cases: 12 (general-fusion), 18,
   36 (casa-momo).
-- In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
-  purple gradient, stock photo, pop-up, drop shadow.
 <!-- end computed -->
 
 ## What this means

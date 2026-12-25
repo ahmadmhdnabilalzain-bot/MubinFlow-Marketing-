@@ -4,8 +4,8 @@ B41. **Never** unchecked, translated-sounding, un-mirrored or mixed Arabic;
   **instead** formal Arabic unless the client asks [4sd, 4se, 4rh, 4wa]
 C101. **Never** a Latin face falling back for Arabic; **instead** a real Arabic
   face, loaded [code] (B41)
-C102. **Never** tracking or broken joins on Arabic; **instead** none, ever
-  [code] (B41)
+C102. **Never** letter spacing or broken joins on Arabic, or Arabic split by
+  letter; **instead** no spacing, and split by word only [code] (B41)
 C103. **Never** Arabic body under 1.6, headline under 1.4 (1.75 with stacked
   marks); **instead** open lines [code]
 C104. **Never** an Arabic page not mirrored; **instead** dir="rtl" and logical
