@@ -33,7 +33,9 @@ export type AdsTalks = { creatives: AdsCreative[];
   redone?: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
-  read: PanelRead; now: () => string };
+  read: PanelRead; now: () => string; form: AdsFilled };
+/** What the client typed in the order's ads form, question by answer. */
+export type AdsFilled = (order: string) => Promise<object | undefined>;
 
 /** What the reader did not pass. A reader that failed raised nothing: it
  * is not a point and not a pass. */
@@ -132,8 +134,8 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       words: r.verdict === "failed" ? "" : r.why };
   };
   const next = await marketingTalkUp(t, {
-    seen: () => marketingJobSeen(o.env.host.ports.store, o.client, o.order,
-      said(state.creatives[n]!)),
+    seen: async () => marketingJobSeen(o.env.host.ports.store, o.client,
+      o.order, said(state.creatives[n]!), undefined, await o.form(o.order)),
     rule: marketingRuling(async (x, seen) => {
       const got = await seat("You are the manager above the writer and the "
         + "reader of a paid ad. Your ruling is final.", "May the ad as last "

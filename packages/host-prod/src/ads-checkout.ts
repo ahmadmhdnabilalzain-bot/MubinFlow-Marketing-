@@ -17,7 +17,8 @@ export const FILL_THE_FORM = "Your ads order needs its form first: the "
   + "your own monthly ad budget. Fill it in, then pay.";
 
 /** A saved form as the fields that would save it again. */
-const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
+/** The form as its client filled it. */
+export const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
   monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
   destination: f.destination ?? null });

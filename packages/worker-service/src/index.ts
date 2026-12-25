@@ -203,3 +203,4 @@ export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
+export type { AdsFilled } from "./ads-talk";

@@ -6,6 +6,7 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { fieldsOf } from "./ads-checkout";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
 import { createZernio } from "@payroll/marketing-connect-zernio";
@@ -253,6 +254,7 @@ Promise<CreativeMaker> {
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+  async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
   h.time.iso);
 }
 
