@@ -195,7 +195,7 @@ export function reviewingSession(client, now, log) {
     const agent = { 'website-brief': ['marketing-strategist'],
       'website-copy': ['arabic-editor', 'gulf-reader'] }[artifact]?.[nth] ?? '';
     const closes = openIds(now, agent).map((point) =>
-      ({ point, how: 'fixed' }));
+      ({ point, how: 'fixed', words: 'Seen in this version.' }));
     await call(r, 'review_record', { client, ref, verdict: 'agree',
       ...(closes.length ? { closes } : {}) });
     r.emit({ kind: 'message', text: 'Reviewed.' });

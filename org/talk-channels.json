@@ -976,6 +976,10 @@
  ],
  "noTalk": [
   {
+   "why": "reads a seat's verdict into the engine's moves for the channels",
+   "files": ["packages/engine/src/marketing/talk-verdict.ts"]
+  },
+  {
    "why": "one yes or no check of a file; nobody is answered",
    "files": ["packages/reader-panel/src/blind.ts"]
   },
