@@ -350,6 +350,132 @@
            "held": ["tools/old-pool-cut.test.mjs"]
           },
           {
+           "id": "5ds",
+           "order": "5ds",
+           "old": "a point of the owner called confirmed on a claim",
+           "words": [
+                     [
+                      "(worker|report)[^.]{0,20}(says|said) done[^.]{0,20}",
+                      "(is|as) confirmed"
+                     ],
+                     "confirmed (on|by) (the )?(worker.s )?(report|claim)"
+                    ],
+           "only": [
+                    "^CLAUDE\\.md$",
+                    "^docs/briefs/w-",
+                    "^docs/standards/",
+                    "^docs/plan/"
+                   ],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "A point is confirmed by the report."
+                    }
+          },
+          {
+           "id": "5du",
+           "order": "5du",
+           "old": "an outside paper put into an agent unread",
+           "words": [
+                     [
+                      "(paste|copy|inject|load)s? (the )?(owner.s )?(whole",
+                      " )?paper into (the |an |each )?agents?"
+                     ]
+                    ],
+           "only": [
+                    "^CLAUDE\\.md$",
+                    "^docs/briefs/w-",
+                    "^docs/standards/",
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "Paste the paper into each agent."
+                    }
+          },
+          {
+           "id": "5dv-pick",
+           "order": "5dv",
+           "old": "a direction picked when the client names no example",
+           "words": [
+                     "propose the (three )?(style )?directions",
+                     "\\bdirectionPick(ed)?\\b"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "plant": {
+                     "file": "packages/a/src/b.ts",
+                     "text": "say(\"Propose the three style directions\")"
+                    }
+          },
+          {
+           "id": "5dv-once",
+           "order": "5dv",
+           "old": "a partial answer followed up once and then dropped",
+           "words": [
+                     "never (asked )?a second time",
+                     "followed up (only )?once"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "plant": {
+                     "file": "packages/a/src/b.ts",
+                     "text": "// followed up once, never a second time"
+                    }
+          },
+          {
+           "id": "5dw",
+           "order": "5dw",
+           "old": "concepts or other work started before the order is paid",
+           "held": ["tools/pay-first.test.mjs"]
+          },
+          {
+           "id": "5dx",
+           "order": "5dx",
+           "old": "work on cost figures nobody asked for",
+           "words": [
+                     "(also|then) (estimate|work out|report) (the |its )?cost"
+                    ],
+           "only": ["^docs/briefs/w-"],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "Then estimate the cost of a run."
+                    }
+          },
+          {
+           "id": "5dy",
+           "order": "5dy",
+           "old": "the makers' own tool guides cut away",
+           "words": ["(delete|cut|remove) (the )?(maker|tool) guides"],
+           "only": [
+                    "^CLAUDE\\.md$",
+                    "^docs/briefs/w-",
+                    "^docs/standards/",
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "Delete the tool guides."
+                    }
+          },
+          {
            "id": "5dp-short",
            "order": "5dp",
            "old": "words between agents asked to be short",
@@ -375,6 +501,16 @@
                     "^tools/(?!.*test)"
                    ],
            "keep": [
+                    [
+                     "packages/arabic-gate/src/protocol.ts",
+                     "a two-line layout; each point goes whole",
+                     "Answer only in two"
+                    ],
+                    [
+                     "tools/words-whole-allowed.json",
+                     "the allow-list quotes the lines it allows",
+                     "say in one line"
+                    ],
                     [
                      [
                       "packages/contract/src/marketing-art-agency-recommen",
@@ -489,6 +625,13 @@
                      "no answer is taken as",
                      "we (will )?(choose|decide|assume) for them"
                     ],
+           "keep": [
+                    [
+                     "packages/runner/tests/intake-stages.test.ts",
+                     "asserts the old words are absent",
+                     "do not hold the order"
+                    ]
+                   ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
                      "text": "Do not hold the order on it."
