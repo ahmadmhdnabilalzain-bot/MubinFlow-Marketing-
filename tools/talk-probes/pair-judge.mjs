@@ -17,7 +17,9 @@ const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
   originality: n, reason: 'seen' });
 
 async function run(ours, t = ends(),
-  file = path.join(temp(t, 'pair-'), 'row.json'), from = 0) {
+  file = path.join(temp(t, 'pair-'), 'row.json'), from = 0, keep = {}) {
+  // the last judging command once more on the same file
+  keep.again = () => run([ours.at(-1)], t, file, from + ours.length - 1);
   if (!fs.existsSync(file)) fs.writeFileSync(file, '{}');
   for (const [k, n] of ours.entries()) {
     const i = from + k;
@@ -33,9 +35,7 @@ async function run(ours, t = ends(),
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
-  // the last judging command once more on the same file
-  const again = () => run([ours.at(-1)], t, file, from + ours.length - 1);
-  return Object.assign(talks, { again });
+  return talks;
 }
 
 /** A judging command ends here: its exit code says if it stopped. */
@@ -51,8 +51,9 @@ export default async function probe() {
   const good = await run([4, 9]);
   ended();
   assert.equal(good.length, 1);
-  let kept;
-  const never = await step(async () => (kept = await run([4, 4, 4, 4])),
+  const kept = {};
+  const never = await step(
+    () => run([4, 4, 4, 4], undefined, undefined, 0, kept),
     ended, () => kept.again());
   assert.equal(never.length, 1);
   return { block: talkProblems(open), confirmed: good[0], third: never[0] };

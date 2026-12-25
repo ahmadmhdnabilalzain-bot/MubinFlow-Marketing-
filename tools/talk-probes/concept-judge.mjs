@@ -36,18 +36,19 @@ function seats(verdicts, alike) {
   };
 }
 
-async function run(name, verdicts, alike) {
+async function run(name, verdicts, alike, keep = {}) {
   const w = await prepare(name);
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
   const ask = counted(seats(verdicts, alike));
+  // set before the first run, which may stop part way
+  keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
+    ask) });
   // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one), maker(one)), ask);
-  const again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
-    ask) });
-  return { r, talks: talks(), order: read(w.file), again };
+  return { r, talks: talks(), order: read(w.file) };
 }
 
 async function unchecked(fn) {
@@ -72,11 +73,11 @@ export default async function probe() {
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
-  let kept;
-  const never = await step(() => unchecked(async () => (kept = await run(
-    'talk-up', ['approved'], true))), (x) => (x.r.code ? x.r.out : ''),
+  const kept = {};
+  const never = await step(() => unchecked(async () => (await run(
+    'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
   () => unchecked(() => kept.again()));
-  if (!/^unhad/.test(process.env.TALK_PLANT ?? '')) {
+  if (!/^(unhad|stop)/.test(process.env.TALK_PLANT ?? '')) {
     assert.match(never.r.out, /make-ruled-out/);
   }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),

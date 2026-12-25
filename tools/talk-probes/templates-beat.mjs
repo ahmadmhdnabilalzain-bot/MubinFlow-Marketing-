@@ -13,8 +13,10 @@ const lost = (round) => ({ template: 't', round, rival: { slug: 'r' },
 
 /** Losing rounds, then a winning one where `wins`. */
 async function run(rounds, wins, t = ends(),
-  file = path.join(temp(t, 'beat-'), 'v.json')) {
+  file = path.join(temp(t, 'beat-'), 'v.json'), keep = {}) {
   const say = counted(async (who, c) => makerWords(c.task));
+  // the last judging command once more: it files its verdict again
+  keep.again = () => fileBeat(file, lost(rounds), say);
   for (let n = 1; n <= rounds; n += 1) {
     await fileBeat(file, lost(n), say);
   }
@@ -22,9 +24,7 @@ async function run(rounds, wins, t = ends(),
     await fileBeat(file, { ...lost(rounds + 1), outcome: 'win' }, say);
   }
   const { talks } = read(file);
-  // the last judging command once more: it files its verdict again
-  const again = () => fileBeat(file, lost(rounds), say);
-  return Object.assign(talks[0], { again });
+  return talks[0];
 }
 
 /** A judging command ends here: its exit code says if it stopped. */
@@ -35,9 +35,9 @@ const ended = () => {
 };
 
 export default async function probe() {
-  let kept;
+  const kept = {};
   return { block: talkProblems([await run(1, false)]),
     confirmed: await run(1, true),
-    third: await step(async () => (kept = await run(4, false)), ended,
+    third: await step(() => run(4, false, undefined, undefined, kept), ended,
       () => kept.again()) };
 }

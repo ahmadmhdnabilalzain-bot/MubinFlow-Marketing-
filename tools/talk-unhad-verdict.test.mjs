@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lateFault, unhadFault } from './lib/talk-unhad-verdict.mjs';
+import { stopFault, unhadFault } from './lib/talk-unhad-verdict.mjs';
 
 const went = { refused: 0, step: '' };
 const held = { refused: 2, step: 'talk x is answered, not confirmed',
@@ -46,11 +46,12 @@ test('a row that keeps nothing is not asked to run again', () => {
   assert.equal(unhadFault(went, one, { once: true }), '');
 });
 
-test('when the yes comes, the second run goes on with nothing made', () => {
-  const late = { ...held, again: '', released: 1 };
-  assert.equal(lateFault(late), '');
-  assert.match(lateFault({ ...late, again: 'held' }), /still held/);
-  assert.match(lateFault({ ...late, remade: 1 }), /made again/);
-  assert.match(lateFault({ ...late, step: '' }), /before the yes/);
-  assert.match(lateFault({ ...late, released: 0 }), /not judged/);
+test('a stopped run is taken up and paid for once', () => {
+  const run = { refused: 1, step: 'stopped', again: '', twice: 0 };
+  assert.equal(stopFault(run), '');
+  assert.match(stopFault({ ...run, refused: 0 }), /never asked/);
+  assert.match(stopFault({ ...run, step: '' }), /never came/);
+  assert.match(stopFault({ ...run, again: 'held' }), /still held/);
+  assert.match(stopFault({ ...run, twice: 2 }), /made twice/);
+  assert.match(stopFault({ ...run, again: undefined }), /cannot run/);
 });

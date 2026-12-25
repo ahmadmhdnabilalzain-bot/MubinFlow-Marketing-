@@ -13,7 +13,7 @@ import { step } from './plant.mjs';
 
 const PLAN = { plan: {}, behaviours: [] };
 
-async function run(score, builds, ruling = upWords) {
+async function run(score, builds, ruling = upWords, keep = {}) {
   const t = ends();
   const dir = temp(t, 'trial-');
   const frame = path.join(dir, 'f.png');
@@ -35,6 +35,8 @@ async function run(score, builds, ruling = upWords) {
   const filed = () => read(path.join(dir, 'interaction-trial', 'talks.json'));
   let faults = [];
   let third;
+  // once more on the page as it stands: the trial alone
+  keep.again = async () => ({ faults: await check(file) });
   for (let n = 0; n < builds; n += 1) {
     fs.writeFileSync(file, await make({ agent: 'web-developer',
       task: `Make the page. ${faults.join('; ')}` }));
@@ -43,9 +45,7 @@ async function run(score, builds, ruling = upWords) {
     if (n === 2) third = filed()[0];
   }
   const talks = filed();
-  // once more on the page as it stands: the trial alone
-  const again = async () => ({ faults: await check(file) });
-  return { faults, talks, third, again };
+  return { faults, talks, third };
 }
 
 export default async function probe() {
@@ -55,8 +55,8 @@ export default async function probe() {
   const good = await run(95, 1);
   assert.deepEqual(good.faults, []);
   // three pages bring the ruling; the fourth is a later build's
-  let kept;
-  const never = await step(async () => (kept = await run(60, 4)),
+  const kept = {};
+  const never = await step(() => run(60, 4, undefined, kept),
     (n) => n.faults.join('; '), () => kept.again());
   assert.match(never.faults.join(), /ruling stops/);
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
