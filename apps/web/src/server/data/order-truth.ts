@@ -46,8 +46,10 @@ export async function payNeed(seat: Seat, client: string,
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
   if (!owesAnswers(r.code)) return { code: r.code, href: null };
-  const service = (await w.book.order(client, order))?.service
-    ?? "website";
+  const service = (await w.book.order(client, order))?.service;
+  if (!service) {
+    throw new Error(`order ${order} has no service on record`);
+  }
   const brief = service === "website" && r.code === "list-not-complete"
     ? await briefOf(seat, client) : null;
   return { code: r.code,
