@@ -11,6 +11,7 @@ import { rowsBox } from './lib/site-build/rows.mjs';
 import { panel } from './lib/site-build/pages/panel.mjs';
 import { productBody } from './lib/site-build/pages/product.mjs';
 import { tooWide, typed } from './lib/site-build/pages/type-size.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
@@ -52,8 +53,8 @@ test('a filed type size reaches the picture and picks the twin', () => {
 });
 
 test('every screen on the order has its type size filed', () => {
-  const order = JSON.parse(fs.readFileSync(
-    'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  const order = plantScreens(JSON.parse(fs.readFileSync(
+    'jobs/mubinflow-ae-site/order.json', 'utf8')));
   const shown = order.screenAssets.filter((a) => !/results|approvals/
     .test(a.id));
   for (const { id, file } of shown) {

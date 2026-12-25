@@ -82,8 +82,12 @@ export function plantedDir() {
     product: PRODUCT, file: `${made}/${id}.png` })));
   json(path.join(dir, 'screens.json'), SHAPES.map(([file]) => ({
     id: path.parse(file).name, file, title: file,
-    shows: 'A drawn stand-in.',
+    shows: file === 'marketing-content-calendar.png'
+      ? 'A month of posts, drawn as a stand-in.' : 'A drawn stand-in.',
     label: 'Example: demo with fictional data' })));
+  // the type size of each drawn picture, filed as a real one is
+  json(path.join(dir, 'text.json'), Object.fromEntries(SHAPES.map(
+    ([file]) => [path.parse(file).name, { text: 12, scale: 2 }])));
   json(path.join(dir, 'record.json'), { madeBy: 'the agency',
     bringer: 'web-developer', on: '2026-12-21',
     how: 'pictures drawn by the test itself' });

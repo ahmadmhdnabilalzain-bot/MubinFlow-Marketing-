@@ -9,11 +9,12 @@ import path from 'node:path';
 import { factsOf } from './lib/site-facts.mjs';
 import { turnLines, turnScreens } from './lib/site-turns.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const order = () => JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8'));
+const order = () => plantScreens(JSON.parse(fs.readFileSync(
+  'jobs/fixtures-own-site/order.json', 'utf8')));
 const asked = (task) => JSON.parse(task.slice(task.lastIndexOf('\n[') + 1));
 
 function ctxOf({ en = (l) => l, ar = (l) => l } = {}) {

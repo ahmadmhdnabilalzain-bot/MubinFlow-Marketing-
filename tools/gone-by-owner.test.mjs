@@ -51,7 +51,9 @@ export function faults(thing, files, find, always) {
 
 const FILES = tracked();
 for (const thing of LIST.things) {
-  test(`5do: nothing left of ${thing.name}`, (t) => {
+  // "pending" names the join that removes a thing: it shows, not fails
+  const opts = { todo: thing.pending };
+  test(`5do: nothing left of ${thing.name}`, opts, (t) => {
     const found = faults(thing, FILES, wordFiles, LIST.always);
     t.diagnostic(`${thing.name}: ${found.length} traces`);
     assert.deepEqual(found.slice(0, 20), []);

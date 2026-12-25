@@ -44,11 +44,6 @@
   },
   {
    "kind": "lab-study",
-   "path": "lab/w-motion-email-visual",
-   "reason": "worker study of motion, email and visual checks; never shipped"
-  },
-  {
-   "kind": "lab-study",
    "path": "lab/cap-transitions",
    "reason": "capability study of page transitions; never shipped"
   },
