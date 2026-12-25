@@ -54,6 +54,15 @@ async function comment(change) {
   return { talk: talks[0], asked };
 }
 
+test('comment reading: a ruling not acted on holds it', async () => {
+  const talks = [];
+  await assert.rejects(readComment({ comment: 'make it bolder', piece: 'p',
+    told: {}, service: 'website', model: 'm', keep: { talks, id: 'c/1' },
+    ask: async (q) => ({ text: q.task.includes('"earlierWishes"')
+      ? '{"about_piece":["colour"]}' : ofTask(q.system, q.task) }) }),
+  /the ruling is not acted on: the reading is held/);
+});
+
 test('comment reading: only a new reading is acted', async () => {
   const r = await comment(false);
   assert.ok(r.asked.at(-1).includes(RULED));

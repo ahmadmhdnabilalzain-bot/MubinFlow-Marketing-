@@ -82,6 +82,58 @@ async function ruledMedia(t, onYes = () => {}) {
   return { run, media, file };
 }
 
+test('the whole ruling stands in the review for the maker', async (t) => {
+  const words = `Show the shop front. ${'Keep the sign in full. '.repeat(9)
+  }\nThen the price in dirhams.`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-words-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const media = path.join(dir, 'a.png');
+  fs.writeFileSync(media, 'take one');
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+    role: 'creative-director', maker: 'film-editor', media: [media] };
+  const text = `First line of the review.\n${'A note.\n'.repeat(9)
+  }Verdict: returned`;
+  const asked = [];
+  const say = async (_agent, { task }) => {
+    if (task.includes('"stands"')) return ruled(words, false);
+    if (!task.includes('"settled"')) return had('I have it.');
+    asked.push(task);
+    return JSON.stringify({ settled: false, words: 'Not yet.' });
+  };
+  let got;
+  for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
+    got = await mediaTalk({ a, returned: true, say, text });
+  }
+  assert.ok(got.line.includes(words), 'the maker reads it whole');
+  assert.match(reviewTalkFault(got.line), /stops the work/);
+  fs.writeFileSync(media, 'take two');
+  await mediaTalk({ a, returned: true, say, text });
+  assert.ok(asked.at(-1).includes('First line of the review.'));
+});
+
+test('a held ruling: the step refuses, the account manager has a row',
+  async (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-row-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const media = path.join(dir, 'a.png');
+    fs.writeFileSync(media, 'take one');
+    const order = path.join(dir, 'order.json');
+    fs.writeFileSync(order, '{"approvals":[]}');
+    const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's', order,
+      role: 'creative-director', maker: 'film-editor', media: [media] };
+    const say = async (_agent, { task }) => (task.includes('"stands"')
+      ? ruled('Show the shop.', false) : had('I have it.'));
+    let got;
+    for (let i = 0; i < 8; i += 1) {
+      got = await mediaTalk({ a, returned: true, say,
+        text: 'Judged.\nVerdict: returned' });
+    }
+    assert.match(reviewTalkFault(got.line), /stops the work/);
+    const rows = JSON.parse(fs.readFileSync(order, 'utf8')).approvals;
+    assert.deepEqual(rows.map((r) => [r.kind, r.to, r.seat, r.order]),
+      [['held', 'account-manager', 'film-editor', 'INT-r']]);
+  });
+
 test('the same file is not met, whatever the asker would say', async (t) => {
   const { run } = await ruledMedia(t);
   assert.ok(!(await run()).talk.acted);

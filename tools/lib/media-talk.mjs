@@ -5,6 +5,8 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
+import { heldRow } from './held-row.mjs';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
@@ -25,6 +27,24 @@ const NO_TALK = 'none nothing-refused';
 export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
   !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
   : `Talk: ${NO_TALK}\n`);
+
+/** The ruling the next take must meet, whole, for its maker; else ''. */
+const owed = (talk) => (ruledStop(talk) && !talk.acted
+  ? `\nThe manager's ruling, to be met by the next take:\n${
+    talk.turns.findLast((t) => t.kind === 'ruling').text}\n` : '');
+
+/** One row on the order's file for the account manager, while no take has
+ * met the ruling. No maker is called here: the step's own reads review.md. */
+function holdFor(a, talk) {
+  if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
+  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
+  const rows = order.approvals ?? [];
+  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
+  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
+    seat: a.maker, at: new Date().toISOString(),
+    why: `${talk.id} is held until a new take meets the ruling` })];
+  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
+}
 
 /** Ends the review file with the talk's line, replacing an earlier one. */
 export function stampTalk(file, talk) {
@@ -64,6 +84,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
   const lines = text.trim().split('\n').slice(-6).join(' ');
+  const review = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = `${a.job}/${a.step}/media-review`;
   const mark = path.join(path.dirname(path.resolve(a.out)),
@@ -73,8 +94,9 @@ export async function mediaTalk({ a, text, returned, say }) {
     opener: a.role, answerer: a.maker, event: 'opener',
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
-    up: upSeats(say, newTake(mark, a, say, lines)), save });
-  return { talk, line: talkLine(talk) };
+    up: upSeats(say, newTake(mark, a, say, review)), save });
+  holdFor(a, talk);
+  return { talk, line: `${owed(talk)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
