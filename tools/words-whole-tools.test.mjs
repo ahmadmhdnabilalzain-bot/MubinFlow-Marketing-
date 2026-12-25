@@ -1,10 +1,9 @@
 // Nothing said is cut (LEDGER 5dp): a new cut of text in a tool fails here
-// unless tools/lib/words-whole.mjs names the file and who reads the line.
+// unless tools/words-whole-tools.json names the file and who reads the line.
 import { contentOf } from './lib/site-client.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { CUTS } from './lib/words-whole.mjs';
 
 // a head cut of 100 or more, or of a named limit; or a tail of 30 or more
 // characters or lines, or one joined back to words
@@ -19,6 +18,10 @@ const files = [...all('lib/'), ...fs.readdirSync(here)]
   .filter((f) => f.endsWith('.mjs') && !f.endsWith('.test.mjs')
     && !f.includes('web-runtime') && f !== 'lib/limits-allow.mjs');
 const cuts = (text) => CUT.some((c) => c.test(text));
+
+const CUTS = JSON.parse(fs.readFileSync(new URL('./words-whole-tools.json',
+  import.meta.url), 'utf8')).flatMap((r) => r.files.map((file) => ({ file,
+  who: r.who.join(' ') })));
 
 test('no tool cuts words; each cut kept says who reads it', () => {
   const allowed = new Set(CUTS.map((r) => r.file));

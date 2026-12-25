@@ -177,6 +177,7 @@ test('a maker not ready is asked again, however often', async () => {
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
     spent: true, rule: async () => ({ stands: false, words: RULING }),
     have: async () => ({ confirmed: true, words: 'I have it.' }),
+    material: () => w.page,
     act: onNewWork(() => w.page, async () => {
       w.calls += 1;
       if (w.calls < 3) return LATER;

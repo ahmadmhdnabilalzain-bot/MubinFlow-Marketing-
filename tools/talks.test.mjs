@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { LATER, settle, talkProblems } from './lib/talks.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
-const spec = (over = {}) => ({ id: 'k1', channel: 'x',
+const spec = (over = {}) => ({ material: () => 'the draft',
+  id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: true, words: 'Taken.' }),
   again: async () => 'v2', rule: async () => ruled('Use v1.'),
