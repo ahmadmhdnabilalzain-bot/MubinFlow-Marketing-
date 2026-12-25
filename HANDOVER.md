@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T08:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T08:41Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -14,29 +14,30 @@ proof, merge, the same proof on `main`; then four. No service is run.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
 1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
-   GitHub run 51749181688: 30 of 31 jobs green, none red at 08:12Z.
-   Jobs with no agent, 670 files not read by line: org-23.md.
+   GitHub run 51749181688 is 31 of 31 green. More: org-23.md.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   1e4dc476 (GitHub run 51752466065; types and web build green before). NOT
-   CLOSED: two reviewers READ every tool and find roads that end with no
-   confirmation. Mending, each branch from the core, hash to the core: B
-   2eLuH5fiSqFcGyTiLC w-talks-b3 (cards, concepts); C 2fg5y8GQYiGh914xG7
-   w-talks-c2 (people, lettering, screens, copy review); G
-   2epCbE78tq3qrkVhCi w-talks-g2 (client chat, social makes, beats); share 3
-   2cfYPrHtCimGnQSWG1 w-talks-web (website build); K w-talks-k seven points;
-   J talk-seats; N openings; Q the journeys; H, J, E, D, F red tool legs.
-   RULE: code writes no words for an agent. Then FROZEN.
+   f27dec91, now joining D 1af8d745, E 43f32321, F 33a3cd78, H 38340093, N
+   362d91d8, K e507a611, p1 ef8e836a, web c340b2a5; at its next hash
+   dispatch check.yml. Tools reviewer 2eyGofKkN6RMWLfFJC keeps the table
+   (accepted: casting, lettering, R4, R6, R7). SENT BACK: C w-talks-c3
+   07ea86c7 (copy review, screen choice), B w-talks-b3 82e55190, web R16. G
+   by hash only, J's talks shape. Two paid pictures a card IN ALL (4k); no
+   talk buys more makes than `main`. RULE: code writes no words for an
+   agent. Then FROZEN: Q journeys, P count of calls, R reads the join.
 3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
-   `w-services-only-five` joins: packages 4fa776db (word test 12/12, nothing
-   unlisted), reds 0dc9044d, cro 70a0c01b, landed eb963137, org-23, T
-   f5ce09e0 + 14 lines sent back; ads later (2eRR9MBAvVreW15gMw takes the
-   review 07502788). Then dispatch check.yml for it.
+   `w-services-only-five` f0405dd6, GitHub run 51756154791 going. Sixteen
+   promises the code did not keep are being mended on that base: logo T
+   2gMXHuAxpNHLcRSbgh, search 2ehDAU9eN2GumQaRnf, social
+   2fJsWnxv1b2qqWE2mW, website 2dcDznHVwUcBBfXqFQ; judged by
+   2gWqNddtE8CPqP3A4U. Ads 2eRR9MBAvVreW15gMw: "Google Search" 5ce9b74a
+   done, YouTube as its own platform in work. All go to share 1 by hash.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e2757187: 23 + loops, names 0;
 .mjs scan for undeclared names on every join; last: the 17 shared files and
 w-talks-b2 0888b3ba. Then: the eight names out of this file; done briefs
-deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; do we make ad
-pictures (HIS DECISION); no reply door for comments; main's older faults.
+deleted; PR 69 green; proof. TELL HIM: call costs; Arabic held; no reply
+door for comments; old faults. HE DECIDES: ad pictures; HubSpot and Zoho;
+online payment on shops; the terms' "we check our delivery" (websites only).
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -121,7 +122,7 @@ TO ASK HIM with the prices: a post after its free round; working days.
    Marketing only (advice: all three; the other two need his permission
    to change their repositories). His lists: docs/standards/app-look*.md.
 4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
-   55 to 60 dollars left to pay (18 more if two pages are rewritten).
+   55 to 60 dollars left (18 more if two pages are rewritten).
    Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
    Site order 2cdbKbznsfPMquDmZo ff238fa86; rehearsal
    2en9pm8Py52AdNsojz 2eff2ce51; live 3D 2dA6Ng8JydKWHCLXun 1689a21bd;
@@ -139,7 +140,7 @@ TO ASK HIM with the prices: a post after its free round; working days.
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
-- Never join `claude/w-measured-costs`. OPEN: adsListen, a film's music.
+- Never join `claude/w-measured-costs`.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
@@ -241,8 +242,7 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volume of ours: mf-site-study (140 GB, our recordings).
-- No Anthropic API until go-live (4us).
+- Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
 
 ## Reporting to the owner
 
