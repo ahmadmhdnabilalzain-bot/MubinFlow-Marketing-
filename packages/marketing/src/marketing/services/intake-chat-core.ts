@@ -9,6 +9,7 @@ import {
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
+import { marketingLogoUnsaid } from "./intake-logo";
 import {
   marketingPrefillFromProfile, marketingProfileKeep,
   marketingProfileRemember,
@@ -215,8 +216,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     // a secret is never kept, whether a pattern or the agent saw it
     const kept = t.secretSeen ? marketingLastBlanked(r.cur.turns)
       : r.cur.turns;
+    const say = r.cur.ready
+      ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
-      ? `${MARKETING_SECRET_SAID} ${t.say}` : t.say;
+      ? `${MARKETING_SECRET_SAID} ${say}` : say;
     const next = { ...r.cur, turns: [...kept,
       ...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)] };

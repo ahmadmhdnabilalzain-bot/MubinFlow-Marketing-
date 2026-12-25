@@ -4,7 +4,7 @@
 // the exact list of what will be delivered. Each returns the new value
 // and why the turn is refused, if it is.
 import {
-  MARKETING_HANDLE_PLATFORMS, type MarketingBenchmark,
+  MARKETING_HANDLE_PLATFORMS, marketingLogoOwnList, type MarketingBenchmark,
   type MarketingDeliverables, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -133,7 +133,8 @@ Result<MarketingDeliverables | undefined> {
     return { value: st.deliverables, changed: false, problems };
   }
   const sha256 = marketingDeliverablesHash(list);
-  if (st.deliverables?.sha256 === sha256) {
+  const was = st.deliverables && marketingLogoOwnList(st.deliverables.list);
+  if (was && marketingDeliverablesHash(was) === sha256) {
     return { value: st.deliverables, changed: false, problems: [] };
   }
   return { value: { list, sha256 }, changed: true, problems: [] };
@@ -148,7 +149,9 @@ export function marketingScopeMissing(say: string,
   d: MarketingDeliverables | undefined): string[] {
   if (d === undefined) return ["(no list set)"];
   const flat = ` ${squash(say)} `;
-  return d.list.filter((l) => !flat.includes(` ${squash(l)} `));
+  // the lines code wrote are shown by code, not asked of the agent
+  return marketingLogoOwnList(d.list)
+    .filter((l) => !flat.includes(` ${squash(l)} `));
 }
 
 /** Whether what the agent says shows every line of the list. */

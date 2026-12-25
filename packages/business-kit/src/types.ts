@@ -74,7 +74,10 @@ export const sheetSchema = z.object({
   people: z.array(person).default([]),
   credentials: z.array(credential).default([]),
   stampWording: both.optional(),
+  /** The client's yes to the exact words of the stamp. */
   wordingCleared: z.boolean().default(false),
+  /** A health business's own statement about its public wording. */
+  publicWordingApproved: z.boolean().default(false),
   logoUrl: z.string().url().optional(),
   /** Card page: a cover picture and up to three pictures of the work. */
   cover: pic.optional(),

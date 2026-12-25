@@ -1,8 +1,14 @@
 // The logo kit's fact sheet from the client's own intake answers (5be).
 // A fact not given is named so it can be asked: none is invented, and
 // nothing is translated. Only the languages the client chose are kept.
+import { marketingHealthStated, marketingLogoLicence,
+  marketingLogoNameParts, marketingStampCleared, marketingStampWords }
+  from "@payroll/contract";
+
 export type SheetInput = { floor: Record<string, string>;
-  sector?: string | undefined; confirmedAt?: string | undefined };
+  sector?: string | undefined; confirmedAt?: string | undefined;
+  /** The list the client approved. */
+  approved?: string[] | undefined };
 
 type Both = { en: string; ar?: string };
 export type LogoSheetMade =
@@ -13,17 +19,9 @@ export type LogoSheetMade =
 
 const SECTORS = ["trade", "contracting", "professional-services",
   "hospitality", "health"];
-const ARABIC = /[\u0600-\u06FF]/;
 
 /** Reads a language answer (tools/lib/social-languages.mjs). */
 export type Asked = (text: string) => ("en" | "ar")[] | undefined;
-
-/** The Latin and Arabic parts of "Name / الاسم", each as written. */
-function split(say: string): { en: string; ar: string } {
-  const parts = say.split(/\s*(?:[/|\n,،]| - )\s*/).filter(Boolean);
-  return { en: parts.find((p) => !ARABIC.test(p))?.trim() ?? "",
-    ar: parts.find((p) => ARABIC.test(p))?.trim() ?? "" };
-}
 
 const phones = (say: string) => (say.match(/\+?\d[\d ()-]{6,}\d/g) ?? [])
   .map((p) => p.trim());
@@ -32,20 +30,30 @@ const webOf = (say: string) => /https?:\/\/[^\s,]+/i.exec(say)?.[0];
 const listOf = (say: string) => say.split(/[,;\n،]+/).map((s) => s.trim())
   .filter(Boolean).slice(0, 12);
 
-/** A licence needs both its number and the authority that issued it. */
 function licenceOf(say: string) {
-  const m = /(\d{4,})[\s,;:-]*(.{4,})/s.exec(say);
-  return m ? { licence: { number: { value: m[1]!, status: "confirmed" },
-    authority: { en: m[2]!.trim(), status: "confirmed" } } } : {};
+  const m = marketingLogoLicence(say);
+  return m ? { licence: { number: { value: m.number, status: "confirmed" },
+    authority: { en: m.authority, status: "confirmed" } } } : {};
+}
+
+/** The stamp's words and the health statement, only as the client
+ * approved them in the list they paid on. */
+function cleared(floor: Record<string, string>, approved: string[]) {
+  const words = marketingStampWords(floor);
+  const yes = marketingStampCleared(floor, approved);
+  return { ...(yes && words ? { wordingCleared: true, stampWording: {
+    en: words.en, ...(words.ar ? { ar: words.ar } : {}) } } : {}),
+  ...(marketingHealthStated(approved)
+    ? { publicWordingApproved: true } : {}) };
 }
 
 const BRIEF = ["contact", "offer", "goal", "whyUs", "feel"] as const;
 
-export function logoSheet({ floor, sector, confirmedAt }: SheetInput,
-  asked: Asked): LogoSheetMade {
+export function logoSheet({ floor, sector, confirmedAt, approved = [] }:
+  SheetInput, asked: Asked): LogoSheetMade {
   const say = (k: string) => (floor[k] ?? "").trim();
   const languages = asked(say("language")) ?? [];
-  const names = split(say("names"));
+  const names = marketingLogoNameParts(say("names"));
   const email = emailOf(say("publicEmail"));
   const tel = phones(say("publicPhone"));
   const services = listOf(say("services"));
@@ -63,7 +71,7 @@ export function logoSheet({ floor, sector, confirmedAt }: SheetInput,
   if (missing.length) return { ok: false, missing };
   const trade: Both = { en: names.en,
     ...(languages.includes("ar") ? { ar: names.ar } : {}) };
-  const legal = split(say("legalName"));
+  const legal = marketingLogoNameParts(say("legalName"));
   const web = webOf(say("website"));
   const sheet = { sector: sector!, tradeName: trade, languages,
     legalName: legal.en ? { en: legal.en,
@@ -72,6 +80,7 @@ export function logoSheet({ floor, sector, confirmedAt }: SheetInput,
     phones: tel, email: email!, about: { en: say("about") },
     services: services.map((en) => ({ en })),
     ...(web ? { web } : {}), ...licenceOf(say("licenceNumber")),
+    ...cleared(floor, approved),
     ...(confirmedAt ? { signed: { by: say("contact").split(",")[0]!.trim()
       || "the approver", role: "approver",
     on: confirmedAt.slice(0, 10) } } : {}) };

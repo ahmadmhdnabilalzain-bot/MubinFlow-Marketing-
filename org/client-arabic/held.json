@@ -628,6 +628,35 @@
    ]
   },
   "intake-logo-identity": {
+   "q.stampYes": [
+    "Your stamp will carry your legal name, licence number and ",
+    "authority, exactly as in the list you approve. Shall we make ",
+    "it with those words? Yes or no."
+   ],
+   "q.wordingApproved": [
+    "Is the public wording for your cards and documents approved ",
+    "for use? We need your yes before you pay."
+   ],
+   "stamp.words": [
+    "Stamp, reading exactly: {words}"
+   ],
+   "stamp.waits": [
+    "Stamp: not in this delivery. It waits for your licence ",
+    "number and authority and your yes to the exact words it will ",
+    "carry."
+   ],
+   "health.stated": [
+    "Public wording: you state it is approved for use."
+   ],
+   "hold.english": [
+    "We also need your business name in English: a logo in Arabic ",
+    "only is not made yet."
+   ],
+   "hold.health": [
+    "Before you pay: a health business needs to state that the ",
+    "public wording for its cards and documents is approved for ",
+    "use."
+   ],
    "q.usages": [
     "Where will the logo appear: cards, stamp, letterhead, ",
     "presentation, app icon, social avatar?"

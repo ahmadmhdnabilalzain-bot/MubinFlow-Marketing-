@@ -64,6 +64,7 @@ export const clinicSheet = parseSheet({
   signed: { by: "Dr Noura Al Mansoori", role: "Family Physician",
     on: "2026-12-17" },
   wordingCleared: true,
+  publicWordingApproved: true,
 });
 
 export const cafeIdentity = parseIdentity({

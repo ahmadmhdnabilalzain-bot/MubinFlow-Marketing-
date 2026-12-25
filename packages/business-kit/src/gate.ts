@@ -36,8 +36,9 @@ function pick(b: Both, lang: Lang, what: string,
 export function sheetGaps(s: DataSheet): string[] {
   const out: string[] = [];
   if (!s.signed) out.push("the client has not signed the data sheet");
-  if (s.sector === "health" && !s.wordingCleared) {
-    out.push("health wording has not been through compliance");
+  if (s.sector === "health" && !s.publicWordingApproved) {
+    out.push("the business has not stated that its public wording is "
+      + "approved for use");
   }
   return out;
 }

@@ -4,6 +4,7 @@
 // email signatures, vcards and the rest from the client's signed data
 // sheet in both languages, with every one of its own checks; to these
 // the stamps are added. Nothing is paid for here.
+import fs from 'node:fs';
 import './logo-tsx.mjs';
 import { colourRows, colourSheet, kitInks, markColours, markShapes } from
   './logo-pantone.mjs';
@@ -90,6 +91,11 @@ function wordmarksOf(route, sheet) {
       ? { arabic: drawn(ar) } : {}) };
 }
 
+// the client line of a stamp that is not in the delivery (held, 4wa)
+const WAITS = JSON.parse(fs.readFileSync(new URL(
+  '../../org/client-arabic/held.json', import.meta.url), 'utf8'))
+  .lines['intake-logo-identity']['stamp.waits'].join('');
+
 export const slugOf = (s) => String(s).toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
 
@@ -111,7 +117,10 @@ export async function makeKit(route, sheet, pictures = {}) {
     + 'fine to pass the legibility gate at any size']);
   const kit = await KIT.buildBusinessKit({ identity, sheet, langs,
     ...(pictures.hero ? { photo: pictures.hero } : {}) });
-  const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
+  // no stamp without the client's yes and a licence: the kit says so
+  const stamps = sheet.wordingCleared
+    && sheet.licence?.number?.status === 'confirmed' ? stampFiles(sheet)
+    : [{ path: 'stamp-waits.txt', bytes: Buffer.from(`${WAITS}\n`) }];
   // the logo itself: English, Arabic, bilingual, stacked and mark-only,
   // in colour, one colour, reversed and black, as svg, pdf and png
   const logo = (await BKK.buildKitFull(BKK.parseIdentity(identity)))

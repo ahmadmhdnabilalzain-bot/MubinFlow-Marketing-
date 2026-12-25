@@ -21336,6 +21336,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-logo-stamp.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// The logo order's lines that must be said before the ",
+    "client pays: the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-motion-note.ts",
    "rules": 1,
    "kinds": "all",
@@ -29477,6 +29492,22 @@
     "// The verdict rests on the whole text, never on what was ",
     "cut to ⏎ // contract: missing. A licence verdict must name ",
     "a table version; with"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-logo.ts",
+   "rules": 2,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** What a ready reply must also show the client: the ",
+    "order's own lines ⏎ * that the agent's words do not hold. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -363,6 +363,30 @@
      ]
     },
     {
+     "id": "stampYes",
+     "field": "stampYes",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Your stamp will carry your legal name, licence number and",
+      "authority, exactly as in the list you approve. Shall we",
+      "make it with those words? Yes or no."
+     ]
+    },
+    {
+     "id": "wordingApproved",
+     "field": "wordingApproved",
+     "required": false,
+     "requiredFor": [
+      "health"
+     ],
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Is the public wording for your cards and documents approved",
+      "for use? We need your yes before you pay."
+     ]
+    },
+    {
      "id": "licence",
      "field": "licence",
      "required": false,
