@@ -51,7 +51,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
-import { marketingWatchTalk } from "./intake-watch-talk";
+import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
@@ -253,23 +253,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     Promise<Go | "safe"> {
     if (!d.watch) return "on";
     // read beside the review, on the guess that it says yes
-    const v = await (r.reading && r.cur.ready ? r.reading
-      : ask(r, t, r.cur));
-    if (v instanceof Error) {
-      r.notice = `the watcher failed: ${v.message}`; return "stop";
-    }
-    const safe = v.lost || (!v.ok && ++r.refused > 1);
-    const kept = await marketingWatchTalk(d.ports.store, r.cur, v, t.say,
-      at, safe);
-    if (kept !== null) {
-      r.notice = `the talk with the watcher was not kept: ${kept}`;
-      return "stop";
-    }
-    if (v.ok && !v.lost) return "on";
-    r.cur = { ...r.cur, ready: false };
-    r.notice = v.lost ? v.reason
-      : `your reply was not sent: ${v.reason}. Answer again.`;
-    return safe ? "safe" : "again";
+    return marketingWatched(d.ports.store, r, await (r.reading
+      && r.cur.ready ? r.reading : ask(r, t, r.cur)), t.say, at);
   }
 
   /** The honest line instead of the reply; kept and told. */

@@ -59,7 +59,7 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
 
 /** Keeps the talk of one reading; `up` sends it to the manager. Returns
  * why it could not be kept, or null. */
-export async function marketingWatchTalk(store: MarketingStore,
+async function keep(store: MarketingStore,
   st: MarketingIntakeChatState, v: MarketingWatchVerdict, say: string,
   at: string, up: boolean): Promise<string | null> {
   const { held, n } = await pending(store, st);
@@ -95,4 +95,27 @@ export async function marketingWatchTalk(store: MarketingStore,
     return marketingOk({});
   });
   return w.ok ? null : w.message;
+}
+
+/** What the chat does with the watch's verdict on the reply `say`, the
+ * talk kept first. A second refusal takes the safe road at once. */
+export async function marketingWatched(store: MarketingStore,
+  r: { cur: MarketingIntakeChatState; notice?: string | undefined;
+    refused: number }, v: MarketingWatchVerdict | Error, say: string,
+  at: string): Promise<"on" | "again" | "safe" | "stop"> {
+  if (v instanceof Error) {
+    r.notice = `the watcher failed: ${v.message}`;
+    return "stop";
+  }
+  const safe = v.lost || (!v.ok && ++r.refused > 1);
+  const why = await keep(store, r.cur, v, say, at, safe);
+  if (why !== null) {
+    r.notice = `the talk with the watcher was not kept: ${why}`;
+    return "stop";
+  }
+  if (v.ok && !v.lost) return "on";
+  r.cur = { ...r.cur, ready: false };
+  r.notice = v.lost ? v.reason
+    : `your reply was not sent: ${v.reason}. Answer again.`;
+  return safe ? "safe" : "again";
 }
