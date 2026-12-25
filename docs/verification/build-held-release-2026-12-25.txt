@@ -2,9 +2,12 @@ Build comparison held for a missing confirmation, then released:
 the real step and release, stand-in seat and builder, no paid call.
 node --import tsx --test tools/build-held-release.test.mjs
 ok 1 - released, the yes lets the same build on
-ok 2 - released and still no yes: held, one row
-ok 3 - a confirmed ruling against the build keeps its row
-ok 4 - a run that died as it was asked goes on, on the yes
-# pass 4
+ok 2 - a talk left open on a held build lets it on once ruled
+ok 3 - a changed build is judged anew
+ok 4 - released and still no yes: held, one row
+ok 5 - a confirmed ruling against the build keeps its row
+ok 6 - a run that died as it was asked goes on, on the yes
+# pass 6
 # fail 0
-With the step change taken out, 3 of the 4 fail.
+Taking out either of the two step lines turns one test red.
+Build match, talks, rulings, unfinished, scans: 125 pass, 0 fail.

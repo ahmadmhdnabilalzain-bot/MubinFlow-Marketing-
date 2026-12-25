@@ -220,7 +220,7 @@ async function heldStill(ctx, told) {
   if (passed(ctx.file)) return { ok: true };
   // a confirmed ruling that the build does not stand keeps its row
   await buildRuled(ctx, 'build-match', told.note);
-  return still(told.note);
+  return passed(ctx.file) ? { ok: true } : still(told.note);
 }
 
 /** `ctx`: { file, flow, jobNumber, deps: { ask, capture, jobsRoot, loop,
@@ -230,7 +230,8 @@ export async function buildMatchStep(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
   if (!matchDue(order)) {
-    await heard(ctx);
+    // a passed and confirmed build is never opened again
+    if (!passed(ctx.file)) await heard(ctx);
     return { ok: true, note: 'build-match: not due' };
   }
   const stamp = buildRecordOf(order)?.stamp;

@@ -9,7 +9,8 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
-import { fileSha } from './lib/build-folder.mjs';
+import { buildTalks } from './lib/build-talk.mjs';
+import { buildRecordOf, fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
@@ -66,13 +67,14 @@ const flow = { main: async ([, file, rec]) => {
 } };
 
 const run = (w) => buildMatchStep({ file: w.file, jobNumber: 'J1', flow,
-  maker: w.maker ??= builder(w),
-  deps: { jobsRoot: w.dir, loop: config(false),
+  maker: w.maker ??= builder(w), deps: deps(w) });
+
+const deps = (w) => ({ jobsRoot: w.dir, loop: config(false),
     ask: async (q) => {
       w.asked.push(q.step);
       return { model: 'claude-opus-5-6', costUsd: 0, text: answer(w, q) };
     },
-    capture: (_from, to) => { put(to, 'shot'); } } });
+    capture: (_from, to) => { put(to, 'shot'); } });
 
 const release = async (w) => {
   for (const r of heldRows(w)) {
@@ -96,6 +98,46 @@ test('released, the yes lets the same build on', async () => {
     `only the talk is asked: ${w.asked}`);
   assert.equal(w.builds, builds, 'nothing is built again');
   assert.deepEqual(heldRows(w), []);
+  // a passed build is never opened again: a second and a third run
+  const talks = read(w.file).talks.length;
+  for (const nth of ['second', 'third']) {
+    w.asked = [];
+    assert.equal((await run(w)).ok, true, `${nth} run`);
+    assert.deepEqual(w.asked, [], `${nth} run calls nobody`);
+    assert.deepEqual(heldRows(w), [], `${nth} run leaves no row`);
+  }
+  assert.equal(read(w.file).talks.length, talks);
+});
+
+test('a talk left open on a held build lets it on once ruled', async () => {
+  const w = world(true);
+  await run(w);
+  await release(w);
+  w.yes = true;
+  await run(w);
+  // as an earlier run could leave it: a fresh talk over the passed build
+  await buildTalks({ file: w.file, jobNumber: 'J1', deps: deps(w) },
+    'build-match', { record: buildRecordOf(read(w.file)).stamp,
+      holds: 'the headline', blame: { 'web-developer': 'the headline' } });
+  assert.ok(read(w.file).talks.some((t) => t.state !== 'confirmed'));
+  const got = await run(w);
+  assert.equal(got.ok, true, got.message);
+  assert.deepEqual(heldRows(w), []);
+});
+
+test('a changed build is judged anew', async () => {
+  const w = world(true);
+  await run(w);
+  await release(w);
+  w.yes = true;
+  await run(w);
+  await w.maker();
+  const o = read(w.file);
+  fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
+    { artifact: 'website-build', buildDir: 'build', finished: 'new' }] }));
+  w.asked = [];
+  await run(w);
+  assert.ok(w.asked.length, 'the new build is compared');
 });
 
 test('released and still no yes: held, one row', async () => {
