@@ -330,7 +330,7 @@ function unguided(w, artifact, docFile, deps) {
 export async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
-  if (made.talks?.length) recs.at(-1).talks = made.talks;
+  if (made.talks) recs.at(-1).talks = made.talks;
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
     ...unguided(w, artifact, docFile, deps)];
