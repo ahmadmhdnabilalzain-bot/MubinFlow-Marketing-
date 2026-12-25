@@ -207,6 +207,36 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     ...(stands === undefined ? {} : { stands }) });
 }
 
+const SILENT = "gave no words when asked";
+const RETRY = "a person asked for another try";
+
+/** How often `who` was asked and said nothing, since the last answer,
+ * ruling or try again on record. */
+function silence(t: MarketingTalk, who: string): number {
+  const now = since(t);
+  const from = now.map((x) => x.kind === "answer" || x.kind === "ruling"
+    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
+  return now.slice(from + 1).filter((x) => x.kind === "event"
+    && x.text === `${who} ${SILENT}`).length;
+}
+
+/** `who` was asked in every round allowed and said nothing: it is not
+ * called again, and the talk holds until an act is on record. */
+export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
+  silence(t, who) >= MARKETING_TALK_ROUNDS;
+
+/** The seats a talk is held for by their silence. */
+export const marketingTalkSilenced = (t: MarketingTalk): Agent[] =>
+  marketingTalkWaits(t).filter((who) => marketingTalkSilent(t, who));
+
+/** One asking that brought no words, on record. */
+export const marketingTalkUnheard = (t: MarketingTalk, who: string,
+  at: string) => marketingTalkEvent(t, who, `${who} ${SILENT}`, at);
+
+/** A person's "try again": the silent seats may be asked afresh. */
+export const marketingTalkRetry = (t: MarketingTalk, at: string) =>
+  marketingTalkEvent(t, t.asker, RETRY, at);
+
 /** A ruling that the work does not stand, not yet acted on. */
 export const marketingTalkDue = (t: MarketingTalk): boolean =>
   t.state === "confirmed" && t.stands === false && t.acted === undefined;

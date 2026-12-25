@@ -5,6 +5,7 @@ import {
   marketingTalkDue, marketingTalkForced, marketingTalkHeld,
   marketingTalkMemory, marketingTalkOpen,
   marketingTalkUp, marketingTalkWaits, type MarketingTalkSeats,
+  marketingTalkRetry, marketingTalkSilenced,
 } from "../../src/marketing";
 
 const AT = "2026-12-26T09:00:00.000Z";
@@ -27,16 +28,45 @@ describe("a side after the ruling", () => {
     expect(t.turns.filter((x) => x.by === start.to).at(-1))
       .toMatchObject({ kind: "again", text: "It is still cold." });
   });
-  it("files nothing for a side with no words, asked twice", async () => {
-    let asked = 0;
-    const t = await up(async (who) => {
-      if (who !== start.to) return { confirmed: true, words: "Kept." };
+  /** A side that never says a word: `asked` counts every call. */
+  const silent = () => {
+    const shelf = { t: ask(), asked: 0 };
+    const run = async () => { shelf.t = await marketingTalkUp(shelf.t,
+      { rule: async () => "Keep it.", have: async (who) => {
+        if (who !== start.to) return { confirmed: true, words: "Kept." };
+        shelf.asked += 1;
+        return { confirmed: true, words: "  " };
+      } }, () => AT, (x) => { shelf.t = x; }); };
+    return { shelf, run };
+  };
+  it("asks a silent side three times over ten runs, then holds", async () => {
+    const { shelf, run } = silent();
+    for (let n = 0; n < 10; n += 1) await run();
+    expect(shelf.asked).toBe(3);
+    expect(marketingTalkWaits(shelf.t)).toEqual([start.to]);
+    expect(marketingTalkSilenced(shelf.t)).toEqual([start.to]);
+    expect(shelf.t.turns.filter((x) => x.by === start.to)
+      .map((x) => x.kind)).toEqual(["event", "event", "event"]);
+  });
+  it("asks again after a person's try again, three times", async () => {
+    const { shelf, run } = silent();
+    await run();
+    shelf.t = marketingTalkRetry(shelf.t, AT);
+    expect(marketingTalkSilenced(shelf.t)).toEqual([]);
+    for (let n = 0; n < 4; n += 1) await run();
+    expect(shelf.asked).toBe(6);
+  });
+  it("counts a ruler that says nothing the same way", async () => {
+    let t = ask(), asked = 0;
+    const run = () => marketingTalkUp(t, { rule: async () => {
       asked += 1;
-      return { confirmed: true, words: "  " };
-    });
-    expect(asked).toBe(2);
-    expect(marketingTalkWaits(t)).toEqual([start.to]);
-    expect(t.turns.filter((x) => x.by === start.to)).toEqual([]);
+      return " ";
+    }, have: async () => ({ confirmed: true, words: "Kept." }) },
+    () => AT, (x) => { t = x; });
+    for (let n = 0; n < 10; n += 1) {
+      await expect(run()).rejects.toThrow("gave no words");
+    }
+    expect(asked).toBe(3);
   });
 });
 
@@ -130,10 +160,11 @@ describe("whether the work stands, through the ruling in the app", () => {
     expect(marketingTalkDue(t)).toBe(true);
     expect(marketingTalkHeld([t])).toContain("t1");
   });
-  it("asks once more for a ruling with no flag, then stops", async () => {
+  it("asks again for a ruling with no flag, three times in all", async () => {
     const bare = { words: "Warm it." };
     const t = await ruled([bare, { stands: false, words: "Warm it." }]);
     expect(t.stands).toBe(false);
-    await expect(ruled([bare, bare])).rejects.toThrow("stands or not");
+    await expect(ruled([bare, bare, bare])).rejects
+      .toThrow("stands or not");
   });
 });

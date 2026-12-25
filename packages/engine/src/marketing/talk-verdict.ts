@@ -10,6 +10,7 @@ import {
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
+  marketingTalkSilent, marketingTalkUnheard,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
 
@@ -115,33 +116,44 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
     ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
 }
 
-/** A ruling, asked once more where it has no words or no flag. */
-async function ruling(t: MarketingTalk, seats: MarketingTalkSeats):
-  Promise<{ words: string; stands?: boolean }> {
-  for (let n = 0; n < 2; n += 1) {
-    const got = await seats.rule(t);
-    const said = typeof got === "string" ? got : got.words;
-    const flagged = typeof got === "string"
-      || typeof got.stands === "boolean";
-    if (spoke(said) && flagged) {
-      return typeof got === "string" ? { words: clip(got) }
-        : { words: clip(got.words), stands: got.stands };
-    }
+/** `who` asked until it gives words or the record holds every asking:
+ * the one count for every seat of every talk. `got` is null where it has
+ * said nothing and may not be called again. */
+export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
+  call: () => Promise<T>, spoken: (got: T) => boolean,
+  now: () => string, keep: MarketingTalkShelf["put"]):
+  Promise<{ talk: MarketingTalk; got: T | null }> {
+  let talk = was;
+  while (!marketingTalkSilent(talk, who)) {
+    const got = await call();
+    if (spoken(got)) return { talk, got };
+    talk = marketingTalkUnheard(talk, who, now());
+    await keep(talk);
   }
-  throw new Error(`talk ${t.id}: ${t.ruler} gave no words, or did not `
-    + "say the work stands or not");
+  return { talk, got: null };
 }
 
-/** One side's answer to the ruling; null where it gave no words. */
-async function heard(t: MarketingTalk, who: string,
-  seats: MarketingTalkSeats): Promise<MarketingTalkHave | null> {
-  for (let n = 0; n < 2; n += 1) {
-    const got = await seats.have(who, t);
-    if (spoke(got.words)) {
-      return { confirmed: got.confirmed === true, words: clip(got.words) };
-    }
+const said = (r: string | MarketingTalkRuling) =>
+  typeof r === "string" ? r : r.words;
+/** A ruling counts with its words and, as an object, its flag. */
+const ruled = (r: string | MarketingTalkRuling) => spoke(said(r))
+  && (typeof r === "string" || typeof r.stands === "boolean");
+
+/** The manager's ruling put on the talk; a ruler with nothing to say
+ * throws, every time, and is not called past its askings. */
+async function rule(t: MarketingTalk, by: string,
+  seats: MarketingTalkSeats, now: () => string,
+  keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
+  const { talk, got } = await marketingTalkAsk(t, by, () => seats.rule(t),
+    ruled, now, keep);
+  if (got === null) {
+    throw new Error(`talk ${t.id}: ${by} gave no words, or did not say `
+      + "the work stands or not");
   }
-  return null;
+  const next = took(marketingTalkRule(talk, by, clip(said(got)), now(),
+    typeof got === "string" ? undefined : got.stands));
+  await keep(next);
+  return next;
 }
 
 /** A talk the channel gives up on before its third round goes up. */
@@ -150,11 +162,11 @@ export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
     : { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
 
 /** The ruling, then each side's own word on it: only a yes with words
- * confirms, silence files nothing. A no opens a round: the manager rules
- * again on it and both sides are asked on the new ruling; the side that
- * said no is never asked on the old one, so after the last round the
- * talk holds and no seat is called. `keep` files each turn as it is
- * made, so a stopped run goes on from it. */
+ * confirms; silence is counted and is nobody's speech. A no opens a
+ * round: the manager rules again on it and both sides are asked on the
+ * new ruling; the side that said no is never asked on the old one, so
+ * after the last round the talk holds and no seat is called. `keep`
+ * files each turn as it is made, so a stopped run goes on from it. */
 export async function marketingTalkUp(was: MarketingTalk,
   seats: MarketingTalkSeats, now: () => string,
   keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
@@ -162,19 +174,17 @@ export async function marketingTalkUp(was: MarketingTalk,
   const by = t.ruler;
   if (by === undefined || t.state === "confirmed") return t;
   for (let due = !marketingTalkRuled(t); ; due = true) {
-    if (due) {
-      const r = await ruling(t, seats);
-      t = took(marketingTalkRule(t, by, r.words, now(), r.stands));
-      await keep(t);
-    }
+    if (due) t = await rule(t, by, seats, now, keep);
     const noes = marketingTalkNoes(t);
     for (const who of marketingTalkWaits(t)) {
       if (noes.includes(who)) continue;
-      const got = await heard(t, who, seats);
+      const { talk, got } = await marketingTalkAsk(t, who,
+        () => seats.have(who, t), (x) => spoke(x.words), now, keep);
+      t = talk;
       if (got === null) continue;
-      const move = got.confirmed ? marketingTalkConfirm
+      const move = got.confirmed === true ? marketingTalkConfirm
         : marketingTalkRefused;
-      t = took(move(t, who, got.words, now()));
+      t = took(move(t, who, clip(got.words), now()));
       await keep(t);
     }
     if (!marketingTalkNoDue(t)) return t;
