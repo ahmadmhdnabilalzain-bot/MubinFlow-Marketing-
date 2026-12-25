@@ -132,7 +132,13 @@ export type CommentPort = { file(row: CommentRow): Promise<unknown>;
   readAll(client: string): Promise<CommentRead[]> };
 
 /** What the job remembers of an order. */
+/** A made set, or why not; held talks come as their rows. */
+export type MadeSet = { ok: true; pieces: SocialPiece[] }
+  | { ok: false; message: string; code?: "held"; held?: HeldRow[] };
+
 export type SocialRecord = { step: string; since: string;
+  /** The alarms of the talks that hold the make step. */
+  talkHeld?: { alarm: string; matter: string }[];
   /** The month's making window, and the first day it runs from. */
   making?: Making; firstDay?: string; mix?: Mix;
   /** The account's best hours per platform, when it has insights. */
@@ -221,16 +227,13 @@ export interface SocialOrderPorts {
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):
-  Promise<{ ok: true; pieces: SocialPiece[] }
-  | { ok: false; message: string }>;
+  Promise<MadeSet>;
   /** The month plan of the script-first flow (4xa): every piece with
    * its hook, caption and hashtags; statics and carousels made whole;
    * a video as its script only, no picture or film. When the door is
    * there, `makeSet` is not used. */
   makePlan?(client: string, order: string, count: number, at: string,
-    firstDay?: string, mix?: Mix):
-  Promise<{ ok: true; pieces: SocialPiece[] }
-  | { ok: false; message: string }>;
+    firstDay?: string, mix?: Mix): Promise<MadeSet>;
   /** Makes piece `n` (from 0) alone, fed by the comments so far
    * (4wr); a one-at-a-time order waits without it. */
   makeNext?(client: string, order: string, n: number, at: string,

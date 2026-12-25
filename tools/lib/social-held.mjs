@@ -1,12 +1,19 @@
 // The held rows of a social piece (tools/lib/held-row.mjs): every piece's
 // talks carry the same ids, so a row's matter is `piece/talk`. The host
 // raises the alarm from the row; its answer is carried back here.
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
-import { releaseFile } from './talk-release.mjs';
+import { sweepHeld } from './held-sweep.mjs';
+import { releaseFile, releaseRow } from './talk-release.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
+const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
+const keyed = (file, id) => {
+  const m = /^talks-(.+)\.json$/.exec(path.basename(file));
+  return m ? `${m[1]}/${id}` : id;
+};
 const ofPiece = (dir, job, piece) => openRows(orderFile(dir), job)
   .filter((r) => r.matter.startsWith(`${piece}/`));
 
@@ -15,6 +22,7 @@ export const heldAt = (dir, piece) => ({ dir,
 
 /** A held piece's rows; where no talk holds it, one for the piece. */
 export function pieceRows(dir, job, piece, seat, why) {
+  sweepHeld(orderFile(dir), job, { key: keyed });
   if (!ofPiece(dir, job, piece).length) {
     fileHeldIn(dir, { order: job, matter: `${piece}/copy-deliverable`,
       seat, why: `${piece} is held: ${why}` });
@@ -29,9 +37,32 @@ export function dropRows(dir, job, piece) {
 }
 
 /** The answer to a row's alarm: its talk reopened, the row taken away. */
-export function releasePiece(dir, job, { matter, words, by }) {
-  const [piece, ...talk] = matter.split('/');
-  releaseFile(path.join(dir, `talks-${piece}.json`), words, by,
-    talk.join('/'));
-  changeRows(orderFile(dir), job, matter, () => null);
+export async function releasePiece(dir, job, said) {
+  const [piece, ...talk] = said.matter.split('/');
+  if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
+    return releaseRow(orderFile(dir), job, said);
+  }
+  releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'));
+  changeRows(orderFile(dir), job, said.matter, () => null);
+}
+
+/** The make step: a held talk anywhere in the order's folder has its row
+ * before the step says it could not go on. */
+export async function heldMake(dir, job, run) {
+  let made;
+  let fault;
+  try {
+    made = await run();
+  } catch (e) {
+    fault = e;
+  }
+  if (made?.ok) return made;
+  sweepHeld(orderFile(dir), job, { key: keyed });
+  const rows = openRows(orderFile(dir), job);
+  if (rows.length) {
+    return { ok: false, code: 'held', held: rows,
+      message: rows.map((r) => r.why).join('; ') };
+  }
+  if (fault) throw fault;
+  return made;
 }

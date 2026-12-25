@@ -46,7 +46,14 @@ export function releaseFile(file, words, by, matter, done = []) {
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
   const how = { words, by, matter, wanted: onMatter(matter) };
-  const value = released(readKept(file, null), how, done);
+  let kept;
+  try {
+    kept = readKept(file, null);
+  } catch {
+    // an unreadable file holds its own row; it takes no words
+    return done;
+  }
+  const value = released(kept, how, done);
   if (done.length > before) keepJson(file, value);
   return done;
 }

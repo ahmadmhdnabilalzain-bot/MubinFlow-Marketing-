@@ -123,6 +123,22 @@ function rowsOf(o) {
 const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind === 'ruling')
   ? t.ruler : t.to);
 
+/** The one row of a matter, filed once. */
+function note(rows, o, matter, seat, why) {
+  const row = heldRow({ order: o.order, matter, seat, why,
+    at: (o.at ?? (() => new Date().toISOString()))() });
+  if (!rows.has(row.matter)) rows.put(row);
+  return row;
+}
+
+/** A held talk the sweep found: its row, unless it has one. */
+export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`);
+
+/** A talk file nobody can read holds, and the alarm says which. */
+export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
+  'operations-manager', `talk file ${name} cannot be read: ${why}`);
+
 export async function unfinished(o) {
   const rows = rowsOf(o);
   const key = o.key ?? ((id) => id);
@@ -141,10 +157,8 @@ export async function unfinished(o) {
       if (rows.has(key(t.id))) rows.drop(key(t.id));
       continue;
     }
-    const row = heldRow({ order: o.order, matter: key(t.id),
-      seat: waitsFor(t),
-      why: `${o.matter} is held: ${why}`, at: at() });
-    if (!rows.has(row.matter)) rows.put(row);
+    const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
+      `${o.matter} is held: ${why}`);
     first ??= row;
   }
   if (first) {

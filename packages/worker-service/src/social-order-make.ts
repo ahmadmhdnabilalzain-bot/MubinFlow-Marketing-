@@ -16,7 +16,7 @@ import {
   announceScripts, planned, scripted, scriptWindow,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
-import type { PieceState, SeniorAnswer, SocialFacts, SocialPiece }
+import type { MadeSet, PieceState, SeniorAnswer, SocialFacts, SocialPiece }
   from "./social-order-types";
 import type { HeldRow, JobResult } from "./types";
 
@@ -128,6 +128,15 @@ export async function carry(c: Ctx, p: PieceState) {
   }
 }
 
+/** A make held on a talk rests on its alarm; any other is tried again. */
+async function makeFailed(c: Ctx, made: MadeSet & { ok: false }):
+  Promise<JobResult> {
+  if (!made.held) return { ok: false, code: "failed", message: made.message };
+  await raiseHeld(c, c.rec, made.held);
+  await save(c);
+  return { ok: false, code: "held", message: made.message, held: made.held };
+}
+
 export async function makeFirstSet(c: Ctx, f: SocialFacts):
   Promise<JobResult> {
   const { count } = f;
@@ -143,8 +152,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
         c.rec.mix)
       : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
         c.rec.mix);
-    if (!made.ok) return { ok: false, code: "failed",
-      message: made.message };
+    if (!made.ok) return makeFailed(c, made);
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
     let set = made.pieces;

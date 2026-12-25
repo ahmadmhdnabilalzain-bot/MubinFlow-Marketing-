@@ -3,6 +3,7 @@
 // (lib/held-rows.mjs) where the order is held.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { openRows } from './held-rows.mjs';
+import { sweepHeld } from './held-sweep.mjs';
 
 const said = new AsyncLocalStorage();
 let tapped = false;
@@ -31,15 +32,19 @@ export async function withOutcome(file, run, job) {
   const lines = [];
   let r;
   let thrown;
+  let fault;
   try { r = await said.run(lines, run); } catch (e) {
-    if (!e.held) throw e;
-    thrown = e.held;
+    if (e.held) thrown = e.held;
+    else fault = e;
   }
+  // a step that could not go on: no held talk of the order without a row
+  if (!r?.ok) sweepHeld(file, job);
   const rows = openRows(file, job);
   if (thrown && !rows.some((x) => x.matter === thrown.matter)) {
     rows.push(thrown);
   }
   if (rows.length > 0) return held(rows);
+  if (fault) throw fault;
   const why = lines.filter((l) => l.startsWith('REFUSED '))
     .map((l) => l.slice('REFUSED '.length));
   return !r.ok && why.length > 0

@@ -7,8 +7,11 @@ import type { Ctx } from "./social-order-ctx";
 import type { PieceState } from "./social-order-types";
 import type { HeldRow } from "./types";
 
+/** What can be held: a piece, or the order's make step. */
+type Held = Pick<PieceState, "talkHeld">;
+
 /** Raises the alarms of a held piece's rows and notes them on it. */
-export async function raiseHeld(c: Ctx, p: PieceState, rows?: HeldRow[]) {
+export async function raiseHeld(c: Ctx, p: Held, rows?: HeldRow[]) {
   delete p.talkHeld;
   if (!rows?.length) return;
   const noted: Pick<OrderRecord, "held"> = {};
@@ -19,7 +22,7 @@ export async function raiseHeld(c: Ctx, p: PieceState, rows?: HeldRow[]) {
 
 /** Carries each answer to the piece's talk, once. False while one of
  * its alarms is unanswered. */
-export async function heldAnswered(c: Ctx, p: PieceState,
+export async function heldAnswered(c: Ctx, p: Held,
   keep: () => Promise<void>): Promise<boolean> {
   await answered(c.e, c.client, p.talkHeld ?? [], async (said, h) => {
     await c.p.release?.(c.client, c.order, said);
