@@ -101,8 +101,8 @@ export function drafter({ ask, research, model, brief, say, talks = [],
       channel: 'stranger-buyer', maker: 'copywriter',
       director: 'marketing-strategist', say, save,
       material: () => JSON.stringify(got),
-      redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
-        : `The writer asks: ${q}`) });
+      redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
+        : 'The writer asks'}: ${q}`) });
     const [open] = talkProblems([talk]);
     if (open) throw new Error(`the profile is not taken on: ${open}`);
     return got;

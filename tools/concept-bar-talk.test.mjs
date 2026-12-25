@@ -19,6 +19,6 @@ for (const stands of [true, false]) {
     const [t] = w.talks;
     assert.equal(t.turns.filter((x) => x.kind === 'ruling').length, 1);
     assert.equal(t.ruler, 'managing-director');
-    assert.deepEqual(w.narrow, stands ? [1, 2, 3, 4, 5] : []);
+    assert.deepEqual(w.narrow, stands ? [] : [1, 2, 3, 4, 5]);
   });
 }

@@ -43,16 +43,24 @@ export function composedSign(order, rec) {
     r.files?.length === 1 && path.basename(r.files[0]) === note);
 }
 
+const makesOf = (file, step) => (readOrder(file).records ?? [])
+  .filter((r) => r.artifact === step && r.kind === 'make');
+
+/** True where the step's last make is the composition. */
+export const isComposed = (file, step) =>
+  Boolean(makesOf(file, step).at(-1)?.composed);
+
+/** Files the composition once; the refusal of the flow, else nothing. */
+export async function fileComposed({ file, step, fileRemade }, points) {
+  if (isComposed(file, step)) return null;
+  return fileRemade(composedRecord(file, step, makesOf(file, step), points));
+}
+
 /** Files the composition once and signs the step with `sign`. */
 export async function composeStep({ file, step, sign, fileRemade },
   points) {
-  const makes = () => (readOrder(file).records ?? []).filter((r) =>
-    r.artifact === step && r.kind === 'make');
-  if (!makes().at(-1).composed) {
-    const refused = await fileRemade(composedRecord(file, step, makes(),
-      points));
-    if (refused) return refused;
-  }
-  const done = await sign(makes().at(-1));
+  const refused = await fileComposed({ file, step, fileRemade }, points);
+  if (refused) return refused;
+  const done = await sign(makesOf(file, step).at(-1));
   return done.ok ? { ok: true, composed: true } : done;
 }

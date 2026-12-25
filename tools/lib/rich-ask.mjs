@@ -38,11 +38,12 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
     if (got.refusal) throw new Error(got.refusal);
     costUsd += got.costUsd;
   };
+  // `ruled`: the same maker's one rework under the manager's ruling
   const had = await received(talks, { prefix: 'direction/rich-media',
     channel: 'direction', maker: 'film-editor', director: 'web-developer',
     material: () => JSON.stringify(got.richMedia), say, save,
-    redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
-      : `The maker asks: ${q}`) });
+    redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
+      : 'The maker asks'}: ${q}`) });
   const [open] = talkProblems([had]);
   if (open) throw new Error(`the rich media are not taken on: ${open}`);
   return { richMedia: got.richMedia, costUsd };

@@ -209,3 +209,12 @@ test('5dg: the last read is a talk, and its mended card goes on',
     assert.doesNotMatch(out[0].card.lead, /Smart modules/);
     assert.equal(rec.ruleReads['card-b-1'].talks[0].state, 'confirmed');
   });
+
+test('a correction is the writer\'s adjust step, not a review', async () => {
+  const { o, d, card } = await one();
+  const asked = [];
+  await meaningRead(o, [card], { ...d, ask: reader(asked) }, SEAT);
+  const corrections = asked.filter((q) => MEND.test(q.task));
+  assert.deepEqual(corrections.map((q) => [q.step, q.model]),
+    [['adjust', MODELS.sonnet]]);
+});
