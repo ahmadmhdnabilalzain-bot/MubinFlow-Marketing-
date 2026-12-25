@@ -41,9 +41,12 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     seat: (c) => held() ? null : seatOf(c) } } : {}),
   page: async (o) => {
     if (held()) return null;
-    const job = { ...readBackJob(o.client),
-      service: (o.facts as { order?: { service?: string } } | null)
-        ?.order?.service ?? "website" };
+    const service = (o.facts as { order?: { service?: string } } | null)
+      ?.order?.service;
+    if (!service) {
+      throw new Error("read-back page: the order names no service");
+    }
+    const job = { ...readBackJob(o.client), service };
     const write = await askOf(env, job);
     const check = await readerOf(env, { ...job, channel: "read-back" });
     if (!write || !check) return null;
