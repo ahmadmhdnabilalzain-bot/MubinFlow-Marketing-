@@ -9,16 +9,25 @@ Branch: `claude/w-services-intake`, from the newest
 
 ## The fault (read in the code on 25 December, on main too)
 
-A client of social, paid ads or search answers our form and chat, says
-yes, and `intake-chat.ts` `handOver` keeps the signed intake as a file
-(`signedRef`). Only the website (`host-prod/src/website-open.ts`) and
-the logo (`logo-wiring.ts`, `intakeOf`) ever open it. For the other
-three, the onboarding agent writes the `client-brief` document with
-`intake_read` (`toolhost-intake.ts`), which returns the set-up record
-`intake`, not the signed chat; and `marketingBriefCheck`
-(`toolhost-brief.ts`) knows only `notesData` as the client's word, so a
-true answer from the chat counts as having no source. The test walks
-hide it: they file a ready-made brief (`tests/journeys/world.ts:171`).
+A client answers our form and chat, says yes, and `intake-chat.ts`
+`handOver` keeps the signed intake as a file (`signedRef`). Two roads
+lead on from there for social, paid ads and search:
+
+- The client's profile (`marketing-dossier-intake.ts`, `profiled` in
+  `host-prod/src/client-profile.ts`): fields about the client (offer,
+  goal, buyer, proof, contact, areas and more) reach the makers. This
+  road works; do not double it.
+- Fields of the ORDER (`marketingDossierArea` gives null) reach nobody:
+  social channels, cadence, community, access, approvals, launch; ads
+  channels, services, campaigns, budget, landing, destination, tracking,
+  access, launch; search priorities, locations, spellings, services,
+  developer, access, launch.
+
+The onboarding agent writes the `client-brief` with `intake_read`
+(`toolhost-intake.ts`), which returns the set-up record, not the signed
+chat, and `marketingBriefCheck` (`toolhost-brief.ts`) knows only
+`notesData` as the client's word. The walks file a ready-made brief
+(`tests/journeys/world.ts:171`), so this road is never tried.
 
 ## Goal
 
@@ -34,10 +43,10 @@ answer by answer.
    older record in silence.
 2. The brief task's words tell the onboarding agent to read it first.
    `marketingBriefCheck` counts it as the client's word.
-3. The signed answers travel whole: at submit the code puts them beside
-   the brief, by field, word for word (data, never an agent's words),
-   and `briefOfBody` hands them to social, ads and search makers and
-   reviewers as the client's answers. No maker needs a new tool.
+3. The order's own fields travel whole: at submit the code puts them
+   beside the brief, by field, word for word (data, never an agent's
+   words), and `briefOfBody` hands them to social, ads and search makers
+   and reviewers. What the profile already gives is not given twice.
 4. One value for one question. Goal, budget and package are asked on the
    start form and again in the chat: the chat shows the form's answer
    and asks whether it holds; a change made before payment changes the
