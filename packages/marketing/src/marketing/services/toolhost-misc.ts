@@ -14,6 +14,7 @@ import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
+import { marketingTalksLeftBy } from "./talks-take-up";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -92,7 +93,8 @@ async function cancelTask(env: MarketingToolEnv, tx: Tx,
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingRefuse("store-failed", "no clock");
   const bad = await marketingTalkCancelled(tx, s, run.agent, note,
-    now.instant);
+    now.instant) ?? await marketingTalksLeftBy(tx, s,
+    { now: now.instant, period: env.run.task.period });
   return bad ?? marketingOk({ state: "cancelled" });
 }
 
@@ -224,6 +226,9 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   i: MarketingEscalateInput): Promise<MarketingToolAnswer> {
   if (i.client !== env.run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  if (i.to === env.run.agent) {
+    return marketingToolNo("bad-input", "you cannot escalate to yourself");
   }
   const asked = await askedField(env, i);
   if (asked !== null) {
