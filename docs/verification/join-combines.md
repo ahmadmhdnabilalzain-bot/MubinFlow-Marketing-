@@ -126,3 +126,5 @@ Settled by hand, both meanings kept:
   the web build; they import "@payroll/marketing-runner/quiet" now.
 - core: org/talk-content.json is in the knowledge map as gate data;
   contact-talk keeps its act-null row beside core's list.
+- core made usage.mjs pull the whole tool tree into the web build: its
+  lazy load of claude-ask is not bundled; talk-content imports its JSON.

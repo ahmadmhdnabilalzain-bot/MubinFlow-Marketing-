@@ -1,12 +1,11 @@
 // What a message between agents must hold. The kinds and their points are
 // data (org/talk-content.json); the ask, the shape and the door read them
 // there. Nothing is counted, cut or summed up: a point is there or not.
-import fs from 'node:fs';
+// imported, not read: the web app bundles this file
+import DATA from '../../org/talk-content.json' with { type: 'json' };
 import { ASKINGS } from './talk-ruling.mjs';
 
-const DATA = new URL('../../org/talk-content.json', import.meta.url);
-
-export const CONTENT = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+export const CONTENT = DATA;
 
 function kindOf(kind) {
   const k = CONTENT.kinds[kind];

@@ -454,7 +454,9 @@ const talkSeat = (role, step, task, channel) => withUsage({ role,
 
 /** The research and check seats: metered like any call. */
 async function seatAsk(q) {
-  const { claudeAsk } = await import("./claude-ask.mjs");
+  // never bundled into the web app: Node loads it when a call is made
+  const { claudeAsk } = await import(
+    /* turbopackIgnore: true */ "./claude-ask.mjs");
   return (await claudeAsk({ ...q, step: "guide-gap" })).text;
 }
 
