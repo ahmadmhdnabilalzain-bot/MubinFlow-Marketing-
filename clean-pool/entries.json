@@ -1969,14 +1969,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/secure-tried.md",
-    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "commit": "675f2605036926a3949c6efba50b657c7a327e86",
     "session": "session_013JoX2exNjLwqZJhxYgDZXN"
    },
    "used": null,
    "read": null,
    "spent": [],
-   "date": "2026-12-24",
-   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "date": "2026-12-25",
+   "runSha": "94eff586bf78322414320631f6e88fe99293f2e36cd790ba7b78d4269e68de7f",
    "outSha": ""
   },
   {
@@ -2053,74 +2053,82 @@
   },
   {
    "path": "clean-pool/websites/security/forms-code.md",
-   "sha256": "f451f5c39a72dcec6e3a0d435fb952fc244cb813105fc114c38d8a903646b6c3",
+   "sha256": "3afdbb0de0ba698d1bd5cdf1d3f3eaee916f33269ca74f06becbdfbf728fcef7",
    "writer": [
     "session_013JoX2exNjLwqZJhxYgDZXN"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/secure-tried.md",
-    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "commit": "675f2605036926a3949c6efba50b657c7a327e86",
     "session": "session_013JoX2exNjLwqZJhxYgDZXN"
    },
    "used": null,
    "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "spent": [
+    "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f"
+   ],
+   "date": "2026-12-25",
+   "runSha": "94eff586bf78322414320631f6e88fe99293f2e36cd790ba7b78d4269e68de7f",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/security/forms.md",
-   "sha256": "ce96575b4bf4dae117229a18a5373b8fb14cf89a63680f38292fa3d8e9802c3d",
+   "sha256": "d23fd1bee36ce5af8f687f81de1239d17fa8993e0d32ec7f8d021799fef2d8fb",
    "writer": [
     "session_013JoX2exNjLwqZJhxYgDZXN"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/secure-tried.md",
-    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "commit": "675f2605036926a3949c6efba50b657c7a327e86",
     "session": "session_013JoX2exNjLwqZJhxYgDZXN"
    },
    "used": null,
    "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "spent": [
+    "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f"
+   ],
+   "date": "2026-12-25",
+   "runSha": "94eff586bf78322414320631f6e88fe99293f2e36cd790ba7b78d4269e68de7f",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/security/headers.md",
-   "sha256": "0c28b376bda2610c065443d2b59119f42a94948be6e62bfd07a4338875d24366",
+   "sha256": "57da04c219026f8277ec4abf47f33b657d3850dc59b52fd26fefad90ba336d74",
    "writer": [
     "session_013JoX2exNjLwqZJhxYgDZXN"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/secure-tried.md",
-    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "commit": "675f2605036926a3949c6efba50b657c7a327e86",
     "session": "session_013JoX2exNjLwqZJhxYgDZXN"
    },
    "used": null,
    "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "spent": [
+    "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f"
+   ],
+   "date": "2026-12-25",
+   "runSha": "94eff586bf78322414320631f6e88fe99293f2e36cd790ba7b78d4269e68de7f",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/security/hosts.md",
-   "sha256": "7ac462e3d6e938a1a16bac76395d79d7574a83669cf69b664a93d167abd5aba9",
+   "sha256": "e8836fc0781d1a71687ee7f9af14d626c6416634159eecd059acd5447b9b05df",
    "writer": [
     "session_013JoX2exNjLwqZJhxYgDZXN"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/secure-tried.md",
-    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "commit": "675f2605036926a3949c6efba50b657c7a327e86",
     "session": "session_013JoX2exNjLwqZJhxYgDZXN"
    },
    "used": null,
    "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "spent": [
+    "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f"
+   ],
+   "date": "2026-12-25",
+   "runSha": "94eff586bf78322414320631f6e88fe99293f2e36cd790ba7b78d4269e68de7f",
    "outSha": ""
   },
   {
