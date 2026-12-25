@@ -80,6 +80,18 @@ describe("card records in the store", () => {
     expect(doc?.body).not.toHaveProperty("talks");
   });
 
+  it("holds the card set while a talk about it is open", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards"]);
+    const set = path.join(path.dirname(file), "docs", "concept-cards.json");
+    fs.writeFileSync(set, JSON.stringify({ ...fixture("concept-cards"),
+      talks: [{ id: "card/1", state: "answered", asker: "account-manager",
+        to: "creative-director" }] }));
+    await expect(fileCardDocs(h, CLIENT, "C-0001-J001", file))
+      .rejects.toThrow(/concept-cards.*card\/1.*not confirmed/);
+    expect(await documents(h)).toHaveLength(0);
+  });
+
   it("stays open until the client's pick closes each", async () => {
     const h = await held();
     const file = orderDir(["concept-cards", "card-preview"]);
