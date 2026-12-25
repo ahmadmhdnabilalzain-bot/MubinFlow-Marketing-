@@ -31407,7 +31407,8 @@
    ],
    "applies": [
     "picture",
-    "flow"
+    "flow",
+    "copy"
    ],
    "check": "review",
    "reasonKey": "open",

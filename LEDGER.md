@@ -5690,7 +5690,8 @@ The owner's words are in
   messy stuff to remain in code"; "also the pictures they generated earlier
   for that decoration service and the tea they need to be deleted with their
   log"; "all previous failing tests prior starting the new 4 tasks we did
-  need to be deleted".
+  need to be deleted"; "you have to prove to me after the clean up that none
+  of what i asked for is still in code".
   Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
   its own, on files those tasks do not change; it joins after they are on
   main. What the three tasks change is cleaned when they are joined. A test
@@ -5698,3 +5699,5 @@ The owner's words are in
   order goes as well; product screenshots inside it are kept things. Every
   trial made before 25 December goes with its log: its order, pictures,
   runs, reports and old walk-through. What was paid stays only in `spend/`.
+  The proof is one search of every file for each thing named, by path, by
+  word and by the picture's own content, before and after, and on main.

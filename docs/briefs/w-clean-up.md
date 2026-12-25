@@ -76,6 +76,22 @@ starting the new 4 tasks we did need to be deleted".
    base: no new red. A test is never deleted, skipped or loosened to pass;
    a test that only holds a deleted thing is `later`.
 
+## The proof
+
+The owner: "you have to prove to me after the clean up that none of what i
+asked for is still in code".
+
+`tools/gone-by-owner.test.mjs` with its list in `org/`, made with the first
+deletion and grown with each: for each named thing its folders, its words
+and the content hash of every deleted picture, film and log. It searches
+every tracked file: a path, a word, or the same content under another name
+turns it red. Take the hashes BEFORE deleting. Plant one of each kind, see
+it red. A word that must stay somewhere (the ledger, the chat record, spend)
+is listed with its file and reason, never by a wide pattern. A run on the
+base prints the count of each thing before; on the head all are 0.
+Someone who did not delete reads the whole tree again at the end, pictures
+opened and looked at, not only searched.
+
 ## Report, at most 20 lines
 
 Hash; files and bytes before and after of your area; what went, by family;

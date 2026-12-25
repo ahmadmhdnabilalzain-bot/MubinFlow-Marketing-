@@ -2850,4 +2850,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   kept things before anything is deleted. The own website order goes as well;
   product screenshots inside it are kept things. Every trial made before 25
   December goes with its log: its order, pictures, runs, reports and old
-  walk-through. What was paid stays only in `spend/`.
+  walk-through. What was paid stays only in `spend/`. The proof is one search of
+  every file for each thing named, by path, by word and by the picture's own
+  content, before and after, and on main.
