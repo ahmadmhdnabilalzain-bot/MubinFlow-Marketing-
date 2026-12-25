@@ -5,89 +5,20 @@
 // an agent (4qp); the model call is injected (`ask`).
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
-import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
+import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
-import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  actOn, openOf, raise, said, waiting, decided, ruledOn }
-  from './approval-talks.mjs';
-import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
-
-function assertAgent(seat, agents) {
-  if (PERSON_WORDS.includes(seat) || !agents.has(seat)) {
-    throw new Error(`approval: "${seat}" is not an agent seat (4qp)`);
-  }
-}
-
-function file(run, rec) {
-  const row = { artifact: run.artifact, at: run.now(), costUsd: 0,
-    ...rec, decidedBy: rec.seat };
-  run.records.push(row);
-  return row;
-}
-
-/** The asker's next reading says what it made of the answer: it asks the
- * same colleague again, or has what it needs. */
-async function heard(run, seat, r) {
-  const t = openOf(run, 'approval-consult', seat);
-  if (!t) return;
-  const again = r.verdict === 'consult' && r.consult?.seat === t.to;
-  await judged(run, t, { settled: !again, words: again ? r.consult.question
-    : said(r.reasons) });
-}
-
-async function consult(run, seat, want) {
-  const m = run.matrix.matters[run.matter];
-  if (!m.consult.includes(want?.seat)) {
-    throw new Error(`approval: ${seat} may not consult ${want?.seat}`);
-  }
-  assertAgent(want.seat, run.agents);
-  const again = ruledOn(run, seat, want);
-  if (again?.up) {
-    await handUp(run, seat, again.up, want.question);
-    await answerOpen(run, run.talks.at(-1));
-  }
-  if (again) return !again.stop;
-  run.asked.add(`${want.seat}\n${want.question}`);
-  const talk = openOf(run, 'approval-consult', seat)
-    ?? await raise(run, 'approval-consult', seat, want.seat, want.question);
-  const a = await askConsult(run, seat, want);
-  await answered(run, talk, said(a.reasons));
-  const rec = file(run, { kind: 'consult', seat: want.seat, asker: seat,
-    question: want.question, verdict: a.stance, reasons: a.reasons ?? [],
-    costUsd: a.costUsd ?? 0 });
-  run.consults.push(rec);
-  return true;
-}
+import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
+  makerOf, actOn, openOf, raise, said, waiting } from './approval-talks.mjs';
+import { against, assertAgent, disagree, file, review }
+  from './approval-review.mjs';
+import { askConsult, Unclear } from './approval-asks.mjs';
 
 function escalate(run, seat, why) {
   const up = nextSeat(run.matrix, seat);
   file(run, { kind: 'escalation', seat, to: up, verdict: 'escalate',
     reasons: [why] });
   return up;
-}
-
-const against = (run) => run.talks.filter((t) => t.stands === false
-  && t.id.split(':')[1] === run.artifact).length;
-
-/** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
-async function review(run, seat) {
-  for (;;) {
-    // the rulings against the work that this reading comes after
-    run.read = against(run);
-    const r = await askReview(run, seat);
-    const before = decided(run, seat);
-    await heard(run, seat, r);
-    if (r.verdict !== 'consult') return r;
-    // a ruling made just now is new: the seat reads once more
-    if (decided(run, seat) > before) continue;
-    if (!await consult(run, seat, r.consult)) return { stuck: true };
-  }
-}
-
-function disagree(run, verdict) {
-  return run.consults.filter((c) => STANCES.includes(verdict)
-    && c.verdict !== verdict);
 }
 
 /** The seat passed it: its own open points are settled by that. */
@@ -120,7 +51,7 @@ async function atSeat(run, seat) {
   for (;;) {
     const r = await review(run, seat);
     if (r.stuck) return { stuck: seat };
-    const bad = disagree(run, r.verdict);
+    const bad = r.ruled ? [] : disagree(run, r.verdict);
     const base = { seat, reasons: r.reasons ?? [], costUsd: r.costUsd ?? 0,
       consults: run.consults.map((c) => ({ seat: c.seat,
         question: c.question, stance: c.verdict, reasons: c.reasons })) };
@@ -225,7 +156,7 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
-    records: [], consults: [], asked: new Set(),
+    records: [], consults: [], asked: new Set(), closing: new Set(),
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),

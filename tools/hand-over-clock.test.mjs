@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 const seats = (delivers, seen) => async (q) => {

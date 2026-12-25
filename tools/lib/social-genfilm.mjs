@@ -5,8 +5,7 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, its mouth and face measured, or it says it could not.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
-import { comparedWithBar } from './film-bar.mjs';
-import { rated } from './film-cut-rate.mjs'; // nothing here judges a look
+import { cutToBar } from './film-assemble.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
@@ -14,14 +13,10 @@ import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
 import { expandFilm, longRecord, shotsApproved, spendRefusal }
   from './social-genfilm-long.mjs';
 import { shapeOf, shapeOfFilm } from './social-genfilm-shape.mjs';
-import { laidTitle, readyTitle } from './social-genfilm-title.mjs';
+import { readyTitle } from './social-genfilm-title.mjs';
 import { faceGate, faceRef } from './social-genfilm-face.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
-import { finishOf, matchLook } from './social-genfilm-finish.mjs';
-import { bedOf, beatCut, beatRecord, trimmed }
-  from './social-genfilm-assemble.mjs';
-import { libraryBed } from './social-genfilm-bed.mjs';
 import { handed } from './social-genfilm-deliver.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { emiratiFault } from './national-dress.mjs';
@@ -33,7 +28,6 @@ import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText } from './social-genfilm-refs.mjs';
-import { lookedShots } from './social-genfilm-mend.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
@@ -195,19 +189,6 @@ async function measures({ made, speaker, d }) {
   return { sync, face };
 }
 
-/** The music bed made before the join when the cuts are fitted to its
- * beat (`film.beat`), and the shots fitted: files to join and record. */
-async function assembled({ film, made, id, dir, d }) {
-  const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const want = { film, seconds: Math.ceil(secs) + 1, id, dir, d };
-  // generated music where a film asks for it, else the licensed library
-  const bed = film.score ? await bedOf(want) : await libraryBed(want);
-  const cut = await beatCut({ made, bed, id, dir, d });
-  // with no beat to cut on, the handles still come off
-  const files = cut ? cut.files : await trimmed({ made, id, dir, d });
-  return { bed, cut, files };
-}
-
 /** The film record: what was made, its files, its records and spend. */
 async function recordOf({ r, film, cut, id, dir, out, d }) {
   const { made, speaker, guest, voice, fin, probe } = r;
@@ -275,22 +256,9 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const again = voice ? spendRefusal(film, voice.seconds) : [];
   if (again.length) throw new Error(again.join('; '));
   const approved = shotsApproved(film, { plan, list });
-  const make = (p, f) => shots({ plan: p, film: f, plate, speaker, voice,
-    guest, id, dir, d, approved });
-  const made = await lookedShots({ plan, film, dir, d, make });
-  const grade = await matchLook({ made, id, dir, d });
-  const out = at(dir, `${id}.mp4`);
-  const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
-    d });
-  await d.join(files, out, film.shape);
-  const title = await laidTitle({ film, out, made, cut: fit, dir, d }); // 5ax
-  const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
-    : bed && film.score
-      ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
-  const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
-    dir, id, d, hitAt: title?.hitAt });
-  const rate = await rated({ film, made, files, out, d });
-  const bar = await comparedWithBar({ out, id, dir, d });
+  const { made, out, fit, title, fin, rate, bar } = await cutToBar({ film,
+    plan, id, dir, d, make: (p, f) => shots({ plan: p, film: f, plate,
+      speaker, voice, guest, id, dir, d, approved }) });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,

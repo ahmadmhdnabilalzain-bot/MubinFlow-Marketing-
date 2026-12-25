@@ -1,6 +1,7 @@
 // The picture-judge talk (org/talk-channels.json): the director refused a
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { waits } from './talk-state.mjs';
@@ -52,6 +53,8 @@ export async function reviewTalk(ctx, { version, ok, points }) {
   return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: open ? undefined : said, fact: filedAs(version, drawn),
+    material: () => fileWork(said || 'The picture as made.',
+      ...made.files ?? []),
     save: store.save,
     read: async (t) => (ok && !said ? seats.reread(t)
       : { settled: ok, words: said }),
@@ -81,6 +84,8 @@ export async function composedTalk(ctx) {
   return settle(store.talks, { id: had.id, channel: had.channel,
     opener: had.asker, answerer: had.to, about: had.question,
     save: store.save,
+    material: () => fileWork('The step composed without the picture.',
+      ...made.files ?? []),
     read: async (t) => jsonOf(await say(SIGNER, COMPOSED_ASK(t.question)),
       'the director\'s word on the composition'),
     again: async (words) => say(made.role, `The creative director holds: ${

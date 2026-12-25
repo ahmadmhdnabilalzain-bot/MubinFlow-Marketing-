@@ -140,6 +140,7 @@ function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
   return mendTalk(store.talks, { id: `${ctx.order.job}/direction-${id}/${
     sha(JSON.stringify(points)).slice(0, 8)}`, channel: 'app-look',
   opener: DIRECTOR, answerer: MAKER, points,
+  material: () => work[id].html,
   look: async () => (await look()).faults[id],
   remake: async (list) => {
     work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
