@@ -1,18 +1,19 @@
 // The logo order's lines that must be said before the client pays: the
-// exact words the stamp will carry, the health statement, and the
-// English name the lockup needs. Code writes them into the list the
-// client approves; nothing is cleared that the approved list does not
-// hold word for word.
+// exact words the stamp will carry, the health statement, the English
+// name the lockup needs, and the Arabic lines the files print. Code
+// writes them into the list the client approves; nothing is cleared
+// that the approved list does not hold word for word.
 import { marketingClientLine } from "./marketing-client-arabic";
 
 const say = (id: string) =>
   marketingClientLine(`intake-logo-identity.${id}`).en;
 
 export type LogoFloor = Readonly<Record<string, string | undefined>>;
+/** The languages the client's answer asks for, as the one reader of
+ * that answer gives them (tools/lib/social-languages.mjs). */
+export type LogoLangs = readonly ("en" | "ar")[] | undefined;
 
 const ARABIC = /[\u0600-\u06FF]/;
-const HAS_ARABIC = /arab|emirati|\bar\b|both|bilingual|عرب|اللغتين/i;
-const HAS_ENGLISH = /english|\ben\b|both|bilingual|[إا]نج?ليز|اللغتين/i;
 
 /** The Latin and Arabic parts of "Name / الاسم", each as written. */
 export function marketingLogoNameParts(say: string):
@@ -31,7 +32,7 @@ export function marketingLogoLicence(say: string):
 
 /** The words of the stamp from the client's own answers, or undefined
  * while the name or the licence is missing. */
-export function marketingStampWords(floor: LogoFloor):
+export function marketingStampWords(floor: LogoFloor, langs: LogoLangs):
 { en: string; ar?: string; number: string; authority: string }
 | undefined {
   const say = (k: string) => (floor[k] ?? "").trim();
@@ -40,8 +41,7 @@ export function marketingStampWords(floor: LogoFloor):
   const en = legal.en || names.en;
   const lic = marketingLogoLicence(say("licenceNumber"));
   if (!en || !lic) return undefined;
-  const ar = HAS_ARABIC.test(say("language"))
-    ? legal.ar || names.ar : "";
+  const ar = langs?.includes("ar") ? legal.ar || names.ar : "";
   return { en, ...(ar ? { ar } : {}), ...lic };
 }
 
@@ -49,9 +49,9 @@ const stampHead = () => say("stamp.words").split("{words}")[0]!;
 const ours = () =>
   [stampHead(), say("stamp.waits"), say("health.stated")];
 
-export const marketingStampLine = (floor: LogoFloor):
+export const marketingStampLine = (floor: LogoFloor, langs: LogoLangs):
 string | undefined => {
-  const w = marketingStampWords(floor);
+  const w = marketingStampWords(floor, langs);
   return w && `${stampHead()}${[w.en, w.ar, `No. ${w.number}`,
     w.authority].filter(Boolean).join(" | ")}`.slice(0, 300);
 };
@@ -61,25 +61,56 @@ export const marketingLogoOwnList = (list: readonly string[]):
 string[] => list.filter((l) => !ours().some((p) => l.startsWith(p)));
 
 /** The lines code adds to a logo order's list. */
-export function marketingLogoLines(floor: LogoFloor,
+export function marketingLogoLines(floor: LogoFloor, langs: LogoLangs,
   sector: string | undefined, yes: (say: string) => boolean): string[] {
-  const line = marketingStampLine(floor);
+  const line = marketingStampLine(floor, langs);
   const stamp = line && yes(floor["stampYes"] ?? "") ? line
     : say("stamp.waits");
   return [stamp, ...(sector === "health"
     && yes(floor["wordingApproved"] ?? "") ? [say("health.stated")] : [])];
 }
 
-/** What stops a logo order before payment, in plain sentences. */
-export function marketingLogoHolds(floor: LogoFloor,
-  sector: string | undefined, yes: (say: string) => boolean): string[] {
+const flat = (s: string) => s.normalize("NFKC").replace(/\s+/g, " ")
+  .replace(/^[\s.,،;]+|[\s.,،;]+$/g, "");
+
+/** The items of a list answer. */
+export const marketingLogoItems = (say: string): string[] =>
+  say.split(/[,;\n،]+/).map((s) => s.trim()).filter(Boolean).slice(0, 12);
+
+/** The Arabic lines the kit's files print that are still owed: each is
+ * the client's own typed words, never a translation of ours. */
+function arabicOwed(floor: LogoFloor, typed: string): string[] {
+  const has = flat(typed);
+  const own = (s: string) =>
+    ARABIC.test(s) && has.includes(flat(s));
+  const at = (k: string) => (floor[k] ?? "").trim();
+  const items = marketingLogoItems(at("servicesAr"));
+  const legal = marketingLogoNameParts(at("legalName"));
+  const names = marketingLogoNameParts(at("names"));
+  const owed: [string, boolean][] = [
+    ["name", !!names.ar],
+    ["legal", !legal.en || !!legal.ar],
+    ["about", own(at("aboutAr"))],
+    ["services", items.length > 0 && items.every(own)
+      && items.length === marketingLogoItems(at("services")).length],
+    ["address", own(at("addressAr"))],
+    ["authority", !marketingLogoLicence(at("licenceNumber"))
+      || own(at("authorityAr"))]];
+  return owed.filter(([, ok]) => !ok).map(([line]) =>
+    marketingClientLine("intake-logo-identity.hold.arabic",
+      { line: say(`line.${line}`) }).en);
+}
+
+/** What stops a logo order before payment, in plain sentences. `typed`
+ * is everything the client wrote themselves. */
+export function marketingLogoHolds(floor: LogoFloor, langs: LogoLangs,
+  sector: string | undefined, yes: (say: string) => boolean,
+  typed: string): string[] {
   const out: string[] = [];
-  const names = floor["names"], language = floor["language"];
+  const names = floor["names"];
   if ((names && !marketingLogoNameParts(names).en)
-    || (language && HAS_ARABIC.test(language)
-      && !HAS_ENGLISH.test(language))) {
-    out.push(say("hold.english"));
-  }
+    || (langs && !langs.includes("en"))) out.push(say("hold.english"));
+  if (langs?.includes("ar")) out.push(...arabicOwed(floor, typed));
   if (sector === "health" && !yes(floor["wordingApproved"] ?? "")) {
     out.push(say("hold.health"));
   }
@@ -87,9 +118,9 @@ export function marketingLogoHolds(floor: LogoFloor,
 }
 
 /** True when the approved list holds this very stamp line. */
-export const marketingStampCleared = (floor: LogoFloor,
+export const marketingStampCleared = (floor: LogoFloor, langs: LogoLangs,
   approved: readonly string[]): boolean => {
-  const line = marketingStampLine(floor);
+  const line = marketingStampLine(floor, langs);
   return line !== undefined && approved.includes(line);
 };
 

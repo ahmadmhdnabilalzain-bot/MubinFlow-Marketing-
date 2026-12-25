@@ -14493,7 +14493,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 32,
+   "rules": 33,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -17477,11 +17477,12 @@
   },
   {
    "id": "packages/business-kit/src/gate.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Nothing is guessed: a missing Arabic line refuses the ",
-    "edition."
+    "edition. ⏎ /** A phone number as it must sit in a line of ",
+    "text: in Arabic text its"
    ],
    "check": "code",
    "evidence": [
@@ -21338,11 +21339,12 @@
   },
   {
    "id": "packages/contract/src/marketing-logo-stamp.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "// The logo order's lines that must be said before the ",
-    "client pays: the"
+    "client pays: the ⏎ * the client's own typed words, never a ",
+    "translation of ours. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26536,6 +26538,20 @@
    "evidence": [
     "packages/host-prod/tests/parts.test.ts",
     "packages/host-prod/tests/review-logo-kit-part.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/logo-sheet.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// the client's own Arabic lines, only when Arabic is ",
+    "chosen"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-sheet.test.ts",
+    "packages/host-prod/tests/logo-stamp-order.test.ts"
    ]
   },
   {

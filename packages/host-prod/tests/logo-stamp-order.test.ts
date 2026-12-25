@@ -33,14 +33,18 @@ const ANSWERS: Record<string, string> = {
   services: "Coffee, Breakfast",
   licenceNumber: "1184357, Dubai Department of Economy and Tourism",
   licence: "Yes, the names match" };
+// the Arabic lines the files print, as this client wrote them
+const ARABIC: Record<string, string> = {
+  aboutAr: "قهوة محمصة على مهل وفطور إماراتي",
+  servicesAr: "قهوة مختصة، فطور إماراتي",
+  addressAr: "مستودع ٤، شارع ٨، القوز ٣، دبي",
+  authorityAr: "دائرة الاقتصاد والسياحة بدبي" };
 const LIST = ["Logo in English and Arabic", "Business cards"];
-// a kit from the intake is English only today: the sheet has no Arabic
-// line for the about text, services or address
-const EN = { language: "English only" };
 
+/** `typed` is what the client wrote; the agent records `more` on top. */
 async function intake(more: Record<string, string> = {},
-  sector = "hospitality") {
-  const floor = Object.entries({ ...ANSWERS, ...more })
+  sector = "hospitality", typed = { ...ARABIC, ...more }) {
+  const floor = Object.entries({ ...ANSWERS, ...ARABIC, ...more })
     .filter(([, v]) => v !== "")
     .map(([field, value]) => ({ field, value }));
   const turn = { say: `Shall we? We deliver: ${LIST.join(", ")}.`, floor,
@@ -53,7 +57,8 @@ async function intake(more: Record<string, string> = {},
     service: "logo-identity" });
   if (!s.ok) throw new Error(`start: ${s.message}`);
   const ref = marketingChatKey(CLIENT, "logo-identity");
-  const r = await rig.chat.reply(ref, "Here is everything.");
+  const r = await rig.chat.reply(ref, ["Here is everything.",
+    ...Object.keys(ARABIC).map((k) => typed[k] ?? "")].join("\n"));
   const yes = await rig.chat.confirm(ref, "yes");
   const state = r.ok ? r.state : undefined;
   return { state: state!, held: r.ok ? "" : r.message, yes,
@@ -91,36 +96,34 @@ const FOUR = ["rect-black", "rect-blue", "round-black", "round-blue"]
 const stamps = (p: string[]) => p.filter((f) => f.startsWith("stamp/"));
 
 describe("the stamp of a logo order", () => {
-  it("is made on the client's yes to its exact words", async () => {
-    const { state, yes } = await intake({ ...EN, stampYes: "yes" });
-    expect(yes.ok, JSON.stringify(yes)).toBe(true);
-    const words = "Stamp, reading exactly: Zaytoon Cafe LLC | No. 1184357"
-      + " | Dubai Department of Economy and Tourism";
-    expect(state.deliverables?.list).toContain(words);
-    expect(state.turns.at(-1)?.text).toContain(words);
-    const sheet = sheetOf(state, "hospitality");
-    expect(sheet["stampWording"]).toEqual({ en: "Zaytoon Cafe LLC" });
-    const paths = await kitPaths(sheet);
-    expect(stamps(paths).sort()).toEqual(FOUR);
-    expect(paths).not.toContain("stamp-waits.txt");
-  }, 240_000);
-
-  it("shows and stamps the Arabic name of a bilingual order", async () => {
-    const { state, yes } = await intake({ stampYes: "yes" });
-    expect(yes.ok, JSON.stringify(yes)).toBe(true);
-    expect(state.deliverables?.list).toContain(WORDS);
-    const sheet = sheetOf(state, "hospitality");
-    expect(sheet["stampWording"]).toEqual({ en: "Zaytoon Cafe LLC",
-      ar: "مقهى زيتون ذ.م.م" });
-    const { stampFiles } = await lib("logo-stamp.mjs");
-    expect(stampFiles(sheet).map((f: { path: string }) => f.path).sort())
-      .toEqual(FOUR);
-  });
+  it("is made on the client's yes, with every file in both languages",
+    async () => {
+      const { state, yes } = await intake({ stampYes: "yes" });
+      expect(yes.ok, JSON.stringify(yes)).toBe(true);
+      expect(state.deliverables?.list).toContain(WORDS);
+      expect(state.turns.at(-1)?.text).toContain(WORDS);
+      const sheet = sheetOf(state, "hospitality");
+      expect(sheet["stampWording"]).toEqual({ en: "Zaytoon Cafe LLC",
+        ar: "مقهى زيتون ذ.م.م" });
+      expect(sheet["about"]).toMatchObject({ ar: ARABIC["aboutAr"] });
+      expect(sheet["services"]).toEqual([
+        { en: "Coffee", ar: "قهوة مختصة" },
+        { en: "Breakfast", ar: "فطور إماراتي" }]);
+      const paths = await kitPaths(sheet);
+      expect(stamps(paths).sort()).toEqual(FOUR);
+      expect(paths).not.toContain("stamp-waits.txt");
+      // every file printed in a language, made in both
+      for (const lang of ["en", "ar"]) {
+        expect(paths).toEqual(expect.arrayContaining([
+          `print/letterhead-${lang}.pdf`,
+          `letterhead/letterhead-${lang}.docx`, `deck/deck-${lang}.pptx`]));
+      }
+    }, 240_000);
 
   it.each([["unanswered", ""], ["refused", "no"]])(
     "waits when %s, the order goes on and the kit says so",
     async (_, stampYes) => {
-      const { state, yes } = await intake({ ...EN, stampYes });
+      const { state, yes } = await intake({ stampYes });
       expect(yes.ok, JSON.stringify(yes)).toBe(true);
       expect(state.turns.at(-1)?.text).toContain("not in this delivery");
       const paths = await kitPaths(sheetOf(state, "hospitality"));
@@ -165,4 +168,42 @@ describe("before payment", () => {
       expect(yes.ok).toBe(false);
       if (!yes.ok) expect(yes.message).toContain("name in English");
     });
+});
+
+describe("the Arabic lines, before payment", () => {
+  it.each([["aboutAr", "the description of your business"],
+    ["servicesAr", "each of your services"], ["addressAr", "your address"],
+    ["authorityAr", "the licensing authority"]])(
+    "holds an order without %s, naming the line", async (field, line) => {
+      const { held, yes } = await intake({ [field]: "" });
+      const said = `your files print ${line} in Arabic`;
+      expect(held).toContain(said);
+      expect(yes.ok).toBe(false);
+      if (!yes.ok) expect(yes.message).toContain(said);
+    });
+
+  it("never takes an Arabic line the client did not write", async () => {
+    const { yes } = await intake({}, "hospitality",
+      { ...ARABIC, aboutAr: "" });
+    expect(yes.ok).toBe(false);
+    if (!yes.ok) expect(yes.message).toContain("print the description");
+  });
+
+  it("asks one Arabic name for each service", async () => {
+    const { yes } = await intake({ servicesAr: "قهوة مختصة" });
+    expect(yes.ok).toBe(false);
+    if (!yes.ok) expect(yes.message).toContain("each of your services");
+  });
+
+  it("asks the Arabic of a legal name given in English", async () => {
+    const { yes } = await intake({ legalName: "Zaytoon Cafe LLC" });
+    expect(yes.ok).toBe(false);
+    if (!yes.ok) expect(yes.message).toContain("print your legal name");
+  });
+
+  it("asks nothing Arabic of an English order", async () => {
+    const { yes } = await intake({ language: "English only, no Arabic",
+      aboutAr: "", servicesAr: "", addressAr: "", authorityAr: "" });
+    expect(yes.ok, JSON.stringify(yes)).toBe(true);
+  });
 });

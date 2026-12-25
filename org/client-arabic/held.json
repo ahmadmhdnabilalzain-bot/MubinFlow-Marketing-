@@ -631,6 +631,43 @@
    ]
   },
   "intake-logo-identity": {
+   "q.aboutAr": [
+    "If you chose Arabic: write that description of your business ",
+    "in Arabic, in your own words."
+   ],
+   "q.servicesAr": [
+    "If you chose Arabic: list the same services in Arabic, one ",
+    "for each, in the same order."
+   ],
+   "q.addressAr": [
+    "If you chose Arabic: write that address in Arabic."
+   ],
+   "q.authorityAr": [
+    "If you chose Arabic and gave a licence: write the name of ",
+    "the issuing authority in Arabic, as on your licence."
+   ],
+   "hold.arabic": [
+    "Before you pay: your files print {line} in Arabic. Please ",
+    "write it in your own words; we do not translate it."
+   ],
+   "line.name": [
+    "your business name"
+   ],
+   "line.legal": [
+    "your legal name"
+   ],
+   "line.about": [
+    "the description of your business"
+   ],
+   "line.services": [
+    "each of your services"
+   ],
+   "line.address": [
+    "your address"
+   ],
+   "line.authority": [
+    "the licensing authority"
+   ],
    "q.stampYes": [
     "Your stamp will carry your legal name, licence number and ",
     "authority, exactly as in the list you approve. Shall we make ",

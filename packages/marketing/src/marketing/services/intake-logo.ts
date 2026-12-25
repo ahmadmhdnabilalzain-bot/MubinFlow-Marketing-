@@ -8,11 +8,19 @@ import {
 import {
   marketingDeliverablesHash, marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+import { languagesAsked } from "../../../../../tools/lib/social-languages.mjs";
 
-type State = Pick<MarketingIntakeChatState, "service" | "floor" | "sector">;
+type State = Pick<MarketingIntakeChatState,
+  "service" | "floor" | "sector" | "turns">;
 
 const values = (floor: MarketingIntakeChatState["floor"]) =>
   Object.fromEntries(Object.entries(floor).map(([k, v]) => [k, v.value]));
+const langs = (floor: MarketingIntakeChatState["floor"]) =>
+  languagesAsked(floor["language"]?.value);
+// what the client typed; an upload note holds a file's text, not theirs
+const typed = (st: State) => st.turns.filter((t) => t.from === "client")
+  .map((t) => t.text.replace(/\[the client uploaded[^\]]*\]/g, ""))
+  .join("\n");
 const yes = (say: string) =>
   marketingIsConfirmWord(marketingIntakeSet("logo-identity"), say);
 
@@ -23,14 +31,15 @@ export function marketingLogoListed(service: string,
 MarketingDeliverables | undefined {
   if (!d || service !== "logo-identity") return d;
   const list = [...marketingLogoOwnList(d.list),
-    ...marketingLogoLines(values(floor), sector, yes)];
+    ...marketingLogoLines(values(floor), langs(floor), sector, yes)];
   const sha256 = marketingDeliverablesHash(list);
   return sha256 === d.sha256 ? d : { list, sha256 };
 }
 
 export const marketingLogoHoldsOf = (st: State): string[] =>
   st.service === "logo-identity"
-    ? marketingLogoHolds(values(st.floor), st.sector, yes) : [];
+    ? marketingLogoHolds(values(st.floor), langs(st.floor), st.sector, yes,
+      typed(st)) : [];
 
 /** What a ready reply must also show the client: the order's own lines
  * that the agent's words do not hold. */

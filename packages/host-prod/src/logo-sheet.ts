@@ -1,7 +1,8 @@
 // The logo kit's fact sheet from the client's own intake answers (5be).
 // A fact not given is named so it can be asked: none is invented, and
 // nothing is translated. Only the languages the client chose are kept.
-import { marketingHealthStated, marketingLogoLicence,
+import { marketingHealthStated, marketingLogoItems,
+  marketingLogoLicence,
   marketingLogoNameParts, marketingStampCleared, marketingStampWords }
   from "@payroll/contract";
 
@@ -27,20 +28,19 @@ const phones = (say: string) => (say.match(/\+?\d[\d ()-]{6,}\d/g) ?? [])
   .map((p) => p.trim());
 const emailOf = (say: string) => /[\w.+-]+@[\w-]+(\.[\w-]+)+/.exec(say)?.[0];
 const webOf = (say: string) => /https?:\/\/[^\s,]+/i.exec(say)?.[0];
-const listOf = (say: string) => say.split(/[,;\n،]+/).map((s) => s.trim())
-  .filter(Boolean).slice(0, 12);
-
-function licenceOf(say: string) {
+function licenceOf(say: string, ar: string) {
   const m = marketingLogoLicence(say);
   return m ? { licence: { number: { value: m.number, status: "confirmed" },
-    authority: { en: m.authority, status: "confirmed" } } } : {};
+    authority: { en: m.authority, ...(ar ? { ar } : {}),
+      status: "confirmed" } } } : {};
 }
 
 /** The stamp's words and the health statement, only as the client
  * approved them in the list they paid on. */
-function cleared(floor: Record<string, string>, approved: string[]) {
-  const words = marketingStampWords(floor);
-  const yes = marketingStampCleared(floor, approved);
+function cleared(floor: Record<string, string>,
+  langs: ("en" | "ar")[], approved: string[]) {
+  const words = marketingStampWords(floor, langs);
+  const yes = marketingStampCleared(floor, langs, approved);
   return { ...(yes && words ? { wordingCleared: true, stampWording: {
     en: words.en, ...(words.ar ? { ar: words.ar } : {}) } } : {}),
   ...(marketingHealthStated(approved)
@@ -56,7 +56,11 @@ export function logoSheet({ floor, sector, confirmedAt, approved = [] }:
   const names = marketingLogoNameParts(say("names"));
   const email = emailOf(say("publicEmail"));
   const tel = phones(say("publicPhone"));
-  const services = listOf(say("services"));
+  const services = marketingLogoItems(say("services"));
+  // the client's own Arabic lines, only when Arabic is chosen
+  const ar = (k: string) => (languages.includes("ar") ? say(k) : "");
+  const arabic = (k: string) => (ar(k) ? { ar: ar(k) } : {});
+  const servicesAr = marketingLogoItems(ar("servicesAr"));
   const missing = [
     ...(sector && SECTORS.includes(sector) ? [] : ["sector"]),
     ...(languages.length ? [] : ["language"]),
@@ -76,11 +80,15 @@ export function logoSheet({ floor, sector, confirmedAt, approved = [] }:
   const sheet = { sector: sector!, tradeName: trade, languages,
     legalName: legal.en ? { en: legal.en,
       ...(trade.ar && legal.ar ? { ar: legal.ar } : {}) } : trade,
-    address: { en: say("publicAddress"), status: "confirmed" },
-    phones: tel, email: email!, about: { en: say("about") },
-    services: services.map((en) => ({ en })),
-    ...(web ? { web } : {}), ...licenceOf(say("licenceNumber")),
-    ...cleared(floor, approved),
+    address: { en: say("publicAddress"), ...arabic("addressAr"),
+      status: "confirmed" },
+    phones: tel, email: email!,
+    about: { en: say("about"), ...arabic("aboutAr") },
+    services: services.map((en, i) => ({ en,
+      ...(servicesAr[i] ? { ar: servicesAr[i] } : {}) })),
+    ...(web ? { web } : {}),
+    ...licenceOf(say("licenceNumber"), ar("authorityAr")),
+    ...cleared(floor, languages, approved),
     ...(confirmedAt ? { signed: { by: say("contact").split(",")[0]!.trim()
       || "the approver", role: "approver",
     on: confirmedAt.slice(0, 10) } } : {}) };

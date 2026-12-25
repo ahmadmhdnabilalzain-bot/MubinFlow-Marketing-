@@ -3,6 +3,7 @@
 // changes in one place and every item agrees. The order of sections
 // follows the sector; nothing is invented.
 import type { View } from "./gate";
+import { phoneRun } from "./gate";
 import { label } from "./labels";
 
 export type Block =
@@ -26,7 +27,7 @@ export function contactRows(v: View): [string, string][] {
   const l = (id: Parameters<typeof label>[0]) => label(id, v.lang);
   const rows: [string, string][] = [];
   if (v.address) rows.push([l("address"), v.address]);
-  v.phones.forEach((p) => rows.push([l("phone"), p]));
+  v.phones.forEach((p) => rows.push([l("phone"), phoneRun(v, p)]));
   if (v.whatsapp) rows.push([l("whatsapp"), v.whatsapp]);
   rows.push([l("email"), v.email]);
   if (v.web) rows.push([l("web"), v.web]);

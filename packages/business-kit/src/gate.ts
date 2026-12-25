@@ -32,6 +32,11 @@ function pick(b: Both, lang: Lang, what: string,
   return b.en ?? b.ar ?? "";
 }
 
+/** A phone number as it must sit in a line of text: in Arabic text its
+ * groups would print in reverse order without the two marks. */
+export const phoneRun = (v: Pick<View, "dir">, phone: string): string =>
+  v.dir === "rtl" ? `\u200E${phone}\u200E` : phone;
+
 /** The refusals that need no language: signature, wording, contact. */
 export function sheetGaps(s: DataSheet): string[] {
   const out: string[] = [];

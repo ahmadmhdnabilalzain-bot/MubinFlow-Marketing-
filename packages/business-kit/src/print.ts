@@ -10,6 +10,7 @@ import { type Face, type Tokens, onGround, tokensOf } from "./design";
 import { deviceItems } from "./look";
 import { contrast } from "@payroll/marketing-brand-kit";
 import type { View } from "./gate";
+import { phoneRun } from "./gate";
 import { label } from "./labels";
 import { MM, type Page, lockupItems, mm, pageOps, rect } from
   "./page";
@@ -182,7 +183,7 @@ export function letterhead(id: Identity, v: View): Piece {
   const a = rtl ? "right" : "left";
   const art = lockupItems(id, v.lang, x, mm(16), mm(14), undefined, rtl)
     .items;
-  const bits = [v.name, v.address, v.phones[0], v.email, v.web]
+  const bits = [v.name, v.address, phoneRun(v, v.phones[0]!), v.email, v.web]
     .filter((s): s is string => !!s);
   const line = bits.join("  |  ");
   const lines = wrap(t.body, line, 7, W - 2 * m);

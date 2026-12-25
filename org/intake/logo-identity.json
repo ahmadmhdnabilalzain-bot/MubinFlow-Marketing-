@@ -363,6 +363,45 @@
      ]
     },
     {
+     "id": "aboutAr",
+     "field": "aboutAr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If you chose Arabic: write that description of your",
+      "business in Arabic, in your own words."
+     ]
+    },
+    {
+     "id": "servicesAr",
+     "field": "servicesAr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If you chose Arabic: list the same services in Arabic, one",
+      "for each, in the same order."
+     ]
+    },
+    {
+     "id": "addressAr",
+     "field": "addressAr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If you chose Arabic: write that address in Arabic."
+     ]
+    },
+    {
+     "id": "authorityAr",
+     "field": "authorityAr",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If you chose Arabic and gave a licence: write the name of",
+      "the issuing authority in Arabic, as on your licence."
+     ]
+    },
+    {
      "id": "stampYes",
      "field": "stampYes",
      "required": false,

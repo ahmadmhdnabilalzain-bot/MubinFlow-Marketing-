@@ -53,7 +53,8 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
               "rivalLogos", "legalName", "publicAddress",
               "publicPhone", "publicEmail", "website", "about",
               "services", "licenceNumber", "stampYes",
-              "wordingApproved", "licence"] },
+              "wordingApproved", "aboutAr", "servicesAr",
+              "addressAr", "authorityAr", "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",
