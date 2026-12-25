@@ -20,6 +20,11 @@ export const CRAFT_TERMS = [
   "hair specialist and colourist",
 ];
 
+/** Code of Blender's and the browser's compositor: there the bare
+ * word is the software, so it is read past. */
+export const SOFTWARE_FILES = ["engines/blender-image/",
+  "packages/edit/", "packages/edit-remote/", "packages/site-runtime/"];
+
 // Fragments of the names, to skip lines that cannot hold one.
 const MAYBE = /ourist|olorist|ound|omposit|ommunit|rend|osting|mail|usiness/i;
 const MAYBE_AR = /مدير|محلل|مصمم|مصحح|مركب/;

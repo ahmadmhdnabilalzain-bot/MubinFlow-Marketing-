@@ -55,7 +55,7 @@ export function metaDm(ctx: MetaCtx): MetaDm {
 }
 
 // LEDGER 4hr: a comment or message reaches the worker as a webhook
-// event, which is routed here at once: answered by the community
+// event, which is routed here at once: answered by the social media
 // manager within the details the client confirmed (4gj), or sent to
 // the client and the account manager, or ignored (loop guard).
 export const ANSWER_WITHIN_MS = 15 * 60_000;

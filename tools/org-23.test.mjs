@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { MarketingAgentId, marketingArtifact }
   from "../packages/contract/src/index.ts";
 import { z } from "../packages/contract/node_modules/zod/index.js";
-import { goneLines, namesGone } from "./lib/gone-names.mjs";
+import { goneLines, namesGone, SOFTWARE_FILES }
+  from "./lib/gone-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..");
@@ -23,7 +24,8 @@ creative-director cro-specialist film-editor film-producer
 generation-specialist graphic-designer gulf-reader logo-designer
 managing-director marketing-analyst marketing-strategist
 operations-manager performance-lead ppc-specialist project-manager
-quality-reviewer seo-specialist social-media-manager web-developer`.split(/\s+/);
+quality-reviewer seo-specialist social-media-manager web-developer`
+  .split(/\s+/);
 
 const tracked = () => execFileSync("git", ["ls-files", "-z"],
   { cwd: ROOT, maxBuffer: 1 << 28 }).toString().split("\0").filter(Boolean)
@@ -77,7 +79,10 @@ test("no file or path names a removed seat", () => {
   const found = [];
   for (const f of tracked()) {
     if (namesGone(f)) found.push(f);
-    for (const n of goneLines(textOf(f))) found.push(`${f}:${n}`);
+    const text = textOf(f);
+    const read = SOFTWARE_FILES.some((s) => f.startsWith(s))
+      ? text.replace(/compositors?/gi, "software") : text;
+    for (const n of goneLines(read)) found.push(`${f}:${n}`);
   }
   assert.equal(found.length, 0, `${found.length} places, the first:\n${
     found.slice(0, 60).join("\n")}`);
