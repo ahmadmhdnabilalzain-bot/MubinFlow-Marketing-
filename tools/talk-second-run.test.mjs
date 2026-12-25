@@ -14,6 +14,11 @@ import { runWire } from './lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from './lib/edit-pass.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { run as barRun } from './talk-probes/concept-bar.mjs';
+import { standInAsk } from './lib/cards-standin.mjs';
+import { runCards } from './lib/cards-run.mjs';
+import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { rankSystem } from './lib/concept-select.mjs';
+import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 
 const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
 /** A reply that says a ruling is had. */
@@ -192,4 +197,49 @@ test('a late yes on the concept bar: nothing is made again', async () => {
     } }));
   assert.deepEqual(second, []);
   assert.equal(got.ok, true);
+});
+
+/** The ranker never passes the card headed `low` once it reviews. */
+function marked(base, low, talk) {
+  let reviewing = false;
+  return async (q) => {
+    if (q.task.startsWith(TALK_FORM.have) || q.task.startsWith(
+      TALK_FORM.rule)) return talk(q);
+    reviewing ||= /notes: stand-in score/.test(q.task);
+    const r = await base(q);
+    if (!low || !reviewing || q.system !== rankSystem) return r;
+    const body = JSON.parse(r.text);
+    for (const [letter, score] of Object.entries(body.scores)) {
+      const part = q.task.split(`[${letter}]\n`)[1].split('\n[')[0];
+      if (part.includes(low)) Object.assign(score, { reads: 1, hero: 1 });
+    }
+    return { ...r, text: JSON.stringify(body) };
+  };
+}
+
+test('a late yes on the cards: none is written or scored again', async () => {
+  const order = ownOrder();
+  const d = { models: MODELS, job: 'J1' };
+  const good = await runCards(order, { ...d, ask: standInAsk(order) });
+  const low = good.kept[0].filled.headline;
+  const calls = [];
+  const talk = (yes) => async (q) => {
+    if (q.task.startsWith(TALK_FORM.rule)) {
+      return { text: ruled('shown.', true), costUsd: 0 };
+    }
+    return { text: yes ? had('I have it.') : silent, costUsd: 0 };
+  };
+  const first = await runCards(order, { ...d,
+    ask: marked(standInAsk(order), low, talk(false)) });
+  assert.equal(first.status, 'held');
+  const late = talk(true);
+  const second = await runCards(order, { ...d,
+    ask: async (q) => {
+      calls.push(q.task.startsWith(TALK_FORM.have) ? 'have' : 'other');
+      return late(q);
+    },
+    filed: JSON.parse(JSON.stringify(first)) });
+  assert.deepEqual([...new Set(calls)], ['have']);
+  assert.equal(second.status, 'ready', second.reasons.join(' | '));
+  assert.deepEqual(second.kept, JSON.parse(JSON.stringify(first.kept)));
 });

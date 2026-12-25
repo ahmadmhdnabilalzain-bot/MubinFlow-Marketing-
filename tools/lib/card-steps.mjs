@@ -71,8 +71,10 @@ function filed(file) {
 async function cardsStep({ file, deps, jobNumber }) {
   const order = readOrder(file);
   const dir = path.join(docsDir(file), 'journal', 'cards');
-  const asked = askedAfresh(filed(file));
-  const rec = await runCards(order, { models: deps.models,
+  const had = filed(file);
+  const asked = askedAfresh(had);
+  // a set held for a confirmation alone is taken up, never written again
+  const rec = await runCards(order, { models: deps.models, filed: had,
     job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) });
