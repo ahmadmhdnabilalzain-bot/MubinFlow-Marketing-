@@ -24,7 +24,9 @@ export const VIEW_SIZES = Object.freeze({ draft: '1K', final: '2K' });
 export const MODELS = {
   nano_banana_3: { make: 'google/nano-banana-3',
     edit: 'google/nano-banana-3/edit',
-    body: (size) => ({ resolution: size, num_images: 1 }) },
+    body: (size) => ({ resolution: size, num_images: 1 }),
+    // a concept picture is thought about at length (the owner: quality)
+    concept: { thinking_level: 'high' } },
   flux_3_1: { make: 'blackforestlabs/flux-3.1/text-to-image',
     edit: 'blackforestlabs/flux-3.1/edit-image',
     body: (size) => ({ resolution: size.toLowerCase() }) },

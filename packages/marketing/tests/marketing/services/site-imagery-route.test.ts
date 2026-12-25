@@ -133,3 +133,33 @@ describe("media_make: a site picture", () => {
     expect(used()).toEqual([]);
   });
 });
+
+describe("media_make: how a picture is asked (the owner: top quality)", () => {
+  const asked = async (need: string, more: { key: string;
+    value: string }[] = []) => {
+    const r = await mkRig({ plan: "none" });
+    await storeDoc(r, "generation-plan", 1, "signed-off",
+      { signOff: { by: "creative-director", date: "2026-12-06" } },
+      CLIENT, false, (b: any) => {
+        const body = planBody(b);
+        body.assets[0].settings.push({ key: "need", value: need },
+          ...more);
+        return body;
+      });
+    const h = await r.run("web-developer", "landing-page-build");
+    expect(ask(await h.call("media_make",
+      make("still-one", `asked-${need}-${more.length}`))).ok).toBe(true);
+    return r.media.log[0]!.request;
+  };
+
+  it("thinks high for a site picture, medium for any other", async () => {
+    expect((await asked("site-imagery")).thinking).toBe("high");
+    expect((await asked("food")).thinking).toBe("medium");
+  });
+  it("orders a cut-out when the plan asks for one", async () => {
+    expect((await asked("site-imagery")).background).toBeUndefined();
+    expect((await asked("site-imagery",
+      [{ key: "background", value: "transparent" }])).background)
+      .toBe("transparent");
+  });
+});
