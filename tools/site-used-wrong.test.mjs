@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { handOverProblems } from './lib/hand-over.mjs';
 import { seedOrder } from './live/web-assemble/seed.mjs';
 
 test('wrong, answered, confirmed: then the order goes on', () => {
@@ -17,9 +18,13 @@ test('wrong, answered, confirmed: then the order goes on', () => {
     'order.json'), 'utf8'));
   assert.ok(order.signed.includes('website-brief'));
   const talk = order.talks.find((t) =>
-    t.id.startsWith('hand-over/assessment-website@1>account-manager'));
+    t.id === 'hand-over/assessment-website@1>account-manager');
   assert.equal(talk.to, 'web-developer');
   assert.equal(talk.state, 'confirmed');
   assert.match(JSON.stringify(talk), /names no menu we can find/);
+  // delivery finds the producers' sentences and asks none of them again
+  const again = handOverProblems(order).filter((p) =>
+    /^hand-over: (account-manager|marketing-analyst|arabic-editor) /.test(p));
+  assert.deepEqual(again, []);
   fs.rmSync(out, { recursive: true, force: true });
 });

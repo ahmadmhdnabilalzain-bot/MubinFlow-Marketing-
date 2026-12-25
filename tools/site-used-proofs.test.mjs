@@ -54,6 +54,16 @@ test('the producer sees what it built beside its sources', async () => {
   assert.match(task, /"own"/);
 });
 
+// the delivery's hand-over step asks only those not on the order
+test('the sentence is the hand-over on the order: not asked twice',
+  async () => {
+    const ctx = context(async () => FINE);
+    await run(ctx);
+    await run(ctx);
+    assert.deepEqual(ctx.order.talks.map((t) => [t.id, t.state]),
+      [['hand-over/assessment-website@1>account-manager', 'confirmed']]);
+  });
+
 test('a source cut short says so in the task', async () => {
   let task = '';
   await run(context(async (s) => { task = s.task; return FINE; }),

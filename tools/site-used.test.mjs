@@ -22,7 +22,7 @@ function host(sent) {
     marketingTodoOf: () => 'Hand in.' },
   store: { create: async () => ({ ok: true }),
     list: async () => ({ ok: true, records: [{ record: { envelope: {
-      artifact: 'assessment-website', version: 1 },
+      artifact: 'assessment-website', version: 1, author: 'web-developer' },
     body: { finding: 'the menu is hard to find' } } }] }) },
   tools: { forRun: () => ({ call: async (name, input) => {
     // as the host does it: the check passes, the hand-in asks

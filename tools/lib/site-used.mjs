@@ -9,7 +9,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
-import { settle, TALK_CHARS } from './talks.mjs';
+import { LATER, settle, TALK_CHARS } from './talks.mjs';
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -84,13 +84,38 @@ async function spoken(ctx, agent, artifact, names, task) {
   return kept.answer;
 }
 
+const handOver = (source, agent) => `hand-over/${source.at}>${agent}`;
+
+/** The hand-over's id, as delivery reads it; a second matter on the same
+ * version takes the next number. */
+function idFor(talks, source, agent, doubt) {
+  const base = handOver(source, agent);
+  const all = talks.filter((t) => t.id === base
+    || t.id.startsWith(`${base}#`));
+  return all.find((t) => t.question === doubt)?.id
+    ?? (all.length ? `${base}#${all.length + 1}` : base);
+}
+
+/** The producer's sentence, on the order as that hand-over's confirmed
+ * talk: delivery does not ask for it again. */
+async function onOrder(ctx, agent, source, words) {
+  const talks = ctx.order.talks ??= [];
+  if (talks.some((t) => t.id === handOver(source, agent))) return;
+  await settle(talks, { id: handOver(source, agent), channel: 'hand-over',
+    opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
+    about: `${source.at} was handed to ${agent}.`,
+    read: async () => ({ settled: true, words }),
+    again: async () => LATER });
+}
+
 /** The doubt to the source's maker and back until the producer confirms
  * (three rounds, then the manager): the producer's last words. */
 async function talked(ctx, agent, source, doubt) {
   const told = `${source.at}\n${source.text}`;
   const turns = (t) => t.turns.map((x) => `${x.by}: ${x.text}`).join('\n');
-  const talk = await settle(ctx.order.talks ??= [], {
-    id: `hand-over/${source.at}>${agent}#${keyOf(doubt)}`,
+  const talks = ctx.order.talks ??= [];
+  const talk = await settle(talks, {
+    id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save,
     again: (_q, t) => say(ctx, source.maker, 'used-answer', 'A colleague '
@@ -150,6 +175,7 @@ export async function usedRows(ctx, w, artifact, agent, faults, document) {
       return hold(ctx, artifact, `${tell} still calls ${said.at} wrong, and `
         + `the talk with its maker is not confirmed: ${said.words}`);
     }
+    await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
   }
   return { rows };
