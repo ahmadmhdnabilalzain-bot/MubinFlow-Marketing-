@@ -203,16 +203,15 @@ test('4tz: a warm call of the real door stays under USD 0.25', () => {
   }
 });
 
-test('4tz: a warm logo call, with its passages, stays under USD 0.15', () => {
+test('4tz: a warm logo call stays under USD 0.15', () => {
   const task = 'A logo for a neighbourhood bakery in Al Quoz: five routes '
     + 'and the revision rounds.';
   const k = assembleRaw('logo-designer', undefined, { service:
-    'logo-and-identity', query: task });
+    'logo-and-identity' });
   const sys = `Draft.\n${k.prefix}\n${k.tail}`;
   const warm = estimateSeatUsd('sonnet', sys, task, 0, { prefix: k.prefix,
     warm: true });
   assert.ok(warm < 0.15, `warm logo call ${warm}`);
-  assert.ok(k.passages.length > 0);
 });
 
 test('4tz: a call with --job files the whole draft in the run', async () => {
