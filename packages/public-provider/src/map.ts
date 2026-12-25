@@ -66,6 +66,11 @@ export function exactCount(b: Item | undefined): number | undefined {
   return num(first(b.post_count, b.count));
 }
 
+/** Whether the answer is a private account's: nothing of it is read. */
+export const isPrivate = (b: Item): boolean => [
+  at(b, "data", "user", "is_private"), at(b, "user", "privateAccount"),
+  at(b, "legacy", "protected")].includes(true);
+
 export function mapAccount(ctx: Ctx, b: Item, count?: unknown):
 MarketingPublicAccount | undefined {
   if (!b || typeof b !== "object") return undefined;

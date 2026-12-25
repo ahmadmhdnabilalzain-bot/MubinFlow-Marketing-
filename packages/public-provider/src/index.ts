@@ -7,7 +7,7 @@ import { CREDIT_MICROS, ENDPOINTS, READ_AT, type Role, type Served }
   from "./endpoints";
 import { fetchHttp } from "./http";
 import { openToken } from "./keys";
-import { addressOf, exactCount, mapAccount, mapPost, postTime }
+import { addressOf, exactCount, isPrivate, mapAccount, mapPost, postTime }
   from "./map";
 import { readFeed } from "./page";
 import { caller, DEFAULTS, CALL_MS, plan, pos, type Caller,
@@ -111,6 +111,10 @@ PublicProvider {
         micros: main.micros + (count?.micros ?? 0) };
     });
     if (!r.ok) return r;
+    if (isPrivate(r.body)) {
+      return { ...bad("not-offered", `a private account on ${c.platform}: `
+        + "nothing of it is read; ask the client"), micros: r.micros };
+    }
     const a = mapAccount({ ...c, readAt: r.readAt }, r.body, r.count);
     if (!a) return bad("not-found",
       `${c.platform} gave no account for the handle`);
