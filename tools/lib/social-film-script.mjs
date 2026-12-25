@@ -217,11 +217,9 @@ async function mended(a, say, asks) {
 }
 
 /** The writer's one try at what was ruled: the script changes only where
- * the mend keeps the rules and the director, who asked, takes it. A no
- * is final: nothing more is bought. */
+ * the mend keeps the rules and the director, who asked, takes it. */
 async function ruledOn(a, say, ruling, talk) {
   const { got } = a;
-  if (got.askerNo) return;
   const { script, reading, mendRefused: turned } = got;
   const why = await mendOnce(a, 'the manager ruled, and the ruling is '
     + `final: ${ruling}${turned ? `\nTurned away: ${turned.join('; ')}.`
@@ -235,7 +233,6 @@ async function ruledOn(a, say, ruling, talk) {
   try {
     taken = await askerCheck(talk, (task) => say(DIRECTOR, 'confirm', task),
       { script: got.script });
-    got.askerNo = !taken;
   } finally {
     if (!taken) Object.assign(got, { script, reading });
   }

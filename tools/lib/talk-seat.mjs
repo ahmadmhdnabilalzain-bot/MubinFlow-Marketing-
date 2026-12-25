@@ -5,6 +5,7 @@
 // text; the call it makes names that channel.
 import fs from 'node:fs';
 import path from 'node:path';
+import { SILENT } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK, settle, talksAt, unsettled } from './talks.mjs';
 
@@ -47,7 +48,6 @@ export function nextTalkId(talks, prefix) {
 }
 
 const ASKINGS = 3;
-const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
@@ -60,7 +60,7 @@ export async function askerCheck(t, ask, work) {
   }
   const kind = v ? (v.settled ? 'confirm' : 'again') : 'event';
   t.turns.push({ by: t.asker, kind, text: v?.words ?? SILENT,
-    at: new Date().toISOString() });
+    at: new Date().toISOString(), ...(v?.settled ? {} : { refusal: true }) });
   return v?.settled === true;
 }
 
