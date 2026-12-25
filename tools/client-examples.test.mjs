@@ -22,7 +22,7 @@ const orderWith = (benchmarks) => {
 };
 const EXAMPLES = [{ name: 'a famous jeweller', url: 'https://example.com',
   like: 'the slow pictures' }, { handle: '@demo.shop',
-  platform: 'instagram', like: 'the warm tone', dislike: 'the pop-ups' }];
+  platform: 'instagram', like: 'the warm tone', dislikes: 'the pop-ups' }];
 
 test('the maker and the judge both get the examples', async () => {
   const { order, at } = orderWith(EXAMPLES);
@@ -49,4 +49,22 @@ test('every seat under the order reads them in the signed brief', () => {
     clientExamples: marketingExamplesBlock(EXAMPLES) }, '2026-12-25');
   const { text } = briefOf('o', root);
   assert.ok(text.includes('the warm tone') && text.includes('If you judge'));
+});
+
+// the record as the intake chat writes it: every field reaches the maker
+test('every stored field is said; unread and refused are said so', () => {
+  const block = marketingExamplesBlock([
+    { named: 'Atlas', url: 'https://atlas.example', like: 'the calm',
+      dislikes: 'the pop-ups', saw: 'large slow pictures',
+      confirmedBy: '3', day: '2026-12-25', pictures: ['p/1.png'] },
+    { handle: '@atlas', platform: 'instagram', like: 'the tone',
+      refused: 'the page asks for a sign-in' },
+    { named: 'Bahar', like: 'the menu' }]);
+  const [a, b, c] = block.split('\n').filter((l) => /^Example/.test(l));
+  for (const word of ['Atlas', 'https://atlas.example', 'the calm',
+    'the pop-ups', 'large slow pictures', '2026-12-25', 'p/1.png',
+    'confirmed by the client']) assert.ok(a.includes(word), word);
+  assert.ok(!a.includes('not read'), 'a seen page');
+  assert.match(b, /not read: the page asks for a sign-in/);
+  assert.match(c, /Bahar.*the menu.*not read/);
 });
