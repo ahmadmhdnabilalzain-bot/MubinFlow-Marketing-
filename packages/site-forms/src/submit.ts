@@ -54,7 +54,8 @@ async function handle(spec: FormSpec, d: Doors, raw: unknown):
   if (at > now + SKEW_MS || at < now - DAY_MS) return refuse(
     "invalid-input", "invalid", s.lang, { message: "consentAt: out "
     + "of range" });
-  return handOver(spec, d, s, at, new Date(now).toISOString());
+  return handOver(spec, d, s, at, new Date(now).toISOString(),
+    spam.doubts);
 }
 
 /** The handler for one form. It holds the spec and the doors only. */

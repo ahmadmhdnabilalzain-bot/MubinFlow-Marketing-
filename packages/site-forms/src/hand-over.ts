@@ -31,15 +31,16 @@ async function key(door: string, s: Submission): Promise<string> {
   return `${head}-${tail}`;
 }
 
-async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number):
-  Promise<Step> {
+async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number,
+  doubts: string[]): Promise<Step> {
   if (!d.crm || !spec.crm) return { ok: false, failed: { door: "crm",
     reason: "no-door" } };
   const a = await d.crm.writeLead(d.cap, spec.client, {
     idempotencyKey: await key("crm", s), provider: spec.crm.provider,
     person: { email: s.email, ...splitName(s.name),
       ...(s.phone ? { phone: s.phone } : {}) },
-    source: "website-form", sourceDetail: s.formId,
+    source: "website-form",
+    sourceDetail: doubts.length ? `${s.formId} (please check)` : s.formId,
     consent: { basis: "consent", givenAt: new Date(at).toISOString(),
       how: "form" } }) as Loose;
   if (!a.ok) return { ok: false, failed: { door: "crm",
@@ -50,11 +51,14 @@ async function toCrm(spec: FormSpec, d: Doors, s: Submission, at: number):
 }
 
 async function noteFor(spec: FormSpec, s: Submission, at: number,
-  now: string): Promise<InboxNote> {
+  now: string, doubts: string[]): Promise<InboxNote> {
   const line = (k: string, v?: string) => v ? [`${k}: ${v}`] : [];
   return { idempotencyKey: await key("inbox", s), to: spec.inbox?.to ?? "",
-    subject: `New enquiry from your website form ${spec.id}`,
-    text: ["A visitor sent this enquiry.", "", ...line("Name", s.name),
+    subject: `${doubts.length ? "Please check: " : ""}`
+      + `New enquiry from your website form ${spec.id}`,
+    text: ["A visitor sent this enquiry.", ...(doubts.length
+      ? [`It may be automatic: ${doubts.join(", ")}.`] : []), "",
+      ...line("Name", s.name),
       ...line("Email", s.email), ...line("Phone", s.phone),
       ...line("Message", s.message), "",
       `Consent ticked at ${new Date(at).toISOString()}; `
@@ -64,22 +68,23 @@ async function noteFor(spec: FormSpec, s: Submission, at: number,
 }
 
 async function toInbox(spec: FormSpec, d: Doors, s: Submission,
-  at: number, now: string): Promise<Step> {
+  at: number, now: string, doubts: string[]): Promise<Step> {
   if (!d.inbox || !spec.inbox) return { ok: false, failed: {
     door: "inbox", reason: "no-door" } };
   const a = await d.inbox.deliver(d.cap, spec.client,
-    await noteFor(spec, s, at, now));
+    await noteFor(spec, s, at, now, doubts));
   return a.ok ? { ok: true, handed: { door: "inbox",
     state: "delivered", ref: a.ref } }
     : { ok: false, failed: { door: "inbox", reason: a.code } };
 }
 
 export async function handOver(spec: FormSpec, d: Doors, s: Submission,
-  at: number, now: string): Promise<SubmitAnswer> {
+  at: number, now: string, doubts: string[] = []): Promise<SubmitAnswer> {
   const steps: Step[] = [];
-  if (spec.destination !== "inbox") steps.push(await toCrm(spec, d, s, at));
+  if (spec.destination !== "inbox") steps.push(await toCrm(spec, d, s, at,
+    doubts));
   if (spec.destination !== "crm") {
-    steps.push(await toInbox(spec, d, s, at, now));
+    steps.push(await toInbox(spec, d, s, at, now, doubts));
   }
   const handed = steps.flatMap((x) => x.ok ? [x.handed] : []);
   const failed = steps.flatMap((x) => x.ok ? [] : [x.failed]);

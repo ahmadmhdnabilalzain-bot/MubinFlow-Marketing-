@@ -49,12 +49,11 @@ describe("consent", () => {
 });
 
 describe("spam guard at the door", () => {
-  it("refuses a filled trap, a fast post and a link farm unsent",
+  it("refuses a filled trap and a link farm unsent",
     async () => {
       const w = await world();
       const cases: [object, string][] = [
         [{ website: "https://x.example" }, "trap field filled"],
-        [{ openedAt: String(T0 - 500) }, "sent faster than a person"],
         [{ message: "https://a.example https://b.example" }, "2 links"]];
       for (const [over, why] of cases) {
         const a: any = await w.form.submit(post(over));
@@ -64,6 +63,17 @@ describe("spam guard at the door", () => {
       }
       expect(w.crm.seen).toHaveLength(0);
       expect(w.mail.posts()).toHaveLength(0);
+    });
+  it("keeps a send with a doubtful time, and marks it for the client",
+    async () => {
+      const w = await world(upsertOk, {}, spec({ destination: "inbox" }));
+      const a: any = await w.form.submit(post({
+        openedAt: String(T0 - 500) }));
+      expect(a.ok).toBe(true);
+      const sent = w.mail.posts().map((p: any) =>
+        Buffer.from(Object.values<number>(p.body)).toString()).join();
+      expect(sent).toContain("Please check");
+      expect(sent).toContain("sent faster than a person types");
     });
   it("holds a flagged lead for the client and still thanks the visitor",
     async () => {
