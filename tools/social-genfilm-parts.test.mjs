@@ -15,6 +15,7 @@ import { paidCalls } from './lib/social-genfilm-calls.mjs';
 import { PREPARED, readMade, madeFile }
   from './lib/social-genfilm-prepared.mjs';
 import { partsCost } from './lib/social-genfilm-parts.mjs';
+import { heldError, heldRow } from './lib/held-row.mjs';
 import { blockingSpec, boxesObj }
   from './lib/social-genfilm-block.mjs';
 
@@ -36,6 +37,66 @@ async function make({ film = FILM, dir = tmp(), doors = {}, budget,
   const count = (n) => log.filter((l) => l.name === n).length;
   return { r, dir, log, count, made: readMade(madeFile(dir, 'p1')) };
 }
+
+test('4k: a part held past its takes ends the run, not the film only',
+  async () => {
+    const held = heldError(heldRow({ matter: 'm', seat: 's',
+      why: 'the cast is held', at: '2026-12-25T00:00:00.000Z' }));
+    await assert.rejects(make({ doors: { picture: () => {
+      throw held;
+    } } }), /The cast is held\./);
+  });
+
+const refused = () => ({ believed: false, change: 'the hand is wrong' });
+/** Runs one film three times over; gives the runs and the pictures paid. */
+async function thrice(doors) {
+  const dir = tmp();
+  const runs = [];
+  let paid = 0;
+  for (let n = 0; n < 3; n += 1) {
+    const got = await make({ dir, doors });
+    paid += got.count('picture');
+    runs.push(got);
+  }
+  return { runs, paid, dir };
+}
+
+test('4k: two takes of one picture in all runs, then held with why',
+  async () => {
+    const { runs, paid } = await thrice({ judge: refused });
+    // the lead's three candidates, two takes each
+    assert.equal(paid, 6);
+    for (const { r } of runs) assert.match(r.error, /the hand is wrong/);
+  });
+
+test('4k: a take is counted before it is paid: a crash gives none back',
+  async () => {
+    const { paid, runs } = await thrice({ picture: () => {
+      throw new Error('the provider went away');
+    } });
+    // the third run goes on to the second candidate, not a third take
+    assert.equal(paid, 3);
+    assert.deepEqual(Object.values(runs.at(-1).made.takes).map((t) => t.n),
+      [2, 1]);
+  });
+
+/** The people talks of a picture ruled against, with `rows` released. */
+const ruledTalk = (rows) => ({ heard: async () => 'Show one hand only.',
+  gate: () => ({ order: 'Show one hand only.', releases: rows,
+    how: 'a person releases one take' }), told: () => null });
+
+test('4k: a release buys one take, under the ruling\'s words', async () => {
+  const dir = tmp();
+  const bought = [];
+  const doors = (rows) => ({ judge: refused, talk: ruledTalk(rows),
+    picture: (a) => { bought.push(a.prompt); } });
+  await make({ dir, doors: doors(0) });
+  const held = bought.length;
+  const { r } = await make({ dir, doors: doors(1) });
+  assert.equal(bought.length, held + 1);
+  assert.match(bought.at(-1), /Show one hand only\./);
+  assert.match(r.error, /Show one hand only/);
+});
 
 test('an approved script goes by itself to a filmed film', async () => {
   const { r, made, count } = await make();
@@ -170,7 +231,7 @@ test('what was made is not made again', async () => {
 test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
   // the take's blocking clip is billed too; worst: two takes a framing
-  assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 25.32 });
+  assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 22.64 });
 });
 
 test('film-prepare opens the film method', () => {

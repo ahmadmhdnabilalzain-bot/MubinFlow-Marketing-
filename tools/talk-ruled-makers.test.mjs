@@ -35,7 +35,8 @@ function seats(log, colleague = 'copywriter') {
       return { stance: 'approve', reasons: ['it reads'] };
     }
     if (i.kind === 'remake') return { words: 'The changed document.' };
-    return { words: 'I changed it as ruled.', settled: true };
+    return { words: 'I changed it as ruled.', settled: true,
+      confirmed: true };
   };
 }
 

@@ -26,6 +26,10 @@ async function ruledRun({ remake = true, take = true, maker = true }) {
       return { verdict: take ? 'approve' : 'return',
         reasons: [take ? 'It now reads well.' : 'Still two lines.'] };
     }
+    // the maker says by flag that it did the ruling
+    if (i.kind === 'answer' && i.ruling) {
+      return { confirmed: true, words: 'Cut as ruled.' };
+    }
     return base(i);
   };
   await run({ talks, ask, ...(maker ? { work: () => doc,

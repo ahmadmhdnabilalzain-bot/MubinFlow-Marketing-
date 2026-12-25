@@ -8,5 +8,8 @@ export const standinSeat = (line) => async (_, task) => {
   if (task.startsWith(FORM.confirm)) {
     return JSON.stringify({ settled: true, words: line });
   }
+  if (task.startsWith(TALK_FORM.rule)) {
+    return JSON.stringify({ stands: false, words: line });
+  }
   return task.startsWith(TALK_FORM.have) ? had(line) : line;
 };
