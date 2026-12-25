@@ -19,6 +19,11 @@ function seat(judge) {
   return fakeModel({
     review: (c) => JSON.stringify({ adjustments: isJudge(c) ? judge() : [],
       checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) }),
+    // the judge reads each later make; its manager stops what stays bad
+    confirm: () => { const [f] = judge(); return JSON.stringify(f
+      ? { settled: false, words: f.what }
+      : { settled: true, words: "Mended." }); },
+    rule: () => '{"proceed":false,"words":"Not used."}',
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) });
 }

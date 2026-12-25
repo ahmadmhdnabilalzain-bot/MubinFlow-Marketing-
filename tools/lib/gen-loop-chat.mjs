@@ -11,7 +11,7 @@
 // `o.gate(text)` is the owner-terms gate (FIX-ROLE): its faults send
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
-import { replyTalk } from "./chat-talk.mjs";
+import { replyBook, replyTalk } from "./chat-talk.mjs";
 import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
@@ -66,9 +66,10 @@ async function review(o, pool, models, ctx, said, cost) {
 }
 
 /** One seat call of the reply talk. */
-const talkSay = (o, cost) => async (who, model, system, task) => {
+const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
   const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
-  const a = await withUsage({ actions: ACTIONS, role: who,
+  // metered under the caller's job, as the review is
+  const a = await withUsage({ actions: ACTIONS, ...ctx, role: who,
     step: "chat-talk" }, () => orderAsk(raw, o.orderFile)({
     channel: "chat-reply", model, system, step: "review", task }));
   cost.usd += a.costUsd ?? 0;
@@ -87,11 +88,12 @@ async function chat(inner, r, o) {
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
+  const book = replyBook(ctx, first);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
-    adjustments: [], talks: [], status: "chat-draft" };
+    adjustments: [], talks: book.talks, status: "chat-draft" };
   const gate = o.gate ?? ownerTerms;
   let t = await held(inner, r, first, cfg.models.draft);
   cost.micros += t.end.costMicros;
@@ -119,16 +121,15 @@ async function chat(inner, r, o) {
   if (adj.length > 0) {
     rec.adjustments = await mend(adj);
     if (reviewed) {
-      const talked = await replyTalk({ ctx, cfg, key: first, points: adj,
+      await replyTalk({ ctx, cfg, book, points: adj,
         reply: t.said, words: told(rec.adjustments),
-        say: talkSay(o, cost), adjust: async (what) => {
+        say: talkSay(o, ctx, cost), adjust: async (what) => {
           const rows = await mend([{ what, where: "reply",
             rule: "the review talk" }]);
           rec.adjustments.push(...rows);
           return { words: told(rows), text: t.said,
             refused: rows[0].outcome === "refused" };
         } });
-      rec.talks = talked.talks;
     }
     if (gate(t.said).length) return { ...t.end, reason: "error",
       costMicros: cost.micros + Math.round(cost.usd * 1e6),
@@ -187,23 +188,24 @@ export function chatAsk(ask, o = {}) {
         + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;
     };
-    let talks;
+    const book = replyBook(ctx, base);
     if (adj.length > 0) {
       await mend(adj);
       if (reviewed) {
-        ({ talks } = await replyTalk({ ctx, cfg, key: base, points: adj,
-          reply: r.text, words: r.text, say: talkSay(o, cost),
+        await replyTalk({ ctx, cfg, book, points: adj,
+          reply: r.text, words: r.text, say: talkSay(o, ctx, cost),
           adjust: async (what) => {
             await mend([{ what, where: "answer", rule: "the review talk" }]);
             return { words: r.text, text: r.text };
-          } }));
+          } });
       }
       if (gate(r.text).length) throw new Error("the owner-terms gate "
         + "refused the answer again");
     }
     o.onRecord?.({ version: 1, kind: "chat-ask", service:
       services.join(","), pool: { segments: pool.segments.map((s) => ({
-        id: s.id, sha: s.sha })) }, adjustments: adj, talks, finalHash:
+        id: s.id, sha: s.sha })) }, adjustments: adj,
+      talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" });
     return { ...r, costUsd: paid + cost.usd };
   };

@@ -149,6 +149,10 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
     again: remake(ctx, shelf, at, steps) }, steps.seats);
   const why = stopped(talk, at.n);
+  // what is filed with a refused thing: the judge's last words
+  at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]
+    .includes(x.kind)).text, where: "the made thing",
+    rule: "the make talk" }] : [];
   keep(why ? "refused" : "passed");
   if (why) throw Object.assign(why, { made: at.made, record: ctx.record });
   return at.made;

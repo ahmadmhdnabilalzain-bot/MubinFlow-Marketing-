@@ -12,23 +12,28 @@ import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
 
-/** The talks of a reply: filed in the job's folder where there is one. */
-function book(ctx, key) {
+/** The talks of a reply: what the job's folder keeps, where there is
+ * one. The reply's record holds this same list. */
+export function replyBook(ctx, key) {
   const dir = ctx.dir ?? (ctx.root && ctx.job
     ? jobDir(ctx.root, ctx.job) : null);
-  if (!dir) return { talks: [], save: undefined };
+  const talks = [];
+  if (!dir) return { talks, save: undefined };
   const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
   return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
 }
 
-/** `o`: { ctx, cfg, key, points, reply, words (the maker's answer),
+/** `o`: { ctx, cfg, book, points, reply, words (the maker's answer),
  * adjust(what) -> { words, text }, say(model, system, task) }. Gives
- * { text: the reply to send, talks }. */
+ * { text: the reply to send }. */
 export async function replyTalk(o) {
   const { cfg, ctx } = o;
   const { maker, reviewer } = seatsOf({ cfg, job: { kind: 'text',
     madeBy: ctx.role } });
-  const { talks, save } = book(ctx, o.key);
+  const { talks, save } = o.book;
+  // an open talk is taken up with the answer on file; after a confirmed
+  // one, this answer is new and is read
+  const open = talks.length && talks.at(-1).state !== 'confirmed';
   let text = o.reply;
   const points = JSON.stringify(o.points);
   const shown = (t) => `--- your points ---\n${points}\n\n--- the talk `
@@ -46,7 +51,7 @@ export async function replyTalk(o) {
     id: `${ctx.job ?? 'chat'}/reply`, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
-    answer: talks.length ? undefined : o.words, rounds: CHAT_ROUNDS,
+    answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
     rule: async (t) => {
@@ -61,5 +66,5 @@ export async function replyTalk(o) {
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
   });
-  return { text, talks };
+  return { text };
 }

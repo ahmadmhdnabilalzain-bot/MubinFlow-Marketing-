@@ -13,6 +13,7 @@ import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
+import { mendRound } from "./lib/rule-reader.mjs";
 import { fileBeat as templatesFile } from "./templates-beat.mjs";
 import { fileBeat as interfaceFile } from "./interface-beat.mjs";
 
@@ -218,4 +219,67 @@ test("G: a losing round after a ruling is a new talk, heard again",
     const [, next] = talksIn(file);
     assert.equal(next.state, "open");
     assert.match(next.turns.at(-1).text, /crowded phone/);
+  });
+
+/** One chat ask on a job folder; `verdict` reads the changed answer. */
+async function filedAsk(dir, { adj, verdict, answers }) {
+  const rec = [];
+  const seen = [];
+  let n = 0;
+  const ask = async (a) => {
+    let text = answers[n];
+    if (a.system?.startsWith("Confirm or not")) {
+      seen.push(a.task);
+      text = verdict();
+    } else if (a.system?.startsWith("Review this")) {
+      text = review({ segments: [{ id: "support/bar" }] }, adj);
+    } else n += 1;
+    return { text, model: a.model };
+  };
+  await withUsage({ job: "INT-t", dir }, () => chatAsk(ask, { ask,
+    services: ["support"], config: config(false),
+    onRecord: (x) => rec.push(x) })({ task: "same question" }));
+  return { rec: rec[0], seen };
+}
+
+test("a rerun of a chat keeps the open talk on its record", async (t) => {
+  const dir = path.dirname(tmp(t));
+  const lost = () => { throw new Error("run died"); };
+  await assert.rejects(filedAsk(dir, { adj: ADJ, verdict: lost,
+    answers: ["one", "two"] }), /run died/);
+  const again = await filedAsk(dir, { adj: [], verdict: lost,
+    answers: ["three"] });
+  assert.deepEqual(again.rec.talks.map((x) => x.state), ["answered"]);
+});
+
+test("a changed reply is read though an earlier one was confirmed",
+  async (t) => {
+    const dir = path.dirname(tmp(t));
+    await filedAsk(dir, { adj: ADJ, verdict: () => yes,
+      answers: ["one", "two"] });
+    const next = await filedAsk(dir, { adj: ADJ, verdict: () => yes,
+      answers: ["one", "another"] });
+    assert.equal(next.seen.length, 1);
+    assert.deepEqual(next.rec.talks.map((x) => x.state),
+      ["confirmed", "confirmed"]);
+  });
+
+test("a new rule round keeps an open talk and lets the reader end it",
+  async () => {
+    const open = { id: "rule-read:c1", client: "us", channel: "rule-read",
+      asker: "quality-reviewer", to: "copywriter", askerTask: "c1",
+      consultTask: "c1", n: 1, question: "a mark", state: "open",
+      askedAt: "2026-12-20T08:00:00.000Z", turns: [{ by:
+        "quality-reviewer", kind: "ask", text: "a mark",
+      at: "2026-12-20T08:00:00.000Z" }] };
+    const out = await mendRound({ role: "copywriter",
+      sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
+        path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
+      ask: async () => ({ model: "claude-opus-5-6", text:
+        '{"findings":[],"notes":[],"setAside":null}' }),
+      write: async (d) => d,
+      drafts: [{ id: "c1", text: "Ours, ready.", talks: [open] }] });
+    const { record } = out.get("c1");
+    assert.equal(record.talks.length, 1);
+    assert.equal(record.talks[0].state, "confirmed");
   });
