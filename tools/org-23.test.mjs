@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { MarketingAgentId, marketingArtifact }
   from "../packages/contract/src/index.ts";
 import { z } from "../packages/contract/node_modules/zod/index.js";
-import { goneLines, namesGone, SOFTWARE_FILES, SOFTWARE_WORD }
+import { goneLines, namesGone, SOFTWARE_FILES, SOFTWARE_WORD, textOf }
   from "./lib/gone-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -32,11 +32,7 @@ const tracked = () => execFileSync("git", ["ls-files", "-z"],
   .filter((f) => !f.startsWith("docs/history/chat-")
     && fs.existsSync(path.join(ROOT, f)));
 
-/** The file's text, or "" for a binary one. */
-function textOf(f) {
-  const b = fs.readFileSync(path.join(ROOT, f));
-  return b.subarray(0, 8000).includes(0) ? "" : b.toString("utf8");
-}
+const fileText = (f) => textOf(f, fs.readFileSync(path.join(ROOT, f)));
 
 test("the chart holds exactly these agents, one tree", () => {
   const ids = org.agents.map((a) => a.id);
@@ -81,7 +77,7 @@ test("no file or path names a removed seat", () => {
     const soft = SOFTWARE_FILES.some((s) => f.startsWith(s));
     const read = (s) => (soft ? s.replace(SOFTWARE_WORD, "software") : s);
     if (namesGone(read(f))) found.push(f);
-    for (const n of goneLines(read(textOf(f)))) found.push(`${f}:${n}`);
+    for (const n of goneLines(read(fileText(f)))) found.push(`${f}:${n}`);
   }
   assert.equal(found.length, 0, `${found.length} places, the first:\n${
     found.slice(0, 60).join("\n")}`);
@@ -125,7 +121,7 @@ test("every agent id in the org data is on the chart", () => {
 
 test("no file counts the old number of agents", () => {
   const old = /\b(31|thirty-one)[ -](agents?|ids|seats|roles)\b/i;
-  const found = tracked().filter((f) => old.test(textOf(f)));
+  const found = tracked().filter((f) => old.test(fileText(f)));
   assert.deepEqual(found, []);
 });
 

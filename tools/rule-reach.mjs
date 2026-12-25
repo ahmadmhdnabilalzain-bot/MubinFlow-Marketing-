@@ -7,13 +7,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 import { assemble, REPO } from "./lib/model-door.mjs";
 import { cardsFor } from "./lib/ledger-scope.mjs";
 
 export const REPORT = "docs/verification/rule-reach.txt";
 const seat = (role, ...actions) => ({ role, actions });
-const judge = (action) => ({ role: "judge", actions: [action],
-  stepKind: "review" });
+const judge = (action) => ({ role: JUDGE_SEAT, actions: [action],
+  stepKind: "review", blind: true });
 
 /** Piece -> its service and its maker, writer and judge seats. */
 export const PIECES = {
@@ -46,7 +47,7 @@ export function reach(root = REPO) {
     const cards = cardsFor(root, p.service);
     const seats = p.seats.map((s) => {
       const door = assemble(s.role, root, { service: p.service,
-        actions: s.actions, stepKind: s.stepKind });
+        actions: s.actions, stepKind: s.stepKind, blind: s.blind });
       return { role: s.role, bytes: Buffer.byteLength(door.prefix),
         lost: missing(door.prefix, cards) };
     });
