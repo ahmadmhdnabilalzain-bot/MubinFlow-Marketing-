@@ -27674,6 +27674,19 @@
    ]
   },
   {
+   "id": "packages/host-file/src/old-talks.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// it was: the question asked, and the answer if one came, ",
+    "never a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/old-talks.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-file/src/parts.ts",
    "rules": 1,
    "kinds": "all",
