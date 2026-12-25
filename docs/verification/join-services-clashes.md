@@ -27,7 +27,8 @@ the line check and the services, channel and model checkers. No suites.
 
 - `org/talk-work.json` named 18 removed documents.
 - `org/talk-channels.json` listed the deleted profile tool as a site.
-- A website grade test said "compositor thread", which the finder reads
+- A website grade test used the browser word for its paint thread, which the
+  finder reads as a removed seat.
   as a removed seat.
 - `tools/lib/contact-check.mjs` was on no channel row (the page-check
   talk mends it).
