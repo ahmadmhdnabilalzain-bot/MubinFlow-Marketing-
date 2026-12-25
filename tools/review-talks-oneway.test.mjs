@@ -213,7 +213,8 @@ test("a ruling call of the judged talks names its channel", async () => {
 test("G: a losing round after a ruling is a new talk, heard again",
   async (t) => {
     const file = tmp(t);
-    const v = (round, weak) => ({ template: "a", round, rival: { slug: "r" },
+    const v = (round, weak, version = "one") => ({ template: "a", round,
+      version, rival: { slug: "r" },
       outcome: "lose", reasons: { verdict: [weak] } });
     for (const n of [1, 2, 3, 4]) await templatesFile(file, v(n, "type"), up);
     const [ruled] = talksIn(file);
@@ -222,13 +223,17 @@ test("G: a losing round after a ruling is a new talk, heard again",
     // the same round filed again brings nothing new
     await templatesFile(file, v(4, "type"), up);
     assert.equal(talksIn(file).length, 1);
+    // the ruled piece unchanged: it holds, and nothing opens over it
     await templatesFile(file, v(5, "crowded phone"), up);
-    const [, next] = talksIn(file);
-    assert.equal(next.state, "open");
-    assert.match(next.turns.at(-1).text, /crowded phone/);
-    // the ruling against the piece failed the command that judged it
+    assert.equal(talksIn(file).length, 1);
     assert.equal(process.exitCode, 1);
     process.exitCode = 0;
+    // changed: the ruling is met, and the new fault is heard
+    await templatesFile(file, v(6, "crowded phone", "two"), up);
+    const [met, next] = talksIn(file);
+    assert.ok(met.acted);
+    assert.equal(next.state, "open");
+    assert.match(next.turns.at(-1).text, /crowded phone/);
   });
 
 /** One chat ask on a job folder; `verdict` reads the changed answer. */
