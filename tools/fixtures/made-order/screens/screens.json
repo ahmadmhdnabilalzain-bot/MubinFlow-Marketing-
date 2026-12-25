@@ -1,0 +1,22 @@
+[
+ {
+  "id": "stock-home",
+  "file": "stock-home.png",
+  "label": "Example: demo with fictional data"
+ },
+ {
+  "id": "stock-list",
+  "file": "stock-list.png",
+  "label": "Example: demo with fictional data"
+ },
+ {
+  "id": "bookings-day",
+  "file": "bookings-day.png",
+  "label": "Example: demo with fictional data"
+ },
+ {
+  "id": "bookings-form",
+  "file": "bookings-form.png",
+  "label": "Example: demo with fictional data"
+ }
+]

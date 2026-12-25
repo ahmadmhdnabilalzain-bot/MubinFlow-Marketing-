@@ -12,15 +12,18 @@ import { screenAssetsOf } from './lib/preview-screens.mjs';
 import { BOOKINGS, madeOrder, SCREEN_LIST, STOCK }
   from './lib/made-order.mjs';
 
-const DIR = 'docs/briefs/site-v3-client/screens/marketing';
+const DIR = path.dirname(SCREEN_LIST);
 const LIVE = [STOCK, BOOKINGS];
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const LIST = SCREEN_LIST;
 
 test('every screen is labelled as fictional demo data', () => {
-  for (const r of read(`${DIR}/screens.json`)) {
+  const rows = read(`${DIR}/screens.json`);
+  // every screen of the list the flow takes is in it, none left unlabelled
+  assert.deepEqual(rows.map((r) => r.id), read(LIST).map((a) => a.id));
+  for (const r of rows) {
     assert.equal(r.label, 'Example: demo with fictional data', r.id);
-    // a tall page is filed as webp; the name is still the id
+    // a screen's file is named by its id, a tall page as webp
     assert.ok([`${r.id}.png`, `${r.id}.webp`].includes(r.file), r.id);
     assert.ok(fs.existsSync(`${DIR}/${r.file}`), r.file);
   }
