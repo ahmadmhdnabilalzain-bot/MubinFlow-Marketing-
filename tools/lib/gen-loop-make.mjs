@@ -6,7 +6,8 @@
 // each call, and what is on file is judged or taken, never bought again.
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
-import { madeTalk, madeTalkId, stopped } from "./made-talk.mjs";
+import { HELD_FOR, madeTalk, madeTalkId, stopped }
+  from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -134,7 +135,7 @@ async function passes(ctx, at, steps) {
 async function madeAndJudged(ctx, shelf, sheet, steps) {
   const at = await start(ctx, shelf, sheet, steps);
   if (at.status === "refused") {
-    throw refusal(ctx, `made ${at.n} times and still faulty: ${
+    throw refusal(ctx, `${HELD_FOR}: made ${at.n} times and still faulty: ${
       named(at.faults)}`, at.made);
   }
   if (!at.made) await buy(ctx, shelf, at, steps);

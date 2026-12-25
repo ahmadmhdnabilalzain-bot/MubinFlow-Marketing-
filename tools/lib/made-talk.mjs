@@ -9,6 +9,7 @@ import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { settle, unsettled } from './talks.mjs';
 
+export const HELD_FOR = 'held for the Account Manager';
 export const madeTalkId = (job) => `${job.id}/made`;
 
 /** What was said, for a seat that reads the talk. */
@@ -17,7 +18,8 @@ const said = (t) => t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
 
 // both makes are bought by the time it is ruled: nothing is remade
 const RULED = ' stands true: the thing is used as it stands; stands false: '
-  + 'it is not used and no further make is bought.';
+  + 'it is not used: it is held for the Account Manager and nothing more '
+  + 'is bought.';
 
 const HELD = 'Event: no further make is bought. Answer the judge in a few '
   + 'lines.';
@@ -60,6 +62,6 @@ export async function madeTalk(ctx, faults, make, seats) {
 export function stopped(t, makes) {
   if (!ruledStop(t)) return null;
   const last = t.turns.findLast((x) => ['ask', 'again'].includes(x.kind));
-  return new LoopRefusal(`made ${makes} times and still faulty: ${
-    last.text}`);
+  return new LoopRefusal(`${HELD_FOR}: made ${makes} times and still `
+    + `faulty: ${last.text}`);
 }
