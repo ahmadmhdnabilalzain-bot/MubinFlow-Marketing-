@@ -20,7 +20,7 @@ describe("a Claude council seat sitting as a Gemini agent (4mn, 4mu)", () => {
       const { marketingClaudeCouncilMember } = await import(
         "../src/council-member");
       let n = 0;
-      const m = marketingClaudeCouncilMember({ id: "claude-sonnet",
+      const m = marketingClaudeCouncilMember({ id: "marketing-strategist",
         agent: "creative-director", model: "claude-sonnet-5-6",
         root: ROOT, client: "demo-bakery", clock,
         ids: () => `00000000-0000-4000-8000-${(n += 1).toString(16)

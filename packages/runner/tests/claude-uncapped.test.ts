@@ -35,7 +35,7 @@ describe("a Claude seat runs with no cost ceiling (4ui)", () => {
     async () => {
       const { marketingClaudeCouncilMember } = await import(
         "../src/council-member");
-      const m = marketingClaudeCouncilMember(config("claude-sonnet"));
+      const m = marketingClaudeCouncilMember(config("marketing-strategist"));
       seen.length = 0;
       await m.ask({ phase: "draft", system: "s", signal,
         prompt: "data\n\nQuestion: say ok", maxCostUsd: 0.01 } as never);
@@ -49,7 +49,7 @@ describe("a Claude seat runs with no cost ceiling (4ui)", () => {
   it("gives a plain question (the bench) no budget", async () => {
     const { marketingClaudeCouncilMember } = await import(
       "../src/council-member");
-    const m = marketingClaudeCouncilMember(config("claude-sonnet"));
+    const m = marketingClaudeCouncilMember(config("marketing-strategist"));
     queried.length = 0;
     await m.ask({ phase: "bench", system: "s", prompt: "p", signal,
       maxCostUsd: 0.01 } as never);
