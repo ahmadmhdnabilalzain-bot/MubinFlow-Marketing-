@@ -12,8 +12,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { intakeSet, listHash, requiredFields, signedIntakeProblems }
   from './lib/intake-gate.mjs';
-import { confirmedList, signedIntake, standInAnswers }
-  from './lib/intake-testkit.mjs';
+import { confirmedList, signedIntake } from './lib/intake-testkit.mjs';
 import { assetPlan } from './lib/assets-plan.mjs';
 import { benchmarkOut, benchmarkRecords, captureBenchmarks, intakeFields,
   withClientBenchmarks } from './lib/client-benchmarks.mjs';
@@ -28,10 +27,12 @@ const AT = '2026-12-18T09:00:00.000Z';
 
 /** A signed intake of any service, answering every required question. */
 function signedFor(service, change = {}) {
-  const floor = standInAnswers(service, AT);
-  floor.site = { value: 'none', at: AT };
+  const set = intakeSet(service);
+  const need = requiredFields(set, 'food-drink');
+  const floor = Object.fromEntries(need.map((f) => [f,
+    { value: f === 'site' ? 'none' : `answer ${f}`, at: AT }]));
   const base = signedIntake({ service, floor, ...change });
-  if (!intakeSet(service).needs.brandSource) delete base.brandSource;
+  if (!set.needs.brandSource) delete base.brandSource;
   return base;
 }
 const problems = (s) => signedIntakeProblems(s).join('|');
