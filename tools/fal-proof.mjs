@@ -17,9 +17,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { planProblem } from "./lib/render-plan.mjs";
 import { jobDir, readUsage } from "./lib/usage.mjs";
+import { SONNET }
+  from './lib/claude-pair.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const MODEL = "claude-sonnet-5-6";
+export const MODEL = SONNET;
 
 export function parse(argv) {
   const a = {};

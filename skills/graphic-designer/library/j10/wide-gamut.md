@@ -6,8 +6,8 @@ computed here).
 Use when: a brand colour looks dull on a modern phone, a design uses
 Display-P3 or oklch, HDR images or video are in the brief, or contrast
 is being judged. Not for: the basic colour pack (see [colour](
-../../frameworks/colour.md)); press colour (see [print vendor and
-proofs](print-vendor-and-proofs.md)).
+../../frameworks/colour.md)); press colour (see [printer and
+proofs](printer-and-proofs.md)).
 
 Map: gamut from "Gamut"; CSS from "In CSS"; HDR from "HDR"; contrast
 from "Contrast"; the choice from "Choosing".
@@ -42,7 +42,7 @@ from "Contrast"; the choice from "Choosing".
   user agent. [S8632]
 - Do not export a P3 colour to a print file: press profiles differ and
   the gamut maps down. Give the vendor the CMYK or spot value (see
-  [print vendor and proofs](print-vendor-and-proofs.md)).
+  [printer and proofs](printer-and-proofs.md)).
 
 ## HDR
 

@@ -185,13 +185,14 @@ export async function confirmBrief(w: World, client: string, job: string) {
  * with it. Returns the unit's answer, for the journey to read. */
 export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
-  job: string }, secret = SECRET) {
+  job: string; atTill?: () => Promise<void> }, secret = SECRET) {
   const { client, order, job } = up;
   const early = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (early.ok) throw new Error("payment was asked before the brief");
   await confirmBrief(w, client, job);
   t.did("readback-confirm");
+  await up.atTill?.();
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);

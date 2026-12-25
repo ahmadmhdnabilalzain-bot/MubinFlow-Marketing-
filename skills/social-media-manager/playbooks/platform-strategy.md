@@ -88,7 +88,7 @@ Account Manager; platform lines copied into each `content-calendar`.
 
 ## Effort
 
-Half a day with the client brief, one review meeting.
+Half a day with the client brief, one written review.
 
 ## Arabic and dialect: what the platform says (checked 2026-12-11)
 

@@ -43,8 +43,7 @@ describe("marketingNextSteps never proposes a start the gate refuses", () => {
       (have, conditions, major) => {
         const facts = { major, conditions, client: "walk-client",
           period: "2026-12-01-31d", today: "2026-12-20", level: 1 as const,
-          scope: MarketingServiceId.options.filter((x) =>
-            x !== "agency-only") };
+          scope: MarketingServiceId.options };
         const answer = marketingNextSteps(have, facts);
         expect(answer.ok).toBe(true);
         const steps = answer.ok ? answer.steps : [];

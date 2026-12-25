@@ -11,18 +11,18 @@ Not for a film already approved.
 
 1. **Read the brief** into a film objective (T01 in the pack's
    production-plan template). Write the one message.
-2. **Develop two or three ideas**, each as a one-line pitch with a
+2. **Develop two or three ideas**, each one line with a
    picture; see `concept-pitch-and-test.md`.
 3. **Test the cheap way** (reading test, board, generated sketch)
    and note the result.
 4. **Pick one**; write the alternatives rejected and why.
 5. **Write the treatment** (`treatment.md`).
-6. **Make the look book** (`look-book.md`) if more than one maker
+6. **Make the look book** (`look-book.md`) for a cinematic post
    is involved.
-7. **If a series**, write the bible (`series-bible.md`).
-8. **Cost the range** with `playbook-quote-a-shoot.md`.
-9. **Client review**, within the one free round (5ba); lock.
-10. **Hand to the production plan** (`../../templates/production-plan.md`).
+7. **If a series**, keep two finished episodes ahead of release; the
+   last finished one is the series' float.
+8. **Client review**, within the one free round (5ba); lock.
+9. **Hand to the production plan** (`../../templates/production-plan.md`).
 
 ## Quality gate
 
@@ -42,7 +42,6 @@ Not for a film already approved.
   fit a cheap social piece.
 - **Look book with the treatment** fits a visual brief. It does not
   fit a voice-over explainer.
-- **Series bible** fits repeated pieces. It does not fit one film.
 
 ## Worked example (invented)
 

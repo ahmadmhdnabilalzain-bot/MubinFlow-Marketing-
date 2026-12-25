@@ -4,6 +4,7 @@
 // one short run of the agent's own file and packs: it may read its
 // packs and must submit its answer with one tool. Nothing is scripted
 // here beyond how the answer is handed back.
+import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import type {
@@ -11,6 +12,7 @@ import type {
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
+import { priced } from "./model-cost";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -26,10 +28,10 @@ import type {
   ModelSession, RunLimits, SessionRequest, SessionTool, ToolReply,
 } from "./types";
 
-/** What a pair of agents is given. */
+/** What the chat's agents are given. Each runs on its own agent's model,
+ * the one its file and org/runtime.json give it (5dh): none is passed. */
 export type IntakeAgentsConfig = { root: string; session: ModelSession;
-  /** The model both run on, e.g. `claude-sonnet-5-6`. */
-  model: string; limits: RunLimits };
+  limits: RunLimits };
 
 /** What the runs cost and which pack files were read, as they go. */
 export type IntakeAgentStats = { calls: number; costMicros: number;
@@ -158,11 +160,13 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   try {
     const end = await cfg.session.run({
       system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
-      limits: cfg.limits, signal: ctl.signal,
+      limits: { ...cfg.limits,
+        maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
+      signal: ctl.signal,
       emit: extra?.emit ?? (() => {}),
       dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
@@ -253,7 +257,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const r = await one(cfg, stats, "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        needsMethod(cfg.root)}`,
+        needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}`,
       replyTool(s), Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;

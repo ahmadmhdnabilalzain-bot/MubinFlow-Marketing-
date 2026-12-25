@@ -15,7 +15,6 @@ in `shots/`. No paid calls. The graded audit is not pushed.
 | `card-*`, `profile-*`, `letterhead-*`, `deck-*` | business card, company profile, letterhead, deck (title slide) | `packages/business-kit` |
 | `card-page-*`, `email-signature-*` | tap-to-share card page, email signature | `packages/business-kit` |
 | `form-*` | quotation, invoice, certificate, letter, English and Arabic | `packages/business-kit` |
-| `email-*` | campaign email, English and Arabic | `packages/email-build` |
 | `run-page-*`, `run-client-page-*` | the run report and the client's view of it | `packages/pilot` |
 | `guide-domain-ar-*` | the domain-connect guide | `lab/w-domain-connect` |
 | `social-*` | motion templates: kinetic type, end card, logo reveal, lower third (a frame) | `packages/motion-html` |

@@ -163,7 +163,7 @@ in `packages/contract/src/` (by `npm run gen:org`).
   `skills/managing-director/`: route intake, `service-plan`, quoting a
   route, sign-off of the route artifacts.
 - New packs `skills/logo-designer/` and `skills/business-kit/`
-  (agent-build rounds; inputs: LG1, CK1).
+  (built in agent rounds; inputs: LG1, CK1).
 - `docs/standards/hand-offs.md`: a short section on routes (what a
   route is, what "skips" means for needs, per-route reporting).
 - `HANDOVER.md`, `LEDGER.md`, `docs/plan/phases.md`, `CLAUDE.md`

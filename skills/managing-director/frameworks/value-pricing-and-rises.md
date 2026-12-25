@@ -92,9 +92,6 @@ sheet is not an inflation adjustment and is not labelled as one.
 Trap: bundling a rise with a scope increase so the client cannot see
 either. Show them apart.
 
-When the client threatens to leave over a rise, the hold-or-concede test
-in [pricing under pressure](pricing-under-pressure.md) section 2 applies;
-the answer is the smaller scope, never a smaller price.
 
 ## Choosing
 

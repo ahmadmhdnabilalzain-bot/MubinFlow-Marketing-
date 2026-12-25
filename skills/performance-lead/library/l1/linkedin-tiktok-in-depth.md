@@ -125,8 +125,7 @@ CRM list, not with look-alike names.
 
 ## TikTok: Spark Ads authorisation
 
-We sell no creator work until talent signs up: these rules cover a post a
-client arranged itself.
+We sell no creator work: these rules cover a post a client arranged itself.
 
 - A creator authorises a post with a code generated in the TikTok app
   (video, three dots, Ad settings, Generate) [S39021].

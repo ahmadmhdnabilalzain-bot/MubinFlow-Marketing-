@@ -30,9 +30,8 @@ red: person only). Green only for plain facts.
    [comment coding](comment-coding.md) with no entry; draft, approve.
 4. Retire answers that caused a complaint.
 5. Version note: who changed what and why.
-The bank also feeds the client's own [chatbot](chatbot-handoff.md) and
-[WhatsApp quick replies](whatsapp-business-setup.md); we do not answer
-WhatsApp chats.
+
+We do not answer WhatsApp chats.
 
 ## Choosing
 

@@ -115,26 +115,6 @@
    ]
   },
   {
-   "id": "signup.checkout.service.coming.search-optimisation",
-   "ar": "الظهور في البحث: قريبًا",
-   "en": "Search visibility: coming soon"
-  },
-  {
-   "id": "signup.checkout.service.coming.email-and-messaging",
-   "ar": "البريد والرسائل: قريبًا",
-   "en": "Email and messaging: coming soon"
-  },
-  {
-   "id": "signup.checkout.service.coming.conversion",
-   "ar": "التحويل: قريبًا",
-   "en": "Conversion: coming soon"
-  },
-  {
-   "id": "signup.checkout.service.coming.logo-identity",
-   "ar": "الشعار والهوية: قريبًا",
-   "en": "Logo and identity: coming soon"
-  },
-  {
    "id": "signup.checkout.noTiers",
    "ar": "باقاتك قيد الإعداد. ستظهر هنا عند جاهزيتها.",
    "en": [
@@ -231,16 +211,6 @@
    "id": "signup.checkout.progress.discipline.paid",
    "ar": "الإعلانات المدفوعة",
    "en": "Paid media"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.conversion",
-   "ar": "التحويل",
-   "en": "Conversion"
-  },
-  {
-   "id": "signup.checkout.progress.discipline.lifecycle",
-   "ar": "البريد والمراسلة",
-   "en": "Email and messaging"
   },
   {
    "id": "signup.checkout.progress.discipline.website",

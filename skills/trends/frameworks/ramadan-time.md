@@ -136,5 +136,5 @@ the announcement.
 - Last year's Gregorian weeks as a baseline.
 - One day written for a moon date.
 - A Ramadan-day booking written as a Gregorian date.
-- A brochure alert sent after the press hour: send it at once, with
-  the safe wording, and write the press hour and its owner.
+- A dated post still queued when the date is announced: publish the
+  safe wording at once, and write who watches the announcement.

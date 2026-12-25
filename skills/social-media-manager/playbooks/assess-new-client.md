@@ -236,7 +236,7 @@ and the latest reviews read; an assessment of two to four pages.
 - Instagram's Account Status shows reach limits from originality and
   other rules [S15003]; ask the client's admin for it in the first
   call. A flat account may be a limited one.
-- A creator or partner label on the client's posts is visible
+- A partner label on the client's posts is visible
   [S15005]; count unlabelled paid-looking posts as a risk.
 
 ## Advanced method: the two-column sheet

@@ -13,10 +13,9 @@ client's adviser confirms the grants. [judgment]
 2. **Writer and concept**: who wrote the script and idea, and the
    assignment or work-for-hire terms that give the agency or client the
    rights.
-3. **Crew and vendors**: the production house's terms on who owns the
-   footage, the edit files and the rushes.
-4. **Talent**: each person's release and each voice's terms
-   (see [talent and buy-outs](../money-development/talent-and-buyout-terms.md)).
+3. **A client's own footage**: who filmed it and their terms on who
+   owns it.
+4. **Talent**: each person's release and each voice's terms.
 5. **Locations and artwork**: permits and owner consents
    (see [clearance log](clearance-log.md)).
 6. **Music and third-party files**: licences with scope and term.

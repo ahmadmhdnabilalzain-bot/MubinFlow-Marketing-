@@ -37,6 +37,8 @@ export {
 } from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";
 export { runnerSceneAgent } from "./scene-agent";
+export { runnerScopeAgent, type ScopeInput, type ScopeReading }
+  from "./scope-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {
   runnerGuideChecker, runnerGuideDrafter,

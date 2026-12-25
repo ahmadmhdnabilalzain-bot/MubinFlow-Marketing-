@@ -3,8 +3,8 @@
 Read before you explain a break in a trend, a gap between platform and
 CRM, or a lost report column. Facts as read on 2026-12-14; the vendor
 page wins if it has moved. The live API detail is in the platform
-facts (`../platform-specs/ads/`, F2) and the measurement pack
-(`../measurement/SKILL.md`, F8): this file is the dated history an
+facts (`../../platform-specs/ads/`, F2) and the measurement pack
+(`../../measurement/SKILL.md`, F8): this file is the dated history an
 account manager needs to speak to a client.
 
 ## Dated changes
@@ -126,6 +126,7 @@ a few days. A 7-day window ends 6 August: final from 7 August.
 February 2026, 30-day window: 28 February + 30 = 30 March.
 
 Ad spend is never on our invoice. For the client's own platform invoices
-see the VAT notes in the compliance pack (`../compliance/SKILL.md`, F4, UAE tax
+see the VAT notes in the compliance pack (`../../compliance/SKILL.md`, F4, UAE
+tax
 and invoices).
 Sources: [sources.md](../sources.md), S36400 to S36409, S40306.

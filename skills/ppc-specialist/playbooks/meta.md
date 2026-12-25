@@ -7,7 +7,7 @@ The plan includes Meta for lead generation, sales or reach.
 ## Inputs
 
 `paid-media-plan`, `copy-deliverable`, `design-deliverable`,
-`research-dossier`, `landing-page-build`, `qa-report`, pixel and
+`research-dossier`, `website-build`, `qa-report`, pixel and
 Conversions API status, customer list.
 
 ## Campaigns package: how the work runs

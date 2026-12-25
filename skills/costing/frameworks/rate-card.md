@@ -89,7 +89,7 @@ Sheets cost each kind on the dearer of the allowed models.
   [S23]; WhatsApp UAE per message in USD list rates,
   1 Oct 2026: marketing 0.0576,
   utility 0.0157, authentication 0.0157, service 0.0157 [S35499]:
-  reference only, WhatsApp marketing is not offered (LEDGER 4ho).
+  reference only, WhatsApp promotions are not offered (LEDGER 4ho).
 - Cloudflare Pro USD 20 a month annual, 25 monthly, 2026-12-14 [S35500].
 
 ## Rivals' films read once

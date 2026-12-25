@@ -209,17 +209,6 @@ figures stay from S17 and S18.
   it as [unverified] for: true peak limit of -2.0 dBTP and the stereo
   reasoning
 
-## S19
-- title: What are the ad specs supported?
-- publisher: Anghami Help Centre
-- url: https://support.anghami.com/hc/en-us/articles/360016756200
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
-  it as [unverified] for: audio ad length 15 s recommended up to 30 s; WAV,
-  MP3, OGG (search snippet only; the page could not be opened)
-
 ## S20
 - title: Dolby Atmos Music Delivery Playbook
 - publisher: Dolby
@@ -284,16 +273,6 @@ figures stay from S17 and S18.
   -18.0 LUFS maximum short-term, -1 dBTP, no loudness range;
   tolerances 0.2 LU and 0.3 dB (PDF read in full)
 
-## S27
-- title: Loudness normalization on Spotify
-- publisher: Spotify for Artists
-- url: https://support.spotify.com/us/artists/article/loudness-normalization/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spotify normalises music to -14 LUFS in playback; this
-  is not the ad specification
-
 ## S28
 - title: Music rights bodies and fees (Ministry of Economy and Tourism)
 - publisher: Ministry of Economy and Tourism, via the compliance pack
@@ -351,26 +330,6 @@ figures stay from S17 and S18.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Infinity voices have an infinite notice period
-
-## S34
-- title: Dolby Atmos Specifications, Issue 5
-- publisher: Dolby Laboratories
-- url: https://professional.dolby.com/siteassets/cinema/dolby-audio-products/dolby-atmos-specifications.pdf
-- published: 2025-10
-- retrieved: 2026-12-11
-- tier: P
-- supports: cinema auditorium speaker requirements; refers to SMPTE
-  ST 202 and calibrated level; does not state the 85 dBC figure
-
-## S35
-- title: Dolby Atmos
-- publisher: Wikipedia (third party)
-- url: https://en.wikipedia.org/wiki/Dolby_Atmos
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: cinema processor takes up to 128 audio tracks and 64
-  speaker feeds
 
 ## S36
 - title: Jins Bayati
@@ -551,16 +510,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: tracks adjusted to -14 LUFS to the ITU 1770 standard at playback;
   negative gain applied to louder masters
-## S6907
-- title: Audio requirements (Apple Podcasts for Creators)
-- publisher: Apple
-- url: https://podcasters.apple.com/support/893-audio-requirements
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: stereo source required for WAV and FLAC (mono sent as two
-  identical channels), mono accepted for MP3, recommended bit-rate ranges for
-  MP3 and AAC; no loudness figure on the page
 ## S6908
 - title: Understanding Success Criterion 1.2.5: audio description (prerecorded)
 - publisher: W3C Web Accessibility Initiative
@@ -636,16 +585,6 @@ figures stay from S17 and S18.
 - tier: S
 - supports: delay between copies makes comb filtering; polarity reversal
   cancels fully; the two are often confused
-## S6916
-- title: ADR: automated dialogue replacement tips and tricks
-- publisher: PremiumBeat
-- url: https://www.premiumbeat.com/blog/adr-automated-dialogue-replacement-tips-and-tricks/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: audio and visual looping, three beeps one second apart before the
-  line, short loops, same microphone as location, dead recording space then
-  add room later
 ## S6917
 - title: Freesound FAQ
 - publisher: Freesound, Music Technology Group, Universitat Pompeu Fabra
@@ -949,25 +888,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: near-field mix -27 LKFS plus or minus 2 LU dialogue-gated, true
   peak -2 dB, ITU-R BS.1770-1, 48 kHz 24-bit LPCM; rendered in a browser
-## S35005
-- title: EBU Tech 3343, Guidelines for production per R 128
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/tech/tech3343.pdf
-- published: 2023
-- retrieved: 2026-12-14
-- tier: P
-- supports: 73 dBC per speaker at -23 LUFS pink noise 500-2000 Hz,
-  rooms 125 to 250 m3, show monitor gain, dialnorm -27 and -31
-  warning, -2 dBTP for MPEG-1 Layer II and AC-3
-## S35006
-- title: EBU Tech 3344, Guidelines for distribution and reproduction
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/tech/tech3344.pdf
-- published: 2016
-- retrieved: 2026-12-14
-- tier: P
-- supports: -2 dBTP end-stage limiter before an encoder, AC-3 RF
-  mode decoder peak -4 dBTP, distribution does not change dynamics
 ## S35007
 - title: EBU R 37, Relative timing of sound and vision
 - publisher: EBU
@@ -977,61 +897,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: each stage 5 ms early to 15 ms late; at emission 40 ms
   early, 60 ms late; blip and flash header kept in files
-## S35008
-- title: The Audio Definition Model (guide, BW64, chna, loudness)
-- publisher: EBU ADM Implementers Group
-- url: https://adm.ebu.io/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: BW64 successor of RF64, axml and chna chunks, chna layout,
-  renderer uri urn:itu:bs:2127:0:itu_adm_renderer in loudnessMetadata
-## S35009
-- title: Rec. ITU-R BS.1770-5, algorithms to measure loudness
-- publisher: ITU-R
-- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-5-202311-I!!PDF-E.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: Table 3 and Table 4 channel weights (+1.5 dB at 60 to 120
-  degrees azimuth, elevation under 30), LFE not counted
-## S35010
-- title: Immersive Audio Model and Formats v2.0.0
-- publisher: Alliance for Open Media
-- url: https://aomediacodec.github.io/iamf/v2.0.0.html
-- published: 2026-08-10
-- retrieved: 2026-12-14
-- tier: P
-- supports: profiles 0 to 5 and limits (Simple and Base from v1.0.0
-  errata), OBU types, codecs string, mix presentation loudness fields
-## S38700
-- title: Rec. ITU-R BS.2088-2 (11/2025), Long-form file format (BW64)
-- publisher: ITU-R
-- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.2088-2-202511-I!!PDF-E.pdf
-- published: 2025-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: chunk IDs ds64, JUNK, axml, bxml, sxml, chna; XML in UTF-8;
-  chna 0x0FFF rule, ckSize 4 + 40N; editions 2015, 2019, 2025
-## S38701
-- title: Rec. ITU-R BS.2076-3 (02/2025), Audio Definition Model
-- publisher: ITU-R
-- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.2076-3-202502-I!!PDF-E.pdf
-- published: 2025-02
-- retrieved: 2026-12-14
-- tier: P
-- supports: audioFormatExtended version, absent means BS.2076-0;
-  profile attributes; cartesian flag; chna link rules
-## S38703
-- title: EBU Tech 3306 v2, RF64 (June 2018)
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/tech/tech3306.pdf
-- published: 2018-06
-- retrieved: 2026-12-14
-- tier: P
-- supports: RF64 withdrawn in favour of BS.2088; 18-position channel
-  mask removed in BW64; BS.2088-0 published October 2015
-
 ## S40204
 - title: ITU-R BS.1770, status page
 - publisher: ITU-R
@@ -1053,18 +918,6 @@ figures stay from S17 and S18.
 - supports: measurement channels. Verbatim: "ITU-R BS.1770 does not
   include the LFE channel in the measurement." and "it shall not be
   included in an 'EBU Mode' loudness meter"
-
-## S40206
-- title: ITU-R BS.2076-3, Audio Definition Model, Table A1-19
-- publisher: ITU-R
-- url: https://www.itu.int/rec/R-REC-BS.2076
-- published: 2025-02
-- retrieved: 2026-12-14
-- tier: P
-- supports: current revision "BS.2076-3 (02/2025) ... In force (Main)";
-  cartesian field. Verbatim: "Shall be set to 0 to indicate that
-  spherical coordinates are used. Shall be set to 1 to indicate that
-  Cartesian coordinates are used."
 
 ## S40300
 - title: soundbox README (idea source only; no code or wording used)

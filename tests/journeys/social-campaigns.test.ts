@@ -1,5 +1,5 @@
 // The paid ads management journey (LEDGER 4sy,
-// 4rw, 4re). Part one walks the real sign-up and stops at the first
+// 5di, 4re). Part one walks the real sign-up and stops at the first
 // step the code cannot take. Part two runs what exists after it: a
 // paid, approved piece scheduled at its Gulf time through the
 // recorded network connector, and refused when unpaid or unapproved.

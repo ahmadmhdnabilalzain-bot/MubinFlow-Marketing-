@@ -46,50 +46,6 @@ Expected: Full mapping table for the kit of five or more; a three-line check for
 
 File: guideline-to-kit.md
 
-### Q6
-Level: basic. Does a designed invoice template make an e-invoice?
-
-Expected: No; the structured file comes from the accredited service provider
-  system; the layout is the human-readable view and the adviser confirms fields.
-
-File: einvoice-layout.md
-
-### Q7
-Level: senior. What does Article 7 of Decision 243 say about fields, and what
-was not read?
-
-Expected: The invoice and credit note contain all fields the Ministry
-  prescribes; the field list itself was not in the decision text and must be got
-  on the day.
-
-File: einvoice-layout.md
-
-### Q8
-Level: senior. Why name each template slot after a field?
-
-Expected: So the accountant maps slot to field one to one; no slot holds two
-  fields.
-
-File: einvoice-layout.md
-
-### Q9
-Level: expert. Why must the totals block survive a second page?
-
-Expected: Lines grow; the table repeats its header and keeps totals on the last
-  page; test one-row and 40-row invoices.
-
-File: einvoice-layout.md
-
-### Q10
-Level: expert. Selection. A client in the phased e-invoicing group asks for a
-Word invoice template. What do you say?
-
-Expected: A Word template will not issue their invoices; offer layout only for
-  the human view or the provider's own template; the compliance pack holds the
-  dates.
-
-File: einvoice-layout.md
-
 ### Q11
 Level: basic. What is Gmail's signature limit?
 
@@ -227,7 +183,9 @@ Expected: Uncoated stock and no lamination or UV on the writing area; not gloss,
 File: choosing-process-and-finish-by-item.md
 
 ### Q28
-Level: senior. Selection. A restaurant menu in daily use. Stock and finish?
+Level: senior. Selection. Business cards a garage crew handles with wet hands
+every
+day. Stock and finish?
 
 Expected: Wipe-clean stock or lamination after a wipe test; not uncoated, which
   stains.
@@ -242,23 +200,6 @@ Expected: Sample first; fine strokes close up under foil; apply the finish to
   the logo only or leave the Arabic flat.
 
 File: choosing-process-and-finish-by-item.md
-
-### Q30
-Level: senior. What did the Scribus run show about bleed?
-
-Expected: An 85 by 55 mm card with 3 mm bleed exported a PDF of 91 by 61 mm with
-  TrimBox 3 mm in; the font was embedded; Arabic was not tested.
-
-File: dtp-tools-and-dielines.md
-
-### Q31
-Level: expert. Selection. A client has no Adobe licence and wants a sixty-page
-Arabic book. Tool?
-
-Expected: Not Scribus on trust; Arabic shaping depends on its engine, so run a
-  full Arabic sample first; otherwise name InDesign as needs the owner.
-
-File: dtp-tools-and-dielines.md
 
 ### Q32
 Level: expert. A client's signature pads its logo cell with `padding` on a
@@ -282,3 +223,21 @@ Expected: Resource `users.settings.sendAs`; list or get to read, patch or
   consent and access come first.
 
 File: email-client-feature-data-signature.md
+
+### Q30
+Level: senior. What did the Scribus run show about bleed?
+
+Expected: An 85 by 55 mm card with 3 mm bleed exported a PDF of 91 by 61 mm with
+  TrimBox 3 mm in; the font was embedded; Arabic was not tested.
+
+File: dtp-tools-and-dielines.md
+
+### Q31
+Level: expert. Selection. A client has no Adobe licence and wants an
+Arabic letterhead they can edit. Tool?
+
+Expected: A Word template with right-to-left styles, tested with a full
+Arabic paragraph on the client's machine; not a design file they cannot
+open.
+
+File: dtp-tools-and-dielines.md

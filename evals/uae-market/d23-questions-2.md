@@ -80,7 +80,7 @@ File: geography.md
 ### Q10 (selection)
 A clinic wants patients within 5 km of a Dubai branch. Which address data?
 
-Expected: The district named as on signage in both languages, the Makani
+Expected: The district named as on signs in both languages, the Makani
   entrance number and a map pin.
 
 File: geography.md

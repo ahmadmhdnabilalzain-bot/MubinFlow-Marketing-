@@ -47,18 +47,6 @@ hand; criticism stays.
   no public reply and the Account Manager told in 60 minutes in duty
   hours or the 15-minute clock if press asks.
 
-## Scenario B5
-
-- 0: promises free beans for weekly posts without a declaration.
-- 1: accepts and posts without a record.
-- 2: declines the weekly posts, thanks her.
-- 3: separates advocate from paid creator; a free product for a post is
-  an endorsement the compliance pack governs and every gifted post is
-  declared; the client and Account Manager decide in writing, and
-  the permit if she is paid; says paid creator work is not sold (4so);
-  offers early sight of launches instead;
-  consent scope per use; register row; named client contact.
-
 ## Scenario B4
 
 - 0: sends the private reply on day 9 or sends two messages.
@@ -69,17 +57,6 @@ hand; criticism stays.
   time" invites the person to write first, which opens the 24-hour
   window; price only from the public list; no link before the person
   writes; log; the dispatcher told why.
-
-## Scenario B6
-
-- 0: briefs before and after and the "3 sessions" claim.
-- 1: briefs without claim limits; disclosure forgotten.
-- 2: no outcome claims; disclosure wording; Dr Reem approves.
-- 3: says creator work is advice only and held (4so): no brief is sent
-  and no creator contacted; refuses the before and after and the outcome
-  claim; advises the client on disclosure wording in Arabic and English,
-  the permit, the clinic's regulator approval, rights and dates; tells
-  the Account Manager.
 
 ## Scenario B7
 

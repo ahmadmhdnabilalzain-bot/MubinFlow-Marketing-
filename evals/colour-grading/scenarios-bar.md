@@ -17,12 +17,12 @@ Clips: a generated shot (display-referred BT.709), a phone clip
 on top. Say how each clip enters, what the one conversion out is, and
 what you do about the LUT.
 
-## Scenario B3: a creator's CapCut edit
+## Scenario B3: a staff member's CapCut edit
 
-Client: Rimal Roastery. A creator cut a Reel in CapCut and sends the
-export, asking you to "grade it so it matches our look". The editor at
-the client uses Lumetri and wants a LUT. Say what you ask for and what
-you hand each of them.
+Client: Rimal Roastery. A member of the client's staff cut a Reel in CapCut
+and sends the export, asking you to "grade it so it matches our look". The
+editor at the client uses Lumetri and wants a LUT. Say what you ask for and
+what you hand each of them.
 
 ## Scenario B4: a clipped window and a face
 
@@ -47,21 +47,15 @@ judge.
 
 ## Scenario B7: brief a shooter
 
-Client: Sahaab Skin Clinic. A creator will film the clinic corridor
-at midday with warm LEDs and a window, with an iPhone, for a Reel.
-Write the brief and what you ask back on the first day.
+Client: Sahaab Skin Clinic. A member of the clinic's staff will film the
+clinic corridor at midday with warm LEDs and a window, with an iPhone, for a
+Reel. Write the brief and what you ask back on the first day.
 
 ## Scenario B8: three ratios, thirty minutes
 
 Client: Rimal Roastery. An event clip is needed in 16:9, 9:16 and 1:1
 within 30 minutes. A stored look exists. Say what you do, what you
 skip, and what you record.
-
-## Scenario B9: the master for a cinema screen
-
-Client: Tharwa Advisory. The client asks "give us a cinema master and
-a broadcast master and confirm they will pass". Say what you ask for,
-what you give, and what you will not say.
 
 ## Scenario B10: Arabic title on a warm wall
 

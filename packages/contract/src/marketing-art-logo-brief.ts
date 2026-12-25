@@ -11,8 +11,8 @@ import { marketingArtifact } from "./marketing-envelope";
 import { MarketingCheckRow } from "./marketing-alternatives";
 
 export const MARKETING_LOGO_USES = [
-  "signage", "vehicle", "card", "app-icon", "favicon", "stamp", "social",
-  "print", "packaging", "uniform",
+  "card", "app-icon", "favicon", "stamp", "social", "print",
+  "packaging", "uniform",
 ] as const;
 
 const Names = marketingSection({

@@ -15,9 +15,8 @@ own weekly newsletter. Files used: [Meta](../frameworks/setup-meta.md),
   place to break, no benefit for two pixels and one site.
 - Server events: left to the connector's default; a custom server job
   would cost more than a month of the ad budget.
-- Newsletter on a subdomain (news.zaitoon.example), so a spam complaint
-  cannot touch order emails. Volume 1,800 a week, under the 5,000 a day
-  line, but authentication is set to the larger standard.
+- Order emails: the store's sender and the mailbox provider are both
+  authenticated, so a receipt is not marked as spam.
 
 ## The email records found and fixed
 
@@ -34,8 +33,8 @@ The fix: one record listing both senders and ending `~all`; DMARC left at
 `p=none` with a report mailbox for three weeks, then quarantine. Rerun
 after the merge: `INFO DMARC: p=none: monitoring only; plan the ramp`,
 exit 0. Test mails to a Gmail and a Microsoft address showed SPF, DKIM and
-DMARC pass in the headers. Postmaster Tools added for the newsletter
-subdomain.
+DMARC pass in the headers. Postmaster Tools added for the sending
+domain.
 
 ## Pixels and the audit
 

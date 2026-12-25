@@ -23,9 +23,6 @@ import {
   marketingOrderPay, marketingOrderQuote, marketingOrderRevision,
 } from "./billing-order";
 import { marketingRenewalNotice } from "./billing-renewal";
-import { marketingUgcAccept, marketingUgcPost } from "./billing-ugc";
-import { marketingUgcQuiet, marketingUgcSweep }
-  from "./billing-ugc-time";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv, type MarketingBillingPorts,
@@ -70,12 +67,6 @@ export function marketingBilling(
     orderChange: guard((i) => marketingOrderChange(env, i)),
     orderRevision: guard((i) => marketingOrderRevision(env, i)),
     orderMove: guard((i) => marketingOrderMove(env, i)),
-    /** An open UGC request (4nq): the payment is held, then taken when
-     * a creator accepts, or let go at the deadline. */
-    ugcPost: guard((i) => marketingUgcPost(env, i)),
-    ugcAccept: guard((i) => marketingUgcAccept(env, i)),
-    ugcSweep: guard((i) => marketingUgcSweep(env, i)),
-    ugcQuiet: guard((i) => marketingUgcQuiet(env, i)),
     /** Whether a period's plan is in force: approved and paid. */
     planInForce: guard((i) => planInForce(env, i)),
   };
@@ -233,7 +224,7 @@ async function topUp(e: Env, input: unknown) {
 
 /** Prices a new top-up from the owner's fixed table and stores it
  * unpaid, so the price stays what it was when first asked. An item not
- * in the table has no price: the owner sets it (4ml). */
+ * in the table is no service and is refused. */
 async function ask(e: Env, i: TopIn, w: Who) {
   let fils = 0;
   for (const p of i.pieces) {
@@ -242,7 +233,7 @@ async function ask(e: Env, i: TopIn, w: Who) {
     }
     const one = marketingFixedPriceFils(p.item);
     if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
-      ? "no-price" : "bad-amount", one.message);
+      ? "no-price" : "bad-input", one.message);
     fils += one.fils;
   }
   const price = marketingFilsToMoney(fils);

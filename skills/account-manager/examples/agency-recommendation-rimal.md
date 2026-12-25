@@ -9,11 +9,9 @@
 - Version: v1, 2026-12-06
 - Author: `account-manager`
 - Status: signed off
-- Built from: `client-brief` v1; `research-dossier` v1;
-  `assessment-social` v1; `assessment-copy` v1; `assessment-design` v1;
-  `assessment-arabic` v1; `assessment-search` v1; `assessment-paid` v1;
-  `assessment-conversion` v1; `assessment-lifecycle` v1;
-  `assessment-website` v1
+- Built from: `client-brief` v1, `research-dossier` v1, `assessment-social` v1,
+  `assessment-copy` v1, `assessment-design` v1, `assessment-arabic` v1,
+  `assessment-search` v1, `assessment-paid` v1, `assessment-website` v1
 - Reviews: `marketing-strategist`: agree, 2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
 
@@ -53,11 +51,9 @@
   v1.
 - Paid, by `ppc-specialist`: ads are run by the founder with broad
   audiences; the account itself could not be seen. Version: v1.
-- Conversion, by `cro-specialist`: the path from lot page to checkout
+- Conversion, by `web-developer`: the path from lot page to checkout
   is two steps too long on a phone; cash on delivery is offered first.
   Version: v1.
-- Lifecycle, by `cro-specialist`: one welcome email, no basket,
-  no reorder reminder, no gift reminder before Eid. Version: v1.
 - Website, by `web-developer`: a light store with one heavy slider on
   the home page; tag behaviour could not be judged without access.
   Version: v1.
@@ -70,15 +66,13 @@
 
 ## Programme, first 90 days
 - Days 1 to 30
-  - A reorder reminder from your own store account: your task, not a
-    service we sell (lifecycle).
   - Arabic product pages: the six best sellers first (Arabic). Owner:
     `arabic-editor`. From the client: the roast notes in the order
     Layla prefers. Measured by: Arabic pages live and visits to them.
     Product today: yes for the words; after-connection (the store) to
     publish.
   - A plain, honest way to choose "pay now" first at checkout
-    (conversion). Owner: `cro-specialist`. From the client: the store's
+    (conversion). Owner: `web-developer`. From the client: the store's
     checkout settings. Measured by: the share of orders paid in
     advance. Product today: after-connection (the store).
 - Days 31 to 60
@@ -131,9 +125,8 @@
   site's speed for real visitors waits for the search console.
 
 ## What we advise against
-- A TikTok challenge and influencers now: the store cannot yet carry
-  new visitors to a second order, and we cannot promise what they
-  would bring.
+- A TikTok challenge now: the store cannot yet carry new visitors to a second
+  order. We sell no influencer work.
 - Any promise of freshness beyond the roast date you can keep.
 - Discounts to push cash on delivery: it adds refused parcels.
 - We will not guarantee a return, sales or ranking; we state targets

@@ -2,10 +2,12 @@
 // once the intake is signed: a logo brief waiting for the client's yes,
 // a logo order's missing fact, then the signed brief's unanswered
 // questions. The answer is kept with the business facts and its date;
-// more work is a new order, not an answer.
+// more work is a new order, not an answer, and a thing we do not make
+// is said so.
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
-import { asksNewWork } from "../lib/new-work";
+import { asksNewWork, asksUnsold } from "../lib/new-work";
+import { withinScope } from "./scope-guard";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
 import { seatFor } from "./data/common";
@@ -50,6 +52,19 @@ export async function answerQuestion(seat: Seat, client: string,
     return logoDo(seat, client, job, { kind: "confirm-brief", text });
   }
   if (marketingCardRefusal(text)) return "card";
+  // outside the five services: said so, and nothing of it is kept
+  let code = "not-offered";
+  const r = await withinScope(job, text, async (words) => {
+    code = await keepAnswer(seat, client, q, job, words);
+    return { ok: code === "ok" };
+  });
+  // the rest was kept, and the sentence is still owed
+  return "note" in r ? "not-offered" : code;
+}
+
+async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,
+  job: string, text: string): Promise<string> {
+  if (asksUnsold(text)) return "not-offered";
   if (asksNewWork(text)) return "new-order";
   // the profile keeps the words whole or not at all (4za)
   const say = `${q.ask ?? "Asked for this order"}: ${text}`;

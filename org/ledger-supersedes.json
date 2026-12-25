@@ -28,15 +28,10 @@
   },
   "4fz": {
    "by": [
-    "4gc",
-    "4wc"
+    "5di"
    ],
-   "gone": [
-    "AED ?[24],?000",
-    "if not, offer a shoot",
-    "[Cc]harge a shoot"
-   ],
-   "why": "shoot margin is 20 per cent; no shoot until talent is registered"
+   "gone": "all",
+   "why": "we offer no shoots"
   },
   "4hi": {
    "by": [
@@ -120,7 +115,7 @@
     "AED 5,000",
     "AED 8,000"
    ],
-   "why": "packages are 16 and 30 pieces a month; no price is set yet"
+   "why": "packages are 12 and 24 pieces a month; no price is set yet"
   },
   "4bq": {
    "by": [
@@ -345,6 +340,21 @@
    ],
    "gone": "all",
    "why": "the agency never hosts a client site"
+  },
+  "4hp": {
+   "by": [
+    "5di"
+   ],
+   "gone": "all",
+   "why": "no outside talent"
+  },
+  "4wn": {
+   "by": [
+    "5ca",
+    "5dj"
+   ],
+   "gone": "all",
+   "why": "12 and 24 pieces a month; no price is set"
   },
   "4in": {
    "by": [
@@ -755,12 +765,19 @@
   "4gk": {
    "by": [
     "4un",
-    "4rw"
+    "5di"
    ],
    "gone": [
-    "package with the ads"
+    "package with the ads",
+    "UGC content, website design"
    ],
-   "why": "ads are their own service"
+   "why": "ads are their own service, and the service list is 5di's",
+   "stands": [
+    "Clinics, finance, food and education stay. Where one sector",
+    "document the client attaches at intake (an advertising approval,",
+    "a permit, a regulator licence) settles the matter, the agency asks",
+    "for it and carries on."
+   ]
   },
   "4gl": {
    "by": [
@@ -774,7 +791,7 @@
   "4gq": {
    "by": [
     "4un",
-    "4rw",
+    "5di",
     "4ml"
    ],
    "gone": [
@@ -960,20 +977,18 @@
    ],
    "why": "social pieces carry one free round"
   },
-  "4rw": {
+  "4so": {
    "by": [
-    "4un"
+    "5di"
    ],
    "gone": [
-    "scheduling and campaign management"
+    "UGC, influencer",
+    "talent registers"
    ],
-   "why": "scheduling sits with content",
+   "why": "no UGC, influencer or shoot service",
    "stands": [
-    "Five services launch together (4ri): website; logo with business",
-    "cards, email signatures and stamps; social media content creation",
-    "and scheduling; SEO, GEO and related services; paid ads campaign",
-    "management. Each has its own chat (4rk). UGC, photography and",
-    "videography launch later, after a talent recruiting campaign."
+    "The only exceptions to 4sn are selling domains or hosting (4rz) and",
+    "markets outside the UAE (4fq)."
    ]
   },
   "4tw": {
@@ -994,6 +1009,21 @@
     "same segments: rules and bans, craft, taste, studies and",
     "references, review bar, order steps. Common knowledge is copied",
     "into every service that needs it."
+   ]
+  },
+  "4vi": {
+   "by": [
+    "5di"
+   ],
+   "gone": [
+    "except UGC and the photo video",
+    "ugc-photo-video"
+   ],
+   "why": "no such service",
+   "stands": [
+    "Launch the five services of 5di. Prices are set by the owner at",
+    "launch and do not hold the build. Arabic is checked by a tool,",
+    "never by a person. Zernio is the owner's."
    ]
   },
   "4ox": {
@@ -1611,16 +1641,6 @@
    ]
   },
   "4vf": {
-   "by": [
-    "5ca"
-   ],
-   "gone": [
-    "AED 5,000",
-    "AED 8,000"
-   ],
-   "why": "no price is set until the builds are done"
-  },
-  "4wn": {
    "by": [
     "5ca"
    ],

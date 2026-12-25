@@ -7,7 +7,7 @@ a quarterly automation review; a platform change.
 automations, tool limits ([tools](../tools.md)).
 
 **Output:** an automation record in the inventory and an SOP update;
-findings in the `ops-review`.
+findings in the monthly operations figures.
 
 ## What to automate
 

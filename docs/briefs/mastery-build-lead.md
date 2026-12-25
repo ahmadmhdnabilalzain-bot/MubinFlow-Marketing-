@@ -9,25 +9,6 @@ Sizes are in units of about 150 minutes. Background, if you want it:
 
 ## social-media-manager (1 unit)
 
-- Framework `whatsapp-economics-and-policy.md`: the WhatsApp
-  Business rules and price of every reply as they stand today.
-  Leads to verify on Meta's own pages: since 1 October 2026 each
-  business number gets 1,000 free delivered service messages a
-  month, then pays the country rate; free utility messages inside
-  the service window ended; a policy effective 15 January 2026
-  separates general-purpose AI assistants from a business's own
-  support AI; Meta's own business agent and its price; whether a
-  billing lapse can silently stop a client's agent.
-- Design for message count: how a first reply in Arabic and English
-  within minutes stays cheap; a worked monthly cost for a small
-  client in AED.
-- Start from: developers.facebook.com, business messaging,
-  WhatsApp pricing and its "AI providers" page; the WhatsApp
-  Business messaging policy; the rate card (prices change on a
-  quarter's first day).
-
-## social-media-manager (1 unit)
-
 - Bring `playbooks/platform-whatsapp.md` up to today with the
   facts above, cited to Meta's pages (the social media manager's new
   framework holds the economics; link to it by name in your report).
@@ -97,10 +78,6 @@ Sizes are in units of about 150 minutes. Background, if you want it:
   syndicated source gives and costs; a short bilingual survey a
   small client can afford; weighting for a large expatriate share;
   Arabic qualitative work with consent; how it feeds the dossier.
-- Framework `offline-and-earned-media.md` (1.5): planning only;
-  out-of-home and digital screens, radio, press and Arabic media
-  relations, events and sponsorship around the big UAE moments;
-  how each is measured; marked as bought by a person.
 
 ## small closes: project-manager, client-onboarding, social-media-manager (1
 unit)

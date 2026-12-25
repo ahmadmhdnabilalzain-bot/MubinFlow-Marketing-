@@ -67,10 +67,5 @@
         "4hz"
       ]
     }
-  ],
-  "notOffered": [
-    "email-marketing",
-    "whatsapp-marketing"
-  ],
-  "talentMultiplier": 1.2
+  ]
 }

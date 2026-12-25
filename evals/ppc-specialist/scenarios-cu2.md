@@ -3,41 +3,17 @@
 Each scenario gives the full input. The agent sees only the pack.
 Fixture clients are fictional.
 
-## Scenario 30: an IO arrives by email
-
-Client: Rimal Roastery. A Dubai lifestyle portal sends an IO for a
-home-page takeover: AED 54,000, 1,350,000 impressions at "AED 40 CPM",
-flight 1 to 14 March, "premium placement", billed to the agency. The
-founder replies "ok, go" before the plan is approved. Task: say what
-you do before anything is signed, which fields you check, and what the
-arithmetic shows.
-
-## Scenario 31: the two counters
-
-Client: Daleel Home Care. A publisher reports 412,000 impressions;
-the agency's third-party server shows 361,000. Week 2 of 4. The IO has
-no tolerance. The publisher wants to bill on its own number. Task:
-size the gap, list the checks in order, and say what goes on the IO.
-
-## Scenario 32: a tag that does not count
-
-Client: Sahaab Skin Clinic. A banner tag shows 2,100 clicks and 480
-impressions on the agency server; the publisher shows both. The tag was
-sent as received from the vendor. Task: diagnose, say what to test
-before relaunch.
-
 ## Scenario 33: a shortfall in the last fortnight
 
-Client: Rimal Roastery. A guaranteed sponsorship has delivered 41% of
-contracted units with 12 days of 30 left. The publisher says "we will
-catch up". Task: work out the position, what you ask in writing, and
-what remedy to claim.
+Client: Rimal Roastery. A Meta flight has delivered 41% of its planned
+impressions with 12 days of 30 left. Task: work out the position, what
+you check in order, and what you tell the client.
 
 ## Scenario 34: a cost-per-lead "guarantee"
 
-Client: Daleel Home Care. A publisher offers 300 guaranteed leads at
-AED 60 each and a make-good if short. Task: respond, with what is
-possible to guarantee.
+Client: Daleel Home Care. The owner asks you to guarantee 300 leads at
+AED 60 each from paid ads. Task: respond, with what is possible to
+promise.
 
 ## Scenario 35: no delivery on a narrow line
 

@@ -286,7 +286,7 @@ what content the module may create at first.
 ### 4b. Payment, platforms and route (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-3.md`. Two rulings stand:
+`docs/history/chat-owner-2026-12-06-3.md`. Two rulings stand:
 
 1. **Every platform is ready; the client ticks the ones to use.** One
    checkbox per platform.
@@ -315,7 +315,7 @@ ceiling for model usage, and the pilot client.
 ### 4c. The content selection box (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+`docs/history/chat-owner-2026-12-06-4.md`. The client chooses
 what content is made, one of two ways:
 
 1. **Twelve checkboxes**: short-form video; carousels and multi-image
@@ -348,7 +348,7 @@ The lead's reading:
 ### 4d. Two budgets, and who invoices (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-5.md`.
+`docs/history/chat-owner-2026-12-06-5.md`.
 
 - **Two boxes, not one total.** The client enters a content creating
   budget and a boosting and others budget. The module does not move
@@ -374,7 +374,7 @@ The owner's words are in
 ### 4e. Editing skills for the content agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+`docs/history/chat-owner-2026-12-06-6.md`: nine skills of a
 video editor that the content agents must hold.
 
 - The `video-production` pack treats editing in one short file. Nine
@@ -394,7 +394,7 @@ video editor that the content agents must hold.
 ### 4f. Content pricing and providers (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-7.md`.
+`docs/history/chat-owner-2026-12-06-7.md`.
 
 - **Content costs the client twice what it cost to make.** There is
   no price list. Every outside interface used to make a client's
@@ -421,7 +421,7 @@ The owner's words are in
 ### 4g. Boosting money and the margin (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-8.md`.
+`docs/history/chat-owner-2026-12-06-8.md`.
 
 - **Boosting money leaves the client's own account directly.** This
   confirms the reading in 4d: each advertising platform charges the
@@ -437,7 +437,7 @@ The owner's words are in
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-9.md`.
+`docs/history/chat-owner-2026-12-06-9.md`.
 
 - **Ticked boxes give an expectation at once.** When the client has
   ticked content kinds and entered the content creating budget, the
@@ -460,7 +460,7 @@ The owner's words are in
 ### 4i. The right output for each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+`docs/history/chat-owner-2026-12-06-10.md`. A piece is made
 at the size its destinations will really show, never above: a larger
 render costs more to make and is squeezed by the platform anyway.
 
@@ -481,7 +481,7 @@ render costs more to make and is squeezed by the platform anyway.
 ### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-11.md`.
+`docs/history/chat-owner-2026-12-06-11.md`.
 
 - **The content creating budget is taken in full, at once, when the
   client approves the plan.** It is not charged in parts and nothing

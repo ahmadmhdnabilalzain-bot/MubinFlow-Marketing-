@@ -17,6 +17,7 @@ import {
   checkSocialForm, piecesForPackage, readSocialForm, SOCIAL_GOALS,
   SOCIAL_PLATFORMS, writeSocialForm,
 } from "../../../packages/host-prod/src/social-form";
+import list from "../../../org/client-arabic/held-list.json";
 import { SOCIAL } from "../src/lib/platforms";
 import { CLIENT, jobWorld } from "./job-world";
 
@@ -187,6 +188,10 @@ describe("the data path, for the seat's own order", () => {
   });
 });
 
+/** Listed as held in English (4wa): its lines wait for the Arabic
+ * check. A screen not listed must show its Arabic. */
+const HELD = "/start/social" in list.screens;
+
 /** A service folder where no form is filed yet. */
 const fresh = () => { process.env["MARKETING_SERVICE_FOLDER"] =
   fs.mkdtempSync(path.join(os.tmpdir(), "sform-page-")); };
@@ -241,9 +246,10 @@ describe("the page", () => {
     hoisted.lang.value = "ar";
     const h = await html();
     expect(h).toMatch(/[\u0600-\u06FF]/);
-    expect(plain(h)).toContain("تم الحفظ");
-    expect(plain(h)).toMatch(
-      /السعر\s*:\s*AED 5,000\.00\s*شهريًا، يُدفع مقدّمًا/);
+    expect(plain(h)).toContain(HELD ? "Saved" : "تم الحفظ");
+    expect(plain(h)).toMatch(HELD
+      ? /Your price\s*:\s*AED 5,000\.00\s*a month, paid in advance/
+      : /السعر\s*:\s*AED 5,000\.00\s*شهريًا، يُدفع مقدّمًا/);
     expect(h).toContain('dir="ltr">AED 5,000.00</b>');
     expect(h).toContain('data-testid="pay-wait"');
   });
@@ -265,7 +271,9 @@ describe("the page", () => {
     expect(en).toContain("Your page study starts once payment is received");
     hoisted.lang.value = "ar";
     const ar = plain(await html({ r: "ok" }));
-    expect(ar).toContain("تبدأ دراسة صفحتك فور استلام الدفعة");
+    expect(ar).toContain(HELD
+      ? "Your page study starts once payment is received"
+      : "تبدأ دراسة صفحتك فور استلام الدفعة");
   });
   it("shows a refusal with the platform named and keeps the entries",
     async () => {

@@ -1,4 +1,4 @@
-// Ledger build-out, unit U09 (LEDGER 4mx): 4ge, 4gn, 4gb, 4gs, 4ht, 4hu,
+// Ledger build-out, unit U09 (LEDGER 4mx): 4ge, 4gn, 4gs, 4ht, 4hu,
 // 4hw. The rules of 4gq, 4gr, 4hb, 4hn, 4hr and 4go sit in the tests of
 // their own packages and landed-* files, named in org/ledger-map/.
 import test from 'node:test';
@@ -237,7 +237,7 @@ test('5dj: letterhead and presentation are logo steps', () => {
   const pkg = JSON.parse(read(PKG));
   const by = Object.fromEntries(pkg.steps.map((s) => [s.id, s]));
   for (const [id, out, book] of [
-    ['letterhead', 'Word and print-ready PDF', 'make-the-stationery.md'],
+    ['letterhead', 'Word and print-ready PDF', 'make-the-letterhead.md'],
     ['presentation', 'PowerPoint', 'make-the-deck.md']]) {
     assert.ok(by[id], `no step ${id}`);
     assert.equal(by[id].owner, 'logo-designer', id);

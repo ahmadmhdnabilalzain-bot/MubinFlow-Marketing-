@@ -1,4 +1,4 @@
-// The ads management order on this host (LEDGER 4un, 4rw, 4ry, 4uo):
+// The ads management order on this host (LEDGER 4un, 5di, 4ry, 4uo):
 // every door of `AdsPorts` made from the host's own parts, once for a
 // host. The order list and settings come from the order's form record
 // (CAM-03) and the client's rules; accounts, preview and replies are

@@ -81,8 +81,8 @@ from the job record.
 7. **Approve the set, then the motion.** After `website-visuals` (the
    picture plan and layers, made by edits on the chosen picture),
    `website-motion` shows each animation concept as a short preview. The
-   `quality-reviewer` and the `cro-specialist` check them; you approve
-   one; the `web-developer` applies it in a build round.
+   `quality-reviewer` checks them; you approve one; the `web-developer`
+   applies it in a build round.
 
 ## Failure modes
 

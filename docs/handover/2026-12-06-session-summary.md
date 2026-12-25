@@ -25,7 +25,7 @@ An automated social media and marketing service for UAE businesses,
 to become a module of MubinFlow: a client attaches files, sets a
 content budget and a boosting budget, links accounts, and 18 AI
 agents act as the agency it hired. The owner's words are in
-`docs/direction/` (files 1 to 31); the product design and the core
+`docs/history/chat-owner-*` (records 1 to 31); the product design and the core
 design are in `docs/superpowers/specs/`.
 
 ## What happened, in order

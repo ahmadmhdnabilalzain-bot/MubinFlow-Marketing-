@@ -14,7 +14,7 @@ message).
 | S | a short proposal that sells | `claude/p1-proposal` |
 
 Read first, both parts: `LEDGER.md` 4bl and
-`docs/direction/2026-12-07-owner-direction-53.md` (the owner's
+`docs/history/chat-owner-2026-12-07-53.md` (the owner's
 words: they are the goal); `LEDGER.md` 4ax, 4bc, 4be, 4bh;
 `docs/briefs/p-common.md` and what it names.
 

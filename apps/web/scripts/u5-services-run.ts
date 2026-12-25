@@ -1,4 +1,4 @@
-// The five services, live (LEDGER 4rw, 4rk, 4kg): the sign-up takes
+// The five services, live (LEDGER 5di, 4rk, 4kg): the sign-up takes
 // each; the real client-onboarding and account-manager agents (Sonnet,
 // metered here, hard stop at USD 0.80) hold a real chat for the search
 // service of a fictional Sharjah furniture workshop, the client
@@ -13,10 +13,9 @@ import { chatAct, chatView } from "../src/server/chat-run";
 import { startServiceOrder } from "../src/server/service-hooks";
 
 const say = (s: string) => console.log(s);
-const MODEL = "claude-sonnet-5-6";
 const SERVICE = "search-optimisation";
 const w = await jobWorld();
-const people = runnerChatPeople(MODEL);
+const people = runnerChatPeople();
 setChatPeople(people);
 const ports = w.kit.ports;
 

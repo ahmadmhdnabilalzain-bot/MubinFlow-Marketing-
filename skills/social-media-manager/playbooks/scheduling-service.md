@@ -76,7 +76,7 @@ service" and the first draft was seen.
   (5ba).
 - A piece the client leaves unanswered for 48 hours is approved, except
   for a regulated client, whose pieces the client releases (4ry).
-- No email marketing and no replies to comments or DMs (4uf, 4uo).
+- No mail campaigns and no replies to comments or DMs (4uf, 4uo).
 
 ## The peak-time method
 

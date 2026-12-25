@@ -101,9 +101,8 @@ date is a claim, not a calibration.
   the screen.
 - A social film for phones: no probe needed; phone-class emulation
   and numbers. Not a calibration: phone screens are uncontrolled.
-- A cinema or a broadcast master: needs a reference display and a
-  qualified suite; needs the owner and a post house
-  (`../../frameworks/cinema-and-hdr-finishing.md`). Not a probed laptop.
+- A broadcast master needs a reference display; a probed laptop is not
+  one.
 - A client asks the agency to buy a probe: it needs the owner; the
   agency's route is numbers, and one probe does not make a reference
   display.

@@ -278,7 +278,6 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - State: partly built
 - Backed by: skills/compositing/frameworks/phone-and-encode-test.md,
   skills/compositing/playbooks/accept-returned-work.md,
-  skills/compositing/playbooks/hand-off-to-nuke-and-after-effects.md,
   packages/delivery-profiles/tests/check.test.ts
 - Taught in: frameworks/phone-and-encode-test.md,
   playbooks/hand-off-to-nuke-and-after-effects.md,

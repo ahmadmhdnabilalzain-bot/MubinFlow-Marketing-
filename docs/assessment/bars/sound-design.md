@@ -97,7 +97,7 @@ Standards (metadata or text read):
 - ITU-R BS.1770, loudness and true peak (metadata only):
   https://www.itu.int/rec/R-REC-BS.1770
 - Owner direction 58: senior social media creator "Audio & sonic
-  branding" line (docs/direction/2026-12-10-owner-direction-58.md).
+  branding" line (docs/history/chat-owner-2026-12-10-58.md).
 
 Adjacent postings read (live-event and broadcast, not post-production):
 - Coca-Cola Arena, Senior Audio Engineer:

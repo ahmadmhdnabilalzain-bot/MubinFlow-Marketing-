@@ -148,8 +148,8 @@ Playbooks (one per recurring job):
   money with a reserve; adopters without seeded posts.
 - [Listen to replies](playbooks/listen-to-replies.md): comments and
   creator posts as themes.
-- [Set a trend](playbooks/set-a-trend.md): owned formats, creator
-  collaborations, standing lanes.
+- [Set a trend](playbooks/set-a-trend.md): owned formats, standing
+  lanes.
 - [Call at the edge](playbooks/call-at-the-edge.md): a row one step
   from a rule; ride, adapt or drop; the client's ranking clause.
 

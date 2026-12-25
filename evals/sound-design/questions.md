@@ -4,35 +4,33 @@ Answer from the pack alone. Each shows the expected answer and file.
 "(expert)" marks the deepest third; "(selection)" asks which approach.
 
 ### Q1
-How is an ADR line cued, and how long may one loop be?
+How long are the fades at a cut, and what goes under a gap?
 
-Expected: three beeps one second apart, the last one second before the
-first word; loops of four to six seconds, long lines broken up.
+Expected: 5 to 20 ms; room tone, never digital silence.
 
-File: library/sound-craft/adr-session.md
+File: library/sound-craft/dialogue-premix.md
 
 ### Q2 (expert)
-Why is ADR recorded dry and close, and what is done afterwards?
+Why does clip gain beat a leveller on speech?
 
-Expected: a room recorded in cannot be removed; the original room is
-put back on the clean line, with the floor matched.
+Expected: levellers lift the room noise in pauses and change breath; clip
+gain brought the run's spread to 0.0 LU.
 
-File: library/sound-craft/adr-session.md
+File: library/sound-craft/dialogue-premix.md
 
 ### Q3
-How is the offset of an ADR line found, and what did the run read?
+Where is the high-pass set for a male and a female voice?
 
-Expected: cross-correlate the amplitude envelopes of guide and ADR;
-118 ms read 118.0 ms, 2.83 frames at 24 fps; grade A is within 3 frames.
+Expected: 80 Hz male, 100 Hz female.
 
-File: library/sound-craft/adr-session.md
+File: library/sound-craft/dialogue-premix.md
 
 ### Q4
-By how much may the floors of ADR and the scene differ?
+By how much may the noise floors of two lines in one scene differ?
 
-Expected: within 3 dB; lay the scene's room tone under the ADR.
+Expected: within 3 dB; lay the scene's room tone under every line.
 
-File: library/sound-craft/adr-session.md
+File: library/sound-craft/dialogue-premix.md
 
 ### Q5
 In what order is a dialogue premix built?

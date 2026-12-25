@@ -6,9 +6,9 @@ Verified: 2026-12-14 (Google limits re-read; S16107 to S16112)
 platform needs a new conversion, or a report shows events missing.
 **Inputs**: `measurement-plan` (events, names, UTM rules),
 `access-checklist` (tag manager, analytics, ad accounts),
-`landing-page-build` in progress; ask the ppc-specialist for the pixel
+`website-build` in progress; ask the ppc-specialist for the pixel
 IDs.
-**Output**: tracking section of the `landing-page-build` and a
+**Output**: tracking section of the `website-build` and a
 tracking test log inside the `qa-report`.
 
 ## Steps

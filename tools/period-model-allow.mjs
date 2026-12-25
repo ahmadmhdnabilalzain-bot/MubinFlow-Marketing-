@@ -9,21 +9,12 @@ export const WHY = {
     + 'regenerate: the fee model enum still lists retainer',
 };
 export const ALLOW = {
-  'skills/document-shapes/proposal.json': ['contract', ['retainer']],
   'skills/community/library/j5/code-and-report-comments.md':
     ['report', ['month-to-month']],
   'skills/copywriter/examples/bayan-website-copy.md':
     ['client', ['a-month-fee', 'fee-a-month', 'monthly-offer']],
   'skills/costing/library/m5/saas-seats-and-quotas.md':
     ['vendor', ['monthly-offer']],
-  'skills/crm-email/library/g6/wire-baraka-studio-leads.md':
-    ['vendor', ['monthly-offer']],
-  'skills/crm-email/playbooks/dm-funnels.md':
-    ['client', ['a-month-fee']],
-  'skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md':
-    ['client', ['a-month-fee', 'monthly-offer']],
-  'skills/cro-specialist/library/f5/pricing-page-tests.md':
-    ['client', ['monthly-offer']],
   'skills/ecommerce/product-feeds.md':
     ['vendor', ['monthly-offer']],
   'skills/ecommerce/sources.md':

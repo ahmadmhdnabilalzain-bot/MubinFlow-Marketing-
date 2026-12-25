@@ -34,7 +34,7 @@ Run before sending a `video-brief` to the Creative Director.
       cleared libraries.
 - [ ] Claims listed with the approver for each; the client's own expert
       approves each before the film is made.
-- [ ] Talent releases and creator permit status noted; no minors
+- [ ] Releases noted; no minors
       without guardian consent.
 - [ ] Disclosure and AI labelling planned.
 - [ ] Cut-downs and cover frame listed.

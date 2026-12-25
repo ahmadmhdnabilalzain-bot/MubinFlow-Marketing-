@@ -3,13 +3,15 @@
 // queues-and-limits.md), so every wait is an input, written with its
 // basis; a measured run replaces a figure here and nowhere else.
 import { readFileSync } from "node:fs";
+import { SONNET }
+  from './claude-pair.mjs';
 
 const limits = JSON.parse(readFileSync(new URL(
   "../../packages/queue/data/vendor-limits.json", import.meta.url),
 "utf8"));
 
 /** Anthropic's per-minute row of a tier, as the queue stores it. */
-export function modelRow(tier = "build", model = "claude-sonnet-5-6") {
+export function modelRow(tier = "build", model = SONNET) {
   const r = limits.rows.find((x) => x.model === model && x.tier === tier);
   if (!r) throw new Error(`no limit row for ${model} at ${tier}`);
   return { requests: r.requests, "input-tokens": r["input-tokens"],

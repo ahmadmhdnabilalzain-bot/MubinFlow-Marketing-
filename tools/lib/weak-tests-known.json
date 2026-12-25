@@ -124,9 +124,6 @@
  "packages/client-sdk/tests/drift.test.ts": [
   "loop-only:4bbcf7e9d6"
  ],
- "packages/connect-crm/tests/klaviyo.test.ts": [
-  "every:a76cec02af"
- ],
  "packages/connect-snapchat/tests/link.test.ts": [
   "every:7b5645d6f9"
  ],
@@ -135,9 +132,6 @@
  ],
  "packages/connect-tiktok/tests/ads-write.test.ts": [
   "loop-only:62b0d341c2"
- ],
- "packages/connect-whatsapp/tests/proof.test.ts": [
-  "every:9ae223a666"
  ],
  "packages/connect-wordpress/tests/rollback.test.ts": [
   "every:a48f5d5918"
@@ -655,9 +649,6 @@
  ],
  "packages/site-audit/tests/browser.test.ts": [
   "every:eba35c6b51"
- ],
- "packages/site-audit/tests/seo-checks.test.ts": [
-  "loop-only:381841fb5e"
  ],
  "packages/site-booking/tests/hours.test.ts": [
   "every:12b72c4a34"
@@ -1202,10 +1193,6 @@
   "loop-only:1621638717",
   "loop-only:2670a35f9f"
  ],
- "tools/landed-m14.test.mjs": [
-  "loop-only:b6b5fd39bb",
-  "loop-only:bb75f0585b"
- ],
  "tools/landed-m4.test.mjs": [
   "every:cee9119997"
  ],
@@ -1223,7 +1210,6 @@
   "loop-only:f9253e201c"
  ],
  "tools/landed-org-7.test.mjs": [
-  "source-search:4e1000fab9",
   "loop-only:0dadb97adc"
  ],
  "tools/landed-project-manager.test.mjs": [

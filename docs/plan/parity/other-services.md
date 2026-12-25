@@ -46,16 +46,12 @@ vowels.ae, aimstyle. Evidence of each id is in its block under the table.
 | L09 | Colour and type spec files | BUILT | none |
 | L10 | Print business cards, front, back | BUILT | none |
 | L11 | Letterhead, invoice, forms | BUILT | none |
-| L12 | Company profile, presentation | BUILT | none |
+| L12 | Presentation | BUILT | none |
 | L13 | Social profile pictures | BUILT | none |
-| L14 | Social covers sized per network | BUILT | none |
 | L15 | Branded social post templates | BARRED | none (4tj) |
 | L16 | Email signature | BUILT | none |
 | L17 | Branded video-call background | BUILT | none |
 | L18 | Mock-up scenes: card, bag, shirt | UNREACHED | parity-logo-mockups |
-| L19 | Packaging and label design | OUT (4wy) | parity-logo-packaging |
-| L20 | Positioning and name shortlist | OUT (4wy) | parity-logo-naming |
-| L21 | Signage and vehicle artwork | MISSING | parity-logo-signage |
 | L22 | Digital card page, QR, vCard, NFC | BUILT | none |
 | L23 | Apple and Google Wallet pass | MISSING | parity-wallet-pass, OWNER |
 | L24 | Scan a paper card into a contact | MISSING | none, OWNER |
@@ -65,7 +61,6 @@ vowels.ae, aimstyle. Evidence of each id is in its block under the table.
 | L28 | One brand to every person's card | BUILT | none |
 | L29 | Arabic and English identity, joined | BUILT | none |
 | L30 | CMYK, bleed, trim, spot colour | BUILT | none |
-| L31 | Rebrand pack (old to new mapping) | OUT (4wy) | parity-logo-naming |
 | L32 | Interior and spatial design | MISSING | none, scope |
 
 Totals: 32 techniques (19 BUILT, 1 UNREACHED, 9 MISSING, 2 BARRED,
@@ -86,9 +81,9 @@ Totals: 32 techniques (19 BUILT, 1 UNREACHED, 9 MISSING, 2 BARRED,
   sell." The rival rows `experience` are exceptions.
 - L07: LEDGER 4qr: "two revision rounds and no more". Rivals' unlimited
   edits are a price offer; we stay at two rounds.
-- L13, L14, L17: `packages/brand-kit/src/social.ts`, `covers.ts`
+- L13, L17: `packages/brand-kit/src/social.ts`, `covers.ts`
   (virtual background too), tests `covers.test.ts`, `cover-photo.test.ts`.
-  Stale text: the logo rows still say covers and EPS are not in the zip.
+  Stale text: the logo rows still say EPS is not in the zip.
 - L15: LEDGER 4tj ("no ready made sites ... we tailor designs"); the
   validator names 4tj as the only template exception
   (`tools/lib/rival-gaps.mjs` `EXCEPTIONS_4TJ`). Posts are the social
@@ -102,16 +97,6 @@ Totals: 32 techniques (19 BUILT, 1 UNREACHED, 9 MISSING, 2 BARRED,
   or `tools/lib` calls it for a logo (grep of `logo-*.ts`, brand-kit and
   business-kit finds no `mockup`). Matrix text "no code renders a scene" is
   stale; the true gap is reach.
-- L19: no code for labels, boxes or dielines (`packaging` row of the brand
-  matrix: code 0). LEDGER 4so lists only domains, hosting, non-UAE markets
-  and UGC as exceptions, so packaging is not excepted.
-- L20, L31: `skills/marketing-strategist`, `skills/logo-designer` hold
-  method; the order has no step that makes a written positioning page or a
-  name shortlist, and no old-to-new rebrand map. Rival rows say "we do none
-  of these in the logo order".
-- L21: signage artwork is the print half of marrow.red "spatial design";
-  `packages/brand-kit/src/print-vector.ts` can write the flats, nothing
-  lays a sign or a vehicle.
 - L23: `org/brand-matrix.json` `wallet-pass` gap: a pass must be signed with
   the client's Pass Type ID certificate and a Google Wallet issuer account;
   we hold neither and may not open accounts or spend. OWNER.
@@ -136,27 +121,6 @@ stay disjoint. About 2 to 3 hours each.
   the job's image cap, the logo appears in each scene, Arabic keeps right
   to left. Free proof: render the four scenes in local Chromium for a made-up
   brand and file them in `docs/verification/parity-logo-mockups.txt`.
-- **parity-logo-packaging** (L19). Creates `packages/brand-kit/src/
-  packaging.ts` (a product label and a carton sleeve as vector flats with
-  bleed, cut and fold lines, from the kit's lockups and Arabic text) and
-  `tests/packaging.test.ts`. Path: kit, folder `packaging/`, PDF and SVG.
-  Test: the dieline dimensions match the stated carton, bleed 3 mm,
-  preflight passes (`print-preflight.ts`). Free proof: two flats and the
-  preflight report, filed.
-- **parity-logo-naming** (L20, L31). Creates `packages/worker-service/src/
-  logo-naming.ts` (one agent step: positioning page and a 10-name
-  shortlist in English and Arabic, no domain checks or sales, 4rz) and
-  `tests/logo-naming.test.ts`; changes `packages/worker-service/src/
-  logo-order.ts` (one step line) and `logo-standin.ts` (zip folder
-  `strategy/`). Rebrand: when the brief names an old mark, one page maps
-  old to new. Test: the step is skipped without a brief line, the words
-  pass the owner terms gate, both languages. Free proof: one order run on
-  fakes through the step loop; file the two pages.
-- **parity-logo-signage** (L21). Creates `packages/brand-kit/src/signage.ts`
-  (fascia sign, a-frame, door vinyl and van side as scaled vector flats
-  with real-size notes) and `tests/signage.test.ts`. Path: kit folder
-  `signage/`. Test: each flat keeps the logo's clear space and the stated
-  scale. Free proof: four flats and their preflight report.
 - **parity-wallet-pass** (L23). Creates `packages/business-kit/src/
   wallet-pass.ts` (Apple `pass.json` and manifest, Google class and object
   JSON, signing through a port that stays empty here) and `tests/
@@ -186,10 +150,6 @@ ads management order (`packages/worker-service/src/ads-*.ts`).
 | C10 | White-label approval dashboard | BUILT | none |
 | C11 | Preflight before launch | BUILT | none |
 | C12 | Social commerce, shop feed | BUILT | none |
-| C13 | Live shopping event | MISSING | none, scope |
-| C14 | Creators and influencer programmes | BARRED | none (4so, 4rw) |
-| C15 | Talent representation | BARRED | none (4so) |
-| C16 | Earned media and PR | MISSING | none, OWNER |
 | C17 | Follower growth add-on | MISSING | none, OWNER |
 | C18 | Multi-platform scheduling | BUILT | none (4uo) |
 
@@ -208,15 +168,6 @@ ads management order (`packages/worker-service/src/ads-*.ts`).
 - C06 to C12: rows closed with proof 20 December: `rv-ads-roi`,
   `gu-ads-replies`, `rv-ads-listen`, `rv-ads-crisis`, `rv-ads-dashboard`
   (not yet linked from the platform), `rv-ads-preflight`, `rv-ads-commerce`.
-- C13: the shop feed is built; hosting a live shopping stream is not, and
-  no rule says whether it is ours. Scope question for the lead.
-- C14: LEDGER 4so: the only exceptions are "UGC, influencer and photo or
-  video shoots until enough talent is registered (4rw)". Rows
-  `cap-creators-influencers` are exceptions.
-- C15: matrix row `talent-representation`: "Represents people; outside what
-  we sell"; falls under the same 4so influencer exception.
-- C16: matrix row `earned-media-pr`: no public relations agent in the 31;
-  contacts real press, so it is the owner's call.
 - C17: row `99dollarsocial.cap-growth-addon`, open, owner:lawful-growth.
 - C18: `schedule-order.ts`, `piece-post`; rows `cap-multi-platform-
   scheduling` building (4uo).
@@ -348,10 +299,9 @@ Rivals: seosherpa, ayrank, digitalgravity, seotechexperts, mutant.
 
 1. L23 wallet passes: client certificate or issuer account, spend.
 2. L24 to L26 scan, card analytics, enrichment: data basis, contact, spend.
-3. C13 live shopping and C16 PR: in scope or not.
-4. C17 follower growth: a lawful method.
-5. S14 live asks: ChatGPT and Perplexity access, Arabic engine rule 4mn.
-6. L32 interiors: out of the marketing module.
+3. C17 follower growth: a lawful method.
+4. S14 live asks: ChatGPT and Perplexity access, Arabic engine rule 4mn.
+5. L32 interiors: out of the marketing module.
 
 ## Hand-off
 

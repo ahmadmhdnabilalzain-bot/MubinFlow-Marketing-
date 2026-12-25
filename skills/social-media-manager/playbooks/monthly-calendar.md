@@ -120,8 +120,6 @@ to comments and DMs belong to the ads management service, not here.
 - A launch month: use the [launch sequence](
   ../frameworks/launch-sequence.md); counts, dates and gates go in the
   same grid.
-- An event weekend: use the [live playbook](live-and-event-coverage.md)
-  run of show; banked items are rows with a release.
 
 ## Goal-backward planning
 

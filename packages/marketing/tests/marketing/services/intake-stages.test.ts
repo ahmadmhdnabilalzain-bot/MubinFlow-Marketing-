@@ -38,7 +38,7 @@ async function whole(s: MarketingIntakeService, over: object = {},
   const rig = await chatRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
-  // the chat of a service keeps its own key (LEDGER 4rw, 4rk)
+  // the chat of a service keeps its own key (LEDGER 5di, 4rk)
   const ref = marketingChatRef(CLIENT, s);
   const r = await rig.chat.reply(ref, said);
   if (!r.ok) throw new Error(r.message);

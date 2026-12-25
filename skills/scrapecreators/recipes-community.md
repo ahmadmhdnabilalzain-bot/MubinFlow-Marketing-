@@ -70,15 +70,6 @@ line of its own captions. The 148 is a sample, not the audience.
    (health, finance), a viral complaint, a legal threat. The agent
    never answers from a read.
 
-## Recipe 5: creator comment health
-
-Advice only: not a service we sell. For influencer vetting:
-sample 100 comments across five posts; share
-that are generic ("nice", emoji only) and repeated across posts;
-distinct commenters. A high generic share is a lead, not proof of
-fake engagement [judgment]. Do not use audience age or gender
-detection (terms-and-privacy.md).
-
 ## Handling people's data
 
 - Keep username, comment text, date and post id only as long as the

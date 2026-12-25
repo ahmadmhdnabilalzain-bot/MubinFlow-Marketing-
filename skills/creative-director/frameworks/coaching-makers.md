@@ -14,9 +14,6 @@ slip: fix it in the `review-decision` and move on.
   generation specialist, film editor. They read their own pack and your
   brief; they do not
   remember the last round unless the record carries it.
-- Human makers you advise a client on: freelancers, studios, creators
-  and talent, advice only
-  ([vendors and talent](freelancers-studios-talent.md)).
 - You cannot edit another role's pack or its tools. You coach through
   what you can write: the brief, the standard, the exemplar, the
   `review-decision` and the fault log below. A fault that survives

@@ -32,7 +32,7 @@ describe("the agent of a service", () => {
   it("is shown its own set, and may record only its own fields",
     async () => {
       const seen: SessionRequest[] = [];
-      const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      const agent = runnerIntakeAgent({ root: ROOT,
         limits: LIMITS, session: spy(seen, "reply", { say: "Hi" }) },
       newStats());
       await agent({ state: st("organic-social", { contact: { value: "x",
@@ -59,7 +59,7 @@ describe("the agent of a service", () => {
 describe("a handle in the reply", () => {
   it("is taken as a handle with its platform, not as an address",
     async () => {
-      const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      const agent = runnerIntakeAgent({ root: ROOT,
         limits: LIMITS, session: spy([], "reply", { say: "Noted",
           benchmarks: [{ handle: "@a.b", platform: "instagram",
             like: "calm" }] }) }, newStats());
@@ -80,7 +80,7 @@ describe("the rules", () => {
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
-      expect(stagedChatRules("conversion")).not.toMatch(
+      expect(stagedChatRules("logo-identity")).not.toMatch(
         /has a website and its address/);
     });
   it("never ask a third time: a recommended answer is taken", () => {
@@ -99,7 +99,7 @@ describe("the rules", () => {
   });
   it("reach the reviewer's run", async () => {
     const seen: SessionRequest[] = [];
-    const rv = runnerIntakeReviewer({ root: ROOT, model: "m",
+    const rv = runnerIntakeReviewer({ root: ROOT,
       limits: LIMITS, session: spy(seen, "verdict", { enough: true,
         gaps: [] }) });
     await rv({ service: "logo-identity", scenario: "new", floor: {},

@@ -40,7 +40,7 @@
       "dir": "skills/social-media-manager/playbooks",
       "file": "platform-whatsapp.md",
       "text": [
-        "sit in the community manager's WhatsApp pric"
+        "sit in the community pack's WhatsApp pricing"
       ],
       "services": ["social-content"],
       "reason": "hand-off to another role, no how-to taught"
@@ -49,7 +49,7 @@
       "dir": "skills/social-media-manager/playbooks",
       "file": "scheduling-service.md",
       "text": [
-        "- No email marketing and no replies to comme"
+        "- No mail campaigns and no replies to comme"
       ],
       "services": ["social-content"],
       "reason": "states the 4uo split: replies are the ads service's"
@@ -67,7 +67,6 @@
       "dir": "skills/social-media-manager",
       "file": "SKILL.md",
       "text": [
-        "(the Community Manager's, with `community-ru",
         "- [Community management](playbooks/community"
       ],
       "services": ["social-content"],
@@ -102,7 +101,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "UAE working-week guidance for any dated plan"
@@ -117,7 +116,7 @@
         "logo-and-identity",
         "seo-geo",
         "social-campaigns",
-        "ugc-photo-video",
+        "pictures-and-video",
         "website"
       ],
       "reason": "UAE working-week guidance for any dated plan"
@@ -128,7 +127,7 @@
       "text": [
         "- **Reply to a comment or question.** Reuses"
       ],
-      "services": ["social-content", "ugc-photo-video", "website"],
+      "services": ["social-content", "pictures-and-video", "website"],
       "reason": "video format idea built on a viewer question"
     },
     {
@@ -137,7 +136,7 @@
       "text": [
         "Trial reels need a follower minimum, and sch"
       ],
-      "services": ["social-campaigns", "ugc-photo-video", "website"],
+      "services": ["social-campaigns", "pictures-and-video", "website"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -146,7 +145,7 @@
       "text": [
         "- Auto-post bug sends the wrong language to"
       ],
-      "services": ["social-campaigns", "ugc-photo-video", "website"],
+      "services": ["social-campaigns", "pictures-and-video", "website"],
       "reason": "unrelated: feed, playlist, code or calendar schedule"
     },
     {
@@ -155,7 +154,7 @@
       "text": [
         "calendar is a standing release for a schedul"
       ],
-      "services": ["social-campaigns", "ugc-photo-video", "website"],
+      "services": ["social-campaigns", "pictures-and-video", "website"],
       "reason": "platform feature fact, not a how-to"
     },
     {

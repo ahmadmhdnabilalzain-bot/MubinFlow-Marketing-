@@ -1,6 +1,6 @@
 // Agency items: work items rebuilt from the task log, and the audit
 // trail's release marks. Source read (2026-12-10): the `flow-metrics`
-// framework and the `ops-review` template of this repository (the
+// framework of this repository (the
 // log extract: created, started, review in, done, rework). The task
 // log of `contract` fixes the states and the Gulf time form
 // `YYYY-MM-DD HH:mm`; the audit trail of `marketing` fixes the entry

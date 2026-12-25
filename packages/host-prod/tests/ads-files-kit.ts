@@ -9,7 +9,7 @@ import { marketingIntakeAdMedia } from
 import type { ProdHost } from "../src/build";
 
 let made: { png: Uint8Array; mp4: Uint8Array } | undefined;
-const files = () => made ??= (() => {
+export const adFileBytes = () => made ??= (() => {
   const dir = mkdtempSync(path.join(tmpdir(), "ad-kit-"));
   const make = (name: string, ...args: string[]) => {
     const out = path.join(dir, name);
@@ -38,8 +38,8 @@ export async function giveWebsite(h: Pick<ProdHost, "ports">,
  * and the client has a website. */
 export async function giveAdFiles(h: Pick<ProdHost, "ports">,
   client: string) {
-  for (const [extension, bytes] of [["mp4", files().mp4],
-    ["png", files().png]] as const) {
+  for (const [extension, bytes] of [["mp4", adFileBytes().mp4],
+    ["png", adFileBytes().png]] as const) {
     const put = await h.ports.files.put(client, { purpose: "media",
       extension, bytes });
     if (!put.ok) throw new Error(put.message);

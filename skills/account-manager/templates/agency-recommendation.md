@@ -1,10 +1,10 @@
 # Template: agency-recommendation
 
 Artifact id `agency-recommendation`. Made by the account-manager, after
-`cost-model` is signed. One reviewer: marketing-strategist. Signed by
+the chosen assessments are signed. One reviewer: marketing-strategist. Signed by
 the managing-director; then the client reads it, chooses a package
 and pays on the order page (the one acceptance). Built from the signed
-`client-brief`, `research-dossier`, `cost-model`, strategy, calendar
+`client-brief`, `research-dossier`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (12 and 24
 pieces, each at the price tool's figure or `price not set yet`, no VAT
@@ -20,12 +20,10 @@ by the client: plain words. No result is guaranteed.
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: `client-brief` v<n>; `research-dossier` v<n>;
-  `assessment-social` v<n>; `assessment-copy` v<n>;
-  `assessment-design` v<n>; `assessment-arabic` v<n>;
-  `assessment-search` v<n>; `assessment-paid` v<n>;
-  `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
-  `assessment-website` v<n>
+- Built from: `client-brief` v<n>, `research-dossier` v<n>, `assessment-social`
+  v<n>, `assessment-copy` v<n>, `assessment-design` v<n>, `assessment-arabic`
+  v<n>, `assessment-search` v<n>, `assessment-paid` v<n>, `assessment-website`
+  v<n>
 - Reviews: `marketing-strategist`: agree | change | object, <date>
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 - Client choice: <name and role>, <YYYY-MM-DD>, "Package chosen: 16 | 30 |

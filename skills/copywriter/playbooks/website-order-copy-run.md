@@ -17,7 +17,7 @@ leaves the desk. One landing page only: use
 
 ## Inputs
 
-- The `creative-brief`, the sitemap or `landing-page-spec`, the
+- The `creative-brief`, the sitemap, the
   [message house](../library/g2/message-house.md), the claims log,
   the `keyword-map`, and the languages the client chose when asked
   (LEDGER 5bf); one beyond English and Arabic is marked "not
@@ -94,7 +94,7 @@ source ([UX writing](../frameworks/ux-writing-and-content-design.md)).
   client asked for one (4rh, 5bf).
 - **SEO specialist**: the search-elements table and the term map.
 - **Conversion Specialist**: the first screens, CTA ladder and form strings,
-  for their audit and test plan.
+  for their audit.
 - **Designer and web developer**: the deck, with counts and wrap
   rules; direction and language attributes are theirs.
 - **Creative Director**: the deck with the self-check and claims log.

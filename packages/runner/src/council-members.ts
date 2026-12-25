@@ -1,8 +1,8 @@
-// The council's seats (LEDGER 4ly, 4db, 4na, 4nb): every seat is
-// Claude, on an agent that reads its packs: the creative director on
-// Opus (the model of org/runtime.json), the strategist and the web
-// developer (with the web) on Sonnet. The models differ, so the council
-// keeps a second opinion. No cheap model sits;
+// The council's seats (LEDGER 4ly, 4db, 4na, 4nb, 5dh): every seat is
+// Claude, on an agent that reads its packs: the creative director, the
+// strategist and the web developer (with the web). An agent has one model
+// everywhere, so each seat takes its own from org/runtime.json; they
+// differ, so the council keeps a second opinion. No cheap model sits;
 // `marketingCheckCouncilSeats` refuses a list that has one. Every
 // question and answer can be filed under `dir`.
 import fs from "node:fs";
@@ -20,12 +20,12 @@ import { marketingMeteredSeat } from "./floor-seats";
 export type MarketingCouncilSeatsConfig = { root: string; dir?: string;
   service?: string };
 
-/** The creative director's model, as org/runtime.json gives it. */
-function directorModel(root: string): string {
+/** The agent's model, as org/runtime.json gives it. */
+function modelOf(root: string, agent: string): string {
   const rt = JSON.parse(fs.readFileSync(path.join(root, "org",
     "runtime.json"), "utf8")) as { models: Record<string, string> };
-  const m = rt.models["creative-director"];
-  if (m === undefined) throw new Error("no creative-director model");
+  const m = rt.models[agent];
+  if (m === undefined) throw new Error(`no ${agent} model`);
   return m;
 }
 
@@ -75,9 +75,10 @@ export function marketingCouncilMembers(job: string,
   }
   // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
   // under the job, the step `council` and the seat's agent as its role
-  const claude = (id: string, agent: string, model = "claude-sonnet-5-6") =>
+  const claude = (agent: string) =>
     metered(job, agent, marketingClaudeCouncilMember({
-    id, agent: agent as never, model, root: c.root,
+    id: agent, agent: agent as never, model: modelOf(c.root, agent),
+    root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
     maxSeconds: 150, perPhaseLimits: true,
@@ -87,12 +88,8 @@ export function marketingCouncilMembers(job: string,
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
           + "the agent file]" } : e)}\n`) }) }),
     c.service);
-  const seats = [
-    claude("claude-opus-creative-director", "creative-director",
-      directorModel(c.root)),
-    claude("claude-sonnet", "marketing-strategist"),
-    claude("claude-sonnet-web", "web-developer"),
-  ];
+  const seats = ["creative-director", "marketing-strategist",
+    "web-developer"].map(claude);
   marketingCheckCouncilSeats(seats);
   return seats.map((m) => filed(m, dir));
 }

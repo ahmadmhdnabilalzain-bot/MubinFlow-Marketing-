@@ -66,21 +66,19 @@ within 0.5 LU of the control, with a variant table of what changed.
 File: `variants-and-sound-off.md`
 
 ### Q66
-What does the pack say about rhythm figures in a long piece?
+What does the pack say about rhythm figures in a long video?
 
-Expected answer: They are a floor for change, not a call for
-interruptions; do not add cuts or zooms to reach them where the content
-holds the viewer; a shot of 20 s or more can be right. [judgment]
-File: `long-form.md`
+Expected answer: They are a floor for change, not a call for interruptions;
+do not add cuts or zooms only to reach them where the content holds the
+viewer.
+File: `rhythm-by-format.md`
 
 ### Q67
-How do you fix a dense stretch in a long interview?
+Where does attention drop in a long video, and what goes there?
 
-Expected answer: Count new ideas per minute; cut the least necessary idea or
-give it its own chapter, add an example or picture after about 90 s of
-explanation, and place a lighter passage between dense ones; do not speed
-the speech up. [judgment]
-File: `long-form.md`
+Expected answer: After the intro, after each chapter heading, the first long
+explanation and an ad slot; place the strongest material just after each.
+File: `rhythm-by-format.md`
 
 ### Q68
 A narration line says "our two-person roastery". The stock shows a large

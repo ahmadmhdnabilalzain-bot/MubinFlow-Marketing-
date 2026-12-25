@@ -75,8 +75,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   caption from the sheet alone.
 - Measured by: the Arabic gate (4me) and taste lint.
 - Pass line: 3 of 3 readers pick the second writer's caption as the brand's from
-  a set of three; lint finds zero tells. Reference: the Mailchimp and GOV.UK
-  published voice guides, technique only.
+  a set of three; lint finds zero tells. Reference: the GOV.UK
+  published voice guide, technique only.
 - Taught in: playbooks/brand-voice-and-messaging.md (voice sheet),
   frameworks/british-house-style.md, frameworks/opening-situation.md
   (restore a real voice), playbooks/mentoring-and-editing-writers.md
@@ -191,8 +191,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   and the NN/g web writing studies.
 - Taught in: playbooks/seo-article.md, playbooks/landing-page-copy.md,
   frameworks/writing-for-search-and-ai.md,
-  frameworks/social-search-words.md,
-  playbooks/long-form-and-podcast-scripts.md
+  frameworks/social-search-words.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/seo-article.md,
   skills/copywriter/frameworks/writing-for-search-and-ai.md,
@@ -206,19 +205,19 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 - Mastery: copy written for the ear and the screen: breath, beat, a hook inside
   two seconds, captions that match.
-- Proof task: write a 30-second reel script and a radio spot and read both aloud
+- Proof task: write a 30-second reel script and a story script and read both
+  aloud
   against a timer.
 - Measured by: the script's timing read aloud and the arabic compare of script
   against a transcript.
 - Pass line: read time within 5 percent of the slot; the transcript of a spoken
-  take differs from the script in zero protected words. Reference: the BBC and
-  radio-centre published script practice.
-- Taught in: playbooks/video-and-reel-scripts.md, playbooks/creator-scripts.md,
+  take differs from the script in zero protected words. Reference: the BBC
+  published script practice.
+- Taught in: playbooks/video-and-reel-scripts.md,
   playbooks/founder-led-scripts.md, playbooks/radio-copy.md,
   frameworks/writing-for-screen.md, frameworks/verbal-hooks-retention.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/video-and-reel-scripts.md,
-  skills/copywriter/playbooks/radio-copy.md,
   skills/copywriter/frameworks/writing-for-screen.md,
   packages/engine/src/marketing/arabic-compare.ts
 - Gap: no timing tool for read time against a slot. Compare needs a transcript
@@ -231,14 +230,12 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   truth; we write and send no email or WhatsApp campaign (4uf).
 - Proof task: write the order-ready and change-asked mails for the rimal
   order and run them through the claims gate.
-- Measured by: preflight claims tests and the email size check.
+- Measured by: preflight claims tests.
 - Pass line: zero held claims left; each subject matches its body; zero
   marketing content in a service mail.
-- Taught in: playbooks/email-and-whatsapp.md
+- Taught in: no pack file
 - State: partly built
-- Backed by: skills/copywriter/playbooks/email-and-whatsapp.md,
-  packages/engine/src/marketing/preflight-claims.ts,
-  packages/delivery-profiles/src/email-check.ts
+- Backed by: packages/engine/src/marketing/preflight-claims.ts
 - Gap: the playbook and the rimal Ramadan email example write campaigns, a
   service we do not sell; no service-mail set has been written.
 

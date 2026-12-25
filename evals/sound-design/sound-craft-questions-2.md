@@ -27,22 +27,6 @@ push the true peak over TP; it needs the four measured values.
 
 File: library/sound-craft/audio-open-tools.md
 
-### Q28
-What does a mono file read against the same signal as dual-mono stereo?
-
-Expected: 3.0 LU lower (-22.1 against -19.1 LUFS); loudnorm dual_mono.
-
-File: library/sound-craft/podcast-and-audiobook-chain.md
-
-### Q29 (selection)
-A mono one-voice show, a music-led show and an Atmos master: which
-format fits each?
-
-Expected: mono MP3 for the one-voice show; stereo for the music-led
-show; an ADM BWF or IMF with binaural modes only if the platform asks.
-
-File: library/sound-craft/podcast-and-audiobook-chain.md
-
 ### Q30
 How many channels does a 7.1.2 bed and its objects give in the guide
 read, and where is loudness measured?
@@ -67,14 +51,6 @@ Expected: +6.0 dB over one channel (two ears, three uncorrelated
 sources per ear), true peak -6.6 dBTP on the run; measure every fold.
 
 File: library/sound-craft/atmos-binaural-and-downmix.md
-
-### Q33
-Which cinema reference figure is in the pack, and is it confirmed?
-
-Expected: -20 dBFS RMS pink noise per screen channel at 85 dBC; not
-confirmed (the standard is paywalled); a -27 dBFS voice is about 78 dBC.
-
-File: library/sound-craft/cinema-calibration.md
 
 ### Q34 (expert)
 Where do the loudness fields sit in a bext chunk, and how are they

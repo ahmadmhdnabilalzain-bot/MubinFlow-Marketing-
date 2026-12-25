@@ -38,14 +38,14 @@ framework.
    (new order). Prepared, stopped: the senior agent on the org chart
    releases it (4qp). Done when the client confirms receipt and opens
    a file.
-8. Close the job record and send the `service-update` closing line.
+8. Close the job record and send the client update closing line.
    Done when the record shows delivered and the revision used.
 
 ## Logo package: after the client confirms the logo
 
 The logo package is the logo plus the full identity (fonts, colours
 and a short guide), business cards, email signatures, the letterhead,
-the presentation and the company stamp (4hm, 4ht, 4hu, 4rw, 5dj). The
+the presentation and the company stamp (4hm, 4ht, 4hu, 5di, 5dj). The
 logo comes first. Once the client confirms the logo and the files are
 handed over, your job goes on
 to the cards, email signatures, letterhead, presentation and stamp

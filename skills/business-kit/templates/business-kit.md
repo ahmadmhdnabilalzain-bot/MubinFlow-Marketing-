@@ -24,8 +24,8 @@ brand guidelines and the signed logo.
   reader, and the default it leaves, with the reason
 
 ## Items
-- One row per item (card, letterhead, envelope, slip, signature, deck,
-  brochure, template): item, edition (english, arabic or both), size,
+- One row per item (card, letterhead, signature, deck,
+  template): item, edition (english, arabic or both), size,
   quantity; at least one row
 
 ## Proofs

@@ -21,11 +21,6 @@ export type MarketingBillingCode =
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked
   | "not-found"
-  | "no-hold" // this provider cannot hold a payment (4nq)
-  | "too-long" // the deadline is not sooner than the hold ends
-  | "not-open" // the request is not open to a creator
-  | "already-taken" // another creator took it first
-  | "creator-banned" // the creator is banned (4gb)
   | "no-paid-record" // no sealed record of what the client paid for
   | "paid-record-changed" // the order no longer matches what was paid
   | "bad-signature" | "bad-event" | "unknown-charge"

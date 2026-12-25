@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1c02ccc11f",
+   "hash":"h4d3b1972f4",
    "tags":[
    "read","file","film","command","platform","ffmpeg","loudness","needs"
   ],"sections":[
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "alpha-and-sequences.md",
-   "hash":"081734b2c7",
+   "hash":"h081734b2c7",
    "tags":[
    "alpha","format","overlay","webm","card","ffmpeg","prores","colour"
   ],"sections":[
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "analysis-ffprobe.md",
-   "hash":"9cb346c8a4",
+   "hash":"h9cb346c8a4",
    "tags":[
    "streams","show","reading","rate","file","json","frames","ffprobe"
   ],"sections":[
@@ -51,7 +51,7 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"be73deb7e6",
+   "hash":"hbe73deb7e6",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
@@ -69,7 +69,7 @@
   ]},
   {"file":
    "analysis-quality-metrics.md",
-   "hash":"76ad293c62",
+   "hash":"h76ad293c62",
    "tags":[
    "ssim","psnr","frame","vmaf","encode","ffmpeg","libvmaf","mean"
   ],"sections":[
@@ -85,7 +85,7 @@
   ]},
   {"file":
    "arabic-captions-libass.md",
-   "hash":"1d9dc9db28",
+   "hash":"h1d9dc9db28",
    "tags":[
    "arabic","line","fonts","captions","libass","ffmpeg","test","text"
   ],"sections":[
@@ -101,9 +101,9 @@
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
-   "hash":"e261871f89",
+   "hash":"hfd203d0b10",
    "tags":[
-   "opus","rates","stereo","file","channel","audio","layouts","ffmpeg"
+   "rates","opus","stereo","channel","audio","file","layouts","ffmpeg"
   ],"sections":[
    [1,1,"Audio codecs, layouts and sample rates"],
    [9,2,"Defaults"],
@@ -113,12 +113,12 @@
    [79,2,"Channel layouts"],
    [95,2,"Audio-only checks"],
    [109,2,"Decision rules"],
-   [118,2,"Advanced: codec choice by measurement (2026-12-14)"],
-   [141,2,"Choosing"]
+   [117,2,"Advanced: codec choice by measurement (2026-12-14)"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "audio-loudness.md",
-   "hash":"2d6fddc43d",
+   "hash":"h2d6fddc43d",
    "tags":[
    "target","measuring","file","true","loudnorm","dynamic","peak","input"
   ],"sections":[
@@ -135,7 +135,7 @@
   ]},
   {"file":
    "audio-mixing-and-ducking.md",
-   "hash":"9c182ec86a",
+   "hash":"h9c182ec86a",
    "tags":[
    "ducking","voice","levels","amix","channel","ffmpeg","mono","music"
   ],"sections":[
@@ -150,7 +150,7 @@
   ]},
   {"file":
    "colour-conversion-and-tonemap.md",
-   "hash":"f5af45afc3",
+   "hash":"hf5af45afc3",
    "tags":[
    "color","bt709","tags","primaries","converting","zscale","clip",
    "colorspace"
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "colour-tags-and-range.md",
-   "hash":"2c61c263f4",
+   "hash":"h2c61c263f4",
    "tags":[
    "range","tags","color","bt709","file","primaries","converting","full"
   ],"sections":[
@@ -183,7 +183,7 @@
   ]},
   {"file":
    "command-anatomy.md",
-   "hash":"c3df698814",
+   "hash":"hc3df698814",
    "tags":[
    "ffmpeg","output","input","progress","read","file","option","options"
   ],"sections":[
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "cutting-and-stream-copy.md",
-   "hash":"165bca2a72",
+   "hash":"h165bca2a72",
    "tags":[
    "copy","starts","file","frames","lists","reads","time","re-encode"
   ],"sections":[
@@ -217,7 +217,7 @@
   ]},
   {"file":
    "encoding-h264.md",
-   "hash":"6ebf2b8553",
+   "hash":"h6ebf2b8553",
    "tags":[
    "preset","size","file","default","grain","medium","tune","film"
   ],"sections":[
@@ -236,7 +236,7 @@
   ]},
   {"file":
    "encoding-h265.md",
-   "hash":"1d95cfac6b",
+   "hash":"h1d95cfac6b",
    "tags":[
    "hevc","hvc1","file","x265","masters","medium","preset","color"
   ],"sections":[
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "encoding-prores-and-masters.md",
-   "hash":"aeaa197a49",
+   "hash":"haeaa197a49",
    "tags":[
    "prores","masters","alpha","ffv1","frame","rate","vendor","ffmpeg"
   ],"sections":[
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "encoding-vp9-av1.md",
-   "hash":"0d7e2f690e",
+   "hash":"h0d7e2f690e",
    "tags":[
    "webm","preset","alpha","default","ffmpeg","file","libvpx-vp9",
    "stream"
@@ -285,7 +285,7 @@
   ]},
   {"file":
    "filtergraphs.md",
-   "hash":"098a16318b",
+   "hash":"h098a16318b",
    "tags":[
    "filter","graph","complex","ffmpeg","output","files","scale","script"
   ],"sections":[
@@ -301,7 +301,7 @@
   ]},
   {"file":
    "frame-rate-conversion.md",
-   "hash":"4047ef124f",
+   "hash":"h4047ef124f",
    "tags":[
    "frames","rate","slow","film","motion","source","drop","judgment"
   ],"sections":[
@@ -319,7 +319,7 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"6597aec629",
+   "hash":"h10f0fc004d",
    "tags":[
    "webp","avif","still","animated","looping","palette","dither","ffmpeg"
   ],"sections":[
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "hardware-encoders-and-licence.md",
-   "hash":"208b0696f2",
+   "hash":"h208b0696f2",
    "tags":[
    "nvenc","build","encoders","hardware","ffmpeg","h264","licence","rule"
   ],"sections":[
@@ -350,7 +350,7 @@
   ]},
   {"file":
    "headless-at-scale.md",
-   "hash":"8560ef9ca5",
+   "hash":"h8560ef9ca5",
    "tags":[
    "ffmpeg","thread","file","exit","jobs","nostdin","same","core"
   ],"sections":[
@@ -368,7 +368,7 @@
   ]},
   {"file":
    "joining-concat.md",
-   "hash":"b2fdc7d0b2",
+   "hash":"hb2fdc7d0b2",
    "tags":[
    "joining","concat","files","duration","demuxer","filter","audio",
    "copy"
@@ -384,7 +384,7 @@
   ]},
   {"file":
    "judging-an-ffmpeg-output.md",
-   "hash":"0cd2165402",
+   "hash":"h0cd2165402",
    "tags":[
    "check","file","frame","judging","measures","rate","agent","arabic"
   ],"sections":[
@@ -398,7 +398,7 @@
   ]},
   {"file":
    "overlays-and-logos.md",
-   "hash":"774ff52615",
+   "hash":"h774ff52615",
    "tags":[
    "logos","overlays","frame","alpha","fade","areas","copy","ffmpeg"
   ],"sections":[
@@ -413,7 +413,7 @@
   ]},
   {"file":
    "pixel-formats-profiles-faststart.md",
-   "hash":"3e9bde1f15",
+   "hash":"h3e9bde1f15",
    "tags":[
    "faststart","file","type","delivery","yuv420p","colour","formats",
    "masters"
@@ -430,7 +430,7 @@
   ]},
   {"file":
    "platform-handoff.md",
-   "hash":"829722b0a4",
+   "hash":"h829722b0a4",
    "tags":[
    "file","master","platform","platform-specs","reads","rates",
    "faststart","probe"
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"47ca51ff98",
+   "hash":"h47ca51ff98",
    "tags":[
    "files","spec","platform","matrix","ad5s","every","json","caption"
   ],"sections":[
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "playbook-archive-master.md",
-   "hash":"23b06f3a95",
+   "hash":"h23b06f3a95",
    "tags":[
    "archive","file","ffv1","prores","lossless","master","hashes",
    "delivery"
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"17d2ddb320",
+   "hash":"h17d2ddb320",
    "tags":[
    "arabic","files","captions","language","burned","tracks","both","soft"
   ],"sections":[
@@ -498,7 +498,7 @@
   ]},
   {"file":
    "playbook-generated-assembly.md",
-   "hash":"18cdb14f55",
+   "hash":"h18cdb14f55",
    "tags":[
    "clips","film","rates","generated","joining","sizes","colour","filter"
   ],"sections":[
@@ -514,27 +514,8 @@
    [116,2,"Choosing"]
   ]},
   {"file":
-   "playbook-podcast-audiogram.md",
-   "hash":"b0162af425",
-   "tags":[
-   "audio","clips","episode","waveform","caption","file","audiogram",
-   "metadata"
-  ],"sections":[
-   [1,1,"Playbook: podcast episode and audiogram"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [19,2,"Steps"],
-   [77,2,"Decision points"],
-   [86,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Advanced: checks added (2026-12-14)"],
-   [122,2,"Choosing"]
-  ]},
-  {"file":
    "playbook-social-cutdown.md",
-   "hash":"8a0e45ed0f",
+   "hash":"h8a0e45ed0f",
    "tags":[
    "files","captions","done","master","lengths","ratio","crop","loudness"
   ],"sections":[
@@ -552,7 +533,7 @@
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"146b003a89",
+   "hash":"h146b003a89",
    "tags":[
    "rates","frame","flavour","table","reads","file","proxy","target"
   ],"sections":[
@@ -566,7 +547,7 @@
   ]},
   {"file":
    "rate-control-and-gop.md",
-   "hash":"b7fd9c0b81",
+   "hash":"hb7fd9c0b81",
    "tags":[
    "rate","file","size","two-pass","platform","capped","maxrate",
    "bufsize"
@@ -582,7 +563,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"2a72d77765",
+   "hash":"h3433e21f8f",
    "tags":[
    "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[
@@ -599,7 +580,7 @@
   ]},
   {"file":
    "scaling-and-aspect.md",
-   "hash":"10dcb08d70",
+   "hash":"h10dcb08d70",
    "tags":[
    "cropped","aspect","scale","flags","lanczos","ratio","file","size"
   ],"sections":[
@@ -616,7 +597,7 @@
   ]},
   {"file":
    "seeking-and-keyframes.md",
-   "hash":"dacdd88ff7",
+   "hash":"hdacdd88ff7",
    "tags":[
    "keyframe","copy","frames","time","keyframes","ffmpeg","files","frame"
   ],"sections":[
@@ -632,7 +613,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d12301b304",
+   "hash":"hd12301b304",
    "tags":[
    "ffmpeg","retrieved","https","published","publisher","supports","tier",
    "title"
@@ -694,7 +675,7 @@
   ]},
   {"file":
    "stills-and-contact-sheets.md",
-   "hash":"4d2cbe0b3f",
+   "hash":"h4d2cbe0b3f",
    "tags":[
    "frame","sheets","frames","ffmpeg","grabs","time","thumbnails","jpeg"
   ],"sections":[
@@ -711,7 +692,7 @@
   ]},
   {"file":
    "stream-selection-and-map.md",
-   "hash":"ffaac20e89",
+   "hash":"hffaac20e89",
    "tags":[
    "stream","audio","default","copy","first","ffmpeg","video","index"
   ],"sections":[
@@ -728,7 +709,7 @@
   ]},
   {"file":
    "subtitles-soft-and-burned.md",
-   "hash":"a2dbe65a81",
+   "hash":"ha2dbe65a81",
    "tags":[
    "captions","file","burned","soft","text","tracks","platform","reads"
   ],"sections":[
@@ -744,7 +725,7 @@
   ]},
   {"file":
    "test-bench.md",
-   "hash":"38aae1a5b1",
+   "hash":"h38aae1a5b1",
    "tags":[
    "build","ffmpeg","lavfi","block","command","duration","filter","rate"
   ],"sections":[
@@ -755,7 +736,7 @@
   ]},
   {"file":
    "timestamps-and-variable-frame-rate.md",
-   "hash":"2738bbf4e2",
+   "hash":"h2738bbf4e2",
    "tags":[
    "rate","frame","frames","file","audio","timestamps","duration","mode"
   ],"sections":[
@@ -772,7 +753,7 @@
   ]},
   {"file":
    "transitions-xfade-acrossfade.md",
-   "hash":"d14738d085",
+   "hash":"hd14738d085",
    "tags":[
    "fade","duration","clips","transitions","offset","xfade","filter",
    "acrossfade"
@@ -790,7 +771,7 @@
   ]},
   {"file":
    "troubleshooting.md",
-   "hash":"5700d96601",
+   "hash":"h5700d96601",
    "tags":[
    "ffmpeg","output","error","filter","wrong","first","build","command"
   ],"sections":[
@@ -806,7 +787,7 @@
  {"dir":"scripts","files":[
   {"file":
    "readme.md",
-   "hash":"0f62181a33",
+   "hash":"h0f62181a33",
    "tags":[
    "json","spec","files","node","read","tests","ffmpeg","print"
   ],"sections":[

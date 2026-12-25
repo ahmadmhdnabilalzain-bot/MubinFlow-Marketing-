@@ -53,8 +53,8 @@ Branch `claude/mb-performance-lead`. About 150 minutes.
 
 1. **Channel roles.** Add `frameworks/channel-roles.md`: what each
    channel is for (capture, creation or closing). Cover search, social,
-   marketplaces and retail media, quick commerce, out-of-home and
-   screens, connected TV, audio and creators.
+   marketplaces and retail media, quick commerce, connected TV, audio and
+   creators.
 2. **Allocation.** Update the budget-allocation and marginal-returns
    frameworks with these channels' response curves and the evidence
    each gives.
@@ -62,8 +62,7 @@ Branch `claude/mb-performance-lead`. About 150 minutes.
    points at measurement's incrementality file, where Meridian and
    Robyn are.
 4. **Read these packs first:** ecommerce (amazon-ads, noon-ads,
-   retail-media-measurement), uae-media-buying, out-of-home and
-   app-marketing.
+   retail-media-measurement), uae-media-buying and app-marketing.
 5. **Automation governance.** Extend `automation-governance.md` with
    spend caps, change logs and a rollback rule for fully automated
    campaign types on any platform. Verify Meta's stated goal of fully
@@ -85,10 +84,8 @@ Branch `claude/mb-platform-specs`. About 150 minutes.
      rows the sound-design pack lists as unverified;
    - ChatGPT ads and Google AI Mode ads, where formats are published;
    - Meta Advantage+ creative output specs;
-   - DOOH (common sizes, loop, file rules), consistent with the
-     out-of-home pack.
 2. Read the merged packs first: ecommerce, ai-search, app-marketing,
-   uae-media-buying, out-of-home and film-editor.
+   uae-media-buying and film-editor.
 3. Revise `refresh-procedure.md` to name each new file. Schedule the
    90-day paid refresh due in early March 2027.
 

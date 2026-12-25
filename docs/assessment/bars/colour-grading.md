@@ -138,7 +138,7 @@ Read:
   at-huda-beauty-4493600763 : colour accuracy on product, QC to specs.
 - https://www.linkedin.com/jobs/view/videographer-editor-at-visioneers-
   4458995408 : grading as one duty among several.
-- docs/direction/2026-12-10-owner-direction-58.md : the owner's shape
+- docs/history/chat-owner-2026-12-10-58.md : the owner's shape
   and his visual-craft floor, applied here to grade and colour.
 
 Not read: FilmLight (Baselight) pages, Adobe Lumetri help, CapCut help

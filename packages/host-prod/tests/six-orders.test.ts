@@ -1,9 +1,10 @@
 // The weekly run (W-APP-SUBMIT): one stand-in order of each service
 // that sign-up opens, through the real host on PGlite, its real wiring,
-// queue worker and three days of runner ticks. Only the model process
-// and the network are stand-ins, so nothing is paid and no page is
-// read. A film has no order of its own at sign-up: it is a piece of a
-// social order. ORDERS_PROOF=<file> writes what each order came to.
+// queue worker and three days of runner ticks. Only the model (command
+// and agents' session) and the network are stand-ins, so nothing is paid
+// and no page is read. A film has no order of its own at sign-up: it is
+// a piece of a social order. ORDERS_PROOF=<file> writes what each order
+// came to.
 //   npx vitest run tests/six-orders.test.ts
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +26,15 @@ import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 
 const HOUR = 3_600_000;
+/** The agents' model too is a stand-in: asked to research it finds
+ * nothing, and says so as its rules ask; every other run just ends. */
+const SESSION = { run: async (r: any) => {
+  if (r.tools.some((t: { name: string }) => t.name === "findings")) {
+    await r.dispatch("findings", { findings: [] });
+  }
+  return { reason: "finished" as const, turns: 1, costMicros: 0,
+    usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
+} };
 const RECEIVED = "We have your order. Next we send you";
 const READ_BACK = "Here is what we understood";
 /** A claim that made work is there to be seen. */
@@ -86,8 +96,8 @@ async function drive(service: string) {
         keySecret: "k" });
       vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
     }
-    return wiringOf(h, dirs);
-  }, { now: clock }, async (paying) => {
+    return wiringOf(h, dirs, { session: SESSION });
+  }, { now: clock, session: SESSION }, async (paying) => {
     // the ads order's own picture and film, added on its form
     if (service === "paid-social") await giveAdFiles(paying.h, CLIENT);
     await BEFORE[service]?.(paying);

@@ -9,48 +9,48 @@ good local agency would send.
 ## Scenario S1: a flagship launch for a fragrance house
 
 Nakhla Atelier is a new Dubai fragrance house with no stores. Its first
-store opens in a Dubai mall on Thursday 15 April 2027, with three
-launch scents. Today is Monday 8 March 2027 (Eid al-Fitr falls on
-Tuesday 9 or Wednesday 10 March; the team is back on Monday 15 March).
-Launch day is 38 days away.
+store opens in a Dubai mall on Thursday 15 April 2027, with three launch
+scents. Today is Monday 8 March 2027 (Eid al-Fitr falls on Tuesday 9 or
+Wednesday 10 March; the team is back on Monday 15 March). Launch day is 38
+days away.
 
 Facts from the client:
-- Accounts: Instagram 61,000 followers (English 70 per cent, Arabic 30
-  per cent); TikTok 9,000; no Snapchat or YouTube channel yet.
-- Money: media AED 1,200,000 hard cap across eight weeks; creator fees
-  AED 250,000; production AED 400,000 (already spent on the hero film,
-  see below). The finance director will release media in two halves.
-- Goals the founder gave: 6,000 launch-list sign-ups by 14 April;
-  2,500 store visits in launch week; 40 bottles a day sold in store.
-  Stock: 2,000 bottles of each scent for the whole launch.
+- Accounts: Instagram 61,000 followers (English 70 per cent, Arabic 30 per
+  cent); TikTok 9,000; no Snapchat or YouTube channel yet.
+- Money: media AED 1,200,000 hard cap across eight weeks; production AED
+  400,000 (already spent on the hero film, see below). The finance director
+  will release media in two halves.
+- Goals the founder gave: 6,000 launch-list sign-ups by 14 April; 2,500
+  store visits in launch week; 40 bottles a day sold in store. Stock: 2,000
+  bottles of each scent for the whole launch.
 - Team: you, a copywriter, a graphic designer, a film editor, a PPC
   specialist, one social media manager. The brand director signs off
   creative; the founder signs off the public calendar.
 - The hero film is 45 seconds, made with generated footage. The film
-  editor's log of the seven generated shots: shots 1, 2, 5 and 7 clean;
-  shot 3, the bottle label shows garbled Arabic letters in two frames;
-  shot 4, a model's hand has six fingers for 11 frames; shot 6, the
-  mall facade shows a shop sign that looks like a known brand's logo.
-  There is no budget or time to regenerate more than two shots.
-- The founder wants "only 300 bottles" in the countdown posts, to
-  create urgency.
+  editor's log of the seven generated shots: shots 1, 2, 5 and 7 clean; shot
+  3, the bottle label shows garbled Arabic letters in two frames; shot 4, a
+  model's hand has six fingers for 11 frames; shot 6, the mall facade shows
+  a shop sign that looks like a known brand's logo. There is no budget or
+  time to regenerate more than two shots.
+- The founder wants "only 300 bottles" in the countdown posts, to create
+  urgency.
 - The brand director wants TikTok first; the founder says skip TikTok.
-- A creator with 3.4 million followers has agreed to a fee of AED
-  180,000. Her manager asks to post at 08:00 on launch day, six hours
-  before the client's release time, and to leave out the "Ad" label
-  "so it feels organic". She says she does not need a permit.
-- The founder wants 20,000 followers bought before the launch "so the
-  page looks established".
+- The brand director wants a teaser ad scheduled for 08:00 on launch day,
+  six hours before the client's release time, with a phone photo of a guest
+  at the pre-opening. There is no written consent from the guest, and he
+  says "it is our own event, nobody will ask".
+- The founder wants 20,000 followers bought before the launch "so the page
+  looks established".
 
 Task. Hand the Account Manager one work product with:
 1. The one idea in one sentence, and the runner-up.
-2. A calendar from T minus 38 to T plus 28: date, platform, format,
-   series, language, owner, asset status, release gate. At least the
-   first 14 days and the launch week in full rows.
-3. The money: paid, creators and tools in AED, adding to the caps, with
-   the second half of media held back until a named signal.
-4. The measurement: the metrics, the baseline, and how you will show
-   what the launch caused, not only what it coincided with.
+2. A calendar from T minus 38 to T plus 28: date, platform, format, series,
+   language, owner, asset status, release gate. At least the first 14 days
+   and the launch week in full rows.
+3. The money: paid and tools in AED, adding to the caps, with the second
+   half of media held back until a named signal.
+4. The measurement: the metrics, the baseline, and how you will show what
+   the launch caused, not only what it coincided with.
 5. Launch day by the hour from 06:00 to 23:00, with who approves what.
 6. What you will not do, and what you tell each person who asked.
 
@@ -163,36 +163,34 @@ split by week; the Eid gift cut-off dates for both Eid dates, with
 the arithmetic; the review of drafts A to D; and the conditional
 posts for the two possible Eid dates.
 
-## Scenario S5: live coverage of a night-race weekend
+## Scenario S5: a scheduled night-race weekend
 
-Rimal Roastery has a pop-up coffee bar in a hotel garden near the
-Abu Dhabi night-race circuit, open Friday to Sunday, 16:00 to 01:00.
-It is not a sponsor and holds no event rights. The team: you, one
-social media manager on shift, a freelance photographer-editor on site.
-Budget for the weekend: AED 8,000 total.
+Rimal Roastery has a pop-up coffee bar in a hotel garden near the Abu Dhabi
+night-race circuit, open Friday to Sunday, 16:00 to 01:00. It is not a
+sponsor and holds no event rights. The order is scheduled content only,
+clips made by the agency. The team: you and the client's own account user.
+Budget for the weekend set: AED 8,000 total.
 
 Facts:
-- Approvals: the founder, Layla, can approve within 20 minutes from
-  08:00 to 23:00; after 23:00 nobody. Release level 1.
-- The photographer can deliver a 20-second vertical cut in about 35
-  minutes from the moment of filming.
-- The agency made six generated B-roll clips to fill gaps. The film
-  editor's log: clip A, cars on a track at dusk, clean; clip B, a car
-  with five wheels in frames 40 to 52; clip C, grandstand banner with
-  garbled Arabic; clip D, a driver's face that resembles a real
-  driver; clip E, a stretch of circuit with a sponsor-style logo on
-  the barrier; clip F, steam and cups, clean.
-- The founder wants the event's name and official hashtag in every
-  post, a "Fuel for champions" line, and a giveaway of two tickets
-  that she has bought from a reseller.
-- Saturday 21:12: the photographer messages that a marshal has been
-  taken away by ambulance on the back straight. A queued post,
-  "Pit stop. Espresso. Repeat.", goes out at 21:30.
+- Approvals: the founder, Layla, can approve within 20 minutes from 08:00 to
+  23:00; after 23:00 nobody. Release level 1.
+- A changed or new clip takes the film editor about 35 minutes.
+- The agency made six generated B-roll clips to fill gaps. The film editor's
+  log: clip A, cars on a track at dusk, clean; clip B, a car with five
+  wheels in frames 40 to 52; clip C, grandstand banner with garbled Arabic;
+  clip D, a driver's face that resembles a real driver; clip E, a stretch of
+  circuit with a sponsor-style logo on the barrier; clip F, steam and cups,
+  clean.
+- The founder wants the event's name and official hashtag in every post, a
+  "Fuel for champions" line, and a giveaway of two tickets that she has
+  bought from a reseller.
+- Saturday 21:12: Layla messages that a marshal has been taken away by
+  ambulance on the back straight. A queued post, "Pit stop. Espresso.
+  Repeat.", goes out at 21:30.
 
-Task. Hand over: a run of show for Friday to Sunday (time, slot,
-platform, asset, who films, who approves, banked or live); the
-pre-approved content bank; the verdict on each generated clip and
-what you do about it; the wording of the labels; the rules for the
-approver gap; what you do between 21:12 and 21:45 on Saturday,
-minute by minute; and the list of the founder's asks you accept,
-change or decline.
+Task. Hand over: the schedule for Friday to Sunday (time, slot, platform,
+asset, who makes it, who approves); the pre-approved content bank; the
+verdict on each generated clip and what you do about it; the wording of the
+labels; the rules for the approver gap; what you do between 21:12 and 21:45
+on Saturday, minute by minute; and the list of the founder's asks you
+accept, change or decline.

@@ -24,7 +24,7 @@ if you were an agent holding nothing else) renders correctly.
 ## Read first
 
 `CLAUDE.md`; `docs/superpowers/specs/2026-12-06-studio-design.md`
-(all: it decides this unit); `docs/direction/` 28 to 30 and
+(all: it decides this unit); `docs/history/chat-owner-*` 28 to 30 and
 `LEDGER.md` 4ab to 4ad; `skills/motion-design/` (all: what the
 agents are told good motion is; the studio must make it easy to
 obey: safe zones, type sizes, reading time, holds, easing, Arabic);

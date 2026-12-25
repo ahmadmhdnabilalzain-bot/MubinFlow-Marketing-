@@ -29,18 +29,15 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 // target. These older briefs fail and may only be removed from the list.
 const OLD_BRIEFS = new Set([
   'README', 'account-manager', 'ai-search', 'build-in-code',
-  'client-onboarding', 'code-coverage', 'compliance-findings', 'compliance',
-  'copywriter', 'corrections-2026-12-06', 'creative-director',
-  'crm-email', 'cro-specialist', 'ecommerce',
+  'client-onboarding', 'code-coverage', 'copywriter',
+  'corrections-2026-12-06', 'creative-director', 'ecommerce',
   'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
-  'links-unit-2', 'managing-director', 'marketing-analyst',
-  'marketing-strategist', 'measurement', 'operations-manager', 'p-common',
-  'performance-lead', 'platform-specs', 'ppc-specialist', 'project-manager',
-  'qf-a2-packs', 'round-63', 'seo-specialist', 'social-media-manager',
-  'u-depth-2', 'u-depth-3', 'u-depth-4', 'u-depth-5', 'u-depth-6', 'u-fix-1',
-  'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents', 'u-fix-e2r2',
-  'u-fix-e2r3-agents', 'u-fix-e2r3', 'u-fix-e2r4', 'uae-market',
-  'video-production', 'w-wire-delivery-2', 'web-developer',
+  'managing-director', 'marketing-analyst', 'marketing-strategist',
+  'measurement', 'operations-manager', 'p-common', 'performance-lead',
+  'platform-specs', 'ppc-specialist', 'project-manager', 'qf-a2-packs',
+  'round-63', 'seo-specialist', 'u-depth-2', 'u-depth-4', 'u-depth-5',
+  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents',
+  'u-fix-e2r2', 'uae-market', 'w-wire-delivery-2', 'web-developer',
 ].map((n) => `${n}.md`));
 export function briefProblems(text) {
   const out = [];
@@ -383,9 +380,9 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
     ' '), new RegExp('Social: content \\(12 or 24 a month, each with a '
     + 'story, via connected accounts\\) and ads management \\(no organic '
     + 'posts\\)'));
-  const route = json('org/services.json').routes.find(
-    (r) => r.id === 'content');
-  assert.ok(route && !route.services.includes('paid'));
+  const chat = json('org/service-chats.json').services.find(
+    (s) => s.id === 'social-content');
+  assert.equal(chat.intake, 'organic-social');
 });
 
 // 4hf (settled by 4le): no timer and no fixed script in the org data:
@@ -458,9 +455,7 @@ test('4je: a role pack names only tools its agent may call', () => {
 });
 
 // 4gj, 4gk: each service is sold on its own, intake is a conversation
-// (4lq), property is served again with its permits (4hb). A route
-// for UGC and one for SEO alone cannot be added in owned files
-// (ROUTE_IDS and SERVICE_IDS are in tools/lib).
+// (4lq), property is served again with its permits (4hb).
 const OWNER_LINES = [/Intake is a conversation/,
   /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4uk, 4ul, 4un,\s4uo\]/,
   /Clinics, finance, food and education give one sector document/];
@@ -470,13 +465,16 @@ export function ownerLineProblems(text) {
 }
 
 test('4gj 4gk: services on their own, straight questions, sectors', () => {
-  const routes = json('org/services.json').routes;
-  const ids = routes.map((r) => r.id);
-  for (const id of ['website', 'logo', 'profile', 'content', 'campaigns',
-    'all-in-one']) assert.ok(ids.includes(id), id);
-  const by = (id) => routes.find((r) => r.id === id).services;
-  assert.ok(!by('content').includes('paid'));
-  assert.ok(by('campaigns').includes('paid-social'));
+  const chats = json('org/service-chats.json').services;
+  assert.deepEqual(Object.fromEntries(chats.map((s) => [s.id, s.intake])), {
+    website: 'website', logo: 'logo-identity',
+    'social-content': 'organic-social', 'seo-geo': 'search-optimisation',
+    'social-campaigns': 'paid-social' });
+  const { services } = json('org/services.json');
+  const by = (id) => services.find((s) => s.id === id);
+  assert.ok(!by('organic-social').artifacts.some(
+    (a) => by('paid').artifacts.includes(a)));
+  assert.equal(by('paid-social').partOf, 'paid');
   for (const id of ORG) {
     assert.deepEqual(ownerLineProblems(rd(`agents/${id}/agent.md`)), [], id);
   }

@@ -1,4 +1,4 @@
-// The ads order's accounts door (CAM-17, LEDGER 4gm, 4rw): the client's
+// The ads order's accounts door (CAM-17, LEDGER 4gm, 5di): the client's
 // own linked ad accounts, and one connect page for each platform they
 // ticked. The connector takes no scopes for an ads connection (its
 // rules.ts), so the platform's own sign-in sets them; no password is

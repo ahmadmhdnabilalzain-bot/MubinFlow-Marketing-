@@ -9,10 +9,10 @@ review; an unexpected charge; someone leaves; a vendor changes terms
 or has an incident.
 
 **Inputs:** tool inventory, invoices and card statements, access logs,
-usage data, `ops-review`.
+usage data, monthly operations figures.
 
 **Output:** an updated inventory, a decision note (buy, extend,
-decline, cancel), and findings in the `ops-review`.
+decline, cancel), and findings in the monthly operations figures.
 
 ## Steps
 

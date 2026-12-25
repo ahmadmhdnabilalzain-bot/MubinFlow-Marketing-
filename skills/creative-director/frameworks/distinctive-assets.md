@@ -57,8 +57,6 @@ viewer who sees frame one can name the brand with the logo covered.
   ([brand guidelines](../playbooks/brand-guidelines.md)).
 - Repeat them in every asset, including small ones. Fame comes from
   repetition across touchpoints, so consistency is the build method.
-- Add a sonic asset (a two to four note sound or phrase) for video;
-  it works with sound off only if paired with a visual device.
 - Give a new asset 12 months of consistent use before judging it
   [judgment].
 

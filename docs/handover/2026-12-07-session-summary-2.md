@@ -27,7 +27,7 @@ to the handover to a new account. Read `CLAUDE.md`, then
 - **4bk**: build to the end without stopping for keys; keys are
   for proving.
 - **4bl to 4bs** (the owner's review of Phase 1, all open): see
-  `HANDOVER.md` and `docs/direction/2026-12-07-owner-direction-53`
+  `HANDOVER.md` and `docs/history/chat-owner-2026-12-07-53`
   to `-57`.
 
 ## What was built and merged (each after the lead's full check)
@@ -102,7 +102,7 @@ asked to see the app's screens; that is still owed.
   branch only after running the full check itself in a fresh
   worktree; trivial conflicts (indexes, lockfile, generated
   files) the lead resolves, real ones go back to the worker.
-- Owner directions go word for word into `docs/direction/` and as
+- Owner directions go word for word into `docs/history/` and as
   a decision into `LEDGER.md`; `HANDOVER.md` changes with every
   merge.
 - Real-model runs on a client happen outside the repository; the

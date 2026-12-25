@@ -16,22 +16,19 @@ Read this file to find the right reference. Older files stay in
   for calls, locations and in-ad forms.
 - [Display and remarketing](display-and-remarketing.md): read for lists,
   exclusions and the move of Display into Demand Gen.
-- [App campaigns](app-campaigns.md): read for installs and in-app goals.
 - [Merchant Center feeds](merchant-center-feed.md): read for sources,
   attribute rules, VAT and diagnostics.
 - [Editor and planners](google-editor-and-planners.md): read for bulk
   edits, Keyword Planner, Reach Planner and hand forecasts.
 - [Offline conversion import](offline-conversion-import.md): read for
   file fields, windows and errors.
-- [Microsoft Advertising import](microsoft-ads-import.md): read to
-  copy Google campaigns to Bing.
 
 ## Other channels
 
 - [TikTok](tiktok-ads-reference.md), [Snapchat](snapchat-ads-reference.md),
   [LinkedIn](linkedin-reference.md): read for settings, bids, budgets.
-- [DV360](dv360-reference.md): read for IOs, line items, Floodlight, deals.
-- [X and Reddit](x-reddit.md): read when a brief names either of them.
+- [X and Reddit](x-reddit.md): read when a brief names
+  one of the two.
 - [Meta Conversions API quality](meta-capi-quality.md): read for EMQ,
   dedup and diagnostics.
 

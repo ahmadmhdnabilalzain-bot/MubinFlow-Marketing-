@@ -711,14 +711,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: ads.txt and sellers.json
-## S91
-- title: GARM
-- publisher: World Federation of Advertisers
-- url: https://wfanet.org/leadership/garm
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: GARM discontinued
 ## S92
 - title: UAE VAT reverse charge on imported services
 - publisher: Meydan Free Zone (blog)
@@ -1071,46 +1063,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: creative_features_spec, enroll_status OPT_IN or OPT_OUT
-## S136
-- title: About Spark Ads
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/help/article/spark-ads
-- published: 2026-06
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spark Ads use organic posts; engagement credited to the post; caps
-## S137
-- title: How to create Spark Ads for Manual and Search Campaigns
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
-- published: 2026-06
-- retrieved: 2026-12-10
-- tier: P
-- supports: creator post code; caption locked; private video becomes public
-## S138
-- title: About partnership ad permissions
-- publisher: Meta Business Help Centre
-- url: https://www.facebook.com/business/help/442108830566254
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: content and account-level permissions; creators can revoke
-## S139
-- title: Manage account-level permissions for partnership ads
-- publisher: Meta Business Help Centre
-- url: https://www.facebook.com/business/help/526786565561304
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Creator Marketing Hub requests, accept, pending and inactive states
-## S140
-- title: Partnership Ad Codes
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: creator generates a code for a post; used in Ads Manager or the API
 ## S141
 - title: Editorial policy
 - publisher: Google Ads policy help
@@ -1781,15 +1733,6 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: permit scope, permit number display, fines from AED 20,000
-
-## S820
-- title: National Media Authority
-- publisher: National Media Authority
-- url: https://uaemc.gov.ae/en
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: regulator name and its media content standards pages
 
 ## S821
 - title: Performance Max campaigns specs and format requirements
@@ -2642,6 +2585,35 @@
 - supports: message assets (beta) open a chat from a Search or PMax ad,
   WhatsApp among others; sensitive verticals are not eligible
 
+## S41118
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand lift budgets by country group; UAE in Country A
+
+## S41119
+- title: Understand Lift measurement statuses and metrics in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12383701
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: responses needed to detect lift
+
+## S41120
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries
+
 ## S9100
 - title: About campaign settings
 - publisher: Google Ads Help
@@ -2766,23 +2738,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: migration timeline; tool; 42 days of history; no revert
-## S9115
-- title: Set up an App campaign for installs
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/12575501?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: minimum text assets; video hosting; asset counts
-## S9116
-- title: Best practices for App campaigns
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/14104492
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: budget to bid ratios; in-app action choice; ad strength; 50,000
-  installs
 ## S9117
 - title: Use Keyword Planner
 - publisher: Google Ads Help
@@ -2864,46 +2819,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: upload methods; auto-sync; manual methods stop auto-sync
-## S9127
-- title: Google Ads Import
-- publisher: Microsoft Advertising API (Microsoft Learn)
-- url: https://learn.microsoft.com/en-us/advertising/guides/google-ads-import?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: credential ID; import options; schedule choices; review advice
-## S9128
-- title: Create a line item
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/2891312?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: line item types; creation steps; 24 hours; creative approval
-## S9129
-- title: Create an insertion order
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/2696705?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: objectives, KPIs, strategies; shared budget and dates
-## S9130
-- title: Manage your deals
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/6224774?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: deal limits; sync fix; permissioning
-## S9131
-- title: Use Floodlight optimization for YouTube and Demand Gen
-- publisher: Display & Video 360 Help
-- url: https://support.google.com/displayvideo/answer/12863891?hl=en
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: advertiser-level setting; engaged-view; auto-tagging
 ## S9132
 - title: Lead generation ad objective
 - publisher: LinkedIn Marketing Solutions Help
@@ -3611,3 +3526,57 @@
 - supports: a special ad category must be specified; housing opportunities
   are in scope; audience limits named for US, Canada, some European
   countries
+
+## S41015
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: event_id deduplication and match quality
+
+## S41016
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GCLID and enhanced conversion windows
+
+## S41017
+- title: Conversions API for CRM integration
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversion leads requirements
+
+## S41018
+- title: Strengthening our commitment to the UAE with new data centres
+- publisher: Zoho Blog
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: Zoho data centres in Abu Dhabi and Dubai
+
+## S41019
+- title: HubSpot data centers
+- publisher: HubSpot
+- url: https://www.hubspot.com/data-centers
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: HubSpot hosting regions; no UAE region
+
+## S41020
+- title: Hyperforce in the UAE
+- publisher: Salesforce
+- url: https://www.salesforce.com/eu/products/hyperforce-uae/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Salesforce UAE data residency on Hyperforce

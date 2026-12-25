@@ -56,9 +56,6 @@ const PAID = ['next', 'words', 'read', 'direct', 'lock'];
 if (PAID.includes(verb) && !process.argv.includes('--spend')) {
   usage(`${verb} makes paid calls: add --spend`);
 }
-// the model is named by the environment, as on the host
-const model = process.env.MARKETING_SOCIAL_MODEL;
-if (PAID.includes(verb) && !model) usage('set MARKETING_SOCIAL_MODEL');
 if ([...ACTS, 'words', 'read', 'redraw', 'direct', 'lock', 'say'].includes(verb)
   && !piece) {
   usage(`${verb} needs a piece, as p1`);
@@ -80,8 +77,7 @@ await restoreAccepted(kept);
 const records = fileRecords(path.join(home, 'records'));
 await openOwnOrder(records, languages);
 const run = await openRun({ records, folder: path.join(home, 'work'),
-  say: console.log, wiring: { model: model ?? 'not-set',
-    capUsd: null, spend: NO_CAP,
+  say: console.log, wiring: { capUsd: null, spend: NO_CAP,
     // a redraw may not ask, or pay, anyone
     ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
       seeScreens: noneAsked,

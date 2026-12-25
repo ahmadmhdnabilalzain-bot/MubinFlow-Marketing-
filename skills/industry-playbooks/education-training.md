@@ -1,9 +1,5 @@
 # Education and training
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. No fixture client sits here; the worked cases use
 stated assumptions. Schools and training centres are separate halves.
 
@@ -37,9 +33,9 @@ stated assumptions. Schools and training centres are separate halves.
   accurate; it is the page every sceptical parent opens [judgment].
 - WhatsApp: the admissions desk's real front door. Parent community
   groups and referral are the cheapest, slowest source [judgment].
-- Employer buyers use LinkedIn and email; B2C course buyers use search
-  and Instagram [judgment]. For a language-test course the test owners'
-  centre directory is also a player: see the training-centre section.
+- Employer buyers use LinkedIn; B2C course buyers use search and Instagram
+  [judgment]. For a language-test course the test owners' centre directory is
+  also a player: see the training-centre section.
 
 ## The journey
 
@@ -52,9 +48,8 @@ stated assumptions. Schools and training centres are separate halves.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Google Search and Maps; parent communities and referrals;
-  Meta lead and open-day campaigns; email to waiting lists; LinkedIn
-  for professional courses [judgment].
+- Carry: Google Search and Maps; Meta lead campaigns, including ads for the
+  centre's own open days; LinkedIn for professional courses [judgment].
 - Waste: awareness spend outside the admission window; broad "learn
   online" targeting; paying for leads that cannot afford the fee.
 
@@ -183,11 +178,11 @@ enquiry rises as spend widens.
 
 - Small, AED 9,000: search, Maps, tour page. At AED 250 an enquiry,
   36 enquiries, 2.8 enrolments, AED 3,240 each.
-- Medium, AED 35,000: add Meta, retargeting, email. At AED 320, 109
-  enquiries, 8.4 enrolments, AED 4,170 each.
-- Larger, AED 80,000: multi-grade, events. At AED 400, 200 enquiries,
-  15.4 enrolments, AED 5,190 each: over the cap. Spend this only when
-  seats are open in many grades.
+- Medium, AED 35,000: add Meta and retargeting. At AED 320, 109 enquiries, 8.4
+  enrolments, AED 4,170 each.
+- Larger, AED 80,000: multi-grade. At AED 400, 200 enquiries, 15.4 enrolments,
+  AED 5,190 each: over the cap. Spend this only when seats are open in many
+  grades.
 
 ## Training centres, separately from schools
 
@@ -224,11 +219,10 @@ enquiry rises as spend widens.
   25 per cent is AED 270 per seat. At 12 per cent lead to seat, the
   most per lead is AED 32. The global CPL, about AED 285, is nine
   times too high; the course cannot live on paid search.
-- So sell cohorts, not seats. An employer booking 8 seats is AED
-  19,200; contribution 45 per cent, AED 8,640; 25 per cent is AED
-  2,160; at a 20 per cent close the most per employer lead is AED 432,
-  which a global-style CPL can reach. Use LinkedIn, alumni referral and
-  email to past learners first [judgment].
+- So sell cohorts, not seats. An employer booking 8 seats is AED 19,200;
+  contribution 45 per cent, AED 8,640; 25 per cent is AED 2,160; at a 20 per
+  cent close the most per employer lead is AED 432, which a global-style CPL can
+  reach. Use LinkedIn first [judgment].
 
 ## The first 90 days
 

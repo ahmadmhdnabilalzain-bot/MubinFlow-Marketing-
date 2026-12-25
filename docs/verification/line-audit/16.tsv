@@ -21,11 +21,9 @@ skills/business-kit/library/j3/make-the-document.md	85	132f592656bc	-	0	Runs doc
 skills/business-kit/library/j3/make-the-sector-kit.md	68	40d4247e4848	-	0	Runs sector kits with owners for every governed fact.
 skills/business-kit/library/j3/menu-layout.md	79	566d3d710994	-	0	Lays out menus with calories from the client's own data.
 skills/business-kit/library/j3/office-templates.md	96	75594563d2c5	e26bfee548b8	1	Builds styled Word and slide templates clients can safely edit.
-skills/business-kit/library/j3/sector-events.md	69	bc2dd4141d00	065f6642bb9a	1	Plans event print from the run sheet and permit.
 skills/business-kit/library/j3/sector-government.md	68	fa91cb9bd07e	-	0	Designs public-body pieces by the entity's own identity guide.
 skills/business-kit/library/j3/sector-real-estate.md	70	025501c62cec	-	0	Reserves permit number and QR before property design starts.
 skills/business-kit/library/j3/sector-retail.md	71	7259c9ceefb9	-	0	Shows prices and unit prices on shelf and promotion pieces.
-skills/business-kit/library/j3/tender-pack.md	72	a52fc7e7ea9d	-	0	Follows a tender's structure and keeps price out of technical.
 skills/business-kit/library/m7/arabic-in-office-tools.md	139	963b183b1d4d	-	0	Sets Arabic direction in Office and Google templates, then tests.
 skills/business-kit/library/m7/choosing-process-and-finish-by-item.md	98	b48cdefa651d	-	0	Picks process, stock and one finish for each kit item.
 skills/business-kit/library/m7/digital-business-card.md	55	fe58385d776f	-	0	Writes offline digital card pages with vCard QR and tag.
@@ -131,7 +129,6 @@ skills/client-onboarding/library/l4/competitor-baseline.md	59	07518bb15b74	-	0	F
 skills/client-onboarding/library/l4/conflicts-log.md	60	9a6f7b558b86	-	0	Logs categories and resolves conflicts between rival clients.
 skills/client-onboarding/library/l4/customer-discovery-inputs.md	66	902b525ec603	-	0	Uses client-run interviews and reviews for buyer language.
 skills/client-onboarding/library/l4/data-migration.md	78	a65bb4186aa0	-	0	Cleans and loads lists only with recorded consent.
-skills/client-onboarding/library/l4/discovery-workshop.md	77	5db86374281c	-	0	Advises a client running its own discovery workshop.
 skills/client-onboarding/library/l4/government-vendor-registration.md	53	3d3f6a767160	-	0	Handles public-sector supplier registration before any work.
 skills/client-onboarding/library/l4/index.md	60	1c3012b63470	-	0	Indexes intake risk, discovery and success planning files.
 skills/client-onboarding/library/l4/intake-risk-najma-jewellery.md	73	70ca6ba5a696	c5a3d80efcb0	1	Shows a family jeweller's risk screen with conditions.
@@ -144,8 +141,6 @@ skills/client-onboarding/library/l4/sector-onboarding-variants.md	63	bb112a81da5
 skills/client-onboarding/library/l4/success-plan-90.md	69	89ef945988e4	8a081ecbb9b6	2	Builds a gated thirty-sixty-ninety day plan.
 skills/client-onboarding/library/l4/success-plan-sama-travel.md	74	95fad9ba7dbd	599aecf30203	1	Shows a tour operator's plan with first-value moments.
 skills/client-onboarding/library/l4/time-to-value.md	51	8f678503985e	-	0	Defines and times first value for each service.
-skills/client-onboarding/library/l4/workshop-clinic-tala.md	74	a11999c7e2ce	b376633a12d9	1	Shows a clinic workshop resolving a goal clash.
-skills/client-onboarding/library/l4/workshop-method.md	65	7d114d02d020	dc302b2c2a9f	1	Designs a workshop the client runs itself.
 skills/client-onboarding/playbooks/baseline-snapshot.md	154	2b588433c72a	f49188ebb927	2	Records starting numbers before anything changes.
 skills/client-onboarding/playbooks/blocked-account-recovery.md	134	5d05ebaabe1d	-	0	Recovers disabled ad accounts without taking over ownership.
 skills/client-onboarding/playbooks/collect-access-assets.md	150	6d02a3a1640a	caa692152763	1	Collects access through Connect and takes reply-sheet answers.

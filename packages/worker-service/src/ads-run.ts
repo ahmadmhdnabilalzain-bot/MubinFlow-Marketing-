@@ -1,4 +1,4 @@
-// The ads order's daily run (LEDGER 4un, 4rw): once the campaigns are
+// The ads order's daily run (LEDGER 4un, 5di): once the campaigns are
 // started it reads what each one spent, warns the client at 80 per cent
 // of the approved total and pauses at it. The run does the pausing
 // itself: a platform that cannot hold a total (Google) is paused a

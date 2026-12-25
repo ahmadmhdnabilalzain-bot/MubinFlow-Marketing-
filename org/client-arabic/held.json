@@ -8,6 +8,26 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "brand-guide": {
+   "t045": [
+    "Backgrounds and panels"
+   ],
+   "t046": [
+    "Covers; the mark bleeds off the edge"
+   ],
+   "t047": [
+    "Decks and social: the mark turns round a point"
+   ],
+   "t080": [
+    "horizontal: The default: headers and documents"
+   ],
+   "t081": [
+    "stacked: Square spaces and stamps"
+   ],
+   "t083": [
+    "bilingual: Bilingual headers and covers"
+   ]
+  },
   "service-chats": {
    "name.social-campaigns": [
     "Paid ads management"
@@ -17,12 +37,22 @@
     "and presentation"
    ]
   },
-  "platforms": {
-   "reddit": [
-    "Reddit"
+  "logo-readme": {
+   "letterhead": [
+    "your letterhead: a Word file to type your ",
+    "letters in, and a print-ready PDF."
    ],
-   "youtube": [
-    "YouTube"
+   "deck": [
+    "your presentation. Open it in PowerPoint."
+   ]
+  },
+  "logo-guide": {
+   "inside_7": [
+    "letterhead/: your letterhead as Word files, to type your ",
+    "letters in; its print-ready PDF files are in print/"
+   ],
+   "inside_8": [
+    "deck/: your presentation as PowerPoint files"
    ]
   },
   "app-start-ads": {
@@ -647,6 +677,14 @@
    ]
   },
   "intake-logo-identity": {
+   "q.usages": [
+    "Where will the logo appear: cards, stamp, letterhead, ",
+    "presentation, app icon, social avatar?"
+   ],
+   "q.files": [
+    "Which file types do you need at the end (print, screen, ",
+    "stamp)?"
+   ],
    "q.legalName": [
     "What is the exact name on your trade licence, in the ",
     "languages you chose? Skip it if it is the same."
@@ -1884,48 +1922,6 @@
     "Say nothing if all is ready."
    ]
   },
-  "intake-email-and-messaging": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
-  "intake-conversion": {
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ]
-  },
   "app-client-job": {
    "held-step": [
     "We are on it: this step is waiting on our side"
@@ -2337,11 +2333,6 @@
     " this film, with your logo:"
    ]
   },
-  "ads-preview": {
-   "film": [
-    "the film is not shown here: {link}"
-   ]
-  },
   "ads-report": {
    "missing": [
     "{name}: we could not read its figures, so they and its spend ",
@@ -2372,22 +2363,17 @@
     "The post \"{id}\" has a new time: {when} (Gulf time)."
    ]
   },
-  "logo-guide": {
-   "inside_7": [
-    "letterhead/: your letterhead as Word files, to type your ",
-    "letters in; its print-ready PDF files are in print/"
+  "platforms": {
+   "reddit": [
+    "Reddit"
    ],
-   "inside_8": [
-    "deck/: your presentation as PowerPoint files"
+   "youtube": [
+    "YouTube"
    ]
   },
-  "logo-readme": {
-   "letterhead": [
-    "your letterhead: a Word file to type your ",
-    "letters in, and a print-ready PDF."
-   ],
-   "deck": [
-    "your presentation. Open it in PowerPoint."
+  "ads-preview": {
+   "film": [
+    "the film is not shown here: {link}"
    ]
   }
  }

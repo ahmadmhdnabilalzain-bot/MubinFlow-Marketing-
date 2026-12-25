@@ -164,8 +164,6 @@ write a bar for a type the account will not make.
   number as public or derived.
 - Originality: a rival whose feed is mostly reposts is not a bar to
   beat; Instagram does not recommend such accounts [S15003].
-- Label practice: record whether a rival labels its creator posts
-  [S15005]; unlabelled rivals are a risk to copy, not a model.
 
 ## Advanced method: the bar
 

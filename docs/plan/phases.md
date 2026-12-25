@@ -1,7 +1,7 @@
 # The plan in six phases
 
 The owner's plan, in his words:
-`docs/direction/2026-12-06-owner-direction-49.md` (`LEDGER.md` 4bd,
+`docs/history/chat-owner-2026-12-06-49.md` (`LEDGER.md` 4bd,
 4be). This page turns it into work. It replaces the order of work
 in `stronger-than-any-agency.md`; that page's measures still hold.
 

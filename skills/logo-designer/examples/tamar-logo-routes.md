@@ -39,7 +39,7 @@ by code.
   #5B3A1E, contrast 8.1 to 1. Reads at 16, 24, 32 and 80 pixels.
   One colour holds; reversed holds; blurred does not hold, a ring
   with a smudge where the letter was; found in a second on the
-  shelf. Mock-ups: bread stamp, app icon, shop sign. Weakest point:
+  shelf. Mock-ups: bread stamp, home-screen icon, shop sign. Weakest point:
   the ring is busy at 32 pixels.
 - Split date: a date cut in two halves with a gap that is also the
   loaf's score. Square grid, one gap of 2 units. The Latin and Arabic
@@ -50,7 +50,7 @@ by code.
 - Scored top: a round loaf seen from above with one curved score.
   Circle grid, one curve. Arabic leads on the right. Colours
   #5B3A1E and #F4EBDD, contrast 9.2 to 1. One colour holds; reversed
-  holds. Mock-ups: box lid, app icon. Weakest point: near the field's
+  holds. Mock-ups: box lid, home-screen icon. Weakest point: near the field's
   loaf marks; the single score is the only difference.
 - Cardamom pod: a pod opened to show a row of seeds, the spice in the
   house date loaf. Square grid, three seeds. Latin below, Arabic

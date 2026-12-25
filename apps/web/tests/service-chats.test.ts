@@ -16,13 +16,11 @@ import { chatAct, chatView, noChatReviewer } from
 describe("org/service-chats.json", () => {
   const ids = (f: (s: typeof SERVICE_CHATS[number]) => boolean) =>
     SERVICE_CHATS.filter(f).map((s) => s.id);
-  it("lists the five that launch together, then those that come later",
-    () => {
-      expect(ids((s) => s.launch)).toEqual(["website", "logo",
-        "social-content", "seo-geo", "social-campaigns"]);
-      expect(ids((s) => !s.launch)).toEqual(["ugc", "photography",
-        "videography"]);
-    });
+  it("lists the five services and no other", () => {
+    expect(ids(() => true)).toEqual(["website", "logo",
+      "social-content", "seo-geo", "social-campaigns"]);
+    expect(ids((s) => s.launch)).toEqual(ids(() => true));
+  });
   it("gives each service its names, EN and formal AR", () => {
     for (const s of SERVICE_CHATS) {
       expect(s.name.en.length).toBeGreaterThan(2);
@@ -34,14 +32,12 @@ describe("org/service-chats.json", () => {
       expect(/\bAI\b/.test(s.name.en)).toBe(false);
     }
   });
-  it("gives each launching service its own chat, the later ones none",
-    () => {
-      for (const s of SERVICE_CHATS) {
-        expect(s.route).toBe(s.launch
-          ? `/client/chat?service=${s.id}` : null);
-        expect(s.intake === null).toBe(!s.launch);
-      }
-    });
+  it("gives each service its own chat", () => {
+    for (const s of SERVICE_CHATS) {
+      expect(s.route).toBe(`/client/chat?service=${s.id}`);
+      expect(s.intake).not.toBeNull();
+    }
+  });
   it("uses the module's own intake question sets", () => {
     for (const s of SERVICE_CHATS.filter((x) => x.intake)) {
       expect((MARKETING_INTAKE_SERVICES as readonly string[])
@@ -55,9 +51,8 @@ describe("org/service-chats.json", () => {
       .sort()).toEqual([...MARKETING_SIGNUP_SERVICES].sort());
     expect(ids((s) => s.open)).toEqual(ids((s) => s.launch));
   });
-  it("gives each route, and none for an unknown or later service", () => {
+  it("gives each route, and none for an unknown service", () => {
     expect(chatRouteOf("logo")).toBe("/client/chat?service=logo");
-    expect(chatRouteOf("ugc")).toBeNull();
     expect(chatRouteOf("nope")).toBeNull();
     expect(serviceChat("social-content")?.open).toBe(true);
     expect(serviceChat("organic-social")?.id).toBe("social-content");
@@ -69,8 +64,6 @@ describe("org/service-chats.json", () => {
     expect(classifyChange("Add SEO too").service).toBe("seo-geo");
     expect(classifyChange("Please also run a campaign").service)
       .toBe("social-campaigns");
-    expect(classifyChange("We want photography too").service)
-      .toBe("photography");
   });
 });
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  build, withBreak, assertFails, edit, append,
+  build, withBreak, assertFails, edit, append, example,
 } from './lib/testkit.mjs';
 
 const ROLE = 'role-pack';
@@ -301,4 +301,26 @@ test('business-read: a shared pack needs no link', () => {
   const { out } = withBreak('shared-pack', () => {});
   assert.equal(out.status, 0, out.stdout);
   assert.doesNotMatch(out.stdout, /business-read/);
+});
+
+// An agent's finished example may sit in the shared pack it holds.
+const HELD = 'skills/shared-pack/examples/brief.md';
+function heldExample(k, text) {
+  edit(k, 'org/packs.json', (t) => {
+    const p = JSON.parse(t);
+    p.packs['shared-pack'].heldBy = ROLE;
+    return JSON.stringify(p);
+  });
+  k.write('skills/role-pack/examples/one.md', '# one\n\nBody text.\n');
+  if (text) k.write(HELD, text);
+}
+
+test('examples: one in the held pack counts for its holder', () => {
+  const { out } = withBreak(ROLE, (k) => heldExample(k, example()));
+  assert.doesNotMatch(out.stdout, /no finished example/);
+});
+
+test('examples: fails when neither own nor held pack has it', () => {
+  const { out } = withBreak(ROLE, (k) => heldExample(k, null));
+  assertFails(out, 'examples', 'no finished example for artifact brief');
 });

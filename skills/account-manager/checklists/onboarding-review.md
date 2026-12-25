@@ -14,10 +14,8 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document. An
 honest "Not known:" is never a ground to block.
 
-
-- [!] Goal, target, timeframe and budget match the signed `proposal`
-  (a client who came by a proposal; a "Not known:" there returns the
-  brief). A self-serve client has no proposal: nothing to match.
+- [!] Goal, target, timeframe and budget match what the
+  client accepted with the order; a "Not known:" there returns the brief.
 - [!] Baseline figures have a source and a date; gaps are listed. A gap
   is an honest "Not known:" with who is asked, never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.
@@ -34,11 +32,10 @@ honest "Not known:" is never a ground to block.
   granted to named agency users, never shared logins.
 - [ ] No passwords or tokens appear in the document or in chat.
 - [ ] Tracking and analytics access exists before spend is planned.
-- [ ] Every measure the strategy calls its source of truth has a row:
-  the till or transaction export by store (with a named owner at the
-  client), the mobile measurement partner account, the app store
-  consoles, and delivery-partner portals. A measure with no row is a
-  fail; a row marked "not wired" is honest and passes.
+- [ ] Every measure the strategy calls its source of truth has a row: the till
+  or transaction export by store (with a named owner at the client), the mobile
+  measurement partner account, and delivery-partner portals. A measure with no
+  row is a fail; a row marked "not wired" is honest and passes.
 
 ## Onboarding pack
 

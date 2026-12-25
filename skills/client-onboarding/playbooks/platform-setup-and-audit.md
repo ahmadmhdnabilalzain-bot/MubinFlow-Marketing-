@@ -55,7 +55,7 @@ handed to the performance lead and the PPC specialist. The files used:
    the client owns (or a report service that has published its
    `_report._dmarc` record; section 5 has the check and the override
    rule), then read the first aggregate report
-   with the crm-email pack's `dmarc-reports` framework
+   with the web-developer pack's `dmarc-reports` framework
    before any policy change. Done when each sender in the report is
    named as legitimate or unknown.
 10. Write the hand-in: the record, the audit with evidence, the failed

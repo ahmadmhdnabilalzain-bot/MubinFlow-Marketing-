@@ -36,8 +36,8 @@ outside, lush inside.
    illustration, then calm cloth covers. Three reveals.
 2. Covers carry one word in foil; the material does the talking.
 3. Photography is given whole spreads and almost no text.
-4. Prices live on loose cards, so the brochure never dates and
-   never looks like a price list.
+4. Prices sit apart from the story pages, so a presentation never
+   dates and never looks like a price list.
 5. A commissioned illustration makes the set impossible to
    mistake for a template.
 

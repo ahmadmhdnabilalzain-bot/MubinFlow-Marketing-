@@ -3,7 +3,7 @@
 Run it yourself first. Each item passes or fails on evidence.
 
 - [ ] `builtFrom` lists the `client-brief`, the `research-dossier`,
-      the signed `cost-model` and all the assessments chosen for this
+      and all the assessments chosen for this
       client, each signed, with versions.
 - [ ] A social-media client has two packages (12 and 24 pieces a
       month) at the fixed prices, package 1 listed as piece ids of

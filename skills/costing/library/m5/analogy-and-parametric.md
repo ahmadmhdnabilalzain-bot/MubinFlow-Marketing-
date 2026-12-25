@@ -11,7 +11,7 @@ counting runs, and again to check the count.
 One row per closed package, no client names:
 
     id, service mix, posts a month, film seconds, languages,
-    shoot days, cost USD, price AED, month closed
+    film seconds, cost USD, price AED, month closed
 
 Add a row when a package closes. A row is usable when its sheet was
 rebuilt at the current rate card, so old rows are re-priced rather
@@ -20,10 +20,10 @@ than compared in old dollars ([refresh](../../playbooks/refresh-rate-card.md)).
 ## Two methods
 
 - Analogy: pick the nearest past package; scale by the ratio of the
-  main driver (posts, seconds, shoot days). Good for the first
+  main driver (posts, seconds). Good for the first
   range of an inquiry.
 - Parametric: cost per driver unit from several rows: cost per
-  film-second, per post, per shoot day. Use the median unit rate
+  film-second, per post. Use the median unit rate
   and its spread for the low and high.
 
 ## Rule, start, depart, trap
@@ -32,8 +32,8 @@ than compared in old dollars ([refresh](../../playbooks/refresh-rate-card.md)).
   one" and use Class 4 ([classes](estimate-classes.md)).
 - Start: a unit rate from rows within 50% of the new size on the
   main driver.
-- Depart: when the new job has a feature the rows lack (a shoot
-  where none had one), add that line from the counted sheet.
+- Depart: when the new job has a feature the rows lack (a film where none had
+  one), add that line from the counted sheet.
 - Trap: scaling linearly across a big size gap. Fixed costs do not
   scale ([learning and volume](learning-curves.md)).
 

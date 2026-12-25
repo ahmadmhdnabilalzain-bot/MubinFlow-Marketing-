@@ -1,7 +1,7 @@
 # Production design, lighting looks and reflections
 
-Advice only: shoots are not a service we sell. Use it to judge a client's
-own footage or to brief a generated scene.
+Use it to judge a client's own footage or to brief a generated scene.
+We sell no shoot.
 
 Read when planning what is in front of the camera: the set, props,
 wardrobe, grooming, the product's state, the look of the light
@@ -9,8 +9,8 @@ wardrobe, grooming, the product's state, the look of the light
 agent writes the brief and the checklist and reads a still; a person
 dresses the set and handles the product. The basics of light are in
 [light.md](light.md); framing in
-[framing-composition.md](framing-composition.md); consent and permits
-in [permits-and-consent.md](permits-and-consent.md).
+[framing-composition.md](framing-composition.md); consent in
+[permits-and-consent.md](permits-and-consent.md).
 
 Verified: 2026-12-06. Craft below is [judgment] throughout; where a
 rule is stated flatly it is judgement from working practice.
@@ -45,7 +45,7 @@ rule is stated flatly it is judgement from working practice.
 - **Matching**: the same time of day, the same direction of light, the
   same colour, the same exposure on the face. When two shots will be
   cut together, compare their still frames side by side before the
-  crew leaves; a mismatch seen in the room is a ten-minute fix, in the
+  set is changed; a mismatch seen in the room is a ten-minute fix, in the
   edit it is a regrade or a reshoot. Whether two clips feel matched in
   motion is `viewer-or-check`.
 
@@ -169,7 +169,7 @@ Reflective surfaces show what is around them; control the surroundings.
 - Check each of these on a still at full size, not on the phone's
   small screen.
 
-## The set-and-product checklist (the crew ticks, the agent reads it)
+## The set-and-product checklist (for a still or a generated scene)
 
 - Frame edge to edge: nothing unplanned; bins, wires, sockets gone.
 - Background: nothing touching the head; no readable private or
@@ -179,7 +179,7 @@ Reflective surfaces show what is around them; control the surroundings.
 - Surfaces: no fingerprints, dust, crew reflections.
 - Glare: white cloth, glass, metal and screens checked on a still.
 - Props: counted, spares ready, positions photographed.
-- Consent and permits: on file for people, place and brands in frame.
+- Consent: on file for people, place and brands in frame.
 
 ## Worked mini-example (Rimal Roastery, a low-key night pour)
 

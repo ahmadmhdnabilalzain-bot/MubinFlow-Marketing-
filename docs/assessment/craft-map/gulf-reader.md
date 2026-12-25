@@ -235,7 +235,7 @@ mapped;
 so.
 
 1. Unit G1, sector readings with sources (10 topics): real estate,
-  
+
 health, food, government and education, retail, tourism, automotive
    and
 luxury goods, telecom, recruitment, plus the luxury against mass
@@ -265,7 +265,7 @@ generations, youth
    culture, current slang table with expiry, fixes that keep
 the
    author's voice. Adds `playbooks/read-a-voice-over.md`,
-  
+
 `playbooks/read-hashtags-and-handles.md`, `frameworks/slang-table.md`.
 4. Unit
 G4, evidence and panels (8 topics): corpus and search recipes,
@@ -275,6 +275,6 @@ listening recipes, panel size and tie rule, split verdicts,
 over-correction, escalation ladder, health and money
    sensitivities, Arabic
 NLP tools. Adds `frameworks/usage-check-recipes.md`,
-  
+
 `playbooks/panel-and-split-verdicts.md`.
 

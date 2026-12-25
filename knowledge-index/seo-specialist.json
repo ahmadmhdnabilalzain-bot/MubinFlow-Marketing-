@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"bde42eafa8",
+   "hash":"h33d2f9e261",
    "tags":[
    "read","playbooks","frameworks","page","site","audits","indexing",
    "links"
@@ -17,7 +17,7 @@
    [109,2,"Acting alone"],
    [130,2,"Router"],
    [131,3,"Playbooks"],
-   [180,3,"Frameworks"],
+   [179,3,"Frameworks"],
    [223,3,"Templates"],
    [229,3,"Examples"],
    [235,3,"Checklists"],
@@ -25,7 +25,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"43b114f329",
+   "hash":"h524f805764",
    "tags":[
    "google","search","supports","title","https","published","publisher",
    "retrieved"
@@ -163,218 +163,213 @@
    [1011,2,"S128"],
    [1020,2,"S129"],
    [1029,2,"S130"],
-   [1038,2,"S131"],
-   [1047,2,"S132"],
-   [1056,2,"S133"],
-   [1065,2,"S134"],
-   [1074,2,"S135"],
-   [1083,2,"S136"],
-   [1092,2,"S137"],
-   [1101,2,"S138"],
-   [1110,2,"S139"],
-   [1119,2,"S140"],
-   [1128,2,"S141"],
-   [1137,2,"S142"],
-   [1146,2,"S143"],
-   [1155,2,"S144"],
-   [1165,2,"S145"],
-   [1175,2,"S146"],
-   [1185,2,"S147"],
-   [1195,2,"S4001"],
-   [1206,2,"S4101"],
-   [1218,2,"S4102"],
-   [1229,2,"S4201"],
-   [1239,2,"S4202"],
-   [1250,2,"S4203"],
-   [1260,2,"S4204"],
-   [1270,2,"S4205"],
-   [1280,2,"S4206"],
-   [1290,2,"S4207"],
-   [1300,2,"S4208"],
-   [1310,2,"S4209"],
-   [1320,2,"S4210"],
-   [1330,2,"S4211"],
-   [1340,2,"S4212"],
-   [1350,2,"S4213"],
-   [1360,2,"S4214"],
-   [1371,2,"S4215"],
-   [1381,2,"S4216"],
-   [1390,2,"S4217"],
-   [1400,2,"S4218"],
-   [1409,2,"S4219"],
-   [1418,2,"S4220"],
-   [1428,2,"S4221"],
-   [1438,2,"S4222"],
-   [1448,2,"S4223"],
-   [1457,2,"S8900"],
-   [1466,2,"S9500"],
-   [1476,2,"S9501"],
-   [1486,2,"S9502"],
-   [1497,2,"S9503"],
-   [1507,2,"S9504"],
-   [1518,2,"S9505"],
-   [1528,2,"S9506"],
-   [1539,2,"S9507"],
-   [1548,2,"S9508"],
-   [1558,2,"S9509"],
-   [1567,2,"S9510"],
-   [1576,2,"S9511"],
-   [1585,2,"S9512"],
-   [1594,2,"S9513"],
-   [1603,2,"S9514"],
-   [1612,2,"S9515"],
-   [1621,2,"S9516"],
-   [1630,2,"S9517"],
-   [1639,2,"S9518"],
-   [1648,2,"S10200"],
-   [1659,2,"S10201"],
-   [1670,2,"S10202"],
-   [1680,2,"S10203"],
-   [1690,2,"S10204"],
-   [1700,2,"S10205"],
-   [1711,2,"S10206"],
-   [1722,2,"S10207"],
-   [1732,2,"S10208"],
-   [1742,2,"S10209"],
-   [1752,2,"S10210"],
-   [1762,2,"S12200"],
-   [1774,2,"S12201"],
-   [1786,2,"S12202"],
-   [1797,2,"S12203"],
-   [1809,2,"S12204"],
-   [1821,2,"S12205"],
-   [1832,2,"S12206"],
-   [1842,2,"S12207"],
-   [1856,2,"S12208"],
-   [1868,2,"S12209"],
-   [1880,2,"S12210"],
-   [1891,2,"S12211"],
-   [1902,2,"S12212"],
-   [1913,2,"S12213"],
-   [1924,2,"S12214"],
-   [1934,2,"S14000"],
-   [1946,2,"S14001"],
-   [1957,2,"S14002"],
-   [1968,2,"S14003"],
-   [1979,2,"S14004"],
-   [1989,2,"S14005"],
-   [2000,2,"S14006"],
-   [2011,2,"S14007"],
-   [2022,2,"S14008"],
-   [2034,2,"S14009"],
-   [2044,2,"S14010"],
-   [2055,2,"S14011"],
-   [2066,2,"S14012"],
-   [2077,2,"S14013"],
-   [2087,2,"S14014"],
-   [2098,2,"S14015"],
-   [2109,2,"S14016"],
-   [2119,2,"S14017"],
-   [2130,2,"S14018"],
-   [2141,2,"S14019"],
-   [2152,2,"S14061"],
-   [2164,2,"S14020"],
-   [2175,2,"S14021"],
-   [2186,2,"S14022"],
-   [2197,2,"S14056"],
-   [2208,2,"S14057"],
-   [2220,2,"S14058"],
-   [2230,2,"S14023"],
-   [2241,2,"S14024"],
-   [2252,2,"S14025"],
-   [2263,2,"S14026"],
-   [2274,2,"S14027"],
-   [2284,2,"S14028"],
-   [2296,2,"S14029"],
-   [2306,2,"S14030"],
-   [2317,2,"S14031"],
-   [2328,2,"S14032"],
-   [2338,2,"S14033"],
-   [2348,2,"S14034"],
-   [2358,2,"S14035"],
-   [2367,2,"S14036"],
-   [2378,2,"S14037"],
-   [2388,2,"S14038"],
-   [2398,2,"S14050"],
-   [2410,2,"S14051"],
-   [2421,2,"S14052"],
-   [2431,2,"S14062"],
-   [2442,2,"S14053"],
-   [2453,2,"S14054"],
-   [2464,2,"S14039"],
-   [2475,2,"S14040"],
-   [2485,2,"S14041"],
-   [2497,2,"S14042"],
-   [2508,2,"S14043"],
-   [2518,2,"S14044"],
-   [2527,2,"S14045"],
-   [2537,2,"S14046"],
-   [2548,2,"S14047"],
-   [2558,2,"S14048"],
-   [2570,2,"S14049"],
-   [2581,2,"S14063"],
-   [2593,2,"S14064"],
-   [2604,2,"S14065"],
-   [2614,2,"S14066"],
-   [2624,2,"S14067"],
-   [2634,2,"S14068"],
-   [2644,2,"S14069"],
-   [2655,2,"S14070"],
-   [2665,2,"S14071"],
-   [2676,2,"S14072"],
-   [2687,2,"S14073"],
-   [2697,2,"S14074"],
-   [2707,2,"S14075"],
-   [2718,2,"S14076"],
-   [2728,2,"S14077"],
-   [2738,2,"S14078"],
-   [2748,2,"S14079"],
-   [2758,2,"S17023"],
-   [2769,2,"S17024"],
-   [2779,2,"S17025"],
-   [2789,2,"S17026"],
-   [2799,2,"S17027"],
-   [2808,2,"S17028"],
-   [2818,2,"S17029"],
-   [2828,2,"S17030"],
-   [2837,2,"S17031"],
-   [2846,2,"S17032"],
-   [2855,2,"S17033"],
-   [2865,2,"S17034"],
-   [2874,2,"S17035"],
-   [2884,2,"S17036"],
-   [2894,2,"S17037"],
-   [2903,2,"S17038"],
-   [2913,2,"S17039"],
-   [2923,2,"S17040"],
-   [2932,2,"S17041"],
-   [2943,2,"S17042"],
-   [2953,2,"S17043"],
-   [2964,2,"S17044"],
-   [2974,2,"S17045"],
-   [2984,2,"S17046"],
-   [2995,2,"S17050"],
-   [3006,2,"S17051"],
-   [3017,2,"S17052"],
-   [3028,2,"S17053"],
-   [3038,2,"S17054"],
-   [3048,2,"S32600"],
-   [3060,2,"S32601"],
-   [3071,2,"S32602"],
-   [3083,2,"S32603"],
-   [3093,2,"S32604"],
-   [3105,2,"S32605"],
-   [3117,2,"S32606"],
-   [3129,2,"S32607"],
-   [3141,2,"S32608"],
-   [3153,2,"S32609"],
-   [3163,2,"S38920"],
-   [3173,2,"S38921"],
-   [3184,2,"S38922"]
+   [1038,2,"S134"],
+   [1047,2,"S135"],
+   [1056,2,"S136"],
+   [1065,2,"S137"],
+   [1074,2,"S138"],
+   [1083,2,"S139"],
+   [1092,2,"S140"],
+   [1101,2,"S141"],
+   [1110,2,"S142"],
+   [1119,2,"S143"],
+   [1128,2,"S144"],
+   [1138,2,"S145"],
+   [1148,2,"S146"],
+   [1158,2,"S147"],
+   [1168,2,"S4001"],
+   [1179,2,"S4101"],
+   [1191,2,"S4102"],
+   [1202,2,"S4201"],
+   [1212,2,"S4202"],
+   [1223,2,"S4203"],
+   [1233,2,"S4204"],
+   [1243,2,"S4205"],
+   [1253,2,"S4206"],
+   [1263,2,"S4207"],
+   [1273,2,"S4208"],
+   [1283,2,"S4209"],
+   [1293,2,"S4210"],
+   [1303,2,"S4211"],
+   [1313,2,"S4212"],
+   [1323,2,"S4213"],
+   [1333,2,"S4214"],
+   [1344,2,"S4215"],
+   [1354,2,"S4216"],
+   [1363,2,"S4217"],
+   [1373,2,"S4218"],
+   [1382,2,"S4219"],
+   [1391,2,"S4220"],
+   [1401,2,"S4221"],
+   [1411,2,"S4222"],
+   [1421,2,"S4223"],
+   [1430,2,"S8900"],
+   [1439,2,"S9500"],
+   [1449,2,"S9501"],
+   [1459,2,"S9502"],
+   [1470,2,"S9503"],
+   [1480,2,"S9504"],
+   [1491,2,"S9505"],
+   [1501,2,"S9506"],
+   [1512,2,"S9507"],
+   [1521,2,"S9508"],
+   [1531,2,"S9509"],
+   [1540,2,"S9510"],
+   [1549,2,"S9511"],
+   [1558,2,"S9512"],
+   [1567,2,"S9513"],
+   [1576,2,"S9514"],
+   [1585,2,"S9515"],
+   [1594,2,"S9516"],
+   [1603,2,"S9517"],
+   [1612,2,"S9518"],
+   [1621,2,"S10200"],
+   [1632,2,"S10201"],
+   [1643,2,"S10202"],
+   [1653,2,"S10203"],
+   [1663,2,"S10204"],
+   [1673,2,"S10205"],
+   [1684,2,"S10206"],
+   [1695,2,"S10207"],
+   [1705,2,"S10208"],
+   [1715,2,"S10209"],
+   [1725,2,"S10210"],
+   [1735,2,"S12200"],
+   [1747,2,"S12201"],
+   [1759,2,"S12202"],
+   [1770,2,"S12203"],
+   [1782,2,"S12204"],
+   [1794,2,"S12205"],
+   [1805,2,"S12206"],
+   [1815,2,"S12207"],
+   [1829,2,"S12208"],
+   [1841,2,"S12209"],
+   [1853,2,"S12210"],
+   [1864,2,"S12211"],
+   [1875,2,"S12212"],
+   [1886,2,"S12213"],
+   [1897,2,"S12214"],
+   [1907,2,"S14000"],
+   [1919,2,"S14001"],
+   [1930,2,"S14002"],
+   [1941,2,"S14003"],
+   [1952,2,"S14004"],
+   [1962,2,"S14005"],
+   [1973,2,"S14006"],
+   [1984,2,"S14007"],
+   [1995,2,"S14008"],
+   [2007,2,"S14009"],
+   [2017,2,"S14010"],
+   [2028,2,"S14011"],
+   [2039,2,"S14012"],
+   [2050,2,"S14013"],
+   [2060,2,"S14014"],
+   [2071,2,"S14015"],
+   [2082,2,"S14016"],
+   [2092,2,"S14017"],
+   [2103,2,"S14018"],
+   [2114,2,"S14019"],
+   [2125,2,"S14061"],
+   [2137,2,"S14020"],
+   [2148,2,"S14021"],
+   [2159,2,"S14022"],
+   [2170,2,"S14056"],
+   [2181,2,"S14057"],
+   [2193,2,"S14058"],
+   [2203,2,"S14023"],
+   [2214,2,"S14024"],
+   [2225,2,"S14025"],
+   [2236,2,"S14026"],
+   [2247,2,"S14027"],
+   [2257,2,"S14028"],
+   [2269,2,"S14029"],
+   [2279,2,"S14030"],
+   [2290,2,"S14031"],
+   [2301,2,"S14032"],
+   [2311,2,"S14035"],
+   [2320,2,"S14036"],
+   [2331,2,"S14037"],
+   [2341,2,"S14038"],
+   [2351,2,"S14050"],
+   [2363,2,"S14051"],
+   [2374,2,"S14052"],
+   [2384,2,"S14062"],
+   [2395,2,"S14053"],
+   [2406,2,"S14054"],
+   [2417,2,"S14039"],
+   [2428,2,"S14040"],
+   [2438,2,"S14041"],
+   [2450,2,"S14042"],
+   [2461,2,"S14043"],
+   [2471,2,"S14044"],
+   [2480,2,"S14045"],
+   [2490,2,"S14046"],
+   [2501,2,"S14047"],
+   [2511,2,"S14048"],
+   [2523,2,"S14049"],
+   [2534,2,"S14063"],
+   [2546,2,"S14064"],
+   [2557,2,"S14065"],
+   [2567,2,"S14066"],
+   [2577,2,"S14067"],
+   [2587,2,"S14068"],
+   [2597,2,"S14069"],
+   [2608,2,"S14070"],
+   [2618,2,"S14071"],
+   [2629,2,"S14072"],
+   [2640,2,"S14073"],
+   [2650,2,"S14074"],
+   [2660,2,"S14075"],
+   [2671,2,"S14076"],
+   [2681,2,"S14077"],
+   [2691,2,"S14078"],
+   [2701,2,"S14079"],
+   [2711,2,"S17023"],
+   [2722,2,"S17024"],
+   [2732,2,"S17025"],
+   [2742,2,"S17026"],
+   [2752,2,"S17027"],
+   [2761,2,"S17028"],
+   [2771,2,"S17029"],
+   [2781,2,"S17030"],
+   [2790,2,"S17031"],
+   [2799,2,"S17032"],
+   [2808,2,"S17033"],
+   [2818,2,"S17034"],
+   [2827,2,"S17035"],
+   [2837,2,"S17036"],
+   [2847,2,"S17037"],
+   [2856,2,"S17038"],
+   [2866,2,"S17039"],
+   [2876,2,"S17040"],
+   [2885,2,"S17041"],
+   [2896,2,"S17042"],
+   [2906,2,"S17043"],
+   [2917,2,"S17044"],
+   [2927,2,"S17045"],
+   [2937,2,"S17046"],
+   [2948,2,"S17050"],
+   [2959,2,"S17051"],
+   [2970,2,"S17052"],
+   [2981,2,"S17053"],
+   [2991,2,"S17054"],
+   [3001,2,"S32600"],
+   [3013,2,"S32601"],
+   [3024,2,"S32602"],
+   [3036,2,"S32603"],
+   [3046,2,"S32604"],
+   [3058,2,"S32605"],
+   [3070,2,"S32606"],
+   [3082,2,"S32607"],
+   [3094,2,"S32608"],
+   [3106,2,"S32609"],
+   [3116,2,"S38920"],
+   [3126,2,"S38921"],
+   [3137,2,"S38922"]
   ]},
   {"file":
    "tools.md",
-   "hash":"da7007d56a",
+   "hash":"hda7007d56a",
    "tags":[
    "read","search","site","pages","agent","data","tools","console"
   ],"sections":[
@@ -400,7 +395,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"0f9e2f7dc4",
+   "hash":"h0f9e2f7dc4",
    "tags":[
    "arabic","language","pages","search","folder","check","english",
    "judgment"
@@ -422,7 +417,7 @@
  {"dir":"checklists","files":[
   {"file":
    "change-set-review.md",
-   "hash":"3afc98677f",
+   "hash":"h3afc98677f",
    "tags":[
    "page","change","canonical","launch","robots","staging","urls",
    "blocked"
@@ -434,7 +429,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"e1cda810ce",
+   "hash":"he1cda810ce",
    "tags":[
    "urls","every","listed","count","date","evidence","names","appears"
   ],"sections":[
@@ -447,7 +442,7 @@
   ]},
   {"file":
    "seo-geo-rubric.md",
-   "hash":"baebf8fd3e",
+   "hash":"hbaebf8fd3e",
    "tags":[
    "client","page","plan","arabic","buyer","checks","gates","items"
   ],"sections":[
@@ -461,7 +456,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-seo-audit.md",
-   "hash":"d4b428c62b",
+   "hash":"hd4b428c62b",
    "tags":[
    "pages","crawl","indexing","amber","arabic","ac-servicing","clicks",
    "console"
@@ -480,7 +475,7 @@
   ]},
   {"file":
    "rimal-change-set.md",
-   "hash":"6b549597ab",
+   "hash":"h6b549597ab",
    "tags":[
    "coffee","rimal","roasted","product","title","cr-01","page","answers"
   ],"sections":[
@@ -499,7 +494,7 @@
   ]},
   {"file":
    "sahaab-keyword-map.md",
-   "hash":"4724c3168e",
+   "hash":"h4724c3168e",
    "tags":[
    "laser","pages","score","tool","variants","english","guides","dubai"
   ],"sections":[
@@ -513,7 +508,7 @@
   ]},
   {"file":
    "tharwa-assessment-search.md",
-   "hash":"52f97734cb",
+   "hash":"h52f97734cb",
    "tags":[
    "pages","search","read","checked","site","arabic","console","evidence"
   ],"sections":[
@@ -531,7 +526,7 @@
   ]},
   {"file":
    "tharwa-ranking-report.md",
-   "hash":"cb7f4c7111",
+   "hash":"hcb7f4c7111",
    "tags":[
    "clicks","known","pages","guide","month","november","search","console"
   ],"sections":[
@@ -551,7 +546,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-overviews-ai-mode.md",
-   "hash":"e00374d93c",
+   "hash":"he00374d93c",
    "tags":[
    "page","answers","linked","query","search","site","s46130","generated"
   ],"sections":[
@@ -567,7 +562,7 @@
   ]},
   {"file":
    "answer-engine-optimisation.md",
-   "hash":"dd080d0346",
+   "hash":"hdd080d0346",
    "tags":[
    "page","answer","question","blocks","arabic","word","query","date"
   ],"sections":[
@@ -587,7 +582,7 @@
   ]},
   {"file":
    "arabic-english-search-craft.md",
-   "hash":"e0bf01d577",
+   "hash":"he0bf01d577",
    "tags":[
    "arabic","pages","claims","search","results","briefs","word","console"
   ],"sections":[
@@ -608,7 +603,7 @@
   ]},
   {"file":
    "architecture-linking.md",
-   "hash":"8cddfcae81",
+   "hash":"h8cddfcae81",
    "tags":[
    "pages","linking","anchor","click","home","site","brief","every"
   ],"sections":[
@@ -624,7 +619,7 @@
   ]},
   {"file":
    "b2b-software-site-seo.md",
-   "hash":"916d4b3b37",
+   "hash":"h916d4b3b37",
    "tags":[
    "page","software","searches","arabic","demo","firm","category",
    "product"
@@ -640,7 +635,7 @@
   ]},
   {"file":
    "clusters-eeat.md",
-   "hash":"9a0ff4fc21",
+   "hash":"h9a0ff4fc21",
    "tags":[
    "page","date","spoke","content","links","author","spokes","questions"
   ],"sections":[
@@ -657,7 +652,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"b2fd3ea79c",
+   "hash":"hb2fd3ea79c",
    "tags":[
    "data","time","first","field","poor","s17025","delay","good"
   ],"sections":[
@@ -675,7 +670,7 @@
   ]},
   {"file":
    "crawl-render-index.md",
-   "hash":"c5e7eba0e2",
+   "hash":"hc5e7eba0e2",
    "tags":[
    "indexing","pages","crawling","robots","noindex","rendering",
    "canonical","google"
@@ -697,7 +692,7 @@
   ]},
   {"file":
    "duplicates-facets.md",
-   "hash":"6d550e5c23",
+   "hash":"h6d550e5c23",
    "tags":[
    "canonical","pages","urls","links","parameter","faceted","crawling",
    "internal"
@@ -716,7 +711,7 @@
   ]},
   {"file":
    "executive-seo-communication.md",
-   "hash":"74be287cdb",
+   "hash":"h74be287cdb",
    "tags":[
    "lead","update","decision","range","date","month","pages","need"
   ],"sections":[
@@ -738,7 +733,7 @@
   ]},
   {"file":
    "forecasting-testing.md",
-   "hash":"4b0c951b12",
+   "hash":"h4b0c951b12",
    "tags":[
    "page","control","testing","change","variant","traffic","forecasting",
    "weeks"
@@ -754,7 +749,7 @@
   ]},
   {"file":
    "geo-aeo-strategy.md",
-   "hash":"889c3b0924",
+   "hash":"haf76708d01",
    "tags":[
    "page","prompt","answers","fact","ai-search","arabic","cited","client"
   ],"sections":[
@@ -774,7 +769,7 @@
   ]},
   {"file":
    "google-updates-december-2026.md",
-   "hash":"563908b420",
+   "hash":"h563908b420",
    "tags":[
    "december","update","days","page","week","check","s123","search"
   ],"sections":[
@@ -791,7 +786,7 @@
   ]},
   {"file":
    "html-css-basics.md",
-   "hash":"c60b35a783",
+   "hash":"hc60b35a783",
    "tags":[
    "rendered","html","link","canonical","headers","robots","title","head"
   ],"sections":[
@@ -808,7 +803,7 @@
   ]},
   {"file":
    "indexing-triage.md",
-   "hash":"e6d3aff2a0",
+   "hash":"he6d3aff2a0",
    "tags":[
    "pages","crawled","template","indexed","google","urls","group",
    "report"
@@ -828,7 +823,7 @@
   ]},
   {"file":
    "kpis-share-of-search.md",
-   "hash":"38f327edd5",
+   "hash":"h38f327edd5",
    "tags":[
    "share","brand","search","report","non-brand","clicks","leads","page"
   ],"sections":[
@@ -846,7 +841,7 @@
   ]},
   {"file":
    "link-quality-spam.md",
-   "hash":"9b0515ee82",
+   "hash":"h9b0515ee82",
    "tags":[
    "link","sponsored","listing","paid","anchor","post","site","domain"
   ],"sections":[
@@ -869,7 +864,7 @@
   ]},
   {"file":
    "locale-redirect-testing.md",
-   "hash":"eac4e97e76",
+   "hash":"heac4e97e76",
    "tags":[
    "language","rule","page","testing","redirects","version","crawler",
    "every"
@@ -887,30 +882,29 @@
   ]},
   {"file":
    "multi-channel-search-alignment.md",
-   "hash":"c0529bb26d",
+   "hash":"h0e8d2a206a",
    "tags":[
-   "search","store","surface","video","name","terms","channel","youtube"
+   "search","surface","video","channel","youtube","name","terms","social"
   ],"sections":[
-   [1,1,"Framework: aligning web search with app stores, video, …"],
-   [14,2,"What a senior does"],
-   [21,2,"Step 1: the demand map"],
-   [35,2,"Step 2: one vocabulary"],
-   [44,2,"Step 3: app stores (alignment, not the craft)"],
-   [70,2,"Step 4: YouTube and video"],
-   [78,2,"Step 5: social search"],
-   [87,2,"Step 6: marketplaces and maps"],
-   [95,2,"Step 7: report one line per surface"],
-   [101,2,"Decisions"],
-   [112,2,"Surface limits read 2026-12-14"],
-   [127,2,"Advanced methods"],
-   [145,2,"Choosing"],
-   [156,2,"Failure modes"],
-   [167,2,"Tools and how this agent gets the result"],
-   [179,2,"Worked mini-example: Rimal Roastery"]
+   [1,1,"Framework: aligning web search with video, social searc…"],
+   [13,2,"What a senior does"],
+   [20,2,"Step 1: the demand map"],
+   [32,2,"Step 2: one vocabulary"],
+   [41,2,"Step 3: YouTube and video"],
+   [49,2,"Step 4: social search"],
+   [58,2,"Step 5: maps"],
+   [63,2,"Step 6: report one line per surface"],
+   [69,2,"Decisions"],
+   [74,2,"Surface limits read 2026-12-14"],
+   [82,2,"Advanced methods"],
+   [100,2,"Choosing"],
+   [107,2,"Failure modes"],
+   [116,2,"Tools and how this agent gets the result"],
+   [127,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "other-engines.md",
-   "hash":"0666ddabd6",
+   "hash":"h0666ddabd6",
    "tags":[
    "bing","google","search","cent","apple","client","maps","share"
   ],"sections":[
@@ -928,7 +922,7 @@
   ]},
   {"file":
    "programmatic-seo-guardrails.md",
-   "hash":"8aa02b8cb4",
+   "hash":"h8aa02b8cb4",
    "tags":[
    "pages","data","index","content","read","build","s111","search"
   ],"sections":[
@@ -947,7 +941,7 @@
   ]},
   {"file":
    "pruning-consolidation.md",
-   "hash":"87ceb70394",
+   "hash":"h87ceb70394",
    "tags":[
    "pages","noindex","redirect","keep","content","links","notice",
    "clocks"
@@ -967,7 +961,7 @@
   ]},
   {"file":
    "scope-under-a-cut.md",
-   "hash":"7dd3c3414c",
+   "hash":"h7dd3c3414c",
    "tags":[
    "floor","pages","hours","indexing","revenue","price","cent","client"
   ],"sections":[
@@ -985,7 +979,7 @@
   ]},
   {"file":
    "search-console-reports.md",
-   "hash":"c30bfe52d4",
+   "hash":"hc30bfe52d4",
    "tags":[
    "reports","rows","query","page","search","exports","impressions",
    "clicks"
@@ -1004,24 +998,24 @@
   ]},
   {"file":
    "search-experience-sxo.md",
-   "hash":"a8d81d2d47",
+   "hash":"h7fff1646e5",
    "tags":[
-   "page","checks","conversion","step","first","reads","answers","phone"
+   "page","checks","step","first","answers","conversion","phone","ranks"
   ],"sections":[
    [1,1,"Framework: SXO, the page a searcher lands on"],
    [15,2,"What Google says, and what it does not"],
    [32,2,"The five checks"],
    [67,2,"Method (in order)"],
-   [91,2,"Joint work (who does what)"],
-   [106,2,"Measuring (report line)"],
-   [117,2,"Decisions a senior makes"],
-   [131,2,"Choosing"],
-   [140,2,"Failure modes"],
-   [150,2,"Worked mini-example: Rimal Roastery"]
+   [90,2,"Joint work (who does what)"],
+   [105,2,"Measuring (report line)"],
+   [116,2,"Decisions a senior makes"],
+   [130,2,"Choosing"],
+   [139,2,"Failure modes"],
+   [149,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "search-intent-serp.md",
-   "hash":"2a1dd33ff1",
+   "hash":"h2a1dd33ff1",
    "tags":[
    "page","intent","term","results","service","features","type","guide"
   ],"sections":[
@@ -1039,7 +1033,7 @@
   ]},
   {"file":
    "seo-for-3d-and-scroll-sites.md",
-   "hash":"59eb8cef43",
+   "hash":"h59eb8cef43",
    "tags":[
    "pages","text","scene","content","rendering","html","same","linked"
   ],"sections":[
@@ -1053,7 +1047,7 @@
   ]},
   {"file":
    "seo-test-designs.md",
-   "hash":"b4997417a6",
+   "hash":"hbf43371f81",
    "tags":[
    "tests","pages","change","clicks","week","split","variant","effects"
   ],"sections":[
@@ -1079,7 +1073,7 @@
   ]},
   {"file":
    "structured-data-entity-graph.md",
-   "hash":"48c462d2df",
+   "hash":"h48c462d2df",
    "tags":[
    "page","markup","node","names","entity","arabic","facts","extraction"
   ],"sections":[
@@ -1098,7 +1092,7 @@
   ]},
   {"file":
    "structured-data.md",
-   "hash":"117da82732",
+   "hash":"h117da82732",
    "tags":[
    "page","markup","product","lists","type","opening","results","hours"
   ],"sections":[
@@ -1115,7 +1109,7 @@
   ]},
   {"file":
    "the-bar-to-beat.md",
-   "hash":"49c60585d9",
+   "hash":"h49c60585d9",
    "tags":[
    "rivals","never","work","holds","rows","above","capability","every"
   ],"sections":[
@@ -1123,7 +1117,7 @@
   ]},
   {"file":
    "titles-media.md",
-   "hash":"f81e8aeafe",
+   "hash":"hf81e8aeafe",
    "tags":[
    "title","page","arabic","video","width","brand","google","main"
   ],"sections":[
@@ -1140,7 +1134,7 @@
   ]},
   {"file":
    "youtube-and-video-seo.md",
-   "hash":"a9d3eb43d7",
+   "hash":"ha9d3eb43d7",
    "tags":[
    "video","pages","youtube","s112","title","arabic","description",
    "indexes"
@@ -1161,7 +1155,7 @@
   ]},
   {"file":
    "zero-click-ai.md",
-   "hash":"1bbc43ecf6",
+   "hash":"h1bbc43ecf6",
    "tags":[
    "page","clicks","informational","answers","impressions","searches",
    "brief","forecast"
@@ -1181,7 +1175,7 @@
  {"dir":"library/d21","files":[
   {"file":
    "case-study-evidence.md",
-   "hash":"235f30e7ff",
+   "hash":"h235f30e7ff",
    "tags":[
    "page","figure","case","claim","consent","date","results","change"
   ],"sections":[
@@ -1193,7 +1187,7 @@
   ]},
   {"file":
    "case-study-template.md",
-   "hash":"555585cf71",
+   "hash":"h555585cf71",
    "tags":[
    "yyyy-mm-dd","case-study","page","results","sector","change","checked",
    "consented"
@@ -1202,7 +1196,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"477ca9828b",
+   "hash":"h477ca9828b",
    "tags":[
    "read","files","methods","brief","depth","fits","migration","page"
   ],"sections":[
@@ -1210,7 +1204,7 @@
   ]},
   {"file":
    "log-file-analysis-methods.md",
-   "hash":"3202d1936b",
+   "hash":"h3202d1936b",
    "tags":[
    "hits","template","brief","crawl","urls","googlebot","read","search"
   ],"sections":[
@@ -1221,7 +1215,7 @@
   ]},
   {"file":
    "migration-protection-methods.md",
-   "hash":"1bafa6b792",
+   "hash":"h1bafa6b792",
    "tags":[
    "redirects","urls","s14048","brief","domain","move","site","change"
   ],"sections":[
@@ -1233,7 +1227,7 @@
   ]},
   {"file":
    "reviews-capture-display.md",
-   "hash":"e1437ef886",
+   "hash":"he1437ef886",
    "tags":[
    "reviews","links","page","date","playbook","average","awards",
    "capture"
@@ -1249,7 +1243,7 @@
  {"dir":"library/examples","files":[
   {"file":
    "index.md",
-   "hash":"00d727613b",
+   "hash":"h00d727613b",
    "tags":[
    "site","tooling","arabic","area","branches","cafe","carries","cases"
   ],"sections":[
@@ -1257,7 +1251,7 @@
   ]},
   {"file":
    "seo-tooling-cafe.md",
-   "hash":"e68785c839",
+   "hash":"h15b6a6d0ad",
    "tags":[
    "pages","branch","cafe","profile","tooling","false","keyword","plan"
   ],"sections":[
@@ -1272,7 +1266,7 @@
   ]},
   {"file":
    "seo-tooling-clinic.md",
-   "hash":"a009e4a52b",
+   "hash":"ha009e4a52b",
    "tags":[
    "pages","true","urls","booking","crawl","indexing","clinic","redesign"
   ],"sections":[
@@ -1287,7 +1281,7 @@
   ]},
   {"file":
    "seo-tooling-home-services.md",
-   "hash":"72e932d33a",
+   "hash":"h72e932d33a",
    "tags":[
    "pages","area","true","crawl","plan","template","indexing","limit"
   ],"sections":[
@@ -1304,7 +1298,7 @@
  {"dir":"library/l6","files":[
   {"file":
    "arabic-url-design.md",
-   "hash":"93c172585b",
+   "hash":"h93c172585b",
    "tags":[
    "arabic","slugs","form","s9503","case","encodes","link","strings"
   ],"sections":[
@@ -1317,9 +1311,9 @@
   ]},
   {"file":
    "brand-mentions.md",
-   "hash":"5a7be10c63",
+   "hash":"h615aacb8c4",
    "tags":[
-   "link","mentions","brand","search","facts","page","fits","finding"
+   "link","mentions","brand","search","facts","page","finding","fits"
   ],"sections":[
    [1,1,"Brand mentions and unlinked mentions"],
    [15,2,"Known"],
@@ -1332,7 +1326,7 @@
   ]},
   {"file":
    "category-page-craft.md",
-   "hash":"6720c66e33",
+   "hash":"h6720c66e33",
    "tags":[
    "page","products","category","links","listing","term","urls",
    "canonicals"
@@ -1349,7 +1343,7 @@
   ]},
   {"file":
    "devtools-rich-results-workflow.md",
-   "hash":"e6f232395b",
+   "hash":"he6f232395b",
    "tags":[
    "page","devtools","markup","checking","curl","results","rich","html"
   ],"sections":[
@@ -1362,7 +1356,7 @@
   ]},
   {"file":
    "discover-and-news.md",
-   "hash":"e136b7b38d",
+   "hash":"he136b7b38d",
    "tags":[
    "content","discover","s9506","eligibility","images","page","traffic",
    "image"
@@ -1376,7 +1370,7 @@
   ]},
   {"file":
    "edge-seo.md",
-   "hash":"bcb4e84830",
+   "hash":"hbcb4e84830",
    "tags":[
    "edge","rules","header","pages","caching","redirects","etag","google"
   ],"sections":[
@@ -1390,7 +1384,7 @@
   ]},
   {"file":
    "image-font-script-recipes.md",
-   "hash":"365a74036e",
+   "hash":"h365a74036e",
    "tags":[
    "image","s9504","font","images","pages","script","swap","fallback"
   ],"sections":[
@@ -1403,7 +1397,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"d5df0bf5cf",
+   "hash":"hd5df0bf5cf",
    "tags":[
    "read","pages","local","cases","technical","pack","recipes","script"
   ],"sections":[
@@ -1415,7 +1409,7 @@
   ]},
   {"file":
    "local-example-bait-al-khair.md",
-   "hash":"177df13d66",
+   "hash":"h177df13d66",
    "tags":[
    "reviews","behind","cleaning","pages","weeks","area","business",
    "category"
@@ -1428,7 +1422,7 @@
   ]},
   {"file":
    "local-pack-and-citations.md",
-   "hash":"326dac86c0",
+   "hash":"h326dac86c0",
    "tags":[
    "list","review","area","done","pack","brief","business","every"
   ],"sections":[
@@ -1443,7 +1437,7 @@
   ]},
   {"file":
    "local-pack-weighting.md",
-   "hash":"20d0932146",
+   "hash":"h20d0932146",
    "tags":[
    "pack","client","reviews","factors","categories","market","distance",
    "points"
@@ -1459,7 +1453,7 @@
   ]},
   {"file":
    "mobile-first-parity.md",
-   "hash":"72b3e318d2",
+   "hash":"h72b3e318d2",
    "tags":[
    "page","s9505","urls","content","mobile","same","separate","parity"
   ],"sections":[
@@ -1471,7 +1465,7 @@
   ]},
   {"file":
    "open-graph-and-sharing.md",
-   "hash":"2758e460c4",
+   "hash":"h2758e460c4",
    "tags":[
    "image","page","properties","content","meta","arabic","title",
    "previews"
@@ -1485,7 +1479,7 @@
   ]},
   {"file":
    "pagination-and-urls.md",
-   "hash":"b35eb2c11d",
+   "hash":"hb35eb2c11d",
    "tags":[
    "pages","link","s9502","item","list","load","numbered","pattern"
   ],"sections":[
@@ -1498,7 +1492,7 @@
   ]},
   {"file":
    "rank-tracking-design.md",
-   "hash":"9fabc7462b",
+   "hash":"h9fabc7462b",
    "tags":[
    "positions","search","terms","console","report","grids","rows",
    "sample"
@@ -1515,7 +1509,7 @@
   ]},
   {"file":
    "reviews-for-seo.md",
-   "hash":"5ab6fdb3ec",
+   "hash":"h5ab6fdb3ec",
    "tags":[
    "reviews","reply","count","s9501","customer","rules","asking",
    "judgment"
@@ -1529,7 +1523,7 @@
   ]},
   {"file":
    "screaming-frog-reference.md",
-   "hash":"f08affb77a",
+   "hash":"hf08affb77a",
    "tags":[
    "crawl","pages","linked","read","extracting","setting","canonical",
    "compare"
@@ -1546,7 +1540,7 @@
   ]},
   {"file":
    "service-area-pages.md",
-   "hash":"fef9ff4b4e",
+   "hash":"hfef9ff4b4e",
    "tags":[
    "pages","area","service","profile","local","place","really","facts"
   ],"sections":[
@@ -1561,7 +1555,7 @@
   ]},
   {"file":
    "technical-example-souq-basma.md",
-   "hash":"5b744677d5",
+   "hash":"h5b744677d5",
    "tags":[
    "phone","arabic","crawls","links","page","canonical","devtools",
    "invented"
@@ -1574,7 +1568,7 @@
   ]},
   {"file":
    "technical-recipes-brief.md",
-   "hash":"7833518531",
+   "hash":"h7833518531",
    "tags":[
    "crawl","list","header","urls","rules","brief","changes","done"
   ],"sections":[
@@ -1589,7 +1583,7 @@
   ]},
   {"file":
    "uae-citation-directories.md",
-   "hash":"4cc4c32ebe",
+   "hash":"h4cc4c32ebe",
    "tags":[
    "list","business","name","phone","directories","audit","citations",
    "judgment"
@@ -1606,7 +1600,7 @@
   ]},
   {"file":
    "vendor-scorecard.md",
-   "hash":"2367bcf35a",
+   "hash":"h2367bcf35a",
    "tags":[
    "vendor","google","link","rankings","tool","access","audit",
    "reporting"
@@ -1624,7 +1618,7 @@
  {"dir":"library/s3","files":[
   {"file":
    "bigquery-for-seo.md",
-   "hash":"ea72bff9f6",
+   "hash":"hea72bff9f6",
    "tags":[
    "queries","export","date","impression","table","data","starts",
    "s10206"
@@ -1640,7 +1634,7 @@
   ]},
   {"file":
    "demand-forecasting.md",
-   "hash":"b302761105",
+   "hash":"hb302761105",
    "tags":[
    "months","index","trend","forecasting","data","terms","backtest",
    "search"
@@ -1659,7 +1653,7 @@
   ]},
   {"file":
    "google-trends-craft.md",
-   "hash":"4976853a64",
+   "hash":"h4976853a64",
    "tags":[
    "term","search","trends","read","traps","arabic","groups","page"
   ],"sections":[
@@ -1672,7 +1666,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"880ec9ef7e",
+   "hash":"h880ec9ef7e",
    "tags":[
    "read","monthly","demand","question","series","tool","case","file"
   ],"sections":[
@@ -1683,7 +1677,7 @@
   ]},
   {"file":
    "log-analyser-tools.md",
-   "hash":"926d7f6857",
+   "hash":"h926d7f6857",
    "tags":[
    "tools","crawl","crawler","report","logs","counts","file","playbook"
   ],"sections":[
@@ -1698,7 +1692,7 @@
   ]},
   {"file":
    "python-for-seo.md",
-   "hash":"8201596da5",
+   "hash":"h8201596da5",
    "tags":[
    "rows","query","python","traps","exports","console","date","join"
   ],"sections":[
@@ -1711,7 +1705,7 @@
   ]},
   {"file":
    "question-mining.md",
-   "hash":"a0eb7f6fb0",
+   "hash":"ha0eb7f6fb0",
    "tags":[
    "question","page","groups","queries","search","answering","list",
    "real"
@@ -1728,7 +1722,7 @@
   ]},
   {"file":
    "research-depth-brief.md",
-   "hash":"fda69566b8",
+   "hash":"hfda69566b8",
    "tags":[
    "pages","questions","client","data","demand","note","brief","decision"
   ],"sections":[
@@ -1746,7 +1740,7 @@
   ]},
   {"file":
    "research-example-hamsa-cooling.md",
-   "hash":"21635d5120",
+   "hash":"h21635d5120",
    "tags":[
    "months","pages","area","cent","index","cooling","search","arabic"
   ],"sections":[
@@ -1758,7 +1752,7 @@
   ]},
   {"file":
    "scaled-content-policy.md",
-   "hash":"31a66b3017",
+   "hash":"h31a66b3017",
    "tags":[
    "pages","batch","content","index","reading","value","test","policy"
   ],"sections":[
@@ -1774,7 +1768,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "assess-from-outside.md",
-   "hash":"eecb8cb140",
+   "hash":"heecb8cb140",
    "tags":[
    "pages","read","look","site","search","count","money","done"
   ],"sections":[
@@ -1795,7 +1789,7 @@
   ]},
   {"file":
    "competitive-gap-analysis.md",
-   "hash":"5d1797a741",
+   "hash":"h5d1797a741",
    "tags":[
    "rival","pages","client","link","tool","data","type","ranked"
   ],"sections":[
@@ -1819,7 +1813,7 @@
   ]},
   {"file":
    "content-gap-brief.md",
-   "hash":"3a831a4b84",
+   "hash":"h3a831a4b84",
    "tags":[
    "page","brief","clusters","list","content","existing","links",
    "results"
@@ -1838,7 +1832,7 @@
   ]},
   {"file":
    "content-refresh-decay.md",
-   "hash":"7b85ac64d3",
+   "hash":"h7b85ac64d3",
    "tags":[
    "page","refresh","dates","decay","fact","impressions","brief","change"
   ],"sections":[
@@ -1859,7 +1853,7 @@
   ]},
   {"file":
    "crawl-audit-settings.md",
-   "hash":"76c0054093",
+   "hash":"h76c0054093",
    "tags":[
    "crawl","urls","site","rendering","page","s4214","threads","audit"
   ],"sections":[
@@ -1882,7 +1876,7 @@
   ]},
   {"file":
    "cross-functional-alignment.md",
-   "hash":"8862f01390",
+   "hash":"h92c4cb2b1c",
    "tags":[
    "tickets","brief","links","review","staging","text","pages","content"
   ],"sections":[
@@ -1902,31 +1896,8 @@
    [178,2,"Effort"]
   ]},
   {"file":
-   "digital-pr-data-studies.md",
-   "hash":"a393ed563d",
-   "tags":[
-   "links","data","page","studies","client","list","method","arabic"
-  ],"sections":[
-   [1,1,"Playbook: digital PR and original data studies"],
-   [13,2,"What a senior decides"],
-   [22,2,"Step 1: decide if there is a story"],
-   [29,2,"Step 2: choose the asset type"],
-   [42,2,"Step 3: design a data study that survives scrutiny"],
-   [66,2,"Step 4: build the media list"],
-   [80,2,"Step 5: pitch and run"],
-   [93,2,"Step 6: reclaim and measure"],
-   [108,2,"UAE specifics"],
-   [124,2,"Tools and how this agent gets the result"],
-   [136,2,"Rules read from Google, 2026-12-14"],
-   [148,2,"Advanced methods"],
-   [164,2,"Choosing"],
-   [174,2,"Failure modes"],
-   [184,2,"Worked example: Tharwa Advisory (fictional)"],
-   [197,2,"Effort"]
-  ]},
-  {"file":
    "first-90-days.md",
-   "hash":"5bab08abc0",
+   "hash":"hd2fae74b95",
    "tags":[
    "pages","first","client","days","done","hours","links","change"
   ],"sections":[
@@ -1946,7 +1917,7 @@
   ]},
   {"file":
    "governance-and-training.md",
-   "hash":"dfe4da50b2",
+   "hash":"hdfe4da50b2",
    "tags":[
    "owner","change","review","check","client","redirect","edits","pages"
   ],"sections":[
@@ -1967,7 +1938,7 @@
   ]},
   {"file":
    "hreflang-pairs.md",
-   "hash":"853b9c4ac1",
+   "hash":"h853b9c4ac1",
    "tags":[
    "page","arabic","language","tags","english","s12200","check","sitemap"
   ],"sections":[
@@ -1984,7 +1955,7 @@
   ]},
   {"file":
    "javascript-rendering-diagnostics.md",
-   "hash":"50e050e5ba",
+   "hash":"h50e050e5ba",
    "tags":[
    "rendering","html","scripts","pages","test","content","index",
    "template"
@@ -2004,7 +1975,7 @@
   ]},
   {"file":
    "keyword-competitor-data.md",
-   "hash":"3694388a1f",
+   "hash":"h3694388a1f",
    "tags":[
    "search","keyword","terms","competitor","console","read","data","page"
   ],"sections":[
@@ -2025,7 +1996,7 @@
   ]},
   {"file":
    "keyword-research.md",
-   "hash":"0ca2c571e1",
+   "hash":"h0ca2c571e1",
    "tags":[
    "search","page","variant","arabic","clustering","term","console",
    "intent"
@@ -2042,24 +2013,24 @@
   ]},
   {"file":
    "link-building.md",
-   "hash":"6ff66ba13d",
+   "hash":"ha13893f5c4",
    "tags":[
-   "link","pages","anchors","assets","sponsored","client","local","paid"
+   "link","pages","assets","anchors","client","local","paid","sponsored"
   ],"sections":[
-   [1,1,"Playbook: link building and digital PR"],
+   [1,1,"Playbook: link building"],
    [12,2,"What is allowed"],
    [25,2,"Steps"],
-   [49,2,"Link attributes: what to set and when"],
-   [65,2,"Choosing the tactic"],
-   [78,2,"UAE angle"],
-   [86,2,"Decision points"],
-   [96,2,"Quality gate"],
-   [102,2,"Failure modes"],
-   [111,2,"Effort"]
+   [48,2,"Link attributes: what to set and when"],
+   [64,2,"Choosing the tactic"],
+   [76,2,"UAE angle"],
+   [82,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [98,2,"Failure modes"],
+   [107,2,"Effort"]
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"22f0631ef2",
+   "hash":"h22f0631ef2",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
@@ -2084,7 +2055,7 @@
   ]},
   {"file":
    "local-seo.md",
-   "hash":"4712e5407e",
+   "hash":"h4712e5407e",
    "tags":[
    "review","profile","address","name","local","pages","business",
    "location"
@@ -2105,7 +2076,7 @@
   ]},
   {"file":
    "log-file-analysis.md",
-   "hash":"3a9418b4c7",
+   "hash":"h3a9418b4c7",
    "tags":[
    "pages","crawl","cent","indexed","list","file","logs","request"
   ],"sections":[
@@ -2126,24 +2097,8 @@
    [257,2,"Sitemap design for a very large listing site"]
   ]},
   {"file":
-   "marketplace-and-feed-seo.md",
-   "hash":"cfa50135bb",
-   "tags":[
-   "feed","product","marketplace","site","copy","pages","price","search"
-  ],"sections":[
-   [1,1,"Playbook: marketplace, feed and store search visibility"],
-   [10,2,"What a senior does"],
-   [15,2,"Steps"],
-   [36,2,"Decisions"],
-   [44,2,"Feed settings read from Google, 2026-12-14"],
-   [56,2,"Advanced methods"],
-   [74,2,"Choosing"],
-   [87,2,"Failure modes"],
-   [94,2,"Worked mini-example: Rimal Roastery"]
-  ]},
-  {"file":
    "migration-protection.md",
-   "hash":"9c1643e849",
+   "hash":"hc3f59f0c68",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2166,7 +2121,7 @@
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"1e53e1af2d",
+   "hash":"h1e53e1af2d",
    "tags":[
    "report","clicks","weekly","alerts","pages","brief","changed","check"
   ],"sections":[
@@ -2185,7 +2140,7 @@
   ]},
   {"file":
    "multilingual-seo.md",
-   "hash":"ef89bac768",
+   "hash":"hef89bac768",
    "tags":[
    "page","arabic","language","hreflang","translations","pair","english",
    "links"
@@ -2204,7 +2159,7 @@
   ]},
   {"file":
    "on-page-change-set.md",
-   "hash":"a655ff809b",
+   "hash":"h3c76622779",
    "tags":[
    "page","change","links","title","brief","text","template","titles"
   ],"sections":[
@@ -2222,7 +2177,7 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"f0cd138cf8",
+   "hash":"hf0cd138cf8",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
@@ -2242,8 +2197,24 @@
    [215,2,"Effort"]
   ]},
   {"file":
+   "product-feed-seo.md",
+   "hash":"h05ea55bd43",
+   "tags":[
+   "feed","product","page","price","site","title","brand","center"
+  ],"sections":[
+   [1,1,"Playbook: product feed search visibility"],
+   [9,2,"What a senior does"],
+   [14,2,"Steps"],
+   [33,2,"Decisions"],
+   [39,2,"Feed settings read from Google, 2026-12-14"],
+   [51,2,"Advanced methods"],
+   [69,2,"Choosing"],
+   [80,2,"Failure modes"],
+   [86,2,"Worked mini-example: Rimal Roastery"]
+  ]},
+  {"file":
    "read-site-audit.md",
-   "hash":"4f6771b821",
+   "hash":"h4f6771b821",
    "tags":[
    "pages","read","finds","audit","search","template","click","console"
   ],"sections":[
@@ -2261,7 +2232,7 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"a4514dfa88",
+   "hash":"ha4514dfa88",
    "tags":[
    "leads","revenue","report","clicks","events","month","organic",
    "search"
@@ -2283,7 +2254,7 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"637c8b3ea6",
+   "hash":"h637c8b3ea6",
    "tags":[
    "indexed","pages","property","request","crawl","report","urls","reads"
   ],"sections":[
@@ -2309,7 +2280,7 @@
   ]},
   {"file":
    "seo-audit-run.md",
-   "hash":"159f44b6e5",
+   "hash":"h159f44b6e5",
    "tags":[
    "frameworks","urls","finding","done","pages","audit","brief","check"
   ],"sections":[
@@ -2327,7 +2298,7 @@
   ]},
   {"file":
    "seo-tool-build.md",
-   "hash":"1da6b2da31",
+   "hash":"h1da6b2da31",
    "tags":[
    "tooling","property","data","crawl","plan","reads","brief","domain"
   ],"sections":[
@@ -2345,7 +2316,7 @@
   ]},
   {"file":
    "site-move-redirects.md",
-   "hash":"1e66779fdc",
+   "hash":"h1e66779fdc",
    "tags":[
    "pages","rules","redirect","list","site","link","urls","domain"
   ],"sections":[
@@ -2362,7 +2333,7 @@
   ]},
   {"file":
    "site-order-seo-brief.md",
-   "hash":"3d0aa68cf8",
+   "hash":"h3d0aa68cf8",
    "tags":[
    "page","language","arabic","frameworks","plan","sitemap","launch",
    "order"
@@ -2379,7 +2350,7 @@
   ]},
   {"file":
    "speed-schema-bing-tools.md",
-   "hash":"5d81e87f18",
+   "hash":"h5d81e87f18",
    "tags":[
    "data","field","tests","bing","page","template","check","crux"
   ],"sections":[
@@ -2398,7 +2369,7 @@
   ]},
   {"file":
    "store-seo.md",
-   "hash":"f13e2b8d2c",
+   "hash":"hcab58328ac",
    "tags":[
    "pages","product","category","variants","copy","markup","searched",
    "templates"
@@ -2414,7 +2385,7 @@
   ]},
   {"file":
    "traffic-drop-diagnosis.md",
-   "hash":"f31f636a52",
+   "hash":"hf31f636a52",
    "tags":[
    "page","update","clicks","segment","drop","cent","date","loss"
   ],"sections":[
@@ -2433,7 +2404,7 @@
   ]},
   {"file":
    "update-and-spam-watch.md",
-   "hash":"d38b2c837f",
+   "hash":"hd38b2c837f",
    "tags":[
    "page","update","dates","weekly","client","freeze","baseline",
    "content"
@@ -2452,7 +2423,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-search.md",
-   "hash":"39f2265978",
+   "hash":"h39f2265978",
    "tags":[
    "line","findings","page","read","client","form","looked","search"
   ],"sections":[
@@ -2461,7 +2432,7 @@
   ]},
   {"file":
    "keyword-map.md",
-   "hash":"a37bc0a1c2",
+   "hash":"ha37bc0a1c2",
    "tags":[
    "clusters","term","tool","date","intent","number","pages","action"
   ],"sections":[
@@ -2469,7 +2440,7 @@
   ]},
   {"file":
    "ranking-report.md",
-   "hash":"6124567278",
+   "hash":"h6124567278",
    "tags":[
    "client","reads","date","last","report","change","changes","lines"
   ],"sections":[
@@ -2477,7 +2448,7 @@
   ]},
   {"file":
    "seo-audit.md",
-   "hash":"48a9c48c4e",
+   "hash":"h48a9c48c4e",
    "tags":[
    "line","crawl","report","strand","agent","audit","confidence",
    "content"
@@ -2486,7 +2457,7 @@
   ]},
   {"file":
    "seo-change-set.md",
-   "hash":"007a9e4c43",
+   "hash":"h007a9e4c43",
    "tags":[
    "change","changes","check","client","field","line","page","reads"
   ],"sections":[

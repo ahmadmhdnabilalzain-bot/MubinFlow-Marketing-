@@ -13,7 +13,7 @@ import { loadMap } from "./pool-map.mjs";
 
 export { REPO };
 export const SERVICES = ["website", "logo-and-identity", "social-content",
-  "social-campaigns", "seo-geo", "ugc-photo-video"];
+  "social-campaigns", "seo-geo", "pictures-and-video"];
 export const MIN_CASES = 10;
 export const MAX_CASES = 15;
 export const PASS = 90;

@@ -104,7 +104,7 @@ const CostRow = z.strictObject({
 
 /** The services a client may buy apart from content. */
 export const MARKETING_WORK_SERVICES = [
-  "search", "website", "conversion", "email", "messaging",
+  "search", "website",
 ] as const;
 export const MarketingWorkService = z.enum(MARKETING_WORK_SERVICES);
 export type MarketingWorkService = z.infer<typeof MarketingWorkService>;

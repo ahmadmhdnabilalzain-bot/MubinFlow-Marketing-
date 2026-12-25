@@ -2,7 +2,6 @@
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
-  MARKETING_SIGNUP_COMING,
   marketingOrderPlanKey, marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
@@ -154,14 +153,6 @@ export function createFlow(d: FlowDeps) {
       if (r.ok) verified.set(proof, r.email);
       return r;
     },
-    /** Spends a proof once for the address it proved, for a sign-up
-     * that makes no client (talent, LEDGER 4wc): true the first time
-     * the proof is claimed for that address, never again. */
-    claim(proof: string, email: string): boolean {
-      if (!proof || verified.get(proof) !== email) return false;
-      verified.delete(proof);
-      return true;
-    },
     /** Whether the proof was read back for this address (not spent). */
     proved: (proof: string, email: string) =>
       Boolean(proof) && verified.get(proof) === email,
@@ -224,10 +215,6 @@ export function createFlow(d: FlowDeps) {
       service?: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
-      if ((MARKETING_SIGNUP_COMING as readonly string[])
-        .includes(service ?? "")) {
-        return refuse("service-coming", "That service is coming soon.");
-      }
       // a social service is a month in full whatever days came with it
       // (LEDGER 4uo): the gate decides, not the page that sent the form
       const period = periodOfChoice(isMonthly(service)

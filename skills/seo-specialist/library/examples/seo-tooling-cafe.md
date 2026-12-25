@@ -69,7 +69,7 @@ small site, so we use the free tools and keep the crawl gentle.
   playbook ([multi-location](../../playbooks/local-seo-multi-location.md)).
   Why not copy this plan: it has no branch pages.
 - A cafe with delivery apps as the main channel: marketplace route
-  ([marketplaces](../../playbooks/marketplace-and-feed-seo.md)).
+  ([product feeds](../../playbooks/product-feed-seo.md)).
 
 ## Traps
 

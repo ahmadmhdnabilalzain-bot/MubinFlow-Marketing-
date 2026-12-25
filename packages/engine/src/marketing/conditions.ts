@@ -77,15 +77,14 @@ export type MarketingJobFacts = {
   brandGuidelinesOrdered?: boolean;
 };
 
-/** The facts of a client that conditions read, from its languages, how
- * it came (`proposal` or `self-serve`) and the website job's facts. */
+/** The facts of a client that conditions read, from its languages and
+ * the website job's facts. */
 export function marketingClientFacts(languages: readonly string[],
-  cameBy?: string, job: MarketingJobFacts = {}): string[] {
+  job: MarketingJobFacts = {}): string[] {
   const r = marketingParse(z.array(z.string()), languages);
   const j = marketingParse(JobFacts, job);
   const f = j.ok ? j.data : {};
   return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
-    ...(cameBy === "proposal" ? ["came-by-proposal"] : []),
     ...(f.scenario === "upgrade" ? ["site-is-upgrade"] : []),
     ...(f.motion === "film" || f.motion === "made-3d"
       ? ["motion-is-moving"] : []),
@@ -99,7 +98,7 @@ export function marketingClientFacts(languages: readonly string[],
 /** Services sold as a route of their own, not part of the marketing
  * route: a condition that lists one holds only for a client who bought
  * that route, never for a marketing client. */
-const ROUTE_ONLY: readonly string[] = ["logo-identity", "standalone"];
+const ROUTE_ONLY: readonly string[] = ["logo-identity"];
 
 /** True when the scope is a sold route's alone: it lists a route-only
  * service and no marketing service beyond "always". */

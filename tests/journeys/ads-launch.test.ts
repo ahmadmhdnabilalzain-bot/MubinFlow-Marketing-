@@ -24,6 +24,7 @@ import {
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
 import { shownMark } from "./ads-drive";
+import { handInAdFiles } from "./ad-files";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 import { saveProfile } from "./profile";
@@ -81,8 +82,17 @@ async function brief(c: C) {
     .state;
   note(lang, "brief-chat", `${s.turns.length} turns, ready ${s.ready}`);
   w.clock.set(Date.UTC(2026, 11, 20, 9));
+  // no file yet: the till refuses, then the client adds their own
+  const atTill = async () => {
+    const no = await w.s.flow.pay(client, order,
+      { success: "/ok", cancel: "/no" });
+    expect(no).toMatchObject({ ok: false,
+      message: expect.stringMatching(/Add your own file/) });
+    note(lang, "no-file", "payment refused until a file is added");
+    await handInAdFiles(w, client, PLATFORMS);
+  };
   const unit = await payAndStart(w, { did: () => undefined },
-    up as Required<typeof up>);
+    { ...up as Required<typeof up>, atTill });
   // the one payment message; its Arabic is held for its gate record
   // (LEDGER 4me), so the client reads what the line itself gives
   const told = await said(env, client, lang, `order/${order}/received`);

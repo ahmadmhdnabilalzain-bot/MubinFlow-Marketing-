@@ -29,11 +29,6 @@
    "why": "tool answer for people; vision (4ox) shows no film frame to a model"
   },
   {
-   "path": "packages/delivery-profiles/src/market-check.ts",
-   "status": "not-claude",
-   "why": "ffmpeg or pixel work; no model call"
-  },
-  {
    "path": "packages/e2e-agency/src/sheet.ts",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"

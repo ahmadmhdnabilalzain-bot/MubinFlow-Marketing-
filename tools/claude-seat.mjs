@@ -4,7 +4,7 @@
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
 // and a step, is refused past the job's cap, and adds a line to the
 // job's usage.jsonl with the model and the cost the command reports.
-//   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
+//   node tools/claude-seat.mjs --model <id> --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
@@ -131,10 +131,12 @@ async function generated(a, system, task, d = {}) {
 
 /** Why a seat's draft may not be shown, or null. A reply is client-
  * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
-export function draftRefusal(work, text, given = []) {
+export function draftRefusal(work, text, given = [],
+  service = "") {
   if (work !== "reply") return null;
   // what the call was given is where the client's own sums are (5ca)
-  try { gateClientText(text, "reply", given); return null; } catch (e) {
+  try { gateClientText(text, `reply:${service}`, given);
+    return null; } catch (e) {
     if (e instanceof OwnerTermsRefusal) return e.message;
     throw e;
   }
@@ -145,7 +147,8 @@ export function draftRefusal(work, text, given = []) {
 export function showDraft(a, text) {
   const given = a.task && fs.existsSync(a.task)
     ? [fs.readFileSync(a.task, "utf8")] : [];
-  const why = draftRefusal(a.work, text, given);
+  const why = draftRefusal(a.work, text, given,
+    a.service ?? process.env.MF_USAGE_SERVICE);
   if (!why) { fs.writeFileSync(a.out, text); return; }
   fs.rmSync(a.out, { force: true });
   fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);

@@ -39,9 +39,8 @@ their fixture values (the card fee would fall a little; ignored).
   you need 2,062 orders to earn the same.
 - Add a pay-later fee if the order uses one; it cuts the contribution
   further, so recompute with it.
-- Rule: promote only when the plan shows the volume uplift beyond
-  break-even, or the purpose is paid (new-customer acquisition against
-  a lifetime value, [retention](retention.md)). [judgment]
+- Rule: promote only when the plan shows the volume uplift beyond break-even, or
+  the purpose is paid. [judgment]
 
 ## Mechanics
 
@@ -96,8 +95,8 @@ date read before acting.
 ## Choosing
 - Clearing aged stock: markdown with a stop date, off the feed and
   ads when sold. Not a sitewide sale.
-- Winning new customers: first-order offer against lifetime value
-  ([retention](retention.md)). Not a standing 10 per cent for all.
+- Winning new customers: first-order offer against lifetime value. Not a
+  standing 10 per cent for all.
 - Raising basket size: free-delivery threshold and bundles. Not a
   percentage discount on everything.
 - Gifting season: bundles and gift wrap at full margin, not deep

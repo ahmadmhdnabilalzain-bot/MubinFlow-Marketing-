@@ -171,7 +171,7 @@ Not seen running: read from source only.
 - Speed: flat polygons recomputed as the fold moves; no shader
 - Phone: works; fold from the touch corner
 - Arabic: start the fold from the bottom-left
-- Use for: magazines, catalogues, annual reports
+- Use for: a website story or portfolio page
 - Source: https://github.com/codrops/interlude, file src/transitions/peel.ts,
   licence MIT, code can be adapted with credit
 - Key code idea: The sheet, the mirrored flap and the shading films are all

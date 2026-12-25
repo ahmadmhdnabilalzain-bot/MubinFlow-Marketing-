@@ -1,6 +1,5 @@
 {
   "en": {
-    "profile": "Company profile",
     "about": "About us",
     "services": "Our services",
     "team": "Our team",
@@ -52,7 +51,6 @@
     "signed": "Signature"
   },
   "ar": {
-    "profile": "ملف الشركة",
     "about": "من نحن",
     "services": "خدماتنا",
     "team": "فريقنا",

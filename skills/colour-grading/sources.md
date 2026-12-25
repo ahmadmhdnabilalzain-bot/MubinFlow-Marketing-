@@ -296,29 +296,6 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: 7 to 1 enhanced level; 4.5 to 1 for large text
 
-## S31
-- title: DCI specification page
-- publisher: Digital Cinema Initiatives, LLC
-- url: https://www.dcimovies.com/specification/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: DCI publishes the digital cinema system specification; the
-  page names the specification and its disclaimer (the specification
-  PDF itself was not reached; its numbers are taken from S32)
-
-## S32
-- title: DCI-P3
-- publisher: Wikipedia (citing SMPTE EG 432-1 and RP 431-2)
-- url: https://en.wikipedia.org/wiki/DCI-P3
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: theatrical 2.6 gamma, nominal white 48 cd per square
-  metre (14 foot-lamberts), white near x 0.314 y 0.351 (about 6,300 K),
-  primaries R 0.680 0.320, G 0.265 0.690, B 0.150 0.060; RP 431-2
-  defines the reference projector and environment
-
 ## S33
 - title: Dolby Vision
 - publisher: Wikipedia (citing Dolby support articles)

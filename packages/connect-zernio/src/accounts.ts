@@ -1,4 +1,4 @@
-// The client's own connected accounts (LEDGER 4rw): the agency posts
+// The client's own connected accounts (LEDGER 5di): the agency posts
 // and runs ads only through accounts the client linked into the
 // client's own profile, never through an account of ours. Pure: the
 // requests and the reading of the answers; `client.ts` sends them.

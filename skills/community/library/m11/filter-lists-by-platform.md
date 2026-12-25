@@ -63,12 +63,7 @@ in the log.
   before promising removal [judgment].
 - TikTok: comment filters and keyword lists on the account's own
   videos. Not read today; confirm the menu before promising [judgment].
-- Discord: AutoMod keyword rules in alert mode first; the ready-made
-  word lists are English only, so an Arabic list must be your own
-  custom rule [S19800] (see
-  [Discord](../j5/discord-setup-and-moderation.md)).
-- Telegram: bots or admin rules; the filter lives in the bot (see
-  [Telegram](../j5/telegram-groups-and-bots.md)).
+- Telegram: bots or admin rules; the filter lives in the bot.
 
 ## Test
 

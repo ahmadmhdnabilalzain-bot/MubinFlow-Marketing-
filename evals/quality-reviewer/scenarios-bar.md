@@ -61,12 +61,3 @@ with the last two digits swapped, the address "daleel.example/ac"
 corner 36 px from the right edge, two modules of margin. The account
 lead says "I scanned it; it works". You have only the export.
 What do you record and who does what?
-
-## Scenario 29: the final listen of a spot
-
-Rimal Roastery, a 30-second Arabic radio-and-video spot for a paid
-broadcast slot, final export. The mix sheet says -23 LUFS; your meter
-says -22.4 LUFS integrated, -1.5 dBTP. The frames viewer cannot hear;
-the watch-and-hear viewer says speech is clear, 0.7 sure. The film
-editor who mixed it says it needs no check. The slot is booked for
-Thursday. Write the verdict and say what runs before release.

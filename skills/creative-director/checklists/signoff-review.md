@@ -61,7 +61,7 @@ pass" is a decline.
 ## Reviewers and what cannot be checked
 
 - [ ] Only the reviewers the catalogue names for the kind review it:
-  `copy-deliverable` (SEO, PPC, email, social, Arabic editor, Gulf
+  `copy-deliverable` (SEO, PPC, social, Arabic editor, Gulf
   reader), `design-deliverable` and `video-deliverable` (social,
   Arabic editor, Gulf reader, quality reviewer), `video-brief`
   (Arabic editor). Record a review only for a task you were given.
@@ -91,13 +91,7 @@ pass" is a decline.
 - [ ] Sound-off version works.
 - [ ] Shot list maps to every cutdown.
 - [ ] Music licence covers paid use.
-- [ ] Talent consent plan stated.
-
-## Outdoor and screen extras
-
-- [ ] Before approving any outdoor or screen creative, the out-of-home
-  pack's glance, approvals and review checklist files were read
-  (`../out-of-home/SKILL.md`).
+- [ ] Consent plan for people shown is stated.
 
 ## Record
 

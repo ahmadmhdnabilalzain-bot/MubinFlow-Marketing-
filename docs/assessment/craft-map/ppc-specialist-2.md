@@ -1,5 +1,7 @@
 # Craft map: ppc-specialist (part 2)
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Continues ppc-specialist.md.
 
 ### Measurement
@@ -71,14 +73,14 @@ Continues ppc-specialist.md.
 
 - Billing, invoicing and credit: **held**.
   `ppc-specialist/frameworks/billing.md`
-- Insertion orders and traffic sheets: **held**.
-  `ppc-specialist/frameworks/insertion-order.md`
-- Make-goods and under-delivery: **held**.
-  `ppc-specialist/frameworks/make-goods.md`
+- Traffic sheets: **held**.
+  `ppc-specialist/checklists/traffic-sheet.md`
+- Under-delivery: **held**.
+  `ppc-specialist/frameworks/delivery-pacing.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
 - Agency scorecards and benchmarks: **held**.
-  `ppc-specialist/library/m17/agency-scorecard.md`
+  `ppc-specialist/library/m17/media-runner-scorecard.md`
 - WhatsApp message costs: **held**.
   `ppc-specialist/frameworks/whatsapp-message-costs.md`
 - API automation and bulk edits: **held**.
@@ -146,7 +148,7 @@ Microsoft Advertising import,
 `frameworks/google-ads-settings.md`,
    `frameworks/google-assets-reference.md`,
 `playbooks/merchant-center-feed.md`,
-  
+
 `frameworks/google-editor-and-planners.md`, `playbooks/microsoft-ads.md`.
 2.
 Unit P2, other-channel references (10 topics): TikTok settings,

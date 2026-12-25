@@ -12,8 +12,8 @@ const METHODS = ["platform-trend-lists", "trend-statistics",
   "trend-forecasting", "meme-anatomy", "trend-formats-and-paid",
   "trend-effect-and-category-map", "semiotics", "horizon-scanning",
   "audience-research-methods", "data-storytelling-and-sheets"];
-const PLAYBOOKS = ["read-news-and-forums", "creator-trend-partnership",
-  "trend-to-insight", "playbook-deep-read-a-trend"];
+const PLAYBOOKS = ["read-news-and-forums", "trend-to-insight",
+  "playbook-deep-read-a-trend"];
 const EXAMPLES = ["example-deep-read-hayat-padel"];
 const TOPICS = ["Reading platform trend lists (TikTok, X, Instagram, Snapchat)",
   "Hashtag and keyword tracking", "News, press and Arabic news monitoring",
@@ -24,7 +24,6 @@ const TOPICS = ["Reading platform trend lists (TikTok, X, Instagram, Snapchat)",
   "Diffusion of innovations and adopter groups",
   "Memes: formats, templates, lifespans",
   "Competitor and category trend reading",
-  "Creator and influencer trend partnership",
   "Trend-led content formats (reels, shorts, stitches)",
   "Paid amplification of trends",
   "Search, SEO and AI-search riding of trends",

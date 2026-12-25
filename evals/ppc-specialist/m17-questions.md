@@ -120,7 +120,7 @@ How many lines does the agency scorecard have, and how is each scored?
 
 Expected: Six lines, each 0 to 3, total out of 18, with evidence from files.
 
-File: library/m17/agency-scorecard.md The six lines
+File: library/m17/media-runner-scorecard.md The six lines
 
 ### Q16
 What starting bands does the scorecard use?
@@ -128,7 +128,7 @@ What starting bands does the scorecard use?
 Expected: 15 to 18 keep as is; 10 to 14 keep with a 60-day fix list; under 10
   change the runner [judgment].
 
-File: library/m17/agency-scorecard.md The six lines
+File: library/m17/media-runner-scorecard.md The six lines
 
 ### Q17
 What does a 3 on result against ceiling mean?
@@ -137,7 +137,7 @@ Expected: Cost per qualified result under 80% of the client's ceiling over 90
   days
   [judgment].
 
-File: library/m17/agency-scorecard.md The six lines
+File: library/m17/media-runner-scorecard.md The six lines
 
 ### Q18 (expert)
 Why must tracking be the same on both sides of an agency against in-house
@@ -145,28 +145,28 @@ Why must tracking be the same on both sides of an agency against in-house
 
 Expected: With different tracking the scores mean nothing; fix signals first.
 
-File: library/m17/agency-scorecard.md What a top practitioner knows
+File: library/m17/media-runner-scorecard.md What a top practitioner knows
 
 ### Q19 (expert)
 Why split brand and non-brand search before scoring?
 
 Expected: Brand search counted as performance flatters the result.
 
-File: library/m17/agency-scorecard.md Traps
+File: library/m17/media-runner-scorecard.md Traps
 
 ### Q20 (expert)
 A scorecard is run in the Ramadan month. What do you do?
 
 Expected: Compare with the same weeks of last year or not at all.
 
-File: library/m17/agency-scorecard.md Traps
+File: library/m17/media-runner-scorecard.md Traps
 
 ### Q21 (expert)
 A runner scores 3 on five lines and 0 on tracking. Does the average decide?
 
 Expected: No. Read the zero first; a 0 on tracking can cancel the rest.
 
-File: library/m17/agency-scorecard.md Traps
+File: library/m17/media-runner-scorecard.md Traps
 
 ### Q22 (expert)
 When does an in-house hire pay, by the starting rule?
@@ -174,7 +174,7 @@ When does an in-house hire pay, by the starting rule?
 Expected: When one person would be busy at least four days a week on one or
   two channels; above three channels one person is thin [judgment].
 
-File: library/m17/agency-scorecard.md Agency versus in-house
+File: library/m17/media-runner-scorecard.md Agency versus in-house
 
 ### Q23 (selection)
 A renewal review has 90 days of data and the owner asks whether to keep the
@@ -184,7 +184,7 @@ Expected: Scorecard: it gives a keep or change verdict. The audit lists faults
   only; an incrementality test asks whether paid works, not who runs it
   better.
 
-File: library/m17/agency-scorecard.md Choosing
+File: library/m17/media-runner-scorecard.md Choosing
 
 ### Q24 (selection)
 A one-month campaign has ended; the client asks how it went. Scorecard or
@@ -192,7 +192,7 @@ A one-month campaign has ended; the client asks how it went. Scorecard or
 
 Expected: Post-campaign review; the scorecard is for a standing runner.
 
-File: library/m17/agency-scorecard.md Choosing
+File: library/m17/media-runner-scorecard.md Choosing
 
 ### Q25
 What makes a paid tool worth buying, by the starting rule?

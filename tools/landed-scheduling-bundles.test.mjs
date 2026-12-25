@@ -77,7 +77,7 @@ test('each pack service list names scheduling and no sold bundle', () => {
     'client-onboarding':
       'skills/client-onboarding/frameworks/question-banks.md',
     'account-manager':
-      'skills/account-manager/playbooks/standalone-service-orders.md',
+      'skills/account-manager/playbooks/service-orders.md',
   };
   // the old bundles are not sold: each service is ordered on its own
   const gone = /all in one plus full rework (packages|bundles) are not sold/;

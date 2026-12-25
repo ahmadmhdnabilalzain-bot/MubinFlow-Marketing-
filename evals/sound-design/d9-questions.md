@@ -39,11 +39,12 @@ including Enterprise Music Lite, excludes film, TV, radio, studio games.
 File: frameworks/music-and-licensing.md
 
 ### Q5 (expert)
-A brand wants a generated bed for a radio spot on the Business plan.
-What do you answer and offer?
+A client's paid social ad is under a minute. They want a generated bed
+because the plan's media rights allow online use. Answer and offer?
 
-Expected: decline; the plan's media rights exclude radio. Offer a library
-track with an all-media tier in writing, or a commission.
+Expected: decline; no generated music in a client piece today, as Free to
+Pro are for individuals and a small firm needs Scale, not held, even though
+online use is permitted. Offer a licensed library track (heading: Choosing).
 
 File: frameworks/music-and-licensing.md
 
@@ -98,23 +99,6 @@ Turbo and Flash trade polish for latency.
 
 File: frameworks/speech-models-and-settings.md
 
-### Q12
-Which cinema trailer loudness unit applies, and may it be turned into
-LUFS?
-
-Expected: Leq(m) in a calibrated room, "confirm with distributor"; never
-convert it by a rule of thumb.
-
-File: playbooks/cinema-trailer-sound.md
-
-### Q13 (selection)
-A venue wall refreshes at 60 Hz and the film is 24 fps. What do you ask?
-
-Expected: ask whether the venue's controller can run a multiple of 24; do
-not change the film's rate on your own (pitch and length move).
-
-File: playbooks/broadcaster-spec-intake.md
-
 ### Q14 (expert)
 No Gulf voice passes the attested-usage test for a Reel. What do you do?
 
@@ -123,11 +107,32 @@ labelled as a dialect.
 
 File: playbooks/spoken-arabic.md
 
-### Q15 (selection)
-A brand with one film asks for a "sonic identity system". Do you build
-one?
+### Q15 (expert)
+A wardrobe door is motion-blurred in frames 118 to 121 and its edge first
+meets the frame at 122. Where does the peak of the hit go?
 
-Expected: no; a voice and a bed in the sound-pass; the system fits five
-or more films a year.
+Expected: On 122, the first frame of visible contact, never the last
+blurred frame; the onset may lead by 1 to 2 frames so the peak lands there
+(heading: Sync on a blurred frame).
 
-File: playbooks/brand-sound-system.md
+File: playbooks/effects-to-picture.md
+
+### Q16
+An LED venue screen redraws at 60 Hz and the film runs at 25 fps. What is
+the refresh cadence and what does it do to a pan?
+
+Expected: 60 / 25 = 2.4 redraws a frame, an uneven pattern that judders on
+pans; prefer a delivery rate that divides the refresh rate
+(heading: Refresh cadence on a venue screen).
+
+File: frameworks/spatial-and-delivery-formats.md
+
+### Q17 (selection)
+A medical brand's film and a young food app's film have the same joins.
+Which gets whooshes, and why not both?
+
+Expected: The food app gets more; the medical brand gets few or none. The
+brand's weight decides and is written as a line in the pass
+(heading: Steps, step 3).
+
+File: playbooks/effects-to-picture.md

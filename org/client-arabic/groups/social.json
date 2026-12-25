@@ -6,8 +6,7 @@
     ],
     "lines.payment": [
       "Your brief is confirmed. Pay for your content package ",
-      "to start: your first posts are ready minutes after ",
-      "payment."
+      "to start."
     ],
     "lines.making": [
       "Payment received. We are writing and designing your ",
@@ -45,7 +44,7 @@
       "All your posts are approved. Download your content ",
       "package from your order page. It holds every post, its ",
       "pictures, a schedule and a short guide on using them. ",
-      "We make your content; we do not post it."
+      "We schedule each one on the accounts you connect."
     ],
     "lines.done": [
       "Your content order is complete. Thank you."
@@ -76,7 +75,7 @@
       "and both captions, to load into any scheduling tool you ",
       "use."
     ],
-    "guide.steps_title": "To use a post",
+    "guide.steps_title": "To post one yourself elsewhere",
     "guide.step1": [
       "1. Open the post's folder and copy the caption in the ",
       "language you want to post."
@@ -90,8 +89,8 @@
       "that day."
     ],
     "guide.own": [
-      "We make your content; we do not post it. Every post is ",
-      "yours to use as you wish."
+      "Once you approve a post, we schedule it on the accounts ",
+      "you connect. Every post is yours to use as you wish."
     ],
     "guide.changes": [
       "Want another post? Ask for it in your messages: we will ",
@@ -128,8 +127,7 @@
       "طلبك قبل البدء بأي عمل."
     ],
     "lines.payment": [
-      "تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى ",
-      "منشوراتك بعد دقائق من الدفع."
+      "تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ."
     ],
     "lines.making": [
       "وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها ",
@@ -165,7 +163,7 @@
     "lines.delivery": [
       "اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. ",
       "تضم كل منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. ",
-      "نحن نصنع المحتوى ولا ننشره."
+      "ونجدول كل منشور على الحسابات التي تربطها."
     ],
     "lines.done": "اكتمل طلب المحتوى الخاص بك. شكرًا لك.",
     "lines.hold": [
@@ -192,7 +190,7 @@
       "‏schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، ",
       "لتحميله في أي أداة جدولة تستخدمها."
     ],
-    "guide.steps_title": "لاستخدام منشور",
+    "guide.steps_title": "لنشر منشور بنفسك في مكان آخر",
     "guide.step1": [
       "1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر ",
       "بها."
@@ -204,8 +202,8 @@
       "3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم."
     ],
     "guide.own": [
-      "نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما ",
-      "تشاء."
+      "بعد اعتمادك المنشور، نجدوله على الحسابات التي ",
+      "تربطها. وكل منشور ملكك تستخدمه كما تشاء."
     ],
     "guide.changes": [
       "تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك."

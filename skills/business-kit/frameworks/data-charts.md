@@ -3,7 +3,7 @@
 ## When to use
 
 A kit item carries a small chart: a "where your dirhams go" pie on a
-price sheet, a five-year timeline on a profile page, bars in a data
+price sheet, a five-year timeline on a slide, bars in a data
 sheet. A chart that is the point of a graphic belongs to the Graphic
 Designer (`graphic-designer`) through the Creative Director; ask there
 for anything beyond the rules below.

@@ -3,6 +3,7 @@
 // by default it runs in a new empty temporary directory: nothing of
 // ours reaches the answer. `repo: true` is the opt-in for tool work
 // that needs the repository as its working directory.
+import { onPath, refuseRealClient, testEnv } from "./no-live-model.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -86,9 +87,10 @@ export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
   // the 1 hour prompt cache, whatever the sign-in's own default
+  if (start === spawn) refuseRealClient(onPath("claude"));
   const p = start("claude", made.args, { stdio: ["pipe", "pipe", "pipe"],
-    cwd: dir, env: { ...process.env, ...CACHE_ENV,
-      ...PIN_ENV } });
+    cwd: dir, env: testEnv({ ...process.env, ...CACHE_ENV,
+      ...PIN_ENV }) });
   const clean = () => {
     if (temp) fs.rmSync(dir, { recursive: true, force: true });
     for (const f of made.files) {

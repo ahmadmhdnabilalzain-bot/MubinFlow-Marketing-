@@ -40,8 +40,8 @@ differ where they should.
 
 ## Another country
 
-A task for another country as a market (a branch, a launch, a
-creator, its dates or dialect) is outside the agency's scope: say so
+A task for another country as a market (a branch, a launch, its dates or
+dialect) is outside the agency's scope: say so
 and pass it to the Account Manager. Do not plan it.
 
 ## Failure modes

@@ -13,6 +13,8 @@ import type { PracticeClient } from "./client";
 import type { Record } from "./converse";
 import { judge } from "./judge";
 import { writeUp } from "./write-up";
+import { OPUS }
+  from "../../../../tools/lib/claude-pair.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 const label = process.argv[2];
@@ -32,7 +34,7 @@ const results = await Promise.all(round.results.map(async (was) => {
   const old = read<{ record: Record }>(file);
   const client = clients.get(was.clientId);
   if (!client) throw new Error(`no filed client ${was.clientId}`);
-  const { reading, stranger } = await judge(ask, "claude-opus-5-6",
+  const { reading, stranger } = await judge(ask, OPUS,
     newSpend(), client, old.record);
   const score = Object.values(reading.marks).reduce((x, y) => x + y, 0);
   const guesses = stranger.guesses;

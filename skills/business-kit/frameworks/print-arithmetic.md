@@ -4,45 +4,10 @@ Verified: 2026-12-13
 
 ## When to use
 
-Use it when a number decides the layout: how many products a
-catalogue page holds, which QR version a payload needs and how big its
-modules print, what creep does to a booklet, and how Ramadan changes
-a print date. Always show the sum in the hand-off; the printer's own
-sheet overrides any figure here.
-
-Map: catalogue grid first; QR from "QR version"; booklet from
-"Creep"; dates from "Ramadan and Eid capacity".
-
-## Catalogue grid capacity with overhead rows
-
-1. Write the page height and take off every overhead that repeats on
-   every page: top and bottom margins, header band, footer. Done when
-   one usable height is written.
-2. Take off the overhead that appears only on some pages, such as a
-   section title row. Work two heights: the page with the title and
-   the page without.
-3. Rows that fit: n = floor((H + g) / (r + g)), H the usable height,
-   r a product row, g the gutter between rows. Done when n is an
-   integer for each of the two heights.
-4. Products per page = n x columns, for each of the two heights.
-5. Pages for a section = 1 page with title, then the rest on pages
-   without. Sections that start a new page each round up on their own;
-   never divide the whole count by one figure.
-6. For a stitched or sewn book, round the total up to the printer's
-   multiple (four for a stitched booklet) and say how many pages stay
-   blank [S61].
-
-Worked (fictional): A4, 297 mm high. Header 20, footer 12, title row
-14 on the first page of a section, rows 52, gutter 6, 3 columns.
-- Title page: H = 297 - 20 - 12 - 14 = 251; n = floor(257 / 58) = 4;
-  12 products.
-- Other pages: H = 265; n = floor(271 / 58) = 4; 12 products.
-- 118 products in one run: 118 / 12 = 9.83, so 10 pages; the tenth
-  holds 10 products, with 2 empty cells.
-- The same page with rows of 46 mm: title page n = floor(257 / 52)
-  = 4; other pages n = floor(271 / 52) = 5; 12 then 15 products. This
-  is the case where the overhead changes the count: check both.
-Top and bottom margins, if given, come off H before step 3.
+Use it when a number decides the layout: which QR version a payload
+needs, how big its modules print, and how Ramadan changes a print
+date. Always show the sum in the hand-off; the printer's own sheet
+overrides any figure here.
 
 ## QR version from payload and modules
 
@@ -85,44 +50,6 @@ modules each side), the modules available are 35 less 8, so version 2
 (25 modules, 33 with the zone, 0.42 mm): 26 bytes at level M. Keep
 the box at 14 mm or less either way.
 
-## Creep, with two leaves on every sheet
-
-In a stitched booklet each folded sheet has two leaves, four pages
-[S61]. The middle sheets push out at the fore edge, and the flush trim
-takes it off their outside margin [S61].
-0. Read the unit. A caliper may be quoted per leaf, per sheet or per
-   page. A leaf is one sheet of paper with two pages (front and back);
-   a folded sheet has two leaves and four pages. Write every reading
-   with its sum: per leaf, c is the leaf; per folded sheet, the leaf is
-   c / 2; per page, the leaf is 2c. If the stem or the printer does not
-   say, show all the results, say which one the printer's own stock
-   sheet supports, and ask the client to confirm it with their
-   printer before the margin is fixed [judgment].
-1. Sheets: total pages, cover included, divided by 4. A count not
-   divisible by 4 is rounded up to the next multiple and the blank
-   pages are named (step 6 of the catalogue grid above). Done when it
-   is a whole number.
-2. Creep at the innermost sheet = (sheets - 1) x the caliper of one
-   leaf of the text stock [judgment]. It reproduces the printer's
-   figure of about 0.3 mm at 16 pages when the leaf is 0.1 mm
-   [S61]. The caliper comes from the printer's stock sheet.
-3. A cover on heavier stock adds its own caliper: ask the printer.
-4. Do not shift artwork in the file. The imposition software shingles
-   the pages, and a shift by you stacks on top [S61]. Use the sum to
-   check the outside margin: it must exceed creep by 3 mm or more
-   [judgment]; 6 mm live margin is the pack's default.
-Worked, ambiguous unit (fictional): "caliper 0.12 mm", 22 pages, no
-cover. Round 22 up to 24: 2 blank pages, 6 sheets, 5 steps inward.
-- Per leaf: creep = 5 x 0.12 = 0.60 mm; margin needed 3.6 mm.
-- Per folded sheet (leaf 0.06): 5 x 0.06 = 0.30 mm; margin 3.3 mm.
-- Per page (leaf 0.24): 5 x 0.24 = 1.20 mm; margin 4.2 mm.
-The 6 mm default holds in all three, so the sum does not block the
-layout; the answer still names the reading used and asks for the
-printer's confirmation.
-Worked (fictional): 24 pages plus a 4-page cover on the same 150 gsm
-stock, printer's caliper 0.15 mm a leaf. 28 / 4 = 7 sheets.
-Creep = 6 x 0.15 = 0.9 mm. Margin needed 3.9 mm; the 6 mm default holds.
-
 ## Ramadan and Eid capacity in a schedule
 
 1. Ask the printer in writing for Ramadan hours and Eid closure
@@ -137,20 +64,11 @@ Creep = 6 x 0.15 = 0.9 mm. Margin needed 3.9 mm; the 6 mm default holds.
 
 ## Traps
 
-- Grid sum with one overhead: check the title page and the plain
-  page; the count differs when the row is tall.
 - QR read from a screen: a code that scans on a monitor fails on card
   stock at 0.3 mm modules; test on a proof.
-- Creep unit: per leaf, per sheet and per page differ by 4 times;
-  show all until the printer names one.
-
 ## Choosing
 
-- Grid sum: a catalogue or price list of fixed rows. Misfit: free
-  layout, where the designer sets the count by eye.
 - QR payload sum: a vCard or long link. Misfit: a short redirect,
   where the version is low and the sum is trivial.
-- Creep: a stitched booklet over 16 pages. Misfit: a perfect-bound
-  book, where the spine width and the glue edge matter instead.
 - Ramadan capacity: any print date in that month. Misfit: a stock
   item that is already printed.

@@ -13,15 +13,11 @@ store-copy.md.
 the baseline. What now?
 Do not publish the number as fact. Label it "reported by Najm", get the
 customer's log, or use an anonymous version that says what was changed. File:
-library/l8/case-study-and-white-paper.md.
-
-### QL25 [expert]: a modal appears on first launch before value is shown. Fault?
-Modals are for a decision the user must make now; showing one first costs trust.
-Use a tooltip or banner after value. File: library/l8/push-and-chatbot-copy.md.
+library/l8/website-case-study.md.
 
 ### QL26 [expert]: why keep the month-one failure in a case study?
 A case with no obstacle reads as an advertisement; an honest obstacle makes the
-result believable. File: library/l8/case-study-and-white-paper.md.
+result believable. File: library/l8/website-case-study.md.
 
 ### QL27 [expert]: a draft Arabic tagline rhymes but drops the number. Decision?
 Drop the rhyme: sound never over meaning; the saj' must not alter the claim or
@@ -53,10 +49,10 @@ return to the brief for pure taste. File: library/l8/defend-and-concede.md.
 The deck and the Arabic go out of step; changes go through the copy deck, then
 the artwork, then re-check the Arabic. File: library/l8/writer-designer-pair.md.
 
-### QL33 [expert]: the Effie weights were read in a search summary. What do you
-do before relying on them?
-Open the entry guide and confirm; the pack says the weights are unconfirmed
-[S9705]. File: library/l8/award-jury-copy.md.
+### QL33 [expert]: a customer reports a figure nobody else measured. How is
+it shown?
+As "reported by the customer", with a source line in the notes. File:
+library/l8/website-case-study.md.
 
 ### QL34 [expert]: a role requires a "native speaker" of a language. Risk and
 action?
@@ -73,22 +69,16 @@ brand with no traffic data. Which approach?
 Page map with one job per page, home written last. Not a landing page (the brief
 is a site) and not template product text only. File: library/l8/site-copy.md.
 
-### QL37 [selection]: a fintech launch needs a notification when an instalment
-is due tomorrow. Push, modal or email? Why not the others?
-Push with a trigger and stop condition: a time-bound event. Not a modal (no
-decision needed), not a sales email (it is a service alert). File:
-library/l8/push-and-chatbot-copy.md.
-
 ### QL38 [selection]: a buyer is choosing between three freight vendors. Case
-study or white paper?
-Case study with a number: the buyer is choosing a vendor. A white paper suits a
-buyer deciding whether to act at all. File: library/l8/case-study-and-white-
-paper.md.
+study page or one proof line?
+Case study page with a number: the buyer is choosing a vendor. A proof line
+suits a quick, low-cost choice. File: library/l8/website-case-study.md.
 
-### QL39 [selection]: a founder will present to investors tomorrow. Deck or
-brochure copy? Why not?
-Deck: spoken, few words and one number a slide. Not a brochure, which is read
-alone and holds full sentences. File: library/l8/brochure-deck-packaging.md.
+### QL39 [selection]: a founder will present to investors tomorrow and send
+the file afterwards. One deck or two? Why?
+Two texts: the presented one holds few words and a number a slide; the sent
+one holds full sentences, since it is read alone. File:
+library/l8/deck-and-proposal.md.
 
 ### QL40 [selection]: a regulated health app wants a funny store listing.
 Approach?
@@ -113,28 +103,13 @@ Five habits: brief, status word, approval record, style sheet, retire stale
 snippets. Not a heavy system; the cost exceeds the errors prevented. File:
 library/l8/copy-operations-and-mentoring.md.
 
-### QL44 [selection]: work has a measured sales result but no great line. Which
-award type and why not craft?
-An effectiveness award, since results carry the weight; a craft award needs
-outstanding words. File: library/l8/award-jury-copy.md.
-
-### QL45 [selection]: a lapsed email list needs a subject line. Curiosity gap or
-plain benefit?
-Plain benefit. A curiosity gap spends trust a cold list cannot refill and
-invites spam complaints. File: library/l8/email-craft.md.
-### QL46 [expert]: why can an unsourced "No. 1 app" in a listing fail twice?
-It is a claim with no source (claims check), and a store can treat
-repetitive or irrelevant text as grounds for suspension. File:
-library/l8/app-store-copy.md.
+### QL44 [selection]: a buyer needs one fact for a quick, low-cost choice.
+Case study?
+No; a line of proof on the service page does the job and is read. File:
+library/l8/website-case-study.md.
 
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?
 The op-ed holds a position the person can defend and has read; the
-corporate article spends the executive's credibility on a brochure.
+corporate article spends the executive's credibility on sales copy.
 File: library/l8/ghostwriting.md.
-
-### QL48 [expert]: why does a chatbot hand-off line need a promised
-time only if the client keeps it?
-A time promise the team misses breaks trust at the moment of a
-complaint; say what the person will receive and pass the context. File:
-library/l8/push-and-chatbot-copy.md.

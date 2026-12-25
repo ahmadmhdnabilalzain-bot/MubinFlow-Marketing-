@@ -125,25 +125,6 @@ Expected answer: Cut the held frames or change the shot, no hand roto; pay
 only if the estimate and the host's yes are in the pass. File:
 `playbooks/where-a-cut-out-runs.md`.
 
-### CD220 (core)
-What must every brief to a desk name?
-
-Expected answer: The worst frame and what passes it. File:
-`playbooks/brief-the-desk.md`.
-
-### CD221 (expert)
-Why brief the hardest shot first on a list?
-
-Expected answer: It sets the cost and the risk; easy shots then fill the
-estimate. File: `playbooks/brief-the-desk.md`.
-
-### CD222 (selection)
-Brief: one shot, a desk that knows the tool. Long brief or field list?
-
-Expected answer: The field list; short briefs are read. Add the roto or
-clean-up part only for hair, glass or moving removal. File:
-`playbooks/brief-the-desk.md`.
-
 ### CD223 (core)
 How much do you lift distant blacks toward the plate's in haze?
 

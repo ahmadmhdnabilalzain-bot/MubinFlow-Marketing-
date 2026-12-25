@@ -77,7 +77,7 @@ dispatch spreadsheet (read-only), the capacity log.
    the log shows both steps.*
 8. Weekly: compare stops with the booked-jobs figure and the cost
    per booked job; list lost-enquiry estimates. *Done when the line
-   appears in the ops-review.*
+   appears in the monthly operations figures.*
 
 ## Decision points
 

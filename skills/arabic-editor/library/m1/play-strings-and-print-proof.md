@@ -57,4 +57,4 @@ proof, or a product feed that must be searchable in Arabic.
 - A voice file: the speech playbooks. Why not this: audio is a
   separate check.
 
-Fits: apps, sites, brochures, feeds. Does not fit: display lettering.
+Fits: apps, sites, feeds. Does not fit: display lettering.

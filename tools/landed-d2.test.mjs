@@ -3,12 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const PACKS = ['crm-email', 'account-manager', 'client-onboarding'];
+const PACKS = ['account-manager', 'client-onboarding'];
 const DEEPENED = {
-  'crm-email': ['frameworks/frequency-sunset.md',
-    'frameworks/list-growth-optin.md', 'frameworks/dynamic-content.md',
-    'frameworks/testing-small-lists.md',
-    'frameworks/metrics-after-mpp.md'],
   'account-manager': ['library/g8/client-satisfaction.md',
     'frameworks/working-with-pm.md', 'library/g8/renewal.md'],
   'client-onboarding': ['frameworks/setup-domain-email.md',
@@ -45,19 +41,13 @@ test('D2 evals: at least 3 questions per deepened file', () => {
   }
 });
 
-test('D2 sources S12100 to S12125 and S12150 to S12172 are cited', () => {
-  const crm = read('skills/crm-email/sources.md');
-  for (let i = 12100; i <= 12125; i++) {
-    if (i >= 12113 && i <= 12119) continue;
-    assert.ok(crm.includes(`## S${i}\n`), `S${i} missing`);
-  }
+test('D2 sources S12156 and S12172 are cited', () => {
   assert.ok(read('skills/client-onboarding/sources.md').includes('## S12156'));
   assert.ok(read('skills/account-manager/sources.md').includes('## S12172'));
 });
 
 test('D2 scripts exist with tests', () => {
-  for (const f of ['skills/crm-email/scripts/win-probability-sim',
-    'skills/account-manager/scripts/renewal-calendar']) {
+  for (const f of ['skills/account-manager/scripts/renewal-calendar']) {
     assert.ok(existsSync(new URL(`../${f}.mjs`, import.meta.url)));
     assert.ok(existsSync(new URL(`../${f}.test.mjs`, import.meta.url)));
   }

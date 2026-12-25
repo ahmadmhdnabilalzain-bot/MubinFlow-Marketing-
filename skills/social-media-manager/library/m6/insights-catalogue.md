@@ -31,7 +31,7 @@ agent to open the panel and copy the definition on the day. [judgment]
   time, follows and interactions, with an audience tab and a PDF
   export [S159].
 - **LinkedIn Page**: content, followers, visitors, page appearances,
-  competitors, employer brand and newsletter views for every admin
+  competitors and employer brand views for every admin
   role; audience segments, leader and engager insights need a paid
   Page plan, which is a new paid plan and needs the owner [S10502].
 - **YouTube**: the retention report shows intro (share still watching

@@ -41,45 +41,31 @@ of the cycle check and the order check.
    campaign uses image or video assets") and `keyword-map` to
    `needsWhen` ("the campaign is a search campaign").
 4. `landing-page-spec`: move `optimisation-plan` to `needsWhen` ("the
-   page comes from an optimisation decision"); add `needsWhen`
-   `cro-audit`, signed-off, "the page replaces or changes an existing
-   page".
-5. `email-campaign`: add the need `lifecycle-map`, signed-off; move
-   `design-deliverable` to `needsWhen` ("the email carries designed
-   assets").
-6. `budget-allocation`: cadence `monthly`.
-7. `optimisation-plan`: add the need `performance-dashboard`, draft;
-   move `lifecycle-report`, `paid-report` and `ranking-report` to
+   page comes from an optimisation decision").
+5. `budget-allocation`: cadence `monthly`.
+6. `optimisation-plan`: add the need `performance-dashboard`, draft;
+   move `paid-report` and `ranking-report` to
    `needsWhen` ("the client runs that channel").
 
 ## Release policy
 
-8. `release-offer-or-claim` (performance lead): that role never makes
+7. `release-offer-or-claim` (performance lead): that role never makes
    an offer or a claim. If the account manager's file has a class for
    the same action, delete this one and add the performance lead's
    pack to that class's `from`; if not, move the class to
    `account-manager.json` with that owner.
-9. Every class that builds inside a client's account in a paused,
+8. Every class that builds inside a client's account in a paused,
    draft or staging state (`build-campaign-paused`,
    `build-flows-and-segments-in-draft`, and any other you find for the
    social, web and SEO roles): kind `internal`, level 0 `person`,
    levels 1 and 2 `alone`. List the ones you changed.
-10. `change-strategy-or-roadmap` (SEO specialist): the strategist owns
+9. `change-strategy-or-roadmap` (SEO specialist): the strategist owns
     the strategy and the roadmap. Merge it into the strategist's
     equivalent class if there is one (add the SEO pack to `from`),
     else move it there.
-11. Crm and email: rename `pause-own-email-sends` to `pause-own-sends`
-    ("on any channel"); `restart-email-sends` to
-    `restart-sends-or-flows`; word `send-in-approved-flow` and
-    `send-one-off-campaign` for email, WhatsApp and SMS; split
-    `use-segment-for-send-or-ad-upload` into `use-new-segment-for-send`
-    (sent-to-people, `person` at every level) and
-    `upload-audience-or-outcomes-to-ad-platform` (live-change,
-    `person` at every level). `send-one-off-campaign` stays `person`
-    at every level.
-12. Web developer: add `roll-back-to-last-release`, kind `protective`,
+10. Web developer: add `roll-back-to-last-release`, kind `protective`,
     `alone` at every level.
-13. `never.json`: check that widening a release level, a limit or a
+11. `never.json`: check that widening a release level, a limit or a
     standing release is there, with the operations manager's and the
     managing director's packs in `from`; check that the reply to a
     complaint or a medical, legal or financial question names the SEO
