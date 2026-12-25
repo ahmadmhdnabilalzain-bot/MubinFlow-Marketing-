@@ -21,7 +21,8 @@ import { usageContext, withUsage } from "./usage.mjs";
 const ACTIONS = ["judge:client-message"];
 
 /** The owner-terms gate at the chat's exit: a fault per line. */
-const ownerTerms = (t) => clientTextFaults(t, "reply").map((f) =>
+const ownerTerms = (services) => (t) => clientTextFaults(t,
+  `reply:${services.join(",")}`).map((f) =>
   `${f.id}: the term "${f.term}" (line ${f.line})`);
 
 const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
@@ -75,7 +76,7 @@ async function chat(inner, r, o) {
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
     adjustments: [], status: "chat-draft" };
-  const gate = o.gate ?? ownerTerms;
+  const gate = o.gate ?? ownerTerms([].concat(services));
   let t = await held(inner, r, first, cfg.models.draft);
   cost.micros += t.end.costMicros;
   const faults = gate(t.said);
@@ -130,7 +131,7 @@ export function chatAsk(ask, o = {}) {
     const services = o.services ?? ctx.services ?? ctx.service
       ?? (cfg.stubPool ? ["support"] : []);
     const pool = openPool({ id: "ask", services }, undefined, cfg);
-    const gate = o.gate ?? ownerTerms;
+    const gate = o.gate ?? ownerTerms([].concat(services));
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
     let r = await ask({ ...a, model: cfg.models.draft, task: base });
