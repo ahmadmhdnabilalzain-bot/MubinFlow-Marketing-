@@ -9,8 +9,8 @@ import {
 import { t9Rig } from "./t9-kit";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
-  scriptedWith, verdicts, YES,
-  STORY } from "./intake-chat-kit";
+  scriptedWith, verdicts, YES, opening, STORY,
+} from "./intake-chat-kit";
 
 const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
   words: "I have read it and this is my finding." };
@@ -29,7 +29,8 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
   const read: string[] = [];
   const again: boolean[] = [];
   const told: MarketingWatchNotice[] = [];
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: verdicts(YES).reviewer,
     watch: { read: async (i) => {
       read.push(i.reply);
@@ -137,11 +138,12 @@ describe("the watch on a live conversation", () => {
       () => ({ say: `Done? ${READBACK}`, ready: true, floor: NEW_FLOOR,
         brief: BRIEF, brandSource: BRAND_NONE, ...GUARD }));
     const order: string[] = [];
-    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-      reviewer: async () => {
+    const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
+      reviewer: async (i) => {
         await new Promise((done) => setTimeout(done, 20));
         order.push("review done");
-        return YES;
+        return verdicts(YES).reviewer(i);
       },
       watch: { read: async (i) => {
         if (i.ready) order.push("watch asked");

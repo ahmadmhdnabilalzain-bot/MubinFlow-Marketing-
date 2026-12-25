@@ -11,14 +11,13 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
+import { allOf, opening, verdicts, STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const C = "demo-bakery";
-const FLOOR = ["contact", "site", "offer", "action", "whyUs",
-  "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
-  "licence"].map((field) => ({ field,
-  value: field === "site" ? "none" : `answer for ${field}` }))
-  .concat(ASKED);
+const FLOOR = allOf("website",
+  [{ field: "site", value: "none" }, ...ASKED]);
 const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
@@ -37,10 +36,10 @@ const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   let n = 0;
   const agent: MarketingIntakeAgent = async () =>
     turns[Math.min(n++, turns.length - 1)]!;
-  return agent;
+  return opening(agent);
 };
-const says = (enough: boolean): MarketingIntakeReviewer => async () =>
-  ({ enough, gaps: enough ? [] : ["no photos"] });
+const says = (enough: boolean): MarketingIntakeReviewer => (i) =>
+  verdicts({ enough, gaps: enough ? [] : ["no photos"] }).reviewer(i);
 const world = () => marketingMemoryHost({ start: "2026-12-16T09:00:00.000Z" })
   .ports;
 const act = (p: ReturnType<typeof world>, who: Parameters<typeof chatAct>[1],
@@ -56,7 +55,7 @@ describe("the chat page's hand-over gate", () => {
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
       expect(await act(ports, who, { kind: "confirm", client: C,
@@ -74,7 +73,7 @@ describe("the chat page's hand-over gate", () => {
           ...GUARD }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
@@ -95,7 +94,7 @@ describe("the chat page's hand-over gate", () => {
       text: "x" })).toMatchObject({ ok: false, code: "no-chat" });
     await act(ports, who, { kind: "start", client: C, order: "o-1" });
     await act(ports, who, { kind: "reply", client: C,
-      text: "all, I like example.com" });
+      text: `all, I like example.com. ${STORY}` });
     expect(await act(ports, who, { kind: "reopen", client: C,
       text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
     await act(ports, who, { kind: "confirm", client: C, text: "Confirmed" });
@@ -120,7 +119,7 @@ describe("the chat page's hand-over gate", () => {
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       expect(r.message).toMatch(/reviewer failed.*not connected/);
     });
 });

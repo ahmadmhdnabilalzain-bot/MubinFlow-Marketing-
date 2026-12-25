@@ -23,10 +23,6 @@
   "q.feel.c1": "bold, direct and offer-led",
   "q.feel.c2": "friendly, proof-led and reassuring",
   "stage.scope": "Scope",
-  "q.channels": [
-   "Which channels do you want considered: search, social, ",
-   "video, display, outdoor?"
-  ],
   "q.audience": [
    "Where are your buyers (which emirates), what languages do ",
    "they use, and who should we leave out?"
@@ -68,10 +64,6 @@
   "q.feel.c1": "جريئة ومباشرة تركز على العرض",
   "q.feel.c2": "ودودة تعتمد على الإثباتات وتبعث الطمأنينة",
   "stage.scope": "النطاق",
-  "q.channels": [
-   "ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، ",
-   "الفيديو، الإعلانات المصوّرة، الإعلانات الخارجية؟"
-  ],
   "q.audience": [
    "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
    "يستخدمونها، ومن الذين ينبغي استبعادهم؟"

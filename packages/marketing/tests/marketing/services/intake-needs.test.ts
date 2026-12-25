@@ -9,7 +9,7 @@ import {
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, NEEDS, READBACK, YES, LIKES,
   STORY,
-  chatRig, scripted, verdicts, type Script,
+  chatRig, opening, scripted, verdicts, type Script,
 } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
 
@@ -29,7 +29,7 @@ const look = { shows: "The booking screen", own: true, sharp: true,
 async function withLook(steps: Script[], seen = look) {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
-    agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
+    agent: opening(scripted(...steps).agent), reviewer: verdicts(YES).reviewer,
     looker: async () => seen });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   return { chat };

@@ -93,6 +93,8 @@ export const MarketingWebUse = z.strictObject({
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,
   ms: z.number().int().min(0).optional(),
+  /** `web_capture`: the kept pictures of the look. */
+  pictures: z.array(marketingData(200)).optional(),
   /** `public_figures` only: what the call could have cost, in
    * millionths of a dollar. */
   micros: z.number().int().min(0).optional(),

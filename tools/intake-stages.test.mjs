@@ -73,7 +73,7 @@ test('no reference sites stands; a name alone is a reference', () => {
   assert.deepEqual(signedIntakeProblems(signedFor('website',
     { benchmarks: [] })), []);
   assert.deepEqual(signedIntakeProblems(signedFor('website',
-    { benchmarks: [{ name: 'Cartier', like: 'calm' }] })), []);
+    { benchmarks: [{ named: 'Cartier', like: 'calm' }] })), []);
 });
 
 test('the assets flag must be recorded for copy, photos and logo', () => {

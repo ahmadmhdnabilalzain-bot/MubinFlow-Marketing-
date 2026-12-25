@@ -18,7 +18,13 @@
     {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"},
     {"heading": "13. Questions for the client", "key": "questionsForClient"}
   ],
-  "headerKeys": ["sectorWords", "sector", "sectorNew", "positioning"],
+  "headerKeys": [
+    "sectorWords",
+    "sector",
+    "sectorNew",
+    "positioning",
+    "orderAnswers"
+  ],
   "body": {
     "type": "object",
     "properties": {
@@ -708,6 +714,11 @@
         },
         "required": ["buyer", "today", "cost", "difference"],
         "additionalProperties": false
+      },
+      "orderAnswers": {
+        "type": "object",
+        "propertyNames": {"type": "string", "maxLength": 40},
+        "additionalProperties": {"type": "string", "maxLength": 600}
       },
       "competitors": {
         "type": "array",

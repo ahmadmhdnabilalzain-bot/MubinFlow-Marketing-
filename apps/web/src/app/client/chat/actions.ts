@@ -42,18 +42,22 @@ export async function startChat(f: FormData) {
   back(r.ok ? { ok: true } : { ok: false, code: r.code }, f);
 }
 
+const yes = (seat: { signer: { userId: string } }, f: FormData) => ({
+  by: seat.signer.userId,
+  ...(text(f, "seen") ? { seen: text(f, "seen") } : {}) });
+
 /** The client types the confirming word on the deliverable list. */
 export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client,
-    text: text(f, "text"), ...svc(f) }), f);
+    text: text(f, "text"), ...yes(seat, f), ...svc(f) }), f);
 }
 
 /** One click: the client approves the list above. */
 export async function approveChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "approve", client: seat.client,
-    ...svc(f) }), f);
+    ...yes(seat, f), ...svc(f) }), f);
 }
 
 export async function handOverChat(f: FormData) {

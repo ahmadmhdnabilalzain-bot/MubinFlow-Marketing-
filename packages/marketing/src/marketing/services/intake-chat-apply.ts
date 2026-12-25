@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingSaidYes } from "./intake-chat-examples";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -55,16 +56,20 @@ export type MarketingIntakeAgentTurn = {
   remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
-  benchmarks?: { name?: string | undefined;
-    url?: string | undefined; handle?: string | undefined;
-    platform?: string | undefined; like: string }[] | undefined;
-  /** The style direction the client picked when it named no sites. */
+  benchmarks?: { url?: string | undefined; handle?: string | undefined;
+    platform?: string | undefined; like: string;
+    named?: string | undefined; dislikes?: string | undefined;
+    saw?: string | undefined;
+    /** The client's words on the address shown, as the agent read them. */
+    confirm?: MarketingSaidYes | undefined }[] | undefined;
   /** Which of copy, photos and logo the client does not have. */
   assets?: MarketingAssetsMissing | undefined;
   /** The exact deliverable list, one line each; read back in `say`. */
   deliverables?: string[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** Fields of the order's form, as the client has answered them. */
+  orderForm?: Record<string, unknown> | undefined;
   /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
    * own words and the sector id the agent resolved them to. A sector
    * not on our list is a new one, added for this order. */

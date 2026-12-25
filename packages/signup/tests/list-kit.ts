@@ -4,7 +4,7 @@ import { marketingIntakeOpen, type MarketingStore }
   from "@payroll/marketing/marketing";
 
 const AT = "2026-12-07T09:00:00.000Z";
-const RECORDS = ["references", "assets", "deliverables"];
+const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
 
 export async function giveList(store: MarketingStore, client: string,

@@ -66,7 +66,7 @@ function guardrailProblems(s, set) {
       && !b.handle;
     const acct = /^@[\w.]{1,60}$/.test(b.handle ?? '') && b.platform
       && !b.url;
-    const named = typeof b.name === 'string' && b.name.trim() !== '';
+    const named = typeof b.named === 'string' && b.named.trim() !== '';
     if (!(site || acct || named) || !b.like) out.push('a reference is a '
       + 'name, a web address or a handle with its platform, and what '
       + 'the client likes');

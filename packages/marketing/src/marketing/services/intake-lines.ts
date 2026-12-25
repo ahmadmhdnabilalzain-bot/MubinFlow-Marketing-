@@ -40,6 +40,11 @@ const LATER = new RegExp("^((later|maybe|perhaps|tbd|not yet|not sure|"
   + "sure|to be (decided|confirmed))\\b.*|(i|we)('ll| will) (send|tell|"
   + "share|give|check|let)\\b.*|\u0644\u0627\u062d\u0642\u0627.*|"
   + "\u0644\u0627 \u0623\u0639\u0631\u0641.*)$");
+/** A whole answer that says nothing never closes a line. */
+const THIN = new RegExp("^(we(('|\u2019)?ll| will) see|good|as usual|"
+  + "the usual|as before|normal|whatever|you know( .{0,20})?)$");
+const PENDING = new RegExp("\\b(in (the )?process|applied|pending|not "
+  + "(yet )?(issued|received)|being (issued|processed))\\b");
 const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
   + "(choice|call)|whatever you (think|like|want|prefer)|as you (like|"
   + "wish))\\b");
@@ -59,6 +64,14 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
       + "order waits for it; say what to come back with";
+  }
+  if (q.field === "licence" && PENDING.test(v)) {
+    return `"licence" stays open: the order waits for the licence; tell the `
+      + "client to come back with it";
+  }
+  if (THIN.test(v)) {
+    return `"${q.field}" is not answered yet: say what is missing and ask `
+      + "again";
   }
   if (DECIDE.test(v)) {
     return q.answer === "taste" ? `"${q.field}": make the choice, tell the `
@@ -86,6 +99,22 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
   return undefined;
 }
 
+/** A profile, a chat link or a map is not a website of their own. */
+const NOT_OWN = new RegExp("(^|\\.)(instagram|facebook|fb|tiktok|linkedin|"
+  + "youtube|snapchat|twitter|x|linktr|wa|whatsapp|google|goo)\\.[a-z.]+$");
+const NOT_LIVE = /^(none|no|not)\b|\bnot (yet )?live\b|\bwill (buy|get)\b/;
+
+const HOST = new RegExp("(?<![@\\p{L}\\p{N}.-])(?:https?://)?(?:www\\.)?"
+  + "([\\p{L}\\p{N}-]+(?:\\.[\\p{L}\\p{N}-]+)*\\.\\p{L}{2,})(?:/\\S*)?", "gu");
+
+/** Whether the words give a website of the client's own that is up. */
+function ownSite(value: string): boolean {
+  const v = value.trim().toLowerCase();
+  if (NOT_LIVE.test(v)) return false;
+  const hosts = v.matchAll(HOST);
+  return [...hosts].some((m) => !NOT_OWN.test(m[1]!));
+}
+
 const has = (v: string, word: string) => (word.length < 3
   ? new RegExp(`\\b${word.trim()}\\b`).test(v) : v.includes(word));
 
@@ -101,7 +130,7 @@ export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
   if ("address" in rule) {
-    return /[\p{L}\p{N}-]\.\p{L}{2,}/u.test(at.value);
+    return ownSite(at.value) === rule.address;
   }
   // "no Arabic" names what they do not take
   const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");

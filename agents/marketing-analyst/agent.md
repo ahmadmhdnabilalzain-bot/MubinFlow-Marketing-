@@ -345,9 +345,9 @@ tools:
       \"files\" with `file` and `n` to read one part. Only the onboarding \
       agent and the account manager may."
     input_schema: {type: object,properties:{part:{type: string,enum:[profile,
-      links,notes,choices,budgets,files,sorted,sizing]},file: *s31,"n":{type:
-      integer,minimum: 1,maximum: 200},budget: *s36,days:{type: integer,minimum:
-      1,maximum: 366}},additionalProperties: false}
+      links,notes,choices,budgets,files,sorted,sizing,signed]},file: *s31,"n":
+      {type: integer,minimum: 1,maximum: 200},budget: *s36,days:{type: integer,
+      minimum: 1,maximum: 366}},additionalProperties: false}
   - type: custom
     name: media_render
     description: Send a scene, a studio composition or a 3D shot of your piece

@@ -9,7 +9,7 @@ import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
 import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
-  references: "example sites you like, or a style you pick",
+  references: "any examples you like (saying none is an answer)",
   assets: "which words, photos and logo you already have",
   deliverables: "your yes to the list of what you will get" };
 

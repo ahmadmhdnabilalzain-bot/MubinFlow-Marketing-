@@ -73,7 +73,8 @@ async function logoForm(w: World, client: string, order: string) {
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    reviewer: async (i) => ({ enough: true, gaps: [], lines:
+      (i.lines ?? []).map((l) => ({ field: l.field, whole: true })) }) });
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",

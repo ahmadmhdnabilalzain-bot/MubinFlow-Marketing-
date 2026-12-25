@@ -7,19 +7,20 @@
  ],
  "service": "logo-identity", "name": {"en": "Logo and identity"},
  "needs": {"site": false, "brandSource": false}, "with": ["every"],
+
  "stages": [
   {
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "source": "logo-designer/playbooks/open-the-job.md",
+     "id": "contact",
      "en": [
       "Who is the one person who approves the logo, and what is",
       "their name and best contact?"
      ]
     },
     {
-     "id": "offer", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "offer",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
@@ -27,7 +28,6 @@
     },
     {
      "id": "goal", "field": "goal", "required": true,
-     "source": "logo-designer/frameworks/brief-and-routes-fields.md",
      "en": [
       "What must the mark do for the business: win trust, look",
       "premium, stand out on a sign or work small on a phone?"
@@ -37,38 +37,35 @@
      "ownYes": false
     },
     {
-     "id": "whyUs", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "whyUs",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
      ]
     },
     {
-     "id": "buyer", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "buyer",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
      ]
     },
     {
-     "id": "today", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "today",
      "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
-     "id": "annoys", "source": "logo-designer/playbooks/read-the-field.md",
-     "en": ["What annoys them about doing it that way?"]
-    },
-    {
-     "id": "proof", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "proof",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
      ]
     },
     {
-     "id": "notReady", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "notReady",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -76,7 +73,6 @@
     },
     {
      "id": "nameStory", "field": "nameStory", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": ["What does your name mean, and what is its story?"],
      "what": "What the name means and its story",
      "usedBy": ["logo-identity/logo-brief"], "readFrom": ["site-text"],
@@ -87,14 +83,24 @@
     {"id": "steps", "skipIf": {"line": "website", "address": true}},
     {"id": "serviceStories", "skipIf": {"line": "website", "address": true}},
     {"id": "onlyPlanned", "skipIf": {"line": "website", "address": true}},
-    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}}
+    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}},
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
+    }
    ]
   },
   {
    "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
-     "id": "references", "source": "logo-designer/playbooks/read-the-field.md",
+     "id": "references",
      "en": [
       "Are there logos or brands you like? A name is enough;",
       "say what you like in each, or say none. Only if you",
@@ -103,7 +109,6 @@
     },
     {
      "id": "feel",
-     "source": "logo-designer/frameworks/brief-and-routes-fields.md",
      "en": ["If your brand walked into a room, how would it feel?"],
      "choices": [
       {"en": "ultra-luxury and minimal"},
@@ -112,16 +117,14 @@
      ]
     },
     {
-     "id": "assets", "source": "logo-designer/playbooks/open-the-job.md",
+     "id": "assets",
      "en": [
-      "Which of these do you have, and which should we create:",
-      "an old mark, brand colours, a tagline, photos of your",
-      "sign or cards? Name each."
+      "Do you have pictures of your sign or cards as they are",
+      "today? Send them, or say none."
      ]
     },
     {
      "id": "markKind", "field": "markKind", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "What kind of mark do you like: a name in type, a symbol,",
       "or both? You may leave it to us."
@@ -133,7 +136,6 @@
     },
     {
      "id": "existing", "field": "existing", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What is already made or painted that stays: signboard,",
       "vehicle, uniform colours? Send sizes and photos if you",
@@ -146,7 +148,6 @@
     },
     {
      "id": "leadScript", "field": "leadScript", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "In a two-language mark, which script leads: Arabic or", "English?"
      ],
@@ -161,7 +162,6 @@
    "questions": [
     {
      "id": "names", "field": "names", "required": true,
-     "source": "logo-designer/frameworks/arabic-latin-pairing.md",
      "en": [
       "Write your business name, tagline and any short form,",
       "letter for letter in English and Arabic, and how it is", "said aloud."
@@ -176,7 +176,6 @@
     },
     {
      "id": "usages", "field": "usages", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Where will the logo appear: cards, stamp, letterhead,",
       "presentation, app icon, social avatar?"
@@ -190,7 +189,6 @@
     },
     {
      "id": "avoid", "field": "avoid", "required": true,
-     "source": "logo-designer/frameworks/brief-and-routes-fields.md",
      "en": [
       "Is there anything we must avoid: colours, symbols or",
       "styles you dislike?"
@@ -206,7 +204,6 @@
     },
     {
      "id": "oldmark", "field": "oldmark", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Are you changing from an old name or mark? If so, tell",
       "me what it is and what you want to keep."
@@ -219,7 +216,6 @@
     },
     {
      "id": "rivalLogos", "field": "rivalLogos", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Name or upload the logos of rivals we must not look",
       "like, and say which parent or sister brand there is, if", "any."
@@ -234,7 +230,6 @@
     },
     {
      "id": "language",
-     "source": "logo-designer/frameworks/arabic-latin-matching.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -242,7 +237,6 @@
     },
     {
      "id": "deliverables",
-     "source": "logo-designer/playbooks/present-the-routes.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -250,7 +244,6 @@
     },
     {
      "id": "pieces", "field": "pieces", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which pieces are in the order: cards, e-mail signature,",
       "stamp, letterhead, presentation? Name them, or say none", "of them."
@@ -266,7 +259,6 @@
    "questions": [
     {
      "id": "approver",
-     "source": "logo-designer/frameworks/stakeholders-and-sponsors.md",
      "en": [
       "Does anyone besides the approver need to see the routes,",
       "and how fast do you answer?"
@@ -274,23 +266,19 @@
     },
     {
      "id": "files", "field": "files", "required": true,
-     "source": "logo-designer/frameworks/file-matrix.md",
      "en": ["Which file types do you need, and who does the printing?"],
      "what": "File kinds needed and who prints",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "The kinds and the printer", "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch", "source": "logo-designer/playbooks/open-the-job.md",
-     "en": ["By what date do you need the final logo?"]
-    }
+    {"id": "launch", "en": ["By what date do you need the final logo?"]}
    ]
   },
   {
    "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
-     "id": "legalName", "source": "logo-designer/playbooks/open-the-job.md",
+     "id": "legalName",
      "en": [
       "What is the exact name on your trade licence, in the",
       "languages you chose? Skip it if it is the same."
@@ -298,20 +286,15 @@
     },
     {
      "id": "publicAddress",
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": ["What address should your cards and documents show?"]
     },
     {
-     "id": "publicPhone", "source": "logo-designer/playbooks/open-the-job.md",
+     "id": "publicPhone",
      "en": ["Which phone and WhatsApp numbers should customers see?"]
     },
-    {
-     "id": "publicEmail", "source": "logo-designer/playbooks/open-the-job.md",
-     "en": ["Which email address should customers use?"]
-    },
+    {"id": "publicEmail", "en": ["Which email address should customers use?"]},
     {
      "id": "website", "field": "website", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": ["What website address goes on your cards?"],
      "what": "The website printed on cards",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
@@ -319,7 +302,6 @@
     },
     {
      "id": "about", "field": "about", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "In one or two sentences, how should we describe your",
       "business on your cards page and profile?"
@@ -328,13 +310,9 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "One or two sentences", "answer": "fact", "ownYes": true
     },
-    {
-     "id": "services", "source": "logo-designer/playbooks/open-the-job.md",
-     "en": ["List your services, separated by commas."]
-    },
+    {"id": "services", "en": ["List your services, separated by commas."]},
     {
      "id": "licenceNumber", "field": "licenceNumber", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "If your cards or stamp should show your licence: what",
       "is its number and which authority issued it?"
@@ -347,7 +325,6 @@
     },
     {
      "id": "aboutAr", "field": "aboutAr", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "If you chose Arabic: write that description of your",
       "business in Arabic, in your own words."
@@ -360,7 +337,6 @@
     },
     {
      "id": "servicesAr", "field": "servicesAr", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "If you chose Arabic: list the same services in Arabic, one",
       "for each, in the same order."
@@ -373,7 +349,6 @@
     },
     {
      "id": "addressAr", "field": "addressAr", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": ["If you chose Arabic: write that address in Arabic."],
      "what": "The address in Arabic", "usedBy": ["logo-identity/logo-kit"],
      "readFrom": ["site-text", "google-listing"],
@@ -383,7 +358,6 @@
     },
     {
      "id": "authorityAr", "field": "authorityAr", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "If you chose Arabic and gave a licence: write the name of",
       "the issuing authority in Arabic, as on your licence."
@@ -396,7 +370,6 @@
     },
     {
      "id": "stampYes", "field": "stampYes", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Please read the words your stamp will carry in the list",
       "and say you approve them exactly, or say what to change."
@@ -409,7 +382,6 @@
     },
     {
      "id": "wordingApproved", "field": "wordingApproved", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Is the public wording for your cards and documents approved",
       "for use? We need your yes before you pay."
@@ -423,7 +395,6 @@
     },
     {
      "id": "trademark", "field": "trademark", "required": true,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Has anyone checked that the name can be registered as a",
       "mark, and what did they find? We give no legal advice."
@@ -437,7 +408,6 @@
     },
     {
      "id": "cards", "field": "cards", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Who gets cards (name, title, phone, e-mail in each",
       "language), how many people, what goes on the back, card",
@@ -454,7 +424,6 @@
     },
     {
      "id": "emailSignature", "field": "emailSignature", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "E-mail signature: who needs it, which mail program and",
       "devices, which links, any disclaimer text, photo or",
@@ -468,7 +437,6 @@
     },
     {
      "id": "stamp", "field": "stamp", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Your stamp: legal name in Arabic exactly as on the",
       "licence (a copy seen), number, authority, emirate, its",
@@ -484,7 +452,6 @@
     },
     {
      "id": "letterhead", "field": "letterhead", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Letterhead: paper size (A4), a Word file or print, the",
       "legal line, address, phones, website, licence line, TRN,",
@@ -500,7 +467,6 @@
     },
     {
      "id": "presentation", "field": "presentation", "required": false,
-     "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Presentation: what it is for, who sees it, number of",
       "slides, 16:9 or other, an existing deck, figures and",
