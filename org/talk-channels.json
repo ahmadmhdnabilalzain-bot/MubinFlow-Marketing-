@@ -122,6 +122,13 @@
    "sites": [
     "tools/lib/approval-run.mjs"
    ]},
+  {"id": "make-return", "road": "tools", "gate": "tools", "built": true,
+   "opener": "the signer of a made document", "answerer": "its maker",
+   "confirm": "the signer signs the mended one, or reads it and says so",
+   "sites": [
+    "tools/lib/visual-flow-make.mjs", "tools/lib/make-read.mjs",
+    "tools/lib/make-talk.mjs"
+   ]},
   {"id": "second-read", "road": "tools", "gate": "tools", "built": false,
    "opener": "the final seat on a fresh read", "answerer": "the maker",
    "confirm": "the seat confirms the road taken",
