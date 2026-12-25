@@ -20,6 +20,8 @@ const tile = (t) => `<div>${t}</div>`;
 const TILE = '.g{display:flex;gap:8px}.g div{background:#d9d3c5;width:200px;'
   + 'height:120px}';
 
+const NEXT = '<p><a href="tel:+971501234567">Call +971 50 123 4567</a></p>';
+
 export const MORE = {
   C40: { bad: page(many(6, () => '<div class="k">Box of words</div>')
     + '<a class="k" href="#x">Go</a>', '.k{margin:12px;padding:16px;width:'
@@ -135,4 +137,20 @@ export const MORE = {
       'Stone reset by hand'))}</div>`, TILE) },
   C130: { bad: page('<h1 style="width:120px;overflow-wrap:anywhere">'
     + 'Courtyards</h1>'), good: page('<h1>Courtyards</h1>') },
+  // the measured B lines of the final list
+  B61: { bad: page(`<h1>Stone</h1><p>Please rotate your phone</p>${NEXT}`),
+    good: page(`<h1>Stone</h1>${NEXT}`) },
+  B62: { bad: page(`<h1 style="opacity:.1">Stone courtyards</h1>${NEXT}`),
+    good: page(`<h1>Stone courtyards</h1>${NEXT}`) },
+  B63: { bad: page(`${NEXT}<h1>Stone</h1><div style="height:2500px"></div>`
+    + '<p>The end.</p>'), good: page(`<h1>Stone</h1>${NEXT}`) },
+  B64: { bad: page('<h1>Map</h1><iframe src="https://www.google.com/maps/embed"'
+    + ` width="600" height="300"></iframe>${NEXT}`),
+    good: page(`<h1>Map</h1>${NEXT}`) },
+  B65: { bad: page('<h1>Stone</h1><p>Call +971 50 123 4567</p>'
+    + '<a href="/next">See the work</a>'),
+    good: page(`<h1>Stone</h1>${NEXT}`) },
+  B66: { bad: page(`<h1>Stone</h1><a href="/ar" hreflang="ar">🇦🇪 عربي</a>`
+    + NEXT), good: page(`<h1>Stone</h1><a href="/ar" hreflang="ar">عربي</a>`
+    + NEXT) },
 };

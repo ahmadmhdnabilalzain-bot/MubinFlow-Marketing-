@@ -18,6 +18,7 @@ const SHEETS = path.join(path.dirname(LIST), 'sheets');
 
 /** The view a line needs: a clear answer without it is not accepted. */
 export function viewOf(id) {
+  if (id.startsWith('B')) return 'desktop';
   const n = Number(id.slice(1));
   if (n >= 95 && n <= 100) return 'phone';
   if (n >= 101 && n <= 107) return 'arabic';
@@ -40,7 +41,7 @@ export function sheetsFor(names) {
 /** Names the lines no attached picture can show, so none is called clear. */
 function unseenNote(pictures, list) {
   const views = new Set(pictures.map((p) => p.view));
-  const ids = [...list.matchAll(/^(C\d+)\. /gm)].map((m) => m[1])
+  const ids = [...list.matchAll(/^([BC]\d+)\. /gm)].map((m) => m[1])
     .filter((id) => !views.has(viewOf(id)));
   return ids.length ? `No attached picture can show ${ids.join(', ')}: `
     + 'answer each of them "unseen".' : '';

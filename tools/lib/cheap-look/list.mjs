@@ -8,6 +8,7 @@ import * as broken from './checks-broken.mjs';
 import * as layout from './checks-layout.mjs';
 import * as surface from './checks-surface.mjs';
 import * as type from './checks-type.mjs';
+import * as visit from './checks-visit.mjs';
 
 export const LIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..', '..', 'clean-pool', 'websites', 'blacklist');
@@ -18,13 +19,14 @@ export const PLAN_ONLY = ['C47'];
 export function parseList(md) {
   const out = [];
   for (const block of md.split(/\n(?=[BC]\d+\. |#{1,2} )/)) {
-    const m = /^(C\d+)\. ([\s\S]*)/.exec(block);
+    const m = /^([BC]\d+)\. ([\s\S]*)/.exec(block);
     if (!m) continue;
     const text = m[2].replace(/\s*\n\s*/g, ' ').trim();
     const tag = /\[(code|eye|both|remark)\]/.exec(text)?.[1];
     const instead = /\*\*instead\*\* (.*?) \[(?:code|eye|both|remark)\]/
       .exec(text)?.[1];
-    out.push({ id: m[1], text, tag, instead });
+    // an untagged B line is a rule of the work, not of the piece
+    if (tag || m[1][0] === 'C') out.push({ id: m[1], text, tag, instead });
   }
   return out;
 }
@@ -34,9 +36,9 @@ function gather(dir) {
   const found = fs.readdirSync(dir).filter((f) => f.endsWith('.md'))
     .flatMap((f) => fs.readFileSync(path.join(dir, f), 'utf8')
       .split(/\n(?=[BC]\d+\. |#{1,2} )/))
-    .map((b) => b.trimEnd()).filter((b) => /^C\d+\. /.test(b));
+    .map((b) => b.trimEnd()).filter((b) => /^[BC]\d+\. /.test(b));
   if (!found.length) throw new Error(`no C line in ${dir}`);
-  const n = (b) => Number(/^C(\d+)/.exec(b)[1]);
+  const n = (b) => Number(/^[BC](\d+)/.exec(b)[1]) + (b[0] === 'C' ? 1000 : 0);
   return `${found.sort((x, y) => n(x) - n(y)).join('\n')}\n`;
 }
 
@@ -46,7 +48,8 @@ export const listText = (from = LIST) => (fs.statSync(from).isDirectory()
 export const readList = (from = LIST) => parseList(listText(from));
 
 export const CHECKS = Object.fromEntries(Object.entries({ ...layout,
-  ...type, ...surface, ...broken }).filter(([k]) => /^C\d+$/.test(k)));
+  ...type, ...surface, ...broken, ...visit })
+  .filter(([k]) => /^[BC]\d+$/.test(k)));
 
 /** Every way the table and the list disagree. */
 export function tableFaults(lines = readList(), checks = CHECKS) {

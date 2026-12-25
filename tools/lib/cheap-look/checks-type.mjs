@@ -122,7 +122,8 @@ export function C94(p) {
 export function C95(p) {
   if (p.vw > 500) return [];
   return [p.scrollW > p.vw + 2 && `sideways scroll (${p.scrollW} px)`,
-    ...p.texts.filter((t) => t.size < 13 && t.full.length > 1)
+    // small labels are free while the running text reads
+    ...p.texts.filter((t) => t.size < 13 && t.full.split(/\s+/).length > 3)
       .map((t) => `${t.el} at ${t.size} px`),
     ...p.texts.filter((t) => t.rect.x + t.rect.w > p.vw + 2
       || t.rect.x < -2).map((t) => `${t.el} cut off`)].filter(Boolean);
@@ -137,8 +138,8 @@ export function C101(p) {
     .some((f) => ARFACE.test(f))).map((t) => `${t.el} set in ${face(t)}`));
 }
 
-export const C102 = (p) => arabic(p).filter((t) => t.spacing !== 0)
-  .map((t) => t.el);
+export const C102 = (p) => [...arabic(p).filter((t) => t.spacing !== 0)
+  .map((t) => t.el), ...p.letterSplit.map((t) => `split by letter: ${t}`)];
 
 const MARKS = /[\u064B-\u0652]/;
 export const C103 = (p) => arabic(p).filter((t) => {

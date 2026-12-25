@@ -33,7 +33,7 @@ export function C4(p) {
       || !/rgba\(.*, 0\)|transparent/.test(s.bg) || s.image !== 'none'))
     .filter((s) => p.texts.some((t) => t.rect.x >= s.rect.x - 4
       && t.rect.y >= s.rect.y - 4 && t.rect.y + t.rect.h
-      <= s.rect.y + s.rect.h + 4)).map((s) => s.el);
+      <= s.rect.y + s.rect.h + 4)).filter((s) => !s.ctl).map((s) => s.el);
 }
 
 const NUM = /^[+\-~]?[\d,.]+ ?(%|\+|x|k|m|bn|yrs?|years?)?$/i;

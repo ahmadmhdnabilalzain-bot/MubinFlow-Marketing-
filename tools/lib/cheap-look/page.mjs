@@ -6,6 +6,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CHECKS, readList } from './list.mjs';
 import { readMore } from './probe-more.mjs';
+import { readVisit } from './probe-visit.mjs';
 import { initProbe, readLater, readPage } from './probe.mjs';
 
 export const LOOK_WIDTHS = [1440, 1920, 390];
@@ -42,6 +43,7 @@ async function factsAt(browser, url, width) {
     const before = await page.evaluate(readLater);
     await page.waitForTimeout(1200);
     facts.later = movedBetween(before, await page.evaluate(readLater));
+    Object.assign(facts, await page.evaluate(readVisit));
     facts.shift = await page.evaluate(() => window.__cheap?.shift ?? 0);
     return facts;
   } finally { await ctx.close(); }
