@@ -8,7 +8,7 @@ import path from 'node:path';
 import { generate } from './lib/gen-loop.mjs';
 import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
-import { ruled } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
 const review = (c) => JSON.stringify({ adjustments: judged(c)
@@ -80,4 +80,101 @@ test('a maker whose thing was made again is not told none was bought',
     const after = told.filter((x) => /the judge holds/.test(x.task));
     assert.equal(makes, 2);
     assert.match(after[0].task, /It was made again/);
+  });
+
+/** The sheet stays as it was until the ruling: one paid make is left. */
+function oneLeft(confirmAfter) {
+  const seen = { makes: 0, mends: [] };
+  let ruledYet = false;
+  const made = generate(job({ kind: 'picture', madeBy: 'gateway',
+    premakeConfig: openGate() }), { config: config(false),
+    model: fakeModel({ review,
+      confirm: () => (ruledYet && seen.makes === 2 ? confirmAfter
+        : '{"settled":false,"words":"Still bent."}'),
+      adjust: (c) => {
+        seen.mends.push(c.task);
+        return JSON.stringify({ outcomes: [{ index: 0, status: 'applied' }],
+          text: ruledYet ? 'draft, straight handle' : 'draft v1' });
+      },
+      ack: (c) => (/--- the ruling ---/.test(c.task) ? had('I have it.')
+        : 'I have it.'),
+      rule: () => {
+        ruledYet = true;
+        return ruled('Draw the handle straight.', false);
+      } }),
+    part: { save: (p) => { seen.filed = p.record; }, done: () => {} },
+    render: async () => {
+      seen.makes += 1;
+      return { content: `made ${seen.makes}`, model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+    } });
+  return { seen, made };
+}
+
+test('ruled no with a make left: the maker follows the ruling once more',
+  async () => {
+    const { seen, made } = oneLeft('{"settled":true,"words":"Straight."}');
+    assert.equal((await made).content, 'made 2');
+    assert.ok(seen.mends.at(-1).includes('Draw the handle straight.'));
+    assert.equal(seen.makes, 2);
+  });
+
+test('ruled no, made once more and still refused by the judge: held',
+  async () => {
+    const { seen, made } = oneLeft('{"settled":false,"words":"Bent."}');
+    await assert.rejects(made, /held for the Account Manager/);
+    assert.equal(seen.makes, 2);
+  });
+
+/** The judge's call dies once, on the thing made on the ruling; then
+ * `answer`. A rerun asks again and buys nothing. */
+async function diesOnce(answer) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-dies-'));
+  const seen = { makes: 0, reads: 0 };
+  let ruledYet = false;
+  const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
+    premakeConfig: openGate(), shelf: { dir, take: true } }), {
+    config: config(false), folder: { dir },
+    model: fakeModel({ review,
+      confirm: () => {
+        if (!ruledYet || seen.makes < 2) {
+          return '{"settled":false,"words":"Still bent."}';
+        }
+        seen.reads += 1;
+        if (seen.reads === 1) throw new Error('the judge run failed');
+        return answer;
+      },
+      adjust: () => JSON.stringify({ outcomes: [{ index: 0,
+        status: 'applied' }],
+      text: ruledYet ? 'draft, straight handle' : 'draft v1' }),
+      ack: (c) => (/--- the ruling ---/.test(c.task) ? had('I have it.')
+        : 'I have it.'),
+      rule: () => {
+        ruledYet = true;
+        return ruled('Draw the handle straight.', false);
+      } }),
+    render: async () => {
+      seen.makes += 1;
+      return { content: `made ${seen.makes}`, model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
+    } });
+  await assert.rejects(run(), /the judge run failed/);
+  return { seen, run };
+}
+
+test('the judge dies on the remade thing: a rerun asks again, passed',
+  async () => {
+    const { seen, run } = await diesOnce(
+      '{"settled":true,"words":"Straight."}');
+    assert.equal((await run()).content, 'made 2');
+    assert.deepEqual([seen.reads, seen.makes], [2, 2]);
+  });
+
+test('the judge dies on the remade thing: a rerun asks again, held',
+  async () => {
+    const { seen, run } = await diesOnce(
+      '{"settled":false,"words":"Bent."}');
+    await assert.rejects(run(), /held for the Account Manager/);
+    await assert.rejects(run(), /held for the Account Manager/);
+    assert.deepEqual([seen.reads, seen.makes], [2, 2]);
   });

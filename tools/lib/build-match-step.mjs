@@ -13,7 +13,8 @@ import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildRuled, buildTalks, matched } from './build-talk.mjs';
+import { buildRuled, buildTalks, matched, owedRuling, withRuling }
+  from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -132,9 +133,19 @@ const differsStill = (what) => 'the built pages still differ from the '
 const heard = (ctx) => buildTalks(ctx, 'build-match',
   matched(list(readOrder(ctx.file).buildMatch).at(-1)));
 
-/** No further build: the open talk is ruled. */
-const ruled = (ctx, why) => buildRuled(ctx, 'build-match',
-  `No further build will be made: ${why}.`);
+const repairsLeft = (file) => tried(readOrder(file), 'repair').length
+  < REPAIRS;
+/** The open talk is ruled; a repair still to be paid for is said so. */
+const ruled = (ctx, why) => (repairsLeft(ctx.file)
+  ? buildRuled(ctx, 'build-match', `The builder has not repaired it: ${why}. `
+    + 'One more build follows your ruling.', true)
+  : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
+/** The builder's next repair of `entry`, the ruling's words with it. */
+const rebuild = (ctx, entry) => {
+  note(ctx.file, 'repair');
+  return repair(ctx, withRuling(entry.note,
+    owedRuling(readOrder(ctx.file), 'build-match')));
+};
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp);
@@ -167,6 +178,38 @@ async function comparedOf({ file, jobNumber, deps }) {
   }
 }
 
+/** One paid repair and what came of it: { built } to compare next, or
+ * { out } that ends the step. */
+async function oneRepair(ctx, entry) {
+  const { file } = ctx;
+  let again = await rebuild(ctx, entry);
+  const same = () => buildOf(readOrder(file), file)?.sha256
+    === entry.build?.sha256;
+  if (again.ok) {
+    await heard(ctx);
+    // the same files again: comparing them would pay for the same answer
+    if (same()) {
+      await ruled(ctx, 'the repair built the same page');
+      if (passed(file)) return { out: { ok: true, ...made(again) } };
+      if (repairsLeft(file)) again = await rebuild(ctx, entry);
+    }
+  }
+  if (!again.ok) {
+    // not connected: the repair may still be made later
+    if (again.code !== 'not-connected') {
+      await ruled(ctx, 'the repair was refused');
+      if (passed(file)) return { out: { ok: true } };
+    }
+    return { out: again };
+  }
+  await heard(ctx);
+  if (!same()) return { built: made(again) };
+  return { out: { ...give(file, `the repair built the same page, so our own `
+    + `page code is at fault: ${entry.note}`), ...made(again) } };
+}
+const made = (again) => ({ rebuilt: true,
+  ...(again.doc ? { doc: again.doc } : {}) });
+
 /** `ctx`: { file, flow, jobNumber, deps: { ask, capture, jobsRoot, loop,
  * model }, maker }. Returns { ok, message?, doc?, rebuilt?, told?,
  * waits? }: `waits` names the build nothing is asked about yet. */
@@ -191,30 +234,17 @@ export async function buildMatchStep(ctx) {
     if (entry.verdict === 'match' || passed(file)) {
       return { ok: true, ...built };
     }
-    if (!maker || tried(readOrder(file), 'repair').length >= REPAIRS) {
+    if (!maker || !repairsLeft(file)) {
       await ruled(ctx, maker ? 'the repairs are spent' : 'no builder is '
         + 'connected');
       if (passed(file)) return { ok: true, ...built };
-      return { ...give(file, differsStill(entry.note)), ...built };
+      // with a repair left the step stays open for a builder
+      const why = differsStill(entry.note);
+      return { ...(repairsLeft(file) ? still(why) : give(file, why)),
+        ...built };
     }
-    note(file, 'repair');
-    const again = await repair(ctx, entry.note);
-    if (!again.ok) {
-      // not connected: the repair may still be made later
-      if (again.code !== 'not-connected') {
-        await ruled(ctx, 'the repair was refused');
-        if (passed(file)) return { ok: true, ...built };
-      }
-      return { ...again, ...built };
-    }
-    built = { rebuilt: true, ...(again.doc ? { doc: again.doc } : {}) };
-    await heard(ctx);
-    // the same files again: comparing them would pay for the same answer
-    if (buildOf(readOrder(file), file)?.sha256 === entry.build?.sha256) {
-      await ruled(ctx, 'the repair built the same page');
-      if (passed(file)) return { ok: true, ...built };
-      return { ...give(file, `the repair built the same page, so our own `
-        + `page code is at fault: ${entry.note}`), ...built };
-    }
+    const again = await oneRepair(ctx, entry);
+    if (again.out) return { ...again.out, ...built };
+    built = again.built;
   }
 }
