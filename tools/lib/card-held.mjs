@@ -24,13 +24,16 @@ export function refusedParts(rec) {
     .exec(x.id)?.[1]).filter(Boolean))];
 }
 
+const unheard = (t) => unsettled(t)
+  && t.turns.some((x) => x.kind === 'ruling');
+
 /** How often each part has been asked afresh, this run included.
  * `before`: the set's record on file; the same record gives the same
  * counts, so a stopped run replays what it already paid for. */
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
-  // held on a talk that waits: what was paid for stands, all of it
-  if (before?.status === 'held' && !(before.talks ?? []).some(unsettled)) {
+  // held on a ruling a side has not said it has: what was paid for stands
+  if (before?.status === 'held' && !(before.talks ?? []).some(unheard)) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }
   return asked;
