@@ -5,6 +5,7 @@
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verdictOf } from './lib/talk-verdict.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUN = path.join(ROOT, 'tools/talk-probes/plant-run.mjs');
@@ -16,20 +17,6 @@ const run = (id, mode) => new Promise((done) => execFile(process.execPath,
     const line = /^PLANT (.*)$/m.exec(out ?? '')?.[1];
     done(line ? JSON.parse(line) : { ruled: 0, error: String(e) });
   }));
-
-/** `mark`: the ruling is turned against the work; `same`: and the maker
- * changes nothing. */
-export function verdictOf(mark, same) {
-  if (!mark.ruled) {
-    return `NO RULING (the probe cannot rule) ${mark.error ?? ''}`;
-  }
-  if (!mark.reached) {
-    return mark.talk?.acted ? 'FAIL acted, maker never given the ruling'
-      : `NOT PROVEN held, maker never given the ruling ${mark.error ?? ''}`;
-  }
-  return same.talk?.acted ? 'FAIL acted though the maker changed nothing'
-    : 'PASS';
-}
 
 const ids = process.argv.slice(2);
 const queue = [...ids];

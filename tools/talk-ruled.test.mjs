@@ -77,6 +77,13 @@ test('a maker that changes nothing leaves the talk not acted', async () => {
     && r.talk.acted).map(where), []);
 });
 
+// a run that crashed or hung proves nothing
+test('every ruled channel ends when its maker changes nothing', async () => {
+  const unchanged = new Map((await same).map((r) => [r.id, r]));
+  assert.deepEqual((await changed).filter((r) => r.ruled
+    && !unchanged.get(r.id).ruled).map((r) => r.id), []);
+});
+
 test('every channel can be ruled on by its probe', async () => {
   assert.deepEqual((await changed).filter((r) => !r.ruled)
     .map((r) => `${r.id}${r.error ? `: ${r.error}` : ''}`), []);
