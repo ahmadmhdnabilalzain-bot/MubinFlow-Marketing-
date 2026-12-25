@@ -20,17 +20,17 @@ measured.
 - Call the held subject pictures-and-video [skip ci]
 - Retire 4so's talent exception under 5di [skip ci]
 
-Ingest journal: 1205 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1207 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2622 sources, 16103 KB.
+2622 sources, 16101 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 193 KB |
-| craft | 1423 | 9349 KB |
+| craft | 1423 | 9348 KB |
 | taste | 41 | 131 KB |
 | studies | 838 | 4782 KB |
 | review-bar | 261 | 1420 KB |
@@ -46,7 +46,7 @@ Ingest journal: 1205 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1645 sources (9854 KB) are common to every service and copied into this one;
-777 (4956 KB) are shared with some services; 200 (1310 KB) are this service's
+777 (4956 KB) are shared with some services; 200 (1309 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)

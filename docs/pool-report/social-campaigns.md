@@ -20,7 +20,7 @@ measured.
 - Call the held subject pictures-and-video [skip ci]
 - Retire 4so's talent exception under 5di [skip ci]
 
-Ingest journal: 1066 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1067 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 1066 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 212 KB |
-| craft | 1499 | 9626 KB |
+| craft | 1499 | 9625 KB |
 | taste | 77 | 230 KB |
 | studies | 2466 | 12448 KB |
 | review-bar | 279 | 1475 KB |

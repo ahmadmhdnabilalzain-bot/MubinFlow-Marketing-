@@ -30,7 +30,8 @@ function named(v: unknown, at: string, out: Set<string>, seen: Set<object>) {
 }
 
 /** The one job: the seat itself, its manager's team, its check of the
- * built site, and what it reads or reviews to make that check. */
+ * built site, what it reads or reviews to make that check, and the
+ * walk of the client's pages that the check is made on. */
 const ONE_JOB = [
   "MARKETING_AGENTS.cro-specialist.id",
   "MARKETING_AGENTS.performance-lead.manages",
@@ -40,6 +41,7 @@ const ONE_JOB = [
   "MARKETING_ARTIFACTS.website-build.consumers",
   "MARKETING_ARTIFACTS.website-build.reviewers",
   "MARKETING_ARTIFACTS.website-copy.consumers",
+  "MARKETING_MATERIAL_CALLERS",
   "MARKETING_STAGES.execution.steps",
 ];
 

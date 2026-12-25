@@ -1,6 +1,7 @@
 // The grade of a built website and its review loop (4ji): a premium page
 // records at least three review rounds, the last one an accept, with the
-// films of each; agency scale needs an authored 3D file.
+// films of each; agency scale needs an authored 3D file. The two are
+// stated together or not at all: a build nothing has judged states neither.
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
@@ -34,6 +35,10 @@ const ReviewRound = z.strictObject({
 const ReviewLoop = marketingOrNotApplicable(marketingSection({
   rounds: marketingTable(ReviewRound, { min: 1 }),
 }));
+
+type Stated = {
+  grade: z.infer<typeof Grade>; reviewLoop: z.infer<typeof ReviewLoop>;
+};
 
 const MIN_PREMIUM_ROUNDS = 3;
 const MODEL_FILE = /\.(glb|gltf)$/i;
@@ -70,7 +75,7 @@ function checkRounds(
   });
 }
 
-function checkPremium(b: GradedBody, add: Issue) {
+function checkPremium(b: Stated, add: Issue) {
   if (!b.grade.premium) return;
   if (!("rounds" in b.reviewLoop)) {
     add(["reviewLoop"], "premium needs a review loop, not a skip");
@@ -81,13 +86,21 @@ function checkPremium(b: GradedBody, add: Issue) {
 
 /** The two body keys the grade adds to a built website. */
 export const marketingWebsiteGradeShape =
-  { grade: Grade, reviewLoop: ReviewLoop };
+  { grade: Grade.optional(), reviewLoop: ReviewLoop.optional() };
 type GradedBody = {
-  grade: z.infer<typeof Grade>; reviewLoop: z.infer<typeof ReviewLoop>;
+  grade?: z.infer<typeof Grade> | undefined;
+  reviewLoop?: z.infer<typeof ReviewLoop> | undefined;
 };
 
 /** The grade and the review loop, held to their rules. */
 export function marketingCheckWebsiteGrade(b: GradedBody, add: Issue) {
-  checkGrade(b.grade, add);
-  checkPremium(b, add);
+  const { grade, reviewLoop } = b;
+  if (!grade && !reviewLoop) return;
+  if (!grade || !reviewLoop) {
+    add([grade ? "reviewLoop" : "grade"],
+      "the grade and the review loop are stated together");
+    return;
+  }
+  checkGrade(grade, add);
+  checkPremium({ grade, reviewLoop }, add);
 }
