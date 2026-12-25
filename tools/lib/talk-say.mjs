@@ -39,11 +39,11 @@ export function modelOfSeat(seat) {
   return m;
 }
 
-/** A seat's call as the talk makes it, over the metered model call
- * `ask`: its own model, its own name and its own instructions. */
-export const seatSay = (ask) => async (seat, system, task) =>
-  (await ask({ model: modelOfSeat(seat), role: seat, step: 'review',
-    system: `${seatSystem(seat)} ${system}`, task })).text;
+/** A seat's call as the talk of `channel` makes it, over the metered
+ * model call `ask`: its own model, name and instructions. */
+export const seatSay = (ask, channel) => async (seat, system, task) =>
+  (await ask({ channel, model: modelOfSeat(seat), role: seat,
+    step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
 /** One talk whose every move is a seat's own call. `read` replaces the
  * confirmation call where the opener reads the work again anyway, and

@@ -61,7 +61,8 @@ const askOn = (order, job) => ({ seat, task, files, role: by, system }) => {
   const { models } = json(new URL('../../org/runtime.json', import.meta.url));
   return withUsage({ job, step: 'screen-choice', service: 'website', role,
     root: process.env.MF_JOBS_ROOT, spend: order.spend }, () => claudeAsk({
-    model: models[role], system: system ?? SYSTEM, task, files,
+    channel: 'screen-choice', model: models[role],
+    system: system ?? SYSTEM, task, files,
     step: seat === 'check' ? 'review' : 'screen-choice',
     actions: ['website-guide', 'app-screen'], actionText: SYSTEM }));
 };

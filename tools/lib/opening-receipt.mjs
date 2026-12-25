@@ -42,7 +42,8 @@ function seats(ctx, deps, actions, spent) {
     const r = await withUsage({ actions, job: ctx.jobNumber,
       step: `website-build-opening-${step}`, role, service: 'website',
       root: deps.jobsRoot, spend: ctx.order.spend },
-    () => (deps.ask ?? claudeAsk)({ model, system, step: 'review',
+    () => (deps.ask ?? claudeAsk)({ channel: 'studies-choice', model, system,
+      step: 'review',
       task: `${orderContext(ctx.order)}\n\n${task}` }));
     spent.usd += r.costUsd ?? 0;
     return r.text;
