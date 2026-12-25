@@ -1,0 +1,587 @@
+{
+ "note": [
+          "LEDGER 5dr: for each order from 5db one row or more.",
+          [
+           "A row searches here (words, paths; regular expressions, no cas",
+           "e) or"
+          ],
+          [
+           "names in \"held\" the test that already does. \"keep\" is [pla",
+           "ce, reason,"
+          ],
+          "piece of the line]. tools/old-ways.test.mjs runs it."
+         ],
+ "first": "5db",
+ "kept": {
+          "decisions": {
+                        "why": [
+                                "the owner's written decisions and what is",
+                                " built from them"
+                               ],
+                        "places": [
+                                   "LEDGER.md",
+                                   "HANDOVER.md",
+                                   "docs/ledger/",
+                                   "docs/rules-register/",
+                                   "docs/pool-report/",
+                                   "org/rules-register.json",
+                                   "org/ledger-map/",
+                                   "org/ledger-debt.json",
+                                   "org/ledger-scope.json",
+                                   "org/ledger-supersedes.json",
+                                   "org/knowledge-pool.json"
+                                  ]
+                       },
+          "chat": {"why":"chat history","places":["docs/history/"]},
+          "money": {"why":"money paid","places":["spend/"]},
+          "records": {
+                      "why": [
+                              "records of past runs and studies: no agent ",
+                              "or program is told by them; whether they st",
+                              "ay is the 5do row"
+                             ],
+                      "places": [
+                                 "docs/verification/",
+                                 "docs/audit/",
+                                 "docs/research/",
+                                 "docs/benchmarks/",
+                                 "docs/assessment/",
+                                 "lab/",
+                                 "jobs/",
+                                 "internal/",
+                                 "org/pool-ingests.json",
+                                 "org/pool-baseline.json"
+                                ]
+                     },
+          "itself": {
+                     "why": "the rows name what they search for",
+                     "places": [
+                                "org/old-ways.json",
+                                "tools/old-ways.test.mjs",
+                                "tools/lib/old-ways.mjs",
+                                "docs/briefs/w-old-ways.md"
+                               ]
+                    }
+         },
+ "rows": [
+          {
+           "id": "5db",
+           "order": "5db",
+           "old": "sub-sessions given work the owner did not ask for",
+           "words": [
+                     [
+                      "(while|whilst) (you|they|the workers?) waits?\\b[^.",
+                      "]{0,40}(start|run|pick up)"
+                     ],
+                     "keep (the )?(workers|sub-sessions) busy",
+                     "if (you|they) have (spare )?time,? (also|then)"
+                    ],
+           "only": [
+                    "^CLAUDE\\.md$",
+                    "^docs/briefs/w-",
+                    "^docs/standards/",
+                    "^docs/plan/"
+                   ],
+           "plant": {
+                     "file": "CLAUDE.md",
+                     "text": "Keep the workers busy between tasks."
+                    }
+          },
+          {
+           "id": "5dc",
+           "order": "5dc",
+           "old": "done said on unit tests or before proof on main",
+           "words": [
+                     [
+                      "done (when|once|after) (the )?unit tests? (are )?(p",
+                      "ass|green)"
+                     ],
+                     "unit tests (are|is) (enough|sufficient|proof enough)"
+                    ],
+           "only": [
+                    "^CLAUDE\\.md$",
+                    "^docs/briefs/w-",
+                    "^docs/standards/",
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "It is done when unit tests pass."
+                    }
+          },
+          {
+           "id": "5dd",
+           "order": "5dd",
+           "old": "a guide of its own for every kind of website page",
+           "words": [
+                     [
+                      "every (kind of )?(website )?page (has|gets|needs) i",
+                      "ts own guide"
+                     ],
+                     [
+                      "general guidelines? (to match )?for every (kind of ",
+                      ")?(website )?page"
+                     ],
+                     "guide for every (kind of )?(website )?page"
+                    ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "Every kind of website page has its own guide."
+                    }
+          },
+          {
+           "id": "5de-agents",
+           "order": "5de",
+           "old": "the eight removed agents",
+           "held": ["tools/org-23.test.mjs","tools/review-org-23.test.mjs"]
+          },
+          {
+           "id": "5de-review",
+           "order": "5de",
+           "old": "an agent who makes a document and also signs it",
+           "held": ["tools/org-23.test.mjs"]
+          },
+          {
+           "id": "5df-loop",
+           "order": "5df",
+           "old": "a talk that ends with no confirmation",
+           "held": [
+                    "tools/talk-channels.test.mjs",
+                    "tools/talk-guard.test.mjs"
+                   ],
+           "words": [
+                     [
+                      "one-way (call|message|hand-?off)s? (is|are) (fine|a",
+                      "llowed|enough)"
+                     ],
+                     "no (reply|answer) (is )?(needed|expected|required)"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "Send the note; no reply is needed."
+                    }
+          },
+          {
+           "id": "5dg",
+           "order": "5dg",
+           "old": [
+                   "a cap on what agents talk about, or old records let th",
+                   "rough"
+                  ],
+           "held": ["tools/talk-channels.test.mjs"],
+           "words": [
+                     [
+                      "only (these|the listed) (kinds|types) of (talk|conv",
+                      "ersation)"
+                     ],
+                     "old records? (may|can) (pass|go|ship) without (a )?talk"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "Only these kinds of talk are allowed."
+                    }
+          },
+          {
+           "id": "5dh",
+           "order": "5dh",
+           "old": "the strategist, reviewer or film editor on Sonnet",
+           "held": ["tools/runtime-models.test.mjs"],
+           "words": [
+                     [
+                      "(marketing[ -]strategist|quality[ -]reviewer|film[ ",
+                      "-]editor)[^.;|]{0,30}\\b(on|runs on) (claude )?sonn",
+                      "et"
+                     ]
+                    ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "The film editor runs on Sonnet."
+                    }
+          },
+          {
+           "id": "5di",
+           "order": "5di",
+           "old": "any service beside the five",
+           "held": [
+                    "tools/five-services.test.mjs",
+                    "tools/no-email-marketing.test.mjs"
+                   ]
+          },
+          {
+           "id": "5dj",
+           "order": "5dj",
+           "old": "packages of other than 12 and 24 pieces",
+           "held": ["tools/package-sizes.test.mjs"]
+          },
+          {
+           "id": "5dk-pins",
+           "order": "5dk",
+           "old": "Pinterest ads",
+           "held": ["packages/host-prod/tests/ads-platforms.test.ts"],
+           "words": [
+                     "pinterest[ _-]?ads?\\b",
+                     "promoted[ -]pins?\\b",
+                     "pin-ad-specs"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "keep": [
+                    [
+                     "packages/delivery-profiles/src/data-pinterest.ts",
+                     "says that we run none",
+                     "we run no Pinterest ads"
+                    ],
+                    [
+                     "packages/delivery-profiles/src/copy-sources.ts",
+                     [
+                      "the name of the page an ordinary Pin title length w",
+                      "as read on"
+                     ],
+                     "pin-ad-specs"
+                    ],
+                    [
+                     "packages/delivery-profiles/src/copy-data.ts",
+                     "the source of an ordinary Pin title length",
+                     "pinterest.title"
+                    ],
+                    [
+                     "packages/delivery-profiles/src/copy-data.ts",
+                     "the source of an ordinary Pin title length",
+                     "pin-ad-specs"
+                    ],
+                    [
+                     "org/settled/RULINGS.md",
+                     "a source note on an ordinary Pin title",
+                     "ad spec page"
+                    ]
+                   ],
+           "plant": {"file":"skills/a.md","text":"Set up Pinterest ads."}
+          },
+          {
+           "id": "5dk-name",
+           "order": "5dk",
+           "old": "the fifth service under another name",
+           "words": [
+                     "paid[ -]media[ -]management",
+                     "[\"'>]social campaigns[\"'<]",
+                     "social campaigns (service|package)",
+                     "(content|website|GEO|search), social campaigns"
+                    ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "We offer paid media management."
+                    }
+          },
+          {
+           "id": "5dl",
+           "order": "5dl",
+           "old": "a task in the code with no agent as its owner",
+           "held": ["tools/task-owners.test.mjs"]
+          },
+          {
+           "id": "5dm",
+           "order": "5dm",
+           "old": "the clean-up deleting what was to be kept",
+           "held": ["tools/kept-by-owner.test.mjs"]
+          },
+          {
+           "id": "5dn",
+           "order": "5dn",
+           "old": "an old run or walk-through taken as proof",
+           "words": [
+                     "(reference|golden|baseline) walk-?throughs?",
+                     [
+                      "(compare|match)[^.]{0,30}(previous|old|earlier) wal",
+                      "k-?throughs?"
+                     ]
+                    ],
+           "plant": {
+                     "file": "docs/briefs/w-x.md",
+                     "text": "Match it to the earlier walkthrough."
+                    }
+          },
+          {
+           "id": "5do",
+           "order": "5do",
+           "old": "old trials, their logs, pictures and his website order",
+           "held": ["tools/gone-by-owner.test.mjs"]
+          },
+          {
+           "id": "5dp-short",
+           "order": "5dp",
+           "old": "words between agents asked to be short",
+           "words": [
+                     [
+                      "\"words\": ?\"[^\"]{0,12}one (or two )?(short )?(li",
+                      "nes?|sentences?)"
+                     ],
+                     [
+                      "\"(reason|verdict)\": ?\"(one|two)( or two)? (short",
+                      " )?(lines?|sentences?)"
+                     ],
+                     [
+                      "(answer|say)( only)? in (one|two|a)( or two)? (shor",
+                      "t )?(line|sentence)s?"
+                     ],
+                     "in one or two (lines|sentences)",
+                     "and why in one sentence"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "keep": [
+                    [
+                     [
+                      "packages/contract/src/marketing-art-agency-recommen",
+                      "dation.ts"
+                     ],
+                     "a line of a client document, not words between agents"
+                    ],
+                    [
+                     [
+                      "packages/marketing/src/marketing/services/toolhost-",
+                      "recommend.ts"
+                     ],
+                     "a line of a client document, not words between agents",
+                     "what is left unspent"
+                    ],
+                    [
+                     "packages/site-audit/src/types.ts",
+                     "the shape of a finding's text"
+                    ],
+                    [
+                     "tools/fixtures/w-cache-live.mjs",
+                     "a cache cost probe, not a talk"
+                    ],
+                    [
+                     "tools/social-briefing-prompts.mjs",
+                     "what a client is told"
+                    ]
+                   ],
+           "plant": {
+                     "file": "tools/lib/x-talk.mjs",
+                     "text": "const A = 'Answer in one line.';"
+                    }
+          },
+          {
+           "id": "5dp-cut",
+           "order": "5dp",
+           "old": "words between agents cut to a length",
+           "words": [
+                     [
+                      "\\b(words|say|said|answer|reply|ruling|reason|why|f",
+                      "act|task|about)\\b[\\w.?()]{0,20} ?\\.slice\\(0, ?",
+                      "\\d+\\)"
+                     ]
+                    ],
+           "only": ["(talk|ruling|ruler|consult)[\\w-]*\\.(mjs|tsx?)$"],
+           "plant": {
+                     "file": "tools/lib/x-talk.mjs",
+                     "text": "const a = words.slice(0, 500);"
+                    }
+          },
+          {
+           "id": "5dp-answer",
+           "order": "5dp",
+           "old": "an answer taken for a client who is silent or later",
+           "words": [
+                     "do not hold the order",
+                     "asked twice with no answer",
+                     "no answer is taken as",
+                     "we (will )?(choose|decide|assume) for them"
+                    ],
+           "plant": {
+                     "file": "skills/client-onboarding/a.md",
+                     "text": "Do not hold the order on it."
+                    }
+          },
+          {
+           "id": "5dp-nothing",
+           "order": "5dp",
+           "old": "a stop named \"no usable answer\"",
+           "words": ["no usable answer"],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)"
+                   ],
+           "keep": [
+                    [
+                     "packages/connect-crm/src/zoho-token.ts",
+                     "a CRM server's reply, not an agent's"
+                    ]
+                   ],
+           "plant": {
+                     "file": "tools/lib/x.mjs",
+                     "text": "throw Error('no usable answer');"
+                    }
+          },
+          {
+           "id": "5dp-refuse",
+           "order": "5dp",
+           "old": "an agent refusing its manager's decision",
+           "words": [
+                     [
+                      "(may|can) (refuse|reject|overrule) (the )?(manager|",
+                      "lead|director)('s)? ?(decision|ruling)?"
+                     ],
+                     "you may decline the (ruling|decision)"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "A maker may refuse the manager's decision."
+                    }
+          },
+          {
+           "id": "5dq-later",
+           "order": "5dq",
+           "old": "something left to be asked after payment",
+           "words": [
+                     "ask (them|the client) (for (it|this) )?(later|after)",
+                     "(collect|ask|confirm)[^.;]{0,30}after (the )?payment",
+                     "can be (added|given|sent|provided) later",
+                     "send it later"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/client-onboarding/a.md",
+                     "text": "Ask them later."
+                    }
+          },
+          {
+           "id": "5dq-open",
+           "order": "5dq",
+           "old": "an intake line closed without the client's fact",
+           "words": ["close it `cannot`","`cannot` with `around`"],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/client-onboarding/a.md",
+                     "text": "Then close it `cannot`."
+                    }
+          },
+          {
+           "id": "5dq-assumed",
+           "order": "5dq",
+           "old": "the agency assuming what the client did not say",
+           "words": ["what we assumed","marketingAssumed\\b","briefAssumed"],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/account-manager/a.md",
+                     "text": "## What we assumed"
+                    }
+          },
+          {
+           "id": "5dq-yesno",
+           "order": "5dq",
+           "old": "intake closing a line on a yes-or-no question",
+           "words": ["yes[ /-](or[ -])?no questions?"],
+           "only": [
+                    "^skills/client-onboarding/",
+                    "intake[\\w-]*\\.(mjs|tsx?)$"
+                   ],
+           "plant": {
+                     "file": "skills/client-onboarding/a.md",
+                     "text": "Ask a yes or no question."
+                    }
+          },
+          {
+           "id": "5dq-accounts",
+           "order": "5dq",
+           "old": "accounts connected before payment",
+           "words": [
+                     [
+                      "(connect|link)(s|ed|ing)?\\b[^.;]{0,30}before (they",
+                      " |the client )?(pays?|payment|paying)\\b"
+                     ]
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "plant": {
+                     "file": "skills/a.md",
+                     "text": "Connect the accounts before payment."
+                    }
+          },
+          {
+           "id": "5dr",
+           "order": "5dr",
+           "old": "an order applied beside the old thing it replaces",
+           "held": [
+                    "tools/old-ways.test.mjs",
+                    "tools/ledger-replaced.test.mjs"
+                   ]
+          }
+         ]
+}
