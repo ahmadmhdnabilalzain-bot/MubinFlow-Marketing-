@@ -36,7 +36,8 @@ export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);
 /** Kinds no one makes or judges any more (4wy). A verdict filed for one
  * still reads, as it was filed; its figures are not worked out again. */
 export const MARKETING_FLOOR_RETIRED_KINDS = ["card-page"] as const;
-const retired = (kind: string) =>
+type RetiredKind = typeof MARKETING_FLOOR_RETIRED_KINDS[number];
+const retired = (kind: string): kind is RetiredKind =>
   (MARKETING_FLOOR_RETIRED_KINDS as readonly string[]).includes(kind);
 
 export type MarketingReference = { id: string; url: string; group: string;
@@ -249,6 +250,7 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
 
 /** Why the references named are not of this kind, or are named twice. */
 export function marketingVisualListProblems(v: Shape): string[] {
+  if (retired(v.kind)) return [];
   const own = marketingReferencesOf(v.kind).map((r) => r.id);
   const ids = [...v.references.map((r) => r.id), ...v.notSeen];
   const out: string[] = [];
@@ -291,6 +293,7 @@ export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
 evidence: MarketingVisualEvidence,
 unreachable?: readonly string[],
 scope?: { sector?: string | undefined; raw?: unknown }): string[] {
+  if (retired(v.kind)) return [`${v.kind} is judged no more`];
   // the sector's references are not the filed list: their count decides
   if (v.basis === "bar") return barProblems(v);
   const now = marketingVisualState(v.kind, evidence, unreachable, scope);

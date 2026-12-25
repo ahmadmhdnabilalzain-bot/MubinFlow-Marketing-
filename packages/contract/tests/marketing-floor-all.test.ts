@@ -7,6 +7,7 @@ import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_SITES, MARKETING_REFERENCES,
   MarketingCdVerdict, MarketingVisualVerdict, marketingAspectsOf,
   marketingCdRequired, marketingPicturesOf,
+  marketingVisualCoverageProblems,
   marketingFloorCompare, marketingReferencesOf, marketingVisualEvidenceOf,
   marketingVisualKindOf, marketingVisualKey, marketingVisualShownProblems,
   marketingVisualState, MarketingFloorPieceKind,
@@ -57,6 +58,8 @@ describe("org/reference-floor.json holds the whole list", () => {
         new URL(`../../../${p}`, import.meta.url), "utf8"));
       expect(v.kind, p).toBe("card-page");
       expect(MarketingVisualVerdict.safeParse(v).success, p).toBe(true);
+      expect(marketingVisualCoverageProblems(v as never, {}), p)
+        .toEqual(["card-page is judged no more"]);
     }
   });
   it("a document artifact maps to a kind that exists", () => {
