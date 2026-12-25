@@ -5746,13 +5746,18 @@ The owner's words are in
   we are doing now. Since we started those 3 tasks all the way in this
   conversation till this moment and going forward"; "I don't want you
   later, when we are doing a test on something, you tell me, oh, the agent
-  mixed up with something old we did."
+  mixed up with something old we did." Then: "you can't tell me that, we did
+  this quick skim for the code. That's why we didn't notice"; "If skimming
+  doesn't solve your problem, find a solution to solve it"; "our code is
+  extremely huge and it's full of mistakes and wrong workflows ... When we
+  have a clean structure, I'm 100% sure things will move extremely quick."
   Rule: an order of the owner is applied in three steps: inspect what is in
   the code, put the new thing in whole, and remove everything that goes
   against it (code, prompts, guides, templates, tests, settings, briefs).
   For each order since the three tasks began, one row names the old thing,
   how it is searched for, and a test that fails if it comes back. Work is
-  not done while such a row is missing or finds anything.
+  not done while such a row is missing or finds anything. A file no
+  service uses goes; every other file is read whole, by record.
 - **5ds** (2026-12-25) Owner: "It's not only you do it, you have to confirm
   and prove it to me"; "You have to prepare it like a sort of a checklist
   and confirm to me that every step of it was done and proved in the code

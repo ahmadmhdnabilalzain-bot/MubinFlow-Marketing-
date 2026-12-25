@@ -70,6 +70,8 @@ A14 is for the knowledge pool, later, by the owner's own word.
 | C6 | Each point confirmed and proved to the owner | - | - | - | - |
 | C7 | No owner test starts before all points pass | - | - | - | - |
 | C8 | No answer or work goes against the ledger | - | - | - | - |
+| C9 | A file no service uses is gone | - | - | - | - |
+| C10 | Every file left is read whole, not skimmed | - | - | - | - |
 
 The orders before these (23 agents, closed loops, five services, clean-up)
 get their own table here, from their own words, before their proof is run.
