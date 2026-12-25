@@ -139,6 +139,15 @@ describe("a talk whose task is cancelled", () => {
     expect(marketingTalkWaits(end).sort())
       .toEqual(["copywriter", "creative-director"]);
   });
+  it("reaches the manager however often it is cancelled", () => {
+    let t = opened();
+    for (let k = 0; k < 3; k += 1) {
+      expect(t.ruler).toBeUndefined();
+      t = ok(marketingTalkAgain(cancelled(t), "copywriter", "Again.", AT));
+    }
+    expect(t.ruler).toBeDefined();
+    expect(marketingTalkWaits(t)).toEqual([t.ruler]);
+  });
   it("leaves an ended talk alone", () => {
     const done = ok(marketingTalkConfirm(
       ok(marketingTalkAnswer(opened(), "creative-director", "Yes.", AT)),

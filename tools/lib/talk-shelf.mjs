@@ -15,6 +15,14 @@ export function talkShelf(dir) {
   };
 }
 
+/** Where the live Arabic gate files its talks for a job, so a stopped run
+ * takes them up. No job or no jobs folder: nowhere to file them. */
+export function gateShelf(jobsRoot, job) {
+  const root = jobsRoot ?? process.env.MF_JOBS_ROOT;
+  return root && job
+    ? talkShelf(path.join(root, job, 'talks', 'arabic-gate')) : undefined;
+}
+
 const said = (t) => (t.turns ?? [])
   .map((x) => `${x.by} (${x.kind}): ${x.text}`).join('\n');
 

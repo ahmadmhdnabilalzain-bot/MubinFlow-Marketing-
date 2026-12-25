@@ -5,6 +5,7 @@
 // record the host keeps. Hosts decide who may do what; the schemas
 // only say what a well-formed input looks like.
 import { z } from "zod";
+import { MarketingUsedRows } from "./marketing-used";
 import { IsoDate, Timestamp, text } from "./primitives";
 import {
   MarketingOwner, MarketingPeriod, MarketingRef, marketingProse,
@@ -56,6 +57,7 @@ export type MarketingMeetingCallInput =
 
 /** An attendee's words for one round, and ideas if the kind has them. */
 export const MarketingMeetingContributeInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   meeting,
   text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
@@ -84,6 +86,7 @@ export type MarketingMeetingDissent =
 /** The chair closes the meeting: what was decided and who does what by
  * when. Who disagreed is each attendee's own word, in their talk. */
 export const MarketingMeetingCloseInput = z.strictObject({
+  used: MarketingUsedRows,
   client,
   meeting,
   decisions: z.array(text(1, 300)),

@@ -93,7 +93,8 @@ export class ReviewHeld extends Error {
  * agents, on the loop; `catalogue` is no longer sent: the list is in the
  * system text. `winners` are the seed lines of the winners step.
  * `onRecord(record)` files each loop record. */
-export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
+export function loopWriter(ask, { config, onRecord, id = 'social',
+  folder } = {}) {
   return async (brief, days, platform, _catalogue, winners = [],
     forms) => {
     const won = winners.length ? `\nFrom the client's earlier pieces and `
@@ -104,7 +105,7 @@ export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
         + `Platform: ${platform}\n`
         + `Days: ${forms ? days.map((d, i) => `${d}: ${forms[i]}`)
           .join(', ') : days.join(', ')}${won}\n<brief>${JSON.stringify(
-          brief)}</brief>` }, ask, { config });
+          brief)}</brief>` }, ask, { config, folder });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
     // each piece keeps the sections its own step read (W-PLAN-TRACE);

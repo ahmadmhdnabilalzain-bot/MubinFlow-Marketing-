@@ -205,8 +205,8 @@ async function finalStep(ctx, adjusted, media) {
 
 /** Runs the five steps of one job. `job`: { id, kind, service,
  * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
- * { model(call), render?(call), pool?(job), config?, keep?(), restore?(x) }
- * (what a port must get back when a talk is taken up). Returns
+ * { model(call), render?(call), pool?(job), config?, folder?, part?, keep?(),
+ * restore?(x) } (what a port gets back when a talk is taken up). Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
 export async function generate(job, ports) {
@@ -221,8 +221,15 @@ export async function generate(job, ports) {
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     talks: [],
     status: "open" };
+  const part = ports.part ?? partOf(job, ports.folder);
+  // only a test's config may run a talk that a stop would lose
+  if (!part && !cfg.unfiled) {
+    throw new LoopRefusal(`job ${job.id}: no job folder to file its talk `
+      + 'in (give ports.folder, { dir } or { job, root }): nothing is '
+      + 'called');
+  }
   const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
-    part: partOf(job) };
+    part };
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held

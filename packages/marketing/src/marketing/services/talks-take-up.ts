@@ -27,19 +27,16 @@ async function again(ops: MarketingStoreOps, client: string, id: string,
     || now.record.consultTask !== got.record.consultTask);
 }
 
-/** A task was cancelled: whatever its agent still owed a talk from it,
- * or a document it was to use, gets a short task of its own. */
+/** A task was cancelled: a document it was to use still gets its
+ * receiver's confirmation, on a short task. The talks asked in the task
+ * itself are handed back by `marketingTalkCancelled`. */
 export async function marketingTalksLeftBy(tx: MarketingStoreOps,
   task: MarketingTask, at: MarketingTalkAfter) {
-  const l = await tx.list(task.client, "consult", (c) =>
-    marketingTalkWaits(c).includes(task.agent)
-    && taskOf(c, task.agent) === task.id);
-  if (!l.ok) return marketingRefuse("store-failed", l.message);
   const handed = await marketingHandOverLeft(tx, task);
   if (handed === null) {
     return marketingRefuse("store-failed", "no hand-over talks");
   }
-  for (const id of [...l.records.map((r) => r.record.id), ...handed]) {
+  for (const id of handed) {
     const r = await again(tx, task.client, id, at);
     if (typeof r !== "boolean") return r;
   }

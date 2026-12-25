@@ -114,9 +114,11 @@ export const MarketingConsult = z.strictObject({
   state: z.enum(["open", "answered", "confirmed"]),
   channel: z.enum(MARKETING_TALK_CHANNELS),
   turns: z.array(Turn),
-  /** The job of the task that opened it; a talk without one holds
-   * every order of the client. */
+  /** The job of the task that opened it; a talk with neither this nor
+   * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+  /** The order an intake chat is for, told before that has a job. */
+  order: boundedText(1, 100, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   answer: said.optional(),
