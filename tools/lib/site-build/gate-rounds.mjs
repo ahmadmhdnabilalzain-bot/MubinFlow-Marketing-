@@ -3,6 +3,7 @@
 import path from 'node:path';
 import { siteQaFaults } from '../site-qa.mjs';
 import { qaWithLook } from '../cheap-look/gate.mjs';
+import { reviewBuilt } from '../cheap-look/built.mjs';
 import { QA_STANDINS } from './pages/needs.mjs';
 import { FORM_HANDLER } from '../site-form-bind.mjs';
 import { siteFileFaults } from '../site-qa-files.mjs';
@@ -173,7 +174,11 @@ export async function gateRounds(state, plan, c, d, deps) {
     lab = again.lab;
     return again.faults;
   }) : null;
-  return { ok: true, cost: state.cost, plan, lab, look, ctx: state.ctx,
+  const eye = await reviewBuilt(state.ctx.out, d);
+  state.cost += eye.costUsd ?? 0;
+  if (!eye.ok) return { ok: false, code: 'failed', cost: state.cost,
+    faults: eye.faults };
+  return { ok: true, cost: state.cost, plan, lab, look, eye, ctx: state.ctx,
     fallbacks: [...new Set(state.fallbacks)],
     record: state.design.system.record };
 }

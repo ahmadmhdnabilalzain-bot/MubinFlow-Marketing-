@@ -24444,6 +24444,19 @@
    ]
   },
   {
+   "id": "packages/domain-connect/src/hosting.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// own account and are never invented. Arabic is served ",
+    "only when its"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/domain-connect/tests/hosting.test.ts"
+   ]
+  },
+  {
    "id": "packages/domain-connect/src/link.ts",
    "rules": 1,
    "kinds": "all",

@@ -1,0 +1,26 @@
+Live run, 24 December 2026. Fictitious client "Al Noor Tailors",
+alnoortailors.ae, test address 192.0.2.10. Nothing was sent anywhere.
+
+node --import tsx lab/w-make-hosting/build.mjs
+node lab/w-make-hosting/check-pages.mjs lab/w-make-hosting/pdf/*
+  -> pages.txt: every part on one page or three lines each side.
+
+Delivery through marketingDeliverZip:
+packages/marketing/tests/marketing/zip-pack.test.ts and the live
+scenarios zip-scenario and zip-guide-scenario.
+
+Fresh reader 1 (Sonnet, the clean-pool pages only, GoDaddy and
+Hostinger): CNAME steps showed A pictures; our folders would go live; no
+step for an existing record; no Hostinger login. Mended.
+
+Fresh reader 2 (Sonnet, the e& PDF only, old site and cPanel mail on the
+same server). The mail stop worked and mail survived. It stumbled on:
+server address unexplained; no cPanel login in "Before you start"; files
+possibly on a different server from the address; "old files"; backup copy
+never downloaded; the stop came after the old site was overwritten;
+"chat" not named; "all boxes" while some lines do not apply.
+Mended after its run, not re-run: the records and mail check now come
+before the upload; server check; login line; download; old index.php;
+"every box that applies".
+Left: where the cPanel address is, which chat, and the Hostinger server
+check have no source to name them.

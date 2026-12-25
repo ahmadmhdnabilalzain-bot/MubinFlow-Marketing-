@@ -34,7 +34,8 @@ export async function seedThread(w: W, o: { build?: boolean } = {}) {
     order: w.orderId });
   await chatAct(ports, who, { kind: "reply", client: CLIENT,
     text: "A family bakery in Dubai." });
-  const { bytes } = marketingBuildZip("Kestrel Bakery", ZIP_SITE);
+  const { bytes } = marketingBuildZip("Kestrel Bakery", ZIP_SITE,
+    { host: "other", pdfs: [] });
   const at = new Date(Date.now() + 1000).toISOString();
   const d = { client: CLIENT, jobNumber: w.job, version: 1,
     kind: "zip" as const, host: "none-yet" as const,

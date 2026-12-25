@@ -5,11 +5,13 @@
 import { marketingClientLine } from "@payroll/contract";
 import {
   marketingDeliverZip, marketingZipOrigin, type AssetRightsContext,
-  type MarketingJobEnv,
+  type MarketingJobEnv, type MarketingPack,
 } from "@payroll/marketing/marketing";
 import { handoverSite } from "../../../../tools/lib/site-handover.mjs";
 import { bundleQaFaults }
   from "../../../../tools/lib/site-bundle-qa.mjs";
+import { siteLook }
+  from "../../../../tools/lib/cheap-look/site.mjs";
 import { filesRateProblems }
   from "../../../../tools/lib/page-rate.mjs";
 import { standsNow } from "./build-gate";
@@ -51,12 +53,19 @@ async function addressed(env: MarketingJobEnv, client: string, job: string,
  * unless a test supplies them (WU-6). */
 export async function deliverSiteZip(k: HostKit, i: { client: string;
   job: string; version: number; name: string; files: Site;
+  /** 5cr: the client's hosting PDF and host; without the PDF the
+   * package refuses the delivery. The runner passes none yet. */
+  pack?: MarketingPack;
   rights?: AssetRightsContext;
   reports?: { scan: string; audit: string };
   /** Replaces the QA gate over the delivered bundle (tests). */
   qa?: (file: string, d: { handlers: string[] }) => Promise<string[]>;
   /** Replaces the page frame-rate check (tests). */
-  pageRate?: (files: Site) => Promise<string[]> }) {
+  pageRate?: (files: Site) => Promise<string[]>;
+  /** 5co: the eye record of exactly these files (reviewSite), or the
+   * seat that reviews them now. Without either, nothing is sent. */
+  look?: unknown;
+  ask?: (r: object) => Promise<{ text: string; costUsd?: number }> }) {
   const env: MarketingJobEnv = { store: k.ports.store,
     now: () => new Date().toISOString(), stands: standsNow };
   const site = await addressed(env, i.client, i.job, i.files);
@@ -67,11 +76,16 @@ export async function deliverSiteZip(k: HostKit, i: { client: string;
   if (qa.length) return { ok: false as const, code: "qa-gate",
     message: `the delivered site fails the QA gate: ${qa.slice(0, 6)
       .join("; ")}` };
+  const unseen = await siteLook(site.files, i);
+  if (unseen.length) return { ok: false as const, code: "look-gate",
+    message: `the delivered site is not cleared by the reviewer: ${unseen
+      .slice(0, 6).join("; ")}` };
   const reports = i.reports ?? await buildSiteReports(i.name, site.files);
   const { rights: given, reports: _r, files: _f, qa: _q,
-    pageRate, ...rest } = i;
+    pageRate, look: _l, ask: _a, ...rest } = i;
   return marketingDeliverZip(env, { kind: "system", id: "delivery" },
     { ...rest, files: site.files, reports, rights: given ?? hostRights(),
       keep: (_name, bytes) => keepZip(i.client, bytes),
+      pack: i.pack ?? { host: "other", pdfs: [] },
       pageRate: (files) => (pageRate ?? filesRateProblems)([...files]) });
 }

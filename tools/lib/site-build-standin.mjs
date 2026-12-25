@@ -99,6 +99,11 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
     file: path.join(CLIENT, 'screens/marketing', `${id}.png`) }));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify(order, null, 1));
-  return { file, order, deps: { brandDir: path.join(CLIENT, 'brand'),
+  return { file, order, deps: { siteLook: clearSite,
+    brandDir: path.join(CLIENT, 'brand'),
     jobsRoot: path.join(dir, 'jobs') } };
 }
+
+/** The whole-site eye review, finding nothing: its own tests are in
+ * tools/cheap-look-site.test.mjs. */
+export const clearSite = async () => ({ ok: true, faults: [], costUsd: 0 });

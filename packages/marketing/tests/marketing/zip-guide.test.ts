@@ -6,23 +6,26 @@ import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingClientArabicGroups } from "@payroll/contract";
 import {
-  marketingBuildZip, marketingDeliverZip, marketingGuideMissing,
+  marketingBuildZip, marketingDeliverZip, marketingGuideFiles,
+  marketingGuideMissing, marketingZip,
   marketingRecordHosting, MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
 import { GUIDE_PAGES, GUIDE_READ_ON } from
   "../../src/marketing/services/zip-guide-pages";
 import {
-  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, world, PACK,
 } from "./zip-kit";
 
 const LETTERS = /[\u0600-\u06FF]/;
-const zipOf = (arabic = false) => readZip(marketingBuildZip("Rimal Cafe",
-  SITE, { arabic }).bytes);
+// the guide's own pages; the delivery no longer carries them (the hosting
+// PDF is the one guide in a delivery)
+const zipOf = (arabic = false) => readZip(marketingZip(
+  marketingGuideFiles({ arabic })));
 const WANTED = ["godaddy", "namecheap", "cloudflare", "squarespace",
   "hostinger", "porkbun", "ae", "netlify", "vercel", "cloudflare-pages",
   "github-pages", "cpanel", "dns", "https", "check"];
 
-describe("4rx: the guide is a fixed part of every website zip", () => {
+describe("4rx: the set-up guide's pages; one guide in a delivery", () => {
   it("holds the start page and every provider page, both languages",
     () => {
       const zip = zipOf();
@@ -33,7 +36,6 @@ describe("4rx: the guide is a fixed part of every website zip", () => {
       }
       expect(zip.has("guide/index.html")).toBe(true);
       expect(zip.has("guide/ar/index.html")).toBe(true);
-      expect(zip.has("index.html") && zip.has("README.txt")).toBe(true);
     });
   it("fails for a zip that lacks the guide or any page of it", () => {
     const all = [...MARKETING_GUIDE_PATHS];
@@ -56,26 +58,25 @@ describe("4rx: the guide is a fixed part of every website zip", () => {
       const kept = new Map<string, Buffer>();
       const d = await marketingDeliverZip(w.env, agent, { client: C,
         job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
-        reports: reportsFor(), rights: RIGHTS,
+        reports: reportsFor(), pack: PACK, rights: RIGHTS,
         pageRate: async () => [],
         keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
       expect(d.ok ? "" : d.message).toBe("");
       const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);
-      expect(marketingGuideMissing([...zip.keys()])).toEqual([]);
+      expect(zip.has("hosting-en.pdf")).toBe(true);
+      expect([...zip.keys()].filter((p) => p.startsWith("guide/")))
+        .toEqual([]);
       if (d.ok) {
         const paths = d.delivery.files.map((f) => f.path);
-        expect(marketingGuideMissing(paths)).toEqual([]);
         expect(paths.at(-1)).toBe("README.txt");
       }
     });
-  it("refuses a site that holds a guide folder of its own", () => {
-    expect(() => marketingBuildZip("X", [...SITE, { path:
-      "guide/index.html", bytes: Buffer.from("x") }])).toThrow(/guide/);
-  });
-  it("is named in the README", () => {
-    const readme = zipOf().get("README.txt") as string;
-    expect(readme).toContain("guide/index.html");
-    expect(readme).toMatch(/except the guide folder/);
+  it("is not named in the README, which names the hosting PDF", () => {
+    const readme = readZip(marketingBuildZip("X", SITE, PACK).bytes)
+      .get("README.txt") as string;
+    expect(readme).toContain("hosting-en.pdf");
+    expect(readme).toContain("website.zip");
+    expect(readme).not.toContain("guide/index.html");
   });
 });
 

@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
-  marketingClientArabicLines, marketingClientArabicShown,
+  marketingClientArabicLines,
   marketingClientLine,
 } from "@payroll/contract";
 import { filedArabic } from "../../../../org/client-arabic/lines";
@@ -15,7 +15,7 @@ import {
   marketingHostingAnswered, marketingLogEvent, marketingRecordHosting,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, W, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, W, world, PACK,
 } from "./zip-kit";
 
 // 4rz: we guide; we never connect, host, sell or register for a client.
@@ -28,7 +28,7 @@ const keep = (store: Map<string, Buffer>) =>
 const deliver = (w: W, kept = new Map<string, Buffer>()) =>
   marketingDeliverZip(w.env, agent, { client: C, job: w.job,
     version: 1, name: "Rimal Cafe", files: SITE,
-    reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
+    reports: reportsFor(), pack: PACK, rights: RIGHTS, pageRate: async () => [],
     keep: keep(kept) });
 const none = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "none-yet",
@@ -81,12 +81,10 @@ describe("4qt: delivery to a client with no host", () => {
     const d = await deliver(w, kept);
     expect(d.ok ? "" : d.message).toBe("");
     const zip = readZip(kept.get("C-0042-J001-v1.zip") as Buffer);
-    // 4rx: the set-up guide is part of every website zip.
-    expect([...zip.keys()].filter((k) => !k.startsWith("guide/")))
-      .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
-        "reports/LICENCE.txt", "reports/scan-report.md",
-        "reports/audit-ai-visibility-schema.md", "README.txt"]);
-    expect(zip.has("guide/index.html")).toBe(true);
+    // 5cr: a pack; the site is inside website.zip, one guide beside it
+    expect([...zip.keys()]).toEqual(["website.zip", "hosting-en.pdf",
+      "reports/LICENCE.txt", "reports/scan-report.md",
+      "reports/audit-ai-visibility-schema.md", "README.txt"]);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);
     const o = r.record.orders[0];
@@ -115,15 +113,14 @@ describe("4qt: delivery to a client with no host", () => {
     await deliver(w, kept);
     const readme = readZip(kept.get("C-0042-J001-v1.zip") as Buffer)
       .get("README.txt") as string;
-    expect(readme).toContain("This is your website. The guide folder "
-      + "shows, step by step, how to put it online with your own domain "
-      + "name and hosting. For any question, contact support.");
+    expect(readme).toContain("This is your website. website.zip holds "
+      + "the site. The hosting guide beside it shows how to put it online "
+      + "with your own domain. For any question, contact support.");
     expect(readme).not.toMatch(OFFER);
-    // 4me: the Arabic half is written only once its group has a record.
-    expect(/[\u0600-\u06FF]/.test(readme)).toBe(
-      marketingClientArabicShown("zip"));
+    // 4me, 4wa: the pack's lines are held, so no Arabic half yet
+    expect(/[\u0600-\u06FF]/.test(readme)).toBe(false);
     expect(readme).toContain("What is inside:");
-    expect(readme).toContain("assets/logo.svg");
+    expect(readme).toContain("website.zip");
     expect(readme).not.toMatch(/we host|our hosting/i);
   });
   it("4qt: no zip until the client approved and the site bar passed",

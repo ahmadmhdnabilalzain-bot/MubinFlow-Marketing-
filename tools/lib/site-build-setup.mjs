@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { workCache } from './site-build/work-cache.mjs';
 import { SCREENS, standInAsk } from './site-build-fixture.mjs';
-import { standInOrder } from './site-build-standin.mjs';
+import { clearSite, standInOrder } from './site-build-standin.mjs';
 
 /** A build with no browser: `qa(file, n)` answers for the page gates. */
 export function setup(dir, { qa = () => [], held = false, log = [],
@@ -35,6 +35,7 @@ export function setup(dir, { qa = () => [], held = false, log = [],
   const seenAt = (file) => path.relative(out, file);
   return { order, concept, files, out, ask, brand: 'MubinFlow', hero: null,
     cache: workCache(path.join(dir, 'site-work')), board: [], harden: false,
+    siteLook: clearSite,
     check: () => [], textCheck: () => [], layout: async () =>
       ({ faults: new Map(), lab: new Map() }),
     qa: async (file) => {

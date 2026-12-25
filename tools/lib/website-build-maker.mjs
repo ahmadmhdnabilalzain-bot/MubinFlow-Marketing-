@@ -20,9 +20,7 @@ import { orderContext } from './order-context.mjs';
 import { BLOCK, TITLE_AIM } from './aims.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
-import { siteQaFaults } from './site-qa.mjs';
-import { eyePage, PAID_LIMIT, qaWithLook, THINK_ANEW }
-  from './cheap-look/gate.mjs';
+import { pageLooker, qaGateOf } from './cheap-look/page-step.mjs';
 import { listText } from './cheap-look/list.mjs';
 import { QA_STANDINS } from './site-build/pages/needs.mjs';
 import { bindForms, FORM_HANDLER } from './site-form-bind.mjs';
@@ -310,7 +308,7 @@ export function buildMaker(deps = {}) {
       task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
-    const qaGate = deps.qa ?? ((f, o) => qaWithLook(f, o, siteQaFaults));
+    const qaGate = qaGateOf(deps);
     const qa = (f) => qaGate(f,
       { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
     const gen = (t) => generateWith({ actions,
@@ -327,7 +325,7 @@ export function buildMaker(deps = {}) {
     let cost = said.costUsd;
     let bad = [];
     let built = null;
-    let broke = 0;
+    const look = pageLooker(deps, asked);
     // repair rounds: every fault is told, the whole page again
     for (let round = 0; round < ROUNDS; round += 1) {
       const html = promptOf(said.content);
@@ -360,15 +358,10 @@ export function buildMaker(deps = {}) {
         if (!bad.length) bad = await tried(file, out);
         // 5co: a reviewer that did not make it looks for every line
         if (!bad.length) {
-          const eye = await (deps.eye ?? eyePage)(file, { ask: deps.eyeAsk
-            ?? asked, model: deps.eyeModel });
-          cost += eye.costUsd ?? 0;
-          if (!eye.ok) {
-            broke += 1;
-            bad = broke >= PAID_LIMIT ? [...eye.faults, THINK_ANEW]
-              : eye.faults;
-            if (broke >= PAID_LIMIT) break;
-          }
+          const seen = await look(file);
+          cost += seen.cost;
+          bad = seen.faults;
+          if (seen.stop) break;
         }
       }
       if (bad.length === 0 || round === ROUNDS - 1) break;

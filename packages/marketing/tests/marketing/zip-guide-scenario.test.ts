@@ -13,11 +13,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { expect, it } from "vitest";
 import {
-  marketingBuildZip, marketingDeliverZip, marketingRecordHosting,
+  marketingDeliverZip, marketingGuideFiles, marketingZip,
+  marketingRecordHosting,
   MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, reportsFor, RIGHTS, SITE, world,
+  agent, C, client, ready, reportsFor, RIGHTS, SITE, world, PACK,
 } from "./zip-kit";
 
 const say = (s: string) => process.stdout.write(`${s}\n`);
@@ -57,8 +58,8 @@ function check(dir: string, label: string) {
   return pages;
 }
 
-it("4rx: live scenario: the delivery zip of a no-host order holds the "
-  + "whole set-up guide", async () => {
+it("4rx: live scenario: a no-host delivery is a pack, "
+  + "and the guide pages resolve", async () => {
   const tmp = mkdtempSync(path.join(tmpdir(), "scenario-4rx-"));
   const out = path.join(tmp, "delivered");
   mkdirSync(out);
@@ -71,7 +72,7 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
     at: w.now(), by: client });
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
-    reports: reportsFor(), rights: RIGHTS,
+    reports: reportsFor(), pack: PACK, rights: RIGHTS,
     pageRate: async () => [],
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
@@ -83,20 +84,23 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
   const dir = path.join(tmp, "unzipped");
   execFileSync("unzip", ["-q", zipFile, "-d", dir]);
   const all = walk(dir);
-  say(`files in the zip: ${all.length} (site ${SITE.length}, guide `
-    + `${all.filter((f) => f.startsWith("guide/")).length}, README 1)`);
   say("=== FILE LIST ===");
   for (const f of all) say(`${f}  (${statSync(path.join(dir, f)).size} bytes)`);
+  expect(all.sort()).toEqual(["README.txt", "hosting-en.pdf",
+    "reports/LICENCE.txt", "reports/audit-ai-visibility-schema.md",
+    "reports/scan-report.md", "website.zip"]);
+  say("=== THE GUIDE'S OWN PAGES, LINKS RESOLVE ===");
+  const en = path.join(tmp, "guide-en"), f1 = path.join(tmp, "en.zip");
+  writeFileSync(f1, marketingZip(marketingGuideFiles()));
+  execFileSync("unzip", ["-q", f1, "-d", en]);
   for (const p of MARKETING_GUIDE_PATHS) {
-    expect(existsSync(path.join(dir, p)), p).toBe(true);
+    expect(existsSync(path.join(en, p)), p).toBe(true);
   }
-  say("=== PAGES OPEN, LINKS RESOLVE (as delivered today) ===");
-  check(dir, "as delivered");
+  check(en, "as written");
   say("=== THE SAME ZIP WITH THE ARABIC PAGES WRITTEN IN ARABIC ===");
   const ar = path.join(tmp, "unzipped-ar");
   const f2 = path.join(tmp, "ar.zip");
-  writeFileSync(f2, marketingBuildZip("Rimal Cafe", SITE,
-    { arabic: true }).bytes);
+  writeFileSync(f2, marketingZip(marketingGuideFiles({ arabic: true })));
   execFileSync("unzip", ["-q", f2, "-d", ar]);
   check(ar, "arabic written");
   const rtl = walk(ar).filter((f) => f.startsWith("guide/ar/")
@@ -104,6 +108,6 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
   expect(rtl.length).toBeGreaterThan(0);
   say(`right-to-left Arabic pages: ${rtl.length} of ${walk(ar).filter(
     (f) => f.startsWith("guide/ar/")).length}`);
-  say(`READY_DIRS ${dir} ${ar}`);
-  writeFileSync(path.join(tmp, "dirs.txt"), `${dir}\n${ar}\n`);
+  say(`READY_DIRS ${en} ${ar}`);
+  writeFileSync(path.join(tmp, "dirs.txt"), `${en}\n${ar}\n`);
 }, 120000);

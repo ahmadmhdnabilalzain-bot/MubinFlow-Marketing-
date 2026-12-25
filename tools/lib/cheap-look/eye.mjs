@@ -5,6 +5,7 @@
 // asked again. One broken line stops the piece, whatever its score.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withStable } from '../stable-mark.mjs';
 import { LIST, listText, readList } from './list.mjs';
 
 export const REVIEWER_SYSTEM = 'You are the design reviewer of a UAE '
@@ -45,6 +46,16 @@ function unseenNote(pictures, list) {
     + 'answer each of them "unseen".' : '';
 }
 
+/** Carried whole in the cached system text: the same on every call. */
+const shape = (md) => `The whole list:\n${md}\n\nAnswer with compact `
+  + 'JSON only: {"clear":["C1",...],"unseen":[ids],"absent":[ids],'
+  + '"broken":{"C2":"the place on the picture"}}. Every id of the list '
+  + 'appears exactly once. "unseen": no attached picture can show the line '
+  + '(no phone, Arabic or movement picture). "absent": the picture is here '
+  + 'but the thing the line is about (a form, a menu) is not on it, or a '
+  + 'still picture cannot show it (a link, a focus); never "clear" for what '
+  + 'you cannot see. Keep each place under 12 words.';
+
 export function reviewTask({ pictures, sheets, list, faults = [] }) {
   const shown = pictures.map((p, i) => `picture ${i + 1}: ${p.view}${
     p.label ? `, ${p.label}` : ''} (file ${p.name})`);
@@ -52,25 +63,32 @@ export function reviewTask({ pictures, sheets, list, faults = [] }) {
     'For comparison, these are sheets of sites that are good. Judge against '
     + 'the list, not against these; a thing a master does well is not a '
     + `break.\n${sheets.map((s) => `## ${s.name}\n${s.text}`).join('\n')}`,
-    `The whole list:\n${list}`,
-    'Answer with JSON: {"lines":{"C1":{"verdict":"clear"},"C2":{"verdict":'
-    + '"broken","where":"the place on the picture"},"C95":{"verdict":'
-    + '"unseen"},...}}. EVERY id from C1 to the last must appear. Use '
-    + '"unseen" only when no attached picture can show that line (no phone, '
-    + 'no Arabic or no movement picture); never "clear" for what you cannot '
-    + 'see. "where" is required with "broken".',
     ...[unseenNote(pictures, list)].filter(Boolean),
     ...faults.length ? [`Your last answer was refused: ${faults.join('; ')}.`]
       : []].join('\n\n');
 }
 
+/** The verdict of each id, from the compact answer (or the older
+ * {"lines":{...}} one); an id answered twice is marked so. */
 export function parseAnswer(text) {
   const from = String(text).indexOf('{');
   const to = String(text).lastIndexOf('}');
   if (from < 0 || to < from) return null;
-  try { return JSON.parse(text.slice(from, to + 1)).lines ?? null; } catch {
+  let said;
+  try { said = JSON.parse(text.slice(from, to + 1)); } catch {
     return null;
   }
+  if (said.lines) return said.lines;
+  if (!said.clear && !said.broken) return null;
+  const out = {};
+  const put = (id, a) => { out[id] = out[id] ? { verdict: 'twice' } : a; };
+  for (const verdict of ['clear', 'unseen', 'absent']) {
+    for (const id of said[verdict] ?? []) put(id, { verdict });
+  }
+  for (const [id, where] of Object.entries(said.broken ?? {})) {
+    put(id, { verdict: 'broken', where });
+  }
+  return out;
 }
 
 /** Why an answer is not accepted; [] when it is complete and honest. */
@@ -83,10 +101,12 @@ export function answerFaults(lines, views, list = readList()) {
     const a = lines[l.id];
     if (!a) continue;
     const seen = views.includes(viewOf(l.id));
-    if (!['clear', 'broken', 'unseen'].includes(a.verdict)) {
+    if (a.verdict === 'twice') {
+      out.push(`${l.id} is answered twice`);
+    } else if (!['clear', 'broken', 'unseen', 'absent'].includes(a.verdict)) {
       out.push(`${l.id} has verdict "${a.verdict}"`);
-    } else if (a.verdict === 'clear' && !seen) {
-      out.push(`${l.id} is "clear" with no ${viewOf(l.id)} picture`);
+    } else if (/^(clear|absent)$/.test(a.verdict) && !seen) {
+      out.push(`${l.id} is "${a.verdict}" with no ${viewOf(l.id)} picture`);
     } else if (a.verdict === 'unseen' && seen) {
       out.push(`${l.id} is "unseen" though its picture was given`);
     } else if (a.verdict === 'broken' && !String(a.where ?? '').trim()) {
@@ -121,7 +141,8 @@ export async function eyeReview({ ask, pictures, kind = 'concept',
   let faults = [];
   let costUsd = 0;
   for (let n = 1; n <= EYE_TRIES; n += 1) {
-    const r = await ask({ step: 'review', model, system: REVIEWER_SYSTEM,
+    const r = await ask({ step: 'review', model,
+      system: withStable(REVIEWER_SYSTEM, [shape(md)]),
       task: reviewTask({ pictures, sheets: sheetsFor(sheets), list: md,
         faults }), files: pictures.map(({ name, bytes }) => ({ name,
         bytes })) });

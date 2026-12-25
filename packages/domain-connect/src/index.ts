@@ -60,3 +60,11 @@ export type {
   BuildGuideDeps, GuideArabicGate, GuideChecker, GuideDrafter,
   GuideDrafterInput,
 } from "./guide-build";
+export {
+  marketingHostingPack, marketingPackArabicLines,
+  marketingPackCompany, marketingPackProblem,
+} from "./hosting";
+export type { PackOptions, PackResult } from "./hosting";
+export type { DomainCompany, FilesHost, PackInput } from "./hosting-types";
+// the delivery stop lives with the delivery (5cr)
+export { marketingHostingMissing } from "@payroll/marketing/marketing";

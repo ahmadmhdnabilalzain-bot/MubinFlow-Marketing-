@@ -102,7 +102,7 @@ export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
  * site; it comes as a zip, and the link-up comes when they have a host. */
 export const MARKETING_NONE_YET_STEPS = [
   { id: "zip", ...marketingClientLine("hosting.zip") },
-  { id: "link-up", ...marketingClientLine("hosting.link-up") },
+  { id: "link-up", ...marketingClientLine("hosting.pack-link-up") },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;

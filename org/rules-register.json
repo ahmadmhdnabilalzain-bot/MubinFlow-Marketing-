@@ -30903,6 +30903,10 @@
     "A check that refuses a clean pool file without its record: ",
     "tried, used, read by a second reader, unchanged since."
    ],
+   "also": [
+    "tools/clean-pool-entry.test.mjs",
+    "tools/clean-pool-proof.test.mjs"
+   ],
    "kinds": "all"
   },
   {

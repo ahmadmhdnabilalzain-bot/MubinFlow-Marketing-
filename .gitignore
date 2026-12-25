@@ -153,3 +153,4 @@ jobs/*/internal/**/page-review.*
 # listed by sha256 in clean-pool/websites/pictures.json, never committed.
 clean-pool/websites/pictures/*
 !clean-pool/websites/pictures/*.md
+lab/w-make-hosting/pdf/
