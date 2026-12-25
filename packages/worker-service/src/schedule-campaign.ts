@@ -12,7 +12,7 @@ import {
 } from "./schedule-core";
 import * as say from "./schedule-order-texts";
 import { lessonsNote } from "./result-lessons-job";
-import { readReported, roiReport } from "./social-report-roi";
+import { roiReport } from "./social-report-roi";
 
 type Plan = NonNullable<Run["s"]["campaign"]>["plan"];
 type Approval = Awaited<ReturnType<Run["p"]["campaignApproval"]>>;
@@ -130,11 +130,9 @@ export async function report(r: Run): Promise<void> {
   const now = await r.p.zernio.totals({ profileId: r.cfg.profileId,
     ...range });
   const d = change(r.s.baseline, now);
-  const told = await readReported(r.e.records, r.client, r.order, start);
   await r.e.records.put("schedule-report", `${r.client}/${r.order}/${start}`,
-    { ...range, before: r.s.baseline, after: now, change: d.reach,
-      reported: told, at: r.at });
-  await tell(r, `report/${start}`, roiReport(range, now, d, told));
+    { ...range, before: r.s.baseline, after: now, change: d.reach, at: r.at });
+  await tell(r, `report/${start}`, roiReport(range, now, d));
   // marked once the client is told, so a failed message is sent again
   r.s.reports.push(start);
   // the month's results teach the agents (4wl); never fails the report

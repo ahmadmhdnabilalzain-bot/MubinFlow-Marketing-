@@ -23,7 +23,7 @@
    "leftOut": [
     {
      "segment": "website/order-steps",
-     "files": 61,
+     "files": 54,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]
@@ -33,7 +33,7 @@
    "leftOut": [
     {
      "segment": "logo-and-identity/order-steps",
-     "files": 34,
+     "files": 29,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]
@@ -60,7 +60,7 @@
    "leftOut": [
     {
      "segment": "social-content/order-steps",
-     "files": 50,
+     "files": 46,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]
@@ -87,7 +87,7 @@
    "leftOut": [
     {
      "segment": "seo-geo/order-steps",
-     "files": 21,
+     "files": 18,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]
@@ -106,17 +106,17 @@
    "leftOut": [
     {
      "segment": "social-campaigns/order-steps",
-     "files": 45,
+     "files": 39,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]
   },
-  "ugc-photo-video": {
+  "pictures-and-video": {
    "gated": [],
    "leftOut": [
     {
-     "segment": "ugc-photo-video/order-steps",
-     "files": 36,
+     "segment": "pictures-and-video/order-steps",
+     "files": 32,
      "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
     }
    ]

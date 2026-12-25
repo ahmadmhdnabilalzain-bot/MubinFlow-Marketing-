@@ -1,8 +1,8 @@
 // The Conversion Specialist's one job in bar-compare: every page of the
 // built site, in every language, leads a visitor to contact or buy.
-// Code finds the dead ends, the specialist reads the rest, the creative
-// director signs; what they differ on is a talk (contact-talk.mjs). It
-// runs on our own site too, once for each build.
+// Code finds pages with nothing to click, the specialist decides the rest
+// by meaning, the creative director signs; what they differ on is a talk
+// (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { seatModelOf } from './approval-seats.mjs';
@@ -39,14 +39,28 @@ const jsonIn = (text) => JSON.parse(String(text)
 
 function askTask(pages, again) {
   return 'You check one thing only: does every page below lead a visitor to '
-    + 'contact the business or to buy? "ways" are the links, forms and '
-    + 'buttons the page really holds. Name a fault only for a page whose '
-    + 'way is missing, hidden in its words or unclear. Owner web-developer '
+    + 'contact the business or to buy? "ways" and "other" are everything '
+    + 'to click that the page holds; "ways" are the likely ones, but judge '
+    + 'both by meaning. Name a fault only for a page whose way is missing, '
+    + 'hidden in its words or unclear. For each page with an empty "ways" '
+    + 'you must answer: a fault, or a "leads" entry naming the thing in '
+    + '"other" that leads to contact or buying. Owner web-developer '
     + 'for structure, links, buttons and forms; copywriter for the words of '
     + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
-    + `"owner":"web-developer|copywriter"}]}${again ? `\n\n${again}` : ''}`
+    + '"owner":"web-developer|copywriter"}],'
+    + `"leads":[{"page":"...","way":"..."}]}${again ? `\n\n${again}` : ''}`
     + `\n\n${JSON.stringify(pages)}`;
+}
+
+/** The pages with no likely way that the specialist left unanswered. */
+function unanswered(said, pages) {
+  const answered = new Set([...list(said.findings).map((f) => f.page),
+    ...list(said.leads).filter((l) => String(l.way ?? '').trim())
+      .map((l) => l.page)]);
+  const dead = new Set(deadEnds(pages).map((d) => d.page));
+  return pages.filter((p) => p.ways.length === 0 && !dead.has(p.page)
+    && !answered.has(p.page)).map((p) => p.page);
 }
 
 /** The specialist's own findings, as the audit's body. A page code found
@@ -66,20 +80,28 @@ function bodyOf(said, pages, order, stamp, dead) {
     findings });
 }
 
-/** The specialist's audit; asked once more if it gave no summary, for
- * code writes none for it. null where it gave none twice. */
+/** The specialist's audit as { audit }; asked once more if it gave no
+ * summary or left a page unanswered, for code writes neither for it. */
 async function readBy(ctx, pages, stamp, dead, note) {
   let again = note;
+  let refused;
   for (let n = 0; n < 2; n += 1) {
     const read = await metered(ctx, SPECIALIST)({ step: 'contact-check',
       task: askTask(pages, again), files: [] });
     const said = jsonIn(read.text);
-    if (String(said.summary ?? '').trim()) {
-      return bodyOf(said, pages, readOrder(ctx.file), stamp, dead);
+    const open = unanswered(said, pages);
+    if (!String(said.summary ?? '').trim()) {
+      refused = 'the Conversion Specialist gave no summary';
+      again = 'Your last answer had no summary. Answer with one.';
+    } else if (open.length) {
+      refused = `the Conversion Specialist did not answer for: ${
+        open.join(', ')}`;
+      again = `Your last answer left out ${open.join(', ')}. Answer each.`;
+    } else {
+      return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead) };
     }
-    again = 'Your last answer had no summary. Answer with one.';
   }
-  return null;
+  return { refused };
 }
 
 /** The director's answer: { yes } or { why }. A refusal without words is
@@ -102,8 +124,9 @@ async function asked(ctx, audit, pages, dead) {
 async function signed(ctx, pages, stamp, dead) {
   const say = (role, step, task) => metered(ctx, role)({ step, task,
     files: [] }).then((r) => r.text);
-  let audit = await readBy(ctx, pages, stamp, dead);
-  if (!audit) return { refused: 'the Conversion Specialist gave no summary' };
+  const read = await readBy(ctx, pages, stamp, dead);
+  if (read.refused) return read;
+  let { audit } = read;
   const first = await asked(ctx, audit, pages, dead);
   if (first.yes) return { audit, by: SIGNER };
   const none = { refused: 'the creative director refused to sign without '
@@ -118,8 +141,8 @@ async function signed(ctx, pages, stamp, dead) {
       return got.why;
     },
     again: async (why) => {
-      audit = await readBy(ctx, pages, stamp, dead,
-        `The director did not sign your last audit: ${why}`) ?? audit;
+      audit = (await readBy(ctx, pages, stamp, dead,
+        `The director did not sign your last audit: ${why}`)).audit ?? audit;
     } });
   if (talk.state !== 'confirmed') {
     return { refused: `the talk on the signature is not confirmed (${

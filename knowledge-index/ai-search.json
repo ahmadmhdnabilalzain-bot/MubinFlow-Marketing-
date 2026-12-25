@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"abb0d3ec9f",
+   "hash":"habb0d3ec9f",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -15,7 +15,7 @@
   ]},
   {"file":
    "access-decision.md",
-   "hash":"f60a244dd5",
+   "hash":"hf60a244dd5",
    "tags":[
    "search","training","bots","robots","blocking","allow","user","rule"
   ],"sections":[
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "ai-agent-readiness.md",
-   "hash":"2cb4e5edde",
+   "hash":"h2cb4e5edde",
    "tags":[
    "agents","protocols","checkout","site","booking","google","forms",
    "verified"
@@ -50,7 +50,7 @@
   ]},
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"f07c5bf121",
+   "hash":"hf07c5bf121",
    "tags":[
    "arabic","page","language","english","facts","names","answers","brief"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "arabic-prompt-sets.md",
-   "hash":"71ab12d42e",
+   "hash":"h71ab12d42e",
    "tags":[
    "arabic","forms","prompt","answer","pages","colloquial","english",
    "intent"
@@ -86,7 +86,7 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"e3e43a5cfe",
+   "hash":"he3e43a5cfe",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -102,7 +102,7 @@
   ]},
   {"file":
    "crawlers-and-access.md",
-   "hash":"af60b89bd4",
+   "hash":"haf60b89bd4",
    "tags":[
    "search","robots","training","page","user","allow","disallowing",
    "google"
@@ -119,7 +119,7 @@
   ]},
   {"file":
    "entity-and-brand-signals.md",
-   "hash":"88f12ecd45",
+   "hash":"h88f12ecd45",
    "tags":[
    "name","s12202","google","brand","profile","facts","licence","markup"
   ],"sections":[
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "evidence-table.md",
-   "hash":"4e92976f4b",
+   "hash":"h4e92976f4b",
    "tags":[
    "firm","claims","google","hype","unproven","search","test","pages"
   ],"sections":[
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "geo-decision-test.md",
-   "hash":"2d44f5aa52",
+   "hash":"h2d44f5aa52",
    "tags":[
    "questions","verdicts","prompt","invest","pilot","search","test",
    "answer"
@@ -163,7 +163,7 @@
   ]},
   {"file":
    "how-ai-search-works.md",
-   "hash":"ac56f692ba",
+   "hash":"hac56f692ba",
    "tags":[
    "search","answer","pages","google","s12201","chatgpt","read",
    "training"
@@ -178,7 +178,7 @@
   ]},
   {"file":
    "measurement.md",
-   "hash":"02961dc917",
+   "hash":"h02961dc917",
    "tags":[
    "reports","page","search","prompt","shows","citations","judgment",
    "queries"
@@ -197,7 +197,7 @@
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"a2d2846192",
+   "hash":"ha2d2846192",
    "tags":[
    "answers","overviews","google","mode","organic","compliance","inside",
    "page"
@@ -213,7 +213,7 @@
   ]},
   {"file":
    "products.md",
-   "hash":"996d6d56c5",
+   "hash":"h996d6d56c5",
    "tags":[
    "searches","site","products","google","page","arabic","assistants",
    "bing"
@@ -229,7 +229,7 @@
   ]},
   {"file":
    "shopping-and-local.md",
-   "hash":"b8accd0134",
+   "hash":"hb8accd0134",
    "tags":[
    "business","feeds","product","listings","local","page","google",
    "merchant"
@@ -245,7 +245,7 @@
   ]},
   {"file":
    "signposts.md",
-   "hash":"49b40758bb",
+   "hash":"h49b40758bb",
    "tags":[
    "sitemaps","search","google","data","file","page","llms","read"
   ],"sections":[
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"e6a9e486d5",
+   "hash":"he6a9e486d5",
    "tags":[
    "supports","google","search","published","https","title","publisher",
    "retrieved"
@@ -359,7 +359,7 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"f4b4d304bc",
+   "hash":"hf4b4d304bc",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
@@ -380,7 +380,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"6c56da2872",
+   "hash":"h6c56da2872",
    "tags":[
    "facts","page","access","search","check","steps","test","arabic"
   ],"sections":[
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"8dddc7a768",
+   "hash":"h8dddc7a768",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[
@@ -418,7 +418,7 @@
   ]},
   {"file":
    "snippet-format-test.md",
-   "hash":"bae3f36ad1",
+   "hash":"hbae3f36ad1",
    "tags":[
    "page","snippet","queries","list","arabic","control","language",
    "brief"
@@ -433,7 +433,7 @@
   ]},
   {"file":
    "wrong-facts.md",
-   "hash":"0ae508ecc7",
+   "hash":"h0ae508ecc7",
    "tags":[
    "pages","source","facts","tool","correct","product","removals",
    "search"

@@ -664,63 +664,63 @@
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10663407
+   "bytes": 10663414
   },
   "social-content/studies": {
    "files": 2371,
-   "bytes": 12247073
+   "bytes": 12247080
   },
   "social-campaigns/studies": {
    "files": 2466,
-   "bytes": 12746417
+   "bytes": 12746424
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10329333
+   "bytes": 10328946
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5627384
+   "bytes": 5627130
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9772210
+   "bytes": 9771876
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6063005
+   "bytes": 6062954
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9856495
+   "bytes": 9856323
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9573306
+   "bytes": 9572097
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 394641
+   "bytes": 393247
   },
   "logo-and-identity/order-steps": {
    "files": 29,
-   "bytes": 205142
+   "bytes": 203739
   },
   "social-content/order-steps": {
    "files": 46,
-   "bytes": 354845
+   "bytes": 353444
   },
   "seo-geo/order-steps": {
    "files": 18,
-   "bytes": 135290
+   "bytes": 133889
   },
   "social-campaigns/order-steps": {
    "files": 39,
-   "bytes": 276393
+   "bytes": 274992
   },
   "pictures-and-video/order-steps": {
    "files": 32,
-   "bytes": 234474
+   "bytes": 233073
   },
   "website/rules": {
    "files": 32,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 838,
-   "bytes": 4897087
+   "bytes": 4897094
   },
   "seo-geo/studies": {
    "files": 710,
-   "bytes": 4057669
+   "bytes": 4057676
   },
   "social-content/rules": {
    "files": 33,
@@ -748,27 +748,27 @@
   },
   "website/review-bar": {
    "files": 276,
-   "bytes": 1484912
+   "bytes": 1484904
   },
   "logo-and-identity/review-bar": {
    "files": 244,
-   "bytes": 1379643
+   "bytes": 1379633
   },
   "social-content/review-bar": {
    "files": 270,
-   "bytes": 1474221
+   "bytes": 1474213
   },
   "seo-geo/review-bar": {
    "files": 251,
-   "bytes": 1425695
+   "bytes": 1425689
   },
   "social-campaigns/review-bar": {
    "files": 279,
-   "bytes": 1510113
+   "bytes": 1510105
   },
   "pictures-and-video/review-bar": {
    "files": 261,
-   "bytes": 1454398
+   "bytes": 1454390
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11610,7 +11610,7 @@
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "7e0d84408ffa1ac1",
+     "2b4c5fa7f74ab99c",
      "review-bar",
      10131
     ],
@@ -11645,9 +11645,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "e372795b8c49450d",
+     "57927d0253f0c192",
      "order-steps",
-     21499
+     20098
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11785,9 +11785,9 @@
     "skill-matrix-colour-grading.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "0deb9536627cfe06",
+     "15a775fea1d97017",
      "craft",
-     22969
+     22692
     ],
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
@@ -11806,9 +11806,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "32a6c5ae4fc15d5e",
+     "757f7593ee7938de",
      "craft",
-     21505
+     21431
     ],
     "skill-matrix-costing.md": [
      "Skill matrix: the project manager",
@@ -11834,9 +11834,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "191599559efe5ee4",
+     "5dcc902fe0af7ab4",
      "craft",
-     25008
+     24456
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -11869,9 +11869,9 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "4a9cdf53a357f4dd",
+     "55fd80dba3f60fdf",
      "craft",
-     11557
+     11465
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
@@ -11897,9 +11897,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "08b1e777bed9beee",
+     "1d0526edb59c2750",
      "craft",
-     20797
+     20688
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -11918,7 +11918,7 @@
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "2370df2c0c37871f",
+     "e54c840e15678747",
      "craft",
      20634
     ],
@@ -11939,9 +11939,9 @@
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "345a69346140c31d",
+     "75d90e1e677708e8",
      "craft",
-     19638
+     19243
     ],
     "skill-matrix-trends.md": [
      "Skill matrix: the social media manager",
@@ -11953,9 +11953,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "b0ab1653e52b9b20",
+     "1e728cd09d041edf",
      "craft",
-     34947
+     34885
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
@@ -14248,9 +14248,9 @@
      "review-check.md": [
       "Checklist: reviewing a kit someone else made",
       "For the reviewers the catalogue names (`arabic-...",
-      "92dd1d09dbbeee41",
+      "de0355993abcac62",
       "review-bar",
-      1437
+      1435
      ]
     },
     "examples": {
@@ -15489,9 +15489,9 @@
     "SKILL.md": [
      "Colour grading",
      "As `film-editor` you grade every film the agenc...",
-     "7b24707662154ba1",
+     "c012cbde7184d9ed",
      "craft",
-     12558
+     12556
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -15992,9 +15992,9 @@
      "rework-after-refusal.md": [
       "Playbook: rework after a refusal",
       "A quality reviewer or the Creative Director ref...",
-      "73e1ea048a172556",
+      "42388a6d09af6037",
       "craft",
-      2575
+      2573
      ],
      "secondary-grading.md": [
       "Playbook: secondary grading (windows, keys, tra...",
@@ -17161,9 +17161,9 @@
      "review-check.md": [
       "Checklist: reviewing a composite",
       "Frames of a video: no Claude agent reads them (...",
-      "eb808419a8b2e667",
+      "e505c5159aef5f87",
       "review-bar",
-      2284
+      2282
      ]
     },
     "examples": {
@@ -17760,9 +17760,9 @@
      "close-and-escalate.md": [
       "Closing a task and escalating",
       "Escalate only where this list says so. Everythi...",
-      "9a6c8291c26e6a43",
+      "2f16ff7a84ad9a25",
       "review-bar",
-      2519
+      2517
      ],
      "pre-handoff.md": [
       "Checklist: pre-handoff",
@@ -19310,9 +19310,9 @@
      "signoff-review.md": [
       "Checklist: sign-off (others' work)",
       "Use before signing off a `copy-deliverable`, `d...",
-      "9564253008675d02",
+      "c30e4fddc87bf1ba",
       "review-bar",
-      4780
+      4778
      ]
     },
     "examples": {
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "ecdd8fef32a8c7d3",
+      "0e4bd34594ab782c",
       "craft",
-      8686
+      8579
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -20096,9 +20096,9 @@
      "the-ambition-bar.md": [
       "Playbook: the ambition bar",
       "When you need the three questions, read from \"...",
-      "f6b95a765d84bff5",
+      "2026a61102be1975",
       "craft",
-      6403
+      6399
      ],
      "website-concept-pictures.md": [
       "Playbook: the concept loop, the choice, then mo...",
@@ -20192,9 +20192,9 @@
     "SKILL.md": [
      "Conversion Specialist",
      "You have one job. Before the client approves a...",
-     "2c197a7dabea1dab",
+     "5a7d6019ddf13a2d",
      "craft",
-     2735
+     2619
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -23810,9 +23810,9 @@
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
       "Verified: 2026-12-06",
-      "de8854116c9ae416",
+      "339190ea2e5da66c",
       "craft",
-      10146
+      10144
      ]
     },
     "sources.md": [
@@ -24056,9 +24056,9 @@
      "review-check.md": [
       "Checklist: Creative Director review",
       "Marks: `[!]` is a line whose failure may block...",
-      "ee3a752fb1c3c02a",
+      "09eede33c90034e8",
       "review-bar",
-      4020
+      4018
      ]
     },
     "examples": {
@@ -24839,9 +24839,9 @@
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
       "Verified: 2026-12-06",
-      "71c8a15a6db9078e",
+      "b08417e04d8b8987",
       "craft",
-      3979
+      3977
      ],
      "export-handoff.md": [
       "Playbook: export, name and hand off",
@@ -25585,9 +25585,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "343dc1475198a86d",
+     "e5a54f0c36a5b258",
      "order-steps",
-     15153
+     15160
     ]
    },
    "judge-standards": {
@@ -25723,9 +25723,9 @@
      "review-check.md": [
       "Checklist: reviewing a logo made by another hand",
       "Use it as the Creative Director (signer) or as...",
-      "17070d971054c1a1",
+      "a515c336e5a98238",
       "review-bar",
-      2282
+      2280
      ]
     },
     "examples": {
@@ -26227,9 +26227,9 @@
      "accept-and-build.md": [
       "Playbook: accept and build",
       "The client has signed one route (or the revised...",
-      "4e75909226f18df8",
+      "9839496e154879fa",
       "order-steps",
-      3611
+      3609
      ],
      "build-the-routes.md": [
       "Playbook: build and show the five routes",
@@ -26501,11 +26501,11 @@
       7010
      ],
      "consult-answer.md": [
-      "Answering a consult",
+      "Answering a consult in 600 characters",
       "A colleague's `consult` reaches you as a task w...",
-      "444716a1d71372d6",
+      "1e47abb7e7eb6302",
       "craft",
-      2274
+      2517
      ],
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
@@ -31266,9 +31266,9 @@
      "plan-signoff.md": [
       "Playbook: sign off a specialist's plan",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "4e8913fd59277359",
+      "c3e32dee37ac19ab",
       "craft",
-      4330
+      4324
      ],
      "planted-flaw-read.md": [
       "Playbook: read a specialist's artifact for plan...",
@@ -33155,9 +33155,9 @@
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
       "Verified: 2026-12-11",
-      "eb8e6028d865745f",
+      "481822ae579a2fd7",
       "craft",
-      6329
+      6312
      ],
      "meeting-wip.md": [
       "Playbook: chair the weekly work-in-progress mee...",
@@ -43375,9 +43375,9 @@
      "website-motion.md": [
       "Template: website-motion",
       "The motion step of a website order (`LEDGER.md`...",
-      "31a79899d1a750c8",
+      "06af9a55450e5b72",
       "craft",
-      2324
+      2449
      ]
     },
     "tools.md": [

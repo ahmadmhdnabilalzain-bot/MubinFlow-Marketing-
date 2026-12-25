@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9129b9e484",
+   "hash":"h9129b9e484",
    "tags":[
    "playbook","frameworks","library","arabic","files","cards","print",
    "read"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"48812f744b",
+   "hash":"h48812f744b",
    "tags":[
    "support","https","publisher","title","published","retrieved","tier",
    "pages"
@@ -137,7 +137,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8b2e5c79df",
+   "hash":"h8b2e5c79df",
    "tags":[
    "arabic","fonts","limits","marks","client","open","file","word"
   ],"sections":[
@@ -158,7 +158,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"f6a2708810",
+   "hash":"hf6a2708810",
    "tags":[
    "client","arabic","authority","lines","checked","compliance","first",
    "judgment"
@@ -178,7 +178,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"d5469ed815",
+   "hash":"hd5469ed815",
    "tags":[
    "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
@@ -191,7 +191,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"5575865ec5",
+   "hash":"h84c8980d14",
    "tags":[
    "signs","confirm","sheet","files","line","points","read","return"
   ],"sections":[
@@ -205,7 +205,7 @@
  {"dir":"examples","files":[
   {"file":
    "instruction-in-a-brief.md",
-   "hash":"4f113a9a40",
+   "hash":"h4f113a9a40",
    "tags":[
    "brief","card","logo","review","client's","creative","files","send"
   ],"sections":[
@@ -216,7 +216,7 @@
   ]},
   {"file":
    "lamsa-printed-error.md",
-   "hash":"be54b4cfd1",
+   "hash":"hbe54b4cfd1",
    "tags":[
    "page","sheet","matches","method","printed","number","opens","proof"
   ],"sections":[
@@ -229,7 +229,7 @@
   ]},
   {"file":
    "request-recorded-in-task.md",
-   "hash":"5174b6d8d3",
+   "hash":"h5174b6d8d3",
    "tags":[
    "card","request","recorded","task","file","send","line","direction"
   ],"sections":[
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "tharwa-business-kit.md",
-   "hash":"f33199dbf7",
+   "hash":"hf33199dbf7",
    "tags":[
    "both","business","card","letterhead","client","editions","pass",
    "proofs"
@@ -253,7 +253,7 @@
   ]},
   {"file":
    "tharwa-card-and-letterhead.md",
-   "hash":"78f15375d6",
+   "hash":"h78f15375d6",
    "tags":[
    "lines","arabic","card","licence","confirmed","contact","english",
    "letterhead"
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"e9fbbbcb68",
+   "hash":"he9fbbbcb68",
    "tags":[
    "cards","method","printer","days","sprig","client","letterheads",
    "mark"
@@ -285,7 +285,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-setting-and-kashida.md",
-   "hash":"98fa41f2e2",
+   "hash":"h98fa41f2e2",
    "tags":[
    "line","wording","arabic","joined","kashida","text","letters","column"
   ],"sections":[
@@ -303,7 +303,7 @@
   ]},
   {"file":
    "bilingual-options.md",
-   "hash":"2ae7454813",
+   "hash":"h2ae7454813",
    "tags":[
    "arabic","both","language","editions","english","card","design","face"
   ],"sections":[
@@ -316,7 +316,7 @@
   ]},
   {"file":
    "card-library-commerce.md",
-   "hash":"0f5b6028ef",
+   "hash":"h0f5b6028ef",
    "tags":[
    "arabic","colour","stock","finish","card","type","layout","print"
   ],"sections":[
@@ -346,7 +346,7 @@
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"6caba6a2e2",
+   "hash":"h6caba6a2e2",
    "tags":[
    "arabic","stock","colour","card","print","finish","type","layout"
   ],"sections":[
@@ -381,7 +381,7 @@
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"15c9233d2a",
+   "hash":"h15c9233d2a",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "card-library.md",
-   "hash":"5656b02279",
+   "hash":"h5656b02279",
    "tags":[
    "arabic","card","patterns","line","category","finish","print","sheet"
   ],"sections":[
@@ -432,7 +432,7 @@
   ]},
   {"file":
    "data-charts.md",
-   "hash":"7e9444b8eb",
+   "hash":"h7e9444b8eb",
    "tags":[
    "charts","labels","right","arabic","bars","number","print","sheet"
   ],"sections":[
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"d07d2b1af4",
+   "hash":"hd07d2b1af4",
    "tags":[
    "client","docx","file","indesign","written","formats","idml","marks"
   ],"sections":[
@@ -460,7 +460,7 @@
   ]},
   {"file":
    "halal-and-municipality-claims.md",
-   "hash":"92335793e8",
+   "hash":"h92335793e8",
    "tags":[
    "certificate","halal","licence","mark","name","client","states",
    "documents"
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "kit-spec-table.md",
-   "hash":"88d35587b4",
+   "hash":"h88d35587b4",
    "tags":[
    "card","item","printer","sheet","minimums","printer's","proof",
    "arabic"
@@ -493,7 +493,7 @@
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"8842567514",
+   "hash":"h8842567514",
    "tags":[
    "modules","version","bytes","capacity","print","card","level","days"
   ],"sections":[
@@ -506,7 +506,7 @@
   ]},
   {"file":
    "printed-arabic-bars-check.md",
-   "hash":"e1fddf796b",
+   "hash":"he1fddf796b",
    "tags":[
    "line","name","reading","arabic","checking","short","measure",
    "stretch"
@@ -521,7 +521,7 @@
   ]},
   {"file":
    "sector-contracting.md",
-   "hash":"1b6a46dec3",
+   "hash":"h1b6a46dec3",
    "tags":[
    "projects","client","arabic","confirms","shows","bands","contractors",
    "sheets"
@@ -541,7 +541,7 @@
   ]},
   {"file":
    "sector-health.md",
-   "hash":"b93cdb5f6c",
+   "hash":"hb93cdb5f6c",
    "tags":[
    "doctors","client","confirm","facilities","approval","book","clinics",
    "misfit"
@@ -559,7 +559,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"613b0d59e3",
+   "hash":"h613b0d59e3",
    "tags":[
    "capacities","client","photography","room","show","client's",
    "hospitality","lead"
@@ -577,7 +577,7 @@
   ]},
   {"file":
    "sector-professional-services.md",
-   "hash":"acb6f44e90",
+   "hash":"hacb6f44e90",
    "tags":[
    "client","client's","lines","method","professional","anonymous","case",
    "consent"
@@ -596,7 +596,7 @@
   ]},
   {"file":
    "sector-trade.md",
-   "hash":"a2ba5ec9e5",
+   "hash":"ha2ba5ec9e5",
    "tags":[
    "customer","brands","client","line","product","types","confirm",
    "licence"
@@ -614,7 +614,7 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"0b8e98e49e",
+   "hash":"h0b8e98e49e",
    "tags":[
    "cards","arabic","faces","board","colour","name","reading","corner"
   ],"sections":[
@@ -629,7 +629,7 @@
   ]},
   {"file":
    "what-we-never-state.md",
-   "hash":"3b04219bca",
+   "hash":"h3b04219bca",
    "tags":[
    "client","licence","arabic","authority","claim","client's","note",
    "number"
@@ -647,7 +647,7 @@
  {"dir":"library/f2","files":[
   {"file":
    "colour-and-proofs.md",
-   "hash":"9ef7a2ce03",
+   "hash":"h9ef7a2ce03",
    "tags":[
    "colour","proofing","spot","coated","press","swatch","uncoated","cmyk"
   ],"sections":[
@@ -663,7 +663,7 @@
   ]},
   {"file":
    "finishes-reference.md",
-   "hash":"b33d94da69",
+   "hash":"hb33d94da69",
    "tags":[
    "foil","s5211","spot","matt","cost","emboss","lamination","stock"
   ],"sections":[
@@ -681,7 +681,7 @@
   ]},
   {"file":
    "imposition.md",
-   "hash":"f8802f3e0f",
+   "hash":"hf8802f3e0f",
    "tags":[
    "sheet","bleed","card","prints","gang","size","printer","colour"
   ],"sections":[
@@ -697,7 +697,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"fd7c41a79b",
+   "hash":"hfd7c41a79b",
    "tags":[
    "print","file","here","sources","boxes","brief","coated","evals"
   ],"sections":[
@@ -709,7 +709,7 @@
   ]},
   {"file":
    "paper-stocks.md",
-   "hash":"4fdaf5ef9c",
+   "hash":"h4fdaf5ef9c",
    "tags":[
    "sheet","grain","card","fold","uncoated","stocks","long","judgment"
   ],"sections":[
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "print-condition-data-sets.md",
-   "hash":"ccc215a5ca",
+   "hash":"hccc215a5ca",
    "tags":[
    "coated","film","laminated","proofs","print","stock","matt","names"
   ],"sections":[
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "print-processes.md",
-   "hash":"334b13064b",
+   "hash":"h334b13064b",
    "tags":[
    "digital","offset","colour","foil","screen","cost","names","stock"
   ],"sections":[
@@ -758,7 +758,7 @@
   ]},
   {"file":
    "specify-the-print-job.md",
-   "hash":"d378e439ea",
+   "hash":"hd378e439ea",
    "tags":[
    "finish","stock","done","line","proofs","spec","card","quote"
   ],"sections":[
@@ -776,7 +776,7 @@
   ]},
   {"file":
    "sustainable-print.md",
-   "hash":"15e62c117c",
+   "hash":"h15e62c117c",
    "tags":[
    "recycled","claim","print","stock","client","certificate",
    "declaration","labels"
@@ -792,7 +792,7 @@
   ]},
   {"file":
    "uae-print-vendors.md",
-   "hash":"e9fdd2b28e",
+   "hash":"he9fdd2b28e",
    "tags":[
    "vendor","proofs","digital","foil","working","commercial","days",
    "print"
@@ -811,7 +811,7 @@
  {"dir":"library/j3","files":[
   {"file":
    "document-typography.md",
-   "hash":"ea74920d31",
+   "hash":"hea74920d31",
    "tags":[
    "sizes","arabic","columns","text","judgment","line","spacing","body"
   ],"sections":[
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "image-rules.md",
-   "hash":"8c4112a3fd",
+   "hash":"h8c4112a3fd",
    "tags":[
    "image","picture","gave","product","staff","client","compliance",
    "cropping"
@@ -843,7 +843,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1d7ff74633",
+   "hash":"h1d7ff74633",
    "tags":[
    "documents","file","question","sources","evals","here","rule","scale"
   ],"sections":[
@@ -854,7 +854,7 @@
   ]},
   {"file":
    "office-templates.md",
-   "hash":"1998d0d23a",
+   "hash":"h1998d0d23a",
    "tags":[
    "template","fonts","main","theme","word","application","files",
    "styles"
@@ -873,7 +873,7 @@
  {"dir":"library/m7","files":[
   {"file":
    "arabic-in-office-tools.md",
-   "hash":"3f19333d76",
+   "hash":"h3f19333d76",
    "tags":[
    "direction","paragraph","arabic","template","buttons","right-to-left",
    "setting","staff"
@@ -890,7 +890,7 @@
   ]},
   {"file":
    "choosing-process-and-finish-by-item.md",
-   "hash":"dcf3320e98",
+   "hash":"hdcf3320e98",
    "tags":[
    "finish","item","card","misfit","offset","process","digital","stock"
   ],"sections":[
@@ -904,7 +904,7 @@
   ]},
   {"file":
    "digital-business-card.md",
-   "hash":"d76ec975c3",
+   "hash":"hd76ec975c3",
    "tags":[
    "page","card","client","vcard","needs","counts","fits","holds"
   ],"sections":[
@@ -916,7 +916,7 @@
   ]},
   {"file":
    "dtp-tools-and-dielines.md",
-   "hash":"6dc8211eac",
+   "hash":"h6dc8211eac",
    "tags":[
    "arabic","scribus","file","free","paid","test","tools","vendor"
   ],"sections":[
@@ -929,7 +929,7 @@
   ]},
   {"file":
    "email-client-feature-data-css.md",
-   "hash":"a169f7562a",
+   "hash":"ha169f7562a",
    "tags":[
    "support","mail","partial","data","media","email","outlook","test"
   ],"sections":[
@@ -947,7 +947,7 @@
   ]},
   {"file":
    "email-client-feature-data-signature.md",
-   "hash":"e1065b7843",
+   "hash":"he1065b7843",
    "tags":[
    "mail","gmail","sets","supported","alias","email","partial","send-as"
   ],"sections":[
@@ -962,7 +962,7 @@
   ]},
   {"file":
    "email-client-feature-data.md",
-   "hash":"656fc81e4f",
+   "hash":"h656fc81e4f",
    "tags":[
    "mail","data","email","support","outlook","test","gmail","apple"
   ],"sections":[
@@ -988,7 +988,7 @@
   ]},
   {"file":
    "email-client-support-tables.md",
-   "hash":"7c82c53f61",
+   "hash":"h7c82c53f61",
    "tags":[
    "outlook","mail","gmail","client","windows","apple","dark","logo"
   ],"sections":[
@@ -1002,7 +1002,7 @@
   ]},
   {"file":
    "email-signature-clients.md",
-   "hash":"b43825c934",
+   "hash":"hb43825c934",
    "tags":[
    "outlook","client","signature","arabic","mail","microsoft","roaming",
    "signatures"
@@ -1019,7 +1019,7 @@
   ]},
   {"file":
    "ghostscript-pdfx-switches.md",
-   "hash":"88f15766cd",
+   "hash":"h88f15766cd",
    "tags":[
    "s34409","file","transparency","cmyk","colour","profile","default",
    "dpdfx"
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "guideline-to-kit.md",
-   "hash":"f10accb809",
+   "hash":"hf10accb809",
    "tags":[
    "guideline","table","items","arabic","brand","cards","proof","derived"
   ],"sections":[
@@ -1049,7 +1049,7 @@
   ]},
   {"file":
    "guideline-to-proof.md",
-   "hash":"52885e959c",
+   "hash":"h52885e959c",
    "tags":[
    "tools","guideline","item","test","done","playbook","preflight",
    "arabic"
@@ -1067,7 +1067,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"520e31e44b",
+   "hash":"h520e31e44b",
    "tags":[
    "read","mail","file","signature","clients","script","check",
    "ghostscript"
@@ -1079,7 +1079,7 @@
   ]},
   {"file":
    "office-cloud-fonts.md",
-   "hash":"f873361a25",
+   "hash":"hf873361a25",
    "tags":[
    "fonts","arabic","cloud","builds","list","embed","embedding","office"
   ],"sections":[
@@ -1094,7 +1094,7 @@
   ]},
   {"file":
    "preflight-profiles.md",
-   "hash":"cd56926d59",
+   "hash":"hcd56926d59",
    "tags":[
    "files","checked","cmyk","fonts","printer's","colour","embedded",
    "page"
@@ -1109,7 +1109,7 @@
   ]},
   {"file":
    "vcard-property-registry.md",
-   "hash":"b8ee901f5e",
+   "hash":"hb8ee901f5e",
    "tags":[
    "component","s34401","value","language","street","names","reader",
    "type"
@@ -1125,7 +1125,7 @@
   ]},
   {"file":
    "word-direction-elements.md",
-   "hash":"bc7eaaa7f8",
+   "hash":"hbc7eaaa7f8",
    "tags":[
    "paragraph","bidi","right","arabic","file","left","text","word"
   ],"sections":[
@@ -1140,7 +1140,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "build-the-data-sheet.md",
-   "hash":"c7a5d48e9d",
+   "hash":"hc7a5d48e9d",
    "tags":[
    "client","name","documents","sheet","licence","arabic","client's",
    "every"
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "deliver-editable-sources.md",
-   "hash":"41946a6940",
+   "hash":"h41946a6940",
    "tags":[
    "arabic","fonts","client","file","done","docx","pptx","opens"
   ],"sections":[
@@ -1176,7 +1176,7 @@
   ]},
   {"file":
    "find-the-direction.md",
-   "hash":"597c48c102",
+   "hash":"h597c48c102",
    "tags":[
    "direction","card","idea","done","real","build","first","identity"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "hand-off-to-print.md",
-   "hash":"aac9fbae6f",
+   "hash":"haac9fbae6f",
    "tags":[
    "proof","file","printer","printer's","bleed","item","done","print"
   ],"sections":[
@@ -1212,7 +1212,7 @@
   ]},
   {"file":
    "handle-a-printed-error.md",
-   "hash":"a00f6e8eb7",
+   "hash":"ha00f6e8eb7",
    "tags":[
    "printed","field","reprint","client","items","cost","every","wrong"
   ],"sections":[
@@ -1229,7 +1229,7 @@
   ]},
   {"file":
    "make-the-business-card.md",
-   "hash":"a3d2d0d04d",
+   "hash":"ha3d2d0d04d",
    "tags":[
    "card","faces","client","sheet","done","arabic","sizes","line"
   ],"sections":[
@@ -1250,7 +1250,7 @@
   ]},
   {"file":
    "make-the-deck.md",
-   "hash":"565fdf7a94",
+   "hash":"h565fdf7a94",
    "tags":[
    "slide","deck","client","done","arabic","slides","language","layouts"
   ],"sections":[
@@ -1269,7 +1269,7 @@
   ]},
   {"file":
    "make-the-email-signature.md",
-   "hash":"ae25aefca3",
+   "hash":"hae25aefca3",
    "tags":[
    "client","signature","mail","done","blocked","text","table","files"
   ],"sections":[
@@ -1288,7 +1288,7 @@
   ]},
   {"file":
    "make-the-letterhead.md",
-   "hash":"ea66a30e1b",
+   "hash":"hea66a30e1b",
    "tags":[
    "letterhead","client","printer","print","done","letter","arabic",
    "card"
@@ -1308,7 +1308,7 @@
   ]},
   {"file":
    "make-the-stamp-artwork.md",
-   "hash":"25c1369e6f",
+   "hash":"h25c1369e6f",
    "tags":[
    "stamp","artwork","client","licence","done","maker","wording","arabic"
   ],"sections":[
@@ -1326,7 +1326,7 @@
   ]},
   {"file":
    "make-the-vcard-and-qr.md",
-   "hash":"a38d23adf0",
+   "hash":"ha38d23adf0",
    "tags":[
    "altid","lines","code","name","arabic","language","card","form"
   ],"sections":[
@@ -1346,7 +1346,7 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"afd2ccc825",
+   "hash":"hafd2ccc825",
    "tags":[
    "client","items","logo","note","done","order","stamp","files"
   ],"sections":[
@@ -1365,7 +1365,7 @@
   ]},
   {"file":
    "release-before-signature.md",
-   "hash":"035cca24bd",
+   "hash":"h035cca24bd",
    "tags":[
    "line","proof","signature","files","holding","client","confirm","done"
   ],"sections":[
@@ -1383,7 +1383,7 @@
   ]},
   {"file":
    "run-the-confirm-gate.md",
-   "hash":"c1e25e24e5",
+   "hash":"hc1e25e24e5",
    "tags":[
    "confirm","client","licence","sheet","done","fact","number","show"
   ],"sections":[
@@ -1402,7 +1402,7 @@
   ]},
   {"file":
    "set-the-bilingual-editions.md",
-   "hash":"59d9ba0eee",
+   "hash":"h59d9ba0eee",
    "tags":[
    "arabic","done","editions","text","both","language","page","reads"
   ],"sections":[
@@ -1419,7 +1419,7 @@
   ]},
   {"file":
    "take-changes-after-signoff.md",
-   "hash":"510e375599",
+   "hash":"h510e375599",
    "tags":[
    "change","client","fact","version","done","feedback","item","revision"
   ],"sections":[
@@ -1436,7 +1436,7 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"99c34ddeec",
+   "hash":"h99c34ddeec",
    "tags":[
    "item","budget","idea","number","never","price","printing","carries"
   ],"sections":[
@@ -1456,7 +1456,7 @@
  {"dir":"templates","files":[
   {"file":
    "business-kit.md",
-   "hash":"0ba3535cee",
+   "hash":"h0ba3535cee",
    "tags":[
    "item","yyyy-mm-dd","business-kit","client","idea","next","signed",
    "brand"
@@ -1465,7 +1465,7 @@
   ]},
   {"file":
    "review-client-data-sheet.md",
-   "hash":"ad22aba28a",
+   "hash":"had22aba28a",
    "tags":[
    "status","source","client","name","licence","value","values","file"
   ],"sections":[
@@ -1475,7 +1475,7 @@
   ]},
   {"file":
    "review-kit-item-proof.md",
-   "hash":"893ea5e0f8",
+   "hash":"h893ea5e0f8",
    "tags":[
    "fails","pass","checked","item","proof","sheet","line","name"
   ],"sections":[

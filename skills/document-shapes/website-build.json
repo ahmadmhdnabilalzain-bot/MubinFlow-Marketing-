@@ -26,9 +26,7 @@
       "buildAndTests",
       "tracking",
       "findingsOfTheLastRound",
-      "whatIsLeft",
-      "grade",
-      "reviewLoop"
+      "whatIsLeft"
     ],
     "additionalProperties": false,
     "$defs": {

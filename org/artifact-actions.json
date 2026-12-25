@@ -289,7 +289,7 @@
     "skills/film-editor/templates/video-deliverable.md",
     "skills/film-editor/frameworks/code-rendered-video.md",
     "skills/platform-specs/quick-reference.md",
-    "skills/film-editor/frameworks/trailer-sound-request.md",
+    "skills/film-editor/frameworks/teaser-sound-request.md",
     "skills/film-editor/frameworks/voice-handover-elevenlabs.md",
     "skills/gulf-reader/library/l10/read-a-voice-over.md"
    ]
@@ -351,8 +351,7 @@
    "actions": [],
    "guides": [
     "skills/seo-specialist/templates/seo-change-set.md",
-    "skills/seo-specialist/playbooks/on-page-change-set.md",
-    "skills/seo-specialist/playbooks/marketplace-and-feed-seo.md"
+    "skills/seo-specialist/playbooks/on-page-change-set.md"
    ]
   },
   "paid-media-plan": {

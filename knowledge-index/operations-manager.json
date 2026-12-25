@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c64fa3b821",
+   "hash":"hc64fa3b821",
    "tags":[
    "read","playbooks","client","tool","frameworks","operations","dates",
    "load"
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "g12-index.md",
-   "hash":"90676626c0",
+   "hash":"h90676626c0",
    "tags":[
    "library","operations","security","administration","controls","drill",
    "restore","admin"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"7f59e60ccf",
+   "hash":"h7f59e60ccf",
    "tags":[
    "supports","tier","title","https","published","publisher","retrieved",
    "google"
@@ -179,7 +179,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"bc704a13c0",
+   "hash":"hbc704a13c0",
    "tags":[
    "limits","tokens","accounts","pitfalls","service","cost","task","time"
   ],"sections":[
@@ -192,7 +192,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"cc4c0ec9e4",
+   "hash":"hcc4c0ec9e4",
    "tags":[
    "client","data","tools","dates","work","compliance","name","calendar"
   ],"sections":[
@@ -206,7 +206,7 @@
  {"dir":"checklists","files":[
   {"file":
    "access-review.md",
-   "hash":"237e63dceb",
+   "hash":"h237e63dceb",
    "tags":[
    "admin","asset","account","client","date","monthly","access","agent"
   ],"sections":[
@@ -214,7 +214,7 @@
   ]},
   {"file":
    "client-assurance-review.md",
-   "hash":"02fe8ac25b",
+   "hash":"h02fe8ac25b",
    "tags":[
    "answers","client","date","audited","every","named","names","read"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"ec1cc9a391",
+   "hash":"hec1cc9a391",
    "tags":[
    "every","metric","date","figures","item","agent","decision","lines"
   ],"sections":[
@@ -232,7 +232,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"a6cbdf0f7f",
+   "hash":"ha6cbdf0f7f",
    "tags":[
    "client","cost","package","plan","change","document","holds","names"
   ],"sections":[
@@ -240,7 +240,7 @@
   ]},
   {"file":
    "signoff-assessment-website.md",
-   "hash":"c266d2aae8",
+   "hash":"hc266d2aae8",
    "tags":[
    "findings","line","page","site","every","looked","maker","returned"
   ],"sections":[
@@ -248,7 +248,7 @@
   ]},
   {"file":
    "signoff-landing-page.md",
-   "hash":"47b78ffe0e",
+   "hash":"h47b78ffe0e",
    "tags":[
    "link","match","test","approved","arabic","claims","copy","correct"
   ],"sections":[
@@ -256,7 +256,7 @@
   ]},
   {"file":
    "signoff-project-plan.md",
-   "hash":"ccd358f4cf",
+   "hash":"hccd358f4cf",
    "tags":[
    "tasks","every","client","days","named","owner","review","week"
   ],"sections":[
@@ -264,7 +264,7 @@
   ]},
   {"file":
    "signoff-qa-report.md",
-   "hash":"ab6ee36d59",
+   "hash":"hab6ee36d59",
    "tags":[
    "test","event","every","evidence","form","link","open","owners"
   ],"sections":[
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "signoff-website-launch.md",
-   "hash":"79c63c52bc",
+   "hash":"h79c63c52bc",
    "tags":[
    "every","date","steps","client","fail","launch","link","owner"
   ],"sections":[
@@ -282,7 +282,7 @@
  {"dir":"examples","files":[
   {"file":
    "bottleneck-tharwa.md",
-   "hash":"56ad9f2787",
+   "hash":"h56ad9f2787",
    "tags":[
    "weekly","review","drafts","output","queue","stage","agent","dates"
   ],"sections":[
@@ -296,7 +296,7 @@
   ]},
   {"file":
    "capacity-bias-abu-dhabi.md",
-   "hash":"97e0d5d7aa",
+   "hash":"h97e0d5d7aa",
    "tags":[
    "hours","cent","load","estimate","mean","planning","ratios","step"
   ],"sections":[
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"342c38aba0",
+   "hash":"h342c38aba0",
    "tags":[
    "cost","price","hours","scope","orders","owner's","client","posts"
   ],"sections":[
@@ -322,7 +322,7 @@
   ]},
   {"file":
    "kappa-dubai-agency.md",
-   "hash":"51aa3ff507",
+   "hash":"h51aa3ff507",
    "tags":[
    "brief","copy","items","publish","build","codes","data","design"
   ],"sections":[
@@ -334,7 +334,7 @@
   ]},
   {"file":
    "questionnaire-tharwa.md",
-   "hash":"c9660f148e",
+   "hash":"hc9660f148e",
    "tags":[
    "client","owner","operations-manager","evidence","tool","access",
    "confirm","contact"
@@ -353,7 +353,7 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"481e5d48a7",
+   "hash":"h481e5d48a7",
    "tags":[
    "cent","hour","target","tier","credit","days","level","miss"
   ],"sections":[
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"cf876b379a",
+   "hash":"hcf876b379a",
    "tags":[
    "hours","sign-off","draw","mixes","sound","step","agent-drafted",
    "cent"
@@ -376,7 +376,7 @@
   ]},
   {"file":
    "sop-daleel.md",
-   "hash":"4a28c4069f",
+   "hash":"h4a28c4069f",
    "tags":[
    "budgets","capacity","campaigns","stop","change","done","hours",
    "steps"
@@ -401,7 +401,7 @@
   ]},
   {"file":
    "usage-report-nakhla.md",
-   "hash":"ea7ad9837e",
+   "hash":"hea7ad9837e",
    "tags":[
    "calls","cost","unknown","google","name","provider","step",
    "website-copy"
@@ -423,7 +423,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"566486a196",
+   "hash":"h566486a196",
    "tags":[
    "access","admins","accounts","client","owner","assets","person",
    "tokens"
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "ad-account-risk.md",
-   "hash":"9e78b0aaa8",
+   "hash":"h9e78b0aaa8",
    "tags":[
    "account","appeal","client","review","done","page","payment","through"
   ],"sections":[
@@ -452,7 +452,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"b6b3b0a151",
+   "hash":"hb6b3b0a151",
    "tags":[
    "margin","hours","client","fees","cost","monthly","cent","delivery"
   ],"sections":[
@@ -474,7 +474,7 @@
   ]},
   {"file":
    "ai-agent-operations.md",
-   "hash":"94370e733b",
+   "hash":"h94370e733b",
    "tags":[
    "agents","levels","retries","spend","client","release","limits",
    "stopping"
@@ -495,7 +495,7 @@
   ]},
   {"file":
    "api-limits-and-errors.md",
-   "hash":"f809955e58",
+   "hash":"hf809955e58",
    "tags":[
    "limits","codes","errors","spend","request","tier","rate","retries"
   ],"sections":[
@@ -510,7 +510,7 @@
   ]},
   {"file":
    "auto-adjust-ladder.md",
-   "hash":"3908521e4f",
+   "hash":"h3908521e4f",
    "tags":[
    "manager","release","rung","client","date","owner","change","work"
   ],"sections":[
@@ -527,7 +527,7 @@
   ]},
   {"file":
    "business-continuity.md",
-   "hash":"ea81b3f155",
+   "hash":"hea81b3f155",
    "tags":[
    "admins","client","recovery","owner","asset","account","backup",
    "manager"
@@ -541,7 +541,7 @@
   ]},
   {"file":
    "client-assurance.md",
-   "hash":"62ce29b667",
+   "hash":"h62ce29b667",
    "tags":[
    "data","answering","client","compliance","read","judgment","providers",
    "access"
@@ -558,7 +558,7 @@
   ]},
   {"file":
    "continuous-improvement.md",
-   "hash":"a03b7212cd",
+   "hash":"ha03b7212cd",
    "tags":[
    "done","change","date","metric","plan","line","monthly","results"
   ],"sections":[
@@ -571,7 +571,7 @@
   ]},
   {"file":
    "corporate-admin-calendar.md",
-   "hash":"a34dc84ccc",
+   "hash":"ha34dc84ccc",
    "tags":[
    "date","accountant","calendar","monthly","corporate","january",
    "agency","days"
@@ -590,7 +590,7 @@
   ]},
   {"file":
    "flow-metrics.md",
-   "hash":"1325c3bbb8",
+   "hash":"h1325c3bbb8",
    "tags":[
    "time","items","lead","finished","guard","metrics","throughput","work"
   ],"sections":[
@@ -606,7 +606,7 @@
   ]},
   {"file":
    "resource-models.md",
-   "hash":"1b0c678403",
+   "hash":"h1b0c678403",
    "tags":[
    "work","agents","cost","client's","review","accepted","drafts","item"
   ],"sections":[
@@ -620,7 +620,7 @@
   ]},
   {"file":
    "theory-of-constraints.md",
-   "hash":"12bb72e3f9",
+   "hash":"h12bb72e3f9",
    "tags":[
    "constraints","stage","queue","working","design","review","client",
    "done"
@@ -635,7 +635,7 @@
   ]},
   {"file":
    "tool-selection.md",
-   "hash":"e62c8b0059",
+   "hash":"he62c8b0059",
    "tags":[
    "tool","data","terms","owner","cost","notice","export","judgment"
   ],"sections":[
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"c07db6e1b2",
+   "hash":"hc07db6e1b2",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -668,7 +668,7 @@
  {"dir":"library/g12","files":[
   {"file":
    "ai-run-observability.md",
-   "hash":"8bd7d760a7",
+   "hash":"h8bd7d760a7",
    "tags":[
    "cost","agent","client","data","every","logs","tool","time"
   ],"sections":[
@@ -682,7 +682,7 @@
   ]},
   {"file":
    "g12-example-restore.md",
-   "hash":"0119da5c8d",
+   "hash":"h0119da5c8d",
    "tags":[
    "drill","restore","backups","last","minutes","passing","runbook",
    "same"
@@ -694,7 +694,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"21868fc2bc",
+   "hash":"h21868fc2bc",
    "tags":[
    "files","drill","g12-index","operations","restore","security","unit",
    "administration"
@@ -703,7 +703,7 @@
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"27097ffcf3",
+   "hash":"h27097ffcf3",
    "tags":[
    "month","bank","balance","bill","close","working","client","days"
   ],"sections":[
@@ -715,7 +715,7 @@
   ]},
   {"file":
    "procure-to-pay.md",
-   "hash":"339d72a813",
+   "hash":"h339d72a813",
    "tags":[
    "approved","client","invoice","payment","request","match","needs",
    "order"
@@ -730,7 +730,7 @@
   ]},
   {"file":
    "prompt-and-eval-ops.md",
-   "hash":"90df74b260",
+   "hash":"h90df74b260",
    "tags":[
    "model","cases","test","prompt","against","change","changes","check"
   ],"sections":[
@@ -744,7 +744,7 @@
   ]},
   {"file":
    "restore-and-recovery-drill.md",
-   "hash":"7211247dc6",
+   "hash":"h7211247dc6",
    "tags":[
    "restic","backups","restore","copy","drill","password","repository",
    "check"
@@ -759,7 +759,7 @@
   ]},
   {"file":
    "secrets-and-devices.md",
-   "hash":"56bac30a05",
+   "hash":"h56bac30a05",
    "tags":[
    "vault","access","file","fits","devices","encrypted","every","keys"
   ],"sections":[
@@ -774,7 +774,7 @@
   ]},
   {"file":
    "security-controls.md",
-   "hash":"3e15e36d75",
+   "hash":"h3e15e36d75",
    "tags":[
    "client","control","list","data","evidence","rules","test","check"
   ],"sections":[
@@ -789,7 +789,7 @@
   ]},
   {"file":
    "vendor-risk-register.md",
-   "hash":"a9a2fb6f67",
+   "hash":"ha9a2fb6f67",
    "tags":[
    "data","client","vendor","licence","tool","grade","register","review"
   ],"sections":[
@@ -804,7 +804,7 @@
   ]},
   {"file":
    "workflow-n8n-settings.md",
-   "hash":"73afd17f9d",
+   "hash":"h73afd17f9d",
    "tags":[
    "workflow","credentials","licence","tools","client","client's","every",
    "read"
@@ -818,7 +818,7 @@
  {"dir":"library/l5","files":[
   {"file":
    "index.md",
-   "hash":"b24780cd49",
+   "hash":"hb24780cd49",
    "tags":[
    "charts","files","script","service","unit","alternatives","analysis",
    "beside"
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "kpi-okr.md",
-   "hash":"d2835044b0",
+   "hash":"hd2835044b0",
    "tags":[
    "targets","numbers","okrs","review","tree","floor","operations",
    "owner"
@@ -844,7 +844,7 @@
   ]},
   {"file":
    "l5-example-spc.md",
-   "hash":"337997c9bc",
+   "hash":"h337997c9bc",
    "tags":[
    "hours","weekly","limit","data","inside","json","promise","baseline"
   ],"sections":[
@@ -852,7 +852,7 @@
   ]},
   {"file":
    "lean-value-stream.md",
-   "hash":"a259dba422",
+   "hash":"ha259dba422",
    "tags":[
    "time","waits","work","item","step","stream","lead","rework"
   ],"sections":[
@@ -867,7 +867,7 @@
   ]},
   {"file":
    "rca.md",
-   "hash":"6b3890b278",
+   "hash":"h6b3890b278",
    "tags":[
    "cause","tool","check","date","whys","count","defects","error"
   ],"sections":[
@@ -882,7 +882,7 @@
   ]},
   {"file":
    "service-management.md",
-   "hash":"eb157c5230",
+   "hash":"heb157c5230",
    "tags":[
    "review","requests","error","budget","catalogue","client","clock",
    "incident"
@@ -897,7 +897,7 @@
   ]},
   {"file":
    "spc.md",
-   "hash":"f982923089",
+   "hash":"hf982923089",
    "tags":[
    "limits","charts","point","week","measure","baseline","means","cause"
   ],"sections":[
@@ -916,7 +916,7 @@
  {"dir":"library/m4","files":[
   {"file":
    "backup-restic-borg.md",
-   "hash":"3ae290a22a",
+   "hash":"h3ae290a22a",
    "tags":[
    "borg","restic","file","data","read","folder","copy","repository"
   ],"sections":[
@@ -930,7 +930,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"bd9f6f5229",
+   "hash":"hbd9f6f5229",
    "tags":[
    "choice","tool","backup","drill","files","need","pack","restic"
   ],"sections":[
@@ -938,7 +938,7 @@
   ]},
   {"file":
    "m4-example-backup-status.md",
-   "hash":"845d9a1052",
+   "hash":"h845d9a1052",
    "tags":[
    "backup","drill","status","client","inside","minutes","restore",
    "server"
@@ -949,7 +949,7 @@
   ]},
   {"file":
    "status-uptime.md",
-   "hash":"61b5754924",
+   "hash":"h61b5754924",
    "tags":[
    "monitoring","page","status","alert","s10365","server","arabic",
    "client"
@@ -963,7 +963,7 @@
   ]},
   {"file":
    "workflow-open-source.md",
-   "hash":"38be6decdc",
+   "hash":"h38be6decdc",
    "tags":[
    "clients","licence","needs","read","automation","file","flow","server"
   ],"sections":[
@@ -978,7 +978,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "automation-management.md",
-   "hash":"bb3a59982f",
+   "hash":"hbb3a59982f",
    "tags":[
    "automations","steps","failure","runs","tool","change","done",
    "monthly"
@@ -994,7 +994,7 @@
   ]},
   {"file":
    "bottleneck.md",
-   "hash":"9fb9925e62",
+   "hash":"h9fb9925e62",
    "tags":[
    "queue","constraint","stage","done","week","capacity","draw","items"
   ],"sections":[
@@ -1006,7 +1006,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"6d1ee7d9bc",
+   "hash":"h6d1ee7d9bc",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1023,7 +1023,7 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"56efe1fd0a",
+   "hash":"h56efe1fd0a",
    "tags":[
    "client","agency","account","data","assets","client's","list","record"
   ],"sections":[
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"4f76729c75",
+   "hash":"h4f76729c75",
    "tags":[
    "tiers","monthly","cent","hours","client","days","service","targets"
   ],"sections":[
@@ -1051,7 +1051,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"f6c8578164",
+   "hash":"hf6c8578164",
    "tags":[
    "client","cost","model","monthly","spend","tool","cent","margin"
   ],"sections":[
@@ -1064,7 +1064,7 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"7a9cae114a",
+   "hash":"h7a9cae114a",
    "tags":[
    "cost","approved","monthly","piece","pieces","client","done","output"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"8a7f4642f0",
+   "hash":"h8a7f4642f0",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1094,7 +1094,7 @@
   ]},
   {"file":
    "meeting-retro.md",
-   "hash":"548dfce7c1",
+   "hash":"h548dfce7c1",
    "tags":[
    "cause","change","facts","three","changes","client","project","first"
   ],"sections":[
@@ -1117,7 +1117,7 @@
   ]},
   {"file":
    "quality-system.md",
-   "hash":"b859792107",
+   "hash":"hb859792107",
    "tags":[
    "error","cause","client","gates","review","items","check","code"
   ],"sections":[
@@ -1131,7 +1131,7 @@
   ]},
   {"file":
    "retention-schedule.md",
-   "hash":"93ec143036",
+   "hash":"h93ec143036",
    "tags":[
    "data","deletion","client","list","record","tool","schedule",
    "contract"
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"545f6804f2",
+   "hash":"h545f6804f2",
    "tags":[
    "decision","numbers","client","meeting","owner","reviews","cost",
    "first"
@@ -1164,7 +1164,7 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"12e7c26222",
+   "hash":"h12e7c26222",
    "tags":[
    "hours","order","client","rounds","work","scope","change","free"
   ],"sections":[
@@ -1181,7 +1181,7 @@
   ]},
   {"file":
    "service-levels-arabic.md",
-   "hash":"bf20e8d0ef",
+   "hash":"hbf20e8d0ef",
    "tags":[
    "arabic","lines","targets","reads","english","word","clause","hours"
   ],"sections":[
@@ -1194,7 +1194,7 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"50672b0f40",
+   "hash":"h50672b0f40",
    "tags":[
    "checklist","checks","sign-off","signs","gates","operations","dates",
    "manager"
@@ -1213,7 +1213,7 @@
   ]},
   {"file":
    "sop-writing.md",
-   "hash":"e2e5856099",
+   "hash":"he2e5856099",
    "tags":[
    "steps","done","task","date","review","work","checklist","tool"
   ],"sections":[
@@ -1228,7 +1228,7 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"9fe86bbf05",
+   "hash":"h9fe86bbf05",
    "tags":[
    "plan","covers","cent","report","date","manager","managing","monthly"
   ],"sections":[
@@ -1246,7 +1246,7 @@
   ]},
   {"file":
    "tool-governance.md",
-   "hash":"019320f22c",
+   "hash":"h019320f22c",
    "tags":[
    "tool","data","access","done","inventory","monthly","every","terms"
   ],"sections":[
@@ -1259,7 +1259,7 @@
   ]},
   {"file":
    "usage-recording.md",
-   "hash":"be8a908085",
+   "hash":"hbe8a908085",
    "tags":[
    "call","step","file","usage","shows","cost","delivery","provider"
   ],"sections":[
@@ -1273,7 +1273,7 @@
   ]},
   {"file":
    "vendors.md",
-   "hash":"11f3a4536b",
+   "hash":"h11f3a4536b",
    "tags":[
    "vendors","payment","brief","needed","tool","bank","contracts","files"
   ],"sections":[
@@ -1287,7 +1287,7 @@
   ]},
   {"file":
    "watch-rules.md",
-   "hash":"3275dbe983",
+   "hash":"h3275dbe983",
    "tags":[
    "alerts","rules","budget","client","watch","cause","queue","spend"
   ],"sections":[
@@ -1302,7 +1302,7 @@
   ]},
   {"file":
    "website-launch-signoff.md",
-   "hash":"13137ad126",
+   "hash":"h13137ad126",
    "tags":[
    "records","site","step","page","data","order","launch","client"
   ],"sections":[
@@ -1317,7 +1317,7 @@
  {"dir":"templates","files":[
   {"file":
    "sop.md",
-   "hash":"ab267bbc21",
+   "hash":"hab267bbc21",
    "tags":[
    "agent","named","role","date","yyyy-mm-dd","client","person","action"
   ],"sections":[
@@ -1325,7 +1325,7 @@
   ]},
   {"file":
    "usage-report.md",
-   "hash":"87ea8e28e3",
+   "hash":"h87ea8e28e3",
    "tags":[
    "call","providers","unknown","cost","yyyy-mm-dd","step","totals",
    "name"

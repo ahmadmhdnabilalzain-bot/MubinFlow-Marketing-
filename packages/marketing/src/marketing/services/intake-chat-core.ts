@@ -177,7 +177,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t, theirsOf(r.cur, r.form));
+    const owed = termsOf(t, theirsOf(r.cur, r.form),
+      r.cur.service);
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;

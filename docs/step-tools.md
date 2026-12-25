@@ -11,8 +11,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 ## Counts
 
 - reachable: 399
-- works: 5
-- cannot-reach: 7
+- works: 6
+- cannot-reach: 6
 
 ## Gaps
 
@@ -375,7 +375,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - cro-audit start: see-web
   site_look: reachable
 - cro-audit start: walk-app
-  order_pictures: cannot-reach
+  order_pictures: works
 
 ## film-editor
 

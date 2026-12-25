@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"42ecfe7bfd",
+   "hash":"h42ecfe7bfd",
    "tags":[
    "read","arabic","date","planning","scope","name","culture","work"
   ],"sections":[
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "arabic-address-forms.md",
-   "hash":"2e58e1ae17",
+   "hash":"h2e58e1ae17",
    "tags":[
    "names","judgment","feminine","forms","gender","audience","brand",
    "plural"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "arabic-web-typography.md",
-   "hash":"38868ea1bf",
+   "hash":"h38868ea1bf",
    "tags":[
    "arabic","licence","weight","font","file","latin","noto","check"
   ],"sections":[
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "business-landscape.md",
-   "hash":"41346c2f98",
+   "hash":"h41346c2f98",
    "tags":[
    "business","buyers","mainland","client","compliance","licence","above",
    "companies"
@@ -57,7 +57,7 @@
   ]},
   {"file":
    "buying-behaviour.md",
-   "hash":"5919fe8cb6",
+   "hash":"h5919fe8cb6",
    "tags":[
    "delivery","instalments","offer","payment","source","cash","credit",
    "data"
@@ -71,7 +71,7 @@
   ]},
   {"file":
    "calendar-fixed.md",
-   "hash":"70bb50c677",
+   "hash":"h70bb50c677",
    "tags":[
    "year","break","dates","dubai","list","planning","school","days"
   ],"sections":[
@@ -84,7 +84,7 @@
   ]},
   {"file":
    "calendar-moving.md",
-   "hash":"1776b0f8ec",
+   "hash":"h1776b0f8ec",
    "tags":[
    "holidays","ramadan","date","forecast","announcements","estimate",
    "year","al-fitr"
@@ -105,7 +105,7 @@
   ]},
   {"file":
    "calendar-sport-culture.md",
-   "hash":"107c0fa3ff",
+   "hash":"h107c0fa3ff",
    "tags":[
    "dates","read","plan","calendar","source","weeks","dubai","judgment"
   ],"sections":[
@@ -122,7 +122,7 @@
   ]},
   {"file":
    "culture.md",
-   "hash":"49cea48b58",
+   "hash":"h49cea48b58",
    "tags":[
    "compliance","content","ramadan","judgment","rule","standard","media",
    "avoid"
@@ -135,7 +135,7 @@
   ]},
   {"file":
    "dates-phones-print.md",
-   "hash":"acab1e0963",
+   "hash":"hacab1e0963",
    "tags":[
    "numbers","dates","code","print","s31009","s31010","s31011","country"
   ],"sections":[
@@ -147,7 +147,7 @@
   ]},
   {"file":
    "digits-and-bidi.md",
-   "hash":"ecdeb70e6a",
+   "hash":"hecdeb70e6a",
    "tags":[
    "digits","number","arabic","sign","text","european","arabic-indic",
    "left-to-right"
@@ -162,7 +162,7 @@
   ]},
   {"file":
    "dirham-sign.md",
-   "hash":"12f178defe",
+   "hash":"h12f178defe",
    "tags":[
    "s31000","symbol","fonts","text","digit","amount","central","rules"
   ],"sections":[
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "geography.md",
-   "hash":"8ed3005aba",
+   "hash":"h8ed3005aba",
    "tags":[
    "dubai","city","number","dhabi","judgment","names","codes","fujairah"
   ],"sections":[
@@ -189,7 +189,7 @@
   ]},
   {"file":
    "languages.md",
-   "hash":"fb37e2d50d",
+   "hash":"hfb37e2d50d",
    "tags":[
    "arabic","language","english","rule","first","asked","client","signs"
   ],"sections":[
@@ -203,7 +203,7 @@
   ]},
   {"file":
    "media-platforms.md",
-   "hash":"ba43ae6e22",
+   "hash":"hba43ae6e22",
    "tags":[
    "reach","call","whatsapp","platforms","test","judgment","year",
    "client's"
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "money.md",
-   "hash":"3954dc4ab5",
+   "hash":"h3954dc4ab5",
    "tags":[
    "showing","compliance","dirham","rule","central","prices","read",
    "symbol"
@@ -232,7 +232,7 @@
   ]},
   {"file":
    "people.md",
-   "hash":"b900274139",
+   "hash":"hb900274139",
    "tags":[
    "dubai","residents","emirati","dhabi","fcsc","judgment","count",
    "method"
@@ -249,7 +249,7 @@
   ]},
   {"file":
    "phone-numbers.md",
-   "hash":"26ecc47797",
+   "hash":"h26ecc47797",
    "tags":[
    "numbers","prefix","digits","list","form","s19900","country",
    "customer"
@@ -263,7 +263,7 @@
   ]},
   {"file":
    "planner-2027.md",
-   "hash":"41f2a14128",
+   "hash":"h41f2a14128",
    "tags":[
    "estimate","dubai","school","break","festival","items","ramadan",
    "ends"
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "retail-and-delivery-platforms.md",
-   "hash":"a9c922c925",
+   "hash":"ha9c922c925",
    "tags":[
    "delivery","order","platforms","million","cent","listings","noon",
    "client's"
@@ -289,7 +289,7 @@
   ]},
   {"file":
    "scope.md",
-   "hash":"1d59c59d15",
+   "hash":"h1d59c59d15",
    "tags":[
    "foreign","country","scope","strike","line","request","element",
    "price"
@@ -304,7 +304,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"703e75496e",
+   "hash":"h703e75496e",
    "tags":[
    "published","https","publisher","retrieved","tier","title","supports",
    "news"
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "tone-imagery.md",
-   "hash":"0b206c7f17",
+   "hash":"h0b206c7f17",
    "tags":[
    "arabic","compliance","right","wrong","flag","national","portrait",
    "ramadan"
@@ -442,7 +442,7 @@
   ]},
   {"file":
    "working-week.md",
-   "hash":"fe61b3f083",
+   "hash":"hfe61b3f083",
    "tags":[
    "hours","ramadan","friday","judgment","monday","thursday","check",
    "government"

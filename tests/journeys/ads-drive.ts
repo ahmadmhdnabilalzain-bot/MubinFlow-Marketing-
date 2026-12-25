@@ -6,6 +6,7 @@
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { actAds, adsViewOf, type AdsSeams } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
+import { handInAdFiles } from "./ad-files";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
@@ -79,6 +80,7 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);
   t.did("ads-form-saved");
+  await handInAdFiles(w, up.client, FORM.platforms.map((p) => p.platform));
   await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));

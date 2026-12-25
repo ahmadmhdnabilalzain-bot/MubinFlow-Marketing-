@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8a6482ab53",
+   "hash":"h8a6482ab53",
    "tags":[
    "mark","reading","frameworks","five","routes","logo","playbooks",
    "arabic"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"529406e6d5",
+   "hash":"h529406e6d5",
    "tags":[
    "title","https","publisher","supports","published","retrieved","tier",
    "wikipedia"
@@ -186,7 +186,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8804895db1",
+   "hash":"h8804895db1",
    "tags":[
    "read","page","marked","arabic","checks","colour","favicon","file"
   ],"sections":[
@@ -204,7 +204,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8f8fa5b0a9",
+   "hash":"h8f8fa5b0a9",
    "tags":[
    "marks","read","arabic","client","digits","names","second","page"
   ],"sections":[
@@ -222,7 +222,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"c6098f8f76",
+   "hash":"hc6098f8f76",
    "tags":[
    "lines","check","every","list","mark","sheet","words","arabic"
   ],"sections":[
@@ -235,7 +235,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"da12ef099a",
+   "hash":"h1a3b8862ee",
    "tags":[
    "arabic","mark","sheet","fails","sizes","test","another","blurred"
   ],"sections":[
@@ -251,7 +251,7 @@
  {"dir":"examples","files":[
   {"file":
    "hasad-challenge.md",
-   "hash":"d7176483fc",
+   "hash":"hd7176483fc",
    "tags":[
    "mark","record","idea","colour","files","letter","reply","sheet"
   ],"sections":[
@@ -265,7 +265,7 @@
   ]},
   {"file":
    "rimal-logo-routes.md",
-   "hash":"a8da4a736e",
+   "hash":"ha8da4a736e",
    "tags":[
    "arabic","names","colour","form","grain","marks","latin","route"
   ],"sections":[
@@ -280,7 +280,7 @@
   ]},
   {"file":
    "tamar-logo-brief.md",
-   "hash":"97d234acec",
+   "hash":"h97d234acec",
    "tags":[
    "mark","bakery","fictional","arabic","avoid","learn","client","pixels"
   ],"sections":[
@@ -299,7 +299,7 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"62d498a3fe",
+   "hash":"h62d498a3fe",
    "tags":[
    "colours","holds","date","pixels","read","loaf","built","mock-ups"
   ],"sections":[
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "tharwa-logo-routes.md",
-   "hash":"a01dab1893",
+   "hash":"ha01dab1893",
    "tags":[
    "arabic","route","tested","colours","marks","gold","holds","line"
   ],"sections":[
@@ -331,7 +331,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-calligraphic-styles.md",
-   "hash":"9601038f35",
+   "hash":"h9601038f35",
    "tags":[
    "hand","judgment","small","kufic","arabic","size","naskh","name"
   ],"sections":[
@@ -349,7 +349,7 @@
   ]},
   {"file":
    "arabic-latin-matching.md",
-   "hash":"4b36c8b190",
+   "hash":"h4b36c8b190",
    "tags":[
    "arabic","latin","baseline","joined","matching","stem","line","lockup"
   ],"sections":[
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "arabic-latin-pairing.md",
-   "hash":"72a557fb3b",
+   "hash":"h72a557fb3b",
    "tags":[
    "arabic","latin","pairing","match","marks","name","contrast","modern"
   ],"sections":[
@@ -383,7 +383,7 @@
   ]},
   {"file":
    "arabic-lettering.md",
-   "hash":"d6ca5b705e",
+   "hash":"hd6ca5b705e",
    "tags":[
    "lettering","join","forms","drawing","dots","wording","drawn","lines"
   ],"sections":[
@@ -400,7 +400,7 @@
   ]},
   {"file":
    "beyond-the-literal.md",
-   "hash":"bafcbb1866",
+   "hash":"hbafcbb1866",
    "tags":[
    "ideas","questions","meaning","names","line","literal","draw","mark"
   ],"sections":[
@@ -418,7 +418,7 @@
   ]},
   {"file":
    "bilingual-lockup-small.md",
-   "hash":"209a40133e",
+   "hash":"h209a40133e",
    "tags":[
    "lockup","arabic","names","latin","small","stem","wide","side"
   ],"sections":[
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "brand-architecture.md",
-   "hash":"26dd687d3b",
+   "hash":"h26dd687d3b",
    "tags":[
    "companies","mark","name","group","brand","group's","form","patterns"
   ],"sections":[
@@ -456,7 +456,7 @@
   ]},
   {"file":
    "brief-and-routes-fields.md",
-   "hash":"d760287101",
+   "hash":"hd760287101",
    "tags":[
    "marks","names","arabic","list","three","fields","five","line"
   ],"sections":[
@@ -473,7 +473,7 @@
   ]},
   {"file":
    "check-plan.md",
-   "hash":"88bfc6a144",
+   "hash":"h88bfc6a144",
    "tags":[
    "check","file","sheet","against","plan","mark","pass","arabic"
   ],"sections":[
@@ -487,7 +487,7 @@
   ]},
   {"file":
    "colour-and-print.md",
-   "hash":"71301b26af",
+   "hash":"h71301b26af",
    "tags":[
    "colour","cmyk","print","sign","swatch","spot","film","reference"
   ],"sections":[
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "construction-and-grids.md",
-   "hash":"4bff45dc7b",
+   "hash":"h4bff45dc7b",
    "tags":[
    "grids","unit","mark","square","judgment","circle","whole","node"
   ],"sections":[
@@ -523,7 +523,7 @@
   ]},
   {"file":
    "earlier-marks-and-missed-sightings.md",
-   "hash":"e4ae49ea28",
+   "hash":"he4ae49ea28",
    "tags":[
    "marks","trade","status","listed","picture","sheet","tier","ranked"
   ],"sections":[
@@ -537,7 +537,7 @@
   ]},
   {"file":
    "file-matrix.md",
-   "hash":"efc82b8f23",
+   "hash":"hefc82b8f23",
    "tags":[
    "file","icon","maskable","slug","colour","list","manifest","marked"
   ],"sections":[
@@ -554,7 +554,7 @@
   ]},
   {"file":
    "judging-a-mark.md",
-   "hash":"f3c83b393a",
+   "hash":"hf3c83b393a",
    "tags":[
    "marks","idea","questions","arabic","first","logos","look","sheet"
   ],"sections":[
@@ -573,7 +573,7 @@
   ]},
   {"file":
    "lettering-and-letterforms.md",
-   "hash":"8af13427ac",
+   "hash":"h8af13427ac",
    "tags":[
    "lettering","name","arabic","joined","custom","pair","face","adjusted"
   ],"sections":[
@@ -592,7 +592,7 @@
   ]},
   {"file":
    "logo-system.md",
-   "hash":"1cfcd85d5a",
+   "hash":"h1cfcd85d5a",
    "tags":[
    "forms","small","mark","names","brand","layers","family","symbol"
   ],"sections":[
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "marks-for-making.md",
-   "hash":"a4002e2551",
+   "hash":"ha4002e2551",
    "tags":[
    "units","foil","dots","line","master","finest","maker","stroke"
   ],"sections":[
@@ -635,7 +635,7 @@
   ]},
   {"file":
    "marks-that-scale.md",
-   "hash":"89178d120c",
+   "hash":"h89178d120c",
    "tags":[
    "marks","sizes","icon","small","favicon","master","alone","colour"
   ],"sections":[
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "monograms.md",
-   "hash":"190013bc65",
+   "hash":"h190013bc65",
    "tags":[
    "letters","monograms","initials","arabic","form","joined","name",
    "reads"
@@ -675,7 +675,7 @@
   ]},
   {"file":
    "motion-hand-off.md",
-   "hash":"6f04ed8073",
+   "hash":"h6f04ed8073",
    "tags":[
    "motion","mark","reveal","rules","master","parts","still","logo"
   ],"sections":[
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "optical-correction.md",
-   "hash":"8374e5a7f6",
+   "hash":"h8374e5a7f6",
    "tags":[
    "look","correction","forms","cent","line","mark","size","small"
   ],"sections":[
@@ -709,7 +709,7 @@
   ]},
   {"file":
    "revision-rules.md",
-   "hash":"bb66e6eb44",
+   "hash":"hbb66e6eb44",
    "tags":[
    "order","note","rounds","rules","revision","route","brief","names"
   ],"sections":[
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "rights-and-fonts.md",
-   "hash":"21bebe87ed",
+   "hash":"h21bebe87ed",
    "tags":[
    "face","licence","logo","fonts","mark","outlining","artwork","client"
   ],"sections":[
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "stakeholders-and-sponsors.md",
-   "hash":"81b3885078",
+   "hash":"h81b3885078",
    "tags":[
    "approver","mark","sponsors","count","names","rule","signs","spelling"
   ],"sections":[
@@ -763,7 +763,7 @@
   ]},
   {"file":
    "trade-mark-hand-over.md",
-   "hash":"c2c19df0a3",
+   "hash":"hc2c19df0a3",
    "tags":[
    "mark","agent","note","read","date","registers","client","client's"
   ],"sections":[
@@ -782,7 +782,7 @@
   ]},
   {"file":
    "website-icon-spec.md",
-   "hash":"317ff94dcd",
+   "hash":"h317ff94dcd",
    "tags":[
    "maskable","circle","file","icons","marks","square","canvas","check"
   ],"sections":[
@@ -795,7 +795,7 @@
   ]},
   {"file":
    "what-the-library-teaches.md",
-   "hash":"33a52637f9",
+   "hash":"h33a52637f9",
    "tags":[
    "marks","names","arabic","idea","judgements","read","latin","already"
   ],"sections":[
@@ -822,7 +822,7 @@
  {"dir":"library/j6","files":[
   {"file":
    "brand-elements.md",
-   "hash":"8de4715eff",
+   "hash":"h8de4715eff",
    "tags":[
    "patterns","mark","illustration","elements","grid","frame","repeats",
    "style"
@@ -840,7 +840,7 @@
   ]},
   {"file":
    "build-a-responsive-family.md",
-   "hash":"845b5bb28f",
+   "hash":"h845b5bb28f",
    "tags":[
    "forms","ground","files","five","name","step","variant","every"
   ],"sections":[
@@ -852,7 +852,7 @@
   ]},
   {"file":
    "case-studies.md",
-   "hash":"4dd06e940d",
+   "hash":"h4dd06e940d",
    "tags":[
    "mark","measured","results","study","dates","decision","field","fits"
   ],"sections":[
@@ -867,7 +867,7 @@
   ]},
   {"file":
    "choose-and-sketch-routes.md",
-   "hash":"2f338153c3",
+   "hash":"h2f338153c3",
    "tags":[
    "five","sign","type","kind","mark","routes","brief","opens"
   ],"sections":[
@@ -879,7 +879,7 @@
   ]},
   {"file":
    "co-brand-marks.md",
-   "hash":"084b6fadd9",
+   "hash":"h084b6fadd9",
    "tags":[
    "marks","line","leads","fits","joint","order","partner","brands"
   ],"sections":[
@@ -895,7 +895,7 @@
   ]},
   {"file":
    "fees.md",
-   "hash":"074d6613b8",
+   "hash":"h074d6613b8",
    "tags":[
    "scope","file","order","work","revision","rights","another","fonts"
   ],"sections":[
@@ -910,7 +910,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"ef1e90225a",
+   "hash":"hef1e90225a",
    "tags":[
    "five","mark","responsive","test","brief","contrast","frameworks",
    "icon"
@@ -925,7 +925,7 @@
   ]},
   {"file":
    "mark-types.md",
-   "hash":"41694e81f6",
+   "hash":"h41694e81f6",
    "tags":[
    "name","mark","types","wordmark","spend","rule","trap","departs"
   ],"sections":[
@@ -940,7 +940,7 @@
   ]},
   {"file":
    "mascots.md",
-   "hash":"480b2f76a0",
+   "hash":"h480b2f76a0",
    "tags":[
    "characters","mark","mascots","drawing","symbol","avatar","brand",
    "read"
@@ -957,7 +957,7 @@
   ]},
   {"file":
    "positioning-for-designers.md",
-   "hash":"c9999bc09a",
+   "hash":"hc9999bc09a",
    "tags":[
    "mark","sentence","three","words","audience","brand","position",
    "strategy"
@@ -973,7 +973,7 @@
   ]},
   {"file":
    "refresh-or-replace.md",
-   "hash":"3c6d9b1898",
+   "hash":"h3c6d9b1898",
    "tags":[
    "mark","change","refresh","changes","equity","evolve","business",
    "client"
@@ -990,7 +990,7 @@
   ]},
   {"file":
    "responsive-families.md",
-   "hash":"38a0f999a1",
+   "hash":"h38a0f999a1",
    "tags":[
    "forms","symbol","names","compact","small","drops","primary","stacked"
   ],"sections":[
@@ -1008,7 +1008,7 @@
   ]},
   {"file":
    "run-a-refresh-audit.md",
-   "hash":"2ffe49f9f2",
+   "hash":"h2ffe49f9f2",
    "tags":[
    "mark","reason","audit","line","test","decision","list","client"
   ],"sections":[
@@ -1020,7 +1020,7 @@
   ]},
   {"file":
    "semiotics.md",
-   "hash":"d03f03b4f2",
+   "hash":"hd03f03b4f2",
    "tags":[
    "symbols","signs","icons","indexes","read","budget","kinds","learning"
   ],"sections":[
@@ -1036,7 +1036,7 @@
   ]},
   {"file":
    "sketching-method.md",
-   "hash":"2bc72fa80c",
+   "hash":"h2bc72fa80c",
    "tags":[
    "rounds","thumbnails","ideas","sketching","lettering","page","vector",
    "five"
@@ -1053,7 +1053,7 @@
   ]},
   {"file":
    "variants-by-background.md",
-   "hash":"443043f071",
+   "hash":"h443043f071",
    "tags":[
    "dark","ground","colour","variants","file","white","mark","light"
   ],"sections":[
@@ -1073,7 +1073,7 @@
  {"dir":"library/j7","files":[
   {"file":
    "ai-marks.md",
-   "hash":"78395b6d00",
+   "hash":"h78395b6d00",
    "tags":[
    "marks","picture","generated","symbol","letters","client","models",
    "author"
@@ -1087,7 +1087,7 @@
   ]},
   {"file":
    "colour-meaning.md",
-   "hash":"fffe97feca",
+   "hash":"hfffe97feca",
    "tags":[
    "colour","mark","palette","fail","meaning","tests","brand","luminance"
   ],"sections":[
@@ -1100,7 +1100,7 @@
   ]},
   {"file":
    "cultural-review.md",
-   "hash":"bef2964e39",
+   "hash":"hbef2964e39",
    "tags":[
    "mark","readings","colour","final","mirrored","route","reader",
    "review"
@@ -1113,7 +1113,7 @@
   ]},
   {"file":
    "custom-typeface.md",
-   "hash":"5bf6ff037e",
+   "hash":"h5bf6ff037e",
    "tags":[
    "font","lettering","brand","name","face","drawing","needs","custom"
   ],"sections":[
@@ -1125,7 +1125,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"adaacd71cc",
+   "hash":"hadaacd71cc",
    "tags":[
    "mark","here","sources","tests","colour","page","read","rule"
   ],"sections":[
@@ -1138,7 +1138,7 @@
   ]},
   {"file":
    "mockups.md",
-   "hash":"979bc61e01",
+   "hash":"h979bc61e01",
    "tags":[
    "mark","scene","mock-ups","client","fails","really","rendered","route"
   ],"sections":[
@@ -1151,7 +1151,7 @@
   ]},
   {"file":
    "naming-and-tagline-lockups.md",
-   "hash":"faf6cc1509",
+   "hash":"hfaf6cc1509",
    "tags":[
    "names","tagline","lockups","mark","brand","line","word","fail"
   ],"sections":[
@@ -1164,7 +1164,7 @@
   ]},
   {"file":
    "playbook-apply-the-mark.md",
-   "hash":"484bda3086",
+   "hash":"h484bda3086",
    "tags":[
    "lockups","colour","mark","sizes","every","pairs","scenes","sheet"
   ],"sections":[
@@ -1178,7 +1178,7 @@
   ]},
   {"file":
    "playbook-screen-the-mark.md",
-   "hash":"09ad3ac515",
+   "hash":"h09ad3ac515",
    "tags":[
    "name","screen","mark","lens","records","classes","search","dates"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "playbook-set-type-and-colour.md",
-   "hash":"4ad6684bfd",
+   "hash":"h4ad6684bfd",
    "tags":[
    "font","pair","palette","colour","face","type","arabic","mark"
   ],"sections":[
@@ -1208,7 +1208,7 @@
   ]},
   {"file":
    "tools-open-vector.md",
-   "hash":"32adedb5e7",
+   "hash":"h32adedb5e7",
    "tags":[
    "file","here","font","inkscape","open","tools","exports","s8316"
   ],"sections":[
@@ -1221,7 +1221,7 @@
   ]},
   {"file":
    "trade-mark-search.md",
-   "hash":"ebb8878ff0",
+   "hash":"hebb8878ff0",
    "tags":[
    "mark","search","names","words","register","class","s8305","similar"
   ],"sections":[
@@ -1236,7 +1236,7 @@
  {"dir":"library/m15","files":[
   {"file":
    "editable-masters-and-tools.md",
-   "hash":"4fa28ed457",
+   "hash":"h4fa28ed457",
    "tags":[
    "masters","tools","file","exported","here","text","checks","colours"
   ],"sections":[
@@ -1250,7 +1250,7 @@
   ]},
   {"file":
    "gulf-identity-cases.md",
-   "hash":"ba610b50f4",
+   "hash":"hba610b50f4",
    "tags":[
    "client","read","emblems","mark","government","logo","pages","colours"
   ],"sections":[
@@ -1265,7 +1265,7 @@
   ]},
   {"file":
    "identity-history.md",
-   "hash":"c6364438be",
+   "hash":"hc6364438be",
    "tags":[
    "marks","decisions","identity","client","history","precedent","logo",
    "system"
@@ -1280,7 +1280,7 @@
   ]},
   {"file":
    "imagery-direction.md",
-   "hash":"b9aac585e7",
+   "hash":"hb9aac585e7",
    "tags":[
    "pictures","mark","rules","brand","picture","write","direction","five"
   ],"sections":[
@@ -1294,7 +1294,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f7b8cd005f",
+   "hash":"hf7b8cd005f",
    "tags":[
    "masters","pages","sources","checks","here","test","voice","beside"
   ],"sections":[
@@ -1307,7 +1307,7 @@
   ]},
   {"file":
    "playbook-edit-ready-master.md",
-   "hash":"fa7d14dc2e",
+   "hash":"hfa7d14dc2e",
    "tags":[
    "files","master","tool","mark","text","client","fonts","colour"
   ],"sections":[
@@ -1322,7 +1322,7 @@
   ]},
   {"file":
    "playbook-voice-and-image-rules.md",
-   "hash":"efe1beeb89",
+   "hash":"hefe1beeb89",
    "tags":[
    "line","pictures","voice","five","write","read","mark","page"
   ],"sections":[
@@ -1336,7 +1336,7 @@
   ]},
   {"file":
    "verbal-identity.md",
-   "hash":"afaffd3f94",
+   "hash":"hafaffd3f94",
    "tags":[
    "voice","card","brand","lines","words","client","lockup","mark"
   ],"sections":[
@@ -1352,7 +1352,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-and-build.md",
-   "hash":"9add906120",
+   "hash":"he6d0e4f294",
    "tags":[
    "file","signed","done","matrix","build","hash","print","change"
   ],"sections":[
@@ -1371,7 +1371,7 @@
   ]},
   {"file":
    "build-the-routes.md",
-   "hash":"59a122c821",
+   "hash":"h59a122c821",
    "tags":[
    "five","mark","form","arabic","build","drawing","small","done"
   ],"sections":[
@@ -1391,7 +1391,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"1fac794296",
+   "hash":"h1fac794296",
    "tags":[
    "file","client","folder","hand-over","mark","licence","lists","font"
   ],"sections":[
@@ -1411,7 +1411,7 @@
   ]},
   {"file":
    "logo-method.md",
-   "hash":"03bf13042d",
+   "hash":"h03bf13042d",
    "tags":[
    "five","marks","concepts","field","sheet","logo","build","list"
   ],"sections":[
@@ -1431,7 +1431,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"2370a5e4e0",
+   "hash":"h2370a5e4e0",
    "tags":[
    "name","mark","client","brief","signed","list","order","client's"
   ],"sections":[
@@ -1452,7 +1452,7 @@
   ]},
   {"file":
    "present-the-routes.md",
-   "hash":"bfae179bcc",
+   "hash":"hbfae179bcc",
    "tags":[
    "client","route","marks","five","done","page","recommendation",
    "routes"
@@ -1473,7 +1473,7 @@
   ]},
   {"file":
    "read-the-field.md",
-   "hash":"3dcce93002",
+   "hash":"h3dcce93002",
    "tags":[
    "list","marks","read","cliché","field","names","sheet","done"
   ],"sections":[
@@ -1493,7 +1493,7 @@
   ]},
   {"file":
    "release-before-signature.md",
-   "hash":"9c4083faee",
+   "hash":"h9c4083faee",
    "tags":[
    "signature","approver","named","route","done","mark","name","needs"
   ],"sections":[
@@ -1513,7 +1513,7 @@
   ]},
   {"file":
    "run-the-revision-rounds.md",
-   "hash":"69109c869a",
+   "hash":"h69109c869a",
    "tags":[
    "notes","revision","rounds","done","route","test","rule","changed"
   ],"sections":[
@@ -1532,7 +1532,7 @@
   ]},
   {"file":
    "short-guidelines.md",
-   "hash":"2df0e0bede",
+   "hash":"h2df0e0bede",
    "tags":[
    "pages","lines","client","write","colours","fits","guide","mark"
   ],"sections":[
@@ -1551,7 +1551,7 @@
   ]},
   {"file":
    "size-test-sheet.md",
-   "hash":"dad5b0f2e7",
+   "hash":"hdad5b0f2e7",
    "tags":[
    "mark","reading","test","sheet","blur","size","look","render"
   ],"sections":[
@@ -1573,7 +1573,7 @@
   ]},
   {"file":
    "when-a-mark-is-challenged.md",
-   "hash":"0359c171de",
+   "hash":"h0359c171de",
    "tags":[
    "mark","client","client's","date","record","signed","done","idea"
   ],"sections":[
@@ -1595,7 +1595,7 @@
   ]},
   {"file":
    "when-a-step-fails.md",
-   "hash":"c0b9aef205",
+   "hash":"hc0b9aef205",
    "tags":[
    "failure","fails","record","cause","client","done","fits","route"
   ],"sections":[
@@ -1614,7 +1614,7 @@
   ]},
   {"file":
    "write-the-concepts.md",
-   "hash":"1053f553ed",
+   "hash":"h1053f553ed",
    "tags":[
    "defaults","idea","line","concepts","marks","write","pick","five"
   ],"sections":[
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "write-the-usage-guide.md",
-   "hash":"770fe56c4e",
+   "hash":"h770fe56c4e",
    "tags":[
    "part","client","folder","guide","line","page","done","files"
   ],"sections":[
@@ -1652,7 +1652,7 @@
  {"dir":"templates","files":[
   {"file":
    "logo-brief.md",
-   "hash":"c3404bad9b",
+   "hash":"hc3404bad9b",
    "tags":[
    "yyyy-mm-dd","name","arabic","client","mark","check","next","file"
   ],"sections":[
@@ -1660,7 +1660,7 @@
   ]},
   {"file":
    "logo-routes.md",
-   "hash":"bf4b469279",
+   "hash":"hbf4b469279",
    "tags":[
    "routes","yyyy-mm-dd","client","name","built","check","five","items"
   ],"sections":[
@@ -1668,7 +1668,7 @@
   ]},
   {"file":
    "review-logo-test-sheet.md",
-   "hash":"f380e1554a",
+   "hash":"hf380e1554a",
    "tags":[
    "sheet","marks","arabic","dropped","picture","repaired","showed",
    "small"

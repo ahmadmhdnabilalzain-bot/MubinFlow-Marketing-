@@ -34,7 +34,7 @@ const json = (body) => ({ text: JSON.stringify(body), costUsd: 0,
 /** Seats answering by step. `sign`: the director's answers in turn;
  * `fixed`: the specialist's on a mended page; `have`: each side's. */
 const seat = (findings, { sign = [], fixed = [], have = [],
-  proceed = true } = {}) => {
+  proceed = true, leads = [] } = {}) => {
   const calls = [];
   const take = (list, other) => (list.length ? list.shift() : other);
   const q = [[...sign], [...fixed], [...have]];
@@ -59,7 +59,7 @@ const seat = (findings, { sign = [], fixed = [], have = [],
       if (a.step === 'contact-have') {
         return json(take(q[2], { confirmed: true, words: 'I have it' }));
       }
-      return json({ summary: 'Read.', findings });
+      return json({ summary: 'Read.', findings, leads });
     } };
 };
 const NO = { sign: false, why: 'a page was missed' };
@@ -259,3 +259,73 @@ test('a missing summary is asked again, never written by code', async () => {
     ['contact-check', 'contact-check']);
   assert.equal(read(file).contactChecks, undefined);
 });
+
+// The owner's rule of 24 December: the lists gather, the specialist judges.
+test('a page that sells without any listed word passes', async () => {
+  const file = order({ 'en/index.html':
+    '<a href="https://shop.example/x">Shop now</a>',
+  'ar/index.html': '<button>احجز</button>' });
+  assert.deepEqual(deadEnds(builtPages(path.join(path.dirname(file), 'b'))),
+    []);
+  const deps = seat([], [true], [{ page: 'en/index.html', way: 'Shop now' },
+    { page: 'ar/index.html', way: 'احجز' }]);
+  assert.deepEqual(await run(file, deps), { ok: true });
+  assert.match(deps.calls[0].task, /Shop now/);
+});
+
+test('a page with the words and no way to buy or contact fails', async () => {
+  const bare = order({ 'en/index.html': '<p>Order now. Contact us.</p>' });
+  const r = await run(bare, seat([]));
+  assert.deepEqual(r.findings.map((f) => f.page), ['en/index.html']);
+  const nav = order({ 'en/index.html':
+    '<p>Buy today.</p><a href="/about">About</a>' });
+  const said = await run(nav, seat([{ page: 'en/index.html', problem: 'No way',
+    evidence: 'Only About', recommendation: 'Add one', owner:
+    'web-developer' }]));
+  assert.equal(said.ok, false);
+});
+
+test('a page left unanswered is asked again, then nothing passes', async () => {
+  const file = order({ 'en/index.html': '<a href="/about">About</a>' });
+  const deps = seat([]);
+  const r = await run(file, deps);
+  assert.match(r.message, /did not answer for: en\/index\.html/);
+  assert.match(deps.calls[1].task, /left out en\/index\.html/);
+  assert.equal(read(file).contactChecks, undefined);
+});
+
+
+// The owner's rule of 24 December: the lists gather, the specialist judges.
+test('a page that sells without any listed word passes', async () => {
+  const file = order({ 'en/index.html':
+    '<a href="https://shop.example/x">Shop now</a>',
+  'ar/index.html': '<button>احجز</button>' });
+  assert.deepEqual(deadEnds(builtPages(path.join(path.dirname(file), 'b'))),
+    []);
+  const deps = seat([], { leads: [{ page: 'en/index.html', way: 'Shop now' },
+    { page: 'ar/index.html', way: 'احجز' }] });
+  assert.deepEqual(await run(file, deps), { ok: true });
+  assert.match(deps.calls[0].task, /Shop now/);
+});
+
+test('a page with the words and no way to buy or contact fails', async () => {
+  const bare = order({ 'en/index.html': '<p>Order now. Contact us.</p>' });
+  const r = await run(bare, seat([]));
+  assert.deepEqual(r.findings.map((f) => f.page), ['en/index.html']);
+  const nav = order({ 'en/index.html':
+    '<p>Buy today.</p><a href="/about">About</a>' });
+  const said = await run(nav, seat([{ page: 'en/index.html', problem: 'No way',
+    evidence: 'Only About', recommendation: 'Add one', owner:
+    'web-developer' }]));
+  assert.equal(said.ok, false);
+});
+
+test('a page left unanswered is asked again, then nothing passes', async () => {
+  const file = order({ 'en/index.html': '<a href="/about">About</a>' });
+  const deps = seat([]);
+  const r = await run(file, deps);
+  assert.match(r.message, /did not answer for: en\/index\.html/);
+  assert.match(deps.calls[1].task, /left out en\/index\.html/);
+  assert.equal(read(file).contactChecks, undefined);
+});
+
