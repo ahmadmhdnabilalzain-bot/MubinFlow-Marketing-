@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T17:52Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T18:12Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
@@ -44,7 +44,7 @@ JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` f54bedc7; joins
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-5dt: NO AGENT READS THE OLD POOL (brief w-old-pool-cut), 2gGuUdgGoSbJAAd6Tj.
+5dt: NO AGENT READS THE OLD POOL (brief w-old-pool-cut), 2gWqNddtE8CPqP3A4U.
 5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
 2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
 old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service

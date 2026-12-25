@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T17:52Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T18:12Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -28,9 +28,9 @@ is added here the moment it comes.
 ## 2 Task 2: closed loops
 
 - **2.1** Every talk between agents is a loop, never one way
-  `o---` Parts are joining one by one
+  `o---` 6 parts joined since 17:43; checked again on the joined version
 - **2.2** No talk ends without a final confirmation
-  `o---` Five more kinds finished, with their reviewer
+  `----` 48 kinds pass alone; 1 never ended (being mended), 3 unproven
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -45,9 +45,9 @@ is added here the moment it comes.
 - **3.1** No "no usable answer": its cause found and mended
   `----` Being built
 - **3.2** An agent does not disagree with its manager
-  `o---` Shared part written, in review
+  `o---` Written: a question or "I am stopped by", never a no
 - **3.3** The manager has the whole brief and chat history
-  `----` Gap found: some managers saw no brief; being built in
+  `o---` Ads, search, read-back show all; the other places follow
 - **3.4** Managers run on the higher model
   `o---` Opus for decisions is written for all three, in review
 - **3.5** The chat cannot end with something still missing
@@ -55,15 +55,15 @@ is added here the moment it comes.
 - **3.6** Nothing assumed, nothing left to sort out later
   `----` A path that assumed facts was found and is being removed
 - **3.7** Missing: no payment, no link, order on hold
-  `o---` Payment now reads the list; first part written
+  `o---` Payment reads the list; the study fee and old roads go out
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` A decision after the website is signed is being added
+  `o---` A clock step is added where nothing asked the maker again
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
-  `o---` In review; what may be short is 29 rows, none an agent's words
+  `o---` Two places still cut a client's long text; being mended
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
@@ -71,27 +71,27 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` No turn or clock limit ends a run; last rows in work
+  `o---` Turn and clock limits out; reviewer found 5 points, in work
 
 ## 4 What a conversation between agents holds
 
 - **4.1** One list of what every message must hold
   `o---` List written and read by the lead
 - **4.2** No conversation goes in without it
-  `----` Refusing code written, now wired road by road
+  `o---` First road wired and read by the lead; two workers on the rest
 - **4.3** An agent tells its manager all needed to decide
-  `----` In the list, not wired yet
+  `----` Wired on the first road only
 - **4.4** A manager says exactly what changes, and how
-  `----` In the list: where, what is wrong, what it becomes, how
+  `----` Wired on the first road only
 - **4.5** A vague wish ("more luxurious") is not accepted
-  `----` In the list and refused by the code, not wired yet
+  `----` Refused by the code on the first road only
 - **4.6** It holds for every craft and case, not examples
   `----` By kind of message, no trade named; not wired yet
 
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` Reviewer said yes; joining now
+  `oo--` App installs and customer lists found in ads; being taken out
 - **5.2** Letterhead and presentation are in service 2
   `oo--` Reviewed, joining now
 - **5.3** Social media packages of 12 and 24 a month
@@ -112,15 +112,15 @@ is added here the moment it comes.
 - **6.1** Accounts are connected only after payment
   `----` Being built
 - **6.2** One full checklist for each of the five services
-  `o---` About 60 lines added today; being read by hand
+  `o---` Weak answers closed a point; being mended
 - **6.3** Every possible scenario thought of in the list
   `----` 500 invented clients played; harder cases looked for now
 - **6.4** No line closed by a bare yes or no
-  `o---` A yes, a no or "you decide" alone closes no fact
+  `----` "We will see" and "good" still close points; being mended
 - **6.5** Nothing asked of the client after payment
-  `o---` Still asked: website, logo, social, search 0; ads 22 of 100
+  `----` 0 of 100 with a website or pages; 27 to 30 of 30 with nothing
 - **6.6** The agent in the chat has its own browser
-  `o---` Written; safety faults found in review being mended
+  `o---` Written and mended; joined to the chat, not on main
 - **6.7** It studies the website: look, age, services, sector
   `----` Being built
 - **6.8** It opens each social page and reads it
@@ -138,9 +138,9 @@ is added here the moment it comes.
 - **6.14** The same for every service, the logo included
   `----` Being built
 - **6.15** No website yet: a longer brief, the client tells us all
-  `----` Said at 17:35; given to the list, browser and reader
+  `o---` Story lines written; 150 played clients show gaps, in work
 - **6.16** Logical order: logo first, then website, then search
-  `----` Said at 17:40; one table for the chat and the payment
+  `----` One table for the chat and the payment is being built
 
 ## 7 Task 4: an agent for every task
 
@@ -172,7 +172,7 @@ is added here the moment it comes.
 - **8.9** Proof that nothing you asked to remove remains
   `----` Test is being written
 - **8.10** No agent linked to the old knowledge pool, at all
-  `----` Said at 17:46; every link is being listed, then cut
+  `----` Largest link cut (17:58); eight kinds of link found in all
 
 ## 9 How every order is applied
 
