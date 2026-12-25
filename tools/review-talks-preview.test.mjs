@@ -49,6 +49,9 @@ test('a preview held after its remakes goes up to the manager, and '
   const [t] = talksOfConcept(f);
   assert.equal(t.state, 'confirmed');
   assert.equal(t.turns.filter((x) => x.kind === 'again').length, 3);
+  // the writer's turns after the judge holds are its seat's own words
+  assert.ok(t.turns.filter((x) => x.kind === 'answer').at(-1).text
+    .startsWith('Understood.'));
   assert.ok(t.turns.some((x) => x.kind === 'ruling'
     && x.by === 'managing-director'));
 });

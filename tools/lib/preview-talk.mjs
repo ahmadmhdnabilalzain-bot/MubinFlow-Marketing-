@@ -5,8 +5,8 @@
 // and after three rounds the manager above both rules.
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { doorSeats, laterAnswer, settleSoFar, talkFor, talksAt, talksUnder,
-  versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor, talksAt,
+  talksUnder, versionTag } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 
 const JUDGE = 'creative-director';
@@ -18,7 +18,16 @@ const RULING = ' A picture below the floor is never used, whatever you '
 export function previewTalk({ dir, job, concept, ask }) {
   const store = talksAt(path.join(dir, 'talks.json'));
   const root = `${job}/preview-${concept}`;
-  const seats = doorSeats((q) => ask({ ...q, step: 'review' }), RULING);
+  const door = (q) => ask({ ...q, step: 'review' });
+  const seats = doorSeats(door, RULING);
+  // the writer's own words on being told no further picture is made
+  const lastWords = async (refused) => {
+    const { model, system } = await agentSeat(MAKER);
+    return (await door({ channel: 'picture-judge', agent: MAKER, model,
+      system, task: `The creative director holds: ${refused}\nEvent: your `
+        + 'remakes are spent, no further picture is made. Answer in a few '
+        + 'lines.' })).text;
+  };
   const spec = (id, about) => ({ id, channel: 'picture-judge',
     opener: JUDGE, answerer: MAKER, about, save: store.save, ...seats });
   return {
@@ -42,8 +51,7 @@ export function previewTalk({ dir, job, concept, ask }) {
       const refused = had.turns.findLast((x) => ['ask', 'again']
         .includes(x.kind)).text;
       await settle(store.talks, { ...spec(had.id, had.question),
-        again: async () => 'My remakes are spent: no further picture is '
-          + 'made.',
+        again: () => lastWords(refused),
         read: async () => ({ settled: false, words: refused }) });
     },
   };
