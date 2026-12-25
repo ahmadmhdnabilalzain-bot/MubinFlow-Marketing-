@@ -4,7 +4,7 @@
 - Version: v1, 2026-10-22
 - Author: `account-manager`
 - Status: in review
-- Built from: `client-brief` v2, `proposal-draft` v1, `roadmap-90d` v2
+- Built from: `client-brief` v2, `roadmap-90d` v2
 
 ## Request
 

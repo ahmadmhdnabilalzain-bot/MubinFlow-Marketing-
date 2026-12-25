@@ -16,11 +16,10 @@ heading.
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `creative-brief` v<n>, `creative-direction` v<n>,
-  `brand-guidelines` v<n> (all three required); `copy-deliverable` v<n>
-  (required when the asset carries copy); `video-brief` v<n> (required
-  when the asset is a video or a video cover); also `review-decision`,
-  `paid-media-plan`, `landing-page-spec`, `cro-audit`, `lifecycle-map`,
-  `content-calendar` v<n> where used
+  `brand-guidelines` v<n> (all three required), `copy-deliverable` v<n>
+  (required when the asset carries copy), `video-brief` v<n> (required when the
+  asset is a video or a video cover), also `review-decision`, `paid-media-plan`,
+  `cro-audit`, `content-calendar` v<n> where used
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
   ("Not known:" and when expected until given; left out when the

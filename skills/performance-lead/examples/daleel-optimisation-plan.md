@@ -4,8 +4,8 @@
 - Version: v3, 2026-08-21
 - Author: `performance-lead`
 - Status: draft
-- Built from: `performance-report` v21, `lifecycle-report` v2,
-  `paid-report` v3, `ranking-report` v2, `budget-allocation` v2
+- Built from: `performance-report` v21, `paid-report` v3, `ranking-report` v2,
+  `budget-allocation` v2
 
 Template: [optimisation-plan](../templates/optimisation-plan.md).
 

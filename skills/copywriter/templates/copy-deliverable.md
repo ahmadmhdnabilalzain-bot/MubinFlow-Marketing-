@@ -16,11 +16,10 @@ releases itself.
 - Author: `copywriter`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `brand-guidelines` v<n>, `creative-brief` v<n>,
-  `creative-direction` v<n>; also
-  useful, each with its version: `content-calendar`, `keyword-map`,
-  `landing-page-spec`, `lifecycle-map`, `research-dossier`,
-  `content-pillars`, `brand-guidelines`, `video-brief`,
-  `paid-media-plan`; other material in plain words after the ids
+  `creative-direction` v<n>, also useful, each with its version:
+  `content-calendar`, `keyword-map`, `research-dossier`, `content-pillars`,
+  `brand-guidelines`, `video-brief`, `paid-media-plan`, other material in plain
+  words after the ids
 - Reviews: `arabic-editor`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `creative-director`, <YYYY-MM-DD> or Not known: how found
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>;

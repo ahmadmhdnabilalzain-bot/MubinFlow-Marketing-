@@ -16,7 +16,7 @@ Process: [QBR](qbr.md).
 - Quarter: Q<n> YYYY
 - Author: `account-manager`
 - Status: draft | in review | signed off | sent
-- Built from: `client-report` v<n>, `account-plan` v<n>
+- Built from: `client-report` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 
 ## Decisions needed

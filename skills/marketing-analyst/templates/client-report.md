@@ -15,7 +15,7 @@ Analyst never sends it to the client. Playbook:
   superseded
 - Period: <month, YYYY-MM, or the content period's dates>
 - Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
-  `lifecycle-report` v<n>, `social-report` v<n>
+  `social-report` v<n>
 - Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>

@@ -5,8 +5,7 @@
 - Author: `marketing-analyst`
 - Status: signed off
 - Period: 2027-02
-- Built from: `performance-report` v4, `paid-report` v1,
-  `lifecycle-report` v1; the February post log
+- Built from: `performance-report` v4, `paid-report` v1, the February post log
 - Sign-off: `performance-lead`, 2027-03-05
 
 ## Tests

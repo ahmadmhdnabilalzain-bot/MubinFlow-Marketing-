@@ -15,8 +15,8 @@ than leave a field empty. Event rows answer the rows of the
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `landing-page-spec` v<n>, `copy-deliverable` v<n>,
-  `design-deliverable` v<n>, `measurement-plan` v<n>
+- Built from: `copy-deliverable` v<n>, `design-deliverable` v<n>,
+  `measurement-plan` v<n>
 - Reviews: `cro-specialist`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>

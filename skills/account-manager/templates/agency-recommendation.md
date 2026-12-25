@@ -20,12 +20,10 @@ by the client: plain words. No result is guaranteed.
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: `client-brief` v<n>; `research-dossier` v<n>;
-  `assessment-social` v<n>; `assessment-copy` v<n>;
-  `assessment-design` v<n>; `assessment-arabic` v<n>;
-  `assessment-search` v<n>; `assessment-paid` v<n>;
-  `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
-  `assessment-website` v<n>
+- Built from: `client-brief` v<n>, `research-dossier` v<n>, `assessment-social`
+  v<n>, `assessment-copy` v<n>, `assessment-design` v<n>, `assessment-arabic`
+  v<n>, `assessment-search` v<n>, `assessment-paid` v<n>, `assessment-website`
+  v<n>
 - Reviews: `marketing-strategist`: agree | change | object, <date>
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 - Client choice: <name and role>, <YYYY-MM-DD>, "Package chosen: 16 | 30 |

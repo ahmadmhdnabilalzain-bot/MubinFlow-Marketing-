@@ -13,9 +13,8 @@ Example: [Daleel plan](../examples/daleel-project-plan.md).
 - Version: v<n> (a whole number), YYYY-MM-DD
 - Author: `project-manager`
 - Status: draft | in review | changes requested | signed off | superseded
-- Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>,
-  `content-pillars` v<n>, `client-brief` v<n>, `onboarding-pack` v<n>,
-  `resource-confirmation` v<n>
+- Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>, `content-pillars`
+  v<n>, `client-brief` v<n>, `onboarding-pack` v<n>
 - Sign-off: `operations-manager`, YYYY-MM-DD
 
 ## Objective and commitments

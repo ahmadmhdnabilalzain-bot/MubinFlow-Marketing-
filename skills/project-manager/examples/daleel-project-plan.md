@@ -4,9 +4,8 @@
 - Version: v1, 2027-01-08
 - Author: `project-manager`
 - Status: signed off
-- Built from: `roadmap-90d` v1, `marketing-strategy` v1,
-  `content-pillars` v1, `client-brief` v1, `onboarding-pack` v1,
-  `resource-confirmation` v1
+- Built from: `roadmap-90d` v1, `marketing-strategy` v1, `content-pillars` v1,
+  `client-brief` v1, `onboarding-pack` v1
 - Sign-off: `operations-manager`, 2027-01-08
 
 ## Objective and commitments

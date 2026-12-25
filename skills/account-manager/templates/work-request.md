@@ -12,7 +12,7 @@ is in [Brief standard](../checklists/brief-standard.md). Process:
 - Version: v<n>, YYYY-MM-DD
 - Author: `account-manager`
 - Status: draft | in review | changes requested | superseded
-- Built from: `client-brief` v<n>, `proposal-draft` v<n>, `roadmap-90d` v<n>
+- Built from: `client-brief` v<n>, `roadmap-90d` v<n>
 
 ## Request
 Sender (name and role); date (YYYY-MM-DD); channel; then the client's words,

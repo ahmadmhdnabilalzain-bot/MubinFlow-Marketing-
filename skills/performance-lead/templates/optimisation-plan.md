@@ -13,8 +13,8 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 - Version: v<n>, YYYY-MM-DD (one per week)
 - Author: `performance-lead`
 - Status: draft | superseded
-- Built from: `performance-report` v<n>, `lifecycle-report` v<n>,
-  `paid-report` v<n>, `ranking-report` v<n>, `budget-allocation` v<n>
+- Built from: `performance-report` v<n>, `paid-report` v<n>, `ranking-report`
+  v<n>, `budget-allocation` v<n>
 
 ## Week and verdict
 - Week: start and end dates (YYYY-MM-DD), UAE time.
