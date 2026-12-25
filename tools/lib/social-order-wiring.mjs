@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { askSenior } from './second-read.mjs';
-import { talkSeat } from './approval-seats.mjs';
+import { talkSeat as askTalk } from './approval-seats.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
@@ -82,12 +82,15 @@ export async function socialOrderWiring({ records, profile = records, model,
     'packages/worker-service/src/social-order-store.ts');
   const { sdkSession, doorSession, runnerSocialAgents,
     runnerPositioningResearch } = await import(runner);
+  // through the knowledge door: the host's own session, else the real
+  // one, written so that the cache scan can see the door around it
+  const atDoor = (estimateUsd) => (own
+    ? doorSession(own, { model, estimateUsd })
+    : doorSession(sdkSession(), { model, estimateUsd }));
   const { recordsPorts } = await import(store);
-  const door = (o) => (own ? doorSession(own, o)
-    : doorSession(sdkSession(), o));
   // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: door({ model, estimateUsd: 0.12 }),
+    session: atDoor(0.12),
     model, limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
@@ -112,7 +115,7 @@ export async function socialOrderWiring({ records, profile = records, model,
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root, model,
-    session: door({ model, estimateUsd: 0.3 }),
+    session: atDoor(0.3),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined
@@ -139,7 +142,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
-    secondRead: askSenior, talkAsk: talkSeat,
+    secondRead: askSenior, talkAsk: askTalk,
     root: path.resolve(import.meta.dirname, '../..'),
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,

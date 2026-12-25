@@ -1,5 +1,6 @@
 // Runs the seat cases of tools/social-order-seams.test.mjs under tsx
 // (the seams import TypeScript) and prints the counts as JSON.
+import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,7 +30,8 @@ function run({ failFirst }) {
       return { ...p, caption: { en: 'Bread, ready by 3 pm.',
         ar: p.caption.ar } }; },
     revise: async (_b, p) => p };
-  const seams = socialSeams({ arabicGate: standInArabic, pictures,
+  const seams = socialSeams({ talkAsk: standInTalk, pictures,
+  arabicGate: standInArabic,
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en', 'ar'],
@@ -55,7 +57,8 @@ const gated = {};
 for (const [name, agents] of [['write', { write: async () => [bad] }],
   ['repair', { repair: async () => bad }],
   ['revise', { revise: async () => bad }]]) {
-  const seams = socialSeams({ arabicGate: standInArabic, pictures,
+  const seams = socialSeams({ talkAsk: standInTalk, pictures,
+  arabicGate: standInArabic,
   agents: { seat: async () => ({ ok: true }),
     ...agents }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
@@ -67,7 +70,8 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     .catch(() => null);
   if (name === 'write') { gated.write = ok.ok === false
     && /4sv/.test(ok.message); continue; }
-  const base1 = (await (socialSeams({ arabicGate: standInArabic, pictures,
+  const base1 = (await (socialSeams({ talkAsk: standInTalk, pictures,
+  arabicGate: standInArabic,
   agents: { write: async () => [post],
     seat: async () => ({ ok: true }) }, base, platform: 'instagram',
   jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
@@ -84,7 +88,8 @@ out.gated = gated;
 {
   const tags = { ...post, hashtags: ['#followforfollow'] };
   let fixed = 0;
-  const mk = (repair) => socialSeams({ arabicGate: standInArabic, pictures,
+  const mk = (repair) => socialSeams({ talkAsk: standInTalk, pictures,
+  arabicGate: standInArabic,
   agents: { write: async () => [tags],
     seat: async () => ({ ok: true }), repair }, base, hashtags: true,
   platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
