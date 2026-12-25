@@ -25,12 +25,9 @@ export function serviceOf(s: string | undefined) {
   return hit ?? "bad";
 }
 
-/** An order at a job's one full price (LEDGER 4re): one line, the
- * credit held to the new total. */
+/** An order at a job's one full price (LEDGER 4re): one line. */
 export function atJobPrice(o: Order, netFils: number): Order {
-  const priced: Order = { ...o, lines: [{ kind: "service",
+  return { ...o, lines: [{ kind: "service",
     description: `Your ${o.service}, full price`, quantity: 1,
     unitFils: netFils, netFils }], netFils, grossFils: netFils };
-  return { ...priced, creditFils: Math.min(o.creditFils,
-    priced.grossFils) };
 }

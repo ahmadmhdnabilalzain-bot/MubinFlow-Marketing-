@@ -106,8 +106,10 @@ function aheadOf(order, step) {
   const at = seq.indexOf(step);
   const out = (at < 0 ? [] : seq.slice(at + 1))
     .filter((s) => s !== 'launch' || order.ownSite);
-  return order.motion?.motion === 'live-3d'
-    ? out.filter((s) => s !== 'website-motion') : out;
+  // a choice already made is no step ahead
+  const skip = [...(motionOf(order) ? ['website-motion-choice'] : []),
+    ...(order.motion?.motion === 'live-3d' ? ['website-motion'] : [])];
+  return out.filter((s) => !skip.includes(s));
 }
 const sequenceOf = (order) => (onCardPath(order) ? cardSequence(order)
   : SEQUENCE);

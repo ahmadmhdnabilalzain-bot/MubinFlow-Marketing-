@@ -1,5 +1,7 @@
 export { serviceIds, storedServices } from "./pack-scope";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
+export { quietWatch } from "./quiet";
+export { longWatch, type LongRun } from "./long-run";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";

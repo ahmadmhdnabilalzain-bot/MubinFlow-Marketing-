@@ -21,18 +21,36 @@ const FIELDS = JSON.parse(fs.readFileSync(
   path.join(root, 'org', 'intake-fields.json'), 'utf8'));
 export const INTAKE_FIELDS = FIELDS;
 
-/** The question set of a service, or null when it has none. */
+const rawSet = (name) => JSON.parse(fs.readFileSync(
+  path.join(root, 'org', 'intake', `${name}.json`), 'utf8'));
+const shared = (name) => (name === 'every'
+  ? ['every-company', 'every-order'] : [name]);
+
+/** The question set of a service with the lines it shares (`with`),
+ * merged by id as the contract merges them; null when it has none. */
 export function intakeSet(service) {
   const f = path.join(root, 'org', 'intake', `${service}.json`);
   if (!/^[a-z-]+$/.test(String(service)) || !fs.existsSync(f)) return null;
-  return JSON.parse(fs.readFileSync(f, 'utf8'));
+  const own = rawSet(service);
+  const by = new Map();
+  const home = new Map();
+  const names = [...(own.with ?? []).flatMap(shared), service];
+  for (const st of names.flatMap((n) => rawSet(n).stages)) {
+    for (const q of st.questions) {
+      if (!home.has(q.id)) home.set(q.id, st.id);
+      by.set(q.id, { ...by.get(q.id), ...q });
+    }
+  }
+  return { ...own, stages: own.stages.map((st) => ({ ...st, questions:
+    [...by.values()].filter((q) => home.get(q.id) === st.id) })) };
 }
 
 /** The answers a set requires: each required question's field and the
- * fields it also fills. */
+ * fields it also fills. A line its own rule may leave out is held by
+ * the chat, which reads the answers; here only its sector is read. */
 export function requiredFields(set, sector) {
-  return set.stages.flatMap((s) => s.questions).filter((q) =>
-    (q.required || q.requiredFor?.includes(sector)) && q.field)
+  return set.stages.flatMap((s) => s.questions).filter((q) => q.field
+    && (q.requiredFor?.includes(sector) || (q.required && !q.skipIf)))
     .flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
 }
 

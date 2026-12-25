@@ -114,7 +114,7 @@ describe("4qx: paid only by the signed event", () => {
       await payByEvent(w, client, order.id);
       const p = await w.book.order(client, order.id);
       expect(p?.state).toBe("paid");
-      expect(p!.grossFils - p!.creditFils).toBe(250_000);
+      expect(p!.grossFils).toBe(250_000);
     });
   it("an event with a wrong signature pays nothing", async () => {
     const w = world({ prices: PRICES });

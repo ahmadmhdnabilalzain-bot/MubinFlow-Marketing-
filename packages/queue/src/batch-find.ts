@@ -63,10 +63,11 @@ async function look(e: FindEnv, signal: AbortSignal, custom: string,
 }
 
 export async function earlierBatch(e: FindEnv, signal: AbortSignal,
-  custom: string, intentAt: number): Promise<Found> {
+  custom: string, intentAt: number, alive: () => void): Promise<Found> {
   for (let n = 0; n < e.looks && !signal.aborted; n++) {
     const got = await look(e, signal, custom, intentAt - SKEW_MS);
     if (got !== "wait") return got;
+    alive();
     await e.sleep(e.everyMs);
   }
   return "unknown";

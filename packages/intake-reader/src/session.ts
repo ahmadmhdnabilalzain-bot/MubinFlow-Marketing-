@@ -3,6 +3,7 @@
 // the file needs, so no page is left out for its number. Nothing here
 // throws; what cannot be done is said, page by page, so the text can
 // say what was left out.
+import { quietWatch } from "@payroll/marketing-runner";
 import { questionOf, readAnswer, SYSTEM } from "./answer";
 import { keepFields } from "./fields";
 import type {
@@ -21,14 +22,18 @@ const FIELDED = new Set(["licence", "profile", "other"]);
  * model reads comfortably at once; more goes in further questions. */
 const TEXT_PER_QUESTION = 200_000;
 
-function limited<T>(ms: number, run: (s: AbortSignal) => Promise<T>) {
+/** A question with no sign of life is given up; there is no other
+ * clock on a question or on the file. */
+function watched<T>(run: (s: AbortSignal) =>
+  Promise<T>) {
   const ctl = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const stop = new Promise<never>((_, no) => {
-    timer = setTimeout(() => { ctl.abort(); no(new Error("time")); }, ms);
+  let dead!: (why: Error) => void;
+  const silent = new Promise<never>((_, no) => { dead = no; });
+  const quiet = quietWatch({ maxSeconds: 0 }, (why) => {
+    ctl.abort();
+    dead(new Error(why));
   });
-  return Promise.race([run(ctl.signal), stop]).finally(
-    () => clearTimeout(timer));
+  return Promise.race([run(ctl.signal), silent]).finally(quiet.done);
 }
 
 /** One question: the taken pages given, the picture pages to copy. */
@@ -69,16 +74,15 @@ async function call(
   see: See, ask: Ask, lim: ReaderLimits, out: Seen,
 ): Promise<SeeReply | null> {
   try {
-    const r = await limited(lim.maxSeconds * 1000, (signal) => see({
+    const r = await watched((signal) => see({
       system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros,
       prompt: questionOf([...ask.given, ...ask.send]),
       parts: ask.send.flatMap(partsOf) }));
     out.costMicros += r.costMicros;
     out.model = r.model;
     return r;
-  } catch (e) {
-    const why = (e as Error).message === "time" ? "time limit"
-      : "the model did not answer";
+  } catch {
+    const why = "the model did not answer";
     fail(out, ask.send, why);
     out.notes.push(why);
     return null;
@@ -115,7 +119,7 @@ function fieldsOf(
 /** Sees the picture pages and lists fields; records what it cost. */
 export async function seePages(
   see: See | undefined, pages: readonly PagePlan[], purpose: string,
-  lim: ReaderLimits, now: () => number = Date.now,
+  lim: ReaderLimits,
 ): Promise<Seen> {
   const out: Seen = { seen: new Map(), failed: new Map(), fields: [],
     model: null, costMicros: 0, notes: [] };
@@ -125,9 +129,7 @@ export async function seePages(
   }
   const fielded = FIELDED.has(purpose);
   const found: Field[] = [];
-  const until = now() + lim.maxFileSeconds * 1000;
   for (const ask of asksOf(pages, fielded, lim.pagesPerQuestion)) {
-    if (now() > until) { fail(out, ask.send, "time limit"); continue; }
     const reply = await call(see, ask, lim, out);
     if (reply) found.push(...settle(reply, ask, out));
   }

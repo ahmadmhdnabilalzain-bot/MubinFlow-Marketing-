@@ -99,7 +99,7 @@ describe("an upgrade (the site is surveyed)", () => {
     expect(st.study?.read).toBe(true);
     expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
       .toBe(true);
-    expect(rig.seen[2]!.siteFacts.map((f) => f.id)).toContain("text-plan");
+    expect(rig.seen[2]!.siteLogo).toBeDefined();
     await rig.chat.confirm(CLIENT, "Confirmed");
     const h = await rig.chat.handOver(CLIENT);
     expect(h.ok && h.signed.websiteStudy).toMatchObject({ read: true,
@@ -312,7 +312,7 @@ describe("the brand source (LEDGER 4lu)", () => {
 });
 
 describe("the reviewer's list and the length of a turn", () => {
-  it("keeps at most three blocking gaps and a later list that does "
+  it("keeps every blocking gap and a later list that does "
     + "not block", async () => {
     const rig = await chatRig([ask("x"), () => fin, () => ({
       say: "One thing.", brief: BRIEF }), () => ({ ...fin,
@@ -323,7 +323,7 @@ describe("the reviewer's list and the length of a turn", () => {
     await rig.chat.start(OPEN);
     await rig.chat.reply(CLIENT, "all");
     const rev = rig.seen.at(-1)!.state.review!;
-    expect(rev.gaps).toHaveLength(3);
+    expect(rev.gaps).toHaveLength(4);
     expect(rev.later).toEqual(["e"]);
     const r = await rig.chat.reply(CLIENT, "ok");
     expect(r.ok && r.state.review?.later).toEqual(["nice photos"]);
@@ -407,8 +407,7 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
       const r = await rig.chat.reply(CLIENT, SITE);
       expect(r.ok && r.state.study).toMatchObject({ logoFound: "yes",
         logoUrl: `${SITE}logo.svg` });
-      expect(rig.seen.at(-1)!.siteFacts.find((f) => f.id === "logo")!.fact)
-        .toMatch(/logo.svg/);
+      expect(rig.seen.at(-1)!.siteLogo).toBe("yes");
     });
   it("lets an upgrade have brand none only when the survey looked and "
     + "found no logo AND the client said so in the chat", async () => {

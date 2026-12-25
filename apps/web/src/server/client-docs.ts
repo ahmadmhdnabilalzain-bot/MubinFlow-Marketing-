@@ -89,7 +89,7 @@ export async function askChange(seat: Seat, client: string,
 Promise<Out> {
   const file = await owned(seat, client);
   if (!file) return { ok: false, code: "not-ready" };
-  if (tooLong(note, "docNote")) return { ok: false, code: "too-long" };
+  if (tooLong(note)) return { ok: false, code: "too-long" };
   const card = marketingCardRefusal(note);
   if (card) return { ok: false, code: card.code };
   if (note.trim()) await noteComment(client, { words: note.trim(),

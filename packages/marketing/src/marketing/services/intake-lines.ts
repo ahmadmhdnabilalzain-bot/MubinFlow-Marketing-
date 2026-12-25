@@ -9,12 +9,25 @@ import {
 import {
   MARKETING_YES_WORDS, marketingIntakeFieldsFor, marketingIntakeSet,
 } from "./intake-chat-sets";
+import {
+  marketingPathWords, marketingSaysNone, marketingServiceWaits,
+} from "./service-order";
+
+/** A line that a "none" cannot close: the service needs the thing. */
+export type MarketingIntakeAsked = MarketingIntakeQuestion
+  & { waitsFor?: string };
+
+const NOTHING = { logo: false, site: false };
 
 /** The line that records `field`, or none. */
-export const marketingIntakeLine = (service: MarketingIntakeService,
-  field: string): MarketingIntakeQuestion | undefined =>
-  marketingIntakeSet(service).stages.flatMap((s) => s.questions)
-    .find((q) => q.field === field);
+export function marketingIntakeLine(service: MarketingIntakeService,
+  field: string): MarketingIntakeAsked | undefined {
+  const q = marketingIntakeSet(service).stages.flatMap((s) => s.questions)
+    .find((x) => x.field === field);
+  return q && field === "logoFiles"
+    && marketingServiceWaits(service, NOTHING).includes("logo")
+    ? { ...q, waitsFor: service } : q;
+}
 
 const bare = (s: string) => s.normalize("NFC").toLowerCase()
   .replace(/[\s.!,?\u061b\u060c]+$/g, "").trim();
@@ -33,9 +46,14 @@ const DECIDE = new RegExp("\\b(you (can |may )?decide|up to you|your "
 const REFUSE = /^((i|we) )?(refuse|won't|will not)\b/;
 
 /** Why this answer does not close the line; nothing when it does. */
-export function marketingLineRefusal(q: MarketingIntakeQuestion,
+export function marketingLineRefusal(q: MarketingIntakeAsked,
   value: string): string | undefined {
   const v = bare(value);
+  if (q.waitsFor !== undefined && marketingSaysNone("logo", v)) {
+    return `"${q.field}" stays open. ${marketingPathWords([q.waitsFor],
+      NOTHING)} Tell the client this in plain words, keep every answer `
+      + "they have given, and start the logo questions now";
+  }
   if (!/[\p{L}\p{N}]/u.test(v)) return `"${q.field}" has no answer in it`;
   if (LATER.test(v)) {
     return `"${q.field}" stays open: the client will say later, and the `
@@ -52,6 +70,15 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
       + "why it is needed";
   }
   const yes = MARKETING_YES_WORDS.map(bare).includes(v) || YES.test(v);
+  const dashed = v.replace(/\s+/g, "-");
+  if (q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1) {
+    return `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
+      + "recommend and why, and record their pick";
+  }
+  if (v.split(/\s+/).length < (q.minWords ?? 0)) {
+    return `"${q.field}" needs the whole story: ask deeper until a `
+      + "stranger could write that page from it";
+  }
   if (q.answer === "fact" && (yes || NO.includes(v))) {
     return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
@@ -72,6 +99,9 @@ export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   }
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
+  if ("address" in rule) {
+    return /[\p{L}\p{N}-]\.\p{L}{2,}/u.test(at.value);
+  }
   // "no Arabic" names what they do not take
   const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");
   if (rule.is !== undefined) return v.startsWith(rule.is);

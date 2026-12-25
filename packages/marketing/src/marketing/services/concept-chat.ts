@@ -58,7 +58,6 @@ export type MarketingConceptChatDeps = { ports: Ports;
   heard?: boolean; };
 type Answer = MarketingAnswer<{ say: string; adjustment?: number },
   string>;
-const MAX_CHANGE = 600;
 const ASKS = /[?؟]/;
 
 /** Why the code refuses a turn; null when it stands. */
@@ -73,10 +72,8 @@ function judge(t: MarketingConceptAgentTurn,
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
-    const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
-    if (change === "" || change.length > MAX_CHANGE) {
-      return `the change is 1 to ${MAX_CHANGE} characters`;
-    }
+    const change = marketingChatClean(t.request.change);
+    if (change === "") return "the change is empty";
     if (!shown.some((c) => c.id === t.request?.concept)) {
       return "name the concept by one of the ids shown: an adjustment "
         + "is of one concept the client has seen";
@@ -159,10 +156,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     const version = had.ok ? had.version : null;
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,
-      { client: client, own: `concepts, job ${job}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: client, own: `concepts, job ${job}` });
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         turns: st.turns.map((x) => ({ from: x.from,
@@ -203,7 +197,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       delete (next as { pending?: unknown }).pending;
     } else if (t.request !== undefined) {
       next.pending = { concept: t.request.concept, at,
-        change: marketingChatClean(t.request.change, MAX_CHANGE) };
+        change: marketingChatClean(t.request.change) };
     }
     const w = await save(next, version);
     return w ?? marketingOk({ say, ...(n ? { adjustment: n } : {}) });

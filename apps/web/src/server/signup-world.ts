@@ -9,8 +9,8 @@ import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
-  mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
-  showAed, storeBook, storeListMissing, storeStudyFee, storeTiers,
+  priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
+  showAed, storeBook, storeListMissing, storeTiers,
   studyProgress,
   tierLinesFrom, uaeDay, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
@@ -82,7 +82,6 @@ async function open(k: HostKit) {
   scripted.port), env);
   const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
-  const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
@@ -94,7 +93,7 @@ async function open(k: HostKit) {
     .checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
-    tiers: tiersOf(k, now), studyFee, prices,
+    tiers: tiersOf(k, now), prices,
     listMissing: storeListMissing(k.ports.store),
     paymentsOn: () => paymentsOn(),
     ...holds });
@@ -133,11 +132,6 @@ async function open(k: HostKit) {
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
       uaeDay(now())),
-    /** The study fee in fils (null: none) and whether the study of
-     * a client may start. */
-    studyFee,
-    study: async (client: string) =>
-      mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,

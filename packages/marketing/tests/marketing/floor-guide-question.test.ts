@@ -5,7 +5,6 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_COUNCIL_PREFACE as PREFACE,
-  MARKETING_COUNCIL_TASK_MAX as TASK_MAX,
   marketingCouncilQuestionAt as questionAt,
 } from "../../src/marketing";
 import {
@@ -22,6 +21,8 @@ function taskLength(prompt: string): number {
   return `${PREFACE}\n\n${prompt.slice(at)}`.length;
 }
 
+/** What the council's prompts aim to fit in. */
+const TASK_MAX = 2000;
 describe("the question of every floor prompt fits a seat's task", () => {
   const s = studyOf(floorRoot());
   const sites = s.sites;

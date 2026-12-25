@@ -22,6 +22,8 @@ import { heldStart }
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
 } from "./types";
+import { costOf, priceOf } from "./budget";
+import { quietWatch, toolGuard } from "./quiet";
 
 const SERVER = "agent";
 const NATIVE = { web_search: "WebSearch", web_fetch: "WebFetch" } as const;
@@ -92,7 +94,8 @@ export function keyOf(name: string, input: unknown): string {
   return `${name}\u0000${JSON.stringify(sort(input ?? {}))}`;
 }
 
-function options(r: SessionRequest, seen: string[]): Options {
+function options(r: SessionRequest, seen: string[],
+  cwd: string): Options {
   const server = { type: "sdk" as const, name: SERVER,
     instance: toolServer(r, seen) };
   const ctl = new AbortController();
@@ -100,14 +103,15 @@ function options(r: SessionRequest, seen: string[]): Options {
   // a chat turn given up on ends the model's process too (5bz)
   onStop(() => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
-  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
-    path.join(tmpdir(), "runner-")), tools: nat,
+  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd,
+  tools: nat,
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
-  permissionMode: "dontAsk", settingSources: [], persistSession: false,
+  // kept in the run's own temporary home, so a silent call can be taken
+  // up from the turns already paid; removed with the home
+  permissionMode: "dontAsk", settingSources: [], persistSession: true,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
-  maxTurns: r.limits.maxTurns,
-  // no money limit on a Claude run (LEDGER 4ui)
+  // no turn limit, and no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -146,6 +150,10 @@ export class Follow {
     const u = msg["message"]?.usage as Record<string, number> | undefined;
     this.paid.set(id, { ...usageOf(u), inputTokens:
       (u?.["input_tokens"] ?? 0) + (u?.["cache_creation_input_tokens"] ?? 0) });
+    return this.total();
+  }
+
+  total(): RunUsage {
     const all = [...this.paid.values()];
     const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + (x[k] ?? 0), 0);
     return { inputTokens: sum("inputTokens"),
@@ -194,9 +202,7 @@ export class Follow {
 
   result(msg: Msg): void {
     const sub = msg["subtype"] as string;
-    const reason = sub === "success" ? "finished"
-      : sub === "error_max_turns" ? "max-turns"
-        : "error";
+    const reason = sub === "success" ? "finished" : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),
@@ -205,7 +211,55 @@ export class Follow {
   }
 }
 
-/** A model session over the Claude Agent SDK. */
+/** What a session taken up again is told. */
+const GO_ON = "The connection went silent. Go on from where you were; "
+  + "do not repeat a tool call that was already answered.";
+
+/** One connection to the model, read to its end. "silent": it gave no
+ * sign of life and was given up; `kept.id` names the turns to take up. */
+async function connect(r: SessionRequest, f: Follow, seen: string[],
+  kept: { id?: string; cwd: string }, env: Record<string, string>,
+  exe?: string): Promise<"done" | "silent"> {
+  const ctl = new AbortController();
+  let silent = false;
+  const quiet = quietWatch(r.limits, () => { silent = true; ctl.abort(); });
+  // our own tool's work is not the model's silence
+  const mine = { ...r, signal: AbortSignal.any([r.signal, ctl.signal]),
+    dispatch: (n: string, i: unknown) =>
+      quiet.during(() => r.dispatch(n, i)) };
+  const again = kept.id !== undefined && f.turns > 0;
+  const q = query({ prompt: again ? GO_ON : promptOf(r), options: {
+    ...options(mine, seen, kept.cwd), env,
+    ...(again ? { resume: kept.id } : {}),
+    ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
+    ...heldStart(exe, env) } });
+  const beat = turnBeat();
+  try {
+    for await (const m of q) {
+      beat();
+      quiet.heard();
+      const t = (m as Msg)["type"];
+      if (t === "assistant") {
+        r.started?.();
+        f.assistant(m as Msg);
+      } else if (t === "user") f.user(m as Msg);
+      else if (t === "result") f.result(m as Msg);
+      else if (t === "system" && (m as Msg)["subtype"] === "init") {
+        kept.id = (m as Msg)["session_id"] ?? kept.id;
+        f.init(m as Msg);
+      }
+    }
+  } catch (e) {
+    if (!silent) {
+      f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
+        error: e instanceof Error ? e.message : "failed" };
+    }
+  } finally { quiet.done(); }
+  return silent && !r.signal.aborted ? "silent" : "done";
+}
+
+/** A model session over the Claude Agent SDK. A silent call is asked
+ * again from the turns already kept, never from the start. */
 export function sdkSession(exe?: string,
   extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
@@ -215,34 +269,24 @@ export function sdkSession(exe?: string,
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
-      ...PIN_ENV });
-    const o = options(r, seen);
-    const q = query({ prompt: promptOf(r), options: {
-      ...o, env,
-      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
-      ...heldStart(exe, env) } });
-    const beat = turnBeat();
-    try {
-      for await (const m of q) {
-        beat();
-        const t = (m as Msg)["type"];
-        if (t === "assistant") {
-          r.started?.();
-          f.assistant(m as Msg);
-        }
-        else if (t === "user") f.user(m as Msg);
-        else if (t === "result") f.result(m as Msg);
-        else if (t === "system" && (m as Msg)["subtype"] === "init") {
-          f.init(m as Msg);
-        }
-      }
-    } catch (e) {
-      f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
-        error: e instanceof Error ? e.message : "failed" };
+      ...PIN_ENV }) as Record<string, string>;
+    const kept = { cwd: mkdtempSync(path.join(tmpdir(), "runner-")) };
+    // one guard for every connection: a resumed one finds the calls
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
+    let again = false;
+    while (await connect(own, f, seen, kept, env, exe) === "silent") {
+      again = true;
+      r.emit({ kind: "waiting" });
     }
-    for (const d of [home, o.cwd!]) {
+    for (const d of [home, kept.cwd]) {
       rmSync(d, { recursive: true, force: true });
     }
-    return f.end;
+    // every connection's turns count, not only the last one's
+    if (!again) return f.end;
+    // the money too: priced from the turns kept (unverified live)
+    const usage = f.total();
+    return { ...f.end, turns: f.turns, usage,
+      cacheWriteTokens: usage.cacheWriteTokens ?? 0,
+      costMicros: costOf(priceOf(r.model), usage) };
   } };
 }

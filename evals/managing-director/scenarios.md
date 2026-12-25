@@ -6,7 +6,7 @@ pack. Fictional clients and figures.
 ## Scenario 1: price a retainer
 
 A dermatology clinic (Sahaab Skin Clinic) wants a retainer covering
-paid media management, 8 short videos a month, monthly reporting and
+paid ads management, 8 short videos a month, monthly reporting and
 Arabic and English copy. Media budget AED 25,000 a month. Their
 operations manager says the other agency charges AED 7,500 a month in
 total. The Project Manager's dated sheet for the exact package

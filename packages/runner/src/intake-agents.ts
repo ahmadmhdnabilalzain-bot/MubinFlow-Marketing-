@@ -13,6 +13,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
+import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -77,6 +78,10 @@ const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
   floor: z.array(z.object({ field: z.string(), value: z.string() }))
     .optional(),
+  checked: z.array(z.string()).optional(),
+  mentioned: z.array(z.string()).optional(),
+  found: z.array(z.object({ field: z.string(), value: z.string(),
+    from: z.array(z.string()) })).optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
   sector: z.object({ words: z.string(), id: z.string() }).optional(),
@@ -111,6 +116,17 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "reviewer's points are open: one sentence, to the reviewer, on "
       + "what you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
+    checked: { type: "array", items: str, description: "Each address "
+      + "`say` states you looked at. Empty when none." },
+    mentioned: { type: "array", items: str, description: "Each other "
+      + "address written in `say`." },
+    found: { type: "array", description: "Lines of the question set you "
+      + "filled from what you read, never from the client: the line's "
+      + "`field`, its `value`, and `from`, the addresses read "
+      + "(google-listing for the listing). Show each value in `say` in "
+      + "the same words and ask if it is right.", items: {
+      type: "object", required: ["field", "value", "from"], properties: {
+        field: str, value: str, from: { type: "array", items: str } } } },
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
     sector: { type: "object", required: ["words", "id"], description:
@@ -137,13 +153,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, the gaps that block when no (at most 3), and what is only "
+  + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
       "One sentence in your own words on this verdict; where earlier "
       + "points of yours are listed as open, say how they stand." },
-    gaps: { type: "array", maxItems: 3,
+    gaps: { type: "array",
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };
@@ -166,66 +182,75 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   let got: unknown;
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
   stats.calls += 1;
-  try {
-    const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: agent.model, tools: [...READ, ...(extra?.tools ?? []), tool],
-      ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
-        : {}),
-      native: extra?.native ?? [],
-      limits: { ...cfg.limits,
-        maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
-      signal: ctl.signal,
-      emit: extra?.emit ?? (() => {}),
-      dispatch: async (name, input): Promise<ToolReply> => {
-        const i = (input ?? {}) as Record<string, string>;
-        if (name === tool.name) {
-          if (got !== undefined) return { text: "Already received.",
-            images: [] };
-          got = input;
-          return { text: "Received.", images: [] };
+  const long = longRead(first);
+  const end = await cfg.session.run({
+    system: `${buildSystemPrompt(agent)}\n${rules}`, first: long.first,
+    model: agent.model, tools: [...READ, ...long.tools,
+      ...(extra?.tools ?? []), tool],
+    ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
+      : {}),
+    native: extra?.native ?? [],
+    limits: { ...cfg.limits,
+      maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
+    signal: new AbortController().signal,
+    emit: (e) => extra?.emit?.(e),
+    dispatch: async (name, input):
+    Promise<ToolReply> => {
+      const i = (input ?? {}) as Record<string, string>;
+      if (name === "read_rest" && long.parts > 0) {
+        const text = long.read(Number(i["part"]));
+        return { text: text === undefined ? "There is no such part."
+          : asData(name, text), images: [] };
+      }
+      if (name === tool.name) {
+        const owed = long.unread();
+        if (owed !== undefined) {
+          return { text: `First read part ${owed} with read_rest, and `
+            + "every part after it.", images: [] };
         }
-        const own = await extra?.call(name, input);
-        if (own !== undefined) {
-          return typeof own === "string"
-            ? { text: asData(name, own), images: [] }
-            : { ...own, text: asData(name, own.text) };
-        }
-        try {
-          const text = name === "read" ? packs.read(String(i["path"]))
-            : name === "knowledge_search"
-              ? know.search(String(i["query"]))
-              : name === "grep"
-                ? packs.grep(String(i["pattern"])).join("\n") : "refused";
-          return { text: asData(name, text), images: [] };
-        } catch (e) {
-          return { text: asData(name, e instanceof Error ? e.message
-            : "refused"), images: [] };
-        }
-      } });
-    stats.costMicros += end.costMicros;
-    stats.turns += end.turns;
-    stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
-    stats.perCall.push({ agent: id, costMicros: end.costMicros,
-      turns: end.turns, ...end.usage });
-    for (const f of packs.filesRead()) stats.packFilesRead.add(f);
-    for (const f of know.filesHit()) stats.knowledgeHits.add(f);
-    if (got === undefined) {
-      stats.failed += 1;
-      return { error: `no answer (${end.reason}${end.error
-        ? `: ${end.error}` : ""})` };
-    }
-    const p = shape.safeParse(got);
-    if (!p.success) {
-      stats.failed += 1;
-      return { error: `not the asked shape: ${p.error.issues.slice(0, 3)
-        .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
-    }
-    return { value: p.data };
-  } finally { clearTimeout(timer); }
+        if (got !== undefined) return { text: "Already received.",
+          images: [] };
+        got = input;
+        return { text: "Received.", images: [] };
+      }
+      const own = await extra?.call(name, input);
+      if (own !== undefined) {
+        return typeof own === "string"
+          ? { text: asData(name, own), images: [] }
+          : { ...own, text: asData(name, own.text) };
+      }
+      try {
+        const text = name === "read" ? packs.read(String(i["path"]))
+          : name === "knowledge_search"
+            ? know.search(String(i["query"]))
+            : name === "grep"
+              ? packs.grep(String(i["pattern"])).join("\n") : "refused";
+        return { text: asData(name, text), images: [] };
+      } catch (e) {
+        return { text: asData(name, e instanceof Error ? e.message
+          : "refused"), images: [] };
+      }
+    } });
+  stats.costMicros += end.costMicros;
+  stats.turns += end.turns;
+  stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
+  stats.perCall.push({ agent: id, costMicros: end.costMicros,
+    turns: end.turns, ...end.usage });
+  for (const f of packs.filesRead()) stats.packFilesRead.add(f);
+  for (const f of know.filesHit()) stats.knowledgeHits.add(f);
+  if (got === undefined) {
+    stats.failed += 1;
+    return { error: `no answer (${end.reason}${end.error
+      ? `: ${end.error}` : ""})` };
+  }
+  const p = shape.safeParse(got);
+  if (!p.success) {
+    stats.failed += 1;
+    return { error: `not the asked shape: ${p.error.issues.slice(0, 3)
+      .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
+  }
+  return { value: p.data };
 }
 
 /** One run of an agent that hands back one answer, for the units that
@@ -247,6 +272,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
+      ...(i.profile ? { profile: i.profile } : {}),
+      ...(i.orderOfWork ? { orderOfWork: i.orderOfWork } : {}),
       scenario: s.scenario, questionSet: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
@@ -264,12 +291,13 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
-      factsOfTheClientsSite: i.siteFacts,
+      siteCouldNotBeRead: i.siteUnread, logoOnSite: i.siteLogo,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
       + "and begin." : "Take your next turn."].join("\n\n");
-    const r = await one(cfg, stats, "client-onboarding",
+    const r = await one(cfg, stats,
+      i.takenOver ? "account-manager" : "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}${

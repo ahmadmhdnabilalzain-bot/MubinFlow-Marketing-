@@ -67,7 +67,7 @@
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
 //   node tools/visual-flow.mjs motion <order.json> <choice.json>
-//     (LEDGER 4lo: static, 3d or animated, after the pick)
+//     (LEDGER 5bb, 5dq: live 3D, film or made 3D, before payment)
 //   node tools/visual-flow.mjs build <order.json> <record.json>
 //     [--doc <website-build.json>]  (with --doc, run under `--import
 //     tsx`: the build is also filed on the job, so approval and the

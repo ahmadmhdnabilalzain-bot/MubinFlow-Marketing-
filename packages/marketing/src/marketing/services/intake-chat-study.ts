@@ -1,12 +1,12 @@
-// The website study of the intake chat (LEDGER 4lm step 2): when the
-// client gives an address, the existing survey of the site
-// (`survey.ts`) runs, and what it found becomes findings that the chat
-// must put to the client. The study only states facts of the survey;
-// what to ask, and in what words, is the agent's.
+// The survey of the client's site in the intake chat (LEDGER 4lm step
+// 2): when the client gives an address, `survey.ts` runs, and this
+// keeps what the gates need of it: whether it was read, its pages and
+// languages, and whether a logo was found. What the pages say is read
+// by the agent's browser (5dq).
 import { marketingUnread } from "./common";
 import {
   MARKETING_STRONG_LOGO_HINTS, marketingAddressKey,
-  type MarketingSiteFinding, type MarketingSiteReading,
+  type MarketingSiteReading,
   type MarketingWebsiteStudy,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
@@ -30,41 +30,6 @@ async function saveWebsite(ports: Ports, client: string, address: string,
     return marketingKeepRecord(tx, client, "intake",
       { ...base, website: address, submittedAt: at }, client);
   });
-}
-
-const find = (id: string, fact: string): MarketingSiteFinding =>
-  ({ id, fact: marketingChatClean(fact) });
-
-function logoFact(home: MarketingSiteReading | undefined): string {
-  const l = marketingLogoFound(home);
-  if (l.logoFound === "yes") return `A logo was found on the site: ${
-    l.logoUrl}`;
-  if (l.logoUrl) return `Only a weak hint of a logo (og:image): ${
-    l.logoUrl}`;
-  return l.logoFound === "no" ? "No logo was found on the home page."
-    : "The survey did not look for a logo.";
-}
-
-/** The facts of a finished survey, as findings. */
-export function marketingStudyFindings(s: Survey,
-  home: MarketingSiteReading | undefined,
-  forms: number): MarketingSiteFinding[] {
-  const legal = s.survey.byKind.find((k) => k.kind === "legal")?.of ?? 0;
-  const langs = s.survey.languages.join(", ") || "unknown";
-  const title = home?.title ? `"${home.title}"` : "no title";
-  return [
-    find("text-plan", `The site has ${s.survey.total} pages `
-      + `(${s.survey.read} read), in ${langs}; its home page is `
-      + `${title} with ${home?.words ?? 0} words.`),
-    find("legal-pages", legal > 0 ? `${legal} legal page(s) found.`
-      : "No legal page found."),
-    find("languages", `The site's languages are ${langs}.`),
-    find("logo", logoFact(home)),
-    find("contact-form", forms > 0 ? `${forms} page(s) carry a form.`
-      : "No page of the site carries a form."),
-    find("accounts", `${s.accounts.linked} social account(s) are linked `
-      + "from the site."),
-  ];
 }
 
 /** What the home page's logo hints say: yes (a strong hint, with the
@@ -92,9 +57,7 @@ export async function marketingStudyOf(ports: Ports, client: string,
   const now = await ports.clock.now();
   const at = now.ok ? now.instant : new Date(0).toISOString();
   const why = (m: string): MarketingWebsiteStudy => ({ read: false,
-    address, at, why: marketingChatClean(m),
-    findings: [find("site-unread", `The site could not be read: ${
-      marketingChatClean(m)}`)] });
+    address, at, why: marketingChatClean(m) });
   const w = await saveWebsite(ports, client, address, at);
   if (!w.ok) return why(w.message);
   const s = await marketingSiteSurvey(ports, client, opts);
@@ -106,7 +69,6 @@ export async function marketingStudyOf(ports: Ports, client: string,
   const key = marketingAddressKey(address);
   const home = readings.find((x) => marketingAddressKey(x.address) === key)
     ?? readings[0];
-  const forms = readings.filter((x) => x.forms > 0).length;
   return { read: true, address, at, pages: s.survey.total,
     pagesRead: s.survey.read, languages: s.survey.languages,
     byKind: s.survey.byKind.map((k) => ({ ...k })),
@@ -114,6 +76,5 @@ export async function marketingStudyOf(ports: Ports, client: string,
     homeWords: home?.words ?? 0,
     homeHeadings: (home?.headings ?? []).slice(0, 12)
       .map((h) => marketingChatClean(h.text)).filter(Boolean),
-    linkedAccounts: s.accounts.linked, ...marketingLogoFound(home),
-    findings: marketingStudyFindings(s, home, forms) };
+    linkedAccounts: s.accounts.linked, ...marketingLogoFound(home) };
 }

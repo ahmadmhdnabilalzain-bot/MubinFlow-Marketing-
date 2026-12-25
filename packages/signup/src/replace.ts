@@ -1,7 +1,7 @@
 // A client who changes the dates of an order gets a new one; the old one
 // must not stay payable, or they could pay twice. It is claimed for the
 // new order first (so two changes at once cannot both have it), its page
-// is closed with the provider and its study credit given back.
+// is closed with the provider.
 import type { Book, Order } from "./book";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -12,7 +12,7 @@ export type ReplaceCode = "payment-page-open" | "order-replaced";
 export const changedOrder = (orders: readonly Order[],
   changes: string | undefined, id: string): Order | undefined =>
   orders.find((o) => o.id === changes && o.id !== id
-    && o.state !== "paid" && o.tier !== "study" && o.tier !== "change");
+    && o.state !== "paid" && o.tier !== "change");
 
 /** Gives the order back when the change did not go through. */
 export const unclaim = (book: Book, o: Order, id: string) =>
@@ -41,13 +41,4 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
   await d.book.amend(old.client, old.id, (now) => ({ session: undefined,
     closedPages: [...(now.closedPages ?? []), session] }));
   return { ok: true };
-}
-
-/** Gives back the study credit the old order held. */
-export async function releaseCredit(book: Book, old: Order,
-  study: Order | null): Promise<void> {
-  if (!study || study.creditedTo !== old.id) return;
-  await book.claimCredit(old.client, study.id, old.id, true);
-  await book.amend(old.client, old.id, () => ({ creditFils: 0,
-    creditFrom: undefined }));
 }

@@ -870,6 +870,10 @@
    ]
   },
   "logo": {
+   "msg.wake": [
+    "Your logo is approved. What was waiting for it can ",
+    "start now: reply yes and we carry on."
+   ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",
     "presentation"
@@ -1394,7 +1398,7 @@
    ],
    "q.extras": [
     "Are there careers or vacancies, team names with roles ",
-    "and photos, or a menu or brochure to download? Send them ",
+    "and photos, or a menu or price list to download? Send them ",
     "or say none."
    ],
    "q.mapPin": [
@@ -2123,12 +2127,16 @@
     "account?"
    ],
    "q.promotions": [
-    "Giveaways, competitions, influencers or paid ",
+    "Giveaways, competitions or paid ",
     "partnerships: which do you want, or none?"
    ],
    "q.complaints": [
     "A complaint or bad comment: who do we tell, and how ",
     "fast?"
+   ],
+   "q.site": [
+    "What is the address of your website today? If there is ",
+    "none, say none."
    ]
   },
   "intake-paid": {
@@ -2274,6 +2282,10 @@
    "q.pauseRule": [
     "Who may pause the ads, and should we stop the ads when ",
     "stock runs out or results are poor?"
+   ],
+   "q.site": [
+    "What is the address of your website today? If there is ",
+    "none, say none."
    ]
   },
   "intake-paid-social": {
@@ -3113,7 +3125,7 @@
     "and faces allowed?"
    ],
    "q.aiMedia": [
-    "May we use pictures, film or voice made with AI: all, ",
+    "May we use generated pictures, film or voice: all, ",
     "only some (which), or none?"
    ],
    "q.rights": [
@@ -3152,6 +3164,30 @@
     "The calendar for the whole term: offers, events and ",
     "occasions to keep or skip in each following month? With ",
     "no news later we use what is in hand."
+   ],
+   "q.storyStart": [
+    "How did the idea come to you, and why did you open this ",
+    "business? Tell it as you would to a friend: what you ",
+    "saw, what you did first, what you care about."
+   ],
+   "q.steps": [
+    "Walk me through what you do, step by step, from a ",
+    "customer's first call or visit to the finished job: who ",
+    "does what, how long each step takes, what the customer ",
+    "must do."
+   ],
+   "q.serviceStories": [
+    "Now each service or product on its own: what it is, who ",
+    "it is for, what is included, how long it takes, and from ",
+    "what price (or say to show none). Take them one by one."
+   ],
+   "q.onlyPlanned": [
+    "What is true today and what is only planned: services, ",
+    "staff, places, numbers, reviews? We never show as fact ",
+    "anything you do not have yet."
+   ],
+   "q.yearAhead": [
+    "Where do you want the business to be a year from now?"
    ]
   }
  }

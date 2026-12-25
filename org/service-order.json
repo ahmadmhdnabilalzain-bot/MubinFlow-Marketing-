@@ -1,0 +1,41 @@
+{
+  "note": [
+    "What must exist before each service (LEDGER 4lu, 5dq). The talk,",
+    "the client's list and the payment door read this one table."
+  ],
+  "path": ["logo", "site"],
+  "have": {
+    "logo": {
+      "gives": "logo-identity",
+      "step": "the logo and business pieces",
+      "none": ["\\b(no|none|not|without)\\b.*\\blogo\\b",
+        "\\b(don't|do not|haven't|have not) (have )?(one|any|a logo|it)",
+        "^(no|none|nothing|nope)\\b", "لا يوجد", "ما عند", "ليس لدي",
+        "بدون شعار"]
+    },
+    "site": {
+      "gives": "website",
+      "step": "the website",
+      "none": ["^(no|none|nothing|nope)\\b", "لا يوجد", "ما عند"]
+    }
+  },
+  "names": {
+    "search-optimisation": "search",
+    "search-keywords": "search",
+    "paid-search": "ads",
+    "paid-social": "ads",
+    "paid": "ads",
+    "organic-social": "social content",
+    "website": "the website",
+    "logo-identity": "the logo and business pieces"
+  },
+  "needs": {
+    "website": ["logo"],
+    "search-optimisation": ["site"],
+    "search-keywords": ["site"],
+    "organic-social": ["logo"],
+    "paid-social": ["logo"],
+    "paid": ["logo"],
+    "paid-search": []
+  }
+}

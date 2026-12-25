@@ -64,6 +64,11 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
+  /** What the agent's browser reaches: pictures of a look, the Google
+   * listing and a web search (5dq). */
+  pictures?: MarketingIntakeChatDeps["pictures"];
+  listing?: MarketingIntakeChatDeps["listing"];
+  search?: MarketingIntakeChatDeps["search"];
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"] };
 
@@ -86,7 +91,7 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
-  if ("text" in a && tooLong(a.text, "chat")) {
+  if ("text" in a && tooLong(a.text)) {
     return { ok: false, code: "too-long",
       message: "shorten the words and send them again" };
   }

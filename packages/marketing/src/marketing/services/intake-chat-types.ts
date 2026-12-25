@@ -8,7 +8,7 @@ import type {
 import type { MarketingIntakeRuler } from "./talks-n";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
-  MarketingSiteFinding, MarketingUploadLook,
+  MarketingUploadLook,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
 import type { MarketingDossierPort } from "./intake-chat-profile";
@@ -37,13 +37,18 @@ export type MarketingIntakeAgentInput = {
   /** Answers already known (sign-up, the site study): ask the client
    * only to confirm or correct them, in one short line. */
   prefilled: { field: string; value: string; source: string }[];
+  /** The account manager's seat is taking this reply over. */
+  takenOver?: boolean;
   /** Everything that still stops the hand-over, in words. */
   open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
    * to one. Never shown to the client (LEDGER 4pi). */
   sectors: readonly string[];
   /** Facts of the client's site from the survey (upgrade only). */
-  siteFacts: MarketingSiteFinding[];
+  /** Why the client's site could not be surveyed, if it could not. */
+  siteUnread?: string;
+  /** Whether the survey found a logo on the site. */
+  siteLogo?: "yes" | "no" | "unknown";
   /** The files of this turn, exactly as the record holds them (LEDGER
    * 4pt, am-1): the reply is checked against them. */
   turnFiles: MarketingTurnFile[];
@@ -57,6 +62,8 @@ export type MarketingIntakeAgentInput = {
   social?: MarketingSocialGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
+  /** The order of work for this client (LEDGER 4lu). */
+  orderOfWork?: string;
   /** The agent's own browser over public pages (5dq). */
   browse?: MarketingBrowser;
 };

@@ -168,6 +168,11 @@ export function stagedChatRules(
     + "client's sector cannot be left out. The client may "
     + "have no reference sites: offering the three `directions` is a "
     + "normal first answer, never a gap.",
+    "A line with `minWords` is a story: a short answer is not "
+    + "it, so ask deeper, one question after another, until a "
+    + "stranger could write that page from it. With nothing to read "
+    + "(no site, social or listing) ask every line in full; fill "
+    + "none from a guess. ",
     "Never take an answer for the client. A question not answered after "
     + "two asks is put once more as a plain choice, your recommendation "
     + "first and why. When the client says \"you "

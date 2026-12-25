@@ -5,6 +5,7 @@
 // way work reaches an agent in a client job. Its last message is its
 // answer. The blind bench is a plain question with no packs: a judge
 // that holds none of the agency's habits.
+import { quietWatch } from "./quiet";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -13,7 +14,7 @@ import {
   marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
 } from "@payroll/contract";
 import {
-  MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
+  MARKETING_COUNCIL_PREFACE,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
@@ -159,8 +160,8 @@ async function plain(c: MarketingClaudeMemberConfig,
   let cost = 0;
   let units = claudeUnits({});
   const ctl = abortOn(a.signal);
-  const hang = setTimeout(() => ctl.abort(),
-    askLimits(c, a.phase).maxSeconds * 1000);
+  // no clock over the answer: only a call with no sign of life ends
+  const quiet = quietWatch(askLimits(c, a.phase), () => ctl.abort());
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
@@ -174,6 +175,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}),
       ...heldStart(c.exe, env) } });
     for await (const m of q) {
+      quiet.heard();
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         takenFrom(c.model, Object.keys(x["modelUsage"] ?? {}));
@@ -183,7 +185,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       }
     }
   } finally {
-    clearTimeout(hang);
+    quiet.done();
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);
@@ -197,16 +199,10 @@ const abortOn = (s: AbortSignal) => {
 };
 
 export const PREFACE = MARKETING_COUNCIL_PREFACE;
-/** The most a task holds, preface and question together. */
-export const TASK_MAX = MARKETING_COUNCIL_TASK_MAX;
-
-/** The council's question as a task for the agent. A question too long
- * for a task is an error, never cut short. */
+/** The council's question as a task for the agent, whole. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
   const text = `${PREFACE}\n\n${todo}`;
-  if (text.length > TASK_MAX) throw new Error(`${c.id}: the question is `
-    + `${text.length} characters, a task holds ${TASK_MAX}`);
   return { id: c.ids(), client: c.client, agent: c.agent,
     artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };

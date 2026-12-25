@@ -16,7 +16,6 @@ export * from "./brief-confirmed";
 export * from "./callback";
 export * from "./flow";
 export * from "./tiers";
-export * from "./settings";
 export * from "./progress";
 export { supplierOf } from "./issuer";
 export { uaeDay } from "./period";

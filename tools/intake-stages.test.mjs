@@ -228,14 +228,14 @@ test('the order opened from a signed intake keeps the client\'s sites '
   assert.match(social.stdout, /the visual flow builds websites/);
 });
 
-test('a licence is required only of the sectors the set names', () => {
+test('a permit is required only of the sectors the set names', () => {
   const set = intakeSet('website');
-  assert.ok(!requiredFields(set, 'software').includes('licence'));
-  assert.ok(requiredFields(set, 'health').includes('licence'));
+  assert.ok(!requiredFields(set, 'software').includes('permits'));
+  assert.ok(requiredFields(set, 'health').includes('permits'));
   const s = signedFor('website', { sector: 'software' });
-  delete s.floor.licence;
-  assert.ok(!problems(s).includes('licence'), problems(s));
+  delete s.floor.permits;
+  assert.ok(!problems(s).includes('permits'), problems(s));
   const h = signedFor('website', { sector: 'health' });
-  delete h.floor.licence;
-  assert.match(problems(h), /answer not given: licence/);
+  delete h.floor.permits;
+  assert.match(problems(h), /answer not given: permits/);
 });

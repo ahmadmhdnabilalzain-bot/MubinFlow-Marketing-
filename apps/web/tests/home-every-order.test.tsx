@@ -37,7 +37,7 @@ vi.mock("../src/server/data/mine-money", async () => {
   moneyOf: async () => ({ ok: true, value: { invoices: [],
     orders: (k.state.orders ?? []).map((o) => ({ ...o, lines: [],
       totals: { netFils: 0, vatFils: 0, grossFils: 0 },
-      netFils: 0, vatFils: 0, grossFils: 0, creditFils: 0 })) } }) };
+      netFils: 0, vatFils: 0, grossFils: 0 })) } }) };
 });
 vi.mock("../src/components/client/priced", () => ({
   PricedLines: () => null }));

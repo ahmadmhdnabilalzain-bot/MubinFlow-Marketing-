@@ -103,13 +103,14 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
   async function ask(cuts: Cut[], refs: Ref[], still: boolean) {
     const calls: { name: string; input: unknown }[] = [];
     const t = { said: "", submitted: undefined as unknown };
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), limits.maxSeconds * 1000);
     const end: SessionEnd = await c.session.run({
       system: still ? SYSTEM_STILL : SYSTEM, model: c.model,
       first: firstMessage(cuts.length, refs.length, earlyFrames(cuts),
-        still), tools: tools(still), native: [], limits, signal: ctl.signal,
-      emit: (e) => { if (e.kind === "message") t.said += `${e.text}\n`; },
+        still), tools: tools(still), native: [], limits,
+          signal: new AbortController().signal,
+      emit: (e) => {
+        if (e.kind === "message") t.said += `${e.text}\n`;
+      },
       dispatch: async (name, input): Promise<ToolReply> => {
         calls.push({ name, input });
         if (name === "show_frames") return frameReply(cuts, refs);
@@ -118,7 +119,7 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
           return { text: "Report received.", images: [] };
         }
         return { text: "Refused.", images: [] };
-      } }).finally(() => clearTimeout(timer));
+      } });
     return { end, calls, ...t };
   }
 

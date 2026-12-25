@@ -4,7 +4,7 @@
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
-  marketingKeyedId, marketingUseLineFinder,
+  marketingKeyedId,
 } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
@@ -58,12 +58,6 @@ export async function deskRecords() {
 }
 
 async function make(): Promise<ChatDesk> {
-  // old lines are picked by meaning; a stand-in host has no model
-  if (!chatStandIn()) {
-    marketingUseLineFinder(async (asked, lines, client) => (await
-      loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
-      .findLines(asked, lines, client));
-  }
   return chatDesk({ records: await deskRecords(), engine: deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
