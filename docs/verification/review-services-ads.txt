@@ -123,3 +123,19 @@ more (WLA-03)
 https://connect.example.test/meta، https://connect.example.test/tiktok، 
 https://connect.example.test/google. لا نطلب كلمة مرور 
 أبدًا.
+
+Second round, same day: reviewed up to 19fb4fa428 (upload road, needs).
+Later writer commits, up to a8a5074c28, are not reviewed.
+Changed: a removed ad file no longer passes the till; a platform whose
+ad links to the website is not paid for without one (one rule for till
+and writer). Tests and journeys give a website and a file.
+
+Checks, no model reachable (ANTHROPIC_BASE_URL=http://127.0.0.1:9):
+contract 3980; marketing 3275; worker-service 1168 (2 skipped); engine
+3046; delivery-profiles 138; host-prod without six-orders 877 (4
+skipped); apps/web ads, connect and wording 148; tsc 0 errors in each.
+six-orders alone: 4 pass, organic-social fails (research step has no
+stand-in). Journeys (three files): 13 passed, 2 skipped. Related tool
+tests: 6 of 1301 fail, as before. Upload road run on the real web routes
+for TikTok, Snapchat, LinkedIn, Reddit and Meta: none, wrong, right,
+removed. Not proven: a real phone, and real platform acceptance.

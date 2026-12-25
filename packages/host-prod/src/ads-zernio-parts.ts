@@ -6,7 +6,7 @@
 import type {
   AdsCreative, AdsMend, AdsPlatform,
 } from "@payroll/marketing-worker-service";
-import { ADS_MEDIA } from "@payroll/contract";
+import { ADS_MEDIA, adsSendsToSite } from "@payroll/contract";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { ALWAYS_CAPPED, apart, bodyOf, CAP } from "./ads-zernio-words";
 import type { ZernioPortDeps } from "./ads-zernio-port";
@@ -74,10 +74,8 @@ export async function partsOf(d: ZernioPortDeps, client: string,
     return { mend: "media" as const,
       why: `${x} needs your own ${need.needs} and none is stored` };
   }
-  // every goal but awareness sends people to the site, and Meta's and
-  // Reddit's picture ads always link to it
-  if (!b.site && (made.goal === "traffic" || x === "meta" || x === "reddit"
-    || (x === "snapchat" && made.goal === "engagement"))) {
+  // checked before payment by the same rule
+  if (!b.site && adsSendsToSite(x, form.goal)) {
     return { mend: "site" as const,
       why: "there is no website address to send people to" };
   }

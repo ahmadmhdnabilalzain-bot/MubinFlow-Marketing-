@@ -121,6 +121,24 @@ export function adsOffRefusal(ticked: readonly string[],
   return `${off.join(", ")}: not available yet. Untick it to go on`;
 }
 
+/** Whether the ad on this platform links to the client's website:
+ * every goal but awareness sends people there (Snapchat's followers
+ * too), and Meta's, Reddit's and Google's ads always link to it. */
+export const adsSendsToSite = (platform: string, goal: string) =>
+  platform === "meta" || platform === "reddit" || platform === "google"
+  || goal === "visits" || (platform === "snapchat" && goal === "followers");
+
+/** Before payment: a ticked platform whose ad links to the website has
+ * one to link to. */
+export function adsSiteRefusal(ticked: readonly string[], goal: string,
+  website: string | undefined): string | undefined {
+  const on = ticked.filter((p) => adsSendsToSite(p, goal));
+  if (website || on.length === 0) return undefined;
+  const names = on.map(named).join(", ");
+  return `${names}: the ad needs your website address. Add it in your `
+    + `account setup, then pay, or untick ${names}`;
+}
+
 /** The same questions, for the agent of the first chat. */
 export const adsNeedsNote = (): string => "Before payment the ads form "
   + "asks, only for a platform the client ticks: " + ADS_NEEDS.map((n) =>
