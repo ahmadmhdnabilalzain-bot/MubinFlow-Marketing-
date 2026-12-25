@@ -445,8 +445,13 @@ export const MARKETING_TOOLS = {
       + "the quality reviewer may." },
   site_workspace: { input: MarketingWorkspaceInput,
     description: "Your task's workspace: write, read, list or remove "
-      + "files; seed a starter of your skills; install allowlisted "
-      + "packages; build; preview, which gives a pv_ id to use as the "
+      + "files; seed a starter site, `from` being `starters/<name>` with "
+      + "one of: blender-products-starter, cap-aiux-starter, "
+      + "cap-camera-starter, cap-depth-starter, cap-gpgpu-starter, "
+      + "cap-perf-starter, cap-physics-starter, cap-scrollseq-starter, "
+      + "cap-transitions-starter, domgl-starter, imagery-starter, "
+      + "kinetic-starter, micro-starter, spatial-starter; install "
+      + "allowlisted packages; build; preview, which gives a pv_ id to use as the "
       + "address of site_look, web_capture, site_check or site_speed. "
       + "Web developer only." },
   site_speed: { input: MarketingSiteSpeedInput,
