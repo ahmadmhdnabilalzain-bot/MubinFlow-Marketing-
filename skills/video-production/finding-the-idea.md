@@ -166,8 +166,8 @@ Build the idea on a sound the product makes.
 - The claim is urgency: method 4.
 - The sector restricts results: methods 5, 9 and an expert talking
   head ([talking-head.md](talking-head.md)); never 7 with outcomes.
-- If two methods fit, take the one the client can make at the lower
-  production tier ([budgets-and-roles.md](budgets-and-roles.md)).
+- If two methods fit, take the one the client can make with
+  less work.
 
 ## Judging two candidate ideas against each other
 

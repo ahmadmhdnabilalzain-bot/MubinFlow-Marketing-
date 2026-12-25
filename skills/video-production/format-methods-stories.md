@@ -39,8 +39,7 @@ grading and checks are our agents' work.
   the order's languages.
 - **Usual failure**: beautiful and empty, the brand absent until the
   end; fix: a brand fact in the first third and a change that the
-  viewer can name. Also over budget: tier 3
-  ([budgets-and-roles.md](budgets-and-roles.md)).
+  viewer can name.
 
 ## Founder or company story
 
@@ -142,7 +141,7 @@ grading and checks are our agents' work.
   where moments pass once.
 - **Steps**: (1) Agent: the event run sheet, must-have moments and
   people, a shot list by time (arrivals, speaker, crowd, details,
-  closing); (2) Person: permits and venue permission, a consent
+  closing); (2) Person: venue permission, a consent
   notice for guests where required
   ([permits-and-consent.md](permits-and-consent.md)); (3) Person:
   camera operator and a second shooter, a sound feed; (4) Person: the client
