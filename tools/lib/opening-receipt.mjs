@@ -66,7 +66,8 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
     if (talk?.state !== 'confirmed') {
       talk = await settle(talks, { id: nextTalkId(talks, prefix),
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
-        about: 'Received and usable?', answer: material, save,
+        about: 'The builder was handed the study material.',
+        event: 'opener', answer: material, save,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
         again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${

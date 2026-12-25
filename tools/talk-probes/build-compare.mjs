@@ -29,9 +29,16 @@ function world() {
   return { dir, file };
 }
 
+const said = (q, verdict) => {
+  if (q.step !== 'talk') {
+    return JSON.stringify({ verdict, note: 'the headline differs' });
+  }
+  return q.task.includes('"proceed"')
+    ? '{"proceed":false,"words":"The page stays held."}'
+    : 'Understood: the page stays held.';
+};
 const seat = (verdict) => async (q) => ({ model: 'claude-opus-5-6',
-  costUsd: 0, text: q.step === 'talk' ? 'Understood: the page stays held.'
-    : JSON.stringify({ verdict, note: 'the headline differs' }) });
+  costUsd: 0, text: said(q, verdict) });
 
 function step(w, verdict, maker) {
   let n = 1;
