@@ -21,6 +21,9 @@ export type MarketingStoreOptions = {
   transactionMs?: number;
   /** The Clock leases and invoice numbers read; the system's if none. */
   clock?: MarketingClock;
+  /** True while a journal is played again: those writes were accepted
+   * when they were made, so the rules on new talks do not judge them. */
+  replaying?: () => boolean;
 };
 
 const systemClock: MarketingClock = {
@@ -55,7 +58,8 @@ export function marketingMemoryStore(
     tails.set(key, run.catch(() => undefined));
     return run;
   };
-  const plain = marketingStoreOps(data);
+  const plain = marketingStoreOps(data, undefined, undefined,
+    options.replaying);
   const wrapped = Object.fromEntries(Object.entries(plain).map(
     ([name, op]) => [name, (client: unknown, ...a: unknown[]) =>
       locked(client, () => (op as (...x: unknown[]) => Promise<unknown>)(
@@ -73,7 +77,8 @@ export function marketingMemoryStore(
       return locked(client, async () => {
         const work: MarketingClientData = structuredClone(data(client));
         let open = true;
-        const tx = marketingStoreOps(() => work, client, () => open);
+        const tx = marketingStoreOps(() => work, client, () => open,
+          options.replaying);
         const timer = { id: undefined as ReturnType<typeof setTimeout>
           | undefined };
         const clock = new Promise<typeof TIMED_OUT>((res) => {

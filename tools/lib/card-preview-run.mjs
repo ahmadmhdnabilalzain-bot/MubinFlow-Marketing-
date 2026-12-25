@@ -9,16 +9,16 @@ import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
 } from './card-prompt-write.mjs';
-import { parseRead, readFaults, readerTask, smallOf, SYSTEM }
+import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { talkCard } from './card-preview-talk.mjs';
-import { talksAt, wasRuled } from './talk-seats.mjs';
+import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 
-/** The first picture and one remake for each of the three rounds. */
-export const TRIES = 4;
+export { TRIES };
 
 /** The reference list of one card: the wordmark, then its screens. */
 export async function refBytes(refs, d) {
@@ -63,31 +63,48 @@ async function written(card, k, d, fix) {
   return { ...got, refs };
 }
 
-/** One picture and its reading; costs are added to `k`. Without a sound
- * record of its prompt no picture is bought. */
-async function attempt(card, k, d, fix) {
+/** The next picture while one may be bought (null once both are): its
+ * prompt written, the picture filed, and read. Without a sound record of
+ * its prompt no picture is bought. */
+async function attempt(card, k, d, paid, fix) {
+  if (paid.pictures.length >= TRIES) return null;
   const w = await written(card, k, d, fix);
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
-  if (faults.length) return { unwritten: faults };
+  if (faults.length) throw stop(faults);
   fs.writeFileSync(recordPath(k.dir), `${JSON.stringify(w.record,
     null, 2)}\n`);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
-    `=== round ${k.rounds + 1} ===\n${w.prompt}\n`);
+    `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);
   k.sent = w.refs;
-  k.prompt = w.prompt;
   k.sending = true;
-  const img = await d.image({ prompt: w.prompt, refs: w.refs,
-    planId: w.record.writerCallId ?? card.planId });
+  const img = await bought(paid, k.out, card, w.prompt, () => d.image({
+    prompt: w.prompt, refs: w.refs,
+    planId: w.record.writerCallId ?? card.planId }));
   k.sending = false;
+  if (!img) return null;
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
-  const png = path.join(k.dir, 'preview.png');
-  fs.writeFileSync(png, img.png);
-  recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
-    costUsd: img.costUsd });
-  const read = await readPicture(card, k, d, smallOf(img.png));
-  k.lines = read?.lines ?? [];
-  return read ? readFaults(read, card, k.facts, k.ids) : null;
+  return readEntry(card, k, d, paid, img.entry);
+}
+
+const stop = (why) => Object.assign(new Error(why.join('; ')),
+  { stop: why });
+
+/** A filed picture's reading, made once; unread, the card stops with
+ * the picture standing, to be read again. */
+async function readEntry(card, k, d, paid, entry) {
+  if (entry.faults) return entry;
+  const png = fs.readFileSync(path.join(k.out, entry.file));
+  k.sent ??= k.refs;
+  const read = await readPicture(card, k, d, smallOf(png));
+  if (read === null) throw stop(['the reader gave no readable answer']);
+  k.lines = read.lines;
+  const faults = readFaults(read, card, k.facts, k.ids);
+  const judged = new Set(judgedFaults(read, k.ids));
+  Object.assign(entry, { said: k.said, faults,
+    held: faults.filter((f) => !judged.has(f)) });
+  paid.save();
+  return entry;
 }
 
 /** The references as files a model is shown. */
@@ -123,17 +140,10 @@ export async function previewCard(card, i, d) {
   if (why.length) return fileRow(card, k, why, true);
   try {
     k.refs = await refBytes(refs, d);
-    await picture(card, k, d, []);
-    if (k.faults.length) {
-      const talk = await talkCard(card, k, d,
-        (fix) => picture(card, k, d, fix));
-      k.ruled = wasRuled(talk);
-    }
-    return fileRow(card, k, k.faults);
+    return await decided(card, k, d);
   } catch (e) {
     if (e.stop) return fileRow(card, k, e.stop, true);
-    // an image call that may have been sent counts as a try; a call the
-    // gateway refused was not sent, and a picture bought is journalled
+    // a call that was never sent leaves nothing spent, and is tried again
     const free = !k.sending || /usage refused/.test(String(e.message))
       || openCall(e);
     // a talk the failure left open says so beside it
@@ -142,21 +152,34 @@ export async function previewCard(card, i, d) {
   }
 }
 
+/** The card's row from its pictures, their talk and any ruling. */
+async function decided(card, k, d) {
+  const paid = paidOf(k.out, card);
+  // a picture bought before a stop is read, not bought again
+  for (const p of paid.pictures.filter((x) => x.file)) {
+    await readEntry(card, k, d, paid, p);
+  }
+  const first = paid.pictures.find((p) => p.file)
+    ?? await attempt(card, k, d, paid, []);
+  if (!first) throw stop(['both paid pictures are spent and none was kept']);
+  if (first.faults.length) {
+    const talk = await talkCard(card, k, paid, d, () =>
+      attempt(card, k, d, paid, first.faults));
+    k.ruled = talk.state === 'confirmed';
+  }
+  const shown = best(paid);
+  const png = path.join(k.dir, 'preview.png');
+  fs.copyFileSync(path.join(k.out, shown.file), png);
+  recordMade(png, shown);
+  // a ruling that stands lifts judgement, never what code holds
+  return fileRow(card, k, paid.verdict?.stands ? heldOf(shown) : shown.faults
+    .concat(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []));
+}
+
 const openTalk = (card, k) => {
   const { talks } = talksAt(path.join(k.out, `talks-${card.id}.json`));
-  return talks.length ? talkProblems(talks) : [];
+  return talks.some((t) => t.state !== 'confirmed') ? talkProblems(talks) : [];
 };
-
-/** The next picture, its faults in `k.faults`. A prompt not written or a
- * picture not read stops the card with no try spent: the picture stands,
- * to be read again. */
-async function picture(card, k, d, fix) {
-  const got = await attempt(card, k, d, fix);
-  const stop = got?.unwritten
-    ?? (got === null ? ['the reader gave no readable answer'] : null);
-  if (stop) throw Object.assign(new Error(stop.join('; ')), { stop });
-  k.faults = got;
-}
 
 /** All cards in parallel, then summary.json. */
 export async function runCardPreviews(cards, i, d) {

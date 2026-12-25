@@ -1,12 +1,14 @@
 // A late or wrong figure sent up to the operations manager is a talk:
 // the operations manager answers in its own words, only the account
-// manager ends it, three rounds go up, and it holds delivery only where
-// the late thing is a piece being delivered (org/talk-channels.json).
+// manager ends it, three rounds go up, and until it is confirmed it holds
+// the delivery and closing of its own order (org/talk-channels.json).
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { MarketingAlarm, MarketingAlarmKind } from "@payroll/contract";
 import {
   marketingAlarmTalkId, marketingAlarmUp, marketingFigureSteps,
-  marketingTalkHold,
+  marketingLogEvent, marketingOpenJob, marketingTalkHold,
 } from "../../../src/marketing";
 import { probeFaults } from "../../../../../tools/talk-probes/shape.mjs";
 import { CLIENT, PERIOD, m2aRig, runFor } from "./m2a-kit";
@@ -114,23 +116,53 @@ describe("an alarm sent up", () => {
       expect(steps.filter((s) => s.artifact === "escalation")).toEqual([]);
     });
 
-  it("holds delivery only where the late thing is delivered", async () => {
-    const figures = await m2aRig();
-    await sentUp(figures);
-    expect(await marketingTalkHold(figures.ports.store, CLIENT)).toBeNull();
-    const piece = await m2aRig();
-    const { id } = await sentUp(piece, "rounds-limit");
-    expect(await marketingTalkHold(piece.ports.store, CLIENT))
+  it("keeps its own order open until confirmed, and no other order",
+    async () => {
+      const r = await m2aRig();
+      const env = { store: r.ports.store, now: () => AT };
+      await r.ports.store.create(CLIENT, "client-file", { client: CLIENT,
+        number: "C-0007", strict: false, createdAt: AT });
+      const job = async (order: string) => {
+        const j = await marketingOpenJob(env, { client: CLIENT,
+          kind: "website", title: "Site", order,
+          by: { kind: "agent", id: OM } });
+        if (!j.ok) throw new Error(j.message);
+        return j.job.number;
+      };
+      const [one, two] = [await job("ord-1"), await job("ord-2")];
+      const delivered = (n: string) => marketingLogEvent(env, {
+        client: CLIENT, job: n, kind: "delivered", what: "Delivered.",
+        by: { kind: "agent", id: OM } });
+      const { id } = await sentUp(r, "post-behind", { jobNumber: one });
+      expect((await talkOf(r, id)).jobNumber).toBe(one);
+      const held = await delivered(one);
+      expect(!held.ok && held.message).toContain("not confirmed");
+      expect(await marketingTalkHold(r.ports.store, CLIENT, two))
+        .toBeNull();
+      await acted(r);
+      await close(r, id, AM, true);
+      expect((await delivered(one)).ok).toBe(true);
+    });
+
+  it("holds every order where its subject has none", async () => {
+    const r = await m2aRig();
+    await sentUp(r, "grant-lapse");
+    expect(await marketingTalkHold(r.ports.store, CLIENT, "C-0007-J001"))
       .toContain("not confirmed");
-    await acted(piece, DID, "rounds-limit");
-    await close(piece, id, AM, true);
-    expect(await marketingTalkHold(piece.ports.store, CLIENT)).toBeNull();
+  });
+
+  it("is asked only at delivery and closing, never at posting", () => {
+    const dir = path.resolve(__dirname, "../../../src/marketing/services");
+    const callers = fs.readdirSync(dir).filter((f) => /marketingTalkHold\(/
+      .test(fs.readFileSync(path.join(dir, f), "utf8"))).sort();
+    expect(callers).toEqual(["billing-order.ts", "job.ts", "talks.ts",
+      "zip-deliver.ts"]);
   });
 
   it("passes the channel's probe", async () => {
     const one = await m2aRig();
-    const { id } = await sentUp(one, "rounds-limit");
-    await acted(one, DID, "rounds-limit");
+    const { id } = await sentUp(one);
+    await acted(one);
     const block = [await marketingTalkHold(one.ports.store, CLIENT) ?? ""];
     await close(one, id, AM, true);
     const two = await m2aRig();

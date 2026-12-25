@@ -6,6 +6,7 @@ import {
   MAKER, REVIEWER, SIGNER, block, decide, hold, moveOf, note, review,
   revise, rigB, talks, type Rig,
 } from "./talk-share-b-kit";
+import { RIG } from "./m2a-kit";
 
 type Talk = Awaited<ReturnType<typeof talks>>[number];
 const ok = (a: { ok: boolean; message: string }) =>
@@ -102,5 +103,17 @@ describe("the review channels, probed", () => {
   }, 30000);
   it("return", async () => {
     expect(probeFaults("return", await returned())).toEqual([]);
+  }, 30000);
+});
+
+describe("a review talk names the order of the document", () => {
+  it.each([["review-point", reviewPoint], ["override", override],
+    ["return", returned]] as const)("%s", async (_id, probe) => {
+    RIG.job = "C-0001-J001";
+    try {
+      expect((await probe()).confirmed!.jobNumber).toBe("C-0001-J001");
+    } finally {
+      delete RIG.job;
+    }
   }, 30000);
 });

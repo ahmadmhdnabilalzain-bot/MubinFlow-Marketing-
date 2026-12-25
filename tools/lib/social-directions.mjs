@@ -62,7 +62,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
     }
   };
   let got = await three('');
-  await received(talks, { prefix: 'direction/campaign', channel: 'direction',
+  await received(talks, {
+    prefix: 'direction/campaign', channel: 'direction',
     maker: 'copywriter', director: 'creative-director', say, save,
     material: () => JSON.stringify(got),
     redo: async (q) => { got = await three(`\nThe writer asks: ${q}`); } });

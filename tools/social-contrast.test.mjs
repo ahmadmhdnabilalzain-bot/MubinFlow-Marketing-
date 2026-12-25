@@ -1,6 +1,7 @@
 // 4zd: the opening piece stands on the main contrast and opens on the
 // buyer at work; what the client refused does not come back; a buyer who
 // does not see their business sends it back to the ideas.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -110,15 +111,17 @@ test('a buyer who does not see their business sends it to the ideas',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p) => { calls.push('repair'); return p; },
         revise: async (_b, p, why) => { calls.push(why);
           return { ...p, caption: { en: 'Typed once, done.' } }; } },
       stranger: async () => null,
       buyer: async () => (reads++ ? null : { myBusiness: false }),
+      // with no reading of the new version the director says it takes it
+      talkSeat: async () => '{"settled":true,"words":"I take it."}',
       ideas: async (a) => (a.passed ? 'CHOSEN ANEW' : 'CHOSEN'),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true, talkSeat: async () => 'Taken.' });
+      standIns: true });
     const r = await seams.makeSet('c', 'o-1', 1, '2026-12-28T08:00:00Z');
     assert.equal(r.ok, true, r.message);
     assert.equal(calls.length, 1);
@@ -161,13 +164,13 @@ test('a repair is told to keep the chosen idea', async () => {
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'florist',
       goals: 'orders', tone: 'warm', positioning: P }),
-    agents: { write: async () => [post], seat: async () => ({ ok: true }),
+    agents: { write: async () => [post], seat: async () => SEAT_YES,
       repair: async (_b, p, r) => { why = r; return p; } },
     stranger: async () => null,
     buyer: async () => (reads++ ? null : { memorable: false }),
     ideas: async () => 'CHOSEN IDEA',
     pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-    standIns: true, talkSeat: async () => 'Taken.' });
+    standIns: true });
   await seams.makeSet('c', 'o-3', 1, '2026-12-28T08:00:00Z');
   assert.match(why.join(), /Keep this idea[\s\S]*CHOSEN IDEA/);
 });
@@ -183,12 +186,12 @@ test('a change keeps its words, and taken up again asks no model',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p) => { calls++; return p; },
         revise: async (_b, p) => { calls++; return p; } },
       ideas: async () => { calls++; return 'CHOSEN'; },
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true, talkSeat: async () => 'Taken.' });
+      standIns: true });
     const made = await seams.makeSet('c', 'o-4', 1, '2026-12-28T08:00:00Z');
     const [p] = made.pieces;
     calls = 0;
@@ -221,13 +224,13 @@ test('the words kept after the last repair are read by the buyer too',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p) => ({ ...p, caption: {
           en: `${p.caption.en} More.` } }), revise: async (_b, p) => p },
       stranger: async () => null,
       buyer: async () => (reads++, { memorable: false }),
       pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-      standIns: true, talkSeat: async () => 'Taken.' });
+      standIns: true });
     await seams.makeSet('c', 'o-5', 1, '2026-12-28T08:00:00Z');
     assert.ok(reads >= 3);
   });
@@ -258,11 +261,11 @@ test('the idea chooser is not told an unseen draft is over', async () => {
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'florist',
       goals: 'orders', tone: 'warm', positioning: P }),
-    agents: { write: async () => [post], seat: async () => ({ ok: true }),
+    agents: { write: async () => [post], seat: async () => SEAT_YES,
       repair: async (_b, p) => p, revise: async (_b, p) => p },
     ideas: async (a) => (passed.push(a.passed), ''), stranger: async () => null,
     pictures: async () => ({ bytes: Buffer.from('x'), standIn: true }),
-    standIns: true, talkSeat: async () => 'Taken.' });
+    standIns: true });
   const made = await seams.makeSet('c', 'o-8', 1, '2026-12-28T08:00:00Z');
   const p = { ...made.pieces[0], request: 'Shorter' };
   await seams.draft('c', 'o-8', p);

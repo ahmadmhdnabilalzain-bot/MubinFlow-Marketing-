@@ -1,0 +1,116 @@
+// Closed loops in the Arabic talks (LEDGER 5df, 5dg): an unconfirmed
+// talk stops the work, and a ruling never lifts what the gate refused.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { writerGate } from './lib/arabic-talk.mjs';
+import { confirmBrief } from './lib/brief-arabic-talk.mjs';
+import { confirmArabic } from './lib/site-arabic-confirm.mjs';
+import { confirmEdits } from './lib/site-legal-talk.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ar-bind-'));
+const no = (id) => JSON.stringify({ settled: false, words: 'Not meant.',
+  open: [{ id, why: 'says another thing' }] });
+const ruled = (stands) => JSON.stringify({ stands,
+  words: 'Say the offer, nothing more.' });
+const had = (confirmed) => JSON.stringify({ confirmed,
+  words: confirmed ? 'I have it.' : 'I do not take it.' });
+
+/** A writer never content; `o.stands` and `o.confirmed` as given. */
+const gateRun = (o) => {
+  const say = async (role, move) => ({ read: no('h1'),
+    mend: JSON.stringify({ lines: [{ id: 'h1', ar: 'نص' }] }),
+    rule: ruled(o.stands), have: had(o.confirmed) })[move];
+  const gate = async (lines) => ({ approved: o.approved,
+    heldBecause: o.approved ? undefined : 'licence line',
+    lines: lines.map((l) => ({ ...l, ar: `${l.ar} .` })) });
+  const dir = tmp();
+  return writerGate(gate, () => ({ writer: 'copywriter', dir, say }))(
+    [{ id: 'h1', en: 'Offer', ar: 'عرض' }]);
+};
+
+test('gate: a ruling a side does not confirm stops the work', async () => {
+  await assert.rejects(gateRun({ stands: true, confirmed: false,
+    approved: true }), /not confirmed/);
+});
+
+test('gate: a ruling that stands lifts no hold of the gate', async () => {
+  const r = await gateRun({ stands: true, confirmed: true,
+    approved: false });
+  assert.equal(r.approved, false);
+});
+
+const briefRun = (confirmed) => {
+  const kept = { talks: [], open: [] };
+  const ask = async ({ system }) => ({ text: system.includes('Rule on')
+    ? ruled(true) : system.includes('you have this ruling') ? had(confirmed)
+      : no('line-1') });
+  return confirmBrief({ id: 'x', lines: ['Offer'], ar: ['عرض'], kept, ask,
+    translate: async () => ({ ar: ['نص'] }), save: () => {},
+    seat: 'arabic-editor' });
+};
+
+test('brief: a ruling a side does not confirm stops the draft', async () => {
+  await assert.rejects(briefRun(false), /not confirmed/);
+  await briefRun(true);
+});
+
+const siteRun = (confirmed) => {
+  const seat = async ({ step }) => {
+    if (step.startsWith('arabic-talk-confirm')) return no('pages.0.ar');
+    if (step.startsWith('arabic-talk-rule')) return ruled(true);
+    if (step.startsWith('arabic-talk-have')) return had(confirmed);
+    if (step.startsWith('arabic-talk-mend')) {
+      return JSON.stringify({ lines: [{ id: 'pages.0.ar', ar: 'نص' }] });
+    }
+    return '{}';
+  };
+  const ctx = { order: {}, seat, cacheDir: tmp() };
+  return confirmArabic(ctx, { languages: ['en', 'ar'] },
+    { pages: [{ en: 'Offer', ar: 'عرض' }] });
+};
+
+test('site copy: an unconfirmed ruling is not passed on', async () => {
+  await assert.rejects(siteRun(false), /not confirmed/);
+});
+
+const change = { page: 'terms', language: 'ar', why: 'language',
+  from: 'يحفظ بياناتك', to: 'يحفظ بياناتكم' };
+
+/** The writer is never content; the manager rules `o.stands`. */
+const legalRun = (o, ctx = { order: {}, cacheDir: tmp() }) => {
+  ctx.seat = async ({ step, task }) => {
+    o.steps?.push(step);
+    if (step === 'talk-legal-read') {
+      return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) =>
+        ({ id, settled: false, words: 'Not yet.' })) });
+    }
+    if (step === 'talk-rule') return ruled(o.stands);
+    if (step.startsWith('talk-have')) return had(o.confirmed);
+    return JSON.stringify({ to: o.to ?? change.to });
+  };
+  return confirmEdits(ctx, {}, [change], (c, to) => to.startsWith('يحفظ'));
+};
+
+test('legal: an unconfirmed ruling proposes nothing, and a later run '
+  + 'takes the same talk up', async () => {
+  const ctx = { order: {}, cacheDir: tmp() };
+  await assert.rejects(legalRun({ stands: true, confirmed: false }, ctx),
+    /not confirmed/);
+  const out = await legalRun({ stands: true, confirmed: true }, ctx);
+  assert.equal(out[0].to, change.to);
+  assert.equal(ctx.order.talks.length, 1);
+});
+
+test('legal: a ruling that does not stand is done, and the rule of the '
+  + 'sentence still holds', async () => {
+  const to = 'يحفظ بياناتكم دائما';
+  const steps = [];
+  const out = await legalRun({ stands: false, confirmed: true, to, steps });
+  assert.equal(out[0].to, to);
+  assert.ok(steps.lastIndexOf('talk-legal') > steps.indexOf('talk-rule'));
+  await assert.rejects(legalRun({ stands: false, confirmed: true,
+    to: 'غير ذلك' }), /breaks the rule/);
+});

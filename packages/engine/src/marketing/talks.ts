@@ -19,15 +19,14 @@ type Agent = MarketingTalk["asker"];
 
 const no = (why: string): MarketingTalkMove => ({ ok: false, why });
 const yes = (talk: MarketingTalk): MarketingTalkMove => ({ ok: true, talk });
-const turnsOf = (t: MarketingTalk) => t.turns;
 /** A talk from before this rule: no turn was ever filed in it. Nothing
  * waits on it, no move is made in it and it confirms nothing. */
 export const marketingTalkBefore = (t: MarketingTalk) =>
-  turnsOf(t).length === 0;
+  t.turns.length === 0;
 const PAST = "a talk from before the talk rule is read, never moved";
 const add = (t: MarketingTalk, by: Agent, kind: MarketingTalkTurn["kind"],
   text: string, at: string): MarketingTalk => ({ ...t,
-  turns: [...turnsOf(t), { by, kind, text, at }] });
+  turns: [...t.turns, { by, kind, text, at }] });
 
 /** The lowest manager above both; the managing director where one of
  * the two is at the top. Never a person: every seat is an agent. */
@@ -42,8 +41,6 @@ export type MarketingTalkStart = {
   opener: string; to: string; question: string;
   askerTask?: string; consultTask?: string; n?: number;
   jobNumber?: string | undefined;
-  /** Holds no delivery: the matter is no part of one. */
-  noHold?: true;
   /** A talk that starts with its answer (a version handed over, a
    * decision made): the answer, in words. */
   answered?: string;
@@ -62,7 +59,6 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
     askerTask: i.askerTask ?? i.id, consultTask: i.consultTask ?? i.id,
     n: i.n ?? 1, question: i.question,
     ...(i.jobNumber === undefined ? {} : { jobNumber: i.jobNumber }),
-    ...(i.noHold ? { noHold: true as const } : {}),
     state: "open", askedAt: at,
     turns: [{ by: i.event ? t0(i.to) : t0(i.opener),
       kind: i.event ? "event" : "ask", text: i.question, at }] };
@@ -77,8 +73,7 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
 
 /** The turns that count now: from the last cancellation, if any. */
 function since(t: MarketingTalk): MarketingTalkTurn[] {
-  const at = turnsOf(t).map((x) => x.kind).lastIndexOf("cancel");
-  return turnsOf(t).slice(Math.max(at, 0));
+  return t.turns.slice(t.cancelled?.after ?? 0);
 }
 
 export const marketingTalkRuled = (t: MarketingTalk) =>
@@ -168,13 +163,15 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
   }
   if (by !== t.asker) return no(`only ${t.asker} may ask again`);
   // a decision is not argued; a cancelled task may reopen the matter
-  if (t.channel === "override" && turnsOf(t).at(-1)?.kind !== "cancel") {
+  const cancelled = t.cancelled !== undefined
+    && since(t).every((x) => x.kind === "cancel");
+  if (t.channel === "override" && !cancelled) {
     return no("the signer decided: confirm having the decision");
   }
   const next: MarketingTalk = { ...add(t, t.asker, "again", text, at),
     state: "open" };
   // counted since the last ruling: cancelling never starts them over
-  const all = turnsOf(next);
+  const all = next.turns;
   const ruled = all.map((x) => x.kind).lastIndexOf("ruling");
   const rounds = all.slice(ruled + 1)
     .filter((x) => x.kind === "again").length;
@@ -223,10 +220,13 @@ export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
 /** A task that carried the talk is cancelled. The talk does not close:
  * it waits for its opener alone. */
 export function marketingTalkCancel(t: MarketingTalk, by: string,
-  text: string, at: string): MarketingTalkMove {
+  words: string | undefined, at: string): MarketingTalkMove {
   if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed") return no("this talk has ended");
   const { ruler: _r, choice: _c, ...rest } = t;
-  return yes({ ...add(rest, by as Agent, "cancel", text, at),
-    state: "answered", answer: text, answeredAt: at });
+  const next = { ...rest, state: "answered" as const,
+    cancelled: { by: by as Agent, at, after: t.turns.length } };
+  return yes(words === undefined ? next
+    : { ...add(next, by as Agent, "cancel", words, at),
+      answer: words, answeredAt: at });
 }

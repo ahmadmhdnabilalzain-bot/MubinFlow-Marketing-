@@ -5,6 +5,7 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { talkProblems } from './talks.mjs';
+import { answerDrops, RANKER, READER } from './cards-drop-talk.mjs';
 import { cardsForOrder } from './concept-card-lines.mjs';
 import { meaningRead } from './card-meaning.mjs';
 import { reviewRanked, seatOf, sendTwinsBack } from './cards-review.mjs';
@@ -56,7 +57,7 @@ export function preflight(order, models) {
     headline: 'x'.repeat(60), lead: 'x'.repeat(150),
     look: 'x'.repeat(200), motion: 'x'.repeat(100),
     sectorPattern: 'x'.repeat(100) }));
-  const fresh = sized('reader (text)', models.sonnet, 'creative-director',
+  const fresh = sized('reader (text)', models.sonnet, 'quality-reviewer',
     STEP_SELECT, FRESH_SYSTEM, freshTask(stub.map((c) => ({ id: c.id,
       headline: c.headline, message: c.lead,
       heroTreatment: c.firstScreen, layout: [] }))));
@@ -95,6 +96,38 @@ function turnedOf(rec, round) {
       faults: x.faults }));
   return [...lost, ...round.seats.filter((s) => s.error)
     .map((s) => ({ lens: s.lens, headline: '', faults: [s.error] }))];
+}
+
+/** The writers of the dropped cards among `ids` answer their droppers;
+ * resolves with the ids whose drop was taken back. */
+function talkDrops(rec, ids, key, d) {
+  const now = (list) => list.filter((x) => ids.has(x.id));
+  return answerDrops([[READER, now(rec.readerDropped)],
+    [RANKER, now(rec.judgeDropped)]], key, d, seatOf(d.models),
+  rec.talks ??= []);
+}
+
+const droppedIds = (rec) => new Set([...rec.readerDropped,
+  ...rec.judgeDropped].map((x) => x.id));
+
+/** A drop taken back is judged again as any card is; it buys no writing.
+ * One talk each is held on what this second reading drops: a drop taken
+ * back twice stays out, named among the reasons. */
+async function judgedAgain(order, rec, at, d) {
+  const { back, round, stood, sheet, cards, prior, ids } = at;
+  const without = (list) => list.filter((x) => !back.has(x.id));
+  rec.readerDropped = without(rec.readerDropped);
+  rec.judgeDropped = without(rec.judgeDropped);
+  const held = droppedIds(rec);
+  const ch = await choose(order, stood.filter((c) => !held.has(c.id)), sheet,
+    d, prior);
+  rec.readerDropped = [...rec.readerDropped, ...whole(ch.dropped, cards)];
+  rec.judgeDropped.push(...whole(ch.below, cards));
+  rec.costUsd += ch.costUsd;
+  const fresh = new Set([...droppedIds(rec)].filter((id) => !held.has(id)
+    && ids.has(id)));
+  await talkDrops(rec, fresh, `${round}-again`, d);
+  return ch;
 }
 
 /** The whole run. Resolves with the record to file: { status: 'ready' |
@@ -137,6 +170,14 @@ export async function runCards(order, d) {
     rec.readerDropped = whole(ch.dropped, cards);
     rec.judgeDropped.push(...whole(ch.below, cards));
     rec.costUsd += ch.costUsd;
+    const ids = new Set(r.cards.map((c) => c.id));
+    const back = await talkDrops(rec, ids, rec.rounds, d);
+    if (back.size) {
+      ch = await judgedAgain(order, rec, { back, ids, stood, cards,
+        round: rec.rounds, sheet: r.sheet, prior: new Map([...prior,
+          ...ch.ranked.map((x) => [x.card.id,
+            { total: x.total, scores: x.scores }])]) }, d);
+    }
     turned = turnedOf(rec, r);
   }
   // draft, review, adjust, score again: only that reaches a picture

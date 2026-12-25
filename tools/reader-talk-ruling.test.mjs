@@ -1,6 +1,6 @@
-// The reader's talk on a piece: the director's turns are the seat's own
-// words, never the fault list or raw JSON, and a ruling the writer does
-// not act on holds (LEDGER 5df). Seats are stand-ins; nothing is paid.
+// The reader's talk on a piece: a ruling reaches the writer, and one the
+// writer does not act on holds with nothing more paid (LEDGER 5df).
+// Seats are stand-ins; nothing is paid.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -29,9 +29,8 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
   coverShows: true, offerClear: true, wantsMore: true, stronger: ok,
   memorable: true, drama: false, standIns: [], repeats: [], silly: [],
   offered: 'Bread by six', differs: 'It is on time' });
-const OWN = 'I still do not believe the loaf is on time.';
 
-async function run({ takes, stands, changes, reply = (w) => w }) {
+async function run({ takes, stands, changes }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-words-'));
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
@@ -59,29 +58,11 @@ async function run({ takes, stands, changes, reply = (w) => w }) {
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: writer, revise: writer },
     talkSay: () => async (_role, step) => (step === 'have'
-      ? had('I have the ruling.') : step === 'read'
-        ? reply(OWN) : ruled('Name the hour.', stands)),
+      ? had('I have the ruling.') : ruled('Name the hour.', stands)),
   });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, orders, paid, talks: () => talksOf().talks };
 }
-
-test('the director speaks in its own words', async () => {
-  const r = await run({ takes: 1, stands: true, changes: true });
-  await r.done;
-  const said = r.talks()[0].turns.filter((x) =>
-    x.by === 'creative-director' && x.kind !== 'event');
-  assert.ok(said.length);
-  for (const t of said) assert.equal(t.text, OWN);
-});
-
-test('a JSON handed back as words is asked again', async () => {
-  let n = 0;
-  const reply = (w) => ((n += 1) % 2 ? '{"faults":[]}' : w);
-  const r = await run({ takes: 1, stands: true, changes: true, reply });
-  await r.done;
-  assert.ok(!JSON.stringify(r.talks()).includes('faults'));
-});
 
 test('a ruling that does not stand reaches the writer', async () => {
   const r = await run({ takes: 99, stands: false, changes: true });

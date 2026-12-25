@@ -7,8 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { RULE_ASK, settle, talkProblems, unsettled }
-  from './talks.mjs';
+import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -61,7 +60,7 @@ const changed = (sent, r) => {
 const shownOf = (sent, r) => (r.approved ? changed(sent, r)
   : sent.map((l) => ({ id: l.id, en: l.en, wrote: l.ar,
     now: byId(r.lines).get(l.id) ?? l.ar,
-    held: r.heldBecause ?? 'no reason given' })));
+    held: r.heldBecause ?? true })));
 
 async function readBy(run, t) {
   const { writer, say, kept, sent } = run;
@@ -109,13 +108,14 @@ async function talked(run, file) {
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
-  try {
-    const done = await settle(kept.talks, spec);
-    if (unsettled(done)) throw new Error('the writer\'s talk holds');
-  } catch (e) {
+  let t;
+  try { t = await settle(kept.talks, spec); } catch (e) {
     throw new Error(`${e.message}; ${talkProblems(kept.talks).join('; ')}`,
       { cause: e });
   }
+  // a side that does not confirm leaves the talk open: nothing goes on
+  const open = talkProblems([t]);
+  if (open.length) throw new Error(open.join('; '));
   return kept.r;
 }
 
@@ -133,13 +133,14 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   if (!kept) {
     const r = await gate(sent, ...rest);
     if (r.approved && (!changes || changed(sent, r).length === 0)) return r;
-    kept = { first: r, r, open: [], talks: [] };
+    kept = { first: r, r, open: [] };
   }
+  kept.talks ??= [];
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  const r = await talked({ gate, rest, sent, writer, say, kept }, file);
+  const out = await talked({ gate, rest, sent, writer, say, kept }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
-  if (!r.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));
-  return r;
+  if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));
+  return out;
 };

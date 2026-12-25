@@ -3,7 +3,7 @@
 // that carries it reads each one: settled, or what is still wrong.
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { settle } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'arabic-editor';
@@ -43,26 +43,32 @@ export async function confirmEdits(ctx, f, changes, check) {
   const rows = changes.map((c) => ({ c, id: c.language === 'ar'
     ? `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}` : null }));
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
+  // the whole of each talk's settings: one taken up again may wait for
+  // the ruling or for what the ruling asks
+  const moves = (c) => ({ save: ctx.save, ...managerOf(ctx, f),
+    again: (words, now) => redone(ctx, f, { ...c, to: lastAnswer(now) },
+      { words, turn: now.turns.length }, check) });
   // every talk is opened first, so one call reads them all
+  const waiting = new Set();
   for (const { c, id } of rows) {
     if (!id) continue;
-    await settle(talks, { id, channel: 'site-legal', opener: OPENER,
-      answerer: ANSWERER, event: 'opener',
-      about: `Proposed edit of the ${c.page} legal `
-        + `text. Filed: ${c.from}`, answer: c.to,
-      read: async () => null, save: ctx.save });
+    const t = await settle(talks, { id, channel: 'site-legal',
+      opener: OPENER, answerer: ANSWERER, event: 'answerer',
+      about: `Proposed edit of the ${c.page} legal text. Filed: ${c.from}`,
+      answer: c.to, read: async () => null, ...moves(c) });
+    if (t.state !== 'confirmed') waiting.add(t.id);
   }
   const ask = readerOf(ctx, f, { system: ASK, step: 'talk-legal-read' },
-    () => talks.filter((t) => ids.has(t.id) && t.state === 'answered'));
+    () => talks.filter((t) => waiting.has(t.id) && t.state === 'answered'));
   const out = [];
   for (const { c, id } of rows) {
     if (!id) {
       out.push(c);
       continue;
     }
-    const t = await settle(talks, { id, read: ask, save: ctx.save,
-      again: (words, now) => redone(ctx, f, { ...c, to: lastAnswer(now) },
-        { words, turn: now.turns.length }, check), ...managerOf(ctx, f) });
+    const t = await settle(talks, { id, read: ask, ...moves(c) });
+    const open = talkProblems([t]);
+    if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });
   }
   return out;

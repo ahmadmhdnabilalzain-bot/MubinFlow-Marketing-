@@ -1,0 +1,69 @@
+// An approval's talks hold only a seat's own words: a review or a consult
+// with none is asked for once more, then the run stops.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { loadApprovals } from './lib/approvals.mjs';
+import { approve } from './lib/approval-run.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+const matrix = loadApprovals(root);
+const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
+  .agents.map((a) => a.id);
+const r = (verdict, ...reasons) => ({ verdict, reasons });
+
+/** Answers each call from `queue`; a talk move says its own line. */
+const seats = (queue, asked = []) => async (i) => {
+  asked.push(`${i.kind}:${i.seat}`);
+  if (i.kind === 'review' || i.kind === 'consult') {
+    return queue.length > 1 ? queue.shift() : queue[0];
+  }
+  return { words: `${i.seat} says so.`, settled: true };
+};
+const run = (queue, talks = [], asked = []) => approve({ talks, agents,
+  artifact: 'copy-deliverable', matrix, ask: seats(queue, asked) });
+const texts = (talks) => talks.flatMap((t) => t.turns.map((x) => x.text));
+
+test('a send-back and a pass with no words are refused', async () => {
+  const talks = [];
+  const asked = [];
+  await assert.rejects(run([r('return'), r('return'), r('approve')], talks,
+    asked), /creative-director gave no words of its own/);
+  assert.equal(asked.length, 2);
+  assert.deepEqual(talks, []);
+});
+
+test('a pass with no words is asked for once more, then filed', async () => {
+  const talks = [];
+  const got = await run([r('return', 'Say it plainly.'), r('approve'),
+    r('approve', 'It reads plainly now.')], talks);
+  assert.equal(got.status, 'signed-off');
+  assert.deepEqual(got.records.at(-1).reasons, ['It reads plainly now.']);
+  assert.ok(texts(talks).includes('It reads plainly now.'));
+  assert.ok(texts(talks).includes('Say it plainly.'));
+  assert.ok(!texts(talks).some((x) => x === 'approved' || x === 'sent back'));
+});
+
+test('a pass that never says why closes no talk', async () => {
+  const talks = [];
+  await assert.rejects(run([r('return', 'Say it plainly.'), r('approve')],
+    talks), /gave no words of its own/);
+  assert.deepEqual(talks.map((t) => t.state), ['answered']);
+});
+
+test('a consulted seat with no words stops the run', async () => {
+  const talks = [];
+  await assert.rejects(run([{ ...r('consult'), consult: {
+    seat: 'copywriter', question: 'Is the tone right?' } },
+  { stance: 'approve', reasons: [] }], talks),
+  /copywriter gave no words of its own/);
+  assert.deepEqual(talks.map((t) => t.state), ['open']);
+});
+
+test('what is handed up is asked in the seat\'s own words', async () => {
+  const talks = [];
+  await run([r('doubt', 'The claim may not hold.'),
+    r('approve', 'It holds; I checked it.')], talks);
+  const up = talks.find((t) => t.id.includes(':up:'));
+  assert.equal(up.question, 'The claim may not hold.');
+});

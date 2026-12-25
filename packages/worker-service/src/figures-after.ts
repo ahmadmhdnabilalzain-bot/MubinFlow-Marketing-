@@ -5,7 +5,9 @@ import {
   MARKETING_GRANT_WARNING_DAYS, marketingJudgePost, marketingNotReadRunning,
   marketingStanding, marketingWeekBehind,
 } from "@payroll/engine/marketing";
-import { marketingExpectedForPost } from "@payroll/marketing/marketing";
+import {
+  marketingExpectedForPost, marketingPostsJob,
+} from "@payroll/marketing/marketing";
 import { escalateAlarms, raiseAlarm } from "./figures-alarm";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, dailyReadings, upsert } from "./figures-store";
@@ -53,7 +55,10 @@ async function weekAlarm(d: FigureDeps, client: string,
   await raiseAlarm(d, client, "week-behind",
     `${row.platform}/${row.measure}/${isoWeekOf(last)}`,
     `${row.measure} on ${row.platform}, week ${isoWeekOf(last)}: `
-    + w.figures, `${row.measure} on ${row.platform}`);
+    + w.figures, `${row.measure} on ${row.platform}`,
+    await marketingPostsJob(d.store, client, (p) =>
+      p.platform === row.platform && p.publishedAt !== undefined
+      && isoWeekOf(p.publishedAt.slice(0, 10)) === isoWeekOf(last)));
 }
 
 async function lapseAlarm(d: FigureDeps, client: string, platform: string,
@@ -91,7 +96,8 @@ export async function afterPost72(d: FigureDeps, client: string,
     ...(j.expected ? { expected: j.expected } : {}), reason: j.reason });
   if (j.verdict === "behind") {
     await raiseAlarm(d, client, "post-behind", post, j.reason,
-      `a ${m.kind} on ${m.platform}`);
+      `a ${m.kind} on ${m.platform}`,
+      await marketingPostsJob(d.store, client, (p) => p.id === post));
   }
 }
 

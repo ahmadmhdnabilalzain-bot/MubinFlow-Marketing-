@@ -1,63 +1,145 @@
 [
-  { "file": "tools/approvals-live.mjs",
+  {
+    "file": "tools/approvals-live.mjs",
     "line": "return { settled: true, words: 'I take the decision.' };",
     "reason": "Scripted stand-in seats (file header): no agent is called." },
-  { "file": "tools/lib/hand-over.mjs",
+  {
+    "file": "tools/lib/hand-over.mjs",
     "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
     "reason": "The maker's reply is the turn; the literal is its instruction" },
-  { "file": "tools/lib/open-talk.mjs",
-    "line": "await settle(list, { ...spec(t, talk), save });",
-    "reason": "settle() carries the ruling out itself, by act or again." },
-  { "file": "tools/lib/open-talk.mjs",
-    "line": "again: (words, x) => colleague(t, x.to,",
-    "reason": "The reply is the turn; the literal instructs." },
-  { "file": "tools/lib/read-back-talk.mjs",
-    "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
-    "reason": "settle() carries the ruling out itself, by act or again." },
-  { "file": "tools/lib/social-order-judge.mjs",
-    "line": "return { settled: !all.length, words: told };",
-    "reason": "The seat's reply: tools/reader-talk-words.test.mjs" },
-  { "file": "tools/lib/site-arabic-confirm.mjs",
-    "line": "again: (_open, t) => mend(run, t),",
-    "reason": "The turn is the seat's mended lines." },
-  { "file": "tools/lib/app-look/apply.mjs",
+  {
+    "file": "tools/lib/app-look/apply.mjs",
     "line": "talks: [],",
     "reason": "a new restore record; the applied record keeps its talks" },
-  { "file": "tools/lib/app-look/order.mjs",
+  {
+    "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
     "reason": "a default on a new record; the talks of rec replace it" },
-  { "file": "tools/lib/website-makers.mjs",
+  {
+    "file": "tools/lib/website-makers.mjs",
     "line": "findings: 0, points: [], talks: [], returns: 0,",
     "reason":
       "a new make record; this make talks in the talks.json beside the order" },
-  { "file": "tools/lib/website-motion-maker.mjs",
+  {
+    "file": "tools/lib/website-motion-maker.mjs",
     "line": "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
     "reason": "a new make record; the motion maker runs no talk" },
-  { "file": "tools/w-makers-live.mjs",
+  {
+    "file": "tools/w-makers-live.mjs",
     "line": "points: [], talks: [], returns: 0,",
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
-  { "file": "tools/lib/build-talk.mjs",
+  {
+    "file": "tools/lib/build-talk.mjs",
     "line": "again: async (words, t) => {",
     "reason":
       "a handover goes as {event}; anything else is the maker's own reply" },
-  { "file": "tools/lib/gap-handover.mjs",
+  {
+    "file": "tools/lib/gap-handover.mjs",
     "line": "again: (words) => say(researcher, 'answer',",
     "reason": "the researcher's own reply; the strings are its task" },
-  { "file": "tools/lib/opening-talk.mjs",
+  {
+    "file": "tools/lib/opening-talk.mjs",
     "line": "again: (words) => say(WRITER, 'answer',",
     "reason": "the writer's own reply; the strings are its task" },
-  { "file": "tools/lib/opening-receipt.mjs",
+  {
+    "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
     "reason": "the director's own reply; the strings are its task" },
-  { "file": "tools/lib/arabic-talk.mjs",
+  {
+    "file": "tools/lib/arabic-talk.mjs",
     "line": "kept = { first: r, r, open: [], talks: [] };",
-    "reason": "reached only when no file exists: nothing kept to write over" },
-  { "file": "tools/lib/site-approval.mjs",
+    "reason": "a new file record: written only where no file is kept" },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": ": { talks: [], open: [], mended: {} };",
+    "reason": "a new cache record: taken only where no file is kept" },
+  {
+    "file": "tools/lib/site-approval.mjs",
     "line": "done: true, talks: [], at: approval.at, files: [a.doc] }))],",
-    "reason": "a new sign-off record; no talk runs on it" },
-  { "file": "tools/lib/site-legal-talk.mjs",
-    "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
+    "reason": "a new sign-off record appended to records; none is replaced" },
+  {
+    "file": "tools/lib/visual-flow-council.mjs",
+    "line": "talks: [], returns: 0, decidedBy: null,",
+    "reason": "a new council record: the command refuses where one is filed" },
+  {
+    "file": "tools/lib/visual-flow-make.mjs",
+    "line": "points: [], talks: [], returns, done: true,",
+    "reason": "new run records, appended; the made talks are set on the last" },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "await settle(list, { ...spec(t, talk), save });",
+    "reason": "settle() carries the ruling out itself, by act or again." },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "again: (words, x) => colleague(t, x.to,",
+    "reason": "The reply is the turn; the literal instructs." },
+  {
+    "file": "tools/lib/read-back-talk.mjs",
+    "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
+    "reason": "settle() carries the ruling out itself, by act or again." },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
+    "reason": "settle() carries the ruling out itself, by act or again." },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "again: (_open, t) => mend(run, t),",
+    "reason": "The turn is the seat's mended lines." },
+  {
+    "file": "tools/lib/talk-seats.mjs",
+    "line": "again: mend, ...up, act: mend, save, spent });",
     "reason":
-      "opens only; the next settle acts: ruling-acted-website.test.mjs" }
+      "mend() files a code fact as an event; the words are the maker's own" },
+  {
+    "file": "tools/lib/arabic-talk.mjs",
+    "line": "try { await settle(kept.talks, spec); } catch (e) {",
+    "reason": "arabicSpec carries act: tools/ruling-acted-website.test.mjs" },
+  {
+    "file": "tools/lib/site-legal-talk.mjs",
+    "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
+    "reason": "opens only; the next settle acts: ruling-acted-website.test.mjs"
+  },
+  {
+    "file": "tools/lib/make-signoff.mjs",
+    "line": "round: 1, done: true, talks: [],",
+    "reason": "a new record of the client's typed word; no talk is held on it"
+  },
+  {
+    "file": "tools/lib/comment-reading.mjs",
+    "line": "await seatTalk(talks, { id: keep.id ?? `${service}/reading`,",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-direct.mjs",
+    "line": "await received(talksOf(c, o).talks, { channel: 'direction',",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-direct.mjs",
+    "line": "await received(talks, {",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-directions.mjs",
+    "line": "await received(talks, {",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-lock.mjs",
+    "line": "await received(talks, { prefix: `direction/lock/${take}`,",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/social-film-script.mjs",
+    "line":
+      "await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),",
+    "reason": "settle runs `again` where the ruling does not stand." },
+  {
+    "file": "tools/lib/wish-checks.mjs",
+    "line": "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
+    "reason": "The turn is the writer's own piece, nothing added." },
+  {
+    "file": "tools/lib/wish-checks.mjs",
+    "line": "again: async (words) => set(await mend(cur, [...why, words])),",
+    "reason": "It returns the writer's mended piece alone." },
+  {
+    "file": "tools/lib/social-film-script.mjs",
+    "line": "again: (asks) => mended({ ...a, door },",
+    "reason": "Returns the writer's script, or an event: no speech." }
 ]
