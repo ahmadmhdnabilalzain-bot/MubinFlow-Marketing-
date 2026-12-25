@@ -91,6 +91,28 @@ test('planted: a ruling waits for a new page, told in its own words',
     assert.ok(talksOf(dir)[0].acted);
   });
 
+test('planted: a new page the director still faults is not acted',
+  async (t) => {
+    const { dir, file } = built(t);
+    const deps = seats(false, []);
+    const { ask } = deps;
+    let looks = 0;
+    deps.ask = async (c) => {
+      if (!c.files) return ask(c);
+      looks += 1;
+      return { costUsd: 0, text: JSON.stringify(low) };
+    };
+    const trial = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    fs.appendFileSync(file, '<!-- made again -->');
+    assert.match((await trial(file)).join(), /ruling stops/);
+    assert.ok(!talksOf(dir)[0].acted, 'the director did not accept it');
+    const bought = looks;
+    fs.appendFileSync(file, '<!-- and again -->');
+    assert.match((await trial(file)).join(), /ruling stops/);
+    assert.equal(looks, bought, 'nothing more is bought after a no');
+  });
+
 test('planted: no further page due: the held row is filed, not acted',
   async (t) => {
     const { dir, file } = built(t);

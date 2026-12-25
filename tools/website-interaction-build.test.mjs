@@ -151,3 +151,86 @@ test('R5: the build record keeps the trial talk', async (t) => {
   assert.equal(talk?.channel, 'interaction-trial');
   assert.equal(talk.state, 'confirmed');
 });
+
+test('pages spent on a ruling: not kept, a held row; a later build hands '
+  + 'the maker the whole ruling and its director closes it', async (t) => {
+  const RULING = `Show the hand fitting the frame. ${'Keep the sign. '
+    .repeat(9)}Then the price in dirhams.`;
+  const { ctx, dir } = scratch(t);
+  const shot = path.join(dir, 'shot.png');
+  fs.writeFileSync(shot, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  const asked = [];
+  let score = 70;
+  const draft = stepAsk(async (r) => {
+    asked.push(r.task);
+    return { costUsd: 0, text: r.task.includes(RULING)
+      ? GOOD.replace('</main>', '<p>Fitted.</p></main>') : GOOD };
+  });
+  const ask = async (r) => {
+    const say = (text) => ({ text, costUsd: 0 });
+    if (r.task.startsWith('These are frames')) {
+      return say(JSON.stringify({ score, adjustments: [{ what: 'flat',
+        where: 'press', rule: 'idea' }] }));
+    }
+    if (r.task.startsWith('Rule on')) return say(ruled(RULING, false));
+    if (r.task.startsWith('Say whether you have')) {
+      return say(had('I have it.'));
+    }
+    return draft(r);
+  };
+  const build = () => buildMaker({ live: true, ask, read, loop: config(false),
+    premake: openGate(), jobsRoot: dir, clip: async () => [],
+    qa: async () => [], harden: false, interaction: async () => press,
+    film: async () => [shot], interact: async () => [] })(ctx);
+  const talk = () => fs.readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith(path.join('interaction-trial', 'talks.json')))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))[0];
+  assert.equal((await build()).ok, false);
+  assert.ok(!talk().acted);
+  assert.deepEqual(ctx.order.approvals.map((a) => [a.kind, a.to, a.seat]),
+    [['held', 'account-manager', 'web-developer']]);
+  asked.length = 0;
+  score = 95;
+  const again = await build();
+  const first = asked.find((x) => x.includes('Build the page'));
+  assert.ok(first.includes(RULING), 'the next run\'s first page ask');
+  assert.ok(talk().acted);
+  assert.ok(again.records, again.message);
+});
+
+test('the director says no to the ruled page: the step refuses and buys '
+  + 'no further page', async (t) => {
+  const { ctx, dir } = scratch(t);
+  const shot = path.join(dir, 'shot.png');
+  fs.writeFileSync(shot, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  let pages = 0;
+  const draft = stepAsk(async () => ({ costUsd: 0,
+    text: GOOD.replace('</main>', `<p>Take ${pages}.</p></main>`) }));
+  const ask = async (r) => {
+    const say = (text) => ({ text, costUsd: 0 });
+    if (r.task.startsWith('These are frames')) {
+      return say(JSON.stringify({ score: 70, adjustments: [{ what: 'flat',
+        where: 'press', rule: 'idea' }] }));
+    }
+    if (r.task.startsWith('Rule on')) {
+      return say(ruled('Show the hand.', false));
+    }
+    if (r.task.startsWith('Say whether you have')) {
+      return say(had('I have it.'));
+    }
+    if (r.task.includes('Build the page')) pages += 1;
+    return draft(r);
+  };
+  const build = () => buildMaker({ live: true, ask, read, loop: config(false),
+    premake: openGate(), jobsRoot: dir, clip: async () => [],
+    qa: async () => [], harden: false, interaction: async () => press,
+    film: async () => [shot], interact: async () => [] })(ctx);
+  await build();
+  await build();
+  const bought = pages;
+  assert.ok(bought > 0);
+  const held = await build();
+  assert.equal(held.ok, false);
+  assert.match(held.message, /goes to our own team/);
+  assert.equal(pages, bought);
+});

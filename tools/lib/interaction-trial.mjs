@@ -13,6 +13,8 @@ import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
 import { PASS } from './interaction-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
+import { held } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -102,8 +104,9 @@ export async function look(ctx, deps, plan, file, n) {
 const TEAM = 'interaction: the ruling stops the trial: it goes to our '
   + 'own team, never to the client';
 
-/** Only a page unlike the one ruled on meets the ruling. */
-const newPage = (dir, file) => () => {
+/** Only a page unlike the one ruled on meets the ruling, and only once the
+ * director accepts it by `judge`; a no holds the talk. */
+const newPage = (dir, file, judge) => async (order, t) => {
   const mark = path.join(dir, 'ruled-page.sha256');
   const page = fs.existsSync(file) ? fs.readFileSync(file) : '';
   const now = createHash('sha256').update(page).digest('hex');
@@ -112,8 +115,9 @@ const newPage = (dir, file) => () => {
     fs.writeFileSync(mark, now);
     return LATER;
   }
-  return fs.readFileSync(mark, 'utf8') === now ? LATER
-    : { event: 'A new page was built on the ruling.' };
+  if (fs.readFileSync(mark, 'utf8') === now) return LATER;
+  return await askerCheck(t, judge)
+    ? { event: 'A new page was built on the ruling.' } : { nothing: true };
 };
 
 /** What the next build is told while the ruling waits for its page. */
@@ -152,9 +156,10 @@ export function trialOf(ctx, deps, plan) {
   let kept = null;
   let judged = [];
   let seats = null;
+  const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
+    'interaction-trial');
   const check = async (file) => {
-    const dir = path.join(path.dirname(path.resolve(file)), '..',
-      'interaction-trial');
+    const dir = folder(file);
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     const { talks, save } = kept;
@@ -177,20 +182,32 @@ export function trialOf(ctx, deps, plan) {
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
-        up: seats = { ...talkSeats(ctx, deps), act: newPage(dir, file) },
+        up: seats = { ...talkSeats(ctx, deps),
+          act: newPage(dir, file, async () => JSON.stringify(await look1())) },
         save });
-      if (ruledStop(talk) && talk.acted) return await after();
+      if (ruledStop(talk) && talk.acted) return (judged = []);
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
       if (!e.message.startsWith('interaction:')) throw e;
       return [e.message];
     }
-    if (ruledStop(talk)) return (judged = [waits(talk)]);
+    if (ruledStop(talk)) {
+      const no = talk.turns.some((x) => x.refusal);
+      return (judged = [no ? TEAM : waits(talk)]);
+    }
     judged = talk.state === 'confirmed' ? []
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
   return Object.assign(check, {
+    /** Before the build beside `file` asks for a page: `note`, the whole
+     * ruling still to be met; `stop`, the fault of a held talk. */
+    told(file) {
+      const { talks } = talksAt(path.join(folder(file), 'talks.json'));
+      const t = latestTalk(talks, base);
+      if (!t || !ruledStop(t) || t.acted) return { note: '' };
+      return held(t) ? { stop: TEAM } : { note: `\n\n${waits(t)}` };
+    },
     talks: () => kept?.talks ?? [],
     said: (fault) => judged.includes(fault),
     /** No further page: an open talk goes to the manager. The ruling says
