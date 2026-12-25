@@ -13,7 +13,8 @@ import { taskOf } from './lib/approval-seats.mjs';
 const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
 const A = 'website-design';
-const base = { artifact: A, matrix, agents: agentsOf(root) };
+const base = { artifact: A, matrix, agents: agentsOf(root),
+  order: 'J1' };
 const ORDER = 'Cut the second act.';
 
 /** The seat sends it back three times, then approves; the manager rules

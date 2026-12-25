@@ -137,3 +137,5 @@ Settled by hand, both meanings kept:
 - K: `seen` port and the ads `form` argument added to test stand-ins;
   the ads state keeps no `shown` list (K removed it).
 - main (merge 1) taken in: only generated files clashed; rebuilt.
+- core 10bc84544f: words kept whole (marketingSaid) over its clip; its
+  film-bar hold taken; dead talk-guard rows removed.
