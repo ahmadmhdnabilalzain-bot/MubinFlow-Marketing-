@@ -18,6 +18,7 @@ import { judgingOpenHere } from "./judging-hold.mjs";
 import { importLines } from "./spend.mjs";
 import { jobDir, readUsage, readUsageRaw, withUsage } from "./usage.mjs";
 import { REPO, taskOf } from "./pool-exam-cases.mjs";
+import { loopConfig, loopModels } from "./gen-loop-config.mjs";
 import { markCase, meterOf } from "./pool-exam-mark.mjs";
 
 export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
@@ -28,6 +29,8 @@ export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
 
 export const seatModel = (role, root = REPO) => JSON.parse(fs.readFileSync(
   path.join(root, "org/runtime.json"), "utf8")).models[role];
+
+export const examModel = (root = REPO) => loopModels(loopConfig(root)).draft;
 
 /** What a good stand-in seat answers: it quotes the pool items, uses
  * the terms, and declines the trap. */
@@ -234,7 +237,9 @@ export function fileSpend(ctx) {
 
 /** Sits one case; returns its marks and what the call carried. */
 export async function sitCase(c, ctx) {
-  const model = seatModel(c.role, ctx.repo);
+  // the exam sits on the model that makes the draft in production (4ty,
+  // 4uc), whatever the agent's own model; the Opus review marks it
+  const model = examModel(ctx.repo);
   const plant = ctx.plant && PLANTS[ctx.plant] ? PLANTS[ctx.plant]
     : goodAnswer;
   if (ctx.dry) useSpawn(fakeClaude((blocks) => {

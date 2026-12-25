@@ -25,7 +25,7 @@ const ref = flag('--ref');
 const refs = ref ? [{ label: path.basename(ref),
   bytes: pi.asPng(fs.readFileSync(ref)) }] : [];
 const got = await usage.withUsage({ job, step: 'imagery',
-  role: 'media-generation' }, () => pi.makeImage({ prompt, refs }));
+  role: 'generation-specialist' }, () => pi.makeImage({ prompt, refs }));
 fs.writeFileSync(path.join(process.env.ART_OUT ?? path.join(here, 'art'),
   name + '.png'), got.png);
 console.log(name, 'written, USD', got.costUsd);

@@ -59,7 +59,7 @@ async function main() {
   const dir = jobDir(root, JOB);
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
-  const ctx = { job: JOB, step: 'live', role: 'motion-notes', root };
+  const ctx = { job: JOB, step: 'live', role: 'film-editor', root };
   const own = process.env.ARFIX_SAMPLE;
   let film = process.argv[2] ?? own;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arfix-'));

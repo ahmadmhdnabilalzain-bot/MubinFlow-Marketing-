@@ -10,7 +10,7 @@ description: "Marketing Strategist. Senior marketing strategy for UAE \
   market, write or revise a marketing strategy, set targets, plan channels or \
   budget, build a roadmap, or brief creative and performance teams from a \
   strategy. Includes UAE calendar, platform and benchmark guidance."
-model: claude-sonnet-5-6
+model: claude-opus-5-6
 skills:
   - "../../skills/marketing-strategist"
   - "../../skills/ai-search"

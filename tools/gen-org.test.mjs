@@ -12,9 +12,9 @@ const SCRIPT = fileURLToPath(new URL('./gen-org.mjs', import.meta.url));
 const ORG = {
   agents: [
     { id: 'boss', title: 'Boss', group: 'lead', reportsTo: null,
-      manages: ['aide'], pipelineAgent: null, placedBy: 'owner' },
+      manages: ['aide'], placedBy: 'owner' },
     { id: 'aide', title: 'Aide', group: 'ops', reportsTo: 'boss',
-      manages: [], pipelineAgent: 'Aide Agent', placedBy: 'lead' },
+      manages: [], placedBy: 'lead' },
   ],
   stages: [{ id: 'onboarding', steps: [] }],
   supportStages: [{ id: 'planning', note: 'x' }],
