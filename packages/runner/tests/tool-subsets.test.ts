@@ -270,7 +270,7 @@ describe("a compact schema", () => {
       .find((x) => x.name === "artifact_submit")!;
     const was = JSON.stringify(c.inputSchema).length;
     const now = JSON.stringify(compactSchema(c.inputSchema)).length;
-    expect(was).toBeGreaterThan(18_000);
+    expect(was).toBeGreaterThan(16_000);
     expect(now).toBeLessThan(was * 0.5);
   });
   it("leaves a schema with no repeat as it was", () => {

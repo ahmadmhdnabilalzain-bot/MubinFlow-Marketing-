@@ -80,7 +80,7 @@ describe("the rules", () => {
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
-      expect(stagedChatRules("conversion")).not.toMatch(
+      expect(stagedChatRules("logo-identity")).not.toMatch(
         /has a website and its address/);
     });
   it("never ask a third time: a recommended answer is taken", () => {
