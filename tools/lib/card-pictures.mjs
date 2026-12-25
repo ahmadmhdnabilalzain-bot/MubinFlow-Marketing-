@@ -52,8 +52,9 @@ async function oneCard(card, i, c) {
       image: journaled(dir, 'image', image),
       ask: journaled(dir, 'read', readable(c.d.ask)) });
     if (last.outcome === 'passed') return last;
-    // the next run of the step tries it again, with the same journal
-    if (last.unjudged) return last;
+    // the next run of the step tries it again, with the same journal;
+    // a ruled card is decided and bought no more
+    if (last.unjudged || last.ruled) return last;
     writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
       ...triesOf(i.out), [card.id]: n + 1 }));
   }

@@ -79,8 +79,9 @@ test('a failed picture is retried alone, then held', async () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /card-/);
   const images = calls.filter((c) => c === 'image').length - before;
-  // 4 pass at once; the failing one: 3 tries of a picture and a remake
-  assert.equal(images, 4 + 3 * 2);
+  // 4 pass at once; the failing one: a picture and three remakes in
+  // its talk, then ruled, and bought no more
+  assert.equal(images, 4 + 4);
   await step(file, 'card-preview', deps);
   assert.equal(calls.filter((c) => c === 'image').length - before,
     images, 'a held picture is not bought again');
