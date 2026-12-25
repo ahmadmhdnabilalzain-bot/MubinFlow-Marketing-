@@ -42,7 +42,8 @@ test('a new version nobody spoke for is an event', async () => {
   const talks = [];
   const run = (settled) => judgeTalk(talks, { base: 'p/pair',
     channel: 'pair-judge', opener: 'creative-director',
-    about: 'A piece was handed over to be judged.', event: 'opener',
+    answerer: 'logo-designer', event: 'opener',
+    about: 'A piece was handed over to be judged.',
     up, look: async () => ({ settled,
       words: settled ? 'it beats the rival' : 'it falls short' }) });
   await run(false);
