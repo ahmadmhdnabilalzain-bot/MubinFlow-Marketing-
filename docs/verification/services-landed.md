@@ -1,0 +1,95 @@
+# Landed tests on the five-services version
+
+Base `b17f98eeff`. Run: `node tools/tmp.mjs --tsx node --test <file>`,
+two minutes a file. Cause (a): the page or rule belongs to a service the
+owner cut (LEDGER 5di). Cause (b): the page was moved or renamed.
+
+## (a) Whole cases deleted
+
+- j2 "4 script and its test pass": `creator-roi` script, no creators.
+- j4 "playbooks have a gate, an invented example and Choosing": both
+  community playbooks were cut.
+- l3 "4 the script runs and its tests pass": `loyalty-liability`, no
+  loyalty work.
+- managing-director "F6 pitches under a capacity limit": pitch
+  qualification was cut.
+- marketing-strategist "property is not named as a served sector": the
+  offline and earned media page was cut.
+- org-7, six cases on the five package routes (routes, services, pins,
+  two skip lists, always service): packages no longer exist.
+- sound-design "F3 refresh cadence on a venue screen": broadcaster intake
+  was cut; the kept framework assert stays in a new, smaller case.
+
+`l3` "2 runs are stated and paid tools marked" is now "2 what was not
+run is said": its loyalty and ABM asserts went, the rest stays.
+
+## (a) Entries deleted from a kept case (the page was cut)
+
+- d38: lifecycle strategy, naming, effectiveness case.
+- depth-d1: WhatsApp economics. depth-d77: PR and comms.
+- f3: Facebook groups and events, Snap lenses, TikTok shop and live.
+- g3: negotiation framework and its example.
+- g7: influencer lift. g10: event delivery, event case, production
+  coordination.
+- g8: meeting protocol, negotiation moves, remote meetings, QBR, price
+  rise talk, chase payment, four examples.
+- j2: creator contracts, rate cards, ambassadors, creator ROI,
+  partnership ads, creator deal.
+- j3: tender pack, event sector.
+- j4: eleven community frameworks. j5: Discord, Telegram, Slack, forums,
+  chatbot, WhatsApp setup, channel opening.
+- j10: wayfinding, stand design, clinic wayfinding, print and site
+  playbook (the case for it now runs only where a unit has a playbook).
+- l1: programmatic. l3: ABM, trade, PR, loyalty and their plans.
+- l4: workshop method, discovery workshop, workshop case.
+- m6: live settings, shoot logistics, live playbook and case.
+- m10: hybrid plan, DCP, event and documentary, UAE rates, two playbooks.
+- m11: creators inside, channel chooser page, member content month.
+- m16: creator scripts.
+- managing-director: proposal anatomy, proposal checks, pricing under
+  pressure, "no creator is booked until", "[unverified]" in that example.
+- marketing-analyst: mix model spec. marketing-strategist: effectiveness
+  case. operations-manager: two worked examples. project-manager: tender
+  costing. org-7: proposal template and checks, film producer `tools.md`.
+
+## Source ids
+
+Where a case walked a range of source ids, or asked for at least N of
+them, and some left with their pages, it now names the exact ids that
+remain: depth-d77, f3, g8, j2, j3, j4, j5, l3, m6, m10. That is stricter
+than a minimum count.
+
+## (b) Moved or renamed
+
+- m17: `agency-scorecard` is now `media-runner-scorecard`.
+- managing-director F2: contract exits and pay-when-paid are checked in
+  `checklists/sign-off-checks.md`, routed to `contract-terms.md`.
+- l2 and m17: sources of a merged pack were appended after their own
+  block, so the read-date check now reads only the unit's own ids.
+
+## (c) Restored
+
+None. No cut exam question pointed at a page that still exists.
+
+## Still red
+
+Counts the cut made impossible to meet. Left unchanged, for the lead:
+
+| File | Case asks | Now |
+| --- | --- | --- |
+| d5 | a third of copywriter questions on selection | 5 of 16 |
+| d9 | 15 sound design questions | 12 |
+| f3 | 30 questions | 29 |
+| g10 | a third of questions expert | 10 of 32 |
+| j2 | 30 questions | 20 |
+| j4 | 30 questions | 3 |
+| j5 | 30 questions | 20 |
+| j10 | 20 graphic sources; 3 pages that say "Ran here" | 17; 2 |
+| l1 | 8 selection | 7 |
+| l3 | 30 questions | 17 |
+| l4 | 8 selection | 7 |
+| m6 | 30 questions | 25 |
+
+Not a count and not caused here: org-6 "five packs no longer send a
+matter to the operator": `skills/logo-designer/SKILL.md` is 250 lines,
+the cap is 249. It is a pack page, outside this unit.

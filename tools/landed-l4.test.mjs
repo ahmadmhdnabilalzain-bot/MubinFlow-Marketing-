@@ -13,13 +13,13 @@ const flat = (s) => s.replace(/\s+/g, " ");
 const FRAMEWORKS = [
   "client-due-diligence", "conflicts-log", "sector-budget-norms",
   "data-migration", "nda-dpa-clause-set", "government-vendor-registration",
-  "workshop-method", "customer-discovery-inputs", "brand-audit",
+  "customer-discovery-inputs", "brand-audit",
   "competitor-baseline", "time-to-value", "client-education",
   "pulse-check", "sector-onboarding-variants", "package-and-kickoff-choice",
 ];
-const PLAYBOOKS = ["discovery-workshop", "intake-risk-screen",
+const PLAYBOOKS = ["intake-risk-screen",
   "success-plan-90"];
-const EXAMPLES = ["intake-risk-najma-jewellery", "workshop-clinic-tala",
+const EXAMPLES = ["intake-risk-najma-jewellery",
   "success-plan-sama-travel"];
 
 test("1 every topic has a file at the bar, with sources", () => {
@@ -112,7 +112,6 @@ test("6 index links every file; one router item at the end", () => {
 test("8 craft map marks the filled topics held with a file", () => {
   const map = flat(read("docs/assessment/craft-map/client-onboarding.md"));
   for (const w of ["Legacy data migration (CRM, lists, past results):",
-    "Workshop facilitation (brand, goals, personas): held",
     "Brand audit: logo, voice, claims, gaps: held",
     "30-60-90 day success plan: held"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);

@@ -18,7 +18,6 @@ const DEEPENED = {
     "playbooks/moderate-spam-and-abuse.md",
     "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md",
     "frameworks/instagram-controls-and-spam-folder.md",
-    "frameworks/whatsapp-economics-and-policy.md",
     "frameworks/platform-reply-rules.md",
     "frameworks/response-windows.md"],
 };

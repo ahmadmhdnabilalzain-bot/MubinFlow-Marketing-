@@ -17,7 +17,7 @@ const CA = ['skills', 'costing'];
 
 const MD_METHODS = ['contract-terms', 'ip-and-ai-output-rights',
   'data-and-confidentiality', 'liability-and-insurance',
-  'collections-and-disputes', 'negotiation', 'procurement-and-spec-work',
+  'collections-and-disputes', 'procurement-and-spec-work',
   'value-pricing-and-rises'].map((f) => [...MD, 'frameworks', `${f}.md`]);
 const CA_METHODS = ['price-research', 'discount-ladder', 'cost-to-serve',
   'vendor-benchmarking', 'price-rises']
@@ -26,7 +26,6 @@ const MD_ALL = [...MD_METHODS,
   [...MD, 'frameworks', 'client-ai-policy-template.md'],
   [...MD, 'checklists', 'msa-review.md'],
   [...MD, 'playbooks', 'contract-negotiation.md'],
-  [...MD, 'examples', 'msa-negotiation-case.md'],
   [...MD, 'g3-index.md']];
 const CA_ALL = [...CA_METHODS,
   [...CA, 'playbooks', 'run-a-price-study.md'],
@@ -40,7 +39,7 @@ test('1 method files: rule, depart, trap and a Choosing part', () => {
     assert.ok(/Misfit/.test(t), `${f.at(-1)} lacks a misfit`);
     assert.ok(/[Tt]rap/.test(t), `${f.at(-1)} lacks a trap`);
   }
-  for (const f of [...MD_METHODS.slice(0, 7), ...CA_METHODS.slice(0, 3)]) {
+  for (const f of [...MD_METHODS.slice(0, 6), ...CA_METHODS.slice(0, 3)]) {
     const t = rd(...f);
     assert.ok(/Rule/.test(t), `${f.at(-1)} lacks a rule`);
     assert.ok(/depart/i.test(t), `${f.at(-1)} lacks when to depart`);
@@ -84,8 +83,7 @@ test('5 playbooks have a quality gate and fictional UAE examples', () => {
       assert.ok(t.includes(w), `${f.at(-1)} lacks ${w}`);
     }
   }
-  for (const f of [[...MD, 'examples', 'msa-negotiation-case.md'],
-    [...CA, 'examples', 'price-study-gulf-clinic.md']]) {
+  for (const f of [[...CA, 'examples', 'price-study-gulf-clinic.md']]) {
     assert.ok(rd(...f).includes('fictional'), f.at(-1));
   }
 });

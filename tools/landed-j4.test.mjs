@@ -9,14 +9,8 @@ import { run } from
 const PACK = 'skills/community';
 const LIB = `${PACK}/library/j4`;
 const read = (p) => fs.readFileSync(p, 'utf8');
-const FRAMEWORKS = ['community-purpose-and-models', 'platform-choice',
-  'onboarding-path', 'roles-and-tiers', 'rewards-and-gamification',
-  'events-and-amas', 'health-metrics', 'polls-and-prompts',
-  'volunteer-moderators', 'moderator-wellbeing',
-  'shift-handover-and-training', 'account-safety'];
-const PLAYBOOKS = ['playbook-launch-an-owned-community',
-  'playbook-run-a-moderator-team'];
-const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
+const FRAMEWORKS = ['account-safety'];
+const ALL = [...FRAMEWORKS, 'index'];
 const Q = 'evals/community/j4-questions.md';
 
 test('every topic has a file and the index links it', () => {
@@ -39,21 +33,10 @@ test('frameworks hold rule, start, depart, trap, Choosing, why not', () => {
   }
 });
 
-test('playbooks have a gate, an invented example and Choosing', () => {
-  for (const n of PLAYBOOKS) {
-    const t = read(`${LIB}/${n}.md`);
-    assert.match(t, /^## Quality gate$/m, `${n} gate`);
-    assert.match(t, /^## Worked example/m, `${n} example`);
-    assert.match(t, /\(invented\)/, `${n} invented`);
-    assert.match(t, /^## Choosing$/m, `${n} Choosing`);
-    assert.match(t, /Hand-in/, `${n} hand-in`);
-  }
-});
-
-test('sources S8000 to S8007 are listed and cited', () => {
+test('sources of this unit are listed and cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n') + read(Q);
-  for (let i = 8000; i <= 8007; i++) {
+  for (const i of [8003, 8005, 8007]) {
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }
@@ -63,7 +46,6 @@ test('what was run is stated and unread pages are named', () => {
   const idx = read(`${LIB}/index.md`);
   assert.match(idx, /What was run here/);
   assert.match(idx, /Not read/);
-  assert.match(read(`${LIB}/health-metrics.md`), /Run here/);
   assert.match(read(`${LIB}/account-safety.md`), /not\s+read/);
 });
 

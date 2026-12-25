@@ -13,9 +13,9 @@ const PACK = 'skills/business-kit';
 const LIB = `${PACK}/library/j3`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['catalogue-structure', 'annual-report-structure',
-  'tender-pack', 'menu-layout', 'document-typography', 'image-rules',
+  'menu-layout', 'document-typography', 'image-rules',
   'office-templates', 'sector-real-estate', 'sector-government',
-  'sector-events', 'sector-retail'];
+  'sector-retail'];
 const PLAYBOOKS = ['make-the-document', 'make-the-sector-kit'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
 const QS = 'evals/business-kit/questions.md';
@@ -47,11 +47,12 @@ test('playbooks have a gate, Choosing and an invented example', () => {
   }
 });
 
-test('sources S7900 to S7923 are listed and cited', () => {
+test('sources of this unit are listed and cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read(QS);
-  for (let i = 7900; i <= 7923; i++) {
+  for (const i of [7900, 7904, 7905, 7906, 7907, 7908, 7909, 7910, 7911, 7912,
+      7913, 7914, 7915, 7917, 7918, 7919, 7920, 7921, 7922, 7923]) {
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }
@@ -96,7 +97,7 @@ test('router item and craft-map lines are in place', () => {
   assert.ok(skill.trimEnd().split('\n').length <= 250);
   const map = read('docs/assessment/craft-map/business-kit.md');
   for (const n of ['catalogue-structure', 'annual-report-structure',
-    'tender-pack', 'menu-layout', 'office-templates', 'image-rules',
+    'menu-layout', 'office-templates', 'image-rules',
     'document-typography', 'sector-retail', 'sector-real-estate',
     'sector-government', 'sector-events']) {
     assert.match(map, new RegExp(`held[^\\n]*\\n?[^\\n]*library/j3/${n}`));
