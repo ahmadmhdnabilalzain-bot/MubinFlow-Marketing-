@@ -31,7 +31,8 @@ function adDoor(versions: string[], down = () => false) {
       // both accept a ruling they are shown; the history says "best"
       : q.question.startsWith("The manager has ruled") ? "clear"
         : q.material.includes("best") ? "stop" : "clear", why: "read",
-    costMicros: 0 }), () => START), () => START);
+    costMicros: 0 }),
+    async () => undefined, () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];
   return { show: () => preview.show(ADS_CLIENT, ORDER, PLAN), talk };

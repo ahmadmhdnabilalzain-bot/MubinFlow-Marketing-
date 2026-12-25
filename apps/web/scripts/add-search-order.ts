@@ -34,6 +34,8 @@ const ports: SearchPorts = {
   approve: async (_s, seat) => ({ seat, verdict: "approved", at: "",
     notes: [] }),
   store: async () => undefined,
+  seen: async (_o, work) => ({ brief: "A sample brief.",
+    client: "A sample client's words.", work }),
   tell: async (_o, key, kind, _l, _a, link) => {
     said.push({ key, kind, ...(link ? { link } : {}) });
   } };

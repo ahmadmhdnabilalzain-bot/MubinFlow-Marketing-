@@ -134,3 +134,5 @@ Settled by hand, both meanings kept:
 - K (d86f807aba): 49 clashes settled. Kept the join's seat models, removed
   seats and no rounds alarms; took K's talk-held alarm, director seat and
   the hold on an open bar talk.
+- K: `seen` port and the ads `form` argument added to test stand-ins;
+  the ads state keeps no `shown` list (K removed it).

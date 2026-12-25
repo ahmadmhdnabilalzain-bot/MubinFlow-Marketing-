@@ -22,7 +22,8 @@ function door() {
   const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
     async () => [{ id: "cr-meta", platform: "meta" as const, text: { ar: "",
       en: versions++ ? "Fresh bread in Dubai." : "The best bread." } }],
-    read, () => START), () => START);
+    read, async () => undefined, () => START),
+    () => START);
   const store = (r.e as never as { host: { ports: { store: never } } })
     .host.ports.store;
   const talk = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
