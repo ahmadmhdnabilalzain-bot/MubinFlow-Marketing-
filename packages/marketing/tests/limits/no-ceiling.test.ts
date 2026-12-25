@@ -117,6 +117,88 @@ const LENGTH_ROWS: [string, string[]][] = [
   ]],
 ];
 
+/** Ceilings named MAX; tries, rounds and steps are no-count-end's. */
+const MAX = new RegExp("^(?:export )?const (MAX_\\w+|\\w+_MAX) *= *\\d",
+  "gm");
+const OTHER = new RegExp("CHARS|LENGTH|_LINES|WORDS|_TRIES|ROUNDS|ASKS|"
+  + "STEPS|RESTARTS|DEFERRALS");
+const MAX_ROWS: [string, string[]][] = [
+  ["abuse or memory guard on a file, a request or a tree", [
+    "packages/marketing/src/marketing/services/worker-answer.ts:MAX_DEPTH",
+    "packages/marketing/src/marketing/services/worker-answer.ts:MAX_ITEMS",
+    "packages/marketing/src/marketing/services/worker-answer.ts:MAX_TEXT",
+    "packages/marketing/src/marketing/services/worker-answer.ts:MAX_BYTES",
+    "packages/runner/src/packs.ts:MAX_BYTES",
+    "packages/host-prod/src/threads-signin.ts:MAX_BYTES",
+    "packages/intake-reader/src/zip.ts:MAX_ENTRIES",
+    "packages/intake-reader/src/zip.ts:MAX_ENTRY",
+    "packages/media-gen/src/runpod-studio-film.ts:MAX_SITE",
+    "apps/web/src/server/api-v1.ts:MAX_BODY",
+    "apps/web/src/server/rate-limit.ts:MAX_KEYS",
+    "packages/engine/src/marketing/arabic-compare.ts:MAX_TEXT",
+    "packages/contract/src/marketing-product-action.ts:ANSWER_MAX",
+  ]],
+  ["what an agent writes, refused past it: not yet ruled", [
+    "packages/marketing/src/marketing/services/adjust-chat.ts:MAX_REQUEST",
+    "packages/marketing/src/marketing/services/concept-chat.ts:MAX_CHANGE",
+    "packages/marketing/src/marketing/services/combo-chat.ts:MAX_CHANGE",
+    "packages/marketing/src/marketing/services/"
+      + "intake-chat-positioning.ts:WHY_MAX",
+    "packages/marketing/src/marketing/services/"
+      + "intake-chat-positioning.ts:SOURCE_MAX",
+    "packages/marketing/src/marketing/services/intake-sort.ts:STATEMENT_MAX",
+    "packages/marketing/src/marketing/services/"
+      + "council-repair.ts:COUNCIL_TASK_MAX",
+    "packages/contract/src/marketing-positioning.ts:SAY_MAX",
+    "packages/contract/src/marketing-positioning.ts:SOURCE_MAX",
+    "packages/contract/src/marketing-positioning.ts:DECIDES_MAX",
+    "packages/contract/src/marketing-positioning.ts:FINDING_MAX",
+    "packages/contract/src/marketing-positioning.ts:NAME_MAX",
+    "packages/contract/src/marketing-art-website-copy.ts:LEGAL_MAX",
+    "packages/media-gen/src/film-chain.ts:SHEET_PROMPT_MAX",
+    "apps/web/src/server/open-question.ts:LINE_MAX",
+  ]],
+  ["how many things one call, read or pass takes: not yet ruled", [
+    "packages/marketing/src/marketing/services/"
+      + "chat-words.ts:MARKETING_TURN_MAX",
+    "packages/marketing/src/marketing/services/support-answer.ts:MAX_PER_PASS",
+    "packages/marketing/src/marketing/services/"
+      + "intake-sort.ts:MARKETING_SORT_MAX",
+    "packages/marketing/src/marketing/services/toolhost-shape.ts:MAX_ISSUES",
+    "packages/marketing/src/marketing/services/"
+      + "floor-guide-limits.ts:MARKETING_FLOOR_GATE_FIXES_MAX",
+    "packages/runner/src/packs.ts:MAX_HITS",
+    "packages/runner/src/preload.ts:MAX_SECTIONS",
+    "packages/worker-service/src/logo-order.ts:MAX_SETS",
+    "packages/worker-service/src/search-placements.ts:MAX_TARGETS",
+    "packages/worker-service/src/search-theme-types.ts:MAX_THEMES",
+    "packages/worker-service/src/search-theme-types.ts:MAX_KIN",
+    "packages/host-prod/src/study-order.ts:MAX_RIVALS",
+    "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
+    "packages/engine/src/marketing/ai-answer-run.ts:MAX_RUNS",
+    "packages/engine/src/marketing/utm-names.ts:MAX_CAMPAIGN",
+    "packages/engine/src/marketing/regulated.ts:MAX_ACTIVITIES",
+    "packages/contract/src/marketing-tools.ts:MAX_READ_PARAMS",
+    "packages/contract/src/marketing-tools.ts:MAX_READ_METRICS",
+    "packages/contract/src/marketing-tools-parts.ts:MARKETING_SEND_MAX",
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_DRAFTS_MAX",
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_FAILURES_MAX",
+    "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_REFILLS_MAX",
+    "packages/contract/src/marketing-landing-concepts.ts:MARKETING_SCREEN_MAX",
+    "packages/contract/src/marketing-concept-pick.ts:MARKETING_PICK_MAX",
+    "packages/contract/src/"
+      + "marketing-floor-verdict.ts:MARKETING_FLOOR_ABSENT_MAX",
+    "packages/contract/src/"
+      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_SITES_MAX",
+    "packages/contract/src/"
+      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_GENERAL_MAX",
+    "packages/contract/src/"
+      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_SECTOR_MAX",
+    "packages/media-gen/src/takes-rate.ts:MAX_LINE_FACTOR",
+    "packages/media-gen/src/take-check.ts:WER_MAX",
+  ]],
+];
+
 const listed = (rows: [string, string[]][]) =>
   rows.flatMap(([, ids]) => ids).sort();
 const read = (n: string) => readFileSync(join(ROOT, n), "utf8");
@@ -139,5 +221,11 @@ describe("the ceiling rules see one", () => {
     const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
       [...read(n).matchAll(LENGTH)].map((m) => `${n}:${m[1]}`));
     expect(found.sort()).toEqual(listed(LENGTH_ROWS));
+  });
+  it("lists every other MAX ceiling", () => {
+    const found = FILES.filter((n) => HANDLED.test(n)).flatMap((n) =>
+      [...read(n).matchAll(MAX)].filter((m) => !OTHER.test(m[1]!))
+        .map((m) => `${n}:${m[1]}`));
+    expect(found.sort()).toEqual(listed(MAX_ROWS));
   });
 });
