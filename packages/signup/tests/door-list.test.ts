@@ -54,7 +54,7 @@ describe("the payment door reads the list", () => {
   it("is shut while a yes stands in no message of theirs", async () => {
     const d = await setup();
     const own = marketingIntakeSet(SERVICE).stages
-      .flatMap((s) => s.questions).find((q) => q.ownYes === true)!.field;
+      .flatMap((s) => s.questions).find((q) => q.ownYes === true)!.field!;
     await giveList(d.w.host.ports.store, d.client, d.id, SERVICE, [], [own]);
     expect(await d.pay()).toMatchObject(shut);
     await d.give(SERVICE);

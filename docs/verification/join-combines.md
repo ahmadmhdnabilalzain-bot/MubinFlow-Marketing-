@@ -120,3 +120,5 @@ Settled by hand, both meanings kept:
   requires (read-back-order.ts passes it in the product).
 - intake-stages: the agent is shown the service by its listed name,
   "Social media content creation".
+- hw1 and door-list (chat part): the `part` helper put back after the
+  old road was deleted; one field typed as present.
