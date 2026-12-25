@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Scope: adverts, packaging copy, menus, posts and influencer content
+Scope: adverts, packaging copy, menus, and posts
 for food, drink, dietary supplements, energy drinks and cosmetics.
 Read it before writing any "healthy", "natural", "organic", "halal",
 "slimming" or "anti-ageing" line.
@@ -176,7 +176,7 @@ on an open page. [unverified]
   target under-16s, do not show use during sport, and send the
   warning text on any pack shot. [judgment]
 - Hold the item and ask the client in writing before campaigns near schools or
-  on youth influencer channels.
+  on youth channels.
 
 ## Cosmetics
 
