@@ -111,7 +111,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       ask: seat(c, 'creative-director', 'wish-check', o) }),
     // the seats of the talk about a refused piece
     wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
-      () => ask(r))),
+      () => ask(r)), 'wish-check'),
     watchFor: () => judgeNotes(records, 'social'),
   };
 }

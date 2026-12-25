@@ -68,12 +68,13 @@ async function verdictTalk(id, first, guide, page, results, o) {
     channel: "guide-research", maker: "generation-specialist",
     director: "quality-reviewer", save: file.save,
     material: () => JSON.stringify(got),
-    say: (role, step, task) => o.ask({ role, model: CHEAP, system: "",
-      task }),
+    say: (role, step, task) => o.ask({ channel: "guide-research",
+      role, model: CHEAP, system: "", task }),
     redo: async (q) => {
-      const said = await o.ask({ model: WRITER, system: "You audit craft "
-        + "notes, strictly.", task: `${question(actionMap(o.root)
-        .actions[id].is, guide, page, results)}\nYou are asked: ${q}` });
+      const said = await o.ask({ channel: "guide-research",
+        model: WRITER, system: "You audit craft notes, strictly.",
+        task: `${question(actionMap(o.root).actions[id].is, guide, page,
+          results)}\nYou are asked: ${q}` });
       got = JSON.parse(said.slice(said.indexOf("{"),
         said.lastIndexOf("}") + 1));
     } });

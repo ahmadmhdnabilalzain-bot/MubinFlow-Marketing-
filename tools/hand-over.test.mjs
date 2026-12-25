@@ -8,6 +8,9 @@ import path from 'node:path';
 import { handOverProblems, handOvers, runHandOvers }
   from './lib/hand-over.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
+import { useSpawn } from './lib/claude-spawn.mjs';
+import { barSaid, fakeCommand } from './lib/open-talk-testkit.mjs';
+import { jobDir, readUsage } from './lib/usage.mjs';
 import { directorSignOff } from './lib/visual-flow-make.mjs';
 
 function world() {
@@ -76,3 +79,23 @@ test('a new version is a new hand-over', async () => {
   o.records.at(-1).version = 3;
   assert.ok(handOverProblems(o).length > 0);
 });
+
+test('a website order goes past the sector bar on the real door',
+  async () => {
+    const w = world();
+    fs.writeFileSync(w.file, JSON.stringify({ ...w.order(),
+      services: ['website'], sector: 'software' }));
+    const seen = [];
+    useSpawn(fakeCommand((c) => usable() + barSaid(c.system + c.task), seen,
+      'reader'));
+    try {
+      assert.deepEqual(await runHandOvers(w.file, { 'job-number': 'INT-w',
+        'jobs-root': path.dirname(w.file) }), []);
+    } finally { useSpawn(null); }
+    assert.equal(seen.length, 1);
+    assert.ok(barSaid(seen[0].system + seen[0].task), 'the bar was told');
+    const [line] = readUsage(jobDir(path.dirname(w.file), 'INT-w'))
+      .filter((l) => l.outcome === 'ok');
+    assert.equal(line.service, 'website');
+    assert.deepEqual(orderTalkProblems(w.order()), []);
+  });
