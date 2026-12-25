@@ -103,7 +103,7 @@
       ],
       "about": "Builds, quality and delivery: does it work and ship.",
       "artifacts": [
-        "assessment-website", "project-plan", "landing-page-build",
+        "assessment-website", "project-plan",
         "qa-report", "website-brief", "concept-preview", "council-record",
         "website-motion-choice", "website-build", "website-launch"
       ]
