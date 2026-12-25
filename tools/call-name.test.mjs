@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { unnamedProblem } from './lib/call-name.mjs';
+import { knownSteps, unnamedProblem } from './lib/call-name.mjs';
 import { NO_OPEN_ASK } from './lib/open-talk.mjs';
 import { FRESH_SYSTEM, freshTask } from './lib/fresh-eyes.mjs';
 import { SYSTEM } from './lib/rule-reader.mjs';
@@ -25,18 +25,41 @@ test('a call planted the old way is refused and costs nothing',
       + 'export const old = (channel) => claudeAsk({ model: \'x\', '
       + 'task: \'t\', ...(channel ? { channel } : {}) });\n');
     const { old } = await import(pathToFileURL(file));
-    await assert.rejects(old(), /names no channel; pass `channel:`/);
+    await assert.rejects(old(),
+      /names no channel and no work; pass one of `channel:`/);
     await assert.rejects(old('made-up'), /"made-up" is no channel/);
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
 test('a named channel passes; the list holds only real callers', () => {
   assert.equal(unnamedProblem({ channel: 'open-talk' }), null);
-  assert.match(unnamedProblem({}), /names no channel/);
+  assert.match(unnamedProblem({}), /names no channel and no work/);
   for (const f of read('org/talk-unnamed.json').callers) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} is gone`);
   }
 });
+
+test('own work names a known step whose result a row hands on', () => {
+  assert.equal(unnamedProblem({ work: 'website-copy' }), null);
+  assert.equal(unnamedProblem({ work: 'draft' }), null);
+  assert.equal(unnamedProblem({ work: 'bench' }), null);
+  assert.match(unnamedProblem({ work: 'chat-with-a-friend' }),
+    /is no known step/);
+  assert.match(unnamedProblem({ work: 'final' }), /no row is named/);
+  assert.match(unnamedProblem({ work: 'draft', channel: 'open-talk' }),
+    /names both/);
+});
+
+test('the work data names real steps and rows, each closed run why',
+  () => {
+    const data = read('org/talk-work.json');
+    const ids = read('org/talk-channels.json').channels.map((c) => c.id);
+    for (const [step, row] of Object.entries(data.handedOn)) {
+      assert.ok(knownSteps().includes(step), `${step} is no step`);
+      assert.ok(ids.includes(row), `${step}: ${row} is no row`);
+    }
+    for (const c of data.closed) assert.ok(c.reason.join(' ').length > 20);
+  });
 
 test('every agent of the roster is offered the open talk', async () => {
   const w = openTalkWorld();

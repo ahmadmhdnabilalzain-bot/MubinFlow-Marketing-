@@ -4,7 +4,7 @@ export function contentOf(task: string, files?: string[],
   notesRoot?: string): unknown;
 export function claudeAsk(o: { model: string; system?: string;
   task: string; files?: string[];
-  channel?: string }): Promise<{ text: string;
+  channel?: string; work?: string }): Promise<{ text: string;
   costUsd: number; model: string; requestId?: string;
   units: { tokensIn: number; tokensOut: number;
     [k: string]: number } }>;
