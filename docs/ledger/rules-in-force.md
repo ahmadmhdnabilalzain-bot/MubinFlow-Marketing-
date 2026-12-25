@@ -2858,3 +2858,14 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   what the agent already has, its real steps and the owner's rules. A line goes
   in only where it fills a proved gap, for one agent at a time, in that
   service's small test, and comes out again if the work is not better.
+- 5dv: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our work
+  goes above it. Then: "All your questions and checklists or whatever are a
+  must"; if the client "in advance ... mentioned an answer for something in the
+  checklist, then it's already triggered"; "he gave a partial answer, then it
+  goes deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it and
+  whenever. A line answered early is not asked again. A partial answer keeps it
+  open and is followed up until it is whole, however often.

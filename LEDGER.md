@@ -5816,3 +5816,21 @@ The owner's words are in
   with what the agent already has, its real steps and the owner's rules. A
   line goes in only where it fills a proved gap, for one agent at a time, in
   that service's small test, and comes out again if the work is not better.
+- **5dv** (2026-12-25) Owner: "One of the questions that we should add into
+  the client is actually providing a reference ... it's not mandatory. Like
+  if he shares it, that's good, makes our job easier. If he doesn't, then we
+  have to improvise"; "we don't copy what those references do exactly. We
+  upgrade them"; "The same applies for social media"; "So this applies to any
+  service. It's optional, not mandatory, but the agent has to ask it".
+  Rule: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our
+  work goes above it.
+  Then: "All your questions and checklists or whatever are a must"; if the
+  client "in advance ... mentioned an answer for something in the checklist,
+  then it's already triggered"; "he gave a partial answer, then it goes
+  deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it
+  and whenever. A line answered early is not asked again. A partial answer
+  keeps it open and is followed up until it is whole, however often.

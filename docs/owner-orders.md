@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T18:42Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T18:56Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -143,6 +143,18 @@ is added here the moment it comes.
   `o---` Story lines written; 150 played clients show gaps, in work
 - **6.16** Logical order: logo first, then website, then search
   `----` One table is written; the chat and payment read it
+- **6.17** It always asks for examples the client likes, in every service
+  `----` Asked today, but the client had to answer; that goes
+- **6.18** No examples given: no hold, we make our own direction
+  `----` Being changed
+- **6.19** Examples are studied and upgraded, never copied
+  `----` Found: today no maker is shown them; being built
+- **6.20** Every point of the list is a must, the agent never picks
+  `----` The code asks for all lines; I check it on the joined version
+- **6.21** An answer given early counts and is not asked again
+  `----` To be tested in every service
+- **6.22** A partial answer: it goes deeper until it is whole
+  `----` Found: a vague answer is asked deeper only once; that goes
 
 ## 7 Task 4: an agent for every task
 

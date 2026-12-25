@@ -31562,6 +31562,32 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dv",
+   "source": {
+    "ledger": "5dv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"One of the questions that we should add into the client ",
+    "is actually providing a reference ... it's not mandatory. ",
+    "Like if he shares it, that's good, makes our job easier. ",
+    "If he doesn't, then we have to improvise\""
+   ],
+   "applies": [
+    "logo",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Asked in all five, read, and handed to the makers. Every ",
+    "line a must: early answers count, partial ones go deeper."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

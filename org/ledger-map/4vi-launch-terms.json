@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "why": "asked today, but as a must, and no maker is shown it"
+ },
+ {
   "id": "5du",
   "class": "rule",
   "grade": "partial",

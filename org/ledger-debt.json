@@ -1629,6 +1629,20 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dv",
+  "grade": "partial",
+  "unit": "w-client-references",
+  "plan": [
+   "Asked in all five, read, and handed to the makers.",
+   "Every line a must: early answers count, partial ones go deeper."
+  ],
+  "files": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5du",
   "grade": "partial",
   "unit": "w-role-duties",
