@@ -4,6 +4,7 @@ import { counted } from './calls.mjs';
 import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
   where: 'all', rule: 'support/bar' }], checked: [] });
@@ -15,8 +16,11 @@ async function run(settled) {
     if (a.system?.startsWith('Confirm or not')) {
       text = JSON.stringify({ settled, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;
-    else if (a.system?.startsWith('Rule on')) text = 'Say it shorter.';
-    else if (a.system?.startsWith('Say in one line')) text = 'I have it.';
+    else if (a.system?.startsWith('Rule on')) {
+      text = ruled('Say it shorter.', false);
+    } else if (a.system?.includes('you have this ruling')) {
+      text = had('I have it.');
+    }
     return { text, costUsd: 0, model: a.model };
   });
   await chatAsk(ask, { services: ['support'], ask, config: config(false),

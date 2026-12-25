@@ -11,7 +11,7 @@ import { register } from 'tsx/esm/api';
 import { hearConcept } from './lib/concept-talk.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { concept, facts, seams, verdict } from './lib/preview-testkit.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, toTalk } from './lib/had-testkit.mjs';
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');
@@ -44,8 +44,8 @@ test('a preview held after its remakes goes up to the manager, and '
   let n = 0;
   s.d.image = async () => ({ png: Buffer.from(`take ${n += 1}`),
     costUsd: 0.07 });
-  s.d.talkAsk = async (q) => ({ text: JSON.stringify(q).includes('confirmed')
-    ? had('Understood.') : 'Understood.' });
+  s.d.talkAsk = async (q) => ({
+    text: toTalk(`${q.system}${q.task}`, 'Understood.', false) });
   const f = facts({}, { m });
   assert.equal((await previewOne(concept(), f, s.d)).outcome, 'held');
   const [t] = talksOfConcept(f);

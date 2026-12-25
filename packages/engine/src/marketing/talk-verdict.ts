@@ -8,7 +8,8 @@ import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkEvent,
-  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkDue, marketingTalkOpen, marketingTalkRefused,
+  marketingTalkRule,
   marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
@@ -21,9 +22,13 @@ export type MarketingTalkShelf = {
 };
 /** The seat calls of a talk that went up. */
 export type MarketingTalkSeats = {
-  rule: (t: MarketingTalk) => Promise<string>;
+  /** A plain string says nothing of whether the work stands: it is for
+   * callers not yet moved to the flag. */
+  rule: (t: MarketingTalk) => Promise<string | MarketingTalkRuling>;
   have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
+/** The ruler's words, and whether the work stands as it is. */
+export type MarketingTalkRuling = { stands: boolean; words: string };
 /** What a side says of a ruling shown to it. */
 export type MarketingTalkHave = { confirmed: boolean; words: string };
 
@@ -111,12 +116,21 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
     ? took(marketingTalkConfirm(t, t.asker, clip(v.words), v.at)) : t;
 }
 
-/** A seat's words, asked once more where it gave none. */
-async function words(who: string, t: MarketingTalk,
-  ask: () => Promise<string>): Promise<string> {
-  const got = clip(await ask()) || clip(await ask());
-  if (!got) throw new Error(`talk ${t.id}: ${who} gave no words`);
-  return got;
+/** A ruling, asked once more where it has no words or no flag. */
+async function ruling(t: MarketingTalk, seats: MarketingTalkSeats):
+  Promise<{ words: string; stands?: boolean }> {
+  for (let n = 0; n < 2; n += 1) {
+    const got = await seats.rule(t);
+    const said = typeof got === "string" ? got : got.words;
+    const flagged = typeof got === "string"
+      || typeof got.stands === "boolean";
+    if (spoke(said) && flagged) {
+      return typeof got === "string" ? { words: clip(got) }
+        : { words: clip(got.words), stands: got.stands };
+    }
+  }
+  throw new Error(`talk ${t.id}: ${t.ruler} gave no words, or did not `
+    + "say the work stands or not");
 }
 
 /** One side's answer to the ruling; null where it gave no words. */
@@ -146,8 +160,8 @@ export async function marketingTalkUp(was: MarketingTalk,
   if (t.ruler === undefined || t.state === "confirmed") return t;
   if (!t.turns?.some((x) => x.kind === "ruling")) {
     const by = t.ruler;
-    t = took(marketingTalkRule(t, by,
-      await words(by, t, () => seats.rule(t)), now()));
+    const r = await ruling(t, seats);
+    t = took(marketingTalkRule(t, by, r.words, now(), r.stands));
     await keep(t);
   }
   for (const who of marketingTalkWaits(t)) {
@@ -178,7 +192,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
 export function marketingTalkHeld(talks: readonly (MarketingTalk
   | undefined)[]): string | null {
   const open = talks.filter((t): t is MarketingTalk =>
-    t !== undefined && t.state !== "confirmed");
+    t !== undefined && (t.state !== "confirmed" || marketingTalkDue(t)));
   return open.length === 0 ? null : `${open.length} talk(s) not `
     + `confirmed: ${open.map((t) => `${t.id} (${t.asker} with ${t.to}, `
       + `waits for ${marketingTalkWaits(t).join(", ")})`).join("; ")}`;

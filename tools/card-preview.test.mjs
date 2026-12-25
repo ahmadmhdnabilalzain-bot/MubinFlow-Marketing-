@@ -19,6 +19,7 @@ import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+import { had,ruled } from './lib/had-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -123,9 +124,9 @@ async function run(reads, more = {}) {
         return standInWriter(q);
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
-        return { text: 'REJECT: the card goes out without this picture.' };
+        return { text: ruled('The card goes without the picture.', false) };
       }
-      if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+      if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
       read.push(q.files.map((f) => f.name));
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
         lines: reads[Math.min(n++, reads.length - 1)] }) };
