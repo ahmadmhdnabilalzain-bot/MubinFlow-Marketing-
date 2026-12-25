@@ -16,7 +16,7 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
-import { giveList } from "../../packages/signup/tests/list-kit";
+import { completeList } from "../../packages/signup/tests/list-kit";
 import { marketingChatKey } from "../../packages/contract/src";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
@@ -207,27 +207,8 @@ async function listInHand(w: World, client: string, id: string) {
  * chat already holds for this order stays as it was said. */
 export async function answerList(w: World, client: string, id: string) {
   const o = (await w.s.book.order(client, id))!;
-  const store = w.h.ports.store;
-  for (const service of o.service ? [o.service] : o.orderedServices ?? []) {
-    const key = marketingChatKey(client, service as "website");
-    const had = await store.get(client, "intake-chat", key);
-    const mine = had.ok && had.record.order === id ? had.record : undefined;
-    if (mine?.confirmedAt) continue;
-    await giveList(store, client, id, service);
-    if (!mine) continue;
-    const now = await store.get(client, "intake-chat", key);
-    if (!now.ok) throw new Error(now.message);
-    const kept = await store.replace(client, "intake-chat", { ...now.record,
-      ...mine, confirmedAt: now.record.confirmedAt,
-      deliverables: now.record.deliverables,
-      assetsMissing: now.record.assetsMissing,
-      directionPicked: now.record.directionPicked,
-      // what sign-up prefilled, the client has now confirmed
-      prefilled: now.record.prefilled,
-      floor: { ...now.record.floor, ...Object.fromEntries(
-        Object.entries(mine.floor).map(([f, v]) =>
-          [f, { said: "0", ...now.record.floor[f], ...v }])) } }, now.version);
-    if (!kept.ok) throw new Error(kept.message);
+  for (const s of o.service ? [o.service] : o.orderedServices ?? []) {
+    await completeList(w.h.ports.store, client, id, s);
   }
 }
 
