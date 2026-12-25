@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
-import { modelOfAgent } from '../lib/agent-model.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 
 const STEP = 'website-visuals';

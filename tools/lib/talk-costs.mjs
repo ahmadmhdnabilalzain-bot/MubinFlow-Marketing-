@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 
 /** A model with no price row (a stand-in's) is priced as this seat's. */
 const SONNET = modelOfAgent('account-manager');

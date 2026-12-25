@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import { doorSeats, laterAnswer, settleSoFar, talkFor, talksAt, talksUnder,
   versionTag } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';

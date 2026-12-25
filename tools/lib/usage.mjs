@@ -54,7 +54,7 @@ import {
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
   from './reader-prompts.mjs';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,

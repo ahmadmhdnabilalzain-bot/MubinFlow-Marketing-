@@ -31,7 +31,7 @@ const OLD_BRIEFS = new Set([
   'README', 'account-manager', 'ai-search', 'build-in-code',
   'client-onboarding', 'code-coverage', 'compliance-findings', 'compliance',
   'copywriter', 'corrections-2026-12-06', 'creative-director',
-  'crm-email', 'cro-specialist', 'ecommerce',
+  'cro-specialist', 'ecommerce',
   'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
   'links-unit-2', 'managing-director', 'marketing-analyst',
   'marketing-strategist', 'measurement', 'operations-manager', 'p-common',

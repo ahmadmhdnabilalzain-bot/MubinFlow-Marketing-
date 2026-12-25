@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 
 export const PASS_MARK = 90;
 export const ROUND_SIZE = 20;

@@ -10,7 +10,7 @@ import { AgeRefused, adultsOnly, removalOnly, youngWord }
 import { SONNET }
   from './claude-pair.mjs';
 import { modelOfAgent }
-  from './agent-model.mjs';
+  from './seat-model.mjs';
 
 // the cheapest seat that read both lists right in live runs: the smallest
 // one, carrying its role's knowledge, misread ages of things and adults

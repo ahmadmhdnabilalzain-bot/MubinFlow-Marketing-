@@ -6,7 +6,7 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { withUsage } from './usage.mjs';
 import { modelOfAgent }
-  from './agent-model.mjs';
+  from './seat-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['strategy'];

@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 23,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ services; hand-written files line by line, never ",
-    "one side whole; the"
+    "(4zr). ⏎ first six (at most 10 dollars), then stops for ",
+    "the lead."
    ],
    "check": "review",
    "reasonKey": "guidance",

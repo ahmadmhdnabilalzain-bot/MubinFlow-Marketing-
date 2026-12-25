@@ -58,3 +58,11 @@ test('the craft files serve every video service', () => {
     assert.ok(got.length > 0, s);
   }
 });
+
+test('the sound pages lead for a sound task, not for a title card', () => {
+  const lead = (query) => first3(['film-editor', query])
+    .filter((p) => p.startsWith('skills/sound-design/')).length;
+  assert.equal(lead(ASKS[0][1]), 0);
+  assert.ok(lead('Set the loudness and ducking of the sound mix for a '
+    + 'clinic reel before export') >= 2);
+});

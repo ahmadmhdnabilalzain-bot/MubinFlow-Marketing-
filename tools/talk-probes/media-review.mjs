@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
-import { modelOfAgent } from '../lib/agent-model.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, temp, upWords } from './version-kit.mjs';
 
 async function run(verdicts) {

@@ -29,7 +29,7 @@ import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
 import { modelOfAgent }
-  from './agent-model.mjs';
+  from './seat-model.mjs';
 
 export const SITE_DOCS = ['website-brief', 'measurement-plan',
   'arabic-brand-sheet', 'website-copy'];

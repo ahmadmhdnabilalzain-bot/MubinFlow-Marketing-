@@ -40,7 +40,7 @@ import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
 import { fileTalks } from './talk-seat.mjs';
-import { modelOfAgent } from './agent-model.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 export { canRender } from './website-motion-maker.mjs';

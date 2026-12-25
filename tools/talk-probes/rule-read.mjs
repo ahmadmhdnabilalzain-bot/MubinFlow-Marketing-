@@ -3,7 +3,7 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
-import { modelOfAgent } from '../lib/agent-model.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],

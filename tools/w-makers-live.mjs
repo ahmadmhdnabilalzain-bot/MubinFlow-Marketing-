@@ -16,7 +16,7 @@ import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import { jobDir, readUsage, spentUsd, writeCap } from './lib/usage.mjs';
 import { testPayment } from './lib/social-order-pay.mjs';
 import { modelOfAgent }
-  from './lib/agent-model.mjs';
+  from './lib/seat-model.mjs';
 
 const dir = path.resolve(process.argv[2] ?? 'scratch-makers');
 const live = process.argv.includes('--live');

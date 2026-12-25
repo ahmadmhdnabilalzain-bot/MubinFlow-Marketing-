@@ -8,7 +8,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Ask } from "./search-doors";
 import { modelForRole }
-  from "../../../tools/lib/agent-model.mjs";
+  from "../../../tools/lib/seat-model.mjs";
 import { SONNET }
   from "../../../tools/lib/claude-pair.mjs";
 
