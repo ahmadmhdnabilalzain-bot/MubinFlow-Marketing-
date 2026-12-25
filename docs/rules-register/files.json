@@ -14070,11 +14070,11 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 10,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "\"Break the loop: each old address must end at \", ⏎ \"Each ",
-    "version must list itself and all others, \","
+    "\"title.image-broken\": \"Images that do not load\", ⏎ ",
+    "\"form.err.no-area\": \"Choose at least one area.\","
    ],
    "check": "code",
    "evidence": [
@@ -14157,20 +14157,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/app-start-ads.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"platforms. We never take it.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/app-start-social.json",
    "rules": 1,
    "kinds": "all",
@@ -14186,11 +14172,11 @@
   },
   {
    "id": "org/client-arabic/groups/brand-guide.json",
-   "rules": 10,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "\"t071\": \"Let the palette show up as accents, never as a ",
-    "filter\", ⏎ \"square, or the line must read right to left.\""
+    "\"m-stretch-it\": \"Do not stretch it\", ⏎ \"m-squash-it\": \"Do ",
+    "not squash it\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14410,20 +14396,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/groups/intake-website.json",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "\"Which tools must the site connect to: WhatsApp, booking, ",
-    "\", ⏎ \"Where must form enquiries arrive (which email, ",
-    "WhatsApp \","
-   ],
-   "check": "code",
-   "evidence": [
-    "tools/web-section-claims.test.mjs"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/logo-guide.json",
    "rules": 9,
    "kinds": "logo-and-identity",
@@ -14481,12 +14453,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 32,
+   "rules": 37,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok AED 184 \","
+    "letters.\" ⏎ \"t071\": \"Let the palette show up as accents, ",
+    "never as a filter\","
    ],
    "check": "code",
    "evidence": [
@@ -14648,6 +14620,63 @@
    "words": [
     "\"the rewrite changed a word that must not differ: A \", ⏎ ",
     "\"word that must not differ differs: ايام الايام.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-ads.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"We never take it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-ads.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"We never take it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-social.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"Tick at least one platform.\" ⏎ \"idiom for \\\"at ",
+    "least\\\". The suggested \\\"في الأقل\\\" is \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_app-start-social.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"Tick at least one platform.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15553,17 +15582,15 @@
   },
   {
    "id": "org/intake/website.json",
-   "rules": 4,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "\"Is anything not ready yet that we must not talk about?\", ",
-    "⏎ \"Which tools must the site connect to: WhatsApp, ",
-    "booking,\","
+    "\"Is anything not ready yet that we must not talk about?\","
    ],
    "check": "code",
    "evidence": [
-    "tools/practice-gate.test.mjs",
-    "tools/enquiry-ways.test.mjs"
+    "tools/enquiry-ways.test.mjs",
+    "tools/practice-gate.test.mjs"
    ]
   },
   {
@@ -26818,7 +26845,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/audit-reach.test.ts"
+    "packages/host-prod/tests/audit-reach.test.ts",
+    "packages/host-prod/tests/search-pack.test.ts"
    ]
   },
   {
@@ -96079,7 +96107,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/security-basics.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "website",
    "words": [
     "| Permissions-Policy | restrict features you do not use ",
@@ -99725,12 +99753,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/forms-crm-whatsapp.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "Never put the full submission in an unprotected group ",
-    "chat. ⏎ are available; the `trigger` key controls ",
-    "workflows (do not trigger"
+    "who reads it in the hand-over note. Never put the full ",
+    "submission ⏎ you must prove which ad produced the lead: ",
+    "the site cannot trace a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99788,7 +99816,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/integrations-more.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "- **Site must show** (Telr's website checklist, read ",

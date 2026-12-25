@@ -33710,8 +33710,8 @@
    "file": "org/ledger-debt.json",
    "line": 598,
    "words": [
-    "\"plan\": \"drop 4K from the export question and refuse 4K ",
-    "bakes\","
+    "\"plan\": \"no export file is asked or made; film sizes ",
+    "refuse 4K\","
    ],
    "kinds": "all",
    "check": "code",
