@@ -162,7 +162,7 @@ async function seatAsk() {
 /** The piece with its pictures directed to `review`; throws when the
  * review of the loop is held or no sound answer comes. */
 export async function directStep({ w, review, brief, brand, door, c, o, id,
-  ask, base, talks = [], save }) {
+  ask, base, talks = [], save, config }) {
   if (base && !TAKE.test(base)) throw new Error('a chosen '
     + 'take is named by its id');
   if (!review?.trim()) throw new Error('a direction needs its review');
@@ -178,7 +178,8 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
         service: 'social', madeBy: 'gateway', task: `${TASK(w, review,
           desktop, brief.business)}${asked}${faults.length ? `\n\nYour last`
           + ` answer was refused: ${faults.join('; ')}` : ''}` },
-      (a) => door('social-direct', 'creative-director', c, o, () => own(a)));
+      (a) => door('social-direct', 'creative-director', c, o, () => own(a)),
+      config && { config });
       if (r.held) throw new Error('review held (4ts): the direction waits');
       const a = json(r.content);
       faults = a ? directionFaults(a, w, desktop)
