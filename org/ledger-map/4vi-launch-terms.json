@@ -1750,6 +1750,24 @@
   "why": "the technical and hosting pages are being written"
  },
  {
+  "id": "5da",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "the step that refuses without his yes is on its worker's branch"
+ },
+ {
+  "id": "5cz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "the page guides are being written; the first page is on trial"
+ },
+ {
   "id": "5cy",
   "class": "rule",
   "grade": "partial",

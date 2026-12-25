@@ -1538,6 +1538,34 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5da",
+  "grade": "partial",
+  "unit": "w-page-plan",
+  "plan": [
+   "The page plan step holds each prompt for his yes and refuses a",
+   "picture without it or with a changed prompt."
+  ],
+  "files": [
+   "tools/visual-flow.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5cz",
+  "grade": "partial",
+  "unit": "w-page-guides",
+  "plan": [
+   "One guide a page kind in the clean pool, tried blind; the five",
+   "questions tried on the Insurance Brokers page."
+  ],
+  "files": [
+   "org/ledger-scope.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5cy",
   "grade": "partial",
   "unit": "w-ban-attack",

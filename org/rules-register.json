@@ -31071,6 +31071,49 @@
    "kinds": "all"
   },
   {
+   "id": "L-5cz",
+   "source": {
+    "ledger": "5cz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"any product page\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One guide a page kind in the clean pool, tried blind; the ",
+    "five questions tried on the Insurance Brokers page."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5da",
+   "source": {
+    "ledger": "5da",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Before you generate i wanna see the prompts\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The page plan step holds each prompt for his yes and ",
+    "refuses a picture without it or with a changed prompt."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

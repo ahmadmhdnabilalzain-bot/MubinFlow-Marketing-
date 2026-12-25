@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431544
+   "bytes": 431946
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "724449838fa163e2",
+   "3ef34fa40ac724a0",
    "rules",
-   316328
+   318099
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "4af49fc1df4762ab",
+     "7378b5d4ccd386a9",
      "order-steps",
-     32608
+     33010
     ]
    },
    "references": {

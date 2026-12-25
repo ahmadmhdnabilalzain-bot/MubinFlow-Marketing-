@@ -5541,3 +5541,29 @@ The owner's words are in
   right place, whole and unmixed; then every line of the blacklist is broken
   on purpose at every road a website can take, and each attempt is stopped. A
   line that stops nothing is not a ban: it is mended before he is told.
+- **5cz** (2026-12-25) Owner, on "any product page": a sequence "that answers
+  the buyer's subconscious questions in the exact order they ask them": "What
+  is this, and who is it for?"; "How does this help me achieve my primary goal
+  or make money?"; "How does this eliminate my most annoying daily task?";
+  "Will I have full visibility and control as things scale?"; "Can I trust
+  this with my money, data, or reputation?". And: "general guidelines to
+  match for every page in any website ... make sure its about UAE and those
+  guidelines are general for any customer"; each "should include what text is
+  recommended and what pictures and what theme and layout for every page
+  separately".
+  Rule: every kind of website page has its own guide, general for any
+  customer in the UAE: its text, its pictures, its theme and its layout. A
+  product page answers the five questions above in that order, one job an
+  image, the same example person or deal across its pictures, outcomes before
+  administration.
+- **5da** (2026-12-25) Owner, on pictures for his website: "Before you
+  generate i wanna see the prompts"; "And a confirmation of how they were
+  generated"; "Not only screenshots from app. And btw you already have many in
+  the repo. No need to redo that part"; "We start with the insurance brokers
+  app pictures so that we use them for the product page".
+  Rule: no picture for his own website is generated before he has read its
+  exact prompt and said yes; with each prompt goes the record of who chose
+  the picture, who wrote the prompt, on which model and from which guide
+  pages. The Insurance Brokers product page comes first, carried by
+  generated pictures beside the app screens already in the repository; no new
+  screens are taken for it.

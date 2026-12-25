@@ -1288,6 +1288,10 @@
   "5cj": "lead",
   "5cl": "lead",
   "5cn": "lead",
+  "5da": "lead",
+  "5cz": [
+   "website"
+  ],
   "5cy": "lead",
   "5cx": "lead",
   "5cw": "all",
@@ -1326,6 +1330,10 @@
   "5cw": [
    "Only chance: this talk. Keep asking, openly, until sure you hold",
    "enough for the whole work; then payment, no question after."
+  ],
+  "5cz": [
+   "Each kind of page has its own guide: text, pictures, theme, layout. A",
+   "product page answers the buyer's five questions in their order."
   ],
   "5cv": [
    "Website pictures, people included: Nano Banana 3 only, no other model;",
@@ -3696,6 +3704,16 @@
     "Every step has a tool its agent can reach, checked by code."
    ]
   ],
+  "5cz": [
+   [
+    "Product page: one job an image, the same example person or deal across",
+    "its pictures, outcomes before administration."
+   ],
+   [
+    "Its five answers: what and for whom; my goal or money; my worst daily",
+    "task gone; control as I grow; trust with money, data, name."
+   ]
+  ],
   "5cv": [
    [
     "Letters, plain icons, charts of real figures and live 3D of a real",
@@ -4228,6 +4246,7 @@
   "5ch": "our own app: read by its makers in docs/standards/app-look-2.md",
   "5cg": "our own app: read by its makers in docs/standards/app-look.md",
   "5cn": "order of work; the new pool's own files carry its content",
+  "5da": "a yes on his own site's pictures; page-make refuses without it",
   "5cy": "an audit the lead owes; no order's agent does it",
   "5cx": "how our own work is done; the workers' rules and a check carry it",
   "5ct": "a check on the new pool's own files carries it",
