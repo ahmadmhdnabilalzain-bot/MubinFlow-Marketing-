@@ -45,7 +45,8 @@ async function make(ctx, spec) {
   const r = await generateWith({ id: `${ctx.order.job}:${spec.step}`,
     kind: 'website', service: 'website', madeBy: 'gateway', task: spec.task },
   (q) => meter(ctx, `${spec.step}-${q.step}`, spec.role, () => count({ ...q,
-    system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop });
+    system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop,
+    folder: { job: ctx.order.job, root: ctx.jobsRoot } });
   return r.content ?? r.draft;
 }
 

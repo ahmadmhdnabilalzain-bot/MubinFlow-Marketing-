@@ -3,8 +3,7 @@
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
 import fs from 'node:fs';
-import path from 'node:path';
-import { settle } from './talks.mjs';
+import { keepJson, readKept, settle } from './talks.mjs';
 
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
@@ -40,11 +39,11 @@ export function modelOfSeat(seat) {
   return m;
 }
 
-/** A seat's call as the talk makes it, over the metered model call
- * `ask`: its own model, its own name and its own instructions. */
-export const seatSay = (ask) => async (seat, system, task) =>
-  (await ask({ model: modelOfSeat(seat), role: seat, step: 'review',
-    system: `${seatSystem(seat)} ${system}`, task })).text;
+/** A seat's call as the talk of `channel` makes it, over the metered
+ * model call `ask`: its own model, name and instructions. */
+export const seatSay = (ask, channel) => async (seat, system, task) =>
+  (await ask({ channel, model: modelOfSeat(seat), role: seat,
+    step: 'review', system: `${seatSystem(seat)} ${system}`, task })).text;
 
 /** One talk whose every move is a seat's own call. `read` replaces the
  * confirmation call where the opener reads the work again anyway, and
@@ -64,11 +63,7 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
 /** What one piece of work's talk keeps in a file, written after every
  * move, so a run that fails is taken up where it stopped. */
 export function heldFile(file) {
-  const held = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
-  held.save = () => {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify(held, null, 2)}\n`);
-  };
+  const held = readKept(file, {});
+  held.save = () => keepJson(file, held);
   return held;
 }

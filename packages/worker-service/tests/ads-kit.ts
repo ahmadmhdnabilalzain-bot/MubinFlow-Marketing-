@@ -85,7 +85,8 @@ export function rig(o: Opt = {}) {
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
     host: { run: {}, ports: { notify: { put: async (_c: string,
       _n: unknown) => ({ ok: true }) },
-    store: { get: async () => ({ ok: false }) } } } } as never as JobEnv;
+    store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }) } } } } as never as JobEnv;
   const tick = (at: string) => adsOrderJobs(e, ports, C, at);
   const pay = (at = START) => openAdsOrder(e, { client: C, order: ORDER,
     at, event: { id: "evt-1" } });

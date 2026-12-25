@@ -8,6 +8,7 @@ import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
+  type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -34,6 +35,17 @@ async function save(store: MarketingStore, t: MarketingTalk) {
     return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
       w.message);
   });
+}
+
+/** A shelf in the store, under `client`: for the talks of a gate that
+ * reads one client's piece, so that a restart takes them up. */
+export function marketingStoreTalks(store: MarketingStore, client: string):
+  MarketingTalkShelf {
+  return { get: (id) => kept(store, client, id),
+    put: async (t) => {
+      const w = await save(store, { ...t, client });
+      if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+    } };
 }
 
 // ---- intake-review -------------------------------------------------
@@ -72,6 +84,8 @@ export async function marketingIntakeJudged(store: MarketingStore,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at,
     open: c.enough ? null : c.gaps.join("; ") || "the brief is not enough" });
+  // the talk holds its own order's delivery and no other
+  if (t) t = { ...t, order: c.order };
   let enough = c.enough;
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
@@ -82,7 +96,10 @@ export async function marketingIntakeJudged(store: MarketingStore,
         got.enough = r.enough;
         return `${r.enough ? "Enough" : "Not enough"}: ${r.words}`;
       } };
-    t = await marketingTalkUp(t, seats, () => c.at);
+    t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
+      const w = await save(store, x);
+      if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+    });
     // a ruling stored before this run is read from its own words
     enough = got.enough ?? t.answer?.startsWith("Enough:") ?? false;
   }

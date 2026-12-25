@@ -1,5 +1,6 @@
 // The approval run the approval probes drive: the real approve() on the
 // real matrix, with recorded answers only the seat named could give.
+import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';
 import { approve } from '../lib/approval-run.mjs';
@@ -26,4 +27,6 @@ export const seats = (by) => async (i) => (i.kind === 'review'
   : spoken(i));
 
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, rework: async () => {}, talks: [], ...o });
+  agents, talks: [], ...o, ask: counted(o.ask),
+  rework: counted(o.rework ?? (async () => {})),
+  ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });

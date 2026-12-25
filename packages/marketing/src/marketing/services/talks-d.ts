@@ -5,7 +5,8 @@
 // the talk as it stood, and the next turn takes it up again.
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkRule, marketingTalkRuled,
+  marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
@@ -52,7 +53,7 @@ async function moveOf(t: MarketingTalk, seats: MarketingTeamSeats,
     return said === null ? null
       : marketingTalkAnswer(t, who, clip(said), now);
   }
-  if (who === t.ruler && !t.turns!.some((x) => x.kind === "ruling")) {
+  if (who === t.ruler && !marketingTalkRuled(t)) {
     const said = await seats.decide(t, who);
     return said === null ? null
       : marketingTalkRule(t, who, clip(said), now);

@@ -28,6 +28,8 @@ export type ChangeItem = { id: string; section: Section; level: Level;
   evidence: { url: string; element?: string; value?: string }[] };
 
 export type Approval = { seat: string; verdict: "approved" | "returned";
+  /** Given by a coded gate, not by the seat: it closes no talk. */
+  coded?: boolean;
   at: string; notes: string[] };
 
 /** A page the client's site lacks and should have written (SEO-L2):

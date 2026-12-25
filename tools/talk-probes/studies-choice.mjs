@@ -1,0 +1,44 @@
+// Runs the real receipt the web build waits for; both seats are
+// stand-ins, the talk file and the refusal are the flow's own.
+import { counted } from './calls.mjs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { openingReceipt } from '../lib/opening-receipt.mjs';
+import { talkProblems } from '../lib/talks.mjs';
+import { ends, read, temp } from './version-kit.mjs';
+
+async function run(t, verdicts) {
+  const dir = temp(t, 'opening-');
+  let readings = 0;
+  const ask = async ({ task }) => {
+    let text = task.includes('did not agree')
+      ? 'Build the first moment first.' : 'I have the ruling.';
+    if (task.includes('You are about to build')) {
+      const settled = verdicts(readings += 1);
+      if (settled === null) throw new Error('the seat is away');
+      text = JSON.stringify({ settled, words: settled ? 'I can build it'
+        : 'which moment comes first?' });
+    } else if (task.includes('cannot yet build')) {
+      text = 'The first moment comes first.';
+    }
+    return { text, costUsd: 0 };
+  };
+  const got = await openingReceipt({ jobNumber: 'INT-p', order: {},
+    file: path.join(dir, 'order.json') }, { ask: counted(ask), jobsRoot: dir },
+  { actions: ['website-studies'], material: 'the concept and moments' });
+  return { got, talks: read(path.join(dir, 'docs',
+    'website-build-talks.json')) };
+}
+
+export default async function probe() {
+  const t = ends();
+  const open = await run(t, () => null);
+  assert.match(open.got.refusal.message, /not confirmed/);
+  const good = await run(t, () => true);
+  assert.equal(good.got.refusal, undefined);
+  const never = await run(t, () => false);
+  assert.match(never.got.note, /added to the direction/);
+  t.done();
+  return { block: talkProblems(open.talks), confirmed: good.talks[0],
+    third: never.talks[0] };
+}

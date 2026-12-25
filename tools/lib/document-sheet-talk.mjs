@@ -30,7 +30,7 @@ export async function sheetTalk(held, id, name, io) {
       words: 'Nothing is lost or wrong.' }
       : { settled: false, words: `Lost or wrong: ${JSON.stringify(points)}` };
   };
-  const say = seatSay(io.ask);
+  const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain
   const rule = async (t) => {
     const text = await say(t.ruler, RULING,

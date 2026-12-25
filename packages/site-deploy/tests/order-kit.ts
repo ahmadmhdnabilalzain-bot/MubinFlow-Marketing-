@@ -1,6 +1,7 @@
 // A paid or unpaid website order on a fake clock, for the order rules.
+import { passRound } from "../../marketing/tests/marketing/adjust-kit";
 import {
-  marketingAskAdjustment, marketingDoneAdjustment, marketingLogIn,
+  marketingAskAdjustment,  marketingLogIn,
   marketingMemoryStore, marketingOpenJob, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
@@ -58,7 +59,8 @@ export async function orderWorld(paid: boolean) {
     const a = await marketingAskAdjustment(env, sys, { client: C,
       jobNumber: job, request: "change the hero" });
     if (!a.ok) throw new Error(a.message);
-    await marketingDoneAdjustment(env, sys, { client: C, jobNumber: job,
+    await passRound(env,
+      { client: C, jobNumber: job,
       round: a.round }, "done");
   };
   return { store, env, job, run, jump, act, round, channel, said, deps,

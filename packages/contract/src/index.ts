@@ -279,5 +279,6 @@ export * from "./marketing-tools-speed";
 export * from "./marketing-tools-targets";
 export * from "./marketing-tools-web";
 export * from "./marketing-tools-workspace";
+export * from "./marketing-used";
 export * from "./marketing-verdict-void";
 export * from "./marketing-website-copy-languages";

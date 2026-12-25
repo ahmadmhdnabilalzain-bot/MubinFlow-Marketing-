@@ -6,6 +6,7 @@
 import {
   marketingTalkForced, marketingTalkHeld, marketingTalkMemory,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
+  type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
 
@@ -14,19 +15,17 @@ const WRITER = "copywriter";
 export type ArabicRole = "editor" | "second";
 
 export class ArabicTalks {
-  private readonly shelf = marketingTalkMemory();
-  private readonly ids = new Set<string>();
-
   constructor(private readonly subject: string,
-    private readonly now: () => string) {}
+    private readonly now: () => string,
+    private readonly shelf: MarketingTalkShelf = marketingTalkMemory()) {}
 
   private id(role: ArabicRole) {
     return `${this.subject.slice(0, 100)}:${role}`;
   }
 
   async all(): Promise<MarketingTalk[]> {
-    const got = await Promise.all([...this.ids].map((i) =>
-      this.shelf.get(i)));
+    const got = await Promise.all((["editor", "second"] as const).map((r) =>
+      this.shelf.get(this.id(r))));
     return got.filter((t): t is MarketingTalk => t !== undefined);
   }
 
@@ -39,11 +38,21 @@ export class ArabicTalks {
   async verdict(role: ArabicRole, open: string | null,
     rewritten: boolean) {
     const id = this.id(role);
-    const t = marketingTalkVerdict(await this.shelf.get(id), {
+    const was = await this.shelf.get(id);
+    const t = marketingTalkVerdict(was, {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
       opener: READER, answerer: WRITER, open, at: this.now(),
-      ...(rewritten ? { mended: "I rewrote the text" } : {}) });
-    if (t) { this.ids.add(id); await this.shelf.put(t); }
+      // a talk a stopped run left open: the text now read is the answer
+      ...(rewritten ? { mended: "I rewrote the text" }
+        : was?.state === "open" ? { mended: "the text as it stands" }
+          : {}) });
+    if (t) await this.shelf.put(t);
+  }
+
+  /** A talk that went up and was not finished. */
+  async wentUp(): Promise<boolean> {
+    return (await this.all()).some((t) => t.ruler !== undefined
+      && t.state !== "confirmed");
   }
 
   /** At the end of a text given up on: what is open goes up, is ruled
@@ -65,7 +74,7 @@ export class ArabicTalks {
         have: (who, u) => (who === WRITER ? seats.writer : seat).ask(
           `The ruling on the text is final:\n${u.answer}\nReply one line: `
           + "you have it, and what you now do."),
-      }, this.now));
+      }, this.now, (x) => this.shelf.put(x)));
     }
   }
 }

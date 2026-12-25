@@ -77,9 +77,8 @@ test("a raw fetch in a listed seam is a gap with file and line", () => {
     [["s/a.ts", 2]]);
 });
 
-test("the three Claude API seams go through the gateway", () => {
-  const files = ["packages/package-plan/src/live.ts",
-    "packages/rival-find/src/live-search.ts"];
+test("the Claude API seams go through the gateway", () => {
+  const files = ["packages/rival-find/src/live-search.ts"];
   for (const f of files) {
     const t = fs.readFileSync(f, "utf8");
     assert.match(t, /await gatedFetch\(/, f);
@@ -137,7 +136,6 @@ test("Telr is not a gap (4rj) and the Batches seam is metered", () => {
 
 test("the gateway import sits between statements, not inside one", () => {
   for (const f of ["packages/queue/src/metered-session.ts",
-    "packages/package-plan/src/live.ts",
     "packages/rival-find/src/live-search.ts"]) {
     const t = fs.readFileSync(f, "utf8");
     assert.doesNotMatch(t, /\bfrom\n\s*import /, f);

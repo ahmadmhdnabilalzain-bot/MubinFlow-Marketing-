@@ -5,6 +5,7 @@
 // models, so the words say so, and a reader that is unsure, stops or
 // fails counts as no. The creative model is a recorded stand-in (4sm);
 // nothing here judges a picture (4tr) or reaches an ad account (4uo).
+import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
 import { talkedAds, talkHeld } from "./ads-talk";
@@ -141,7 +142,8 @@ function once(read: PanelRead): PanelRead {
     const k = JSON.stringify(q), had = kept.get(k);
     if (had) return { ...had, costMicros: 0 };
     const r = await read(q);
-    if (r.verdict !== "failed") kept.set(k, r);
+    // a wordless answer is not kept: it is asked for again
+    if (r.verdict !== "failed" && r.why.trim()) kept.set(k, r);
     return r;
   };
 }
@@ -162,7 +164,9 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
       return r;
     };
     const read = once(counted);
-    const of = change ? `/${change.old.id}/${change.note.slice(0, 80)}` : "";
+    // the whole note, not its start, tells two changes apart
+    const of = change ? `/${change.old.id}/${createHash("sha256")
+      .update(change.note).digest("hex").slice(0, 16)}` : "";
     const { creatives: made, talks } = await talkedAds({ env: e, client,
       order, plan, write: inner, read, now,
       key: `${client}/${order}/${plan.id}${of}` },

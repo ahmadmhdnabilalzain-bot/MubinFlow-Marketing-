@@ -1,6 +1,7 @@
 // Runs the real `make website-concept` (concept-judge) through the tool
 // host with scripted seats: the director asks for changes, the maker
 // makes the document again, the director reads it again.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,12 +12,12 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 
-const maker = (input) => session(async (r) => {
+const maker = (input) => session(counted(async (r) => {
   const doc = input();
   await r.dispatch('artifact_check', doc);
   await r.dispatch('artifact_submit', doc);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
-});
+}));
 
 /** `verdicts` for the director's reviews; the talk's own seats answered. */
 function seats(verdicts, alike) {
@@ -37,7 +38,7 @@ async function run(name, verdicts, alike) {
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
-  const ask = seats(verdicts, alike);
+  const ask = counted(seats(verdicts, alike));
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one)), ask);
   return { r, talks: talks(), order: read(w.file) };

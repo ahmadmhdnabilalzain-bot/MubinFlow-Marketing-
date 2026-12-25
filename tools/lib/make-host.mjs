@@ -245,7 +245,10 @@ export async function runStep(w, spec, deps = {}) {
   if (lc.held) return { ok: false, held: true, events: [], text: '',
     costUsd: 0, why: 'review held (4ua): the document waits for its '
       + 'review, nothing is signed off' };
-  const task = await taskOf(w, spec, step);
+  const made = await taskOf(w, spec, step);
+  // the maker is told to send its own word on each document it uses
+  const task = { ...made,
+    todo: await w.m.marketingHandOverTodo(w.store, made) };
   const events = [];
   const sink = sinkOf(spec.runsDir, spec, events);
   const inner = deps.session

@@ -16,6 +16,7 @@ import { symbolPorts } from './logo-symbol-ports.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
 import { READER } from './people-read.mjs';
 import { writeBrief } from './logo-brief.mjs';
+import { talksAt } from './talks.mjs';
 import { writeSignedBrief } from './logo-run.mjs';
 
 const ACTIONS = ['logo-mark', 'colour-type'];
@@ -51,7 +52,7 @@ export function routeWriter({ job, orderFile, onAnswer, dir,
         if (dir) roundMeter(dir)('calls');
         const { text: system } = buildSystem('logo-designer');
         return ask({ ...c, system: `${system}\n\n${c.system}` });
-      }));
+      }), { folder: dir && { dir } });
     if (r.held) {
       throw new Error('logo routes: review held (4ts); the draft is not '
         + 'final');
@@ -105,11 +106,11 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   };
   const ask = orderAsk(call, orderFile);
   const at = path.join(dir, 'brief-talks.json');
-  const talks = fs.existsSync(at)
-    ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
+  const { talks, save } = talksAt(at);
+  fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
-    talks, save: () => fs.writeFileSync(at, JSON.stringify(talks)),
-    generate: generateWith,
+    talks, save,
+    generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
     seat: (q, doc) => {

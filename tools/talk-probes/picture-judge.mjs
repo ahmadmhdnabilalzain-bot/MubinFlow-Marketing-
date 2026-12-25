@@ -1,6 +1,7 @@
 // Runs the real judge of a made picture step (picture-judge): refused,
 // made again by the real remake road, read again by the director. The
 // seats are stand-ins; the flow is a small one with the real step gate.
+import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,7 +27,8 @@ function setUp() {
     fs.writeFileSync(f, `picture ${n}`); return f; };
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', round: 1, files: [png(1)], findings: 0, points: [],
-    returns: 0, decidedBy: null, done: true, orderFileVersion: 1 };
+    returns: 0, decidedBy: null, done: true, talks: [],
+    orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
   fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
@@ -54,7 +56,8 @@ async function run(passes) {
   };
   const make = async () => { pictures += 1; return { ok: true,
     records: [{ ...t.made, files: [t.png(pictures)] }] }; };
-  const deps = { ask, make, jobsRoot: t.dir,
+  const deps = { ask: counted(ask), make: counted(make),
+    jobsRoot: t.dir,
     loopCfg: { reviewHold: { held: false } } };
   const saved = [process.env.MF_JUDGING_HOLD_FILE,
     process.env.MF_JUDGED_RUNS_FILE];

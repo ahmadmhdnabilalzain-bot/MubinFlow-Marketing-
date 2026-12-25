@@ -152,7 +152,7 @@ export async function floorProbe(): Promise<Shown> {
   for (let n = 1; n <= 3; n += 1) {
     last = await floorRound(n, 5, { talks: shelf, seats: RULER });
   }
-  return { block, confirmed: good.talk, third: last.talk };
+  return { block, confirmed: good.talk!, third: last.talk! };
 }
 
 // ---- arabic-approve ----
@@ -171,7 +171,8 @@ export async function arabicProbe(): Promise<Shown> {
   const up = await arabicRun([failing("a")], { ruler: seat(
     "creative-director", "opus", ["The text stays held."]) });
   return { block: [marketingTalkHeld(held.record.talks ?? []) ?? ""],
-    confirmed: good.record.talks?.[0], third: up.record.talks?.[0] };
+    confirmed: good.record.talks![0]!,
+    third: up.record.talks![0]! };
 }
 
 // ---- reader-panel ----
@@ -192,7 +193,8 @@ export async function panelProbe(): Promise<Shown> {
   const good = await panelRun(1);
   const up = await panelRun(9, { ruler: RULER });
   return { block: [marketingTalkHeld(held.talks) ?? ""],
-    confirmed: editorTalk(good.talks), third: editorTalk(up.talks) };
+    confirmed: editorTalk(good.talks)!,
+    third: editorTalk(up.talks)! };
 }
 
 export const N_PROBES = {

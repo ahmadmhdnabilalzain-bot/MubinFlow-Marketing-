@@ -85,6 +85,7 @@
   "tools/cd-judge.mjs": ["judge:page-layout"],
   "tools/concept-bench.mjs": ["judge:page-layout"],
   "tools/floor-gate.mjs": ["judge:page-layout"],
+  "tools/lib/talk-shelf.mjs": ["judge:page-layout"],
   "tools/floor-all.mjs": ["judge:page-layout", "judge:web-copy"],
   "tools/floor-social.mjs": ["judge:caption", "judge:carousel"],
   "tools/media-review.mjs": ["judge:picture-person", "judge:film-shot"],
@@ -102,11 +103,6 @@
   ],
    "packages/pilot/src/host.ts": ["judge:film-shot"],
   "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
-  "packages/package-plan/src/live.ts": [
-   "film-script",
-   "carousel",
-   "headline-hook"
-  ],
   "packages/runner/src/floor-seats.ts": ["web-copy", "judge:web-copy"]
  },
  "byArtifact": {

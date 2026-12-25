@@ -90,7 +90,8 @@
    "probe": [
     "packages/marketing/tests/marketing/services/talk-probes-b.test.ts"
    ],
-   "rounds": 0
+   "rounds": 0,
+   "roundsWhy": "the signer's decision stands; the reviewer only confirms it"
   },
   {
    "id": "return",
@@ -481,6 +482,7 @@
     "tools/lib/app-look/build.mjs",
     "tools/lib/app-look/review.mjs",
     "tools/lib/app-look/judging.mjs",
+    "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
    ]
   },
@@ -708,7 +710,7 @@
    "gate": "tools",
    "built": true,
    "opener": "creative-director",
-   "answerer": "logo-designer, business-kit-designer or web-developer",
+   "answerer": "logo-designer or web-developer",
    "confirm": "the judge sees the mended piece: settled or open",
    "sites": [
     "tools/lib/logo-pair.mjs",
@@ -807,7 +809,8 @@
    "confirm": "the reader reads the revision: settled or open",
    "sites": [
     "packages/reader-panel/src/reader.ts",
-    "packages/reader-panel/src/talks.ts"
+    "packages/reader-panel/src/talks.ts",
+    "packages/reader-panel/src/ruler.ts"
    ]
   },
   {
@@ -892,7 +895,9 @@
    "confirm": "the reviewer's pass of the change, after the maker's",
    "sites": [
     "packages/marketing/src/marketing/services/job-adjust.ts",
-    "packages/marketing/src/marketing/services/talks-s.ts"
+    "packages/marketing/src/marketing/services/talks-s.ts",
+    "tools/lib/adjust-check.mjs",
+    "tools/lib/delivery-cli.mjs"
    ]
   },
   {
@@ -904,8 +909,23 @@
    "answerer": "the seat above",
    "confirm": "the passing seat: has what was done, or asks again",
    "sites": [
+    "packages/worker-service/src/support-draft.ts",
     "packages/marketing/src/marketing/services/support-answer.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
+   ]
+  },
+  {
+   "id": "studies-choice",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "web-developer",
+   "answerer": "creative-director",
+   "confirm": "the developer says it can build from what was given",
+   "sites": [
+    "tools/lib/studies-choice.mjs",
+    "tools/lib/website-build-maker.mjs",
+    "tools/lib/opening-receipt.mjs"
    ]
   },
   {
@@ -945,6 +965,7 @@
   {
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
+    "tools/lib/talk-report.mjs",
     "tools/cd-judge.mjs",
     "tools/concept-bench.mjs",
     "tools/converge-replay.mjs",
@@ -994,6 +1015,7 @@
   {
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
+    "tools/lib/gemini-door.mjs",
     "tools/lib/claude-ask.mjs",
     "tools/lib/call-name.mjs",
     "tools/lib/usage.mjs",
@@ -1040,7 +1062,6 @@
    "files": [
     "packages/host-prod/src/search-facts.ts",
     "packages/host-prod/src/search-reach.ts",
-    "packages/package-plan/src/live.ts",
     "packages/worker-service/src/social-script.ts",
     "packages/viewer-av/src/schema-call.ts",
     "packages/vision/src/index.ts",
@@ -1068,6 +1089,8 @@
   {
    "why": "test-practice harness or road proof; not an agency agent",
    "files": [
+    "tools/fal-proof.mjs",
+    "tools/social-seat-live.mjs",
     "packages/e2e-agency/src/practice/client.ts",
     "packages/e2e-agency/src/practice/compare.ts",
     "packages/e2e-agency/src/practice/judge.ts",
@@ -1087,6 +1110,7 @@
     "only names a door in code; no agent is reached"
    ],
    "files": [
+    "tools/lib/talk-report.mjs",
     "packages/connect-crm/src/zoho-token.ts",
     "packages/connect-meta/src/ad-library.ts",
     "packages/connect-shopify/src/read.ts",
@@ -1170,7 +1194,6 @@
     "tools/lib/meaning-pick.mjs",
     "tools/lib/motion-gemini.mjs",
     "tools/lib/sector-notes.mjs",
-    "tools/lib/studies-choice.mjs",
     "tools/motion-notes.mjs",
     "tools/template-art.mjs",
     "packages/media-gen/src/index.ts",
@@ -1189,6 +1212,11 @@
     "agent is reached"
    ],
    "files": [
+    "tools/talk-probes/approval-kit.mjs",
+    "tools/talk-probes/interaction-score.mjs",
+    "tools/talk-probes/interaction-trial.mjs",
+    "tools/talk-probes/module-review.mjs",
+    "tools/talk-probes/rule-read.mjs",
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
@@ -1198,7 +1226,8 @@
     "tools/talk-probes/picture-judge.mjs",
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
-    "tools/talk-probes/people-judge.mjs"
+    "tools/talk-probes/people-judge.mjs",
+    "tools/talk-probes/studies-choice.mjs"
    ]
   },
   {
@@ -1207,6 +1236,7 @@
     "scripted"
    ],
    "files": [
+    "tools/count-talk-calls.mjs",
     "tools/gen-loop-session-scenario.mjs",
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",

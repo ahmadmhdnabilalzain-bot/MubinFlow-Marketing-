@@ -23,6 +23,7 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
+import { partOf } from "./gen-loop-part.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
   from "./loop-record.mjs";
@@ -157,7 +158,15 @@ async function adjustStep(ctx, draft, review) {
   }
   const a = await applied(ctx, draft.text, review.adjustments);
   ctx.record.adjustments = a.rows;
-  const text = await reviewTalk(ctx, review, a.text, { ask, applied, handed });
+  return talked(ctx, review, a.text);
+}
+
+/** The review talk, filed with all it needs at every turn. */
+async function talked(ctx, review, first) {
+  const save = (text) => ctx.part?.save({ record: ctx.record, review, text,
+    prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  const text = await reviewTalk(ctx, review, first,
+    { ask, applied, handed, save });
   mark(ctx.record, "adjust", "done");
   return text;
 }
@@ -196,7 +205,8 @@ async function finalStep(ctx, adjusted, media) {
 
 /** Runs the five steps of one job. `job`: { id, kind, service,
  * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
- * { model(call), render?(call), pool?(job), config?, save?(record) }. Returns
+ * { model(call), render?(call), pool?(job), config?, folder?, part?, keep?(),
+ * restore?(x) } (what a port gets back when a talk is taken up). Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
 export async function generate(job, ports) {
@@ -211,7 +221,16 @@ export async function generate(job, ports) {
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     talks: [],
     status: "open" };
-  const ctx = { job, cfg, ports, models, pool, record, media, prompt: {} };
+  const part = ports.part ?? partOf(job, ports.folder);
+  // only a test's config may run a talk that a stop would lose
+  if (!part && !cfg.unfiled) {
+    throw new LoopRefusal(`job ${job.id}: no job folder to file its talk `
+      + 'in (give ports.folder, { dir } or { job, root }): nothing is '
+      + 'called');
+  }
+  const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
+    part };
+  if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)
@@ -224,10 +243,21 @@ export async function generate(job, ports) {
     return { content: null, draft: draft.text, record };
   }
   const review = await reviewStep(ctx, draft, media);
-  let adjusted = await adjustStep(ctx, draft, review);
-  if (readsRules(cfg, ports)) {
-    adjusted = await ruleStep(ctx, adjusted, applied);
-  }
-  const content = await finalStep(ctx, adjusted, media);
-  return assertDeliverable({ content, record });
+  return ended(ctx, await adjustStep(ctx, draft, review));
+}
+
+/** A run that died in the talk, taken up from its last turn. */
+async function resumed(ctx, had) {
+  Object.assign(ctx.record, had.record);
+  Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
+  ctx.ports.restore?.(had.extra);
+  return ended(ctx, await talked(ctx, had.review, had.text));
+}
+
+async function ended(ctx, talkedText) {
+  const adjusted = readsRules(ctx.cfg, ctx.ports)
+    ? await ruleStep(ctx, talkedText, applied) : talkedText;
+  const content = await finalStep(ctx, adjusted, ctx.media);
+  ctx.part?.done(ctx.record.talks);
+  return assertDeliverable({ content, record: ctx.record });
 }

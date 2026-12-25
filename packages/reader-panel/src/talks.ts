@@ -56,16 +56,29 @@ export class PanelTalks {
     for (const r of READING) {
       const id = this.id(r);
       const was = await this.shelf.get(id);
-      if (!o.writer && was === undefined) continue;
+      // with no writer there is no one to answer: none is opened, and
+      // one already ended is not opened again
+      if (!o.writer && (was === undefined || was.state === "confirmed")) {
+        continue;
+      }
       const rec = final.find((x) => x.reader === r);
       const open = openOf(r, rec, drift);
       if (open === undefined) continue;
       const t = marketingTalkVerdict(was, { id, client: "mubinflow-arabic",
         channel: "reader-panel", opener: PANEL_READER_AGENT[r],
         answerer: WRITER, open, at: o.at,
-        ...(o.rewritten ? { mended: "I rewrote the piece" } : {}) });
+        // a talk a stopped run left open: the piece now read is the answer
+        ...(o.rewritten ? { mended: "I rewrote the piece" }
+          : was?.state === "open" ? { mended: "the piece as it stands" }
+            : {}) });
       if (t) await this.shelf.put(t);
     }
+  }
+
+  /** A talk that went up and was not finished. */
+  async wentUp(): Promise<boolean> {
+    return (await this.all()).some((t) => t.ruler !== undefined
+      && t.state !== "confirmed");
   }
 
   /** A piece given up on: what is open goes up and is ruled. */
@@ -74,7 +87,7 @@ export class PanelTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),
-        seats, now));
+        seats, now, (x) => this.shelf.put(x)));
     }
   }
 }

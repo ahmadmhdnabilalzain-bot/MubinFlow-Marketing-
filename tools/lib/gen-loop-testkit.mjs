@@ -12,7 +12,9 @@ export const job = (over = {}) => ({ id: "job-1", kind: "text",
 
 /** The loop's config with the hold set as the test needs. */
 export const config = (held, over = {}) => ({ ...loopConfig(),
-  stubPool: loopConfig().testStubPool, reviewHold: { held }, ...over });
+  stubPool: loopConfig().testStubPool, reviewHold: { held },
+  // a test's fake run outlives nothing (no shipped config says so)
+  unfiled: true, ...over });
 
 /** A review call that judges a made thing, not a written sheet. */
 export const isJudge = (c) => String(c.task).includes(
@@ -56,6 +58,12 @@ export const fakeRender = (log = []) => async (c) => {
   return { content: `render of ${c.plan}`, note: `${c.stage} render` };
 };
 
+/** The builder's word that it can build from what it was given, or null
+ * where the call is another. */
+export const receipt = (r) => (r.task?.includes(
+  'You are about to build from') ? { costUsd: 0, model: r.model,
+  text: '{"settled":true,"words":"received: I build it"}' } : null);
+
 /** An ask stub for a site that used to call once: the draft step goes
  * to `draftAsk`, the review answers "nothing to adjust" with a reason
  * per segment, so the loop's final is the draft. */
@@ -65,6 +73,8 @@ export function stepAsk(draftAsk, service = "website") {
   return async (r) => {
     // a maker prompt's second reading: the draft stands
     if (r.draft !== undefined && r.maker) return standInReading(r);
+    const got = receipt(r);
+    if (got) return got;
     const step = stepOf(r.system);
     if (step === "draft") {
       const d = await draftAsk(r);

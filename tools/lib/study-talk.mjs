@@ -14,9 +14,10 @@ const VERDICT = 'Last, on a line of its own, say whether the reel sheets '
 /** The report call and the verdict that closes it. */
 async function write(claude, task, stills) {
   const r = await claude({ task: `${task}\n\n${VERDICT}`, stills });
-  const at = r.text.lastIndexOf('SHEETS:');
-  const verdict = verdictOf(at < 0 ? '' : r.text.slice(at));
-  return { report: { ...r, text: r.text.slice(0, at).trimEnd() }, verdict };
+  // the report, then the last SHEETS line; neither is shortened
+  const [, body, said = ''] = /^([\s\S]*)SHEETS:([\s\S]*)$/.exec(r.text) ?? [];
+  return { verdict: verdictOf(said),
+    report: { ...r, text: body.trimEnd() } };
 }
 
 /** { text, model, costUsd } of the study report. `sheets(why)` has the
@@ -36,13 +37,13 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
   const talk = await settle(talks, { id: nextTalkId(talks, 'study-sheet'),
     channel: 'study-sheet', opener: 'marketing-analyst',
     answerer: 'film-editor', about: 'Are the sheets enough to report from?',
-    answer: material().slice(0, 6000), save, read,
+    answer: material(), save, read,
     again: async (why) => {
       parts = await sheets(why);
-      return material().slice(0, 6000);
+      return material();
     },
-    ...bossTalk(async (role, step, said) =>
-      (await claude({ task: said, role })).text) });
+    ...bossTalk(async (role, step, said, channel) =>
+      (await claude({ task: said, role, channel })).text) });
   // taken up after a stop, the talk can end with no report call made
   if (!report) await read();
   const ruled = talk.turns.some((x) => x.kind === 'ruling');

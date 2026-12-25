@@ -17,8 +17,10 @@ import { marketingTalkFollow } from "./talks";
 import type { MarketingWatchVerdict } from "./intake-chat-watch";
 
 const WATCH = "account-manager", CHAT = "client-onboarding";
-/** The most a turn of a talk holds. */
-const cut = (s: string) => marketingToldCut(s, 600) || "no words";
+/** The most the record holds of the question (400) and of a turn (600):
+ * a longer one is told as cut. The reason stays whole on the safe road. */
+const asked = (s: string) => marketingToldCut(s || "no words", 400);
+const said = (s: string) => marketingToldCut(s || "no words", 600);
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };
@@ -40,24 +42,25 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
   MarketingTalk | undefined {
   const passed = v.ok && !v.lost;
   if (!held) {
-    return v.ok ? undefined : marketingTalkOpen({
+    // it holds its own order's delivery and no other
+    return v.ok ? undefined : { ...marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: cut(v.reason) }, at);
+      question: asked(v.reason) }, at), order: st.order };
   }
-  const a = marketingTalkAnswer(held.talk, CHAT, cut(say), at);
+  const a = marketingTalkAnswer(held.talk, CHAT, said(say), at);
   const t = a.ok ? a.talk : held.talk;
   // the line is the watch's own verdict on the rewrite
   const m = passed
-    ? marketingTalkConfirm(t, WATCH, cut(v.reason || "ok, not lost"), at)
-    : marketingTalkAgain(t, WATCH, cut(v.reason), at);
+    ? marketingTalkConfirm(t, WATCH, said(v.reason || "ok, not lost"), at)
+    : marketingTalkAgain(t, WATCH, said(v.reason), at);
   if (!m.ok) throw new Error(`the watch's talk refused a move: ${m.why}`);
   return m.talk;
 }
 
 /** Keeps the talk of one reading; `up` sends it to the manager. Returns
  * why it could not be kept, or null. */
-export async function marketingWatchTalk(store: MarketingStore,
+async function keep(store: MarketingStore,
   st: MarketingIntakeChatState, v: MarketingWatchVerdict, say: string,
   at: string, up: boolean): Promise<string | null> {
   const { held, n } = await pending(store, st);
@@ -93,4 +96,27 @@ export async function marketingWatchTalk(store: MarketingStore,
     return marketingOk({});
   });
   return w.ok ? null : w.message;
+}
+
+/** What the chat does with the watch's verdict on the reply `say`, the
+ * talk kept first. A second refusal takes the safe road at once. */
+export async function marketingWatched(store: MarketingStore,
+  r: { cur: MarketingIntakeChatState; notice?: string | undefined;
+    refused: number }, v: MarketingWatchVerdict | Error, say: string,
+  at: string): Promise<"on" | "again" | "safe" | "stop"> {
+  if (v instanceof Error) {
+    r.notice = `the watcher failed: ${v.message}`;
+    return "stop";
+  }
+  const safe = v.lost || (!v.ok && ++r.refused > 1);
+  const why = await keep(store, r.cur, v, say, at, safe);
+  if (why !== null) {
+    r.notice = `the talk with the watcher was not kept: ${why}`;
+    return "stop";
+  }
+  if (v.ok && !v.lost) return "on";
+  r.cur = { ...r.cur, ready: false };
+  r.notice = v.lost ? v.reason
+    : `your reply was not sent: ${v.reason}. Answer again.`;
+  return safe ? "safe" : "again";
 }

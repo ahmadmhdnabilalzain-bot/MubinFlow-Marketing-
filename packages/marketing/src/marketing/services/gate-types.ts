@@ -2,7 +2,9 @@
 // left on record, and the answer. See docs/standards/automated-review.md.
 import type { ModelSession } from "@payroll/marketing-runner";
 import type { Piece, Returned } from "@payroll/marketing-reader-panel";
-import type { MarketingTalkSeats } from "@payroll/engine/marketing";
+import type {
+  MarketingTalkSeats, MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 import type { Brief } from "@payroll/marketing-stranger-test";
 import type { CheckInput } from "@payroll/marketing-arabic-check";
 
@@ -50,6 +52,8 @@ export type GatePorts = {
   session?: ModelSession; model?: string;
   /** Rules a reader's talk with the writer that goes up. */
   ruler?: MarketingTalkSeats;
+  /** Where the talks are kept; without it they end with the run. */
+  talks?: MarketingTalkShelf;
   /** The writer, given the findings once more. */
   rewrite?: (piece: Piece, back: Returned) => Promise<string[]>;
   /** The machine render check; the default is arabic-check's. */

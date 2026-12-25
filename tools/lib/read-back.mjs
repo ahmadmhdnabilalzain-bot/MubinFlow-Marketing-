@@ -197,8 +197,10 @@ export async function readBack(order, deps) {
   const faults = (got) => [...factDiff(factsOf(order), got.facts)
     .map((d) => `${d.fact} differs`),
   ...summaryProblems(got.summary, got.facts, signedOf(order))];
+  const named = deps.ask && ((q) => deps.ask({ channel: 'read-back', ...q }));
   const { got, talks } = await pageTalk({ seat: READ_BACK_SEAT, system, task,
-    actions: ACTIONS, faults, key: hashOf(factsOf(order)) }, deps,
+    actions: ACTIONS, faults, key: hashOf(factsOf(order)) },
+  { ...deps, ask: named },
   structuredClone(order.readBackTalk ?? {}));
   if (!got) {
     return { problems: ['the read-back seat did not answer in the shape '

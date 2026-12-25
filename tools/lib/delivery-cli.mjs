@@ -79,6 +79,21 @@ const say = (r, ok) => {
 };
 const own = { kind: 'client', id: 'owner' };
 
+/** `{request}` asks a round; `{round, change}` hands the change to the
+ * reviewer's seat, whose pass alone ends it. */
+async function adjust(w, order, file, arg, opts) {
+  const a = JSON.parse(fs.readFileSync(arg, 'utf8'));
+  if (!a.round) {
+    const r = await w.m.marketingAdjustmentAsked(w.env, w.client, w.job,
+      own, a.request);
+    say(r, `RECORDED adjustment round ${r.round}`);
+    return;
+  }
+  const { checkRound } = await import('./adjust-check.mjs');
+  await checkRound(w, { order, file, round: a.round, change: a.change },
+    opts);
+}
+
 /** The approved site joins the client's record (client memory), or
  * the line says why it did not. */
 async function fileDelivery(order, file) {
@@ -131,15 +146,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       say(r, `FILED visual floor ${v.kind} ${v.subject} ${v.version} on `
         + 'the job');
     } else if (cmd === 'adjust') {
-      const a = JSON.parse(fs.readFileSync(arg, 'utf8'));
-      const r = a.round
-        ? await w.m.marketingDoneAdjustment(w.env,
-          { kind: 'agent', id: 'web-developer' }, { client: w.client,
-            jobNumber: w.job, round: a.round }, a.change)
-        : await w.m.marketingAdjustmentAsked(w.env, w.client, w.job, own,
-          a.request);
-      say(r, a.round ? `RECORDED round ${a.round} done`
-        : `RECORDED adjustment round ${r.round}`);
+      await adjust(w, order, path.resolve(file), arg, opts);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
       const unmatched = [...orderTalkProblems(order, opts['jobs-root']),

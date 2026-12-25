@@ -1,5 +1,6 @@
 // Runs the media-review talk as the command does: the director returns
 // or passes a maker's work, and the step gate reads the review file.
+import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
@@ -15,7 +16,8 @@ async function run(verdicts) {
   for (const v of verdicts) {
     const text = `Read.\nVerdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
-      returned: returnedBy(text), say: async (who, c) => upWords(c.task) });
+      returned: returnedBy(text), say: counted(async (who,
+    c) => upWords(c.task)) });
     const file = reviewFile({ text, inputTokens: 1, outputTokens: 1,
       thoughtTokens: 0 }, 'claude-opus-5-6', '0.0000') + line;
     got = { talk, gate: judgementProblems({ artifact: 'pictures',

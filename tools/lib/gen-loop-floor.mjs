@@ -24,9 +24,12 @@ export function floorLoopRecord(job, run, models, cfg = loopConfig()) {
       step("review", "done"), step("adjust", rounds > 0 ? "done"
         : "none-needed"), step("final", ok ? "done" : "held")],
     draftModel: models.writer, reviewModel: models.checker,
-    adjustments: Array.from({ length: rounds }, (_v, i) => ({
-      what: "write the parts sent back again", where: `round ${i + 1}`,
+    // a review point is a guideline the checker refused: its talk says so.
+    // A round sent back by a code gate alone holds no review point
+    adjustments: (run.talks ?? []).map((t) => ({
+      what: "write the refused guideline again", where: t.id,
       rule: "the checker's reasons", outcome: "applied" })),
+    talks: run.talks ?? [],
     status: ok ? "final" : "held",
     ...(ok && run.files?.length ? { finalHash: hashOf(run.files) } : {}) };
 }

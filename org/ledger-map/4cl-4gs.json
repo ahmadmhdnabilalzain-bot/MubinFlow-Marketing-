@@ -474,8 +474,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/rules-u06.test.mjs: 4eg tests",
-   "packages/package-plan/tests/live.test.ts: off with only the shared key"
+   "tools/rules-u06.test.mjs: 4eg tests"
   ]
  },
  {
