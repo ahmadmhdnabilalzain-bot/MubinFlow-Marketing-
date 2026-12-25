@@ -496,6 +496,12 @@
    ]
   },
   {
+   "why": "a talk about a concept already made: metered; it makes nothing",
+   "files": [
+    "tools/lib/concept-talk.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
