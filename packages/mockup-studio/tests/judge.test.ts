@@ -68,3 +68,29 @@ describe("a mockup judge's long reason", () => {
     }
   });
 });
+
+describe("a mockup talk that goes up", () => {
+  it("shows the ruler the rival, the maker's words and the falls",
+    async () => {
+      const { marketingTalkMemory } = await import(
+        "@payroll/engine/marketing");
+      const shown: { brief: string; client: string; work: string }[] = [];
+      const d = { ...deps(answer(3, 9)), talks: marketingTalkMemory(),
+        seats: { rule: async (_t: unknown, seen: never) => {
+          shown.push(seen);
+          return "Change the light.";
+        }, have: async () => ({ confirmed: true, words: "I will." }) } };
+      let round = 0;
+      while (shown.length === 0 && round < 8) {
+        round += 1;
+        await marketingMockupJudge(d as never,
+          { ...input, round, words: `Round ${round} mockup.` });
+      }
+      expect(shown).toHaveLength(1);
+      expect(shown[0]!.brief).toContain("https://x.test");
+      expect(shown[0]!.client).toContain("no client's words");
+      for (const part of ["o.png", `Round ${round} mockup.`, "imagery"]) {
+        expect(shown[0]!.work).toContain(part);
+      }
+    });
+});
