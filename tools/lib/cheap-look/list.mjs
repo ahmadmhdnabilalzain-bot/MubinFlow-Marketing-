@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as broken from './checks-broken.mjs';
 import * as layout from './checks-layout.mjs';
 import * as surface from './checks-surface.mjs';
 import * as type from './checks-type.mjs';
@@ -28,11 +29,12 @@ export function parseList(md) {
   return out;
 }
 
-export const readList = (file = LIST) => parseList(fs.readFileSync(file,
-  'utf8'));
+/** The list whole, as the maker and the reviewer are given it. */
+export const listText = (file = LIST) => fs.readFileSync(file, 'utf8');
+export const readList = (file = LIST) => parseList(listText(file));
 
 export const CHECKS = Object.fromEntries(Object.entries({ ...layout,
-  ...type, ...surface }).filter(([k]) => /^C\d+$/.test(k)));
+  ...type, ...surface, ...broken }).filter(([k]) => /^C\d+$/.test(k)));
 
 /** Every way the table and the list disagree. */
 export function tableFaults(lines = readList(), checks = CHECKS) {

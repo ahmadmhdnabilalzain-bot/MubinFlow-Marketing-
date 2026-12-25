@@ -8,7 +8,10 @@ import { handoverSite, handoverMissing, HANDOVER_FILES }
 import { bundleQaFaults } from './lib/site-bundle-qa.mjs';
 
 const PAGE = '<!doctype html>\n<html lang="en" dir="ltr"><head><title>'
-  + 'Rimal Cafe</title></head><body><h1>Rimal Cafe</h1><p>Rimal Cafe '
+  + 'Rimal Cafe</title><style>body{margin:24px;background:#f4f1ea;'
+  + 'color:#14211c;font-family:Inter,sans-serif;line-height:1.5}h1{'
+  + 'font-size:48px;line-height:1.1}</style></head><body><h1>Rimal Cafe</h1>'
+  + '<p>Rimal Cafe '
   + 'serves coffee and breakfast in Dubai, every day.</p></body></html>';
 const bytes = (t) => new Uint8Array(Buffer.from(t));
 // the hero picture the build copies beside index.html (the og:image)

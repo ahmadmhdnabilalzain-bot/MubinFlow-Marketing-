@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { siteQaFaults } from './site-qa.mjs';
+import { qaWithLook } from './cheap-look/gate.mjs';
 import { FORM_HANDLER } from './site-form-bind.mjs';
 
 const isPage = (f) => /\.html?$/i.test(f) && !/(^|\/)404\.html$/i.test(f);
@@ -17,7 +18,8 @@ const onlySends = (f) => (Buffer.from(f.bytes).toString('utf8')
   .some((m) => /content="0\s*;\s*url=/i.test(m));
 
 /** `files`: [{ path, bytes }]; `qa` replaces the gate (tests). */
-export async function bundleQaFaults(files, { qa = siteQaFaults,
+export async function bundleQaFaults(files, { qa = (f, o) => qaWithLook(f,
+  o, siteQaFaults),
   handlers = [FORM_HANDLER] } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bundle-qa-'));
   try {

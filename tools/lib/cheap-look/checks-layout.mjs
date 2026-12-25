@@ -76,7 +76,8 @@ const sameRow = (kids) => kids.filter((a) => kids.filter((b) => near(a.y,
 
 export function C10(p) {
   if (p.vw < 900) return [];
-  return p.rows.filter((r) => r.boxed >= 3 && sameRow(r.kids).length >= 3)
+  return p.rows.filter((r) => !r.priced && r.boxed >= 3
+    && sameRow(r.kids).length >= 3)
     .map((r) => r.el);
 }
 

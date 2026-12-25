@@ -77,7 +77,7 @@ export function seamsOf(order, opts, deps) {
       context: withPool(orderContext(order), POOL()) });
   }));
   return { model, one: deps.previewOne ?? previewOne,
-    d: { ask, image, floor } };
+    d: { ask, image, floor, eye: deps.eye } };
 }
 
 /** The five kept concepts of the order's filed concept document. */

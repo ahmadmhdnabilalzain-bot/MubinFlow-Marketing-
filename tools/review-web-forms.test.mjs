@@ -9,7 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
 import { bindForms } from './lib/site-form-bind.mjs';
-import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { clearPage, config as loopOf, stepAsk,
+} from './lib/gen-loop-testkit.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wam-'));
 const docFile = path.join(dir, 'concept.json');
@@ -44,7 +45,8 @@ const build = async (pages, extra = {}) => {
     return { text: pages[Math.min(asks.length, pages.length) - 1],
       costUsd: 0.1, model: 'claude-sonnet-5-5' }; };
   const m = makersFor({ live: true, ask: stepAsk(ask), loop: loopOf(false),
-    clip: async () => [], qa: async () => [], ...extra })['website-build'];
+    clip: async () => [], qa: async () => [],
+    eye: clearPage, ...extra })['website-build'];
   const r = await m({ order: JSON.parse(fs.readFileSync(f, 'utf8')),
     file: f, jobNumber: 'j' });
   return { r, asks, build: path.join(path.dirname(f), 'build') };

@@ -43,9 +43,15 @@ test('4ot: a listed place still cuts frames (no stale row)', () => {
 
 test('4ot: every row has a status and a reason', () => {
   for (const r of list.paths) {
-    assert.ok(['notes', 'not-claude', 'open'].includes(r.status), r.path);
+    assert.ok(['notes', 'not-claude', 'open', 'owner-5cn']
+      .includes(r.status), r.path);
     assert.ok(r.why.length > 5, r.path);
   }
+});
+
+test('5cn: only the clean pool\'s picture tool may show stills', () => {
+  assert.deepEqual(list.paths.filter((p) => p.status === 'owner-5cn')
+    .map((p) => p.path), ['tools/clean-pool-pictures.mjs']);
 });
 
 test('4ox: the open paths can only shrink, and each is named', () => {
