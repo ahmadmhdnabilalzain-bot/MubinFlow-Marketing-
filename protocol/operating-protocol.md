@@ -361,11 +361,11 @@ Rules of submission:
 - Work that has a scoring sheet in its pack is scored before it goes
   to sign-off. A line with no input is "not scored", never guessed.
 - After a return, your task carries the signer's open items and every
-  open blocking point of the reviewers. Submit the next version
-  `for-review`, built from the same sources, with `answers`: one row
-  `{ "point", "done" }` for each open blocking point, saying what you
-  did, or why you did not. The host refuses a version that leaves one
-  unanswered, and refuses answers to points that are not open. It sets
+  open point and note. Submit the next version `for-review`, built
+  from the same sources, with `answers`: one row `{ "point", "done" }`
+  for each, saying what you did (a note: taken or not), and why. The
+  host refuses a version that leaves one unanswered, and refuses
+  answers to points that are not open. It sets
   `ledger`, `returns` and `changed` itself: submit none of them. A
   reviewer who agreed and whose part you left untouched is not asked
   again; the others review the new version. A change to a signed
@@ -426,9 +426,11 @@ with `ref` to the document.
   document. In your checklist, a line marked `[!]` may block; a line
   marked `[ ]` raises a note. A `note` names no ground.
 - **From the second round** (the document has been returned), first
-  close each of your own earlier blocking points in `closes`:
-  `fixed`, `not-fixed` (it still blocks) or `withdrawn`. The host
-  refuses a review that leaves one unclosed. You may open a new
+  close each of your own earlier points and notes in `closes`:
+  `fixed`, `not-fixed` (it stays open; only a blocking one blocks) or
+  `withdrawn`. The host refuses a review that leaves one unclosed.
+  This closes your talk on it; a signer passing over it asks you to
+  `talk_close` that you have the decision. You may open a new
   blocking point only for a fault the revision itself brought in
   (ground `revision`, naming a `section` the new version changed), or
   a fault of `fact` or of `rule`; the host refuses any other ground
@@ -457,8 +459,9 @@ with `ref` to the document.
   a change, except on the third version (after two returns, below).
   `return` carries at least one open item, each with an
   owner, saying what must change: the host keeps each as a blocking
-  point of your own, the maker answers it, and your pass in the next
-  round closes it.
+  point of your own and the maker answers it. Your next decision says
+  of each if it is settled: a `pass` says all are; a `return` lists
+  each in `closes` (`fixed`, `not-fixed`, `withdrawn`).
 - **After two returns** the next step is the signer's alone: the
   reviewers are not asked again (the Arabic editor only where a rule
   of the host needs its review). Read the open points and the maker's

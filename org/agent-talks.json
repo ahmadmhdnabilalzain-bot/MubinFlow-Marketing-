@@ -38,24 +38,36 @@
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts"
    ]},
-  {"id": "review-point", "road": "app", "gate": "app", "built": false,
+  {"id": "review-point", "road": "app", "gate": "app", "built": true,
    "opener": "the reviewer", "answerer": "the maker",
    "confirm": "the reviewer closes each point and note",
    "sites": [
-    "packages/marketing/src/marketing/services/toolhost-review.ts"
-   ]},
-  {"id": "override", "road": "app", "gate": "app", "built": false,
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-b.ts",
+    "name": "marketingPointTalks"
+   }},
+  {"id": "override", "road": "app", "gate": "app", "built": true,
    "opener": "the reviewer passed over", "answerer": "the signer",
    "confirm": "the reviewer: has the decision and its reason",
    "sites": [
-    "packages/marketing/src/marketing/services/toolhost-review.ts"
-   ]},
-  {"id": "return", "road": "app", "gate": "app", "built": false,
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-b.ts",
+    "name": "passedOver"
+   }},
+  {"id": "return", "road": "app", "gate": "app", "built": true,
    "opener": "the signer that returns", "answerer": "the maker",
    "confirm": "the signer: each reason settled or not",
    "sites": [
-    "packages/marketing/src/marketing/services/revisions.ts"
-   ]},
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-b.ts",
+    "name": "marketingPointTalks"
+   }},
   {"id": "meeting-decisions", "road": "app", "gate": "app", "built": false,
    "opener": "the chair", "answerer": "each attendee",
    "confirm": "each attendee confirms or records dissent",
@@ -312,6 +324,7 @@
    ],
    "files": [
     "packages/host-prod/src/ads-maker.ts",
+    "packages/marketing/src/marketing/services/revisions.ts",
     "packages/host-prod/src/read-back-wiring.ts",
     "packages/host-prod/src/search-doors.ts",
     "packages/host-prod/src/search-facts.ts",
