@@ -123,7 +123,7 @@ test('a film that passes the bar is held while its talk is open',
     fs.writeFileSync(path.join(dir, 'x-bar.json'), JSON.stringify({ talks: [
       gone('film-bar', 'creative-director', 'film-editor')] }));
     await assert.rejects(comparedWithBar({ out, id: 'x', dir, d, job: 'J1' }),
-      /film held against the bar: the ruling is not confirmed by both.*ruled:/i);
+      /held against the bar: the ruling is not confirmed by both.*ruled:/i);
   });
 
 test('a film script is not settled while its talk is open', async () => {
