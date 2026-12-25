@@ -27,7 +27,7 @@ import {
 } from "./search-placements";
 import { geoFilesOf, type GeoRead } from "./search-geo";
 import { holdOldReturn, seniorApproval } from "./search-talk";
-import { unconfirmed } from "./talk-run";
+import { unconfirmed, type TalkReceipt } from "./talk-run";
 import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -139,7 +139,7 @@ export interface SearchPorts {
   answer?(set: ChangeSet, open: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
   rule?(set: ChangeSet, talk: MarketingTalk): Promise<Reply>;
-  have?(who: string, talk: MarketingTalk): Promise<string>;
+  have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
   storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):

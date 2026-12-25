@@ -70,7 +70,10 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
   at: string, r: Rules): Promise<void> {
   let notes: string[] = [];
   if (!unconfirmed(o.talks)) {
-    const a = await verdictOfSeat(o, p, r.seat);
+    // a return that says nothing is asked for again
+    const a = await ownWords(() => verdictOfSeat(o, p, r.seat),
+      (v) => v.verdict === "approved" ? v.verdict : v.notes.join(" "),
+      r.seat);
     (o.set as ChangeSet).approval = { ...a, at };
     if (a.verdict === "approved") return;
     notes = a.notes;
@@ -87,8 +90,7 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       .call(p, set(), open)),
     rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
       .call(p, set(), t)),
-    have: (who, t) => ownWords(() => door(p.have, "confirm a ruling")
-      .call(p, who, t), (w) => w, who),
+    have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
   (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,
     verdict: "approved", at, notes: talk.ruler
