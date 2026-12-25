@@ -58,10 +58,11 @@ export function upSeats(say) {
 }
 
 /** One seat call over the metered door, for a tool run with no order. */
-export const meteredSay = ({ job, step, root, door }) => async (agent, c) => {
+export const meteredSay = ({ job, step, root, door,
+  service = 'website' }) => async (agent, c) => {
   const { withUsage } = await import('./usage.mjs');
   const call = door ?? (await import('./claude-ask.mjs')).claudeAsk;
-  const r = await withUsage({ job, step, role: agent, root },
+  const r = await withUsage({ job, step, role: agent, root, service },
     () => call({ ...c, step: 'review' }));
   return r.text;
 };
