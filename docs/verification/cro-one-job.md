@@ -9,4 +9,6 @@ the road of a fault, not how well a model reads a page.
    [{"page":"en/menu.html","owner":"web-developer"}] false
    talk: cro-specialist -> web-developer
 2. menu page mended: {"ok":true}
+3. no summary, asked 2 times:
+   the Conversion Specialist gave no summary
 ```

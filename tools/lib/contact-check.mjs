@@ -40,8 +40,7 @@ function askTask(pages, again) {
     + 'for structure, links, buttons and forms; copywriter for the words of '
     + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
-    + `"owner":"web-developer|copywriter"}]}${again
-      ? `\n\nThe director did not sign your last audit: ${again}` : ''}`
+    + `"owner":"web-developer|copywriter"}]}${again ? `\n\n${again}` : ''}`
     + `\n\n${JSON.stringify(pages)}`;
 }
 
@@ -58,26 +57,36 @@ function bodyOf(said, pages, order, stamp) {
     scope: { business: String(order.client ?? 'the client').slice(0, 300),
       build: String(stamp), pages: pages.map((p) => p.page) },
     verdict: { result: findings.length ? 'fail' : 'pass',
-      summary: String(said.summary || 'Every page read.') },
+      summary: said.summary },
     findings });
 }
 
-/** The audit the director signs, asked for once again if refused. */
+/** The audit the director signs, asked for once again if refused or if
+ * the specialist gave no summary: code writes none for it. */
 async function signed(ctx, pages, stamp) {
   const order = readOrder(ctx.file);
   let again;
+  let why;
   for (let n = 0; n < 2; n += 1) {
     const read = await metered(ctx, SPECIALIST)({ step: 'contact-check',
       task: askTask(pages, again), files: [] });
-    const audit = bodyOf(jsonIn(read.text), pages, order, stamp);
+    const said = jsonIn(read.text);
+    if (!String(said.summary ?? '').trim()) {
+      why = 'the Conversion Specialist gave no summary';
+      again = 'Your last answer had no summary. Answer with one.';
+      continue;
+    }
+    const audit = bodyOf(said, pages, order, stamp);
     const answer = jsonIn((await metered(ctx, SIGNER)({ step: 'contact-sign',
       task: 'Sign this audit of whether every page leads to contact or buy, '
         + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
         + `\n\n${JSON.stringify({ audit, pages })}`, files: [] })).text);
     if (answer.sign === true) return { audit };
-    again = String(answer.why ?? 'no reason given');
+    const no = String(answer.why ?? 'no reason given');
+    why = `the creative director did not sign the contact check: ${no}`;
+    again = `The director did not sign your last audit: ${no}`;
   }
-  return { refused: again };
+  return { refused: why };
 }
 
 export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
@@ -117,8 +126,7 @@ export async function contactStep(ctx) {
   if (!entry) {
     const made = await checked(ctx, stamp);
     if (made.refused) {
-      return { ok: false, code: 'failed', told: true, message: 'the creative '
-        + `director did not sign the contact check: ${made.refused}` };
+      return { ok: false, code: 'failed', told: true, message: made.refused };
     }
     entry = made.entry;
   }
