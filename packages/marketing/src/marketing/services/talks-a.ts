@@ -15,7 +15,7 @@ import {
   marketingTalkOpen, marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
-  marketingOk, type MarketingStore, type MarketingStoreOps,
+  marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingFitTodo } from "./orchestrator-todo";
@@ -253,32 +253,54 @@ export async function marketingHandOverRows(ops: MarketingStore,
     + "end your run";
 }
 
-/** One talk confirmed in the receiver's words; true only when it ends
- * confirmed. */
-async function confirmOne(ops: MarketingStoreOps, task: MarketingTask,
-  id: string, words: string | undefined, now: string): Promise<boolean> {
-  const got = await ops.get(task.client, "consult", id);
-  if (!got.ok) return false;
-  if (got.record.state === "confirmed") return true;
-  if (words === undefined || marketingQuestioned(got.record)) return false;
+/** One talk confirmed in the receiver's words, or why it cannot be;
+ * the record as it was is kept in `was`. */
+async function confirmOne(tx: MarketingStoreOps, task: MarketingTask,
+  id: string, words: string | undefined, now: string,
+  was: MarketingTalk[]) {
+  const no = () => marketingRefuse("store-failed",
+    "the hand-over was not kept");
+  const got = await tx.get(task.client, "consult", id);
+  if (!got.ok) return no();
+  if (got.record.state === "confirmed") return null;
+  if (words === undefined || marketingQuestioned(got.record)) return no();
   const m = marketingTalkConfirm(got.record, task.agent, words, now);
-  if (!m.ok) return false;
-  const w = await ops.replace(task.client, "consult", m.talk, got.version);
-  if (w.ok) return true;
-  const at = await ops.get(task.client, "consult", id);
-  return at.ok && at.record.state === "confirmed";
+  if (!m.ok) return no();
+  const w = await tx.replace(task.client, "consult", m.talk, got.version);
+  if (!w.ok) return no();
+  was.push(got.record);
+  return null;
 }
 
-/** The work is handed in: each row is the receiver's confirmation of
- * its document, in the receiver's own words. */
-export async function marketingHandOverConfirm(ops: MarketingStoreOps,
-  run: MarketingTask, rows: Rows, now: string): Promise<boolean> {
+/** Each row is the receiver's confirmation of its document, in its own
+ * words. All are written in one transaction before the work is filed, so
+ * that no other process can raise a doubt in between. Returns the talks
+ * as they were, or null when one is not open to confirm. */
+export async function marketingHandOverConfirm(ops: MarketingStore,
+  run: MarketingTask, rows: Rows, now: string):
+  Promise<MarketingTalk[] | null> {
   const got = await stored(ops, run);
-  if (typeof got === "string") return got === "none";
-  for (const { ref, doc } of await usedBy(ops, got.record)) {
-    const words = rows.find((r) => same(r.ref, ref))?.words;
-    if (!await confirmOne(ops, got.record,
-      talkId(got.record, ref, doc), words, now)) return false;
+  if (typeof got === "string") return got === "none" ? [] : null;
+  const used = await usedBy(ops, got.record);
+  const was: MarketingTalk[] = [];
+  const done = await ops.transaction(run.client, async (tx) => {
+    was.length = 0;
+    for (const { ref, doc } of used) {
+      const bad = await confirmOne(tx, got.record,
+        talkId(got.record, ref, doc),
+        rows.find((r) => same(r.ref, ref))?.words, now, was);
+      if (bad !== null) return bad;
+    }
+    return marketingOk({});
+  });
+  return done.ok ? was : null;
+}
+
+/** The work was not filed: its talks wait to be confirmed again. */
+export async function marketingHandOverUndo(ops: MarketingStore,
+  client: string, was: readonly MarketingTalk[]): Promise<void> {
+  for (const talk of was) {
+    const now = await ops.get(client, "consult", talk.id);
+    if (now.ok) await ops.replace(client, "consult", talk, now.version);
   }
-  return true;
 }

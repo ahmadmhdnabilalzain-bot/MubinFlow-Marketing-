@@ -7,7 +7,7 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   marketingConsultSteps, marketingOpenJob, marketingReadView,
-  marketingTalkHold,
+  marketingTalkHold, marketingToolHost,
 } from "../../../src/marketing";
 import {
   marketingEnsureTask,
@@ -460,7 +460,7 @@ describe("a doubt beside a sister task of the same agent", () => {
       const got = await Promise.all([finish(a, wrong("The budget is off.")),
         finish(b, wrong("The audience is off."))]);
       const said = got.map((x) => x.message).sort();
-      expect(said[0]).toContain("you have questioned");
+      expect(said[0]).toMatch(/you have questioned|hand in again/);
       expect(said[1]).toContain("went to the maker");
     });
 
@@ -512,6 +512,42 @@ describe("a doubt beside a sister task of the same agent", () => {
       { talk: id, settled: false, words: "No." })).ok).toBe(false);
     expect((await finish(b, plain)).ok).toBe(false);
     expect(await taskState(r, b.task.id)).toBe("blocked");
+  });
+
+  it("a doubt from another process, while the piece is filed, is not "
+    + "lost", async () => {
+    const { r, a, b } = await sisters();
+    const own = r.ports.store;
+    let late: Ans | undefined;
+    // b's process: its own store object over the same records. a's doubt
+    // arrives from the first process just after b's task is filed.
+    const store = { ...own, transaction: async (c: string,
+      fn: (tx: any) => Promise<any>) => {
+      let filed = false;
+      const out = await own.transaction(c, (tx: any) => fn({ ...tx,
+        replace: (...x: any[]) => {
+          filed ||= x[1] === "task";
+          return tx.replace(...x);
+        } }) as never);
+      if (filed && !late) late = await finish(a, wrong("Off."));
+      return out;
+    } };
+    const host = marketingToolHost({ ...r.ports, store: store as never },
+      r.flagger, {}).forRun({ client: CLIENT, agent: "copywriter" as never,
+      task: b.task as never, step: { kind: "start",
+        artifact: b.task.artifact, version: 1, by: "copywriter" } as never });
+    const got = await finish({ task: b.task, host: host as never }, plain);
+    expect(got.message ?? "").toBe("");
+    expect(late!.message).toContain("`consult`");
+  });
+
+  it("leaves the talk open when the work is not filed", async () => {
+    const { r, a } = await sisters();
+    const no = await call(a.host, "artifact_patch", { artifact:
+      "copy-deliverable", then: "submit", as: "draft", used: plain,
+      patches: [{ path: "body.x", value: 1 }] });
+    expect(no.ok).toBe(false);
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
 
   it("a doubt after the sister confirmed is never dropped", async () => {

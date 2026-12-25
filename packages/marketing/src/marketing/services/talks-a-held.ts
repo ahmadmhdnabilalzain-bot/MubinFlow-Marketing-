@@ -49,17 +49,3 @@ export async function marketingHandOverFree(ops: MarketingStoreOps,
   }
   return true;
 }
-
-const turns = new WeakMap<MarketingStore, Map<string, Promise<unknown>>>();
-
-/** One hand-in of an agent at a time: a sister task's doubt cannot land
- * between the check, the filing and the confirmation. */
-export function marketingHandInTurn<T>(store: MarketingStore,
-  task: MarketingTask, fn: () => Promise<T>): Promise<T> {
-  const queue = turns.get(store) ?? new Map<string, Promise<unknown>>();
-  turns.set(store, queue);
-  const key = `${task.client} ${task.agent}`;
-  const next = (queue.get(key) ?? Promise.resolve()).then(fn, fn);
-  queue.set(key, next.catch(() => undefined));
-  return next;
-}
