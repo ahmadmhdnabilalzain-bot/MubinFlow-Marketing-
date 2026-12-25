@@ -47,6 +47,32 @@ test('a preview ruling is handed back to the run', async () => {
       ? '{"confirmed":true,"words":"I have it."}' : 'Noted.' });
   const talk = previewTalk({ dir, job: 'INT-r', concept: 'c1', ask });
   await talk.heard({ bytes: Buffer.from('a'), round: 1, passed: false,
-    plain: ['the hands are wrong'], prompt: 'a desk' });
+    plain: ['the hands are wrong'], prompt: 'a desk',
+    judged: 'The hands are wrong.' });
   assert.equal(await talk.giveUp(), 'Use the filed screens.');
 });
+
+test('a concept ruled on buys no further picture, in the judge\'s words',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
+    const ask = async ({ task }) => ({ text: task.startsWith('Rule on')
+      ? '{"stands":false,"words":"Stop these pictures."}'
+      : task.startsWith('Say whether')
+        ? '{"confirmed":true,"words":"I have it."}' : 'Noted.' });
+    const talk = previewTalk({ dir, job: 'INT-h', concept: 'c1', ask });
+    let ruling;
+    for (let round = 1; round < 6 && !ruling; round += 1) {
+      ruling = await talk.heard({ bytes: Buffer.from(`p${round}`), round,
+        passed: false, plain: ['the hands are wrong'], prompt: 'a desk',
+        judged: 'The hands are still wrong.' });
+    }
+    assert.equal(ruling, 'Stop these pictures.');
+    const [t] = JSON.parse(fs.readFileSync(path.join(dir, 'talks.json')));
+    assert.equal(t.state, 'confirmed');
+    assert.ok(t.acted);
+    assert.ok(t.turns.filter((x) => x.kind === 'again')
+      .every((x) => x.text === 'The hands are still wrong.'));
+    // what code found is an event, never the judge's words
+    assert.ok(t.turns.some((x) => x.kind === 'event'
+      && x.text.includes('the hands are wrong')));
+  });
