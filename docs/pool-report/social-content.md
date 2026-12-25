@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- Mend the lines the review returned and drop two profile studies [skip ci]
 - Drop the old subject aliases and recast one eval case [skip ci]
 - Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
@@ -19,7 +20,6 @@ measured.
   ci]
 - Ledger: retire the entries 5di replaced whole [skip ci]
 - Merge w-org-23; give each tools test file a time limit [skip ci]
-- Join the clear-out review and ads heads; regenerate [skip ci]
 
 Ingest journal: 974 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
