@@ -27,6 +27,9 @@ const copyPagesCommand = from('./copy-pages-command.mjs',
   'copyPagesCommand');
 const screenChoiceCommand = from('./screen-choice-command.mjs',
   'screenChoiceCommand');
+const pagePlanCommand = from('./page-plan-command.mjs', 'pagePlanCommand');
+const pageYesCommand = from('./page-plan-command.mjs', 'pageYesCommand');
+const pageMakeCommand = from('./page-plan-command.mjs', 'pageMakeCommand');
 const cardsExpandCommand = from('./cards-expand-command.mjs',
   'cardsExpandCommand');
 const clientCommand = from('./client-flow-commands.mjs', 'clientCommand');
@@ -110,6 +113,11 @@ const COMMANDS = {
   'copy-pages': ({ file, opts, flow }) => copyPagesCommand(file, opts,
     { read: flow.read, write: flow.write }),
   'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
+    { read: flow.read }),
+  'page-plan': ({ file, opts, flow }) => pagePlanCommand(file, opts,
+    { read: flow.read }),
+  'page-yes': ({ file, opts }) => pageYesCommand(file, opts),
+  'page-make': ({ file, opts, flow }) => pageMakeCommand(file, opts,
     { read: flow.read }),
   'cards-expand': ({ file, opts, flow }) => {
     const { step: _s, build: _b, ...deps } = flow;

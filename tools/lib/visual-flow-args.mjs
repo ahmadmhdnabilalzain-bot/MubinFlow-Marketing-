@@ -115,7 +115,7 @@ export const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
   'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
   'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
-  'screen-choice', 'copy-pages',
+  'screen-choice', 'copy-pages', 'page-plan', 'page-yes', 'page-make',
   'owner-answer', 'owner-pick', 'build-match', 'bar-compare', 'pick',
   'motion', 'new-concepts',
   ...CLIENT_TALK];
@@ -124,7 +124,7 @@ export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
 const FLAGS_FIRST = ['new-concepts', 'init', 'paid', 'next', 'reintake',
   'council', 'cards',
   'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
-  'screen-choice', 'copy-pages',
+  'screen-choice', 'copy-pages', 'page-plan', 'page-yes', 'page-make',
   'legal', 'spend', 'build-match', 'bar-compare', 'stand-in',
   ...CLIENT_TALK];
 
