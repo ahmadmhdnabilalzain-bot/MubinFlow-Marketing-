@@ -33,43 +33,111 @@ async function world() {
   return { h, db, clock };
 }
 
+/** An intake whose talk the silent seat owes a move, and the queue
+ * working beside it. */
+async function talking() {
+  const w = await world();
+  const { h, db } = w;
+  let n = 0;
+  const chat = marketingIntakeChat({ ports: h.ports,
+    reviewer: verdicts(YES).reviewer,
+    agent: scriptedWith(false, () => ({ say: "Where are you?" })).agent,
+    watch: { notify: async () => {}, read: async () => {
+      const ok = n++ === 0;
+      return { ok, lost: false, reason: ok ? "" : "it asks again",
+        words: "I have read it and this is my finding." };
+    } } });
+  await chat.start({ client: CLIENT, order: "o1", service: "website" });
+  await chat.reply(CLIENT, "We fit kitchens.");
+  const stop = new AbortController();
+  const loop = (async () => {
+    while (!stop.signal.aborted) {
+      await workRound({ db, now: h.time.ms, id: "w", slots: 2,
+        handlers: h.queue.handlers, settings: h.queue.settings,
+        maySpend: spendGates(h.ports.store, h.time.ms).unit });
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  })();
+  const walk = () => serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
+    period: "2027-01-16-1d", owner: "t", parallel: 1, maxRuns: 10 });
+  const end = async () => { stop.abort(); await loop; await h.close(); };
+  return { ...w, walk, end };
+}
+
+async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
+  const l = await h.ports.store.list(CLIENT, "task",
+    (t) => t.artifact === "consult");
+  return l.ok ? l.records.map((t) =>
+    [t.record.state, t.record.blockedReason]) : [];
+}
+
 describe("a seat that stays silent on its talk", () => {
   it("is asked afresh each turn, then the task stops", async () => {
-    const { h, db, clock } = await world();
-    const s = h.ports.store;
-    let n = 0;
-    const chat = marketingIntakeChat({ ports: h.ports,
-      reviewer: verdicts(YES).reviewer,
-      agent: scriptedWith(false, () => ({ say: "Where are you?" })).agent,
-      watch: { notify: async () => {}, read: async () => {
-        const ok = n++ === 0;
-        return { ok, lost: false, reason: ok ? "" : "it asks again",
-          words: "I have read it and this is my finding." };
-      } } });
-    await chat.start({ client: CLIENT, order: "o1", service: "website" });
-    await chat.reply(CLIENT, "We fit kitchens.");
-    const stop = new AbortController();
-    const loop = (async () => {
-      while (!stop.signal.aborted) {
-        await workRound({ db, now: h.time.ms, id: "w", slots: 2,
-          handlers: h.queue.handlers, settings: h.queue.settings,
-          maySpend: spendGates(s, h.time.ms).unit });
-        await new Promise((r) => setTimeout(r, 25));
-      }
-    })();
+    asked = 0;
+    const { h, clock, walk, end } = await talking();
     for (let i = 0; i < TURNS + 3; i++) {
-      await serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
-        period: "2027-01-16-1d", owner: "t", parallel: 1, maxRuns: 10 });
+      await walk();
       clock.add(3_600_000);
     }
-    stop.abort();
-    await loop;
-    const tasks = await s.list(CLIENT, "task",
-      (t) => t.artifact === "consult");
-    const states = tasks.ok ? tasks.records.map((t) =>
-      [t.record.state, t.record.blockedReason]) : [];
-    expect(states).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
     expect(asked).toBe(TURNS);
-    await h.close();
+    await end();
+  }, 90_000);
+
+  // the process dies with the last turn's run on record and its task not
+  // yet closed: the restart takes that run, and buys no fourth
+  it("buys no run again after a crash that follows its record", async () => {
+    asked = 0;
+    const { h, clock, walk, end } = await talking();
+    const store = h.ports.store;
+    const transaction = store.transaction.bind(store);
+    let died = 0;
+    const dies = (r: { artifact?: string; state?: string }) => died === 0
+      && r.artifact === "consult" && r.state === "blocked";
+    store.transaction = ((c: string, work: (tx: typeof store) => never) =>
+      transaction(c, (tx) => work({ ...tx, replace: (async (cl: string,
+        kind: never, rec: never, v: number) => {
+        if (kind === "task" && dies(rec)) {
+          died += 1;
+          throw new Error("the process died");
+        }
+        return tx.replace(cl, kind, rec, v);
+      }) as never } as never))) as typeof store.transaction;
+    for (let i = 0; i < TURNS + 3; i++) {
+      await walk().catch(() => {});
+      clock.add(3_600_000);
+    }
+    expect(died).toBe(1);
+    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(asked).toBe(TURNS);
+    await end();
+  }, 90_000);
+});
+
+// a task sent back keeps its id: once its run is on record the next ask
+// is a new run, and until then the same one is handed back
+describe("a task queued again", () => {
+  it("is run afresh only once its last run is on record", async () => {
+    asked = 0;
+    const { h, walk, end } = await talking();
+    await walk();
+    const s = h.ports.store;
+    const l = await s.list(CLIENT, "task", (t) => t.artifact === "consult");
+    if (!l.ok) throw new Error(l.message);
+    // the walk's own run of it is on record: the next is a new one
+    const task = l.records[0]!.record;
+    const ask = () => h.ports.runner.run(CLIENT, { task,
+      tools: {} as never });
+    const before = asked;
+    const first = await ask();
+    const same = await ask();
+    expect(asked).toBe(before + 1);
+    expect(same).toEqual(first);
+    if (!first.ok) throw new Error(first.message);
+    await s.create(CLIENT, "agent-run", first.run);
+    const again = await ask();
+    expect(asked).toBe(before + 2);
+    expect(again.ok && again.run.id).not.toBe(first.run.id);
+    await end();
   }, 90_000);
 });
