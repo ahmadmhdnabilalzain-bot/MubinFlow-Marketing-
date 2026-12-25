@@ -47,7 +47,7 @@ const ruling = (id, body) => `--- you are ${id}, the manager above both `
 /** The talk about one review's points. `tools.ask` and `tools.applied`
  * are the loop's own; returns the text the talk ended on. */
 export async function reviewTalk(ctx, review, first, tools) {
-  const { ask, applied, handed } = tools;
+  const { ask, applied, handed, save } = tools;
   let text = first;
   const points = JSON.stringify(review.adjustments);
   const shown = () => `--- your points ---\n${points}\n\n--- outcomes ---\n${
@@ -67,7 +67,9 @@ export async function reviewTalk(ctx, review, first, tools) {
   await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker,
-    answer: JSON.stringify(ctx.record.adjustments),
+    // taken up, the answer on file stands: nothing new is opened
+    answer: ctx.record.talks.length ? undefined
+      : JSON.stringify(ctx.record.adjustments),
     read: () => readAnswer((t) => say(reviewer, 'confirm',
       ctx.models.review, t), shown(), verdict),
     again: async (what) => {
@@ -85,7 +87,7 @@ export async function reviewTalk(ctx, review, first, tools) {
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
-    save: () => ctx.ports.save?.(ctx.record),
+    save: () => save?.(text),
   });
   return text;
 }

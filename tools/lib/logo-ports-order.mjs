@@ -16,6 +16,7 @@ import { symbolPorts } from './logo-symbol-ports.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
 import { READER } from './people-read.mjs';
 import { writeBrief } from './logo-brief.mjs';
+import { talksAt } from './talks.mjs';
 import { writeSignedBrief } from './logo-run.mjs';
 
 const ACTIONS = ['logo-mark', 'colour-type'];
@@ -105,10 +106,9 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   };
   const ask = orderAsk(call, orderFile);
   const at = path.join(dir, 'brief-talks.json');
-  const talks = fs.existsSync(at)
-    ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
+  const { talks, save } = talksAt(at);
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
-    talks, save: () => fs.writeFileSync(at, JSON.stringify(talks)),
+    talks, save,
     generate: generateWith,
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
