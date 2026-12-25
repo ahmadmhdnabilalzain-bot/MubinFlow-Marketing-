@@ -10,7 +10,7 @@ import { buildMatchStep } from './lib/build-match-step.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { dropper } from './lib/drop-testkit.mjs';
+import { callBreaker } from './lib/call-break-testkit.mjs';
 
 const RULING = 'Lift the headline above the picture.';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -102,7 +102,7 @@ test('both repairs spent: held once, and nothing more is built', async () => {
 
 /** Four runs of the step, the `at`-th call dropped once. */
 async function runs(plan, first, at) {
-  const { calls, may } = dropper(at);
+  const { calls, may } = callBreaker(at);
   const w = world(plan, may);
   const threw = [];
   for (let n = 0; n < 4; n += 1) {

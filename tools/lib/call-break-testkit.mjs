@@ -1,7 +1,7 @@
 // For tests: one call of a run dropped, to prove a rerun takes it up.
 
 /** Calls counted over every run; the `at`-th throws, once. */
-export function dropper(at) {
+export function callBreaker(at) {
   const calls = { n: 0, dropped: null };
   const may = (name) => {
     calls.n += 1;

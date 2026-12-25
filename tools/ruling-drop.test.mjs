@@ -10,7 +10,7 @@ import { generate } from './lib/gen-loop.mjs';
 import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { dropper } from './lib/drop-testkit.mjs';
+import { callBreaker } from './lib/call-break-testkit.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
 const review = (c) => JSON.stringify({ adjustments: judged(c)
@@ -21,7 +21,7 @@ checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
  * remade before it; `answer`: the judge on what was made on the ruling. */
 function world({ same, answer }, at) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-drop-'));
-  const { calls, may } = dropper(at);
+  const { calls, may } = callBreaker(at);
   const made = [];
   let ruledYet = false;
   const on = (name, say) => (c) => {

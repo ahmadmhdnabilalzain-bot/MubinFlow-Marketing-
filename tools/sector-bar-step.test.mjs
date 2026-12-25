@@ -17,7 +17,7 @@ import { cutInto, fetchSheets, kindOf, referenceSheets, sameCounts }
 import { barFor } from './lib/sector-bar.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had,ruled } from './lib/had-testkit.mjs';
-import { dropper } from './lib/drop-testkit.mjs';
+import { callBreaker } from './lib/call-break-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const put = (file, text) => {
@@ -252,7 +252,7 @@ test('a build changed after it passed is compared again', async () => {
  * call dropped once. */
 async function bounced(plan, at) {
   const w = world();
-  const { calls, may } = dropper(at);
+  const { calls, may } = callBreaker(at);
   const told = [];
   const threw = [];
   const maker = async (c) => {
