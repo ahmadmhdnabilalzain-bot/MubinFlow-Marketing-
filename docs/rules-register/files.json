@@ -26897,6 +26897,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/read-back-wiring.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* cost and picks what the reader is shown, so it is never ",
+    "guessed. An"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/read-back-sector.test.ts",
+    "packages/host-prod/tests/read-back-service.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/registry.ts",
    "rules": 1,
    "kinds": "all",

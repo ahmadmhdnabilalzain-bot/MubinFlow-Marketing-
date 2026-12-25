@@ -169,8 +169,9 @@ A removed seat is not named: "removed seat" and the page's number.
 - moved or renamed:
   business-kit/library/m7/choosing-process-and-finish-by-item (64% alike):
   library/m7/choosing-process-and-finish-by-item
-- gone with its agent (removed seat 74); the digital business card leaves the
-  logo order (4wy) (0f153f0b4d): library/m7/digital-business-card
+- gone with its agent (removed seat 74); not one of the five services: the
+  digital business card page left the logo order (4wy) (0f153f0b4d):
+  library/m7/digital-business-card
 - moved or renamed: business-kit/library/m7/dtp-tools-and-dielines (98%
   alike): library/m7/dtp-tools-and-dielines
 - gone with its agent (removed seat 76); not one of the five services: shoot,
@@ -198,8 +199,9 @@ A removed seat is not named: "removed seat" and the page's number.
   library/m7/office-cloud-fonts
 - moved or renamed: business-kit/library/m7/preflight-profiles (100% alike):
   library/m7/preflight-profiles
-- gone with its agent (removed seat 88); no contact file or digital card page
-  is taught (4wy) (840408a952): library/m7/vcard-property-registry
+- gone with its agent (removed seat 88); not one of the five services: the
+  digital card teaching went with the card (4wy) (840408a952):
+  library/m7/vcard-property-registry
 - moved or renamed: business-kit/library/m7/word-direction-elements (94%
   alike): library/m7/word-direction-elements
 - moved or renamed: business-kit/owner-terms (54% alike): owner-terms
@@ -235,8 +237,9 @@ A removed seat is not named: "removed seat" and the page's number.
   playbooks/make-the-stamp-artwork
 - moved or renamed: business-kit/playbooks/make-the-letterhead (54% alike):
   playbooks/make-the-stationery
-- gone with its agent (removed seat 105); no contact file or digital card page
-  is taught (4wy) (840408a952): playbooks/make-the-vcard-and-qr
+- gone with its agent (removed seat 105); not one of the five services: the
+  digital card teaching went with the card (4wy) (840408a952):
+  playbooks/make-the-vcard-and-qr
 - moved or renamed: business-kit/playbooks/open-the-kit-job (81% alike):
   playbooks/open-the-kit-job
 - gone with its agent (removed seat 107); not one of the five services:

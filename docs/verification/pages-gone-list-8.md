@@ -156,8 +156,8 @@ A removed seat is not named: "removed seat" and the page's number.
 
 ## judge-standards: 1
 
-- nobody makes a digital card page, so no judge asks for one (4wy)
-  (3b094b474a): standards-card-page
+- not one of the five services: the card page was retired as a piece the
+  judges mark (4wy) (3b094b474a): standards-card-page
 
 ## logo-designer: 3
 
