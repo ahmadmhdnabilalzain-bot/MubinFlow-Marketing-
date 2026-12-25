@@ -830,6 +830,181 @@
                     "tools/old-ways.test.mjs",
                     "tools/ledger-replaced.test.mjs"
                    ]
+          },
+          {
+           "id": "5dv-script",
+           "order": "5dv",
+           "old": [
+            "a service's list asked as the agent like",
+            "s"
+           ],
+           "words": [
+            "no scripted list"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "Ask in set stages, no scripted list."
+           }
+          },
+          {
+           "id": "5dk-paid",
+           "order": "5dk",
+           "old": "the fifth service called ads management",
+           "words": [
+            "belong to the ads management",
+            "and ads management \\(no"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": [
+             "Replies belong to the ads management ser",
+             "vice."
+            ]
+           },
+           "keep": [
+            [
+             "tools/lib/socpack-4un.mjs",
+             [
+              "a comment on file heads, read by no agen",
+              "t"
+             ]
+            ]
+           ]
+          },
+          {
+           "id": "5dg-meeting",
+           "order": "5dg",
+           "old": "a meeting of a set size and set rounds",
+           "words": [
+            "two to six colleagues",
+            "one round or two",
+            "up to five ideas",
+            "at most 160 each"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "Call a meeting of two to six colleagues."
+           }
+          },
+          {
+           "id": "5dp-line",
+           "order": "5dp",
+           "old": "a seat asked for a line or a sentence",
+           "words": [
+            "one or two plain sentences",
+            "one short sentence\\\\?\"",
+            [
+             "\"(words|why|sees|offered|others)\": ?\"(in",
+             " )?one (line|sentence)"
+            ],
+            "say why in one sentence",
+            "Decline in one sentence",
+            "with why in one sentence",
+            "At most five notes"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": [
+             "Answer {\"words\":\"<one or two plain sente",
+             "nces>\"}."
+            ]
+           }
+          },
+          {
+           "id": "5dk-places",
+           "order": "5dk",
+           "old": [
+            "spend rows for only some of the ad place",
+            "s"
+           ],
+           "words": [
+            "\"snapchat\",\\s*\"google\", \"meta\"\\]"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": [
+             "const P = [\"snapchat\", \"google\", \"meta\"]",
+             ";"
+            ]
+           }
+          },
+          {
+           "id": "5di-email",
+           "order": "5di",
+           "old": "email work named to an agent",
+           "words": [
+            "ad or email name",
+            "articles, emails"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "check a campaign, ad or email name"
+           }
+          },
+          {
+           "id": "5dq-defaulted",
+           "order": "5dq",
+           "old": "a must-have taken as a default",
+           "words": [
+            "defaulted with his yes",
+            "\\|defaulted\\|"
+           ],
+           "only": [
+            "^agents/",
+            "^packages/[^/]+/src/",
+            "^tools/(?!.*test)",
+            "^org/artifacts\\.json$",
+            "^skills/logo-designer/SKILL\\.md$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": [
+             "must-haves are asked or defaulted with h",
+             "is yes"
+            ]
+           }
           }
-         ]
+ ]
 }
