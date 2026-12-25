@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T02:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T02:23Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -10,22 +10,21 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 ## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
 
 One thing at a time, confirmed facts only, "done" only after the lead's own
-proof on `main`; he asked for more sub-sessions for speed (01:40Z).
+proof; he asked for more sub-sessions for speed (01:40Z).
 - THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
   docs-b 21f9913d, records cd91f91b, docs baa28e9d, then whole check.
   Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
   gone-names), guides 2gWqNddtE8CPqP3A4U.
 - THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
   9b275577; list org/talk-channels.json, 57 kinds so far. Branches
-  w-talks-a to -n, -p, -q, -s, -t (sessions "Closed loop · X"); K, L: open talk,
+  w-talks-a to -n, -p, -q, -s, -t ("Closed loop · X"); K, L: open talk,
   any agent any matter; reader R proves the list. Old way deleted and shut
   at run time; regenerate agents/ at the join (talk_close). His order
   02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
   each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
-- THEN: the lead reviews and joins both, an independent review each, clears
-  LEDGER.md and this file of the eight names, deletes the two briefs,
-  makes PR 69 green and merges it (his word: "merge it"), runs the proof
-  on `main`, sends him the new chart, and tells him.
+- THEN: the lead reviews and joins both, clears this file of the eight
+  names, deletes the briefs, makes PR 69 green, proves it to him on that
+  version, merges ("merge it"), checks `main`, sends him the new chart.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
