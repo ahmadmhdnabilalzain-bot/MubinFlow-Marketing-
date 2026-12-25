@@ -12,7 +12,7 @@ import { roleText } from './lean-door.mjs';
 import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
-import { stopped } from './talk-ruling.mjs';
+import { against } from './talk-ruling.mjs';
 import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -41,9 +41,13 @@ function makerOf(order, doc, row) {
 
 const versionOf = (r) => r.version ?? r.round;
 
-/** The hand-overs confirmed; one a ruling stopped is not among them. */
-const hadIds = (order) => new Set((order.talks ?? [])
-  .filter((t) => t.state === 'confirmed' && !stopped(t)).map((t) => t.id));
+/** Says of a hand-over whether it is confirmed and its document stands. */
+function hadOf(order) {
+  const ids = new Set((order.talks ?? [])
+    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  return (h, reader) => ids.has(idOf(h, reader))
+    && !against(order.talks, `${h.artifact}@${h.version}`).length;
+}
 
 /** The latest made, not yet signed, document of each artifact. */
 function draftDocs(order) {
@@ -71,7 +75,7 @@ export function draftSources(order, dir, artifact, agent) {
   const org = read('org/org.json');
   const row = loadLifecycle(ROOT, org).data.artifacts[artifact];
   const rows = read('org/artifacts.json').artifacts;
-  const done = hadIds(order);
+  const had = hadOf(order);
   const signed = new Set(signedDocs(order).map((d) => d.artifact));
   return (row?.needs ?? []).filter((n) => n.status === 'draft'
     && !signed.has(n.artifact)).flatMap((n) => {
@@ -80,7 +84,7 @@ export function draftSources(order, dir, artifact, agent) {
     const maker = makerOf(order, d, rows.find((a) => a.id === d.artifact)
       ?? {});
     const h = { ...d, at: `${d.artifact}@${d.version}`, maker };
-    return maker === agent || done.has(idOf(h, agent)) ? []
+    return maker === agent || had(h, agent) ? []
       : [{ ...h, text: textOf(dir, d) }];
   });
 }
@@ -110,8 +114,8 @@ export function handOvers(order) {
 
 /** Why hand-overs still hold the order; [] when every one is confirmed. */
 export function handOverProblems(order) {
-  const done = hadIds(order);
-  return handOvers(order).filter((h) => !done.has(idOf(h, h.reader)))
+  const had = hadOf(order);
+  return handOvers(order).filter((h) => !had(h, h.reader))
     .map((h) => `hand-over: ${h.reader} has not confirmed ${h.artifact} `
       + `v${h.version} (hand-overs)`);
 }
@@ -187,8 +191,8 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
-  const done = hadIds(order);
-  const waiting = handOvers(order).filter((h) => !done.has(idOf(h, h.reader)));
+  const had = hadOf(order);
+  const waiting = handOvers(order).filter((h) => !had(h, h.reader));
   for (const reader of new Set(waiting.map((h) => h.reader))) {
     const list = waiting.filter((h) => h.reader === reader);
     const fresh = list.filter((h) => !order.talks.some((t) =>

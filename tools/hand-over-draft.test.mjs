@@ -125,3 +125,17 @@ test('a draft ruled to be corrected is never built on', async () => {
     made('copy-deliverable', 'copywriter')], talks: json(file).talks };
   assert.ok(handOverProblems(order).some((p) => /copywriter/.test(p)));
 });
+
+// a user that confirmed before the doubt is held by it all the same
+test('a source refused holds users who had already confirmed', () => {
+  const records = [made('creative-brief', 'creative-director'),
+    made('copy-deliverable', 'copywriter'),
+    made('design-deliverable', 'graphic-designer')];
+  const had = (id) => ({ id, state: 'confirmed', turns: [] });
+  const doubt = { id: 'hand-over/creative-brief@1>copywriter',
+    state: 'answered', turns: [],
+    answer: 'creative-director agrees it is wrong: It is.' };
+  const talks = [had('hand-over/creative-brief@1>graphic-designer'), doubt];
+  const got = handOverProblems({ services: ['website'], records, talks });
+  assert.ok(got.some((p) => /graphic-designer .*creative-brief/.test(p)), got);
+});

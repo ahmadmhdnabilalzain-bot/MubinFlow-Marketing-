@@ -33,12 +33,26 @@ export const STOPPED = 'The ruling does not let this version stand: it is not '
 export const stopped = (t) => t.stands === false
   && t.turns.some((x) => x.text === STOPPED);
 
-/** The rulings that stand against one version of a document: its maker
- * answers them in a new version, and nothing else clears them. */
-export const rulingsAgainst = (order, artifact, version) => (order.talks
-  ?? []).filter((t) => t.id.startsWith(`hand-over/${artifact}@${version}>`)
-  && stopped(t)).map((t) => t.turns.findLast((x) => x.kind === 'ruling')
-  .text);
+/** A maker's answer that leaves the doubt on its document standing. */
+export const AGREED = ' agrees it is wrong: ';
+export const UNREAD = ' gave no readable answer';
+
+/** Why one talk leaves the document it is about not to be taken on. */
+function refusedBy(t) {
+  if (stopped(t)) {
+    const r = t.turns.findLast((x) => x.kind === 'ruling');
+    return `${r.by} ruled it must be corrected: ${r.text}`;
+  }
+  const said = String(t.answer ?? '');
+  return t.state !== 'confirmed'
+    && (said.includes(AGREED) || said.includes(UNREAD)) ? said : undefined;
+}
+
+/** The one place that says whether a version of a document stands: why
+ * not, for every user of it, one entry a talk. Its maker answers them in
+ * a new version, and nothing else clears them. */
+export const against = (talks, at) => (talks ?? []).filter((t) =>
+  t.id.startsWith(`hand-over/${at}>`)).map(refusedBy).filter(Boolean);
 
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is

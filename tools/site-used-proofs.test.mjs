@@ -237,3 +237,24 @@ test('with no stand-in seat the call goes to the model seam', async () => {
   await assert.rejects(run({ ...ctx, cacheDir: context().cacheDir }),
     (e) => !/is not a function/.test(e.message));
 });
+
+// a source that does not stand is refused to every user of that version
+const other = (ctx) => usedRows({ ...ctx, seat: async () => FINE }, w(),
+  'measurement-plan', 'marketing-analyst', ASK, BUILT);
+const ENDS = {
+  'its maker owns to be wrong': ['used-answer',
+    json({ wrong: true, words: 'It is wrong.' }), /agrees it is wrong/],
+  'a ruling refused': ['used-rule',
+    json({ stands: false, words: 'Correct it.' }), /ruled .*Correct it/],
+  'its maker never answered for': ['used-answer', 'hm',
+    /no readable answer/],
+};
+for (const [name, [step, reply, why]] of Object.entries(ENDS)) {
+  test(`a source ${name} is refused to another user too`, async () => {
+    const say = seats([], []);
+    const ctx = context(async (s) => (s.step === step ? reply : say(s)));
+    assert.ok((await run(ctx)).hold);
+    assert.match((await other(ctx)).hold, why);
+    assert.equal(ctx.order.talks.length, 1);
+  });
+}
