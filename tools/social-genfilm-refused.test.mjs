@@ -74,8 +74,8 @@ title: { words: 'x', style: 'futura', brand: { primary: '#000000',
 const PLAIN = { ...SILENT, title: undefined,
   prepared: { beatSheet: { ...SILENT.prepared.beatSheet, kind: 'social' } } };
 
-test('replaces "bought anew each time": a refused shot is remade once, and '
-  + 'on the same inputs never bought again', async () => {
+test('4k: replaces "bought anew each time": a refused shot is remade once, '
+  + 'and on the same inputs never bought again', async () => {
   const dir = tmp();
   assert.deepEqual((await run(dir, ['s2'], PLAIN)).names,
     ['s1', 's2', 's3']);
