@@ -1,9 +1,8 @@
 // The run of the card previews: every card at once; for each, one
-// picture and the fact reader; a refusal is a talk (card-preview-talk)
-// of remakes, ruled after three rounds. Every part that reaches a model or the network is passed
-// in (`d`): { image, ask, model, rasterise? }.
-import { recordMade } from './picture-record.mjs';
-import fs from 'node:fs';
+// picture and the fact reader; a refusal is a talk
+// (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
+// part that reaches a model or the network is passed in (`d`):
+// { image, ask, model, rasterise? }.
 import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
