@@ -59,3 +59,7 @@ the runner's council test. Files that run clean steps call
   opened case is refused by the plan's own gate. Ready parts stay, as
   tools.
 - `card-rules`. A card's `studyLines` must quote a case, not a study.
+- `gate-rules-card`: the fixture card quotes a case line in place of a
+  study line; the gate is unchanged.
+- `meaning-check`: `clean-door.mjs` and `usage.mjs` are classed in
+  `word-checks.json`: both match step names, not the words of a page.

@@ -19,7 +19,7 @@ const cardOf = (c, i) => ({ id: `card-v-${i + 1}`, idea: c.centralIdea,
   firstScreen: c.heroTreatment, headline: c.headline, lead: c.message,
   look: c.lookAndFeel, motion: c.motion,
   sectorPattern: 'industry-led: the sectors are the idea' });
-const STUDY = 'Business and audience: buyers of electric trucks and SUVs';
+const STUDY = 'White reading chapters rest the eye between full paintings.';
 const good = (o = {}) => ({ id: 'card-g-1', idea: 'Two systems on one '
   + 'stage: {product:1} and {product:2}', firstScreen: 'The real broker '
   + 'screen fills the left; the real company overview overlaps from the '
