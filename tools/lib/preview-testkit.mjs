@@ -37,7 +37,7 @@ export const verdict = (outcome, round = 1, matches = []) => ({
 /** The seams of a run: `prompts` the writer answers in turn (the last
  * repeats), `verdicts` the floor judge's in turn. `calls` counts them. */
 export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
-  png = PNG } = {}) {
+  png = PNG, says = 'The picture, as I read it.' } = {}) {
   const calls = { ask: 0, image: 0, floor: 0, tasks: [], refs: [],
     judged: [] };
   return { calls, d: {
@@ -60,6 +60,8 @@ export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
     },
     floor: async (a) => {
       calls.judged.push(a);
+      // as the real floors do: the judge's own reply beside its verdict
+      if (says && a.out) fs.writeFileSync(`${a.out}.answers.txt`, says);
       return { ...verdicts[Math.min(calls.floor++, verdicts.length - 1)],
         round: a.round };
     } } };

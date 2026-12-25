@@ -8,7 +8,10 @@ export const ruled = (words, stands = true) =>
 /** One stand-in seat for every move of a talk: what `prompt` asks for. */
 export const toTalk = (prompt, words, stands = true) => {
   if (/"stands"/.test(prompt)) return ruled(words, stands);
-  return /"confirmed"/.test(prompt) ? had(words) : words;
+  if (!/"confirmed"/.test(prompt)) return words;
+  // no seat takes a version while faults are listed against it
+  return /"faults":\[\\?"/.test(prompt)
+    ? JSON.stringify({ confirmed: false, words }) : had(words);
 };
 
 /** A talk seat of the rule reader: `words` in the shape the move asks. A
