@@ -117,7 +117,7 @@ because planning, listening and reporting are shared:
   each month is quoted when it starts, by the same rule.
 - Rate card dated 2026-12-07 (model prices) and 2026-12-10 (Gemini,
   Higgsfield, ElevenLabs lists); take-up counts are estimates. A
-  costing agent would re-read the cards before this is shown.
+  Project Manager would re-read the cards before this is shown.
 - Not in the price, listed apart at cost, marked to be confirmed:
   Northline's athletes and talent, location and photography, music or
   stock licences if asked for, creator fees and permits, the Saudi
