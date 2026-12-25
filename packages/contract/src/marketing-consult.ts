@@ -79,8 +79,7 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-/** After this many answers not confirmed, the talk goes up. */
-export const MARKETING_TALK_ROUNDS = 3;
+export { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 
 const Turn = z.strictObject({
   by: MarketingAgentId,

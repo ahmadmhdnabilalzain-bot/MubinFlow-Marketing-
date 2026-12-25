@@ -158,6 +158,14 @@ describe("through the orchestrator", () => {
 });
 
 describe("council: each seat confirms the chair's ruling", () => {
+  it("refuses an agreed record that carries no talk", async () => {
+    const r = await run();
+    expect(r.status, r.refusedWhy).toBe("accepted");
+    expect(MarketingCouncilRun.safeParse({ ...r, talks: [] }).success)
+      .toBe(false);
+    expect(MarketingCouncilRun.safeParse({ ...r, talks: [],
+      status: "refused", refusedWhy: "stopped" }).success).toBe(true);
+  });
   const talk = (r: MarketingCouncilRun, seat = "beta") =>
     r.talks!.find((t) => t.seat === seat)!;
 

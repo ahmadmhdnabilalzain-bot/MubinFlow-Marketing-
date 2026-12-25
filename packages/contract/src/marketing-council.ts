@@ -323,6 +323,9 @@ export type MarketingCouncilRun = z.infer<typeof MarketingCouncilRun>;
 /** Why a record may not be accepted; [] when it may. */
 function acceptedProblems(r: MarketingCouncilRun): string[] {
   const out: string[] = [];
+  if (r.talks.length === 0) {
+    out.push("an agreed council carries each seat's talk");
+  }
   for (const t of r.talks) {
     if (t.state !== "confirmed") {
       out.push(`${t.seat} has not confirmed the ruling`);

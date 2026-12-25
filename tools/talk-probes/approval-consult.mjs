@@ -17,9 +17,9 @@ export default async function probe() {
   const good = [];
   await run({ talks: good,
     ask: seats({ 'creative-director': [ask2, ok] }) });
-  // a limit of four asks lets the third unsettled answer happen
+  // four asks: the third unsettled answer goes up
   const never = [];
-  await run({ talks: never, matrix: { ...matrix, maxConsults: 4 },
+  await run({ talks: never,
     ask: seats({ 'creative-director': [ask2, ask2, ask2, ask2, ok] }) });
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };

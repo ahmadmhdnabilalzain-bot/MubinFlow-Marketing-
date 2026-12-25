@@ -48,10 +48,10 @@ test('4rd: approve files the seat\'s decision on the order', async () => {
   assert.equal(d.order.approvals.at(-1).decidedBy, 'account-manager');
 });
 
-test('4rd: a send-back stops the run; two returns send it up', async () => {
+test('4rd: a send-back stops the run; three returns send it up', async () => {
   const d = mem({ signed: [], records: [], approvals: [] });
   const back = async () => ({ verdict: 'return', reasons: ['too long'] });
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     const r = await quiet(() => approveCommand('o.json', 'support-entry',
       { about: 'Entry 7.' }, { ...d, ask: back }));
     assert.match(r.out, /RETURNED support-entry by account-manager/);

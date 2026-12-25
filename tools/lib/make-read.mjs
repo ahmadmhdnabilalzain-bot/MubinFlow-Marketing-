@@ -12,8 +12,10 @@ import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
 import { makeTalks } from './make-talk.mjs';
 import {
-  MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
+  dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 /** One run of the strategist on the read; with `fix`, the faults of
  * its last try and that try, as data, for its one revision. */
@@ -97,14 +99,15 @@ async function reviewRead(w, order, got, base, deps) {
 }
 
 /** Writer and reviewer in turn: a read the account manager returns is
- * revised by the strategist with the reviewer's words (am-8), the same
- * limit as a document's (MAX_RUNS runs); refused only at the limit,
- * with the last words. Every version meets the same checks. */
+ * revised by the strategist with the reviewer's words (am-8), for the
+ * rounds two agents have (MARKETING_TALK_ROUNDS), one version each;
+ * refused only then, with the last words. Every version meets the same
+ * checks. */
 async function readSigned(w, fileName, order, base, deps) {
   let back;
   const spent = [];
   const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
-  for (let runs = 0; runs + 2 <= MAX_RUNS; runs += 2) {
+  for (let version = 1; version <= ROUNDS; version += 1) {
     const got = await writeRead(w, fileName, base, deps, back);
     if (!got) return;
     const review = await reviewRead(w, order, got, base, deps);
@@ -119,7 +122,7 @@ async function readSigned(w, fileName, order, base, deps) {
     back = { words: review.words, last: got.text };
   }
   return refuse([`make-read-returned: ${READ_SIGNER} did not sign the `
-    + `read after ${MAX_RUNS / 2} versions: ${back.words}`]);
+    + `read after ${ROUNDS} versions: ${back.words}`]);
 }
 
 /** The business read: written, signed, and taken by the order where

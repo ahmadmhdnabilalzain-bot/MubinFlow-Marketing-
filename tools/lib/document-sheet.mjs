@@ -155,7 +155,8 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
  * run is taken up from. */
 export async function sheetOf({ ask: seat, name, text, doc, kind, who,
   words, service, keep = { state: {} } }) {
-  const ask = (q) => seat({ ...q, ...(service ? { service } : {}) });
+  const ask = (q) => seat({ channel: 'document-sheet', ...q,
+    ...(service ? { service } : {}) });
   const about = kind === 'link' ? PAGE(who, words) : '';
   const out = { facts: [], lost: [], leftOut: [] };
   keep.state.talks ??= [];
