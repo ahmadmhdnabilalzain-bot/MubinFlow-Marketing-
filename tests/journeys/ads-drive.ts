@@ -18,7 +18,7 @@ import { giveAdFiles } from
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: "1001" }],
-  goal: "enquiries", emirates: ["dubai"], languages: ["english",
+  goal: "enquiries", languages: ["english",
     "emirati-arabic"], monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",

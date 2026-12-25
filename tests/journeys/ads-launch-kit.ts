@@ -104,7 +104,7 @@ export async function approvePlan(w: World, client: string, order: string) {
 
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
   (platform) => ({ platform, adAccount: "1001" })), goal: "visits",
-emirates: ["dubai", "sharjah"],
+
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
 monthlyAdBudgetAed: 18000,
