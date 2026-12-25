@@ -84,7 +84,7 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
-              "language", "destination", "access", "launch"],
+              "language", "destination"],
     optional: [...MARKETING_CHAT_ASKED, "licence"] },
   "paid": {
     site: false, brandSource: false,

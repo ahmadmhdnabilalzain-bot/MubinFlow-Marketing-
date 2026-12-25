@@ -1797,6 +1797,20 @@
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
     "Say nothing if all is ready."
+   ],
+   "q.goal": [
+    "What should a social ad make people do: fill a form or ",
+    "book, visit your page, buy, follow you, or get to know ",
+    "you?"
+   ],
+   "q.assets": [
+    "The pictures and films are yours: we do not make them, ",
+    "video included. What do you have: a logo, brand colours,",
+    " product photos or videos, and any ad copy you like?"
+   ],
+   "q.destination": [
+    "Where should the ads send people: your website page, or ",
+    "a form on the platform itself?"
    ]
   },
   "intake-paid-search": {
