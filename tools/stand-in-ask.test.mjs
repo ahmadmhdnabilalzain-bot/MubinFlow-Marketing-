@@ -2,6 +2,7 @@
 // and a model other than the seat's, so that neither hides in a walk.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { loopConfig, loopModels } from './lib/gen-loop-config.mjs';
 import { refusedAsks, standIn } from './lib/stand-in-ask.mjs';
 import { withUsage } from './lib/usage.mjs';
 
@@ -28,4 +29,18 @@ test('no model, another model or another seat\'s is refused and kept',
     assert.equal(kept.length, 3);
     assert.match(kept[0], /step contact-check.*stand-in-ask\.test\.mjs:\d+/);
     kept.length = 0;
+  });
+
+test('the loop\'s own steps run on the loop\'s models, whatever the seat',
+  async () => {
+    const { draft, review } = loopModels(loopConfig());
+    const on = (role, step, model) => as(role, { step, model });
+    assert.equal(await on('cro-specialist', 'review', review), 'answered');
+    assert.equal(await on('creative-director', 'draft', draft), 'answered');
+    assert.equal(await on('creative-director', 'adjust', draft), 'answered');
+    // the other step's model, or a step outside the loop, is refused
+    await assert.rejects(on('cro-specialist', 'draft', review), /gives it/);
+    await assert.rejects(on('cro-specialist', 'contact-check', review),
+      /gives it/);
+    refusedAsks().length = 0;
   });
