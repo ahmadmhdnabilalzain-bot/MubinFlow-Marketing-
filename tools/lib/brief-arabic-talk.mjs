@@ -59,7 +59,8 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   const run = { lines, ar, kept, ask, translate };
   await settle(kept.talks, {
     id: `${PREFIX}${id}`, channel: 'arabic-pass', opener: briefWriter(),
-    answerer: seat, about: 'the Arabic of the brief says what was meant',
+    answerer: seat, event: 'opener',
+    about: 'the Arabic of the brief says what was meant',
     answer: JSON.stringify(ar), save,
     read: () => reading(run),
     again: () => mend(run),
