@@ -11,7 +11,6 @@ import {
   marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
 } from "./figures-learning";
 import { marketingAlarmAnswered } from "./talks-alarm";
-import { marketingActAgain } from "./talks-acted";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -51,8 +50,7 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     const at = { now: now.instant, period: run.task.period! };
     const bad = by === "operations-manager"
       ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
-      : i.kind !== "talk-held" ? null
-        : await marketingActAgain(tx, run.client, i.subject, at);
+      : null;
     return bad ?? marketingOk({});
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);

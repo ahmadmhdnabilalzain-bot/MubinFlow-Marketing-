@@ -5,12 +5,11 @@ import { marketingTalkHold } from "../../../src/marketing";
 import { marketingConsultSteps } from "../../../src/marketing";
 import { marketingTalksOwed } from
   "../../../src/marketing/services/talks-unclosed";
-import { CLIENT, m2aRig, PERIOD, runFor, submission,
-  walkAll } from "./m2a-kit";
-import { asked, answer, call, close, moveOf, talkOf, type Ans, type Rig }
+import { CLIENT, m2aRig, PERIOD, runFor, walkAll } from "./m2a-kit";
+import { refused, rule, settled, TO } from "./refused-kit";
+import { asked, answer, call, close, moveOf, talkOf, type Rig }
   from "./talk-kit";
 
-const TO = "marketing-strategist";
 const hold = (r: Rig) => marketingTalkHold(r.ports.store, CLIENT);
 
 /** A consult taken up to the manager; its id and the ruler's host. */
@@ -25,36 +24,6 @@ async function up() {
   const ruler = (await talkOf(r, id)).ruler!;
   return { r, id, ruler };
 }
-const rule = async (r: Rig, id: string, by: string, more: object) =>
-  call((await moveOf(r, id, by)).host, "consult_answer",
-    { consult: id, answer: "Say the price.", ...more });
-/** The ruling confirmed by both sides. */
-const settled = async (r: Rig, id: string) => {
-  await close(r, id, "copywriter", true);
-  await close(r, id, TO, true);
-};
-
-/** A document of the colleague's, disputed and ruled not to stand. */
-async function refused() {
-  const r = await m2aRig();
-  const h = await runFor(r, "marketing-strategist", "start",
-    "research-dossier");
-  const sent = await h.host.call("artifact_submit",
-    submission("research-dossier", 1, "draft")) as Ans;
-  expect(sent.ok, sent.message).toBe(true);
-  const { id } = await asked(r, { artifact: "research-dossier",
-    version: 1 });
-  await answer(r, id, TO, "It reads well.");
-  for (let n = 1; n <= 3 && !(await talkOf(r, id)).ruler; n += 1) {
-    await close(r, id, "copywriter", false, `Not yet ${n}.`);
-    if (!(await talkOf(r, id)).ruler) await answer(r, id, TO, `A${n}.`);
-  }
-  const ruler = (await talkOf(r, id)).ruler!;
-  expect((await rule(r, id, ruler, { stands: false })).ok).toBe(true);
-  await settled(r, id);
-  return { r, id };
-}
-
 describe("a ruling in the app says whether the work stands", () => {
   it("is refused without the flag, naming the shape", async () => {
     const { r, id, ruler } = await up();
