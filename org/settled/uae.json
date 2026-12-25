@@ -63,10 +63,10 @@
   "adds the 09:00 to 18:00 agency rule"],
   ["skills/compliance/electronic-marketing.md:103-110", "same two limits"],
   [
-  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:23-25",
+  "skills/crm-email/library/e3/crm-calendar-uae.md:23-25",
   "same two limits"],
   [
-  "skills/crm-email-specialist/playbooks/lifecycle-map.md:72",
+  "skills/crm-email/playbooks/lifecycle-map.md:72",
   "09:00 to 18:00 working rule"],
   [
   "skills/copywriter/checklists/sms-send-test.md:7",
@@ -98,9 +98,9 @@
   "skills/uae-market/calendar-moving.md:102",
   "release content and offers after iftar, without naming the channel"],
   [
-  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:54",
+  "skills/crm-email/library/e3/crm-calendar-uae.md:54",
   "email after iftar; SMS and WhatsApp inside 09:00 to 18:00"],
-  ["skills/crm-email-specialist/uae.md:53-55", "same split by channel"]]},
+  ["skills/crm-email/uae.md:53-55", "same split by channel"]]},
   {
   "question": ["Which window around Friday prayer is kept clear?"],
   "answer": [
@@ -120,7 +120,7 @@
   "skills/client-onboarding/playbooks/welcome-and-setup.md:103",
   "Friday, about 12:30 to 14:00"],
   [
-  "skills/crm-email-specialist/playbooks/lifecycle-map.md:79",
+  "skills/crm-email/playbooks/lifecycle-map.md:79",
   "Friday, nothing 12:00 to 14:00; align to 12:30"],
   [
   "packages/engine/src/marketing/gulf-calendar-ramadan.ts:134-135",
@@ -170,13 +170,13 @@
   ["skills/compliance/electronic-marketing.md:193", "within 24 hours"],
   ["skills/compliance/data-protection.md:121", "same day, every channel"],
   [
-  "skills/crm-email-specialist/checklists/governance-review.md:20",
+  "skills/crm-email/checklists/governance-review.md:20",
   "same day"],
   [
-  "skills/crm-email-specialist/library/g6/transactional-and-newsletter.md:43",
+  "skills/crm-email/library/g6/transactional-and-newsletter.md:43",
   "at once"],
   [
-  "skills/crm-email-specialist/playbooks/whatsapp-marketing.md:101",
+  "skills/crm-email/playbooks/whatsapp-marketing.md:101",
   "at once"],
   [
   "skills/measurement/consent-and-privacy.md:39",
@@ -241,7 +241,7 @@
   "skills/marketing-strategist/frameworks/events-and-sponsorship.md:17",
   "says 2 December only"],
   [
-  "skills/community-manager/library/j5/seasonal-moderation.md:24",
+  "skills/community/library/j5/seasonal-moderation.md:24",
   "says 2 December only"],
   [
   "skills/arabic-editor/frameworks/religious-and-cultural-phrases.md:19",
@@ -269,9 +269,9 @@
   "skills/uae-market/calendar-moving.md:34",
   "a Saturday holiday may be moved; word it as a Cabinet announcement",
   "only"],
-  ["skills/trend-analyst/playbooks/moments-next-30-days.md:58-59", "not moved"],
+  ["skills/trends/playbooks/moments-next-30-days.md:58-59", "not moved"],
   [
-  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:30-31",
+  "skills/crm-email/library/e3/crm-calendar-uae.md:30-31",
   "not moved"],
   [
   "skills/project-manager/uae.md:58",
@@ -332,14 +332,14 @@
   "date": "2026-12-23",
   "places": [
   [
-  "skills/trend-analyst/frameworks/sensitivity-screen.md:39",
+  "skills/trends/frameworks/sensitivity-screen.md:39",
   "model readers set to Gulf, Levantine and Egyptian; use Gulf",
   "readers"],
   [
-  "skills/trend-analyst/frameworks/dialect-checklist.md:75",
+  "skills/trends/frameworks/dialect-checklist.md:75",
   "same reader set"],
   [
-  "skills/trend-analyst/frameworks/dialect-checklist.md:23",
+  "skills/trends/frameworks/dialect-checklist.md:23",
   "comparison columns, kept for spotting faults"]]},
   {
   "question": ["May another market rule or figure stand in for a UAE one?"],

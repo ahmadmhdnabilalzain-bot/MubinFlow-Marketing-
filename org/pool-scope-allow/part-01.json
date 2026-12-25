@@ -42,7 +42,7 @@
     },
     {
       "dir": "docs/standards",
-      "file": "skill-matrix-community-manager.md",
+      "file": "skill-matrix-community.md",
       "text": [
         "# Skill matrix: the community manager",
         "- Mastery: knows what is not the community m",
@@ -82,7 +82,7 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/business-kit-designer/frameworks",
+      "dir": "skills/business-kit/frameworks",
       "file": "brochure-library-built-environment.md",
       "text": [
         "- Grid: A4 to A3 spread, one hero image acro"
@@ -138,7 +138,7 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/community-manager/frameworks",
+      "dir": "skills/community/frameworks",
       "file": "incident-run-sheet.md",
       "text": [
         "- +10 (Action: Social Media Manager: hold ev",
@@ -148,7 +148,7 @@
       "reason": "stop rule: hold scheduled posts in a crisis"
     },
     {
-      "dir": "skills/community-manager/frameworks",
+      "dir": "skills/community/frameworks",
       "file": "incident-run-sheet.md",
       "text": [
         "- The scheduled post goes out at 22:00 into"

@@ -194,7 +194,7 @@
      "says": "global and agency lists",
      "becomes": "add: sanity check only"},
     {
-     "at": "skills/costing-analyst/frameworks/media-rates.md:15",
+     "at": "skills/costing/frameworks/media-rates.md:15",
      "says": "UAE CPM USD 10.5 modelled",
      "becomes": "keeps (labelled)"}]},
   {
@@ -582,7 +582,7 @@
      "says": "3,000 (4hq)",
      "becomes": "owner decides"},
     {
-     "at": "skills/costing-analyst/playbooks/estimate-a-package.md:56",
+     "at": "skills/costing/playbooks/estimate-a-package.md:56",
      "says": "quoted",
      "becomes": "owner decides"},
     {

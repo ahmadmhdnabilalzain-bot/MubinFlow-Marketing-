@@ -25,7 +25,7 @@
    "date": "2026-12-14",
    "places": [
     {
-     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "file": "skills/costing/frameworks/rate-card.md",
      "line": 86,
      "says": [
       "marketing 0.0576, utility 0.0157, service 0.0157, no",
@@ -34,13 +34,13 @@
      "becomes": "Say USD, or give AED 0.2115 and 0.0576."
     },
     {
-     "file": "skills/costing-analyst/frameworks/service-costs.md",
+     "file": "skills/costing/frameworks/service-costs.md",
      "line": 51,
      "says": "marketing 0.0576, no currency",
      "becomes": "USD 0.0576, AED 0.2115."
     },
     {
-     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "file": "skills/costing/frameworks/rate-card.md",
      "line": 149,
      "says": "AED 0.2115 and 0.0576",
      "becomes": "Holds."
@@ -176,7 +176,7 @@
      "becomes": "Not offered."
     },
     {
-     "file": "skills/crm-email-specialist/playbooks/email-campaign.md",
+     "file": "skills/crm-email/playbooks/email-campaign.md",
      "line": 3,
      "says": "Not offered for now; kept until the owner says otherwise",
      "becomes": "Cite 4uf: no such service."
@@ -202,7 +202,7 @@
    "date": "2026-12-20",
    "places": [
     {
-     "file": "skills/crm-email-specialist/SKILL.md",
+     "file": "skills/crm-email/SKILL.md",
      "line": 5,
      "says": [
       "Pack loads to build and send flows; no note that it is not",
@@ -211,7 +211,7 @@
      "becomes": "First lines say: not sold (4uf, 4ho); reference only."
     },
     {
-     "file": "skills/crm-email-specialist/playbooks/sms-marketing.md",
+     "file": "skills/crm-email/playbooks/sms-marketing.md",
      "line": 32,
      "says": "How to run promotional SMS, no note",
      "becomes": "Add the not-sold note."
@@ -244,19 +244,19 @@
    "date": "2026-12-20",
    "places": [
     {
-     "file": "skills/community-manager/examples/community-rules-daleel.md",
+     "file": "skills/community/examples/community-rules-daleel.md",
      "line": 84,
      "says": "Agency sends automated FAQ lines on WhatsApp",
      "becomes": "Instagram, Facebook only."
     },
     {
-     "file": "skills/community-manager/examples/community-rules-daleel.md",
+     "file": "skills/community/examples/community-rules-daleel.md",
      "line": 86,
      "says": "Agency sends a night holding line on WhatsApp",
      "becomes": "Client staff own it; not an agency line."
     },
     {
-     "file": "skills/community-manager/SKILL.md",
+     "file": "skills/community/SKILL.md",
      "line": 86,
      "says": "Not WhatsApp",
      "becomes": "Holds."
@@ -335,7 +335,7 @@
      "becomes": "Add: agency rule 09:00 to 18:00."
     },
     {
-     "file": "skills/crm-email-specialist/playbooks/sms-marketing.md",
+     "file": "skills/crm-email/playbooks/sms-marketing.md",
      "line": 32,
      "says": "09:00 to 18:00",
      "becomes": "Holds."
@@ -352,19 +352,19 @@
    ],
    "condition": "Reference only: email is not sold.",
    "authority": [
-    "skills/crm-email-specialist/frameworks/flow-timing.md",
+    "skills/crm-email/frameworks/flow-timing.md",
     "(judgment)."
    ],
    "date": "2026-12-23",
    "places": [
     {
-     "file": "skills/crm-email-specialist/examples/rimal-roastery-flows.md",
+     "file": "skills/crm-email/examples/rimal-roastery-flows.md",
      "line": 81,
      "says": "Ramadan sends 21:00 to 23:00",
      "becomes": "20:30 to 22:30."
     },
     {
-     "file": "skills/crm-email-specialist/frameworks/flow-timing.md",
+     "file": "skills/crm-email/frameworks/flow-timing.md",
      "line": 27,
      "says": "20:30 to 22:30",
      "becomes": "Holds."
@@ -446,13 +446,13 @@
    "date": "2026-12-20",
    "places": [
     {
-     "file": "skills/costing-analyst/frameworks/service-costs.md",
+     "file": "skills/costing/frameworks/service-costs.md",
      "line": 50,
      "says": "Resend listed among rates",
      "becomes": "Mark unused."
     },
     {
-     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "file": "skills/costing/frameworks/rate-card.md",
      "line": 84,
      "says": "Resend listed",
      "becomes": "Mark unused."

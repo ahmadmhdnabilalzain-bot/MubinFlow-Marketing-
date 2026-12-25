@@ -137,11 +137,9 @@
         "assessment-arabic"
       ]
     },
-    "costing-analyst": {
-      "kind": "role",
-      "minPlaybooks": 3,
-      "minFrameworks": 8,
-      "minExamples": 3,
+    "costing": {
+      "kind": "shared",
+      "heldBy": "project-manager",
       "minSources": 11,
       "templates": [
         "cost-model"
@@ -220,11 +218,9 @@
         "assessment-conversion"
       ]
     },
-    "crm-email-specialist": {
-      "kind": "role",
-      "minPlaybooks": 12,
-      "minFrameworks": 9,
-      "minExamples": 3,
+    "crm-email": {
+      "kind": "shared",
+      "heldBy": "cro-specialist",
       "minSources": 30,
       "templates": [
         "lifecycle-map",
@@ -296,31 +292,25 @@
         "video-deliverable"
       ]
     },
-    "colourist": {
-      "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
+    "colour-grading": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minSources": 15,
       "templates": [
         "grade-pass"
       ]
     },
-    "sound-designer": {
-      "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
+    "sound-design": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minSources": 15,
       "templates": [
         "sound-pass"
       ]
     },
-    "compositor": {
-      "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
+    "compositing": {
+      "kind": "shared",
+      "heldBy": "film-editor",
       "minSources": 15,
       "templates": [
         "composite-pass"
@@ -347,21 +337,17 @@
         "disclosure-record"
       ]
     },
-    "trend-analyst": {
-      "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
+    "trends": {
+      "kind": "shared",
+      "heldBy": "social-media-manager",
       "minSources": 15,
       "templates": [
         "trend-watch"
       ]
     },
-    "community-manager": {
-      "kind": "role",
-      "minPlaybooks": 9,
-      "minFrameworks": 6,
-      "minExamples": 2,
+    "community": {
+      "kind": "shared",
+      "heldBy": "social-media-manager",
       "minSources": 15,
       "templates": [
         "community-rules",
@@ -494,11 +480,9 @@
       "minSources": 35,
       "minQuestions": 32
     },
-    "business-kit-designer": {
-      "kind": "role",
-      "minPlaybooks": 14,
-      "minFrameworks": 7,
-      "minExamples": 2,
+    "business-kit": {
+      "kind": "shared",
+      "heldBy": "logo-designer",
       "minSources": 10,
       "templates": [
         "business-kit"

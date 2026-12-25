@@ -190,7 +190,7 @@
     "vowels.ae"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/business-kit/src/takumi-cards.ts",
@@ -216,7 +216,7 @@
     "vowels.ae"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/business-kit/src/forms.ts",
@@ -233,7 +233,7 @@
     "marrow.red"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/business-kit/src/profile-pdf.ts",
@@ -374,7 +374,7 @@
     "skyne.com"
    ],
    "packs": [
-    "skills/business-kit-designer",
+    "skills/business-kit",
     "skills/graphic-designer"
    ],
    "code": [],
@@ -415,7 +415,7 @@
     "hihello.com"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/business-kit/src/card-page.ts"
@@ -594,7 +594,7 @@
    "rivals": [],
    "packs": [
     "skills/logo-designer",
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/brand-kit/src/arcs.ts",

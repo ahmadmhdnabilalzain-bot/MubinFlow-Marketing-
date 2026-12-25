@@ -2,7 +2,7 @@
   "note": "Top five accounts per category in Dubai; the bar for every emirate.",
   "market": "Dubai",
   "staleAfterDays": 45,
-  "refreshedBy": "trend-analyst",
+  "refreshedBy": "social-media-manager",
   "signedBy": "marketing-strategist",
   "perEmirate": [
     "legal-services"

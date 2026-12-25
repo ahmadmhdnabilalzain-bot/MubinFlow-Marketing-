@@ -279,8 +279,8 @@
     "grade": "enforced",
     "evidence": [
       "tools/rules-u10.test.mjs: 4hv",
-      "skills/business-kit-designer/playbooks/make-the-business-card.md",
-      "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md"
+      "skills/business-kit/playbooks/make-the-business-card.md",
+      "skills/business-kit/playbooks/make-the-stamp-artwork.md"
     ]
   },
   {
@@ -290,7 +290,7 @@
     "evidence": [
       "tools/rules-u09.test.mjs: 4hw no must-give section, no deliverable",
       "org/logo-package.json",
-      "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md"
+      "skills/business-kit/playbooks/make-the-stamp-artwork.md"
     ]
   },
   {

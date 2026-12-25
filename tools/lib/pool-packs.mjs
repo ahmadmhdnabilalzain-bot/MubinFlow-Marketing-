@@ -19,10 +19,10 @@ export const IGNORE = ["always", "agency-only", "standalone"];
 
 // Packs that also serve UGC, photography and videography (held): the
 // packs that make or finish pictures, films and sound.
-export const UGC_PACKS = ["blender", "colourist", "compositor",
+export const UGC_PACKS = ["blender", "colour-grading", "compositing",
   "design-foundations", "elevenlabs", "ffmpeg", "film-editor",
   "film-producer", "gemini", "generation-specialist",
-  "media-generation", "motion-design", "platform-specs", "sound-designer",
+  "media-generation", "motion-design", "platform-specs", "sound-design",
   "video-editing", "video-production", "_bridge", "explainer-default",
   "explainer-engaging", "explainer-high-energy", "lottiefiles-motion-design",
   "product-launch-motion", "sound-effects"];

@@ -24,44 +24,44 @@
 "date": "2026-12-20",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 79,
 "says": "QR 20 mm up",
 "becomes": "QR at most 14 mm, short link"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-commerce.md",
+"file": "skills/business-kit/frameworks/card-library-commerce.md",
 "line": 72,
 "says": "QR 20 mm up",
 "becomes": "QR at most 14 mm, short link"
 },
 {
 "file":
-"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"skills/business-kit/frameworks/card-library-studios-and-services.md",
 "line": 158,
 "says": "QR 20 mm up",
 "becomes": "QR at most 14 mm, short link"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 196,
 "says": "QR 20 mm up",
 "becomes": "QR at most 14 mm, short link"
 },
 {
-"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"file": "skills/business-kit/examples/tharwa-card-and-letterhead.md",
 "line": 62,
 "says": "20 mm QR on the card",
 "becomes": "14 mm at most, short link"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 84,
 "says": "move the QR to hold 20 mm",
 "becomes": "keep the QR at 14 mm or less"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 64,
 "says": "at most 14 mm",
 "becomes": "holds"
@@ -115,7 +115,7 @@
 "becomes": "add: business card 6 mm"
 },
 {
-"file": "skills/business-kit-designer/playbooks/hand-off-to-print.md",
+"file": "skills/business-kit/playbooks/hand-off-to-print.md",
 "line": 25,
 "says": "5 mm, printer wins",
 "becomes": "add: card never under 6 mm"
@@ -140,27 +140,27 @@
 "date": "2026-12-20",
 "places": [
 {
-"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"file": "skills/business-kit/examples/tharwa-card-and-letterhead.md",
 "line": 57,
 "says": "contacts 7 pt both faces, licence 6 pt",
 "becomes": "Latin 6.5-8.5, Arabic 7.5-9.5, licence at the detail floor"
 },
 {
-"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"file": "skills/business-kit/library/j3/document-typography.md",
 "line": 62,
 "says": "card 6 to 8 pt",
 "becomes": "card sizes per card bans"
 },
 {
 "file":
-"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"skills/business-kit/frameworks/card-library-studios-and-services.md",
 "line": 93,
 "says": "phone number 12 pt up",
 "becomes": "number within the card sizes"
 },
 {
 "file":
-"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"skills/business-kit/frameworks/card-library-studios-and-services.md",
 "line": 88,
 "says": "phone number large",
 "becomes": "number leads by weight and place, within card sizes"
@@ -199,19 +199,19 @@
 "date": "2026-12-20",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 85,
 "says": "serif name, sans contacts",
 "becomes": "one style, two weights"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 142,
 "says": "serif name, sans contacts",
 "becomes": "one family, two weights"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 144,
 "says": "classic serif and clean sans",
 "becomes": "one style"
@@ -238,13 +238,13 @@
 "date": "2026-12-20",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 213,
 "says": "Arabic name small",
 "becomes": "Arabic name equal in optical size"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 48,
 "says": "same point size",
 "becomes": "same optical size"
@@ -272,20 +272,20 @@
 "places": [
 {
 "file":
-"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"skills/business-kit/frameworks/card-library-studios-and-services.md",
 "line": 153,
 "says": "name, role, one line, QR",
 "becomes": "name, role, contacts, QR"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 105,
 "says": "front brand and mood line",
 "becomes": "front brand only"
 },
 {
 "file":
-"skills/business-kit-designer/frameworks/card-library-studios-and-services.md",
+"skills/business-kit/frameworks/card-library-studios-and-services.md",
 "line": 68,
 "says": "back with one line",
 "becomes": "back with colour and mark or contacts"
@@ -306,7 +306,7 @@
 "becomes": "five picked"
 },
 {
-"file": "skills/costing-analyst/frameworks/service-costs.md",
+"file": "skills/costing/frameworks/service-costs.md",
 "line": 151,
 "says": "two routes shown in the cost line",
 "becomes": "cost the sheet for five routes"
@@ -411,7 +411,7 @@
 "becomes": "1.6 to 1.8"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 39,
 "says": "1.5 for print body",
 "becomes": "1.5 to 1.8 in print"
@@ -429,7 +429,7 @@
 "becomes": "holds (print)"
 },
 {
-"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"file": "skills/business-kit/library/j3/document-typography.md",
 "line": 51,
 "says": "Arabic leading 10 to 15 per cent over Latin.",
 "becomes": "Print paragraphs: 1.5 to 1.8 of point size."
@@ -505,7 +505,7 @@
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"file": "skills/business-kit/library/j3/document-typography.md",
 "line": 52,
 "says": "Arabic 1 to 2 pt larger than the Latin.",
 "becomes": "Match alef to capital height; same answer as above."
@@ -529,13 +529,13 @@
 "becomes": "9 pt floor, 10 to 12 for long text"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 38,
 "says": "9 pt, 10 long",
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"file": "skills/business-kit/library/j3/document-typography.md",
 "line": 16,
 "says": "10 to 12 pt",
 "becomes": "holds as the aim"
@@ -574,7 +574,7 @@
 "becomes": "room 28, reading 18"
 },
 {
-"file": "skills/business-kit-designer/frameworks/brochure-library-services.md",
+"file": "skills/business-kit/frameworks/brochure-library-services.md",
 "line": 117,
 "says": "18 pt on screen",
 "becomes": "holds (reading)"
@@ -610,13 +610,13 @@
 "becomes": "60-75 Latin, about 60 Arabic"
 },
 {
-"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"file": "skills/business-kit/library/j3/document-typography.md",
 "line": 24,
 "says": "45 to 90",
 "becomes": "45 to 75"
 },
 {
-"file": "skills/business-kit-designer/library/j3/make-the-document.md",
+"file": "skills/business-kit/library/j3/make-the-document.md",
 "line": 79,
 "says": "45 to 90",
 "becomes": "45 to 75"
@@ -628,7 +628,7 @@
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/scripts/doc-checks.mjs",
+"file": "skills/business-kit/scripts/doc-checks.mjs",
 "line": 53,
 "says": "Code passes 45 to 90.",
 "becomes": "Pass 45 to 75."
@@ -927,7 +927,7 @@
 "becomes": "holds for non-logo lines"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"file": "skills/business-kit/frameworks/card-library-uae-sectors.md",
 "line": 205,
 "says": "No hairline under 0.25 pt on a shape.",
 "becomes": "A mark keeps 1.5 pt; say printed rule."
@@ -961,7 +961,7 @@
 "becomes": "add: not roadside billboards"
 },
 {
-"file": "skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md",
+"file": "skills/business-kit/playbooks/plan-large-format-and-fleet.md",
 "line": 34,
 "says": "8.33 mm per m",
 "becomes": "holds for signs and vehicles"
@@ -994,20 +994,20 @@
 "becomes": "Same as the answer for signs."
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-signage-artwork.md",
+"file": "skills/business-kit/playbooks/make-signage-artwork.md",
 "line": 98,
 "says": "Road-sign rule: 30 to 40 ft per inch of letter height.",
 "becomes": "Do not apply to shop or vehicle signs; use 25 mm per 3 m."
 },
 {
 "file":
-"skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md",
+"skills/business-kit/examples/wahat-fleet-and-facade-sizing.md",
 "line": 25,
 "says": "Height = distance x 2.78, x 2.08 or x 8.33.",
 "becomes": "25 mm per 3 m; road-sign rules are not used."
 },
 {
-"file": "skills/business-kit-designer/library/j3/sector-retail.md",
+"file": "skills/business-kit/library/j3/sector-retail.md",
 "line": 25,
 "says": "Window headline at least 100 mm from 3 m.",
 "becomes": "No change; a headline may exceed the floor."
@@ -1031,7 +1031,7 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/library/f2/colour-and-proofs.md",
+"file": "skills/business-kit/library/f2/colour-and-proofs.md",
 "line": 39,
 "says": "uncoated limit not read",
 "becomes": "280 for PSO Uncoated v3 (print.md)"
@@ -1064,13 +1064,13 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/library/f2/paper-stocks.md",
+"file": "skills/business-kit/library/f2/paper-stocks.md",
 "line": 39,
 "says": "280 to 400",
 "becomes": "300 to 400"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 14,
 "says": "300 to 400 gsm",
 "becomes": "holds"
@@ -1088,19 +1088,19 @@
 "date": "2026-12-14",
 "places": [
 {
-"file": "skills/business-kit-designer/examples/tharwa-business-kit.md",
+"file": "skills/business-kit/examples/tharwa-business-kit.md",
 "line": 20,
 "says": "85 x 55",
 "becomes": "add: printer sheet size"
 },
 {
-"file": "skills/business-kit-designer/examples/tharwa-card-and-letterhead.md",
+"file": "skills/business-kit/examples/tharwa-card-and-letterhead.md",
 "line": 52,
 "says": "85 x 55 on the printer's sheet",
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-the-business-card.md",
+"file": "skills/business-kit/playbooks/make-the-business-card.md",
 "line": 206,
 "says": "90 x 50",
 "becomes": "holds"
@@ -1121,19 +1121,19 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/playbooks/write-the-company-profile.md",
+"file": "skills/business-kit/playbooks/write-the-company-profile.md",
 "line": 23,
 "says": "short 6 to 8",
 "becomes": "short 8 printed; 6 for PDF"
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
 "line": 23,
 "says": "4, 8 or 12",
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/frameworks/profile-core-order.md",
+"file": "skills/business-kit/frameworks/profile-core-order.md",
 "line": 39,
 "says": "Short profile: 6 to 8 pages.",
 "becomes": "8 to 12 stitched; 6 only folded or PDF."
@@ -1154,25 +1154,25 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/library/f2/make-exhibition-graphics.md",
+"file": "skills/business-kit/library/f2/make-exhibition-graphics.md",
 "line": 37,
 "says": "800 x 2000 standard",
 "becomes": "the maker size; default 850"
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 28,
 "says": "850 x 2000",
 "becomes": "holds"
 },
 {
-"file": "skills/business-kit-designer/library/f2/make-exhibition-graphics.md",
+"file": "skills/business-kit/library/f2/make-exhibition-graphics.md",
 "line": 114,
 "says": "The maker page hides about 70 to 100 mm.",
 "becomes": "Keep as source; the maker template governs."
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
 "line": 31,
 "says": "850 x 2,000 mm, bottom 200 mm free.",
 "becomes": "No change."
@@ -1279,7 +1279,7 @@
 "date": "2026-12-21",
 "places": [
 {
-"file": "skills/business-kit-designer/library/m7/digital-business-card.md",
+"file": "skills/business-kit/library/m7/digital-business-card.md",
 "line": 1,
 "says": "how to make one",
 "becomes": "add: never inside a logo order"
@@ -1355,7 +1355,7 @@
 "becomes": "use FOGRA51/52 by stock, or state the bundled one"
 },
 {
-"file": "skills/business-kit-designer/library/f2/colour-and-proofs.md",
+"file": "skills/business-kit/library/f2/colour-and-proofs.md",
 "line": 21,
 "says": "FOGRA51 and 52",
 "becomes": "holds"
@@ -1379,13 +1379,13 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/playbooks/deliver-editable-sources.md",
+"file": "skills/business-kit/playbooks/deliver-editable-sources.md",
 "line": 47,
 "says": "EPS not written",
 "becomes": "EPS written by the logo kit; AI not"
 },
 {
-"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"file": "skills/business-kit/frameworks/formats-and-libraries.md",
 "line": 31,
 "says": "EPS not produced",
 "becomes": "EPS is produced"
@@ -1481,13 +1481,13 @@
 "date": "2026-12-23",
 "places": [
 {
-"file": "skills/business-kit-designer/library/f2/finishes-reference.md",
+"file": "skills/business-kit/library/f2/finishes-reference.md",
 "line": 21,
 "says": "holds to 0.1 mm",
 "becomes": "add: draw 0.3 mm"
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library-commerce.md",
+"file": "skills/business-kit/frameworks/card-library-commerce.md",
 "line": 25,
 "says": "0.3 mm floor",
 "becomes": "holds"
@@ -1499,7 +1499,7 @@
 "becomes": "Same floor, and the maker figure governs."
 },
 {
-"file": "skills/business-kit-designer/library/f2/finishes-reference.md",
+"file": "skills/business-kit/library/f2/finishes-reference.md",
 "line": 22,
 "says": "Foil type 8 pt up, 7 pt the floor.",
 "becomes": "Latin only; Arabic 8 pt or more."
@@ -1630,7 +1630,7 @@
 "becomes": "Say 5 of 5 automated reads."
 },
 {
-"file": "skills/business-kit-designer/frameworks/sign-arithmetic.md",
+"file": "skills/business-kit/frameworks/sign-arithmetic.md",
 "line": 24,
 "says": "Two people judge the parity at distance.",
 "becomes": "Judged on the rendered mock-up by automated readers."
@@ -1708,25 +1708,25 @@
 "date": "2026-12-14",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 45,
 "says": "3 mm safe margin is the floor for kit items.",
 "becomes": "5 mm unless the printer says otherwise."
 },
 {
-"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"file": "skills/business-kit/frameworks/brochure-library.md",
 "line": 54,
 "says": "Live type at least 3 mm inside the trim.",
 "becomes": "5 mm unless the printer says otherwise."
 },
 {
-"file": "skills/business-kit-designer/frameworks/card-library.md",
+"file": "skills/business-kit/frameworks/card-library.md",
 "line": 52,
 "says": "3 mm is the floor for other kit items.",
 "becomes": "5 mm for other kit items."
 },
 {
-"file": "skills/business-kit-designer/playbooks/hand-off-to-print.md",
+"file": "skills/business-kit/playbooks/hand-off-to-print.md",
 "line": 25,
 "says": "Bleed 3 mm and safe margin 5 mm.",
 "becomes": "No change."
@@ -1747,62 +1747,62 @@
 "date": "2026-12-11",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"file": "skills/business-kit/frameworks/brochure-library.md",
 "line": 46,
 "says": "Perfect bound is over 48 pages.",
 "becomes": "No change."
 },
 {
 "file":
-"skills/business-kit-designer/frameworks/brochure-library-built-environment.md",
+"skills/business-kit/frameworks/brochure-library-built-environment.md",
 "line": 16,
 "says": "A 32 to 40 page piece filed as perfect bound.",
 "becomes": "Stitched or bound as the printer confirms."
 },
 {
-"file": "skills/business-kit-designer/frameworks/brochure-library-people.md",
+"file": "skills/business-kit/frameworks/brochure-library-people.md",
 "line": 41,
 "says": "A 40 page piece filed as perfect bound.",
 "becomes": "Stitched or bound as the printer confirms."
 },
 {
-"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"file": "skills/business-kit/frameworks/kit-spec-table.md",
 "line": 97,
 "says": "Saddle stitch is for 4 to 12 pages; more need perfect binding.",
 "becomes": "Saddle stitch up to 48 pages."
 },
 {
-"file": "skills/business-kit-designer/scripts/print-checks.mjs",
+"file": "skills/business-kit/scripts/print-checks.mjs",
 "line": 55,
 "says": "Stitchable up to 64 pages.",
 "becomes": "Keep; a limit of the machine, not the default."
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"file": "skills/business-kit/playbooks/make-brochures-and-folders.md",
 "line": 84,
 "says": "48 or more pages is perfect bound.",
 "becomes": "Over 48, as the printer sheet confirms."
 },
 {
-"file": "skills/business-kit-designer/playbooks/plan-the-book-print.md",
+"file": "skills/business-kit/playbooks/plan-the-book-print.md",
 "line": 136,
 "says": "Stitching works best at 64 pages or fewer.",
 "becomes": "Keep as the source; 48 is our default."
 },
 {
-"file": "skills/business-kit-designer/playbooks/plan-the-book-print.md",
+"file": "skills/business-kit/playbooks/plan-the-book-print.md",
 "line": 138,
 "says": "A second printer: 8 to 60 pages, 100 at most.",
 "becomes": "Keep as the source; the printer sheet decides."
 },
 {
-"file": "skills/business-kit-designer/library/f2/make-diaries.md",
+"file": "skills/business-kit/library/f2/make-diaries.md",
 "line": 26,
 "says": "Saddle stitch up to about 64 pages.",
 "becomes": "Stitch to 48; above, as the printer confirms."
 },
 {
-"file": "skills/business-kit-designer/library/f2/imposition.md",
+"file": "skills/business-kit/library/f2/imposition.md",
 "line": 108,
 "says": "Stitching is for under about 64 pages.",
 "becomes": "Keep as the limit; 48 is our default."
@@ -1827,13 +1827,13 @@
 "date": "2026-12-11",
 "places": [
 {
-"file": "skills/business-kit-designer/tools.md",
+"file": "skills/business-kit/tools.md",
 "line": 129,
 "says": "The kit writes our InDesign templates as IDML.",
 "becomes": "Add: open one in InDesign before sending."
 },
 {
-"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"file": "skills/business-kit/frameworks/formats-and-libraries.md",
 "line": 29,
 "says": "IDML is not promised; only an outside paid job.",
 "becomes": [
@@ -1842,19 +1842,19 @@
 ]
 },
 {
-"file": "skills/business-kit-designer/playbooks/deliver-editable-sources.md",
+"file": "skills/business-kit/playbooks/deliver-editable-sources.md",
 "line": 42,
 "says": "IDML is not promised.",
 "becomes": "Same as the answer."
 },
 {
-"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"file": "skills/business-kit/frameworks/formats-and-libraries.md",
 "line": 77,
 "says": "IDML or INDD is refused.",
 "becomes": "Refused for a client job only."
 },
 {
-"file": "skills/business-kit-designer/playbooks/open-the-kit-job.md",
+"file": "skills/business-kit/playbooks/open-the-kit-job.md",
 "line": 92,
 "says": "IDML or INDD not promised.",
 "becomes": "Refused for a client job only; our templates are IDML."
@@ -1872,13 +1872,13 @@
 "date": "2026-12-14",
 "places": [
 {
-"file": "skills/business-kit-designer/playbooks/make-the-stationery.md",
+"file": "skills/business-kit/playbooks/make-the-stationery.md",
 "line": 37,
 "says": "Check a 5 mm unprinted edge.",
 "becomes": "10 mm when printed in house."
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-the-stationery.md",
+"file": "skills/business-kit/playbooks/make-the-stationery.md",
 "line": 111,
 "says": "A footer inside 10 mm fails to print.",
 "becomes": "No change."
@@ -1893,13 +1893,13 @@
 "date": "2026-12-13",
 "places": [
 {
-"file": "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md",
+"file": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
 "line": 20,
 "says": "Ask the shape: round, oval or rectangular.",
 "becomes": "No change."
 },
 {
-"file": "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md",
+"file": "skills/business-kit/playbooks/make-the-stamp-artwork.md",
 "line": 38,
 "says": "Draw round or rectangular artwork.",
 "becomes": "Draw the shape chosen, oval included."
@@ -2356,7 +2356,7 @@
 "becomes": "Arabic gate check."
 },
 {
-"file": "skills/business-kit-designer/checklists/pre-handoff.md",
+"file": "skills/business-kit/checklists/pre-handoff.md",
 "line": 34,
 "says": "Never claim a person checked.",
 "becomes": "No change."
@@ -2432,13 +2432,13 @@
 "date": "2026-12-24",
 "places": [
 {
-"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"file": "skills/business-kit/frameworks/brochure-library.md",
 "line": 68,
 "says": "Above about 5 mm.",
 "becomes": "No change."
 },
 {
-"file": "skills/business-kit-designer/scripts/print-checks.mjs",
+"file": "skills/business-kit/scripts/print-checks.mjs",
 "line": 56,
 "says": "Code allows text from 3 mm.",
 "becomes": "5 mm unless the printer agrees."

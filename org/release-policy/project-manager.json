@@ -13,7 +13,9 @@
       "standing": null,
       "person": "operator",
       "inProduct": false,
-      "from": ["skills/project-manager/SKILL.md"]
+      "from": [
+        "skills/project-manager/SKILL.md"
+      ]
     }
   ]
 }

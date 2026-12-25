@@ -315,7 +315,7 @@
      "becomes": "4yj for websites"
     },
     {
-     "where": "skills/trend-analyst/playbooks/read-named-accounts.md:11",
+     "where": "skills/trends/playbooks/read-named-accounts.md:11",
      "says": "five leaders",
      "becomes": "say which list"
     }
@@ -812,13 +812,13 @@
    "what": "Designrush business cards",
    "ledger": "4ed",
    "state": "used",
-   "where": "skills/business-kit-designer/sources.md"
+   "where": "skills/business-kit/sources.md"
   },
   {
    "what": "Envato brochure gallery",
    "ledger": "4ee",
    "state": "kept as inspiration; subscription left out (4eh)",
-   "where": "skills/business-kit-designer/frameworks/brochure-library.md"
+   "where": "skills/business-kit/frameworks/brochure-library.md"
   },
   {
    "what": "Behance, Magnific, BrandPacks, Dribbble",

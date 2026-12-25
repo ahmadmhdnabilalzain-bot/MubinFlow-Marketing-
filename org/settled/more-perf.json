@@ -79,7 +79,7 @@
    ],
    "authority": [
     "org/settled/README.md lists what we sell; org artifact rules still",
-    "name crm-email-specialist as a consumer."
+    "name cro-specialist as a consumer."
    ],
    "date": "2026-12-24",
    "places": [
@@ -87,7 +87,7 @@
      "file": "skills/performance-lead/templates/budget-allocation.md",
      "line": 108,
      "says": [
-      "crm-email-specialist: notes on the client's own sends only"
+      "cro-specialist: notes on the client's own sends only"
      ],
      "becomes": [
       "Lead decides whether the consumer is dropped from org data."

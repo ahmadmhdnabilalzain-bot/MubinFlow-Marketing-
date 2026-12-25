@@ -16,6 +16,16 @@
     "managing-director": null
   },
   "matters": {
+    "direction": {
+      "seat": "managing-director",
+      "consult": [
+        "quality-reviewer"
+      ],
+      "about": "The director's own concept: no seat signs its own work.",
+      "artifacts": [
+        "website-concept"
+      ]
+    },
     "creative": {
       "seat": "creative-director",
       "consult": [
@@ -23,7 +33,7 @@
       ],
       "about": "Concepts, design, film, logo, kit: the idea and the craft.",
       "artifacts": [
-        "website-concept", "website-concept-pictures", "website-visuals",
+        "website-concept-pictures", "website-visuals",
         "website-design", "website-motion", "design-deliverable",
         "production-plan", "generation-plan", "rough-cut",
         "video-deliverable", "video-brief", "logo-brief", "logo-routes",
@@ -116,7 +126,7 @@
     "money-scope": {
       "seat": "managing-director",
       "consult": [
-        "account-manager", "costing-analyst"
+        "account-manager", "project-manager"
       ],
       "about": "Money and scope: costs, budget, change of scope.",
       "artifacts": [

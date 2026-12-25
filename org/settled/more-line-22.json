@@ -24,19 +24,19 @@
    "needsOwner": false,
    "places": [
     {
-     "file": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
+     "file": "skills/crm-email/playbooks/lead-nurture-renewal.md",
      "line": 30,
      "says": "run a re-permission series: 2 messages, only clickers stay",
      "becomes": "no mail without consent on file"
     },
     {
-     "file": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+     "file": "skills/crm-email/examples/tharwa-nurture-scoring.md",
      "line": 43,
      "says": "T1 re-permission, 2 emails to 1,900 with no consent",
      "becomes": "no mail without consent on file"
     },
     {
-     "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
+     "file": "skills/crm-email/examples/raha-kids-launch-send.md",
      "line": 36,
      "says": "a send once to ask is a marketing message; ask at checkout",
      "becomes": "no mail without consent on file"

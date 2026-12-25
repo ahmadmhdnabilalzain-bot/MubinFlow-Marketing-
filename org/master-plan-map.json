@@ -194,7 +194,7 @@
    "where": [
     "agents/managing-director", "agents/account-manager",
     "agents/operations-manager", "agents/quality-reviewer",
-    "agents/costing-analyst", "agents/client-onboarding",
+    "agents/project-manager", "agents/client-onboarding",
     "packages/watch/src"
    ],
    "gap": [
@@ -208,10 +208,11 @@
    "title": "Specialist studio agents",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "agents/web-developer", "agents/social-media-manager",
-    "agents/ppc-specialist", "agents/seo-specialist",
-    "agents/community-manager"
+    "agents/logo-designer",
+    "agents/web-developer",
+    "agents/social-media-manager",
+    "agents/ppc-specialist",
+    "agents/seo-specialist"
    ],
    "gap": [
     "Brand, web, social, paid and search roles exist. Creator",
@@ -386,8 +387,9 @@
    "title": "Workflow",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "packages/brand-kit", "packages/business-kit"
+    "agents/logo-designer",
+    "packages/brand-kit",
+    "packages/business-kit"
    ],
    "gap": [
     "Strategy, logo, system and collateral run. No naming step",

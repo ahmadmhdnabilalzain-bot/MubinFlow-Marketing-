@@ -18653,7 +18653,7 @@
    "check": "code",
    "evidence": [
     "tools/rules-u08b.test.mjs",
-    "skills/costing-analyst/scripts/field-work-quote.test.mjs"
+    "skills/costing/scripts/field-work-quote.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

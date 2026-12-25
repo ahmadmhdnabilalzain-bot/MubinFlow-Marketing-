@@ -2,6 +2,34 @@
 
 Part 3 of 8.
 
+#### `pause-own-campaign`
+Pause own campaign when a stop rule trips
+Agent: ppc-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none.
+Person: none.
+
+#### `optimise-bids-and-budgets`
+Auto-optimise bids and budgets in limits
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: budget-and-bid-limits.
+Person: client.
+
+#### `run-ab-tests-in-test-reserve`
+Run A/B tests inside the test reserve
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: budget-and-bid-limits.
+Person: client.
+
+#### `launch-or-unpause-campaign`
+Launch or unpause a campaign
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: released-paid-plan.
+Person: client.
+
 #### `auto-create-ads-or-targeting`
 Auto-created ads and auto-set targeting
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -67,32 +95,30 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
-### crm-email-specialist
-
 #### `build-flows-and-segments-in-draft`
 Build and test sequences and segments, score and route leads
-Agent: crm-email-specialist. Kind: internal. In product: yes.
+Agent: cro-specialist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 alone, level 2 alone.
 Standing release: none.
 Person: client.
 
 #### `pause-own-sends`
 Pause own live sends on any channel when a stop rule trips
-Agent: crm-email-specialist. Kind: protective. In product: yes.
+Agent: cro-specialist. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
 #### `process-unsubscribes-and-suppression`
 Honour an unsubscribe or do-not-contact request at once
-Agent: crm-email-specialist. Kind: protective. In product: yes.
+Agent: cro-specialist. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
 #### `upload-audience-or-outcomes-to-ad-platform`
 Upload an audience or outcomes to an ad platform
-Agent: crm-email-specialist. Kind: live-change. In product: yes.
+Agent: cro-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
@@ -178,43 +204,11 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
-### business-kit-designer
-
 #### `re-export-signed-off-kit-item`
 Re-export a signed-off kit item in a new size or language
-Agent: business-kit-designer. Kind: internal. In product: yes.
+Agent: logo-designer. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: template-reexport-rules.
-Person: client.
-
-### community-manager
-
-#### `pause-own-replies`
-Pause own replies and moderation when a stop rule trips
-Agent: community-manager. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
-#### `send-reply-in-listed-classes`
-Send a reply of a listed class
-Agent: community-manager. Kind: public. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: reply-rules.
-Person: client.
-
-#### `send-reply-outside-listed-classes`
-Send a reply outside the classes
-Agent: community-manager. Kind: public. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `moderate-comment-in-listed-classes`
-Hide or delete a comment of a class the rules list
-Agent: community-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: reply-rules.
 Person: client.
 
 ## Standing releases
@@ -236,7 +230,7 @@ Must state: wording, send times, named recipients, owner, limits, end date.
 
 #### `reply-rules`
 Reply and moderation rules.
-Agent: community-manager. In product: yes.
+Agent: social-media-manager. In product: yes.
 Based on: community-rules. From level 1.
 Must state: reply classes, moderation classes, platforms, limits, owner, end
 date.
@@ -284,3 +278,9 @@ Queue and WIP rules.
 Agent: operations-manager. In product: yes.
 Based on: none. From level 2.
 Must state: WIP caps, queue rules, extra checks, owner, end date.
+
+#### `client-reminder-templates`
+Reminder and invitation templates.
+Agent: account-manager. In product: no.
+Based on: none. From level 2.
+Must state: signed wording, recipients, limits, owner, end date.

@@ -83,7 +83,7 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/trend-analyst/playbooks",
+      "dir": "skills/trends/playbooks",
       "file": "listen-to-replies.md",
       "text": [
         "- A complaint that needs a reply: pass to th",

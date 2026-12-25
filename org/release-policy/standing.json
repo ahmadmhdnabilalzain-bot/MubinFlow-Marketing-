@@ -30,7 +30,7 @@
     {
       "id": "reply-rules",
       "name": "Reply and moderation rules",
-      "owner": "community-manager",
+      "owner": "social-media-manager",
       "basedOn": "community-rules",
       "mustState": [
         "reply classes",

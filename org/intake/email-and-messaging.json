@@ -27,7 +27,7 @@
      "id": "contact",
      "field": "contact",
      "required": true,
-     "source": "crm-email-specialist/playbooks/crm-setup-clean.md",
+     "source": "crm-email/playbooks/crm-setup-clean.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -37,7 +37,7 @@
      "id": "offer",
      "field": "offer",
      "required": true,
-     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
+     "source": "crm-email/playbooks/lifecycle-map.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
@@ -47,7 +47,7 @@
      "id": "goal",
      "field": "goal",
      "required": true,
-     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
+     "source": "crm-email/playbooks/lifecycle-map.md",
      "en": [
       "What should email and messages do for you: repeat sales,",
       "reminders, lead follow-up or renewals?"
@@ -57,7 +57,7 @@
      "id": "whyUs",
      "field": "whyUs",
      "required": true,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
@@ -67,7 +67,7 @@
      "id": "buyer",
      "field": "buyer",
      "required": false,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
@@ -77,7 +77,7 @@
      "id": "today",
      "field": "today",
      "required": false,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "Before they come to you, what do those buyers use or do",
       "today?"
@@ -87,7 +87,7 @@
      "id": "annoys",
      "field": "annoys",
      "required": false,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "What annoys them about doing it that way?"
      ]
@@ -96,7 +96,7 @@
      "id": "proof",
      "field": "proof",
      "required": false,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -106,7 +106,7 @@
      "id": "notReady",
      "field": "notReady",
      "required": false,
-     "source": "crm-email-specialist/playbooks/retention-loyalty.md",
+     "source": "crm-email/playbooks/retention-loyalty.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -124,7 +124,7 @@
      "id": "references",
      "records": "benchmarks",
      "required": true,
-     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
+     "source": "crm-email/playbooks/lifecycle-map.md",
      "en": [
       "Share two or three emails or messages you love, even",
       "from outside your industry, and tell me in a few words",
@@ -137,7 +137,7 @@
      "field": "feel",
      "required": true,
      "source": [
-      "crm-email-specialist/playbooks/",
+      "crm-email/playbooks/",
       "segmentation-personalisation.md"
      ],
      "choices": [
@@ -159,7 +159,7 @@
      "id": "assets",
      "records": "assets",
      "required": true,
-     "source": "crm-email-specialist/playbooks/platform-build-handoff.md",
+     "source": "crm-email/playbooks/platform-build-handoff.md",
      "en": [
       "Do you already have a logo, brand colours, email",
       "templates and message copy, or are we creating them from",
@@ -178,7 +178,7 @@
      "id": "channels",
      "field": "channels",
      "required": true,
-     "source": "crm-email-specialist/frameworks/whatsapp-cost-model.md",
+     "source": "crm-email/frameworks/whatsapp-cost-model.md",
      "en": [
       "Which channels do you want: email, WhatsApp, SMS?"
      ]
@@ -188,7 +188,7 @@
      "field": "list",
      "required": true,
      "source": [
-      "crm-email-specialist/playbooks/",
+      "crm-email/playbooks/",
       "consent-and-preferences.md"
      ],
      "en": [
@@ -201,7 +201,7 @@
      "id": "flows",
      "field": "flows",
      "required": true,
-     "source": "crm-email-specialist/playbooks/core-flows.md",
+     "source": "crm-email/playbooks/core-flows.md",
      "en": [
       "Which automatic messages do you need first: welcome,",
       "abandoned cart, booking reminders, renewals?"
@@ -211,7 +211,7 @@
      "id": "language",
      "field": "language",
      "required": true,
-     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
+     "source": "crm-email/playbooks/lifecycle-map.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -222,7 +222,7 @@
      "records": "deliverables",
      "required": true,
      "askLast": true,
-     "source": "crm-email-specialist/playbooks/core-flows.md",
+     "source": "crm-email/playbooks/core-flows.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -240,7 +240,7 @@
      "id": "platform",
      "field": "platform",
      "required": true,
-     "source": "crm-email-specialist/playbooks/crm-setup-clean.md",
+     "source": "crm-email/playbooks/crm-setup-clean.md",
      "en": [
       "Which email, CRM or messaging platform do you use today,",
       "and who holds the login?"
@@ -250,7 +250,7 @@
      "id": "domain",
      "field": "domain",
      "required": true,
-     "source": "crm-email-specialist/playbooks/deliverability.md",
+     "source": "crm-email/playbooks/deliverability.md",
      "en": [
       "Which email address and domain will messages be sent",
       "from, and who can change its settings?"
@@ -260,7 +260,7 @@
      "id": "launch",
      "field": "launch",
      "required": true,
-     "source": "crm-email-specialist/frameworks/volume-ramp.md",
+     "source": "crm-email/frameworks/volume-ramp.md",
      "en": [
       "By what date should the first message go out?"
      ]
@@ -291,7 +291,7 @@
       "fitness-wellness"
      ],
      "source": [
-      "crm-email-specialist/playbooks/",
+      "crm-email/playbooks/",
       "consent-and-preferences.md"
      ],
      "en": [

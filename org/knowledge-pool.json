@@ -7,15 +7,9 @@
   "compliance": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -33,22 +27,14 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "document-shapes": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -66,22 +52,14 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "ecommerce": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -99,22 +77,14 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "industry-playbooks": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -132,16 +102,12 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "judge-standards": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "generation-specialist",
@@ -162,15 +128,9 @@
   "measurement": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -188,13 +148,10 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "out-of-home": [
    "account-manager",
-   "colourist",
    "copywriter",
    "creative-director",
    "film-editor",
@@ -206,15 +163,9 @@
   "platform-specs": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -232,19 +183,13 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "taste": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
-   "colourist",
-   "compositor",
    "copywriter",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -261,21 +206,14 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
    "web-developer"
   ],
   "uae-market": [
    "account-manager",
    "arabic-editor",
-   "business-kit-designer",
    "client-onboarding",
-   "colourist",
-   "community-manager",
-   "compositor",
    "copywriter",
-   "costing-analyst",
    "creative-director",
-   "crm-email-specialist",
    "cro-specialist",
    "film-editor",
    "film-producer",
@@ -293,8 +231,6 @@
    "quality-reviewer",
    "seo-specialist",
    "social-media-manager",
-   "sound-designer",
-   "trend-analyst",
    "web-developer"
   ],
   "website-guide": [
@@ -316,71 +252,11 @@
   ],
   "zernio": [
    "account-manager",
-   "community-manager",
-   "costing-analyst",
+   "project-manager",
    "social-media-manager"
   ],
   "arabic-editor": [
    "arabic-editor"
-  ],
-  "business-kit-designer": [
-   "business-kit-designer",
-   "creative-director",
-   "quality-reviewer"
-  ],
-  "design-foundations": [
-   "business-kit-designer",
-   "colourist",
-   "compositor",
-   "copywriter",
-   "creative-director",
-   "cro-specialist",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "logo-designer",
-   "social-media-manager",
-   "sound-designer",
-   "web-developer"
-  ],
-  "media-generation": [
-   "business-kit-designer",
-   "colourist",
-   "compositor",
-   "copywriter",
-   "costing-analyst",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "quality-reviewer",
-   "social-media-manager",
-   "sound-designer"
-  ],
-  "studio-catalogue": [
-   "business-kit-designer",
-   "colourist",
-   "compositor",
-   "compositor",
-   "copywriter",
-   "creative-director",
-   "creative-director",
-   "cro-specialist",
-   "film-editor",
-   "film-editor",
-   "film-producer",
-   "film-producer",
-   "generation-specialist",
-   "generation-specialist",
-   "graphic-designer",
-   "graphic-designer",
-   "logo-designer",
-   "social-media-manager",
-   "social-media-manager",
-   "sound-designer",
-   "web-developer"
   ],
   "client-onboarding": [
    "client-onboarding"
@@ -393,280 +269,13 @@
    "marketing-strategist",
    "ppc-specialist",
    "seo-specialist",
-   "trend-analyst",
+   "social-media-manager",
    "web-developer"
   ],
   "google-data": [
    "client-onboarding",
    "marketing-analyst",
    "seo-specialist",
-   "trend-analyst"
-  ],
-  "colourist": [
-   "colourist",
-   "creative-director",
-   "quality-reviewer"
-  ],
-  "blender": [
-   "colourist",
-   "compositor",
-   "costing-analyst",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "sound-designer",
-   "web-developer"
-  ],
-  "ffmpeg": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "generation-specialist",
-   "graphic-designer",
-   "quality-reviewer",
-   "social-media-manager",
-   "sound-designer"
-  ],
-  "video-editing": [
-   "colourist",
-   "compositor",
-   "copywriter",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "graphic-designer",
-   "quality-reviewer",
-   "social-media-manager",
-   "sound-designer"
-  ],
-  "video-production": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "marketing-strategist",
-   "quality-reviewer",
-   "social-media-manager",
-   "sound-designer"
-  ],
-  "external/_blender-bridge": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-animation": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-asset-qa": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-camera-framing": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-compositing": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-core": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-export": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-geometry-nodes": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-lighting-lookdev": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-rendering": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-simulation": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "external/blender-video-editing": [
-   "colourist",
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "quality-reviewer",
-   "web-developer"
-  ],
-  "community-manager": [
-   "community-manager"
-  ],
-  "scrapecreators": [
-   "community-manager",
-   "costing-analyst",
-   "marketing-analyst",
-   "trend-analyst"
-  ],
-  "social-listening": [
-   "community-manager",
-   "gulf-reader",
-   "marketing-analyst",
-   "marketing-strategist",
-   "social-media-manager",
-   "trend-analyst"
-  ],
-  "compositor": [
-   "compositor",
-   "creative-director",
-   "quality-reviewer"
-  ],
-  "motion-design": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/_bridge": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/explainer-default": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/explainer-engaging": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/explainer-high-energy": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/lottiefiles-motion-design": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/product-launch-motion": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
-   "social-media-manager"
-  ],
-  "external/sound-effects": [
-   "compositor",
-   "creative-director",
-   "film-editor",
-   "film-producer",
-   "generation-specialist",
-   "graphic-designer",
    "social-media-manager"
   ],
   "copywriter": [
@@ -674,42 +283,100 @@
    "creative-director",
    "quality-reviewer"
   ],
+  "design-foundations": [
+   "copywriter",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "web-developer"
+  ],
   "elevenlabs": [
    "copywriter",
-   "costing-analyst",
    "creative-director",
    "film-editor",
    "generation-specialist",
-   "operations-manager",
-   "quality-reviewer",
-   "sound-designer"
-  ],
-  "costing-analyst": [
-   "costing-analyst"
-  ],
-  "gemini": [
-   "costing-analyst",
-   "creative-director",
-   "film-editor",
-   "generation-specialist",
-   "quality-reviewer"
-  ],
-  "uae-media-buying": [
-   "costing-analyst",
-   "creative-director",
-   "marketing-analyst",
-   "marketing-strategist",
-   "performance-lead",
-   "ppc-specialist"
-  ],
-  "external/risk-assessment": [
-   "costing-analyst",
    "operations-manager",
    "project-manager",
    "quality-reviewer"
   ],
+  "media-generation": [
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "logo-designer",
+   "project-manager",
+   "quality-reviewer",
+   "social-media-manager"
+  ],
+  "studio-catalogue": [
+   "copywriter",
+   "creative-director",
+   "creative-director",
+   "cro-specialist",
+   "film-editor",
+   "film-editor",
+   "film-producer",
+   "film-producer",
+   "generation-specialist",
+   "generation-specialist",
+   "graphic-designer",
+   "graphic-designer",
+   "logo-designer",
+   "social-media-manager",
+   "social-media-manager",
+   "web-developer"
+  ],
+  "video-editing": [
+   "copywriter",
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager"
+  ],
   "creative-director": [
    "creative-director"
+  ],
+  "blender": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "project-manager",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "business-kit": [
+   "creative-director",
+   "logo-designer",
+   "quality-reviewer"
+  ],
+  "colour-grading": [
+   "creative-director",
+   "film-editor",
+   "quality-reviewer"
+  ],
+  "compositing": [
+   "creative-director",
+   "film-editor",
+   "quality-reviewer"
+  ],
+  "ffmpeg": [
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "graphic-designer",
+   "quality-reviewer",
+   "social-media-manager"
   ],
   "film-editor": [
    "creative-director",
@@ -719,6 +386,13 @@
   "film-producer": [
    "creative-director",
    "film-producer",
+   "quality-reviewer"
+  ],
+  "gemini": [
+   "creative-director",
+   "film-editor",
+   "generation-specialist",
+   "project-manager",
    "quality-reviewer"
   ],
   "generation-specialist": [
@@ -736,15 +410,41 @@
    "logo-designer",
    "quality-reviewer"
   ],
+  "motion-design": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
   "social-design": [
    "creative-director",
    "graphic-designer",
    "social-media-manager"
   ],
-  "sound-designer": [
+  "sound-design": [
    "creative-director",
+   "film-editor",
+   "quality-reviewer"
+  ],
+  "uae-media-buying": [
+   "creative-director",
+   "marketing-analyst",
+   "marketing-strategist",
+   "performance-lead",
+   "ppc-specialist",
+   "project-manager"
+  ],
+  "video-production": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "marketing-strategist",
    "quality-reviewer",
-   "sound-designer"
+   "social-media-manager"
   ],
   "web-blocks": [
    "creative-director",
@@ -760,11 +460,162 @@
    "quality-reviewer",
    "web-developer"
   ],
-  "crm-email-specialist": [
-   "crm-email-specialist"
+  "external/_blender-bridge": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/_bridge": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/blender-animation": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-asset-qa": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-camera-framing": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-compositing": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-core": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-export": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-geometry-nodes": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-lighting-lookdev": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-rendering": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-simulation": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/blender-video-editing": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "quality-reviewer",
+   "web-developer"
+  ],
+  "external/explainer-default": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/explainer-engaging": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/explainer-high-energy": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/lottiefiles-motion-design": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/product-launch-motion": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "external/sound-effects": [
+   "creative-director",
+   "film-editor",
+   "film-producer",
+   "generation-specialist",
+   "graphic-designer",
+   "social-media-manager"
+  ],
+  "cro-specialist": [
+   "cro-specialist"
   ],
   "app-marketing": [
-   "crm-email-specialist",
    "cro-specialist",
    "marketing-analyst",
    "marketing-strategist",
@@ -772,7 +623,7 @@
    "ppc-specialist",
    "seo-specialist"
   ],
-  "cro-specialist": [
+  "crm-email": [
    "cro-specialist"
   ],
   "external/cro": [
@@ -782,6 +633,12 @@
   ],
   "gulf-reader": [
    "gulf-reader"
+  ],
+  "social-listening": [
+   "gulf-reader",
+   "marketing-analyst",
+   "marketing-strategist",
+   "social-media-manager"
   ],
   "managing-director": [
    "managing-director"
@@ -793,11 +650,21 @@
   "marketing-analyst": [
    "marketing-analyst"
   ],
+  "scrapecreators": [
+   "marketing-analyst",
+   "project-manager",
+   "social-media-manager"
+  ],
   "marketing-strategist": [
    "marketing-strategist"
   ],
   "operations-manager": [
    "operations-manager"
+  ],
+  "external/risk-assessment": [
+   "operations-manager",
+   "project-manager",
+   "quality-reviewer"
   ],
   "performance-lead": [
    "performance-lead"
@@ -806,6 +673,9 @@
    "ppc-specialist"
   ],
   "project-manager": [
+   "project-manager"
+  ],
+  "costing": [
    "project-manager"
   ],
   "quality-reviewer": [
@@ -817,8 +687,11 @@
   "social-media-manager": [
    "social-media-manager"
   ],
-  "trend-analyst": [
-   "trend-analyst"
+  "community": [
+   "social-media-manager"
+  ],
+  "trends": [
+   "social-media-manager"
   ]
  },
  "segments": {
@@ -836,31 +709,31 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847986
+   "bytes": 13847978
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249501
+   "bytes": 11249497
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130189
+   "bytes": 6130179
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523786
+   "bytes": 10523775
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571496
+   "bytes": 6571486
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167561
+   "bytes": 11167546
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173852
+   "bytes": 10173848
   },
   "website/order-steps": {
    "files": 61,
@@ -868,7 +741,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233892
+   "bytes": 233883
   },
   "social-content/order-steps": {
    "files": 50,
@@ -888,7 +761,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 286655
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,15 +773,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264148
+   "bytes": 265250
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212842
+   "bytes": 212766
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 225258
   },
   "website/review-bar": {
    "files": 284,
@@ -936,11 +809,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241973
+   "bytes": 241889
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205850
+   "bytes": 205774
   },
   "website/taste": {
    "files": 91,
@@ -11858,37 +11731,37 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "26ed1282e904acb5",
+     "dcc41058c511e36c",
      "rules",
      5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-created ads and auto-set targeting",
-     "6ba4b0be8ced9c7f",
+     "Pause own campaign when a stop rule trips",
+     "e2aa76d80b1179ca",
      "rules",
-     4991
+     6101
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Reminder and invitation templates.",
-     "8eb203a75545095e",
+     "Monthly scorecard to the owner.",
+     "0c43cf539997f902",
      "rules",
-     8103
+     8056
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person the held item names.",
-     "1d4be137c313951b",
+     "Performed by: the client.",
+     "a676e415b31fb4e3",
      "rules",
-     9498
+     9546
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept-pictures needs brand-guide...",
-     "3f0acaa5cf638cb8",
+     "Row: website-copy needs arabic-brand-sheet (sig...",
+     "9c6cb4d352a07791",
      "rules",
-     9426
+     9221
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
@@ -11960,7 +11833,7 @@
      "craft",
      18024
     ],
-    "skill-matrix-business-kit-designer.md": [
+    "skill-matrix-business-kit.md": [
      "Skill matrix: the business kit designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
      "69b70fe1b8db194a",
@@ -11974,21 +11847,21 @@
      "craft",
      14041
     ],
-    "skill-matrix-colourist.md": [
+    "skill-matrix-colour-grading.md": [
      "Skill matrix: the colourist",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
      "40df41268cb52ca8",
      "craft",
      22836
     ],
-    "skill-matrix-community-manager.md": [
+    "skill-matrix-community.md": [
      "Skill matrix: the community manager",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
      "bc4877871632cbb7",
      "craft",
      18375
     ],
-    "skill-matrix-compositor.md": [
+    "skill-matrix-compositing.md": [
      "Skill matrix: the compositor",
      "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
      "f325bb2d5c8c46ee",
@@ -12002,7 +11875,7 @@
      "craft",
      21726
     ],
-    "skill-matrix-costing-analyst.md": [
+    "skill-matrix-costing.md": [
      "Skill matrix: the costing analyst",
      "Version 2, 2026-12-11 (round 58 finishing pass).",
      "f4218bb2f62f3a1a",
@@ -12016,7 +11889,7 @@
      "craft",
      12371
     ],
-    "skill-matrix-crm-email-specialist.md": [
+    "skill-matrix-crm-email.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
      "87fc09345a3b4895",
@@ -12135,14 +12008,14 @@
      "craft",
      20705
     ],
-    "skill-matrix-sound-designer.md": [
+    "skill-matrix-sound-design.md": [
      "Skill matrix: the sound designer",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
      "3cd4a0be78bb2f15",
      "craft",
      20951
     ],
-    "skill-matrix-trend-analyst.md": [
+    "skill-matrix-trends.md": [
      "Skill matrix: the trend analyst",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
      "ad21193a91f0cf4d",
@@ -14724,13 +14597,13 @@
      5872
     ]
    },
-   "business-kit-designer": {
+   "business-kit": {
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "e3856ea310fc4cb4",
+     "8025bc7cda151475",
      "order-steps",
-     15426
+     15417
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -16260,13 +16133,13 @@
      9956
     ]
    },
-   "colourist": {
+   "colour-grading": {
     "SKILL.md": [
      "Colourist",
      "You grade every film the agency finishes and re...",
-     "beae8f87e31a215d",
+     "de4d54f141ab94e4",
      "craft",
-     12841
+     12846
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -16845,13 +16718,13 @@
      3606
     ]
    },
-   "community-manager": {
+   "community": {
     "SKILL.md": [
      "Community Manager",
      "You answer the client's audience for the ads ma...",
-     "2bc2aec4eb1fc4ab",
+     "835eb41642501164",
      "studies",
-     15207
+     15199
     ],
     "checklists": {
      "community-rules-review.md": [
@@ -18155,13 +18028,13 @@
      7387
     ]
    },
-   "compositor": {
+   "compositing": {
     "SKILL.md": [
      "Compositor",
      "Frames of a video: no Claude agent reads them (...",
-     "40336e41f4aeff9e",
+     "e9107dff285017f2",
      "craft",
-     13315
+     13316
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -19868,13 +19741,13 @@
      8273
     ]
    },
-   "costing-analyst": {
+   "costing": {
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "581ad1f1bc6b9185",
+     "271684e0c6fc158e",
      "craft",
-     13711
+     13703
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -21644,13 +21517,13 @@
      8205
     ]
    },
-   "crm-email-specialist": {
+   "crm-email": {
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
      "tool.** We send nothing to a client's customers...",
-     "a48e7944846b9c50",
+     "cd35219f8f395d02",
      "craft",
-     13260
+     13249
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -40604,13 +40477,13 @@
      15910
     ]
    },
-   "sound-designer": {
+   "sound-design": {
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "6747fabf83914bdd",
+     "20c00b30dcb96e24",
      "craft",
-     13677
+     13675
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -43594,13 +43467,13 @@
      5124
     ]
    },
-   "trend-analyst": {
+   "trends": {
     "SKILL.md": [
      "Trend and Culture Analyst",
      "You tell the agency what is rising in the Emira...",
-     "e4556c66911adaa7",
+     "688535ba72ef7aaf",
      "craft",
-     11865
+     11858
     ],
     "checklists": {
      "pre-handoff.md": [

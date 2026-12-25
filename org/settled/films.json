@@ -1045,7 +1045,7 @@
      ]
     },
     {
-     "dir": "skills/costing-analyst/frameworks",
+     "dir": "skills/costing/frameworks",
      "file": "deliverable-to-service-map.md",
      "line": 20,
      "says": [
@@ -1083,7 +1083,7 @@
     "ad: -16 LUFS."
    ],
    "authority": [
-    "packages/delivery-profiles common.ts; sound-designer LUD1"
+    "packages/delivery-profiles common.ts; sound-design LUD1"
    ],
    "date": "2026-12-23",
    "places": [
@@ -1099,7 +1099,7 @@
      ]
     },
     {
-     "dir": "skills/sound-designer/frameworks",
+     "dir": "skills/sound-design/frameworks",
      "file": "platform-loudness-and-sound-off.md",
      "line": 14,
      "says": [
@@ -1140,7 +1140,7 @@
    "date": "2026-12-10",
    "places": [
     {
-     "dir": "skills/sound-designer/playbooks",
+     "dir": "skills/sound-design/playbooks",
      "file": "radio-and-audio-spot.md",
      "line": 90,
      "says": [
@@ -1849,7 +1849,7 @@
      ]
     },
     {
-     "dir": "skills/sound-designer/frameworks",
+     "dir": "skills/sound-design/frameworks",
      "file": "levels-ducking-and-bands.md",
      "line": 21,
      "says": [

@@ -15,7 +15,6 @@
     "marketing-strategist": "claude-sonnet-5-6",
     "project-manager": "claude-sonnet-5-6",
     "operations-manager": "claude-sonnet-5-6",
-    "costing-analyst": "claude-sonnet-5-6",
     "creative-director": "claude-opus-5-6",
     "copywriter": "claude-sonnet-5-6",
     "graphic-designer": "claude-opus-5-6",
@@ -26,19 +25,12 @@
     "seo-specialist": "claude-sonnet-5-6",
     "ppc-specialist": "claude-sonnet-5-6",
     "cro-specialist": "claude-sonnet-5-6",
-    "crm-email-specialist": "claude-sonnet-5-6",
     "web-developer": "claude-sonnet-5-6",
     "marketing-analyst": "claude-sonnet-5-6",
     "generation-specialist": "claude-opus-5-6",
     "film-producer": "claude-sonnet-5-6",
-    "film-editor": "claude-sonnet-5-6",
-    "colourist": "claude-sonnet-5-6",
-    "sound-designer": "claude-opus-5-6",
-    "compositor": "claude-sonnet-5-6",
+    "film-editor": "claude-opus-5-6",
     "logo-designer": "claude-sonnet-5-6",
-    "business-kit-designer": "claude-sonnet-5-6",
-    "quality-reviewer": "claude-sonnet-5-6",
-    "trend-analyst": "claude-sonnet-5-6",
-    "community-manager": "claude-sonnet-5-6"
+    "quality-reviewer": "claude-sonnet-5-6"
   }
 }

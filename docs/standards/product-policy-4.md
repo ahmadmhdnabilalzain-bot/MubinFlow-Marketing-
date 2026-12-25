@@ -2,12 +2,6 @@
 
 Part 4 of 8.
 
-#### `client-reminder-templates`
-Reminder and invitation templates.
-Agent: account-manager. In product: no.
-Based on: none. From level 2.
-Must state: signed wording, recipients, limits, owner, end date.
-
 #### `owner-scorecard-release`
 Monthly scorecard to the owner.
 Agent: managing-director. In product: no.
@@ -286,3 +280,8 @@ Look through approved media not yet posted.
 Shows: preview, piece, destination, due.
 Filters: month, platform, kind.
 A piece leaves when: posted on every destination it was made for.
+
+#### `flagged`
+Performed by: the person the held item names.
+Release or refuse one held item, as the named person.
+Held by: never-automatic, platform-rule.

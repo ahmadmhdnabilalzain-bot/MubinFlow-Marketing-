@@ -13,7 +13,9 @@
       "standing": null,
       "person": null,
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "publish-post-in-released-calendar",
@@ -26,7 +28,9 @@
       "standing": "released-content-calendar",
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "publish-post-made-after-calendar-release",
@@ -39,7 +43,9 @@
       "standing": "released-content-calendar",
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "publish-post-outside-calendar",
@@ -52,7 +58,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "send-boost-brief",
@@ -65,7 +73,9 @@
       "standing": "released-paid-plan",
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "send-creator-brief",
@@ -78,7 +88,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "restart-social-after-stop",
@@ -91,7 +103,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
     },
     {
       "id": "take-down-own-post",
@@ -104,7 +118,69 @@
       "standing": null,
       "person": null,
       "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
+      "from": [
+        "skills/social-media-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "pause-own-replies",
+      "what": "Pause own replies and moderation when a stop rule trips",
+      "owner": "social-media-manager",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": [
+        "skills/community/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-reply-in-listed-classes",
+      "what": "Send a reply of a listed class",
+      "owner": "social-media-manager",
+      "kind": "public",
+      "level0": "person",
+      "level1": "standing",
+      "level2": "standing",
+      "standing": "reply-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/community/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-reply-outside-listed-classes",
+      "what": "Send a reply outside the classes",
+      "owner": "social-media-manager",
+      "kind": "public",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/community/SKILL.md"
+      ]
+    },
+    {
+      "id": "moderate-comment-in-listed-classes",
+      "what": "Hide or delete a comment of a class the rules list",
+      "owner": "social-media-manager",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "standing",
+      "level2": "standing",
+      "standing": "reply-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/community/SKILL.md"
+      ]
     }
   ]
 }

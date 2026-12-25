@@ -13,7 +13,9 @@
       "standing": null,
       "person": null,
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "run-tests-in-test-programme",
@@ -26,7 +28,9 @@
       "standing": "test-programme",
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "launch-test-outside-programme",
@@ -39,7 +43,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "send-survey-or-message",
@@ -52,7 +58,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "change-claim-price-or-legal-wording",
@@ -65,7 +73,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "spend-extra-for-tests",
@@ -78,7 +88,9 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
     },
     {
       "id": "restart-stopped-test",
@@ -91,7 +103,70 @@
       "standing": null,
       "person": "client",
       "inProduct": true,
-      "from": ["skills/cro-specialist/SKILL.md"]
+      "from": [
+        "skills/cro-specialist/SKILL.md"
+      ]
+    },
+    {
+      "id": "build-flows-and-segments-in-draft",
+      "what": "Build and test sequences and segments, score and route leads",
+      "owner": "cro-specialist",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/crm-email/SKILL.md"
+      ]
+    },
+    {
+      "id": "pause-own-sends",
+      "what": "Pause own live sends on any channel when a stop rule trips",
+      "owner": "cro-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": [
+        "skills/crm-email/SKILL.md"
+      ]
+    },
+    {
+      "id": "process-unsubscribes-and-suppression",
+      "what": "Honour an unsubscribe or do-not-contact request at once",
+      "owner": "cro-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": [
+        "skills/crm-email/SKILL.md",
+        "docs/standards/hand-offs.md"
+      ]
+    },
+    {
+      "id": "upload-audience-or-outcomes-to-ad-platform",
+      "what": "Upload an audience or outcomes to an ad platform",
+      "owner": "cro-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/crm-email/SKILL.md"
+      ]
     }
   ]
 }

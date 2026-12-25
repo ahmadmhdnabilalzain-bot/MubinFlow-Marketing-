@@ -7,7 +7,10 @@
       "stage": "onboarding",
       "inProduct": false,
       "producer": "managing-director",
-      "consumers": ["client-onboarding", "account-manager"],
+      "consumers": [
+        "client-onboarding",
+        "account-manager"
+      ],
       "reviewers": [
         "quality-reviewer"
       ],
@@ -25,7 +28,7 @@
         "operations-manager"
       ],
       "reviewers": [
-        "costing-analyst",
+        "project-manager",
         "quality-reviewer"
       ],
       "signOff": null
@@ -65,7 +68,7 @@
         "ppc-specialist",
         "seo-specialist",
         "social-media-manager",
-        "crm-email-specialist",
+        "cro-specialist",
         "operations-manager"
       ],
       "signOff": "account-manager"
@@ -107,15 +110,12 @@
         "graphic-designer",
         "social-media-manager",
         "creative-director",
-        "crm-email-specialist",
+        "cro-specialist",
         "ppc-specialist",
         "account-manager",
-        "sound-designer",
         "film-editor",
-        "community-manager",
         "generation-specialist",
         "film-producer",
-        "cro-specialist",
         "logo-designer",
         "marketing-analyst"
       ],
@@ -217,7 +217,7 @@
       "name": "Email and lifecycle assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
-      "producer": "crm-email-specialist",
+      "producer": "cro-specialist",
       "consumers": [
         "account-manager",
         "marketing-strategist"
@@ -247,13 +247,12 @@
       "producer": "marketing-strategist",
       "consumers": [
         "account-manager",
-        "trend-analyst"
+        "social-media-manager"
       ],
       "reviewers": [
         "creative-director",
         "social-media-manager",
-        "performance-lead",
-        "trend-analyst"
+        "performance-lead"
       ],
       "signOff": "managing-director",
       "approval": null
@@ -278,11 +277,10 @@
       "name": "Cost model: what the package costs to make and sell",
       "stage": "onboarding",
       "inProduct": false,
-      "producer": "costing-analyst",
+      "producer": "project-manager",
       "consumers": [
         "account-manager",
-        "managing-director",
-        "project-manager"
+        "managing-director"
       ],
       "reviewers": [
         "operations-manager"
@@ -301,7 +299,7 @@
         "seo-specialist",
         "ppc-specialist",
         "copywriter",
-        "trend-analyst"
+        "social-media-manager"
       ],
       "signOff": "account-manager"
     },
@@ -335,9 +333,7 @@
         "seo-specialist",
         "ppc-specialist",
         "cro-specialist",
-        "crm-email-specialist",
         "marketing-analyst",
-        "community-manager",
         "arabic-editor"
       ],
       "reviewers": [
@@ -385,10 +381,9 @@
         "web-developer",
         "ppc-specialist",
         "seo-specialist",
-        "crm-email-specialist",
+        "cro-specialist",
         "marketing-strategist",
         "performance-lead",
-        "cro-specialist",
         "social-media-manager"
       ],
       "signOff": "account-manager"
@@ -402,7 +397,7 @@
       "consumers": [
         "ppc-specialist",
         "seo-specialist",
-        "crm-email-specialist",
+        "cro-specialist",
         "account-manager",
         "marketing-analyst"
       ],
@@ -482,12 +477,8 @@
         "web-developer",
         "generation-specialist",
         "film-editor",
-        "sound-designer",
-        "community-manager",
-        "colourist",
         "film-producer",
-        "creative-director",
-        "business-kit-designer"
+        "logo-designer"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -519,7 +510,6 @@
         "graphic-designer",
         "generation-specialist",
         "film-editor",
-        "sound-designer",
         "film-producer",
         "social-media-manager"
       ],
@@ -537,9 +527,6 @@
         "social-media-manager",
         "film-producer",
         "film-editor",
-        "colourist",
-        "sound-designer",
-        "compositor",
         "account-manager"
       ],
       "signOff": null
@@ -566,7 +553,7 @@
         "graphic-designer",
         "social-media-manager",
         "ppc-specialist",
-        "crm-email-specialist",
+        "cro-specialist",
         "web-developer",
         "seo-specialist",
         "creative-director",
@@ -586,7 +573,7 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "crm-email-specialist",
+        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -607,11 +594,8 @@
         "social-media-manager",
         "creative-director",
         "account-manager",
-        "compositor",
-        "colourist",
-        "generation-specialist",
         "film-editor",
-        "sound-designer"
+        "generation-specialist"
       ],
       "signOff": "creative-director",
       "reviewers": []
@@ -625,9 +609,6 @@
       "consumers": [
         "film-editor",
         "graphic-designer",
-        "compositor",
-        "sound-designer",
-        "colourist",
         "web-developer"
       ],
       "reviewers": [
@@ -642,9 +623,6 @@
       "inProduct": true,
       "producer": "film-editor",
       "consumers": [
-        "colourist",
-        "sound-designer",
-        "compositor",
         "quality-reviewer"
       ],
       "signOff": "creative-director"
@@ -654,9 +632,8 @@
       "name": "Colour grade of a film, shot by shot",
       "stage": "production",
       "inProduct": true,
-      "producer": "colourist",
+      "producer": "film-editor",
       "consumers": [
-        "film-editor",
         "quality-reviewer"
       ],
       "signOff": null
@@ -666,9 +643,8 @@
       "name": "Voice, effects, music and mix of a film",
       "stage": "production",
       "inProduct": true,
-      "producer": "sound-designer",
+      "producer": "film-editor",
       "consumers": [
-        "film-editor",
         "quality-reviewer"
       ],
       "signOff": null
@@ -678,9 +654,8 @@
       "name": "Composite work on the shots of a film that need it",
       "stage": "production",
       "inProduct": true,
-      "producer": "compositor",
+      "producer": "film-editor",
       "consumers": [
-        "film-editor",
         "quality-reviewer"
       ],
       "signOff": null
@@ -694,7 +669,7 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "crm-email-specialist",
+        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -726,9 +701,8 @@
       "name": "Weekly watch of what is rising, with fit and risk",
       "stage": "execution",
       "inProduct": true,
-      "producer": "trend-analyst",
+      "producer": "social-media-manager",
       "consumers": [
-        "social-media-manager",
         "creative-director",
         "copywriter"
       ],
@@ -759,7 +733,7 @@
       "name": "Community response rules and escalation paths",
       "stage": "execution",
       "inProduct": true,
-      "producer": "community-manager",
+      "producer": "social-media-manager",
       "consumers": [
         "account-manager"
       ],
@@ -784,11 +758,10 @@
       "name": "Log of community replies and escalations",
       "stage": "execution",
       "inProduct": true,
-      "producer": "community-manager",
+      "producer": "social-media-manager",
       "consumers": [
         "account-manager",
-        "marketing-analyst",
-        "social-media-manager"
+        "marketing-analyst"
       ],
       "reviewers": [
         "quality-reviewer",
@@ -882,7 +855,6 @@
       "consumers": [
         "web-developer",
         "ppc-specialist",
-        "crm-email-specialist",
         "marketing-analyst",
         "copywriter",
         "graphic-designer"
@@ -981,7 +953,7 @@
       "reviewers": [
         "marketing-strategist"
       ],
-      "signOff": "creative-director"
+      "signOff": "managing-director"
     },
     {
       "id": "concept-cards",
@@ -1084,8 +1056,15 @@
       "stage": "production",
       "inProduct": true,
       "producer": "graphic-designer",
-      "consumers": ["web-developer", "creative-director", "copywriter"],
-      "reviewers": ["quality-reviewer", "cro-specialist"],
+      "consumers": [
+        "web-developer",
+        "creative-director",
+        "copywriter"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "cro-specialist"
+      ],
       "signOff": "creative-director"
     },
     {
@@ -1180,7 +1159,7 @@
       "name": "Lifecycle flows, segments and lead scoring",
       "stage": "execution",
       "inProduct": true,
-      "producer": "crm-email-specialist",
+      "producer": "cro-specialist",
       "consumers": [
         "copywriter",
         "graphic-designer",
@@ -1198,7 +1177,6 @@
         "seo-specialist",
         "ppc-specialist",
         "cro-specialist",
-        "crm-email-specialist",
         "account-manager",
         "project-manager",
         "web-developer"
@@ -1302,7 +1280,7 @@
       "name": "Monthly email, CRM and WhatsApp performance report",
       "stage": "reporting",
       "inProduct": true,
-      "producer": "crm-email-specialist",
+      "producer": "cro-specialist",
       "consumers": [
         "marketing-analyst",
         "performance-lead"
@@ -1400,7 +1378,6 @@
       "consumers": [
         "managing-director",
         "project-manager",
-        "costing-analyst",
         "account-manager"
       ],
       "reviewers": [
@@ -1442,7 +1419,6 @@
       "consumers": [
         "account-manager",
         "operations-manager",
-        "costing-analyst",
         "logo-designer"
       ],
       "signOff": "account-manager",
@@ -1490,8 +1466,7 @@
       "producer": "logo-designer",
       "consumers": [
         "creative-director",
-        "graphic-designer",
-        "business-kit-designer"
+        "graphic-designer"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -1505,7 +1480,7 @@
       "name": "Business kit: cards, letterhead and printed items",
       "stage": "production",
       "inProduct": true,
-      "producer": "business-kit-designer",
+      "producer": "logo-designer",
       "consumers": [
         "account-manager",
         "graphic-designer"

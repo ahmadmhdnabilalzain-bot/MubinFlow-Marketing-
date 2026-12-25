@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KEBAB } from './util.mjs';
+import { packsOf } from './held-packs.mjs';
 
 // approval.when value -> key in org.json "rules".
 export const WHEN_TO_RULE = { major: 'majorStrategy' };
@@ -64,7 +65,8 @@ export function checkTemplates(arts, org, packs) {
   const out = [];
   for (const ag of org.agents) {
     const made = arts.filter((a) => a.producer === ag.id).map((a) => a.id);
-    const have = list(packs[ag.id]?.templates);
+    const have = packsOf(packs, ag.id)
+      .flatMap((p) => list(packs[p]?.templates));
     for (const t of made.filter((x) => !have.includes(x))) {
       out.push(`packs ${ag.id}: template ${t} is missing`);
     }
