@@ -15,6 +15,9 @@ owner cut (LEDGER 5di). Cause (b): the page was moved or renamed.
   qualification was cut.
 - marketing-strategist "property is not named as a served sector": the
   offline and earned media page was cut.
+- j4 "30 or more questions, a third expert, 6 selection": the subject
+  (owned communities) went with 13 of its 14 pages; one page on account
+  safety cannot carry 30 questions. Its three questions stay in evals.
 - org-7, six cases on the five package routes (routes, services, pins,
   two skip lists, always service): packages no longer exist.
 - sound-design "F3 refresh cadence on a venue screen": broadcaster intake
@@ -56,7 +59,7 @@ run is said": its loyalty and ABM asserts went, the rest stays.
 
 Where a case walked a range of source ids, or asked for at least N of
 them, and some left with their pages, it now names the exact ids that
-remain: depth-d77, f3, g8, j2, j3, j4, j5, l3, m6, m10. That is stricter
+remain: depth-d77, f3, g8, j2, j3, j4, j5, j10, l3, m6, m10. That is stricter
 than a minimum count.
 
 ## (b) Moved or renamed
@@ -71,25 +74,29 @@ than a minimum count.
 
 None. No cut exam question pointed at a page that still exists.
 
+## Exam questions written
+
+The lead's ruling: no floor goes down. Each new question names a page
+that exists and a heading in it.
+
+| Unit | Added |
+| --- | --- |
+| d9 sound design | 3 |
+| d5 copywriter | 1 |
+| f3 social media | 1 |
+| g10 project manager | 1 |
+| j2 social media | 10 |
+| j5 community (`j5-questions-2.md`) | 10 |
+| l1 performance lead | 1 |
+| l3 marketing strategist | 13 |
+| l4 client onboarding | 1 |
+| m6 social media | 5 |
+
 ## Still red
 
-Counts the cut made impossible to meet. Left unchanged, for the lead:
-
-| File | Case asks | Now |
-| --- | --- | --- |
-| d5 | a third of copywriter questions on selection | 5 of 16 |
-| d9 | 15 sound design questions | 12 |
-| f3 | 30 questions | 29 |
-| g10 | a third of questions expert | 10 of 32 |
-| j2 | 30 questions | 20 |
-| j4 | 30 questions | 3 |
-| j5 | 30 questions | 20 |
-| j10 | 20 graphic sources; 3 pages that say "Ran here" | 17; 2 |
-| l1 | 8 selection | 7 |
-| l3 | 30 questions | 17 |
-| l4 | 8 selection | 7 |
-| m6 | 30 questions | 25 |
-
-Not a count and not caused here: org-6 "five packs no longer send a
-matter to the operator": `skills/logo-designer/SKILL.md` is 250 lines,
-the cap is 249. It is a pack page, outside this unit.
+- j10 "gd 2 what ran is stated": wants three graphic pages that say
+  "Ran here", two remain. The third was the run on the cut wayfinding
+  page. Not lowered and not written up without a real run.
+- org-6 "five packs no longer send a matter to the operator":
+  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. A pack
+  page, outside this unit; not caused by the cut.

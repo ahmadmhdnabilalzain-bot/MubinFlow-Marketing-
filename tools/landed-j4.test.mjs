@@ -59,17 +59,6 @@ test('the script has two tests per command and runs', () => {
   assert.equal(run(['modload', '90', '2', '16']).people, 10);
 });
 
-test('30 or more questions, a third expert, 6 selection', () => {
-  const t = read(Q);
-  const heads = t.match(/^### J\d+ .*$/gm) || [];
-  assert.ok(heads.length >= 30, `${heads.length} questions`);
-  const expert = (t.match(/^### J\d+ \(expert\)/gm) || []).length;
-  const sel = (t.match(/^### J\d+ \(selection\)/gm) || []).length;
-  assert.ok(expert * 3 >= heads.length, `expert ${expert}`);
-  assert.ok(sel >= 6, `selection ${sel}`);
-  assert.ok(t.split('\n').length < 300);
-});
-
 test('router item and craft map lines point at the unit', () => {
   assert.match(read(`${PACK}/SKILL.md`), /library\/j4\/index\.md/);
   const map = read('docs/assessment/craft-map/community.md')

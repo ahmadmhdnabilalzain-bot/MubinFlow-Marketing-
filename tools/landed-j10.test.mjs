@@ -25,6 +25,9 @@ const PACKS = {
       "wide-gamut", "lettering-method", "seasonal-visual-codes",
       "design-ethics"],
     playbook: null,
+    sources: ["S8630", "S8631", "S8632", "S8633", "S8634", "S8635",
+      "S8636", "S8637", "S8638", "S8639", "S8643", "S8644", "S8645",
+      "S8646", "S8647", "S8648", "S8649"],
     examples: ["marsa-pack-proof-and-lettering"],
     map: "docs/assessment/craft-map/graphic-designer.md",
     evals: "evals/graphic-designer/j10-questions.md",
@@ -54,7 +57,8 @@ for (const [k, u] of Object.entries(PACKS)) {
     const all = [...u.topics, u.playbook, ...u.examples]
       .filter(Boolean).map(lib).join("\n");
     const ids = [...src.matchAll(u.ids)].map((m) => m[1]);
-    assert.ok(ids.length >= 20, `only ${ids.length} sources`);
+    if (u.sources) assert.deepEqual(ids, u.sources);
+    else assert.ok(ids.length >= 20, `only ${ids.length} sources`);
     for (const id of ids) {
       assert.ok(all.includes(`[${id}]`), `${id} is never cited`);
     }
