@@ -93,7 +93,7 @@ async function senior(p) {
         : { verdict: 'return', reasons: ['the Arabic caption is missing'] };
   };
   const r = await approve({ artifact: 'copy-deliverable', matrix, agents,
-    ask, now: () => new Date(now).toISOString() });
+    ask, now: () => new Date(now).toISOString(), order: JOB });
   say(`${stamp()} senior seat ${r.by} on ${p.id}: ${r.status}`
     + (r.status === 'held' ? ' (sent back)' : ''));
   return r.status === 'signed-off' ? { ok: true }

@@ -97,7 +97,8 @@ function currentRoute(st) {
 
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
-export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
+export function makers({ st, ask, seatAsk, readBack, profile, symbols,
+  job }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -166,7 +167,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
     gates: async () => gates(st, readBack),
     // a ruling on the kit: the designer changes the route and builds again
     async approve() {
-      return approveKit(st, seatAsk, async (_artifact, why) => {
+      return approveKit({ st, seatAsk, job }, async (_artifact, why) => {
         const r = await adjustRoute(st, ask, 'ruling.txt', why,
           await withRivals(symbols, st.dir));
         const k = r.ok ? await this.kit() : r;
@@ -266,10 +267,10 @@ async function gates(st, readBack) {
 const kitMark = (st) => listKit(st.dir).map((f) => [f.path,
   createHash('sha256').update(f.bytes).digest('hex')]);
 
-async function approveKit(st, seatAsk, rework) {
+async function approveKit({ st, seatAsk, job }, rework) {
   const talks = st.get('talks.json', []);
   const r = await approve({ artifact: 'business-kit',
-    matrix: loadApprovals(ROOT), agents: AGENTS,
+    matrix: loadApprovals(ROOT), agents: AGENTS, order: job,
     // the seat sees the sheet and the applications, as pictures
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),

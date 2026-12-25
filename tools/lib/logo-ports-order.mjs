@@ -109,7 +109,7 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const { talks, save } = talksAt(at);
   fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
-    talks, save,
+    talks, save, order: gateJob(job),
     generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
@@ -137,7 +137,7 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   if (signed) signBrief(jobDir, job, signed);
   const orderFile = orderFileOf(dir, brief, sheet);
   return { brief: briefWriter({ dir, job, orderFile,
-    facts: { brief, sheet } }),
+    facts: { brief, sheet } }), job: id,
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
