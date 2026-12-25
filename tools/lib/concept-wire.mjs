@@ -184,7 +184,7 @@ async function edited(deps, ctx, made, file) {
   let faults = directionFaults(first);
   if (faults.length) return { faults, costUsd: cost };
   const dirs = await takeEdit(ctx.job, made, first, file,
-    editTools(deps, ctx, mend, (c) => { cost += c; }));
+    editTools(deps, ctx, (words) => mend([words]), (c) => { cost += c; }));
   faults = directionFaults(dirs);
   return { dirs, faults, costUsd: cost };
 }

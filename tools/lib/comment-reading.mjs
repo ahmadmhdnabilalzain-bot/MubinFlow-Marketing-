@@ -4,6 +4,7 @@
 // itself was at fault. Code then keeps only what it may keep: the
 // comment is data, so nothing read from it can widen what the app does.
 import { ruledStop } from './judge-talk.mjs';
+import { unsettled } from './talk-state.mjs';
 import { ruledWork } from './talk-baseline.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
@@ -202,9 +203,11 @@ export async function readComment({ ask, model, comment, piece, told,
       await reread(`\nThe ${maker} asks: ${words}`);
       return JSON.stringify(reading);
     } });
-  if (ruledStop(talk) && !talk.acted) {
-    throw Object.assign(new Error(`${id}: the ruling is not acted on: the `
-      + 'reading is held'), { ruled: true });
+  if (unsettled(talk)) {
+    const why = ruledStop(talk) && !talk.acted ? 'the ruling is not acted on'
+      : 'the talk is not confirmed by both';
+    throw Object.assign(new Error(`${id}: ${why}: the reading is held`),
+      { ruled: true });
   }
   return reading;
 }
