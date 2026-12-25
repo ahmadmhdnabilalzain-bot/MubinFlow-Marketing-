@@ -126,7 +126,10 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
 
 /** Why a made piece is not what its kind names, or ''. */
 export function kindFault(p) {
-  if (p.kind !== 'carousel' || p.files.length > 2) return '';
+  // the drawn record counts the frames: the files cannot, as a cover
+  // in two languages is two files too
+  const frames = p.design?.slides ?? p.design?.frames ?? 0;
+  if (p.kind !== 'carousel' || frames > 1) return '';
   const why = p.design?.skipped?.join('; ') ?? 'no design.slides';
   return `the carousel was not made as slides: ${why}`;
 }

@@ -6,7 +6,7 @@ import { deliveredFault } from "../src/social-mix-delivered";
 
 const post = { kind: "post" as const, files: ["p.png"] };
 const carousel = { kind: "carousel" as const,
-  files: ["1.png", "2.png", "3.png"] };
+  files: ["1.png", "2.png", "3.png"], design: { slides: 3 } };
 const motion = { kind: "reel" as const, files: ["m.mp4"],
   film: { file: "m.mp4", uses: { component: "headline" } } };
 const cine = { kind: "reel" as const, files: ["c.mp4"],
@@ -19,6 +19,22 @@ describe("the mix at delivery", () => {
       .toBeNull();
   });
 
+  // a set may be a cover and one slide (design spec: one to nine)
+  it("counts a one-slide carousel in one language", () => {
+    const one = { ...carousel, files: ["p.png", "p-2.png"],
+      design: { slides: 2 } };
+    expect(deliveredFault([post, one, motion, cine], mix)).toBeNull();
+    const laid = { ...one, design: { frames: 2 } };
+    expect(deliveredFault([post, laid, motion, cine], mix)).toBeNull();
+  });
+
+  it("does not count two language covers as a carousel", () => {
+    const covers = { ...carousel, files: ["p.png", "p-ar.png"],
+      design: { family: "monolith" } };
+    expect(deliveredFault([post, covers, motion, cine], mix))
+      .toContain("0 carousel");
+  });
+
   it("refuses another mix, saying what is bought and made", () => {
     expect(deliveredFault([post, post, post, post], mix)).toBe(
       "bought 1 static, 1 carousel, 1 motion, 1 cinematic; "
@@ -26,7 +42,7 @@ describe("the mix at delivery", () => {
   });
 
   it("does not count a label over what the piece holds", () => {
-    const labelled = [post, { ...carousel, files: ["1.png"],
+    const labelled = [post, { ...carousel, design: {}, files: ["1.png"],
       form: "carousel" as const }, { ...post, kind: "reel" as const,
       form: "motion" as const }, cine];
     expect(deliveredFault(labelled, mix))
