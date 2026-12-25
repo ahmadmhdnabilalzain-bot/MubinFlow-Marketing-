@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"008e17949c",
+   "hash":"h008e17949c",
    "tags":[
    "read","video","client","consent","scripts","captions","planning",
    "editing"
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "accessibility.md",
-   "hash":"9152128f4a",
+   "hash":"h9152128f4a",
    "tags":[
    "flashes","text","captions","screen","audio","white","video",
    "description"
@@ -31,7 +31,7 @@
   ]},
   {"file":
    "ai-video.md",
-   "hash":"1010c1f97a",
+   "hash":"h1010c1f97a",
    "tags":[
    "real","voice","client","compliance","content","checked","tools",
    "arabic"
@@ -47,7 +47,7 @@
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"bb7ab20f29",
+   "hash":"hbb7ab20f29",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[
@@ -66,7 +66,7 @@
   ]},
   {"file":
    "captions.md",
-   "hash":"c486e88627",
+   "hash":"hc486e88627",
    "tags":[
    "lines","arabic","captions","language","text","second","characters",
    "file"
@@ -83,7 +83,7 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"bb128e84a4",
+   "hash":"hbb128e84a4",
    "tags":[
    "focus","light","judgment","frame","aperture",
    "camera-movement-and-lens","shutter","depth"
@@ -100,7 +100,7 @@
   ]},
   {"file":
    "capture-sound-and-voice.md",
-   "hash":"4608e5c293",
+   "hash":"h4608e5c293",
    "tags":[
    "room","voice","recorded","microphone","words","levels","mouth",
    "quiet"
@@ -118,7 +118,7 @@
   ]},
   {"file":
    "continuity.md",
-   "hash":"8fafa2da30",
+   "hash":"h8fafa2da30",
    "tags":[
    "shots","sheet","generated","screens","direction","product","stills",
    "time"
@@ -133,7 +133,7 @@
   ]},
   {"file":
    "decision-frameworks.md",
-   "hash":"57a49c44a6",
+   "hash":"h57a49c44a6",
    "tags":[
    "hook","second","first","beats","viewer","problem","questions",
    "length"
@@ -149,7 +149,7 @@
   ]},
   {"file":
    "editing.md",
-   "hash":"8365afb642",
+   "hash":"h8365afb642",
    "tags":[
    "edit","list","video-editing","clips","phone","check","client","frame"
   ],"sections":[
@@ -161,7 +161,7 @@
   ]},
   {"file":
    "finding-the-idea.md",
-   "hash":"ed781b4eaf",
+   "hash":"hed781b4eaf",
    "tags":[
    "claim","fails","works","methods","idea","client","example","viewer"
   ],"sections":[
@@ -184,7 +184,7 @@
   ]},
   {"file":
    "format-methods-campaigns.md",
-   "hash":"192bf43fb9",
+   "hash":"h192bf43fb9",
    "tags":[
    "agent","products","person","steps","list","client","colour","still"
   ],"sections":[
@@ -200,7 +200,7 @@
   ]},
   {"file":
    "format-methods-stories.md",
-   "hash":"57ae8d749f",
+   "hash":"h57ae8d749f",
    "tags":[
    "agent","person","customer","steps","client","list","stories",
    "transcript"
@@ -215,7 +215,7 @@
   ]},
   {"file":
    "formats-and-trends.md",
-   "hash":"df6b501d87",
+   "hash":"hdf6b501d87",
    "tags":[
    "trends","formats","good","date","sectors","weeks","check","judgment"
   ],"sections":[
@@ -230,7 +230,7 @@
   ]},
   {"file":
    "framing-composition.md",
-   "hash":"425683f79d",
+   "hash":"h425683f79d",
    "tags":[
    "frame","person","shot","subject","judgment","wide","phone","close"
   ],"sections":[
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "light-numbers.md",
-   "hash":"36a63e006a",
+   "hash":"h36a63e006a",
    "tags":[
    "light","stops","degrees","brightness","distance","month","never",
    "height"
@@ -263,7 +263,7 @@
   ]},
   {"file":
    "light.md",
-   "hash":"b36875bc1c",
+   "hash":"hb36875bc1c",
    "tags":[
    "light","face","white","lamp","window","side","judgment","phone"
   ],"sections":[
@@ -282,7 +282,7 @@
   ]},
   {"file":
    "music-and-sound.md",
-   "hash":"6968a0e49f",
+   "hash":"h6968a0e49f",
    "tags":[
    "music","licence","sound","track","library","account","business",
    "cleared"
@@ -299,7 +299,7 @@
   ]},
   {"file":
    "performance-creative.md",
-   "hash":"87cd1ee7dd",
+   "hash":"h87cd1ee7dd",
    "tags":[
    "concepts","hook","judgment","creative","read","shooting","testing",
    "first"
@@ -322,7 +322,7 @@
   ]},
   {"file":
    "permits-and-consent.md",
-   "hash":"cfcc1d1526",
+   "hash":"hcfcc1d1526",
    "tags":[
    "consent","compliance","people","file","form","brands","footage",
    "pictures"
@@ -336,7 +336,7 @@
   ]},
   {"file":
    "phone-shooting.md",
-   "hash":"2bd99446fe",
+   "hash":"h2bd99446fe",
    "tags":[
    "judgment","edit","phone","camera","films","focus","subject","clips"
   ],"sections":[
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "photography.md",
-   "hash":"5841e4e770",
+   "hash":"h5841e4e770",
    "tags":[
    "light","shoot","judgment","products","colour","consent","food",
    "skill"
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "plan-scoring.md",
-   "hash":"f7a42621b6",
+   "hash":"hf7a42621b6",
    "tags":[
    "line","plan","frame","cost","hook","client","scoring","change"
   ],"sections":[
@@ -389,7 +389,7 @@
   ]},
   {"file":
    "preproduction.md",
-   "hash":"ac7e97833b",
+   "hash":"hac7e97833b",
    "tags":[
    "script","location","call","shot","done","list","line","needs"
   ],"sections":[
@@ -403,7 +403,7 @@
   ]},
   {"file":
    "production-design.md",
-   "hash":"fc15b46e89",
+   "hash":"hfc15b46e89",
    "tags":[
    "lighting","reflections","clean","still","production","background",
    "check","black"
@@ -421,7 +421,7 @@
   ]},
   {"file":
    "programmatic-video.md",
-   "hash":"58c0cb48b3",
+   "hash":"h58c0cb48b3",
    "tags":[
    "render","check","video","client","files","template","arabic","data"
   ],"sections":[
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "quality-checklist.md",
-   "hash":"b5c8bc07cd",
+   "hash":"hb5c8bc07cd",
    "tags":[
    "client","file","checked","written","captions","claims","fails","line"
   ],"sections":[
@@ -454,7 +454,7 @@
   ]},
   {"file":
    "repurposing.md",
-   "hash":"a587eae787",
+   "hash":"ha587eae787",
    "tags":[
    "clip","video","posts","hook","caption","check","line","point"
   ],"sections":[
@@ -468,7 +468,7 @@
   ]},
   {"file":
    "script-formats.md",
-   "hash":"f4b8d97e28",
+   "hash":"hf4b8d97e28",
    "tags":[
    "example","steps","fits","action","first","scene","date","line"
   ],"sections":[
@@ -490,7 +490,7 @@
   ]},
   {"file":
    "software-demos.md",
-   "hash":"84ce3dd6fa",
+   "hash":"h84ce3dd6fa",
    "tags":[
    "screen","real","frame","product","steps","capture","customer",
    "feature"
@@ -515,7 +515,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"12cc93b498",
+   "hash":"h12cc93b498",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "help"
@@ -581,7 +581,7 @@
   ]},
   {"file":
    "story-craft.md",
-   "hash":"b39914ac58",
+   "hash":"hb39914ac58",
    "tags":[
    "frame","viewer","line","pay-off","date","reveal","stakes","story"
   ],"sections":[
@@ -601,7 +601,7 @@
   ]},
   {"file":
    "storyboards-and-shot-lists.md",
-   "hash":"add847318e",
+   "hash":"hadd847318e",
    "tags":[
    "frame","shot","light","words","seconds","lines","order","framing"
   ],"sections":[
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"41749756e0",
+   "hash":"h41749756e0",
    "tags":[
    "hook","second","first","action","line","video","pay-off","beats"
   ],"sections":[
@@ -638,7 +638,7 @@
   ]},
   {"file":
    "talking-head.md",
-   "hash":"79d00818e3",
+   "hash":"h79d00818e3",
    "tags":[
    "person","check","captions","language","speaks","client","dates",
    "expert"
@@ -654,7 +654,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"c51e1881d7",
+   "hash":"hc51e1881d7",
    "tags":[
    "video","light","second","choice","shoot","options","senior",
    "situation"

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"78b712c5d9",
+   "hash":"h78b712c5d9",
    "tags":[
    "reading","test","event","reports","tracking","intervals","rate",
    "reached"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "attribution.md",
-   "hash":"d57d7e5ffa",
+   "hash":"hd57d7e5ffa",
    "tags":[
    "windows","click","platform","conversion","models","view","claims",
    "days"
@@ -40,7 +40,7 @@
   ]},
   {"file":
    "benchmarks.md",
-   "hash":"893455fe91",
+   "hash":"h893455fe91",
    "tags":[
    "benchmarks","weeks","baseline","date","definition","client","lines",
    "range"
@@ -60,7 +60,7 @@
   ]},
   {"file":
    "choosing-a-method.md",
-   "hash":"66f6dcb477",
+   "hash":"h66f6dcb477",
    "tags":[
    "test","lift","tools","model","attribution","channels","data","four"
   ],"sections":[
@@ -74,7 +74,7 @@
   ]},
   {"file":
    "clean-rooms-and-tag-gateway.md",
-   "hash":"e2186ded32",
+   "hash":"he2186ded32",
    "tags":[
    "data","rooms","google","gateway","clean","path","client","rules"
   ],"sections":[
@@ -87,7 +87,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"66867137a0",
+   "hash":"h66867137a0",
    "tags":[
    "consent","tracking","data","identifiers","judgment","page","banners",
    "browser"
@@ -103,7 +103,7 @@
   ]},
   {"file":
    "data-quality-checklist.md",
-   "hash":"6408905e53",
+   "hash":"h6408905e53",
    "tags":[
    "percent","order","counts","platform","event","rule","basis","report"
   ],"sections":[
@@ -123,7 +123,7 @@
   ]},
   {"file":
    "event-limits.md",
-   "hash":"75bd2e1b76",
+   "hash":"h75bd2e1b76",
    "tags":[
    "event","names","limits","pages","parameters","characters","report",
    "property"
@@ -140,7 +140,7 @@
   ]},
   {"file":
    "event-taxonomy.md",
-   "hash":"d20ef05484",
+   "hash":"hd20ef05484",
    "tags":[
    "event","lead","value","item","custom","name","parameters","booking"
   ],"sections":[
@@ -158,7 +158,7 @@
   ]},
   {"file":
    "first-party-data-stack.md",
-   "hash":"0b9415a519",
+   "hash":"h0b9415a519",
    "tags":[
    "data","lists","customer","events","google","lines","match","records"
   ],"sections":[
@@ -180,7 +180,7 @@
   ]},
   {"file":
    "funnel-metrics.md",
-   "hash":"3fa65284bb",
+   "hash":"h3fa65284bb",
    "tags":[
    "rate","metrics","leads","cost","funnel","steps","pages","campaign"
   ],"sections":[
@@ -195,7 +195,7 @@
   ]},
   {"file":
    "ga4-attribution-settings.md",
-   "hash":"d8b40a888f",
+   "hash":"hd8b40a888f",
    "tags":[
    "counting","google","conversion","days","windows","defaults","paid",
    "settings"
@@ -207,7 +207,7 @@
   ]},
   {"file":
    "ga4-bigquery-and-api.md",
-   "hash":"bd8adb9751",
+   "hash":"hbd8adb9751",
    "tags":[
    "events","export","daily","link","property","hourly","limits","users"
   ],"sections":[
@@ -229,7 +229,7 @@
   ]},
   {"file":
    "ga4-conversions-audiences.md",
-   "hash":"833e5fd9d6",
+   "hash":"h833e5fd9d6",
    "tags":[
    "events","count","conversions","google","audience","custom","name",
    "audiences"
@@ -248,7 +248,7 @@
   ]},
   {"file":
    "ga4-data-settings.md",
-   "hash":"9f128ffdc3",
+   "hash":"h9f128ffdc3",
    "tags":[
    "data","event","months","reporting","attribution","settings","google",
    "properties"
@@ -269,7 +269,7 @@
   ]},
   {"file":
    "ga4-default-channel-group.md",
-   "hash":"1eb8277321",
+   "hash":"h1eb8277321",
    "tags":[
    "paid","medium","shopping","channel","campaign","s31400","source",
    "lists"
@@ -283,7 +283,7 @@
   ]},
   {"file":
    "ga4-import-and-dedup.md",
-   "hash":"e44247bb4a",
+   "hash":"he44247bb4a",
    "tags":[
    "data","import","events","report","uploads","shows","cost","custom"
   ],"sections":[
@@ -295,7 +295,7 @@
   ]},
   {"file":
    "ga4-property-setup.md",
-   "hash":"0b47887053",
+   "hash":"h0b47887053",
    "tags":[
    "form","event","data","filters","property","pages","stream","s4103"
   ],"sections":[
@@ -311,7 +311,7 @@
   ]},
   {"file":
    "ga4-recommended-events.md",
-   "hash":"6997f50dfe",
+   "hash":"h6997f50dfe",
    "tags":[
    "events","lead","page","item","generate","recommended","names","value"
   ],"sections":[
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "google-ads-adjustments.md",
-   "hash":"de0ad8a463",
+   "hash":"hde0ad8a463",
    "tags":[
    "conversion","retract","adjustment","s39205","order","time",
    "restatement","s39203"
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "google-ads-conversion-upload.md",
-   "hash":"f94caa4560",
+   "hash":"hf94caa4560",
    "tags":[
    "conversion","data","s31407","manager","upload","click","google",
    "events"
@@ -353,7 +353,7 @@
   ]},
   {"file":
    "google-ads-upload-errors.md",
-   "hash":"807926cadb",
+   "hash":"h807926cadb",
    "tags":[
    "click","data","upload","conversion","action","events","hours",
    "errors"
@@ -367,7 +367,7 @@
   ]},
   {"file":
    "gtm-consent-mode.md",
-   "hash":"76ad813e21",
+   "hash":"h76ad813e21",
    "tags":[
    "consent","default","pages","tags","google","denied","storage",
    "update"
@@ -390,7 +390,7 @@
   ]},
   {"file":
    "gtm-debugging.md",
-   "hash":"484642ebed",
+   "hash":"h484642ebed",
    "tags":[
    "event","debugview","pages","preview","debugging","layers","mode",
    "checks"
@@ -410,7 +410,7 @@
   ]},
   {"file":
    "gtm-server-side.md",
-   "hash":"1665f97f29",
+   "hash":"h1665f97f29",
    "tags":[
    "server","event","client","tagging","preview","container","google",
    "bill"
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "gtm-web-container.md",
-   "hash":"16d02ffd8b",
+   "hash":"h16d02ffd8b",
    "tags":[
    "event","page","triggers","google","container","judgment","tags",
    "versions"
@@ -452,7 +452,7 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"b5f41ee29f",
+   "hash":"hb5f41ee29f",
    "tags":[
    "test","conversions","lift","control","incremental","spend","study",
    "group"
@@ -470,7 +470,7 @@
   ]},
   {"file":
    "intervals.md",
-   "hash":"851aa8de0c",
+   "hash":"h851aa8de0c",
    "tags":[
    "intervals","percent","break-even","counts","gives","people","sample",
    "case"
@@ -488,7 +488,7 @@
   ]},
   {"file":
    "kpi-cost-revenue-retention.md",
-   "hash":"9fbccc7fa6",
+   "hash":"h9fbccc7fa6",
    "tags":[
    "cost","rate","spend","order","revenue","customer","lead","window"
   ],"sections":[
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "kpi-reach-engagement.md",
-   "hash":"79b890bc5e",
+   "hash":"h79b890bc5e",
    "tags":[
    "views","reach","impressions","post","engagement","rate","counts",
    "page"
@@ -528,7 +528,7 @@
   ]},
   {"file":
    "kpi-traffic-conversion.md",
-   "hash":"11f1b549a2",
+   "hash":"h11f1b549a2",
    "tags":[
    "rate","conversion","sessions","page","clicks","lead","event",
    "engagement"
@@ -549,7 +549,7 @@
   ]},
   {"file":
    "lead-source-in-crm.md",
-   "hash":"4cf3573de0",
+   "hash":"h4cf3573de0",
    "tags":[
    "source","campaign","fields","first","link","referral","forms",
    "google"
@@ -565,7 +565,7 @@
   ]},
   {"file":
    "lift-and-reach-metrics.md",
-   "hash":"8627557a51",
+   "hash":"h8627557a51",
    "tags":[
    "conversion","lift","incremental","reach","studies","calibration",
    "metric","unique"
@@ -581,7 +581,7 @@
   ]},
   {"file":
    "ltv-and-cac-uncertainty.md",
-   "hash":"7fe26a9db3",
+   "hash":"h7fe26a9db3",
    "tags":[
    "monthly","customers","percent","spend","churn","cost","cohorts",
    "discounting"
@@ -599,7 +599,7 @@
   ]},
   {"file":
    "naming-conventions.md",
-   "hash":"f952d70624",
+   "hash":"hf952d70624",
    "tags":[
    "names","campaigns","fields","lines","list","client","creative",
    "pattern"
@@ -619,7 +619,7 @@
   ]},
   {"file":
    "offline-events-to-ga4.md",
-   "hash":"2eb654fbe4",
+   "hash":"h2eb654fbe4",
    "tags":[
    "events","upload","hours","session","time","conversion","data","days"
   ],"sections":[
@@ -632,7 +632,7 @@
   ]},
   {"file":
    "panel-traffic-estimates.md",
-   "hash":"77061957dd",
+   "hash":"h77061957dd",
    "tags":[
    "data","sites","panel","page","read","client's","judgment","numbers"
   ],"sections":[
@@ -646,7 +646,7 @@
   ]},
   {"file":
    "platform-vs-analytics-counts.md",
-   "hash":"547e84136f",
+   "hash":"h547e84136f",
    "tags":[
    "conversions","events","view","engaged","google","windows","reports",
    "settings"
@@ -657,7 +657,7 @@
   ]},
   {"file":
    "reading-method-results.md",
-   "hash":"38b9fce7c7",
+   "hash":"h38b9fce7c7",
    "tags":[
    "lift","reading","interval","model","test","conversion","channel",
    "returns"
@@ -675,7 +675,7 @@
   ]},
   {"file":
    "reading-test-data.md",
-   "hash":"945dc654ab",
+   "hash":"h945dc654ab",
    "tags":[
    "first","percent","test","split","reading","result","arms","metrics"
   ],"sections":[
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "reconciling-reports.md",
-   "hash":"f758a15521",
+   "hash":"hf758a15521",
    "tags":[
    "reach","platform","same","campaign","reports","across","numbers",
    "setting"
@@ -706,7 +706,7 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"b869ea67a6",
+   "hash":"hb869ea67a6",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
    "client"
@@ -722,7 +722,7 @@
   ]},
   {"file":
    "reporting-cadence.md",
-   "hash":"462b4eba34",
+   "hash":"h462b4eba34",
    "tags":[
    "reporting","daily","monthly","weekly","days","lead","lines","against"
   ],"sections":[
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "server-side-and-dedup.md",
-   "hash":"d88e97baa0",
+   "hash":"hd88e97baa0",
    "tags":[
    "events","server","browser","order","same","pixels","test","match"
   ],"sections":[
@@ -760,7 +760,7 @@
   ]},
   {"file":
    "small-sample-decisions.md",
-   "hash":"729dae3de4",
+   "hash":"h729dae3de4",
    "tags":[
    "test","rule","stopping","percent","counts","interval","leads",
    "change"
@@ -777,7 +777,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"db1e4585d8",
+   "hash":"hdb1e4585d8",
    "tags":[
    "supports","google","https","published","publisher","retrieved","tier",
    "title"
@@ -1170,7 +1170,7 @@
   ]},
   {"file":
    "spend-for-target.md",
-   "hash":"4e482948c8",
+   "hash":"h4e482948c8",
    "tags":[
    "cost","result","spend","curve","marginal","average","ceiling",
    "planning"
@@ -1187,7 +1187,7 @@
   ]},
   {"file":
    "test-statistics.md",
-   "hash":"4e6bab59c4",
+   "hash":"h4e6bab59c4",
    "tags":[
    "percent","test","results","groups","stopping","metrics","rate",
    "variants"
@@ -1213,7 +1213,7 @@
   ]},
   {"file":
    "test-sums-and-claims.md",
-   "hash":"2265f70dcc",
+   "hash":"h2265f70dcc",
    "tags":[
    "test","result","line","claim","leakage","power","rule","stop"
   ],"sections":[
@@ -1223,7 +1223,7 @@
   ]},
   {"file":
    "tracking-stack.md",
-   "hash":"5bc9777f02",
+   "hash":"h5bc9777f02",
    "tags":[
    "event","conversions","data","google","consent","pixels","tagging",
    "days"
@@ -1246,7 +1246,7 @@
   ]},
   {"file":
    "unit-economics.md",
-   "hash":"d568c71b8f",
+   "hash":"hd568c71b8f",
    "tags":[
    "contribution","cost","order","percent","months","break-even","margin",
    "value"
@@ -1265,7 +1265,7 @@
   ]},
   {"file":
    "utm-case-normalisation.md",
-   "hash":"d2464d7a73",
+   "hash":"hd2464d7a73",
    "tags":[
    "source","rows","case","facebook","sessions","campaign","cost",
    "judgment"
@@ -1277,7 +1277,7 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"8d5452f029",
+   "hash":"h8d5452f029",
    "tags":[
    "campaign","source","medium","link","name","paid","lists","meta"
   ],"sections":[
@@ -1297,7 +1297,7 @@
  {"dir":"library/examples","files":[
   {"file":
    "index.md",
-   "hash":"3e63f18b2d",
+   "hash":"h3e63f18b2d",
    "tags":[
    "read","bookings","build","cafe","calls","checker-ready","client",
    "clinic"
@@ -1306,7 +1306,7 @@
   ]},
   {"file":
    "tracking-build-b2b.md",
-   "hash":"a9d8556691",
+   "hash":"ha9d8556691",
    "tags":[
    "lead","qualified","true","days","events","false","sale","booked"
   ],"sections":[
@@ -1322,7 +1322,7 @@
   ]},
   {"file":
    "tracking-build-cafe.md",
-   "hash":"76218ce9d6",
+   "hash":"h76218ce9d6",
    "tags":[
    "book","mode","order","true","click","consent","false","link"
   ],"sections":[
@@ -1338,7 +1338,7 @@
   ]},
   {"file":
    "tracking-build-clinic.md",
-   "hash":"42f5029a27",
+   "hash":"h42f5029a27",
    "tags":[
    "bookings","first","true","events","visit","consent","days","false"
   ],"sections":[
@@ -1354,7 +1354,7 @@
   ]},
   {"file":
    "tracking-build-home-services.md",
-   "hash":"44837a1625",
+   "hash":"h44837a1625",
    "tags":[
    "calls","true","consent","counted","events","false","mode","tracking"
   ],"sections":[
@@ -1370,7 +1370,7 @@
   ]},
   {"file":
    "tracking-build-shop.md",
-   "hash":"d10d061b72",
+   "hash":"hd10d061b72",
    "tags":[
    "events","order","true","consent","days","page","server","checkout"
   ],"sections":[
@@ -1388,7 +1388,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "gtm-ga4-build.md",
-   "hash":"245dc0e3f7",
+   "hash":"h245dc0e3f7",
    "tags":[
    "event","done","client","data","consent","booking","property",
    "testing"
