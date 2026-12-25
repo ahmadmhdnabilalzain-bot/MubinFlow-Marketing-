@@ -67,5 +67,3 @@ function otherService(id: string): Guarded {
   return { ok: false, code: "other-service",
     message: `${says(ANOTHER_SERVICE)} ${chatRouteOf(id)}` };
 }
-    : { ok: false, code: "coming-later", message: says(COMING_LATER) };
-}
