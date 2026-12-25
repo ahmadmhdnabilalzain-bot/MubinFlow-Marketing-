@@ -42,7 +42,7 @@ export type MarketingEffectPairInput = {
 
 /** A reason as lines of at most 76 characters (the repository keeps
  * every line of every file short), in the judge's words. */
-const Reason = z.array(z.string().min(1).max(76)).min(1).max(12);
+const Reason = z.array(z.string().min(1).max(76)).min(1);
 export const MarketingEffectPairVerdict = z.strictObject({
   effect: z.string().min(1), round: z.number().int().min(1),
   rival: z.strictObject({ id: z.string().min(1), name: z.string().min(1),
@@ -98,7 +98,7 @@ export function marketingEffectPairTask(files: Record<"A" | "B", string[]>):
     + "originality (how far it goes beyond what is common). Judge only "
     + "what you see, and use the whole scale: a good piece is 7, an "
     + "award-winning one 9. Reply with one JSON object only: "
-    + `{"A": {${form}, "reason": "all your reasons, in full"}, "B": {...}, `
+    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
     + '"verdict": "which is better and why, in full"}.'].join("\n");
 }
 
