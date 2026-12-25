@@ -82,6 +82,13 @@ test('version 30\'s five, cut to cards, are refused for what they typed '
   assert.ok(by('card-live-only').length >= 1);
 });
 
+test('4ya: the card gate refuses a coming-soon line on a live-only '
+  + 'order', () => {
+  const soon = run(ownOrder(), [good({ motion: 'Legal coming soon.' })]);
+  assert.ok(soon.some((x) => x.gate === 'card-live-only'
+    && /\(4ya\)/.test(x.fault)), 'a later product passes');
+});
+
 test('each gate refuses on its own', () => {
   const o = ownOrder();
   const f = (patch, gate) => run(o, [good(patch)]).filter((x) =>
