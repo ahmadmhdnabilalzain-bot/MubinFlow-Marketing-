@@ -27,9 +27,10 @@ export default async function probe() {
   });
   const ctx = { order: { talks: [] }, save: () => {}, seat,
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-')) };
+  const ask = `add to \`used\` your own sentence for ${AT}: `
+    + 'what you took from it';
   await usedRows(ctx, { client: 'c1', store }, 'website-brief',
-    'account-manager', [`add to \`used\` your own sentence for ${AT}: what you took `
-      + 'from it'],
+    'account-manager', [ask],
     { envelope: { builtFrom: [] }, body: { aim: 'show the menu first' } })
     .catch((e) => e);
   return { third: ctx.order.talks[0] };

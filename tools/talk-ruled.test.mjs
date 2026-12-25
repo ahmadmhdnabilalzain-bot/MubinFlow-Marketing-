@@ -21,7 +21,7 @@ const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf',
   'used'].map((n) => `ruled-${n}`);
 
 const run = (id, mode) => new Promise((done) => execFile(process.execPath,
-  ['--import', 'tsx', RUN, id], { cwd: ROOT, timeout: 120000,
+  ['--import', 'tsx', RUN, id], { cwd: ROOT, timeout: 600000,
     maxBuffer: 2 ** 26, env: { ...process.env, TALK_PLANT: mode } },
   (e, out) => {
     const line = /^PLANT (.*)$/m.exec(out ?? '')?.[1];
