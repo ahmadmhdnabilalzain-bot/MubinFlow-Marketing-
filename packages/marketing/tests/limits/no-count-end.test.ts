@@ -16,7 +16,6 @@ const LISTED: Record<string, string> = {
   "packages/eval-run/src/judge.ts": "an exam run, no talk",
   "packages/eval-run/src/pairwise-judge.ts": "an exam run, no talk",
   "packages/eval-run/src/graded.ts": "an exam run, no talk",
-  "packages/runner/src/council-member.ts": "council limits: not yet ruled",
 };
 
 /** Every count of tries or rounds, under the reason it may stand. */
@@ -86,8 +85,9 @@ const COUNT = new RegExp("^(?:export )?const ((?:\\w+_)?(?:TRIES|ATTEMPTS|"
 export const countsIn = (text: string): string[] =>
   [...text.matchAll(COUNT)].map((m) => m[1]!);
 
-const CLOCK = new RegExp("(setTimeout\\([^;]*abort[^;]*maxSeconds|"
-  + "AbortSignal\\.timeout\\([^)]*maxSeconds)", "s");
+const LONG = "(?:maxSeconds|maxMs|limitMs|LIMIT_MS)";
+const CLOCK = new RegExp("(setTimeout\\([\\s\\S]{0,200}?(?:abort|kill)"
+  + "[\\s\\S]{0,200}?" + LONG + "|AbortSignal\\.timeout\\([^)]*" + LONG + ")");
 export const armsClock = (text: string): boolean => CLOCK.test(text);
 
 function sources(dir: string): string[] {
@@ -109,6 +109,15 @@ const FILES = readdirSync(join(ROOT, "packages"), { withFileTypes: true })
 
 /** A talk or a list of answers kept only in part. */
 const LAST = /\b(turns|answers|said)\b[^;\n]*\]?\.slice\(-/;
+
+describe("the clock rule sees what the review found", () => {
+  it("sees a whole run's limit and a killed process", () => {
+    expect(armsClock("setTimeout(() => r.ctl.abort(), r.limitMs);"))
+      .toBe(true);
+    expect(armsClock("setTimeout(() => { p.kill(); }, limitMs);"))
+      .toBe(true);
+  });
+});
 
 describe("no talk kept only in its last lines", () => {
   it("finds none", () => {

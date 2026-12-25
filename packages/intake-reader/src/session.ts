@@ -24,13 +24,12 @@ const TEXT_PER_QUESTION = 200_000;
 
 /** A question with no sign of life is given up; there is no other
  * clock on a question or on the file. */
-function watched<T>(lim: ReaderLimits, run: (s: AbortSignal) =>
+function watched<T>(run: (s: AbortSignal) =>
   Promise<T>) {
   const ctl = new AbortController();
   let dead!: (why: Error) => void;
   const silent = new Promise<never>((_, no) => { dead = no; });
-  const quiet = quietWatch({ maxTurns: 1, maxSeconds: 0,
-    maxCostMicros: lim.maxCostMicros }, (why) => {
+  const quiet = quietWatch({ maxSeconds: 0 }, (why) => {
     ctl.abort();
     dead(new Error(why));
   });
@@ -75,7 +74,7 @@ async function call(
   see: See, ask: Ask, lim: ReaderLimits, out: Seen,
 ): Promise<SeeReply | null> {
   try {
-    const r = await watched(lim, (signal) => see({
+    const r = await watched((signal) => see({
       system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros,
       prompt: questionOf([...ask.given, ...ask.send]),
       parts: ask.send.flatMap(partsOf) }));

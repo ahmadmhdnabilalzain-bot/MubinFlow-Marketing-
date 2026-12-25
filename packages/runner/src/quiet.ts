@@ -15,8 +15,8 @@ export type QuietWatch = {
   done(): void;
 };
 
-export function quietWatch(l: RunLimits, dead: (why: string) => void):
-QuietWatch {
+export function quietWatch(l: Pick<RunLimits, "maxSeconds">,
+  dead: (why: string) => void): QuietWatch {
   const secs = Math.max(l.maxSeconds, QUIET_SECONDS);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let busy = 0, over = false;
