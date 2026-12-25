@@ -8,6 +8,7 @@ import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
@@ -49,7 +50,7 @@ export default async function probe() {
   assert.equal(filed.document.sheet, undefined);
   assert.match(filed.document.why, /reader run failed/);
   const state = await records.get('sheet-talks', `a/${filed.document.id}`);
-  const kept = {};
+  const kept = { talks: onDisk([]) };
   return { block: talkProblems(state.talks),
     confirmed: await run(seats((t) => t.includes('files post too'))),
     third: await step(() => run(seats(() => false), kept), undefined, SAME) };

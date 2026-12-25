@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -67,7 +68,11 @@ export default async function probe() {
   await good.done;
   assert.deepEqual(scriptHolds(good.got), []);
   const never = run({ content: false });
-  await step(() => never.done, () => scriptHolds(never.got).join('; '),
+  // the flow makes its own list: it is put on disk once it stands
+  await step(() => never.done, () => {
+    onDisk(never.got.talks);
+    return scriptHolds(never.got).join('; ');
+  },
     never.again);
   return { block, confirmed: good.got.talks[0], third: never.got.talks[0] };
 }

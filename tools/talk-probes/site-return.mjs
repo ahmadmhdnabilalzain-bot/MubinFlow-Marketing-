@@ -9,6 +9,7 @@ import path from 'node:path';
 import { answerReturns, closeReturns } from '../lib/site-return-talk.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const artifact = 'website-copy';
 const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
@@ -34,7 +35,7 @@ const seat = (read) => async ({ step, task }) => {
 
 /** The writer answered version 2; the reviewer has not looked yet. */
 async function answered(read) {
-  const ctx = { order: {}, seat: counted(seat(read)),
+  const ctx = { order: { talks: onDisk([]) }, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-ret-')) };
   await answerReturns(ctx, {}, { artifact, version: 2, points: [point],
     done: { g1: 'The first line is written anew.' } });
