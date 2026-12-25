@@ -31,17 +31,24 @@ different things after reading it, it is not clear.
 
 ## Beside these, by what the message is
 
-| It is | It also holds |
-|---|---|
-| A task or hand-over | the result wanted; all material; what was decided before and why; what is still open and whose it is |
-| Work shown | what was made for each point of the task; choices made and why; what was checked and how; doubts; what was not done |
-| A question | what is known; what was tried; the exact thing missing; the ways seen and the one preferred; what waits on it |
-| An answer | each question answered, one by one; the reason; what it changes in the work |
-| A change asked | for each point: where exactly; what is wrong there and against what; what it must become; how to do it; what stays |
-| An approval | what was looked at, point by point against the task, and what was seen; any condition as a change asked |
-| A decision | the matter as both sides see it; the decision; the reason; what each one does now; what falls away |
-| Not agreeing | the point; the ground with its source; the harm if done; what is proposed instead |
-| Work that cannot go on | what stops it, in facts; what was tried; what is needed and from whom |
+- **A task or hand-over** also holds: the result wanted; all material; what
+  was decided before and why; what is still open and whose it is.
+- **Work shown** also holds: what was made for each point of the task; choices
+  made and why; what was checked and how; doubts; what was not done.
+- **A question** also holds: what is known; what was tried; the exact thing
+  missing; the ways seen and the one preferred; what waits on it.
+- **An answer** also holds: each question answered, one by one; the reason;
+  what it changes in the work.
+- **A change asked** also holds: for each point: where exactly; what is wrong
+  there and against what; what it must become; how to do it; what stays.
+- **An approval** also holds: what was looked at, point by point against the
+  task, and what was seen; any condition as a change asked.
+- **A decision** also holds: the matter as both sides see it; the decision;
+  the reason; what each one does now; what falls away.
+- **Not agreeing** also holds: the point; the ground with its source; the harm
+  if done; what is proposed instead.
+- **Work that cannot go on** also holds: what stops it, in facts; what was
+  tried; what is needed and from whom.
 
 A wish of taste ("more luxurious", "simpler", "stronger") is never a
 change by itself. It becomes one when it says what on this piece makes it
