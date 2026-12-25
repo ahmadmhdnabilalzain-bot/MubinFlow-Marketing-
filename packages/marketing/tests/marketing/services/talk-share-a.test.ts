@@ -67,8 +67,12 @@ async function moveOf(r: M2aRig, id: string, agent: string) {
   return { task: t.record, host: hostOf(r, t.record) };
 }
 type Hand = { host: Host; task: { id: string } };
-const finish = (h: Hand) =>
-  call(h.host, "task_update", { task: h.task.id, status: "done" });
+const row = (version = 1, words = "I take its tone for the copy.",
+  more: object = {}) =>
+  ({ ref: { artifact: DOC, version }, words, ...more });
+const finish = (h: Hand, used: object[] = [row()]) =>
+  call(h.host, "task_update",
+    { task: h.task.id, status: "done", used });
 const read = (h: Hand, version?: number) => call(h.host, "artifact_read",
   { artifact: DOC, ...(version ? { version } : {}) });
 const close = (h: Host, id: string, settled: boolean,
@@ -341,4 +345,50 @@ describe("hand-over: through the orchestrator", () => {
       && c.state === "confirmed"))).toEqual([]);
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   }, 60_000);
+});
+
+describe("hand-over: the receiver's own words, or no hand-in", () => {
+  const open = async () => {
+    const r = await held();
+    const { h } = await opened(r);
+    return { r, h };
+  };
+  it("refuses a hand-in with no row, and stays unconfirmed", async () => {
+    const { r, h } = await open();
+    const no = await finish(h, []);
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain(`${DOC}@1`);
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+  it("keeps the receiver's sentence as the confirmation", async () => {
+    const { r, h } = await open();
+    expect((await finish(h)).ok).toBe(true);
+    const t = await talkOf(r, "copywriter");
+    expect(t.turns!.at(-1)!.text).toBe("I take its tone for the copy.");
+  });
+  it("refuses a row for a version it did not read", async () => {
+    const { r, h } = await open();
+    const no = await finish(h, [row(2)]);
+    expect(no.ok).toBe(false);
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+  it("sends a doubt back to the maker and waits", async () => {
+    const { r, h } = await open();
+    const words = "The price in it is not the order's.";
+    const no = await finish(h, [row(1, words, { wrong: true })]);
+    expect(no.ok).toBe(false);
+    const t = await talkOf(r, "copywriter");
+    expect([t.state, t.turns!.at(-1)!.text]).toEqual(["open", words]);
+    expect((await finish(h)).ok).toBe(false);
+    expect((await talkOf(r, "copywriter")).state).toBe("open");
+  });
+  it("holds a patch that submits to the same rule", async () => {
+    const { r, h } = await open();
+    const no = await call(h.host, "artifact_patch", { artifact:
+      "copy-deliverable", then: "submit", as: "draft",
+      patches: [{ path: "body.x", value: 1 }] });
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain("used");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
 });
