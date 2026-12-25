@@ -70,8 +70,11 @@ const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   again: later, act: later, save });
 
 /** One pending talk taken as far as its confirmations; the talk after. */
-async function close(talks, t, o, save, at) {
-  const i = talks.indexOf(t);
+async function close(talks, id, o, save, at) {
+  // by id: a caller's save may read the talks again
+  const i = talks.findIndex((x) => x.id === id);
+  const t = talks[i];
+  if (!t) return undefined;
   if (silentHeld(t)) {
     if (!dueAgain(t, at())) return t;
     talks[i] = reasked(t, at());
@@ -125,7 +128,7 @@ export async function unfinished(o) {
   const at = o.at ?? (() => new Date().toISOString());
   const mine = () => talks.filter(about(o));
   const due = mine().filter((t) => pending(t, o.confirm));
-  for (const t of due) await close(talks, t, o, save, at);
+  for (const t of due) await close(talks, t.id, o, save, at);
   const taken = new Set(due.map((t) => t.id));
   let first;
   // the rows follow the talks: one for each that holds, none for the rest

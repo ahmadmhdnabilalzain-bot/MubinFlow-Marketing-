@@ -178,3 +178,36 @@ test('an asker silent on unruled work: held with a row, asked again in time',
     assert.equal(await go(20), 'closed');
     assert.deepEqual(order.approvals, []);
   });
+
+test('a caller whose save reads the talks again: no crash, held or closed',
+  async () => {
+    const talks = await left();
+    // a second talk on the same piece: its place moves at the first save
+    talks.push({ ...structuredClone(talks[0]), id: 'copy-gate:p1' });
+    const save = () => talks.splice(0, talks.length,
+      ...JSON.parse(JSON.stringify(talks)));
+    const go = (minute, have) => unfinished({ talks, save, order: 'J1',
+      matter: 'p1', of: () => true, on: {}, at: atMinute(minute),
+      rule: rule(true), have });
+    await assert.rejects(go(11, silent), { name: 'TalkHeld' });
+    assert.equal(await go(90, async () => YES), 'closed');
+    assert.deepEqual(talks.map((t) => t.state), ['confirmed', 'confirmed']);
+  });
+
+test('two released talks, a side still silent, a save that reads again: '
+  + 'held again, no crash', async () => {
+  const talks = await left();
+  talks.push({ ...structuredClone(talks[0]), id: 'copy-gate:p1' });
+  for (const t of talks) {
+    t.turns.push({ by: 'owner', kind: 'event', text: 'Ask again.',
+      at: atMinute(0)(), released: true });
+    t.asks = {};
+  }
+  const save = () => talks.splice(0, talks.length,
+    ...JSON.parse(JSON.stringify(talks)));
+  const order = {};
+  await assert.rejects(unfinished({ talks, save, order: 'J1', matter: 'p1',
+    of: () => true, on: order, at: atMinute(1), rule: rule(true),
+    have: silent }), { name: 'TalkHeld' });
+  assert.equal(order.approvals.length, 2);
+});
