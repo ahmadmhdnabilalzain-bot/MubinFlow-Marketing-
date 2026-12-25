@@ -57,8 +57,8 @@ export function logoPairTask(files, kind = 'logo') {
   `Score each from 0 to 10 on: ${scale} and originality (how far it goes `
     + 'beyond what is common). Judge only what you see, and use the whole '
     + 'scale: a good one is 7, an award-winning one 9. Reply with one JSON '
-    + `object only: {"A": {${form}, "reason": "one or two sentences"}, `
-    + '"B": {...}, "verdict": "one sentence on which is better and why"}.',
+    + `object only: {"A": {${form}, "reason": "your whole reason"}, `
+    + '"B": {...}, "verdict": "which is better and why, in full"}.',
   ...(kind === 'logo' ? [clicheRubric()] : [])]
     .join('\n');
 }
@@ -124,7 +124,7 @@ export async function logoPairJudge(d, i) {
     rivalScores: t, oursOriginality: at('ours').originality,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? 'win' : 'lose',
-    reasons: { ours: wrapLines(at('ours').reason.slice(0, 700)),
-      rival: wrapLines(at('rival').reason.slice(0, 700)),
-      verdict: wrapLines(a.verdict.slice(0, 700)) }, at: d.now() };
+    reasons: { ours: wrapLines(at('ours').reason),
+      rival: wrapLines(at('rival').reason),
+      verdict: wrapLines(a.verdict) }, at: d.now() };
 }
