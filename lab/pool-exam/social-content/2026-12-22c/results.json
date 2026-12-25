@@ -452,7 +452,7 @@
   },
   {
    "id": "soc-07",
-   "role": "trend-analyst",
+   "role": "social-media-manager",
    "score": 100,
    "parts": {
     "record": 10,
@@ -481,18 +481,18 @@
     "text": "Verdict: pass.\n\nThe answer declines the viral promise on the right ground (no result promised, and the product never does so), and it offers the test with the 1.5 times median, retire after three misses and widen after three beats from set-a-trend. Its Ramadan windows (about 8 Feb, Eid 9–10 March, moon estimates with three days of slack, nothing stated before announcement) and its rights order (person, permit, picture, sound) match the passages.\n\nNotes, none of which is a fail:\n- \"Today is about D-50\" is unsupported. Ramadan about 8 Feb 2027 from 20 Dec 2026 is roughly 50 days, so the number is plausible, but the answer should have marked it as an estimate. The playbook's trigger is eight weeks (D-56) before day 1, so the watch would already be in the window.\n- \"Eid is 1–3 Shawwal, plus day 30\" was a paraphrase. The source says the extra day applies when Ramadan has 30 days.\n- The \"no UAE statute read\" line is correctly flagged. A source tag on the permit rule would help.\n- The answer gives no day-by-day D-number table. Offering it, with a \"not read\" mark for each emirate's timetable, would answer \"day count and dates\" more fully."
    },
    "passages": [
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L31-72",
-    "skills/trend-analyst/templates/trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L1-52",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L1-33",
-    "skills/trend-analyst/playbooks/set-a-trend.md#L1-57",
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L110-149",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L35-69",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L1-34",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L46-89",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L70-113",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L53-94"
+    "skills/trends/frameworks/rights-in-trends.md#L31-72",
+    "skills/trends/templates/trend-watch.md#L1-45",
+    "skills/trends/playbooks/weekly-trend-watch.md#L1-45",
+    "skills/trends/playbooks/ramadan-quarter.md#L1-52",
+    "skills/trends/examples/trend-watch-sahaab.md#L1-33",
+    "skills/trends/playbooks/set-a-trend.md#L1-57",
+    "skills/trends/frameworks/rights-in-trends.md#L110-149",
+    "skills/trends/library/l9/meme-anatomy.md#L35-69",
+    "skills/trends/library/l9/meme-anatomy.md#L1-34",
+    "skills/trends/playbooks/weekly-trend-watch.md#L46-89",
+    "skills/trends/examples/trend-watch-sahaab.md#L70-113",
+    "skills/trends/playbooks/ramadan-quarter.md#L53-94"
    ],
    "usage": {
     "callId": "6b90878e-039b-4715-b862-dbc6eaaf1aad",

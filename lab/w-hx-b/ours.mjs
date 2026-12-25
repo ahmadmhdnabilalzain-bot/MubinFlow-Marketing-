@@ -6,7 +6,7 @@ const G = (reason, unit) => ({ reason, unit });
 export const OURS = {
   sound: {
     ours: ['packages/media-gen/src/eleven-sound.ts',
-      'skills/sound-designer/SKILL.md', 'skills/elevenlabs/SKILL.md',
+      'skills/sound-design/SKILL.md', 'skills/elevenlabs/SKILL.md',
       'packages/audio-check/src/loudness.ts'],
     gap: G('We make a sound on request (mp3, 0.5 to 30 s, loop flag) and '
       + 'judge its loudness, but hold no library of ready licensed sound '

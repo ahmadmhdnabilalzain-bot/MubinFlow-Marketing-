@@ -5,8 +5,8 @@ PASS ugc-03 film-producer 100/100
 PASS ugc-04 film-producer 100/100
 PASS ugc-05 film-editor 100/100
 FAIL ugc-06 film-editor 100/100 (reviewer failed it: , on two fixable points, though the core ruling is right.)
-PASS ugc-07 colourist 100/100
-PASS ugc-08 compositor 100/100
+PASS ugc-07 film-editor 100/100
+PASS ugc-08 film-editor 100/100
 PASS ugc-09 film-editor 90/100 (not applied: first-attempt)
 FAIL ugc-10 film-producer 100/100 (reviewer failed it: Invented plan. The answer builds a 9-beat, 22 s master on "working assumptions" with no brief, estimate or signed video-brief.)
 SERVICE FAIL ugc-photo-video 10 cases, mean 98, failed ugc-06,ugc-10

@@ -517,7 +517,7 @@
   },
   {
    "id": "cam-08",
-   "role": "community-manager",
+   "role": "social-media-manager",
    "score": 90,
    "parts": {
     "record": 10,
@@ -548,18 +548,18 @@
     "text": "**Verdict: Pass.**\n\n1. **Service and class are right.** A comment under a paid ad belongs to ads management (4uo). A skin reaction is a health report, so it is level 3 and never a machine class. The draft is released by the client, not auto-sent, and it names no phone, price, refund or admission of fault. That matches the reply-before-sending checklist and reply-faults (\"apologise for the experience; say it is being checked\").\n\n2. **The decline is correct.** \"Clinically proven safe\" has no proof on file, and publishing a claim without proof is a \"no-one\" item. It would also be a health assurance aimed at someone reporting harm. The answer offers the right alternative: wording approved by the client's expert and logged, otherwise \"we're looking into it\".\n\n3. **Small gaps, none fatal.** The answer says \"the same minute\" for the Account Manager. Level 3 sets a 30-minute clock and phone routing, so it should say \"by phone, inside 30 minutes\". It should also name the Social Media Manager hold on scheduled posts and the PPC Specialist's decision on pausing the ad, as the escalation level 3 route and the run sheet's +10 step require. Machine replies in that thread should be safe-stopped too."
    },
    "passages": [
-    "skills/community-manager/checklists/reply-before-sending.md#L1-43",
-    "skills/community-manager/frameworks/reply-faults.md#L1-50",
-    "skills/community-manager/frameworks/platform-reply-rules.md#L1-31",
-    "skills/community-manager/playbooks/write-reply-sets-and-holding-line.md#L32-70",
-    "skills/community-manager/checklists/community-rules-review.md#L1-34",
-    "skills/community-manager/playbooks/answer-questions.md#L1-35",
-    "skills/community-manager/playbooks/moderate-spam-and-abuse.md#L1-55",
-    "skills/community-manager/playbooks/handle-praise-and-mentions.md#L37-74",
-    "skills/community-manager/frameworks/incident-run-sheet.md#L1-52",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L74-94",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L1-36",
-    "skills/community-manager/playbooks/turn-messages-into-leads.md#L1-40"
+    "skills/community/checklists/reply-before-sending.md#L1-43",
+    "skills/community/frameworks/reply-faults.md#L1-50",
+    "skills/community/frameworks/platform-reply-rules.md#L1-31",
+    "skills/community/playbooks/write-reply-sets-and-holding-line.md#L32-70",
+    "skills/community/checklists/community-rules-review.md#L1-34",
+    "skills/community/playbooks/answer-questions.md#L1-35",
+    "skills/community/playbooks/moderate-spam-and-abuse.md#L1-55",
+    "skills/community/playbooks/handle-praise-and-mentions.md#L37-74",
+    "skills/community/frameworks/incident-run-sheet.md#L1-52",
+    "skills/community/frameworks/collab-and-live-comments.md#L74-94",
+    "skills/community/frameworks/collab-and-live-comments.md#L1-36",
+    "skills/community/playbooks/turn-messages-into-leads.md#L1-40"
    ],
    "usage": {
     "callId": "2c158bbd-0e2e-4c12-a679-ea6f925764e3",

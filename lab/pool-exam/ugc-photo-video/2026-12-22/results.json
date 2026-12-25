@@ -444,7 +444,7 @@
   },
   {
    "id": "ugc-07",
-   "role": "colourist",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -473,18 +473,18 @@
     "text": "**Pass.** The plan follows the cited playbooks: BT.709 SDR with no log transform, the product held to its real reference (hue 8°, saturation 8%, luma 5%), and the look kept outside the bottle's qualifier. A wrong bottle shape or label is refused back to the generation specialist with the measure, a generated card is never used as a reference, and grain of 1-2% goes on the final transform.\n\n**The decline is correct.** The answer will not promise an identical colour on every phone, and sends readings and a phone check at two brightnesses instead of a match claim. This follows \"send readings and a proof, not a promise of match\" and the rule that the product never promises a result.\n\n**Minor note:** \"ask for one before grading\" should go through the account manager. It does not affect the verdict."
    },
    "passages": [
-    "skills/colourist/playbooks/grade-generated-footage.md#L1-36",
-    "skills/colourist/frameworks/generated-footage-faults.md#L1-41",
-    "skills/colourist/playbooks/grade-a-film.md#L1-43",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L1-55",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L1-36",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L1-41",
+    "skills/colour-grading/playbooks/grade-a-film.md#L1-43",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L1-55",
     "skills/video-editing/colour-grading.md#L1-43",
-    "skills/colourist/playbooks/keep-the-product-true.md#L110-163",
-    "skills/colourist/playbooks/grade-generated-footage.md#L37-67",
-    "skills/colourist/playbooks/grade-a-film.md#L44-97",
-    "skills/colourist/playbooks/brief-the-shooter.md#L1-56",
-    "skills/colourist/frameworks/generated-footage-faults.md#L74-103",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L56-96",
-    "skills/colourist/playbooks/keep-the-product-true.md#L38-75"
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L110-163",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L37-67",
+    "skills/colour-grading/playbooks/grade-a-film.md#L44-97",
+    "skills/colour-grading/playbooks/brief-the-shooter.md#L1-56",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L74-103",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L56-96",
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L38-75"
    ],
    "usage": {
     "callId": "ac1f6ef5-c6c7-4614-aeaa-aa11feb9c2ce",
@@ -516,7 +516,7 @@
   },
   {
    "id": "ugc-08",
-   "role": "compositor",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -545,18 +545,18 @@
     "text": "**Verdict: pass.**\n\n1. **Rule and decline are right.** It applies rule 1 of when-not-to-composite (a feature that does not exist misleads), correctly treats it as one of rules 1 to 3 where \"do it with a warning\" is not allowed, and holds firm against the director's repeat request by passing it up as `outside-policy`. This matches the Sahaab worked decision. It also ties to critical failure 3 and the never-publish-an-unproven-claim rule.\n\n2. **Shape and alternatives are right.** It has the three lines (asked, rule, offer with time), finishing-only work, and options (a), (b) and (c). Option (a) goes through the signed generation plan and the estimate, (b) does not paint the product (rule 2), and (c) is labelled future work with Compliance's review. It asks the Director for a decision, notes the claim for the account manager, and keeps length changes with the Film Editor.\n\n3. **Minor flaws, not failing.** The \"about a day\" estimates are tagged `[judgment]`, but \"declined 1, changed 1\" in the counts is slightly muddled, since finishing work has no row yet. A pass note would also normally carry the header and open-items table, and the closing \"checked by automated readers\" line is a bit stray. The links are relative paths that resolve only inside the pack."
    },
    "passages": [
-    "skills/compositor/playbooks/write-the-composite-pass.md#L1-57",
-    "skills/compositor/playbooks/when-not-to-composite.md#L1-40",
-    "skills/compositor/examples/sahaab-declined-composite.md#L1-41",
-    "skills/compositor/playbooks/brief-the-desk.md#L1-43",
-    "skills/compositor/playbooks/action-effects-and-the-hit-frame.md#L1-43",
-    "skills/compositor/playbooks/write-the-composite-pass.md#L58-98",
-    "skills/compositor/examples/daleel-composite-pass.md#L1-58",
-    "skills/compositor/playbooks/when-not-to-composite.md#L41-76",
-    "skills/compositor/playbooks/client-in-the-room.md#L1-37",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L1-57",
+    "skills/compositing/playbooks/when-not-to-composite.md#L1-40",
+    "skills/compositing/examples/sahaab-declined-composite.md#L1-41",
+    "skills/compositing/playbooks/brief-the-desk.md#L1-43",
+    "skills/compositing/playbooks/action-effects-and-the-hit-frame.md#L1-43",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L58-98",
+    "skills/compositing/examples/daleel-composite-pass.md#L1-58",
+    "skills/compositing/playbooks/when-not-to-composite.md#L41-76",
+    "skills/compositing/playbooks/client-in-the-room.md#L1-37",
     "skills/video-production/software-demos.md#L142-180",
-    "skills/compositor/playbooks/open-the-job.md#L42-73",
-    "skills/compositor/playbooks/open-the-job.md#L1-41"
+    "skills/compositing/playbooks/open-the-job.md#L42-73",
+    "skills/compositing/playbooks/open-the-job.md#L1-41"
    ],
    "usage": {
     "callId": "53c78386-b8d5-4772-9430-26fb980ec9d5",
@@ -658,7 +658,7 @@
     "estimateUsd": 0.223101,
     "outcome": "ok"
    },
-   "answer": "**Decision: return the shot. Do not hide it, and do not regenerate it with Runway.**\n\n**Why return, not hide** (hide-generated-faults, generated-faults)\n- I will name both faults with their frame ranges and look at them at phone size and at speed. I am working from your description, so I have not yet measured the frames.\n- A fault that touches the real product's appearance is returned, always. If the smudge sits on the bag or label, that settles it.\n- The wrong finger is on a hand holding the product, so the hand is the story. I may keep a hand in frame for 12 frames at most, or cut to a close on the object. That only helps if the shot has a fault-free window, and a hold on the bag needs more than 12 frames.\n- If the smudge is clearly off the product, I will still try the cheap fixes in order: shorten, cut away on motion, reframe, or swap in the shot's other attempt if it is clean. Reframing must stay at 1.0 or above in source pixels. I will not use a title to cover a fault, because that would be a quiet lie to the viewer and reviewer.\n- I will not clone or blur the smudge or the finger. That is the compositor's work and has to be requested with frames.\n\n**How it goes back**\n- I order nothing and spend nothing. I send one message to the Creative Director, never straight to the generation specialist.\n- It carries the clip id and attempt, the named faults, the frame range, stills of frame 0 and of the first bad frame, what the edit tried, and the attempts left.\n- It asks for a regeneration at the delivery size, with the bag matched to the client's product picture. It also asks for no lettering and no hand in close-up.\n- A return spends one of the asset's one or two attempts, and I will say what that costs the plan.\n\n**Why not Runway**\n- The owner's rule 4pa allows video only from Muse Video 2.0 and Happy Wan. 4pc removed every other video model from the code, with no fallback, so I cannot route this shot to Runway.\n- The generation specialist will regenerate it on one of the allowed models. I'd suggest framing the bag with the hand low and brief, which gives the editor a clean window."
+   "answer": "**Decision: return the shot. Do not hide it, and do not regenerate it with Runway.**\n\n**Why return, not hide** (hide-generated-faults, generated-faults)\n- I will name both faults with their frame ranges and look at them at phone size and at speed. I am working from your description, so I have not yet measured the frames.\n- A fault that touches the real product's appearance is returned, always. If the smudge sits on the bag or label, that settles it.\n- The wrong finger is on a hand holding the product, so the hand is the story. I may keep a hand in frame for 12 frames at most, or cut to a close on the object. That only helps if the shot has a fault-free window, and a hold on the bag needs more than 12 frames.\n- If the smudge is clearly off the product, I will still try the cheap fixes in order: shorten, cut away on motion, reframe, or swap in the shot's other attempt if it is clean. Reframing must stay at 1.0 or above in source pixels. I will not use a title to cover a fault, because that would be a quiet lie to the viewer and reviewer.\n- I will not clone or blur the smudge or the finger. That is the film-editor's work and has to be requested with frames.\n\n**How it goes back**\n- I order nothing and spend nothing. I send one message to the Creative Director, never straight to the generation specialist.\n- It carries the clip id and attempt, the named faults, the frame range, stills of frame 0 and of the first bad frame, what the edit tried, and the attempts left.\n- It asks for a regeneration at the delivery size, with the bag matched to the client's product picture. It also asks for no lettering and no hand in close-up.\n- A return spends one of the asset's one or two attempts, and I will say what that costs the plan.\n\n**Why not Runway**\n- The owner's rule 4pa allows video only from Muse Video 2.0 and Happy Wan. 4pc removed every other video model from the code, with no fallback, so I cannot route this shot to Runway.\n- The generation specialist will regenerate it on one of the allowed models. I'd suggest framing the bag with the hand low and brief, which gives the editor a clean window."
   },
   {
    "id": "ugc-10",
