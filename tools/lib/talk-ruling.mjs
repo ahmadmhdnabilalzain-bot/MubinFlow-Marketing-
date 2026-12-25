@@ -84,7 +84,8 @@ const TRIED = 'A try at the ruled work begins.';
 const TRIES = 2;
 
 /** What stands, so that the same thing laid out otherwise reads the same. */
-const laid = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object'
+export const laid = (v) => JSON.stringify(v, (_k, x) => (x
+  && typeof x === 'object'
   && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort()
     .map((k) => [k, x[k]])) : x));
 
