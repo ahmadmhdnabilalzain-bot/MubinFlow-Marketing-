@@ -17,7 +17,6 @@ import {
 import { marketingKeyedId } from "./common";
 import { marketingTalkHeldAlarm } from "./talks-held";
 import { marketingQuoted, marketingFitTodo } from "./orchestrator-todo";
-import { marketingToldCut } from "./told-cut";
 
 type At = { now: string; period: string };
 
@@ -25,8 +24,7 @@ type At = { now: string; period: string };
  * hands the change in again and the reviewer passes it. */
 const own = (t: MarketingTalk) => t.channel === "build-review";
 
-const subject = (t: MarketingTalk) =>
-  marketingToldCut(`act ${t.consultTask}`, 80);
+const subject = (t: MarketingTalk) => `act ${t.consultTask}`;
 
 /** Told once for each task placed: the order is held on the maker. */
 export const marketingActHeld = async (store: MarketingStoreOps,

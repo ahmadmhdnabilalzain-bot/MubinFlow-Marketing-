@@ -15,7 +15,7 @@ const ALLOWED = JSON.parse(fs.readFileSync(
   path.join(ROOT, 'tools/words-whole-allowed.json'), 'utf8'));
 
 // a text shortened: the marked cut, or a slice at a length for words
-const CUT = new RegExp(['marketingToldCut\\(',
+const CUT = new RegExp([
   '\\.(slice|substring)\\(0, ?([6-9]\\d|[1-9][\\d_]{2,}|n|max|most|room)\\)',
   '\\b(clip|cut)\\(\\w'].join('|'));
 const SHORT = new RegExp(['one (short )?(line|sentence)', 'few (short )?'

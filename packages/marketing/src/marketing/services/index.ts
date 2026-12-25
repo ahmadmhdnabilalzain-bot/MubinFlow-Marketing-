@@ -21,7 +21,6 @@ export * from "./orchestrator";
 export * from "./orchestrator-facts";
 export * from "./orchestrator-todo";
 export * from "./talk-before-payment";
-export * from "./told-cut";
 export * from "./orchestrator-reviewers";
 export * from "./orchestrator-walk";
 export * from "./orchestrator-steps";
