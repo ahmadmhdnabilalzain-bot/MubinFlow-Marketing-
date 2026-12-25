@@ -187,36 +187,6 @@
    ["owner",
     "127. Never ignore how the logo renders inside Apple Wallet passes,"]
   ],
-  "docs/pool-report/website.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/social-content.md": [
-   ["record",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/social-campaigns.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/seo-geo.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/pictures-and-video.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
-  "docs/pool-report/logo-and-identity.md": [
-   ["generated",
-    "- Close the talent and UGC rules under 5di; repoint three [skip ci",
-    "]"]
-  ],
   "docs/plan/rival-units.md": [
    ["record",
     "logo rivals (wallet passes, CRM sync, lead capture) 2 rows; studio"]
@@ -1296,9 +1266,7 @@
     "\"file\": \"skills/business-kit/library/f2/",
     "uae-print-vendors.md\","],
    ["generated",
-    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","],
-   ["generated",
-    "\"file\": \"skills/business-kit/library/m7/digital-business-card.md\","]
+    "\"file\": \"skills/business-kit/library/f2/uae-print-vendors.md\","]
   ],
   "org/rival-gaps/logo.json": [
    ["third","\"packaging, rebranding and a company pro","file\""],
