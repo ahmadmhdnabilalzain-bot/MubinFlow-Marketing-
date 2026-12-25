@@ -20,6 +20,17 @@
      ]
     },
     {
+     "id": "site", "field": "site", "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "What is the address of your website today? If there is",
+      "none, say none."
+     ],
+     "what": "The website they have today", "readFrom": ["site-text"],
+     "inHand": "Its address, or that there is none", "answer": "fact",
+     "ownYes": true, "usedBy": ["all/client-brief"]
+    },
+    {
      "id": "offer", "field": "offer", "required": true,
      "source": "performance-lead/playbooks/budget-allocation.md",
      "en": [

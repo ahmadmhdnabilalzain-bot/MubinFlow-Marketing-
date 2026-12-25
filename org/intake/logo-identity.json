@@ -82,7 +82,12 @@
      "usedBy": ["logo-identity/logo-brief"], "readFrom": ["site-text"],
      "inHand": "The meaning and story, or that there is none",
      "answer": "fact", "ownYes": false
-    }
+    },
+    {"id": "storyStart", "skipIf": {"line": "website", "address": true}},
+    {"id": "steps", "skipIf": {"line": "website", "address": true}},
+    {"id": "serviceStories", "skipIf": {"line": "website", "address": true}},
+    {"id": "onlyPlanned", "skipIf": {"line": "website", "address": true}},
+    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}}
    ]
   },
   {
@@ -400,8 +405,7 @@
      "what": "Approval of the exact stamp words in the list",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "Their yes to the words as written", "answer": "consent",
-     "mayRefuse": true,
-     "ownYes": true, "notNeeded": "no stamp is wanted",
+     "mayRefuse": true, "ownYes": true, "notNeeded": "no stamp is wanted",
      "skipIf": {"line": "pieces", "lacks": ["stamp"]}
     },
     {
@@ -414,8 +418,7 @@
      "what": ["Approval of the public wording for cards and documents"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "Their yes to the wording", "answer": "consent",
-     "mayRefuse": true,
-     "ownYes": true,
+     "mayRefuse": true, "ownYes": true,
      "notNeeded": "no health wording is printed", "skipIf": {"sector": true},
      "requiredFor": ["health"]
     },

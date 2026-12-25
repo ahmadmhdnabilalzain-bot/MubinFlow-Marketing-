@@ -52,6 +52,15 @@ export function marketingLineRefusal(q: MarketingIntakeQuestion,
       + "why it is needed";
   }
   const yes = MARKETING_YES_WORDS.map(bare).includes(v) || YES.test(v);
+  const dashed = v.replace(/\s+/g, "-");
+  if (q.oneOf && q.oneOf.filter((c) => dashed.includes(c)).length !== 1) {
+    return `"${q.field}" is one of ${q.oneOf.join(", ")}: say which you `
+      + "recommend and why, and record their pick";
+  }
+  if (v.split(/\s+/).length < (q.minWords ?? 0)) {
+    return `"${q.field}" needs the whole story: ask deeper until a `
+      + "stranger could write that page from it";
+  }
   if (q.answer === "fact" && (yes || NO.includes(v))) {
     return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
@@ -72,6 +81,9 @@ export function marketingLineSkipped(st: Pick<MarketingIntakeChatState,
   }
   const at = st.floor[rule.line];
   if (at?.said === undefined) return false;
+  if ("address" in rule) {
+    return /[\p{L}\p{N}-]\.\p{L}{2,}/u.test(at.value);
+  }
   // "no Arabic" names what they do not take
   const v = bare(at.value).replace(/\b(no|not|without) \S+/g, "");
   if (rule.is !== undefined) return v.startsWith(rule.is);

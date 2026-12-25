@@ -20,6 +20,17 @@
      ]
     },
     {
+     "id": "site", "field": "site", "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "What is the address of your website today? If there is",
+      "none, say none."
+     ],
+     "what": "The website they have today", "readFrom": ["site-text"],
+     "inHand": "Its address, or that there is none", "answer": "fact",
+     "ownYes": true, "usedBy": ["all/client-brief"]
+    },
+    {
      "id": "offer",
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
@@ -365,10 +376,10 @@
      "id": "promotions", "field": "promotions", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Giveaways, competitions, influencers or paid",
+      "Giveaways, competitions or paid",
       "partnerships: which do you want, or none?"
      ],
-     "what": "Giveaways, influencers, partnerships",
+     "what": "Giveaways and paid partnerships",
      "usedBy": ["organic-social/content-calendar"], "readFrom": [],
      "inHand": "Those named, or none", "answer": "fact", "ownYes": true
     }
