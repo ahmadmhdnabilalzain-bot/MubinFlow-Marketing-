@@ -5847,3 +5847,13 @@ The owner's words are in
   we're not done. We'll do the costing later, so I don't want you to spend
   time or sub-sessions just to check the costing."
   Rule: no work on cost figures, tables or estimates until the owner asks.
+- **5dy** (2026-12-25) Owner, on the guides for the picture, film and voice
+  tools: "No need to cut them. You can keep them in the new pool"; "You got
+  them from official sources, and we actually need them". On the lines that
+  came from the owner: "you have to audit it and check. I don't remember
+  honestly what I gave and why I gave it at that moment"; on those reported
+  by others: "You have to audit that".
+  Rule: the tool guides (docs/benchmarks/makers) stay and move to the new
+  pool when work on it starts, after the five tasks. Every line in them that
+  is not the maker's own is checked first: where it came from, why, and
+  whether it is true today; the owner sees the list.

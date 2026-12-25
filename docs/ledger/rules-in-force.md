@@ -2873,3 +2873,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   concept, strategy, calendar, picture or other work starts, in any service,
   until that order is paid; then the concepts start by themselves.
 - 5dx: no work on cost figures, tables or estimates until the owner asks.
+- 5dy: the tool guides (docs/benchmarks/makers) stay and move to the new pool
+  when work on it starts, after the five tasks. Every line in them that is not
+  the maker's own is checked first: where it came from, why, and whether it is
+  true today; the owner sees the list.

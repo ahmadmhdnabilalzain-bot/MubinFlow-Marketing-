@@ -6,7 +6,7 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
 never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5dy, 25 Dec, the owner awake)
 
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795 runs (its search part takes about an
@@ -223,7 +223,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5dy. A push of notes alone: [skip ci].
+- next ledger number: 5dz. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

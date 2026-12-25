@@ -1814,6 +1814,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/verification/tool-guides-audit.md"
+  ],
+  "why": "all 85 lines traced; the mends wait for the new pool"
+ },
+ {
   "id": "5dx",
   "class": "rule",
   "grade": "partial",

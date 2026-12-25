@@ -31637,6 +31637,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dy",
+   "source": {
+    "ledger": "5dy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"No need to cut them. You can keep them in the new pool\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The mends of the audit are made when the guides move."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
