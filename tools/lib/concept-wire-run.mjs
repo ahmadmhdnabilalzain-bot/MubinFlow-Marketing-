@@ -28,6 +28,7 @@ export async function wired(deps, order, run, job, file) {
     }
   }
   // the five wait beside the talks until both have confirmed them
+  talks.dir = path.dirname(file);
   talks.waiting = waitingAt(file.replace(/(\.json)?$/,
     `-waiting-${fp.slice(0, 12)}.json`));
   // the bar test's answers are kept beside the wire's own file

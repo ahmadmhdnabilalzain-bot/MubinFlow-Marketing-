@@ -266,8 +266,7 @@ async function resumed(ctx, had) {
   Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
   ctx.ports.restore?.(had.extra);
   if (had.stage === "make") {
-    await earlierMade(ctx, makeSteps(ctx, makeSave(ctx, had.text)).seats,
-      () => (ctx.record.makes?.length ?? 0) < MOST_MAKES);
+    await heldMake(ctx, had.text);
     return closed(ctx, had.text);
   }
   return ended(ctx, await talked(ctx, had.review, had.text));
@@ -279,9 +278,16 @@ async function ended(ctx, talkedText) {
   return closed(ctx, adjusted);
 }
 
+/** The make talk on file: asked what it lacks; held, its row is filed. */
+const heldMake = (ctx, text) => earlierMade(ctx,
+  makeSteps(ctx, makeSave(ctx, text)).seats,
+  () => (ctx.record.makes?.length ?? 0) < MOST_MAKES);
+
 async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
   // a part with a talk still open is kept: done, it would be made anew
   if (!ctx.record.talks.some(unsettled)) ctx.part?.done(ctx.record.talks);
+  // the make's own talk, ending held, has its row filed at once
+  else await heldMake(ctx, adjusted);
   return assertDeliverable({ content, record: ctx.record });
 }

@@ -1,7 +1,7 @@
 // The same command run again on a ruled talk that a side never confirmed:
 // only that confirmation is asked again, and nothing is made or bought.
 import 'tsx';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,6 +16,8 @@ import { had, ruled } from './lib/had-testkit.mjs';
 import { run as barRun } from './talk-probes/concept-bar.mjs';
 
 const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
+const rowsIn = (file) => (fs.existsSync(file)
+  ? JSON.parse(fs.readFileSync(file, 'utf8')) : []);
 /** A reply that says a ruling is had. */
 const confirms = (text) => /^\{"confirmed":/.test(String(text));
 const silent = JSON.stringify({ confirmed: false, words: 'Say it again.' });
@@ -136,10 +138,23 @@ test('the concept bar: the second run asks for no five', async () => {
 });
 
 /** The same command again, the yes given this time. */
-async function late(run) {
-  await assert.rejects(run([], false));
+async function late(run, rows) {
+  await assert.rejects(run([], false), /is held/);
+  // the first held run files the talk's one row
+  assert.equal(rows().length, 1, 'held rows after the first run');
+  // before the come-back time nothing is asked: it is still held
+  const soon = [];
+  await assert.rejects(run(soon, true), /is held/);
+  assert.deepEqual(soon, [], 'asked before its time');
+  mock.timers.enable({ apis: ['Date'], now: Date.now() + 11 * 60_000 });
   const second = [];
-  return { second, got: await run(second, true) };
+  try {
+    const got = await run(second, true);
+    assert.equal(rows().length, 0, 'held rows after the yes');
+    return { second, got };
+  } finally {
+    mock.timers.reset();
+  }
 }
 
 test('a late yes on the make talk: the same thing goes on', async () => {
@@ -163,7 +178,7 @@ test('a late yes on the make talk: the same thing goes on', async () => {
         return { content: `made ${bought.length}`, model: 'm',
           files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
       } });
-  });
+  }, () => rowsIn(path.join(at, 'held.json')));
   assert.equal(bought.filter(Boolean).length, 0);
   assert.deepEqual(second.filter((s) => MAKES.includes(s)), []);
   assert.equal(got.content, `made ${bought.length}`);
@@ -175,7 +190,7 @@ test('a late yes on the concept edit: the same five go on', async () => {
   const held = { talks: [] };
   const root = dir('late-wire-');
   const { second, got } = await late((made, yes) => wire(held, root,
-    yes, true)(made));
+    yes, true)(made), () => held.approvals ?? []);
   assert.deepEqual(second, []);
   assert.equal(got.ok, true);
   // the five as filed: the created idea with the editor's marks
@@ -187,7 +202,7 @@ test('a late yes on an edit ruled against: reworked once', async () => {
   const held = { talks: [] };
   const root = dir('late-against-');
   const { second, got } = await late((made, yes) => wire(held, root,
-    yes, false)(made));
+    yes, false)(made), () => held.approvals ?? []);
   assert.deepEqual(second, ['edit']);
   assert.equal(got.ok, true);
 });
@@ -200,7 +215,7 @@ test('a late yes on the concept bar: nothing is made again', async () => {
       if (system === EDIT_SYSTEM) made.push('edit');
       else if (task.includes('THE COUNCIL')) made.push('create');
       return !yes && task.includes('--- the ruling ---') ? silent : null;
-    } }));
+    } }), () => held.approvals ?? []);
   assert.deepEqual(second, []);
   assert.equal(got.ok, true);
 });

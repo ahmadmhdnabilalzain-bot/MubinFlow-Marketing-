@@ -86,9 +86,15 @@ export async function takeEdit(job, before, after, file, tools) {
   return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
 }
 
+/** Where the held row of a talk in `file` lies: the job's folder, or with
+ * none the file itself. */
+export const rowsAt = (file) => (file.dir ? { dir: file.dir }
+  : { on: file });
+
 /** The edit's talk of `job` still on file, finished or held. */
 export const earlierEdit = (job, file, say) => unfinished({
   talks: file.talks, save: file.save, order: job, matter: 'concept-edit',
+  ...rowsAt(file),
   of: (t) => t.id.startsWith(`${job}/concept-edit:`),
   ...upSeats(say, RULE) });
 

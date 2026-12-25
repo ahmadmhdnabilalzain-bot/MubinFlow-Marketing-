@@ -11,6 +11,7 @@ import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { rowsAt } from './concept-edit-talk.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -52,6 +53,7 @@ function reworked(text, count) {
 /** The bar's talk of `job` still on file, finished or held. */
 export const earlierBar = (job, file, call) => unfinished({
   talks: file.talks, save: file.save, order: job, matter: 'concept-bar',
+  ...rowsAt(file),
   of: (t) => t.id.startsWith(`${job}/concept-bar:`),
   ...upSeats(async (who, task) => (await sayOf(call)(who, task)).text,
     RULE) });

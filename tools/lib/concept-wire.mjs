@@ -238,6 +238,16 @@ async function finishEarlier(deps, ctx, file) {
  * test sends the five back to the create pass once more (barRetries). */
 export async function runWire(deps, ctx, cfg, file) {
   await finishEarlier(deps, ctx, file);
+  // a talk of this run left held has its row filed at once
+  const got = await wireRun(deps, ctx, cfg, file).catch(async (e) => {
+    await finishEarlier(deps, ctx, file);
+    throw e;
+  });
+  if (!got.ok) await finishEarlier(deps, ctx, file);
+  return got;
+}
+
+async function wireRun(deps, ctx, cfg, file) {
   file.waiting ??= waitingAt();
   let had = file.waiting.get();
   const rounds = had?.rounds ?? [];

@@ -9,7 +9,7 @@ import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
 import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
-  makerOf, actOn, openOf, raise, said, waiting, finishRuled, leftRuled }
+  makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
 import { against, assertAgent, disagree, file, review }
@@ -163,10 +163,12 @@ export async function approve(opts) {
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
     maker: opts.maker ?? makerOf(artifact), talks: opts.talks ?? [],
-    save: opts.save,
+    save: opts.save, order: opts.order,
+    // the order the talks' held rows are kept on, where the caller has it
+    rows: opts.heldOn ?? {},
     open: (id) => run.talks.find((t) => t.id === id) };
   try {
-    return finished(run, opts, await climb(run, opts));
+    return await finished(run, opts, await climb(run, opts));
   } catch (e) {
     if (!(e instanceof Unclear)) throw e;
     // nothing goes back on a bare verdict: the matter waits
@@ -181,44 +183,75 @@ const actOnAll = async (run) => {
   for (const t of waiting(run)) await actOn(run, t);
 };
 
+/** The seat a talk on the piece waits for where it holds; its row is
+ * then among the records. */
+async function talkHeld(run) {
+  try {
+    await finishPiece(run);
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    const had = run.records.some((x) => x.matter === e.held.matter);
+    if (!had) run.records.push(e.held);
+    return e.held.seat;
+  }
+  return undefined;
+}
+
+const heldBy = (run, by) => ({ status: 'held', by, records: run.records });
+
 /** A ruled talk an earlier run left unfinished is taken up first, and
  * nothing else is bought until it is finished: the missing confirmation is
  * asked, then the maker acts. Where the run stops at a return it stops
  * here; else the talk holds the piece with its reason. */
 async function ruledBefore(run, opts) {
-  const held = (by) => ({ status: 'held', by, records: run.records });
-  try {
-    await finishRuled(run, opts.order);
-  } catch (e) {
-    if (e.name !== 'TalkHeld') throw e;
-    return held(e.held.seat);
-  }
+  const first = await talkHeld(run);
+  if (first) return heldBy(run, first);
   const due = waiting(run);
   await actOnAll(run);
   const left = leftRuled(run);
   if (left) {
+    const by = await talkHeld(run);
+    if (by) return heldBy(run, by);
     run.records.push(heldRow({ order: opts.order, matter: run.artifact,
       seat: left.to, at: run.now(),
       why: `${run.artifact} is held: ${talkProblems([left])[0]}` }));
-    return held(left.to);
+    return heldBy(run, left.to);
   }
   return due.length && run.stopOnReturn
     ? { status: 'returned', by: due[0].asker, records: run.records }
     : undefined;
 }
 
+/** Held is never silent: where no talk or seat has filed a row, the piece
+ * gets one, so the alarm goes out and its release reads it again. */
+function withRow(run, opts, r) {
+  if (run.records.some((x) => x.kind === 'held')) return r;
+  run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+    seat: r.by, at: run.now(), why: `${run.artifact} is held: `
+      + (r.why ?? `${r.by} sent it back for the last time`) }));
+  return r;
+}
+
 /** Nothing is signed off while a talk on it is unfinished. */
-function finished(run, opts, r) {
+async function finished(run, opts, r) {
+  const by = await talkHeld(run);
   const [left] = heldTalks(run.talks, run.artifact);
   const unread = against(run) > (run.read ?? 0);
-  if (r.status !== 'signed-off' || (!left && !unread)) return r;
-  const records = r.records.filter((x) => x.kind !== 'approval');
-  records.push(heldRow({ order: opts.order, matter: run.artifact,
-    seat: left?.to ?? r.by, at: run.now(), why: left
-      ? `${run.artifact} is held: ${left.to} has not finished talk ${left.id}`
-      : `${run.artifact} is held: the ruling against it came after ${r.by} `
-        + 'last read it' }));
-  return { status: 'held', by: left?.to ?? r.by, records };
+  const signed = r.status === 'signed-off';
+  if (!by && (!signed || (!left && !unread))) {
+    return r.status === 'held' ? withRow(run, opts, r) : r;
+  }
+  const records = run.records.filter((x) => x.kind !== 'approval');
+  // a held talk has its row already
+  if (!by) {
+    records.push(heldRow({ order: opts.order, matter: run.artifact,
+      seat: left?.to ?? r.by, at: run.now(), why: left
+        ? `${run.artifact} is held: ${left.to} has not finished talk `
+          + left.id
+        : `${run.artifact} is held: the ruling against it came after `
+          + `${r.by} last read it` }));
+  }
+  return { status: 'held', by: by ?? left?.to ?? r.by, records };
 }
 
 async function climb(run, opts) {

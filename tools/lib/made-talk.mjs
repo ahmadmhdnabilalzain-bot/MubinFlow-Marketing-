@@ -5,6 +5,7 @@
 // rules whether the thing is used.
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { held } from './talk-ruling.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
@@ -83,7 +84,14 @@ export function earlierMade(ctx, seats, left) {
   const ask = asking(seats);
   return unfinished({ talks: ctx.record.talks, save: seats.save,
     order: ctx.ports.folder?.job ?? ctx.job.id, matter: id,
-    of: (t) => t.id === id && unheard(t), rule: madeRule(ask, left),
+    // the held row lies in the job's folder; with none, on the record
+    ...(ctx.ports.folder ? { dir: ctx.ports.folder.dir }
+      : { on: ctx.record }),
+    // a confirmed talk stays in sight, so that its row is removed
+    // (one held for another reason is the make's own to refuse)
+    of: (t) => t.id === id && (unheard(t)
+      || (t.state === 'confirmed' && !held(t))),
+    rule: madeRule(ask, left),
     have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`) });
 }
