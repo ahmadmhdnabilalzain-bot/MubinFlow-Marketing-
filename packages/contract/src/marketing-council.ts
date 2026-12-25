@@ -289,7 +289,7 @@ export const MarketingCouncilRun = z.strictObject({
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
   /** Each seat's talk on the ruling; an accepted run has all ended. */
-  talks: z.array(MarketingCouncilTalk).optional(),
+  talks: z.array(MarketingCouncilTalk),
   /** The owner judged the order (4xe): no judge of distinctness, no
    * bench; the record says so. */
   ownerJudged: z.boolean().optional(),
@@ -323,7 +323,7 @@ export type MarketingCouncilRun = z.infer<typeof MarketingCouncilRun>;
 /** Why a record may not be accepted; [] when it may. */
 function acceptedProblems(r: MarketingCouncilRun): string[] {
   const out: string[] = [];
-  for (const t of r.talks ?? []) {
+  for (const t of r.talks) {
     if (t.state !== "confirmed") {
       out.push(`${t.seat} has not confirmed the ruling`);
     }

@@ -14,7 +14,9 @@ import {
 } from "./status-moves";
 import type { MarketingMove, MarketingMoveFacts } from "./status-moves";
 import {
+  marketingApprovePoints,
   marketingReturnPoints,
+  marketingReturnProblem,
   marketingReviewPoints,
   marketingSignPoints,
   marketingSignerOnly,
@@ -104,7 +106,8 @@ function reviewsProblem(c: Ctx): Out | null {
 function signOff(c: Ctx, m: Move<"sign-off">): Out {
   const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c);
   if (bad) return bad;
-  const kept = marketingSignPoints(c.env, m.by, m.recorded ?? []);
+  const kept = marketingSignPoints(c.env, m.by, m.recorded ?? [],
+    c.entry.approval?.by);
   if ("missing" in kept) {
     return no("points-unrecorded", "Record each open point as an open "
       + `item with an owner and a date: ${kept.missing.join(", ")}.`);
@@ -126,15 +129,22 @@ function approverReturn(c: Ctx, m: Move<"return">): Out {
   if (c.env.approval) return no("already-approved", "Already approved.");
   const bad = badDate(c, m.date);
   if (bad) return bad;
+  const open = marketingReturnProblem(c.env, m.by, m.closes ?? []);
+  if (open) return no("points-unclosed", open);
   const { signOff: _s, clientApproval: _c, ...rest } = c.env;
-  return { ok: true, envelope: { ...rest, status: "changes-requested" } };
+  return { ok: true, envelope: { ...rest, status: "changes-requested",
+    ...marketingReturnPoints(c.env, m.by, m.items ?? [], m.closes) } };
 }
 
 function giveBack(c: Ctx, m: Move<"return">): Out {
   if (c.env.status === "signed-off") return approverReturn(c, m);
   const bad = decider(c, m.by) ?? badDate(c, m.date);
-  return bad ?? done(c.env, { status: "changes-requested",
-    ...marketingReturnPoints(c.env, m.by, m.items ?? []) });
+  if (bad) return bad;
+  const open = marketingReturnProblem(c.env, m.by, m.closes ?? []);
+  if (open) return no("points-unclosed", open);
+  return done(c.env, { status: "changes-requested",
+    returns: (c.env.returns ?? 0) + 1,
+    ...marketingReturnPoints(c.env, m.by, m.items ?? [], m.closes) });
 }
 
 function approve(c: Ctx, m: Move<"approve">): Out {
@@ -148,7 +158,9 @@ function approve(c: Ctx, m: Move<"approve">): Out {
   if (!c.facts.major) return no("not-major", "The document is not major.");
   if (c.env.approval) return no("already-approved", "Already approved.");
   const bad = badDate(c, m.date);
-  return bad ?? done(c.env, { approval: { by: m.by, date: m.date } });
+  const ledger = marketingApprovePoints(c.env, m.by);
+  return bad ?? done(c.env, { approval: { by: m.by, date: m.date },
+    ...(ledger === undefined ? {} : { ledger }) });
 }
 
 function supersede(c: Ctx): Out {

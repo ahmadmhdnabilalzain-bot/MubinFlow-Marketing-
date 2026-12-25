@@ -153,7 +153,8 @@ await seat('wish check', () => door('wish-check', 'creative-director',
 await seat('screens', () => door('social-monitors', 'creative-director',
   () => screenSeer(claudeAsk, MODEL)(Buffer.from('x'), 1)));
 await seat('lock', () => door('social-lock', 'creative-director',
-  () => claudeAsk({ step: 'lock-person', model: MODEL, task: 'Look.' })));
+  () => claudeAsk({ work: 'bench',
+    step: 'lock-person', model: MODEL, task: 'Look.' })));
 const film = seatsOf({ job: JOB, order: ORDER, piece: 'p3', withUsage:
   (ctx, fn) => withUsage({ ...ctx, root }, fn) });
 await seat('film script', () => film.write(claudeAsk)('Write the script.'));
@@ -162,9 +163,9 @@ await seat('film reading', () => film.door('social-script-read',
     brief.positioning, w: { picture: 'x', film: { shots: [] },
       caption: { en: 'x' } } })));
 await seat('unlisted step', () => door('social-new-thing', 'copywriter',
-  () => claudeAsk({ model: MODEL, task: 'Write one line.' })));
+  () => claudeAsk({ work: 'bench', model: MODEL, task: 'Write one line.' })));
 await seat('own declaration', () => door('social-repair', 'copywriter',
-  () => claudeAsk({ model: MODEL, task: 'Write.',
+  () => claudeAsk({ work: 'bench', model: MODEL, task: 'Write.',
     actions: ['client-message'] })));
 out.gapsFile = fs.readFileSync(path.join(root, 'gaps', 'gaps.jsonl'),
   'utf8');

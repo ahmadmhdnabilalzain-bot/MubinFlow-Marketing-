@@ -11,6 +11,7 @@
   "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
+    "packages/worker-service/src/ads-preflight.ts": [1, "i"],
   "packages/marketing/src/marketing/services/intake-chat-history.ts":
     [1, "s"],
   "apps/web/src/server/earlier-lines.ts": [1, "s"],
@@ -92,7 +93,6 @@
   "packages/marketing/src/marketing/services/survey-accounts.ts": [3, "s"],
   "packages/marketing/src/marketing/services/survey.ts": [1, "s"],
   "packages/marketing/src/marketing/services/sync-spend.ts": [1, "i"],
-  "packages/marketing/src/marketing/services/talks-a.ts": [2, "s"],
   "packages/marketing/src/marketing/services/toolhost-admath.ts": [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-brand-kit.ts": [1, "d"],
   "packages/marketing/src/marketing/services/toolhost-check.ts": [3, "d"],

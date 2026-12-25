@@ -52,7 +52,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {
-      const r = await ask({ model, system: TASK, step: 'make',
+      const r = await ask({ work: 'creative-direction',
+        model, system: TASK, step: 'make',
         task: `<brief>${JSON.stringify(brief)}</brief>${why}${asked}` });
       try { return parseDirections(r.text); } catch (e) {
         if (tries === 1) throw e;

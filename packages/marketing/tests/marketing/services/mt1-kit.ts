@@ -3,7 +3,7 @@
 import type { MarketingTask } from "@payroll/contract";
 import { marketingTalkHold, type MarketingScript }
   from "../../../src/marketing";
-import { CLIENT, PERIOD, m2aRig, runFor, handOversOf } from "./m2a-kit";
+import { CLIENT, PERIOD, m2aRig, runFor } from "./m2a-kit";
 
 export { CLIENT, PERIOD };
 export type Rig = Awaited<ReturnType<typeof m2aRig>>;
@@ -60,16 +60,8 @@ export function speak(t: MarketingTask, o: Play = {}):
 }
 
 /** A rig whose meeting tasks speak, and whose walk takes meetings only. */
-/** A receiver confirms what it was handed before its own step. */
-function handedFirst(t: MarketingTask, s: MarketingScript | undefined) {
-  const handed = handOversOf(t) as MarketingScript["calls"];
-  return handed.length === 0 ? s : { actualCost: 100,
-    usage: { inputTokens: 10, outputTokens: 5, cachedTokens: 0 }, ...s,
-    calls: [...handed, ...(s?.calls ?? [])] };
-}
-
 export const meetingRig = (maxRuns?: number, o: Play = {}) =>
-  m2aRig({ script: (t) => handedFirst(t, speak(t, o)),
+  m2aRig({ script: (t) => speak(t, o),
     orchestrator: { only: ["meeting-notes", "consult"],
       ...(maxRuns === undefined ? {} : { maxRuns }) } });
 

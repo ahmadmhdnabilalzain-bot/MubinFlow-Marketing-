@@ -76,4 +76,11 @@ say(`\nfiled ${order.approvals.length}: ${JSON.stringify(kinds)}`);
 say(`deciders: ${[...deciders].join(', ')}`);
 const people = [...deciders].filter((d) => !agents.has(d));
 say(`decided by a person: ${people.length}`);
-process.exitCode = people.length === 0 ? 0 : 1;
+say('\ntalks (LEDGER: no talk ends without the opener confirming):');
+for (const t of order.talks ?? []) {
+  say(`  ${t.id} | ${t.asker} -> ${t.to} | ${t.state} | `
+    + (t.turns ?? []).map((x) => `${x.by}:${x.kind}`).join(' '));
+}
+const held = (order.talks ?? []).filter((t) => t.state !== 'confirmed');
+say(`talks ${order.talks?.length ?? 0}, not confirmed: ${held.length}`);
+process.exitCode = people.length === 0 && held.length === 0 ? 0 : 1;

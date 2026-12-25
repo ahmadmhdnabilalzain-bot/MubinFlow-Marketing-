@@ -64,7 +64,8 @@ const LOCATE = (n, phone) => `The picture should hold ${n} ${phone
 /** The seat that looks for the screens: `ask` as claudeAsk. */
 export const screenSeer = (ask, model) => async (bytes, n, phone,
   asked) => {
-  const { text } = await ask({ step: 'locate', model,
+  const { text } = await ask({ channel: 'direction',
+    step: 'locate', model,
     task: asked ? `${LOCATE(n, phone)}\nThe maker asks: ${asked}`
       : LOCATE(n, phone), files: [{ name: 'picture.png', bytes }] });
   const found = /\{[\s\S]*\}/.exec(String(text));

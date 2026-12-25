@@ -2,9 +2,9 @@
 // English source, is approved only when the engine's checks and the
 // local checkers leave nothing open, the Arabic editor passes it, and a
 // second reviewer on a different model passes it. A review that
-// finds faults sends them to the writer; after two rewrites a text that
-// still fails is held. Every round, every verdict and every model is
-// kept in the record.
+// finds faults sends them to the writer; after three rewrites a text that
+// still fails is held and its talk goes up (talks.ts). Every round,
+// every verdict, every model and every talk is kept in the record.
 import {
   marketingEngineFaults, marketingRewriteDrift,
 } from "./engine-checks";
@@ -21,6 +21,8 @@ import { marketingRunDefaultTools } from "./tools";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import { ArabicTalks } from "./talks";
 
 /** A seat: who answers, on which model, and how a task reaches it.
  * `pauseMs` is the wait before a second try (a gateway may time out). */
@@ -31,6 +33,8 @@ const norm = (w: string) => w.replace(/[\u064B-\u0652\u0640]/gu, "");
 
 export type MarketingApprovalDeps = {
   editor: MarketingSeat; second: MarketingSeat; writer: MarketingSeat;
+  /** Rules a talk that goes up; without it the talk stays open. */
+  ruler?: MarketingSeat;
   runTools?: (l: readonly MarketingArabicLine[]) =>
     Promise<MarketingToolRun[]>;
   now?: () => string;
@@ -41,7 +45,7 @@ export type MarketingApprovalResult = {
 type Round = MarketingArabicRecord["rounds"][number];
 type Fault = ReviewAnswer["faults"][number];
 
-export const MARKETING_ARABIC_MAX_REWRITES = 2;
+export const MARKETING_ARABIC_MAX_REWRITES = MARKETING_TALK_ROUNDS;
 const tag = (f: MarketingArabicFinding, ref: string): RefFinding =>
   ({ ...f, ref });
 
@@ -188,6 +192,7 @@ export async function marketingArabicApproved(
   let drift: MarketingArabicFinding[] = [];
   let base = input.lines;
   const rounds: Round[] = [];
+  const talks = new ArabicTalks(input.subject, now);
   let held: string | undefined;
   const earlier: string[] = [];
   for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
@@ -203,6 +208,10 @@ export async function marketingArabicApproved(
       break;
     }
     rounds.push(r.round);
+    for (const v of r.round.reviews) {
+      await talks.verdict(v.role, v.verdict === "pass" ? null
+        : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "), n > 0);
+    }
     if (r.unreadable) { held = r.unreadable; break; }
     if (r.faults.length === 0) break;
     if (n === MARKETING_ARABIC_MAX_REWRITES) {
@@ -234,11 +243,16 @@ export async function marketingArabicApproved(
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
   }
+  if (held !== undefined) await talks.finish(d);
+  const open = await talks.held();
+  if (held === undefined && open !== null) held = open;
   const approved = held === undefined;
+  const all = await talks.all();
   const record: MarketingArabicRecord = { version: 1,
     subject: input.subject, textHash: marketingArabicTextHash(lines),
     lines, ...(input.known?.length ? { known: input.known.join("|") } : {}),
     date: now(), verdict: approved ? "approved" : "held",
-    ...(held ? { heldBecause: held } : {}), rounds };
+    ...(held ? { heldBecause: held } : {}), rounds,
+    ...(all.length ? { talks: all } : {}) };
   return { approved, lines, record };
 }

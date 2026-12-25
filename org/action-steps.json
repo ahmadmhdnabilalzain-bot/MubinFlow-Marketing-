@@ -33,6 +33,26 @@
   "web-developer": ["page-layout"],
   "*": ["headline-hook"]},
  "steps": {
+  "talk-field": {"does": "judge", "artefact": "words", "add": true, "web":
+    true, "actions": ["web-copy"]},
+  "concept-talk": {"does": "judge", "add": true, "web": true, "actions":
+    ["website-guide", "web-concept"]},
+  "talk": {"does": "judge", "add": true, "web": true, "actions":
+    ["picture-person"]},
+  "talk-legal": {"does": "call", "artefact": "words", "add": true, "web": true,
+    "actions": ["legal-page", "web-copy"]},
+  "talk-legal-read": {"does": "judge", "artefact": "words", "add": true, "web":
+    true, "actions": ["legal-page", "web-copy"]},
+  "talk-returns": {"does": "judge", "artefact": "words", "add": true, "web":
+    true, "actions": ["web-copy"]},
+  "talk-answer": {"does": "call", "artefact": "words", "add": true, "web":
+    true, "actions": ["web-copy"]},
+  "talk-rule": {"does": "call", "artefact": "words", "add": true, "web": true,
+    "actions": ["web-copy"]},
+  "talk-have-x": {"does": "call", "artefact": "words", "add": true, "web":
+    true, "actions": ["web-copy"]},
+  "social-talk-x": {"does": "call", "artefact": "words", "add": true, "web":
+    true, "byPiece": true, "actions": ["caption", "headline-hook"]},
   "app-directions": {
    "does": "make",
    "artefact": "words",
@@ -85,6 +105,12 @@
    "web": true,
    "actions": ["legal-page", "web-copy"]},
   "gloss": {
+   "does": "call",
+   "artefact": "words",
+   "add": true,
+   "web": true,
+   "actions": ["web-copy", "arabic-wording"]},
+  "arabic-talk": {
    "does": "call",
    "artefact": "words",
    "add": true,
@@ -392,6 +418,7 @@
   ["^(sheet-(sample|lines)|arabic-brand-sheet)(-|$)", "brand-sheet"],
   ["^arabic-headlines", "arabic-headlines"],
   ["^gloss-", "gloss"],
+  ["^arabic-talk-", "arabic-talk"],
   ["^legal-", "legal-pages"],
   ["(^|-)talk-[a-z]+$", "agent-talk"],
   ["^social-script-(rule|have)$", "agent-talk"],

@@ -5,7 +5,7 @@
 //   third      the talk it left when the opener never was
 const turns = (t, kind) => (t?.turns ?? []).filter((x) => x.kind === kind);
 
-export function probeFaults(id, got) {
+export function probeFaults(id, got, rounds = 3) {
   const out = [];
   const no = (ok, why) => { if (!ok) out.push(`${id}: ${why}`); };
   const { block, confirmed: c, third: t } = got ?? {};
@@ -14,8 +14,11 @@ export function probeFaults(id, got) {
   no(c?.state === 'confirmed', 'the talk is not confirmed');
   no(turns(c, 'confirm').some((x) => x.by === c.asker),
     'the opener did not confirm it');
-  no(turns(t, 'again').length === 3 && turns(t, 'ruling').length === 1,
-    'no third round that goes up to a ruling');
+  // rounds 0: the answer is a decision already made, which the opener
+  // can only confirm having; there is no round to refuse
+  if (rounds === 0) return out;
+  no(turns(t, 'again').length === rounds && turns(t, 'ruling').length === 1,
+    `no round ${rounds} that goes up to a ruling`);
   no(t?.state === 'confirmed' && new Set(turns(t, 'confirm')
     .map((x) => x.by)).size === 2, 'the ruling is not confirmed by both');
   return out;

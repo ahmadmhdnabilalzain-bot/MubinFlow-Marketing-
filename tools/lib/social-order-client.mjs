@@ -1,6 +1,6 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
-import { jobTalkProblems } from './open-talk.mjs';
+import { folderTalkProblems } from './talk-gate.mjs';
 import { doorsOf, personOf } from './social-scenes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -139,8 +139,8 @@ export function clientSeams(k) {
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
         `${p.id} has no ${namesOf([l])} caption`));
-      const open = [...talkProblems(talksOf(c, o).filed()),
-        ...jobTalkProblems(jobDir(jobsRoot, jobOf(o)))];
+      const open = [...new Set([...talkProblems(talksOf(c, o).filed()),
+        ...folderTalkProblems(jobDir(jobsRoot, jobOf(o)), dir(c, o))])];
       if (lost.length || open.length) {
         return { ok: false, message: [...lost, ...open].join('; ') };
       }

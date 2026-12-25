@@ -25,7 +25,8 @@ export const richTask = (concept, chosen, kinds = KINDS) => (
  * is the client's choice on the order, when made. */
 export async function askRich(concept, ask, chosen, kinds = KINDS,
   talk = {}) {
-  const choose = (asked) => ask({ step: 'draft', model: 'claude-sonnet-5-6',
+  const choose = (asked) => ask({ work: 'website-motion-choice',
+    step: 'draft', model: 'claude-sonnet-5-6',
     system: SYSTEM, task: `${richTask(concept, chosen, kinds)}${asked}` });
   let got = judged(await choose(''), chosen, kinds);
   if (got.refusal) return got;

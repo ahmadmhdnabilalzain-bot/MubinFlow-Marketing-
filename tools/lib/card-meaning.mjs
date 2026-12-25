@@ -67,7 +67,8 @@ const told = (f) => (typeof f === 'string' ? f : f.file ? `${f.file} line ${
 
 const paid = async (d, role, q, spend) => {
   const r = await withUsage({ job: d.job, step: STEP_RULES, role,
-    service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+    service: 'website', root: d.jobsRoot }, () => d.ask({ channel: 'rule-read',
+      ...q,
     step: 'review' }));
   spend.usd += r.costUsd ?? 0;
   return r;
@@ -77,7 +78,7 @@ const paid = async (d, role, q, spend) => {
 async function opened(order, card, d, seat, spend, first) {
   const t = slotTable(order);
   const row = { id: card.id, card: fillTyped(card, t), faults: [],
-    rounds: 0 };
+    rounds: 0, by: seat.role };
   row.write = async (faults) => {
     const r = await paid(d, seat.role, { model: seat.model,
       system: seat.system, task: mendTask(row.card, faults.map(told)) },
@@ -120,6 +121,7 @@ async function readLoop(order, rows, d, spend, rounds) {
   if (!by.size) return;
   const got = await mendRound({ services: 'website', rounds,
     drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
+      by: r.by,
       notes: cardFindings(order, r.card).notes })),
     ask: (q) => paid(d, 'rule-reader', { ...q, model: d.models.cd }, spend),
     write: async (_, found, id) => {
@@ -147,7 +149,7 @@ export async function meaningRead(order, cards, d, seatOf, o = {}) {
     }
   }
   try {
-    await readLoop(order, rows, d, spend, o.rounds ?? ROUNDS);
+    await readLoop(order, rows, d, spend, o.rounds);
   } catch (e) {
     for (const r of rows.filter((x) => !x.faults.length
       && !x.record)) r.faults = [`not read: ${e.message}`];

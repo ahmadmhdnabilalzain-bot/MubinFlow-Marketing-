@@ -1,0 +1,41 @@
+// Runs the real film road of the people judge (people-judge): the viewer
+// and the judge seat are stand-ins, each new take is a new file.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+import { peopleTalks, storeOf } from '../lib/people-talk.mjs';
+import { looksRealDoor, shotsLookMade }
+  from '../lib/social-genfilm-people.mjs';
+
+/** `real(n)`: whether the judge believes take n. */
+async function run(real, takes) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
+  let take = 0;
+  const ask = async (c) => {
+    if (c.task.startsWith(TALK_FORM.rule)) return { text: 'Use no person.' };
+    if (c.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+    return { text: JSON.stringify({ believed: real(take),
+      change: 'the skin is waxy' }) };
+  };
+  const watch = async () => ({ youngest: 40, seen: ['a baker at work'] });
+  const d = { looksReal: looksRealDoor({ watch, ask, model: 'stand-in' }),
+    talk: peopleTalks({ job: 'J-1', dir, ask }) };
+  const file = path.join(dir, 's1.mp4');
+  const said = [];
+  try {
+    for (take = 1; take <= takes; take += 1) {
+      fs.writeFileSync(file, `take ${take}`);
+      said.push(await shotsLookMade([{ id: 's1', file, seconds: 5 }], d));
+    }
+    return { talk: storeOf(dir).talks[0], said, open: d.talk.problems(
+      ['film s1']) };
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+export default async function probe() {
+  const good = await run((n) => n > 1, 2);
+  const stuck = await run(() => false, 1);
+  const never = await run(() => false, 4);
+  return { block: stuck.open, confirmed: good.talk, third: never.talk };
+}

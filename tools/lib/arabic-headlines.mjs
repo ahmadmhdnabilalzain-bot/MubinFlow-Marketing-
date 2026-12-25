@@ -6,7 +6,11 @@
 // headline changed afterwards is no longer approved.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import path from 'node:path';
+import { liveSay } from './arabic-say.mjs';
+import { writerGate } from './arabic-talk.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -36,6 +40,15 @@ export const headlineLines = (c) => [{ id: `${c.id}.headline`,
 
 export const hashOf = (lines) => crypto.createHash('sha256')
   .update(JSON.stringify(lines.map((l) => [l.id, l.ar]))).digest('hex');
+
+/** Why the filed words are not the approved ones, or undefined. */
+export function rewritten(sent, back) {
+  const now = new Map(list(back).map((l) => [l.id, l.ar]));
+  const other = sent.filter((l) => now.has(l.id) && now.get(l.id) !== l.ar);
+  return other.length === 0 ? undefined : 'the Arabic that stands, '
+    + `confirmed by its writer, is ${other.map((l) =>
+      `"${now.get(l.id)}"`).join(', ')}: file it and ask again`;
+}
 
 export const pickOf = (order) => {
   const last = list(order?.picks).at(-1);
@@ -74,14 +87,19 @@ export function arabicHeadlineProblems(step, order, concept) {
 export async function approveHeadlines(file, concept, gate, ctx = {}) {
   const lines = headlineLines(concept);
   if (lines.some((l) => l.ar === '')) return { ok: false, why: 'no Arabic' };
-  const r = await gate(lines, concept, ctx);
+  const writer = seatsOf({}).find((s) => s.lens === concept.lens)?.role
+    ?? 'creative-director';
+  const r = await writerGate(gate, () => ({ writer,
+    dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(lines,
+    concept, ctx);
+  const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);
+  const why = kept ?? r.heldBecause;
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   order.arabicHeadlines = { concept: concept.id, hash: hashOf(lines),
-    approved: r.approved === true, models: list(r.models),
-    at: new Date().toISOString(),
-    ...(r.heldBecause ? { heldBecause: r.heldBecause } : {}) };
+    approved: r.approved === true && !kept, models: list(r.models),
+    at: new Date().toISOString(), ...(why ? { heldBecause: why } : {}) };
   writeAtomic(file, JSON.stringify(order, null, 2) + '\n');
-  return { ok: r.approved === true, why: r.heldBecause };
+  return { ok: order.arabicHeadlines.approved, why };
 }
 
 /** A recorded stand-in for the gate (LEDGER 4sm): approves with two
@@ -92,14 +110,15 @@ export const standInGate = async () => ({ approved: true,
 /** The real gate: the Arabic editor and a second reviewer, both Claude
  * (a paid call; run under `--import tsx`). */
 export function liveGate({ root, jobNumber, jobsRoot }) {
-  return async (lines, _concept, ctx = {}) => {
+  const gate = async (lines, _concept, ctx = {}) => {
     const job = ctx.jobNumber ?? jobNumber;
     // no job, no metering: refuse before any seat is called
     if (!job) return { approved: false, models: [], heldBecause:
       'no job number to meter the Arabic seats under' };
     const g = await import('../../packages/arabic-gate/src/index.ts');
-    const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-      `${root}/org/runtime.json`, 'utf8')));
+    const runtime = JSON.parse(fs.readFileSync(
+      `${root}/org/runtime.json`, 'utf8'));
+    const rt = g.marketingRuntimeSeats(runtime);
     const o = { repo: root, role: 'arabic-editor', job,
       jobsRoot, step: 'arabic-headlines', service: 'website' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
@@ -107,10 +126,15 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
       lines, known: [], keptBrand: { name: 'MubinFlow' } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
-      writer: seat('writer', 'copywriter', rt.editor) });
+      writer: seat('writer', 'copywriter', rt.editor),
+      ruler: seat('ruler', 'creative-director',
+        g.marketingRulerModel(runtime)) });
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];
-    return { approved: r.approved, models, heldBecause:
+    return { approved: r.approved, models, lines: r.lines, heldBecause:
       r.record.heldBecause };
   };
+  gate.say = (_concept, ctx = {}) => liveSay({ jobsRoot, service: 'website',
+    job: ctx.jobNumber ?? jobNumber, step: 'arabic-talk-headlines' });
+  return gate;
 }

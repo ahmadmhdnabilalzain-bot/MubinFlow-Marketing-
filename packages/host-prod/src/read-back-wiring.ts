@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { askOf, readerOf, REPO } from "./model-ask";
 import type { ReadBack } from "./read-back-order";
+import { checkedPage } from "./read-back-talk";
 import type { Seat } from "./read-back-website";
 
 type Env = Record<string, string | undefined>;
@@ -12,17 +13,6 @@ type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 export const readBackJob = (client: string) => ({
   job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD" });
 
-const WRITE = "Restate this client's order on one short page, in plain "
-  + "words, in English and Modern Standard Arabic. Use only what is "
-  + 'given. Answer with JSON only: {"en":"","ar":""}';
-const CHECK = "Check the page against the order it restates. Answer OK "
-  + "when nothing is added, missing or wrong, else say what is.";
-
-const json = (t: string) => {
-  const m = /\{[\s\S]*\}/.exec(t);
-  return m ? JSON.parse(m[0]) as { en?: unknown; ar?: unknown } : {};
-};
-
 export async function hostReadBack(env: Env): Promise<ReadBack> {
   const c = await import(pathToFileURL(path.join(REPO,
     "tools/lib/gen-loop-config.mjs")).href) as Config;
@@ -30,7 +20,8 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   const held = () => c.loopConfig().reviewHold?.held !== false;
   const dir = env["MARKETING_ORDERS_DIR"];
   const seatOf = (client: string): Seat => async (a) => {
-    const read = await readerOf(env, readBackJob(client));
+    const read = await readerOf(env,
+      { ...readBackJob(client), channel: "read-back" });
     if (!read) throw new Error("no read-back seat: MF_JOBS_ROOT");
     return { text: await read({ role: a.seat, system: a.system,
       task: a.task }) };
@@ -41,18 +32,9 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     if (held()) return null;
     const job = readBackJob(o.client);
     const write = await askOf(env, { ...job, service: "website" });
-    const check = await readerOf(env, job);
+    const check = await readerOf(env, { ...job, channel: "read-back" });
     if (!write || !check) return null;
-    const task = JSON.stringify({ order: o.facts,
-      corrections: o.corrections });
-    const page = json(await write({ role: "client-onboarding",
-      system: WRITE, task }));
-    if (typeof page.en !== "string" || typeof page.ar !== "string") {
-      return { refused: "the writer gave no page" };
-    }
-    const verdict = await check({ role: "account-manager", system: CHECK,
-      task: `${task}\n\n${page.en}\n\n${page.ar}` });
-    return verdict.trim() === "OK" ? { en: page.en, ar: page.ar }
-      : { refused: verdict.trim() };
+    return checkedPage(o, { write, check },
+      () => new Date().toISOString());
   } };
 }

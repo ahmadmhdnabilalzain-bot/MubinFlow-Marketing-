@@ -132,12 +132,11 @@ export function searchJobPorts(o: { packs: string; rules: Rules;
 }
 
 /** The approval rules from org/approvals.json (LEDGER 4rd): the matter
- * of search work, its senior seat, the escalation and the returns. */
-export function searchRules(approvals: { maxReturns: number;
-  escalation: Record<string, string | null>;
+ * of search work and its senior seat. Who rules after three returns is
+ * the engine's: the manager above the senior and the maker. */
+export function searchRules(approvals: {
   matters: Record<string, { seat: string }> }): Rules {
   const seat = approvals.matters["performance"]?.seat;
-  const up = seat ? approvals.escalation[seat] : null;
-  if (!seat || !up) throw new Error("approvals name no seat for search");
-  return { seat, escalateTo: up, maxReturns: approvals.maxReturns };
+  if (!seat) throw new Error("approvals name no seat for search");
+  return { seat };
 }

@@ -19,7 +19,7 @@ const systemOf = (args) => (args.includes('--system-prompt')
 const agentIn = (system, opener) =>
   /\(([a-z-]+)\) of a UAE marketing agency/.exec(system)?.[1] ?? opener;
 
-function fake(say, seen, opener) {
+export function fakeCommand(say, seen, opener) {
   return (_cmd, args) => {
     const model = after(args, '--model');
     const system = systemOf(args);
@@ -59,7 +59,7 @@ export function openTalkWorld() {
   const seen = [];
   const run = async (say, step = 'web-copy',
     task = 'Write the hero line of the home page.', role = 'copywriter') => {
-    useSpawn(fake(say, seen, role));
+    useSpawn(fakeCommand(say, seen, role));
     try {
       return await withUsage({ job, root, step, role,
         service: 'social-content' }, () => claudeAsk({ model:

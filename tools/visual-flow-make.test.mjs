@@ -347,7 +347,8 @@ const returnsTo = (order, n) => {
   for (let v = 1; v <= n; v += 1) {
     steps.push(submits(briefInput(order, 'for-review', v,
       v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
-    signs('demo-bakery', 'client-brief', 'return', v));
+    signs('demo-bakery', 'client-brief', 'return', v,
+      v > 1 ? [`s${v - 1}-1`] : []));
   }
   return steps;
 };
@@ -358,7 +359,9 @@ test('4rd: after two returns the seat above signs; no person is asked',
     const order = read(w.file);
     const steps = [...returnsTo(order, 2),
       submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
-      signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1'])];
+      signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1']),
+      // the seat above signed: the signer who returned it confirms
+      says('{"settled":true,"words":"my points are met"}')];
     const b = await run('make', w.file, 'client-brief', w.o,
       inOrder(...steps));
     assert.equal(b.code, 0, b.out);
@@ -373,6 +376,9 @@ test('4rd: after two returns the seat above signs; no person is asked',
       ? `escalation ${e.from}>${e.to}` : `${e.kind} ${e.seat}`),
     ['escalation account-manager>managing-director',
       'approval managing-director']);
+    const talk = recs.at(-1).talks[0];
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.turns.at(-1).by, 'account-manager');
   });
 
 test('4rd: the final seat returning it holds the document, filed with '

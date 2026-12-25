@@ -86,7 +86,8 @@ async function one(id, o) {
   if (!page) return { action: id, verdict: "no second source" };
   const results = readGaps(o.dir).filter((r) => r.action === id && r.result)
     .map((r) => r.result).join("; ");
-  const said = await o.ask({ model: WRITER, system: "You audit craft notes, "
+  const said = await o.ask({ channel: 'guide-research',
+    model: WRITER, system: "You audit craft notes, "
     + "strictly.", task: question(actionMap(o.root).actions[id].is, guide,
     page, results) });
   let got;

@@ -83,7 +83,8 @@ export async function lockStep({ w, dir, take, character, ask, model, say,
     + 'can be locked');
   const bytes = fs.readFileSync(files.picture);
   const look = async (asked) => {
-    const { text } = await ask({ step: 'lock-person', model,
+    const { text } = await ask({ channel: 'direction',
+      step: 'lock-person', model,
       task: `${LOOK}${asked}`, files: [{ name: 'picture.png', bytes }] });
     const got = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
     if (!got.head || !got.person) throw new Error('the main person was '

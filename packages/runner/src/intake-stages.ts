@@ -203,6 +203,8 @@ export function stagedReviewRules(
       + "survey) or a `new` site (none)." : ".")
     + " You are the stranger's check: play each of `laterSteps` in turn "
     + "with only this brief, its `needs` and `materials`, and ask what "
+    + "(points in `open` were yours last time: each still open stays a "
+    + "gap, each settled is dropped) "
     + "that step would have to guess, invent or come back to ask the "
     + "client. Each such thing that matters is a gap, named with the step "
     + "and as one plain matter. A need marked `cannot` with a way round "

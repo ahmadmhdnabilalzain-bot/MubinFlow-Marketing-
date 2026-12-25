@@ -156,7 +156,7 @@ export async function barJudge(input, d = {}) {
     job: input.job, step: 'bar-judge',
     service: input.service,
     role: JUDGE_SEAT }, () => ask(q)), whole);
-  const r = await kept({ model,
+  const r = await kept({ channel: 'concept-judge', model,
     system: JUDGE_SYSTEM, task, ...(files.length ? { files } : {}) });
   if (r.model && r.model !== model) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);
