@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
 import { receiptFaults } from './social-receipt.mjs';
+import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { against } from './talk-ruling.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
@@ -416,6 +418,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     extra: council?.problems ?? (SITE_DOCS.includes(artifact)
       ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
+  const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
+    jobNumber: opts['job-number'], seat: deps.seat });
+  if (unheard) return refuse([unheard]);
+  order.talks = deps.read(fileName).talks;
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
   if (arabicKept(order.names)) order.names.arKept = true;
@@ -428,6 +434,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   w.usageJob = opts['job-number'];
   try {
     const base = baseOf(order, opts, d, artifact);
+    const refused = against(order.talks, `${artifact}@${life?.after}`);
+    if (refused.length) {
+      base.shared += '\n\nThe version on file does not stand. Answer this '
+        + `in the new version:\n${refused.join('\n')}`;
+    }
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {

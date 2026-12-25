@@ -14,6 +14,7 @@ import { standInDeps } from "../../tools/lib/card-steps-testkit.mjs";
 
 type Seams = { models: unknown; readerModel: unknown; brandDir: string;
   ask(q: unknown): Promise<unknown>; image(a: unknown): Promise<unknown>;
+  seat(q: unknown): Promise<unknown>;
   expand(a: unknown): Promise<unknown> };
 
 const OUR_SCREENS = new RegExp((SCREEN_IDS as string[])
@@ -40,6 +41,7 @@ export function cardSeams(order: () => string) {
     get readerModel() { return probe().readerModel; },
     get brandDir() { return path.dirname(order()); },
     ask: bakery,
+    seat: (q: unknown) => deps().seat(q),
     image: (a: unknown) => deps().image(a),
     // the picked card written out: the seat's recorded concept
     expand: async (a: unknown) => {
