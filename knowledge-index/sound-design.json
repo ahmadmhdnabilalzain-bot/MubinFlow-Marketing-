@@ -348,7 +348,7 @@
   ]},
   {"file":
    "daw-and-tool-map.md",
-   "hash":"b363da4103",
+   "hash":"003b07366c",
    "tags":[
    "tool","stems","agent","client's","check","engineer","return",
    "sessions"
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "audio-description.md",
-   "hash":"8be488251c",
+   "hash":"3dd2d09281",
    "tags":[
    "description","voice","lines","fitting","words","film","audio","track"
   ],"sections":[
@@ -736,7 +736,7 @@
   ]},
   {"file":
    "atmos-binaural-and-downmix.md",
-   "hash":"614b36fade",
+   "hash":"7507780d0c",
    "tags":[
    "stereo","fold","objects","binaural","atmos","channels","surround",
    "dialogue"

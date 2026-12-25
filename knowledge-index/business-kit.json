@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"87d8537fd5",
+   "hash":"9129b9e484",
    "tags":[
    "playbook","frameworks","library","arabic","files","cards","print",
    "read"
@@ -178,16 +178,16 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"bb24ef5c10",
+   "hash":"d5469ed815",
    "tags":[
    "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
    [1,1,"Checklist: before a kit job goes to the Creative Direct…"],
    [6,2,"Direction"],
-   [13,2,"Facts"],
-   [25,2,"Language"],
-   [38,2,"Files"],
-   [50,2,"Handing over"]
+   [14,2,"Facts"],
+   [26,2,"Language"],
+   [39,2,"Files"],
+   [51,2,"Handing over"]
   ]},
   {"file":
    "review-check.md",
@@ -285,7 +285,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-setting-and-kashida.md",
-   "hash":"f7887256c5",
+   "hash":"98fa41f2e2",
    "tags":[
    "line","wording","arabic","joined","kashida","text","letters","column"
   ],"sections":[
@@ -521,16 +521,16 @@
   ]},
   {"file":
    "sector-contracting.md",
-   "hash":"24ab7aaa3c",
+   "hash":"1b6a46dec3",
    "tags":[
-   "projects","client","arabic","confirms","page","sheets","shows",
-   "bands"
+   "projects","client","arabic","confirms","shows","bands","contractors",
+   "sheets"
   ],"sections":[
    [1,1,"Framework: sector slides, contracting and construction"],
    [5,2,"When to use it"],
    [10,2,"Lead with capability and capacity [judgment]"],
    [17,2,"Order change"],
-   [23,2,"The project sheet (one page each)"],
+   [23,2,"The project sheet (one slide each)"],
    [30,2,"Add"],
    [39,2,"Credentials"],
    [46,2,"Arabic matters"],
@@ -541,10 +541,10 @@
   ]},
   {"file":
    "sector-health.md",
-   "hash":"690621a5d4",
+   "hash":"b93cdb5f6c",
    "tags":[
-   "doctors","client","confirm","facilities","pages","approval","book",
-   "clinics"
+   "doctors","client","confirm","facilities","approval","book","clinics",
+   "misfit"
   ],"sections":[
    [1,1,"Framework: sector slides, health"],
    [5,2,"When to use it"],
@@ -559,7 +559,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"d85c6dd3f5",
+   "hash":"613b0d59e3",
    "tags":[
    "capacities","client","photography","room","show","client's",
    "hospitality","lead"
@@ -577,10 +577,10 @@
   ]},
   {"file":
    "sector-professional-services.md",
-   "hash":"9891d7b3d4",
+   "hash":"acb6f44e90",
    "tags":[
-   "client","page","client's","lines","method","professional","anonymous",
-   "case"
+   "client","client's","lines","method","professional","anonymous","case",
+   "consent"
   ],"sections":[
    [1,1,"Framework: sector slides, professional services"],
    [5,2,"When to use it"],
@@ -596,9 +596,10 @@
   ]},
   {"file":
    "sector-trade.md",
-   "hash":"a7d695c92e",
+   "hash":"a2ba5ec9e5",
    "tags":[
-   "customer","brands","client","line","page","product","types","confirm"
+   "customer","brands","client","line","product","types","confirm",
+   "licence"
   ],"sections":[
    [1,1,"Framework: sector slides, trade"],
    [5,2,"When to use it"],
@@ -613,7 +614,7 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"95bd5bd0b4",
+   "hash":"0b8e98e49e",
    "tags":[
    "cards","arabic","faces","board","colour","name","reading","corner"
   ],"sections":[
@@ -810,7 +811,7 @@
  {"dir":"library/j3","files":[
   {"file":
    "document-typography.md",
-   "hash":"5fcc9fbe36",
+   "hash":"ea74920d31",
    "tags":[
    "sizes","arabic","columns","text","judgment","line","spacing","body"
   ],"sections":[
@@ -822,11 +823,11 @@
    [59,2,"When to depart"],
    [67,2,"Trap"],
    [72,2,"Choosing"],
-   [81,2,"Worked example (invented)"]
+   [82,2,"Worked example (invented)"]
   ]},
   {"file":
    "image-rules.md",
-   "hash":"9f73d9e4be",
+   "hash":"8c4112a3fd",
    "tags":[
    "image","picture","gave","product","staff","client","compliance",
    "cropping"
@@ -835,10 +836,10 @@
    [5,2,"When to use"],
    [12,2,"Rule: image chosen for a job, then checked"],
    [33,2,"Starting points [judgment]"],
-   [43,2,"When to depart"],
-   [52,2,"Trap"],
-   [57,2,"Choosing"],
-   [66,2,"Worked example (invented)"]
+   [42,2,"When to depart"],
+   [51,2,"Trap"],
+   [56,2,"Choosing"],
+   [65,2,"Worked example (invented)"]
   ]},
   {"file":
    "index.md",
@@ -1175,9 +1176,9 @@
   ]},
   {"file":
    "find-the-direction.md",
-   "hash":"d7078be607",
+   "hash":"597c48c102",
    "tags":[
-   "direction","card","idea","done","real","build","first","lines"
+   "direction","card","idea","done","real","build","first","identity"
   ],"sections":[
    [1,1,"Playbook: find the direction"],
    [3,2,"Trigger"],
@@ -1401,7 +1402,7 @@
   ]},
   {"file":
    "set-the-bilingual-editions.md",
-   "hash":"4483ecda27",
+   "hash":"59d9ba0eee",
    "tags":[
    "arabic","done","editions","text","both","language","page","reads"
   ],"sections":[

@@ -24,9 +24,6 @@ import {
   MarketingCampaignBuild,
 } from "./marketing-art-campaign-build";
 
-// Artifact ids that belong in this map:
-// paid-media-plan, campaign-build, cro-audit, experiment-plan,
-// landing-page-spec, landing-page-build, qa-report, lifecycle-map.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 import {
   MARKETING_WEBSITE_BUILD_HEADER,

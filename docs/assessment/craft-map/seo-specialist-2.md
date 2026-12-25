@@ -141,9 +141,9 @@ review generation and response, service
    area pages, category-page craft,
 vendor scorecard, rank-tracking
    design, brand mentions, Google Discover. Adds
-  
+
 `playbooks/local-pack-and-citations.md`, `playbooks/reviews-for-seo.md`,
-  
+
 `frameworks/rank-tracking-design.md`, `playbooks/discover-and-news.md`.
 2. Unit
 S2, technical recipes (9 topics): pagination decision table,

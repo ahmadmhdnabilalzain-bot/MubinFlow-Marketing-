@@ -1,7 +1,7 @@
 // The register of families: every look, by id and by sector.
 import type { FamilyDef, MarketingSector } from "../types";
 import { ATELIER } from "./atelier";
-import { BILLBOARD } from "./billboard";
+import { SLANT } from "./slant";
 import { BLUEPRINT } from "./blueprint";
 import { COLLAGE } from "./collage";
 import { CRUMB } from "./crumb";
@@ -21,7 +21,7 @@ import { STATEMENT } from "./statement";
 
 export const FAMILIES: FamilyDef[] = [HEARTH, CRUMB, MENU, ATELIER, POSTER,
   COLLAGE,
-  LEDGER, STATEMENT, PANEL, BLUEPRINT, BILLBOARD, MONOLITH,
+  LEDGER, STATEMENT, PANEL, BLUEPRINT, SLANT, MONOLITH,
   MIRROR, ARCH, LEAF, KEEPSAKE, LISTING];
 
 /** A family by id, for a client: a held family is refused. `own` lets the

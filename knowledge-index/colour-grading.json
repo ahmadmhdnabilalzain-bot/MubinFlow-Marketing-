@@ -577,9 +577,9 @@
   ]},
   {"file":
    "delivery-limits.md",
-   "hash":"38a654eef3",
+   "hash":"c58e5f924f",
    "tags":[
-   "print","range","walls","text","colour","screen","brng","master"
+   "print","range","text","walls","colour","screen","brng","master"
   ],"sections":[
    [1,1,"Delivery limits: broadcast range, LED walls, print, tex…"],
    [12,2,"When to use"],

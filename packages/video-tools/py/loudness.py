@@ -13,9 +13,6 @@ TARGETS = {
     "instagram": (-14.0, -1.0, "commonly cited working level"),
     "tiktok": (-14.0, -1.0, "commonly cited working level"),
     "facebook": (-14.0, -1.0, "commonly cited working level"),
-    "spotify": (-14.0, -1.0, "stated normalisation level"),
-    "podcast": (-16.0, -1.0, "common podcast working level"),
-    "broadcast-eu": (-23.0, -1.0, "EBU R128"),
 }
 
 

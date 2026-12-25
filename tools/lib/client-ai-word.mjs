@@ -21,6 +21,13 @@ export const CLIENT_FILES = [
   'skills/seo-specialist/templates/ranking-report.md',
   'skills/film-editor/templates/video-deliverable.md',
   'skills/graphic-designer/templates/design-deliverable.md',
+  'skills/marketing-analyst/templates/client-report.md',
+  'skills/account-manager/templates/client-update.md',
+  'skills/copywriter/templates/website-copy.md',
+  'skills/creative-director/templates/concept-cards.md',
+  'skills/generation-specialist/templates/card-preview.md',
+  'skills/client-onboarding/templates/onboarding-pack.md',
+  'skills/client-onboarding/templates/access-checklist.md',
 ];
 export const CLIENT_DIRS = ['org/intake'];
 

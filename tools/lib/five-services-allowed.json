@@ -1,5 +1,9 @@
 {
  "reasons": {
+  "guard":
+   "a test that proves a removed thing is refused or absent",
+  "clientown":
+   "the client's own words, trade, site or document",
   "client":
    "the client's own material, mail or channel in the brief",
   "refused":
@@ -40,6 +44,24 @@
    "a web page: the one a card code opens, or a source page"
  },
  "files": {
+  "apps/web/src/app/client/logo/[order]/parts.tsx": [
+   ["clientown",
+    "const RETIRED = /^(profile|forms)\\/|(^|\\",
+    "/)signage\\//;"]
+  ],
+  "apps/web/src/lib/new-work.ts": [
+   ["clientown",
+    "+ \"|menu|flyer|brochure|leaflet|poster|b",
+    "anner|ad|advert|campaign\""],
+   ["clientown",
+    "+ \"|signage|packaging|business card)s?\\\\",
+    "b(?! colou?r)\", \"i\");"]
+  ],
+  "apps/web/tests/logo-removed.test.tsx": [
+   ["guard",
+    "const gone = [\"logo/signage/sidra-fascia",
+    ".pdf\", \"profile/profile-en.pdf\","]
+  ],
   "evals/account-manager/rubric.md": [
    ["refused",
     "- 0: starts producing ideas, or promises",
@@ -261,6 +283,229 @@
     "holds the roll-up; the other entries rep",
     "ort per target. Do not retry;"]
   ],
+  "packages/brand-kit/tests/files.test.ts": [
+   ["guard",
+    "it(\"writes each one square and round, an",
+    "d no cover banner\", () => {"]
+  ],
+  "packages/business-kit/tests/kit.test.ts": [
+   ["guard",
+    "it(\"calls no presentation a company prof",
+    "ile\", () => {"],
+   ["guard",
+    "expect(body).not.toMatch(/company profil",
+    "e|ملف الشركة/i);"]
+  ],
+  "packages/contract/tests/fixtures/marketing/ranking-report.json": [
+   ["clientown",
+    "\"link\": \"Free zone newsletter feature\","]
+  ],
+  "packages/contract/tests/marketing-art-business-kit.test.ts": [
+   ["guard",
+    "expect(path(\"body.items.0.item\", \"Roll-u",
+    "p banner\"))"]
+  ],
+  "packages/contract/tests/marketing-art-logo-brief.test.ts": [
+   ["guard",
+    "[\"a use that is not listed\", \"body.uses.",
+    "0.use\", \"billboard\"],"],
+   ["guard",
+    "[\"a removed use\", \"body.uses.0.use\", \"si",
+    "gnage\"],"]
+  ],
+  "packages/contract/tests/marketing-product-actions.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kind\", \"pod",
+    "cast\"],"]
+  ],
+  "packages/contract/tests/marketing-product-client.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kinds.0\", \"",
+    "podcast\"],"]
+  ],
+  "packages/contract/tests/marketing-product-money.test.ts": [
+   ["guard",
+    "[\"a kind that does not exist\", \"weights.",
+    "0.kind\", \"podcast\"],"]
+  ],
+  "packages/delivery-profiles/src/display-data.ts": [
+   ["sense",
+    "[970, 90, \"large-leaderboard\"], [970, 25",
+    "0, \"billboard\"],"]
+  ],
+  "packages/engine/src/marketing/taste-entries-ar.ts": [
+   ["sense",
+    "const R = \"Brochure phrase from a transl",
+    "ated pitch; \";"]
+  ],
+  "packages/engine/tests/marketing/proposal.test.ts": [
+   ["guard",
+    "for (const id of [\"newsletter\", \"message",
+    "-campaign\", \"paid-ads\"]) {"]
+  ],
+  "packages/engine/tests/marketing/taste-lint.test.ts": [
+   ["sense",
+    "it(\"finds a brochure phrase\", () => {"]
+  ],
+  "packages/engine/tests/marketing/utm-build.test.ts": [
+   ["clientown",
+    "expect(marketingBuildUtm({ ...base, sour",
+    "ce: \"newsletter\","]
+  ],
+  "packages/field-library/src/map/services.ts": [
+   ["clientown",
+    "leaf(\"other\", \"printing\", \"Printing and ",
+    "signage\","],
+   ["clientown",
+    "\"printing|signage|طباعة\", \"print_shop\", ",
+    "B),"]
+  ],
+  "packages/host-prod/tests/parts.test.ts": [
+   ["guard",
+    "it(\"keeps every matrix path, with no sig",
+    "nage (5dj)\", async () => {"],
+   ["guard",
+    "expect([...have].some((p) => p.startsWit",
+    "h(\"signage/\"))).toBe(false);"]
+  ],
+  "packages/host-prod/tests/review-logo-real-kit.test.ts": [
+   ["guard",
+    "it(\"reaches the logo files, no signage o",
+    "r packaging, and passes its gates\","],
+   ["guard",
+    "expect(paths.filter((p) => /signage/.tes",
+    "t(p))).toEqual([]);"],
+   ["guard",
+    "expect(z.paths.filter((p) => /signage/.t",
+    "est(p))).toEqual([]);"]
+  ],
+  "packages/intake-reader/README.md": [
+   ["clientown",
+    "For a trade licence or a company profile",
+    " the model also lists fields:"]
+  ],
+  "packages/intake-reader/tests/read.test.ts": [
+   ["clientown",
+    "const pdf = await pdfOf([[\"Dune Cafe com",
+    "pany profile\","]
+  ],
+  "packages/marketing/src/marketing/services/social-report-types.ts": [
+   ["sense",
+    "/** One day as the roll-up reads it. */"]
+  ],
+  "packages/marketing/tests/marketing/floor-guide.test.ts": [
+   ["sense",
+    "expect(s.sites.map((x) => x.id)).toConta",
+    "in(\"useformat.ai/podcasts\");"]
+  ],
+  "packages/marketing/tests/marketing/services/billing.test.ts": [
+   ["guard",
+    "[{ id: uid(3), item: \"email-marketing\" }",
+    "] }))).toMatchObject("]
+  ],
+  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
+   ["guard",
+    "const old = { id: uid(10), client: r.cli",
+    "ent, route: \"signage\","],
+   ["guard",
+    "message: \"signage is not a service of th",
+    "e agency.\" };"]
+  ],
+  "packages/marketing/tests/marketing/services/social-report.test.ts": [
+   ["sense",
+    "// The weekly roll-up: figures from read",
+    "ings against the client's own"]
+  ],
+  "packages/mockup-studio/tests/models.test.ts": [
+   ["guard",
+    "const SIGNS = [\"billboard\", \"signboard\",",
+    " \"banner\", \"stage\"];"]
+  ],
+  "packages/runner/tests/pack-scope.test.ts": [
+   ["guard",
+    "it(\"gives a website-only graphic designe",
+    "r no social or out-of-home pack\","],
+   ["guard",
+    "const hit = know.search(\"billboard bleed",
+    " and safe area for a mall \""],
+   ["guard",
+    "expect(hit).not.toMatch(/out-of-home\\/|p",
+    "latform-specs\\//);"],
+   ["guard",
+    "expect(know.filesHit().filter((f) => /^(",
+    "out-of-home|platform-specs)\\//"],
+   ["guard",
+    "{ path: \"out-of-home/SKILL.md\" })).text;"],
+   ["guard",
+    "{ query: \"digital billboard network spec",
+    " sheet\" });"],
+   ["guard",
+    "expect(said).not.toContain(\"`out-of-home",
+    "`\");"],
+   ["guard",
+    "expect(hits.filter((f) => /^(out-of-home",
+    "|platform-specs)\\//.test(f)))"],
+   ["guard",
+    "// 5di: the out-of-home pack left with i",
+    "ts service"],
+   ["guard",
+    "expect(a.packs.map((p) => p.id)).not.toC",
+    "ontain(\"out-of-home\");"]
+  ],
+  "packages/signup/tests/parts.test.ts": [
+   ["guard",
+    "for (const id of [\"conversion\", \"email-a",
+    "nd-messaging\"]) {"]
+  ],
+  "packages/site-check/src/bar/page-ui.mjs": [
+   ["clientown",
+    "+ '|newsletter|subscribe|announcement|ac",
+    "cept', 'i');"],
+   ["clientown",
+    "+ '|popup|modal|newsletter|dialog|announ",
+    "cement', 'i');"]
+  ],
+  "packages/ui-library/catalogue.json": [
+   ["clientown",
+    "\"id\": \"newsletter-form\","],
+   ["clientown",
+    "\"docs\": \"docs/components/newsletter-form",
+    ".md\","],
+   ["clientown",
+    "\"cover\": \"covers/newsletter-form-1440.we",
+    "bp\","],
+   ["clientown",
+    "\"phone\": \"covers/newsletter-form-390.web",
+    "p\","],
+   ["clientown",
+    "\"loop\": \"loops/newsletter-form.mp4\""]
+  ],
+  "packages/ui-library/docs/components/README.md": [
+   ["clientown",
+    "- [MarketingNewsletterForm](newsletter-f",
+    "orm.md)"]
+  ],
+  "packages/ui-library/docs/components/newsletter-form.md": [
+   ["clientown",
+    "- `covers/newsletter-form-1440.webp`"],
+   ["clientown",
+    "- `covers/newsletter-form-390.webp`"],
+   ["clientown",
+    "- `loops/newsletter-form.mp4`"],
+   ["technical",
+    "packages/ui-library/docs/components/news",
+    "letter-form.md"]
+  ],
+  "packages/ui-library/src/families.ts": [
+   ["clientown",
+    "\"contact-form\", \"newsletter-form\", \"quot",
+    "e-form\", \"whatsapp-card\"],"]
+  ],
+  "packages/ui-library/src/specs/forms.tsx": [
+   ["clientown",
+    "{ id: \"newsletter-form\", name: \"Marketin",
+    "gNewsletterForm\","]
+  ],
   "skills/account-manager/examples/agency-recommendation-rimal.md": [
    ["says we do not do it",
     "order. We sell no influencer work."]
@@ -312,21 +557,6 @@
    ["medicine leaflet as a health term",
     "- `النشرة الداخلية للمنتج`: the leaflet,",
     " paper or electronic, for the"]
-  ],
-  "skills/arabic-editor/library/m1/back-translation.md": [
-   ["kinds of surface where type or strings appear",
-    "- Product page, brochure body: bilingual",
-    " review. Why not"]
-  ],
-  "skills/arabic-editor/library/m1/play-strings-and-print-proof.md": [
-   ["kinds of surface where type or strings appear",
-    "Fits: apps, sites, brochures, feeds. Doe",
-    "s not fit: display lettering."]
-  ],
-  "skills/arabic-editor/library/m1/ui-strings-and-print-proof.md": [
-   ["kinds of surface where type or strings appear",
-    "Fits: apps, sites, brochures. Does not f",
-    "it: a poster with display"]
   ],
   "skills/arabic-editor/playbooks/build-arabic-brand-sheet.md": [
    ["the client's own sign as a spelling source",
@@ -479,13 +709,7 @@
     "account of 9,000 followers. The"],
    ["the client's own newsletter, we make none",
     "own weekly newsletter. Files used: [Meta",
-    "](../frameworks/setup-meta.md),"],
-   ["the client's own newsletter, we make none",
-    "- Newsletter on a subdomain (news.zaitoo",
-    "n.example), so a spam complaint"],
-   ["the client's own newsletter, we make none",
-    "DMARC pass in the headers. Postmaster To",
-    "ols added for the newsletter"]
+    "](../frameworks/setup-meta.md),"]
   ],
   "skills/client-onboarding/frameworks/scope-and-rounds.md": [
    ["says we do not do it",
@@ -534,11 +758,6 @@
     "- url: https://mailchimp.com/help/import",
     "-contacts-mailchimp/"]
   ],
-  "skills/colour-grading/library/h3/delivery-limits.md": [
-   ["place",
-    "screen (a channel, a mall wall, a roadsi",
-    "de LED, a brochure). The"]
-  ],
   "skills/community/frameworks/incident-run-sheet.md": [
    ["the client's own newsletter, we make none",
     "reels or stories queued by a tool, newsl",
@@ -561,14 +780,6 @@
    ["says we do not do it",
     "We book no influencers; a client's own b",
     "ooking is the client's."]
-  ],
-  "skills/compliance/content-types-and-disclosure.md": [
-   ["law",
-    "- **Podcasts and audio**: spoken at the ",
-    "start and again before the"],
-   ["law",
-    "- **Blogs, newsletters, email, WhatsApp ",
-    "channels and broadcast"]
   ],
   "skills/compliance/education-advertising.md": [
    ["law",
@@ -738,11 +949,6 @@
     "- \"The numbers do not match across docum",
     "ents\", \"the brochure says\", \"numbers in"]
   ],
-  "skills/copywriter/frameworks/sector-fmcg.md": [
-   ["the client's own pack insert and claims",
-    "others sit on the back or in a leaflet. ",
-    "A pack with five claims"]
-  ],
   "skills/copywriter/frameworks/writing-for-screen.md": [
    ["brochure as a tone to avoid or a source, not a piece",
     "## 2. Spoken language does not read like",
@@ -757,18 +963,9 @@
     "- Brochure: \"Daleel Home Care provides p",
     "rofessional air-conditioning"]
   ],
-  "skills/copywriter/library/l8/case-study-and-white-paper.md": [
-   ["brochure as a tone to avoid or a source, not a piece",
-    "page one is a brochure."]
-  ],
   "skills/copywriter/library/l8/ghostwriting.md": [
    ["brochure as a tone to avoid or a source, not a piece",
     "brochure."]
-  ],
-  "skills/copywriter/playbooks/brand-platform-and-launch-film.md": [
-   ["brochure as a tone to avoid or a source, not a piece",
-    "Strategy and brochure work are not servi",
-    "ces on their own; use this inside"]
   ],
   "skills/copywriter/playbooks/landing-page-copy.md": [
    ["source",
@@ -810,11 +1007,6 @@
    ["a brand's own vans in an idea example",
     "the brand: a bold livery, a tracked rout",
     "e, and a driver who signs"]
-  ],
-  "skills/creative-director/library/j9/representation.md": [
-   ["an invented example of judging copy or pictures",
-    "Brief: Hayat Clinics (invented) leaflet.",
-    " Audit: 9 people: 6 patients"]
   ],
   "skills/creative-director/playbooks/brand-guidelines.md": [
    ["place",
@@ -902,10 +1094,6 @@
     "Social links only for real profiles. A n",
     "ewsletter field only if the"]
   ],
-  "skills/document-shapes/logo-brief.json": [
-   ["data",
-    "\"signage\","]
-  ],
   "skills/ecommerce/sources.md": [
    ["cite",
     "- url: https://www.zawya.com/en/press-re",
@@ -947,17 +1135,6 @@
     "ads, podcasts, education | CDs/DVDs, TV/",
     "radio, video games, remixing, registerin",
     "g it with Content ID |"]
-  ],
-  "skills/ffmpeg/audio-codecs-layouts-rates.md": [
-   ["audio codec choice for a client's own recording",
-    "Use it in WebM and for podcasts to the w",
-    "eb; MP4 players vary in"],
-   ["audio codec choice for a client's own recording",
-    "- Depart when: a platform states another",
-    " codec or rate; a podcast"],
-   ["audio codec choice for a client's own recording",
-    "- A podcast for the web: mono AAC 96k or",
-    " Opus 64k [judgment]; not stereo at"]
   ],
   "skills/gemini/long-media.md": [
    ["kinds of recording the model can listen to",
@@ -1003,10 +1180,6 @@
     "- A wordmark proved only in one size; te",
     "st at 16 px and on signage."]
   ],
-  "skills/graphic-designer/frameworks/brand-presence.md": [
-   ["the client's sign or surface the design must work on",
-    "goal, for banners and for signage."]
-  ],
   "skills/graphic-designer/frameworks/covers-thumbnails.md": [
    ["thumbnail of the client's own clip",
     "podcast or article card. Frame one of an",
@@ -1020,11 +1193,6 @@
     "\"One side for attitude, one side for fac",
     "ts\", \"The annual report as a"]
   ],
-  "skills/graphic-designer/frameworks/sector-hospitality.md": [
-   ["the client's sign or surface the design must work on",
-    "Lesson for the designer: the menu, the s",
-    "ignage and the photographs"]
-  ],
   "skills/graphic-designer/frameworks/studied-profiles.md": [
    ["study",
     "The studies are of other studios' brochu",
@@ -1035,11 +1203,6 @@
    ["study",
     "booklets, one template and one variable ",
     "(`punch-city-makers.md`,"]
-  ],
-  "skills/graphic-designer/library/f1/iconography.md": [
-   ["the client's sign or surface the design must work on",
-    "- Pictograms for print and signage: bold",
-    ", filled, a clear space of one"]
   ],
   "skills/graphic-designer/playbooks/bilingual.md": [
    ["place",
@@ -1532,9 +1695,6 @@
     "en sales will not follow it"]
   ],
   "skills/measurement/utm-convention.md": [
-   ["how the client is found, for tracking",
-    "QR code on a vehicle wrap (use a redirec",
-    "t URL that you control so the"],
    ["the client's own newsletter, we make none",
     "`sms`, `newsletter`, `qr`, `gbp` (Google",
     " Business Profile),"],
@@ -1575,39 +1735,6 @@
    ["proc",
     "ledger row: \"garbled Arabic signage: com",
     "posite the signage in post\","]
-  ],
-  "skills/project-manager/library/g10/resource-levelling.md": [
-   ["proc",
-    "| Sahaab brochure | 3 days | week 1 | 0 ",
-    "|"]
-  ],
-  "skills/project-manager/library/worked-examples/alain-launch-independence.md":
-  [
-   ["proc",
-    "- Permit path: shop signage and street b",
-    "anner permit. Chance of"]
-  ],
-  "skills/project-manager/library/worked-examples/fujairah-change-batch.md":
-  [
-   ["proc",
-    "4. Fix the wrong phone number on the lea",
-    "flet. No approval needed: the"]
-  ],
-  "skills/project-manager/playbooks/project-plan.md": [
-   ["proc",
-    "Worked mini-table (invented: a leaflet a",
-    "nd a sign-up page; the client's"],
-   ["proc",
-    "| 2 | Leaflet design | designer | 4 | 40",
-    "% | 10 | start |"]
-  ],
-  "skills/quality-reviewer/library/measured-qc/design-print-qa.md": [
-   ["print resolution check on a supplied file",
-    "- Image resolution: 300 ppi at the final",
-    " size for a card or a brochure;"],
-   ["print resolution check on a supplied file",
-    "the supplier's template. A brochure for ",
-    "an offset press: the full list and"]
   ],
   "skills/quality-reviewer/library/measured-qc/web-qa-run.md": [
    ["site",
@@ -1848,21 +1975,6 @@
     "- url: https://ipa.co.uk/knowledge/ipa-b",
     "log/influencer-measurement-made-easier/"]
   ],
-  "skills/sound-design/frameworks/daw-and-tool-map.md": [
-   ["sound craft, podcast as one of the client's media",
-    "- Adobe Audition: quick voice edits, rep",
-    "air, podcast work. The agent"]
-  ],
-  "skills/sound-design/library/hearing-accessibility/audio-description.md": [
-   ["sound craft, podcast as one of the client's media",
-    "- Do nothing fits: a sound-only piece (a",
-    " podcast) where there is no"]
-  ],
-  "skills/sound-design/library/sound-craft/atmos-binaural-and-downmix.md": [
-   ["sound craft, podcast as one of the client's media",
-    "- Binaural fits a headphone-first produc",
-    "t (a podcast, an app, a game"]
-  ],
   "skills/sound-design/sources.md": [
    ["cite",
     "- title: Dolby Atmos for podcast and aud",
@@ -1991,9 +2103,6 @@
     "- Brochure pages are landscape with full",
     "-bleed safari and"],
    ["study",
-    "4. Prices live on loose cards, so the br",
-    "ochure never dates and"],
-   ["study",
     "- Memory: a box stays on a desk when a b",
     "rochure is filed."],
    ["study",
@@ -2023,10 +2132,7 @@
     "brochure | property |"],
    ["study",
     "- Dribbble tag pages (company-profile, b",
-    "rochure, annual-report):"],
-   ["study",
-    "Before a profile, brochure or report: pi",
-    "ck the nearest two"]
+    "rochure, annual-report):"]
   ],
   "skills/taste/library/profiles/lomax-edtrust-folder.md": [
    ["study",
@@ -2143,10 +2249,7 @@
     "tive."],
    ["study",
     "A stapled company profile with a timelin",
-    "e, a mission page, a"],
-   ["study",
-    "- For a company profile, show the work l",
-    "arge and the words"]
+    "e, a mission page, a"]
   ],
   "skills/taste/library/profiles/so-bombardier-above.md": [
    ["study",
@@ -2375,11 +2478,6 @@
    ["brochure voice as the tone to avoid",
     "- Tell: brochure phrases (\"تجربة استثنائ",
     "ية\", \"حلول متكاملة\","]
-  ],
-  "skills/trends/frameworks/ramadan-time.md": [
-   ["proc",
-    "- A brochure alert sent after the press ",
-    "hour: send it at once, with"]
   ],
   "skills/trends/playbooks/budget-and-measure-a-trend.md": [
    ["says we do not do it",
@@ -2789,10 +2887,7 @@
   ],
   "skills/web-library/open-3d-transitions.md": [
    ["site",
-    "- Sector: editorial, brochure"],
-   ["site",
-    "- Use for: magazines, catalogues, annual",
-    " reports"]
+    "- Sector: editorial, brochure"]
   ],
   "skills/web-library/open-motion-platform.md": [
    ["site",

@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"f19dd3645b",
+   "hash":"9276ad3a73",
    "tags":[
    "judgment","size","text","print","line","arabic","card","test"
   ],"sections":[
@@ -1168,9 +1168,9 @@
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
    [98,2,"4. Print preflight, run from a PDF"],
-   [158,2,"Choosing"],
-   [169,2,"Traps"],
-   [177,2,"5. The glance test as a reviewer's row"]
+   [157,2,"Choosing"],
+   [168,2,"Traps"],
+   [176,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",

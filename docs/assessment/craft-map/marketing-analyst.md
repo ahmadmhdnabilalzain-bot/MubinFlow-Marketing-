@@ -262,11 +262,11 @@ and R recipes, GTM
    reference, BigQuery cost and GA4 export schema, pipelines
 and
    scheduling, DuckDB, Robyn and Meridian run guides, Clarity setup,
-  
+
 Looker Studio blends. Adds `frameworks/python-recipes.md`,
-  
+
 `frameworks/gtm-reference.md`, `frameworks/bigquery-cost-and-schema.md`,
-  
+
 `frameworks/mmm-run-guide.md`.
 4. Unit N4, reporting for UAE readers (3 topics):
 Arabic and bilingual

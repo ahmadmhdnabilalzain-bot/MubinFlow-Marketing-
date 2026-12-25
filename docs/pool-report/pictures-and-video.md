@@ -6,35 +6,34 @@ measured.
 
 ## What was upgraded (from git)
 
-49 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Drop the old subject aliases and recast one eval case [skip ci]
+- Rename the subject id in the newest ingest records [skip ci]
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
 - Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Regenerate after the joins; keep register kinds under 80 [skip ci]
 - Call the held subject pictures-and-video [skip ci]
+- Retire 4so's talent exception under 5di [skip ci]
 - Clear removed-service words from packs and exams; allow exact lines [skip
   ci]
+- Ledger: retire the entries 5di replaced whole [skip ci]
 - Merge w-org-23; give each tools test file a time limit [skip ci]
 - Join the clear-out review and ads heads; regenerate [skip ci]
-- Join the newer share heads; mend a comma in two form tests [skip ci]
-- Join the shares; drop the map rows of removed pack files [skip ci]
-- Bring the marketing, pilot, runner and signup tests to the five services
-  [skip ci]
-- Retire rows and references of the removed knowledge files [skip ci]
-- Cut the labelled parts of the mixed knowledge files [skip ci]
 
 Ingest journal: 978 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2646 sources, 16225 KB.
+2645 sources, 16212 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 193 KB |
-| craft | 1427 | 9382 KB |
+| craft | 1427 | 9378 KB |
 | taste | 41 | 131 KB |
-| studies | 854 | 4857 KB |
+| studies | 853 | 4847 KB |
 | review-bar | 263 | 1426 KB |
 | order-steps | 34 | 236 KB |
 
@@ -47,8 +46,8 @@ Ingest journal: 978 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1660 sources (9925 KB) are common to every service and copied into this one;
-784 (4995 KB) are shared with some services; 202 (1323 KB) are this service's
+1659 sources (9915 KB) are common to every service and copied into this one;
+785 (4999 KB) are shared with some services; 201 (1316 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -71,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 342 KB | 87676 |
 | review | 206 KB | 52814 |
 | plan | 170 KB | 43633 |
-| study | 278 KB | 71076 |
+| study | 278 KB | 71042 |
 | all | 166 KB | 42575 |
 
 - make opens: rules, craft, taste

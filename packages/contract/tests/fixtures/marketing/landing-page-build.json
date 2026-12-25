@@ -365,7 +365,7 @@
     "experimentHooks": {
       "notApplicable": {
         "$lines": [
-          "no `experiment-plan` yet; `data-test`",
+          "no test plan yet; `data-test`",
           "attributes on the hero button and the form are",
           "in place."
         ]

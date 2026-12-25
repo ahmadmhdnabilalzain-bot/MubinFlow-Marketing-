@@ -15332,8 +15332,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/delivery-profiles/tests/dooh.test.ts",
-    "packages/delivery-profiles/tests/film-sizes.test.ts"
+    "packages/delivery-profiles/tests/film-sizes.test.ts",
+    "tools/film-sizes.test.mjs"
    ]
   },
   {
@@ -22429,21 +22429,6 @@
    ]
   },
   {
-   "id": "packages/delivery-profiles/src/dooh-check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// figure no page gives is listed under `confirm`, never ",
-    "judged. A"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/delivery-profiles/src/index.ts",
    "rules": 1,
    "kinds": "all",
@@ -22454,21 +22439,6 @@
    "evidence": [
     "packages/delivery-profiles/tests/captions.test.ts",
     "packages/delivery-profiles/tests/check.test.ts"
-   ]
-  },
-  {
-   "id": "packages/delivery-profiles/src/market-core.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The picture's edge must be pure white (RGB 255, 255, ",
-    "255). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -54451,21 +54421,6 @@
    ]
   },
   {
-   "id": "skills/copywriter/examples/raha-reopening-platform.md",
-   "rules": 2,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "never the whole length x pace. ⏎ - Client must hold: the ",
-    "rating source and date, the chef's written"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/copywriter/examples/rasid-instalment-strings.md",
    "rules": 2,
    "kinds": "website social-content seo-geo",
@@ -55484,22 +55439,6 @@
    ]
   },
   {
-   "id": "skills/copywriter/library/l8/case-study-and-white-paper.md",
-   "rules": 3,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "5. Use the customer's words in quotes, unpolished; cut, ",
-    "never invent. ⏎ 6. Gate it only if the client will follow ",
-    "up; an ungated version earns"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/copywriter/library/l8/copy-operations-and-mentoring.md",
    "rules": 3,
    "kinds": "website social-content seo-geo",
@@ -55658,6 +55597,22 @@
    ]
   },
   {
+   "id": "skills/copywriter/library/l8/website-case-study.md",
+   "rules": 2,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "5. Use the customer's words in quotes, unpolished; cut, ",
+    "never invent. ⏎ - A named customer who never approved the ",
+    "quote."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/copywriter/library/l8/writer-designer-pair.md",
    "rules": 1,
    "kinds": "website social-content seo-geo",
@@ -55711,22 +55666,6 @@
     "assessment feeds the agency's recommendation, so it must ",
     "say what you ⏎ 2. Choose at most five pages, in this ",
     "order: home; the page the goal"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/copywriter/playbooks/brand-platform-and-launch-film.md",
-   "rules": 3,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "interest is counted as what it is, dated, never \"sold\". ⏎ ",
-    "second the words must fit with the silences marked. Done ",
-    "when"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55946,6 +55885,21 @@
    "words": [
     "`story-structures.md`); use its names and do not invent a ",
     "band. A ⏎ in English, never above it in a line, and"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/playbooks/website-lines-and-social-film.md",
+   "rules": 3,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "interest is counted as what it is, dated, never \"sold\". ⏎ ",
+    "second the words must fit with the silences marked."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -627,8 +627,6 @@
           "use": {
             "type": "string",
             "enum": [
-              "signage",
-              "vehicle",
               "card",
               "app-icon",
               "favicon",
