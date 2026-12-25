@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T23:15Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T23:40Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -30,9 +30,9 @@ is added here the moment it comes.
 ## 2 Task 2: closed loops
 
 - **2.1** Every talk between agents is a loop, never one way
-  `o---` Price-per-click talk was left out; it is being put back
+  `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 56 kinds, hardest test: 40 pass, 5 listed, 11 being mended
+  `----` 56 kinds, hardest test: 43 pass, 5 listed, 8 being mended
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Merge 2 in the full check: 18 of 46 parts pass, 2 fail, 26 run
+  `----` Merge 2, full check: 30 of 46 parts pass; 16 fail, all given out
 
 ## 3 Why an order stops, and how it never does
 
@@ -69,7 +69,7 @@ is added here the moment it comes.
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Never ends: two tries, alarm, back at 10 min, 1 h, 6 h; merge 3
+  `----` Stuck talks to ask again by themselves: not in all kinds yet
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
