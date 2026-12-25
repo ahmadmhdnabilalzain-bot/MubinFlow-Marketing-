@@ -63,8 +63,8 @@ export const MarketingTalkCloseInput = z.strictObject({
 export type MarketingTalkCloseInput =
   z.infer<typeof MarketingTalkCloseInput>;
 
-/** `talk_read`: one talk whole, in order; with no id, the client's
- * talks, oldest first. */
+/** `talk_read`: one talk of the reader's whole, in order; with no id,
+ * the reader's talks, oldest first. */
 export const MarketingTalkReadInput = z.strictObject({
   client,
   talk: text(1, 120).optional(),
