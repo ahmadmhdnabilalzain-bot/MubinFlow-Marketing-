@@ -39,6 +39,7 @@ function world(o: { goal?: string; languages?: string[];
     form: async () => form,
     identity: async () => o.identity,
     account: async () => ({ currency: "AED", timeZone: null }),
+    shape: async () => ({ width: 1080, height: 1920, bytes: 1 }),
     address: async (_c, f) => `https://files.example/${f}`,
     business: async () => ({ name: "Demo Bakery",
       ...(o.site === false ? {} : { site: "https://bakery.example/" }) }) };

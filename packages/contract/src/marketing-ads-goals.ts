@@ -3,6 +3,9 @@
 // turned into another. Meta's enquiries and bookings also need the
 // client's instant form (the form asks for it).
 
+import { ADS_PLATFORM_NAMES as PLATFORM }
+  from "./marketing-ads-needs";
+
 /** For each goal, the platforms our writers make its ad on. */
 export const ADS_GOAL_PLATFORMS = {
   enquiries: ["meta", "google"],
@@ -16,10 +19,6 @@ export const ADS_GOAL_PLATFORMS = {
     "reddit"],
 } as const;
 
-/** The names the client reads on the form. */
-const PLATFORM: Record<string, string> = {
-  meta: "Facebook and Instagram", tiktok: "TikTok", google: "Google",
-  snapchat: "Snapchat", linkedin: "LinkedIn", x: "X", reddit: "Reddit" };
 const GOAL: Record<string, string> = { enquiries: "Enquiries",
   sales: "Sales", visits: "Visits", followers: "Followers",
   bookings: "Bookings", installs: "App installs",

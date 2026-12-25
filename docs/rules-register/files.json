@@ -15603,39 +15603,12 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 27,
+   "rules": 28,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"figure-never\": ["
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts",
-    "packages/host-prod/tests/order-machines.test.ts"
-   ]
-  },
-  {
-   "id": "org/client-arabic/held.json",
-   "rules": 27,
-   "kinds": "all",
-   "words": [
-    "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"figure-never\": ["
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts",
-    "packages/host-prod/tests/order-machines.test.ts"
-   ]
-  },
-  {
-   "id": "org/client-arabic/held.json",
-   "rules": 27,
-   "kinds": "all",
-   "words": [
-    "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"figure-never\": ["
+    "letters.\" ⏎ \"The least your budget must give each ",
+    "platform: LinkedIn AED \","
    ],
    "check": "code",
    "evidence": [
@@ -27736,9 +27709,9 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "* is a named hold (WLA-01), never canned text. */ ⏎ * link ",
-    "clicks, never for conversions that no pixel is there to ",
-    "count. */"
+    "* is a named hold (WLA-01), never canned text. */ ⏎ /** ",
+    "The goals Meta is asked for; the form refuses the others ",
+    "on it. */"
    ],
    "check": "code",
    "evidence": [
