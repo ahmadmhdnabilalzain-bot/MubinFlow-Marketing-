@@ -122,8 +122,9 @@ test('a film that passes the bar is held while its talk is open',
     barSay: say };
     fs.writeFileSync(path.join(dir, 'x-bar.json'), JSON.stringify({ talks: [
       gone('film-bar', 'creative-director', 'film-editor')] }));
-    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d }),
-      /film held against the bar: talk .* not confirmed/);
+    // the held row names its order, as both real film callers give it
+    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d, job: 'J-9' }),
+      /film held against the bar: talk .* not confirmed/i);
   });
 
 test('a film script is not settled while its talk is open', async () => {
