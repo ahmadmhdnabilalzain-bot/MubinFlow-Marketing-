@@ -75,10 +75,12 @@ const words = (v, what) => {
 const firstAnswer = (t) => t.turns.find((x) => x.kind === 'answer')?.text;
 
 /** True where a confirmed talk was about something else: what is new
- * has not been confirmed and gets a talk of its own. */
+ * has not been confirmed and gets a talk of its own. A caller that only
+ * takes a talk up again states neither. */
 const moved = (t, spec) => t.state === 'confirmed'
-  && (t.question !== words(spec.about, 'about') || (spec.answer !== undefined
-    && firstAnswer(t) !== words(spec.answer, 'answer')));
+  && ((spec.about !== undefined && t.question !== words(spec.about, 'about'))
+    || (spec.answer !== undefined
+      && firstAnswer(t) !== words(spec.answer, 'answer')));
 
 async function opened(r, talks, spec, at) {
   const same = talks.filter((t) => t.id === spec.id
