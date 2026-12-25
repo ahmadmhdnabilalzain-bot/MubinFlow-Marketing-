@@ -51,5 +51,6 @@ change the client's claims or approve on the client's behalf.
 - [Arabic and right to left](frameworks/arabic-rtl-evidence.md).
 - [Before hand-in](checklists/pre-handoff.md).
 - [Worked example](examples/cro-audit-daleel-home-care.md).
+- Beside website references: [reference first](../taste/reference-first.md).
 - [Website guide](../website-guide/SKILL.md): the order a site follows.
 - [UAE](uae.md), [tools](tools.md), [sources](sources.md).

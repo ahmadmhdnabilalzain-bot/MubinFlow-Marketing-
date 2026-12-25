@@ -191,3 +191,22 @@ With the knowledge index rebuilt (not committed here): retrieval 15 of
 cent), held-out 53.1 (floor 50). The four exact misses (lg-15, lg-22,
 sc-18, ns-14) are not questions changed here. Several new paraphrase
 and none questions rank below ten on words alone, as such asks do.
+
+## The eight reds handed to this share
+
+- audit-finish-invoice-vat: its worked example was removed; the test
+  now reads every account-manager page, so it is stricter.
+- captions: pysubs2 was not installed in this container. No change.
+- package-sizes: three lines still sold 16 or 30 pieces; now 12 or 24.
+- retrieval-rerank: stale knowledge index, and one more question whose
+  section a later commit removed (with lg-28, whose page another share
+  cut). Repointed.
+- rules-u01: asked for retired routes. It now checks the five service
+  chats, their intakes, and that social and paid share no artifact.
+- rules-u07: the conversion specialist's stretch paper went with its
+  old job. Five new cases for the contact check.
+- senior-bar: the pack had lost its reference-first link. Restored.
+- skill-matrix: mended on claude/w-services-words-org; not repeated
+  here, so it stays red on this branch until the join.
+
+The new stretch paper has not been run against an agent.

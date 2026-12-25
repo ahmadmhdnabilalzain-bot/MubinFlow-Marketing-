@@ -13,7 +13,7 @@ the `research-dossier`, the four sold assessments, `competitor-watch`,
 `marketing-strategy`, `content-calendar` and the per-piece plans are
 signed before you write.
 **Inputs**: `client-brief`, `research-dossier`,
-`marketing-strategy`, `content-calendar` (the 30-piece month),
+`marketing-strategy`, `content-calendar` (the 24-piece month),
 `competitor-watch`, and the chosen ones of `assessment-social`,
 `assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
 other services, the other five assessments the client bought).

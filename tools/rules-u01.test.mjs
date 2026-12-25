@@ -380,9 +380,9 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
     ' '), new RegExp('Social: content \\(12 or 24 a month, each with a '
     + 'story, via connected accounts\\) and ads management \\(no organic '
     + 'posts\\)'));
-  const route = json('org/services.json').routes.find(
-    (r) => r.id === 'content');
-  assert.ok(route && !route.services.includes('paid'));
+  const chat = json('org/service-chats.json').services.find(
+    (s) => s.id === 'social-content');
+  assert.equal(chat.intake, 'organic-social');
 });
 
 // 4hf (settled by 4le): no timer and no fixed script in the org data:
@@ -467,13 +467,16 @@ export function ownerLineProblems(text) {
 }
 
 test('4gj 4gk: services on their own, straight questions, sectors', () => {
-  const routes = json('org/services.json').routes;
-  const ids = routes.map((r) => r.id);
-  for (const id of ['website', 'logo', 'profile', 'content', 'campaigns',
-    'all-in-one']) assert.ok(ids.includes(id), id);
-  const by = (id) => routes.find((r) => r.id === id).services;
-  assert.ok(!by('content').includes('paid'));
-  assert.ok(by('campaigns').includes('paid-social'));
+  const chats = json('org/service-chats.json').services;
+  assert.deepEqual(Object.fromEntries(chats.map((s) => [s.id, s.intake])), {
+    website: 'website', logo: 'logo-identity',
+    'social-content': 'organic-social', 'seo-geo': 'search-optimisation',
+    'social-campaigns': 'paid-social' });
+  const { services } = json('org/services.json');
+  const by = (id) => services.find((s) => s.id === id);
+  assert.ok(!by('organic-social').artifacts.some(
+    (a) => by('paid').artifacts.includes(a)));
+  assert.equal(by('paid-social').partOf, 'paid');
   for (const id of ORG) {
     assert.deepEqual(ownerLineProblems(rd(`agents/${id}/agent.md`)), [], id);
   }
