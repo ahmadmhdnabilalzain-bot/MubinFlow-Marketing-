@@ -31,9 +31,7 @@ export function stagedReplyProps(
       + "web address, or exactly the word none.", items: {
       type: "object", required: ["field", "value"], properties: {
         field: { enum: [...marketingIntakeKnown(service)] },
-        value: str, notNeeded: { type: "boolean", description: "Only on "
-          + "a line with `notNeededWhen`, when that reason holds: "
-          + "`value` says it in the client's terms." } } } },
+        value: str } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
       + "(replaces the last list). A web address only if the client "
@@ -61,7 +59,7 @@ export function stagedSetData(st: MarketingIntakeChatState) {
   const set = marketingIntakeSet(st.service);
   const done = (q: { field?: string | undefined; records?: string |
     undefined }) => q.field !== undefined ? st.floor[q.field] !== undefined
-      || st.notNeeded?.includes(q.field) === true
+
     : q.records === "benchmarks" ? st.benchmarks.length > 0
       || st.directionPicked !== undefined
       : q.records === "assets" ? st.assetsMissing !== undefined
@@ -113,8 +111,8 @@ export function stagedChatRules(
     + "and ask if it is right, and ask only what was not found, was "
     + "unclear or differs between two places. A line is closed by what "
     + "`inHandWhen` says, never by a bare yes or no where a fact is "
-    + "needed. A line with `notNeededWhen` may be left out only for "
-    + "that reason: record it with `notNeeded` true. \"Later\" keeps "
+    + "needed. A line with `notNeededWhen` is left out by the system "
+    + "when that holds; never leave one out yourself. \"Later\" keeps "
     + "the line open and the order waits. When the client changes an "
     + "answer, the lines it touches open again.",
     "Ask the lines of `questionSet` in stage order, a stage at a "
@@ -170,11 +168,18 @@ export function stagedChatRules(
     + "client's sector cannot be left out. The client may "
     + "have no reference sites: offering the three `directions` is a "
     + "normal first answer, never a gap.",
+    "A line with `minWords` is a story: a short answer is not "
+    + "it, so ask deeper, one question after another, until a "
+    + "stranger could write that page from it. With nothing to read "
+    + "(no site, social or listing) ask every line in full; fill "
+    + "none from a guess. ",
     "Never take an answer for the client. A question not answered after "
     + "two asks is put once more as a plain choice, your recommendation "
-    + "first and why. You may take it only when the client says \"you "
-    + "decide\": record it and say so; never for a fact, a file, a "
-    + "licence, a language or a price. Anything else left unanswered, or "
+    + "first and why. When the client says \"you "
+    + "decide\" on a matter of taste, make the choice, tell them, and "
+    + "record the choice once they confirm it, never the words \"you "
+    + "decide\"; never for a fact, a file, a licence, a language or a "
+    + "price. Anything else left unanswered, or "
     + "one the client will send it later, stays open and the order waits: "
     + "say in plain words what is missing, that the talk is saved and that "
     + "the order goes on from here when they come back with it. Never "

@@ -40,7 +40,7 @@ describe("the agent of a service", () => {
       await agent({ state: st("organic-social", { contact: { value: "x",
         at } }), floorMissing: ["offer"], prefilled: [],
         open: ["x"], sectors: [],
-        siteFacts: [], turnFiles: [] });
+        turnFiles: [] });
       const r = seen[0]!;
       const reply = r.tools.find((t) => t.name === "reply")!;
       const props = reply.inputSchema["properties"] as Record<string,
@@ -66,7 +66,7 @@ describe("a handle in the reply", () => {
           benchmarks: [{ handle: "@a.b", platform: "instagram",
             like: "calm" }] }) }, newStats());
       const t = await agent({ state: st("organic-social"),
-        floorMissing: [], prefilled: [], open: [], siteFacts: [], turnFiles: [],
+        floorMissing: [], prefilled: [], open: [], turnFiles: [],
         sectors: [] });
       expect(t.benchmarks).toEqual([{ handle: "@a.b",
         platform: "instagram", like: "calm" }]);
@@ -92,7 +92,7 @@ describe("the rules", () => {
       const t = stagedChatRules(svc);
       expect(t).not.toMatch(/take that recommended answer|move on/);
       expect(t).toMatch(/Never take an answer for the client/);
-      expect(t).toMatch(/only when the client says "you decide"/);
+      expect(t).toMatch(/record the choice once they confirm it/);
       expect(t).toMatch(/never for a fact, a file, a licence, a language/);
       expect(t).toMatch(/or a price/);
       expect(t).toMatch(/the order waits/);

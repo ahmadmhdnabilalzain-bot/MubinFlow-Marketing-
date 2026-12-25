@@ -199,7 +199,7 @@ export async function payAndStart(w: World, t: {
   if (!asked.ok) throw new Error(asked.message);
   const kept = (await w.s.book.order(client, order.id))!;
   const ev = signedPaid({ session: kept.session!, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret,
+    amount: kept.grossFils, secret,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if ((await w.s.callback(ev.body, "t=1,v1=00")).ok) {
     throw new Error("a forged event was accepted");

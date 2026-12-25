@@ -14,6 +14,7 @@ import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
 import { giveAdFiles } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
+import { haveLogo } from "./logo-in-hand-kit";
 import { signBrief } from "./social-world";
 import { socialFormRecords, writeSocialForm } from "../src/social-form";
 
@@ -57,6 +58,7 @@ async function world() {
     return c;
   };
   await giveAdFiles(h, CLIENT);
+  await haveLogo(h);
   return { h, s, choose, forms: adsFormStore(h.db, h.time.iso) };
 }
 

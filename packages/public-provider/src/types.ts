@@ -40,14 +40,16 @@ export type Bounds = {
   /** Most bytes of one answer; 5000000. Over it, the run is
    * refused. */
   maxBytes?: number;
-  /** Most the adapter may spend in its lifetime, by the table, in
-   * micro-dollars; 2000000 (USD 2). */
+  /** The lifetime spend, in micro-dollars, past which the host is
+   * told (`overTotal`); no call is refused for it. 2000000 (USD 2). */
   maxTotalMicros?: number;
 };
 
 export type PublicProviderOptions = {
   clock: MarketingClock; keys: KeyConfig; http?: Http;
   bounds?: Bounds;
+  /** Told once when the spend first passes `maxTotalMicros`. */
+  overTotal?: (client: string | undefined, spentMicros: number) => unknown;
   /** A price table older than this many days refuses; 45. */
   maxPriceAgeDays?: number;
   /** The vendor's cache window for every call (`1d` to `30d`): a

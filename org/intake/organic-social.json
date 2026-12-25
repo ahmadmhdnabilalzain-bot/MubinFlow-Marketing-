@@ -20,6 +20,17 @@
      ]
     },
     {
+     "id": "site", "field": "site", "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "What is the address of your website today? If there is",
+      "none, say none."
+     ],
+     "what": "The website they have today", "readFrom": ["site-text"],
+     "inHand": "Its address, or that there is none", "answer": "fact",
+     "ownYes": true, "usedBy": ["all/client-brief"]
+    },
+    {
      "id": "offer",
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
@@ -174,12 +185,11 @@
      "id": "cadence", "field": "cadence", "required": true,
      "source": "social-media-manager/playbooks/monthly-calendar.md",
      "en": [
-      "How many posts a week do you want, and in which formats:",
-      "photos, carousels, reels, stories, live?"
+      "Which posting days and times do you want for the package", "pieces?"
      ],
      "what": "How often to post, and in which formats",
      "usedBy": ["organic-social/content-calendar"], "readFrom": ["social"],
-     "inHand": "The count and formats", "answer": "fact", "ownYes": true
+     "inHand": "Days and times", "answer": "fact", "ownYes": true
     },
     {
      "id": "language",
@@ -193,14 +203,16 @@
      "id": "community", "field": "community", "required": true,
      "source": "social-media-manager/playbooks/community-management.md",
      "en": [
-      "Who answers comments and direct messages, and during", "which hours?"
+      "Comments and messages: who answers on your side and in",
+      "which hours? Replies to ad messages belong to paid ads,",
+      "not this service; is that clear?"
      ],
      "what": "Who answers comments and messages, and when",
      "usedBy": [
       "organic-social/content-calendar", "organic-social/community-report"
      ],
-     "readFrom": ["social"], "inHand": "A person and hours", "answer": "fact",
-     "ownYes": true
+     "readFrom": ["social"], "inHand": "A person and hours, and their yes",
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "deliverables",
@@ -215,13 +227,17 @@
     {
      "id": "package", "field": "package", "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
-     "en": ["Which package: 12 or 24 pieces a month?"],
+     "en": [
+      "Which package: 12 or 24 pieces a month? It is a mix of",
+      "static, carousel, motion and cinematic films; which",
+      "pieces go on each platform?"
+     ],
      "what": "Package 12 or 24",
      "usedBy": [
       "organic-social/content-calendar", "organic-social/project-plan"
      ],
-     "readFrom": [], "inHand": "The package named", "answer": "fact",
-     "ownYes": true, "touches": ["videoSplit", "cadence"]
+     "readFrom": [], "inHand": "The package and the pieces per platform",
+     "answer": "fact", "ownYes": true, "touches": ["videoSplit", "cadence"]
     },
     {
      "id": "videoSplit", "field": "videoSplit", "required": false,
@@ -235,7 +251,8 @@
       "organic-social/content-calendar", "organic-social/production-plan"
      ],
      "readFrom": [], "inHand": "The count of each kind", "answer": "fact",
-     "ownYes": true, "notNeeded": "the package has no split to choose"
+     "ownYes": true, "notNeeded": "the package has no split to choose",
+     "skipIf": {"line": "package", "lacks": ["24"]}
     },
     {
      "id": "subjects", "field": "subjects", "required": true,
@@ -283,20 +300,7 @@
      "ownYes": true
     },
     {
-     "id": "faces", "field": "faces", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
-     "en": [
-      "Will real staff appear? If so, who, and did each agree?", "Or none."
-     ],
-     "what": "Real staff or none, and each person's consent",
-     "usedBy": [
-      "organic-social/video-deliverable", "organic-social/production-plan"
-     ],
-     "readFrom": [], "inHand": "Names with consent, or none", "answer": "fact",
-     "ownYes": true
-    },
-    {
-     "id": "voice", "field": "voice", "required": false,
+     "id": "voice", "field": "voice", "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Should films have a voice: which language, a man or a",
@@ -304,8 +308,7 @@
      ],
      "what": "Voice in films: language, man or woman, tone",
      "usedBy": ["organic-social/video-deliverable"], "readFrom": [],
-     "inHand": "The three, or no voice", "answer": "fact", "ownYes": true,
-     "notNeeded": "films carry no voice"
+     "inHand": "The three, or no voice", "answer": "fact", "ownYes": true
     },
     {
      "id": "media", "field": "media", "required": true,
@@ -333,7 +336,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "music", "field": "music", "required": false,
+     "id": "music", "field": "music", "required": true,
      "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What music may your films carry: none, no lyrics, calm,",
@@ -344,8 +347,41 @@
       "organic-social/video-deliverable", "organic-social/content-calendar"
      ],
      "readFrom": [], "inHand": "One of these, in their words",
-     "answer": "fact", "ownYes": true,
-     "notNeeded": "films carry no sound we choose"
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "publisher", "field": "publisher", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who will publish and post: us or you, on which days, and",
+      "what if a platform connection is refused?"
+     ],
+     "what": "Who publishes and the fallback",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "A name, days, and the fallback", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "occasions", "field": "occasions", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Ramadan, both Eids, National Day and any other occasion:",
+      "mark or skip each?"
+     ],
+     "what": "Occasions marked or skipped",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "Each one marked or skipped", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "promotions", "field": "promotions", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Giveaways, competitions or paid",
+      "partnerships: which do you want, or none?"
+     ],
+     "what": "Giveaways and paid partnerships",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "Those named, or none", "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -399,24 +435,53 @@
       "organic-social/project-plan", "organic-social/content-calendar"
      ],
      "readFrom": [], "inHand": "A date", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "footage", "field": "footage", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How will you send us your films and photos (reach us),",
+      "who sends them and by when? If none, we make what the",
+      "package holds."
+     ],
+     "what": "How media reaches us",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "Way, person and date, or we make them", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "otherPoster", "field": "otherPoster", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Is another agency or a staff member still posting? When",
+      "do they stop posting?"
+     ],
+     "what": "Another agency still posting",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "A date, or nobody posts", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "signInCode", "field": "signInCode", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which phone or e-mail receives the sign-in code",
+      "(two-factor), who holds it, and is it a business", "account?"
+     ],
+     "what": "Sign-in code holder and account type",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "A holder and account type", "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "complaints", "field": "complaints", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["A complaint or bad comment: who do we tell, and how", "fast?"],
+     "what": "Who hears of complaints",
+     "usedBy": ["organic-social/content-calendar"], "readFrom": [],
+     "inHand": "A person and a time", "answer": "fact", "ownYes": true
     }
    ]
   },
-  {
-   "id": "local-details", "title": {"en": "Local details"},
-   "questions": [
-    {
-     "id": "licence",
-     "source": "social-media-manager/frameworks/brand-safety.md",
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your posts (for example a trade licence",
-      "or a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [

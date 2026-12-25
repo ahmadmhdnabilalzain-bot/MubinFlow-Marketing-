@@ -1,11 +1,13 @@
 // A client with a sign-up order for the content package, its signed
 // brief and (when asked) its verified payment: shared by the tests of
 // the social order on the production host. Nothing here is live.
+import { listStandIn } from "./list-stand";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { expect } from "vitest";
 import { hostServices } from "../src";
+import { haveLogo } from "./logo-in-hand-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { readSocialForm, socialFormRecords, writeSocialForm }
   from "../src/social-form";
@@ -18,11 +20,12 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean;
-  unasked?: boolean } = {}) {
+  unasked?: boolean; noLogo?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
   const s = await hostServices(h).signup();
+  if (!opts.noLogo) await haveLogo(h);
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
     "operator-own", n: 12, owner: CLIENT, at });
@@ -93,6 +96,7 @@ export async function fileForm(h: Awaited<ReturnType<typeof host>>,
 export async function pay(h: Awaited<ReturnType<typeof host>>, s: Svc,
   order: string) {
   const stood = await fileForm(h, order);
+  const back = await listStandIn(h, CLIENT, order, "organic-social");
   const asked = await s.flow.pay(CLIENT, order,
     { success: "/ok", cancel: "/no" });
   expect(asked.ok).toBe(true);
@@ -102,6 +106,7 @@ export async function pay(h: Awaited<ReturnType<typeof host>>, s: Svc,
     client: CLIENT, period: input.period, amount: input.amount,
     currency: "AED" });
   expect((await s.callback(ev.body, ev.signature)).ok).toBe(true);
+  await back();
   // the stand-in is taken back: a test files its own, or none
   if (stood) await h.db.query("delete from host_kv where area = $1 and "
     + "key = $2", ["svc/social-form", `${CLIENT}/${order}`]);

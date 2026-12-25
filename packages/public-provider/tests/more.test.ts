@@ -91,3 +91,22 @@ describe("posts of the other platforms", () => {
     expect(r.seen).toHaveLength(0);
   });
 });
+
+describe("a private account", () => {
+  it.each([
+    ["instagram", "/v1/instagram/profile",
+      { data: { user: { full_name: "A", is_private: true } } }],
+    ["tiktok", "/v1/tiktok/profile",
+      { user: { nickname: "A", privateAccount: true } }],
+    ["x", "/v1/twitter/profile",
+      { legacy: { name: "A", protected: true } }],
+  ])("%s gives nothing and is named", async (platform, path, body) => {
+    const r = await rig({ routes: [ep(path, { ...one, ...body }),
+      ep("/v1/instagram/profile/post-count", one)] });
+    const a: any = await r.provider.account("c", q(platform));
+    expect(a.ok).toBe(false);
+    expect(a.message).toContain("private account");
+    expect(a.micros).toBeGreaterThan(0);
+    expect(JSON.stringify(a)).not.toContain("\"A\"");
+  });
+});

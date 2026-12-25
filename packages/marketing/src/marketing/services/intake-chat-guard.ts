@@ -102,16 +102,27 @@ export function marketingSearchRefusal(words: string): string | null {
     : null;
 }
 
-const CLAIM = new RegExp("\\bi(?:'ve| have)?\\s+(?:just\\s+)?(?:checked|looked|"
-  + "read|opened|visited|seen|saw|reviewed|went)\\b", "i");
-
-/** The addresses a reply says were seen and were not: each must have a
- * read or a look that was not refused, in this chat. */
-export async function marketingUnseen(c: MarketingCalls, say: string) {
+/** The addresses declared as looked at that no read or look of this
+ * chat holds. */
+export async function marketingUnseen(c: MarketingCalls,
+  checked: readonly string[]) {
   const seen = (await marketingBrowseUses(c)).filter((u) =>
     (u.tool === "web_read" || u.tool === "web_capture")
     && u.refused === undefined);
   const forms = new Set(seen.map((u) => marketingAddressForm(u.address)));
-  return say.split(/(?<=[.!?])\s+/).filter((s) => CLAIM.test(s))
-    .flatMap(marketingAddressesIn).filter((a) => !forms.has(a));
+  return checked.flatMap(marketingAddressesIn)
+    .filter((a) => !forms.has(a));
+}
+
+/** A file's name is written like an address and is none. */
+const FILE = new RegExp("^[^/]+\\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|svg|webp|"
+  + "gif|heic|mp4|mov|txt|csv|psd)$", "i");
+
+/** The addresses a reply writes that it declared neither as looked at
+ * nor as only mentioned: held by structure, in any language. */
+export function marketingUndeclared(say: string,
+  declared: readonly string[]) {
+  const forms = new Set(declared.flatMap(marketingAddressesIn));
+  return marketingAddressesIn(say)
+    .filter((a) => !forms.has(a) && !FILE.test(a));
 }

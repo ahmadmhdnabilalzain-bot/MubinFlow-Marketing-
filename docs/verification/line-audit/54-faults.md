@@ -341,3 +341,6 @@
     the booking page and the story page both keep it (pinned chapters keep the
     visitor speed).
   why: settled: native scroll is read, never taken over
+- evals/managing-director/scenarios.md
+  line 9: said "paid media management"; says "paid ads management"
+  (the fifth service's name, owner order 5dk).

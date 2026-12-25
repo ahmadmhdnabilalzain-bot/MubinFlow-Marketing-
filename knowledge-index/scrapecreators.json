@@ -31,18 +31,18 @@
   ]},
   {"file":
    "adapter.md",
-   "hash":"h61823349bf",
+   "hash":"h34f911997c",
    "tags":[
    "posts","instagram","read","pages","count","credit","facebook","lives"
   ],"sections":[
    [1,1,"The product's adapter"],
    [13,2,"What the port returns"],
    [32,2,"How it works today"],
-   [47,2,"Mapping and gaps (built; field names await a live check)"],
-   [74,2,"The trend reader (code read 2026-12-14)"],
-   [97,2,"Choosing"],
-   [107,2,"Gaps and decisions"],
-   [133,2,"Traps"]
+   [48,2,"Mapping and gaps (built; field names await a live check)"],
+   [75,2,"The trend reader (code read 2026-12-14)"],
+   [98,2,"Choosing"],
+   [108,2,"Gaps and decisions"],
+   [134,2,"Traps"]
   ]},
   {"file":
    "bulk-and-pagination.md",

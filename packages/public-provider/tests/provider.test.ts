@@ -322,14 +322,16 @@ describe("bounds", () => {
     expect(a.message).toMatch(/^over-bound:/);
     expect(r.seen).toHaveLength(0);
   });
-  it("refuses once the lifetime spend would pass", async () => {
+  it("goes on past the lifetime line and flags it once", async () => {
+    const flagged: unknown[] = [];
     const r = await rig({ bounds: { maxTotalMicros: 3_000 },
+      overTotal: (c, spent) => flagged.push([c, spent]),
       routes: [ep(FBP, { name: "x", followerCount: 1 })] });
-    expect((await r.provider.account("c", fb)).ok).toBe(true);
-    const again: any = await r.provider.account("c", fb);
-    expect(again).toMatchObject({ ok: false, code: "provider-error" });
-    expect(again.message).toMatch(/^over-bound:/);
-    expect(r.seen).toHaveLength(1);
+    for (let i = 0; i < 3; i++) {
+      expect((await r.provider.account("c", fb)).ok).toBe(true);
+    }
+    expect(r.seen).toHaveLength(3);
+    expect(flagged).toEqual([["c", 3_760]]);
   });
   it("refuses with a stale price table", async () => {
     const r = await rig({ now: "2027-03-01T00:00:00.000Z",
@@ -355,15 +357,14 @@ describe("bounds", () => {
         message: expect.stringMatching(/^over-bound/) });
     expect(r.seen).toHaveLength(0);
   });
-  it("reserves the sum at once, so calls made together see it",
-    async () => {
-      const r = await rig({ bounds: { maxTotalMicros: 3_000 },
-        routes: [ep(FBP, { name: "x", followerCount: 1 })] });
-      const all = await Promise.all([1, 2, 3].map(
-        () => r.provider.account("c", fb)));
-      expect(all.filter((a) => a.ok)).toHaveLength(1);
-      expect(r.seen).toHaveLength(1);
-    });
+  it("counts calls made together once each, with one flag", async () => {
+    let flags = 0;
+    const r = await rig({ bounds: { maxTotalMicros: 3_000 },
+      overTotal: () => flags++,
+      routes: [ep(FBP, { name: "x", followerCount: 1 })] });
+    await Promise.all([1, 2, 3].map(() => r.provider.account("c", fb)));
+    expect([r.seen.length, flags]).toEqual([3, 1]);
+  });
   it("gives the sum back when there is no key", async () => {
     const r = await rig({ token: false, bounds: { maxTotalMicros: 3_000 },
       routes: [ep(FBP, {})] });

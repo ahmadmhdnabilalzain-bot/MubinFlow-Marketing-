@@ -2,14 +2,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { intakeSet } from './lib/intake-gate.mjs';
 
 const dir = new URL('../org/intake/', import.meta.url);
 
 test('5bf: every order form requires the language question', () => {
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+  // every-* are lines the forms share, not a form
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')
+    && !f.startsWith('every-'));
   assert.ok(files.length >= 8);
   for (const f of files) {
-    const set = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
+    const set = intakeSet(f.replace(/\.json$/, ''));
     const q = set.stages.flatMap((s) => s.questions)
       .find((x) => x.field === 'language');
     assert.equal(q?.required, true, `${f} does not require it`);

@@ -6,7 +6,6 @@ const LATER = { start: "2027-02-05", days: 45 };
 
 async function changed() {
   const w = world();
-  await w.ready;
   const a = await signedUp(w);
   const paid = await w.flow.pay(a.client, a.order.id,
     { success: "/ok", cancel: "/no" });
@@ -52,7 +51,6 @@ describe("a changed period closes the old payment page", () => {
 
   it("keeps the old order when its page cannot be closed", async () => {
     const w = world();
-    await w.ready;
     const a = await signedUp(w);
     await w.flow.pay(a.client, a.order.id,
       { success: "/ok", cancel: "/no" });
@@ -63,18 +61,6 @@ describe("a changed period closes the old payment page", () => {
     expect(!n.ok && n.code).toBe("payment-page-open");
     expect(await w.book.orders(a.client)).toHaveLength(1);
   });
-
-  it("moves the study credit to the new order", async () => {
-    const w = world({ fee: "100.00" });
-    await w.ready;
-    const a = await signedUp(w);
-    await w.flow.startStudy(a.client);
-    await payByEvent(w, a.client, `${a.client}-study`);
-    const first = await w.flow.choose(a.client, "standard", PERIODISH);
-    const n = await w.flow.choose(a.client, "standard", LATER,
-      undefined, first.ok ? first.order.id : "");
-    expect(n.ok && n.order.creditFils).toBe(10_000);
-  });
 });
 
 describe("orders that are not a change of dates, and two tabs", () => {
@@ -82,7 +68,6 @@ describe("orders that are not a change of dates, and two tabs", () => {
 
   it("leaves a further order's earlier page open", async () => {
     const w = world();
-    await w.ready;
     const a = await signedUp(w);
     await w.flow.pay(a.client, a.order.id, urls);
     await w.flow.choose(a.client, "standard", LATER);
@@ -93,7 +78,6 @@ describe("orders that are not a change of dates, and two tabs", () => {
 
   it("closes a page made while the dates were being changed", async () => {
     const w = world();
-    await w.ready;
     const a = await signedUp(w);
     const create = w.pay.port.create.bind(w.pay.port);
     let page = "";
@@ -116,7 +100,6 @@ describe("orders that are not a change of dates, and two tabs", () => {
 
   it("lets one of two changes at once have the old order", async () => {
     const w = world();
-    await w.ready;
     const a = await signedUp(w);
     const other = { start: "2027-04-01", days: 45 };
     const both = await Promise.all([LATER, other].map((p) =>

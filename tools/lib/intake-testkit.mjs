@@ -1,9 +1,12 @@
-import { listHash } from './intake-gate.mjs';
+import { intakeSet, listHash, requiredFields } from './intake-gate.mjs';
 
 /** The answers of a website order, one for each required question. */
 export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
   const f = (value) => ({ value, at });
-  return { contact: f('Mariam, 0501234567'), site: f('none'),
+  const rest = requiredFields(intakeSet('website'), 'food-drink')
+    .map((field) => [field, f(`${field} as the client said it`)]);
+  return { ...Object.fromEntries(rest),
+    contact: f('Mariam, 0501234567'), site: f('none'),
     offer: f('Custom cakes for families in Dubai'),
     action: f('Order a cake on WhatsApp'),
     whyUs: f('Fresh, made to order, delivered the same day'),

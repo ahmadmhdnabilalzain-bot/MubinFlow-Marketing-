@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingOrderNote } from "./service-order";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
 } from "./talks-n";
@@ -37,7 +38,7 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
-import { marketingChatBrowser, marketingClaimFault }
+import { marketingChatBrowser, marketingTurnFault }
   from "./intake-chat-web";
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
@@ -319,6 +320,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur),
         takenOver ? [...why].join("\n") : r.notice, r.sa, known),
         browse: marketingChatBrowser(d, r.cur) };
+      const path = await marketingOrderNote(d.ports.store, r.cur);
+      if (path) input.orderOfWork = path;
       d.step?.("studying");
       const t = await d.agent(takenOver ? { ...input, takenOver } : input)
         .catch(asError);
@@ -343,7 +346,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
-    const unseen = await marketingClaimFault(d, r.cur, t.say);
+    const unseen = await marketingTurnFault(d, r.cur, t);
     if (unseen) { r.notice = unseen; return "again"; }
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch

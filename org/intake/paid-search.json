@@ -186,23 +186,7 @@
     }
    ]
   },
-  {
-   "id": "local-details", "title": {"en": "Local details"},
-   "questions": [
-    {
-     "id": "licence",
-     "source": [
-      "ppc-specialist/playbooks/", "google-policy-and-verification-uae.md"
-     ],
-     "en": [
-      "Does your sector need a licence, permit or approval",
-      "number shown on your ads (for example a trade licence or",
-      "a sector permit)? We only show what you give us and",
-      "never claim compliance."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [

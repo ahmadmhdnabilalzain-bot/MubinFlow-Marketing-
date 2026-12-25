@@ -36,17 +36,9 @@
   "q.feel.c1": "playful, fast and trend-aware",
   "q.feel.c2": "warm, helpful and community-minded",
   "stage.scope": "Scope",
-  "q.cadence": [
-   "How many posts a week do you want, and in which formats: ",
-   "photos, carousels, reels, stories, live?"
-  ],
   "q.language": [
    "Which language should the work be in: English, Arabic or ",
    "both? Arabic is written in Modern Standard Arabic."
-  ],
-  "q.community": [
-   "Who answers comments and direct messages, and during which ",
-   "hours?"
   ],
   "q.deliverables": [
    "Here is the exact list of what we will deliver. Please ",
@@ -55,12 +47,6 @@
   "stage.technical-launch": "Technical and launch",
   "q.launch": "By what date should the first posts go live?",
   "stage.local-details": "Local details",
-  "q.licence": [
-   "Does your sector need a licence, permit or approval number ",
-   "shown on your posts (for example a trade licence or a ",
-   "sector permit)? We only show what you give us and never ",
-   "claim compliance."
-  ],
   "dir.polished-premium-feed": [
    "Polished premium feed: a calm grid, strong photography, ",
    "few words."
@@ -106,16 +92,9 @@
   "q.feel.c1": "مرح وسريع ويواكب الاتجاهات",
   "q.feel.c2": "دافئ ومفيد ومهتم بمجتمعه",
   "stage.scope": "النطاق",
-  "q.cadence": [
-   "ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، ",
-   "منشورات متعددة الصور، Reels، قصص، بث مباشر؟"
-  ],
   "q.language": [
    "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
    "تُكتب العربية بالفصحى المعاصرة."
-  ],
-  "q.community": [
-   "من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟"
   ],
   "q.deliverables": [
    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
@@ -124,11 +103,6 @@
   "stage.technical-launch": "الجوانب التقنية والإطلاق",
   "q.launch": "في أي تاريخ يجب أن تُنشر أولى المنشورات؟",
   "stage.local-details": "التفاصيل المحلية",
-  "q.licence": [
-   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
-   "منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
-   "تزوّدنا به ولا ندّعي الامتثال."
-  ],
   "dir.polished-premium-feed": [
    "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة."
   ],

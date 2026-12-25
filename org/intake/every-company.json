@@ -184,7 +184,7 @@
      "ownYes": true
     },
     {
-     "id": "proofRights", "field": "proofRights", "required": false,
+     "id": "proofRights", "field": "proofRights", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "May we use each of those reviews, names and numbers in",
@@ -195,8 +195,7 @@
       "all/copy-deliverable", "all/website-build", "all/content-calendar"
      ],
      "readFrom": [], "inHand": "A yes for each named proof",
-     "answer": "consent", "ownYes": true,
-     "notNeeded": "no proof names a person or a client"
+     "answer": "consent", "ownYes": true
     },
     {
      "id": "goal", "field": "goal", "required": true,
@@ -236,14 +235,120 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "tried", "field": "tried", "required": false,
+     "id": "tried", "field": "tried", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What have you tried before for this, and what went", "wrong?"],
      "what": "What was tried before and what went wrong",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
      "readFrom": ["site-text", "social"],
      "inHand": "What was tried and how it went", "answer": "fact",
-     "ownYes": true, "notNeeded": "nothing was tried before"
+     "ownYes": true
+    },
+    {
+     "id": "ownerGoAhead", "field": "ownerGoAhead", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Are you the owner? If you are an agency or acting on",
+      "behalf of the owner: who is the owner, their written",
+      "go-ahead, who owns the accounts and files, and who do we", "answer to?"
+     ],
+     "what": "Who the owner is and their go-ahead",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": [
+      "Owner, or their name, written go-ahead and who we answer", "to"
+     ],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "rebrand", "field": "rebrand", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Are you renaming, rebranding or moving? If so, the old",
+      "name, the new name and the date it goes live; if not,", "say none."
+     ],
+     "what": "A rename or move and its date", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "The names and date, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "storyStart", "field": "storyStart", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How did the idea come to you, and why did you open this",
+      "business? Tell it as you would to a friend: what you",
+      "saw, what you did first, what you care about."
+     ],
+     "what": "How and why the business began",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "The story: what led to it and why",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "steps", "field": "steps", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Walk me through what you do, step by step, from a",
+      "customer's first call or visit to the finished job: who",
+      "does what, how long each step takes, what the customer", "must do."
+     ],
+     "what": "The work, step by step",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "Every step, first contact to finished job",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "serviceStories", "field": "serviceStories", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Now each service or product on its own: what it is, who",
+      "it is for, what is included, how long it takes, and from",
+      "what price (or say to show none). Take them one by one."
+     ],
+     "what": "Each service told in full",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build",
+      "all/search-set", "all/content-calendar", "all/ads-order"
+     ],
+     "readFrom": [],
+     "inHand": ["For each: what, for whom, how long, price or none"],
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 25
+    },
+    {
+     "id": "onlyPlanned", "field": "onlyPlanned", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is true today and what is only planned: services,",
+      "staff, places, numbers, reviews? We never show as fact",
+      "anything you do not have yet."
+     ],
+     "what": "What is real today, what is only planned",
+     "usedBy": [
+      "all/client-brief", "all/copy-deliverable", "all/website-build"
+     ],
+     "readFrom": [], "inHand": "What is planned only, or nothing",
+     "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it"
+    },
+    {
+     "id": "yearAhead", "field": "yearAhead", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": ["Where do you want the business to be a year from now?"],
+     "what": "The year ahead",
+     "usedBy": ["all/marketing-strategy", "all/roadmap-90d"], "readFrom": [],
+     "inHand": "Their aim for the year", "answer": "fact", "ownYes": true,
+     "skipIf": {"line": "site", "address": true},
+     "notNeeded": "their site shows it", "minWords": 8
     }
    ]
   },
@@ -254,14 +359,13 @@
    "id": "local-details",
    "questions": [
     {
-     "id": "legalName", "field": "legalName", "required": false,
+     "id": "legalName", "field": "legalName", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What is the exact legal name on your trade licence?"],
      "what": "The exact legal name on the trade licence",
      "usedBy": ["all/client-brief", "all/access-checklist", "all/logo-brief"],
      "readFrom": ["site-text"], "inHand": "The name as on the licence",
      "answer": "fact", "ownYes": true,
-     "notNeeded": "the legal name is the same as the trade name",
      "touches": ["stamp", "stampYes", "letterhead"]
     },
     {
@@ -275,7 +379,7 @@
      "answer": "fact", "ownYes": true, "touches": ["letterhead", "cards"]
     },
     {
-     "id": "publicWhatsapp", "field": "publicWhatsapp", "required": false,
+     "id": "publicWhatsapp", "field": "publicWhatsapp", "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Which WhatsApp number should customers message?"],
      "what": "The WhatsApp number the public may see",
@@ -283,8 +387,7 @@
       "all/client-brief", "all/website-build", "all/content-calendar"
      ],
      "readFrom": ["site-text", "social"], "inHand": "A number",
-     "answer": "fact", "ownYes": true,
-     "notNeeded": "the business does not use WhatsApp"
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "publicEmail", "field": "publicEmail", "required": true,
@@ -329,7 +432,7 @@
      "answer": "fact", "ownYes": false
     },
     {
-     "id": "licence", "field": "licence", "required": false,
+     "id": "licence", "field": "licence", "required": true,
      "requiredFor": [
       "health", "property", "finance", "law", "education", "construction",
       "hotels-hospitality", "travel-tourism", "food-drink", "beauty-salons",
@@ -337,21 +440,59 @@
      ],
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Does the footer need to show a UAE trade licence number,",
-      "a TRN, or a sector permit number (for example a RERA",
-      "permit for property, a DHA licence for a clinic)? We",
-      "only display what you give us."
+      "Your trade licence: which authority and emirate issued",
+      "it, its number, its expiry date and the activities it",
+      "covers? Which number may a footer show?"
      ],
-     "what": "The permit or licence number to show",
+     "what": "The trade licence",
      "usedBy": [
       "all/client-brief", "all/website-build", "all/design-deliverable",
       "all/content-calendar", "all/ads-order"
      ],
      "readFrom": ["site-text", "site-tech"],
-     "inHand": "The number and the issuing authority", "answer": "fact",
-     "ownYes": true,
-     "notNeeded": "the sector needs no permit or licence number",
+     "inHand": ["Authority, number, expiry, activities, the number shown"],
+     "answer": "fact", "ownYes": true,
      "touches": ["stamp", "stampYes", "letterhead", "permits"]
+    },
+    {
+     "id": "billTo", "field": "billTo", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who do we bill: the name on the invoice, the billing",
+      "address and e-mail, who pays, and your TRN if you want", "it printed?"
+     ],
+     "what": "Who we bill", "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": ["Invoice name, address, e-mail, who pays, TRN or none"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "permits", "field": "permits", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "If your subject needs a permit (health, property, food,",
+      "finance, schools): which permit, its number, who holds",
+      "it and when does it expire?"
+     ],
+     "what": "Permit for a controlled subject", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "Permit, number, holder, expiry date",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "the sector needs no permit", "skipIf": {"sector": true},
+     "requiredFor": [
+      "health", "property", "finance", "law", "education", "construction",
+      "hotels-hospitality", "travel-tourism", "food-drink", "beauty-salons",
+      "fitness-wellness"
+     ]
+    },
+    {
+     "id": "closed", "field": "closed", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "When are you closed: public holidays, off season or",
+      "closure periods? Or say never."
+     ],
+     "what": "Closed periods, holidays, off season",
+     "usedBy": ["all/project-plan"], "readFrom": [],
+     "inHand": "The periods, or never", "answer": "fact", "ownYes": true
     }
    ]
   }

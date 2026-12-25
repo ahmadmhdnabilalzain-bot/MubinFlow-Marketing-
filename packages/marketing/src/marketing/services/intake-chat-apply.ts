@@ -41,9 +41,14 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-  floor?: { field: string; value: string;
-    /** The line's own reason lets it be left out; `value` says it. */
-    notNeeded?: boolean | undefined }[] | undefined;
+  /** The addresses the reply says were looked at, and those it only
+   * writes: every address in `say` is in one of the two. */
+  checked?: string[] | undefined;
+  mentioned?: string[] | undefined;
+  /** Lines filled from what was read, to be shown to the client. */
+  found?: { field: string; value: string; from: string[] }[]
+    | undefined;
+  floor?: { field: string; value: string }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -203,14 +208,12 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     service: st.service });
   const none = scenario === "new";
   const answered = new Set((t.floor ?? []).map((x) => x.field));
-  const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
+  const left = Object.fromEntries(Object.entries(f.prefilled)
     .filter(([k]) => !answered.has(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
-    prefilled: left,
-    ...(f.notNeeded.length > 0 || st.notNeeded
-      ? { notNeeded: f.notNeeded } : {}),
+    prefilled: left, readFrom: f.readFrom,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

@@ -36,11 +36,35 @@ export const MARKETING_INTAKE_LINE = {
   readFrom: z.array(MarketingIntakeSource),
   /** What counts as in hand: a bare yes or no never does for a fact. */
   inHand: Words,
-  /** The only reason it may be left out; absent: always needed. */
+  /** The only reason it may be left out, in words; absent: always
+   * needed. */
   notNeeded: Words.optional(),
+  /** The same reason as code checks it (5dq: the list's own condition,
+   * never the agent): the sector needs no permit, or a confirmed line
+   * says `none` or none of the `lacks` words. */
+  skipIf: z.union([
+    z.strictObject({ sector: z.literal(true) }),
+    // bound: id: a line id; left out once it holds a web address
+    z.strictObject({ line: z.string().min(1).max(40),
+      address: z.literal(true) }),
+    // bound: id: a line id and words of its answer
+    z.strictObject({ line: z.string().min(1).max(40),
+      is: z.string().min(1).max(40).optional(),
+      // bound: id: words of an answer
+      lacks: z.array(z.string().min(1).max(40)).optional() }),
+  ]).optional(),
   /** The lines that open again when the client changes this one. */
   // bound: id: a line id
   touches: z.array(z.string().min(1).max(40)).optional(),
+  /** A story: fewer words than this is not yet in hand. */
+  // bound: count: words of one answer
+  minWords: z.number().int().min(1).max(60).optional(),
+  /** The answer names exactly one of these. */
+  // bound: id: a choice the later step reads
+  oneOf: z.array(z.string().min(1).max(20)).optional(),
+  /** A consent the client may turn down and still pay: what that
+   * means is held or dropped by code (the stamp, the statement). */
+  mayRefuse: z.boolean().optional(),
   /** The client's own yes is needed, even when it was read. */
   ownYes: z.boolean(),
 } as const;

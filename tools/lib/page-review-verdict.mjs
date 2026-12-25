@@ -25,7 +25,7 @@ export function scoreTask(labels, arabic) {
     + 'their time. You are not told which is which. Judge the movement as '
     + 'much as the stills. For every site score 0 to 10 each point: '
     + `${[...JUDGED, ...extrasFor(arabic)].join(', ')}, and originality. `
-    + 'For every point also say in one sentence on which page and what you '
+    + 'For every point also say in full on which page and what you '
     + 'saw. Answer JSON only: {"sites":{"<letter>":{"originality":n,'
     + '"points":{"<point>":{"score":n,"page":"...","seen":"..."}}}}}';
 }
@@ -74,12 +74,12 @@ const aspectsOf = (scores, ourLabel, refs, arabic) => Object.fromEntries(
     refs: Object.fromEntries(refs.map((r) => [r.name,
       scores[r.label].points[a].score])) }]));
 
-/** One sentence for every point that falls short: page, point, seen. */
+/** A line for every point that falls short: page, point, seen. */
 const reasons = (mine, falls) => falls.filter((f) => mine.points[
   f.criterion ?? f.aspect]).map((f) => {
   const at = f.criterion ?? f.aspect;
   return `page ${mine.points[at].page}, ${at} (${f.ours} against ${
-    f.floor}): ${mine.points[at].seen}`.slice(0, 300);
+    f.floor}): ${mine.points[at].seen}`;
 });
 
 /** The verdict as the contract accepts it. `refs`: [{ name, label }];

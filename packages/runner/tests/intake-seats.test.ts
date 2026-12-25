@@ -27,7 +27,7 @@ describe("the interview's seats", () => {
   it("speaks on client onboarding's own model, Opus", async () => {
     const asked = await askedBy((s) => s.agent({ state: STATE,
       floorMissing: [], open: [], prefilled: [], sectors: [],
-      turnFiles: [], siteFacts: [] } as never));
+      turnFiles: [] } as never));
     expect(asked).toEqual([marketingModelOf("client-onboarding")]);
     expect(asked).toEqual(["claude-opus-5-6"]);
   });

@@ -14,7 +14,8 @@ import { loadServer } from "../load";
 import { emptyFacts, type Facts, type HealthFact, type WaitFact }
   from "../../owner/facts";
 import {
-  costFact, decisionFact, entryFact, KINDS, orderFact, runFact, supportFact,
+  chatReadCost, costFact, decisionFact, entryFact, KINDS, orderFact,
+  runFact, supportFact,
   type Kind,
 } from "../../owner/records";
 import { fixtureRecords, fixtureStore, type FixtureStore }
@@ -86,10 +87,11 @@ async function assemble(base: Base, read: Reader): Promise<Facts> {
         stage: catalogue(t.artifact).stage })));
     }
     const [orders, runs, costs, support, entries, replies, decisions,
-      answers] = await Promise.all(KINDS.map((kind) => read(c, kind)));
+      answers, reads] = await Promise.all(KINDS.map((kind) => read(c, kind)));
     facts.orders.push(...orders!.map(orderFact));
     facts.runs.push(...runs!.map((r) => runFact(c, r)));
-    facts.costs.push(...costs!.map((r) => costFact(c, r)));
+    facts.costs.push(...costs!.map((r) => costFact(c, r)),
+      ...reads!.flatMap((r) => chatReadCost(c, r) ?? []));
     facts.support.push(...support!.map((r) => supportFact(c, r)));
     facts.entries.push(...entries!.map((r) => entryFact(c, r, replies!)));
     facts.decisions.push(...decisions!.map((r) =>

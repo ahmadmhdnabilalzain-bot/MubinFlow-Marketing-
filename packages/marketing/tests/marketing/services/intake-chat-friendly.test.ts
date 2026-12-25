@@ -80,13 +80,13 @@ describe("confirming", () => {
   });
 });
 
-describe("the licence", () => {
+describe("the permit", () => {
   it("is asked only of a sector the set names", async () => {
     let asked = 0;
     for (const s of MARKETING_INTAKE_SERVICES) {
       const set = marketingIntakeSet(s);
       const q = set.stages.flatMap((x) => x.questions)
-        .find((x) => x.id === "licence");
+        .find((x) => x.id === "permits");
       if (!q) continue;
       asked += 1;
       expect(q.required).toBe(false);
@@ -96,7 +96,7 @@ describe("the licence", () => {
     expect(asked).toBeGreaterThan(0);
   });
   it("is required for a clinic and not for a software house", async () => {
-    const noLicence = NEW_FLOOR.filter((f) => f.field !== "licence");
+    const noLicence = NEW_FLOOR.filter((f) => f.field !== "permits");
     const rig = await chatRig([() => ({ say: "What do you do?" }),
       ready(noLicence, { words: "A dental clinic in Dubai", id: "health" })]);
     await rig.chat.start(OPEN);
@@ -104,13 +104,11 @@ describe("the licence", () => {
     expect(r).toMatchObject({ ok: false, code: "agent-refused" });
     const st = await rig.chat.state(CLIENT);
     if (!st.ok) throw new Error("no state");
-    expect(st.record.notice).toMatch(/licence/);
-    expect(marketingChatMissing(st.record)).toEqual(["licence"]);
-    // a software house says why it shows none (LEDGER 5dq)
-    const soft = { ...st.record, sector: "software",
-      notNeeded: ["licence"] };
+    expect(st.record.notice).toMatch(/permits/);
+    expect(marketingChatMissing(st.record)).toEqual(["permits"]);
+    // a software house needs no permit (5dq)
+    const soft = { ...st.record, sector: "software" };
     expect(marketingChatMissing(soft)).toEqual([]);
-    expect(marketingChatProblems(soft, true).join()).not.toMatch(/licence/);
   });
 });
 

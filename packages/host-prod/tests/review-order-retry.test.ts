@@ -20,7 +20,7 @@ describe("a website order that fails to open", () => {
       client: CLIENT, tier: "standard", service: "website",
       lines: [{ kind: "service", description: "Site", quantity: 1,
         unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
-      creditFils: 0, state: "paid", paidAt: at, notices: [],
+      state: "paid", paidAt: at, notices: [],
       period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
       createdAt: at });
     await h.ports.store.create(CLIENT, "signup-payment", { id: "evt-1",

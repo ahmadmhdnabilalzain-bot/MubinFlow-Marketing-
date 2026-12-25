@@ -61,7 +61,7 @@ const DEFINES = new RegExp("(?:function\\s+|^\\s+(?:async\\s+)?|"
 const CALLS = /\.(?:refund|issueRefund|issueCredit|giveCredit)\s*\(/;
 // Names that read what the provider reports, or a price rule, not an act.
 const READS = new RegExp("refundedAmount|refundDays|refundCheck|"
-  + "creditFils|creditFrom|creditedTo|creditNote|creditLine|creditsFor|"
+  + "creditNote|creditLine|creditsFor|"
   + "credits:|refund: \"none\"");
 
 describe("the source holds no issuing path", () => {

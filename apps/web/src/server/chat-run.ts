@@ -64,6 +64,11 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
+  /** What the agent's browser reaches: pictures of a look, the Google
+   * listing and a web search (5dq). */
+  pictures?: MarketingIntakeChatDeps["pictures"];
+  listing?: MarketingIntakeChatDeps["listing"];
+  search?: MarketingIntakeChatDeps["search"];
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"] };
 

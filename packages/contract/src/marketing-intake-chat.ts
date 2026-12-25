@@ -56,10 +56,6 @@ const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
   said: z.string().max(8).optional() });
 
-/** A fact of the client's own site, from the survey. */
-export const MarketingSiteFinding = z.strictObject({
-  id: boundedData(40, "id"), fact: marketingData(400) });
-export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
 export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
@@ -78,11 +74,10 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: boundedData(400, "url").optional(),
-    findings: z.array(MarketingSiteFinding) }),
+    logoUrl: boundedData(400, "url").optional() }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
-    why: marketingData(400), findings: z.array(MarketingSiteFinding) }),
+    why: marketingData(400) }),
 ]);
 export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 
@@ -123,13 +118,17 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
-  /** Lines the client's own reason leaves out (LEDGER 5dq). */
-  notNeeded: z.array(marketingData(40)).optional(),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */
   prefilled: z.record(marketingData(40), z.enum(["sign-up",
-    "site-study", "profile"])).optional(),
+    "site-study", "profile", "read"])).optional(),
+  /** Where and on which day a `read` answer was found (5dq). */
+  readFrom: z.record(marketingData(40), z.strictObject({
+    // bound: rule: a few addresses of one reading
+    from: z.array(marketingData(400)).max(6),
+    // bound: id: a date
+    day: z.string().max(10) })).optional(),
   /** The product of the client this order is for (4yy, 4zq). */
   product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */

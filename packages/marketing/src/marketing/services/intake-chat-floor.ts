@@ -6,9 +6,10 @@ import {
 } from "@payroll/contract";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import { marketingChatAddress } from "./intake-chat-fields";
+import { marketingFoundTaken } from "./intake-chat-found";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
-  marketingIntakeLine, marketingLineLeftOutRefusal, marketingLineRefusal,
+  marketingIntakeLine, marketingLineRefusal,
   marketingReopened,
 } from "./intake-lines";
 import { marketingWords } from "./chat-words";
@@ -28,7 +29,6 @@ const closeRefusal = (st: MarketingIntakeChatState, field: string,
 export function marketingFloorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
   const floor = { ...st.floor };
-  const out = new Set(st.notNeeded ?? []);
   const problems: string[] = [];
   let site: string | null = null;
   const said = String(st.turns.map((x) => x.from).lastIndexOf("client"));
@@ -40,12 +40,7 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       problems.push("nothing is recorded before the client speaks");
     } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
-    else if (f.notNeeded === true) {
-      const no = marketingLineLeftOutRefusal(
-        marketingIntakeLine(st.service, f.field)!, st.sector);
-      if (no) problems.push(no);
-      else { out.add(f.field); delete floor[f.field]; }
-    } else if (v === "") problems.push(`"${f.field}" has no value`);
+    else if (v === "") problems.push(`"${f.field}" has no value`);
     else if (closeRefusal(st, f.field, v)) {
       problems.push(closeRefusal(st, f.field, v)!);
     } else if (f.field === "site" && siteKept) {
@@ -59,10 +54,11 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
         floor["site"] = { value: a, at, said };
       }
     } else floor[f.field] = { value: v, at, said };
-    if (floor[f.field] !== undefined) out.delete(f.field);
   }
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
-  for (const x of re.opened) out.delete(x);
-  return { floor: re.floor, notNeeded: [...out], problems, site };
+  const seen = marketingFoundTaken(st, t, re.floor, at);
+  return { floor: seen.floor, prefilled: seen.prefilled,
+    readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
+    site };
 }

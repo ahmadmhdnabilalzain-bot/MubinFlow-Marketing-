@@ -53,12 +53,6 @@
   ],
   "q.launch": "By what date should the first ads run?",
   "stage.local-details": "Local details",
-  "q.licence": [
-   "Does your sector need a licence, permit or approval number ",
-   "shown on your ads (for example a trade licence or a sector ",
-   "permit)? We only show what you give us and never claim ",
-   "compliance."
-  ],
   "dir.offer-led-creative": [
    "Offer-led creative: the price or deal first, a clear ",
    "button."
@@ -125,11 +119,6 @@
   ],
   "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
   "stage.local-details": "التفاصيل المحلية",
-  "q.licence": [
-   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
-   "إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
-   "تزوّدنا به ولا ندّعي الامتثال."
-  ],
   "dir.offer-led-creative": [
    "إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح."
   ],

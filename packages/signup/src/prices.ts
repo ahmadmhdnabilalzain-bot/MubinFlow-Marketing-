@@ -77,13 +77,13 @@ export function priceKeyOf(o: { service?: string | undefined;
 
 /** Whether an order's figures may stand on a page: never a 0, and no
  * figure for one whose price is not set (5ca): the reader is told the
- * price is shown before they pay. A study fee is the operator's own. */
+ * price is shown before they pay. */
 export function marketingPriceShown(t: PriceTable, o: {
   service?: string | undefined; package?: number | undefined;
   tier?: string | undefined; state?: string | undefined;
   grossFils: number }): boolean {
   if (o.grossFils === 0) return false;
-  if (o.state === "paid" || o.tier === "study") return true;
+  if (o.state === "paid") return true;
   const key = priceKeyOf(o);
   return key === null ? Object.keys(t).length > 0
     : marketingPriceOf(t, key) !== null;

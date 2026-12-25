@@ -82,7 +82,12 @@
      "usedBy": ["logo-identity/logo-brief"], "readFrom": ["site-text"],
      "inHand": "The meaning and story, or that there is none",
      "answer": "fact", "ownYes": false
-    }
+    },
+    {"id": "storyStart", "skipIf": {"line": "website", "address": true}},
+    {"id": "steps", "skipIf": {"line": "website", "address": true}},
+    {"id": "serviceStories", "skipIf": {"line": "website", "address": true}},
+    {"id": "onlyPlanned", "skipIf": {"line": "website", "address": true}},
+    {"id": "yearAhead", "skipIf": {"line": "website", "address": true}}
    ]
   },
   {
@@ -126,6 +131,29 @@
      "readFrom": ["site-look"],
      "inHand": "A kind, or that they leave it to us", "answer": "taste",
      "ownYes": false
+    },
+    {
+     "id": "existing", "field": "existing", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is already made or painted that stays: signboard,",
+      "vehicle, uniform colours? Send sizes and photos if you",
+      "want a mock-up."
+     ],
+     "what": "Things already made that stay",
+     "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
+     "inHand": "The items with photos, or nothing", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "leadScript", "field": "leadScript", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "In a two-language mark, which script leads: Arabic or", "English?"
+     ],
+     "what": "Which script leads", "usedBy": ["logo-identity/logo-kit"],
+     "readFrom": [], "inHand": "Arabic, English or one language only",
+     "answer": "taste", "ownYes": true
     }
    ]
   },
@@ -178,7 +206,7 @@
      "answer": "fact", "ownYes": true
     },
     {
-     "id": "oldmark", "field": "oldmark", "required": false,
+     "id": "oldmark", "field": "oldmark", "required": true,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Are you changing from an old name or mark? If so, tell",
@@ -188,10 +216,10 @@
      "usedBy": ["logo-identity/logo-brief"],
      "readFrom": ["site-look", "social"],
      "inHand": "The old mark and what stays, or that this is new",
-     "answer": "fact", "ownYes": true, "notNeeded": "the mark is new"
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "rivalLogos", "field": "rivalLogos", "required": false,
+     "id": "rivalLogos", "field": "rivalLogos", "required": true,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
       "Name or upload the logos of rivals we must not look",
@@ -203,7 +231,7 @@
      "usedBy": ["logo-identity/logo-brief"],
      "readFrom": ["rival-pages", "web-search"],
      "inHand": "The logos or names, or that there is none", "answer": "fact",
-     "ownYes": true, "notNeeded": "they name no rival and no parent brand"
+     "ownYes": true
     },
     {
      "id": "language",
@@ -220,6 +248,17 @@
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
      ]
+    },
+    {
+     "id": "pieces", "field": "pieces", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which pieces are in the order: cards, e-mail signature,",
+      "stamp, letterhead, presentation? Name them, or say none", "of them."
+     ],
+     "what": "Pieces in the order", "usedBy": ["logo-identity/logo-kit"],
+     "readFrom": [], "inHand": "The pieces named, or the logo only",
+     "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -272,13 +311,12 @@
      "en": ["Which email address should customers use?"]
     },
     {
-     "id": "website", "field": "website", "required": false,
+     "id": "website", "field": "website", "required": true,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": ["What website address goes on your cards?"],
      "what": "The website printed on cards",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
-     "inHand": "A link", "answer": "fact", "ownYes": true,
-     "notNeeded": "the business has no website"
+     "inHand": "A link", "answer": "fact", "ownYes": true
     },
     {
      "id": "about", "field": "about", "required": true,
@@ -305,7 +343,8 @@
      "what": ["Licence number and issuing authority for cards or stamp"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "Number and authority as on the licence", "answer": "fact",
-     "ownYes": true, "notNeeded": "cards and stamp show no licence"
+     "ownYes": true, "notNeeded": "cards and stamp show no licence",
+     "skipIf": {"line": "pieces", "lacks": ["card", "stamp"]}
     },
     {
      "id": "aboutAr", "field": "aboutAr", "required": false,
@@ -317,7 +356,8 @@
      "what": "The same description in Arabic",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "The Arabic text", "answer": "fact", "ownYes": true,
-     "notNeeded": "Arabic is not chosen"
+     "notNeeded": "Arabic is not chosen",
+     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
     },
     {
      "id": "servicesAr", "field": "servicesAr", "required": false,
@@ -329,7 +369,8 @@
      "what": "The services in Arabic in the same order",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "The Arabic list", "answer": "fact", "ownYes": true,
-     "notNeeded": "Arabic is not chosen"
+     "notNeeded": "Arabic is not chosen",
+     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
     },
     {
      "id": "addressAr", "field": "addressAr", "required": false,
@@ -338,7 +379,8 @@
      "what": "The address in Arabic", "usedBy": ["logo-identity/logo-kit"],
      "readFrom": ["site-text", "google-listing"],
      "inHand": "The Arabic address", "answer": "fact", "ownYes": true,
-     "notNeeded": "Arabic is not chosen"
+     "notNeeded": "Arabic is not chosen",
+     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
     },
     {
      "id": "authorityAr", "field": "authorityAr", "required": false,
@@ -350,7 +392,8 @@
      "what": "The authority's name in Arabic",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "As on the licence", "answer": "fact", "ownYes": true,
-     "notNeeded": "Arabic is not chosen or no licence is shown"
+     "notNeeded": "Arabic is not chosen or no licence is shown",
+     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
     },
     {
      "id": "stampYes", "field": "stampYes", "required": false,
@@ -362,7 +405,8 @@
      "what": "Approval of the exact stamp words in the list",
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "Their yes to the words as written", "answer": "consent",
-     "ownYes": true, "notNeeded": "no stamp is wanted"
+     "mayRefuse": true, "ownYes": true, "notNeeded": "no stamp is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["stamp"]}
     },
     {
      "id": "wordingApproved", "field": "wordingApproved", "required": false,
@@ -373,8 +417,10 @@
      ],
      "what": ["Approval of the public wording for cards and documents"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": "Their yes to the wording", "answer": "consent", "ownYes": true,
-     "notNeeded": "no health wording is printed"
+     "inHand": "Their yes to the wording", "answer": "consent",
+     "mayRefuse": true, "ownYes": true,
+     "notNeeded": "no health wording is printed", "skipIf": {"sector": true},
+     "requiredFor": ["health"]
     },
     {
      "id": "trademark", "field": "trademark", "required": true,
@@ -394,69 +440,78 @@
      "id": "cards", "field": "cards", "required": false,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "Who gets cards? Give each person's name, title, phone",
-      "and email in each language, how many people, and what",
-      "goes on the back."
+      "Who gets cards (name, title, phone, e-mail in each",
+      "language), how many people, what goes on the back, card",
+      "size, finish, quantity, printer's specs and QR target?"
      ],
      "what": [
       "Each person on cards: name, title, phone, e-mail in each",
       "language; how many; the back"
      ],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": ["Every person's four details, the count and the back"],
-     "answer": "fact", "ownYes": true, "notNeeded": "no cards are wanted"
+     "inHand": "People, back, size, finish, quantity, specs, QR",
+     "answer": "fact", "ownYes": true, "notNeeded": "no card is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["card"]}
     },
     {
      "id": "emailSignature", "field": "emailSignature", "required": false,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "Who needs an email signature, which mail program do they",
-      "use, and which links go in it?"
+      "E-mail signature: who needs it, which mail program and",
+      "devices, which links, any disclaimer text, photo or",
+      "banner, and who installs it?"
      ],
      "what": ["People, mail program and links of the e-mail signature"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": "People, program and links", "answer": "fact", "ownYes": true,
-     "notNeeded": "no e-mail signature is wanted"
+     "inHand": "People, program, devices, links, text, installer",
+     "answer": "fact", "ownYes": true, "notNeeded": "no signature is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["signature"]}
     },
     {
      "id": "stamp", "field": "stamp", "required": false,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "What must your stamp carry: legal name, licence number,",
-      "authority, emirate, and any shape rule?"
+      "Your stamp: legal name in Arabic exactly as on the",
+      "licence (a copy seen), number, authority, emirate, its",
+      "size, shape, ink colour, and TRN or not?"
      ],
      "what": [
       "Stamp: legal name, licence, authority, emirate, shape", "rules"
      ],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
-     "inHand": "Each of them", "answer": "fact", "ownYes": true,
-     "notNeeded": "no stamp is wanted"
+     "inHand": "Each of these", "answer": "fact", "ownYes": true,
+     "notNeeded": "no stamp is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["stamp"]}
     },
     {
      "id": "letterhead", "field": "letterhead", "required": false,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "What goes on your letterhead: legal line, address,",
-      "phones, website and licence line?"
+      "Letterhead: paper size (A4), a Word file or print, the",
+      "legal line, address, phones, website, licence line, TRN,",
+      "PO box and bank details or not?"
      ],
      "what": [
       "Letterhead: legal line, address, phones, website,", "licence line"
      ],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
-     "inHand": "Each line's words", "answer": "fact", "ownYes": true,
-     "notNeeded": "no letterhead is wanted"
+     "inHand": "Each line's words, size and format", "answer": "fact",
+     "ownYes": true, "notNeeded": "no letterhead is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["letterhead"]}
     },
     {
      "id": "presentation", "field": "presentation", "required": false,
      "source": "logo-designer/playbooks/open-the-job.md",
      "en": [
-      "If you want a presentation: what is it for, who sees it,",
-      "which slides and facts, and which program do you use?"
+      "Presentation: what it is for, who sees it, number of",
+      "slides, 16:9 or other, an existing deck, figures and",
+      "their source, live talk or sent, and language?"
      ],
      "what": ["Presentation: purpose, viewers, slides, facts, program"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": "Each of the five", "answer": "fact", "ownYes": true,
-     "notNeeded": "no presentation is wanted"
+     "inHand": "Each of these", "answer": "fact", "ownYes": true,
+     "notNeeded": "no presentation is wanted",
+     "skipIf": {"line": "pieces", "lacks": ["presentation"]}
     }
    ]
   }
