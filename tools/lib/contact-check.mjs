@@ -46,9 +46,11 @@ function askTask(pages, again) {
     + 'you must answer: a fault, or a "leads" entry naming the thing in '
     + '"other" that leads to contact or buying. Owner web-developer '
     + 'for structure, links, buttons and forms; copywriter for the words of '
-    + 'the call. Answer JSON only: {"summary":"...","findings":[{"page":'
+    + 'the call. "kind" is "fact" for a way that is missing or dead, or a '
+    + 'button that does not lead to the business\'s own action; "judgement" '
+    + 'for all else. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
-    + '"owner":"web-developer|copywriter"}],'
+    + '"owner":"web-developer|copywriter","kind":"fact|judgement"}],'
     + `"leads":[{"page":"...","way":"..."}]}${again ? `\n\n${again}` : ''}`
     + `\n\n${JSON.stringify(pages)}`;
 }
@@ -63,12 +65,22 @@ function unanswered(said, pages) {
     && !answered.has(p.page)).map((p) => p.page);
 }
 
-/** The specialist's own findings, as the audit's body. A page code found
- * dead is code's fact and is not said again in the specialist's name. */
-function bodyOf(said, pages, order, stamp, dead) {
+/** The specialist's findings on the pages read, but none on a page code
+ * found dead: that is code's fact, not said again in their name. */
+function namedIn(said, pages, dead) {
   const known = new Set(pages.map((p) => p.page));
-  const findings = list(said.findings).filter((f) => known.has(f.page)
-    && !dead.some((d) => d.page === f.page))
+  return list(said.findings).filter((f) => known.has(f.page)
+    && !dead.some((d) => d.page === f.page));
+}
+
+/** The ids of the findings a ruling may lift: what the specialist did not
+ * call a judgement is a fact. */
+const judgements = (named) => new Set(named.flatMap((f, i) => (f.kind
+  === 'judgement' ? [`F${i + 1}`] : [])));
+
+/** The specialist's own findings, as the audit's body. */
+function bodyOf(said, pages, order, stamp, dead) {
+  const findings = namedIn(said, pages, dead)
     .map((f, i) => ({ id: `F${i + 1}`, page: f.page, problem: f.problem,
       evidence: f.evidence, recommendation: f.recommendation,
       owner: f.owner }));
@@ -98,7 +110,8 @@ async function readBy(ctx, pages, stamp, dead, note) {
         open.join(', ')}`;
       again = `Your last answer left out ${open.join(', ')}. Answer each.`;
     } else {
-      return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead) };
+      return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead),
+        judged: judgements(namedIn(said, pages, dead)) };
     }
   }
   return { refused };
@@ -126,9 +139,9 @@ async function signed(ctx, pages, stamp, dead) {
     files: [] }).then((r) => r.text);
   const read = await readBy(ctx, pages, stamp, dead);
   if (read.refused) return read;
-  let { audit } = read;
+  let { audit, judged } = read;
   const first = await asked(ctx, audit, pages, dead);
-  if (first.yes) return { audit, by: SIGNER };
+  if (first.yes) return { audit, judged, by: SIGNER };
   const none = { refused: 'the creative director refused to sign without '
     + 'a reason' };
   if (!first.why) return none;
@@ -141,17 +154,18 @@ async function signed(ctx, pages, stamp, dead) {
       return got.why;
     },
     again: async (why) => {
-      audit = (await readBy(ctx, pages, stamp, dead,
-        `The director did not sign your last audit: ${why}`)).audit ?? audit;
+      const next = await readBy(ctx, pages, stamp, dead,
+        `The director did not sign your last audit: ${why}`);
+      if (next.audit) ({ audit, judged } = next);
     } });
   if (talk.state !== 'confirmed') {
     return { refused: `the talk on the signature is not confirmed (${
       talk.id})` };
   }
-  if (ruledOn(talk).startsWith('stop:')) {
-    return { refused: `the signature was stopped (${ruledOn(talk).slice(6)})` };
+  if (talk.stands === false) {
+    return { refused: `the signature was stopped (${ruledOn(talk)})` };
   }
-  return { audit, by: talk.ruler ?? SIGNER };
+  return { audit, judged, by: talk.ruler ?? SIGNER };
 }
 
 export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
@@ -168,7 +182,8 @@ async function checked(ctx, stamp) {
   const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
   const talks = list(readOrder(ctx.file).contactTalks);
-  const open = made.audit.findings.filter((f) => !letGo(talks, f));
+  const open = made.audit.findings.filter((f) => !(made.judged.has(f.id)
+    && letGo(talks, f)));
   const failed = dead.length || open.length;
   const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
     at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,

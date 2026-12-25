@@ -34,7 +34,7 @@ const json = (body) => ({ text: JSON.stringify(body), costUsd: 0,
 /** Seats answering by step. `sign`: the director's answers in turn;
  * `fixed`: the specialist's on a mended page; `have`: each side's. */
 const seat = (findings, { sign = [], fixed = [], have = [],
-  proceed = true, leads = [] } = {}) => {
+  stands = true, leads = [] } = {}) => {
   const calls = [];
   const take = (list, other) => (list.length ? list.shift() : other);
   const q = [[...sign], [...fixed], [...have]];
@@ -54,7 +54,7 @@ const seat = (findings, { sign = [], fixed = [], have = [],
           : { text: 'I read the pages again.' };
       }
       if (a.step === 'contact-rule') {
-        return json({ proceed, words: 'File it as it is.' });
+        return json({ stands, words: 'File it as it is.' });
       }
       if (a.step === 'contact-have') {
         return json(take(q[2], { confirmed: true, words: 'I have it' }));
@@ -181,10 +181,11 @@ test('after three rounds the Managing Director rules', async () => {
 });
 
 /** Builds again and again, the specialist never content, to a ruling. */
-async function untilRuled(proceed) {
+async function untilRuled(stands, kind = 'judgement') {
   const file = order({ 'en/index.html': SITE['en/index.html'] });
   const fault = { page: 'en/index.html', problem: 'Vague call',
-    evidence: 'Go', recommendation: 'Say Call us', owner: 'copywriter' };
+    evidence: 'Go', recommendation: 'Say Call us', owner: 'copywriter',
+    kind };
   const no = { settled: false, words: 'still vague' };
   let last;
   for (let n = 0; n < 6; n += 1) {
@@ -192,16 +193,26 @@ async function untilRuled(proceed) {
     if (n) o.records.push({ artifact: 'website-build', buildDir: 'b' });
     fs.writeFileSync(file, JSON.stringify(o));
     last = await run(file,
-      seat([fault], { fixed: [no, no, no], proceed }));
+      seat([fault], { fixed: [no, no, no], stands }));
   }
   return { last, talks: talksOf(file) };
 }
 
-test('a ruling to proceed lets the next build go with that fault',
+test('a ruling that it stands lets the next build go with a judgement',
   async () => {
     const { last, talks } = await untilRuled(true);
     assert.ok(talks.some((t) => t.ruler && t.state === 'confirmed'));
     assert.deepEqual(last, { ok: true });
+  });
+
+test('no ruling lifts a fact, or a fault not called a judgement',
+  async () => {
+    for (const kind of ['fact', '']) {
+      const { last, talks } = await untilRuled(true, kind);
+      assert.ok(talks.some((t) => t.ruler && t.stands === true));
+      assert.equal(last.ok, false);
+      assert.equal(last.findings[0].page, 'en/index.html');
+    }
   });
 
 test('a ruling to stop keeps that fault open on the next build',
@@ -214,7 +225,7 @@ test('a ruling to stop keeps that fault open on the next build',
 test('a ruling to stop refuses the signature', async () => {
   const file = order(ONE);
   const r = await run(file,
-    seat([], { sign: [NO, NO, NO, NO], proceed: false }));
+    seat([], { sign: [NO, NO, NO, NO], stands: false }));
   assert.equal(r.ok, false);
   assert.match(r.message, /signature was stopped/);
   assert.equal(read(file).contactChecks, undefined);

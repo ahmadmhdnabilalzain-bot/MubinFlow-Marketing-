@@ -5,13 +5,16 @@
 //   - a finding: the specialist and whoever must mend the page, closed by
 //     the specialist's own yes on the mended page
 // After three rounds the manager above both rules; a side that says no to
-// the ruling closes nothing.
-import { readRuling, RULE_FORM } from './judge-talk.mjs';
+// the ruling closes nothing. A ruling lifts a judgement only: a missing or
+// dead way, or a button that does not lead to the client's own action, is
+// a fact, and no ruling lets it through.
+import { RULE_FORM } from './judge-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { verdictOf } from './talk-say.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
-import { HAVE_ASK, LATER, settle } from './talks.mjs';
+import { HAVE_ASK, LATER, RULE_ASK, settle, unsettled }
+  from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CHANNEL = 'contact-check';
@@ -33,9 +36,9 @@ function store(file) {
  * own yes as on every road, the ruling and the word on it as here. */
 const above = (say) => ({
   ...upSeats((who, task) => say(who, 'contact-word', task)),
-  rule: async (t) => readRuling(await say(t.ruler, 'contact-rule', 'Two of '
-    + 'our agents did not agree after three rounds. You are the manager '
-    + `above both. ${DATA}${RULE_FORM}\n\n${turnsOf(t)}`)),
+  rule: (t) => say(t.ruler, 'contact-rule', 'Two of our agents did not '
+    + `agree after three rounds. You are the manager above both. ${DATA} ${
+      RULE_ASK}${RULE_FORM}\n\n${turnsOf(t)}`),
   have: (who, t) => say(who, 'contact-have',
     `The ruling is final: ${t.answer}\n${HAVE_ASK}`),
 });
@@ -55,18 +58,19 @@ export async function signTalk({ file, say }, stamp, { why, sign, again }) {
     remake: () => again(left), up: above(say), save: kept.save });
 }
 
-/** The manager's decision on a talk: `proceed: …`, `stop: …` or none. */
+/** The manager's words on a talk, or ''. */
 export const ruledOn = (t) => (t.turns ?? [])
   .findLast((x) => x.kind === 'ruling')?.text ?? '';
 
-/** True where a ruling already lets the page go with this fault. */
+/** True where a ruling already lets the page go with this judgement. The
+ * caller asks for no fault the specialist called a fact. */
 export const letGo = (talks, f) => talks.some((t) => t.to === f.owner
-  && t.asker === SPECIALIST && t.state === 'confirmed'
-  && ruledOn(t).startsWith('proceed:') && t.question.includes(`${f.page}: `));
+  && t.asker === SPECIALIST && !unsettled(t) && t.stands === true
+  && t.question.includes(`${f.page}: `));
 
 const wordsOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
 const openFor = (talks, who) => talks.findLast((t) => t.to === who
-  && t.asker === SPECIALIST && t.state !== 'confirmed');
+  && t.asker === SPECIALIST && unsettled(t));
 const madeAgain = (stamp) => `[build ${stamp}] made again`;
 
 /** The specialist's own reading of the mended pages, per open talk. */
@@ -85,7 +89,8 @@ export async function closeFindings({ file, say }, stamp, pages) {
         + '{"settled":true|false,"words":"one line: what you accept, or '
         + `what is still open"}.\n\n${turnsOf(t)}\n\n${
           JSON.stringify(pages)}`)),
-      ...above(say) }));
+      // a ruling against stops the work: the fault stays open
+      ...above(say), act: null }));
   }
   return read;
 }
@@ -99,7 +104,7 @@ export async function openFindings({ file }, stamp, findings) {
     if (!mine.length || openFor(kept.talks, who)) continue;
     opened.push(await settle(kept.talks, { id: `${CHANNEL}:${who}@${stamp}`,
       channel: CHANNEL, opener: SPECIALIST, answerer: who, save: kept.save,
-      event: 'answerer',
+      event: 'answerer', handedOver: true,
       about: `[build ${stamp}] ${mine.map(wordsOf).join(' | ')}`,
       again: async () => LATER }));
   }

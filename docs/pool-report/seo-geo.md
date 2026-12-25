@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-80 commits touched the pool's map, scope, cards or door in the last day:
+81 commits touched the pool's map, scope, cards or door in the last day:
+- Join: regenerated [skip ci]
 - Regenerate after the four approved package picks [skip ci]
 - Regenerate after joining logo [skip ci]
 - Regenerate after joining L and the card-page retirement [skip ci]
@@ -19,7 +20,6 @@ token is counted as four characters unless a line says it was measured.
 - Lead's rulings: repeats, wrong keys, dropped subjects, floors report
 - Retire the card-page piece kind from the judges (4wy) [skip ci]
 - Ingest the joined page through the pool tool [skip ci]
-- Record the pool ingests of the mended pages [skip ci]
 
 Ingest journal: 699 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.

@@ -32,7 +32,7 @@ async function run(signs, findings = []) {
         ? { settled: true, words: 'I accept it' } : 'I read them again.');
     }
     if (q.step === 'contact-rule') {
-      return say({ proceed: true, words: 'File it as it is.' });
+      return say({ stands: true, words: 'File it as it is.' });
     }
     if (q.step === 'contact-have') {
       return say({ confirmed: true, words: 'I have it' });
