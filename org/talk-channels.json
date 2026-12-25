@@ -583,6 +583,21 @@
    ]
   },
   {
+   "id": "study-sheet",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the study analyst",
+   "answerer": "the video reader",
+   "confirm": "the analyst takes the sheets, or asks again with why",
+   "sites": [
+    "tools/social-study.mjs",
+    "tools/lib/study-talk.mjs",
+    "tools/lib/study-claude.mjs",
+    "tools/social-study-read.mjs"
+   ]
+  },
+  {
    "id": "guide-research",
    "road": "tools",
    "gate": "tools",
@@ -744,7 +759,6 @@
     "tools/scenes-judge.mjs",
     "tools/shaders-beat.mjs",
     "tools/templates-beat.mjs",
-    "tools/social-study.mjs",
     "tools/seat-sees-website-live.mjs",
     "tools/logo-live-run.mjs",
     "tools/lead/replay.mjs",
@@ -754,7 +768,6 @@
     "tools/lib/pool-exam-run.mjs",
     "tools/lib/live-run-exec.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
-    "tools/lib/study-claude.mjs",
     "apps/web/scripts/live-chat-player.ts",
     "apps/web/scripts/live-security.ts",
     "apps/web/scripts/measure-picture-tokens.ts",
@@ -972,7 +985,6 @@
     "tools/lib/sector-notes.mjs",
     "tools/lib/studies-choice.mjs",
     "tools/motion-notes.mjs",
-    "tools/social-study-read.mjs",
     "tools/template-art.mjs",
     "packages/media-gen/src/index.ts",
     "packages/media-gen/src/take-check.ts",
