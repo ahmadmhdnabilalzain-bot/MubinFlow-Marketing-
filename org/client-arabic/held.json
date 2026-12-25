@@ -230,8 +230,8 @@
     "No account yet? Make one at"
    ],
    "wholeUae": [
-    "For now these ads can only reach the whole UAE, not only",
-    " the emirates you tick."
+    "Our ads reach the whole UAE on every platform, not one ",
+    "emirate or area."
    ]
   },
   "app-logo": {
@@ -1849,6 +1849,11 @@
    "q.destination": [
     "Where should the ads send people: your website page, or ",
     "a form on the platform itself?"
+   ],
+   "q.audience": [
+    "Our ads reach the whole UAE on every platform, not one ",
+    "emirate or area. Who are your buyers, what languages do ",
+    "they use, and who should we leave out?"
    ]
   },
   "intake-paid-search": {
@@ -2139,10 +2144,6 @@
     "{name}: We need the words of your ad before we can make it. ",
     "Please open the app and add them."
    ],
-   "uae": [
-    "{name}: Your ads can only reach the whole UAE there. Please ",
-    "open the app and say that you agree, or drop that platform."
-   ],
    "currency": [
     "{name}: Your ad account there is not in dirhams. Please ",
     "choose an account that is."
@@ -2241,9 +2242,6 @@
    ],
    "edited": [
     "Saved. Please approve them."
-   ],
-   "reach": [
-    "These ads reach the whole UAE."
    ],
    "searches": [
     "Searches"

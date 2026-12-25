@@ -6,7 +6,7 @@ import { adsFormStore } from "../src/ads-form";
 import { freshDb, host } from "./kit";
 
 const fields = (o: object = {}) => ({ platforms: [{ platform: "meta",
-  adAccount: null }], goal: "sales", emirates: ["dubai"],
+  adAccount: null }], goal: "sales", 
 languages: ["english"], monthlyAdBudgetAed: 5000,
   accounts: { "meta-page": "yes" }, ...o });
 

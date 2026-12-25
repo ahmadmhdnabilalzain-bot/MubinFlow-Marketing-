@@ -2,6 +2,7 @@
 // database: ticked platforms with their ad accounts, goal, emirates,
 // ad language, the client's own monthly ad budget, and one record for
 // each order.
+import { ADS_EMIRATES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { adsFormStore } from "../src/ads-form";
 import { CLIENT, freshDb, host, OTHER } from "./kit";
@@ -9,7 +10,7 @@ import { CLIENT, freshDb, host, OTHER } from "./kit";
 const FIELDS = {
   platforms: [{ platform: "meta", adAccount: "act_1001" },
     { platform: "google", adAccount: null }],
-  goal: "enquiries", emirates: ["dubai", "sharjah"],
+  goal: "enquiries", 
   languages: ["english", "emirati-arabic"],
   monthlyAdBudgetAed: 6000,
   accounts: { "meta-page": "yes" },
@@ -30,7 +31,7 @@ describe("the ads form record", () => {
     const r = (await s.read("o-1"))!;
     expect(r.platforms).toEqual(FIELDS.platforms);
     expect(r.goal).toBe("enquiries");
-    expect(r.emirates).toEqual(["dubai", "sharjah"]);
+    expect(r.emirates).toEqual([...ADS_EMIRATES]);
     expect(r.languages).toEqual(["english", "emirati-arabic"]);
     expect(r.client).toBe(CLIENT);
   });

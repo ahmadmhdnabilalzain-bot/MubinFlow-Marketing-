@@ -7,7 +7,7 @@ import { loadServer } from "../../../../server/load";
 
 const FILE = "../../../../packages/host-prod/src/ads-doors.ts";
 export type AdsView = { plan: { id: string; totalAed: number;
-  startDate: string; wholeUae?: boolean; platforms: { platform: string;
+  startDate: string; platforms: { platform: string;
     dailyAed: number; days: number; totalAed: number }[] };
 creatives: { id: string; platform: string; text: { en: string; ar: string };
   search?: AdsSearch; media?: { kind: "image" | "video"; file: string };

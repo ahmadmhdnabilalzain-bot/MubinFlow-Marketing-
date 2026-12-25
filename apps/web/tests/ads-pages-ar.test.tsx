@@ -84,7 +84,6 @@ beforeAll(async () => {
   first!.creative.media = { kind: "image", file: "a.png" };
   first!.creative.film = FILM;
   second!.status = "rewriting";
-  s.plan!.wholeUae = true;
   await r.records.put(ADS_ORDER_STATE, key, s);
   await r.records.put("ads-crisis", key, { alarms: [{ key: "a/meta",
     subject: "meta", level: 1, raisedAt: at(0), answerBy: at(1),

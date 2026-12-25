@@ -10,7 +10,7 @@ import { ZERNIO_PLATFORM } from "../src/ads-run-door";
 
 const C = "demo-bakery";
 const form = (accounts: object, languages = ["english"]) => ({
-  order: "o1", client: C, goal: "visits", emirates: ["dubai"],
+  order: "o1", client: C, goal: "visits", 
   languages, platforms: [], accounts,
   savedAt: "2026-12-01T00:00:00Z",
   adBudget: { monthlyAed: 3000, paidTo: "platforms" } });

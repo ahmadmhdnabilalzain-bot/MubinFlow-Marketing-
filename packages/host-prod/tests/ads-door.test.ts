@@ -2,6 +2,7 @@
 // ad from the copywriter's packs, and the ads specialist sets the click
 // cap in one call of its own, on its own model, from its pack's bidding
 // and budget pages. The door is real; the model command stands in.
+import { ADS_EMIRATES } from "@payroll/contract";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,7 +32,7 @@ const opened = (l: Line) => (l.pool?.guides?.opened ?? [])
   .map((g) => g.file);
 
 const form = { order: "o1", client: "c", goal: "visits",
-  emirates: ["dubai"], languages: ["english"], accounts: {} } as never;
+  emirates: [...ADS_EMIRATES], languages: ["english"], accounts: {} } as never;
 const line = { platform: "youtube", adAccountId: "a", dailyAed: 19,
   days: 30, totalAed: 570 } as const;
 

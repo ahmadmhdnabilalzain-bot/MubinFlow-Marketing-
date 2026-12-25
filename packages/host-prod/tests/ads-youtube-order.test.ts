@@ -1,12 +1,14 @@
 // What the specialist is asked, and what the client is shown before
 // approving a YouTube ad: the film is named by its link, not shown.
+import { ADS_EMIRATES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { bidderOf } from "../src/ads-bidder";
 import { adsMaker } from "../src/ads-maker";
 
 const FILM = "https://youtu.be/dQw4w9WgXcQ";
 const form = { order: "o1", client: "c", goal: "visits",
-  emirates: ["dubai"], languages: ["english"],
+  emirates: [...ADS_EMIRATES],
+  languages: ["english"],
   accounts: { "youtube-film": FILM } } as never;
 const line = { platform: "youtube", adAccountId: "a", dailyAed: 19,
   days: 30, totalAed: 570 } as const;

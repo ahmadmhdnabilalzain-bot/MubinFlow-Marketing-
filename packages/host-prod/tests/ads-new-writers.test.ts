@@ -13,7 +13,7 @@ function world(o: { goal?: string; languages?: string[];
   const kept = new Map<string, unknown>();
   const script = { create: 202 };
   const form = { order: "o1", client: C, goal: o.goal ?? "visits",
-    emirates: ["dubai"], languages: o.languages ?? ["english"],
+    languages: o.languages ?? ["english"],
     platforms: [], savedAt: "2026-12-01T00:00:00Z",
     adBudget: { monthlyAed: 3000, paidTo: "platforms" } } as never;
   const job = (result: unknown) => ({ status: 202, body: { id: "j1",

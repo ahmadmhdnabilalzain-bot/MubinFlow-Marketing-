@@ -11,7 +11,7 @@ import { CLIENT, freshDb, host } from "./kit";
 const UUID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 const fields = (platforms: string[], adAccount: string | null = "1") => ({
   platforms: platforms.map((platform) => ({ platform, adAccount })),
-  goal: "visits", emirates: ["dubai"], languages: ["english"],
+  goal: "visits", languages: ["english"],
   monthlyAdBudgetAed: 9000,
   accounts: { "snapchat-profile": UUID, "linkedin-page": "107655573",
     "linkedin-admin": "yes", "meta-page": "yes",

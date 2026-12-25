@@ -21,7 +21,7 @@ import { freshDb, host } from "./kit";
 
 const CLIENT = "demo-bakery", ORDER = "o1";
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
-  goal: "enquiries", emirates: ["dubai"], languages: ["english"],
+  goal: "enquiries", languages: ["english"],
   monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",

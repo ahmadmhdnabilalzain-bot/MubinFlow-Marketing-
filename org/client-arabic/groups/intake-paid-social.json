@@ -30,10 +30,6 @@
    "TikTok, Snapchat, LinkedIn?"
   ],
   "q.budget": "What is your monthly ad budget in AED?",
-  "q.audience": [
-   "Where are your buyers (which emirates), what languages do ",
-   "they use, and who should we leave out?"
-  ],
   "q.language": [
    "Which language should the work be in: English, Arabic or ",
    "both? Arabic is written in Modern Standard Arabic."
@@ -92,10 +88,6 @@
    "TikTok، Snapchat، LinkedIn؟"
   ],
   "q.budget": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
-  "q.audience": [
-   "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
-   "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
-  ],
   "q.language": [
    "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
    "تُكتب العربية بالفصحى المعاصرة."

@@ -28,7 +28,7 @@ function world(languages: string[], script: { lose?: boolean } = {}) {
           platformAdSetId: "set-9" } } };
     },
     form: async () => ({ order: "o1", client: C, goal: "visits",
-      emirates: ["dubai"], languages, platforms: [] }) as never,
+      languages, platforms: [] }) as never,
     account: async () => ({ currency: "AED", timeZone: null }),
     address: async (_c, f) => `https://files.example/${f}`,
     business: async () => ({ name: "Demo Bakery",

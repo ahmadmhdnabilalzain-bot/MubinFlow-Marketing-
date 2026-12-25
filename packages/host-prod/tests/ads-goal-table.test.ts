@@ -1,6 +1,7 @@
 // Every goal of the ads form on every platform: the writer either makes
 // the ad or does not, and the form takes the pair or refuses it before
 // payment, in words a client reads. No goal is turned into another.
+import { ADS_EMIRATES } from "@payroll/contract";
 import {
   ADS_GOALS, ADS_PLATFORMS, parseMarketingAdsForm,
   type MarketingAdsForm,
@@ -31,7 +32,8 @@ const FORM_DESTINATION = { kind: "instant-form", pageId: "100200300",
 
 const fields = (goal: Goal, platforms: Platform[]) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
-  goal, emirates: ["dubai"], languages: ["english"],
+  goal, emirates: [...ADS_EMIRATES],
+  languages: ["english"],
   monthlyAdBudgetAed: 6000, accounts: {
     "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
     "linkedin-page": "107655573", "linkedin-admin": "yes",
@@ -46,7 +48,7 @@ const fields = (goal: Goal, platforms: Platform[]) => ({
 const record = (goal: Goal, p: Platform): MarketingAdsForm => ({
   order: "o-1", client: CLIENT, savedAt: "2026-12-25T00:00:00Z",
   platforms: [{ platform: p, adAccount: null }], goal,
-  emirates: ["dubai"], languages: ["english"],
+  emirates: [...ADS_EMIRATES], languages: ["english"],
   adBudget: { monthlyAed: 6000, paidTo: "platforms" },
   destination: FORM_DESTINATION,
   accounts: { "youtube-film": "https://youtu.be/dQw4w9WgXcQ",

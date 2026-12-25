@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   ADS_ACCOUNT_AT,
-  ADS_ACCOUNT_MINIMUM_NOTE, ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_UAE_ONLY, ADS_GOALS, ADS_LANGUAGES,
   ADS_MEDIA, ADS_NEEDS,
   ADS_PLATFORMS,
 } from "@payroll/contract";
@@ -31,10 +31,8 @@ const en = {
     + "dirhams and Dubai time where asked. We send you a link to connect "
     + "it, and never ask for a password.",
   accountMake: "No account yet? Make one at",
-  wholeUae: "For now these ads can only reach the whole UAE, not only "
-    + "the emirates you tick.",
+  wholeUae: ADS_UAE_ONLY,
   goal: "What do you want most?",
-  emirates: "Which emirates should the ads reach?",
   language: "Ad language",
   lawNote: "UAE consumer law (Federal Law 15 of 2020, article 26) asks "
     + "for Arabic in adverts to consumers, with other languages beside it. "
@@ -73,10 +71,6 @@ const en = {
   goals: { enquiries: "Enquiries", sales: "Sales", visits: "Visits",
     followers: "Followers", bookings: "Bookings",
     awareness: "Awareness" },
-  emirate: { "abu-dhabi": "Abu Dhabi", dubai: "Dubai",
-    sharjah: "Sharjah", ajman: "Ajman",
-    "umm-al-quwain": "Umm Al Quwain", "ras-al-khaimah": "Ras Al Khaimah",
-    fujairah: "Fujairah" },
   languages: { english: "English", "modern-standard-arabic":
     "Modern Standard Arabic", "emirati-arabic": "Emirati Arabic" },
 };
@@ -90,7 +84,7 @@ const input = "app-focus rounded-app-control bg-app-sunken px-3 py-2 "
   + "w-full";
 
 /** The ads order form: platforms with their ad accounts, the goal,
- * the emirates, the ad language, the client's own monthly ad budget
+ * the ad language, the client's own monthly ad budget
  * (typed by them, paid to the platforms) and the package, unpriced. */
 export default async function AdsForm({ searchParams }:
   { searchParams: Promise<Q> }) {
@@ -128,9 +122,6 @@ export default async function AdsForm({ searchParams }:
           {ready.has(p) ? <p className="app-t-small m-0 hidden
             group-has-[[name=platform]:checked]/p:block">{w.accountMake}{" "}
             <bdi dir="ltr">{ADS_ACCOUNT_AT[p]}</bdi></p> : null}
-          {ready.has(p) ? <p className="app-t-small m-0 hidden
-            group-has-[[name=platform]:checked]/p:block"
-            data-testid={`whole-uae-${p}`}>{w.wholeUae}</p> : null}
           {p === "google" && ready.has(p)
             ? <p className="app-t-small m-0">{w.googleNote}</p> : null}
           {ready.has(p) ? <Needs platform={p} w={w} was={was} /> : null}
@@ -145,11 +136,8 @@ export default async function AdsForm({ searchParams }:
           defaultValue={was("goal") || undefined}>
           {ADS_GOALS.map((g) => <option key={g} value={g}>{w.goals[g]}
           </option>)}</select></label>
-      <fieldset className="grid gap-2"><legend>{w.emirates}</legend>
-        {ADS_EMIRATES.map((e) => <label key={e} className={box}>
-          <input type="checkbox" name="emirate" value={e}
-            defaultChecked={had("emirate", e)} />
-          {w.emirate[e]}</label>)}</fieldset>
+      <p className="app-t-small m-0" data-testid="whole-uae">
+        {w.wholeUae}</p>
       <fieldset className="grid gap-2"><legend>{w.language}</legend>
         <p className="app-t-small m-0" data-testid="law-note">{w.lawNote}</p>
         {ADS_LANGUAGES.map((l) => <label key={l} className={box}>

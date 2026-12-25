@@ -59,7 +59,7 @@ export interface AdsAccountsPort {
 
 /** What the plan holds for one platform; dirhams, whole numbers. */
 /** What only the client can put right before a campaign is made. */
-export type AdsMend = "words" | "uae" | "currency" | "timezone"
+export type AdsMend = "words" | "currency" | "timezone"
   | "refused" | "unknown" | "ended" | "goal" | "media" | "site" | "long"
   | "account" | "other";
 export class StartRefused extends Error {
@@ -83,10 +83,7 @@ export type AdsBid = { aed: number; why: string };
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
   startDate: string; platforms: AdsPlatformPlan[];
   /** Sourced estimate ranges, never promises (`ads-forecast`). */
-  forecast?: AdsForecast;
-  /** Fewer than all seven emirates were chosen, and a platform can only
-   * reach the whole UAE: the client is told before approving money. */
-  wholeUae?: boolean };
+  forecast?: AdsForecast };
 
 /** What a seat sees of a creative (LEDGER 4or, 4vc): a still is a file
  * path to its picture; a video is the written description of the film

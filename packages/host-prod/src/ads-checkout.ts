@@ -7,6 +7,7 @@
 // client is asked to fill it.
 import {
   adsAccountRefusal,
+  adsAreaRefusal,
   adsBudgetRefusal, adsGoalRefusal, adsMediaRefusal, adsNeedsRefusal,
   adsNameRefusal, adsOffRefusal,
   adsSiteRefusal,
@@ -64,7 +65,8 @@ export function adsFormGate(h: ProdHost) {
       // a form saved before a rule is not paid for either
       const on = f.platforms.map((p) => p.platform);
       const own = await clientAssets(h).business(client);
-      return adsGoalRefusal(f.goal, on)
+      return adsAreaRefusal(f.emirates)
+        ?? adsGoalRefusal(f.goal, on)
         ?? adsNeedsRefusal(on, f.accounts)
         ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
         ?? adsOffRefusal(on, await adsBuildable(h))

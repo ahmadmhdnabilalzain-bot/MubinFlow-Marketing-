@@ -61,7 +61,7 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   return out;
 }
 
-const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed, !!p.wholeUae,
+const shape = (p: AdsPlan) => JSON.stringify([p.monthlyAed,
   p.platforms.map((x) => [x.platform, x.adAccountId, x.dailyAed, x.days,
     x.totalAed])]);
 

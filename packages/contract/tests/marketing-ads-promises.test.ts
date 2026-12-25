@@ -6,7 +6,7 @@ import { ADS_GOALS, MarketingAdsForm, MarketingAdsFormInput,
 
 const posted = (more: Record<string, string>) => {
   const f: Record<string, string> = { platform: "tiktok", goal: "visits",
-    emirate: "dubai", language: "english", budget: "6000", ...more };
+    language: "english", budget: "6000", ...more };
   return marketingAdsFormFields({ get: (k) => f[k] ?? null,
     getAll: (k) => f[k] ? [f[k]] : [] }) as Record<string, unknown>;
 };

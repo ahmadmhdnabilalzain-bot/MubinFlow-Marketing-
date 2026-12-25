@@ -133,7 +133,7 @@ export const connection = async (h: any, p: string) => {
 };
 
 export const FORM = { platforms: [{ platform: "google", adAccount: null }],
-  goal: "visits", emirates: ["dubai"],
+  goal: "visits", 
   languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000 };
 export const SEARCH = { keywords: ["fresh bread dubai"], headlines:

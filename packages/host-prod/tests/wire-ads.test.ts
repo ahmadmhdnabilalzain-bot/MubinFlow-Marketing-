@@ -18,7 +18,7 @@ import { signBrief } from "./social-world";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: "act_1" }],
-  goal: "enquiries", emirates: ["dubai"],
+  goal: "enquiries", 
   languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },

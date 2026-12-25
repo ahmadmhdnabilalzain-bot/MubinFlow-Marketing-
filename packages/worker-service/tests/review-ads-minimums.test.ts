@@ -17,7 +17,7 @@ describe("the till's smallest budget is one the build starts", () => {
   it.each(ADS_PLATFORMS)("%s", (platform) => {
     const monthlyAed = accepted(platform);
     const form = { platforms: [{ platform, adAccount: null }],
-      emirates: ["dubai"], adBudget: { monthlyAed } };
+      adBudget: { monthlyAed } };
     const plan = makePlan("o1", form as unknown as MarketingAdsForm, [],
       "2026-12-26");
     expect(plan.forecast!.platforms[0]!.refused).toBeUndefined();
@@ -26,7 +26,7 @@ describe("the till's smallest budget is one the build starts", () => {
 
 const planOf = (names: string[], monthlyAed: number) => makePlan("o1",
   { platforms: names.map((platform) => ({ platform, adAccount: null })),
-    emirates: ["dubai"], adBudget: { monthlyAed } } as unknown as
+    adBudget: { monthlyAed } } as unknown as
   MarketingAdsForm, [], "2026-12-26");
 
 describe("no budget the till takes is refused or empty after", () => {

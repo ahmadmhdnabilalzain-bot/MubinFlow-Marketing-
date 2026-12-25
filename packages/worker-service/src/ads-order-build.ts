@@ -64,7 +64,7 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   return waiting ? "wait" : "next";
 }
 
-const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
+const MENDS: AdsMend[] = ["words", "currency", "timezone",
   "refused", "unknown", "goal", "media", "site", "long", "account",
   "other"];
 

@@ -41,7 +41,6 @@ describe.each([["phone", { width: 390, height: 844 }],
       await signInAs(p, app.url, "owner");
       await p.goto(`${app.url}/ads-preview/o1/o1-plan1`);
       expect(await mainText(p)).toContain("fresh bread dubai");
-      await p.locator("[data-testid=whole-uae]").waitFor();
       await p.click("[data-testid=edit-cr-meta]");
       await p.fill("[data-testid=ad-cr-meta] textarea[name=en]",
         `Warm bread, ${size}`);

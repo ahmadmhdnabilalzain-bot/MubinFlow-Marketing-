@@ -33,6 +33,9 @@ export const ADS_GOALS = ["enquiries", "sales", "visits", "followers",
 /** The seven emirates of the UAE, and nothing outside them. */
 export const ADS_EMIRATES = ["abu-dhabi", "dubai", "sharjah", "ajman",
   "umm-al-quwain", "ras-al-khaimah", "fujairah"] as const;
+/** Ads reach the whole UAE: no platform is sent a region. */
+export const ADS_UAE_ONLY = "Our ads reach the whole UAE on every "
+  + "platform, not one emirate or area.";
 export const ADS_LANGUAGES = ["english", "modern-standard-arabic",
   "emirati-arabic"] as const;
 
@@ -67,12 +70,19 @@ const Ticked = z.strictObject({
   adAccount: Text(200).nullable(),
 });
 
+/** Why an area may not be targeted, or nothing. */
+export const adsAreaRefusal = (emirates: readonly string[]):
+string | undefined => new Set(emirates).size < ADS_EMIRATES.length
+  ? ADS_UAE_ONLY : undefined;
+
 /** What the client sends from the form. */
 export const MarketingAdsFormInput = z.strictObject({
   // bound: platform: one entry for each ad platform there is
   platforms: z.array(Ticked).min(1).max(ADS_PLATFORMS.length),
   goal: z.enum(ADS_GOALS),
-  emirates: z.array(z.enum(ADS_EMIRATES)).min(1),
+  /** All seven, or absent: an area is refused (`ADS_UAE_ONLY`). */
+  emirates: z.array(z.enum(ADS_EMIRATES)).min(1)
+    .default([...ADS_EMIRATES]),
   languages: z.array(z.enum(ADS_LANGUAGES)).min(1),
   /** Whole dirhams a month, typed by the client, paid by them to the
    * platforms. Never added to our fee, never taken by us. */
@@ -89,6 +99,8 @@ export const MarketingAdsFormInput = z.strictObject({
   const ticked = v.platforms.map((p) => p.platform);
   const no = (path: string, message: string) =>
     ctx.addIssue({ code: "custom", path: [path], message });
+  const area = adsAreaRefusal(v.emirates);
+  if (area) no("emirates", area);
   const refused = adsGoalRefusal(v.goal, ticked);
   if (refused) no("goal", refused);
   const needs = adsNeedsRefusal(ticked, v.accounts);
@@ -166,7 +178,8 @@ export function marketingAdsFormFields(f: {
     platforms: ticked.map((platform) => ({ platform,
       adAccount: s(`account-${platform}`) || null })),
     goal: s("goal"),
-    emirates: f.getAll("emirate").map(String),
+    ...(f.getAll("emirate").length
+      ? { emirates: f.getAll("emirate").map(String) } : {}),
     languages: f.getAll("language").map(String),
     monthlyAdBudgetAed: /^\d+$/.test(budget) ? Number(budget) : NaN,
     accounts,

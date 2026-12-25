@@ -1,6 +1,7 @@
 {
  "note": [
   "Pinned list of the held client lines (LEDGER 4wa, 4xm):",
+  "intake-paid-social.q.audience",
   "text held in English until its Arabic passes the gate. A key may be",
   "added to held.json only together with an entry here, in the same",
   "reviewed change (tools/held-keys.test.mjs). Sorted, group.key."
@@ -44,7 +45,6 @@
   "ads-app.notDisconnected",
   "ads-app.notPaused",
   "ads-app.oneEach",
-  "ads-app.reach",
   "ads-app.save",
   "ads-app.searches",
   "ads-crisis.alertSeen",
@@ -84,7 +84,6 @@
   "ads-mend.refused",
   "ads-mend.site",
   "ads-mend.timezone",
-  "ads-mend.uae",
   "ads-mend.unknown",
   "ads-mend.words",
   "ads-order.belowMinimum",

@@ -26,7 +26,7 @@ vi.mock("../src/server/host", () => ({
 function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
-    "meta-page": "yes", goal: "bookings", emirate: "dubai", language: "english",
+    "meta-page": "yes", goal: "bookings", language: "english",
     budget: "6000",
     // the destination the goal needs (the page, its form, the pixel)
     "lead-page": "100200300", "lead-form": "400500600",

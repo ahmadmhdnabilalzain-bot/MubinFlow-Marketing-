@@ -135,9 +135,7 @@ export function makePlan(order: string, form: MarketingAdsForm,
   const plan = { id: `${order}-plan${no}`, monthlyAed: form.adBudget.monthlyAed,
     totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
     startDate, platforms };
-  const narrow = new Set(form.emirates).size < 7;
-  return { ...plan, ...(narrow ? { wholeUae: true } : {}),
-    forecast: forecastPlan(plan, at) };
+  return { ...plan, forecast: forecastPlan(plan, at) };
 }
 
 /** What the scheduler's order rules read of an ads order (the shape of

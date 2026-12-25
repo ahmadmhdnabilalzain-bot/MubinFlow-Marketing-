@@ -92,7 +92,7 @@ async function newClientWorld(platform: string, website?: string,
     ["tiktok-identity", "yes"], ["snapchat-profile", UUID],
     ["linkedin-page", "107655573"], ["linkedin-admin", "yes"],
     ["reddit-pixel", "yes"], ["reddit-profile", "yes"], ["x-payment", "yes"],
-    ["goal", goal], ["emirate", "dubai"], ["language", "english"],
+    ["goal", goal], ["language", "english"],
     ["budget", "9000"]] as const) f.append(k, v);
   const saved = await adsFormStore(h.db, h.time.iso).save(CLIENT,
     `o-${platform}-${goal}`, marketingAdsFormFields(f));

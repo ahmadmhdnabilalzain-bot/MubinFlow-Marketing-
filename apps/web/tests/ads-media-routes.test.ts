@@ -68,7 +68,7 @@ const form = () => {
   for (const [k, v] of [["platform", "meta"], ["platform", "tiktok"],
     ["meta-page", "yes"], ["tiktok-identity", "yes"],
     ["account-meta", "act_1"], ["account-tiktok", "7012"],
-    ["goal", "awareness"], ["emirate", "dubai"], ["language", "english"],
+    ["goal", "awareness"], ["language", "english"],
     ["budget", "12000"]] as const) f.append(k, v);
   return marketingAdsFormFields(f);
 };

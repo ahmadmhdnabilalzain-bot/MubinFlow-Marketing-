@@ -56,7 +56,7 @@ describe("a business name longer than the ad shows", () => {
       : get(c, area as never, id)) as never);
     await adsFormStore(h.db, h.time.iso).save(CLIENT, "o-1", {
       platforms: [{ platform: x, adAccount: null }], goal: "visits",
-      emirates: ["dubai"], languages: ["english"],
+      languages: ["english"],
       monthlyAdBudgetAed: 9000, accounts: {
         "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
         "youtube-film": "https://youtu.be/dQw4w9WgXcQ",

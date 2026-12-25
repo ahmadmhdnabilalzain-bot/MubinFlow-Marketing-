@@ -31,7 +31,7 @@ function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
     "meta-page": "yes",
-    goal: "enquiries", emirate: "dubai", language: "english",
+    goal: "enquiries", language: "english",
     budget: "5000", tier: "",
     // the destination the goal needs (the page and its form)
     "lead-page": "100200300", "lead-form": "400500600",

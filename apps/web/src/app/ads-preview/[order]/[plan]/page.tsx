@@ -72,8 +72,7 @@ export default async function AdsPreview({ params, searchParams }: {
     </p><ul className={`mt-2 ${SM}`}>{v.plan.platforms.map((p) =>
       <li key={p.platform}>{t("line", { p: name(p.platform),
         daily: p.dailyAed, days: p.days, total: p.totalAed })}</li>)}
-    </ul>{v.plan.wholeUae ? <p className={`mt-2 ${SM}`}
-      data-testid="whole-uae">{held("reach")}</p> : null}</Card>
+    </ul></Card>
     <h2 className="text-lg font-semibold">{t("adsHeading")}</h2>
     {v.creatives.map((c) => <Card key={c.id} data-testid={`ad-${c.id}`}>
       <p className="font-medium">{name(c.platform)}</p>

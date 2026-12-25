@@ -21,7 +21,7 @@ const ticked = () => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
     "meta-page": "yes", "account-meta": "act_1",
-    goal: "awareness", emirate: "dubai", language: "english",
+    goal: "awareness", language: "english",
     budget: "5000" })) f.append(k, v);
   return f;
 };

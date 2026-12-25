@@ -2,6 +2,7 @@
 // the production host's database and the record reads back. The real
 // action, the real store, an in-process PostgreSQL; only the sign-in
 // seat and the redirect are stood in.
+import { ADS_EMIRATES } from "@payroll/contract";
 import { describe, expect, it, vi } from "vitest";
 import {
   marketingAdsFormFields, parseMarketingAdsForm,
@@ -28,7 +29,7 @@ function form(o: Record<string, string | string[]> = {}) {
   const f = new FormData();
   const d: Record<string, string | string[]> = { order: "ord-1",
     platform: ["meta", "google"], "account-meta": "act_2002",
-    "meta-page": "yes", goal: "bookings", emirate: ["dubai", "abu-dhabi"],
+    "meta-page": "yes", goal: "bookings",
     language: ["modern-standard-arabic", "english"], budget: "6,000",
     "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire", ...o };
@@ -75,7 +76,7 @@ describe("the server action", () => {
     const r = (await s.read("ord-1"))!;
     expect(r.client).toBe("kestrel-bakery");
     expect(r.adBudget).toEqual({ monthlyAed: 6000, paidTo: "platforms" });
-    expect(r.emirates).toEqual(["dubai", "abu-dhabi"]);
+    expect(r.emirates).toEqual([...ADS_EMIRATES]);
   });
   it("says at once what the payment still waits for", async () => {
     await world();
@@ -91,7 +92,7 @@ describe("the server action", () => {
   });
   it("sends a bad form back with the problem and keeps nothing", async () => {
     const s = await world();
-    expect(await run(form({ emirate: [] }))).toContain("error=invalid");
+    expect(await run(form({ emirate: ["dubai"] }))).toContain("error=invalid");
     expect(await s.orders()).toEqual([]);
   });
   it("refuses no order, a person with no client, and another's", async () => {

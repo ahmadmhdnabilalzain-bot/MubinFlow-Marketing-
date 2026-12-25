@@ -8,7 +8,8 @@
 // machine holds the order under that reason and tries again.
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
 import {
-  marketingAdLanguages, marketingPositioningBlock, type MarketingAdsForm,
+  ADS_UAE_ONLY, marketingAdLanguages, marketingPositioningBlock,
+  type MarketingAdsForm,
   type MarketingLang,
   type MarketingPositioning,
 } from "@payroll/contract";
@@ -121,7 +122,8 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
     const b = await d.brief(client, order);
     const task = `Business: ${b.business}\nSector: ${b.sector}\n`
       + `What it wants: ${b.goals}\nTone of voice: ${b.tone}\n`
-      + `Goal of the ads: ${form.goal}\nPlaces: ${form.emirates.join(", ")}\n`
+      + `Goal of the ads: ${form.goal}\nReach: ${ADS_UAE_ONLY} `
+      + "Never promise one.\n"
       + `Languages: ${form.languages.join(", ")}\nPlatforms: `
       + plan.platforms.map((p) => p.platform).join(", ")
       + marketingPositioningBlock(b.positioning) + profileLines(b)
