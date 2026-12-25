@@ -27,6 +27,8 @@ type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
   dry: boolean, makers: object, picks: unknown) => WebsiteOrderPorts;
   picks: (store: unknown, now: () => string) => unknown;
   jobNumberOf: (file: string, id: string) => string;
+  /** The address the client named for enquiries, or null. */
+  namedInbox: (file: string) => string | null;
   flow: unknown };
 
 const repo = path.resolve(import.meta.dirname, "../../..");
@@ -42,8 +44,12 @@ export async function loadTools(): Promise<Tools | null> {
   const p = await load("tools/lib/website-order-port.mjs");
   const k = await load("tools/lib/pick-lock.mjs");
   const f = await load("tools/visual-flow.mjs");
+  const e = await load("tools/lib/enquiry-ways.mjs");
+  const ways = e.enquiryWaysOf as (o: unknown) => { email: string | null };
   return { port: p.websiteOrderPort as Tools["port"],
     jobNumberOf: p.jobNumberOf as Tools["jobNumberOf"],
+    namedInbox: (file) => ways(JSON.parse(fs.readFileSync(file, "utf8")))
+      .email,
     picks: k.storePicks as Tools["picks"], flow: f };
 }
 

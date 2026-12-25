@@ -92,7 +92,7 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   // and link to their booking page and shop, from what they saved
   const sent = await receiveSite(h, { client: c, job,
     files: await linkCommerce(h, c, built),
-    orderDir: path.dirname(file),
+    orderDir: path.dirname(file), named: d.tools.namedInbox(file),
     email: async () => {
       const a = await h.ports.store.get(c, "signup-account", c);
       return a.ok ? a.record.email : null;

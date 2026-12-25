@@ -7,11 +7,16 @@
  ],
  "screens": {
   "/start/social": {
-   "groups": ["app-start-social"],
+   "groups": [
+    "app-start-social"
+   ],
    "why": "new package words; no paid Arabic check before launch (4wa)"
   },
   "/client/chat": {
-   "groups": ["app-start-social", "service-chats"],
+   "groups": [
+    "app-start-social",
+    "service-chats"
+   ],
    "why": "new service names; no paid Arabic check before launch (4wa)"
   }
  },
@@ -317,7 +322,7 @@
   "intake-search-optimisation.q.today",
   "intake-website.q.annoys",
   "intake-website.q.buyer",
-  "intake-website.q.exports",
+  "intake-website.q.enquiries",
   "intake-website.q.notReady",
   "intake-website.q.proof",
   "intake-website.q.today",

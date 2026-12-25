@@ -17,7 +17,7 @@ export const siteLaunchDoors = (h: ProdHost,
   env, options: h.site.deploy,
   hostBackups: (host: HostRef) => hostBackups(h.ports.store, host),
   receive: (i: { client: string; job: string; orderDir: string;
-    files: SiteFile[]; inbox?: string | null }) =>
+    files: SiteFile[]; inbox?: string | null; named?: string | null }) =>
     receiveSite(h, { ...i, email: async () => {
     if (i.inbox !== undefined) return i.inbox;
     const a = await h.ports.store.get(i.client, "signup-account",
