@@ -7,10 +7,10 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { dirOf } from './make-util.mjs';
 import { orderContext } from './order-context.mjs';
-import { cleared, newWords } from './talk-maker.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
-import { settle, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { settle, talkProblems, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 const BUILDER = 'web-developer';
@@ -63,24 +63,26 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   const { talks, save } = fileTalks(path.join(dirOf(ctx.file), 'docs',
     'website-build-talks.json'));
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
+  const answer = (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
+    data('the question', question)}\n\n${data('the material', material)}`);
+  let said = talk?.turns.findLast((x) => x.kind === 'answer')?.text ?? material;
   try {
     if (!talk || unsettled(talk)) {
-      const id = nextTalkId(talks, prefix);
-      talk = await settle(talks, { id,
+      talk = await settle(talks, { id: nextTalkId(talks, prefix),
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
         event: 'opener', answer: material, save,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
-        again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
-          data('the question', question)}\n\n${data('the material',
-          material)}`),
-        act: newWords(talks, id, material, (order) => say(DIRECTOR,
-          'answer', `${ANSWER}\n\n${data('the ruling to follow', order)}`
-          + `\n\n${data('the material', material)}`)),
+        again: async (question) => (said = await answer(question)),
+        // the director's words are the work: the same ones are no act
+        act: onNewWork(() => said.trim(), async (order) => {
+          said = await answer(order);
+          return said;
+        }),
         ...bossTalk((role, step, task) => say(role, step, task)) });
-      cleared(talk);
     }
+    if (unsettled(talk)) throw new Error(talkProblems([talk]).join('; '));
   } catch (e) {
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '
       + `the opening talk is not confirmed: ${e.message}` } };

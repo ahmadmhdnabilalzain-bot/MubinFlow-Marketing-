@@ -59,8 +59,10 @@ for (const [name, run] of Object.entries(SITES)) {
   test(`${name}: nothing new holds the talk; new words end it`, async () => {
     await assert.rejects(run(seats(false)), HELD);
     const seen = [];
-    await run(seats(true, seen));
+    const got = await run(seats(true, seen));
     assert.equal(seen.length, 1, 'the maker was not given the ruling');
+    // what goes on from a writer is what it said under the ruling
+    if (name === 'opening note') assert.match(got, /Moved as ruled\./);
   });
 }
 
