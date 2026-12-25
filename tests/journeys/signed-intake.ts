@@ -19,6 +19,8 @@ import { POSITIONING, wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { spendGates } from "../../packages/worker-service/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { hostStartForms } from
+  "../../packages/host-prod/src/start-form-port";
 import { socialChatPort } from "../../packages/host-prod/src/social-form";
 import type { World } from "./world";
 
@@ -29,24 +31,30 @@ const fieldsOf = (s: MarketingIntakeService) => [...new Set([
   ...MARKETING_INTAKE_FIELDS[s].required, ...MARKETING_CHAT_ASKED,
   ...MARKETING_INTAKE_FIELDS[s].optional])];
 
+/** Answers the start form also holds must say one of its choices. */
+const SAYS: Record<string, string> = { site: "none",
+  // a language is one the client can be written in
+  language: "English,", goal: "enquiries,", budget: "AED 3000,",
+  cadence: "12 posts a month," };
+
 /** What the client answers, field by field. */
-export const answersOf = (s: MarketingIntakeService) =>
-  fieldsOf(s).map((field) => ({ field,
-    value: field === "site" ? "none"
-      // a language is one the client can be written in
-      : field === "language" ? `English, ${odd(field)}`
-        : `We say ${odd(field)}` }));
+export const answersOf = (s: MarketingIntakeService,
+  other: Record<string, string> = {}) =>
+  fieldsOf(s).map((field) => ({ field, value: other[field]
+    ?? (field === "site" ? "none"
+      : `${SAYS[field] ?? "We say"} ${odd(field)}`) }));
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
-function turnsOf(s: MarketingIntakeService) {
+function turnsOf(s: MarketingIntakeService,
+  other: Record<string, string>) {
   const list = ["a short list"];
   return [{ say: "What do you do?" },
     { say: "Anything more?", sector: SECTOR, social: { material: ["shop"],
       music: "calm", voiceover: "none", nothingElse: true } },
     { say: "We deliver: a short list. Shall I send it?",
-      floor: answersOf(s), sector: SECTOR,
+      floor: answersOf(s, other), sector: SECTOR,
       brief: [{ heading: "The business", text: "A home bakery." }],
       deliverables: list, ready: true,
       benchmarks: [{ handle: "@flourandfig", platform: "instagram",
@@ -60,14 +68,15 @@ function turnsOf(s: MarketingIntakeService) {
 
 /** The client answers, says yes and the intake is handed over. */
 export async function signedChat(w: World, client: string, order: string,
-  service: MarketingIntakeService) {
-  const turns = turnsOf(service);
+  service: MarketingIntakeService, other: Record<string, string> = {}) {
+  const turns = turnsOf(service, other);
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => wholeTurn(turns[Math.min(n++,
       turns.length - 1)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }),
-    social: socialChatPort(pgRecords(w.db, w.h.time.iso)) });
+    social: socialChatPort(pgRecords(w.db, w.h.time.iso)),
+    startForm: hostStartForms(w.db, w.h.time.iso, w.s.book) });
   const ref = service === "website" ? client : `${client}/${service}`;
   const st = await chat.start({ client, order, service });
   if (!st.ok) throw new Error(st.message);

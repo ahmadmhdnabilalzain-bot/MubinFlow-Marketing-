@@ -57,7 +57,7 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** Keeps a paying client out while no practice round stands. */
   release?: MarketingIntakeChatDeps["release"];
   /** What the client typed into the order's forms (5ca). */
-  form?: MarketingIntakeChatDeps["form"];
+  startForm?: MarketingIntakeChatDeps["startForm"];
   /** Reads each reply before it goes; the app may not run without. */
   watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */

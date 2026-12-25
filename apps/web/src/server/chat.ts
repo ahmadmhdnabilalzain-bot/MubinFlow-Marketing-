@@ -2,6 +2,7 @@
 // holds the chat, the account-manager agent that reviews the brief, and
 // the reader of uploaded files. A host that sets none refuses each turn
 // loudly (see `noChatAgent`, `noChatReviewer`).
+import { signupWorld } from "./signup";
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
@@ -81,22 +82,18 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     sheets: (client: string) => m.sheetOldUploads(h, client) };
 }
 
-const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+const START_FORM = "../../../../packages/host-prod/src/start-form-port.ts";
 
-/** The budget the client typed into the ads form, so the chat may read
- * it back as theirs (5ca). */
-async function adsStated(prod: Awaited<ReturnType<typeof kit>>["prod"]):
-  Promise<ChatPeople["form"]> {
+/** The order's start form as the chat reads and changes it (one value
+ * for one question). */
+async function startForms(prod: Awaited<ReturnType<typeof kit>>["prod"]):
+  Promise<ChatPeople["startForm"]> {
   if (!prod) return undefined;
-  const m = await loadServer<{ adsFormStore(db: unknown,
-    now: () => string): { read(order: string): Promise<{ client: string;
-    adBudget: { monthlyAed: number } } | undefined> } }>(ADS_FORM);
-  const forms = m.adsFormStore(prod.db, prod.time.iso);
-  return async (client, order) => {
-    const r = await forms.read(order);
-    return r?.client === client
-      ? [`AED ${r.adBudget.monthlyAed} a month`] : [];
-  };
+  const m = await loadServer<{ hostStartForms(db: unknown,
+    now: () => string, book: unknown): ChatPeople["startForm"] }>(
+    START_FORM);
+  return m.hostStartForms(prod.db, prod.time.iso,
+    (await signupWorld()).book);
 }
 
 /** Every real host of a chat gates a paying client; the browser walks'
@@ -130,8 +127,7 @@ export async function runChat(a: ChatAct,
       const profile = await profileFor(k, p);
       if (a.kind === "start") await profile.sheets(a.client);
       const release = await releaseGate();
-      const form = (a as { service?: string }).service === "paid-social"
-        ? await adsStated(k.prod) : undefined;
+      const startForm = await startForms(k.prod);
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
@@ -139,7 +135,7 @@ export async function runChat(a: ChatAct,
       ...(p.watch ? { watch: p.watch } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
-      ...(form ? { form } : {}),
+      ...(startForm ? { startForm } : {}),
       records: await records(), ...(step ? { step } : {}) }, a);
     });
 }

@@ -8,9 +8,13 @@ import { fileForm } from "./social-wire";
 import { FORM, recordedPlatform } from "./ads-drive";
 import { handInAdFiles } from "./ad-files";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
+import { writeSearchForm } from
+  "../../packages/host-prod/src/search-form";
+import { pgRecords } from "../../packages/host-prod/src/kv";
 import type { MarketingIntakeService } from "../../packages/contract/src";
 
-export async function orderedBy(service: MarketingIntakeService) {
+export async function orderedBy(service: MarketingIntakeService,
+  other: Record<string, string> = {}) {
   // the ad platforms are recorded doors: no network, nothing real
   const w = await world({ freshSessions: true,
     ads: recordedPlatform().seams });
@@ -24,13 +28,20 @@ export async function orderedBy(service: MarketingIntakeService) {
   if (service === "organic-social") {
     await fileForm(w, up.client, up.order.id);
   }
+  if (service === "search-optimisation") {
+    const filed = await writeSearchForm(pgRecords(w.db, w.h.time.iso),
+      up.client, up.order.id, { site: "https://bakery.example",
+        sector: "food", areas: ["dubai"], goals: ["calls"],
+        languages: ["en"] } as never);
+    if (!filed.ok) throw new Error(filed.message);
+  }
   if (service === "paid-social") {
     const form = await adsFormStore(w.h.db, w.h.time.iso).save(up.client,
       up.order.id, FORM as never);
     if (!form.ok) throw new Error(form.why);
     await handInAdFiles(w, up.client, ["meta"]);
   }
-  await signedChat(w, up.client, up.order.id, service);
+  await signedChat(w, up.client, up.order.id, service, other);
   return { w, client: up.client, order: up.order.id };
 }
 

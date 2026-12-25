@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { marketingData } from "./marketing-product-ids";
 import { MarketingSector } from "./marketing-reference-index";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
@@ -250,7 +251,7 @@ export const MarketingClientBriefBody = z.strictObject({
   positioning: MarketingPositioning.optional(),
   /** The order's own signed answers, by field, word for word: put by
    * the code at submit, never written by an agent. */
-  orderAnswers: z.record(z.string().max(40), z.string().max(600))
+  orderAnswers: z.record(marketingData(40), marketingData(600))
     .optional(),
   competitors: marketingTable(Competitor),
   offerAndSalesProcess: OfferAndSalesProcess,

@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingFormKeep } from "./intake-chat-form";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
   type MarketingIntakeReview, adsMediaNote, adsNeedsNote,
@@ -169,6 +170,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
+    const refused = await marketingFormKeep(d.startForm, r.cur, a.state);
+    if (refused !== null) { r.notice = refused; return "again"; }
     const vague = marketingVagueNew(r.cur, t.floor);
     r.cur = a.state; r.notice = undefined;
     if (so?.ok) r.sa = so.answers;
@@ -283,7 +286,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       : st0;
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
       bad: [], refused: 0,
-      form: await d.form?.(st1.client, st1.order) ?? [] };
+      form: Object.values(await d.startForm?.read(st1.client, st1.order)
+        ?? {}) };
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
       await marketingEarlierTalks(d.ports.store, st1,

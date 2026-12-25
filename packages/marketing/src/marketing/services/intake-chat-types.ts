@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingStartFormPort } from "./intake-chat-form";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
   MarketingSiteFinding, MarketingUploadLook,
@@ -93,9 +94,9 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;
-  /** What the client typed into the order's own forms, as sentences: a
-   * sum found there is the client's (5ca). */
-  form?: ((client: string, order: string) => Promise<string[]>) | undefined;
+  /** The order's start form (one value for one question); a sum found
+   * there is the client's (5ca). */
+  startForm?: MarketingStartFormPort | undefined;
   /** Reads the client's pages and the market before the brief is
    * written (4ze); without it the chat writes from the client alone. */
   research?: MarketingPositioningResearcher;

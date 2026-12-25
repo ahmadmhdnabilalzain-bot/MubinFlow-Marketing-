@@ -53,10 +53,8 @@ describe("every signed answer reaches the maker", () => {
       const walked = await walkBrief(w, client);
       expect(walked.problems).toEqual([]);
       // what was filled on the start form comes with the chat's answers
-      if (service !== "search-optimisation") {
-        const [read] = [...walked.seen.values()] as any[];
-        expect(read.signed.startForm).toBeTruthy();
-      }
+      const [read] = [...walked.seen.values()] as any[];
+      expect(read.signed.startForm).toBeTruthy();
       expect(await approveWaiting(w, client)).toBe(1);
       const given = (await MAKERS[service](w, client, order)).toLowerCase();
       // `site` is answered "none": it carries no word to look for

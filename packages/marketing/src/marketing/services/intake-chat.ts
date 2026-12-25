@@ -8,6 +8,9 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import {
+  marketingFormSettle, marketingPrefillFromForm,
+} from "./intake-chat-form";
 import { marketingCardRefusal } from "./card-words";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
@@ -40,6 +43,7 @@ import { stamp } from "./intake-chat-turn";
 import { marketingScrubbed } from "./intake-scrub";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
+export type { MarketingStartFormPort } from "./intake-chat-form";
 export type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeChatDeps, MarketingIntakeLooker, MarketingIntakeReviewer,
@@ -73,7 +77,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           ? { prefilled: pre.prefilled } : {}),
         brief: {}, briefVersion: 0, uploads: [], study: null,
         startedAt: at });
-      const begun = await marketingPrefillFromProfile(d.profile, st0, at);
+      const begun = await marketingPrefillFromForm(d.startForm,
+        await marketingPrefillFromProfile(d.profile, st0, at), at);
       const first = pre.site === null ? begun
         : await surveyed(begun, pre.site, at);
       return advance({ ...first, scenario: marketingChatScenario(first) },
@@ -219,13 +224,14 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await load(ref);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
-      const s = marketingSignIntake(held.record, at);
+      const one = await marketingFormSettle(d.startForm, held.record, at);
+      const s = marketingSignIntake(one, at);
       if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
       const f = await d.ports.files.put(client, { purpose: "evidence",
         extension: "json", bytes: new TextEncoder().encode(
           JSON.stringify(s.signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
-      const w = await save({ ...held.record, status: "handed-over",
+      const w = await save({ ...one, status: "handed-over",
         signedRef: f.ref }, held.record);
       return w.ok ? marketingOk({ signed: s.signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);
