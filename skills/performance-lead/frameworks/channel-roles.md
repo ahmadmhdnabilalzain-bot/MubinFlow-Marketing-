@@ -30,32 +30,13 @@ Social (Meta, TikTok, Snap, LinkedIn): creation, with retargeting as
 closing. Judge prospecting on blended revenue and lift, never on the
 platform's own return ([blended against platform](blended-vs-platform.md)).
 
-Marketplaces and retail media (Amazon.ae, noon): capture and closing
-at the point of purchase; sponsored ads buy rank and first reviews on
-a new listing. Read three returns, not one: platform return,
-marketplace total cost of sale and blended
-([retail media measurement](../../ecommerce/SKILL.md)).
-Their windows differ, so never put two raw returns side by side.
+Reddit and X: creation, or capture of a named interest; judge them on
+blended revenue and lift.
 
-Quick commerce and grocer or delivery-app retail media (talabat,
-Careem, Carrefour): closing at the shelf, with creation only where the
-network sells off-platform reach. Most publish no rate card or sales
-report, so treat them as brand spend until they show sales matched to
-exposed shoppers
-([quick commerce](../../ecommerce/SKILL.md)).
-
-Outdoor and screens (roadside, mall, Metro, airport, DOOH; advice only, not
-on our list, 4vi): creation, with a fixed price per face or per play. No click
-exists, so proof of play and a geo or time-based test are the evidence.
-
-Connected TV and streaming (YouTube on TV, MBC Shahid): creation at
-scale. It feeds search and direct traffic days later, so pair it with
-a capture budget that can absorb the lift. Device mix and frequency are
-the first checks.
-
-Audio (FM radio, podcasts, Spotify, Anghami): creation. Station
-language is the targeting choice, and an as-run log plus a unique number
-or code is the evidence.
+YouTube (Google), on phones and on TV screens: creation at scale. It
+feeds search and direct traffic days later, so pair it with a capture
+budget that can absorb the lift. Device mix and frequency are the
+first checks.
 
 Creators and influencers (advice only until talent signs up; we do not
 sell them): creation, with a code or link that lets a
@@ -71,11 +52,9 @@ creation otherwise.
 
 - Mix of search and social only: label capture and creation per campaign;
   put the creation budget on prospecting and judge it on blended revenue.
-- Retail-led client with marketplace listings: capture and closing at the
-  shelf; read marketplace total cost of sale, not platform return.
-- Brand-building budget with no click evidence (outdoor, radio, TV): a
-  fixed-price step the client can wait for, with a geo or time-based
-  test and a floor on capture spend that can absorb the lift.
+- Brand-building budget with little click evidence (video): a step the
+  client can wait for, with a geo or time-based test and a floor on
+  capture spend that can absorb the lift.
 - Creators (advice only, not sold yet): a floor from codes and links,
   plus brand search lift; never fund on follower counts.
 - Small account: two channels only, one capture and one creation, and a
@@ -119,7 +98,5 @@ creation otherwise.
 
 - Judging creation on last-click return and cutting it, then watching
   capture fall two months later.
-- Funding closing channels (retargeting, grocer shelf) as if they
+- Funding closing channels (retargeting) as if they
   created demand, because their reported return is the highest.
-- Buying an off-platform "reach" package from a retail network as
-  performance spend.

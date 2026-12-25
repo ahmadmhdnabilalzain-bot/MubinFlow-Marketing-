@@ -209,17 +209,6 @@ figures stay from S17 and S18.
   it as [unverified] for: true peak limit of -2.0 dBTP and the stereo
   reasoning
 
-## S19
-- title: What are the ad specs supported?
-- publisher: Anghami Help Centre
-- url: https://support.anghami.com/hc/en-us/articles/360016756200
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
-  it as [unverified] for: audio ad length 15 s recommended up to 30 s; WAV,
-  MP3, OGG (search snippet only; the page could not be opened)
-
 ## S20
 - title: Dolby Atmos Music Delivery Playbook
 - publisher: Dolby
@@ -283,16 +272,6 @@ figures stay from S17 and S18.
 - supports: adverts and promos: -23.0 LUFS programme loudness,
   -18.0 LUFS maximum short-term, -1 dBTP, no loudness range;
   tolerances 0.2 LU and 0.3 dB (PDF read in full)
-
-## S27
-- title: Loudness normalization on Spotify
-- publisher: Spotify for Artists
-- url: https://support.spotify.com/us/artists/article/loudness-normalization/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Spotify normalises music to -14 LUFS in playback; this
-  is not the ad specification
 
 ## S28
 - title: Music rights bodies and fees (Ministry of Economy and Tourism)

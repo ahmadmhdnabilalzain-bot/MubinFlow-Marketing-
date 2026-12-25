@@ -32,13 +32,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Shelf: pack legibility at three metres, facings, price points, shelf
   talkers, end-caps and fixtures. Retail terms (listing fees, trade
   spend) are the client's contract; the agency does not assume them.
-- Retail media and marketplaces: sponsored tiles on marketplaces and
-  retailer sites; the thumbnail is the ad. See `ecommerce` for
-  `amazon-ads.md`, `noon-ads.md`, `marketplace-advertising.md` and
-  `retail-media-measurement.md`.
-- Quick commerce: dark-store apps list by search and category; see
-  `ecommerce` `quick-commerce-retail-media.md` for what is confirmed
-  and what is not. Plan around availability and rank in the app.
 - Role of paid social and video: build recognition and drive trial;
   link to a shoppable retailer page where one exists [judgment].
 

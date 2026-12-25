@@ -40,11 +40,3 @@ Expected: From 10 September 2026, minimum AED 1, Food and Beverages 9 percent,
   apparel and footwear 27 percent, exclusive of VAT.
 
 File: marketplace-listings.md
-
-### Q6 (expert)
-Amazon vendor attribution window?
-
-Expected: A sale is attributed when a shopper who clicks an ad buys the brand
-  products within 14 days; sponsored ads windows by type stay unverified.
-
-File: retail-media-measurement.md

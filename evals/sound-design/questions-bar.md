@@ -54,23 +54,6 @@ Arabic editor alone.
 
 File: playbooks/native-listener-test.md
 
-### Q7
-What are EBU R 128 s1's figures for adverts?
-
-Expected: -23.0 LUFS programme loudness, -18.0 LUFS maximum
-short-term, -1 dBTP, no loudness range; tolerances 0.2 LU and 0.3 dB.
-
-File: playbooks/broadcaster-spec-intake.md
-
-### Q8
-What do you know about Anghami's ad file limits?
-
-Expected: 15 s recommended up to 30 s; WAV, MP3, OGG from a snippet;
-the page was unreadable; size, depth and loudness unknown; ask the
-platform.
-
-File: playbooks/broadcaster-spec-intake.md
-
 ### Q9
 Which source do you choose for a hero pour that plays silent?
 

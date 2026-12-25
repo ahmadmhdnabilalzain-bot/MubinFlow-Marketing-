@@ -7153,32 +7153,6 @@
    "byName": true
   },
   {
-   "match": "skills/ecommerce/amazon-ads.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
-   "match": "skills/ecommerce/noon-ads.md",
-   "services": [
-    "website"
-   ],
-   "byName": true,
-   "in": {
-    "website": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/ecommerce/reviews-ugc.md",
    "services": [
     "website"
@@ -8858,20 +8832,6 @@
    "byName": true
   },
   {
-   "match": "skills/platform-specs/ads/amazon-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/platform-specs/ads/audio-ads.md",
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
    "match": [
     "skills/platform-specs/ads/broadcast-cinema-and-ang",
     "hami.md"
@@ -9631,13 +9591,6 @@
     "skills/ppc-specialist/playbooks/post-campaign-revi",
     "ew.md"
    ],
-   "services": [
-    "social-campaigns"
-   ],
-   "byName": true
-  },
-  {
-   "match": "skills/ppc-specialist/playbooks/programmatic.md",
    "services": [
     "social-campaigns"
    ],

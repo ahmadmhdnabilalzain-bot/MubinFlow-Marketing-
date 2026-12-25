@@ -400,3 +400,37 @@ Counts are `git ls-files` matches; each item shows the folders counted.
 Not proven here: that each "goes" item can be deleted with checks green.
 That is part 2. The full `npm run check` stops at its first step,
 stale generated text, the same way on the untouched base.
+
+## Deleted by the rule "one of the five services uses it" (share 3)
+
+The lead's rulings of 25 December 2026. Paid ads means Meta, TikTok,
+Snapchat, LinkedIn, X, Reddit and Google with YouTube (LEDGER 5dk), so
+outdoor, radio, press, retail media, trading-desk buying, exhibition and
+wayfinding work goes. UAE brand-lift budgets and the TV-screen check
+moved to the ppc-specialist pack first.
+
+- skills/uae-media-buying/ (16 files) and evals/uae-media-buying/ (6 files)
+- `skills/compliance/outdoor-and-site-permits.md`
+- `skills/marketing-strategist/frameworks/media-buying-brief.md`
+- `skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md`
+- `skills/costing/library/g5/ooh-press-net-from-card.md`
+- `skills/performance-lead/library/l1/programmatic.md`
+- `skills/ppc-specialist/playbooks/programmatic.md`
+- `skills/marketing-strategist/frameworks/offline-and-earned-media.md`
+- `skills/sound-design/playbooks/broadcaster-spec-intake.md`
+- `skills/graphic-designer/library/j10/wayfinding.md`
+- `skills/graphic-designer/playbooks/press-and-screen-on-site.md`
+- `skills/ecommerce/quick-commerce-retail-media.md`
+- `skills/ecommerce/retail-media-measurement.md`
+- `skills/ecommerce/amazon-ads.md`
+- `skills/ecommerce/noon-ads.md`
+- `skills/ecommerce/marketplace-advertising.md`
+- `skills/platform-specs/ads/amazon-ads.md`
+- `skills/platform-specs/ads/audio-ads.md`
+- `skills/ppc-specialist/library/l2/dv360-reference.md`
+- `skills/ppc-specialist/playbooks/direct-publisher-buys.md`
+- `skills/sound-design/playbooks/radio-and-audio-spot.md`
+- `skills/graphic-designer/library/j10/waha-clinic-wayfinding.md`
+- `skills/graphic-designer/library/j10/stand-design.md`
+- `skills/graphic-designer/library/j10/print-and-site-to-handoff.md`
+- `skills/marketing-strategist/examples/offline-plan-daleel-home-care.md`

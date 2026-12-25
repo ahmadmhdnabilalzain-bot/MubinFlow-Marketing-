@@ -31,10 +31,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"75c40659ab",
+   "hash":"355acd4590",
    "tags":[
-   "tier","pricing","published","supports","https","publisher",
-   "retrieved","title"
+   "pricing","tier","published","supports","title","https","publisher",
+   "retrieved"
   ],"sections":[
    [1,1,"Sources"],
    [5,2,"S1"],
@@ -64,37 +64,36 @@
    [238,2,"S6002"],
    [249,2,"S6003"],
    [261,2,"S6004"],
-   [272,2,"S6005"],
-   [282,2,"S6006"],
-   [292,2,"S10400"],
-   [306,2,"S10401"],
-   [319,2,"S10403"],
-   [331,2,"S10404"],
-   [342,2,"S10405"],
-   [353,2,"S10406"],
-   [363,2,"S10407"],
-   [374,2,"S10408"],
-   [385,2,"S10409"],
-   [396,2,"S10410"],
-   [407,2,"S10411"],
-   [417,2,"S10412"],
-   [428,2,"S12600"],
-   [439,2,"S12601"],
-   [452,2,"S16900"],
-   [464,2,"S16901"],
-   [476,2,"S16902"],
-   [488,2,"S16903"],
-   [498,2,"S35490"],
-   [511,2,"S35491"],
-   [522,2,"S35492"],
-   [534,2,"S35494"],
-   [546,2,"S35495"],
-   [556,2,"S35496"],
-   [566,2,"S35497"],
-   [576,2,"S35498"],
-   [586,2,"S35499"],
-   [598,2,"S35500"],
-   [609,2,"S14624"]
+   [272,2,"S6006"],
+   [282,2,"S10400"],
+   [296,2,"S10401"],
+   [309,2,"S10403"],
+   [321,2,"S10404"],
+   [332,2,"S10405"],
+   [343,2,"S10406"],
+   [353,2,"S10407"],
+   [364,2,"S10408"],
+   [375,2,"S10409"],
+   [386,2,"S10410"],
+   [397,2,"S10411"],
+   [407,2,"S10412"],
+   [418,2,"S12600"],
+   [429,2,"S12601"],
+   [442,2,"S16900"],
+   [454,2,"S16901"],
+   [466,2,"S16902"],
+   [478,2,"S16903"],
+   [488,2,"S35490"],
+   [501,2,"S35491"],
+   [512,2,"S35492"],
+   [524,2,"S35494"],
+   [536,2,"S35495"],
+   [546,2,"S35496"],
+   [556,2,"S35497"],
+   [566,2,"S35498"],
+   [576,2,"S35499"],
+   [588,2,"S35500"],
+   [599,2,"S14624"]
   ]},
   {"file":
    "tools.md",
@@ -785,13 +784,14 @@
   ]},
   {"file":
    "index.md",
-   "hash":"9ccafb185b",
+   "hash":"5c7a024b10",
    "tags":[
-   "read","permit","script","sources","budget","card","client","examples"
+   "read","permit","script","sources","budget","examples","fonts",
+   "licence"
   ],"sections":[
    [1,1,"G5 index: production and licence costing"],
    [8,2,"Topics"],
-   [30,2,"Playbooks and examples"]
+   [28,2,"Playbooks and examples"]
   ]},
   {"file":
    "influencer-and-creator-fees.md",
@@ -834,19 +834,6 @@
    [30,2,"Rules: rule, start, depart, trap"],
    [49,2,"Choosing"],
    [59,2,"Quality gate"]
-  ]},
-  {"file":
-   "ooh-press-net-from-card.md",
-   "hash":"354cb71c7d",
-   "tags":[
-   "gross","card","commission","rules","client","media","agency","owner"
-  ],"sections":[
-   [1,1,"Outdoor, press and audio: net from the rate card"],
-   [11,2,"When to use, and when not"],
-   [17,2,"Gross, net and commission"],
-   [25,2,"Rules: rule, start, depart, trap"],
-   [44,2,"Choosing"],
-   [53,2,"Quality gate"]
   ]},
   {"file":
    "print-runs-and-wastage.md",

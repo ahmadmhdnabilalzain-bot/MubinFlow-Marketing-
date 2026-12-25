@@ -24,13 +24,6 @@ Expected: The master licence; sync from the publisher is still needed.
 
 File: library/g5/music-licence-costing.md
 
-### G5-Q4 (basic)
-Net is USD 2,314 and the agency commission is 15% of gross. What is gross?
-
-Expected: USD 2,722 (net / 0.85), not 2,661.
-
-File: library/g5/ooh-press-net-from-card.md
-
 ### G5-Q5 (basic)
 Which two lines does a talent fee split into?
 
@@ -227,12 +220,3 @@ Expected: We buy none; a picture is generated or is the client's own. If
 the client supplies a stock photo, resale products need extended.
 
 File: library/g5/stock-and-font-licence-costing.md
-
-### G5-Q31 (selection)
-Brief: a client with an owner relationship buys billboards. Via agency or
-direct?
-
-Expected: Direct at net may suit; via the agency suits a client without a
-media account.
-
-File: library/g5/ooh-press-net-from-card.md

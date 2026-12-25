@@ -4273,12 +4273,11 @@
   },
   {
    "id": "evals/ecommerce/d25-questions-2.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Expected: Paused group total sales fall by at least a ",
-    "third of its attributed ⏎ Expected: At least 50 product ",
-    "reviews."
+    "Expected: At least 50 product reviews. ⏎ Expected: Asking ",
+    "only happy customers; forbidden."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4289,7 +4288,7 @@
   },
   {
    "id": "evals/ecommerce/d25-questions.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Expected: Test; a two-step can convert equally; do not ",
@@ -4320,7 +4319,7 @@
   },
   {
    "id": "evals/ecommerce/questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ",
@@ -5951,12 +5950,12 @@
   },
   {
    "id": "evals/graphic-designer/j10-questions.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Level: expert. Which signs must you not restyle, and why? ",
-    "⏎ Level: basic. What must you do before designing a stand ",
-    "that rises high?"
+    "Level: expert. What must a written vendor brief contain? ⏎ ",
+    "Level: basic. What may change in a seasonal skin and what ",
+    "must not?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58736,22 +58735,6 @@
    ]
   },
   {
-   "id": "skills/costing/library/g5/ooh-press-net-from-card.md",
-   "rules": 2,
-   "kinds": "logo-and-identity",
-   "words": [
-    "what the buy will cost. Do not use to plan reach: that is ",
-    "the ⏎ 6. **Fee rule.** The agency fee on a buy is a line, ",
-    "never inside"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/costing/library/g5/print-runs-and-wastage.md",
    "rules": 2,
    "kinds": "all",
@@ -62400,22 +62383,6 @@
    ]
   },
   {
-   "id": "skills/ecommerce/amazon-ads.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "UAE figure only when the client's account shows one ",
-    "[unverified]; see ⏎ - Send traffic to a Brand Store only ",
-    "when the store has a clear"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ecommerce/checkout.md",
    "rules": 3,
    "kinds": "all",
@@ -62463,22 +62430,6 @@
    ]
   },
   {
-   "id": "skills/ecommerce/marketplace-advertising.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "high competition, auto targeting only) and down only ",
-    "(never above ⏎ win. [S41] A product campaign holds at most ",
-    "200 products; group"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ecommerce/marketplace-listings.md",
    "rules": 4,
    "kinds": "all",
@@ -62486,22 +62437,6 @@
     "that order, in plain words. Do not stuff keywords or add ",
     "promotions; ⏎ exists; create a new page only when it does ",
     "not."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ecommerce/noon-ads.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "- SKUs are banned from advertising for high item defect ",
-    "rate, low ⏎ the bid when competition or conversion ",
-    "likelihood is low, never above"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62589,21 +62524,6 @@
    ]
   },
   {
-   "id": "skills/ecommerce/retail-media-measurement.md",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "## Windows differ: never compare raw numbers ⏎ sale on the ",
-    "AED 62 bag was at most 34.9 per cent, so it clears. [S3]"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ecommerce/retention.md",
    "rules": 3,
    "kinds": "all",
@@ -62652,12 +62572,11 @@
   },
   {
    "id": "skills/ecommerce/sources.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "- supports: reasons a SKU is banned from advertising ⏎ ",
-    "never above twice the figure on one day; lookback window ",
-    "definition"
+    "- supports: aggregator or direct feed; at least 50 product ",
+    "reviews first"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71047,24 +70966,6 @@
    ]
   },
   {
-   "id": [
-    "skills/graphic-designer/library/j10/print-and-site-to-ha",
-    "ndoff.md"
-   ],
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "Do not run it whole for a single social post; use steps 6 ",
-    "and 7 only."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/graphic-designer/library/j10/print-vendor-and-proofs.md",
    "rules": 3,
    "kinds": "all",
@@ -71087,51 +70988,6 @@
     "day and do not alter the flag or place it where it is ",
     "disrespected. ⏎ campaign-specific colour that must still ",
     "sit inside the brand kit."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/j10/stand-design.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "of the stand; the brand and the offer must read from the ",
-    "first two."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/j10/waha-clinic-wayfinding.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- Fire and exit signs: supplied by the fire consultant, ",
-    "never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/j10/wayfinding.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "site where people must find the way. Not for: one screen ",
-    "or poster ⏎ them with someone who has never been there."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71543,22 +71399,6 @@
     "committee for approval, or comes back with feedback: \"I do ",
     "not like ⏎ 2. The decision: what you drew and why, tied to ",
     "the brief, never to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/playbooks/press-and-screen-on-site.md",
-   "rules": 3,
-   "kinds": "website",
-   "words": [
-    "colour values (Lab or CMYK, never RGB alone), and the ",
-    "approved Arabic text ⏎ unless another tolerance is agreed ",
-    "in writing [judgment]); never nudge the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77788,25 +77628,6 @@
   },
   {
    "id": [
-    "skills/marketing-strategist/frameworks/offline-and-earne",
-    "d-media.md"
-   ],
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "Do not report impressions from the media owner as results. ",
-    "⏎ evening), 15 to 30 second spots, with frequency of at ",
-    "least three"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
     "skills/marketing-strategist/frameworks/one-forecast-and-",
     "reserve.md"
    ],
@@ -83223,12 +83044,12 @@
   },
   {
    "id": "skills/performance-lead/frameworks/channel-roles.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "closing. Judge prospecting on blended revenue and lift, ",
-    "never on the ⏎ Their windows differ, so never put two raw ",
-    "returns side by side."
+    "never on the ⏎ Creators and influencers (advice only until ",
+    "talent signs up; we do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83712,20 +83533,6 @@
    ]
   },
   {
-   "id": "skills/performance-lead/library/l1/index.md",
-   "rules": 1,
-   "kinds": "social-campaigns",
-   "words": [
-    "fees and supply paths, or refuse a DSP."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/performance-lead/library/l1/linkedin-tiktok-in-depth.md",
    "rules": 15,
    "kinds": "social-campaigns",
@@ -83764,22 +83571,6 @@
     "with its own creative and its own landing page; never one ",
     "group ⏎ intent you can name; do not paste the Search ",
     "keyword list."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/performance-lead/library/l1/programmatic.md",
-   "rules": 2,
-   "kinds": "social-campaigns",
-   "words": [
-    "budget\" works best in most cases; the flight must last two ",
-    "weeks to ⏎ Rule: turn it on only when the deal is a ",
-    "planned reach buy."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84567,38 +84358,6 @@
    ]
   },
   {
-   "id": "skills/platform-specs/ads/amazon-ads.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "- The video must match the marketplace language: on-screen ",
-    "text or ⏎ - Volume: at least 192 kbps, RMS normalised to ",
-    "-14 dBFS, peak"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/platform-specs/ads/audio-ads.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "Master each destination from the stems; one file never ",
-    "fits all. ⏎ - Script: no more than 65 words for 30 ",
-    "seconds; 100 for 60 seconds."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/platform-specs/ads/broadcast-cinema-and-anghami.md",
    "rules": 2,
    "kinds": "all",
@@ -84808,12 +84567,12 @@
   },
   {
    "id": "skills/platform-specs/ads/youtube-ctv.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "at least 2 channels, VAST 2.0 or 3.0, no VPAID or wrapper ",
-    "tags [S91]. ⏎ - At least one MP4 at 15 Mbps or more. ",
-    "Mezzanine file 15,000 to"
+    "tags [S91]. ⏎ text and logos inside it for vertical ",
+    "placements; do not copy"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86320,22 +86079,6 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/library/l2/dv360-reference.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "DV360, or you must read a DV360 plan. Strategy and brand ",
-    "safety are ⏎ inventory; a deal must be accepted and ",
-    "assigned to a line item"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/ppc-specialist/library/l2/example-fikra-payroll-c",
     "hannels.md"
@@ -86815,23 +86558,6 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/playbooks/direct-publisher-buys.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "signs; the agent never signs ",
-    "([guardrails](../frameworks/guardrails.md)). ⏎ - A ",
-    "publisher offers a guaranteed number on a cost-per-lead: ",
-    "refuse;"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/playbooks/disapproval.md",
    "rules": 5,
    "kinds": "social-campaigns",
@@ -86956,22 +86682,6 @@
     "Click costs are high; require stage CPA at least 3 times ",
     "your ⏎ when the maths shows at least 30 qualified leads ",
     "possible."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md",
-   "rules": 6,
-   "kinds": "social-campaigns",
-   "words": [
-    "account must be read with it. The detail of each route ",
-    "lives in other ⏎ searches. Do not bid on the brand term in ",
-    "both places at once"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87132,22 +86842,6 @@
     "needs at least half of the pixels in view for one second ",
     "for ⏎ - Brand lift missing: do not assert lift; report ",
     "reach and"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/ppc-specialist/playbooks/programmatic.md",
-   "rules": 2,
-   "kinds": "social-campaigns",
-   "words": [
-    "7. Frequency: cap per campaign; DV360 caps allow at most ",
-    "30 days ⏎ Test budget of at most 10% of media; no scaling ",
-    "without a lift result."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95642,21 +95336,6 @@
    ]
   },
   {
-   "id": "skills/sound-design/playbooks/broadcaster-spec-intake.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "per row. Never assume a number. ⏎ ## The sheet: what the ",
-    "written spec must cover"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/sound-design/playbooks/cast-a-brand-voice.md",
    "rules": 10,
    "kinds": "ugc-photo-video",
@@ -95814,7 +95493,7 @@
   },
   {
    "id": "skills/sound-design/playbooks/make-the-sound-pass.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "ugc-photo-video",
    "words": [
     "the sound must do work (the hook, the turn, the end). ⏎ 2. ",
@@ -95899,22 +95578,6 @@
     "[Arabic](spoken-arabic.md)). A real person's voice is ",
     "never cloned; where ⏎ they do not record, the piece is ",
     "planned with a generated"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/sound-design/playbooks/radio-and-audio-spot.md",
-   "rules": 14,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "or music. Buying and flighting belong to the media plan, ",
-    "never here. ⏎ usual radio slots; a streaming slot is 30 s ",
-    "at most in the common"
    ],
    "check": "review",
    "reasonKey": "guidance",

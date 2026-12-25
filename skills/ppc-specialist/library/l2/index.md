@@ -30,7 +30,6 @@ Read this file to find the right reference. Older files stay in
 
 - [TikTok](tiktok-ads-reference.md), [Snapchat](snapchat-ads-reference.md),
   [LinkedIn](linkedin-reference.md): read for settings, bids, budgets.
-- [DV360](dv360-reference.md): read for IOs, line items, Floodlight, deals.
 - [Pinterest, X and Reddit](pinterest-x-reddit.md): read when a brief names
   one of the three.
 - [Meta Conversions API quality](meta-capi-quality.md): read for EMQ,

@@ -17,12 +17,12 @@ Rows are weeks, grouped by market, then platform. Columns:
 1. Week start (date and weekday) and phase name.
 2. AED for the week, and its share of the phase and of the total.
 3. Planning CPM or CPV, marked as an assumption, with source and date
-   (a rep quote, a past campaign export, the client's own history).
+   (a platform estimate, a past campaign export, the client's own history).
 4. Impressions = AED / CPM x 1,000. Done when the arithmetic checks.
 5. Reach and frequency target; potential reach of the audience.
 6. Burst days: the hero day, the last ten nights, the first Friday.
 7. Creative ready date; no row starts before it.
-8. Owner of the buy: us, the media agency or a vendor.
+8. Platform: one of the seven we manage.
 
 ## Rules
 
@@ -38,10 +38,8 @@ Rows are weeks, grouped by market, then platform. Columns:
   the reserve once ([pause and start](../frameworks/pause-and-start.md)).
 - Spend by day is shaped to the demand days, not flat and not peaking
   after the demand has passed.
-- Include the families the brief names: creators (advice only, we sell
-  no creator work), search, shopping,
-  marketplace retail media and outdoor, as funded lines or as a stated reason
-  for none.
+- Include the families the brief names: search, shopping, social and
+  video, as funded lines or as a stated reason for none.
 
 ## Run today
 

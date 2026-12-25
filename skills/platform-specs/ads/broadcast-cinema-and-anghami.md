@@ -68,8 +68,7 @@ house.
 ## Radio stations and Anghami
 
 - Gulf radio: the traffic desk names the file type, length and
-  loudness; take it in writing [unverified]. See
-  [audio ads](audio-ads.md) for the table.
+  loudness; take it in writing [unverified]. 
 - Anghami: its own help and advertising pages returned HTTP 403 or
   406 to an automated read, so no format, file spec or companion
   size was read. A third-party audio guide lists the length as 20

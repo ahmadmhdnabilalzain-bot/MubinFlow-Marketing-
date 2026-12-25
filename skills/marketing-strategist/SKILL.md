@@ -181,7 +181,6 @@ Frameworks, domain knowledge:
 - [Creative tests](frameworks/creative-testing.md): read to log a test.
 - [Creators](frameworks/creator-programme.md): read to plan creators.
 - [Gulf research](frameworks/gulf-audience-research.md): read to buy it.
-- [Offline](frameworks/offline-and-earned-media.md): read for boards, radio, PR.
 - [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [B2B authority](frameworks/thought-leadership-and-partners.md): read.
@@ -217,7 +216,6 @@ Examples, finished work for fixture clients:
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
 - [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
-- [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
 - [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): gated.
 - [Noor plans](examples/plan-for-a-non-marketer-noor-bakery.md): a vague client.
 - [Replan](examples/replan-lamsa-pilates.md): Lamsa, a slipping plan.

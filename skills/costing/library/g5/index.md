@@ -21,8 +21,6 @@ Sources S6000 to S6006 are in [sources](../../sources.md).
   proofs and overs.
 - [Creator fees](influencer-and-creator-fees.md): read for fee
   stacks, usage and the advertiser permit.
-- [OOH net from card](ooh-press-net-from-card.md): read to turn a
-  rate card into the net the client pays.
 - [Ad spend rules](ad-spend-rules.md): read to keep spend apart.
 - [Licence chains](licence-chain-costing.md): read when several
   third-party licences sit in one piece.

@@ -139,8 +139,6 @@ Task words, then file:
 - "barcode", "GTIN", "check digit", "bottle label", "curved":
   `frameworks/packaging-and-finishing.md`,
   [example](examples/tea-tin-barcode.md).
-- "the print looks different", "the proof was fine":
-  `playbooks/press-and-screen-on-site.md` (A colour complaint).
 - "can we do it in five days", "halve the fee", "we need it cheaper",
   "how many hours": `playbooks/scope-and-estimate-design.md`.
 - "on my screen it looks", "I sent a screenshot", "taller than ours":
@@ -166,7 +164,6 @@ Playbooks (one per job):
   [final prompts](playbooks/image-prompts-after-intake.md), after intake.
 - [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
 - [Print files](playbooks/prepare-print-files.md): read to prep for press.
-- [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
 - [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md):
   read to finish assets, then before sending to the Director.
 - [Plan a media piece](playbooks/plan-a-media-piece.md): review the plan.

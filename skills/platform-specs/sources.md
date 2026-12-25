@@ -783,15 +783,6 @@
 - tier: P
 - supports: REC sizes, logo, headline, custom image limits
 
-## S90
-- title: Online video (OLV) ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/online-video-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: OLV length, bit rate, tags
-
 ## S91
 - title: Streaming TV and Prime Video ad specs
 - publisher: Amazon Ads
@@ -818,15 +809,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: SB video specs; UAE locale listed
-
-## S94
-- title: Desktop display ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/desktop
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: DSP desktop sizes and weights
 
 ## S95
 - title: Mobile banner ad specs
@@ -1419,17 +1401,6 @@
   Microsoft 3 to 15 headlines and 2 to 4 descriptions (learn.microsoft.com
   responsivesearchad page)
 
-## S14477
-- title: Amazon Ads specs: Sponsored Brands video, audio, eCommerce
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: video 6 to 45 s, resolutions, 500 MB, bitrate; audio 10 to 60
-  s with loudness targets; eCommerce creative up to 20 ASINs, video US
-  only as of June 2026
-
 ## S14478
 - title: About ads in AI-powered experiences in Google Search
 - publisher: Google Ads Help
@@ -1440,16 +1411,6 @@
 - supports: ads in AI Overviews and AI Mode in English in the United States
   and select English-speaking markets; eligible campaign types; matching;
   AI explainers; OpenAI help pages returned no text the same day
-
-## S14479
-- title: Spotify audio ad specs and creative guide
-- publisher: Spotify Advertising
-- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: file, bitrate, loudness -16 LUFS, true peak -2.0 dBTP, script
-  length, advertiser name, long-form ads; Careem Ads page careem.com/ads
 
 ## S14480
 - title: noon Brand Ads setup
@@ -1752,15 +1713,6 @@
 - tier: P
 - supports: up to 12 fields; first name, last name, email preselected; custom
   questions required
-## S16617
-- title: Streaming TV and Prime Video ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: locale list that includes UAE; supply source availability varies by
-  locale
 ## S20800
 - title: Post and share updates
 - publisher: LinkedIn Help

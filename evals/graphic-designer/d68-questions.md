@@ -44,13 +44,6 @@ Expected answer: Set sRGB first, P3 after it as an enhancement
 [S8634]; the printer gets CMYK for their profile, not P3. Not a soft
 proof alone. File: `library/j10/marsa-pack-proof-and-lettering.md`
 
-### Q7 (selection)
-A 10 m corridor sign has 60 mm text. Pass or fail, and how sure?
-
-Expected answer: Fails the pack's floor (83 mm); the floor is
-[judgment], so also ask the landlord or authority. File:
-`library/j10/waha-clinic-wayfinding.md`
-
 ### Q8
 What is the minimum size for a link preview image?
 

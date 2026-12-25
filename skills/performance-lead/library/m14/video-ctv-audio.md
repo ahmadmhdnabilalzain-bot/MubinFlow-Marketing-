@@ -1,15 +1,11 @@
-# YouTube, connected TV, audio and DOOH for performance
+# YouTube for performance
 
 Verified: 2026-12-14 (Reach Planner, Brand Lift and certainty-of-lift
-pages read today [S20901], [S20903], [S20902]). Read when a client adds video,
-connected TV,
-radio, streaming audio or screens to a performance plan. Specs sit in
-`platform-specs` (named in plain text, not linked); this file is the planning
-method.
-Screens and
-outdoor are advice only (4vi). Numbers from Google's pages carry their
-source id; the agency's own
-rules are tagged [judgment]. Meta and CTV vendor pages were not read.
+pages read today [S20901], [S20903], [S20902]). Read when a client adds
+video, on phones or TV screens, to a performance plan. Specs sit in
+`platform-specs` (named in plain text, not linked); this file is the
+planning method. Numbers from Google's pages carry their source id;
+the agency's own rules are tagged [judgment].
 
 ## Reach and frequency, planned not hoped
 
@@ -29,7 +25,7 @@ rules are tagged [judgment]. Meta and CTV vendor pages were not read.
    so spend does not pile up on
    the same people; for short offers use a higher cap, for always-on
    a lower one [judgment].
-5. Overlap: video, TV and audio reach the same people. Plan the
+5. Overlap: YouTube and social video reach the same people. Plan the
    combined reach, not the sum of channel reaches.
 
 ## Reading brand lift and incrementality
@@ -46,15 +42,6 @@ different questions. For sales, use a geo split or holdout
 sales. Trap: a lift of 2 points on a sample of 400 is inside the
 noise; ask for the interval.
 
-## Connected TV, audio, DOOH
-
-Connected TV: sold on completed views and reach; the proof is the
-platform report plus a verification vendor where bought
-programmatically. Audio and DOOH: proof of play and a time and place
-schedule; build a pre-and-post search and direct-traffic read for
-the weeks around the schedule, with a control area if the screens
-are in one emirate. Needs the owner: paid verification and panel data.
-
 ## Depart when
 
 The client cannot fund the minimum reach level the planner shows (a
@@ -63,14 +50,13 @@ thin reach plan buys nothing), or the goal is a sale within days
 
 ## Choosing
 
-- A new premium brand wanting recall in a season. Fits: YouTube plus
-  connected TV at planned frequency, with a lift study. Does not fit:
-  click-based reporting. Near alternative: paid social video only:
-  cheaper reach, shallower memory.
+- A new premium brand wanting recall in a season. Fits: YouTube at
+  planned frequency, with a lift study. Does not fit: click-based
+  reporting. Near alternative: paid social video only: cheaper reach,
+  shallower memory.
 - A clinic with leads in one emirate. Fits: search and local social.
-  Does not fit: national connected TV. Near alternative: DOOH near the
-  clinic with a pre-post read: only with a control.
-- A launch week with a fixed date. Fits: a short high-frequency burst
-  across video and audio. Does not fit: an always-on trickle.
+  Does not fit: national video reach.
+- A launch week with a fixed date. Fits: a short high-frequency burst.
+  Does not fit: an always-on trickle.
 
 [geo]: ../../frameworks/geo-test-power.md

@@ -106,8 +106,6 @@ Playbooks (one per job):
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
   read when a film needs a second-language voice, or for sign-offs,
   "who signs", "approvals for the dub".
-- [Radio and audio spot](playbooks/radio-and-audio-spot.md):
-  read for a sound-only spot on radio or streaming.
 - [Brand sound system](playbooks/brand-sound-system.md):
   read for a sonic logo and the brand's sound rules.
 - [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to
@@ -137,10 +135,6 @@ Playbooks (one per job):
 - [Voice attestation test](playbooks/native-listener-test.md):
   read before an Arabic voice reaches a market, or for "native
   listener", "Gulf listeners", "test with listeners".
-- [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
-  read before any station, platform or venue master, and for "LED
-  wall", "venue screen", "frame rate" or "conform" (then
-  [spatial and delivery formats](frameworks/spatial-and-delivery-formats.md)).
 - [Foley and ADR request](playbooks/foley-and-adr-request.md):
   read when a sound must be recorded by a performer.
 - [Repair dialogue](playbooks/repair-dialogue.md):

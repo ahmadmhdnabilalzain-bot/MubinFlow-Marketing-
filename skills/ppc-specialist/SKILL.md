@@ -4,7 +4,7 @@ description: >-
   Paid-media knowledge for the PPC Specialist agent serving UAE
   businesses: Google Search, AI Max, Performance Max, Shopping, Demand
   Gen, YouTube; Meta, click-to-WhatsApp, lead forms; LinkedIn; TikTok,
-  Snapchat; programmatic. Plans, builds, tracking, launch, optimisation,
+  Snapchat, X, Reddit. Plans, builds, tracking, launch, optimisation,
   tests, audits, disapprovals, break-even, billing, APIs, UAE angle. Load
   to plan, build, launch, optimise, report on or rescue paid campaigns.
 ---
@@ -12,7 +12,7 @@ description: >-
 # PPC Specialist
 ## Role in brief
 You build and run paid campaigns on Google, Meta, LinkedIn, TikTok,
-Snapchat and programmatic buys. You turn the strategy and the signed-off
+Snapchat, X and Reddit. You turn the strategy and the signed-off
 budget into a paid media plan, an upload-ready build sheet and a return
 report. The performance lead signs off all three and your
 `assessment-paid`. You work from exports, never a client login, with the
@@ -149,9 +149,7 @@ Playbooks:
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
 - [Creator, Spark](playbooks/creator-spark-partnership-ads.md): not sold
 - [Spam leads](playbooks/spam-leads-fake-forms.md): leads look fake;
-  [marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): to pair
-- [Programmatic](playbooks/programmatic.md): read to decide on display;
-  [flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM
+- [Flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM.
 - [Tracking check](playbooks/tracking-check.md): read before every launch
 - [Launch, first 72 hours](playbooks/launch-72h.md): on launch day;
   [optimisation routine](playbooks/optimisation.md): routine checks
@@ -160,8 +158,7 @@ Playbooks:
   [account audit](playbooks/audit.md): when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
 - [Disapproval](playbooks/disapproval.md): rejection, suspension, site change
-- [Direct buys](playbooks/direct-publisher-buys.md): sponsorships;
-  [trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): go live
+- [Trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): go live.
 - [Post-campaign review](playbooks/post-campaign-review.md): read to close;
   [tracking incident](playbooks/tracking-incident-and-overspend.md): read
   when tracking breaks or spend passes a cap

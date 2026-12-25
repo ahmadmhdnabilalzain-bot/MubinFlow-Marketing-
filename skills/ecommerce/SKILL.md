@@ -75,19 +75,6 @@ terms and returns decisions are never automatic.
   store wants buyers or partners to bring new buyers for a reward.
 - [Unit economics](unit-economics.md): read when judging store
   profit, ad efficiency or the cost of cash on delivery.
-- [Marketplace advertising](marketplace-advertising.md): read when
-  planning ads inside a marketplace.
-- [Amazon Ads](amazon-ads.md): read when planning Sponsored Brands,
-  display ads, DVA+ (formerly Amazon DSP) or Amazon Attribution.
-- [noon ads](noon-ads.md): read when planning, bidding or reading
-  results for noon Product, Brand or Display Ads.
-- [Quick commerce and retailer media](quick-commerce-retail-media.md):
-  read when asked about talabat, talabat mart, Careem, Carrefour or
-  Lulu advertising, or how to buy a network with no public console.
-  
-- [Measuring marketplace and retail media](retail-media-measurement.md):
-  read when comparing platform, marketplace and blended return, setting
-  up an incrementality check, or judging off-site retail media.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning
   Ramadan, Eid, November sales, shopping festivals or gifting.
 - [Reviews and user content](reviews-ugc.md): read when collecting,

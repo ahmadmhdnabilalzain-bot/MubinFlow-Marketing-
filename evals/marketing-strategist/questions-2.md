@@ -139,23 +139,6 @@ Expected: Consent sheet in the participant's language, recording yes
   the client releases outreach.
 File: playbooks/gulf-audience-research.md
 
-### Q29: Why is a billboard under about AED 25,000 a poor choice?
-Expected: It cannot hold frequency; spend on search and local social.
-File: frameworks/offline-and-earned-media.md
-
-### Q30: How is an outdoor flight measured, and what is not a
-  result?
-Expected: Branded search lift against a matched area, unique offer,
-  footfall or calls against a baseline, geo-split; owner impressions
-  and advertising value equivalent are not results.
-File: frameworks/offline-and-earned-media.md
-
-### Q31: How do you read radio and press plans?
-Expected: Choose stations by audience language; three hearings a week;
-  press needs a news angle; one release per chosen language; the client
-  contacts journalists.
-File: frameworks/offline-and-earned-media.md
-
 ### Q32: How many qualified leads must a AED 20,000 event deliver at an
   allowable AED 900 each?
 Expected: About 22; follow-up within two working days.

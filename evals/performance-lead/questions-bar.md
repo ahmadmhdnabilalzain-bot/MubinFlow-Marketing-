@@ -242,7 +242,7 @@ What is Rimal's break-even ad cost of sale on a AED 62 bag, and the launch
 Expected: At most 34.9 per cent (lower with real fees); launch 5 to 10 points
   below.
 
-File: ../ecommerce/marketplace-advertising.md (shared pack)
+
 
 ### Q30
 How do you score a test idea and what runs first?

@@ -269,16 +269,6 @@ Every volatile fact in this pack cites one of these.
   online; the rate is read from the film commission on the day; page opened
   2026-12-24 and its terms found
 
-## S6005
-- title: How to calculate advertising agency commission rates
-- publisher: Agency Management Institute
-- url: https://agencymanagementinstitute.com/advertising-agency-commission-rates/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: a 15% commission is 15% of gross; gross is net times
-  1.1765 (17.65% on net), not net times 1.15
-
 ## S6006
 - title: How quantity and print run length affect unit cost
 - publisher: Print Playbook

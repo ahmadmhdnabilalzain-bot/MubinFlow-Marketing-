@@ -1174,16 +1174,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: trainedAlgorithmicMedia term, definition and modified date
 
-## S135
-- title: Advertising content guidelines launched
-- publisher: Dubai Municipality
-- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
-- published: 2026-10-17
-- retrieved: 2026-12-10
-- tier: P
-- supports: launch of the Advertising Content Regulation Guidelines, scope, call
-  centre 800900
-
 ## S140
 - title: Data protection laws (Digital UAE)
 - publisher: UAE Government portal (u.ae)

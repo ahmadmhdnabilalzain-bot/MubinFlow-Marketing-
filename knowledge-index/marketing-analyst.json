@@ -267,7 +267,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"5e8c6e41b7",
+   "hash":"5c080cbbab",
    "tags":[
    "dates","days","report","forecasts","year","data","client","ramadan"
   ],"sections":[
@@ -279,11 +279,11 @@
    [64,2,"Two shops or two lines in one report"],
    [77,2,"Leads analytics does not see"],
    [88,2,"Platforms and market behaviour"],
-   [96,2,"Data protection"],
-   [107,2,"Calendar page re-read 2026-12-14 [S14141]"],
-   [118,2,"Decision rules"],
-   [130,2,"Traps"],
-   [137,2,"Choosing"]
+   [95,2,"Data protection"],
+   [106,2,"Calendar page re-read 2026-12-14 [S14141]"],
+   [117,2,"Decision rules"],
+   [129,2,"Traps"],
+   [136,2,"Choosing"]
   ]}
  ]},
  {"dir":"checklists","files":[

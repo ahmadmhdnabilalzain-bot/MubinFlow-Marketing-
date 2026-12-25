@@ -5,7 +5,7 @@ name: marketing-ppc-specialist
 description: "PPC Specialist. Paid-media knowledge for the PPC Specialist \
   agent serving UAE businesses: Google Search, AI Max, Performance Max, \
   Shopping, Demand Gen, YouTube; Meta, click-to-WhatsApp, lead forms; \
-  LinkedIn; TikTok, Snapchat; programmatic. Plans, builds, tracking, launch, \
+  LinkedIn; TikTok, Snapchat, X, Reddit. Plans, builds, tracking, launch, \
   optimisation, tests, audits, disapprovals, break-even, billing, APIs, UAE \
   angle. Load to plan, build, launch, optimise, report on or rescue paid \
   campaigns."

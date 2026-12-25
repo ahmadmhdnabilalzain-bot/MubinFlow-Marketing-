@@ -74,25 +74,6 @@ Expected: Qualified leads becomes the recommended goal, and the only bid
 
 File: library/l2/linkedin-reference.md Objectives and bids
 
-### Q28
-What do DV360 line items have to sit inside, and what does that parent
-control?
-
-Expected: An insertion order. Line items share its budget and dates, and its
-  objective fixes the KPIs, bid strategies and line item types available.
-
-File: library/l2/dv360-reference.md Structure
-
-### Q29 (expert)
-What does enabling Floodlight optimisation for YouTube and Demand Gen do in
-DV360?
-
-Expected: It is an advertiser-level setting; lines optimise to chosen Floodlight
-  activities using engaged-view conversions, and YouTube auto-tagging turns on
-  and cannot be disabled.
-
-File: library/l2/dv360-reference.md Floodlight
-
 ### Q30
 Which two Meta dedup options exist, and which is recommended?
 
@@ -170,14 +151,6 @@ Expected: One primary source, plus supplemental sources for fixes; never two
   primaries for the same products.
 
 File: library/l2/merchant-center-feed.md Choosing
-
-### Q39 (selection)
-A premium UAE publisher offers a fixed Ramadan flight. DV360 route?
-
-Expected: A programmatic guaranteed deal for a fixed flight; PMP for premium
-  auction inventory. Test a deal before a large commitment.
-
-File: library/l2/dv360-reference.md Choosing
 
 ### Q40 (selection)(expert)
 A budget of AED 25,000, Google already works, and the director wants Reddit,

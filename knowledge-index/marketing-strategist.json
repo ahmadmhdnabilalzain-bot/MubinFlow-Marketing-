@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"be7482a22d",
+   "hash":"2cdc0b1508",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -457,18 +457,6 @@
    [34,2,"Costed reach test"]
   ]},
   {"file":
-   "offline-plan-daleel-home-care.md",
-   "hash":"fa8ab9340b",
-   "tags":[
-   "plan","weeks","books","branded","calls","creative","dhabi","first"
-  ],"sections":[
-   [1,1,"Offline plan: Daleel Home Care (fictional)"],
-   [9,2,"Job and test"],
-   [13,2,"Plan"],
-   [24,2,"Measures"],
-   [31,2,"Risks"]
-  ]},
-  {"file":
    "pillars-tharwa-advisory.md",
    "hash":"e3d1ff32e9",
    "tags":[
@@ -848,20 +836,20 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"cd660deac4",
+   "hash":"e54f0e3f09",
    "tags":[
    "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
    [1,1,"Judging emerging and specialist channels"],
    [6,2,"The test (apply to each)"],
    [19,2,"The channels"],
-   [42,2,"Evidence read today"],
-   [56,2,"Choosing"],
-   [68,2,"More traps"],
-   [74,2,"Verdict rules"],
-   [86,2,"Output"],
-   [92,2,"Failure modes"],
-   [98,2,"Worked example: Sahaab Skin Clinic"]
+   [40,2,"Evidence read today"],
+   [54,2,"Choosing"],
+   [66,2,"More traps"],
+   [72,2,"Verdict rules"],
+   [84,2,"Output"],
+   [90,2,"Failure modes"],
+   [96,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "events-and-sponsorship.md",
@@ -1143,22 +1131,6 @@
    [69,2,"5. Refused patterns"],
    [77,2,"6. Fast and slow demand drivers for forecasts"],
    [84,2,"Worked mini-example: Sahaab Skin Clinic (fixture)"]
-  ]},
-  {"file":
-   "offline-and-earned-media.md",
-   "hash":"25917e3acd",
-   "tags":[
-   "weeks","arabic","search","site","area","first","judgment","lift"
-  ],"sections":[
-   [1,1,"Offline and earned media: outdoor, radio, press"],
-   [11,2,"When to use, when not"],
-   [20,2,"Outdoor and digital screens"],
-   [58,2,"Radio"],
-   [74,2,"Press and Arabic media relations"],
-   [95,2,"Choosing and sequencing"],
-   [104,2,"When the standard move is wrong"],
-   [112,2,"What to check first when results are bad"],
-   [119,2,"Worked mini-example: Daleel Home Care (fictional)"]
   ]},
   {"file":
    "one-forecast-and-reserve.md",

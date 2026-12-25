@@ -1,10 +1,10 @@
-# Playbook: written questions to platforms and vendors
+# Playbook: written questions to platforms and tool vendors
 
 Verified: 2026-12-14 (TikTok pages read with the TinyFish tool [S18211],
 [S18212]; Google invalid traffic [S18216]; Meta lift study [S18228]).
 **Trigger.** A platform representative, an
-ad-tech or tracking vendor, a marketplace manager or a media owner
-asks for a meeting (answered in writing) or a renewal; or you need
+ad-tech or tracking vendor asks for a meeting (answered in writing) or a
+renewal; or you need
 something only they can give (credits, a policy appeal, beta
 access, better terms).
 **How it goes.** Nobody of ours meets or calls a rep or vendor, or the

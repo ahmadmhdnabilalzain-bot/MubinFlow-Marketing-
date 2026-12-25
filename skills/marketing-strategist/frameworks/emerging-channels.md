@@ -36,8 +36,6 @@ whether it earns a place; the specialist pack holds the method.
   (delivery, mobility, fintech). Use
   the ads pack's app ads files; paid installs after
   retention is known.
-- **Outdoor and radio**: see
-  [offline and earned media](offline-and-earned-media.md).
 
 ## Evidence read today
 

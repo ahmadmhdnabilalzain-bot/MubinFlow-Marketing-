@@ -8099,7 +8099,7 @@
       "rules": {
         "checklists": 2,
         "frameworks": 48,
-        "playbooks": 28,
+        "playbooks": 27,
         "named": {
           "count": 2,
           "files": [
@@ -8196,7 +8196,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 5,
-        "frameworks": 47,
+        "frameworks": 46,
         "playbooks": 24,
         "named": {
           "count": 0,
@@ -8383,7 +8383,7 @@
       "rules": {
         "checklists": 4,
         "frameworks": 23,
-        "playbooks": 26,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [

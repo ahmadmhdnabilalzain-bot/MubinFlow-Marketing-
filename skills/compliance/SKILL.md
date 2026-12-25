@@ -7,7 +7,7 @@ description: >-
   disclosure, children and under-18 data, personal data, SMS and email
   consent, consumer claims, sector rules (health, property, finance,
   food, education), promotions, IP and likeness, flags, emblems and
-  sacred text, platform ad policies, AI content, outdoor permits,
+  sacred text, platform ad policies, AI content,
   VAT return and reverse charge, stop rules.
 ---
 
@@ -172,7 +172,7 @@ Sector rules:
 - New areas: [ads in AI answers](ads-in-ai-answers.md),
   
   [permit chain](permit-chain-check.md) and
-  [change watch](change-watch.md): read for AI-answer buys, outdoor,
+  [change watch](change-watch.md): read for AI-answer buys,
   sign-off before release, and dated rule changes.
 
 Rights, platforms and technology:

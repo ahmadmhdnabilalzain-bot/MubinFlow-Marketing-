@@ -45,24 +45,14 @@ by role first ([channel roles](channel-roles.md)), then by curve
 ([response curves](marginal-returns.md)).
 
 1. Fund capture lines up to their ceiling, strongest marginal return
-   first. Marketplace and retail-media search is capture at the shelf.
-2. Fund creation (social, connected TV, audio; outdoor is advice only, 4vi;
-   creators not until talent signs up) as a block: the 20 to 35 per cent range
-   above, inside which no single route takes more than half unless a lift or geo
-   test backs it [judgment].
-3. Treat each route with no click evidence (outdoor, audio, grocer
-   and delivery-app media, creators) as a test line of 10 to 15 per cent
-   of its block, with a pass line written before the flight
-   ([marketplace test rules](../../ecommerce/SKILL.md)).
-4. Flights are lumpy: outdoor, radio and television are bought by
-   the flight, not the day. Pace them by flight dates, and read the
-   pacing ratio on delivery (plays or spots) as well as spend.
-5. Done when every route has a role, a share, a test or ceiling note,
+   first.
+2. Fund creation (social and video) as a block: the 20 to 35 per cent
+   range above, inside which no single route takes more than half
+   unless a lift or geo test backs it [judgment].
+3. Treat a route with no click evidence as a test line of 10 to 15 per
+   cent of its block, with a pass line written before the flight.
+4. Done when every route has a role, a share, a test or ceiling note,
    and the date its evidence is read.
-
-Minimum commitments set the smallest step: a network with a fixed
-fee cannot be trimmed by 15 per cent, so decide in or out
-[judgment].
 
 ## Platform behaviour that changes the sums
 

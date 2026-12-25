@@ -156,27 +156,6 @@ Expected: Audio does not play.
 
 File: ads/microsoft-apple-ads.md
 
-### Q58 (expert)
-Audio ad loudness.
-
-Expected: RMS -14 dBFS, peak -0.2 dBFS, 192 kbps, 10 to 60 seconds.
-
-File: ads/amazon-ads.md
-
-### Q59 (selection)
-Streaming TV file?
-
-Expected: 15 Mbps minimum for Prime Video; 50 recommended.
-
-File: ads/amazon-ads.md
-
-### Q60 (expert)
-Sponsored Brands video limits.
-
-Expected: 6 to 45 seconds, 500 MB, 1 Mbps minimum.
-
-File: ads/amazon-ads.md
-
 ### Q61 (expert)
 Google AI ads availability.
 
@@ -198,27 +177,6 @@ Which matching can exact match get?
 Expected: Only queries with direct commercial intent.
 
 File: ads/ai-search-ads.md
-
-### Q64 (expert)
-Spotify loudness and peak.
-
-Expected: -16 LUFS plus or minus 1.5; true peak -2.0 dBTP.
-
-File: ads/audio-ads.md
-
-### Q65 (selection)
-Alexa or Twitch: which spec?
-
-Expected: Amazon spec: 10 to 60 seconds; Twitch 12 to 15 or 27 to 30.
-
-File: ads/audio-ads.md
-
-### Q66 (expert)
-Why not -14 LUFS for Spotify ads?
-
-Expected: Spotify asks -16 for ads; hotter files are turned down.
-
-File: ads/audio-ads.md
 
 ### Q67 (expert)
 EBU R 128 target and tolerance.

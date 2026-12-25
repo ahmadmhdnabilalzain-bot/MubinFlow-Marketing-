@@ -22,19 +22,19 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 1067 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1061 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4621 sources, 25558 KB.
+4602 sources, 25446 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 213 KB |
-| craft | 1578 | 10227 KB |
+| craft | 1567 | 10156 KB |
 | taste | 77 | 230 KB |
-| studies | 2610 | 13094 KB |
+| studies | 2602 | 13053 KB |
 | review-bar | 283 | 1498 KB |
 | order-steps | 44 | 296 KB |
 
@@ -47,12 +47,12 @@ Ingest journal: 1067 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1765 sources (10493 KB) are common to every service and copied into this one;
-2480 (13011 KB) are shared with some services; 376 (2061 KB) are this
+1758 sources (10466 KB) are common to every service and copied into this one;
+2474 (12960 KB) are shared with some services; 370 (2027 KB) are this
 service's own.
 - skills/measurement/sources.md (123 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (100 KB)
+- skills/compliance/sources.md (99 KB)
 - skills/copywriter/sources.md (72 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 387 KB | 98991 |
+| make | 385 KB | 98650 |
 | review | 233 KB | 59662 |
 | plan | 192 KB | 49025 |
-| study | 527 KB | 135031 |
+| study | 526 KB | 134739 |
 | all | 186 KB | 47616 |
 
 - make opens: rules, craft, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 292825 | 73206 |
+| stable door prefix (cached) | 292673 | 73168 |
 | pack list after it | 429 | 107 |
 
 By size, 91.4 per cent of a call is the stable prefix, which a warm call reads

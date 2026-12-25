@@ -131,17 +131,6 @@ client expert's signed claims list; no record, no live ad.
 
 File: frameworks/regulated-ads-routing.md
 
-### Q16
-Where do marketplace ad set-up and outdoor buying live, and what does
-the PPC agent own?
-
-Expected: ecommerce pack and, for outdoor (advice only, not a service of
-ours), the UAE media buying pack; the agent owns
-the pairing: one break-even sheet, brand-term overlap, tagged routes,
-the read.
-
-File: playbooks/marketplace-ooh-linkups.md
-
 ### Q17
 The social team's post is approved. Do you brief a separate ad idea for
 each ad platform?

@@ -21,19 +21,19 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 379 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 378 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-2064 sources, 12474 KB.
+2056 sources, 12441 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 923 | 6267 KB |
+| craft | 922 | 6259 KB |
 | taste | 41 | 131 KB |
-| studies | 798 | 4319 KB |
+| studies | 791 | 4293 KB |
 | review-bar | 254 | 1413 KB |
 | order-steps | 21 | 144 KB |
 
@@ -46,12 +46,12 @@ Ingest journal: 379 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1765 sources (10493 KB) are common to every service and copied into this one;
-205 (1291 KB) are shared with some services; 94 (703 KB) are this service's
+1758 sources (10466 KB) are common to every service and copied into this one;
+204 (1285 KB) are shared with some services; 94 (703 KB) are this service's
 own.
 - skills/measurement/sources.md (123 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (100 KB)
+- skills/compliance/sources.md (99 KB)
 - skills/copywriter/sources.md (72 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
@@ -67,10 +67,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 295 KB | 75450 |
+| make | 295 KB | 75413 |
 | review | 213 KB | 54474 |
 | plan | 176 KB | 45173 |
-| study | 279 KB | 71420 |
+| study | 278 KB | 71172 |
 | all | 174 KB | 44493 |
 
 - make opens: rules, craft, taste
