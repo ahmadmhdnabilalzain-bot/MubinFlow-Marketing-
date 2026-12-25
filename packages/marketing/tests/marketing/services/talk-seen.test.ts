@@ -18,7 +18,8 @@ const chats: Record<string, unknown[]> = {
       clientApproval: {} }, body: { goal: `goal v${version}` } } })),
 };
 const raised: { subject: string; kind: string; figures: string }[] = [];
-const store = { create: async (_c: string, _k: string, a: never) => {
+const store = { get: async () => ({ ok: false }),
+  create: async (_c: string, _k: string, a: never) => {
   raised.push(a); return { ok: true }; }, list: async (_c: string, kind: string,
   keep?: (r: never) => boolean) => ({ ok: true,
   records: (chats[kind] ?? []).filter((r) => !keep
