@@ -5,6 +5,7 @@ import {
   marketingPolicyApplies, marketingPolicyDoor, marketingWordsOf,
 } from "./policy-door";
 import {
+  MarketingJobNumber,
   MARKETING_ACTION_CLASSES,
   type MarketingActionClassId, type MarketingReleaseRequestInput,
   type MarketingAction,
@@ -96,7 +97,9 @@ function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
   d: MarketingActionDecision, id: string, now: number): MarketingAction {
   const due = i.scheduledFor ?? b.dueAt ?? iso(now);
   const late = env.opts.notAfterHours ?? 168;
+  const job = MarketingJobNumber.safeParse(env.run.task.jobNumber);
   return { id, client: env.run.client, classId: i.action,
+    ...(job.success ? { jobNumber: job.data } : {}),
     agent: env.run.agent, payload: { type: b.type, ref: b.ref,
       hash: b.hash }, ...(b.platform === undefined ? {}
       : { platform: b.platform as never }),

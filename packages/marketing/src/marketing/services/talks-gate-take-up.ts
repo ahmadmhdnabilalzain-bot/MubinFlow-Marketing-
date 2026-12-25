@@ -5,7 +5,8 @@ import {
   marketingTalkDue, marketingTalkForced, marketingTalkUp,
   type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import type { MarketingPorts } from "../ports";
+import { marketingGateSeen } from "./gate-seen";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
@@ -16,7 +17,8 @@ const GATE = ["reader-panel", "arabic-approve"];
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
 
 /** How many were finished. One that fails is asked again next time. */
-export async function marketingGateTalksTakeUp(store: MarketingStore,
+export async function marketingGateTalksTakeUp(
+  store: MarketingPorts["store"],
   client: string, seats: MarketingTalkSeats, now: string):
   Promise<number> {
   const l = await store.list(client, "consult", (c) =>
@@ -33,8 +35,11 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       if (t === undefined) continue;
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
-        await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
-          () => now, shelf.put));
+        // a gate talk is named for its action: `panel:<action>:<reader>`
+        const seen = seats.seen ?? (() => marketingGateSeen(store, client,
+          record.id.split(":")[1] ?? ""));
+        await shelf.put(await marketingTalkUp(marketingTalkForced(t),
+          { ...seats, seen }, () => now, shelf.put));
         done += 1;
       }
     } catch (x) {

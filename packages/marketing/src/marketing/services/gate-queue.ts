@@ -3,7 +3,9 @@
 // on record, and a piece that did not pass is not released. It runs
 // outside the release transaction, because it calls a model.
 import type { MarketingAction } from "@payroll/contract";
-import type { MarketingTalkShelf } from "@payroll/engine/marketing";
+import type {
+  MarketingSeen, MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import { marketingGate } from "./gate";
 import type { MarketingGateRecord } from "./gate-record";
@@ -14,6 +16,8 @@ import type { GatePiece, GatePorts, GateResult } from "./gate-types";
 export type MarketingGateConfig = {
   ports: GatePorts;
   pieceOf?: (a: MarketingAction) => Promise<GatePiece | null>;
+  /** What the ruler reads of the piece action `id` carries. */
+  seen?: (client: string, id: string) => Promise<MarketingSeen>;
   /** A client's talks, kept so a stopped run takes them up. */
   talksOf?: (client: string,
     of?: { jobNumber?: string; order?: string }) => MarketingTalkShelf;
@@ -25,7 +29,10 @@ async function resultOf(a: MarketingAction, g: MarketingGateConfig):
   Promise<GateResult | null> {
   const piece = g.pieceOf ? await g.pieceOf(a) : null;
   if (piece) {
+    const { ruler } = g.ports;
     return marketingGate(piece, { ...g.ports,
+      ...(ruler && g.seen ? { ruler: { ...ruler,
+        seen: () => g.seen!(a.client, a.id) } } : {}),
       ...(g.talksOf ? { talks: g.talksOf(a.client, {
         ...(piece.job ? { jobNumber: piece.job } : {}),
         ...(piece.order ? { order: piece.order } : {}) }) } : {}) });

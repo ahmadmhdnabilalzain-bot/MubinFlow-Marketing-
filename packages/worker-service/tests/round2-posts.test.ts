@@ -8,6 +8,7 @@ import { AT, store } from "./posts-kit";
 const HASH = "ab".repeat(32);
 const doc = (artifact: string, key: string | undefined, body: object,
   status = "released") => ({ key, period: "2026-12", body,
+  jobNumber: "C-0001-J001",
   envelope: { artifact, version: 1, status } });
 const ids = ["rim_202612_001", "rim_202612_002"];
 const calendar = doc("content-calendar", undefined, {
@@ -35,6 +36,7 @@ describe("an approved piece", () => {
       words: "Fresh today.\n\nطازج اليوم." });
     const action = MarketingAction.parse(
       [...x.all["action"]!.values()][0]);
+    expect(action.jobNumber).toBe("C-0001-J001");
     expect(action).toMatchObject({ state: "held", carriesArabic: true,
       allowedBy: { by: "awaiting", person: "client" } });
     expect(await storeApprovedPosts(x.s, "acme", AT)).toEqual([]);

@@ -6,40 +6,25 @@ import type { MarketingAction } from "@payroll/contract";
 import type {
   GatePiece, MarketingGateConfig, MarketingStore,
 } from "@payroll/marketing/marketing";
-import { marketingStoreTalks } from "@payroll/marketing/marketing";
+import {
+  marketingActionBody, marketingActionJob, marketingGateSeen,
+  marketingStoreTalks, marketingWordsIn,
+} from "@payroll/marketing/marketing";
 import { panelRuler } from "@payroll/marketing-reader-panel";
 import type { ModelSession } from "@payroll/marketing-runner";
 
 const ID = /^[A-Za-z0-9_.:-]+$/;
 
-/** The words of a stored body: a post's, a reply's, or none. */
-export function wordsOf(body: unknown): string[] {
-  const b = body as { words?: unknown; subject?: unknown } | null;
-  // a send's subject line is read with its words
-  return [b?.subject, b?.words].flatMap((w) => typeof w === "string"
-    ? w.split(/\r?\n/).filter((l) => l.trim() !== "") : []);
-}
-
-async function bodyOf(s: Pick<MarketingStore, "get">,
-  a: MarketingAction): Promise<unknown> {
-  const own = a.payload.type === "post" ? "post" : "payload";
-  if (!ID.test(a.payload.ref)) return null;
-  const got = await (s.get as (c: string, k: string, i: string) =>
-    Promise<{ ok: boolean; record?: { body?: unknown } }>)(
-    a.client, own, a.payload.ref);
-  if (!got.ok) return null;
-  return own === "post" ? got.record : got.record?.body;
-}
-
 /** Finds the piece an action carries: its words, and who they are
  * for. Null when no words are stored (the gate then holds Arabic). */
-export function pieceFinder(s: Pick<MarketingStore, "get">):
+export function pieceFinder(s: Pick<MarketingStore, "get" | "list">):
 NonNullable<MarketingGateConfig["pieceOf"]> {
   return async (a): Promise<GatePiece | null> => {
-    const lines = wordsOf(await bodyOf(s, a));
+    const lines = marketingWordsIn(await marketingActionBody(s, a));
     if (lines.length === 0) return null;
+    const job = await marketingActionJob(s as never, a);
     const channel = a.platform ?? a.classId;
-    return { id: a.id, kind: "text", lines,
+    return { id: a.id, kind: "text", lines, ...(job ? { job } : {}),
       audience: `the client's audience on ${channel}`, channel,
       intent: `A ${a.classId} for the client to approve` };
   };
@@ -52,5 +37,6 @@ export function hostGate(o: { session: ModelSession; model: string;
     ruler: panelRuler(o.session, o.model),
     ...(o.now ? { now: o.now } : {}) },
   talksOf: (client, of) => marketingStoreTalks(o.store, client, of),
+  seen: (client, id) => marketingGateSeen(o.store, client, id),
   pieceOf: pieceFinder(o.store) };
 }

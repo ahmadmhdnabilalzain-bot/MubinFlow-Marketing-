@@ -15,8 +15,11 @@ const C = "c1";
 const AT = "2026-12-25T09:00:00.000Z";
 const LATER = "2026-12-26T09:00:00.000Z";
 
+const SEEN = () => ({ brief: "b", client: "c", work: "w" });
+
 async function sweep(seats: { rule: () => Promise<unknown>;
   have: () => Promise<{ confirmed: boolean; words: string }> }) {
+  Object.assign(seats, { seen: SEEN });
   const store = marketingMemoryStore();
   await marketingStoreTalks(store, C).put(marketingTalkOpen({ id: "g:ed",
     client: C, channel: "reader-panel", opener: "arabic-editor",
@@ -65,7 +68,7 @@ describe("a gate talk ruled as not standing", () => {
       channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
       question: "The line reads badly." }, AT));
     let calls = 0;
-    const seats = { have: yes, rule: async () => {
+    const seats = { have: yes, seen: SEEN, rule: async () => {
       calls += 1;
       return off();
     } };
