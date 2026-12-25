@@ -107,7 +107,8 @@ export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
 emirates: ["dubai", "sharjah"],
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
-monthlyAdBudgetAed: 18000, tier: null });
+monthlyAdBudgetAed: 18000, tier: null,
+accounts: { "meta-page": "yes", "tiktok-identity": "yes" } });
 
 const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "for families in Dubai"], ["goal", "Enquiries by message, AED 40 each"],

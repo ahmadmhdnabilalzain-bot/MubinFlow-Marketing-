@@ -7,13 +7,17 @@ export const ADS_PLAN_DAYS = 30;
 
 const page = (p: string) => `docs.zernio.com/platforms/${p}`;
 
-/** The least a day each takes, in dirhams, where its page states one
- * (read 2026-12-25). Snapchat asks 5 in the ad account's currency;
- * LinkedIn asks 10 US dollars and TikTok 20 (AED 3.6725 each). The
- * pages for Meta, X, Reddit and Google state none. */
+/** The least a day each takes, in dirhams, where one is stated. It is
+ * never under the minimum the plan's forecast holds a platform at, or
+ * the client would pay and then be held. Snapchat asks 5 in the ad
+ * account's currency and LinkedIn 10 US dollars (their pages, read
+ * 2026-12-25); TikTok's is the 50 US dollar campaign floor of the
+ * ads specialist's sources (S9136; AED 3.6725 a dollar). The pages for
+ * Meta, X, Reddit and Google state none. */
 export const ADS_MINIMUMS: Readonly<Record<string,
   { aed: number; source: string }>> = {
-  tiktok: { aed: 74, source: page("tiktok-ads/create-ads") },
+  tiktok: { aed: 184,
+    source: "skills/ppc-specialist/sources.md#S9136" },
   linkedin: { aed: 37, source: page("linkedin-ads/create-ads") },
   snapchat: { aed: 5, source: page("snapchat-ads/create-ads") } };
 
