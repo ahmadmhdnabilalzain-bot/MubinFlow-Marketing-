@@ -9,13 +9,14 @@ import { factsOf, readBack, readBackHolds }
   from '../lib/read-back.mjs';
 import { pageOf } from '../lib/readback-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-back-'));
   const file = path.join(dir, 'intake.json');
   fs.writeFileSync(file, JSON.stringify({ brief: { Scope: 'A site.' } }));
-  return { client: 'c', readBackRequired: true,
+  return { client: 'c', jobNumber: 'J-1', readBackRequired: true,
     intake: { kind: 'chat', file } };
 }
 
@@ -35,6 +36,11 @@ const run = async (opener, hold, signed = order()) => {
 const verdict = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'I take the page.' : 'It drops the launch.' });
 
+/** What still holds for the talk; the client's own word is waited for on
+ * every page and is no hold of it. */
+const holds = (r) => (r.problems ?? readBackHolds(r.order, 'concept'))
+  .filter((h) => !/client has not yet confirmed/.test(h)).join('; ');
+
 export default async function probe() {
   let held;
   await assert.rejects(run(() => { throw new Error('asker run failed'); },
@@ -43,9 +49,21 @@ export default async function probe() {
     status: 'awaiting-client', talks: held.talks, diff: [], faults: [] } },
   'concept');
   const good = await run(verdict(true));
-  const kept = order();
-  const never = await step(() => run(verdict(false), undefined, kept),
-    (o) => readBackHolds(o, 'concept').join('; '), SAME);
+  // the second run is on the order as the first one saved it
+  let saved = order();
+  // what a stopped run saved on the way is on the order, as the flow has it
+  const hold = (state) => {
+    saved = { ...saved, readBackTalk: structuredClone(state) };
+  };
+  const once = async () => {
+    const r = await run(verdict(false), hold, saved);
+    if (r.order) onDisk(r.order.readBack.talks);
+    saved = r.order ?? saved;
+    return r;
+  };
+  const never = await step(once,
+    holds,
+    once);
   return { block, confirmed: good.readBack.talks[0],
     third: never.readBack.talks[0] };
 }

@@ -34,7 +34,7 @@ function run({ takes, lost },
   };
   const done = makeDirections({
     ask: counted(async () => ({ text: THREE })),
-    brief: {}, say: counted(say), ...fileTalks(file) });
+    brief: {}, say: counted(say), order: 'o-1', ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
     again: () => run({ takes, lost }, dir).done };
 }
