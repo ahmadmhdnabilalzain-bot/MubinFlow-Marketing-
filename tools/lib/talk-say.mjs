@@ -31,9 +31,9 @@ export function verdictOf(text) {
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
 
-/** The seat's model in org/runtime.json. */
-export function modelOfSeat(seat) {
-  const m = JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models?.[seat];
+/** The seat's model in org/runtime.json, or in the one at `file`. */
+export function modelOfSeat(seat, file = RUNTIME) {
+  const m = JSON.parse(fs.readFileSync(file, 'utf8')).models?.[seat];
   if (!m) throw new Error(`org/runtime.json has no model for ${seat}`);
   return m;
 }
