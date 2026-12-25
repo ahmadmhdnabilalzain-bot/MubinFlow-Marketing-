@@ -163,7 +163,8 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
     + `rule on it. ${RULE_ASK}`)),
   act: newWords(list, talk.id, talk.answer,
     (task, x) => colleague(t, x.to, brief(t, x, task)),
-    async (task) => (await turn(t, task)).text),
+    async (task) => (await turn(t, task)).text,
+    () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); }),
   have: async (who, x) => (who === t.seat.id
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
       + HAVE_ASK)).text

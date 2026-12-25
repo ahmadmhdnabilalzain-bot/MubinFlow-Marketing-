@@ -181,7 +181,7 @@ function talkOf(c, talks, h, first, hold) {
       RULE_ASK}`),
     act: newWords(talks, idOf(h, h.reader), undefined,
       (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
-      (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`)),
+      (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`), c.save),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }

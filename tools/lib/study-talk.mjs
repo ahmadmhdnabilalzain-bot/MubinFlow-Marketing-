@@ -3,7 +3,7 @@
 // verdict closes the report call the analyst makes anyway; the report is
 // handed back only once that talk is confirmed.
 import path from 'node:path';
-import { cleared, notRefused } from './talk-maker.mjs';
+import { cleared } from './talk-maker.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
@@ -47,7 +47,6 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
     },
     // new sheets, and the report call made anyway carries the verdict
     act: onNewWork(() => parts, async (order, t) => {
-      notRefused(t);
       const was = JSON.stringify(parts);
       parts = await sheets(order);
       report = undefined;
@@ -57,8 +56,10 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
         got = await write(claude, `${task(parts)}\n\nThe ruling on the reel `
           + `sheets, to be followed:\n${order}`, stills);
         return JSON.stringify(got.verdict);
-      }, {});
-      if (!taken) notRefused(t);
+      }, {}, save);
+      if (!taken) {
+        throw new Error(`${t.asker} did not take the work on the ruling`);
+      }
       report = got.report;
     }),
     ...bossTalk(async (role, step, said, channel) =>

@@ -35,7 +35,7 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
     act: newWords(talks, id, undefined,
       (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
         'guide-dropped'),
-      (task) => say(maker, 'confirm', task, 'guide-dropped')),
+      (task) => say(maker, 'confirm', task, 'guide-dropped'), save),
     ...bossTalk(say) });
   return `\n\n### the research seat on its dropped guide\n${
     lastSaid(cleared(talk)) ?? talk.answer}`;
@@ -55,8 +55,7 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
   const act = newWords(talks, nextTalkId(talks, prefix), block,
     (task) => say(researcher, 'answer', `From these notes only, answer in a `
-      + `few lines.\n\n${block}\n\n${task}`, 'guide-research'),
-    (task) => say(maker, 'confirm', task, 'guide-research'));
+      + `few lines.\n\n${block}\n\n${task}`, 'guide-research'));
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,
     maker, director: researcher, material: () => block, say, save,
@@ -65,7 +64,6 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
         researcher, 'answer', `From these notes only, answer in a few `
           + `lines: ${q}\n\n${block}`, 'guide-research')}`;
     } });
-  cleared(talk);
   if (talk.acted) {
     block += `\n\n### the research seat on the ruling\n${lastSaid(talk)}`;
   }

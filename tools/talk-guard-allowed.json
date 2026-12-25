@@ -118,20 +118,11 @@
     "line": "await received(talks, { prefix: `direction/lock/${take}`,",
     "reason": "settle runs `again` where the ruling does not stand." },
   {
-    "file": "tools/lib/social-film-script.mjs",
-    "line":
-      "await settle(got.talks, { id: nextTalkId(got.talks, 'film-script'),",
-    "reason": "settle runs `again` where the ruling does not stand." },
-  {
     "file": "tools/lib/wish-checks.mjs",
     "line": "answer: JSON.stringify(clientWords(cur)), say, save: held.save,",
     "reason": "The turn is the writer's own piece, nothing added." },
   {
     "file": "tools/lib/wish-checks.mjs",
     "line": "again: async (words) => set(await mend(cur, [...why, words])),",
-    "reason": "It returns the writer's mended piece alone." },
-  {
-    "file": "tools/lib/social-film-script.mjs",
-    "line": "again: (asks) => mended({ ...a, door },",
-    "reason": "Returns the writer's script, or an event: no speech." }
+    "reason": "It returns the writer's mended piece alone." }
 ]

@@ -148,9 +148,11 @@ test('handed over: the same answer on a rerun is still no act', async () => {
   const seat = seats({});
   const go = () => handedOver(
     [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [] }], { talks, say: async (_r, _s, t) => seat(t),
+      near: [{ file: 'n.md', body: 'Nearest.' }] }],
+    { talks, say: async (_r, _s, t) => seat(t),
       maker: 'film-editor' });
   await assert.rejects(go(), HELD);
   await assert.rejects(go(), HELD);
   assert.equal(talks.length, 1);
+  assert.ok(!talks[0].acted, 'the rerun closed on the old words');
 });

@@ -77,7 +77,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         again: answer,
         act: newWords(talks, id, material, (task) => say(DIRECTOR, 'answer',
           `${ANSWER}\n\n${data('the material', material)}\n\n${task}`),
-        (task) => say(BUILDER, 'confirm', task)),
+        (task) => say(BUILDER, 'confirm', task), save),
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
     cleared(talk);
