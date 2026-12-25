@@ -143,8 +143,9 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
 
 /** The reviewer's verdict on the change, in its own words. Approved:
  * the round is done with the change (`made`) on record, and the build
- * goes back to the client. Otherwise the round stays open and a talk with the maker opens: the
- * reviewer's later pass confirms it, a new ask reopens it. */
+ * goes back to the client. Otherwise the round stays open and a talk
+ * with the maker opens: the reviewer's later pass confirms it, a new
+ * ask reopens it. */
 export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
   words: string, made = words): A<{ backToClient: boolean }> {

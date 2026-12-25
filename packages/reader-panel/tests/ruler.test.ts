@@ -19,6 +19,10 @@ describe("a side's receipt of the panel's ruling", () => {
       expect(got).toEqual({ confirmed, words: "My own line." });
     });
   }
+  it("is given on a ruling under which the piece stays held", async () => {
+    expect(await answering({ words: "It is dropped." }).rule(TALK))
+      .toEqual({ stands: false, words: "It is dropped." });
+  });
   it("is refused when it does not say yes or no", async () => {
     await expect(answering({ words: "Fine." }).have("copywriter", TALK))
       .rejects.toThrow(/no words from copywriter/);

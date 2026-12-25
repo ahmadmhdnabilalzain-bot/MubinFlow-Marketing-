@@ -1,70 +1,146 @@
 [
- {
-  "file": "tools/approvals-live.mjs",
-  "line": "return { settled: true, words: 'I take the decision.' };",
-  "reason": "Scripted stand-in seats (file header): no agent is called."
- },
- {
-  "file": "tools/lib/hand-over.mjs",
-  "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
-  "reason": "The turn is the maker's reply; the literal is its instruction."
- },
- {
-  "file": "tools/lib/open-talk.mjs",
-  "line": "await settle(list, { ...spec(t, talk), save });",
-  "reason": "settle() carries the ruling out itself, by act or again."
- },
- {
-  "file": "tools/lib/open-talk.mjs",
-  "line": "again: (words, x) => colleague(t, x.to,",
-  "reason": "The reply is the turn; the literal instructs."
- },
- {
-  "file": "tools/lib/read-back-talk.mjs",
-  "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
-  "reason": "settle() carries the ruling out itself, by act or again."
- },
- {
-  "file": "tools/lib/site-arabic-confirm.mjs",
-  "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
-  "reason": "settle() carries the ruling out itself, by act or again."
- },
- {
-  "file": "tools/lib/site-arabic-confirm.mjs",
-  "line": "again: (_open, t) => mend(run, t),",
-  "reason": "The turn is the seat's mended lines."
- },
-  { "file": "tools/lib/app-look/apply.mjs", "line": "talks: [],",
-    "reason": "a new restore record; the applied record keeps its talks" },
-  { "file": "tools/lib/app-look/order.mjs",
+  {
+    "file": "tools/approvals-live.mjs",
+    "line": "return { settled: true, words: 'I take the decision.' };",
+    "reason": "Scripted stand-in seats (file header): no agent is called."
+  },
+  {
+    "file": "tools/lib/hand-over.mjs",
+    "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
+    "reason": "The turn is the maker's reply; the literal is its instruction."
+  },
+  {
+    "file": "tools/lib/app-look/apply.mjs",
+    "line": "talks: [],",
+    "reason": "a new restore record; the applied record keeps its talks"
+  },
+  {
+    "file": "tools/lib/app-look/order.mjs",
     "line": "talks: [], done: true,",
-    "reason": "a default on a new record; the talks of rec replace it" },
-  { "file": "tools/lib/website-makers.mjs",
+    "reason": "a default on a new record; the talks of rec replace it"
+  },
+  {
+    "file": "tools/lib/website-makers.mjs",
     "line": "findings: 0, points: [], talks: [], returns: 0,",
     "reason":
-      "a new make record; this make talks in the talks.json beside the order" },
-  { "file": "tools/lib/website-motion-maker.mjs",
+"a new make record; this make talks in the talks.json beside the order"
+  },
+  {
+    "file": "tools/lib/website-motion-maker.mjs",
     "line": "points: [], talks: [], returns: 0, decidedBy: null, done: true,",
-    "reason": "a new make record; the motion maker runs no talk" },
-  { "file": "tools/w-makers-live.mjs",
+    "reason": "a new make record; the motion maker runs no talk"
+  },
+  {
+    "file": "tools/w-makers-live.mjs",
     "line": "points: [], talks: [], returns: 0,",
     "reason":
-      "a scratch record the live run writes itself; it never held a talk" },
-  { "file": "tools/lib/build-talk.mjs",
+"a scratch record the live run writes itself; it never held a talk"
+  },
+  {
+    "file": "tools/lib/build-talk.mjs",
     "line": "await settle(talks, {",
     "reason":
-      "ruledOn() in build-ruled.mjs reads the ruling off the order; test R16" },
-  { "file": "tools/lib/build-talk.mjs",
+"ruledOn() in build-ruled.mjs reads the ruling off the order; test R16"
+  },
+  {
+    "file": "tools/lib/build-talk.mjs",
     "line": "again: async (words, t) => {",
     "reason":
-      "a handover goes as {event}; anything else is the maker's own reply" },
-  { "file": "tools/lib/gap-handover.mjs",
+"a handover goes as {event}; anything else is the maker's own reply"
+  },
+  {
+    "file": "tools/lib/gap-handover.mjs",
     "line": "again: (words) => say(researcher, 'answer',",
-    "reason": "the researcher's own reply; the strings are its task" },
-  { "file": "tools/lib/opening-talk.mjs",
+    "reason": "the researcher's own reply; the strings are its task"
+  },
+  {
+    "file": "tools/lib/opening-talk.mjs",
     "line": "again: (words) => say(WRITER, 'answer',",
-    "reason": "the writer's own reply; the strings are its task" },
-  { "file": "tools/lib/opening-receipt.mjs",
+    "reason": "the writer's own reply; the strings are its task"
+  },
+  {
+    "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" }
+    "reason": "the director's own reply; the strings are its task"
+  },
+  {
+    "file": "packages/eval-run/src/host.ts",
+    "line": "case \"talk_read\": return { talks: [] };",
+    "reason": "eval stand-in: a test has no talks; nothing is written"
+  },
+  {
+    "file": "packages/reader-panel/src/panel.ts",
+    "line":
+"findings, risks, records, costMicros: cost(records), talks: [] });",
+    "reason": "done() placeholder; end() puts the filed talks in"
+  },
+  {
+    "file": "packages/worker-service/src/ads-talk.ts",
+    "line":
+"const state = kept ?? { creatives: await make(), talks: [] };",
+    "reason": "first run only: nothing kept, so nothing written over"
+  },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason": "ruling acts in decide(); team-tell.test.ts turns it"
+  },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason": "ruling acts in decide(); team-tell.test.ts turns it"
+  },
+  {
+    "file": "packages/worker-service/src/search-talk.ts",
+    "line":
+"again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
+    "reason": "an error's label; the turn is the seat's own words"
+  },
+  {
+    "file": "packages/marketing/src/marketing/services/talks-gate-take-up.ts",
+    "line":
+"await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,",
+    "reason": "the ruled talk is put on the shelf the gate reads"
+  },
+  {
+    "file": "packages/reader-panel/src/talks.ts",
+    "line":
+"await this.shelf.put(await marketingTalkUp(marketingTalkForced(t),",
+    "reason": "the ruled talk is put on the shelf; held() reads it"
+  },
+  {
+    "file": "tools/lib/preview-talk.mjs",
+    "line": "again: laterAnswer(version) });",
+    "reason": "a version hash; 'sha256' and 'hex' are not anyone's words"
+  },
+  {
+    "file": "tools/lib/talks.mjs",
+    "line": "question: words(spec.about, 'about'),",
+    "reason": "'about' labels the error; the question is the caller's own"
+  },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "await settle(list, { ...spec(t, talk), save });",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/open-talk.mjs",
+    "line": "again: (words, x) => colleague(t, x.to,",
+    "reason": "The reply is the turn; the literal instructs."
+  },
+  {
+    "file": "tools/lib/read-back-talk.mjs",
+    "line": "await seatTalk(state.talks, { id: `read-back/${io.key}`,",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "await settle(kept.talks, talkOf({ ctx, f, kept, save, key, first,",
+    "reason": "settle() carries the ruling out itself, by act or again."
+  },
+  {
+    "file": "tools/lib/site-arabic-confirm.mjs",
+    "line": "again: (_open, t) => mend(run, t),",
+    "reason": "The turn is the seat's mended lines."
+  }
 ]

@@ -36,7 +36,9 @@ const seat = (ours, say = () => ({ yes: false })) => async ({ files }) => {
     out[f.name[0]] = { ...at(n), originality: n };
     if (who !== 'ours') reskinned[f.name[0]] = say(f.name[0]);
   }
-  return { text: JSON.stringify({ ...out, reskin: reskinned }),
+  // as a judge answers: one sentence of its own beside the scores
+  return { text: JSON.stringify({ ...out, reskin: reskinned,
+    words: 'B and the rest are told apart by their scores' }),
     costUsd: 0.1, model: 'stub' };
 };
 const run = (judge, round = 1) => m.marketingFloorJudge({

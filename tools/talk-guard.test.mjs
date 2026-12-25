@@ -56,8 +56,11 @@ test('a ruling nobody reads is seen', () => {
     const talk = await judgeTalk(t, {}); return ruledStop(talk); }`), 0);
   assert.equal(planted(rulingUnread,
     `const go = (t) => settle(t, { channel: 'c' });`), 0);
+  // handed to a call whose own result is dropped, nothing has read it
   assert.equal(planted(rulingUnread, `async function f() {
-    await shelf.put(await marketingTalkUp(t, seats)); }`), 0);
+    console.log(await judgeTalk(t, {})); }`), 1);
+  assert.equal(planted(rulingUnread, `async function f() {
+    await shelf.put(await marketingTalkUp(t, seats)); }`), 1);
   assert.equal(planted(rulingUnread, `async function settle(page) {}
     async function f() { await settle(page); }`), 0);
   assert.equal(planted(rulingUnread, `function f() { let settle;
@@ -74,13 +77,19 @@ test('words code wrote under an agent are seen', () => {
     words: x || 'it reads' }) });`), 2);
   assert.equal(planted(saidByCode, `settle(t, { channel: 'c', opener: a,
     answer: said.words, again: () => mend(said.join('; ')) });`), 0);
+  // a label beside the value is a word too: such a line takes a row
   assert.equal(planted(saidByCode, `settle(t, { channel: 'c',
-    opener: a, answer: words(spec.answer, 'answer') });`), 0);
+    opener: a, answer: words(spec.answer, 'answer') });`), 1);
   assert.equal(planted(saidByCode, `const M = 'sent back mended';
     settle(t, { ...spec(c), again: async () => M });`), 1);
   assert.equal(planted(saidByCode, `const M = 'made again';
     const again = async () => M;
     settle(t, { ...spec, read: look, again });`), 1);
+});
+
+test('a word handed to a call is still code\'s', () => {
+  assert.equal(planted(saidByCode, `settle(t, { channel: 'c', opener: a,
+    answer: String('mended') });`), 1);
 });
 
 test('a question opened as an event is nobody\'s words', () => {

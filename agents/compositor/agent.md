@@ -501,11 +501,11 @@ tools:
     input_schema: {type: object,properties:{client: *s53,kind:{type: string,
       enum:[post-behind,week-behind,days-not-read,grant-lapse,spend-pace,
       spend-daily-cap,spend-lifetime-cap,spend-cost-rise,spend-no-conversions,
-      rounds-near,rounds-limit]},subject: *s22,answer:{type: object,properties:
-      {kind:{type: string,enum:[action,reason]},words:{type: string,minLength:
-      10,maxLength: 100000,pattern: *s33,aim: 600}},required:[kind,words],
-      additionalProperties: false}},required:[client,kind,subject,answer],
-      additionalProperties: false}
+      rounds-near,rounds-limit,talk-held]},subject: *s22,answer:{type: object,
+      properties:{kind:{type: string,enum:[action,reason]},words:{type: string,
+      minLength: 10,maxLength: 100000,pattern: *s33,aim: 600}},required:[kind,
+      words],additionalProperties: false}},required:[client,kind,subject,
+      answer],additionalProperties: false}
   - type: custom
     name: learning_note
     description: "Have the learning note of a week written from the 72-hour \
