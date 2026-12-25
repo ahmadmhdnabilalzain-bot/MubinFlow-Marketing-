@@ -1,4 +1,4 @@
-base cabe7936c4 (claude/w-closed-loop, has a195e2426c); git apply --index; tree 1012f97a35abf0d565647648887613dac092a090
+base c6c60b6162 (claude/w-closed-loop); git apply --index; tree 9aed380620844c5b1f6689d8737eee853e8e1333
 
 diff --git a/tools/lib/concept-talk.mjs b/tools/lib/concept-talk.mjs
 index e6714f4069..8f6ba9bbe3 100644
@@ -309,22 +309,6 @@ index 2abe70945c..5a61042c3d 100644
    const rule = await import('../../packages/contract/src/index.ts');
    if (cardPickOf(order)) {
      return expandCard(w, fileName, order, life, base, deps, council, c, rule);
-diff --git a/tools/lib/talk-ruling.mjs b/tools/lib/talk-ruling.mjs
-index 6e5b862d88..ed81e8f73c 100644
---- a/tools/lib/talk-ruling.mjs
-+++ b/tools/lib/talk-ruling.mjs
-@@ -65,7 +65,10 @@ const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
- /** True where `who` has already put a question on the ruling. */
- const askedBefore = (t, who) => {
-   const turns = sinceRelease(t);
--  const from = turns.findIndex((x) => x.kind === 'ruling');
-+  // released: the ruling is behind, so every question since then counts; a
-+  // ruling on one of them must not start the count again
-+  const from = t.turns.some((x) => x.released) ? -1
-+    : turns.findIndex((x) => x.kind === 'ruling');
-   return turns.slice(from + 1).filter((x) => x.kind === 'again'
-     && x.by === who && !x.refusal).length > 1;
- };
 diff --git a/tools/review-talks-ruled-concept.test.mjs b/tools/review-talks-ruled-concept.test.mjs
 index 305f70b6d6..1312c4a48b 100644
 --- a/tools/review-talks-ruled-concept.test.mjs
