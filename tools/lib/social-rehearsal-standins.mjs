@@ -2,6 +2,7 @@
 // other: writer, senior seat, picture, studio render, the generated
 // film's doors and the film describer. Their words are placeholders of
 // the right shape, not copy to publish. Every call is logged.
+import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fakePorts } from './genfilm-fakes.mjs';
@@ -60,7 +61,7 @@ export function standIns() {
         goals: brief.goals, forbidden: brief.mustNotSay?.length ?? 0 });
       return days.map((d, i) => written(forms?.[i] ?? '', d, ++n));
     },
-    seat: async () => { log.push({ call: 'seat' }); return { ok: true }; },
+    seat: async () => { log.push({ call: 'seat' }); return SEAT_YES; },
     repair: async (_b, p, why) => { log.push({ call: 'repair', why });
       return p; },
     revise: async (_b, p, request) => { log.push({ call: 'revise' });

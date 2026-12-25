@@ -1,5 +1,6 @@
 // The lettering road (LEDGER 5bd): code draws the route's own face with
 // one change that belongs to the name; the gate refuses anything typed.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import './lib/logo-tsx.mjs';
@@ -55,7 +56,7 @@ test('spacing changes where letters stand, never their shapes', () => {
 });
 
 const seat = (answer) => async () => JSON.stringify(answer);
-const yes = async () => ({ ok: true, reasons: [] });
+const yes = async () => SEAT_YES;
 
 test('the seat picks, the gate and the judge pass it', async () => {
   const first = options('inter', 'Zaytoon')[0];

@@ -1,6 +1,7 @@
 // The case of tools/social-receipt.test.mjs, run under tsx: the real
 // social seams make a piece with stub seats; the senior read passes it,
 // and holds it once its making call is on record with no guide.
+import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,7 +18,7 @@ const jobsRoot = path.join(base, 'jobs');
 const seams = socialSeams({ arabicGate: standInArabic, base, jobsRoot,
   platform: 'instagram', job: 'INT-social-receipt', catalogue: 'CAT',
   agents: { write: async () => [post], repair: async (_b, p) => p,
-    seat: async () => ({ ok: true }), revise: async (_b, p) => p },
+    seat: async () => SEAT_YES, revise: async (_b, p) => p },
   pictures: async () => ({ bytes: standInPng(), standIn: true }),
   describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
   briefOf: async () => ({ languages: ['en'],

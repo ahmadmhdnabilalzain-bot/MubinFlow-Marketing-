@@ -1,6 +1,7 @@
 // 4zd, the lead's review: an object that only stands for something is
 // refused, a list of features stands once, the cover shows its line, and
 // an accepted idea takes a review without new ideas or a new cover line.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -56,7 +57,7 @@ test('a review keeps the idea and cover line, and is what is drawn',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p) => p,
         revise: async (_b, p, why) => { calls++; seen.push(why); return p; } },
       ideas: async () => (ideas++, 'NEW'), stranger: async () => null,
@@ -86,7 +87,7 @@ test('a repair under review carries the review, not the old scene',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p, r) => { why = r; return p; },
         revise: async () => ({ ...post, picture: 'Three printouts' }) },
       stranger: async () => null,
@@ -132,7 +133,7 @@ test('a mend of named slides leaves every other word as it was',
       briefOf: async () => ({ languages: ['en'],
           business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
-      agents: { write: async () => [post], seat: async () => ({ ok: true }),
+      agents: { write: async () => [post], seat: async () => SEAT_YES,
         repair: async (_b, p) => p,
         revise: async () => ({ ...post, caption: { en: 'New caption.' },
           design: design('New ay', 'New bee', 'New cee') }) },

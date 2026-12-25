@@ -47,11 +47,7 @@ export function seniorSeam(k) {
       const at = path.join(dir(c, o), `talks-${p.id}.json`);
       const { talks, save } = talksAt(at);
       const ask = async (i) => {
-        if (!['review', 'consult'].includes(i.kind)) {
-          return k.talkAsk(i, JSON.stringify(cur));
-        }
-        if (i.kind === 'consult') return { stance: 'approve',
-          reasons: [] };
+        if (i.kind !== 'review') return k.talkAsk(i, JSON.stringify(cur));
         // the seat sees the post's picture; a film it judges from its
         // written description (made once, reused) and the figures code
         // measured, never frames (fix-seat-film, LEDGER 4or)
@@ -71,8 +67,7 @@ export function seniorSeam(k) {
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(seatBrief, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
-        return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
-          : { verdict: 'return', reasons: a.reasons };
+        return { verdict: a.ok ? 'approve' : 'return', reasons: a.reasons };
       };
       // a returned post goes back to the writer before the seat reads it
       // again: the matrix's own rework step, not the same text twice
