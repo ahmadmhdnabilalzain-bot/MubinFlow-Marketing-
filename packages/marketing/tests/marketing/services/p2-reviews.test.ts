@@ -174,7 +174,7 @@ const ok = (a: { ok: boolean; message?: string }) =>
   expect(a.ok, a.message).toBe(true);
 
 /** The talk on a point of the third return: the manager rules on it, and
- * both sides confirm the ruling. */
+ * the side that did not rule confirms it. */
 async function ruled(r: Rig, point: string) {
   const find = async () => (await talks(r, "return")).find(
     (t) => t.question.startsWith(`${point}:`))!;
@@ -184,11 +184,11 @@ async function ruled(r: Rig, point: string) {
     { client: CLIENT, consult: t.id, stands: true,
       answer: "Give the basis, it stands." }));
   expect((await find()).state).not.toBe("confirmed");
-  for (const who of [t.asker, t.to]) {
-    ok(await (await moveOf(r, t.id, who)).host.call("talk_close",
-      { client: CLIENT, talk: t.id, settled: true,
-        words: "I have the ruling." }));
-  }
+  // who opened it and ruled on it confirms nothing: the other side does
+  expect(t.asker).toBe(t.ruler);
+  ok(await (await moveOf(r, t.id, t.to)).host.call("talk_close",
+    { client: CLIENT, talk: t.id, settled: true,
+      words: "I have the ruling." }));
   expect((await find()).state).toBe("confirmed");
 }
 
