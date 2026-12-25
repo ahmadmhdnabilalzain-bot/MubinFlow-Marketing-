@@ -12,6 +12,8 @@ import {
   scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
   type PriceTable, type Supplier,
 } from "../src";
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const supplier: Supplier = { issuer: "operator-own",
@@ -108,8 +110,9 @@ export async function giveRecommendation(w: ReturnType<typeof world>,
     "agency-recommendation.json"), "utf8"))) as
     { envelope: object; body: object };
   edit?.(f.body);
-  const r = await w.host.ports.store.create(client, "document", { client,
-    envelope: { ...f.envelope, client }, body: f.body });
+  // what it cites is on file first, as after a real study
+  const r = await createCited(w.host.ports.store, client, { client,
+    envelope: { ...f.envelope, client }, body: f.body } as never);
   if (!r.ok) throw new Error(r.message);
 }
 

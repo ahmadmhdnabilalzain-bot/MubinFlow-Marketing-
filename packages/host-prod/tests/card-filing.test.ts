@@ -5,6 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { fileCardDocs } from "../src/card-filing";
+import { fileCited } from
+  "../../marketing/tests/marketing/services/inputs-kit";
 import { CLIENT, freshDb, host } from "./kit";
 
 const fixture = (n: string) => JSON.parse(fs.readFileSync(new URL(
@@ -37,12 +39,16 @@ async function held() {
     number: "C-0001-J001", n: 1, kind: "website", title: "Website",
     revisionRounds: 2, openedBy: { kind: "client", id: "noor" },
     openedAt: at });
+  // a paid order holds its signed brief before any card is made (4re)
+  await fileCited(h.ports.store, CLIENT, { jobNumber: "C-0001-J001",
+    envelope: { builtFrom: [{ artifact: "client-brief", version: 1 }] } });
   return h;
 }
 
 const documents = async (h: Awaited<ReturnType<typeof host>>) => {
   const l = await h.ports.store.list(CLIENT, "document");
-  return l.ok ? l.records.map((r) => r.record) : [];
+  return l.ok ? l.records.map((r) => r.record)
+    .filter((d) => d.envelope.artifact !== "client-brief") : [];
 };
 
 describe("card records in the store", () => {

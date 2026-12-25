@@ -10,6 +10,8 @@ import {
 } from "@payroll/marketing/marketing";
 import { COMPOSITION, skipReason } from "../../media-studio/tests/kit";
 import { document } from "../../marketing/tests/marketing/services/people-kit";
+import { createCited } from
+  "../../marketing/tests/marketing/services/inputs-kit";
 import { freshDb, host } from "./kit";
 
 const C = "ceil-bakery";
@@ -27,8 +29,8 @@ async function put(h: H, name: string, more: object, key?: string,
   edit?: (b: any) => void) {
   const d: any = document(name, C, more);
   edit?.(d.body);
-  const w = await h.ports.store.create(C, "document",
-    { ...d, ...(key ? { key } : {}) });
+  const w = await createCited(h.ports.store, C,
+    { ...d, ...(key ? { key } : {}) } as never);
   if (!w.ok) throw new Error(`${name}: ${w.message}`);
 }
 
