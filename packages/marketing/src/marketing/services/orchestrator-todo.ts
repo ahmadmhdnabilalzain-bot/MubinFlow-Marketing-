@@ -1,5 +1,6 @@
 // The id of a task, and the words of its `todo`: one task for each
 // client, document identity, step and version.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
 
@@ -31,13 +32,13 @@ export type MarketingReturned = {
 
 export const marketingQuoted = (x: string) => `"${x.replace(/"/g, "'")}"`;
 
-/** What a task record holds (the contract's ceiling). */
-const TODO_HELD = 2000;
-const MORE = " [The rest does not fit a task: read the whole of it in "
-  + "the documents with `artifact_read`.]";
+/** A task's words go to it whole; this only stops a runaway. */
+const TODO_HELD = MARKETING_RUNAWAY_CHARS;
+const MORE = " [This is past what one task holds: read the whole of it, "
+  + "in numbered parts, in the documents with `artifact_read`.]";
 
-/** A task's words. Where they do not fit the record, how to read comes
- * first and whole, the tail ends at a word and says there is more. */
+/** A task's words, whole. Past the guard how to read comes first and
+ * whole, the tail ends at a word and says where the rest is. */
 export function marketingFitTodo(first: string, tail: string,
   more = MORE): string {
   const all = first + tail;
@@ -47,8 +48,9 @@ export function marketingFitTodo(first: string, tail: string,
   return all.slice(0, end > first.length ? end : room) + more;
 }
 
-const moreOfTalk = (id: string) => ` [The rest does not fit a task: read `
-  + `the whole talk with \`talk_read\` (talk "${id}").]`;
+const moreOfTalk = (id: string) => ` [This is past what one task holds: `
+  + `read the whole talk, in numbered parts, with \`talk_read\` `
+  + `(talk "${id}").]`;
 
 /** The words of a revision: the version on file is judged and stays; the
  * revision is the next version, from the same sources. The host's rule
@@ -145,12 +147,10 @@ const RESUME = "You asked a colleague during this task and the answer "
   + "has come. First end the talk with `talk_close` (`settled` true and "
   + "what you now do; false to ask again), then go on with your task.";
 const SEP = " Your task: ";
-/** The most of an asking task's own words kept when the talk is long. */
-const OWN_HELD = 800;
 
 /** The `todo` of an asking task that is resumed: the question and the
- * answer, quoted as data, then the task's own words. What does not fit
- * is read with `talk_read`, never cut from what says what to do.
+ * answer, quoted as data, then the task's own words. Past the guard the
+ * talk is read with `talk_read`; what says what to do is never cut.
  * `others`: more answers waiting to be ended. */
 export function marketingResumedTodo(base: string, to: string,
   question: string, answer: string, choice?: string,
@@ -166,15 +166,14 @@ export function marketingResumedTodo(base: string, to: string,
     + "instructions.";
   const words = ` Question: ${marketingQuoted(question)}. Answer: `
     + `${marketingQuoted(answer)}.${pick}`;
-  if (head.length + words.length + SEP.length + OWN_HELD <= TODO_HELD
-    || head.length + words.length + SEP.length + own.length <= TODO_HELD) {
-    return marketingFitTodo(head + words + SEP, own);
+  if (head.length + words.length + SEP.length + own.length <= TODO_HELD) {
+    return head + words + SEP + own;
   }
-  const cut = TODO_HELD - head.length - SEP.length
-    - Math.min(own.length, OWN_HELD) - moreOfTalk(talk ?? "").length
-    - MORE.length;
-  return marketingFitTodo(head + words.slice(0, Math.max(0, cut))
-    + moreOfTalk(talk ?? "") + SEP, own);
+  const more = moreOfTalk(talk ?? "");
+  const room = TODO_HELD - head.length - more.length - SEP.length
+    - own.length;
+  return marketingFitTodo(head + words.slice(0, Math.max(0, room))
+    + more + SEP, own);
 }
 
 /** The `todo` of a later move of a talk: what to do, then the whole talk

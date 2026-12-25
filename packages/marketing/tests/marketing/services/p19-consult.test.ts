@@ -133,19 +133,26 @@ describe("consult: the round trip", () => {
   });
 });
 
-describe("consult: the 2000 characters", () => {
+describe("consult: the resumed task's words", () => {
   const own = "Take the start step on copy-deliverable version 1. "
     + "Do this well. ".repeat(200);
-  it("keeps the question whole and marks a tail that did not fit", () => {
+  it("holds question, answer and task whole", () => {
+    const answer = "x".repeat(90_000);
     const todo = marketingResumedTodo(own, "marketing-strategist", Q,
-      "x".repeat(600), "Warm");
-    expect(todo.length).toBeLessThanOrEqual(2000);
-    expect(todo).toContain("does not fit a task");
-    expect(todo).toContain("`artifact_read`");
+      answer, "Warm");
     expect(todo.startsWith("You asked a colleague during")).toBe(true);
     expect(todo).toContain(`"${Q}"`);
-    expect(todo).toContain("x".repeat(600));
-    expect(todo).toContain("Take the start step on copy-deliverable");
+    expect(todo).toContain(answer);
+    expect(todo.endsWith(own)).toBe(true);
+    expect(todo).not.toContain("does not fit");
+  });
+  it("past 100,000 keeps the task and sends to numbered parts", () => {
+    const todo = marketingResumedTodo(own, "marketing-strategist", Q,
+      "x".repeat(100_000), undefined, "talk-1");
+    expect(todo.length).toBeLessThanOrEqual(100_000);
+    expect(todo).toContain("numbered parts");
+    expect(todo).toContain('talk "talk-1"');
+    expect(todo.endsWith(own)).toBe(true);
   });
   it("does not stack a second resume on the first", () => {
     const one = marketingResumedTodo("Take the start step.",

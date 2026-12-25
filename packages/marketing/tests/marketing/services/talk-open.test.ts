@@ -204,7 +204,7 @@ describe("the one asked may ask before it answers", () => {
 describe("room for a real message", () => {
   const long = (w: string) => `${w} `.repeat(20_000
     / (w.length + 1)).trim();
-  it("holds 20,000 characters a turn and tells how to read", async () => {
+  it("holds 20,000 characters a turn, whole in each task's note", async () => {
     const r = await m2aRig();
     const h = await open(r);
     const q = long("tone");
@@ -213,14 +213,12 @@ describe("room for a real message", () => {
     expect(a.ok, a.message).toBe(true);
     const id = a.output.consult as string;
     const c = await moveOf(r, id, PM);
-    expect(c.task.todo.length).toBeLessThanOrEqual(2000);
-    expect(c.task.todo).toContain("talk_read");
+    expect(c.task.todo).toContain(q);
     expect(c.task.builtFrom.length).toBe(2);
     await answer(r, id, PM, long("warm"));
     const t = await taskOf(r, h.task.id);
-    expect(t.todo.length).toBeLessThanOrEqual(2000);
     expect(t.todo).toContain("talk_close");
-    expect(t.todo).toContain("talk_read");
+    expect(t.todo).toContain(long("warm"));
     const rec = await talkOf(r, id);
     expect(rec.turns!.map((x) => x.text)).toEqual([q, long("warm")]);
     expect((await call(h.host, "talk_read", {})).ok).toBe(true);
