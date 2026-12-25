@@ -1,7 +1,9 @@
 // The gate's talks are kept where the caller says, so a run that stops
 // is taken up: the talk goes on, and a ruling is never paid twice.
 import { describe, expect, it } from "vitest";
-import { marketingTalkMemory } from "@payroll/engine/marketing";
+import {
+  marketingTalkDue, marketingTalkMemory,
+} from "@payroll/engine/marketing";
 import { marketingArabicApproved, type MarketingApprovalDeps }
   from "../src/approve";
 import { CLEAN, failing, LINES, NOW, PASS, rewrite, seat } from "./kit";
@@ -16,6 +18,8 @@ function deps(editor: string[], more: Partial<MarketingApprovalDeps> = {}) {
 }
 const run = (d: MarketingApprovalDeps) =>
   marketingArabicApproved({ subject: "t", lines: LINES }, d);
+
+const HELD = '{"stands":false,"words":"It stays held."}';
 
 describe("the Arabic gate's talks across a stopped run", () => {
   it("confirms the talk a stopped run left open", async () => {
@@ -33,7 +37,7 @@ describe("the Arabic gate's talks across a stopped run", () => {
   });
   it("finishes a ruled talk without a second ruling", async () => {
     const talks = marketingTalkMemory();
-    const ruler = seat("ruler", "opus", ["It stays held."]);
+    const ruler = seat("ruler", "opus", [HELD]);
     const editor = [failing("a"), failing("a"), failing("a"), failing("a")];
     const first = deps(editor, { talks, ruler });
     first.writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
@@ -76,7 +80,8 @@ describe("the writer's answer in the gate's talks", () => {
 describe("a no to the gate's ruling", () => {
   it("is put to the manager, who rules again on it", async () => {
     const talks = marketingTalkMemory();
-    const ruler = seat("ruler", "opus", ["It stays held.", "Cut the line."]);
+    const ruler = seat("ruler", "opus", [HELD,
+      '{"stands":false,"words":"Cut the line."}']);
     const d = deps(Array.from({ length: 4 }, () => failing("a")),
       { talks, ruler });
     d.writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
@@ -90,12 +95,15 @@ describe("a no to the gate's ruling", () => {
       return ask(task);
     };
     await run(d);
-    expect(ruler.asked).toHaveLength(2);
+    // two on the first version, one on the version sent back
+    expect(ruler.asked).toHaveLength(3);
     expect(ruler.asked[1]).toContain("The line still reads badly.");
     const t = (await talks.get("t:editor"))!;
     expect(t.state).toBe("confirmed");
-    // the text stayed held, and that is on record as what was done
+    // it went back once, in the writer's words; the last ruling is owed
     expect(t.stands).toBe(false);
-    expect(t.acted).toBeDefined();
+    expect(marketingTalkDue(t)).toBe(true);
+    expect(d.writer.asked.some((x) =>
+      x.includes("creative director has ruled"))).toBe(true);
   });
 });

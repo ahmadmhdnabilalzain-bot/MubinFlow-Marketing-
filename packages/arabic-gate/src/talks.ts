@@ -3,12 +3,15 @@
 // rewrite answer it;
 // only that reader's next verdict confirms it. The third refusal, or a
 // text given up on, goes to the creative director, whose ruling both
-// sides confirm. A held text stays held: a ruling never approves it.
+// sides confirm. A ruling that the text stands lifts that reader's
+// refusal; one that it does not is acted on by the writer, in its own
+// words with the new version. Code files no act.
 import {
-  marketingTalkActed, marketingTalkForced, marketingTalkHeld,
+  marketingTalkActed, marketingTalkDue, marketingTalkForced,
+  marketingTalkHeld,
   marketingTalkMemory, marketingTalkMended,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
-  type MarketingTalkShelf,
+  type MarketingTalkRuling, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
 import { parseReceipt, receiptTask } from "./protocol";
@@ -40,10 +43,22 @@ export class ArabicTalks {
     return marketingTalkHeld(await this.all());
   }
 
-  /** The writer's own words with its rewrite, to every open talk. */
+  /** What the rulings that wait for the writer say; "" where none do. */
+  async owed(): Promise<string> {
+    return (await this.all()).filter(marketingTalkDue)
+      .map((t) => t.turns!.filter((x) => x.kind === "ruling").at(-1)!.text)
+      .join(" ");
+  }
+
+  /** The writer's own words with its rewrite, to every open talk, and
+   * as its act on every ruling that waits for one. */
   async answer(words: string) {
     for (const t of await this.all()) {
-      if (t.state === "open") {
+      if (marketingTalkDue(t)) {
+        const m = marketingTalkActed(t, { words }, this.now());
+        if (!m.ok) throw new Error(m.why);
+        await this.shelf.put(m.talk);
+      } else if (t.state === "open") {
         await this.shelf.put(marketingTalkMended(t, words, this.now()));
       }
     }
@@ -60,26 +75,41 @@ export class ArabicTalks {
 
   /** At the end of a text given up on: what is open goes up, is ruled
    * and both sides say they have it. Without the ruler's seat, the
-   * talks stay open, by name. */
+   * talks stay open, by name. Gives the readers ruled against. */
   async finish(seats: { editor: MarketingSeat; second: MarketingSeat;
-    writer: MarketingSeat; ruler?: MarketingSeat }) {
+    writer: MarketingSeat; ruler?: MarketingSeat }): Promise<ArabicRole[]> {
     const { ruler } = seats;
-    if (ruler === undefined) return;
+    const lifted: ArabicRole[] = [];
+    if (ruler === undefined) return lifted;
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
-      const seat = t.id.endsWith(":second") ? seats.second : seats.editor;
+      const role = t.id.endsWith(":second") ? "second" : "editor";
       const up = await marketingTalkUp(marketingTalkForced(t), {
-        // the text is held whatever is said: the ruling never stands
-        rule: async (u) => ({ stands: false, words: await ruler.ask(
-          "A reader and the writer did not agree. The text stays held. Say "
-          + "what happens next to it, in two sentences. Their talk, as "
-          + `data:\n${turnsOf(u)}`) }),
+        rule: async (u) => rulingOf(await ruler.ask(
+          `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
         have: async (who, u) => parseReceipt(await (who === WRITER
-          ? seats.writer : seat).ask(receiptTask(u.answer!))),
+          ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
       }, this.now, (x) => this.shelf.put(x));
-      const out = marketingTalkActed(up,
-        { event: "the held text stays out of what goes out" }, this.now());
-      await this.shelf.put(out.ok ? out.talk : up);
+      await this.shelf.put(up);
+      if (up.state === "confirmed" && up.stands === true) lifted.push(role);
     }
+    return lifted;
+  }
+}
+
+const RULE = "A reader and the writer did not agree on a text. Rule. "
+  + "Reply with one JSON object only: {\"stands\": true or false, "
+  + "\"words\": \"your ruling, two sentences\"}. stands true: the text "
+  + "goes on as it is. stands false: the writer changes it as you say.";
+
+/** The ruling as the seat gave it. Without the flag the engine reads it
+ * as no ruling, asks once more, and holds. */
+function rulingOf(text: string): MarketingTalkRuling {
+  try {
+    const j = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
+      MarketingTalkRuling;
+    return { stands: j.stands, words: String(j.words ?? "") };
+  } catch {
+    return { words: text } as MarketingTalkRuling;
   }
 }

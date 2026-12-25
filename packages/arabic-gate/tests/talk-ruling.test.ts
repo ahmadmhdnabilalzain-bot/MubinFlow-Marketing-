@@ -1,0 +1,79 @@
+// The ruler's answer on a text a reader will not pass: it stands and
+// goes on, or it goes back to the writer. Code files no act.
+import { describe, expect, it } from "vitest";
+import {
+  marketingTalkDue, marketingTalkMemory,
+} from "@payroll/engine/marketing";
+import { marketingArabicApproved, type MarketingApprovalDeps }
+  from "../src/approve";
+import { marketingArabicRecordProblems } from "../src/record";
+import { CLEAN, failing, LINES, PASS, rewrite, seat } from "./kit";
+
+// a record keeps its times in UTC
+const NOW = () => "2026-12-25T09:00:00.000Z";
+
+const FIXED = "سجّل الدخول إلى حسابك.";
+const ruled = (stands: boolean) =>
+  JSON.stringify({ stands, words: stands ? "It reads well enough."
+    : "Say it in plain words." });
+const fails = Array.from({ length: 4 }, () => failing("a"));
+function deps(stands: boolean, more: Partial<MarketingApprovalDeps> = {}) {
+  return { editor: seat("arabic-editor", "sonnet", fails),
+    second: seat("second", "opus", [PASS]),
+    writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
+    ruler: seat("ruler", "opus", [ruled(stands)]),
+    talks: marketingTalkMemory(), runTools: async () => CLEAN, now: NOW,
+    ...more };
+}
+const run = (d: MarketingApprovalDeps) =>
+  marketingArabicApproved({ subject: "t", lines: LINES }, d);
+
+describe("a ruling that the text stands", () => {
+  it("lets it go on, read by the other reader, with a record that "
+    + "passes", async () => {
+    const d = deps(true);
+    const r = await run(d);
+    expect(r.approved).toBe(true);
+    expect(d.second.asked).toHaveLength(1);
+    expect(r.record.rounds).toHaveLength(4);
+    expect(await d.talks.get("t:editor"))
+      .toMatchObject({ state: "confirmed", stands: true });
+    expect(marketingArabicRecordProblems(r.record, r.lines)).toEqual([]);
+  });
+  it("lifts no checker's finding the reader did not clear", async () => {
+    const found = CLEAN.map((t, i) => i ? t : { ...t, findings: [{
+      tool: t.tool, line: "a", excerpt: "x", message: "misspelt" }] });
+    const r = await run(deps(true, { runTools: async () => found as never }));
+    expect(r.approved).toBe(false);
+  });
+});
+
+describe("a ruling that the text does not stand", () => {
+  it("sends it back, and files the writer's words as the act",
+    async () => {
+      const d = deps(false);
+      d.editor = seat("arabic-editor", "sonnet", [...fails, PASS]);
+      const r = await run(d);
+      expect(d.writer.asked.some((t) => t.includes("Say it in plain words.")
+        && t.includes("LINE"))).toBe(true);
+      expect(r.approved).toBe(true);
+      expect(marketingArabicRecordProblems(r.record, r.lines)).toEqual([]);
+      const t = (await d.talks.get("t:editor"))!;
+      expect(marketingTalkDue(t)).toBe(false);
+      expect(t.turns!.at(-1)).toMatchObject({ kind: "answer",
+        by: "copywriter" });
+    });
+  it("holds it, the act still owed, where the writer says nothing",
+    async () => {
+      const d = deps(false);
+      let n = 0;
+      const ask = d.writer.ask;
+      d.writer.ask = async (task) => task.startsWith("The ruling on")
+        || (n += 1) < 4 ? ask(task) : `LINE a: ${FIXED}`;
+      const r = await run(d);
+      expect(r.approved).toBe(false);
+      const t = (await d.talks.get("t:editor"))!;
+      expect(marketingTalkDue(t)).toBe(true);
+      expect(t.turns!.map((x) => x.text).join()).not.toContain("stays out");
+    });
+});
