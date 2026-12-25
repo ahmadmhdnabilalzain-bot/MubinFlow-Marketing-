@@ -607,17 +607,17 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"hddd200e886",
+   "hash":"ha1f9fec032",
    "tags":[
-   "needs","work","never","file","show","openly","real","answers"
+   "needs","work","never","file","show","client","openly","real"
   ],"sections":[
    [1,1,"What this order needs: the method"],
    [8,2,"1. Work backwards to the needs"],
    [35,2,"2. Look before you ask"],
    [41,2,"3. Ask the fewest, most telling questions"],
    [52,2,"4. React"],
-   [77,2,"5. Real material"],
-   [98,2,"6. When you may stop"]
+   [78,2,"5. Real material"],
+   [99,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
@@ -1298,7 +1298,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"h5899043276",
+   "hash":"h8d55990acc",
    "tags":[
    "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
@@ -1306,12 +1306,12 @@
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [11,2,"Steps"],
-   [32,2,"Decision points"],
-   [39,2,"Quality gate"],
-   [43,2,"Output"],
-   [47,2,"Failure modes"],
-   [50,2,"Effort"],
-   [53,2,"Choosing"]
+   [34,2,"Decision points"],
+   [41,2,"Quality gate"],
+   [45,2,"Output"],
+   [49,2,"Failure modes"],
+   [52,2,"Effort"],
+   [55,2,"Choosing"]
   ]},
   {"file":
    "platform-setup-and-audit.md",
