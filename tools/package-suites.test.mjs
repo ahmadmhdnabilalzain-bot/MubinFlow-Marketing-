@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import { COVERED, measured, shardsOf, uncovered }
   from './package-suites.mjs';
 
@@ -17,6 +18,8 @@ const LIMIT = Number(/timeout-minutes: (\d+)/.exec(job)[1]);
 /** pnpm's own word for what the workspace holds. */
 const withTests = () => JSON.parse(execFileSync('pnpm',
   ['-r', 'list', '--depth', '-1', '--json'], { encoding: 'utf8' }))
+  // the root is the whole repository, not a package of the workspace
+  .filter((p) => path.resolve(p.path) !== process.cwd())
   .filter((p) => JSON.parse(fs.readFileSync(`${p.path}/package.json`,
     'utf8')).scripts?.test).map((p) => p.name).sort();
 
@@ -37,11 +40,18 @@ test('planted: a package never measured still lands in a shard', () => {
 test('the job runs every shard it declares, under its time limit', () => {
   assert.ok(job.includes(`\${{ matrix.shard }}/${COUNT}`));
   assert.ok(LIMIT <= 25);
-  // the measured tests take at most half the limit: set-up and a slower
-  // runner take the rest
-  for (const s of shardsOf(uncovered(), measured(), COUNT)) {
-    assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
+});
+
+test('measured: the tests of a shard take at most half its limit; not '
+  + 'measured: the shards are even by number', () => {
+  const seconds = measured();
+  const shards = shardsOf(uncovered(), seconds, COUNT);
+  if (Object.keys(seconds).length === 0) {
+    const sizes = shards.map((s) => s.names.length);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `${sizes}`);
+    return;
   }
+  for (const s of shards) assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
 });
 
 test('the jobs named as covering still run what they cover', () => {

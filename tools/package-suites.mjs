@@ -39,8 +39,41 @@ export function uncovered(root = ROOT) {
   }).sort();
 }
 
-export const measured = (root = ROOT) =>
-  json(path.join(root, "tools/package-suites-seconds.json")).seconds;
+/** Measured seconds by package, once a run has given them; until then
+ * none, and the shards are even by number of packages. */
+export function measured(root = ROOT) {
+  const f = path.join(root, "tools/package-suites-seconds.json");
+  return fs.existsSync(f) ? json(f).seconds : {};
+}
+
+/** One package's own test script: passed, failed or timed out. */
+function runOne(name) {
+  const t = Date.now();
+  const r = spawnSync("pnpm", [`--filter=${name}`, "test"],
+    { stdio: "inherit", timeout: 12 * 60_000 });
+  const result = r.error?.code === "ETIMEDOUT" ? "TIMED OUT"
+    : r.status === 0 ? "passed" : "FAILED";
+  return { name, result, seconds: Math.round((Date.now() - t) / 1000) };
+}
+
+/** Each result as it comes, so a shard cut short still shows them. */
+function runAll(names) {
+  const file = process.env.GITHUB_STEP_SUMMARY;
+  const say = (line) => {
+    console.log(line);
+    if (file) fs.appendFileSync(file, `${line}\n`);
+  };
+  say("| package | result | seconds |\n|---|---|---|");
+  const done = names.map((name) => {
+    const d = runOne(name);
+    say(`| ${d.name} | ${d.result} | ${d.seconds} |`);
+    return d;
+  });
+  const bad = done.filter((d) => d.result !== "passed");
+  console.log(`\n${done.length - bad.length} passed, ${bad.length} not:`);
+  for (const d of bad) console.log(`RED ${d.name} ${d.result}`);
+  return bad.length ? 1 : 0;
+}
 
 /** `n` shards: longest first, each into the lightest so far. */
 export function shardsOf(names, seconds, n) {
@@ -64,9 +97,5 @@ if (process.argv[1]
   const { names, total } = shardsOf(uncovered(), measured(), n)[i - 1];
   console.log(`shard ${i}/${n}: ${names.length} packages, about ${total} s`);
   if (process.argv.includes("--list")) console.log(names.join("\n"));
-  else {
-    const r = spawnSync("pnpm", ["--no-bail", "--workspace-concurrency=1",
-      ...names.map((x) => `--filter=${x}`), "test"], { stdio: "inherit" });
-    process.exit(r.status ?? 1);
-  }
+  else process.exit(runAll(names));
 }
