@@ -1,0 +1,22 @@
+// Runs the real loop (generate) for the loop-review channel.
+import assert from 'node:assert/strict';
+import { generate } from '../lib/gen-loop.mjs';
+import { recordProblems } from '../lib/gen-loop-record.mjs';
+import { config, fakeModel, fakeRender, job }
+  from '../lib/gen-loop-testkit.mjs';
+
+const run = (over) => generate(job(), { config: config(false),
+  model: fakeModel(over), render: fakeRender() });
+const verdict = (settled) => () => JSON.stringify({ settled,
+  words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });
+
+export default async function probe() {
+  const lost = () => { throw new Error('the reviewer run failed'); };
+  await assert.rejects(run({ confirm: lost }), /reviewer run failed/);
+  const good = await run({ confirm: verdict(true) });
+  const open = { ...good.record, talks: good.record.talks.map((t) =>
+    ({ ...t, state: 'answered' })) };
+  const never = await run({ confirm: verdict(false) });
+  return { block: recordProblems(open, good.content),
+    confirmed: good.record.talks[0], third: never.record.talks[0] };
+}

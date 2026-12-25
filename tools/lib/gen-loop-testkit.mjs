@@ -38,6 +38,10 @@ export function fakeModel(over = {}, log = []) {
       ({ segment: s.id, reason: "read" })) }),
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }),
+    confirm: () => JSON.stringify({ settled: true, words: "Taken." }),
+    rule: () => "Keep draft v2.",
+    have: () => "I have the ruling.",
+    ack: () => "I have the ruling.",
     ...over };
   return async (c) => {
     log.push(c);

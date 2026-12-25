@@ -87,7 +87,7 @@ finished task is never a confirmation.
 
 ## First, the list
 
-Before building, write `org/agent-talks.json`: every channel by which one
+Before building, write `org/talk-channels.json`: every channel by which one
 agent reaches another, in the app and under `tools/`, with its opener,
 its answerer, where it is confirmed and the gate that holds it. A test
 reads the code for the calls that create a task for another agent or pass
