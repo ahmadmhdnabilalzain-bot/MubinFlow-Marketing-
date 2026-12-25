@@ -111,11 +111,11 @@ Was: Live run: hosting, adjustments and live deploy (4lo)
 live-run.md, live-run.ts, planted-faults.md
 
 ## lab/w-hx-a
-12 files, 0.9 MB.
+11 files, 0.9 MB.
 Was: w-hx-a: HorizonX sounds and first-half non-sound /explore items
-README.md, build-catalogue.mjs, capture-all.sh, explore-a.txt,
-explore-full-sorted.txt, measure.mjs, nonsound-list.txt, probe.cjs,
-probe2.cjs, run-2026-12-17.txt, sitemap-sounds.txt, study.mjs
+README.md, capture-all.sh, explore-a.txt, explore-full-sorted.txt,
+measure.mjs, nonsound-list.txt, probe.cjs, probe2.cjs, run-2026-12-17.txt,
+sitemap-sounds.txt, study.mjs
 
 ## lab/w-hx-b
 11 files, 0.0 MB.

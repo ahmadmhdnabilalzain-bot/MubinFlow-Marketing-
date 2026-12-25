@@ -72,9 +72,13 @@ const DOTS = /^\.{1,2}(\/\.{1,2})*$/;
 const VAGUE = (v) => v.includes('*') && !v.includes('/')
   && !/\.\w+$/.test(v);
 
+/** A script's own local server: the path is from the repository root. */
+const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:[^/]*)?\//;
+
 /** What a path or pattern names: files, or one folder. */
 export function resolvePath(repo, from, value) {
-  const clean = value.replace(/\/+$/, '').replace(/[?#].*$/, '');
+  const clean = value.replace(LOCAL, '').replace(/\/+$/, '')
+    .replace(/[?#].*$/, '');
   if (!clean || clean.length > 200 || DOTS.test(clean)) return {};
   for (const base of basesOf(repo, from, clean)) {
     if (base.startsWith('..')) continue;
@@ -86,7 +90,8 @@ export function resolvePath(repo, from, value) {
       if (hits.length && hits.length <= WIDE) {
         const weak = /\/\*+$/.test(base) || BARE.test(clean)
           || VAGUE(clean);
-        return weak ? { loose: hits } : { files: hits };
+        return weak ? { loose: hits, vague: VAGUE(clean) }
+          : { files: hits };
       }
     } else if (repo.files.has(base)) return { files: [base] };
     else if (repo.dirs.has(base) && base.includes('/')) {

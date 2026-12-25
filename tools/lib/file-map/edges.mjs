@@ -56,7 +56,8 @@ function named(repo, from, values, strength, out) {
     const hit = resolvePath(repo, from, value);
     for (const to of hit.files ?? []) out.push({ to, strength });
     for (const to of hit.loose ?? []) {
-      out.push({ to, strength: Math.max(strength, FOLDER), loose: true });
+      out.push({ to, strength: Math.max(strength, FOLDER), loose: true,
+        vague: hit.vague });
     }
     if (!hit.folder) continue;
     const given = guide && hit.folder.startsWith('skills/');

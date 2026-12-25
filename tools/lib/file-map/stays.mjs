@@ -3,6 +3,7 @@
 import { isTest } from './edges.mjs';
 
 const NOTICE = /(^|\/)[^/]*(LICEN[CS]E|NOTICE|VENDOR|COPYING|THIRD.?PARTY)/i;
+const CODE = /\.(ts|tsx|mts|mjs|cjs|jsx?)$/;
 const PACKAGE = /^packages\/[^/]+\//;
 const CHECK = /(^|\/)(fixtures?|testkit|test-kit)[./-]/;
 
@@ -18,8 +19,16 @@ const about = (repo, edges, list, p) => {
   return edges(p).out.some((e) => e.code && list.has(e.to));
 };
 
+/** What a short template such as "p*" may name: never listed. */
+function vaguely(repo, edges, list) {
+  for (const p of repo.paths.filter((x) => CODE.test(x) && !list.has(x))) {
+    for (const e of edges(p).out) if (e.vague) list.delete(e.to);
+  }
+}
+
 export function deletionList(repo, edges, unused, rules) {
   const list = new Set(unused.filter((p) => goes(p, rules)));
+  vaguely(repo, edges, list);
   for (let size = -1; size !== list.size;) {
     size = list.size;
     for (const p of list) {

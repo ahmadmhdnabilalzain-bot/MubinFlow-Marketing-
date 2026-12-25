@@ -1,6 +1,7 @@
 // Which written paths name a file, and how what is left is reported.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { deletionList } from './lib/file-map/stays.mjs';
 import { doubtPage } from './lib/file-map/report.mjs';
 import { repoOf } from './lib/file-map/repo.mjs';
 import { mapOf } from './lib/file-map/walk.mjs';
@@ -64,4 +65,22 @@ test('a short template with no folder or ending uses no file', () => {
 test('a template with an ending still names its files', () => {
   const m = run({ 'src/main.ts': 'load(`p-${n}.ts`);', 'src/p-a.ts': '' });
   assert.equal(tier(m, 'src/p-a.ts'), 'direct');
+});
+
+test('what a vague template may name is never on the deletion list', () => {
+  const files = { 'src/main.ts': 'const id = `p${n}`;',
+    'src/planted.ts': '', 'src/other.ts': '' };
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  const map = mapOf(repo, [{ part: 'app', files: ['src/main.ts'] }], {});
+  const list = deletionList(repo, map.edges,
+    ['src/other.ts', 'src/planted.ts'],
+    { goes: [''], stays: [], proven: {} });
+  assert.deepEqual([...list], ['src/other.ts']);
+});
+
+test('a page opened through a local server is named by its path', () => {
+  const m = run({ 'src/main.ts':
+    'go(`http://127.0.0.1:${port}/src/view/page.html?x=1`);',
+  'src/view/page.html': '' });
+  assert.equal(tier(m, 'src/view/page.html'), 'direct');
 });

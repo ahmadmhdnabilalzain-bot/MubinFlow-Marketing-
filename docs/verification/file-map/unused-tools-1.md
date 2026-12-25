@@ -1,212 +1,25 @@
 # Unused: tools (1)
 
 ## tools
-540 files, 2.6 MB.
-Was: Before release a known gap never ships (LEDGER 4zl, 4zn, 4zo): a call
-actions-sites.test.mjs, actions-unread.mjs, app-lessons-once.test.mjs,
-approval-maker-words.test.mjs, approve-elsewhere.test.mjs,
-arabic-bypass.test.mjs, arabic-extract-groups.mjs,
-arabic-extract-groups.test.mjs, arabic-queue.mjs,
-arabic-site-samples.test.mjs, arabic-site-words.test.mjs,
-arabic-writer-gate.test.mjs, audit-branch-delete.test.mjs,
-audit-finish-font-notes.test.mjs, audit-finish-nested-test.test.mjs,
-audit-finish-social-script.test.mjs, audit-logo-adjust.test.mjs,
-audit-pool-exam.test.mjs, audit-read.mjs, audit-read.test.mjs,
-audit-social-rehearsal.test.mjs, audit-social-resume.test.mjs, bar-test.mjs,
-bar-test.test.mjs, branch-delete-integration.test.mjs, branch-delete.mjs,
-branch-delete.test.mjs, brand-rivals.test.mjs, briefing-gate.test.mjs,
-build-agents.test.mjs, build-vitals.test.mjs, camera-craft.test.mjs,
-capacity.test.mjs, captions-live.mjs, captions-wiring.test.mjs,
-card-bans-run.mjs, cards-drop-talk.test.mjs, category-certificate.mjs,
-category-certificate.test.mjs, cd-judge.mjs, cd-judge.test.mjs,
-chat-record.mjs, chat-record.test.mjs, check-handover-fresh.mjs,
-check-handover-fresh.test.mjs, check-negative-tests.mjs,
-check-negative-tests.test.mjs, check-practice-round.mjs,
-check-seo-rivals.mjs, check-ui-bans-more.test.mjs, claude-only.test.mjs,
-clean-pool-finder.mjs, clean-pool-finder.test.mjs, clean-pool-pictures.mjs,
-clean-pool-pictures.test.mjs, clean-pool-rows.test.mjs,
-clean-pool-sheets.mjs, clean-pool-sheets.test.mjs, client-ai-word.test.mjs,
-client-benchmarks.mjs, client-docs.test.mjs, client-profile.mjs,
-client-profile.test.mjs, client-strings.test.mjs, client-wording.mjs,
-client-wording.test.mjs, code-backgrounds-lines.test.mjs, collect-talks.mjs,
-comment-wishes.test.mjs, concept-bar-talk.test.mjs, concept-gates.test.mjs,
-concept-preview-flow.test.mjs, concept-preview-run.test.mjs,
-concepts-written.test.mjs, contra-live.mjs, contra-pool.test.mjs,
-cost-watch.mjs, cost-watch.test.mjs, count-talk-calls.mjs,
-craft-cgi-vfx-dry-run.mjs, craft-cgi-vfx-questions.mjs,
-craft-cgi-vfx-retrieval.test.mjs, craft-dry-run.mjs, craft-lines.test.mjs,
-craft-motion-proof.mjs, craft-sound-dry-run.mjs, cursor-library.test.mjs,
-cursors-beat.mjs, cursors-rows.mjs, debt-w1.test.mjs, delivery-cli.test.mjs,
-document-read.test.mjs, domain-connect.mjs, domain-connect.test.mjs,
-door-ab.mjs, door-ab.test.mjs, door-split.mjs, door-split.test.mjs,
-drop-concepts.mjs, drop-concepts.test.mjs, effects-beat.mjs,
-effects-beat.test.mjs, effects-demos.mjs, effects-imagery-judge.mjs,
-effects-imagery-sheets.mjs, effects-imagery.test.mjs, effects-measure.mjs,
-effects-shoot.test.mjs, element-guidelines.test.mjs, element-library.mjs,
-element-library.test.mjs, endless-loops.test.mjs, exam-floors.mjs,
-exam-repeats.test.mjs, fal-proof.mjs, fal-proof.test.mjs,
-family-suite.test.mjs, file-map-deletion.mjs, file-map-deletion.test.mjs,
-film-bed-duck.test.mjs, film-bed-measure.test.mjs, film-bed.test.mjs,
-film-long-proof.mjs, film-watch-hold.test.mjs, find-gone.mjs,
-five-services.test.mjs, floor-added.test.mjs, floor-all.mjs,
-floor-median.test.mjs, floor-runs.test.mjs, floor-social.mjs,
-floor-social.test.mjs, floors-doc.test.mjs, floors.test.mjs,
-flow-map.test.mjs, gate-rules-card.test.mjs, gateway-token-repair.test.mjs,
-gateway-token.mjs, gen-loop-scan.test.mjs, gen-loop-session-scenario.mjs,
-gen-models.test.mjs, genfilm-assemble-proof.mjs, genfilm-proof-b.mjs,
-genfilm-sound-proof.mjs, gpu-capture.test.mjs, guide-gaps.mjs,
-health-while-checking.mjs, horizonx-catalogue.test.mjs,
-horizonx-matrix.test.mjs, horizonx-study-a.test.mjs,
-host-smoke-passage.test.mjs, host-smoke.mjs, hx-blank.mjs,
-intake-stages.test.mjs, interaction-review.mjs, interface-beat.mjs,
-interface-beat.test.mjs, interface-rows.mjs, invoice-hold.test.mjs,
-journeys-run.mjs, judge-seat.test.mjs, judging-hold.test.mjs,
-landed-blender-mastery.test.mjs, landed-creative-director.test.mjs,
-landed-f3.test.mjs, landed-ffmpeg.test.mjs, landed-g11.test.mjs,
-landed-g3.test.mjs, landed-g7.test.mjs, landed-g9.test.mjs,
-landed-h7.test.mjs, landed-j5.test.mjs, landed-l2.test.mjs,
-landed-l3.test.mjs, landed-l4.test.mjs, landed-l6.test.mjs,
-landed-l7.test.mjs, landed-l9.test.mjs, landed-m10.test.mjs,
-landed-m14.test.mjs, landed-m17.test.mjs, landed-m3.test.mjs,
-landed-m6.test.mjs, landed-m9.test.mjs,
-landed-marketing-strategist.test.mjs, landed-sound-design.test.mjs,
-launch-run.mjs, lead-edit-guard.mjs, lead-made.test.mjs,
+52 files, 0.2 MB.
+Was: Connect a client's domain with one link (LEDGER 4mb). Read-only: no
+domain-connect.mjs, domain-connect.test.mjs, door-ab.mjs, door-ab.test.mjs,
+door-split.mjs, door-split.test.mjs, drop-concepts.mjs,
+drop-concepts.test.mjs, effects-demos.mjs, effects-imagery-sheets.mjs,
+effects-measure.mjs, element-guidelines.test.mjs, element-library.mjs,
+element-library.test.mjs, fal-proof.mjs, fal-proof.test.mjs,
+file-map-deletion.mjs, file-map-deletion.test.mjs, film-long-proof.mjs,
+find-gone.mjs, floor-social.mjs, floor-social.test.mjs,
+gateway-token-repair.test.mjs, gateway-token.mjs,
+gen-loop-session-scenario.mjs, genfilm-assemble-proof.mjs,
+genfilm-proof-b.mjs, genfilm-sound-proof.mjs, guide-gaps.mjs,
+journeys-run.mjs, launch-run.mjs, lead-made.test.mjs,
 lead-types-reach.test.mjs, leaders.mjs, leaders.test.mjs,
-lean-door.test.mjs, ledger-replaced.test.mjs, lessons-export.mjs,
-lessons-export.test.mjs, lettering-routes.test.mjs, library-door.test.mjs,
-library-parity.test.mjs, line-audit.mjs, line-audit.test.mjs,
-live-gather.test.mjs, live-mark.test.mjs, live-run.mjs, live-run.test.mjs,
-load-run.mjs, logo-bans-b.test.mjs, logo-bans-run.mjs, logo-beat.mjs,
-logo-beat.test.mjs, logo-host-makers.test.mjs, logo-kit-files.test.mjs,
-logo-kit-marks.mjs, logo-kit-marks.test.mjs, logo-kit.test.mjs,
-logo-live-run.mjs, logo-live-run.test.mjs, logo-more-gates.test.mjs,
-logo-pantone.test.mjs, logo-pay.test.mjs, logo-remake.mjs,
-logo-rounds.test.mjs, logo-routes.test.mjs, logo-rows.mjs,
-logo-rows.test.mjs, logo-symbol-ports.test.mjs,
-logo-symbol-redesign.test.mjs, logo-symbol-rivals.test.mjs,
-logo-symbol.test.mjs, loop-roads.test.mjs, make-concept-budget.test.mjs,
-make-concept-council-rule.test.mjs, make-concept-review.test.mjs,
-make-concept-wire.test.mjs, make-concept.test.mjs, make-hand-over.test.mjs,
-maker-guidelines.test.mjs, meaning-check-scenario.mjs,
-meaning-check.test.mjs, mistakes-of-agents.test.mjs, mockup-beat.mjs,
-mockup-beat.test.mjs, motion-true-rate.test.mjs, named-calls.test.mjs,
-nb3-request-sheets.mjs, no-aceternity.test.mjs, no-drawn-objects.test.mjs,
-no-drawn-pieces.test.mjs, no-email-marketing.test.mjs, no-hosting-scan.mjs,
-no-hosting.test.mjs, no-person-waits.test.mjs, no-small-limits.test.mjs,
-note-overlap-wiring.test.mjs, note-overlap.test.mjs, one-model.test.mjs,
-option-keep.test.mjs, order-amend.test.mjs, order-consistency.test.mjs,
-order-context.test.mjs, order-sector.test.mjs, order-timing.mjs,
-order-timing.test.mjs, order-wiring.test.mjs, org-23.test.mjs,
-own-demo-screens.mjs, own-demo-story.mjs, own-site-owner-director.test.mjs,
-owner-noes-backgrounds.test.mjs, owner-noes-doors.test.mjs,
-owner-noes-drawn.test.mjs, owner-noes-product.test.mjs, owner-show.mjs,
-pacing-store-dry-run.mjs, pack-beat.mjs, pack-beat.test.mjs,
-pack-mentions.test.mjs, packs-match-rules.test.mjs, pages-gone.mjs,
-pair-talk-ruled.test.mjs, parked-journeys.test.mjs, period-model-allow.mjs,
-period-model-packs.test.mjs, period-model-scan.mjs,
-period-watch-dry-run.mjs, pick-host.mjs, pick-host.test.mjs,
-picture-file.test.mjs, picture-fit.test.mjs, pool-exam-fix.test.mjs,
-pool-exam-spend.test.mjs, pool-exam.test.mjs, pool-fix-web.test.mjs,
-pool-proof.test.mjs, pool-reach-recipes.test.mjs, pool-reach.test.mjs,
-pool-retrieve.test.mjs, practical-tests.test.mjs,
-prompt-door-make-scenario.mjs, prompt-door-scenario.mjs,
-prompt-pair-scenario.mjs, prompt-set.mjs, prompt-set.test.mjs, props-3d.mjs,
-props-3d.test.mjs, props-judge.mjs, props-judge.test.mjs, props-rows.mjs,
-props-spec.mjs, py-deploy.test.mjs, real-addresses.test.mjs,
-reference-consumers.test.mjs, reference-index.test.mjs, reframe-proof.mjs,
-reframe.test.mjs, release-roads.test.mjs, render-concepts-written.mjs,
-result-lessons-dry-run.mjs, result-lessons.test.mjs, retrieval-score.mjs,
-review-arabic-gate.test.mjs, review-briefing-count.test.mjs,
-review-clean-pool-tools.test.mjs, review-expand.test.mjs,
-review-film-parts.test.mjs, review-film-sound.test.mjs,
-review-film.test.mjs, review-fix-1.test.mjs, review-org-23.test.mjs,
-review-own-site-4.test.mjs, review-pool-proof.test.mjs,
-review-reframe.test.mjs, review-site-docs-3.test.mjs,
-review-site-motion.test.mjs, review-site-screen.test.mjs,
-review-talks-field.test.mjs, review-talks-oneway.test.mjs,
-review-talks-own-words.test.mjs, review-talks-seat.test.mjs,
-review-video-sources.test.mjs, review-web-mark.test.mjs,
-review-wire-green.test.mjs, rich-media-record.test.mjs, rival-gaps-seed.mjs,
-rule-hunt-words-find.mjs, rule-hunt-words.test.mjs, rule-net.mjs,
-rule-reach.mjs, rule-reach.test.mjs, rules-prompt-words.test.mjs,
-rules-register.test.mjs, rules-u03b.test.mjs, rules-u05.test.mjs,
-rules-u08.test.mjs, rules-u08b.test.mjs, ruling-field-repair.test.mjs,
-run-lease-whole.test.mjs, run-probe.mjs, scenes-3d.mjs, scenes-3d.test.mjs,
-scenes-judge.mjs, scheduler-scenario.mjs, scope-alert-run.mjs,
-seat-sees-social-live.mjs, seat-sees-website-live.mjs, seat-sees.test.mjs,
-sector-bar-actions.test.mjs, seen-piece.test.mjs, senior-bar.test.mjs,
-seo-geo-all.test.mjs, seo-geo-gates.test.mjs, seo-rivals.test.mjs,
-settled-lines.test.mjs, shaders-beat.mjs, shaders-beat.test.mjs,
-sheets-seen.mjs, sheets-seen.test.mjs, site-bar-check.mjs,
-site-bar-check.test.mjs, site-basics-robots.test.mjs, site-basics.mjs,
-site-basics.test.mjs, site-build-gate.test.mjs, site-build-media.test.mjs,
-site-build-rounds.test.mjs, site-build-unseen-good.test.mjs,
-site-build-wave1.test.mjs, site-copy-arabic-first.test.mjs,
-site-copy-arabic-rest.test.mjs, site-copy-rulings.test.mjs,
-site-docs-source.test.mjs, site-field-repair.mjs,
-site-field-repair.test.mjs, site-launch-scenario.mjs, site-launch.mjs,
-site-launch.test.mjs, site-layer.test.mjs, site-overflow.test.mjs,
-site-provenance-kit.mjs, site-provenance.test.mjs, site-remake.test.mjs,
-site-return-arabic.test.mjs, site-ruled-clock.test.mjs,
-site-ruled-late.test.mjs, site-ruled-rows.test.mjs, site-ruled.test.mjs,
-site-single-language.test.mjs, site-study-pass.mjs,
-site-study-pass.test.mjs, site-used-wrong.test.mjs,
-site-visit-figures.test.mjs, site-visit-machine.test.mjs,
-site-visit-record.test.mjs, site-visit-review.test.mjs,
-site-visit-robots.test.mjs, site-visit-safe.test.mjs,
-site-visit-safe3.test.mjs, site-visit-shelf.test.mjs, site-visit.mjs,
-site-visit.test.mjs, smoke-web.mjs, smoothstep-edges.test.mjs,
-social-3d-live.mjs, social-briefing-ask.mjs, social-briefing-check.mjs,
-social-briefing-file.mjs, social-briefing-grade.mjs,
-social-briefing-prompts.mjs, social-briefing-run.mjs,
-social-briefing.test.mjs, social-buyer-fix.test.mjs,
-social-calendar-dry-run.mjs, social-calendar-shots.mjs,
-social-contrast.test.mjs, social-design-live.mjs, social-dialect.test.mjs,
-social-doors-live.mjs, social-film-board.mjs, social-film-live.mjs,
-social-film-script-talk.test.mjs, social-film-script.test.mjs,
-social-genfilm-open.test.mjs, social-genfilm-parts.test.mjs,
-social-genfilm-photos.test.mjs, social-genfilm-prepared.test.mjs,
-social-genfilm-review.test.mjs, social-genfilm-rules.test.mjs,
-social-genfilm-shape.test.mjs, social-genfilm-shots.test.mjs,
-social-guides.test.mjs, social-language-review.test.mjs,
-social-languages.test.mjs, social-loop.test.mjs, social-order-live.mjs,
-social-order-open.mjs, social-order-rehearsal.mjs,
-social-order-rehearsal.test.mjs, social-order-run.mjs,
-social-people-live.mjs, social-piece-faults.test.mjs,
-social-positioning.test.mjs, social-rivals.test.mjs,
-social-ruled-new-work.test.mjs, social-seat-live.mjs,
-social-study-agree.mjs, social-study-bakeoff.mjs, social-study-collect.mjs,
-social-study-ig.mjs, social-study-probe.mjs, social-study-read.mjs,
-social-study-tt.mjs, social-study.mjs, social-study.test.mjs,
-social-video-live.mjs, socpack-4un.test.mjs, sound-craft-plan.test.mjs,
-spend-rule.test.mjs, stage-blank.test.mjs, stand-in-ask.test.mjs,
-step-tools.mjs, step-tools.test.mjs, strategy-statements.mjs,
-strategy-statements.test.mjs, study-talk-ruled.test.mjs,
-talk-channels.test.mjs, talk-count.test.mjs, talk-fails-closed.test.mjs,
-talk-guard.test.mjs, talk-holds-d.test.mjs, talk-holds-doors.test.mjs,
-talk-maker.test.mjs, talk-ruled-consult.test.mjs, talk-ruled-loop.test.mjs,
-talk-ruled-makers.test.mjs, talk-rulings-makers.test.mjs,
-talk-words.test.mjs, templates-beat.mjs, templates-beat.test.mjs,
-texture-pack.mjs, texture-pack.test.mjs, ui-component-evidence.test.mjs,
-verdict-void-rows.mjs, verdict-void.test.mjs, video-acting-proof.mjs,
-viewed-answers.mjs, visual-floor.test.mjs, visual-probe.mjs,
-visual-recapture.mjs, visual-recapture.test.mjs, w-e2-scenario.mjs,
-w-e3-scenario.fixture.mjs, w-makers-live.mjs, walk-live.mjs,
-walkthrough.mjs, walkthrough.test.mjs, web-adapters-markup.test.mjs,
-web-adapters-proof.mjs, web-assemble-fx.test.mjs, web-b-adapters.test.mjs,
-web-blocks-live.mjs, web-blocks-probe.mjs, web-bundle-size.test.mjs,
-web-fx-behaviour.test.mjs, web-fx-browser.test.mjs, web-fx-piece.test.mjs,
-web-mark-3d.test.mjs, web-orders-live.mjs, web-page-words.test.mjs,
-web-pause-follows.test.mjs, web-pause-moves.test.mjs,
-web-reach-bake-live.mjs, web-rebuild-lab.mjs, web-rebuild.test.mjs,
-web-review-reach-mm.test.mjs, web-runtime-audit.test.mjs,
-web-scroll-block.test.mjs, web-section-blocks.test.mjs,
-web-section-claims.test.mjs, website-motion-maker.test.mjs, website-tick.mjs
-
-## tools/fixtures
-2 files, 0.0 MB.
-Was: Live scenario of the lifecycle loop (LEDGER 4ty, 4kg, 4ua): the real
-gen-loop-flow-scenario.mjs, make-host-pool-scenario.mjs
+lean-door.test.mjs, line-audit.mjs, line-audit.test.mjs, live-run.mjs,
+live-run.test.mjs, load-run.mjs, logo-bans-run.mjs, logo-kit-marks.mjs,
+logo-kit-marks.test.mjs, logo-live-run.mjs, logo-live-run.test.mjs,
+logo-remake.mjs, logo-rows.mjs, logo-rows.test.mjs, nb3-request-sheets.mjs,
+own-demo-screens.mjs, own-demo-story.mjs
 
 ## tools/lead
 16 files, 0.0 MB.
@@ -214,3 +27,99 @@ Was: Lead helpers
 finish.sh, fold.cjs, join.sh, made.mjs, offscreen.cjs, peek.sh, push.sh,
 regen.sh, replay.mjs, resolve.py, sheet.py, shot.cjs, types-reach.mjs,
 vitals.mjs, weigh.cjs, wide.cjs
+
+## tools/lib/asset-3d/props
+1 files, 0.0 MB.
+Was: Every builder of the prop library by name (one file per family).
+spec.json
+
+## tools/lib/asset-3d
+1 files, 0.0 MB.
+Was: Browser side of the renderer. Node drives it through window.mf*.
+viewer.mjs
+
+## tools/lib/scenes
+2 files, 0.0 MB.
+Was: Runs one scene of presets.mjs: renderer, camera path, frame loop.
+engine.mjs, player.html
+
+## tools/lib/texture
+1 files, 0.0 MB.
+Was: Worker thread: builds the materials it is given, one at a time.
+worker.mjs
+
+## tools/live
+13 files, 0.1 MB.
+Was: Live proof of the no-drawn-background rule: the real website build of
+code-backgrounds-proof.mjs, limits-proof.mjs, parity-cursor-block.mjs,
+parity-image-look.mjs, parity-mark-3d.mjs, parity-mockup-still.mjs,
+parity-particle-path.mjs, parity-relight-order.mjs, parity-scene-bind.mjs,
+parity-scroll-block.mjs, parity-shader-pointer.mjs, site-blocks-gates.mjs,
+site-blocks-shoot.mjs
+
+## tools/live/frame-rate
+2 files, 0.0 MB.
+Was: Live proof of rule 5ai on a running built page and on delivery: the
+pages.mjs, proof.mjs
+
+## tools/live/rival-every-client
+1 files, 0.0 MB.
+Was: The scripted run of the rival rule (LEDGER 4yj): three invented clients
+run.mjs
+
+## tools/live/web-adapters
+1 files, 0.0 MB.
+Was: Free proof of the stack layers (U9): one order page with a blur over
+stack-proof.mjs
+
+## tools/live/web-b-adapt
+2 files, 0.0 MB.
+Was: Live proof of W-WEB-ADAPT (LEDGER 4kg, 4vy): one stand-in UAE order
+live.mjs, prove.mjs
+
+## tools/live/web-blocks
+3 files, 0.0 MB.
+Was: Live adapters for the web-a blocks that mount on a page.
+adapters-web-a.ts, adapters-web-b.ts, page.ts
+
+## tools/live/web-gs-enums
+1 files, 0.0 MB.
+Was: Free proof of unit gs-web-enums (LEDGER 4kg): glyph columns, metal
+paint,
+prove.mjs
+
+## tools/live/web-media
+5 files, 0.0 MB.
+Was: Live proof of R2B-media (LEDGER 4kg, 4vy): one stand-in UAE order
+live.mjs, order.mjs, prove.mjs, smoke.mjs, stand-in.mjs
+
+## tools/live/web-parity-fx
+1 files, 0.0 MB.
+Was: Free proof of parity-marks-strike, parity-utils-keys and parity-paper-
+prove.mjs
+
+## tools/live/web-reach-stage
+1 files, 0.0 MB.
+Was: Live proof of the stage adapters (W-REACH-ADAPTERS, group stage):
+proof.mjs
+
+## tools/live/web-sections
+1 files, 0.0 MB.
+Was: The live proof of the section blocks: all of them on one page each in
+prove.mjs
+
+## tools/talk-probes
+43 files, 0.1 MB.
+Was: Runs the real approval for the approval-consult channel.
+approval-consult.mjs, approval-return.mjs, arabic-pass.mjs,
+build-compare.mjs, card-preview.mjs, cards-review.mjs, chat-reply.mjs,
+concept-edit.mjs, concept-judge.mjs, contact-check.mjs, copy-review.mjs,
+direction.mjs, document-sheet.mjs, film-bar.mjs, film-seats.mjs,
+guide-dropped.mjs, guide-research.mjs, interaction-score.mjs,
+interaction-trial.mjs, interface-beat.mjs, lettering-judge.mjs,
+loop-review.mjs, make-judge.mjs, make-return.mjs, media-review.mjs,
+module-review.mjs, open-talk.mjs, opening-note.mjs, page-review.mjs,
+pair-judge.mjs, people-judge.mjs, picture-judge.mjs, read-back.mjs,
+rule-read.mjs, screen-choice.mjs, second-read.mjs, site-legal.mjs,
+site-return.mjs, studies-choice.mjs, study-sheet.mjs, templates-beat.mjs,
+version-kit.mjs, wish-check.mjs

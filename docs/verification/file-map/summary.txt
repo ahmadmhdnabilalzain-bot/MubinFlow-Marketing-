@@ -32,7 +32,7 @@ lab/w-gap-templates: 0 used, 0 not decided, 0 kept, 0 old pool, 104 unused (6.5 
 lab/w-gap-shaders: 0 used, 0 not decided, 0 kept, 0 old pool, 278 unused (6.3 MB)
 lab/w-gap-logos: 0 used, 0 not decided, 0 kept, 0 old pool, 283 unused (6.2 MB)
 lab/w-gap-cursors: 1 used, 0 not decided, 0 kept, 0 old pool, 274 unused (6.0 MB)
-tools: 2812 used, 8 not decided, 1 kept, 141 old pool, 1020 unused (5.4 MB)
+tools: 2813 used, 8 not decided, 1 kept, 141 old pool, 1019 unused (5.4 MB)
 lab/craft-layout: 2 used, 0 not decided, 0 kept, 0 old pool, 64 unused (5.4 MB)
 lab/gaps: 0 used, 0 not decided, 0 kept, 0 old pool, 83 unused (5.3 MB)
 lab/w-component-library: 0 used, 0 not decided, 0 kept, 0 old pool, 157 unused (5.3 MB)
@@ -327,6 +327,6 @@ lab/sector-bar-wire: 0 used, 0 not decided, 1 kept, 0 old pool, 0 unused (0.0 MB
 spend: 0 used, 0 not decided, 11 kept, 0 old pool, 0 unused (0.0 MB)
 skills: 0 used, 0 not decided, 13 kept, 5200 old pool, 0 unused (0.0 MB)
 knowledge-index: 0 used, 0 not decided, 0 kept, 80 old pool, 0 unused (0.0 MB)
-TOTAL: 16568 used, 352 not decided, 876 kept, 5474 old pool, 11942 unused (596.7 MB)
-deletion list: 10585 files (582.5 MB)
+TOTAL: 16569 used, 352 not decided, 876 kept, 5474 old pool, 11941 unused (596.7 MB)
+deletion list: 9770 files (578.8 MB)
 not followed: 1397 places

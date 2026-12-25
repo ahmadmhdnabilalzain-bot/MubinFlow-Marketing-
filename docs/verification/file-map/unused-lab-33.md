@@ -1,28 +1,5 @@
 # Unused: lab (33)
 
-## lab/w-texture-pack/covers
-38 files, 2.7 MB.
-Was: no description; .webp
-aluminium-anodised-ink.webp, brass-brushed.webp, carbon-fibre-twill.webp,
-concrete-formwork.webp, copper-hammered.webp, cork-granulated.webp,
-desert-sand-ripples.webp, dune-crest-wind.webp, fabric-canvas-ecru.webp,
-fabric-linen-oat.webp, fabric-twill-ink.webp, fabric-velvet-ink.webp,
-glass-fluted.webp, glass-frosted.webp, granite-grey.webp,
-jebel-rock-face.webp, leather-ink-grain.webp, leather-tan-grain.webp,
-limestone-honed.webp, marble-nero-gold.webp, marble-white-veined.webp,
-mashrabiya-brass-screen.webp, microcement-trowel.webp,
-plaster-lime-rough.webp, plaster-tadelakt.webp, sandstone-strata.webp,
-steel-brushed.webp, steel-tread-plate.webp, terrazzo-ink.webp,
-terrazzo-paper.webp, tile-ceramic-paper.webp, tile-hexagon-ink.webp,
-tile-mosaic-gold-ink.webp, tile-zellige-blue.webp, travertine-banded.webp,
-wood-date-palm-trunk.webp, wood-oak-planks.webp, wood-walnut-planks.webp
-
-## lab/w-ui-floor
-9 files, 0.0 MB.
-Was: Captures the public showcase pages in pages.json with the real
-capture-refs.mjs, final-scores-r7.md, final-table.mjs, judge-round.mjs,
-live-run.md, pages.json, plan.md, planted-faults.md, register-evidence.mjs
-
 ## lab/w-ui-floor/jobs/internal/INT-w-ui-floor/order-file
 1 files, 0.0 MB.
 Was: no description; .json

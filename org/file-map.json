@@ -17531,6 +17531,10 @@
 "dirs":[
 ["tools/lib/asset-3d",
 "envs.mjs"]]},
+{"from":"tools/lib/asset-3d/render.mjs",
+"dirs":[
+["tools/lib/asset-3d",
+"viewer.html"]]},
 {"from":"tools/lib/asset-3d/textures.mjs",
 "dirs":[
 ["tools/lib/asset-3d",

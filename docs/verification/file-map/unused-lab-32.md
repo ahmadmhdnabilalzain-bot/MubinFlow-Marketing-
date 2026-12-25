@@ -55,11 +55,6 @@ Was: no description; .txt
 10-guard-pack-says-cost-times-five.txt, 11-guard-settings-multiplier.txt,
 summary.txt
 
-## lab/w-q-pay-first
-3 files, 0.0 MB.
-Was: Pay first (LEDGER 4re, 4qs, 4qx, 4rj)
-README.md, dry-run.ts, planted-faults.txt
-
 ## lab/w-real-people
 3 files, 1.9 MB.
 Was: no description; .jpg
@@ -161,11 +156,6 @@ proof-return.mjs, proof.mjs, return-points.md, search-lines-for-gate.json
 Was: no description; .json
 arabic-brand-sheet.json, measurement-plan.json
 
-## lab/w-site-docs/test
-1 files, 0.0 MB.
-Was: One step of the proof run, in its own process (see proof.mjs).
-step.mjs
-
 ## lab/w-social-beat
 1 files, 0.0 MB.
 Was: w-social-beat: live run and scorecard (2026-12-17)
@@ -263,3 +253,26 @@ live.mjs, run.md
 5 files, 0.3 MB.
 Was: w-texture-pack: procedural PBR materials (LEDGER 4oa)
 README.md, contact-sheet.webp, manifest.json, maps-sha256.txt, run-log.txt
+
+## lab/w-texture-pack/covers
+38 files, 2.7 MB.
+Was: no description; .webp
+aluminium-anodised-ink.webp, brass-brushed.webp, carbon-fibre-twill.webp,
+concrete-formwork.webp, copper-hammered.webp, cork-granulated.webp,
+desert-sand-ripples.webp, dune-crest-wind.webp, fabric-canvas-ecru.webp,
+fabric-linen-oat.webp, fabric-twill-ink.webp, fabric-velvet-ink.webp,
+glass-fluted.webp, glass-frosted.webp, granite-grey.webp,
+jebel-rock-face.webp, leather-ink-grain.webp, leather-tan-grain.webp,
+limestone-honed.webp, marble-nero-gold.webp, marble-white-veined.webp,
+mashrabiya-brass-screen.webp, microcement-trowel.webp,
+plaster-lime-rough.webp, plaster-tadelakt.webp, sandstone-strata.webp,
+steel-brushed.webp, steel-tread-plate.webp, terrazzo-ink.webp,
+terrazzo-paper.webp, tile-ceramic-paper.webp, tile-hexagon-ink.webp,
+tile-mosaic-gold-ink.webp, tile-zellige-blue.webp, travertine-banded.webp,
+wood-date-palm-trunk.webp, wood-oak-planks.webp, wood-walnut-planks.webp
+
+## lab/w-ui-floor
+9 files, 0.0 MB.
+Was: Captures the public showcase pages in pages.json with the real
+capture-refs.mjs, final-scores-r7.md, final-table.mjs, judge-round.mjs,
+live-run.md, pages.json, plan.md, planted-faults.md, register-evidence.mjs
