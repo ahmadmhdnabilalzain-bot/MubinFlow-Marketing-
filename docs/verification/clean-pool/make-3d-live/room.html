@@ -73,8 +73,8 @@ lamp.traverse(m=>{if(!m.isMesh)return;const old=m.material;
   else if(/glass/.test(old.name)){old.opacity=.16;old.depthWrite=false;}});
 const hero=new THREE.Vector3(-.12,1.19,.08);
 const views=[ // p, eye, look
-  [0,[.02,1.3,.88],[-.2,1.235,.08]],
-  [.45,[.22,1.45,1.7],[-.12,1.13,0]],
+  [0,[.02,1.3,.88],[-.12,1.235,.08]],
+  [.45,[.26,1.45,1.75],[-.02,1.13,0]],
   [1,[1.2,1.52,2.1],[.02,.95,.1]]];
 let place={time:()=>{},tick:()=>{},words:()=>{}};
 if(bad){ // BAD: the object alone, one flat light, no place
@@ -113,9 +113,11 @@ async function build(){
   const piece=(n,x,z,turn=0)=>{const o=tea.getObjectByName('tea_set_01_'+n)
     .clone();o.position.set(x,o.position.y+1.09,z);o.rotation.y=turn;
     sharp(o);scene.add(o);return o;};
-  piece('teapot_01',-.66,-.14,.5);piece('teapot_01_lid',-.66,-.14,.5);
-  piece('saucer_circular_03',.2,-.04);piece('cup_small_01',.2,-.04,-.6);
-  piece('saucer_circular_04',.38,-.17);piece('cup_small_02',.38,-.17,.4);
+  piece('teapot_01',-.49,-.14,.5);piece('teapot_01_lid',-.49,-.14,.5);
+  piece('saucer_circular_03',.43,-.06);
+  piece('cup_small_01',.43,-.06,-.6);
+  piece('saucer_circular_04',.6,-.19);
+  piece('cup_small_02',.6,-.19,.4);
   // GOOD 4: contact: a soft dark patch where each thing touches
   const soft=document.createElement('canvas');soft.width=soft.height=128;
   const g=soft.getContext('2d'),r=g.createRadialGradient(64,64,6,64,64,64);
@@ -127,8 +129,9 @@ async function build(){
       transparent:true,depthWrite:false,polygonOffset:true,
       polygonOffsetFactor:-2}));
     m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);};
-  touch(-.12,1.0915,.08,.2,.2);touch(-.66,1.0915,-.14,.3,.22);
-  touch(.2,1.0915,-.04,.2,.2);touch(.38,1.0915,-.17,.2,.2);
+  touch(-.12,1.0915,.08,.2,.2);touch(-.49,1.0915,-.14,.3,.22);
+  touch(.36,1.0915,-.06,.2,.2);
+  touch(.53,1.0915,-.19,.2,.2);
   touch(0,.003,.05,2.2,1.3);
   sharp(lamp);
   lamp.traverse(m=>{if(m.isMesh&&m.material.name!=='')m.castShadow=false;});
@@ -156,27 +159,36 @@ async function build(){
   // GOOD 7: the headline stands IN the room, behind the lantern
   await document.fonts.load(ar?'100px HeadAr':'100px Head',ar?'ضوء':'L');
   const words=ar?['ضوءٌ','لسهرة طويلة']:['Light for the','long evening'];
-  const t=document.createElement('canvas');t.width=1600;t.height=640;
+  const t=document.createElement('canvas');t.width=2000;t.height=640;
   const x=t.getContext('2d');x.fillStyle='#fff';x.textAlign='center';
   x.direction=ar?'rtl':'ltr';
-  x.font=ar?'700 230px HeadAr':'250px Head';
-  words.forEach((w,i)=>x.fillText(w,800,250+i*290));
+  x.font=ar?'700 200px HeadAr':'205px Head';
+  if(phone)words.forEach((w,i)=>x.fillText(w,1000,250+i*290));
+  else{ // the lantern rises BETWEEN two words: none of them is hidden
+    x.fillText(words[0],1000,250);
+    const [right,left]=ar?words[1].split(' '):
+      words[1].split(' ').reverse();
+    x.textAlign='left';x.fillText(right,1150,540);
+    x.textAlign='right';x.fillText(left,850,540);}
   const type=new THREE.CanvasTexture(t);type.colorSpace=THREE.SRGBColorSpace;
   type.anisotropy=aniso;
-  const head=new THREE.Mesh(new THREE.PlaneGeometry(1,.4),
+  const head=new THREE.Mesh(new THREE.PlaneGeometry(1.25,.4),
     new THREE.MeshBasicMaterial({map:type,transparent:true,toneMapped:false,
       depthWrite:false}));
   head.scale.setScalar(phone?.4:.74);
-  head.position.set(phone?-.2:-.317,phone?1.295:1.284,phone?-.16:-.25);
+  head.position.set(phone?-.165:-.178,phone?1.295:1.284,phone?-.16:-.25);
     scene.add(head);
+  const brass=[];lamp.traverse(m=>{
+    if(m.isMesh&&m.material.name==='brass_diya_lantern')brass.push(m.material);});
   // GOOD 8: two palettes: white day, then an amber dusk
   const mix=THREE.MathUtils.lerp,col=(a,b,t,out)=>
     out.set(a).lerp(new THREE.Color(b),t);
   function time(p){const d=THREE.MathUtils.smoothstep(p,.1,.5);
-    col(0xfff6ea,0xff8a3d,d,sun.color);sun.intensity=mix(52,38,d);
-    scene.environmentIntensity=mix(.75,.1,d);
-    renderer.toneMappingExposure=mix(1.15,.95,d);
-    col(0xf4ead9,0x8f6256,d,wall.material.color);
+    col(0xffdcae,0xff8a3d,d,sun.color);sun.intensity=mix(34,38,d);
+    scene.environmentIntensity=mix(.55,.1,d);
+    renderer.toneMappingExposure=mix(1,.95,d);
+    for(const m of brass)col(0xc9954a,0xffffff,d,m.color);
+    col(0xd2bfa3,0x8f6256,d,wall.material.color);
     col(0xb9a48a,0x5a4338,d,floor.material.color);
     col(0xc08a66,0x9a6a50,d,top.material.color);
     col(0x2a1a10,0xf6ead6,d,head.material.color);
@@ -209,8 +221,7 @@ function move(p){
   const t=THREE.MathUtils.smoothstep(p,p0,p1);
   eye.fromArray(e0).lerp(a.fromArray(e1),t);
   look.fromArray(l0).lerp(a.fromArray(l1),t);
-  if(phone){const near=.08*(1-Math.min(1,p/.45));look.x+=near;eye.x+=near;
-    eye.sub(look).multiplyScalar(1.08+.3*Math.min(1,p/.45)).add(look);}
+  if(phone){eye.sub(look).multiplyScalar(1.08+.3*Math.min(1,p/.45)).add(look);}
   camera.position.copy(eye);camera.lookAt(look);camera.updateMatrixWorld();}
 const progress=()=>calm?0:(()=>{const r=track.getBoundingClientRect();
   return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));})();
