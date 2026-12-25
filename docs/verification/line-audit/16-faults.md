@@ -192,3 +192,9 @@ Line numbers are those of the text as read.
   the required parts; not yet opened in InDesign itself, so ope..."; now
   "Opened here as a zip with the required parts; not yet opened in InDesign
   itself, so sen...". Why: no person waited for; no templates.
+- skills/client-onboarding/library/discovery/index.md: said answers could wait
+  or be taken as "I will check"; now every line is in hand before payment
+  (5dq).
+- skills/client-onboarding/library/discovery/staged-questions.md: said answers
+  could wait or be taken as "I will check"; now every line is in hand before
+  payment (5dq).
