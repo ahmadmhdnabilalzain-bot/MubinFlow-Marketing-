@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T01:50Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T02:14Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -11,16 +11,16 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 One thing at a time, confirmed facts only, "done" only after the lead's own
 proof on `main`; he asked for more sub-sessions for speed (01:40Z).
-- THE 23 AGENTS (5de), w-org-23. Part 1 2fb6Lf7Am818gLYsdC
-  `claude/w-org-23` merges `-docs-b` 21f9913d (packs inside) and `-records`
-  cd91f91b, then whole check. Part 4 2dSUc8e1RYYRPeEGx3 `-docs`: rest of
-  docs/, red tests mended. Reviews: code 2ehDAU9eN2GumQaRnf, tools and
-  proof test 2fJsWnxv1b2qqWE2mW, guides 2gWqNddtE8CPqP3A4U.
+- THE 23 AGENTS (5de). Part 1 2fb6Lf7Am818gLYsdC `claude/w-org-23` joins
+  docs-b 21f9913d, records cd91f91b, docs baa28e9d, then whole check.
+  Reviews: code 2ehDAU9eN2GumQaRnf, proof test 2fJsWnxv1b2qqWE2mW (owns
+  gone-names), guides 2gWqNddtE8CPqP3A4U.
 - THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-  6e533d8a (saved on his yes). App channels, w-talk-channels, branches
-  `w-talks-a` to `-d`: A 2cfYPrHtCimGnQSWG1, B 2eLuH5fiSqFcGyTiLC, C
-  2fg5y8GQYiGh914xG7, D 2ecpFHfEvD3gRVAPpR. Tools channels, w-talk-tools:
-  six sessions, `w-talks-e` to `-j`. 37 in all; 3 built at 01:55Z.
+  9b275577; list org/talk-channels.json, 57 kinds so far. Branches
+  w-talks-a to -n, -p, -q (sessions "Closed loop · X"); K, L: open talk,
+  any agent any matter; reader R proves the list. Old way deleted and shut
+  at run time; regenerate agents/ at the join (talk_close). Proof for him:
+  each kind broken on purpose, one order twice, the talks in plain words.
 - THEN: the lead reviews and joins both, an independent review each, clears
   LEDGER.md and this file of the eight names, deletes the two briefs,
   makes PR 69 green and merges it (his word: "merge it"), runs the proof
