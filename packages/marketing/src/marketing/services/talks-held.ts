@@ -18,51 +18,63 @@ export function marketingTalkHeldSubject(t: MarketingTalk): string {
   return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
 }
 
+type Shelf = MarketingAlarm["shelf"];
+
 /** A held matter's alarm. True when it stands. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
-  at: string): Promise<boolean> {
+  at: string, shelf?: Shelf): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures: marketingToldCut(figures, 400),
     clientWords: marketingAlarmWords("talk-held", what),
-    owner: "account-manager" });
+    owner: "account-manager", ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);
   return w.ok || w.code === "exists";
 }
 
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
-  client: string, t: MarketingTalk, figures: string, at: string):
-  Promise<boolean> {
+  client: string, t: MarketingTalk, figures: string, at: string,
+  shelf?: Shelf): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
-  return marketingHeldAlarm(store, client, name, name, figures, at);
+  return marketingHeldAlarm(store, client, name, name, figures, at, shelf);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
 export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
-  at: string): Promise<void> {
+  at: string, shelf?: Shelf): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, t, why, at)) {
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf)) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }
 }
 
+/** A talk kept outside the talk records, taken up by its own shelf: the
+ * answer to the alarm of this hold releases it. */
+export async function marketingTalkReleased(store: MarketingStore,
+  client: string, t: MarketingTalk): Promise<MarketingTalk> {
+  const got = await store.get(client, "alarm",
+    `talk-held/${marketingTalkHeldSubject(t)}`);
+  const a = got.ok ? got.record.answer : undefined;
+  return a ? marketingTalkRetry(t, a.at, { by: a.by, words: a.words }) : t;
+}
+
 /** The answer to a talk-held alarm releases its talk, once, the words
- * filed as the speaker's own turn. */
+ * filed as the speaker's own turn. False where no shelf knows it. */
 export async function marketingTalkHeldRelease(store: MarketingStoreOps,
-  client: string, subject: string, by: string, words: string, at: string):
-  Promise<boolean> {
+  client: string, alarm: MarketingAlarm, by: string, words: string,
+  at: string): Promise<boolean> {
   const l = await store.list(client, "consult",
-    (t) => marketingTalkHeldSubject(t) === subject);
+    (t) => marketingTalkHeldSubject(t) === alarm.subject);
   if (!l.ok) return false;
   for (const { record, version } of l.records) {
     const w = await store.replace(client, "consult",
       marketingTalkRetry(record, at, { by, words }), version);
     if (!w.ok) return false;
   }
-  return true;
+  return l.records.length > 0 || alarm.shelf !== undefined;
 }

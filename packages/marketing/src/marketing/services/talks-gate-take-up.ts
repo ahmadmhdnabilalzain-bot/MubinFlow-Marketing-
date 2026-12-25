@@ -43,7 +43,7 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     const after = await shelf.get(record.id);
     // no run is left to send the text back: the account manager hears
     if (after && marketingTalkDue(after)) {
-      await marketingTalkHeldAlarm(store, client, `talk ${after.id}`,
+      await marketingTalkHeldAlarm(store, client, after,
         `release gate: ${after.to} owes the change the ruling asked`, now);
     } else if (after) {
       await marketingTalksHeldTold(store, client, [after], "release gate",

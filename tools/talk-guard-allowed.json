@@ -91,12 +91,6 @@
     "reason": "ruling acts in decide(); team-tell.test.ts turns it"
   },
   {
-    "file": "packages/worker-service/src/search-talk.ts",
-    "line":
-"again: (open) => took(o, MAKER, () => door(p.answer, \"answer the notes\")",
-    "reason": "an error's label; the turn is the seat's own words"
-  },
-  {
     "file": "packages/marketing/src/marketing/services/talks-gate-take-up.ts",
     "line":
 "await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,",

@@ -83,11 +83,13 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  // the way out of a held talk; a refusal records nothing
+  if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
+    client, got.record, by, a.words, at)) {
+    return { ok: false,
+      why: "no shelf keeps this talk; nothing was recorded" };
+  }
   const w = await store.replace(client, "alarm", { ...got.record,
     answer: { by, at, kind: a.kind, words: a.words } }, got.version);
-  if (!w.ok) return { ok: false, why: "the alarm changed" };
-  // the way out of a held talk
-  return kind !== "talk-held" || await marketingTalkHeldRelease(store,
-    client, subject, by, a.words, at) ? { ok: true }
-    : { ok: false, why: "the held talk could not be released" };
+  return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
 }

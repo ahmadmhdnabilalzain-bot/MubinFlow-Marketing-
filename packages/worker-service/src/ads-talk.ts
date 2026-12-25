@@ -11,7 +11,8 @@ import {
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingTalksHeldTold, marketingToldCut }
+import { marketingTalkReleased,
+  marketingTalksHeldTold, marketingToldCut }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
@@ -198,9 +199,12 @@ export async function talkedAds(o: AdsTalkRun,
         cut(points(first)), o.now()), handed: true }) - 1;
       await save();
     }
+    state.talks[i] = await marketingTalkReleased(
+      o.env.host.ports.store, o.client, state.talks[i]!);
+    await save();
     await settle(o, state, i, n, save).catch(async (e: Error) => {
       await marketingTalksHeldTold(o.env.host.ports.store, o.client,
-        [state.talks[i]!], `order ${o.order}, one ad`, o.now());
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads");
       throw e;
     });
   }

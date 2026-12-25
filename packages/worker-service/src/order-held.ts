@@ -18,7 +18,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   const subject = `${marketingToldCut(`run ${job} ${r.held.matter}`, 59)} `
     + at;
   if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-    `job ${job}`, `job ${job}: ${r.message}`, at)) {
+    `job ${job}`, `job ${job}: ${r.message}`, at, "run")) {
     throw new Error(`no alarm could be raised on order ${order}`);
   }
   rec.held = subject;
