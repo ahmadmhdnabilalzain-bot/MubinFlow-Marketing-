@@ -55,3 +55,11 @@ skills/external: kept as received.
 - preview-clock item e) "footage from a photographer or videographer"
   (LEDGER 4gc, mapped in org/ledger-map).
 - large-buyer procurement, gifts and hospitality, clause reading.
+
+## Line-audit rows
+
+On `dd2a90d959`, `node tools/line-audit.mjs status` counts 7,879 pool
+files: 4,253 have no current row (2,896 not read, 1,323 changed since
+their row, 34 assigned to no unit). All 1,051 pack and exam files edited
+by this removal are among those without one. Nothing was marked as read.
+The clone is shallow, so `line-audit.mjs check` cannot match old hashes.
