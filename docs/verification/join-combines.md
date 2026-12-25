@@ -166,3 +166,5 @@ So a needless call is gone and no confirmation is skipped:
 - runs held with a talk not confirmed: 2,298 before, 2,180 now.
 
 All figures are from scripted seats; no model was called.
+- reader ced9070662 picked alone (app installs and customer lists out);
+  its branch also carries chat work that waits for merge 3.

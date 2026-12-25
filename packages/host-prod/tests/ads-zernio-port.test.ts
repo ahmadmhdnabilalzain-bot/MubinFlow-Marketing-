@@ -140,7 +140,7 @@ describe("what is refused", () => {
 });
 
 describe("the goal asked", () => {
-  it.each(["sales", "installs", "bookings"])("is never turned into "
+  it.each(["sales", "bookings"])("is never turned into "
     + "another: %s", async (goal) => {
     const w = world();
     w.d.form = async () => ({ ...(FORM as object), goal }) as never;

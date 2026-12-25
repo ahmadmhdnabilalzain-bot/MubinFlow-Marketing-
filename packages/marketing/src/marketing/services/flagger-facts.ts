@@ -169,8 +169,6 @@ async function audienceRaises(
     if (!spec.ok) { out.push({ id: guard, evidence: "audience-unreadable" });
       continue; }
     const used = await audienceUsed(store, client, id, a, found.own);
-    // contract: missing. Consent on record for a customer list: the
-    // People port is off, so no consent can be read.
     out.push(...marketingRaisesOf(marketingFlagAudience({
       source: spec.record.source, usedBefore: used }), guard));
   }
