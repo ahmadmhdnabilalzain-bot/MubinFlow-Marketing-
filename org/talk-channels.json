@@ -438,6 +438,7 @@
     "tools/lib/picture-judge.mjs",
     "tools/lib/make-preview.mjs",
     "tools/lib/preview-run.mjs",
+    "tools/lib/preview-talk.mjs",
     "tools/lib/card-preview-run.mjs",
     "tools/lib/picture-fit.mjs",
     "tools/lib/cd-judge.mjs",

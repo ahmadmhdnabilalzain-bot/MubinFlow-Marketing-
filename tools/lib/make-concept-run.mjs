@@ -222,6 +222,45 @@ const cardHeld = (order, base, deps, c, ahead = 0) => (cardPickOf(order)
   ? reviewBlock(order, base.runsDir, deps.loopCfg,
     c.doc.record.envelope.version + ahead) : null);
 
+/** The independent seat's reading of this version, kept on file: a
+ * resumed run neither skips it nor pays for it twice. */
+async function seatRead(c, deps, body) {
+  const file = path.join(c.dir,
+    `${ART}-independent-${c.doc.record.envelope.version}.json`);
+  if (fs.existsSync(file)) {
+    return { ...JSON.parse(fs.readFileSync(file, 'utf8')), costUsd: 0 };
+  }
+  const s = await independentCheck(deps, c.ctx, (body.landingConcepts
+    ?? []).filter((x) => x.status === 'approved'), c.seat);
+  fs.mkdirSync(c.dir, { recursive: true });
+  fs.writeFileSync(file, json(s));
+  return s;
+}
+
+/** The seat's words go into the review the maker is given. */
+function addToReview(review, words) {
+  if (review.text.includes(words)) return;
+  review.text += `\n\n${words}`;
+  const had = fs.readFileSync(review.abs, 'utf8');
+  const at = had.indexOf('\n---\n\nFiles sent');
+  fs.writeFileSync(review.abs, at < 0 ? `${had}\n\n${words}\n`
+    : `${had.slice(0, at)}\n\n${words}${had.slice(at)}`);
+}
+
+/** The director has approved; the independent seat, where there is
+ * one, reads the same version. */
+async function bySeat(c, deps, body) {
+  if (!c.seat) return { approved: true };
+  const s = await seatRead(c, deps, body);
+  const review = c.reviews.at(-1);
+  review.costUsd += s.costUsd;
+  if (s.ok) return { approved: true, independent: s };
+  const words = `The independent seat asks for changes: ${s.text}`;
+  addToReview(review, words);
+  return { kind: 'review', directorOk: true, independent: s,
+    fix: [pointerOf(c.reviews.length)], whole: [words] };
+}
+
 /** The gates on the stored document, then (if they stand) the creative
  * director's review: approved, or the kind of fault, the words to send
  * back and every reason in full. The review reaches the maker whole,
@@ -240,7 +279,9 @@ async function judge(w, order, base, deps, c) {
     return { kind: 'gate', fix, whole: fix };
   }
   // this very document was approved and paid for by a stopped run
-  if (c.approved === c.doc.record.envelope.version) return { approved: true };
+  if (c.approved === c.doc.record.envelope.version) {
+    return bySeat(c, deps, body);
+  }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const held = deps.ask ? null : cardHeld(order, base, deps, c);
@@ -257,15 +298,7 @@ async function judge(w, order, base, deps, c) {
     spendLift(order, base.runsDir, c.doc.record.envelope.version,
       deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
   }
-  if (r.verdict === 'approved' && c.seat) {
-    const s = await independentCheck(deps, c.ctx, (body.landingConcepts
-      ?? []).filter((x) => x.status === 'approved'), c.seat);
-    if (!s.ok) r.text += `\n\nThe independent seat asks for changes: ${
-      s.text}`;
-    r.costUsd += s.costUsd;
-    if (!s.ok) r.verdict = 'changes-asked';
-  }
-  if (r.verdict === 'approved') return { approved: true };
+  if (r.verdict === 'approved') return bySeat(c, deps, body);
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
