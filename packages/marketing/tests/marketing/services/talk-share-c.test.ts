@@ -269,7 +269,8 @@ describe("council: each seat confirms the chair's ruling", () => {
         judge: "alpha", ownerJudged: true });
       expect(r.status, r.refusedWhy).toBe("accepted");
       expect(r.talks!.map((t) => t.seat)).not.toContain("alpha");
-      expect(r.talks!.every((t) => t.state === "confirmed")).toBe(true);
+      expect(r.talks!.map((t) => `${t.seat} ${t.state}`).sort())
+        .toEqual(["delta confirmed", "gamma confirmed"]);
       expect(r.seats[0]!.failures).not.toEqual([]);
       expect(r.talks!.find((t) => t.seat === "delta")!.turns.map((t) =>
         t.kind)).toContain("again");
