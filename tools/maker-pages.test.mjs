@@ -23,7 +23,8 @@ test('a step that writes for a picture model reads its guide', () => {
   const { k, text } = sent('social-direct');
   assert.ok(pages(text).includes(
     'docs/benchmarks/makers/picture-nano-banana-3.md'), pages(text).join());
-  assert.ok(k.makerPages.every((f) => !f.startsWith('skills/')));
+  assert.ok(k.makerPages.length > 0);
+  assert.deepEqual(k.makerPages.filter((f) => f.startsWith('skills/')), []);
   assert.doesNotMatch(text, /skills\//);
 });
 
@@ -43,7 +44,9 @@ test('a film step reads the video guide; a plain step reads none', () => {
 test('a model with no guide never stops the step (4zo)', () => {
   const { k } = withActions({ model: 'no-such-model' }, () =>
     sent('social-direct'));
-  assert.ok(k.rules.version);
+  assert.equal(k.agent, 'creative-director');
+  assert.deepEqual(pages(k.guides ?? '').filter((f) =>
+    /picture-|video-/.test(f)), []);
 });
 
 test('a task that already carries the pages is not sent them twice', () => {
