@@ -10,7 +10,9 @@
   ],
   "tools": "step record not done and order not delivered while a talk is open",
   "floor-write": "the guidelines are not written while a talk is open",
-  "ad-shown": ["no ad is shown to the client while its talk is not confirmed"],
+  "ad-shown": [
+   "no ad is shown to the client while its talk is not confirmed"
+  ],
   "app-reply": [
    "a refused reply is never sent; order delivery and close refused while",
    "the talk is not confirmed"
@@ -39,7 +41,9 @@
    "opener": "the agent that escalates",
    "answerer": "the agent asked",
    "confirm": "the raiser: settled or what is still open",
-   "sites": ["packages/marketing/src/marketing/services/toolhost-misc.ts"]
+   "sites": [
+    "packages/marketing/src/marketing/services/toolhost-misc.ts"
+   ]
   },
   {
    "id": "hand-over",
@@ -209,7 +213,9 @@
    "opener": "any seat that asks instead of doing the work",
    "answerer": "any agent of org/org.json it names",
    "confirm": "the asker: a SETTLED line of its own, or asks again",
-   "sites": ["tools/lib/open-talk.mjs"]
+   "sites": [
+    "tools/lib/open-talk.mjs"
+   ]
   },
   {
    "id": "loop-review",
@@ -254,7 +260,7 @@
    "id": "rule-read",
    "road": "tools",
    "gate": "tools",
-   "built": false,
+   "built": true,
    "opener": "the rule reader",
    "answerer": "the writer of the piece",
    "confirm": "the reader confirms the mended piece",
@@ -265,7 +271,8 @@
     "tools/lib/prompt-write.mjs",
     "tools/lib/card-prompt-write.mjs",
     "tools/prompt-set.mjs",
-    "tools/lib/gen-loop-rules.mjs"
+    "tools/lib/gen-loop-rules.mjs",
+    "tools/lib/rule-talks.mjs"
    ]
   },
   {
@@ -294,7 +301,9 @@
    "opener": "the approving seat",
    "answerer": "the consulted seat",
    "confirm": "the asker: settled or asks again",
-   "sites": ["tools/lib/approval-run.mjs"]
+   "sites": [
+    "tools/lib/approval-run.mjs"
+   ]
   },
   {
    "id": "second-read",
@@ -318,7 +327,10 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
+   "sites": [
+    "tools/lib/page-review.mjs",
+    "tools/lib/page-review-talk.mjs"
+   ]
   },
   {
    "id": "copy-review",
@@ -604,7 +616,9 @@
    "opener": "the creative director, as wish judge",
    "answerer": "the copywriter",
    "confirm": "the judge reads the mended piece and finds no breach",
-   "sites": ["tools/lib/wish-checks.mjs"]
+   "sites": [
+    "tools/lib/wish-checks.mjs"
+   ]
   },
   {
    "id": "document-sheet",
@@ -672,7 +686,10 @@
    "opener": "quality-reviewer",
    "answerer": "creative-director",
    "confirm": "the scorer reads the adjusted idea: settled or still open",
-   "sites": ["tools/lib/website-interaction.mjs", "tools/lib/judge-talk.mjs"]
+   "sites": [
+    "tools/lib/website-interaction.mjs",
+    "tools/lib/judge-talk.mjs"
+   ]
   },
   {
    "id": "module-review",
@@ -682,7 +699,10 @@
    "opener": "quality-reviewer",
    "answerer": "web-developer",
    "confirm": "the reviewer reads the mended module: settled or open",
-   "sites": ["tools/lib/own-module-step.mjs", "tools/lib/judge-talk.mjs"]
+   "sites": [
+    "tools/lib/own-module-step.mjs",
+    "tools/lib/judge-talk.mjs"
+   ]
   },
   {
    "id": "interaction-trial",
@@ -692,7 +712,10 @@
    "opener": "creative-director",
    "answerer": "web-developer",
    "confirm": "the director sees the mended trial: settled or open",
-   "sites": ["tools/lib/interaction-trial.mjs", "tools/lib/judge-talk.mjs"]
+   "sites": [
+    "tools/lib/interaction-trial.mjs",
+    "tools/lib/judge-talk.mjs"
+   ]
   },
   {
    "id": "media-review",
@@ -733,7 +756,10 @@
    "opener": "creative-director",
    "answerer": "graphic-designer",
    "confirm": "the judge sees the changed lettering: settled or open",
-   "sites": ["tools/lib/lettering-pick.mjs", "tools/lib/judge-talk.mjs"]
+   "sites": [
+    "tools/lib/lettering-pick.mjs",
+    "tools/lib/judge-talk.mjs"
+   ]
   },
   {
    "id": "intake-review",
@@ -946,7 +972,9 @@
  "noTalk": [
   {
    "why": "one yes or no check of a file; nobody is answered",
-   "files": ["packages/reader-panel/src/blind.ts"]
+   "files": [
+    "packages/reader-panel/src/blind.ts"
+   ]
   },
   {
    "why": "measures our library or bench; no maker is answered in the run",
@@ -1085,7 +1113,9 @@
   },
   {
    "why": "the dispatcher of the tools listed in the rows",
-   "files": ["packages/marketing/src/marketing/services/toolhost.ts"]
+   "files": [
+    "packages/marketing/src/marketing/services/toolhost.ts"
+   ]
   },
   {
    "why": [
