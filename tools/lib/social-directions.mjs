@@ -5,6 +5,7 @@
 import { gateClientText } from './owner-terms-gate.mjs';
 import { bossTalk, received } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { waitingAt } from './waiting-work.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
@@ -50,9 +51,12 @@ export function parseDirections(text) {
 /** `ask` is the metered seat call; one more try when the first answer
  * is not three different directions. */
 export async function makeDirections({ ask, model, brief, say, talks = [],
-  save, order }) {
+  save, order, beside }) {
+  // the three wait beside the talks until the campaign is taken on
+  const file = beside?.('direction') ?? waitingAt();
   // the talk on file comes before new directions: only its word is asked
-  await unfinished({ talks, save, order, matter: 'direction/campaign',
+  const closed = await unfinished({ talks, save, order, matter:
+    'direction/campaign',
     of: (t) => t.id.startsWith('direction/campaign#'),
     material: () => 'the three directions on the talk', ...bossTalk(say) });
   const three = async (asked) => {
@@ -67,13 +71,25 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       }
     }
   };
-  let got = await three('');
+  const had = file.get();
+  // a late yes goes on with the same three, unless the ruling is against
+  const last = talks.findLast((t) => t.id.startsWith('direction/campaign#'));
+  if (had && closed === 'closed' && last.stands !== false) {
+    file.drop();
+    return had;
+  }
+  let got = had ?? await three('');
+  file.put(got);
   const talk = await received(talks, {
     prefix: 'direction/campaign', channel: 'direction',
     maker: 'copywriter', director: 'creative-director', say, save,
     material: () => JSON.stringify(got),
-    redo: async (q) => { got = await three(`\nThe writer asks: ${q}`); } });
+    redo: async (q) => {
+      got = await three(`\nThe writer asks: ${q}`);
+      file.put(got);
+    } });
   const [open] = talkProblems([talk]);
   if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  file.drop();
   return got;
 }

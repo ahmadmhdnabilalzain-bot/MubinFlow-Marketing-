@@ -50,22 +50,26 @@ test('read-back run again asks for the word, not the page', async () => {
 });
 
 test('the campaign direction run again is not written again', async () => {
-  const { talks, save } = fileTalks(path.join(temp(), 'talks.json'));
+  const file = path.join(temp(), 'talks.json');
   let written = 0;
   const three = JSON.stringify({ pick: 1, options: [
     { say: 'Bread arrives before the first guest sits', why: 'Mornings' },
     { say: 'One baker answers when an order must change', why: 'Trust' },
     { say: 'Every loaf shows the hour it left the oven', why: 'Fresh' }] });
+  let yes = false;
   const say = async (_role, step) => {
-    if (step === 'have') return AGAIN;
+    if (step === 'have') return yes ? had('I have it.') : AGAIN;
     if (step === 'rule') return ruled('Work from the first.');
     return step === 'read' ? NO('Which moment comes first?') : 'The first.';
   };
-  const run = () => makeDirections({ brief: {}, say, talks, save,
+  const run = () => makeDirections({ brief: {}, say, ...fileTalks(file),
     order: 'o-1', ask: async () => { written += 1; return { text: three }; } });
   await assert.rejects(run());
   const made = written;
   await assert.rejects(run(), { name: 'TalkHeld' });
+  assert.equal(written, made);
+  yes = true;
+  assert.equal((await run()).options.length, 3);
   assert.equal(written, made);
 });
 
@@ -75,12 +79,15 @@ test('a module held on its talk is not written again', async () => {
   fs.writeFileSync(file, '<html><body></body></html>');
   const c = loopConfig();
   let written = 0;
+  let yes = false;
   const deps = { catalogueRoot: dir, jobsRoot: dir, interact: async () => [],
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => {
-      if (q.task.includes('this ruling')) return { costUsd: 0, text: AGAIN };
+      if (q.task.includes('this ruling')) {
+        return { costUsd: 0, text: yes ? had('I have it.') : AGAIN };
+      }
       if (q.task.includes('"stands"')) {
-        return { costUsd: 0, text: ruled('Sharpen it.', false) };
+        return { costUsd: 0, text: ruled('Use the module.') };
       }
       if (q.step !== 'review') written += 1;
       return { costUsd: 0, text: q.step !== 'review'
@@ -95,6 +102,9 @@ test('a module held on its talk is not written again', async () => {
   assert.ok((await run()).length);
   const made = written;
   assert.match((await run()).join(), /a-lamp/);
+  assert.equal(written, made);
+  yes = true;
+  assert.deepEqual(await run(), []);
   assert.equal(written, made);
 });
 

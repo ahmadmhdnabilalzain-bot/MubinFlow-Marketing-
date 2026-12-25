@@ -12,6 +12,7 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
+import { closedOn, modulesWaiting, putBack } from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -111,6 +112,7 @@ async function remade(run, need, faults) {
       continue;
     }
     inject(file, m.id, m.js);
+    run.waiting.keep(m);
     last = await deps.interact(file, { ...plan, needsModule: [] }, { root });
     if (!last.length) return m;
   }
@@ -217,14 +219,19 @@ async function reviewedAll(run, made) {
   const kept = talksAt(talkFileOf(run.ctx, run.file));
   const passed = [];
   for (const first of made) {
+    const had = closedOn(kept.talks,
+      `${run.ctx.jobNumber}/module/${first.id}`);
+    if (had?.dropped) return droppedBy(run, first);
+    if (had) {
+      passed.push(first);
+      continue;
+    }
     const got = await moduleTalk(run, first, kept);
     const open = talkProblems([got.talk]);
     if (open.length) return open.map((f) => `interaction: ${f}`);
     // other code since a ruling against it: the module goes on
     if (ruledStop(got.talk)) {
-      if (!ruledMet(got.talk)) {
-        return [`interaction: the ruling drops the module ${first.id}`];
-      }
+      if (!ruledMet(got.talk)) return droppedBy(run, first);
     }
     passed.push(got.made);
   }
@@ -233,7 +240,14 @@ async function reviewedAll(run, made) {
       .toISOString().slice(0, 10), order: 'a website order', bytes: m.js
       .length }, m.code, run.deps.catalogueRoot);
   }
+  run.waiting.drop();
   return [];
+}
+
+/** The ruling ends the module: nothing of it waits any longer. */
+function droppedBy(run, first) {
+  run.waiting.drop();
+  return [`interaction: the ruling drops the module ${first.id}`];
 }
 
 /** A module's talk on file comes before anything is written again. */
@@ -261,16 +275,19 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
     if (!e.held) throw e;
     return [`interaction: ${e.message}`];
   }
-  let last = [];
-  let made = [];
-  for (let n = 1; n <= TRIES; n += 1) {
-    ({ faults: last, made } = await attempt(ctx, deps, plan, file, root,
-      last, models));
-    if (!last.length) break;
+  const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
+  let made = waiting.get();
+  let last = made ? await putBack(deps, plan, made, file, root) : [];
+  for (let n = 1; !made && n <= TRIES; n += 1) {
+    const got = await attempt(ctx, deps, plan, file, root, last, models);
+    last = got.faults;
+    if (!last.length) made = got.made;
   }
   if (last.length) return last;
+  waiting.put(made);
+  const run = { ctx, deps, plan, file, root, models, waiting };
   try {
-    return await reviewedAll({ ctx, deps, plan, file, root, models }, made);
+    return await reviewedAll(run, made);
   } catch (e) {
     if (!e.faults) throw e;
     return e.faults;

@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
@@ -160,7 +161,10 @@ export function fileTalks(file) {
   if (!files.has(at) || !fs.existsSync(at)) {
     const kept = talksAt(at);
     const filed = () => (fs.existsSync(at) ? kept.talks : undefined);
-    files.set(at, { ...kept, filed });
+    // work made waits beside the talks, one file a kind
+    const beside = (kind) => waitingAt(at.replace(/(\.json)?$/,
+      `-${kind}-waiting.json`));
+    files.set(at, { ...kept, filed, beside });
   }
   return files.get(at);
 }
