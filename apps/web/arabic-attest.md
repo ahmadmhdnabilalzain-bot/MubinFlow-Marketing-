@@ -130,6 +130,5 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 
 ## Added by w-host-sites, awaiting the Arabic record gate (4me)
 
-- `payFirst.form-not-filled`, `payFirst.arabic-logo-not-ready` and
-  `payFirst.dialect-held`: the Arabic file held the English. Plain
+- `payFirst.arabic-logo-not-ready` and `payFirst.dialect-held`: the Arabic file held the English. Plain
   Modern Standard wording; no record yet.

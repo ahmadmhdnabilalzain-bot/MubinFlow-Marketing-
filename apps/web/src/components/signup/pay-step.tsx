@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { owesAnswers } from "../../lib/pay-mend";
 import { Button } from "../ui/button";
 
 /** LEDGER 4re: where payment is asked. It says, in plain words, that
@@ -30,11 +31,12 @@ export async function PayStep({ client, order, waiting, missing, mend,
         <Button type="submit">{t("action")}</Button></form></>
       : <p className="text-sm text-ink-3" role="status"
         data-testid="pay-waiting" data-code={waiting}>
-        {waiting === "list-not-complete"
-          ? missing ?? held("listNotComplete")
+        {owesAnswers(waiting)
+          ? (waiting === "list-not-complete" ? missing : undefined)
+            ?? held("listNotComplete")
           : t.has(waiting as never) ? t(waiting as never)
             : t("payments-off")} {t("waits")}</p>}
-    {waiting === "list-not-complete" && mend
+    {owesAnswers(waiting) && mend
       ? <Link className="underline" data-testid="pay-mend" href={mend}>
         {held("listNotComplete")}</Link> : null}
   </section>;
