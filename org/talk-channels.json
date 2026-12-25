@@ -316,6 +316,7 @@
    "confirm": "the seat confirms the road taken",
    "sites": [
     "tools/lib/second-read.mjs",
+    "tools/lib/second-read-wiring.mjs",
     "tools/lib/visual-flow-commands.mjs",
     "tools/lib/picture-remake.mjs"
    ]

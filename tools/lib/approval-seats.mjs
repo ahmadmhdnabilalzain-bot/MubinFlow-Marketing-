@@ -89,8 +89,3 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     return { ...parseAnswer(r.text), costUsd: r.costUsd };
   };
 }
-
-/** A seat's word in a talk, over the real metered call: `text` is the
- * document it is about. */
-export const talkSeat = (i, text) => seatAsk({ root: new URL('../../',
-  import.meta.url).pathname, docOf: () => text })(i);

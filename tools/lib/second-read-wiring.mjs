@@ -1,8 +1,11 @@
-// Who wires the fresh read without the seat that ends its talk (LEDGER
-// 5dg). Takes [file name, text] pairs.
-const WIRED = /secondRead:\s*(\(ask\)\s*=>\s*)?askSenior/;
+// The fresh read and the seat that ends its talk, wired as one (LEDGER
+// 5dg). The returned piece's talk is asked as `(talk, text)`.
+import { seatAsk } from './approval-seats.mjs';
+import { askSenior } from './second-read.mjs';
 
-export const callers = (files) => files.filter(([, t]) => WIRED.test(t));
+const ROOT = new URL('../../', import.meta.url).pathname;
 
-export const unended = (files) => callers(files)
-  .filter(([, t]) => !/talkAsk:/.test(t)).map(([f]) => f);
+/** `call` stands in for the metered model call. */
+export const freshReadSeats = (call) => ({ secondRead: askSenior,
+  talkAsk: (i, text) => seatAsk({ root: ROOT, call,
+    docOf: () => text })(i) });

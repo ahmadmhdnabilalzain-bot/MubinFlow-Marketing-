@@ -1,35 +1,32 @@
 // A second read opens a talk, and only a seat call ends one (LEDGER
-// 5dg): whoever wires the fresh read wires the seat beside it.
+// 5dg): the fresh read comes with its seat, and is refused without one.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { callers, unended } from './lib/second-read-wiring.mjs';
+import { askSenior, secondRead } from './lib/second-read.mjs';
+import { freshReadSeats } from './lib/second-read-wiring.mjs';
 
-const LIB = new URL('./lib/', import.meta.url);
-const lib = () => fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs'))
-  .map((f) => [f, fs.readFileSync(new URL(f, LIB), 'utf8')]);
+test('5dg: a fresh read with no seat to end its talk is refused',
+  async () => {
+    await assert.rejects(secondRead({ artifact: 'copy-deliverable',
+      life: { signer: 'creative-director', prod: 'copywriter' },
+      doc: { record: { body: {}, envelope: { version: 1 } } },
+      base: { order: {} }, deps: { secondRead: askSenior }, reasons: [] }),
+    /no seat to end its talk/);
+  });
 
-test('5dg: every caller of the fresh read can end its talk', () => {
-  const files = lib();
-  const found = callers(files).length;
-  assert.ok(found >= 3, `${found} callers found`);
-  assert.deepEqual(unended(files), []);
-});
-
-test('5dg: planted: a caller with no seat to end it is named', () => {
-  assert.deepEqual(unended([['bad.mjs', 'x({ secondRead: askSenior });'],
-    ['good.mjs', 'x({ secondRead: askSenior, talkAsk: seat });']]),
-  ['bad.mjs']);
-});
-
-// the returned piece's talk is asked as `(talk, text)`: a local of the
-// imported name would hand it the `(task, channel)` seat instead
-test('5dg: the seat a fresh read\'s talk is asked by is not shadowed',
-  () => {
-    const text = fs.readFileSync(new URL('social-order-wiring.mjs', LIB),
-      'utf8');
-    const name = /talkAsk = given \? undefined : (\w+),/.exec(text)[1];
-    assert.match(text, new RegExp(
-      `import \\{ talkSeat as ${name} \\} from './approval-seats\\.mjs'`));
-    assert.match(text, /secondRead: askSenior, talkAsk/);
+// the returned piece's talk is asked as `(talk, text)`: a `(task, channel)`
+// seat would send neither the piece nor the talk's channel
+test('5dg: the seat the fresh read comes with asks about the piece',
+  async () => {
+    const asked = [];
+    const seats = freshReadSeats(async (c) => (asked.push(c), {
+      text: '{"settled":true,"words":"I send it on."}', model: c.model,
+      costUsd: 0 }));
+    const got = await seats.talkAsk({ kind: 'confirm',
+      seat: 'creative-director', asker: 'copywriter', question: 'Is it on?',
+      decision: 'It is.', artifact: 'copy-deliverable' }, 'THE PIECE');
+    assert.equal(seats.secondRead, askSenior);
+    assert.equal(got.words, 'I send it on.');
+    assert.equal(asked[0].channel, 'approval-consult');
+    assert.match(asked[0].task, /THE PIECE/);
   });
