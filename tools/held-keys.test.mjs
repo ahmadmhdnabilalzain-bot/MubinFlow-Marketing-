@@ -36,7 +36,9 @@ test('4wa: a key leaving held.json leaves the pinned list too', () => {
 test('4wa: a screen listed as held has a reason and waiting lines', () => {
   const gated = read('gated.json').gated;
   const lines = read('held.json').lines;
-  for (const [screen, d] of Object.entries(read('held-list.json').screens)) {
+  const screens = Object.entries(read('held-list.json').screens);
+  assert.ok(screens.length > 0, 'no screen is held: delete this test');
+  for (const [screen, d] of screens) {
     assert.ok(d.why.length > 20, `${screen} says why`);
     for (const g of d.groups) {
       assert.ok(!gated.includes(g) || Object.keys(lines[g] ?? {}).length,
