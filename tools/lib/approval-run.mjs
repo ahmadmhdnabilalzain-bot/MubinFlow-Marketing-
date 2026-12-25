@@ -222,13 +222,25 @@ async function ruledBefore(run, opts) {
     : undefined;
 }
 
+/** Held is never silent: where no talk or seat has filed a row, the piece
+ * gets one, so the alarm goes out and its release reads it again. */
+function withRow(run, opts, r) {
+  if (run.records.some((x) => x.kind === 'held')) return r;
+  run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+    seat: r.by, at: run.now(), why: `${run.artifact} is held: `
+      + (r.why ?? `${r.by} sent it back for the last time`) }));
+  return r;
+}
+
 /** Nothing is signed off while a talk on it is unfinished. */
 async function finished(run, opts, r) {
   const by = await talkHeld(run);
   const [left] = heldTalks(run.talks, run.artifact);
   const unread = against(run) > (run.read ?? 0);
   const signed = r.status === 'signed-off';
-  if (!by && (!signed || (!left && !unread))) return r;
+  if (!by && (!signed || (!left && !unread))) {
+    return r.status === 'held' ? withRow(run, opts, r) : r;
+  }
   const records = run.records.filter((x) => x.kind !== 'approval');
   // a held talk has its row already
   if (!by) {
