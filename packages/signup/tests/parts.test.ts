@@ -203,4 +203,14 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(0);
   });
+  // 5di: nothing is "coming"; a removed service is no service at all
+  it("a removed service is not orderable", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    for (const id of ["conversion", "email-and-messaging"]) {
+      expect(await w.flow.choose(client, "standard", PERIOD, id as never))
+        .toMatchObject({ ok: false, code: "bad-service" });
+    }
+  });
 });

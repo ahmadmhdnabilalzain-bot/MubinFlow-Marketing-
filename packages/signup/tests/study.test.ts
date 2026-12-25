@@ -122,6 +122,11 @@ describe("the study's progress", () => {
         { artifact: "client-brief", status: "signed-off" },
         { artifact: "assessment-social", status: "draft" },
         { artifact: "assessment-copy", status: "released" }]);
+      // 9: the brief, these seven and the recommendation; the
+      // conversion and lifecycle assessments left with their services
+      expect(p.assessments.map((a) => a.discipline).sort()).toEqual([
+        "arabic", "copy", "design", "paid", "search", "social",
+        "website"]);
       expect(p.of).toBe(9);
       expect(p.done).toBe(2);
       expect(p.brief).toBe("done");
