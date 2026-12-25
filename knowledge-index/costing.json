@@ -2,19 +2,19 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"231663ad74",
+   "hash":"9ba91ce91a",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
   ],"sections":[
    [15,1,"Costing Analyst"],
    [17,2,"Role in brief"],
-   [29,2,"Operating principles"],
-   [69,2,"Definition of done"],
-   [76,2,"Acting alone"],
-   [87,2,"Escalate"],
-   [99,2,"Task words, then file"],
-   [131,2,"Router"]
+   [28,2,"Operating principles"],
+   [68,2,"Definition of done"],
+   [75,2,"Acting alone"],
+   [86,2,"Escalate"],
+   [98,2,"Task words, then file"],
+   [130,2,"Router"]
   ]},
   {"file":
    "g3-index.md",
@@ -303,10 +303,10 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-client-line.md",
-   "hash":"cacefa57a2",
+   "hash":"6ee3fe1aca",
    "tags":[
-   "digits","line","english","arabic","client's","costing","counts",
-   "client"
+   "digits","line","english","arabic","client's","counts","client",
+   "costing"
   ],"sections":[
    [1,1,"The client line, in Arabic and English"],
    [12,2,"Read an Arabic brief as written"],
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "hybrid-shoot-and-quotes.md",
-   "hash":"1048a40ad6",
+   "hash":"640681641c",
    "tags":[
    "line","price","generated","quote","second","shoot","agency","sheet"
   ],"sections":[
@@ -1454,10 +1454,9 @@
   ]},
   {"file":
    "fit-a-package-to-a-budget.md",
-   "hash":"2ffc453d16",
+   "hash":"27accaa7bc",
    "tags":[
-   "costing","client","line","package","brief","budget","ceiling",
-   "counts"
+   "cost","client","line","package","brief","budget","ceiling","counts"
   ],"sections":[
    [1,1,"Playbook: fit a package to a budget"],
    [3,2,"Trigger"],

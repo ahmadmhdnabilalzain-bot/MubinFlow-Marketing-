@@ -57,7 +57,7 @@ for what your licence allows. We have not checked it against any
 authority and make no claim that it is approved or compliant."
 Arabic goes through the Arabic gate (4me).
 
-## What the kit agent says when asked
+## What the logo designer says when asked
 
 - "Is it approved by the authority?": we cannot say; that is for you and
   the authority.

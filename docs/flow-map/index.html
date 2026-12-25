@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 15 of 16 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 16 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 1 elements are red.</p>
+loops; pills are approvals. 0 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5559" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -356,7 +356,7 @@ the</text>
 proven</text>
 </g>
 <g id="n-council">
-<rect class="shape bad" x="250" y="1692" width="250" height="136" rx="8"/>
+<rect class="shape ok" x="250" y="1692" width="250" height="136" rx="8"/>
 <text x="375" y="1711" class="t" text-anchor="middle">Council on different
 models</text>
 <text x="375" y="1725" class="s" text-anchor="middle">creative-director
@@ -373,8 +373,8 @@ claude-sonnet</text>
 seat</text>
 <text x="375" y="1803" class="s" text-anchor="middle">claude-sonnet-web
 (sonnet-5-6)</text>
-<text x="375" y="1820" class="p bad" text-anchor="middle">missing:
-council-knowledge</text>
+<text x="375" y="1820" class="p ok" text-anchor="middle">proof: 5 requirements
+proven</text>
 </g>
 <g id="n-distinct">
 <polygon class="shape ok" points="375,1888 500,1992 375,2096 250,1992"/>
@@ -1126,7 +1126,7 @@ shown per order<br>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Council on different models &mdash; partial</summary>
+<summary class="">step: Council on different models &mdash; proven</summary>
 <ul>
 <li class="ok">4lm 3: a council of at least three members on two models<br>
 <code>tools/lib/order-wiring.mjs</code>
@@ -1165,10 +1165,8 @@ agents, all Claude, none cheap<br>
 <br>
 <code>test: packages/runner/tests/council-members.test.ts</code>
 </li>
-<li class="no">4lp: every member carries the shared website pack and the core
-do's and don'ts &mdash; every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: managing-director<br>
+<li class="ok">4lp: every member carries the shared website pack and the core
+do's and don'ts<br>
 <code>pack</code>
 <br>
 <code>export: skills/website-guide</code>
@@ -2479,10 +2477,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">5</span>A council of agents on different models brainstorms<span
-class="badge partial">partial</span>
+class="badge proven">proven</span>
 </h2>
 <div class="client">client sees: nothing</div>
 <div class="cols">
@@ -2513,10 +2511,11 @@ the same design, and the council goes back to drafting<br>
 <code>packages/marketing/src/marketing/services/council-distinct.ts
 readPairs</code>
 </li>
-<li class="no">4lp: every member carries the shared website pack and the core
-do's and don'ts &mdash; every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: managing-director</li>
+<li class="ok">4lp: every member carries the shared website pack and the core
+do's and don'ts<br>
+<code>pack skills/website-guide</code> <code>packages/runner/src/council-core.ts
+marketingReadCouncilCore</code>
+</li>
 </ul>
 </div>
 <div>
@@ -3056,15 +3055,12 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (37)</h2>
+<h2>Gaps the code reports (35)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
 <li class="no">strategy-chain: tools/visual-flow.mjs does not run this step
 through the step loop; only static checks apply</li>
-<li class="no">council: every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: managing-director</li>
 <li class="no">concepts: directionFaults is run by no tool</li>
 <li class="no">concepts: narrowOf is run by no tool</li>
 <li class="no">previews: tools/visual-flow.mjs does not run this step through
@@ -3148,8 +3144,6 @@ validated</li>
 <li class="no">external/risk-assessment: a role loads
 skills/external/risk-assessment, which org/packs.json does not list: not
 validated</li>
-<li class="no">managing-director: managing-director does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
 </ul>
 </section>
 </main>

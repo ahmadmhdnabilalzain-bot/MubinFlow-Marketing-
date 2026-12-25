@@ -622,7 +622,7 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"901937b616",
+   "hash":"99a17bf06c",
    "tags":[
    "clients","know","never","price","line","questions","don't","answer"
   ],"sections":[
@@ -1346,7 +1346,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"8edd3edbb3",
+   "hash":"5899043276",
    "tags":[
    "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
@@ -1354,12 +1354,12 @@
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [11,2,"Steps"],
-   [31,2,"Decision points"],
-   [38,2,"Quality gate"],
-   [42,2,"Output"],
-   [46,2,"Failure modes"],
-   [49,2,"Effort"],
-   [52,2,"Choosing"]
+   [32,2,"Decision points"],
+   [39,2,"Quality gate"],
+   [43,2,"Output"],
+   [47,2,"Failure modes"],
+   [50,2,"Effort"],
+   [53,2,"Choosing"]
   ]},
   {"file":
    "platform-setup-and-audit.md",

@@ -122,6 +122,7 @@ const NICKNAMES = [
   "col~our se~at", "tr~end se~at", "tre~nds ana~lyst",
   "tr~end resea~rcher", "comm~unity se~at",
   "comm~unity m~gr", "cos~ting se~at", "co~st ana~lyst",
+  "cos~ting de~sk",
   "c~rm speci~alist", "c~rm ag~ent", "em~ail speci~alist", "em~ail ag~ent",
 ];
 const ARABIC = [
