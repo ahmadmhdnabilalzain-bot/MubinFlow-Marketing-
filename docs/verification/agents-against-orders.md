@@ -8,35 +8,69 @@ the fingerprints below (sha256, first 12).
 Unit names: the pool cut is `w-old-pool-cut`. For every other line the
 holder is named by the source file; the lead names its unit.
 
-How they were read: the 23 agent files as every distinct line, each
-repeated line once. The prompt files as their prompt text (the strings
-they send), not the code around it.
+How they were read: in the 23 agent files 2,509 distinct lines of 2,509
+were read, each once; they make up all 24,827 non-blank lines of the
+files. The prompt files were read as their prompt text (the strings they
+send), not the code around it.
 
 ## Lines shared by the agent files
 
-- **A1** (order 5dt): `skills:` loads folders of `skills/`. Source:
-  tools/build-agents.mjs.
+- **A1** (order 5dt): `skills:` loads folders of `skills/`.
 - **A2** (order 5dt): tells the agent to read or search `skills/` or the pool.
-  Source: tools/build-agents.mjs, tools/lib/build-role.mjs, packs.
 - **A3** (order 5dq, 5dv): "the agent decides what to ask ... no scripted
-  list". Source: tools/lib/build-role.mjs.
+  list".
 - **A4** (order 5dk): calls the service "ads management", not "Paid ads
-  management". Source: tools/lib/build-role.mjs, tools/lib/socpack-4un.mjs.
+  management".
 - **A5** (order 5dg, 5ds): `meeting_call`: "two to six colleagues ... one
-  round or two". Source: packages/contract/src/marketing-tools.ts.
+  round or two".
 - **A6** (order 5dp, 3.11): `aim:` asks for short words from one agent to
   another (note, used words, review rule, meeting agenda, text, ideas,
-  decisions, lesson rule). Source: packages/contract/src/marketing-fields.ts
-  and tool files.
+  decisions, lesson rule).
 - **A7** (order 3.6, 5dq): the document envelope takes `provisional` values
-  not yet known. Source: packages/contract/src/marketing-envelope.ts.
-- **A8** (order 5dk): spend rows name no `x` and no `reddit` platform. Source:
-  packages/contract (ad_math input).
-- **A9** (order 5di): `ad_math` checks an "email name". Source:
-  packages/contract/src/marketing-tools.ts.
+  not yet known.
+- **A8** (order 5dk): `spend_watch` rows name no `x` and no `reddit` platform.
+- **A9** (order 5di): `ad_math` checks an "email name".
 
-`agents/*/agent.md` are made by `tools/build-agents.mjs`: mend the
-source and run `npm run gen`.
+## Source of each agent line
+
+`agents/*/agent.md` are generated. Each line above that has to go comes
+from the source line below; mend it and run `npm run gen`.
+
+- A1, `skills:` list, all 23: `tools/build-agents.mjs:232`
+- A2, Pack router, all 23: `tools/lib/build-role.mjs:197`,
+  `tools/lib/build-role.mjs:199`
+- A2, House habits, all 23: `tools/lib/build-role.mjs:234`
+- A2, Owner rules: pool segments, all 23: `tools/lib/build-role.mjs:301`
+- A2, "Your pack:", all 23: `tools/lib/build-role.mjs:177`
+- A2, Core protocol: `knowledge_search`, "like a skill", all 23:
+  `tools/lib/build-digest.mjs:90`, `tools/lib/build-digest.mjs:98`
+- A2, `site_workspace` text "your skills", all 23:
+  `packages/contract/src/marketing-tools.ts:452`
+- A2, arabic-editor notes: `org/role-notes.json:45`
+- A2, web-developer notes: `org/role-notes.json:80`, `org/role-notes.json:86`
+- A3, no scripted list: `tools/lib/build-role.mjs:271`
+- A4, the two "ads management" lines: `tools/lib/build-role.mjs:272`,
+  `tools/lib/build-role.mjs:285`
+- A5, meeting of two to six, one round or two:
+  `packages/contract/src/marketing-tools.ts:579`,
+  `packages/contract/src/marketing-meeting.ts:48`
+- A6, used words: `packages/contract/src/marketing-used.ts:10`
+- A6, review note: `packages/contract/src/marketing-envelope.ts:36`
+- A6, point rule: `packages/contract/src/marketing-points.ts:35`
+- A6, meeting agenda, text, ideas:
+  `packages/contract/src/marketing-meeting.ts:34`,
+  `packages/contract/src/marketing-meeting.ts:35`,
+  `packages/contract/src/marketing-meeting.ts:36`
+- A6, meeting decisions and action words:
+  `packages/contract/src/marketing-meeting.ts:72`,
+  `packages/contract/src/marketing-meeting.ts:92`
+- A6, lesson rule: `packages/contract/src/marketing-lesson.ts:21`
+- A7, `provisional`: `packages/contract/src/marketing-envelope.ts:120`
+- A8, `spend_watch` platforms: `packages/contract/src/ad-spend-row.ts:11`
+- A9, "email name": `packages/contract/src/marketing-tools.ts:547`
+- copywriter, "emails": `org/artifacts.json:445`
+- logo-designer, description without letterhead:
+  `skills/logo-designer/SKILL.md:6`
 
 ## Agent files, file by file
 
