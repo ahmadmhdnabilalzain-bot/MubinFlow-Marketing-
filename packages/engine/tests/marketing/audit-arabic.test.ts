@@ -4,7 +4,6 @@ import { marketingPreflightClaims }
   from "../../src/marketing/preflight-claims";
 import { marketingArabicNumerals }
   from "../../src/marketing/arabic-copy-numerals";
-import { marketingUgcChatMessage } from "../../src/marketing/ugc-chat";
 import { marketingPlanTriggers }
   from "../../src/marketing/plan-triggers";
 
@@ -40,19 +39,6 @@ describe("a price after a currency code in Arabic copy", () => {
     expect(f.map((x) => x.fix)).toEqual(["١٥٠"]);
     expect(marketingArabicNumerals("هاتف iPhone 15 الجديد",
       "arabic-indic")).toEqual([]);
-  });
-});
-
-describe("the creator chat", () => {
-  it.each(["2026-12-28", "28.12.2026", "28-12-2026", "٢٨-١٢-٢٠٢٦"])(
-    "keeps the date %s the two agree on", (d) => {
-      const m = marketingUgcChatMessage(`Shoot on ${d}?`);
-      expect(m.hidden).toEqual([]);
-      expect(m.text).toContain(d);
-    });
-  it.each(["050 123 4567", "٠٥٠١٢٣٤٥٦٧", "+971-50-123-4567",
-    "۰۵۰۱۲۳۴۵۶۷"])("hides the number %s", (n) => {
-    expect(marketingUgcChatMessage(`call ${n}`).hidden).toEqual(["phone"]);
   });
 });
 

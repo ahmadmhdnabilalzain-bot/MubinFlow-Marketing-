@@ -21,7 +21,7 @@ const unit = z.number().min(0).max(1);
 /** The operator's settings. One record for the service. The ledger
  * gives a default only for the first four (2, 2, 30 days, 7 days);
  * every other field is required. The settings hold no price: prices
- * are the owner's fixed table and outside talent plus 20% (4ml).
+ * are the owner's fixed table (4ml).
  * `transcriptThresholds.fail` is the share of words, 0 to 1, that may
  * differ from the script before an unsure transcript counts as a failed
  * one; a transcript passes only when it is the script word for word. */

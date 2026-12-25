@@ -23,9 +23,6 @@ import {
   marketingOrderPay, marketingOrderQuote, marketingOrderRevision,
 } from "./billing-order";
 import { marketingRenewalNotice } from "./billing-renewal";
-import { marketingUgcAccept, marketingUgcPost } from "./billing-ugc";
-import { marketingUgcQuiet, marketingUgcSweep }
-  from "./billing-ugc-time";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv, type MarketingBillingPorts,
@@ -70,12 +67,6 @@ export function marketingBilling(
     orderChange: guard((i) => marketingOrderChange(env, i)),
     orderRevision: guard((i) => marketingOrderRevision(env, i)),
     orderMove: guard((i) => marketingOrderMove(env, i)),
-    /** An open UGC request (4nq): the payment is held, then taken when
-     * a creator accepts, or let go at the deadline. */
-    ugcPost: guard((i) => marketingUgcPost(env, i)),
-    ugcAccept: guard((i) => marketingUgcAccept(env, i)),
-    ugcSweep: guard((i) => marketingUgcSweep(env, i)),
-    ugcQuiet: guard((i) => marketingUgcQuiet(env, i)),
     /** Whether a period's plan is in force: approved and paid. */
     planInForce: guard((i) => planInForce(env, i)),
   };

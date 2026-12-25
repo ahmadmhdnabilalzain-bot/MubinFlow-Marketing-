@@ -1,20 +1,20 @@
 rv-site-forms: form block and submit handler, live scenario
 Form: contact, client demo-bakery (made up), destination both
-Doors: HubSpot connector on a recorded door; Mailgun connector on a recorded
-door
+Doors: HubSpot connector on a recorded door; plain mail door on a recorded
+send
 
 1. The block, Arabic (right to left), opening
 <form class="mf-form" id="contact-ar" method="post" action="/forms/contact"
-data-form="contact" lang="ar" dir="rtl"><p class="mf-notice" role="status"
-aria-live="polite" hidden></p><div class="mf-row"><label for="contact
+data-form="contact" lang="en" dir="ltr" data-sent="Thank you. We have your
+message." data-failed="We could not pass your message on just now. Pl
 
 2. An English enquiry, consent ticked
   {
    "ok": true,
-   "notice": "Thank you. We have your message and will reply soon.",
+   "notice": "Thank you. We have your message.",
    "receipt": {
     "formId": "contact",
-    "submissionId": "sub-7feb60d1-83d2-4309-8bfa-a5e15deb5eb5",
+    "submissionId": "sub-1fbb7a7c-6ab7-4134-b2f4-1acf553e8a3e",
     "at": "2026-12-07T07:00:00.000Z",
     "doors": [
      {
@@ -25,7 +25,7 @@ aria-live="polite" hidden></p><div class="mf-row"><label for="contact
      {
       "door": "inbox",
       "state": "delivered",
-      "ref": "<497c2eab-b863-40b9-b5ef-60bfa68a36eb@mail.demobakery.example>"
+      "ref": "msg-1"
      }
     ]
    }
@@ -42,8 +42,7 @@ aria-live="polite" hidden></p><div class="mf-row"><label for="contact
    "mf_consent_given_at": "2026-12-07T06:59:55.000Z",
    "mf_consent_how": "form"
   }
-  Mailgun received a note for orders@demobakery.example from
-  hello@mail.demobakery.example; body follows
+  The mail door was given a note for orders@demobakery.example; body follows
     | | A visitor sent this enquiry.
     | |
     | | Name: Amal Haddad
@@ -51,16 +50,14 @@ aria-live="polite" hidden></p><div class="mf-row"><label for="contact
     | | Phone: +971501234567
     | | Message: Do you deliver an Eid box to Sharjah?
     | |
-    | | Consent ticked at 2026-12-07T06:59:55.000Z (page clock); received
+    | | Consent ticked at 2026-12-07T06:59:55.000Z; received
     | 2026-12-07T07:00:00.000Z.
     | | The line they agreed to: I agree that Demo Bakery may use my name,
     | email address and phone number to reply to this enquiry and follow it
     | up. I can ask them to stop at any time.
-    | |
-    | | Stop these notices: https://demobakery.example/u/form-inbox
 
 3. An Arabic enquiry, a different person
-  visitor is told: شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.
+  visitor is told: Thank you. We have your message.
 
 4. No tick, then a bot (trap filled), then a resend
   no tick -> no-consent: Please tick the box to agree before sending.
@@ -79,10 +76,10 @@ aria-live="polite" hidden></p><div class="mf-row"><label for="contact
     {
      "door": "inbox",
      "state": "delivered",
-     "ref": "<ae22f13c-0dab-47ba-bc82-1c2ed1647c86@mail.demobakery.example>"
+     "ref": "msg-1"
     }
    ]
   }
 
-Doors touched: HubSpot 2 write(s) for 3 accepted sends; Mailgun 3 note(s).
+Doors touched: HubSpot 2 write(s) for 3 accepted sends; mail door 3 note(s).
 Nothing is stored by the handler.

@@ -68,8 +68,7 @@ describe("the forms carry the guard", () => {
   });
   it("puts the trap in every form of both", () => {
     for (const [p, n] of [["app/sign-up/page.tsx", 3],
-      ["app/join/[kind]/page.tsx", 2],
-      ["components/join/talent-form.tsx", 1]] as const) {
+      ] as const) {
       expect(src(p).match(/<Honeypot \/>/g)?.length, p).toBe(n);
     }
   });
