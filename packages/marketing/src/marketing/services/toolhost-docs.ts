@@ -97,7 +97,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
       : { kind: "approve" as const, by, date: now.date };
   const r = await marketingMoveStored(env, i.ref, move,
     { openItems: i.openItems }, marketingPointTalks(env, move,
-      i.openItems));
+      i.openItems, i.closes));
   if (!r.ok) return refusal(r.code, r.message);
   if (i.decision === "return") {
     const k = await marketingFindDoc(env.ports.store, env.run.client,

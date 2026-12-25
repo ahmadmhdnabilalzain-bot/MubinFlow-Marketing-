@@ -12,11 +12,14 @@ import {
   scriptedWith, verdicts, YES,
 } from "./intake-chat-kit";
 
-const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "" };
+const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
+  words: "I have read it and this is my finding." };
 const BAD: MarketingWatchVerdict = { ok: false, lost: false,
-  reason: "repeats a question the client answered" };
+  reason: "repeats a question the client answered",
+  words: "I have read it and this is my finding." };
 const LOST: MarketingWatchVerdict = { ok: false, lost: true,
-  reason: "the client says they are leaving" };
+  reason: "the client says they are leaving",
+  words: "I have read it and this is my finding." };
 
 async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
   const r = await t9Rig({});

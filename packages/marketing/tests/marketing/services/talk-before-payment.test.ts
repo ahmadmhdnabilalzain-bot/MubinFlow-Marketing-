@@ -13,7 +13,8 @@ import { answer, close, talkOf } from "./talk-kit";
 const ID = "watch-o1-1";
 const AT = "2026-12-07T09:00:00.000Z";
 const LATER = "2031-01-01-31d";
-const BAD = { ok: false, lost: false, reason: "it asks again" };
+const BAD = { ok: false, lost: false, reason: "it asks again",
+  words: "I have read it and this is my finding." };
 
 /** The watch refuses twice: the talk goes up on a safe road. */
 async function raised() {

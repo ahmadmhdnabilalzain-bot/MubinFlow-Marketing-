@@ -55,7 +55,8 @@ describe("an unpaid client's intake talk", () => {
         agent: scriptedWith(false, () => ({ say: "Where are you?" })).agent,
         watch: { notify: async () => {}, read: async () => {
           const ok = n++ === 0;
-          return { ok, lost: false, reason: ok ? "" : "it asks again" };
+          return { ok, lost: false, reason: ok ? "" : "it asks again",
+            words: "I have read it and this is my finding." };
         } } });
       await chat.start({ client: CLIENT, order: "o1",
         service: "website" });

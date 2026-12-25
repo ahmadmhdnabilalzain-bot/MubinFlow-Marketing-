@@ -5,6 +5,7 @@
 // is told the decision and its reason, and confirms having it. The
 // record and the rules are the core's (engine talks.ts).
 import {
+  type MarketingPointClose,
   MARKETING_ARABIC_REVIEWER, type MarketingArtifactSubmitInput,
   type MarketingEnvelope, type MarketingLedgerPoint,
   type MarketingStoredDocument, type MarketingTask,
@@ -29,7 +30,8 @@ type Point = MarketingLedgerPoint;
 type Item = MarketingEnvelope["openItems"][number];
 type Fail = ReturnType<typeof marketingRefuse<string>> | null;
 type At = { now: string; period: string };
-type Ctx = { tx: Tx; env: MarketingToolEnv; d: Doc; at: At };
+type Ctx = { tx: Tx; env: MarketingToolEnv; d: Doc; at: At;
+  closes?: readonly MarketingPointClose[] };
 
 const failed = (why: string) => marketingRefuse("store-failed", why);
 const talkId = (c: Ctx, p: Point) => marketingKeyedId("talk",
@@ -79,24 +81,32 @@ const openOf = (e: MarketingEnvelope, by?: string) => (e.ledger ?? [])
 type Judging = Extract<MarketingMove,
   { kind: "review" | "return" | "sign-off" | "approve" }>;
 
-/** The verdict on the reviewer's or signer's own earlier points. */
+/** The verdict on the reviewer's or signer's own earlier points, in
+ * its own words: none is written for it. */
 async function judged(c: Ctx, move: Judging): Promise<Fail> {
   const mine = openOf(c.d.envelope, move.by);
-  const v = c.d.envelope.version;
   const said = move.kind === "review" || move.kind === "return"
     ? move.closes ?? []
-    : mine.map((p) => ({ point: p.id, how: "fixed" as const }));
+    : mine.map((p) => c.closes?.find((x) => x.point === p.id)
+      ?? { point: p.id, how: "fixed" as const });
+  const rule = (how: string, words: string) => (t: MarketingTalk) =>
+    how === "not-fixed"
+      ? marketingTalkAgain(t, move.by, words, c.at.now)
+      : marketingTalkConfirm(t, move.by, words, c.at.now);
+  const silent: string[] = [];
   for (const x of said) {
     const p = mine.find((q) => q.id === x.point);
     if (!p) continue;
-    const bad = await step(c, p, (t) => x.how === "not-fixed"
-      ? marketingTalkAgain(t, move.by, `Not fixed on version ${v}.`,
-        c.at.now)
-      : marketingTalkConfirm(t, move.by, `${x.how} on version ${v}.`,
-        c.at.now));
+    const words = "words" in x ? x.words : undefined;
+    const got = await read(c, talkId(c, p));
+    if (!got || got.record.turns === undefined
+      || !rule(x.how, words ?? p.id)(got.record).ok) continue;
+    if (words === undefined) { silent.push(p.id); continue; }
+    const bad = await step(c, p, rule(x.how, words));
     if (bad) return bad;
   }
-  return null;
+  return silent.length === 0 ? null : marketingRefuse("bad-input",
+    "give in `closes` your own `words` on " + silent.join(", "));
 }
 
 /** A talk for each point this verdict raised. */
@@ -234,12 +244,13 @@ async function atNow(env: MarketingToolEnv): Promise<At | null> {
 /** What a review, a return or a pass does to the talks of the points,
  * inside the move's own write. */
 export function marketingPointTalks(env: MarketingToolEnv,
-  move: MarketingMove, items: readonly Item[]) {
+  move: MarketingMove, items: readonly Item[],
+  closes: readonly MarketingPointClose[] = []) {
   return async (tx: MarketingStoreOps, d: Doc, after: MarketingEnvelope):
     Promise<Fail> => {
     const at = await atNow(env);
     if (!at) return failed("no clock");
-    return onMove({ tx: tx as Tx, env, d, at }, move as Judging, after,
+    return onMove({ tx: tx as Tx, env, d, at, closes }, move as Judging, after,
       items);
   };
 }

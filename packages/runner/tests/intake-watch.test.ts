@@ -23,10 +23,11 @@ describe("the intake watcher", () => {
     const seen: string[] = [];
     const stats = newStats();
     const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
-      session: session({ ok: false, lost: false, reason: "asked again" },
+      session: session({ ok: false, lost: false, reason: "asked again",
+  words: "I have read it and this is my finding." },
         seen) }, stats);
     await expect(read(INPUT)).resolves.toEqual({ ok: false, lost: false,
-      reason: "asked again" });
+      reason: "asked again", words: "I have read it and this is my finding." });
     expect(seen[1]).toContain("We are in Ajman.");
     expect(seen[1]).toContain("Where are you?");
     expect(seen[1]).toContain("Website");
@@ -36,7 +37,8 @@ describe("the intake watcher", () => {
   it("stops a rewritten reply only for harm", async () => {
     const seen: string[] = [];
     const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
-      session: session({ ok: true, lost: false, reason: "" }, seen) },
+      session: session({ ok: true, lost: false, reason: "",
+  words: "I have read it and this is my finding." }, seen) },
     newStats());
     await read({ ...INPUT, again: true });
     expect(seen[0]).toContain("`again` is true");
