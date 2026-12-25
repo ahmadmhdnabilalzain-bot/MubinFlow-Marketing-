@@ -47,14 +47,16 @@ export const seatSay = (ask) => async (seat, system, task) =>
     system: `${seatSystem(seat)} ${system}`, task })).text;
 
 /** One talk whose every move is a seat's own call. `read` replaces the
- * confirmation call where the opener reads the work again anyway. */
-export function seatTalk(talks, { say, again, read, save, ...spec }) {
+ * confirmation call where the opener reads the work again anyway, and
+ * `rule` the ruling call where the ruling must say more than words. */
+export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
   const shown = (t, answer) => dataOf({ about: spec.about, answer,
     turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
   return settle(talks, { ...spec, again, save,
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
-    rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer)),
+    rule: rule
+      ?? ((t) => say(t.ruler, `${DATA} ${FORM.rule}`, shown(t, t.answer))),
     have: (who, t) => say(who, `${DATA} ${FORM.have}`,
       dataOf({ ruling: t.answer })) });
 }

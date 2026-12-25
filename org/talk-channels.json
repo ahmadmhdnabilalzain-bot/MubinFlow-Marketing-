@@ -254,11 +254,12 @@
    "sites": [
     "tools/lib/wish-checks.mjs"
    ]},
-  {"id": "document-sheet", "road": "tools", "gate": "tools", "built": false,
+  {"id": "document-sheet", "road": "tools", "gate": "tools", "built": true,
    "opener": "the second reader", "answerer": "the sheet writer",
    "confirm": "the reader confirms nothing is lost",
    "sites": [
-    "tools/lib/document-sheet.mjs", "tools/lib/document-read.mjs"
+    "tools/lib/document-sheet.mjs", "tools/lib/document-read.mjs",
+    "tools/lib/document-sheet-talk.mjs"
    ]},
   {"id": "comment-reading", "road": "tools", "gate": "tools", "built": true,
    "opener": "the maker who takes the reading",

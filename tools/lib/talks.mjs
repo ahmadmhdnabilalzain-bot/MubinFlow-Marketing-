@@ -70,6 +70,8 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await rules();
   const i = await opened(r, talks, spec, at);
+  // the opened matter is on record before anyone moves
+  await spec.save?.();
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
     if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
