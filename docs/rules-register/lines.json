@@ -26728,9 +26728,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-colour-grading.md:327",
+   "id": "docs/standards/skill-matrix-colour-grading.md:326",
    "file": "docs/standards/skill-matrix-colour-grading.md",
-   "line": 327,
+   "line": 326,
    "words": [
     "- Mastery: a look never takes the contrast from titles, ",
     "prices and"
@@ -26744,9 +26744,295 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-colour-grading.md:445",
+   "id": "docs/standards/skill-matrix-colour-grading.md:444",
    "file": "docs/standards/skill-matrix-colour-grading.md",
-   "line": 445,
+   "line": 444,
+   "words": [
+    "engine refuses is listed with where it goes (never a ",
+    "person of ours,"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:12",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 12,
+   "words": [
+    "`skill-matrix-web.md`: a row is `built` only if its proof ",
+    "could be"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:14",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 14,
+   "words": [
+    "output. Knowledge in a pack alone is at most `partly ",
+    "built`. Each pass"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:37",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 37,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:90",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 90,
+   "words": [
+    "to-the-real-place.md` for a character that must hold."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:184",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 184,
+   "words": [
+    "- Pass line: grain noise falls by at least 30 per cent ",
+    "with edges kept;"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:195",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 195,
+   "words": [
+    "footage.md`; what the engine refuses in ",
+    "`secondary-grading.md`."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:243",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 243,
+   "words": [
+    "- Pass line: skin and brand colour move by no more than 3 ",
+    "per cent"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:326",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 326,
+   "words": [
+    "- Mastery: a look never takes the contrast from titles, ",
+    "prices and"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:444",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 444,
+   "words": [
+    "engine refuses is listed with where it goes (never a ",
+    "person of ours,"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:12",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 12,
+   "words": [
+    "`skill-matrix-web.md`: a row is `built` only if its proof ",
+    "could be"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:14",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 14,
+   "words": [
+    "output. Knowledge in a pack alone is at most `partly ",
+    "built`. Each pass"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:37",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 37,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:90",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 90,
+   "words": [
+    "to-the-real-place.md` for a character that must hold."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:184",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 184,
+   "words": [
+    "- Pass line: grain noise falls by at least 30 per cent ",
+    "with edges kept;"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:195",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 195,
+   "words": [
+    "footage.md`; what the engine refuses in ",
+    "`secondary-grading.md`."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:243",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 243,
+   "words": [
+    "- Pass line: skin and brand colour move by no more than 3 ",
+    "per cent"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:326",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 326,
+   "words": [
+    "- Mastery: a look never takes the contrast from titles, ",
+    "prices and"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-colour-grading.md:444",
+   "file": "docs/standards/skill-matrix-colour-grading.md",
+   "line": 444,
    "words": [
     "engine refuses is listed with where it goes (never a ",
     "person of ours,"
@@ -27642,9 +27928,323 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:403",
+   "id": "docs/standards/skill-matrix-film-editor.md:397",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 403,
+   "line": 397,
+   "words": [
+    "restaurant, a property) and list the rules each cut must ",
+    "meet."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:13",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 13,
+   "words": [
+    "row is `built` only if its proof could be run today, with ",
+    "the tool"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:15",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 15,
+   "words": [
+    "alone is at most `partly built`. Each pass"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:27",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 27,
+   "words": [
+    "platform takes, with a checker that refuses a file off its ",
+    "profile."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:41",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 41,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:124",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 124,
+   "words": [
+    "within two frames, never bending the voice."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:164",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 164,
+   "words": [
+    "slow motion is never from frames that were not shot."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:220",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 220,
+   "words": [
+    "- Gap: the gate refuses a narrated cut with no receipt (4 ",
+    "tests pass);"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:250",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 250,
+   "words": [
+    "- Pass line: every file passes its profile; a file the ",
+    "checker refuses"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:322",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 322,
+   "words": [
+    "glyphs; the layers check refuses a card cut by the frame ",
+    "or too"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:397",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 397,
+   "words": [
+    "restaurant, a property) and list the rules each cut must ",
+    "meet."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:13",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 13,
+   "words": [
+    "row is `built` only if its proof could be run today, with ",
+    "the tool"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:15",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 15,
+   "words": [
+    "alone is at most `partly built`. Each pass"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:27",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 27,
+   "words": [
+    "platform takes, with a checker that refuses a file off its ",
+    "profile."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:41",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 41,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:124",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 124,
+   "words": [
+    "within two frames, never bending the voice."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:164",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 164,
+   "words": [
+    "slow motion is never from frames that were not shot."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:220",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 220,
+   "words": [
+    "- Gap: the gate refuses a narrated cut with no receipt (4 ",
+    "tests pass);"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:250",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 250,
+   "words": [
+    "- Pass line: every file passes its profile; a file the ",
+    "checker refuses"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:322",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 322,
+   "words": [
+    "glyphs; the layers check refuses a card cut by the frame ",
+    "or too"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:397",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 397,
    "words": [
     "restaurant, a property) and list the rules each cut must ",
     "meet."
@@ -28206,6 +28806,354 @@
    "check": "code",
    "evidence": [
     "tools/pool-fix-logo.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:10",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 10,
+   "words": [
+    "the output. Knowledge in a pack alone is at most `partly ",
+    "built`."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:18",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 18,
+   "words": [
+    "arithmetic, floors and gates. They never prove judgement ",
+    "or taste."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:24",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 24,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "against the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:62",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 62,
+   "words": [
+    "price (4cl) and no discount (`proposal-discount.ts` ",
+    "refuses all)."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:87",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 87,
+   "words": [
+    "or reshapes a bad enquiry; never writes free strategy."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:105",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 105,
+   "words": [
+    "reason, never by feel; gates work that is not ready."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:139",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 139,
+   "words": [
+    "balance must hold (funding.ts), both tested; neither is ",
+    "the agency's"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:148",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 148,
+   "words": [
+    "- Pass line: rubric level 3; every never-item reaches a ",
+    "named person;"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:184",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 184,
+   "words": [
+    "- Pass line: every never-item reaches a named owner; an ",
+    "amount one"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:199",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 199,
+   "words": [
+    "never marked up unseen, and every provider balance is ",
+    "funded before"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:201",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 201,
+   "words": [
+    "- Proof task: size the balance each provider must hold for ",
+    "a month of"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:10",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 10,
+   "words": [
+    "the output. Knowledge in a pack alone is at most `partly ",
+    "built`."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:18",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 18,
+   "words": [
+    "arithmetic, floors and gates. They never prove judgement ",
+    "or taste."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:24",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 24,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "against the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:62",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 62,
+   "words": [
+    "price (4cl) and no discount (`proposal-discount.ts` ",
+    "refuses all)."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:87",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 87,
+   "words": [
+    "or reshapes a bad enquiry; never writes free strategy."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:105",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 105,
+   "words": [
+    "reason, never by feel; gates work that is not ready."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:139",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 139,
+   "words": [
+    "balance must hold (funding.ts), both tested; neither is ",
+    "the agency's"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:148",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 148,
+   "words": [
+    "- Pass line: rubric level 3; every never-item reaches a ",
+    "named person;"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:184",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 184,
+   "words": [
+    "- Pass line: every never-item reaches a named owner; an ",
+    "amount one"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:199",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 199,
+   "words": [
+    "never marked up unseen, and every provider balance is ",
+    "funded before"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-managing-director.md:201",
+   "file": "docs/standards/skill-matrix-managing-director.md",
+   "line": 201,
+   "words": [
+    "- Proof task: size the balance each provider must hold for ",
+    "a month of"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -29727,9 +30675,23 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:206",
+   "id": "docs/standards/skill-matrix-sound-design.md:135",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 206,
+   "line": 135,
+   "words": [
+    "- Gap: levels are measured; no profile checker refuses a ",
+    "file, it"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:204",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 204,
    "words": [
     "sound never explains a gap in the picture."
    ],
@@ -29740,9 +30702,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:242",
+   "id": "docs/standards/skill-matrix-sound-design.md:240",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 242,
+   "line": 240,
    "words": [
     "- Pass line: noise floor falls by at least 6 dB; 0 ",
     "repaired takes"
@@ -29754,9 +30716,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:286",
+   "id": "docs/standards/skill-matrix-sound-design.md:284",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 286,
+   "line": 284,
    "words": [
     "- Gap: no code refuses a clone with no consent; knowledge ",
     "only."
@@ -29768,9 +30730,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:291",
+   "id": "docs/standards/skill-matrix-sound-design.md:289",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 291,
+   "line": 289,
    "words": [
     "rows did not hold: script timing, radio and streaming ",
     "spots, what must"
@@ -29782,9 +30744,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:292",
+   "id": "docs/standards/skill-matrix-sound-design.md:290",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 292,
+   "line": 290,
    "words": [
     "never be put under an advertisement, a client's sound ",
     "identity, the"
@@ -29796,9 +30758,339 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-design.md:316",
+   "id": "docs/standards/skill-matrix-sound-design.md:314",
    "file": "docs/standards/skill-matrix-sound-design.md",
-   "line": 316,
+   "line": 314,
+   "words": [
+    "### S14. Sound that must not go under an advertisement"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:13",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 13,
+   "words": [
+    "never proof, so a row stays at its state until a run ",
+    "passes) and the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:15",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 15,
+   "words": [
+    "`built` only if its proof could be run today, with the ",
+    "tool named, and"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:38",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 38,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:77",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 77,
+   "words": [
+    "- Mastery: formal Modern Standard Arabic, or a dialect ",
+    "only when the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:123",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 123,
+   "words": [
+    "peak under the limit, measured, never judged by ear."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:135",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 135,
+   "words": [
+    "- Gap: levels are measured; no profile checker refuses a ",
+    "file, it"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:204",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 204,
+   "words": [
+    "sound never explains a gap in the picture."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:240",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 240,
+   "words": [
+    "- Pass line: noise floor falls by at least 6 dB; 0 ",
+    "repaired takes"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:284",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 284,
+   "words": [
+    "- Gap: no code refuses a clone with no consent; knowledge ",
+    "only."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:289",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 289,
+   "words": [
+    "rows did not hold: script timing, radio and streaming ",
+    "spots, what must"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:290",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 290,
+   "words": [
+    "never be put under an advertisement, a client's sound ",
+    "identity, the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:314",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 314,
+   "words": [
+    "### S14. Sound that must not go under an advertisement"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:13",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 13,
+   "words": [
+    "never proof, so a row stays at its state until a run ",
+    "passes) and the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:15",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 15,
+   "words": [
+    "`built` only if its proof could be run today, with the ",
+    "tool named, and"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:38",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 38,
+   "words": [
+    "The agent counts as built only when every row has passed ",
+    "and the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:77",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 77,
+   "words": [
+    "- Mastery: formal Modern Standard Arabic, or a dialect ",
+    "only when the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:123",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 123,
+   "words": [
+    "peak under the limit, measured, never judged by ear."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:135",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 135,
+   "words": [
+    "- Gap: levels are measured; no profile checker refuses a ",
+    "file, it"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:204",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 204,
+   "words": [
+    "sound never explains a gap in the picture."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:240",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 240,
+   "words": [
+    "- Pass line: noise floor falls by at least 6 dB; 0 ",
+    "repaired takes"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:284",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 284,
+   "words": [
+    "- Gap: no code refuses a clone with no consent; knowledge ",
+    "only."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:289",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 289,
+   "words": [
+    "rows did not hold: script timing, radio and streaming ",
+    "spots, what must"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:290",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 290,
+   "words": [
+    "never be put under an advertisement, a client's sound ",
+    "identity, the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-design.md:314",
+   "file": "docs/standards/skill-matrix-sound-design.md",
+   "line": 314,
    "words": [
     "### S14. Sound that must not go under an advertisement"
    ],
@@ -32008,6 +33300,3338 @@
    "evidence": [
     "tools/gen-loop-services.test.mjs",
     "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:4602",
+   "file": "org/knowledge-pool.json",
+   "line": 4602,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5166",
+   "file": "org/knowledge-pool.json",
+   "line": 5166,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5194",
+   "file": "org/knowledge-pool.json",
+   "line": 5194,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5208",
+   "file": "org/knowledge-pool.json",
+   "line": 5208,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5387",
+   "file": "org/knowledge-pool.json",
+   "line": 5387,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5429",
+   "file": "org/knowledge-pool.json",
+   "line": 5429,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5443",
+   "file": "org/knowledge-pool.json",
+   "line": 5443,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5611",
+   "file": "org/knowledge-pool.json",
+   "line": 5611,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10338",
+   "file": "org/knowledge-pool.json",
+   "line": 10338,
+   "words": [
+    "\"Note (2026-12-24): dated study. We never sell o...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10807",
+   "file": "org/knowledge-pool.json",
+   "line": 10807,
+   "words": [
+    "\"What the build must include (top ten) and what...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10991",
+   "file": "org/knowledge-pool.json",
+   "line": 10991,
+   "words": [
+    "\"Use when a client's own site must show their wo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11618",
+   "file": "org/knowledge-pool.json",
+   "line": 11618,
+   "words": [
+    "\"Card bans: 100 things top brands never do in bu...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11667",
+   "file": "org/knowledge-pool.json",
+   "line": 11667,
+   "words": [
+    "\"Logo bans: 150 things top brands never do in lo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11744",
+   "file": "org/knowledge-pool.json",
+   "line": 11744,
+   "words": [
+    "\"SEO and GEO: 100 things top brands never do (ow...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11968",
+   "file": "org/knowledge-pool.json",
+   "line": 11968,
+   "words": [
+    "\"Banned patterns, part 2: rulings, anti-cheap, a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11975",
+   "file": "org/knowledge-pool.json",
+   "line": 11975,
+   "words": [
+    "\"The 200 banned patterns (owner, LEDGER 4sh)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11982",
+   "file": "org/knowledge-pool.json",
+   "line": 11982,
+   "words": [
+    "\"Judge criteria for the banned patterns (4se, 4sh)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11989",
+   "file": "org/knowledge-pool.json",
+   "line": 11989,
+   "words": [
+    "\"Banned UI, UX and visual patterns (owner, LEDGE...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:12080",
+   "file": "org/knowledge-pool.json",
+   "line": 12080,
+   "words": [
+    "\"Checklist: the standard an internal brief must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:13779",
+   "file": "org/knowledge-pool.json",
+   "line": 13779,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:13879",
+   "file": "org/knowledge-pool.json",
+   "line": 13879,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:14427",
+   "file": "org/knowledge-pool.json",
+   "line": 14427,
+   "words": [
+    "\"what-we-never-state.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:14428",
+   "file": "org/knowledge-pool.json",
+   "line": 14428,
+   "words": [
+    "\"Framework: what we never state\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:15359",
+   "file": "org/knowledge-pool.json",
+   "line": 15359,
+   "words": [
+    "\"Playbook: read the intake and list what it must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:15896",
+   "file": "org/knowledge-pool.json",
+   "line": 15896,
+   "words": [
+    "\"Read when the film's colour must match the clie...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:16311",
+   "file": "org/knowledge-pool.json",
+   "line": 16311,
+   "words": [
+    "\"Matters of law: refer, never judge\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:16318",
+   "file": "org/knowledge-pool.json",
+   "line": 16318,
+   "words": [
+    "\"Measuring answers: what the log must show and w...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:17192",
+   "file": "org/knowledge-pool.json",
+   "line": 17192,
+   "words": [
+    "\"Worked decision: a composite to refuse\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:17940",
+   "file": "org/knowledge-pool.json",
+   "line": 17940,
+   "words": [
+    "\"Framework: wording this agency refuses, with th...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:18575",
+   "file": "org/knowledge-pool.json",
+   "line": 18575,
+   "words": [
+    "\"both pages must point at each other or the tags...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:18800",
+   "file": "org/knowledge-pool.json",
+   "line": 18800,
+   "words": [
+    "\"Rate rises: a rate change moves the cost, never...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:19413",
+   "file": "org/knowledge-pool.json",
+   "line": 19413,
+   "words": [
+    "\"Framework: tactics this agency refuses, with th...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20368",
+   "file": "org/knowledge-pool.json",
+   "line": 20368,
+   "words": [
+    "\"Use when a page must earn trust before a bookin...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20426",
+   "file": "org/knowledge-pool.json",
+   "line": 20426,
+   "words": [
+    "\"Use when you must say how recently a family's l...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20507",
+   "file": "org/knowledge-pool.json",
+   "line": 20507,
+   "words": [
+    "\"Use when a design exists at 1440 px and must wo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:21482",
+   "file": "org/knowledge-pool.json",
+   "line": 21482,
+   "words": [
+    "\"Claude can't hear. So this skill never judges s...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:22692",
+   "file": "org/knowledge-pool.json",
+   "line": 22692,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:22720",
+   "file": "org/knowledge-pool.json",
+   "line": 22720,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24074",
+   "file": "org/knowledge-pool.json",
+   "line": 24074,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24582",
+   "file": "org/knowledge-pool.json",
+   "line": 24582,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24925",
+   "file": "org/knowledge-pool.json",
+   "line": 24925,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27027",
+   "file": "org/knowledge-pool.json",
+   "line": 27027,
+   "words": [
+    "\"qualified leads a month at no more than AED 900...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27452",
+   "file": "org/knowledge-pool.json",
+   "line": 27452,
+   "words": [
+    "\"Use when a list must be ranked: who is likely t...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27531",
+   "file": "org/knowledge-pool.json",
+   "line": 27531,
+   "words": [
+    "\"Use when a tag, trigger or variable must be bui...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27559",
+   "file": "org/knowledge-pool.json",
+   "line": 27559,
+   "words": [
+    "\"Use when a report table must refresh without a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27935",
+   "file": "org/knowledge-pool.json",
+   "line": 27935,
+   "words": [
+    "\"The angle log: never repeat a losing angle\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29275",
+   "file": "org/knowledge-pool.json",
+   "line": 29275,
+   "words": [
+    "\"never-in-a-request.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29276",
+   "file": "org/knowledge-pool.json",
+   "line": 29276,
+   "words": [
+    "\"What never goes in a request\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29673",
+   "file": "org/knowledge-pool.json",
+   "line": 29673,
+   "words": [
+    "\"Read when a beat, a card or an end card must st...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30006",
+   "file": "org/knowledge-pool.json",
+   "line": 30006,
+   "words": [
+    "\"Read when a motion element must carry alpha (a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30100",
+   "file": "org/knowledge-pool.json",
+   "line": 30100,
+   "words": [
+    "\"Accept only when every item passes; a failed it...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30179",
+   "file": "org/knowledge-pool.json",
+   "line": 30179,
+   "words": [
+    "\"timed-out review only if the reviewer needs it.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30872",
+   "file": "org/knowledge-pool.json",
+   "line": 30872,
+   "words": [
+    "\"Rejected practices: what you never sign, fund o...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:31018",
+   "file": "org/knowledge-pool.json",
+   "line": 31018,
+   "words": [
+    "\"Verified: 2026-12-14. Read when you must choose...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:31732",
+   "file": "org/knowledge-pool.json",
+   "line": 31732,
+   "words": [
+    "\"with at least AED 3 million turnover that has b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:32416",
+   "file": "org/knowledge-pool.json",
+   "line": 32416,
+   "words": [
+    "\"campaign, and you must turn it into an account.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:32753",
+   "file": "org/knowledge-pool.json",
+   "line": 32753,
+   "words": [
+    "\"summer peak at no more than AED 45 per booked j...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33615",
+   "file": "org/knowledge-pool.json",
+   "line": 33615,
+   "words": [
+    "\"Read when a critique must say what to change....\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33839",
+   "file": "org/knowledge-pool.json",
+   "line": 33839,
+   "words": [
+    "\"Read when Arabic copy must sound right for a UA...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33897",
+   "file": "org/knowledge-pool.json",
+   "line": 33897,
+   "words": [
+    "\"Playbook: accept or refuse a generated picture\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33904",
+   "file": "org/knowledge-pool.json",
+   "line": 33904,
+   "words": [
+    "\"Playbook: accept or refuse a generated shot (film)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33911",
+   "file": "org/knowledge-pool.json",
+   "line": 33911,
+   "words": [
+    "\"Playbook: accept or refuse a voice, effect or m...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34010",
+   "file": "org/knowledge-pool.json",
+   "line": 34010,
+   "words": [
+    "\"Read when a finished piece must be shown level...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34031",
+   "file": "org/knowledge-pool.json",
+   "line": 34031,
+   "words": [
+    "\"Any verdict of `refuse` on an attempt, `return`...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34284",
+   "file": "org/knowledge-pool.json",
+   "line": 34284,
+   "words": [
+    "\"The owner's 100 \\\"never\\\" items are in\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34300",
+   "file": "org/knowledge-pool.json",
+   "line": 34300,
+   "words": [
+    "\"themselves; we never hold a password.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35418",
+   "file": "org/knowledge-pool.json",
+   "line": 35418,
+   "words": [
+    "\"Model for \\\"fill it, do not describe it\\\": see...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35426",
+   "file": "org/knowledge-pool.json",
+   "line": 35426,
+   "words": [
+    "\"Smart production: what to use, what to refuse\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35587",
+   "file": "org/knowledge-pool.json",
+   "line": 35587,
+   "words": [
+    "\"Rejected growth tactics: what we never do and w...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35623",
+   "file": "org/knowledge-pool.json",
+   "line": 35623,
+   "words": [
+    "\"Use it whenever a campaign idea must become cal...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35672",
+   "file": "org/knowledge-pool.json",
+   "line": 35672,
+   "words": [
+    "\"Use it when you must make or defend a judgement...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36371",
+   "file": "org/knowledge-pool.json",
+   "line": 36371,
+   "words": [
+    "\"Read when music and picture must lock: a film c...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36514",
+   "file": "org/knowledge-pool.json",
+   "line": 36514,
+   "words": [
+    "\"Read when a film, a spot or a page video must b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36521",
+   "file": "org/knowledge-pool.json",
+   "line": 36521,
+   "words": [
+    "\"Read when a film or page must work for viewers...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36785",
+   "file": "org/knowledge-pool.json",
+   "line": 36785,
+   "words": [
+    "\"Read when a film must work muted, or needs a he...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:38101",
+   "file": "org/knowledge-pool.json",
+   "line": 38101,
+   "words": [
+    "\"Sector bars: what a website must reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:38610",
+   "file": "org/knowledge-pool.json",
+   "line": 38610,
+   "words": [
+    "\"NOT VISITED: the house's site refuses automated...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39263",
+   "file": "org/knowledge-pool.json",
+   "line": 39263,
+   "words": [
+    "\"Read when a thing is rising and you must decide...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39277",
+   "file": "org/knowledge-pool.json",
+   "line": 39277,
+   "words": [
+    "\"Read when a thing is rising and you must say wh...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39368",
+   "file": "org/knowledge-pool.json",
+   "line": 39368,
+   "words": [
+    "\"Read when a thing is rising and you must say ho...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39382",
+   "file": "org/knowledge-pool.json",
+   "line": 39382,
+   "words": [
+    "\"Read when you must decide whether something is...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40220",
+   "file": "org/knowledge-pool.json",
+   "line": 40220,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40411",
+   "file": "org/knowledge-pool.json",
+   "line": 40411,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40425",
+   "file": "org/knowledge-pool.json",
+   "line": 40425,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40509",
+   "file": "org/knowledge-pool.json",
+   "line": 40509,
+   "words": [
+    "\"Read when the agent must write a script and the...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40544",
+   "file": "org/knowledge-pool.json",
+   "line": 40544,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40558",
+   "file": "org/knowledge-pool.json",
+   "line": 40558,
+   "words": [
+    "\"Read when a plan hits a fork and the agent must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40574",
+   "file": "org/knowledge-pool.json",
+   "line": 40574,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40581",
+   "file": "org/knowledge-pool.json",
+   "line": 40581,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40588",
+   "file": "org/knowledge-pool.json",
+   "line": 40588,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40595",
+   "file": "org/knowledge-pool.json",
+   "line": 40595,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40602",
+   "file": "org/knowledge-pool.json",
+   "line": 40602,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40609",
+   "file": "org/knowledge-pool.json",
+   "line": 40609,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40616",
+   "file": "org/knowledge-pool.json",
+   "line": 40616,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40623",
+   "file": "org/knowledge-pool.json",
+   "line": 40623,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40630",
+   "file": "org/knowledge-pool.json",
+   "line": 40630,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40637",
+   "file": "org/knowledge-pool.json",
+   "line": 40637,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40651",
+   "file": "org/knowledge-pool.json",
+   "line": 40651,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40658",
+   "file": "org/knowledge-pool.json",
+   "line": 40658,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40665",
+   "file": "org/knowledge-pool.json",
+   "line": 40665,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40672",
+   "file": "org/knowledge-pool.json",
+   "line": 40672,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40679",
+   "file": "org/knowledge-pool.json",
+   "line": 40679,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40686",
+   "file": "org/knowledge-pool.json",
+   "line": 40686,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40693",
+   "file": "org/knowledge-pool.json",
+   "line": 40693,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40700",
+   "file": "org/knowledge-pool.json",
+   "line": 40700,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40707",
+   "file": "org/knowledge-pool.json",
+   "line": 40707,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40903",
+   "file": "org/knowledge-pool.json",
+   "line": 40903,
+   "words": [
+    "\"Use to plan or build a site that must reach the...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40959",
+   "file": "org/knowledge-pool.json",
+   "line": 40959,
+   "words": [
+    "\"Use when a page must produce sign-ups, leads or...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41069",
+   "file": "org/knowledge-pool.json",
+   "line": 41069,
+   "words": [
+    "\"never-ship-may-bend.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41070",
+   "file": "org/knowledge-pool.json",
+   "line": 41070,
+   "words": [
+    "\"Never ship, and may bend for a reason\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41263",
+   "file": "org/knowledge-pool.json",
+   "line": 41263,
+   "words": [
+    "\"Read when you must judge a site against the own...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41269",
+   "file": "org/knowledge-pool.json",
+   "line": 41269,
+   "words": [
+    "\"Showcase study: the sites we must beat\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42513",
+   "file": "org/knowledge-pool.json",
+   "line": 42513,
+   "words": [
+    "\"Use when a site needs real-time 3D and you must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42682",
+   "file": "org/knowledge-pool.json",
+   "line": 42682,
+   "words": [
+    "\"Scroll: native only, read and never taken over\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42706",
+   "file": "org/knowledge-pool.json",
+   "line": 42706,
+   "words": [
+    "\"Use when a 3D, scroll or motion-heavy page must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42734",
+   "file": "org/knowledge-pool.json",
+   "line": 42734,
+   "words": [
+    "\"Use for any site that must reach the level of t...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43246",
+   "file": "org/knowledge-pool.json",
+   "line": 43246,
+   "words": [
+    "\"A three-page site where one 3D scene never relo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43640",
+   "file": "org/knowledge-pool.json",
+   "line": 43640,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43647",
+   "file": "org/knowledge-pool.json",
+   "line": 43647,
+   "words": [
+    "\"The web never list (part 1: Layout, Surface, Im...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:4602",
+   "file": "org/knowledge-pool.json",
+   "line": 4602,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5166",
+   "file": "org/knowledge-pool.json",
+   "line": 5166,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5194",
+   "file": "org/knowledge-pool.json",
+   "line": 5194,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5208",
+   "file": "org/knowledge-pool.json",
+   "line": 5208,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5387",
+   "file": "org/knowledge-pool.json",
+   "line": 5387,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5429",
+   "file": "org/knowledge-pool.json",
+   "line": 5429,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5443",
+   "file": "org/knowledge-pool.json",
+   "line": 5443,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5611",
+   "file": "org/knowledge-pool.json",
+   "line": 5611,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10338",
+   "file": "org/knowledge-pool.json",
+   "line": 10338,
+   "words": [
+    "\"Note (2026-12-24): dated study. We never sell o...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10807",
+   "file": "org/knowledge-pool.json",
+   "line": 10807,
+   "words": [
+    "\"What the build must include (top ten) and what...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:10991",
+   "file": "org/knowledge-pool.json",
+   "line": 10991,
+   "words": [
+    "\"Use when a client's own site must show their wo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11618",
+   "file": "org/knowledge-pool.json",
+   "line": 11618,
+   "words": [
+    "\"Card bans: 100 things top brands never do in bu...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11667",
+   "file": "org/knowledge-pool.json",
+   "line": 11667,
+   "words": [
+    "\"Logo bans: 150 things top brands never do in lo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11744",
+   "file": "org/knowledge-pool.json",
+   "line": 11744,
+   "words": [
+    "\"SEO and GEO: 100 things top brands never do (ow...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11968",
+   "file": "org/knowledge-pool.json",
+   "line": 11968,
+   "words": [
+    "\"Banned patterns, part 2: rulings, anti-cheap, a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11975",
+   "file": "org/knowledge-pool.json",
+   "line": 11975,
+   "words": [
+    "\"The 200 banned patterns (owner, LEDGER 4sh)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11982",
+   "file": "org/knowledge-pool.json",
+   "line": 11982,
+   "words": [
+    "\"Judge criteria for the banned patterns (4se, 4sh)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:11989",
+   "file": "org/knowledge-pool.json",
+   "line": 11989,
+   "words": [
+    "\"Banned UI, UX and visual patterns (owner, LEDGE...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:12080",
+   "file": "org/knowledge-pool.json",
+   "line": 12080,
+   "words": [
+    "\"Checklist: the standard an internal brief must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:13779",
+   "file": "org/knowledge-pool.json",
+   "line": 13779,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:13879",
+   "file": "org/knowledge-pool.json",
+   "line": 13879,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:14427",
+   "file": "org/knowledge-pool.json",
+   "line": 14427,
+   "words": [
+    "\"what-we-never-state.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:14428",
+   "file": "org/knowledge-pool.json",
+   "line": 14428,
+   "words": [
+    "\"Framework: what we never state\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:15359",
+   "file": "org/knowledge-pool.json",
+   "line": 15359,
+   "words": [
+    "\"Playbook: read the intake and list what it must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:15896",
+   "file": "org/knowledge-pool.json",
+   "line": 15896,
+   "words": [
+    "\"Read when the film's colour must match the clie...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:16311",
+   "file": "org/knowledge-pool.json",
+   "line": 16311,
+   "words": [
+    "\"Matters of law: refer, never judge\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:16318",
+   "file": "org/knowledge-pool.json",
+   "line": 16318,
+   "words": [
+    "\"Measuring answers: what the log must show and w...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:17192",
+   "file": "org/knowledge-pool.json",
+   "line": 17192,
+   "words": [
+    "\"Worked decision: a composite to refuse\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:17940",
+   "file": "org/knowledge-pool.json",
+   "line": 17940,
+   "words": [
+    "\"Framework: wording this agency refuses, with th...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:18575",
+   "file": "org/knowledge-pool.json",
+   "line": 18575,
+   "words": [
+    "\"both pages must point at each other or the tags...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:18800",
+   "file": "org/knowledge-pool.json",
+   "line": 18800,
+   "words": [
+    "\"Rate rises: a rate change moves the cost, never...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:19413",
+   "file": "org/knowledge-pool.json",
+   "line": 19413,
+   "words": [
+    "\"Framework: tactics this agency refuses, with th...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20368",
+   "file": "org/knowledge-pool.json",
+   "line": 20368,
+   "words": [
+    "\"Use when a page must earn trust before a bookin...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20426",
+   "file": "org/knowledge-pool.json",
+   "line": 20426,
+   "words": [
+    "\"Use when you must say how recently a family's l...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:20507",
+   "file": "org/knowledge-pool.json",
+   "line": 20507,
+   "words": [
+    "\"Use when a design exists at 1440 px and must wo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:21482",
+   "file": "org/knowledge-pool.json",
+   "line": 21482,
+   "words": [
+    "\"Claude can't hear. So this skill never judges s...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:22692",
+   "file": "org/knowledge-pool.json",
+   "line": 22692,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:22720",
+   "file": "org/knowledge-pool.json",
+   "line": 22720,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24074",
+   "file": "org/knowledge-pool.json",
+   "line": 24074,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24582",
+   "file": "org/knowledge-pool.json",
+   "line": 24582,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:24925",
+   "file": "org/knowledge-pool.json",
+   "line": 24925,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27027",
+   "file": "org/knowledge-pool.json",
+   "line": 27027,
+   "words": [
+    "\"qualified leads a month at no more than AED 900...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27452",
+   "file": "org/knowledge-pool.json",
+   "line": 27452,
+   "words": [
+    "\"Use when a list must be ranked: who is likely t...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27531",
+   "file": "org/knowledge-pool.json",
+   "line": 27531,
+   "words": [
+    "\"Use when a tag, trigger or variable must be bui...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27559",
+   "file": "org/knowledge-pool.json",
+   "line": 27559,
+   "words": [
+    "\"Use when a report table must refresh without a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27935",
+   "file": "org/knowledge-pool.json",
+   "line": 27935,
+   "words": [
+    "\"The angle log: never repeat a losing angle\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29275",
+   "file": "org/knowledge-pool.json",
+   "line": 29275,
+   "words": [
+    "\"never-in-a-request.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29276",
+   "file": "org/knowledge-pool.json",
+   "line": 29276,
+   "words": [
+    "\"What never goes in a request\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:29673",
+   "file": "org/knowledge-pool.json",
+   "line": 29673,
+   "words": [
+    "\"Read when a beat, a card or an end card must st...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30006",
+   "file": "org/knowledge-pool.json",
+   "line": 30006,
+   "words": [
+    "\"Read when a motion element must carry alpha (a...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30100",
+   "file": "org/knowledge-pool.json",
+   "line": 30100,
+   "words": [
+    "\"Accept only when every item passes; a failed it...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30179",
+   "file": "org/knowledge-pool.json",
+   "line": 30179,
+   "words": [
+    "\"timed-out review only if the reviewer needs it.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:30872",
+   "file": "org/knowledge-pool.json",
+   "line": 30872,
+   "words": [
+    "\"Rejected practices: what you never sign, fund o...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:31018",
+   "file": "org/knowledge-pool.json",
+   "line": 31018,
+   "words": [
+    "\"Verified: 2026-12-14. Read when you must choose...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:31732",
+   "file": "org/knowledge-pool.json",
+   "line": 31732,
+   "words": [
+    "\"with at least AED 3 million turnover that has b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:32416",
+   "file": "org/knowledge-pool.json",
+   "line": 32416,
+   "words": [
+    "\"campaign, and you must turn it into an account.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:32753",
+   "file": "org/knowledge-pool.json",
+   "line": 32753,
+   "words": [
+    "\"summer peak at no more than AED 45 per booked j...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33615",
+   "file": "org/knowledge-pool.json",
+   "line": 33615,
+   "words": [
+    "\"Read when a critique must say what to change....\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33839",
+   "file": "org/knowledge-pool.json",
+   "line": 33839,
+   "words": [
+    "\"Read when Arabic copy must sound right for a UA...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33897",
+   "file": "org/knowledge-pool.json",
+   "line": 33897,
+   "words": [
+    "\"Playbook: accept or refuse a generated picture\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33904",
+   "file": "org/knowledge-pool.json",
+   "line": 33904,
+   "words": [
+    "\"Playbook: accept or refuse a generated shot (film)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:33911",
+   "file": "org/knowledge-pool.json",
+   "line": 33911,
+   "words": [
+    "\"Playbook: accept or refuse a voice, effect or m...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34010",
+   "file": "org/knowledge-pool.json",
+   "line": 34010,
+   "words": [
+    "\"Read when a finished piece must be shown level...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34031",
+   "file": "org/knowledge-pool.json",
+   "line": 34031,
+   "words": [
+    "\"Any verdict of `refuse` on an attempt, `return`...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34284",
+   "file": "org/knowledge-pool.json",
+   "line": 34284,
+   "words": [
+    "\"The owner's 100 \\\"never\\\" items are in\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:34300",
+   "file": "org/knowledge-pool.json",
+   "line": 34300,
+   "words": [
+    "\"themselves; we never hold a password.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35418",
+   "file": "org/knowledge-pool.json",
+   "line": 35418,
+   "words": [
+    "\"Model for \\\"fill it, do not describe it\\\": see...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35426",
+   "file": "org/knowledge-pool.json",
+   "line": 35426,
+   "words": [
+    "\"Smart production: what to use, what to refuse\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35587",
+   "file": "org/knowledge-pool.json",
+   "line": 35587,
+   "words": [
+    "\"Rejected growth tactics: what we never do and w...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35623",
+   "file": "org/knowledge-pool.json",
+   "line": 35623,
+   "words": [
+    "\"Use it whenever a campaign idea must become cal...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:35672",
+   "file": "org/knowledge-pool.json",
+   "line": 35672,
+   "words": [
+    "\"Use it when you must make or defend a judgement...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36371",
+   "file": "org/knowledge-pool.json",
+   "line": 36371,
+   "words": [
+    "\"Read when music and picture must lock: a film c...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36514",
+   "file": "org/knowledge-pool.json",
+   "line": 36514,
+   "words": [
+    "\"Read when a film, a spot or a page video must b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36521",
+   "file": "org/knowledge-pool.json",
+   "line": 36521,
+   "words": [
+    "\"Read when a film or page must work for viewers...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:36785",
+   "file": "org/knowledge-pool.json",
+   "line": 36785,
+   "words": [
+    "\"Read when a film must work muted, or needs a he...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:38101",
+   "file": "org/knowledge-pool.json",
+   "line": 38101,
+   "words": [
+    "\"Sector bars: what a website must reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:38610",
+   "file": "org/knowledge-pool.json",
+   "line": 38610,
+   "words": [
+    "\"NOT VISITED: the house's site refuses automated...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39263",
+   "file": "org/knowledge-pool.json",
+   "line": 39263,
+   "words": [
+    "\"Read when a thing is rising and you must decide...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39277",
+   "file": "org/knowledge-pool.json",
+   "line": 39277,
+   "words": [
+    "\"Read when a thing is rising and you must say wh...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39368",
+   "file": "org/knowledge-pool.json",
+   "line": 39368,
+   "words": [
+    "\"Read when a thing is rising and you must say ho...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:39382",
+   "file": "org/knowledge-pool.json",
+   "line": 39382,
+   "words": [
+    "\"Read when you must decide whether something is...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40220",
+   "file": "org/knowledge-pool.json",
+   "line": 40220,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40411",
+   "file": "org/knowledge-pool.json",
+   "line": 40411,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40425",
+   "file": "org/knowledge-pool.json",
+   "line": 40425,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40509",
+   "file": "org/knowledge-pool.json",
+   "line": 40509,
+   "words": [
+    "\"Read when the agent must write a script and the...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40544",
+   "file": "org/knowledge-pool.json",
+   "line": 40544,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40558",
+   "file": "org/knowledge-pool.json",
+   "line": 40558,
+   "words": [
+    "\"Read when a plan hits a fork and the agent must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40574",
+   "file": "org/knowledge-pool.json",
+   "line": 40574,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40581",
+   "file": "org/knowledge-pool.json",
+   "line": 40581,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40588",
+   "file": "org/knowledge-pool.json",
+   "line": 40588,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40595",
+   "file": "org/knowledge-pool.json",
+   "line": 40595,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40602",
+   "file": "org/knowledge-pool.json",
+   "line": 40602,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40609",
+   "file": "org/knowledge-pool.json",
+   "line": 40609,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40616",
+   "file": "org/knowledge-pool.json",
+   "line": 40616,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40623",
+   "file": "org/knowledge-pool.json",
+   "line": 40623,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40630",
+   "file": "org/knowledge-pool.json",
+   "line": 40630,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40637",
+   "file": "org/knowledge-pool.json",
+   "line": 40637,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40651",
+   "file": "org/knowledge-pool.json",
+   "line": 40651,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40658",
+   "file": "org/knowledge-pool.json",
+   "line": 40658,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40665",
+   "file": "org/knowledge-pool.json",
+   "line": 40665,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40672",
+   "file": "org/knowledge-pool.json",
+   "line": 40672,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40679",
+   "file": "org/knowledge-pool.json",
+   "line": 40679,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40686",
+   "file": "org/knowledge-pool.json",
+   "line": 40686,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40693",
+   "file": "org/knowledge-pool.json",
+   "line": 40693,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40700",
+   "file": "org/knowledge-pool.json",
+   "line": 40700,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40707",
+   "file": "org/knowledge-pool.json",
+   "line": 40707,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40903",
+   "file": "org/knowledge-pool.json",
+   "line": 40903,
+   "words": [
+    "\"Use to plan or build a site that must reach the...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40959",
+   "file": "org/knowledge-pool.json",
+   "line": 40959,
+   "words": [
+    "\"Use when a page must produce sign-ups, leads or...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41069",
+   "file": "org/knowledge-pool.json",
+   "line": 41069,
+   "words": [
+    "\"never-ship-may-bend.md\": ["
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41070",
+   "file": "org/knowledge-pool.json",
+   "line": 41070,
+   "words": [
+    "\"Never ship, and may bend for a reason\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41263",
+   "file": "org/knowledge-pool.json",
+   "line": 41263,
+   "words": [
+    "\"Read when you must judge a site against the own...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:41269",
+   "file": "org/knowledge-pool.json",
+   "line": 41269,
+   "words": [
+    "\"Showcase study: the sites we must beat\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42513",
+   "file": "org/knowledge-pool.json",
+   "line": 42513,
+   "words": [
+    "\"Use when a site needs real-time 3D and you must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42682",
+   "file": "org/knowledge-pool.json",
+   "line": 42682,
+   "words": [
+    "\"Scroll: native only, read and never taken over\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42706",
+   "file": "org/knowledge-pool.json",
+   "line": 42706,
+   "words": [
+    "\"Use when a 3D, scroll or motion-heavy page must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:42734",
+   "file": "org/knowledge-pool.json",
+   "line": 42734,
+   "words": [
+    "\"Use for any site that must reach the level of t...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43246",
+   "file": "org/knowledge-pool.json",
+   "line": 43246,
+   "words": [
+    "\"A three-page site where one 3D scene never relo...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43640",
+   "file": "org/knowledge-pool.json",
+   "line": 43640,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:43647",
+   "file": "org/knowledge-pool.json",
+   "line": 43647,
+   "words": [
+    "\"The web never list (part 1: Layout, Surface, Im...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -36898,9 +41522,9 @@
    ]
   },
   {
-   "id": "org/seo-matrix.json:733",
+   "id": "org/seo-matrix.json:728",
    "file": "org/seo-matrix.json",
-   "line": 733,
+   "line": 728,
    "words": [
     "\"2026-12-17; Arabic never goes to Gemini (LEDGER 4mn);\","
    ],
@@ -37384,9 +42008,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:274",
+   "id": "org/video-paths.json:269",
    "file": "org/video-paths.json",
-   "line": 274,
+   "line": 269,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -37397,9 +42021,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:279",
+   "id": "org/video-paths.json:274",
    "file": "org/video-paths.json",
-   "line": 279,
+   "line": 274,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -37410,9 +42034,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:369",
+   "id": "org/video-paths.json:364",
    "file": "org/video-paths.json",
-   "line": 369,
+   "line": 364,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""
@@ -37424,9 +42048,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:489",
+   "id": "org/video-paths.json:484",
    "file": "org/video-paths.json",
-   "line": 489,
+   "line": 484,
    "words": [
     "\"why\": \"closed: order_pictures refuses sheet and still ",
     "(4ox)\""

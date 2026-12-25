@@ -91,7 +91,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   chance. The held-out weeks clause has no code and no test, and the assumptions
   are listed only as workings; no real history is read in.
 
-### PL03. Budget pacing and guaranteed buys
+### PL03. Budget pacing
 
 - Mastery: spends the budget to plan across the month, catches under- and
   over-delivery early.

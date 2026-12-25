@@ -676,15 +676,15 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327903
+   "bytes": 10327796
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5627039
+   "bytes": 5626932
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770774
+   "bytes": 9770667
   },
   "seo-geo/craft": {
    "files": 885,
@@ -692,11 +692,11 @@
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855134
+   "bytes": 9855114
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9570664
+   "bytes": 9570067
   },
   "website/order-steps": {
    "files": 54,
@@ -11785,9 +11785,9 @@
     "skill-matrix-colour-grading.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "0d3703e3ae1de798",
+     "15a775fea1d97017",
      "craft",
-     22799
+     22692
     ],
     "skill-matrix-community.md": [
      "Skill matrix: the social media manager",
@@ -11834,9 +11834,9 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "f2accd9007772b4b",
+     "5dcc902fe0af7ab4",
      "craft",
-     24772
+     24456
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -11897,9 +11897,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "147b77726c7d4f2f",
+     "1d0526edb59c2750",
      "craft",
-     20708
+     20688
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -11939,9 +11939,9 @@
     "skill-matrix-sound-design.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "5612ef2d6ed8f9da",
+     "f569c35815e95bb2",
      "craft",
-     19409
+     19235
     ],
     "skill-matrix-trends.md": [
      "Skill matrix: the social media manager",

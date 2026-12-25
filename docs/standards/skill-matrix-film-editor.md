@@ -43,7 +43,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 18. Not built: 1. Rows: 22.
+Built: 3 rows. Partly built: 17. Not built: 2. Rows: 22.
 
 Round 58 added a "Taught in" field to every row (the pack file that
 teaches it), changed the judges in the proofs to model viewers (4er),
@@ -375,23 +375,17 @@ the audit that runs without a person, and render capacity.
 - Gap: lengths are refused by the profile; which beats to keep is
   judgement in the pack, and nothing checks a cutdown for them.
 
-### F16. Website and feed delivery
+### F16. Screen delivery
 
-- Mastery: the film leaves in the form a website page and each social
-  platform takes, at the right loudness, length and legibility.
-- Proof task: deliver one film to a website page and a feed profile and
-  run each file through its checker.
-- Measured by: the profile checker in delivery-profiles.
-- Pass line: each file passes; a file off its profile is refused;
-  loudness within 1 LU of the profile's target. Reference: each
-  platform's published specifications.
-- State: partly built
-- Backed by: skills/film-editor/playbooks/deliver-the-film.md,
-  packages/delivery-profiles/src/check.ts,
-  packages/delivery-profiles/tests/check.test.ts
+- Mastery: the film leaves in the form a screen operator takes, at the
+  right length and legibility.
+- Proof task: none is run: we sell no screen delivery (LEDGER 5di).
+- Measured by: nothing in the code; the screen checkers left it.
+- Pass line: every screen order is refused: no such service is sold.
+- State: not built
+- Backed by: skills/film-editor/playbooks/deliver-the-film.md
 - Taught in: `deliver-the-film.md`.
-- Gap: no profile for a website page's own film; no film delivered this
-  way has been checked end to end.
+- Gap: no screen profile or checker; the service is not sold.
 
 ### F17. UAE content rules and the calendar
 

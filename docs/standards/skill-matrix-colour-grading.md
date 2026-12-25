@@ -303,19 +303,18 @@ campaign, the grade's record, and a check that runs with no person.
 ### C13. Legal levels for each delivery
 
 - Mastery: a grade stays inside the levels of its destination: a
-  broadcaster's legal range, a screen's peak and black, a phone's
-  full range, with the clip and crush shares read from the file.
-- Proof task: grade one film, deliver it to a website file and a
+  screen's peak and black, a phone's full range, with the clip and
+  crush shares read from the file.
+- Proof task: grade one film, deliver it to a story profile and a
   feed profile, and read the clipped and crushed shares of each.
 - Measured by: the edit suite's measures and the profile checker.
 - Pass line: clipped and crushed shares under 0.5 per cent on every
-  shot; each file passes its profile. Reference: EBU R 103 on legal
-  signal range and each platform's published settings.
+  shot; each file passes its profile. Reference: each platform's
+  published settings.
 - State: partly built
 - Backed by: skills/colour-grading/frameworks/measures-and-tolerances.md,
   skills/colour-grading/playbooks/deliver-for-platforms.md,
-  packages/edit/src/stats.ts,
-  packages/delivery-profiles/src/check.ts
+  packages/edit/src/stats.ts
 - Taught in: legal range and clip and crush shares in `measures-and-
   tolerances.md` and `masters-and-spec.md`; delivery in
   `deliver-for-platforms.md`.

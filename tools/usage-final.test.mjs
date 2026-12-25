@@ -17,7 +17,7 @@ const { services } = json("org/services.json");
 // What leaves the agency as the client's finished work. No email
 // campaign is one: we make none for clients (LEDGER 4uf).
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
-  "landing-page-build", "business-kit"];
+  "business-kit"];
 // A piece of a calendar is covered by the report of its cycle.
 const COVERED = "covered by the cycle report";
 // Released, but not a delivery: an input to later work, or paper.

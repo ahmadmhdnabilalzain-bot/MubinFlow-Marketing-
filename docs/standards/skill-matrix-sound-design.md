@@ -40,7 +40,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 5 rows. Partly built: 10. Not built: 3. Rows: 18.
+Built: 4 rows. Partly built: 11. Not built: 3. Rows: 18.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
 passed, 7 skipped), the edit suite (81 passed, 2 skipped),
@@ -58,7 +58,7 @@ S10 and S11 were corrected. S13 to S19 are new.
   nicest demo, and records why and how it may be used.
 - Proof task: cast voices for a bank, a clinic and a snack brand from
   five candidates each; the panel ranks fit.
-- Measured by: the voice session brief and the panel's blind rank.
+- Measured by: the panel's blind rank.
 - Pass line: the panel ranks the choice first or second in 3 of 3
   brands; each choice has a written reason and a usage record.
   Reference: published brand voice and casting guides.
@@ -121,22 +121,20 @@ S10 and S11 were corrected. S13 to S19 are new.
 
 - Mastery: every piece lands at its platform's loudness with true
   peak under the limit, measured, never judged by ear.
-- Proof task: mix five pieces for feed, story and website pages and run
-  the checks.
+- Proof task: mix five pieces for feed and story and run the
+  checks.
 - Measured by: the loudness tests.
 - Pass line: every piece within 1 LU of target and under the true-peak
-  limit; a file off its profile is refused. Reference: the
-  delivery spec of each platform or station.
-- State: built
+  limit. Reference: the delivery spec of each platform.
+- State: partly built
 - Taught in: frameworks/levels-ducking-and-bands.md,
    playbooks/mix-the-piece.md
 - Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md,
   packages/edit/src/loudnorm.ts,
   packages/edit/tests/loudnorm.test.ts
-- Gap: none for the measured levels. Run on 2026-12-11: five pieces
-  (very quiet to very loud) at feed and story
-  level (-14 LUFS): all within 1 LU, true peak under -1.
-  The feed profile's own tolerance is 2 LU, wider than this line.
+- Gap: levels are measured; no profile checker refuses a file, it
+  left the code with the broadcast service (5di). Run on 2026-12-11:
+  feed and story pieces (-14 LUFS) were within 1 LU, true peak under -1.
 
 ### S05. The mix: ducking and bands
 
@@ -354,10 +352,10 @@ audio check with no person, the cost of sound, and cinema formats.
 - Mastery: every spot is read back by speech-to-text against its
   script, measured for loudness and held to its profile before it
   leaves; Arabic wording goes to the Arabic gate (4me); a failure blocks.
-- Proof task: run the read-back, the loudness check, the profile check
+- Proof task: run the read-back, the loudness check
   and the Arabic gate (4me) on five spots.
 - Measured by: the stt, loudness and Arabic gate (4me) tests.
-- Pass line: every check returns; a failed word, level or profile
+- Pass line: every check returns; a failed word or level
   blocks delivery; the report says "checked by automated readers".
   Reference: `docs/standards/automated-review.md`.
 - State: partly built
@@ -365,8 +363,7 @@ audio check with no person, the cost of sound, and cinema formats.
   playbooks/native-listener-test.md
 - Backed by: skills/sound-design/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
-  packages/arabic-check,
-  packages/edit/src/loudnorm.ts
+  packages/arabic-check
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate; the live reads wait for the key (4eg).
 

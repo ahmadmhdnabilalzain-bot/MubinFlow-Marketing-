@@ -394,7 +394,7 @@ test("pack scopes are dropped at the pool boundary; unknown refuses", () => {
   assert.deepEqual(resolveServices(["always", "website"]), ["website"]);
   assert.deepEqual(resolveServices(["logo", "website", "logo"]),
     ["logo-and-identity", "website"]);
-  assert.deepEqual(poolRecord(["always", "agency-only", "seo-geo"]).services,
+  assert.deepEqual(poolRecord(["always", "seo-geo"]).services,
     ["seo-geo"]);
   assert.throws(() => resolveServices(["always"]), /names no service/);
   assert.throws(() => resolveServices(["website", "zzz"]),
