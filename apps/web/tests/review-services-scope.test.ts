@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { jobAct } from "../src/server/data/mine-job";
-import { setScopeJudge } from "../src/server/scope-guard";
+import { scopeFailures, setScopeJudge }
+  from "../src/server/scope-guard";
 import { CLIENT, jobWorld } from "./job-world";
 
 // The lead's rule on the clear-out: what is outside the five services is
@@ -13,17 +14,19 @@ const PHONE = "My phone number is now 050 111 2222";
 const PHOTO = "Can you send a photographer to the shop?";
 const MAIL = "Please run an email campaign for us";
 const MIXED = `${PHONE}. ${PHOTO}`;
+const DOWN = "My address has changed";
 const SAID: Record<string, { outside: boolean; rest: string }> = {
   [PHOTO]: { outside: true, rest: "" },
   [MAIL]: { outside: true, rest: "" },
   [MIXED]: { outside: true, rest: PHONE },
   "made up": { outside: true, rest: "words the client never wrote" },
 };
-const asked: string[][] = [];
+const asked: string[] = [];
 beforeAll(async () => {
   w = await jobWorld();
   setScopeJudge(async (i) => {
-    asked.push(i.services);
+    asked.push(i.words);
+    if (i.words === DOWN) throw new Error("no model");
     return SAID[i.words] ?? { outside: false, rest: i.words };
   });
 }, 120_000);
@@ -45,14 +48,16 @@ const kept = async () => {
 describe("outside the five services", () => {
   it("says no to a photographer and an email campaign, records nothing",
     async () => {
-      for (const act of ["askChange", "adjustSay", "sceneSay"] as const) {
-        for (const words of [PHOTO, MAIL]) {
-          expect(await ask(act, words))
-            .toMatchObject({ ok: false, code: "not-offered" });
-        }
+      for (const words of [PHOTO, MAIL]) {
+        expect(await ask("askChange", words))
+          .toMatchObject({ ok: false, code: "not-offered" });
+      }
+      // the keyword guard would have sent this to social campaigns
+      for (const act of ["adjustSay", "sceneSay"] as const) {
+        expect(await ask(act, MAIL))
+          .toMatchObject({ ok: false, code: "not-offered" });
       }
       expect(await kept()).toEqual({ rounds: 0, requests: [] });
-      expect(asked[0]).toHaveLength(5);
     });
   it("goes on with the real change in a mixed message", async () => {
     expect(await ask("askChange", MIXED))
@@ -63,6 +68,17 @@ describe("outside the five services", () => {
     expect(now.requests[0]).toContain(PHONE);
     expect(now.requests[0]).not.toContain("photographer");
   });
+  it("leaves ordinary chat words to the chat's own agent", async () => {
+    const before = asked.length;
+    await ask("adjustSay", PHOTO);
+    expect(asked).toHaveLength(before);
+  });
+  it("lets the words go on when the judge fails, and counts it",
+    async () => {
+      const before = scopeFailures();
+      expect(await ask("askChange", DOWN)).toMatchObject({ ok: true });
+      expect(scopeFailures()).toBe(before + 1);
+    });
   it("never takes words the judge made up", async () => {
     const r = await ask("askChange", "made up");
     expect(r).not.toMatchObject({ code: "not-offered" });

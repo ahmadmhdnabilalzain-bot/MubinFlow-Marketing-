@@ -3,7 +3,7 @@
 // put together here so that no file shows one.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { goneLines, textOf } from "./lib/gone-names.mjs";
+import { goneLines, textOf, LISTED } from "./lib/gone-names.mjs";
 import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 import { assemble, REPO } from "./lib/model-door.mjs";
 
@@ -105,7 +105,12 @@ test("the software word passes only in its listed phrases", () => {
 
 test("two listed phrases that share words both pass", () => {
   const line = `device ${soft}: job device ${soft} calls`;
-  assert.ok(!found(line, "engines/blender-image/test_runner.py"), line);
+  const file = "planted/overlap.txt";
+  LISTED.set(file, [`device ${soft} job device`,
+    `job device ${soft} calls`]);
+  assert.ok(!found(line, file), line);
+  LISTED.set(file, [`device ${soft} job device`]);
+  assert.ok(found(line, file), line);
 });
 
 test("a filed record may cite a software guide by its file name", () => {

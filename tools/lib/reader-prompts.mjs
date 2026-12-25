@@ -1,7 +1,9 @@
 // The search reader's own prompts and the only answer it may give
 // (w-meaning-search). The door's reader path takes these systems and no
 // other, and hands back a short list: it cannot make or judge anything.
-export const READER_MODEL = 'claude-sonnet-5-6';
+import { SONNET }
+  from './claude-pair.mjs';
+export const READER_MODEL = SONNET;
 export const PHRASE_SYSTEM = 'You rewrite a search question for a '
   + 'marketing agency knowledge base. Reply with a JSON array of 5 '
   + 'strings and nothing else: 3 English phrasings in the words an expert '

@@ -6,6 +6,7 @@ import { z } from "zod";
 import type { MarketingWatch } from "@payroll/marketing/marketing";
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
 import { asData } from "./prompt";
+import { SONNET } from "../../../tools/lib/claude-pair.mjs";
 
 export const INTAKE_WATCH_RULES = [
   "You read a marketing agency's live onboarding chat with a client "
@@ -91,7 +92,8 @@ function reading<I = Parameters<MarketingWatch["read"]>[0]>(
     try {
       const end = await cfg.session.run({ system: rules,
         first: asData(what, JSON.stringify(input, null, 1)),
-        model: cfg.model, native: [], limits: cfg.limits,
+        // a seat with no agent of its own
+        model: SONNET, native: [], limits: cfg.limits,
         signal: ctl.signal, emit: () => {},
         tools: [{ name: "reading", description: "Your judgement of the "
           + "reply. Call it once.", inputSchema: { type: "object",

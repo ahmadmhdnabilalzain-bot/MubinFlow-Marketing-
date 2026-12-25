@@ -8,19 +8,21 @@ import { fileURLToPath } from "node:url";
 import { marketingSoldServices } from "@payroll/marketing/marketing";
 import { newStats, runnerIntakeWatch } from "@payroll/marketing-runner";
 import {
-  conversationPass, filedText, INTERVIEW_MODEL, PRIVATE_DIR, ROUND_DIR,
+  conversationPass, filedText, INTERVIEW_MODELS, PRIVATE_DIR, ROUND_DIR,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { modelAsk, newSpend } from "./ask";
 import { CONTROLS, FAULT_CLIENT, FAULTS, type Fault } from "./faults";
 import type { Record } from "./converse";
 import { judge } from "./judge";
 import { asSeat, insiderSession, outsiders } from "./sessions";
+import { OPUS }
+  from "../../../../tools/lib/claude-pair.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 const stats = newStats();
 const read = runnerIntakeWatch({ root: ROOT,
   session: insiderSession(),
-  model: INTERVIEW_MODEL, limits: { maxTurns: 4, maxSeconds: 120,
+  limits: { maxTurns: 4, maxSeconds: 120,
     maxCostMicros: 5_000_000 } }, stats);
 const ask = modelAsk(outsiders());
 
@@ -43,7 +45,7 @@ async function check(f: Fault) {
     turns: f.turns.map((t, n) => ({ n: n + 1, ...t })),
     filed: { safeRoad: false, files: [], brief: { brief: f.brief,
       deliverables: f.deliverables } } };
-  const { reading, stranger } = await judge(ask, "claude-opus-5-6",
+  const { reading, stranger } = await judge(ask, OPUS,
     newSpend(), FAULT_CLIENT, record);
   const score = Object.values(reading.marks).reduce((x, y) => x + y, 0);
   const examFails = !conversationPass({ ending: record.ending, score,
