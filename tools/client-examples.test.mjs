@@ -6,6 +6,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { orderAsk, orderContext } from './lib/order-context.mjs';
+import { briefOf } from './lib/model-door.mjs';
+import { writeBrief } from './lib/social-order-text.mjs';
+import { marketingExamplesBlock }
+  from '../packages/contract/src/marketing-examples.ts';
 
 const orderWith = (benchmarks) => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'examples-'));
@@ -37,4 +41,12 @@ test('the maker and the judge both get the examples', async () => {
 test('with none given the work goes on and says why', () => {
   const built = orderContext(orderWith([]).order);
   assert.match(built, /named no example.*say what you chose and why/);
+});
+
+test('every seat under the order reads them in the signed brief', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-'));
+  writeBrief(root, 'o', { business: 'Demo',
+    clientExamples: marketingExamplesBlock(EXAMPLES) }, '2026-12-25');
+  const { text } = briefOf('o', root);
+  assert.ok(text.includes('the warm tone') && text.includes('If you judge'));
 });
