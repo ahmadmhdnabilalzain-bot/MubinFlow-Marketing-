@@ -8,7 +8,7 @@ import type { Ask } from "./search-doors";
 const SYSTEM = "You are the ads specialist. For one paid campaign that "
   + "bids for clicks, set the most one click may cost, in UAE dirhams, "
   + "so that the daily budget buys useful visits. Answer with JSON only: "
-  + "{\"cpcAed\": number, \"reason\": \"one short sentence\"}. The "
+  + "{\"cpcAed\": number, \"reason\": \"your reason\"}. The "
   + "figure is above 0 and no more than the daily budget.";
 
 const NONE = "the ads specialist has not set the click cap";
@@ -41,7 +41,7 @@ export function capSeatOf(ask: Ask): NonNullable<AdsPorts["capSeat"]> {
   return async (_client, _order, a) => {
     const text = await ask({ role: a.role, system: "You answer a "
       + `colleague. Answer with one JSON object only: {"${a.flag}": true `
-      + 'or false, "words": "one or two sentences in your own words"}.',
+      + 'or false, "words": "your own words"}.',
     task: `${a.question}\n${a.material}` });
     try {
       const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as
