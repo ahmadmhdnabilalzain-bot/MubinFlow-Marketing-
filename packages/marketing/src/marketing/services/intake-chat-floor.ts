@@ -38,9 +38,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   for (const f of t.floor ?? []) {
     const known = marketingIntakeKnown(st.service).includes(f.field);
     const v = marketingWords(f.value);
-    if (!marketingIntakeSpoke(st)) problems.push("nothing is recorded before the client "
-      + "speaks");
-    else if (!known) problems.push(`"${f.field}" is not a field of the `
+    if (!marketingIntakeSpoke(st)) {
+      problems.push("nothing is recorded before the client speaks");
+    } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
     else if (f.notNeeded === true) {
       const no = marketingLineLeftOutRefusal(
