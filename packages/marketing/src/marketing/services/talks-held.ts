@@ -2,7 +2,8 @@
 // manager is told: one alarm for each talk, raised once.
 import { MarketingAlarm } from "@payroll/contract";
 import {
-  marketingAlarmWords, marketingAnswerBy,
+  marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingToldCut } from "./told-cut";
@@ -21,4 +22,15 @@ export async function marketingTalkHeldAlarm(store: MarketingStore,
     owner: "account-manager" });
   const w = await store.create(client, "alarm", alarm);
   return w.ok || w.code === "exists";
+}
+
+/** Every talk of `talks` that waits for a person, told once each. */
+export async function marketingTalksHeldTold(store: MarketingStore,
+  client: string, talks: readonly MarketingTalk[], what: string,
+  at: string): Promise<void> {
+  for (const t of talks.filter(marketingTalkNeedsPerson)) {
+    const why = `${what}: ${t.asker} with ${t.to} is held`;
+    if (!await marketingTalkHeldAlarm(store, client, `talk ${t.id}`, why,
+      at)) throw new Error(`no alarm could be raised on talk ${t.id}`);
+  }
 }

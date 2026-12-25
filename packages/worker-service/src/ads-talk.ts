@@ -11,7 +11,8 @@ import {
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingToldCut } from "@payroll/marketing/marketing";
+import { marketingTalksHeldTold, marketingToldCut }
+  from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
@@ -29,7 +30,7 @@ export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
   /** The rulings the ads are already redone to: talk#number. */
   redone?: string[] };
-export type AdsTalkRun = { env: Pick<JobEnv, "records">; key: string;
+export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
   read: PanelRead; now: () => string };
 
@@ -197,7 +198,11 @@ export async function talkedAds(o: AdsTalkRun,
         cut(points(first)), o.now()), handed: true }) - 1;
       await save();
     }
-    await settle(o, state, i, n, save);
+    await settle(o, state, i, n, save).catch(async (e: Error) => {
+      await marketingTalksHeldTold(o.env.host.ports.store, o.client,
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now());
+      throw e;
+    });
   }
   return state;
 }

@@ -15,10 +15,11 @@ import os from 'node:os';
 import { mediaTalk } from './lib/media-talk.mjs';
 import { pairTalk } from './lib/pair-talk.mjs';
 import path from 'node:path';
+import { had } from './lib/had-testkit.mjs';
 
 const maker = (t) => t.turns.filter((x) => x.by === t.to
   && x.kind !== 'confirm').map((x) => [x.kind, x.text]);
-const up = upSeats(async () => 'I have it.');
+const up = upSeats(async () => had('I have it.'));
 
 test('the designer answers in the reason it gave', async () => {
   const [first, second] = options('inter', 'Zaytoon');

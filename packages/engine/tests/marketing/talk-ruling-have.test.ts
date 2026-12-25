@@ -1,5 +1,6 @@
 // After a ruling each side says for itself whether it confirms; and a
 // talk may open with what the code states happened, which is no speech.
+import { MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkDue, marketingTalkForced, marketingTalkHeld,
@@ -75,6 +76,22 @@ describe("a side after the ruling", () => {
       ask(), start.to, "the piece was made", AT), start.to, AT), AT);
     expect(t.turns!.filter((x) => x.kind === "event")
       .map(marketingTalkBookkeeping)).toEqual([false, true, true]);
+  });
+  it("buys a ruling with no flag twice over ten runs", async () => {
+    let t = ask(), asked = 0;
+    const run = () => marketingTalkUp(t, { rule: async () => {
+      asked += 1;
+      return { words: "Warm it." } as never;
+    }, have: async () => ({ confirmed: true, words: "Kept." }) },
+    () => AT, (x) => { t = x; });
+    for (let n = 0; n < 10; n += 1) {
+      await expect(run()).rejects.toThrow("stands or not");
+    }
+    expect(asked).toBe(MARKETING_TALK_RULING_ASKS);
+    expect(asked).toBe(2);
+    t = marketingTalkRetry(t, AT);
+    await expect(run()).rejects.toThrow("stands or not");
+    expect(asked).toBe(4);
   });
   it("counts a ruler that says nothing the same way", async () => {
     let t = ask(), asked = 0;
@@ -180,11 +197,10 @@ describe("whether the work stands, through the ruling in the app", () => {
     expect(marketingTalkDue(t)).toBe(true);
     expect(marketingTalkHeld([t])).toContain("t1");
   });
-  it("asks again for a ruling with no flag, three times in all", async () => {
+  it("asks again for a ruling with no flag, twice in all", async () => {
     const bare = { words: "Warm it." };
     const t = await ruled([bare, { stands: false, words: "Warm it." }]);
     expect(t.stands).toBe(false);
-    await expect(ruled([bare, bare, bare])).rejects
-      .toThrow("stands or not");
+    await expect(ruled([bare, bare])).rejects.toThrow("stands or not");
   });
 });

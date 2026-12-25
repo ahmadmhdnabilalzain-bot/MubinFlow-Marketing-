@@ -9,6 +9,7 @@ import { sceneProblems } from './social-design-spec.mjs';
 import { MOST, monitorFaults } from './social-monitors.mjs';
 import { STYLES } from './social-monitor-forms.mjs';
 import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -54,12 +55,14 @@ export const monitorsOf = ({ brandFor, seeScreens, door, talksOf,
       o, () => seeScreens(bytes, n, phone, asked));
     let got = await look();
     const shot = createHash('sha256').update(bytes).digest('hex');
-    await received(talksOf(c, o).talks, { channel: 'direction',
+    const talk = await received(talksOf(c, o).talks, { channel: 'direction',
       prefix: `direction/screens/${shot.slice(0, 12)}`,
       maker: 'generation-specialist', director: 'creative-director',
       material: () => JSON.stringify(got), say: talkSay(c, o),
       redo: async (q) => { got = await look(q); },
       save: talksOf(c, o).save });
+    const [open] = talkProblems([talk]);
+    if (open) throw new Error(`the screens are not taken on: ${open}`);
     return got;
   }) });
 
@@ -162,7 +165,7 @@ async function seatAsk() {
 /** The piece with its pictures directed to `review`; throws when the
  * review of the loop is held or no sound answer comes. */
 export async function directStep({ w, review, brief, brand, door, c, o, id,
-  ask, base, talks = [], save }) {
+  ask, base, talks = [], save, config }) {
   if (base && !TAKE.test(base)) throw new Error('a chosen '
     + 'take is named by its id');
   if (!review?.trim()) throw new Error('a direction needs its review');
@@ -178,7 +181,8 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
         service: 'social', madeBy: 'gateway', task: `${TASK(w, review,
           desktop, brief.business)}${asked}${faults.length ? `\n\nYour last`
           + ` answer was refused: ${faults.join('; ')}` : ''}` },
-      (a) => door('social-direct', 'creative-director', c, o, () => own(a)));
+      (a) => door('social-direct', 'creative-director', c, o, () => own(a)),
+      config ? { config } : {});
       if (r.held) throw new Error('review held (4ts): the direction waits');
       const a = json(r.content);
       faults = a ? directionFaults(a, w, desktop)
@@ -189,13 +193,15 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
       faults.join('; ')}`);
   };
   let got = await scenes('');
-  await received(talks, { prefix: `direction/scenes/${id}`,
+  const talk = await received(talks, { prefix: `direction/scenes/${id}`,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(got), save,
     redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },
     say: (role, step, task, channel) => door(`social-talk-${step}`, role, c,
       o, async () => (await own({ channel, step: 'review', system: '',
         files: [], task, model: loopModels(loopConfig()).draft })).text) });
+  const [open] = talkProblems([talk]);
+  if (open) throw new Error(`the scenes are not taken on: ${open}`);
   return directed(w, got, base);
 }
 

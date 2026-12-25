@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { scopeOf } from './visual-flow-council.mjs';
 import { fileTalks, received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const MIN = 10;
 const TRIES = 3;
@@ -105,7 +106,8 @@ export async function strategyStatements(o, seat, gates, maker) {
   let said = await write('');
   if (said !== '') {
     record.talks = fileTalks(path.join(o.out, 'talks.json')).talks;
-    await received(record.talks, { prefix: 'direction/statements',
+    const talk = await received(record.talks, {
+      prefix: 'direction/statements',
       channel: 'direction', maker: 'creative-director',
       director: 'marketing-strategist',
       material: () => said.map((x) => x.text).join('\n'),
@@ -120,6 +122,8 @@ export async function strategyStatements(o, seat, gates, maker) {
         record.costUsd += got.costUsd;
         return got.text;
       } });
+    const [open] = talkProblems([talk]);
+    if (open) throw new Error(`the statements are not taken on: ${open}`);
   }
   fs.mkdirSync(o.out, { recursive: true });
   record.ok = said !== '';
