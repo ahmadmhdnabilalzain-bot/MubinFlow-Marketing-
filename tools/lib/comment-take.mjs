@@ -25,10 +25,26 @@ export async function fileComment(records, { client, id, ...c }) {
   return key;
 }
 
-export const unreadComments = async (records, client) =>
-  (await records.list(COMMENTS, `${client}/`)).map((x) => x.value)
-    .filter((c) => c.status === 'unread'
-      && (c.tries < MOST_TRIES || c.unruled));
+/** The matter a person works on the team page, for one comment. */
+const matterOf = (c) => `${c.client}/${c.id}/unread`;
+
+/** True once a person has marked this filing of the matter done. */
+async function actedOn(records, c) {
+  const sent = await records.get('senior-queue', matterOf(c));
+  const work = await records.get('senior-queue-work', matterOf(c));
+  return Boolean(work?.done) && work.of === sent?.at;
+}
+
+/** What is to be taken up: unread with tries left, and a comment whose
+ * ruling was not had once a person has acted on it. */
+export async function unreadComments(records, client) {
+  const out = [];
+  for (const { value: c } of await records.list(COMMENTS, `${client}/`)) {
+    if (c.status === 'unread' && (c.tries < MOST_TRIES
+      || (c.unruled && await actedOn(records, c)))) out.push(c);
+  }
+  return out;
+}
 
 /** The tries are spent: a talk still open goes to the seat above both,
  * which rules, and each side says it has the ruling (5df). */
@@ -36,6 +52,13 @@ async function ruleOpenTalks(ask, talks, save) {
   const rules = await talkRules();
   const say = seatSay((q) => ask({ channel: 'comment-reading', ...q }),
     'comment-reading');
+  const seats = ruleAndHave(say);
+  // a call that fails is an ask with no ruling: two, then the stop
+  let lost;
+  const rule = (t) => seats.rule(t).catch((e) => {
+    lost = e.message;
+    return '';
+  });
   const ruled = [];
   for (const [i, t] of talks.entries()) {
     if (t.state === 'confirmed') continue;
@@ -44,7 +67,9 @@ async function ruleOpenTalks(ask, talks, save) {
     const done = await settle(talks, { id: t.id, channel: t.channel,
       // no reading came, so no maker can act: the senior gets the ruling
       opener: t.asker, answerer: t.to, save, act: null,
-      ...ruleAndHave(say) });
+      rule, have: seats.have }).catch((e) => {
+      throw new Error(lost ? `${e.message} (${lost})` : e.message);
+    });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
   }
@@ -61,24 +86,32 @@ async function failed(records, was, e, ask) {
 }
 
 /** The last reading failed: the open talk is ruled and the case goes to
- * the senior. `unruled` brings the row back until the ruling is had. */
+ * the senior. Where no ruling is had it waits there for a person. */
 async function giveUp(records, row, ask) {
   const key = keyOf(row.client, row.id);
   const held = await records.get(COMMENTS, key);
   held.talks ??= [];
   delete held.unruled;
   const keep = () => records.put(COMMENTS, key, held);
-  const rulings = await ruleOpenTalks(ask, held.talks, keep).catch((x) => {
+  let stop;
+  const rulings = await ruleOpenTalks(ask, held.talks, keep)
+    .catch((x) => {
+      stop = x.message;
+      return [];
+    });
+  if (stop === undefined) stop = talkProblems(held.talks)[0];
+  if (stop !== undefined) {
     held.unruled = true;
-    held.error = `${held.error}; no ruling: ${x.message}`;
-    return [];
-  });
+    held.error = `${held.error}; no ruling: ${stop}`;
+  }
   await keep();
-  await records.put('senior-queue', `${row.client}/${row.id}/unread`, {
+  // a new filing: what a person did on the last one does not count for it
+  await records.put('senior-queue', matterOf(row), {
     client: row.client, kind: 'comment-unread', seat: 'account-manager',
     status: 'open', reasons: ['a client comment could not be read',
-      ...rulings],
-    at: row.at });
+      ...rulings, ...(stop === undefined ? [] : [`no ruling: ${stop}; `
+        + 'it waits: mark it done to have it asked again'])],
+    at: new Date().toISOString() });
 }
 
 /** Reads one filed comment and keeps what it holds. `ask` is the metered

@@ -18,12 +18,13 @@ async function spent(down, stands = true) {
   put: async (k, id, v) => data.set(`${k}/${id}`, structuredClone(v)),
   list: async (k, at) => [...data].filter(([x]) => x.startsWith(`${k}/${at}`))
     .map(([, value]) => ({ value: structuredClone(value) })) };
-  const state = { down };
+  const state = { down, asked: 0 };
   // the reader answers; the maker's own run fails every time
   const ask = async (q) => {
     if (q.role === 'copywriter' && q.system.includes('Confirm or not')) {
       throw new Error('the maker run failed');
     }
+    if (q.system.includes('Rule on')) state.asked += 1;
     if (state.down && q.system.includes('Rule on')) throw new Error('503');
     return { text: q.system.includes('Rule on') ? ruled(RULING, stands)
       : q.system.includes('this ruling') ? had('I have the ruling.')
@@ -61,10 +62,33 @@ test('a ruling that does not stand still reaches the senior', async () => {
   isRuled(await c.talk(), await c.sent());
 });
 
-test('a ruling that could not be had is had by the next run', async () => {
+/** What a person does on the team page: the matter is marked done. */
+const done = async (c) => c.records.put('senior-queue-work',
+  'c/a1/unread', { of: (await c.sent()).at, done: { note: 'ask again' } });
+
+test('two asks, then it waits for a person, not for the next run',
+  async () => {
+    const c = await spent(true);
+    assert.equal(c.state.asked, 2);
+    await c.run();
+    await c.run();
+    assert.equal(c.state.asked, 2, 'asked again with nobody acting');
+    assert.notEqual((await c.talk()).state, 'confirmed');
+    assert.match((await c.sent()).reasons.join(' '), /mark it done/);
+  });
+
+test('marked done, it is asked twice more and waits again', async () => {
   const c = await spent(true);
-  assert.notEqual((await c.talk()).state, 'confirmed');
+  await done(c);
+  await c.run();
+  await c.run();
+  assert.equal(c.state.asked, 4);
+});
+
+test('once a person acts, the same talk is ruled', async () => {
+  const c = await spent(true);
   c.state.down = false;
+  await done(c);
   await c.run();
   isRuled(await c.talk(), await c.sent());
   assert.deepEqual(await unreadComments(c.records, 'c'), []);
