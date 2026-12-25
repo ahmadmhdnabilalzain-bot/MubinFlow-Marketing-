@@ -52,28 +52,3 @@ describe("only two documents have an alternative", () => {
     expect(withAny.sort()).toEqual(["generation-plan", "qa-report"]);
   });
 });
-
-describe("a landing page spec that declares generated pictures", () => {
-  const spec = (declares?: string[]) => ({ artifact: "landing-page-spec",
-    version: 1, status: "signed-off", period: "2026-12-01-31d", key: "lp-one",
-    body: { firstScreen: declares ? { declares } : {} } });
-  const of = (docs: object[]) => marketingPlanTriggers(docs as never)
-    .map((t) => `${t.artifact}:${t.key}`).sort();
-  it("starts the build and the generation plan of its key", () => {
-    expect(of([spec(["piece-is-generated"])])).toEqual(
-      ["generation-plan:lp-one", "landing-page-build:lp-one"]);
-  });
-  it("carries the declaration as the trigger's condition", () => {
-    const t = marketingPlanTriggers([spec(["piece-is-generated"])] as never)
-      .find((x) => x.artifact === "generation-plan");
-    expect(t?.conditions).toEqual(["piece-is-generated"]);
-  });
-  it("starts only the build when it declares nothing", () => {
-    expect(of([spec()])).toEqual(["landing-page-build:lp-one"]);
-    expect(of([spec([])])).toEqual(["landing-page-build:lp-one"]);
-  });
-  it("starts nothing before it is signed off", () => {
-    const d = { ...spec(["piece-is-generated"]), status: "in-review" };
-    expect(of([d])).toEqual([]);
-  });
-});

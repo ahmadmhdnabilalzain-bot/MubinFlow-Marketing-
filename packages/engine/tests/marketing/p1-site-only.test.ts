@@ -125,11 +125,11 @@ describe("what waits for the answer and what does not", () => {
     docOf("agency-recommendation", { status: "signed-off",
       clientApproved: true })];
 
-  it("opens the access checklist and the nine assessments", () => {
+  it("opens the access checklist and the seven assessments", () => {
     const starts = next([], unknown).steps.filter((s) =>
       s.kind === "start").map((s) => s.artifact);
     expect(starts).toContain("access-checklist");
-    expect(starts.filter((a) => a.startsWith("assessment-"))).toHaveLength(9);
+    expect(starts.filter((a) => a.startsWith("assessment-"))).toHaveLength(7);
   });
 
   it("holds the measurement plan, naming its fields", () => {

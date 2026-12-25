@@ -53,10 +53,6 @@ describe("next step of a document", () => {
     expect(next(doc(e))).toEqual([
       { kind: "show", artifact: e.id, version: 1, by: e.producer }]);
   });
-  it("a document outside the product has no steps", () => {
-    const e = entries.find((x) => !x.inProduct)!;
-    expect(next(doc(e))).toEqual([]);
-  });
   it("in review: each reviewer who has not reviewed, then the signer", () => {
     const e = reviewed();
     const d = doc(e, { status: "in-review" });

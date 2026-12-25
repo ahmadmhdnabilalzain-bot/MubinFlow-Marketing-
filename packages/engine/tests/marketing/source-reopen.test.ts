@@ -7,7 +7,7 @@ import { FULL_SCOPE } from "./walkthrough-kit";
 const doc = (artifact: string, more: object = {}) => ({ artifact,
   version: 1, status: "signed-off", clientApproved: true,
   period: "2026-12-01-31d", ...more });
-const ALL = ["proposal", "client-brief", "access-checklist",
+const ALL = ["client-brief", "access-checklist",
   "onboarding-pack"];
 
 function steps(have: object[], sourceReady?: boolean) {

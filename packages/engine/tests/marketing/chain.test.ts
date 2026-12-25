@@ -235,7 +235,8 @@ const BY_PERSON: Record<string, string> = {
 };
 // Found by this test: nothing starts them. Each leaves this list when it
 // is started; it is empty now.
-const NOTHING_STARTS: string[] = [];
+// its page spec went with the conversion service (5di): open with the lead
+const NOTHING_STARTS: string[] = ["landing-page-build"];
 
 describe("something starts every catalogued document", () => {
   const piece = new Set(Object.values(MARKETING_PIECE_DOCUMENTS)
@@ -290,20 +291,11 @@ describe("what a document starts when it reaches a status", () => {
   const doc = (artifact: string, status: string, key?: string,
     body?: unknown) => ({ ...sign(artifact, status, key), body });
 
-  it("starts the page build when its spec is signed off, same key", () => {
-    const spec = doc("landing-page-spec", "signed-off", "camp-a");
-    expect(startsOf([sign("landing-page-spec", "signed-off", "camp-a")],
-      [spec])).toContain("landing-page-build/camp-a");
-    const early = doc("landing-page-spec", "in-review", "camp-a");
-    expect(startsOf([sign("landing-page-spec", "in-review", "camp-a")],
-      [early])).not.toContain("landing-page-build/camp-a");
-  });
   it("starts the QA report when the build is submitted for review", () => {
-    const spec = sign("landing-page-spec", "released", "camp-a");
-    const build = (status: string) => [spec, sign("landing-page-build",
+    const build = (status: string) => [sign("landing-page-build",
       status, "camp-a")];
-    const body = (status: string) => [doc("landing-page-spec", "released",
-      "camp-a"), doc("landing-page-build", status, "camp-a")];
+    const body = (status: string) => [
+      doc("landing-page-build", status, "camp-a")];
     expect(startsOf(build("draft"), body("draft")))
       .not.toContain("qa-report/camp-a");
     for (const s of ["in-review", "signed-off", "released"]) {
