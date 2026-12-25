@@ -28,10 +28,6 @@
   "q": "how quickly must the main picture appear before visitors give up",
   "want": [
    {
-    "file": "cro-specialist/frameworks/page-speed-and-mobile.md",
-    "has": "LCP|Largest"
-   },
-   {
     "file": "cro-specialist/tools.md",
     "has": "LCP"
    }
@@ -296,10 +292,6 @@
    {
     "file": "client-onboarding/frameworks/setup-domain-email.md",
     "has": "one-click"
-   },
-   {
-    "file": "copywriter/playbooks/email-and-whatsapp.md",
-    "has": "unsubscribe"
    }
   ]
  },

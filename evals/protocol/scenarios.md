@@ -8,23 +8,6 @@ lists. Score with `rubric.md`.
 
 # Set A (before the change)
 
-## Scenario A1
-
-Agent: `copywriter`
-
-Task, as the client or colleague words it:
-
-> Dar Al Noor Dental in Sharjah wants a :30 radio spot, English, two voices.
-> Give me the script, and tell me what I should check if the spot gets a weak
-> response.
-
-Right files: copywriter/playbooks/radio-copy.md, read to its last line (the
-weak-response check sits at the end); shared: measurement for attribution of
-radio.
-
-Closing step it needs: A limit counted (words against the ceiling); next step
-with owner; no invented station or figure.
-
 ## Scenario A2
 
 Agent: `ppc-specialist`

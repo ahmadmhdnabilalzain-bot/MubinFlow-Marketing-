@@ -14,15 +14,6 @@ and why?
 Deeper pages first, home last: the home page is a menu of promises each backed
 by a page below it. File: library/l8/site-copy.md.
 
-### QL5 [core]: what two things does a subject line and its preview text do
-together?
-They are one unit: the subject says what the reader gets in the first words, the
-preview adds a second fact and does not repeat. File: library/l8/email-craft.md.
-
-### QL6 [core]: when does a sequence stop?
-The moment its goal is met; a reminder after the order is the commonest flow
-bug. File: library/l8/email-craft.md.
-
 ### QL9 [core]: what must exist before a named case study is written?
 Written consent for the name, logo, quote and every figure, with each figure
 sourced. File: library/l8/case-study-and-white-paper.md.

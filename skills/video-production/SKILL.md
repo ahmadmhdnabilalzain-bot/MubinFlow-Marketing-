@@ -46,8 +46,7 @@ An agent cannot hold a camera or sign a consent form.
    a written hook line is not ready to shoot (structure.md).
 2. Write the script to the word budget of the length, then cut ten
    per cent; speaking speed sets the length, not the other way round.
-3. Plan sound before picture: bad audio loses viewers faster than
-   soft focus (phone-shooting.md).
+3. Plan sound before picture: bad audio loses viewers faster than soft focus.
 4. Burn in or attach captions for every video, in the language
    spoken, and check Arabic shaping with the automated
    Arabic checks (captions.md).
