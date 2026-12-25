@@ -15,8 +15,9 @@ const USE = { reason: "finished" as const, turns: 1, costMicros: 1,
   usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
 
 /** Every reader fails the piece; the ruler and the parties say their
- * words. `stop` names a seat call that dies once. */
-function session(said: string[], stop?: { at: string }) {
+ * words. `stop` names a seat call that dies once; `stands` is the ruler's
+ * answer on the work. */
+function session(said: string[], stop?: { at: string }, stands = false) {
   return { run: async (r: any) => {
     const reader = /^Reader: (\S+)/.exec(r.system)?.[1];
     const seat = /^Seat: (\S+)/.exec(r.system)?.[1];
@@ -27,7 +28,8 @@ function session(said: string[], stop?: { at: string }) {
       }
       said.push(seat);
       await r.dispatch("submit_words", { words: `${seat} has said it.`,
-        ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}) });
+        ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}),
+        ...(seat === "creative-director" ? { stands } : {}) });
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",
@@ -108,7 +110,7 @@ describe("the host's gate when the panel never agrees", () => {
   it("is finished by the runner though the piece is never gated again",
     async () => {
       const said: string[] = [];
-      const s = session(said, { at: "creative-director" });
+      const s = session(said, { at: "creative-director" }, true);
       const clock = hand();
       const h = await world(s, clock);
       await run(h, s).catch(() => undefined);
@@ -120,4 +122,26 @@ describe("the host's gate when the panel never agrees", () => {
       expect(await hold()).toBeNull();
       await h.close();
     });
+  it("holds the order and tells the account manager once where the "
+    + "piece does not stand", async () => {
+    const s = session([], { at: "creative-director" });
+    const clock = hand();
+    const h = await world(s, clock);
+    await run(h, s).catch(() => undefined);
+    for (let i = 0; i < 2; i++) {
+      clock.add(31 * 60_000);
+      await gateTalksStep(h).run();
+    }
+    await allConfirmed(h);
+    // nothing rewrote the line, so the act is still owed
+    expect(await marketingTalkHold(h.ports.store, CLIENT))
+      .toContain("act on the ruling");
+    const alarms = await h.ports.store.list(CLIENT, "alarm",
+      (a) => a.kind === "talk-held");
+    const subjects = alarms.ok
+      ? alarms.records.map((r) => r.record.subject) : [];
+    expect(subjects).toHaveLength((await talks(h)).length);
+    expect(new Set(subjects).size).toBe(subjects.length);
+    await h.close();
+  });
 });

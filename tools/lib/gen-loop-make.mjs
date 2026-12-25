@@ -136,7 +136,7 @@ async function passes(ctx, at, steps) {
 
 /** Files that `ctx`'s made thing is held, with why; answers `why`. */
 function held(ctx, shelf, why) {
-  shelf.held({ order: null, matter: madeTalkId(ctx.job),
+  shelf.held({ order: ctx.ports.folder?.job, matter: madeTalkId(ctx.job),
     seat: ctx.job.madeBy, why });
   return why;
 }

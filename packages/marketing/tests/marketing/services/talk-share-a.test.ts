@@ -245,7 +245,8 @@ describe("hand-over: no end without the receiver's word", () => {
     expect(ruler).toBeDefined();
     const m = await moveOf(r, id, ruler);
     expect((await call(m.host, "consult_answer",
-      { consult: id, answer: "Warm, final." })).ok).toBe(true);
+      { consult: id, answer: "Warm, final.", stands: true })).ok)
+      .toBe(true);
     const asker = await moveOf(r, id, "copywriter");
     expect((await close(asker.host, id, false, "Still no.")).ok)
       .toBe(false);
@@ -507,7 +508,8 @@ describe("a doubt beside a sister task of the same agent", () => {
     const up = await talkOf(r, "copywriter");
     expect(up.ruler).toBeDefined();
     await move(r, id, up.ruler!, "consult_answer",
-      { consult: id, answer: "The order's budget stands." });
+      { consult: id, answer: "The order's budget stands.",
+        stands: true });
     expect((await move(r, id, "copywriter", "talk_close",
       { talk: id, settled: false, words: "No." })).ok).toBe(false);
     expect((await finish(b, plain)).ok).toBe(false);

@@ -207,8 +207,9 @@ export function marketingTalkTodo(t: {
       .some((x) => x.kind === "ruling"));
   const head = answers
     ? `A talk waits for your answer. Answer it with `
-      + `\`consult_answer\` (consult "${t.id}"), then close this task with `
-      + "`task_update`."
+      + `\`consult_answer\` (consult "${t.id}")`
+      + (who === t.ruler ? ", with `stands` true or false" : "")
+      + ", then close this task with `task_update`."
     : `A talk waits for your confirmation. Use \`talk_close\` (talk `
       + `"${t.id}"): \`settled\` true with one line on what you now do`
       + (who === t.asker && t.ruler === undefined
