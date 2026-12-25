@@ -44,12 +44,31 @@ export function holdRuled(a, talk) {
     + 'works again to the next judgement');
 }
 
+/** The order a judging is for: the one named, else the job's own. */
+export function orderFileOf(a) {
+  const root = process.env.MF_JOBS_ROOT;
+  const job = root && a.job ? path.join(root, a.job, 'order.json') : '';
+  const file = a.order ?? (job && fs.existsSync(job) ? job
+    : process.env.MF_ORDER_FILE);
+  return file ? path.resolve(file) : undefined;
+}
+
+/** `run` under that order, so that its website calls carry it. */
+export const underOrder = (file, run) => (file
+  ? withOrderFile(file, run) : run());
+
 /** The release of a held floor piece, from its verdict file: the words
  * are filed and the ruling is put to the maker once more. */
 export async function reopenFloor(out, words, seats) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
+  // asked before anything is filed: the maker is asked under this order
+  if (!v.orderFile || !fs.existsSync(v.orderFile)) {
+    throw new Error(`${out}: the verdict names no order file that can be `
+      + `read (${v.orderFile ?? 'none'}): judge the piece again with `
+      + '--order <order.json>');
+  }
   const freed = reopen(t, words);
   shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
@@ -57,10 +76,6 @@ export async function reopenFloor(out, words, seats) {
   const ask = () => marketingTalkTake(freed,
     seats ?? judgeSeats({ job: v.jobNumber }), new Date().toISOString(),
     shelfOf(out).put);
-  // a website call carries its order: the job's own, unless one is named
-  const order = path.join(process.env.MF_JOBS_ROOT ?? '', v.jobNumber,
-    'order.json');
-  shelfOf(out).put(await (!process.env.MF_ORDER_FILE && fs.existsSync(order)
-    ? withOrderFile(order, ask) : ask()));
+  shelfOf(out).put(await withOrderFile(v.orderFile, ask));
   return t.id;
 }

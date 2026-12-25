@@ -29,7 +29,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
-import { holdRuled } from './lib/floor-hold.mjs';
+import { holdRuled, orderFileOf, underOrder }
+  from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
 import path from 'node:path';
@@ -166,6 +167,11 @@ export async function main(argv) {
       evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
     ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
       : {}) });
+  const order = orderFileOf(a);
+  return underOrder(order, () => judged(a, ev, order));
+}
+
+async function judged(a, ev, order) {
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
@@ -223,6 +229,7 @@ export async function main(argv) {
       ...(cd ? { cd } : {}) } });
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
+  if (order) v.orderFile = order;
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
