@@ -12,6 +12,7 @@ import { settle, talkProblems } from './lib/talks.mjs';
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: false, words: 'Still not.' }),
+  material: () => 'the draft',
   again: async () => 'v2', rule: async () => ruled('Cut it.', false),
   have: async () => had('I have it.'), ...over });
 const events = (t) => t.turns.filter((x) => x.kind === 'event')

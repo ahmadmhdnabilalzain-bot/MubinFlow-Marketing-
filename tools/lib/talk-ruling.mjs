@@ -43,8 +43,14 @@ export async function ruling(r, t, spec, at) {
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
 }
 
-/** The work as it stands now, as the channel holds it. */
-const workNow = (spec) => (spec.material ?? spec.work ?? spec.shown)?.();
+/** The work as it stands now, as the channel holds it. A ruling is never
+ * asked without it: where none can be, the channel says why. */
+async function workNow(spec) {
+  const work = await (spec.material ?? spec.work ?? spec.shown)?.();
+  if (work && !(work.text === '' && !work.files?.length)) return work;
+  throw new Error(`talk ${spec.id}: a ruling was asked with no work; give `
+    + 'material, or say in it why none exists');
+}
 
 const haveRead = (reply) => {
   const h = haveOf(reply);

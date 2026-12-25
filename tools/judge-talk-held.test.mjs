@@ -18,6 +18,7 @@ async function judged(t, act) {
   let talk;
   for (let n = 0; n < 5 && talk?.stands !== false; n += 1) {
     talk = await judgeTalk(talks, { base: 'INT-h/x', channel: 'media-review',
+      material: () => 'the take',
       opener: 'creative-director', answerer: 'web-developer',
       about: 'the piece', answer: 'v1', up, remake: async () => {},
       look: async () => ({ settled: false, words: 'crowded' }) });

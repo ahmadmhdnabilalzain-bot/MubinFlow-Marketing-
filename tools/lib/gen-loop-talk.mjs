@@ -70,7 +70,7 @@ export async function reviewTalk(ctx, review, first, tools) {
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
   const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
-    opener: reviewer, answerer: maker,
+    opener: reviewer, answerer: maker, material: shown,
     // taken up, the answer on file stands: nothing new is opened
     answer: ctx.record.talks.length ? undefined
       : JSON.stringify(ctx.record.adjustments),

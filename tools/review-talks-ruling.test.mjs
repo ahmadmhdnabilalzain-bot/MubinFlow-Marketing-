@@ -222,6 +222,7 @@ test('no judged channel opens a new talk over a ruling to stop', async () => {
   const talks = [];
   // as upSeats gives them with no rework: the ruling is held
   const up = { act: async () => null,
+    material: () => 'the draft',
     rule: async () => ruled('It goes to our team.', false),
     have: async () => had('I have it.') };
   const run = (settled) => judgeTalk(talks, { base: 'INT-r/module/x',
