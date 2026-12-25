@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T20:43Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-25T21:15Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -9,36 +9,40 @@ never repeat himself (4zr).
 ## THE ORDER IN FORCE NOW (5db to 5dy, 25 Dec, the owner awake)
 
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
-69), main's own check 51843490795 runs (its search part takes about an
-hour); 2 = loops + services, frozen, only repairs; 3 = first chat, 5dp
-rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
+69), main's own check 51843490795: 30 of 31, its search part still runs; 2 =
+loops + services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt,
+5dv, 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-MERGE 2. Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop` de20ea3b; app K
-   2e6PQSRBPrWR6T2pZc `w-talks-k` 03ab0a09; D 2ecpFHfEvD3gRVAPpR settles
-   the 7 files both changed on `w-talks-d`; M 2f4mwkwaPS2J9Z1aG4
-   `w-join-23-loops` f662a14e joins all, then a whole GitHub check, R
-   2dFZnQpwKynzTo4UMo reads, proof, merge. THE MEASURE: tools judge
-   2eyGofKkN6RMWLfFJC `w-review-loops-tools` d8887e9b,
-   tools/talk-unhad.test.mjs: 55 of 56 kinds hold. TO COME: L
-   2cfnmfnfSwqDsyZ7KA l7 ec0ef223 and concept-edit; G
-   2epCbE78tq3qrkVhCi 4dd357e1 (patch), concept-judge, rich, buyer,
-   strategy; web 2cfYPrHtCimGnQSWG1 dab74b5e (green); J
-   2h9orvwKfzN3Su1HbN 5959beb6, ff0a4510; H 2eNy3j6D6s93EfmEuV (alarm of
-   missing client words); E 2fsMdCezphqDxnGJ29 bbd548de; Q
-   2fvRRW9QgeY1ubgwwe 0cbf17c7; C 2fg5y8GQYiGh914xG7 (floor-all, reopen); N
-   2dfyTdusDqehizQ4Sg 4a5f3df4 in; journeys CI 2fJsWnxv1b2qqWE2mW. T and I
-   cannot start (no free machine): their mends went to web, L, C.
-   JUDGES: app 2ejzLyJih7An4ezfrB, F 2g7pXfwnPEeM5j28bC, B
-   2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3, P 2gFGW8LK3XUjhKjAKr.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 4def9116; browser 2cubj9sbXTYXePY6LW
+MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 2a240cfb holds chat, core
+   b5b184f9, app K d86f807a, main; GitHub's check 51848157108 runs on it
+   (first red: marketing-road, the stand-in client; CI 2fJsWnxv1b2qqWE2mW
+   takes every red). M takes next: core 2eP3Geud4dx9TuyazX `w-closed-loop`
+   10bc8454 or later, K 2e6PQSRBPrWR6T2pZc 8fbeb52f, intake-gate patch of
+   `w-intake-list` 09b0a059. Then R 2dFZnQpwKynzTo4UMo reads, proof, merge
+   by pull request 70. THE MEASURE: tools judge 2eyGofKkN6RMWLfFJC, 56
+   kinds, 55 hold, and each run TWICE more. Core is given: C 6529ad1a yes, J
+   5959beb6 yes, L 264e86ab, web 70f8a161, E's two yes, N 9a2d5db7 (read by
+   2dSUc8e1RYYRPeEGx3). TO COME: web 2cfYPrHtCimGnQSWG1 approve() second
+   run; J 2h9orvwKfzN3Su1HbN held rows that go when solved; E
+   2fsMdCezphqDxnGJ29 silent ranker, next faults; G 2epCbE78tq3qrkVhCi
+   concept-judge; H 2eNy3j6D6s93EfmEuV alarm (K waits for it, then app
+   judge 2ejzLyJih7An4ezfrB). D 2ecpFHfEvD3gRVAPpR compares M, whole tools
+   suite; K sorts 71 reds. T, I, F cannot start (no free machine). Judges
+   B 2eLuH5fiSqFcGyTiLC, 2dSUc8e1RYYRPeEGx3.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 7409fee2; browser 2cubj9sbXTYXePY6LW
    778bc4b5; reader 2ea827aggcuDG88VCF; chat join 2ehDAU9eN2GumQaRnf
-   9d5bb7de; payment door 2eRR9MBAvVreW15gMw 68bf540d; examples
-   2gAiQEg8oUhH1EZipz 1b5ab225; no limits 2fnRiF7RtmfAjEJtiw 02b48a0a; Q
-   `w-full-talks-c` d0483284; H 2fe7b6f7; L `w-talk-door` 2582e2b5; C
-   `w-built-from` bd3ab292; pool cut 2gWqNddtE8CPqP3A4U f4af9f59; p2
-   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p; map
-   2ghZ3bdpHXz6ykAPau. NO ORDER IS WALKED.
+   d6872e63 (must revert M's revert c0394f93); payment door
+   2eRR9MBAvVreW15gMw 68bf540d; examples and ad signature
+   2gAiQEg8oUhH1EZipz 4b0d9499 (signer must SEE the picture: sent back); no
+   limits 2fnRiF7RtmfAjEJtiw 02b48a0a; Q 2fvRRW9QgeY1ubgwwe
+   `w-full-talks-c` d0483284; H 70d265c8; L 2cfnmfnfSwqDsyZ7KA one strict
+   door; C 2fg5y8GQYiGh914xG7 `w-built-from`: no video without a signed
+   video-brief, then the step that writes it; pool cut
+   2gWqNddtE8CPqP3A4U 603586d9, read by P 2gFGW8LK3XUjhKjAKr; p2
+   2fb6Lf7Am818gLYsdC bc5cf22d; old ways 2g3XogYceJ7Gevey7p f9517869, also
+   deletes his old website order (117 tests read it); map
+   2ghZ3bdpHXz6ykAPau. J: job folders by jobDir. NO ORDER IS WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
    w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
@@ -92,7 +96,7 @@ PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-TO ASK HIM with the prices: a post after its free round; working days.
+TO ASK HIM with prices: a post after its free round; working days.
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
@@ -113,8 +117,8 @@ TO ASK HIM with the prices: a post after its free round; working days.
      `w-families-out` deletes the 16 stock layouts, separately.
    - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
      call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
-   - 2h15W48oRRzPv1Gu9j `w-rule-order`, reviewed (77f916b5b), rests.
-   - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
+   - 2h15W48oRRzPv1Gu9j `w-rule-order` 77f916b5b, 2ciitCvbN4zt2nGcSD
+     `w-page-code` f5ce49da27: both reviewed, rest.
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
 3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
@@ -171,7 +175,6 @@ green and merged". Tell him only when every line is on `main`:
 - The repository is public: no private word, no list of weaknesses.
 
 ## Promised to him, still owed
-
 True audit numbers; how many studies were invented and what they fed;
 the full list of his website asks; who reads the "rules in force" list;
 his site tested on an ordinary laptop and phone; the seven missed items;
@@ -243,5 +246,4 @@ manager with our app in place of a full team.
 - Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
 
 ## Reporting to the owner
-
 Short plain text: what changed, what it means, next, his one decision.
