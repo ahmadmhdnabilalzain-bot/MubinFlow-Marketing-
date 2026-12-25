@@ -21,7 +21,8 @@ export type AskOpts = { job?: string; capEnv?: string;
   service: string };
 /** A reader judges and names no service of its own (a read). */
 /** `channel`: the talk the reading belongs to (talk-channels.json). */
-export type ReadOpts = Omit<AskOpts, "service"> & { channel: string };
+type Metered = Omit<AskOpts, "service">;
+export type ReadOpts = Metered & { channel: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -35,7 +36,7 @@ const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
 /** The metered job a door runs under: a folder of its own under the
  * jobs root with a cap in USD, refused past it; null where the jobs
  * root or the command line door is not there. */
-async function metered(env: Env, o: ReadOpts) {
+async function metered(env: Env, o: Metered) {
   const root = env.MF_JOBS_ROOT;
   if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
     return null;
@@ -80,7 +81,7 @@ Promise<Ask | null> {
 
 /** A reader's one metered call, no generation loop: it judges, it
  * writes nothing the client sees (a yes-or-no reading). */
-export async function readerOf(env: Env, o: ReadOpts = {}):
+export async function readerOf(env: Env, o: ReadOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
