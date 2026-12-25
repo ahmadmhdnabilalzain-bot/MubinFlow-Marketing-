@@ -154,7 +154,6 @@ Account Manager; capacity to the Operations Manager.
 - [Lead the senior team](playbooks/lead-senior-team.md)
 - [Process and tooling](playbooks/process-and-tooling.md)
 - [Org design and succession](playbooks/org-design-and-succession.md)
-- [New services](playbooks/new-services.md): a new line, work outside UAE.
 - [Coaching and storytelling](playbooks/coaching-and-storytelling.md)
 ### Frameworks
 - [Senior method](frameworks/senior-method.md): ending on a next step.

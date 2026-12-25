@@ -41,7 +41,7 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Positioning and niche choice (~playbooks/positioning-and-catalogue.md,
   ~frameworks/sector-choice-and-advice.md)
 - HELD: Service catalogue design and what to say no to
-  (~playbooks/positioning-and-catalogue.md, ~playbooks/new-services.md)
+  (~playbooks/positioning-and-catalogue.md)
 - HELD: Sector choice and advice to clients on sector
   (~frameworks/sector-choice-and-advice.md,
   industry-playbooks/choosing-a-playbook.md)

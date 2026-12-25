@@ -41,7 +41,7 @@ One row per check. Five columns, none empty:
    the kit's report for clear space, palette and contrast, the
    machine Arabic check for the Arabic, the maker's sheet for a
    made object, the receiving pack's file for a format owned
-   elsewhere ([BIMI](#facts-owned-by-other-packs)).
+   elsewhere.
 3. Name the file each check runs against. If the file does not
    exist yet, write "built at step N" and the step.
 4. Write the pass line before running anything. Done when every
@@ -59,7 +59,7 @@ One row per check. Five columns, none empty:
 ## Worked case
 
 Najma Tea (fictional): a logo order, uses: shop sign, card,
-cup sleeve, 16 px favicon, an inbox avatar for her marketing email.
+cup sleeve, 16 px favicon.
 
 | Check | How | Against | Pass | When |
 |---|---|---|---|---|
@@ -67,11 +67,9 @@ cup sleeve, 16 px favicon, an inbox avatar for her marketing email.
 | Arabic dots 16 px | Arabic check | `najma-v2.svg` | 0 fused | signed |
 | Text on ground | kit report | `palette.json` | AA | kit |
 | Sleeve, 1 colour | proof 60 mm | maker's sheet | 1.5 pt | hand-over |
-| Inbox avatar | BIMI file | none yet | its owner | open item |
 
-- The last row has no file to check against yet: it goes into open
-  items with the owner and a date and the deliverable says
-  "BIMI not checked". It is not left blank and not ticked.
+- A row with no file to check against yet goes into open items with the
+  owner and a date. It is not left blank and not ticked.
 - The card row was missing at first. Step 1 found it: the usage list
   had a card, the plan had no row. The row was added with the
   printer's spec sheet.
@@ -84,39 +82,6 @@ Do not write these here. Link and read the owner's file:
   decision periods): [compliance](../../compliance/SKILL.md), topic
   trade marks. Our note is in
   [trade mark hand-over](trade-mark-hand-over.md).
-- BIMI (the inbox logo: file format, what the sender must have in
-  place, subdomain policy, `t=y` testing of the DMARC policy): the
-  `web-developer` pack, file
-  `frameworks/bimi-records.md`. The mark's part is one row in
-  the usage list and one row in this plan, checked against that
-  pack's file. The DNS step has its own check, next.
-
-## Before any DNS change (BIMI)
-
-BIMI and the DMARC policy it needs are published as DNS records.
-Our part is the mark; the change is the client's, and a record
-changed in a freeze can break their mail. Order:
-
-1. Ask the client, in writing, for their change-freeze calendar
-   (dates, start and end) and the exemption route (who approves a
-   change inside a freeze, how long it takes). Done when both are on
-   file, or "none" is written with the name of who said so.
-2. Compare the planned change date with the calendar. Done when the
-   plan row carries a date outside every freeze, or an exemption
-   reference.
-3. If the date is inside a freeze, hand the request to the owner of
-   the exemption route; never schedule the change around it.
-4. Name the record staging in the receiving pack's order (it uses
-   `t=y` to test a DMARC policy before enforcing it) and put the
-   test period before the BIMI record in the plan. Do not write
-   the tag's rules here; link them.
-5. Mark the BIMI row "open item: DNS change by client, date,
-   owner". We never edit DNS and never tick the row.
-
-Worked case: Najma Tea's calendar freezes 1 to 15 December. The
-planned record date is 10 December, so step 3 applies: the request
-goes to the client's IT contact named as the exemption route, and
-the row reads "BIMI not checked; date held for the freeze to end".
 
 ## Traps
 

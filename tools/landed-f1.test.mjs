@@ -20,7 +20,7 @@ const lib = (n) => read(path.join(LIB, `${n}.md`));
 const CRAFT = ['retouching', 'photo-direction', 'illustration',
   'iconography', 'geometric-pattern', 'mockups', 'grids',
   'density-and-rhythm', 'slide-design',
-  'share-image-matrix', 'stickers'];
+  'share-image-matrix'];
 const TOOLS = ['tools-inkscape', 'tools-krita-gimp', 'tools-scribus',
   'tools-fontforge', 'tools-figma-depth', 'tools-canva-depth'];
 const PLAYBOOKS = ['image-craft', 'layout-craft', 'free-tool-route'];
@@ -45,7 +45,7 @@ test('craft and tool files carry the 4gt and 4gx parts', () => {
     assert.match(t, /\b(Not|not) /, `${n} says what does not fit`);
   }
   for (const n of ['retouching', 'photo-direction', 'grids',
-    'share-image-matrix', 'stickers']) {
+    'share-image-matrix']) {
     const t = lib(n);
     assert.match(t, /Rule:|Start:|Depart when/, `${n} method parts`);
   }
@@ -65,7 +65,8 @@ test('methods that can run here say so; paid tools need the owner', () => {
 test('sources are in the S5100 range, listed and cited', () => {
   const src = read(path.join(PACK, 'sources.md'));
   const ids = [...src.matchAll(/^## (S51\d\d)$/gm)].map((m) => m[1]);
-  assert.ok(ids.length >= 25, 'at least 25 sources');
+  // S5115 went with the stickers page
+  assert.ok(ids.length >= 24, 'at least 24 sources');
   const text = ALL.map(lib).join('\n');
   for (const id of ids) assert.ok(text.includes(`[${id}]`), `${id} cited`);
 });
@@ -87,9 +88,9 @@ test('the script and its test exist and the script judges a limit', () => {
   const s = path.join(PACK, 'scripts/asset-spec-check');
   assert.ok(fs.existsSync(`${s}.mjs`) && fs.existsSync(`${s}.test.mjs`));
   assert.ok(read(`${s}.test.mjs`).match(/edge/i));
-  assert.equal(check('sticker', { w: 512, h: 512, bytes: 100 * 1024 }).ok,
+  assert.equal(check('email', { w: 0, h: 0, bytes: 102 * 1024 }).ok,
     true);
-  assert.equal(check('sticker', { w: 512, h: 512, bytes: 102401 }).ok,
+  assert.equal(check('email', { w: 0, h: 0, bytes: 102 * 1024 + 1 }).ok,
     false);
 });
 
@@ -137,7 +138,6 @@ test('the craft map marks the topics held with their files', () => {
     'Iconography and pictogram systems',
     'Mockups and product rendering',
     'Presentation and slide design',
-    'Stickers, emoji and messaging assets',
     'Open-source suite (Inkscape, Krita, GIMP, Scribus)']) {
     const i = map.indexOf(`- ${topic}`);
     assert.ok(i > -1, topic);

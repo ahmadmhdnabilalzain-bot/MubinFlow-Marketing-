@@ -168,8 +168,7 @@ templates, check them, and hand them to the Creative Director.
 - [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
   slip. [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
-- [Deck](playbooks/make-the-deck.md): pitch;
-  [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
+- [Deck](playbooks/make-the-deck.md): pitch.
 
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.

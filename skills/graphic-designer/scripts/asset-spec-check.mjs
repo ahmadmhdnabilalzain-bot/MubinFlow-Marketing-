@@ -1,10 +1,10 @@
 // Checks a finished asset against the published limits the pack
-// teaches: share images, WhatsApp stickers, app icon masters, adaptive
+// teaches: share images, app icon masters, adaptive
 // icon layers and email HTML weight. Sizes in pixels, weight in bytes.
 // Usage: node asset-spec-check.mjs <kind> <w> <h> <bytes> [--animated]
-// Kinds: og, linkedin, sticker, tray, ios-icon, adaptive, email.
+// Kinds: og, linkedin, ios-icon, adaptive, email.
 // Exit 0 passes, 1 fails, 2 bad input. Limits: frameworks/
-// share-image-matrix.md, stickers.md, iconography.md.
+// share-image-matrix.md, iconography.md.
 import { pathToFileURL } from "node:url";
 
 const KB = 1024;
@@ -26,15 +26,6 @@ const RULES = {
     if (a.w < 1200 || a.h < 627) e.push("under 1200 x 627");
     if (!near(ratioOf(a.w, a.h), 1.91, 0.06)) w.push("ratio not 1.91:1");
     if (a.bytes > 5 * MB) e.push("over 5 MB");
-  },
-  sticker: (a, e) => {
-    if (a.w !== 512 || a.h !== 512) e.push("must be exactly 512 x 512");
-    const cap = a.animated ? 500 * KB : 100 * KB;
-    if (a.bytes > cap) e.push(`over ${cap / KB} KB`);
-  },
-  tray: (a, e) => {
-    if (a.w !== 96 || a.h !== 96) e.push("must be exactly 96 x 96");
-    if (a.bytes > 50 * KB) e.push("over 50 KB");
   },
   "ios-icon": (a, e) => {
     if (a.w !== 1024 || a.h !== 1024) e.push("must be 1024 x 1024");
@@ -63,8 +54,7 @@ export function check(kind, a) {
 
 function main(argv) {
   const [kind, w, h, bytes] = argv;
-  const animated = argv.includes("--animated");
-  const r = check(kind, { w: +w, h: +h, bytes: +bytes, animated });
+  const r = check(kind, { w: +w, h: +h, bytes: +bytes });
   console.log(JSON.stringify(r));
   return r.bad ? 2 : r.ok ? 0 : 1;
 }

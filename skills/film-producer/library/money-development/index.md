@@ -20,7 +20,6 @@ foreign figure is used.
 - [Concept test](concept-pitch-and-test.md): read before spending on an
   idea.
 - [Look book](look-book.md): read to fix the look for all makers.
-- [Series bible](series-bible.md): read for recurring pieces.
 
 Questions: `evals/film-producer/money-development-questions.md` and
 `-2.md`.

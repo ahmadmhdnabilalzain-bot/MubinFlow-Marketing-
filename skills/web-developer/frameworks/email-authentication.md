@@ -1,4 +1,4 @@
-# Email authentication: DMARC, alignment, BIMI, provider rules
+# Email authentication: DMARC, alignment, provider rules
 
 Verified: 2026-12-14. Read against the standards and provider pages
 listed in [sources](../sources.md) (S31200 to S31211) on that date.
@@ -28,9 +28,6 @@ covers the mail an order or a website form sends.
 5. Gmail, Yahoo and Outlook.com all require SPF, DKIM and a DMARC
    record (at least `p=none`) from bulk senders, with the From domain
    aligned to SPF or DKIM [S31202][S31204][S31207].
-6. BIMI needs enforcement: `p=quarantine` or `p=reject`, and `sp` not
-   `none`. Gmail also needs `pct=100` on a quarantine policy and a
-   certificate (VMC or CMC) [S31210].
 
 ## Tags (RFC 9989) and defaults [S31200]
 
@@ -152,28 +149,4 @@ resend in a loop. Gmail has no `4.7.31`; no DMARC is `4.7.40`.
    sending subdomain.
 4. Move up the staging in rule 2, one step per clean report fortnight
    [judgment].
-5. BIMI last, after enforcement. Never publish BIMI first.
 
-## BIMI [S31208][S31209][S31210][S31211]
-
-- Needs DMARC enforcement on the organisational domain and the From
-  domain: `p=quarantine` (with no `pct` below 100) or `p=reject`; any
-  `sp` must not be `none`. A message failing DMARC shows no logo.
-- Record: TXT at `default._bimi.<domain>`: `v=BIMI1;l=<svg url>;a=<pem
-  url>`. `l=` and `a=` empty means an explicit refusal, used to opt a
-  subdomain out. `avp=personal` lets a personal avatar win. `lps=` picks
-  a selector from the local part. Gmail needs `a=` pointing at the PEM
-  file (VMC or CMC); a bare SVG is not shown in Gmail. TTL one hour; up
-  to 48 hours before logos show.
-- Image: SVG Tiny Portable/Secure: `baseProfile="tiny-ps"`,
-  `version="1.2"`, a `<title>`, no scripts, animation, external links,
-  or `x=` and `y=` on the root. Square, centred, solid background,
-  32 KB or less. Gmail: at least 96 by 96 pixels, set in absolute
-  pixels, not percentages.
-- A VMC needs a trade-marked logo; the trade-mark route can take 6 to
-  12 months. A CMC does not need a registered mark. Both come from a
-  listed certificate authority; buying one spends the client's money, so
-  it is the owner's decision. Trade mark filing is in the compliance
-  pack.
-- BIMI is a trust cue, not a placement fix. The BIMI standard is still
-  an Internet-Draft (draft 15, October 2026); name it so.

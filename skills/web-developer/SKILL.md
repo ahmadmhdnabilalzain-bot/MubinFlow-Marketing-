@@ -215,8 +215,7 @@ Frameworks:
 - [Mail authentication](frameworks/email-authentication.md): read when
   order or form mail bounces; [DMARC reports](frameworks/dmarc-reports.md),
   [staged policy](frameworks/dmarc-rollout-and-reports.md),
-  [bounce codes](frameworks/rejection-codes.md),
-  [inbox logo](frameworks/bimi-records.md).
+  [bounce codes](frameworks/rejection-codes.md).
 Templates, examples, checklists, reference:
 - [Build](templates/landing-page-build.md), [QA](templates/qa-report.md),
   [assessment](templates/assessment-website.md): templates to write.

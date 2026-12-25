@@ -33,8 +33,6 @@ checks share images, stickers, icons and email weight.
   Arabic decks.
 - [share-image-matrix](share-image-matrix.md): read for link preview and Open
   Graph image sizes and tags.
-- [stickers](stickers.md): read for WhatsApp sticker packs, custom emoji,
-  animated weight.
 
 ## Tools without Adobe
 
