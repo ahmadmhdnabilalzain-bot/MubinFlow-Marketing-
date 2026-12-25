@@ -32,6 +32,22 @@ export const settleCovered = (d: FlowDeps) =>
     return { ok: true, invoice: inv.number };
   };
 
+/** LEDGER 5dp: what the client still owes a service order, the one
+ * question of every road to payment: a form or other hold, then the
+ * confirmed brief. An order of no service owes nothing here. */
+export async function stillOwed(d: FlowDeps, o: Order):
+Promise<{ code: string; message: string } | undefined> {
+  if (o.service === undefined) return undefined;
+  const wait = await d.readyToPay?.(o.client, o);
+  if (typeof wait === "string") {
+    return { code: "form-not-filled", message: wait };
+  }
+  if (wait) return wait;
+  if (await d.briefConfirmed?.(o.client, o)) return undefined;
+  return { code: "brief-not-confirmed",
+    message: "Payment is asked after you confirm your brief." };
+}
+
 /** The hand-over of an order paid by credit. */
 export async function startPaid(d: FlowDeps, client: string,
   id: string): Promise<void> {
