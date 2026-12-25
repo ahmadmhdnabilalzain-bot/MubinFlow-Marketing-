@@ -235,7 +235,7 @@ const BY_PERSON: Record<string, string> = {
 };
 // Found by this test: nothing starts them. Each leaves this list when it
 // is started; it is empty now.
-// its page spec went with the conversion service (5di): open with the lead
+// its page spec is no longer made (5di): open with the lead
 const NOTHING_STARTS: string[] = ["landing-page-build"];
 
 describe("something starts every catalogued document", () => {

@@ -65,12 +65,6 @@ import {
   MarketingMeetingNotes,
 } from "./marketing-art-meeting-notes";
 
-// Artifact ids that belong in this map:
-// optimisation-plan, performance-dashboard, performance-report,
-// social-report, ranking-report, paid-report, lifecycle-report,
-// client-report, effectiveness-case, client-update, account-plan,
-// escalation, ops-review, sop, usage-report, agency-scorecard,
-// learning-log, meeting-notes.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
   "client-report": {

@@ -230,8 +230,8 @@ tools:
       edit-live-site-for-seo,seo-outreach-and-link-work,edit-business-profile,
       pause-own-social-schedule-and-replies,publish-post-in-released-calendar,
       publish-post-made-after-calendar-release,publish-post-outside-calendar,
-      send-boost-brief,send-creator-brief,restart-social-after-stop,
-      take-down-own-post,pause-own-replies,send-reply-in-listed-classes,
+      send-boost-brief,restart-social-after-stop,take-down-own-post,
+      pause-own-replies,send-reply-in-listed-classes,
       send-reply-outside-listed-classes,moderate-comment-in-listed-classes,
       build-and-test-on-staging,stop-own-broken-page-or-form,
       publish-page-or-site-change,change-tracking-tags-and-pixels,
@@ -996,10 +996,6 @@ the person named for the class makes the release.
   - level 0: person; level 1: person; level 2: standing
   - standing release: `released-paid-plan` covers it, owned by `ppc-specialist`
   - needs `amount`, a string with two decimals
-  - where a person releases: client
-- `send-creator-brief`: Send a creator brief (sent-to-people)
-  - level 0: person; level 1: person; level 2: person
-  - standing release: none covers it
   - where a person releases: client
 - `restart-social-after-stop`: Restart posts or replies after a stop (public)
   - level 0: person; level 1: person; level 2: person

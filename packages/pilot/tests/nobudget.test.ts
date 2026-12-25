@@ -12,8 +12,7 @@ import {
 
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
-  "assessment-search", "assessment-paid", "assessment-conversion",
-  "assessment-lifecycle", "assessment-website", "marketing-strategy",
+  "assessment-search", "assessment-paid", "assessment-website", "marketing-strategy",
   "content-pillars", "arabic-brand-sheet", "brand-guidelines",
   "content-calendar", "win-plan", "agency-recommendation"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",

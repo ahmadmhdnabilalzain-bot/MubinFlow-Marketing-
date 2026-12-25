@@ -104,7 +104,7 @@ const Permit = marketingOrNotApplicable(z.strictObject({
   status: z.enum(["needed", "applied", "granted"]),
 }));
 
-/** One shoot: who, when, where, what, the cost-model line, the permit. */
+/** One shoot: who, when, where, what, the price line, the permit. */
 const Shoot = z.strictObject({
   shooter: text(1, 120),
   date: IsoDate,

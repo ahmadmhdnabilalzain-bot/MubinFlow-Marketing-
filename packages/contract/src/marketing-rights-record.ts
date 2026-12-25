@@ -26,7 +26,7 @@ export type RightsTerritory = z.infer<typeof RightsTerritory>;
 
 /** How the asset is used. */
 export const RightsMedium = z.enum([
-  "organic", "paid", "video", "print", "web", "out-of-home",
+  "organic", "paid", "video", "print", "web",
 ]);
 export type RightsMedium = z.infer<typeof RightsMedium>;
 

@@ -1,8 +1,7 @@
 // Agency flow: lead time, cycle time, throughput, work in progress,
 // first-attempt share, rework and release queue age, computed from the
 // items the task log gives. Source read (2026-12-10): the
-// `flow-metrics` framework and `ops-review` template of this
-// repository (definitions, working days, "too few" under ten items,
+// `flow-metrics` framework of this repository (definitions, working days, "too few" under ten items,
 // Little's Law cross-check). Not computed here: flow efficiency (needs
 // touch time the logs do not hold) and agent run success (needs run
 // outcomes). Pure: the period and the calendar come in.
