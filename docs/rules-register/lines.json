@@ -39197,12 +39197,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3449",
+   "id": "org/knowledge-map.json:3273",
    "file": "org/knowledge-map.json",
-   "line": 3449,
+   "line": 3273,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"what each message between agents must hold: the ",
+    "door reads it\""
    ],
    "kinds": "all",
    "check": "code",
@@ -39245,6 +39245,21 @@
    "id": "org/knowledge-map.json:3461",
    "file": "org/knowledge-map.json",
    "line": 3461,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3465",
+   "file": "org/knowledge-map.json",
+   "line": 3465,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -44284,9 +44299,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1016",
+   "id": "org/talk-channels.json:1017",
    "file": "org/talk-channels.json",
-   "line": 1016,
+   "line": 1017,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -44302,9 +44317,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1122",
+   "id": "org/talk-channels.json:1123",
    "file": "org/talk-channels.json",
-   "line": 1122,
+   "line": 1123,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -44333,9 +44348,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:16",
+   "id": "org/talk-content.json:42",
    "file": "org/talk-content.json",
-   "line": 16,
+   "line": 42,
    "words": [
     "\"never\": {\"disagree\": \"question\"}"
    ],
@@ -44346,9 +44361,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:33",
+   "id": "org/talk-content.json:59",
    "file": "org/talk-content.json",
-   "line": 33,
+   "line": 59,
    "words": [
     "\"holds\": \"what must not change, and the limits that hold\""
    ],
@@ -44359,9 +44374,9 @@
    ]
   },
   {
-   "id": "org/talk-content.json:103",
+   "id": "org/talk-content.json:129",
    "file": "org/talk-content.json",
-   "line": 103,
+   "line": 129,
    "words": [
     "\"holds\": \"what it must become, so it can be seen or ",
     "checked\""
