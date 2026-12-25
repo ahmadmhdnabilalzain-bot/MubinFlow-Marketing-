@@ -33,7 +33,7 @@ const Review = z.strictObject({
   at: z.string().min(10).max(40),
 });
 const Round = z.strictObject({
-  n: z.number().int().min(0).max(3),
+  n: z.number().int().min(0).max(4),
   textHash: z.string().regex(/^[0-9a-f]{64}$/),
   engineFaults: z.array(Finding).max(500),
   tools: z.array(z.strictObject({ tool: z.string().max(40),
@@ -56,9 +56,11 @@ export const MarketingArabicRecord = z.strictObject({
   date: z.string().min(10).max(40),
   verdict: z.enum(["approved", "held"]),
   heldBecause: z.string().max(2000).optional(),
-  rounds: z.array(Round).min(1).max(4),
+  // the first reading, three rewrites, and the one a ruling sends back
+  rounds: z.array(Round).min(1).max(5),
   /** The readers' talks with the writer (channel `arabic-approve`). */
-  talks: z.array(MarketingConsult).max(2).optional(),
+  // per reader the last ruled talk and the one after it
+  talks: z.array(MarketingConsult).max(4).optional(),
 });
 export type MarketingArabicRecord = z.infer<typeof MarketingArabicRecord>;
 export type MarketingArabicReview = z.infer<typeof Review>;
@@ -103,6 +105,16 @@ export const marketingArabicRecordJson = (
   r: MarketingArabicRecord | MarketingToolsRecord,
 ): string => `${JSON.stringify(wrap(r), null, 1)}\n`;
 
+/** The manager ruled, both sides confirmed, that the text stands
+ * against this reader. The checkers' findings are still judged. */
+const ruledStands = (r: MarketingArabicRecord, role: string) => {
+  const base = `${r.subject.slice(0, 100)}:${role}`;
+  const t = (r.talks ?? []).filter((x) => x.id === base
+    || x.id.startsWith(`${base}:`)).at(-1);
+  return t?.state === "confirmed" && t.ruler !== undefined
+    && t.stands === true;
+};
+
 /** Why a record does not pass for this text; [] when it passes. */
 export function marketingArabicRecordProblems(
   raw: unknown, lines: readonly MarketingArabicLine[],
@@ -126,7 +138,8 @@ export function marketingArabicRecordProblems(
   for (const role of ["editor", "second"] as const) {
     const v = by[role];
     if (!v) out.push(`no ${role} review`);
-    else if (v.verdict !== "pass" || v.faults.length > 0) {
+    else if ((v.verdict !== "pass" || v.faults.length > 0)
+      && !ruledStands(r, role)) {
       out.push(`the ${role} review failed`);
     }
   }

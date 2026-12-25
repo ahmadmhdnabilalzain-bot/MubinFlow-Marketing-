@@ -23,7 +23,8 @@ export function briefSource(order) {
 export async function cardSay({ file, deps, jobNumber }, artifact, agent,
   body, source) {
   const order = readOrder(file);
-  const ctx = { order, file, jobNumber, jobsRoot: deps.jobsRoot,
+  const ctx = { order, file, jobNumber, orderNumber: jobNumber,
+    jobsRoot: deps.jobsRoot,
     seat: deps.seat, ask: deps.seatAsk,
     cacheDir: path.join(docsDir(file), 'used-cache'),
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };

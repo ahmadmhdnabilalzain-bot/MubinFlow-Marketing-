@@ -47,9 +47,10 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     const w = await marketingAnswerAlarm(tx, run.client, i.kind,
       i.subject, now.instant, by, i.answer);
     if (!w.ok) return marketingRefuse("already-decided", w.why);
-    const bad = by !== "operations-manager" ? null
-      : await marketingAlarmAnswered(tx, got.record, i.answer.words,
-        { now: now.instant, period: run.task.period });
+    const at = { now: now.instant, period: run.task.period! };
+    const bad = by === "operations-manager"
+      ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
+      : null;
     return bad ?? marketingOk({});
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);

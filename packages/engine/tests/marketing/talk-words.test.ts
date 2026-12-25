@@ -42,7 +42,7 @@ describe("talk words are the agent's own", () => {
     const t = marketingTalkVerdict(opened(), { ...v, mended: " " })!;
     expect(kinds(t)).toEqual(["ask"]);
   });
-  it("refuses a ruling with no words, asked twice", async () => {
+  it("refuses a ruling with no words, asked three times", async () => {
     const shelf = marketingTalkMemory();
     let t = marketingTalkVerdict(answered(), v)!;
     t = { ...t, ruler: "managing-director" };
@@ -51,7 +51,7 @@ describe("talk words are the agent's own", () => {
       return " "; }, have: async () => ({ confirmed: true,
         words: "noted" }) }, () => v.at, shelf.put))
       .rejects.toThrow("managing-director gave no words");
-    expect(calls).toBe(2);
+    expect(calls).toBe(3);
   });
   it("opens with the maker's piece only where the maker spoke", async () => {
     const shelf = marketingTalkMemory();

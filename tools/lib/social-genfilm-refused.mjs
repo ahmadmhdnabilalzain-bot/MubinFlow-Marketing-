@@ -54,6 +54,12 @@ export function refusals({ dir, id, entry }) {
       memo.why[shot] = change.why;
       save();
     },
+    /** Holds this run's accepted answers for every shot not in `ids`. */
+    keepAllBut(ids) {
+      memo.held = Object.fromEntries([...asked].filter(([shot]) =>
+        !ids.includes(shot)));
+      save();
+    },
     replacedBy: (key) => memo.replaced[key],
     replace(key, by) { memo.replaced[key] = by; save(); },
     /** Why this shot is being bought again, where a director said. */

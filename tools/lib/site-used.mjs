@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { rowOn } from './held-file.mjs';
+import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
@@ -44,7 +44,7 @@ async function sourceOf(w, at) {
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
 export async function say(ctx, role, step, task) {
-  if (ctx.seat) return ctx.seat({ step, role, task });
+  if (ctx.seat) return ctx.seat({ work: step, step, role, task });
   const { seatCall } = await import('./hand-over.mjs');
   const { orderAsk } = await import('./order-context.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
@@ -56,7 +56,8 @@ export async function say(ctx, role, step, task) {
 function hold(ctx, artifact, why, seat) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
   // said for the Account Manager: the row the host tells them from
-  rowOn(ctx.order, { order: ctx.order.jobNumber,
+  rowOn(ctx.order, {
+    order: ctx.order.jobNumber ?? ctx.orderNumber ?? ctx.order.orderId,
     matter: `used/${artifact}`, seat, why });
   ctx.save();
   return { hold: why };
@@ -248,6 +249,8 @@ export async function producerSays(ctx, artifact, agent, document,
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
   }
+  // it goes on: an earlier hold's row is no longer true
+  if (rowsOff(ctx.order, [`used/${artifact}`])) ctx.save();
   return { rows };
 }
 

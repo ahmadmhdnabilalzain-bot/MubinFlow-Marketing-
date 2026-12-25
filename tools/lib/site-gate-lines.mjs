@@ -75,6 +75,7 @@ async function ask(ctx, lines, step) {
   // later (`confirmChanges`), a change too
   const gate = !ctx.cacheDir ? twice : writerGate(twice, () => ({
     dir: ctx.cacheDir, changes: Boolean(ctx.confirmChanges),
+    order: ctx.file, job: ctx.jobNumber,
     say: siteSay(ctx) }));
   const r = await gate(sent, step, { known });
   if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${

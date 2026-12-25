@@ -29,6 +29,7 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-consult.ts",
     "packages/marketing/src/marketing/services/orchestrator-consult.ts",
+    "packages/marketing/src/marketing/services/talks-acted.ts",
     "packages/marketing/src/marketing/services/talks.ts"
    ]
   },
@@ -928,6 +929,7 @@
    "confirm": "each reviewer reads the rewrite: settled or open",
    "sites": [
     "packages/arabic-gate/src/approve.ts",
+    "packages/arabic-gate/src/judge.ts",
     "packages/arabic-gate/src/seats-live.ts",
     "packages/arabic-gate/src/talks.ts"
    ]
@@ -1070,6 +1072,7 @@
    "sites": [
     "packages/worker-service/src/support-draft.ts",
     "packages/marketing/src/marketing/services/support-answer.ts",
+    "packages/marketing/src/marketing/services/support-asked.ts",
     "packages/marketing/src/marketing/services/talks-s.ts"
    ]
   },
@@ -1425,6 +1428,7 @@
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/talk-silent-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",
     "tools/lib/social-seat-guides-cases.mjs",

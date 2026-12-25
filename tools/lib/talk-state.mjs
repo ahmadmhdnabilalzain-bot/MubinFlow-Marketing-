@@ -9,6 +9,11 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
 
+/** True where a talk of `talks` went to a manager and is still unsettled:
+ * nothing is filed or counted on the matter it was about. */
+export const openRuled = (talks) => (talks ?? [])
+  .some((t) => t.ruler && unsettled(t));
+
 /** A judge's verdict a gate may exit 0 on: a pass whose talk with the
  * maker, where it has one, holds nothing. */
 export const passes = (v) => v.outcome === 'pass'

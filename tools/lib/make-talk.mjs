@@ -181,8 +181,9 @@ async function spent(c) {
   for (const t of [...talks]) {
     if (!t.id.startsWith(`${c.artifact}/sign-off/`)
       || (t.state === 'confirmed' && !waiting(t))) continue;
+    // no run is left: a ruling here stops the work, it buys no remake
     const done = await settle(talks, { ...spec({ ...c, signer: t.asker },
-      t.id), about: t.question, spent: true });
+      t.id), about: t.question, spent: true, act: null });
     if (rejected(done)) why ??= heldByRuling(c.artifact, done);
     if (t.asker === c.signer) ruler = done.ruler;
   }

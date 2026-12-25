@@ -172,8 +172,17 @@ export const SILENT = 'The one who asked gave no answer on the new work.';
 const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
-const refusals = (t) => sinceRelease(t)
-  .filter((x) => x.refusal && !askerNo(t, x));
+const refusals = (t) => {
+  const now = sinceRelease(t);
+  return now.slice(now.findLastIndex((x) => x.reasked) + 1)
+    .filter((x) => x.refusal && !askerNo(t, x));
+};
+
+/** The talk with its missing confirmation to be asked afresh by a later
+ * run: the askings are new, the tries at the ruled work stay used. */
+export const reasked = (t, at) => ({ ...t, asks: {}, turns: [...t.turns,
+  { by: t.to, kind: 'event', text: 'The confirmation is asked again.', at,
+    reasked: true }] });
 
 /** A counted try's mark, either kind. */
 const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;

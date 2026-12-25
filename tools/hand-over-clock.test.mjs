@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
-import { directorSignOff } from './lib/visual-flow-make.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
+import { held, reopen } from './lib/talk-ruling.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 const seats = (delivers, seen) => async (q) => {
@@ -72,3 +73,38 @@ test('a maker who never delivers: counted tries, then held with a row',
     assert.equal(rows[0].matter, order().talks[0].id);
     assert.equal(rows[0].to, 'account-manager');
   });
+
+test('the line drops at the one who asked: a try left, no row', async () => {
+  const { file, order } = await ruledOpen();
+  // held once, then released by the account manager: both tries are back
+  await clock(file, false, []);
+  const was = order();
+  assert.ok(held(was.talks[0]), 'set-up: not held');
+  fs.writeFileSync(file, JSON.stringify({ ...was, approvals: [],
+    talks: [reopen(was.talks[0], 'Try again.')] }));
+  const seen = [];
+  const answer = seats(true, seen);
+  const drops = async (q) => {
+    if (q.task.includes('Confirm or not')) throw new Error('line dropped');
+    return answer(q);
+  };
+  await websiteOrderPort('c', { o: file }, { main: async () => {} }, false,
+    { 'hand-overs': { ask: drops } }).state('c', 'o');
+  assert.deepEqual(seen, ['maker']);
+  assert.ok(!held(order().talks[0]), 'set-up: no try left');
+  assert.deepEqual((order().approvals ?? []).filter((r) => r.kind === 'held'),
+    []);
+});
+
+test('released and then delivered: the clock takes the row off', async () => {
+  const { file, order } = await ruledOpen();
+  await clock(file, false, []);
+  const was = order();
+  assert.equal(was.approvals.filter((r) => r.kind === 'held').length, 1,
+    'set-up: no row');
+  fs.writeFileSync(file, JSON.stringify({ ...was,
+    talks: [reopen(was.talks[0], 'Try again.')] }));
+  await clock(file, true, []);
+  assert.ok(order().talks[0].acted, 'set-up: not delivered');
+  assert.deepEqual(order().approvals.filter((r) => r.kind === 'held'), []);
+});

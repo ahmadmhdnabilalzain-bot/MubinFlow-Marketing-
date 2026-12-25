@@ -5,7 +5,7 @@ import { runCheck } from "@payroll/marketing-arabic-check";
 import { readPanel, type PanelResult, type Piece }
   from "@payroll/marketing-reader-panel";
 import {
-  marketingTalkMemory, type MarketingTalkShelf,
+  marketingTalkDue, marketingTalkMemory, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { GatePiece, GatePorts, GateRecord } from "./gate-types";
 
@@ -55,6 +55,10 @@ async function render(p: GatePiece, g: GatePorts, at: string):
     summary: r.reasons.join("; ") || "read back and shaped right" };
 }
 
+/** What a ruling says the writer must now do with the piece. */
+const owed = (r: PanelResult): string[] => r.talks.filter(marketingTalkDue)
+  .map((t) => (t.turns ?? []).filter((x) => x.kind === "ruling").at(-1)!.text);
+
 /** Runs the Arabic checks for one piece. The model session is there. */
 export async function gateArabic(p: GatePiece, g: GatePorts):
   Promise<ArabicOut> {
@@ -65,7 +69,7 @@ export async function gateArabic(p: GatePiece, g: GatePorts):
   records.push(panelRecord(r, at));
   if (r.status !== "passed" && g.rewrite) {
     const got = await g.rewrite(toPiece(p, r.lines),
-      { findings: r.findings, notes: [] });
+      { findings: r.findings, notes: owed(r) });
     // a rewrite the writer says nothing about is not taken
     if (got.words.trim()) {
       r = await panel(p, g, got.lines, undefined, talks, got.words);

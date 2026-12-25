@@ -95,9 +95,6 @@ export const says = (answers: (boolean | Error)[]) => {
     if (a.prompt.startsWith("A seat objects")) {
       return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
     }
-    if (a.prompt.startsWith("Rule on")) {
-      return { costUsd: 0, text: '{"ruling": "The five stand."}' };
-    }
     return chair(a);
   };
   return m;
@@ -107,8 +104,15 @@ export const seeded = () => {
   let n = 0;
   return () => ((n += 1) * 0.37) % 1;
 };
-export const run = (m = three()) => marketingRunCouncil(input, m,
-  { rng: seeded(), judge: "alpha" });
+/** The managing director's own seat: it rules, and nothing else. */
+export const director = (text = '{"ruling": "The five stand.",'
+  + ' "stands": true}') => ({ ...three()[0]!, id: "its-own-seat",
+  ask: async () => ({ costUsd: 0, text }) });
+
+export const run = (m = three(), own:
+  ReturnType<typeof director> | undefined = director()) =>
+  marketingRunCouncil(input, m,
+    { rng: seeded(), judge: "alpha", director: own });
 
 /** beta's talk of a run; the seat is the one that opened it. */
 const seatTalk = async (answers: boolean[]) => {

@@ -134,6 +134,9 @@ async function run(reads, more = {}) {
       if (q.task.startsWith(FORM.confirm)) {
         return { text: '{"settled":false,"words":"it is still wrong"}' };
       }
+      if (q.task.startsWith('The manager ruled')) {
+        return { text: 'The lettering has to change.' };
+      }
       if (q.task.startsWith('The reader holds')) {
         return { text: 'The lettering is what I could make.' };
       }

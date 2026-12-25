@@ -39108,9 +39108,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:358",
+   "id": "org/gen-loop-skip.json:361",
    "file": "org/gen-loop-skip.json",
-   "line": 358,
+   "line": 361,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -44282,9 +44282,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:193",
+   "id": "org/talk-channels.json:194",
    "file": "org/talk-channels.json",
-   "line": 193,
+   "line": 194,
    "words": [
     "\"opener\": \"the checking seat that refuses\","
    ],
@@ -44299,9 +44299,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1018",
+   "id": "org/talk-channels.json:1020",
    "file": "org/talk-channels.json",
-   "line": 1018,
+   "line": 1020,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -44317,9 +44317,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1124",
+   "id": "org/talk-channels.json:1127",
    "file": "org/talk-channels.json",
-   "line": 1124,
+   "line": 1127,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","

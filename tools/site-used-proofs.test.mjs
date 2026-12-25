@@ -27,7 +27,7 @@ const w = (long) => ({ client: 'c1', store: store(long) });
 
 /** A context as the flow gives it, with an order that is written. */
 const context = (seat) => {
-  const ctx = { order: { talks: [] }, saved: 0, seat,
+  const ctx = { order: { jobNumber: 'J1', talks: [] }, saved: 0, seat,
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')) };
   ctx.save = () => { ctx.saved += 1; };
   return ctx;
@@ -113,6 +113,15 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.ok((await run(ctx)).hold);
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
+
+test('the row goes once the document is handed in', async () => {
+  const ctx = context(async () => FINE);
+  ctx.order.approvals = [{ kind: 'held', matter: 'used/website-brief' },
+    { kind: 'held', matter: 'used/measurement-plan' }];
+  assert.ok((await run(ctx)).rows);
+  assert.deepEqual(ctx.order.approvals.map((r) => r.matter),
+    ['used/measurement-plan']);
+});
 
 test('a long source reaches the seat whole; a very long one in numbered '
   + 'parts, nothing left out', async () => {

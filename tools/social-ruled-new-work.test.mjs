@@ -63,6 +63,8 @@ const film = (rewrite, buyer = onRuled, check = YES) => {
     ask: async (q) => {
       if (q.task.includes('<post>')) return json(buyer(q.task));
       if (!asksCheck(q)) return verdict(q);
+      // the director's reading of the script the buyer faults, not a check
+      if (!q.task.includes('Loaves at 6.')) return json(YES);
       w.checks.push(q.task);
       return json(check);
     } });
@@ -220,25 +222,30 @@ test('film: the asker checks the new script in its own words', async () => {
   assert.equal(w.said(), YES.words);
 });
 
-for (const [name, check, asks] of [['says no', NO, 1], ['is silent', {}, 3]]) {
-  test(`film: an asker who ${name} holds it, with no new round`, async () => {
+// a no sends the words back, the manager is asked again after two, one more
+// try follows; silence is asked thrice and holds on the first try
+for (const [name, check, tries] of [['says no', NO, 3], ['is silent', {}, 1]]) {
+  const rulings = (t) => t.turns.filter((x) => x.kind === 'ruling').length;
+  test(`film: an asker who ${name} holds it`, async () => {
     const w = film((task) => script(task.includes(RULING)
       ? 'Loaves at 6.' : 'Bread by 6.'), onRuled, check);
     for (let n = 0; n < 3; n += 1) await w.run();
-    assert.deepEqual([w.checks.length, w.ruled()], [asks, 1]);
+    assert.deepEqual([w.checks.length, w.ruled()], [3, tries]);
+    assert.equal(rulings(w.got.talks[0]), tries === 3 ? 2 : 1);
     assert.equal(w.got.script.caption, 'Bread by 6.');
     assert.equal(scriptHolds(w.got).length, 1);
     assert.equal(w.got.talks[0].acted, undefined);
     assert.match(w.said(), /still not there|no answer/);
   });
 
-  test(`ideas: an asker who ${name} holds it, with no new round`, async () => {
+  test(`ideas: an asker who ${name} holds it`, async () => {
     const w = choice(ideas('ruled'), 1, check);
     await assert.rejects(w.run(), /ruling/);
     const bought = [w.tasks.length, w.picks, w.checks];
     await assert.rejects(w.run(), /ruling/);
     assert.deepEqual([w.tasks.length, w.picks, w.checks], bought);
-    assert.equal(w.checks, asks);
+    assert.deepEqual([w.checks, w.ruled()], [3, tries]);
+    assert.equal(rulings(w.talks()[0]), tries === 3 ? 2 : 1);
     assert.equal(w.talks()[0].acted, undefined);
   });
 }

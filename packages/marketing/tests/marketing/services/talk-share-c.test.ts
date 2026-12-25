@@ -193,6 +193,14 @@ describe("council: each seat confirms the chair's ruling", () => {
         .toEqual(["ruling", "confirm", "confirm"]);
       expect(talk(r).turns.at(-3)!.by).toBe("managing-director");
     });
+  it("is held where the director has no seat: the chair never rules",
+    async () => {
+      const r = await marketingRunCouncil(input,
+        says([false, false, false, true]), { rng: seeded(),
+          judge: "alpha" });
+      expect(r.status).toBe("refused");
+      expect(talk(r).turns.map((x) => x.kind)).not.toContain("ruling");
+    });
   it("refuses the run while a seat has not confirmed", async () => {
     const r = await run(says([false, false, false, false]));
     expect(r.status).toBe("refused");

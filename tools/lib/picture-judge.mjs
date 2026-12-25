@@ -31,7 +31,7 @@ import { byRuling, composedTalk, reviewTalk, talksOf }
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
-import { directorSignOff } from './visual-flow-make.mjs';
+import { directorSignOff } from './visual-flow-records.mjs';
 import { conceptOf } from './website-makers.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -189,7 +189,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // nothing is signed over a talk the director has not ended
   const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
     const of = { file, step, made: m, jobNumber, deps };
-    if (m.composed) await composedTalk(of);
+    const held = m.composed && await composedTalk(of);
+    if (held?.ok === false) return held;
     return signStep({ file, step, flow }, m, by);
   };
   // a composition holds no picture to judge: only its sign-off is owed
@@ -205,7 +206,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     throw e;
   }
   const ok = approvedFor(r.text, r.version);
-  const talk = await reviewTalk({ file, step, made, jobNumber, deps },
+  const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points: pointsOf(r.text) });
   stampTalk(r.out, talk);
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'

@@ -1,5 +1,5 @@
 // Runs the real compare with the film bar (comparedWithBar): the judge's
-// talk with the maker, held over films and remakes.
+// talk with the maker, over a film and its remakes.
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
@@ -13,19 +13,24 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
 
-// recorded stand-ins of the judge: its verdict on a film, and one line
-// for a ruling and for having it
+// recorded stand-ins: the judge's verdict on a film, the editor's change to
+// it, and one line for a ruling and for having it
 function bench() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-talk-'));
   const out = path.join(dir, 'film.mp4');
   let takes = 0;
-  const run = (pass, remake = true) => {
-    if (remake) fs.writeFileSync(out, `take ${takes += 1}`);
+  let captions = false;
+  const say = async (_role, step) => {
+    if (step === 'have') return had('I have the ruling.');
+    if (step === 'rule') return ruled('Meet every line.', false);
+    captions = !captions;
+    return JSON.stringify({ words: 'I change the captions.', captions });
+  };
+  const run = (pass) => {
+    fs.writeFileSync(out, `take ${takes += 1}`);
     return comparedWithBar({ out, id: 'p1', dir, d: {
       compareBar: counted(async () => ({ aspects: lines(pass) })),
-      barSay: counted(async (_role, step) => (step === 'have'
-        ? had('I have the ruling.')
-        : ruled('Remake the shots that miss a line.', false))) } });
+      barSay: counted(say) } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
     'p1-bar.json'), 'utf8')).talks;
@@ -34,14 +39,12 @@ function bench() {
 
 export default async function probe() {
   const one = bench();
-  await assert.rejects(one.run(false), /held against the bar/);
+  assert.deepEqual(await one.run(false), { remake: true });
   const block = talkProblems(one.talks());
-  await assert.rejects(one.run(false, false), /held against the bar/);
-  assert.equal(one.talks()[0].turns.length, 3, 'the same film answers');
   await one.run(true);
   const two = bench();
   for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(two.run(false), /held against the bar/);
+    assert.deepEqual(await two.run(false), { remake: true });
   }
   return { block, confirmed: one.talks()[0], third: two.talks()[0] };
 }

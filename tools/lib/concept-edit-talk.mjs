@@ -6,6 +6,9 @@ import crypto from 'node:crypto';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
+import { cleared } from './talk-maker.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 
 export const OPENER = 'creative-director';
@@ -47,12 +50,14 @@ function readingOf(say, before, now) {
 
 /** Ends the talk about one edit of the five. `tools.say(agent, task)` is
  * that seat's own call; `tools.redo(words)` is the editor's. Returns the
- * five as they now stand; a ruling against the edit puts `before` back. */
+ * five as they now stand; a ruling against the edit that brings no new
+ * one puts `before` back, which the director reads. */
 export async function takeEdit(job, before, after, file, tools) {
   let dirs = after;
   const edited = editedOf(before, after);
   if (!edited.length) return dirs;
-  const talk = await settle(file.talks, {
+  // only an edit both have confirmed goes on, however it was ruled
+  const talk = cleared(await settle(file.talks, {
     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
     opener: OPENER, answerer: EDITOR, save: file.save, event: 'opener',
     material: () => JSON.stringify(dirs),
@@ -61,11 +66,22 @@ export async function takeEdit(job, before, after, file, tools) {
     handed: 'The concepts were edited as shown.',
     read: readingOf(tools.say, before, () => dirs),
     again: async (words) => {
-      dirs = await tools.redo(words);
-      return { event: 'The concepts were edited again.' };
-    }, ...upSeats(tools.say, RULE) });
-  const no = talk.stands === false;
-  return no && before ? before : dirs;
+      const was = tagOf(dirs);
+      dirs = await tools.redo([words]);
+      return { event: tagOf(dirs) === was ? 'Nothing was changed.'
+        : 'The concepts were edited again.' };
+    },
+    // ruled against: the editor reworks once, told the ruling
+    act: checked(onNewWork(() => dirs.map(shown), async (order) => {
+      const was = tagOf(dirs);
+      dirs = await tools.redo([`The ruling to follow: ${order}`]);
+      // nothing new from the editor: the ruling's own end, `before`
+      if (before && tagOf(dirs) === was) dirs = before;
+    }, { free: true }), (t, said) => askerCheck(t,
+      (task) => tools.say(OPENER, task),
+      { work: dirs.map(shown), said }, file.save)),
+    ...upSeats(tools.say, RULE) }));
+  return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
 }
 
 /** A seat's own call through `call(agent, system, task)`. */
