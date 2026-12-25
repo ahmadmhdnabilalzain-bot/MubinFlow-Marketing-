@@ -9,7 +9,7 @@ Verified: 2026-12-14 (printer's spec wins; profiles from ECI
 An asset is going to a printer: flyer, brochure, poster, roll-up, sign,
 label, pack or any finished piece with special finishing. The numbers
 and profile rules are in `print.md`; the pack's shape and finishes are
-in `packaging-and-finishing.md`. This playbook is the order of work
+in `print-finishing.md`. This playbook is the order of work
 from printer's spec sheet to signed proof.
 
 ## Inputs

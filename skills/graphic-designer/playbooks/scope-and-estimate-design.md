@@ -197,7 +197,7 @@ Label layout: trim 100 x 70 mm, 3 mm bleed (106 x 76 mm), live area 3
 mm inside trim. Reserve a data panel for every mandatory word: net
 weight, origin, dates and the others in Arabic and English, with the
 type floors in
-[packaging and finishing](../frameworks/packaging-and-finishing.md),
+[print finishing](../frameworks/print-finishing.md),
 tested with the real strings, not placeholder text.
 
 Decisions: "pure" and "doctor recommended" are not shown: the first is

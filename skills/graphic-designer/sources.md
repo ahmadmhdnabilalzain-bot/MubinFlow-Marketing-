@@ -853,16 +853,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: the ten patterns for pieces with pages, the Gulf and
   Arabic lessons and the limits of the capture
 
-## S110
-- title: Design tips for effective out of home advertising
-- publisher: Lamar Advertising
-- url: https://lamar.com/en/advertising-resources/design-tips
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: seven words or fewer, four to five seconds of exposure,
-  high contrast and recall; no letter-height table is given
-
 ## S111
 - title: Foil artwork requirements and technical specifications
 - publisher: Aura Print
@@ -892,16 +882,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: S
 - supports: a device-link service lists total area coverage of 280% to PSO
   uncoated v3 and 300% to PSO coated v3; opened again 2026-12-24
-
-## S114
-- title: Creating signage that sells
-- publisher: University of Kentucky Market Ready
-- url: https://marketready.uky.edu/sites/default/files/2022-07/Creating%20Signage%20that%20Sells%20UT.pdf
-- published: 2022-07
-- retrieved: 2026-12-11
-- tier: S
-- supports: one inch of letter height per 30 feet of legibility
-  distance
 
 ## S115
 - title: Arabic and Persian layout requirements
@@ -1384,26 +1364,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 4.5:1 text and 3:1 large text ratios
-
-## S10600
-- title: Screenshot specifications
-- publisher: Apple, App Store Connect Help
-- url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: required sets, 1 to 10 screenshots, formats, no alpha, pixel
-  sizes, scaling
-
-## S10601
-- title: Add preview assets to showcase your app
-- publisher: Google Play Console Help
-- url: https://support.google.com/googleplay/android-developer/answer/9866151
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: phone 2 to 8 shots, 320 to 3,840 px, 8 MB; tablets; text and alt-
-  text advice
 
 ## S10602
 - title: Proximity Principle in Visual Design

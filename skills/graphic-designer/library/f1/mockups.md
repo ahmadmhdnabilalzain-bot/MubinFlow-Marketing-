@@ -28,7 +28,7 @@ design.md`.
   generation` and the Blender pack). Good for packaging forms and
   products that do not exist yet.
 - Physical sample: a printed and folded proof. Best for a pack
-  that will be handled (`packaging-and-finishing.md`).
+  that will be handled (`print-finishing.md`).
 
 ## Methods
 

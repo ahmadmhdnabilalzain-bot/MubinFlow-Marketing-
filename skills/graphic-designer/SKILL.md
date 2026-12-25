@@ -136,9 +136,7 @@ Task words, then file:
   `playbooks/release-unsigned-work.md`,
   [example](examples/mazaya-sale-conflicts.md).
 - "QR", "scan from", "poster", "link is long": `frameworks/print.md`.
-- "barcode", "GTIN", "check digit", "bottle label", "curved":
-  `frameworks/packaging-and-finishing.md`,
-  [example](examples/tea-tin-barcode.md).
+- "foil", "emboss", "spot UV": `frameworks/print-finishing.md`.
 - "can we do it in five days", "halve the fee", "we need it cheaper",
   "how many hours": `playbooks/scope-and-estimate-design.md`.
 - "on my screen it looks", "I sent a screenshot", "taller than ours":
@@ -183,8 +181,7 @@ Craft reference, read on need:
 - [Formats](frameworks/formats.md), [Print](frameworks/print.md),
   [Print review](frameworks/print-review.md): ink limit, uncoated, review
   list; Print also holds brand colour across offset, digital, vinyl.
-- [Large format](frameworks/large-format-and-objects.md),
-  [Photo release](frameworks/photo-release.md): bulletins, real people.
+- [Photo release](frameworks/photo-release.md): real people.
 - [Accessibility](frameworks/accessibility.md),
   [WCAG 2.2](frameworks/wcag-22-design.md): alt text, motion, 2.2 tests.
 - [Responsive](frameworks/responsive-layout.md), [Tokens](frameworks/tokens.md),
@@ -203,7 +200,7 @@ Craft reference, read on need:
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic.
 - [Arabic lettering](frameworks/arabic-lettering-systems.md): read for logos.
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
-- [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
+- [Print finishing](frameworks/print-finishing.md): foil, emboss, spot UV.
 - [Naming](frameworks/naming.md), [Hand-off](frameworks/dev-handoff.md): read
   when naming or versioning files, or to spec for dev.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.

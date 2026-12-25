@@ -186,28 +186,13 @@ Expected answer: Do not shrink below the type-size floor; the
 Copywriter shortens the line; re-run the stress test. File:
 `build-a-modular-kit.md`
 
-### Q26
-Where must varnish, foil and spot UV stay off a dieline, and why?
-
-Expected answer: Off the glue area, or the glue fails [judgment];
-dieline sits on a locked spot layer that does not print. File:
-`packaging-and-finishing.md`
-
 ### Q27
 What is the proofing ladder and which rung is the only proof of foil?
 
-Expected answer: Screen proof, digital proof, white mock-up, printed
-sample with finishing, press check; the printed sample with the
+Expected answer: Screen proof, digital proof, printed sample with
+finishing; the printed sample with the
 finish proves foil, emboss and spot UV. File:
-`packaging-and-finishing.md`
-
-### Q28
-Which pack owns halal, conformity marks and bilingual label rules,
-and what does the designer do first?
-
-Expected answer: `compliance`; ask for signed label text and the
-rules for the product before artwork and reserve the space. File:
-`packaging-and-finishing.md`
+`print-finishing.md`
 
 ### Q29
 What are the printer's ten questions, and what is the default when
