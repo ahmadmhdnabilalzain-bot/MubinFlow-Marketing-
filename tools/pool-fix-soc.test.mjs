@@ -5,8 +5,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PACKS = [
-  'social-media-manager', 'community-manager', 'film-editor',
-  'sound-designer', 'performance-lead', 'scrapecreators',
+  'social-media-manager', 'community', 'film-editor',
+  'sound-design', 'performance-lead', 'scrapecreators',
 ].map((p) => `skills/${p}`);
 const DOCS = [
   'docs/standards/fixture-clients.md',

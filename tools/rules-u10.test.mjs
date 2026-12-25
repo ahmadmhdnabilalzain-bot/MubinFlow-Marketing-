@@ -104,7 +104,7 @@ test('4jn: judging packs link the website guide', () => {
 // names a lab/ run file. The list only shrinks.
 const LEGACY = new Set([
   "arabic-editor", "blender-b2", "blender-b3", "blender-b4",
-  "blender-mastery", "community-manager", "copywriter", "creative-director",
+  "blender-mastery", "community", "copywriter", "creative-director",
   "d17", "d2", "d38", "d4", "d48", "d5", "d8", "d9", "depth-d1", "depth-d19",
   "depth-d24", "depth-d26", "depth-d3", "depth-d41", "depth-d42", "depth-d6",
   "depth-d77", "f1", "f2", "f3", "f4", "f5", "ffmpeg", "film-editor",
@@ -117,7 +117,7 @@ const LEGACY = new Set([
   "marketing-analyst", "marketing-strategist", "measured-qc", "meta-mastery",
   "operations-manager", "org-6", "org-7", "producer-h6", "project-manager",
   "quality-reviewer", "ref-edit", "review-method", "scheduling-bundles",
-  "sound-craft", "sound-designer", "t1", "t2", "t3", "t4", "web-w1",
+  "sound-craft", "sound-design", "t1", "t2", "t3", "t4", "web-w1",
   "web-w2", "web-w3", "web-w4", "web-w5", "web-w6",
 ].map((n) => `landed-${n}.test.mjs`));
 export const missingRuns = (name, text, has) => {

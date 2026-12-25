@@ -182,7 +182,7 @@
    "status": "partial",
    "where": ["org/org.json", "agents", "skills"],
    "gap": [
-    "31 agents with packs and release rules. Not typed per agent",
+    "23 agents with packs and release rules. Not typed per agent",
     "with spend limits and failure behaviour as the plan lists."
    ],
    "ledger": ["3b", "3m"]

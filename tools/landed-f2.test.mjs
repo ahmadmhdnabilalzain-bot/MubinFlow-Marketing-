@@ -107,7 +107,7 @@ test('the index links every file and the router ends with it', () => {
 });
 
 test('the craft map marks the unit topics held', () => {
-  const map = read('docs/assessment/craft-map/business-kit-designer.md');
+  const map = read('docs/assessment/craft-map/business-kit.md');
   for (const n of FRAMEWORKS.concat(PLAYBOOKS.slice(1))) {
     assert.ok(map.includes(`library/f2/${n}.md`), `map names ${n}`);
   }

@@ -111,7 +111,7 @@ test("6 index links every file; one router item", () => {
 });
 
 test("8 craft map marks the filled topics held with a file", () => {
-  const map = flat(read("docs/assessment/craft-map/community-manager.md"));
+  const map = flat(read("docs/assessment/craft-map/community.md"));
   for (const w of ["Live chat and chatbots with human hand-off: held",
     "Rumours and misinformation in comments: held",
     "Discord, Telegram and Slack administration: held",

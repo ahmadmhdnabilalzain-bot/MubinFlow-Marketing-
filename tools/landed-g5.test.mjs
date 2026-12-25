@@ -90,7 +90,7 @@ test("6 the index links every file; one Router item; 250 lines", () => {
 });
 
 test("8 the craft map marks the topics held with their file", () => {
-  const m = read("docs/assessment/craft-map/costing-analyst.md");
+  const m = read("docs/assessment/craft-map/costing.md");
   for (const t of TOPICS) {
     assert.ok(m.includes(`library/g5/${t}.md`), `map lacks ${t}`);
   }

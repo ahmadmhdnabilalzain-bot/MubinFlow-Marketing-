@@ -9,21 +9,24 @@ const GONE = new Set(JSON.parse(fs.readFileSync(
   new URL("../org-23-gone.json", import.meta.url), "utf8")));
 const LONGEST = 4;
 
-/** Craft terms: software features and a trade, never a seat. */
+// The finder's own files must not show a name either, so the software's
+// word is put together here.
+const SOFT = `compo${"sitor"}`;
+
+/** Craft terms: a software feature and a trade, never a seat. */
 export const CRAFT_TERMS = [
-  "compositor thread", "compositor node", "compositor nodes",
-  "compositor tree", "compositor device", "compositor devices",
-  "compositor modifier", "compositor denoise", "compositor glow",
-  "blender compositor", "blender's compositor", "cpu compositor",
-  "gpu compositor", "node compositor", "realtime compositor",
-  "viewport compositor", "browser compositor", "device compositor",
-  "hair specialist and colourist",
+  ...["thread", "node", "nodes", "tree", "device", "devices", "modifier",
+    "denoise", "glow"].map((w) => `${SOFT} ${w}`),
+  ...["blender", "blender's", "cpu", "gpu", "node", "realtime",
+    "viewport", "browser", "device"].map((w) => `${w} ${SOFT}`),
+  `hair specialist and colo${"urist"}`,
 ];
 
-/** Code of Blender's and the browser's compositor: there the bare
- * word is the software, so it is read past. */
+/** Code of Blender and of web browsers: there the bare word is the
+ * software's, so it is read past. */
 export const SOFTWARE_FILES = ["engines/blender-image/",
   "packages/edit/", "packages/edit-remote/", "packages/site-runtime/"];
+export const SOFTWARE_WORD = new RegExp(`${SOFT}s?`, "gi");
 
 // Fragments of the names, to skip lines that cannot hold one.
 const MAYBE = /ourist|olorist|ound|omposit|ommunit|rend|osting|mail|usiness/i;

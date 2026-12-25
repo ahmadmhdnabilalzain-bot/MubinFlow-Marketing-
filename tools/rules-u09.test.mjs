@@ -233,7 +233,7 @@ test('4ht/4hu: the logo hand-over passes the job on after confirmation',
   () => {
     const t = flat(read('skills/logo-designer/playbooks/hand-over.md'));
     assert.match(t, /once the client confirms the logo/);
-    assert.match(t, /business kit designer/);
+    assert.match(t, /business kit/);
     assert.match(t, /three business card drafts/);
     assert.match(t, /printing and making the physical stamp are not/);
     const stamp = flat(read('skills/business-kit/playbooks/'

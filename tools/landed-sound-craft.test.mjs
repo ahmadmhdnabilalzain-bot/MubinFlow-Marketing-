@@ -100,7 +100,7 @@ test('6: the index links every file; one Router item holds it', () => {
 });
 
 test('7: the craft map marks the filled topics held', () => {
-  const m = read('docs/assessment/craft-map/sound-designer.md');
+  const m = read('docs/assessment/craft-map/sound-design.md');
   for (const t of ['T01', 'T03', 'T05', 'T18', 'T19', 'T21', 'T22',
     'T23', 'T31', 'T32', 'T39', 'T44', 'T45', 'T48', 'T49', 'T53',
     'T54', 'T55', 'T58', 'T59', 'T64', 'T65', 'T66', 'T67', 'T68',

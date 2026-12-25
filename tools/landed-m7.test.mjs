@@ -1,5 +1,5 @@
 // Checks that unit M7 landed (LEDGER 4gt, 4gw, 4gx): graphic-designer and
-// business-kit-designer library/m7, scripts, evals, sources, router items
+// business-kit library/m7, scripts, evals, sources, router items
 // and craft-map lines. It tests only its own work.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,7 +42,7 @@ const PACKS = {
     playbook: 'guideline-to-proof',
     ids: [10650, 10657],
     evals: 'evals/business-kit/m7-questions.md',
-    map: 'docs/assessment/craft-map/business-kit-designer.md',
+    map: 'docs/assessment/craft-map/business-kit.md',
   },
 };
 

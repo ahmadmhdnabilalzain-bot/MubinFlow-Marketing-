@@ -18,7 +18,7 @@ const UNITS = [
     playbook: "playbook-described-video",
     q: ["evals/sound-design/hearing-accessibility-questions.md"],
     qid: "HA", src: /^## (S74\d\d)$/gm, lo: "S7440", hi: "S7446",
-    map: "sound-designer", held: ["T05"] },
+    map: "sound-design", held: ["T05"] },
 ];
 
 for (const u of UNITS) {

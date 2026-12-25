@@ -1,6 +1,6 @@
 // Checks that unit H5 landed (LEDGER 4gt, 4gw, 4gx): the compositing
 // craft files, playbooks, examples, the check script, the evals, the
-// index and the craft map lines of the compositor pack.
+// index and the craft map lines of the compositing pack.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -131,7 +131,7 @@ test('the index links every file and the router has one item', () => {
 });
 
 test('the craft map marks the topics held with their files', () => {
-  const map = read('docs/assessment/craft-map/compositor.md');
+  const map = read('docs/assessment/craft-map/compositing.md');
   const want = {
     T08: 'matte-craft-2', T09: 'matte-craft-2', T10: 'matte-craft-2',
     T11: 'ai-matting', T13: 'matte-craft-2', T18: 'relight-with-depth',

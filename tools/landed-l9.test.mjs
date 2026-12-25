@@ -1,4 +1,4 @@
-// Proves unit L9 (trend-analyst: detection, activation, analysis) landed.
+// Proves unit L9 (trends: detection, activation, analysis) landed.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -123,7 +123,7 @@ test("6 index links every file; one router item at the end", () => {
 });
 
 test("8 the craft map marks the filled topics held", () => {
-  const map = flat(read("docs/assessment/craft-map/trend-analyst.md"));
+  const map = flat(read("docs/assessment/craft-map/trends.md"));
   for (const w of TOPICS) {
     assert.ok(map.includes(`${w}: **held**`), `map lacks ${w}`);
   }

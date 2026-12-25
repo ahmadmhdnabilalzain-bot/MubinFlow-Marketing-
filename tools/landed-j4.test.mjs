@@ -90,7 +90,7 @@ test('30 or more questions, a third expert, 6 selection', () => {
 
 test('router item and craft map lines point at the unit', () => {
   assert.match(read(`${PACK}/SKILL.md`), /library\/j4\/index\.md/);
-  const map = read('docs/assessment/craft-map/community-manager.md')
+  const map = read('docs/assessment/craft-map/community.md')
     .replace(/\s+/g, ' ');
   for (const t of ['Roles, ranks and member tiers: held (library/j4/',
     'Moderator wellbeing and abuse exposure: held (library/j4/',

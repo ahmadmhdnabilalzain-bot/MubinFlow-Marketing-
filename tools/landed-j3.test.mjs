@@ -94,7 +94,7 @@ test('router item and craft-map lines are in place', () => {
   const skill = read(`${PACK}/SKILL.md`);
   assert.match(skill, /library\/j3\/index\.md/);
   assert.ok(skill.trimEnd().split('\n').length <= 250);
-  const map = read('docs/assessment/craft-map/business-kit-designer.md');
+  const map = read('docs/assessment/craft-map/business-kit.md');
   for (const n of ['catalogue-structure', 'annual-report-structure',
     'tender-pack', 'menu-layout', 'office-templates', 'image-rules',
     'document-typography', 'sector-retail', 'sector-real-estate',

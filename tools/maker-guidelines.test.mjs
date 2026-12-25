@@ -21,7 +21,7 @@ const mdOf = (a) => fs.readFileSync(`${REPO}/agents/${a}/agent.md`, 'utf8');
 
 test('thirteen makers and the director are named', () => {
   assert.equal(WHO.length, 14);
-  assert.ok(WHO.includes('sound-designer') && WHO.includes('copywriter'));
+  assert.ok(WHO.includes('film-editor') && WHO.includes('copywriter'));
 });
 
 test('every maker and the director hold all three', () => {
@@ -46,17 +46,17 @@ test('planted: a maker without design-foundations is named', () => {
 });
 
 test('planted: a maker without the studio catalogue is named', () => {
-  const md = mdOf('sound-designer').replace(
+  const md = mdOf('film-editor').replace(
     /^\s+- "\.\.\/\.\.\/skills\/studio-catalogue"\n/m, '');
   assert.deepEqual(gapsOf(md, door.modules), ['studio-catalogue']);
 });
 
 test('planted: no review-bar module in the door is named', () => {
   const mods = door.modules.filter((m) => m.id !== 'review-bar');
-  assert.deepEqual(gapsOf(mdOf('colourist'), mods), ['review-bar']);
+  assert.deepEqual(gapsOf(mdOf('film-editor'), mods), ['review-bar']);
   const sliced = door.modules.map((m) => (m.id === 'review-bar'
     ? { ...m, roles: ['copywriter'] } : m));
-  assert.deepEqual(gapsOf(mdOf('colourist'), sliced), ['review-bar']);
+  assert.deepEqual(gapsOf(mdOf('film-editor'), sliced), ['review-bar']);
 });
 
 test('the director and the quality reviewer hold every craft pack', () => {
@@ -66,8 +66,8 @@ test('the director and the quality reviewer hold every craft pack', () => {
 test('planted: a reviewer without a maker pack is named', () => {
   const drop = (id, pack) => mdOf(id).replace(
     new RegExp(`^\\s+- "\\.\\./\\.\\./skills/${pack}"\\n`, 'm'), '');
-  assert.deepEqual(reviewerGaps(drop('creative-director', 'colourist'),
-    'creative-director'), ['colourist']);
+  assert.deepEqual(reviewerGaps(drop('creative-director', 'colour-grading'),
+    'creative-director'), ['colour-grading']);
   assert.deepEqual(reviewerGaps(drop('quality-reviewer', 'elevenlabs'),
     'quality-reviewer'), ['elevenlabs']);
   assert.deepEqual(reviewerGaps(drop('quality-reviewer', 'web-library'),

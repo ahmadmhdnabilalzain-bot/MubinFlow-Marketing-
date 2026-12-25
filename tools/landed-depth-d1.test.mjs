@@ -1,4 +1,4 @@
-// Proves unit D1 (depth: social-media-manager, community-manager).
+// Proves unit D1 (depth: social-media-manager, community).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -53,7 +53,7 @@ test("own sources S12000 to S12019 carry a url and a read date", () => {
 });
 
 test("score tables exist for both packs", () => {
-  for (const p of ["social-media-manager", "community-manager"]) {
+  for (const p of ["social-media-manager", "community"]) {
     const s = read(`docs/assessment/depth/${p}.md`);
     assert.match(s, /^- .+: [0-3]: /m);
   }

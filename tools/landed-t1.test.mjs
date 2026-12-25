@@ -21,7 +21,7 @@ const TOPICS = [
   'playbook-schedule-a-month', 'examples-cafe-clinic',
   'examples-b2b-gym',
 ].map((n) => `${n}.md`);
-const HOLDERS = ['social-media-manager', 'community-manager',
+const HOLDERS = ['social-media-manager', 'community',
   'account-manager'];
 
 test('every topic file exists, is dated and is in the router', () => {

@@ -85,7 +85,7 @@ test('the scripts give the documented answers', () => {
 test('craft maps show no thin or missing topic for these lines', () => {
   const am = read('docs/assessment/craft-map/account-manager.md');
   assert.match(am, /Topics: 65\. Held: 65\. Thin: 0\. Missing: 0\./);
-  const cm = read('docs/assessment/craft-map/community-manager.md');
+  const cm = read('docs/assessment/craft-map/community.md');
   assert.match(cm, /- Held: 70\n- Thin: 0\n- Missing: 0/);
   assert.ok(cm.includes('library/m11/choosing-channel-and-tool.md'));
 });

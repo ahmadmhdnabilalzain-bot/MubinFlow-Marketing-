@@ -20,7 +20,7 @@ test('AM03: no priced change order is named as code', () => {
   assert.doesNotMatch(t, /marketingChangeOrderPrice|proposal-change/);
 });
 
-test('compositor E1R2-A: no film master above 1080p', () => {
+test('compositing E1R2-A: no film master above 1080p', () => {
   const s = read('evals/compositing/scenarios-e1r2.md');
   const r = read('evals/compositing/rubric-e1r2.md');
   assert.doesNotMatch(`${s}${r}`, /3840|2160|\b4K\b/i);

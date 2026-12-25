@@ -1,4 +1,4 @@
-// Proves the E1R3 community-manager fixes landed (briefs/e1r3-fixes).
+// Proves the E1R3 community pack fixes landed (briefs/e1r3-fixes).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

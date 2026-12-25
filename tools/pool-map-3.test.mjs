@@ -166,7 +166,7 @@ test("planted: a pack in a service 4on does not name fails", () => {
   const m = map();
   m.sources.find((r) => r.match === "skills/community")
     .services = ["social-content", "social-campaigns"];
-  assert.match(packFaults(REPO, m)[0], /community-manager: map says/);
+  assert.match(packFaults(REPO, m)[0], /community: map says/);
   const n = map();
   n.sources = n.sources.filter((r) => r.match !== "skills/zernio"
     || r.pattern);

@@ -11,8 +11,8 @@ import { unwritten } from "./lib/pool-reach-settled.mjs";
 import { EXEMPT } from "./lib/pool-reach-orphans.mjs";
 import { REPO } from "./lib/knowledge-pool.mjs";
 
-test("every one of the 31 agents has a step", () => {
-  assert.equal(new Set(pairs(REPO).map((p) => p.agent)).size, 31);
+test("every one of the 23 agents has a step", () => {
+  assert.equal(new Set(pairs(REPO).map((p) => p.agent)).size, 23);
 });
 
 test("a second pack an agent owns is open to its search", () => {

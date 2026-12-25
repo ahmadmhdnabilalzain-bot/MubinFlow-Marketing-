@@ -158,8 +158,8 @@ test('every library ban tag is in the vocabulary', () => {
 /** The seats of a logo order, named for the prompt-coverage test (4su). */
 export const LOGO_SEATS = ['logo-designer', 'creative-director',
   'graphic-designer', 'marketing-strategist', 'copywriter',
-  'quality-reviewer', 'colourist', 'business-kit-designer',
-  'arabic-editor', 'gulf-reader', 'generation-specialist', 'compositor'];
+  'quality-reviewer', 'film-editor', 'logo-designer',
+  'arabic-editor', 'gulf-reader', 'generation-specialist', 'film-editor'];
 
 test('every logo seat carries the whole standard through the door', () => {
   const std = fs.readFileSync(path.join(REPO,

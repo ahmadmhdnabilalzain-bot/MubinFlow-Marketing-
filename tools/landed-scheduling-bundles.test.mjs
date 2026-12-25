@@ -73,7 +73,7 @@ test('the costing example totals its own lines and prices nothing', () => {
 test('each pack service list names scheduling and no sold bundle', () => {
   const packs = {
     'social-media-manager': PLAY,
-    'costing-analyst': null,
+    'costing': null,
     'client-onboarding':
       'skills/client-onboarding/frameworks/question-banks.md',
     'account-manager':
@@ -89,7 +89,7 @@ test('each pack service list names scheduling and no sold bundle', () => {
     assert.match(text, /scheduling/, pack);
     if (pack === 'social-media-manager') {
       assert.doesNotMatch(text, /all in one/, pack);
-    } else if (pack === 'costing-analyst') {
+    } else if (pack === 'costing') {
       assert.match(text, /all in one/, `${pack} routes the client's words`);
     } else assert.match(text, gone, pack);
   }
@@ -122,7 +122,7 @@ test('no pack prices campaign work at x 20; the price is the sheet (4gr)',
     // the ads service has no fixed price (4un, 4uo); scheduling none (4ul)
     const ids = (prices.items ?? prices.prices ?? prices).map((p) => p.id);
     assert.ok(!ids.includes('paid-ads') && !ids.includes('scheduling'));
-    for (const pack of ['costing-analyst', 'ppc-specialist',
+    for (const pack of ['costing', 'ppc-specialist',
       'account-manager', 'performance-lead', 'client-onboarding']) {
       for (const p of walk(path.join(root, 'skills', pack))) {
         const text = fs.readFileSync(p, 'utf8').replace(/\n(?=\S)/g, ' ');

@@ -60,7 +60,7 @@ test("evals hold 30 questions, selection and expert depth", () => {
 test("script and its test exist; the map marks the topics held", () => {
   assert.ok(existsSync(`${PACK}/scripts/merge-check.mjs`));
   assert.ok(existsSync(`${PACK}/scripts/merge-check.test.mjs`));
-  const m = read("docs/assessment/craft-map/crm-email-specialist-2.md");
+  const m = read("docs/assessment/craft-map/crm-email-2.md");
   assert.match(m, /library\/e3\/arabic-merge-fields\.md/);
   assert.match(m, /library\/e3\/crm-calendar-uae\.md/);
 });

@@ -1,4 +1,4 @@
-// Checks that unit M5 landed (LEDGER 4gt-4gx): costing-analyst
+// Checks that unit M5 landed (LEDGER 4gt-4gx): costing
 // estimating science, vendor price mechanics and control files,
 // script, evals, router item and craft-map lines.
 import test from 'node:test';
@@ -118,7 +118,7 @@ test('6 one Router item, SKILL.md within 250 lines', () => {
 });
 
 test('7 the craft map holds the topics with their files', () => {
-  const m = rd('docs/assessment/craft-map/costing-analyst.md');
+  const m = rd('docs/assessment/craft-map/costing.md');
   for (const t of TOPICS) {
     assert.ok(m.includes(`library/m5/${t}.md`), `map lacks ${t}`);
   }

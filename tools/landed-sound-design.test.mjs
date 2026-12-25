@@ -1,4 +1,4 @@
-// Proves the E1R3 sound-designer fixes landed and stay landed.
+// Proves the E1R3 sound design fixes landed and stay landed.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

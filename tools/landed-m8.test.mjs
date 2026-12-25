@@ -1,4 +1,4 @@
-// Checks that unit M8 landed (LEDGER 4gt, 4gw, 4gx): the colourist
+// Checks that unit M8 landed (LEDGER 4gt, 4gw, 4gx): the colour-grading
 // tools and hand-off library, its script, evals, index, router item,
 // sources and craft map lines. It checks only this unit's own work.
 import test from 'node:test';
@@ -104,7 +104,7 @@ test('sources S10700 to S10706 sit in the pack sources file', () => {
 });
 
 test('craft map marks each filled topic held with its file', () => {
-  const map = read('docs/assessment/craft-map/colourist.md');
+  const map = read('docs/assessment/craft-map/colour-grading.md');
   for (const t of TOPICS) {
     const re = `^- ${t} .*?(?=\\n- T\\d\\d |\\n\\*\\*|\\n#)`;
     const m = map.match(new RegExp(re, 'ms'));

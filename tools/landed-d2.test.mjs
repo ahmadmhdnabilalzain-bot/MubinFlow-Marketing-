@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const PACKS = ['crm-email-specialist', 'account-manager', 'client-onboarding'];
+const PACKS = ['crm-email', 'account-manager', 'client-onboarding'];
 const DEEPENED = {
-  'crm-email-specialist': ['frameworks/frequency-sunset.md',
+  'crm-email': ['frameworks/frequency-sunset.md',
     'frameworks/list-growth-optin.md', 'frameworks/dynamic-content.md',
     'frameworks/testing-small-lists.md',
     'frameworks/metrics-after-mpp.md'],

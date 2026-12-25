@@ -51,7 +51,7 @@ test('the protocol names the alarm tool and the fix point (13, 14)', () => {
 });
 
 test('five packs no longer send a matter to the operator (16)', () => {
-  const files = ['business-kit-designer', 'logo-designer',
+  const files = ['business-kit', 'logo-designer',
     'managing-director', 'media-generation', 'project-manager'];
   for (const f of files) {
     const text = read(`skills/${f}/SKILL.md`);
@@ -66,7 +66,7 @@ test('five packs no longer send a matter to the operator (16)', () => {
 test('gulf reader and alarm notes are in the role texts (9, 12, 13)', () => {
   const text = (id) => read(`agents/${id}/agent.md`).replace(/\s+/g, ' ');
   assert.match(text('gulf-reader'), /only where the piece holds Arabic/);
-  assert.match(text('costing-analyst'), /say why in the `package` section/);
+  assert.match(text('costing'), /say why in the `package` section/);
   assert.match(text('account-manager'), /summary that starts "Alarm:"/);
   assert.match(text('managing-director'), /Answer it with `alarm_answer`/);
   assert.match(text('social-media-manager'), /posting slots/);

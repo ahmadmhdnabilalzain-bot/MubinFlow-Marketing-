@@ -101,7 +101,7 @@ test("6 the index links every file; one Router item; 250 lines", () => {
 });
 
 test("8 the craft maps mark the topics held with their file", () => {
-  const m = ["crm-email-specialist.md", "crm-email-specialist-2.md"]
+  const m = ["crm-email.md", "crm-email-2.md"]
     .map((f) => read(`docs/assessment/craft-map/${f}`)).join("\n");
   const held = ["email-client-rendering", "mjml-build", "rtl-email-build",
     "accessible-email", "bulk-sender-thresholds", "inbox-placement-tests",

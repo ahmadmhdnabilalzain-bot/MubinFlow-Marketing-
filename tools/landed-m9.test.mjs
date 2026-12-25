@@ -1,4 +1,4 @@
-// Checks that unit M9 landed (LEDGER 4gt, 4gw, 4gx): the compositor and
+// Checks that unit M9 landed (LEDGER 4gt, 4gw, 4gx): the compositing and
 // generation-specialist library/m9 files, scripts, questions, index,
 // Router items, sources and craft map lines. It tests only M9's own
 // work: its own source ids, its own Router item, the size of SKILL.md.
@@ -11,7 +11,7 @@ import { nonEmpty } from './lib/non-empty.mjs';
 const read = (p) => fs.readFileSync(p, 'utf8');
 
 const UNITS = [{
-  pack: 'compositor', qid: 'CM', lo: 10800, hi: 10817,
+  pack: 'compositing', qid: 'CM', lo: 10800, hi: 10817,
   methods: ['exr-aovs-cryptomatte', 'compositing-colour-viewing',
     'film-defects-repair', 'glow-bloom-flare', 'capture-to-comp',
     'comfyui-repair', 'tools-scripts-and-expressions',
@@ -21,7 +21,7 @@ const UNITS = [{
   playbook: 'playbook-finish-pass',
   held: ['T03', 'T06', 'T36', 'T44', 'T55', 'T70', 'T71', 'T73', 'T74',
     'T77', 'T81'],
-  map: 'compositor', scripts: ['exr-id'],
+  map: 'compositing', scripts: ['exr-id'],
 }];
 
 for (const u of UNITS) {

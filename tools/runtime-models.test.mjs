@@ -8,7 +8,7 @@ const OPUS = 'claude-opus-5-6';
 // and 4na (the creative director, on Opus for good).
 const OPUS_SET = ['client-onboarding',
   'creative-director', 'generation-specialist', 'graphic-designer',
-  'managing-director', 'sound-designer'];
+  'managing-director', 'film-editor'];
 
 const models = JSON.parse(
   fs.readFileSync('org/runtime.json', 'utf8')).models;

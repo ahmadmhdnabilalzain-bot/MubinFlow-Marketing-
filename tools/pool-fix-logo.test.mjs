@@ -10,7 +10,7 @@ import * as checks from '../skills/logo-designer/scripts/logo-checks.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const PACKS = ['logo-designer', 'business-kit-designer', 'graphic-designer'];
+const PACKS = ['logo-designer', 'business-kit', 'graphic-designer'];
 const EXTRA = [
   'skills/creative-director/frameworks/logo-identity.md',
   'skills/quality-reviewer/checklists/logo-sheet.md',
@@ -22,7 +22,7 @@ const EXTRA = [
 
 // Each rule: id, pattern, and the packs it covers (null = every file).
 const LG = ['logo-designer'];
-const BK = ['business-kit-designer'];
+const BK = ['business-kit'];
 const re = (...parts) => new RegExp(parts.join('|'), 'i');
 const RULES = [
   ['routes', re('(?<!mix )two routes', 'best two', 'never a third',

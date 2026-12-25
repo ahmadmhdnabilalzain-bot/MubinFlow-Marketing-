@@ -23,7 +23,7 @@ const TEXT_ROOTS = ['skills', 'agents', 'org', 'evals', 'docs/standards',
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.next', 'external']);
 // Words about a provider's own multipliers (cache, batch) are not ours.
 const TEXT_ALLOW = [/ai-model-pricing-rules\.md$/,
-  /costing-analyst\/tools\.md$/, /sources\.md$/, /org\/ledger-map\//];
+  /costing\/tools\.md$/, /sources\.md$/, /org\/ledger-map\//];
 
 function walk(dir, ext, out = []) {
   const abs = path.join(root, dir);
