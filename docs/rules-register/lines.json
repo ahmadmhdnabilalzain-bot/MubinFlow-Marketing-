@@ -36795,9 +36795,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:15",
+   "id": "org/talk-channels.json:19",
    "file": "org/talk-channels.json",
-   "line": 15,
+   "line": 19,
    "words": [
     "\"a refused reply is never sent; order delivery and close ",
     "refused while\","
@@ -36813,9 +36813,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:194",
+   "id": "org/talk-channels.json:198",
    "file": "org/talk-channels.json",
-   "line": 194,
+   "line": 198,
    "words": [
     "\"opener\": \"the checking seat that refuses\","
    ],
@@ -36830,9 +36830,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:425",
+   "id": "org/talk-channels.json:429",
    "file": "org/talk-channels.json",
-   "line": 425,
+   "line": 429,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36847,9 +36847,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1033",
+   "id": "org/talk-channels.json:1052",
    "file": "org/talk-channels.json",
-   "line": 1033,
+   "line": 1052,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36865,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1140",
+   "id": "org/talk-channels.json:1159",
    "file": "org/talk-channels.json",
-   "line": 1140,
+   "line": 1159,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36883,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1150",
+   "id": "org/talk-channels.json:1169",
    "file": "org/talk-channels.json",
-   "line": 1150,
+   "line": 1169,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1158",
+   "id": "org/talk-channels.json:1177",
    "file": "org/talk-channels.json",
-   "line": 1158,
+   "line": 1177,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
