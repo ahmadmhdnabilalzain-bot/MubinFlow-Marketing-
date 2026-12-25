@@ -3,6 +3,7 @@
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
@@ -57,7 +58,16 @@ export function storeOf(dir) {
   return stores.get(file);
 }
 
-/** `heard({ key, verdict, bytes })` after each reading of a take,
+/** The takes a person released for one talk: rows { talk, by, on } a
+ * person writes in the order's `people/releases.json`. One row, one take. */
+function releasesOf(dir, talk) {
+  const file = path.join(dir, 'people', 'releases.json');
+  if (!fs.existsSync(file)) return 0;
+  return JSON.parse(fs.readFileSync(file, 'utf8')).filter((r) =>
+    r.talk === talk && r.by?.trim() && r.on?.trim()).length;
+}
+
+/** `heard({ key, verdict, bytes, carried })` after each reading of a take,
  * `replaced({ key, by })` where another take serves in its place. */
 export function peopleTalks({ job, dir, ask }) {
   const store = storeOf(dir);
@@ -111,14 +121,28 @@ export function peopleTalks({ job, dir, ask }) {
       const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
       return words && { stands: t.stands === true, words };
     },
-    async heard({ key, verdict, bytes }) {
+    /** What holds the next take of this work: the ruling's words still to
+     * be carried out, the takes a person released, and how to release. */
+    gate(key) {
+      const base = idOf(key);
+      return { order: ordered(talksUnder(store.talks, base).at(-1)),
+        releases: releasesOf(dir, base),
+        how: 'no further take is bought; a person may release one in '
+          + `people/releases.json: {"talk": "${base}", "by": "...", `
+          + '"on": "..."}' };
+    },
+    async heard({ key, verdict, bytes, carried }) {
       const version = hash(bytes);
       const base = idOf(key);
       const tag = versionTag(version);
       let { id, open } = talkFor(store.talks, base, version);
       const due = talksUnder(store.talks, base).at(-1);
       if (ordered(due)) {
-        if (spokeOf(due, version)) return ordered(due);
+        // only a take whose writer had the ruling's words is its act; a
+        // caller that says nothing of it (a film's shot) is not held to it
+        if (carried !== undefined && carried !== ordered(due)) {
+          return ordered(due);
+        }
         const acted = await settle(store.talks, { ...spec(due.id,
           due.question), act: async () => ({ event: `${tag} A take made `
           + 'after the ruling was handed over.' }) });

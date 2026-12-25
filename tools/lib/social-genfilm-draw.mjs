@@ -33,13 +33,15 @@ const onFile = (dir, f) => typeof f === 'string'
 async function judgedPicture(k, { kind, prompt, entry, refs = [] }) {
   let ask = prompt;
   let why = '';
+  let had = null;
   for (let n = 0; n <= AGAIN; n += 1) {
     k.pay(k.d.parts.price, `${kind} picture`);
     const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
       shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
     const ruled = await k.d.parts.talk?.heard({ key: `${kind} ${prompt}`,
-      verdict: v, bytes: got.bytes });
+      verdict: v, bytes: got.bytes, carried: had });
+    had = ruled ?? null;
     if (v.believed) return { bytes: got.bytes };
     why = ruled ?? v.change;
     ask = `${prompt} The last picture was refused: ${why}. Mend that.`;

@@ -64,11 +64,12 @@ export async function judged(judge, bytes) {
 }
 
 /** One turn: the filed take, or a new one, judged and filed. */
-export async function turnTake({ turn, make, judge, files = {}, keep }) {
+export async function turnTake({ turn, make, judge, files = {}, keep,
+  carried }) {
   let take = files.filed?.(turn);
   let paid = 0;
   if (!take) {
-    take = await make();
+    take = { ...await make(), ...(carried && { carried }) };
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
   }
@@ -78,46 +79,61 @@ export async function turnTake({ turn, make, judge, files = {}, keep }) {
   return { ...take, verdict, record, paid };
 }
 
-/** `ports`: { first(), change(take, words), fresh(take), faceless(),
- * judge(bytes), judgeFaceless?(bytes), keep(take, verdict, turn), files }.
+/** `ports`: { first(words), change(take, words), fresh(take), faceless(),
+ * judge(bytes), judgeFaceless?(bytes), keep(take, verdict, turn), files,
+ * heard(take), gate() }.
  * A take is { bytes, prompt, model, size, costUsd }. Returns the
  * believed take with its record; `faceless: true` when no face could be
  * made to pass. Throws when even that fails: nothing that looks made is
- * shown. */
+ * shown. Every take stays filed, so a later run buys none of them again;
+ * past them a take is bought only as a person releases it. */
 export async function shootJudged(ports) {
   let cost = 0;
   // the manager's ruling words the takes still to come, and the stop
   let ruled;
-  const run = async (turn, make, judge = ports.judge) => {
+  const run = async (turn, make, { judge = ports.judge, carried } = {}) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
-      keep: ports.keep });
+      keep: ports.keep, carried });
     // a ruling that the take does not stand orders the next one
     const order = await ports.heard?.({ verdict: t.verdict,
-      bytes: t.bytes ?? turn });
+      bytes: t.bytes ?? turn, carried: t.carried ?? null });
     cost += t.paid;
     ruled = order ?? ruled;
     return { ...t, order };
   };
   const done = (t, faceless) => ({ ...t, costUsd: cost, faceless });
-  let t = await run('first', ports.first);
+  const held = ports.gate?.();
+  // a ruled work whose inputs changed buys nothing unasked either
+  if (held?.order && !held.releases && !ports.files?.filed?.('first')) {
+    throw new Error(`ruled: ${held.order}; ${held.how}`);
+  }
+  let t = await run('first', () => ports.first(held?.order),
+    { carried: held?.order });
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
     t = await run(`change-${n}`, () => ports.change(was,
-      was.order ?? was.verdict.change));
+      was.order ?? was.verdict.change), { carried: was.order });
   }
   if (!t.verdict.believed) {
     const was = t;
     t = await run('fresh', () => (was.order
-      ? ports.change(was, was.order) : ports.fresh(was)));
+      ? ports.change(was, was.order) : ports.fresh(was)),
+    { carried: was.order });
   }
   if (t.verdict.believed) return done(t, false);
-  const f = await run('faceless', ports.faceless,
-    ports.judgeFaceless ?? ports.judge);
+  let f = await run('faceless', ports.faceless,
+    { judge: ports.judgeFaceless ?? ports.judge });
   if (f.verdict.believed) return done(f, true);
-  // every turn was judged no: a later run takes the shot anew
-  ports.files?.drop?.();
+  for (let n = 1; n <= (ports.gate?.().releases ?? 0); n += 1) {
+    const was = f;
+    const order = was.order ?? ports.gate().order;
+    f = await run(`released-${n}`, () => ports.change(was,
+      order ?? was.verdict.change), { carried: order });
+    if (f.verdict.believed) return done(f, false);
+  }
   if (f.verdict.underage) throw new AgeRefused(
     'the takes may show someone under age');
   throw new Error('no take reads as photographed: '
-    + f.verdict.change + (ruled ? `; ruled: ${ruled}` : ''));
+    + f.verdict.change + (ruled ? `; ruled: ${ruled}` : '')
+    + (ports.gate ? `; ${ports.gate().how}` : ''));
 }
