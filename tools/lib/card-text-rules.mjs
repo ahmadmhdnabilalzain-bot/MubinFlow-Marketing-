@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 /** The pool's study notes of the reference sites (5ag). */
 export const STUDIES = 'skills/taste/library/websites';
 export const CARRIES = ['live 3D', 'film', '3D made in advance'];
-export const EXTRA = ['reaches', 'studyLines', 'phone', 'carries'];
+export const EXTRA = ['reaches', 'phone', 'carries'];
 export const ARABIC_FIELDS = ['headlineAr', 'leadAr'];
 /** Two headlines sharing this much of their words are one headline. */
 export const HEADLINE_SAME = 0.7;
@@ -38,21 +38,10 @@ export function hasArabic(order) {
   } catch { return false; }
 }
 
-/** How a card reaches its sector's references, from lines in the pool. */
+/** A card says how it reaches its sector's references. */
 export function reachFaults(card, id) {
-  const out = said(card.reaches) ? [] : [`card ${id}: reaches is empty; `
+  return said(card.reaches) ? [] : [`card ${id}: reaches is empty; `
     + 'say how it reaches the reference sites of its sector (5af)'];
-  const lines = String(card.studyLines ?? '').split(/\s*(?:\|\||\n)\s*/)
-    .filter(Boolean);
-  if (!lines.length) out.push(`card ${id}: studyLines is empty; quote the `
-    + 'study lines it used (5ag)');
-  for (const l of lines) {
-    if (l.length < 20 || !studyText().includes(flat(l))) {
-      out.push(`card ${id}: the study line "${l.slice(0, 80)}" is not in `
-        + 'the pool (5ag)');
-    }
-  }
-  return out;
 }
 
 /** What the phone does and which of the three the page carries (5bb). */

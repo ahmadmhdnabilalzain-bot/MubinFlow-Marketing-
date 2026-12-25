@@ -12,8 +12,12 @@ export const MarketingConceptScene = z.strictObject({
   visitor: text(1, 300),
 });
 
+// on filed records only, so they replay; no step asks for points now
+const Filed = z.strictObject({ point: text(1, 60), how: text(1, 400) });
+
 export const marketingConceptScenes = {
   // live 3D, film, or 3D made in advance: a flat page fails (5bb)
   depth: z.enum(["live-3d", "film", "pre-made-3d"]).optional(),
   scenes: z.array(MarketingConceptScene).optional(),
+  barPoints: z.array(Filed).optional(),
 };

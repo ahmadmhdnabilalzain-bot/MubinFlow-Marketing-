@@ -35,7 +35,7 @@ import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
 import { openingTalk } from './opening-talk.mjs';
-import { lookFor } from './studies-choice.mjs';
+import { momentsFor } from './opening-look.mjs';
 import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
@@ -126,7 +126,7 @@ function pictureMaker(step, deps) {
     const used = opening.note && deps.live
       ? await openingTalk(ctx, deps, opening.note) : '';
     const studied = step === 'website-design'
-      ? await lookFor(ctx, deps, 'design',
+      ? await momentsFor(ctx, deps, 'design',
         opening.note) : { note: '', costUsd: 0 };
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`

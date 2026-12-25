@@ -138,7 +138,6 @@ export const ALLOW = [
     ['maker-write.mjs', 'l.length > 40'],
   ]),
   ...stays('picks short runs of a study to quote; the study is read whole', [
-    ['study-lines.mjs', 's.length <= 120'],
   ]),
   ...stays('a stand-in writer at no cost: which guide lines it quotes', [
     ['card-prompt-write.mjs', 'l.length > 40'],

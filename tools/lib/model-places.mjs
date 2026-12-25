@@ -55,7 +55,7 @@ export const USES_THE_PAIR = {
   'tools/lib/social-seat-guides-cases.mjs': exam,
   'tools/lib/preview-flowkit.mjs': exam,
   'tools/lib/rich-ask.mjs': step,
-  'tools/lib/studies-choice.mjs': step,
+  'tools/lib/opening-look.mjs': step,
   'tools/lib/website-build-maker.mjs': step,
   'tools/lib/website-motion-film.mjs': step,
   'tools/lib/website-motion-maker.mjs': step,

@@ -9,7 +9,6 @@ import { fillGaps } from './lib/action-gaps.mjs';
 import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
 import { buildTalks, ranked } from './lib/build-talk.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
-import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
@@ -17,7 +16,6 @@ import { interactionStep, PLAN_DOC }
   from './lib/website-interaction.mjs';
 import { had,ruled as stands } from './lib/had-testkit.mjs';
 
-const list = entries();
 const POINT = { what: 'x', where: 'press', rule: 'way back' };
 const talksOf = (dir) => JSON.parse(fs.readFileSync(path.join(dir,
   PLAN_DOC), 'utf8')).record.talks;
@@ -30,13 +28,13 @@ const newConcept = (dir) => {
 test('R4: a changed concept carries the open talk on, never drops it',
   async (t) => {
     const { ctx, dir } = scratch(t);
-    const stopped = deps(list, { review: () => ({ score: 60,
+    const stopped = deps({ review: () => ({ score: 60,
       adjustments: [POINT] }), adjust: () => { throw new Error('stop'); } });
     assert.equal((await interactionStep(ctx, stopped)).ok, false);
     const [open] = talksOf(dir);
     assert.equal(open.state, 'open');
     newConcept(dir);
-    const got = await interactionStep(ctx, deps(list));
+    const got = await interactionStep(ctx, deps());
     assert.equal(got.ok, true, `second run: ${got.message}`);
     const after = talksOf(dir);
     assert.equal(after[0].id, open.id);
@@ -46,9 +44,9 @@ test('R4: a changed concept carries the open talk on, never drops it',
 
 test('R4: a new plan for a new concept gets its own talk', async (t) => {
   const { ctx, dir } = scratch(t);
-  assert.equal((await interactionStep(ctx, deps(list))).ok, true);
+  assert.equal((await interactionStep(ctx, deps())).ok, true);
   newConcept(dir);
-  const d = deps(list);
+  const d = deps();
   assert.equal((await interactionStep(ctx, d)).ok, true);
   const talks = talksOf(dir);
   assert.equal(talks.length, 2);

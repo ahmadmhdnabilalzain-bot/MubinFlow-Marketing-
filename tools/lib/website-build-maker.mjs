@@ -52,7 +52,7 @@ import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { closedTrial } from './interaction-trial.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
-import { lookFor } from './studies-choice.mjs';
+import { momentsFor } from './opening-look.mjs';
 import { openingReceipt } from './opening-receipt.mjs';
 import { momentsCheck } from './moments-check.mjs';
 import { SONNET }
@@ -243,7 +243,7 @@ export function buildMaker(deps = {}) {
     const opening = await openingFor(ctx, deps, ACTIONS);
     if (opening.refusal) return opening.refusal;
     // the studied moves reach the builder and, with it, its review
-    const studied = await lookFor(ctx, deps, 'build', opening.note);
+    const studied = await momentsFor(ctx, deps, 'build', opening.note);
     if (studied.refusal) return studied.refusal;
     const tried = withMoments(opening.check, studied.moments, deps);
     const { actions } = opening;

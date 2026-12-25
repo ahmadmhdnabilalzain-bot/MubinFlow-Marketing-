@@ -1069,7 +1069,7 @@
    "answerer": "creative-director",
    "confirm": "the developer says it can build from what was given",
    "sites": [
-    "tools/lib/studies-choice.mjs",
+    "tools/lib/opening-look.mjs",
     "tools/lib/website-build-maker.mjs",
     "tools/lib/opening-receipt.mjs"
    ]
@@ -1391,8 +1391,7 @@
     "tools/talk-probes/concept-edit.mjs",
     "tools/talk-probes/people-judge.mjs",
     "tools/talk-probes/chat-reply.mjs",
-    "tools/talk-probes/make-judge.mjs",
-    "tools/talk-probes/studies-choice.mjs"
+    "tools/talk-probes/make-judge.mjs"
    ]
   },
   {
