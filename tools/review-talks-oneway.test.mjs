@@ -170,8 +170,11 @@ const tmp = (t) => {
   return path.join(dir, "v.json");
 };
 const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
-const up = async (_, c) => (c.task.startsWith("Rule on") ? STOP
-  : had("I have it"));
+const TOOK = '{"takes": true, "words": "I will mend it."}';
+const up = async (_, c) => {
+  if (c.task.startsWith("The manager ruled")) return TOOK;
+  return c.task.startsWith("Rule on") ? STOP : had("I have it");
+};
 
 test("E: a lost template is a talk with its maker, one per piece",
   async (t) => {
@@ -213,7 +216,8 @@ test("a ruling call of the judged talks names its channel", async () => {
 test("G: a losing round after a ruling is a new talk, heard again",
   async (t) => {
     const file = tmp(t);
-    const v = (round, weak) => ({ template: "a", round, rival: { slug: "r" },
+    const v = (round, weak, version = "one") => ({ template: "a", round,
+      version, rival: { slug: "r" },
       outcome: "lose", reasons: { verdict: [weak] } });
     for (const n of [1, 2, 3, 4]) await templatesFile(file, v(n, "type"), up);
     const [ruled] = talksIn(file);
@@ -222,12 +226,37 @@ test("G: a losing round after a ruling is a new talk, heard again",
     // the same round filed again brings nothing new
     await templatesFile(file, v(4, "type"), up);
     assert.equal(talksIn(file).length, 1);
+    // the ruled piece unchanged: it holds, and nothing opens over it
     await templatesFile(file, v(5, "crowded phone"), up);
+    assert.equal(talksIn(file).length, 1);
+    assert.equal(process.exitCode, 1);
+    process.exitCode = 0;
+    // changed but still losing is the judge's no: held, nothing opens
+    await templatesFile(file, v(6, "crowded phone", "two"), up);
+    const [held, more] = talksIn(file);
+    assert.equal(held.acted, undefined);
+    assert.equal(more, undefined);
+    assert.equal(process.exitCode, 1);
+    process.exitCode = 0;
+  });
+
+test("G: once the judge confirms the change, a new fault is heard",
+  async (t) => {
+    const file = tmp(t);
+    const v = (round, weak, version, outcome = "lose") => ({ template: "a",
+      round, version, outcome, rival: { slug: "r" },
+      reasons: { verdict: [weak] } });
+    const say = async (who, c) => (c.task.includes('"settled"')
+      ? '{"settled": true, "words": "It is right now."}' : up(who, c));
+    for (const n of [1, 2, 3, 4]) {
+      await templatesFile(file, v(n, "type", "one"), say);
+    }
+    await templatesFile(file, v(5, "type", "two", "win"), say);
+    assert.ok(talksIn(file)[0].acted);
+    await templatesFile(file, v(6, "crowded phone", "two"), say);
     const [, next] = talksIn(file);
     assert.equal(next.state, "open");
     assert.match(next.turns.at(-1).text, /crowded phone/);
-    // the ruling against the piece failed the command that judged it
-    assert.equal(process.exitCode, 1);
     process.exitCode = 0;
   });
 
