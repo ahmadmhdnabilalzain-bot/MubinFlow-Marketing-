@@ -64,6 +64,8 @@ export function seamsOf(order, opts, deps) {
     step: PREVIEW, role, service: 'website', root: deps.jobsRoot,
     spend: order.spend }, fn);
   const ask = deps.ask ?? ((r) => meter(WRITER, () => claudeAsk(r)));
+  const talkAsk = deps.talkAsk ?? deps.ask ?? (({ agent, ...q }) =>
+    meter(agent, () => claudeAsk(q)));
   const image = deps.image ?? ((a) => meter(WRITER, () => imageSeam({
     client: order.orderId })(a)));
   const gate = deps.floorGate ?? (async (a) => (await import(
@@ -77,7 +79,7 @@ export function seamsOf(order, opts, deps) {
       context: withPool(orderContext(order), POOL()) });
   }));
   return { model, one: deps.previewOne ?? previewOne,
-    d: { ask, image, floor } };
+    d: { ask, talkAsk, image, floor } };
 }
 
 /** The five kept concepts of the order's filed concept document. */
