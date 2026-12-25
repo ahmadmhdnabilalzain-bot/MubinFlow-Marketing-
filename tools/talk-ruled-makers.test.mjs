@@ -18,7 +18,7 @@ const RULING = 'The layout must be stacked.';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
 
 /** A seat that doubts three times, is ruled against, then takes it. */
-function seats(log) {
+function seats(log, colleague = 'copywriter') {
   let reviews = 0;
   return async (i) => {
     log.push(i);
@@ -27,7 +27,7 @@ function seats(log) {
       return reviews > 4 || log.some((x) => x.kind === 'rule')
         ? { verdict: 'approve', reasons: ['It now holds.'] }
         : { verdict: 'consult', reasons: ['one doubt'], consult:
-          { seat: 'copywriter', question: 'Does the name read?' } };
+          { seat: colleague, question: 'Does the name read?' } };
     }
     if (i.kind === 'rule') return { stands: false, words: RULING };
     if (i.kind === 'have') return { confirmed: true, words: 'I have it.' };
@@ -65,7 +65,7 @@ test('logo: the designer changes the kit and the asker reads it',
     assert.equal(Object.values(st.get('overrides.json'))[0].layout, 'stack');
   });
 
-function command(record) {
+function command(record, colleague) {
   const dir = tmp();
   const doc = path.join(dir, 'copy.md');
   fs.writeFileSync(doc, 'The first document.');
@@ -73,7 +73,7 @@ function command(record) {
     'website-copy', kind: 'make', files: [doc], ...record }] };
   const log = [];
   const run = (subject = 'website-copy') => approveCommand(
-    path.join(dir, 'order.json'), subject, {}, { ask: seats(log),
+    path.join(dir, 'order.json'), subject, {}, { ask: seats(log, colleague),
       needsOf: () => ({ needs: [] }),
       read: () => structuredClone(order),
       write: (_f, o) => { order = structuredClone(o); } });
@@ -106,8 +106,9 @@ test('approve: a record that names no maker is refused at the start',
 
 test('approve: a ruled picture piece stays held, nothing is written over it',
   async () => {
-    const c = command({ role: 'copywriter', artifact: 'business-kit' });
-    await c.run('business-kit');
+    const c = command({ role: 'copywriter', artifact: 'campaign-build' },
+      'marketing-analyst');
+    await c.run('campaign-build');
     assert.ok(!c.log.some((i) => i.kind === 'remake'));
     assert.match(talkProblems(c.order().talks).join(), /ruled and not acted/);
     process.exitCode = 0;

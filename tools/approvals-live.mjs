@@ -27,7 +27,7 @@ const deps = { read: () => structuredClone(order),
 
 const PLAN = [
   ['creative', 'website-design', 'consult-disagree'],
-  ['copy', 'copy-deliverable', 'return-once'],
+  ['copy', 'website-copy', 'return-once'],
   ['arabic', 'arabic-brand-sheet'], ['brand', 'brand-guidelines'],
   ['strategy', 'marketing-strategy'], ['client-comms', 'client-brief'],
   ['build-qa', 'qa-report'], ['performance', 'seo-audit'],

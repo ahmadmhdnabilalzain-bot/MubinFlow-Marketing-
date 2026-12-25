@@ -5,6 +5,15 @@ import path from 'node:path';
 import { documentMark, documentOf } from './approval-gate.mjs';
 import { isVisual } from './seat-eyes.mjs';
 
+/** The pieces another order makes and approves on its own road. */
+const ELSEWHERE = { 'copy-deliverable': 'the social order',
+  'business-kit': 'the logo order' };
+
+/** Why this command takes no `artifact`, or null. */
+export const decidedElsewhere = (artifact) =>
+  (Object.hasOwn(ELSEWHERE, artifact) ? `${artifact} is made and approved `
+    + `in ${ELSEWHERE[artifact]}, not by this command` : null);
+
 /** The seat the piece's own record names, or undefined. */
 export function makerOnRecord(order, artifact) {
   const made = (order.records ?? []).findLast((r) => r.kind === 'make'

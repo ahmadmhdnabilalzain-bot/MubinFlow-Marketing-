@@ -9,7 +9,7 @@ import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
 import { isVisual } from './seat-eyes.mjs';
-import { makerOnRecord, remaker } from './approve-remake.mjs';
+import { decidedElsewhere, makerOnRecord, remaker } from './approve-remake.mjs';
 import { refuse } from './make-util.mjs';
 import { orderLook } from './order-look.mjs';
 
@@ -24,6 +24,8 @@ function docText(order, subject, opts) {
 }
 
 function problems(order, subject, opts, matrix, deps) {
+  const elsewhere = decidedElsewhere(subject);
+  if (elsewhere) return [`approve: ${elsewhere}`];
   const art = matterOf(matrix, subject) !== undefined;
   if (!art && !matrix.decisions?.[subject]) {
     return [`approve: ${subject} is neither a matrix artefact nor a `
