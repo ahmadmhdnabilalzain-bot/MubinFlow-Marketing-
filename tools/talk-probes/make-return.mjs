@@ -70,7 +70,11 @@ export default async function probe() {
     submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
     open(), says(ruled('it stands.')), says(had('I have it.')),
-    says(had('I have it.'))]);
+    says(had('I have it.')),
+    // a mended maker is run again on the ruling
+    submits(briefInput(o, 'for-review', 5)),
+    says('{"settled":true,"words":"Seen."}'),
+    signs('demo-bakery', 'client-brief', 'pass', 5)]);
   const rec = good.order.records.findLast((r) => r.talks);
   const block = recordProblems(good.order, [{ ...rec, talks: rec.talks
     .map((t) => ({ ...t, state: 'answered' })) }], agents);
