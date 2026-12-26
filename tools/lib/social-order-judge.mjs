@@ -1,6 +1,5 @@
 // The words of a post or carousel judged before anything is paid for:
 // the stranger, the buyer and our own checks, in bounded tries (4zd).
-import { fileSha } from './build-folder.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
@@ -49,19 +48,9 @@ export function judgingDoors(k) {
   } = k;
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
-  // a look once given on the same post and pictures is not asked again
-  const look = (c, o, w, files) => {
-    const { left: _l, buyer: _b, stranger: _s, ...piece } = w;
-    let lost;
-    return resume(c, o, 'stranger', { w: piece,
-      files: files?.map((f) => fileSha(f.path)) }, async () => {
-      const got = await door('social-stranger', 'creative-director', c, o,
-        () => withPiece(w, () => stranger({ w, files })));
-      // an answer that says neither is not kept
-      if (typeof got?.stops !== 'boolean') throw (lost = { got });
-      return got;
-    }).catch((e) => { if (e !== lost) throw e; return lost.got; });
-  };
+  const look = (c, o, w, files) => door('social-stranger',
+    'creative-director', c, o, () => withPiece(w,
+      () => stranger({ w, files })));
   const coldLook = async (c, o, w, heard) => {
     if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
     const reply = await look(c, o, w);

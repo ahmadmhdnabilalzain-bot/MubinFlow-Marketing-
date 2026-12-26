@@ -5,6 +5,7 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
+import { answeredMedia } from './paid-answers.mjs';
 import { claimAudit } from './film-watch-hold.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -160,7 +161,7 @@ async function ask(bytes, mime, prompt, usage) {
     provider: 'google',
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
-  return withUsage(usage, async () => {
+  const pay = async () => {
     const res = await geminiFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
@@ -170,7 +171,9 @@ async function ask(bytes, mime, prompt, usage) {
       throw new UnseenPiece('the answer states no input token count');
     }
     return out;
-  });
+  };
+  return withUsage(usage, () => answeredMedia({ model: MOTION_MODEL, mime,
+    prompt, film: bytes }, pay));
 }
 
 /** Thrown when the answer stopped at the output limit: asked again,
