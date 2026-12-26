@@ -78,7 +78,7 @@ describe("real material", () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })]);
       const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0]).toMatchObject({
+      expect(r.ok && r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
     });
 

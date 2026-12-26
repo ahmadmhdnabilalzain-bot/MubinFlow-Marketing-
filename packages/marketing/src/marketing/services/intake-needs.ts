@@ -75,7 +75,10 @@ export function marketingNeedsTaken(st: MarketingIntakeChatState,
   t: { needs?: unknown; materials?: MarketingMaterialClaim[] | undefined },
   at: string, may: MarketingClaimsChecked = new Map()) {
   const problems: string[] = [];
-  let materials = [...(st.materials ?? [])];
+  let materials = (st.materials ?? []).filter((m) => {
+    const v = may.get(m);
+    return !(v && !v.ok && v.no);
+  });
   for (const c of t.materials ?? []) {
     const m = materialOf(st, c, at, may);
     if (typeof m === "string") { problems.push(m); continue; }

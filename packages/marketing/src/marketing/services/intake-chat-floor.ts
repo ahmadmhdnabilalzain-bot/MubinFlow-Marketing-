@@ -2,10 +2,9 @@
 // each against its line of the list, closed only with what counts as in
 // hand, and what a changed line touches opened again.
 import {
-  MARKETING_INTAKE_FIELDS, MarketingClientWord,
-  type MarketingIntakeChatState,
+  MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
-import { marketingClientRead } from "./client-word";
+import { marketingPlain, marketingSaid } from "./consent-words";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import { marketingChatAddress } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
@@ -31,22 +30,40 @@ const closeRefusal = (st: MarketingIntakeChatState, field: string,
 
 type Given = NonNullable<MarketingIntakeAgentTurn["floor"]>[number];
 
-/** A consent line: the declared answer of the client's latest message.
- * Missing or wrong, it says why; else yes, no or unclear. */
+const squash = (s: string) => marketingPlain(s);
+
+/** The client's latest messages in one go, and what we said before. */
+function latestExchange(st: MarketingIntakeChatState) {
+  const said: string[] = [];
+  const asked: string[] = [];
+  for (let i = st.turns.length - 1; i >= 0; i -= 1) {
+    const t = st.turns[i]!;
+    if (t.text.startsWith("[the client ")) continue;
+    if (t.from === "client") {
+      if (asked.length) break;
+      said.unshift(t.text);
+    } else if (said.length) asked.unshift(t.text);
+  }
+  return { said, asked: squash(asked.join(" ")) };
+}
+
+/** A consent line: read by the one reading of a yes, over all the client
+ * wrote after our question. What the agent declares can only hold it. */
 function consentOf(st: MarketingIntakeChatState, f: Given) {
-  const w = MarketingClientWord.safeParse({ answer: f.answer,
-    words: f.words, question: f.question });
   const why = (x: string) => ({ ok: false as const,
     problem: `"${f.field}": ${x}` });
-  if (!w.success) {
-    return why("is a consent: give `answer` (yes, no or unclear), `words` "
-      + "(the client's whole message) and `question` (yours that it "
-      + "answers)");
+  if (!f.answer || !f.question) {
+    return why("is a consent: give `answer` (yes, no or unclear) and "
+      + "`question` (the words of yours that asked for it)");
   }
-  const r = marketingClientRead(st.turns, w.data);
-  if (!r.ok) return why(r.why);
-  if (!r.latest) return why("the client has written since: read the latest");
-  return { ok: true as const, answer: r.answer, words: w.data.words };
+  const x = latestExchange(st);
+  if (!x.said.length || !x.asked.includes(squash(f.question))) {
+    return why("the client's latest message does not answer that "
+      + "question: ask, and read the reply");
+  }
+  const read = marketingSaid(x.said);
+  const answer = read === "yes" ? f.answer : read;
+  return { ok: true as const, answer, words: x.said.join(" ") };
 }
 
 /** The answers of one turn, checked against their lines. */

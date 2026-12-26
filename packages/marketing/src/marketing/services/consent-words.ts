@@ -29,21 +29,25 @@ const NO = set(["no", "no thanks", "no thank you", "nope", "no dont",
   "no don't", "please dont", "please don't", "dont", "don't", "do not",
   "actually no", "no actually", "i do not agree", "i don't agree",
   "لا", "لا شكرا", "لا ما ابي", "لا ما نبي", "مو موافق",
-  "ما اوافق", "ارفض", "لا اوافق", "مب موافق"]);
+  "ما اوافق", "ارفض", "لا اوافق", "مب موافق", "كلا", "لاء", "مرفوض",
+  "ما ابغى", "ما ابغي", "nah", "i object"]);
 
 /** Words that take a yes back, whenever they come. */
 const TAKEN_BACK = set(["stop using it", "stop using them", "dont use it",
   "don't use it", "dont use them", "don't use them", "take it down",
   "take them down", "remove it", "remove them", "i withdraw my consent",
   "i withdraw my permission", "لا تستخدموها", "لا تستخدموه",
-  "لا تستعملوها", "شيلوها", "شيلوه", "احذفوها", "اسحب موافقتي"]);
+  "لا تستعملوها", "شيلوها", "شيلوه", "احذفوها", "اسحب موافقتي",
+  "ولا تستخدمونها", "لا تستخدمونها", "please remove it",
+  "i'd rather you didn't", "i object"]);
 
 /** The net: it only stops the use and has the client asked again. */
 const NET = new RegExp([
   "(do not|don'?t|stop|no longer) (use|using|publish|publishing|show)",
-  "take (it|them|that|this|the [a-z ]+) (down|out)", "withdraw",
-  "remove (it|them|that|this|the (picture|photo|image|page))",
-  "(لا|ما) ?(تستخدم|تستعمل|تنشر)", "(وقفوا|وقف) (استخدام|نشر)",
+  "take (it|them|that|this)( [a-z ]+)? (down|out)", "withdraw",
+  "(remove|delete|erase) (it|them|that|this|the)", "i object",
+  "rather you (didn'?t|not)", "مرفوض",
+  "(لا|ما) ?(تستخدم|تستعمل|تنشر|تصور)", "(وقفوا|وقف) (استخدام|نشر)",
   "(شيلو|شيل|احذفو|احذف)", "(اسحب|سحبت) (ال)?موافق"].join("|"), "u");
 
 const parts = (words: string) => marketingPlain(words)
@@ -67,6 +71,9 @@ export function marketingSaid(messages: readonly string[]):
  * only put it in doubt (`unclear`)? */
 export function marketingTakesBack(message: string):
   "no" | "unclear" | null {
-  if (parts(message).some((p) => TAKEN_BACK.has(p))) return "no";
-  return NET.test(marketingPlain(message)) ? "unclear" : null;
+  const all = parts(message);
+  if (all.some((p) => TAKEN_BACK.has(p))) return "no";
+  if (!NET.test(marketingPlain(message))) return null;
+  // "no" and a thing to be taken away, in one message, is a no
+  return all.some((p) => NO.has(p)) ? "no" : "unclear";
 }

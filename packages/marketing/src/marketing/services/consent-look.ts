@@ -13,8 +13,9 @@ export type MarketingLookAt = { client: string; bytes: Uint8Array;
   /** A look already made of these bytes (an upload of the chat). */
   seen?: MarketingUploadLook | undefined;
   looker?: MarketingIntakeLooker | undefined };
-export type MarketingLooked =
-  { ok: true; print: string } | { ok: false; print: string; why: string };
+/** `found`: our look found something; else it is only held. */
+export type MarketingLooked = { ok: true; print: string }
+  | { ok: false; print: string; why: string; found: boolean };
 
 type Said = Pick<MarketingUploadLook, "privateData" | "face" | "child">;
 type Full = { privateData: boolean; face: boolean; child: boolean };
@@ -50,8 +51,8 @@ export async function marketingLookGate(store: MarketingStore,
   const print = marketingPrint(i.bytes);
   const look = await lookOf(store, i, print);
   if (!look) {
-    return { ok: false, print, why: "it is held until we have looked "
-      + "at it" };
+    return { ok: false, print, found: false,
+      why: "it is held until we have looked at it" };
   }
   // the worse of what is on file and what this caller saw
   const saw = (k: "privateData" | "face" | "child") =>
@@ -61,6 +62,6 @@ export async function marketingLookGate(store: MarketingStore,
     ...(saw("child") ? ["a child"] : [])].join(", ");
   if (!why) return { ok: true, print };
   await told(store, i, print, `our look found ${why}`);
-  return { ok: false, print, why: `it may not be used: our look found ${
-    why}` };
+  return { ok: false, print, found: true,
+    why: `it may not be used: our look found ${why}` };
 }

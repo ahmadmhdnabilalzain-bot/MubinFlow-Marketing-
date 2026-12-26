@@ -11,7 +11,7 @@ import {
   MARKETING_INTAKE_FIELDS, MarketingBrandSource, marketingLogoSignProblems,
   MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
-  type MarketingClientWord, type MarketingAskKind,
+  type MarketingAskKind,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -49,8 +49,8 @@ export type MarketingIntakeAgentTurn = {
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string;
-    answer?: MarketingClientWord["answer"] | undefined;
-    words?: string | undefined; question?: string | undefined }[] |
+    answer?: "yes" | "no" | "unclear" | undefined;
+    question?: string | undefined }[] |
     undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */

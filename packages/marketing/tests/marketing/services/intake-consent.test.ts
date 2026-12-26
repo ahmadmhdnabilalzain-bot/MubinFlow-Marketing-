@@ -27,7 +27,7 @@ async function talk(...steps: Script[]) {
     if (!s.ok) throw new Error(s.message);
     return s.record;
   };
-  const say = async (w: string) => rig.chat.reply(CLIENT, w);
+  const say = async (w: string) => rig.chat.plain(CLIENT, w);
   return { rig, state, say };
 }
 
@@ -68,7 +68,7 @@ describe("a consent line", () => {
     expect(s.floor[LINE]).toBeUndefined();
     expect(s.declined?.[LINE]?.value).toMatch(/do not agree/);
     // a no then a yes in a later message closes it
-    await t.say("agreed now, go ahead");
+    await t.say("agreed, go ahead");
     const after = await t.state();
     expect(after.floor[LINE]?.value).toBe("yes");
     expect(after.declined?.[LINE]).toBeUndefined();

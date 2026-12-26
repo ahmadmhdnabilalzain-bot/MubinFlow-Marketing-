@@ -34,13 +34,18 @@ export function marketingAnswerParts(q: Pick<MarketingConsent, "after">,
   chats: MarketingChats) {
   const since = Object.entries(chats)
     .flatMap(([key, lines]) => lines.slice(q.after[key] ?? 0));
-  const ours = since.filter((l) => l.from === "agent").map((l) => l.at);
+  const said0 = (l: MarketingChatLine) => l.from === "agent";
+  const ours = since.filter(said0).map((l) => l.at);
   const closed = ours.sort()[0];
   const said = since.filter(theirs)
     .sort((a, b) => a.at.localeCompare(b.at));
   const inside = (l: MarketingChatLine) =>
     closed === undefined || l.at <= closed;
+  // did our last message before this one ask anything?
+  const asked = (l: MarketingChatLine) => /[?\u061f]/u.test(since
+    .filter((x) => said0(x) && x.at < l.at).at(-1)?.text ?? "");
   return { closed: closed !== undefined,
     answer: said.filter(inside).map((l) => l.text),
-    later: said.filter((l) => !inside(l)).map((l) => l.text) };
+    later: said.filter((l) => !inside(l))
+      .map((l) => ({ text: l.text, unasked: !asked(l) })) };
 }

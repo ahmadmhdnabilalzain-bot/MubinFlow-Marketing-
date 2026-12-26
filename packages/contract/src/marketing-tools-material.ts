@@ -18,21 +18,6 @@ const why = text(3, 300);
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,60}$/,
   "lower-case words joined by hyphens");
 const shows = text(3, 300);
-/** What one who read the client's words says they were, for a consent
- * line of the intake: a yes is said. The code checks what it can. */
-export const MarketingClientWord = z.strictObject({
-  answer: z.enum(["yes", "no", "unclear"]).describe("yes: the client "
-    + "plainly agreed to exactly this; no: they refused; unclear: "
-    + "anything else, such as a doubt, a part, a condition or an answer "
-    + "to another question"),
-  // bound: guard: a chat message, or what was asked in one
-  words: text(1, 4000).describe("the client's whole message, as typed, "
-    + "never a part of it"),
-  // bound: guard: the question quoted, not the whole chat
-  question: text(1, 600).describe("the words of the message of ours it "
-    + "answers, which asked about this very thing"),
-});
-export type MarketingClientWord = z.infer<typeof MarketingClientWord>;
 /** A box over a person's name or a figure, in the pixels of the
  * picture you were shown. */
 const box = z.strictObject({ x: z.number().int().min(0).max(20000),

@@ -37,11 +37,8 @@ export function stagedReplyProps(
           + "no when it refuses, unclear for anything else (a doubt, a "
           + "part, a condition, an answer to another question). Never "
           + "assume a yes; silence is not one." },
-        words: { type: "string", description: "With `answer`: the "
-          + "client's whole latest message, as typed." },
         question: { type: "string", description: "With `answer`: the "
-          + "words of your message that asked for this consent and that "
-          + "`words` answers." } } } },
+          + "words of your message that asked for this consent." } } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
       + "(replaces the last list). A web address only if the client "

@@ -30,22 +30,19 @@ export type Script = (i: MarketingIntakeAgentInput) =>
 export const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
-/** As the real agent does for a consent line: its yes or no, the
- * client's latest message and the question it answers. */
-function declared(i: MarketingIntakeAgentInput,
-  f: NonNullable<MarketingIntakeAgentTurn["floor"]>[number]) {
-  const line = marketingIntakeLine(i.state.service, f.field);
-  if (line?.answer !== "consent" || f.answer !== undefined) return f;
-  const t = i.state.turns;
-  let end = t.length;
-  while (end > 0 && t[end - 1]!.from !== "client") end -= 1;
-  let at = end;
-  while (at > 0 && t[at - 1]!.from === "client") at -= 1;
-  const own = (x: { text: string }) => !x.text.startsWith("[the client ");
-  const words = t.slice(at, end).filter(own).map((x) => x.text).join(" ");
-  const asked = at > 0 ? t[at - 1]!.text.slice(-600) : "";
-  return { ...f, answer: f.value === "no" ? "no" as const : "yes" as const,
-    words, question: asked };
+/** A consent line a script lists with no `answer` of its own stands
+ * for one the client agreed to earlier: it is put on the record as
+ * held. How such a line closes is tested in `intake-consent.test.ts`. */
+function heldAlready(i: MarketingIntakeAgentInput,
+  floor: NonNullable<MarketingIntakeAgentTurn["floor"]>) {
+  return floor.filter((f) => {
+    const line = marketingIntakeLine(i.state.service, f.field);
+    if (line?.answer !== "consent" || f.answer !== undefined) return true;
+    // a new object: the record the loop compares against is not touched
+    i.state.floor = { ...i.state.floor, [f.field]: { value: f.value,
+      at: "2026-12-06T09:00:00Z", said: "0" } };
+    return false;
+  });
 }
 
 /** An agent that answers each call from the next script entry. */
@@ -67,7 +64,7 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const n2 = t.ready && !i.state.needs && t.needs === undefined
       ? { ...t, needs: NEEDS } : t;
     const out = n2.floor
-      ? { ...n2, floor: n2.floor.map((f) => declared(i, f)) } : n2;
+      ? { ...n2, floor: heldAlready(i, n2.floor) } : n2;
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
@@ -103,7 +100,8 @@ export async function chatRig(steps: Script[],
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
   // a test with no page declares that it shows no list
-  const chat = { ...base,
+  // `plain` sends only what is typed, as an answer to a question
+  const chat = { ...base, plain: base.reply.bind(base),
     confirm: (c: string, typed: string, click = false,
       shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
       base.confirm(c, typed, click, shown),

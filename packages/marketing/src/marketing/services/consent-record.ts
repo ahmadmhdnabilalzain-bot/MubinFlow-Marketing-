@@ -45,7 +45,10 @@ export function marketingConsentNow(q: MarketingConsent,
     reply: string } {
   if (q.answer === "no") return { answer: "no", reply: q.reply ?? "" };
   const p = marketingAnswerParts(q, chats);
-  const back = p.later.map(marketingTakesBack);
+  // a plain no that answers no question of ours is heard too
+  const back = p.later.map((l) => l.unasked
+    && marketingSaid([l.text]) === "no" ? "no" as const
+    : marketingTakesBack(l.text));
   const whole = p.answer.join("\n");
   // an answer too long to keep whole is no plain yes
   const reply = whole.length > 4000 ? "" : whole;

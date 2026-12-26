@@ -34,7 +34,7 @@ async function checked(d: MarketingIntakeChatDeps,
   const look = await marketingLookGate(d.ports.store, { client: st.client,
     bytes: file.bytes, extension: up.name.split(".").pop()!.toLowerCase(),
     name: up.name, at, seen: up.look, looker: d.looker });
-  if (!look.ok) return { ok: false, why: look.why, no: true };
+  if (!look.ok) return { ok: false, why: look.why, no: look.found };
   const now = await asNow(d, st);
   if (!now) return { ok: false, no: false,
     why: "what the client said cannot be read" };
@@ -51,7 +51,8 @@ export async function marketingClaimsChecked(d: MarketingIntakeChatDeps,
   st: MarketingIntakeChatState, claims: readonly MarketingMaterialClaim[],
   at: string): Promise<MarketingClaimsChecked> {
   const out = new Map<MarketingMaterialClaim, MarketingMay>();
-  for (const c of claims) {
+  // what is already held is asked again: a no takes it out at once
+  for (const c of [...(st.materials ?? []), ...claims]) {
     const may = await checked(d, st, c, at);
     if (may) out.set(c, may);
   }
