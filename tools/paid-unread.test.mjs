@@ -141,3 +141,40 @@ test('a picture is filed when its bytes arrive, whatever follows',
     await run(buy, 'well');
     assert.equal(paid, 1);
   });
+
+// A judges bad but only after B was asked: B's call proves it, so only the
+// two runs that throw and buy nothing renew it
+test('a bad answer proved by a later call is renewed, once', async () => {
+  const seen = [];
+  const batch = async () => {
+    const a = await ask('judged', 'First.');
+    await ask('judged', 'Second.');
+    seen.push(a.text);
+    if (a.text === seen[0]) throw new Error('the first is no good');
+  };
+  const counts = await times(batch, Array(8).fill('well'));
+  assert.equal(seen.at(-1) === seen[0], false, `seen ${seen}`);
+  assert.equal(counts.slice(-2).join(), '0,0');
+});
+
+test('a fault of another kind, every run for ten: the clean run and one '
+  + 'renewal at most', async () => {
+  const two = async () => {
+    await ask('always', 'One.');
+    await ask('always', 'Two.');
+    throw new Error('a file is missing');
+  };
+  const counts = await times(two, Array(10).fill('well'));
+  const total = counts.reduce((a, b) => a + b, 0);
+  assert.ok(total <= 4, `${total} bought in ten runs: ${counts}`);
+  assert.deepEqual(counts.slice(6), [0, 0, 0, 0]);
+});
+
+test('a held end and a killed run count for nothing', async () => {
+  const two = async () => {
+    await ask('quiet', 'One.');
+    await ask('quiet', 'Two.');
+  };
+  assert.deepEqual(await times(two, ['held', 'held', 'held', 'held']),
+    [2, 0, 0, 0]);
+});
