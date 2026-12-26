@@ -70,7 +70,7 @@ const promptOf = (text) => text.slice(text.indexOf(MARK) + MARK.length)
 
 /** The writer mends one prompt the reading sent back. */
 const mender = (o, system) => async (text, found, id) => {
-  const r = await o.ask({ channel: 'rule-read',
+  const r = await o.ask({ work: 'generation-plan',
     system, maker: o.maker, mend: id,
     task: `${text}\n\nThe reader sent this prompt back:\n${found.map((f) =>
       `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
