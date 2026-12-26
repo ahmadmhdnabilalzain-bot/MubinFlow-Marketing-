@@ -30,7 +30,7 @@ const OWN_TIMER = ["reader-panel", "team-queue"];
  * (tools/talk-floor-clock.test.mjs). */
 const ON_FILE = ["floor-judge"];
 /** Kept on the order's own record and asked by the order's job:
- * worker-service's search-talk-wake and ads-talk-wake tests. */
+ * worker-service's search-talk-wake, ads-talk-wake and ads-cap-wake tests. */
 const BY_JOB = ["search-change-set", "ad-reading", "click-cap"];
 /** The channels as the store knows them: a row filed as another one is
  * covered by that one. */
