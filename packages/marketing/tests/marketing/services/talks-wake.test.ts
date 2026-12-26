@@ -109,14 +109,14 @@ describe("the due-talks reader", () => {
     await at(early);
     expect(asked).toEqual(["creative-director"]);
   });
-  it("tells the Operations Manager once a talk", async () => {
+  it("files one row a talk, the account manager's", async () => {
     const { r, pass } = await rig();
     await pass(LATER);
     await pass("2026-12-06T10:00:00.000Z");
     const l = await r.ports.store.list(CLIENT, "alarm");
     expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner,
       x.record.subject])).toEqual([["talk-held",
-      "operations-manager", "talk talk-1"]]);
+      "account-manager", "talk talk-1"]]);
   });
   it("is still asked after twelve wakes: one alarm, never closed",
     async () => {

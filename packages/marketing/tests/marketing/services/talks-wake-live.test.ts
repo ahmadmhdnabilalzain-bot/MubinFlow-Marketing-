@@ -28,8 +28,8 @@ const CHANNELS = MARKETING_TALK_TASK_CHANNELS
   .filter((c) => !c.startsWith("meeting-"));
 
 async function world(channel: MarketingTalk["channel"],
-  side: typeof SIDES[number]) {
-  const boss = marketingTalkRuler(ASKER, SEAT);
+  side: typeof SIDES[number],
+  boss: string = marketingTalkRuler(ASKER, SEAT)) {
   const mute: string = side === "answerer" ? SEAT
     : side === "opener" ? ASKER : boss;
   const seats = { quiet: true, said: [] as string[] };
@@ -131,4 +131,20 @@ it("two long talk names never share one row", () => {
     question: "Which?" }, `${DATE}T08:00:00.000Z`));
   expect(name(`${long}:editor`)).not.toBe(name(`${long}:gulf`));
   expect(name(`${long}:editor`).length).toBeLessThanOrEqual(80);
+});
+
+describe.each(CHANNELS)("%s, gone up", (channel) => {
+  it("keeps one row, and notes on it that Operations was told", async () => {
+    // a manager with one above: the top has nowhere to go up to
+    const w = await world(channel, "manager", "account-manager");
+    for (let n = 0; n < 8
+      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+    for (const min of [10, 50, 300]) await w.pass(min);
+    expect((await w.list("alarm"))[0]!.toldUp).toBeUndefined();
+    await w.pass(360);
+    const rows = await w.list("alarm");
+    expect(rows.map((a) => [a.owner, a.toldUp?.map((x) =>
+      [x.to, x.handUp])])).toEqual([["account-manager",
+      [["operations-manager", 1]]]]);
+  });
 });
