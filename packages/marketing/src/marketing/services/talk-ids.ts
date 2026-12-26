@@ -3,6 +3,7 @@
 // versions, periods, keys or orders never share one, so one's yes never
 // closes another's fault. A part that is missing throws; a part that is
 // rightly absent has a value of its own.
+// No order is running and there is no client, so old ids need no road.
 import {
   marketingDocumentStorageKey, type MarketingStoredDocument,
 } from "@payroll/contract";
