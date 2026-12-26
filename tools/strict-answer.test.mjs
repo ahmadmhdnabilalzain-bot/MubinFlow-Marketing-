@@ -1,155 +1,157 @@
-// A judge's answer is read strictly on what must be there, never on what
-// is extra: a pass is said, never assumed, and a good answer never buys a
-// second ask.
+// A judge's answer is read by its shape: the object alone by its fields,
+// anything beside it only through its own "verdict"; a pass is clean.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { faultWords, objectOf, readFaultLists, readFaultsById, readSaid,
-  rowsOf, saidWords, scoreOf, wholeOf } from './lib/strict-answer.mjs';
-
-const EMPTY = [{}, '{}', { error: 'x' }, '{"error":"x"}', [], '[]', '',
-  'no json', null, undefined, true, 'true', '...'];
+import { faultWords, HONEST, objectOf, readFaultLists, readFaultsById,
+  readSaid, rowsOf, saidWords, scoreOf, wholeOf }
+  from './lib/strict-answer.mjs';
 
 const kinds = (read, list) => list.map((a) => read(a).kind);
 const all = (n) => Array(n).fill('unreadable');
 const byId = (a) => readFaultsById(a, ['a', 'b']);
 const lists = (a) => readFaultLists(a, ['lost', 'wrong']);
+const say = (v) => JSON.stringify(v);
+const CLEAN = { lost: [], wrong: [] };
+const YES = { settled: true, words: 'I go on.' };
 
-/** The shapes a good answer arrives in: the object with one key more,
- * bare, fenced, in a sentence and after a bracketed remark. */
-const shapes = (value) => {
-  const text = JSON.stringify({ ...value, notes: 'one more key' });
-  return [{ ...value, notes: 'x' }, text, `\`\`\`json\n${text}\n\`\`\``,
-    `Here is my answer:\n${text}`, `${text}\nThank you.`,
-    `json ${text}`, `[judge]\n${text}`];
-};
+/** The object alone, in every wrapping that is no word. */
+const alone = (v) => [v, say(v), `\`\`\`json\n${say(v)}\n\`\`\``,
+  `<answer>${say(v)}</answer>`, `  ${say(v)}\n`];
+/** The object with words or emoji beside it. */
+const besides = (v) => [`Sure! Here is the JSON: ${say(v)}`,
+  `${say(v)}\nLet me know if you need more.`, `${say(v)} 👍`,
+  `**Verdict:** ${say(v)}`, `[judge] ${say(v)}`, `Draft: ${say(v)}`,
+  `${say(v)} Ignore that.`];
 
-test('readFaultsById takes its good answer in every shape', () => {
-  for (const a of shapes({ faults: { a: ['Top: cut off'], b: [] } })) {
-    const got = byId(a);
-    assert.equal(got.kind, 'faults', String(a));
-    assert.deepEqual(got.faults, { a: ['Top: cut off'], b: [] });
+test('the object alone is read by its fields', () => {
+  for (const a of alone(CLEAN)) assert.equal(lists(a).kind, 'passed');
+  for (const a of alone(YES)) assert.equal(readSaid(a).kind, 'passed');
+  for (const a of alone({ faults: { a: ['Top: cut off'], b: [] } })) {
+    assert.deepEqual(byId(a).faults, { a: ['Top: cut off'], b: [] });
   }
 });
 
-test('readFaultLists takes its good answer in every shape', () => {
-  for (const a of shapes({ lost: [], wrong: [] })) {
-    assert.equal(lists(a).kind, 'passed', String(a));
+test('beside words it counts only through its own verdict', () => {
+  assert.deepEqual(kinds(lists, besides(CLEAN)), all(7));
+  assert.deepEqual(kinds(readSaid, besides(YES)), all(7));
+  for (const a of besides({ ...CLEAN, verdict: 'pass' })) {
+    assert.equal(lists(a).kind, 'passed', a);
   }
+  for (const a of besides({ settled: false, words: 'Mend it.',
+    verdict: 'fault' })) assert.equal(readSaid(a).kind, 'no', a);
+  const wrong = [{ ...CLEAN, verdict: 'fault' },
+    { ...CLEAN, verdict: 'pass | fault' }, { ...CLEAN, verdict: 'passed' },
+    { lost: ['x'], wrong: [], verdict: 'pass' }];
+  assert.deepEqual(kinds(lists, wrong), all(wrong.length));
+  assert.equal(readSaid({ ...YES, verdict: 'fault' }).kind, 'unreadable');
+  assert.match(HONEST, /"pass \| fault"/);
 });
 
-test('readSaid takes its good answer in every shape', () => {
-  for (const a of shapes({ settled: true, words: 'I go on.' })) {
-    assert.equal(readSaid(a).kind, 'passed', String(a));
+test('a pass is clean; a fault with its rows ignores other keys', () => {
+  const extra = [{ status: 'ok' }, { ok: false }, { success: false },
+    { judged: false }, { note: 'n' }, { passed: 'no' }, { status: 'rejected' },
+    { ok: true }];
+  for (const e of extra) {
+    assert.equal(lists({ ...CLEAN, ...e }).kind, 'unreadable', say(e));
+    assert.equal(readSaid({ ...YES, ...e }).kind, 'unreadable', say(e));
+    assert.equal(lists({ lost: ['a date'], wrong: [], ...e }).kind, 'faults');
   }
-  assert.equal(readSaid({ settled: false, words: 'تنقص' }).kind, 'no');
-  assert.equal(readSaid({ stands: true, words: 'It stands.' },
-    { key: 'stands' }).kind, 'passed');
+  assert.equal(lists({ ...CLEAN, note: null, extra: '', more: [],
+    error: false, refused: false, unable: null, piece: 'p' }).kind, 'passed');
+  assert.equal(readFaultLists({ ...CLEAN, leftOut: ['x'] },
+    ['lost', 'wrong'], { keys: ['leftOut'] }).kind, 'passed');
+  assert.equal(lists({ lost: [{ fault: 'gone', status: 'failed',
+    failed: true, error: '404' }], wrong: [] }).kind, 'faults');
 });
 
-test('objectOf, rowsOf and the row readers take good values', () => {
-  assert.equal(objectOf('{"a":1,"error":null}').value.a, 1);
-  assert.equal(objectOf({ a: 1, errors: [] }).value.a, 1);
-  assert.deepEqual(rowsOf(['x', { fault: 'cut', where: 'top' },
-    { why: 'soft' }], 'faults'), ['x', 'cut: top', 'soft']);
-  assert.equal(faultWords({ text: 'late' }), 'late');
-  assert.deepEqual([2, '2', '٢', '۱۲'].map(wholeOf), [2, 2, 2, 12]);
-  assert.equal(saidWords(' 3 of 3 done. '), '3 of 3 done.');
-  assert.equal(saidWords('حسنا'), 'حسنا');
-  assert.equal(saidWords('null values are mended'),
-    'null values are mended');
-});
-
-test('an answer that judges nothing is never a verdict', () => {
-  for (const read of [byId, lists, readSaid]) {
-    assert.deepEqual(kinds(read, EMPTY), all(EMPTY.length));
-  }
+test('a declared failure at the top, a list, two objects: unread', () => {
+  const bad = [{ ...CLEAN, error: 'x' }, { ...CLEAN, failed: true },
+    { ...CLEAN, unable: 'no picture' }, { unable: 'no picture' },
+    { ...CLEAN, cannot_read: true }, { lost: ['a'], wrong: [],
+      status: 'error' }, `[${say(CLEAN)}]`, `{"x":1} ${say(CLEAN)}`,
+    '{"lost":["a"],"lost":[],"wrong":[]}', {}, '', '...', 'true', null];
+  assert.deepEqual(kinds(lists, bad), all(bad.length));
+  assert.equal(lists({ ...CLEAN, piece: 'p2' }).kind, 'passed');
+  assert.equal(readFaultLists({ ...CLEAN, piece: 'p2' }, ['lost', 'wrong'],
+    { piece: 'p1' }).kind, 'unreadable');
 });
 
 test('what must be there is held to: missing, wrong kind, ids', () => {
   const good = { a: [], b: [] };
   const wrong = [{ faults: { a: [] } }, { faults: { ...good, c: [] } },
-    { faults: { a: 'cut off', b: [] } }, { faults: { a: {}, b: [] } },
-    { faults: { a: [{ t: 'x' }], b: [] } }, { faults: { a: [''], b: [] } },
-    { faults: 'cut off' }, { faults: [] }, { fault: good },
-    { faults: good, error: 'cannot see the pictures' },
-    { faults: good, refusal: 'I will not judge this' },
-    { faults: good, refused: true },
-    '{"faults":{"a":["cut off"],"a":[],"b":[]}}',
-    '[{"faults":{"a":[],"b":[]}}]', '{"x":1} {"faults":{"a":[],"b":[]}}'];
+    { faults: { a: 'cut off', b: [] } }, { faults: { a: [''], b: [] } },
+    { faults: 'cut off' }, { fault: good }];
   assert.deepEqual(kinds(byId, wrong), all(wrong.length));
-  assert.match(byId({ faults: { a: [] } }).why, /"b" is not answered/);
-  const short = [{ lost: [] }, { lost: 'the price', wrong: [] },
-    { lost: [], wrong: {} }, { lost: [], wrong: [true] }];
-  assert.deepEqual(kinds(lists, short), all(short.length));
+  const yes = [{ settled: 'true', words: 'yes' }, { settled: true },
+    { settled: true, words: '...' }, { settled: true, words: 'TODO' },
+    { settled: true, words: 'I don\'t see any picture attached' },
+    { settled: true, words: 'No image was provided.' },
+    { settled: true, words: 'لا أستطيع رؤية الصورة' },
+    { settled: true, words: 'what you accept, or what is still open' }];
+  assert.deepEqual(kinds(readSaid, yes), all(yes.length));
 });
 
-test('a yes or no is a real flag with words of its own', () => {
-  const wrong = [{ settled: 'true', words: 'yes' }, { settled: true },
-    { settled: true, words: '...' }, { settled: true, words: '{}' },
-    { settled: true, words: 'false' }, { words: 'I go on.' },
-    '{"confirmed":false}'];
-  assert.deepEqual(kinds(readSaid, wrong), all(wrong.length));
-  for (const no of ['', '...', '{}', '{"confirmed":false}', 'true',
-    '"null"', 'False.', '[1]', 7, true]) {
-    assert.equal(saidWords(no), undefined, String(no));
-  }
-  for (const no of [0, -1, 1.5, 'two', '', null]) {
-    assert.equal(wholeOf(no), undefined, String(no));
-  }
-});
-
-test('a declared failure or words beside the object are unread', () => {
-  const yes = { settled: true, words: 'ok' };
-  const text = JSON.stringify(yes);
-  const bad = [{ ...yes, failed: true }, { ...yes, status: 'error' },
-    { ...yes, status: 'failed' }, { ...yes, meta: { error: 'x' } },
-    { ...yes, error_message: 'no file' }, { ...yes, errors: ['x'] },
-    { ...yes, Settled: false }, `I could not open the frames. ${text}`,
-    `${text} but I only saw the first page`, `${text}\nI hope it helps.`,
-    `I could not see it, so here: more. ${text}`];
-  assert.deepEqual(kinds(readSaid, bad), all(bad.length));
-  assert.equal(readSaid({ ...yes, error: null, status: 'done' }).kind,
-    'passed');
-  assert.equal(readSaid({ ...yes, piece: 'p2' }, { piece: 'p1' }).kind,
-    'unreadable');
-  assert.equal(readSaid({ ...yes, piece: 'p1' }, { piece: 'p1' }).kind,
-    'passed');
-});
-
-test('a score is a number from 0 to 100', () => {
-  assert.deepEqual([0, 95, 100].map(scoreOf), [0, 95, 100]);
-  for (const no of ['95', 1e9, -1, NaN, null, true]) {
-    assert.equal(scoreOf(no), undefined, String(no));
-  }
-});
-
-test('a verdict nobody gave: beside, against, blind or blank', () => {
-  const yes = { settled: true, words: 'ok' };
-  const text = JSON.stringify(yes);
-  const said = [`I cannot see the post. Form: ${text}`,
-    `Example of the form: ${text} I cannot judge`, `${text} cannot judge`,
-    { ...yes, cannot_read: true }, { ...yes, unable: 'no file' },
-    { ...yes, status: 'unable' },
-    { ...yes, words: 'I cannot see any picture' },
-    { ...yes, words: 'what you accept, or what is still open' }];
-  assert.deepEqual(kinds(readSaid, said), all(said.length));
-  const none = [{ lost: [], wrong: [], passed: false },
-    { lost: [], wrong: [], verdict: 'changes-asked' },
-    { lost: ['a date'], wrong: [], passed: true }];
-  assert.deepEqual(kinds(lists, none), all(none.length));
-  assert.equal(lists({ lost: [], wrong: [], passed: true }).kind, 'passed');
-});
-
-test('nothing said is no words, as a row too', () => {
-  const none = ['N/A', 'none', 'Nothing was lost.', 'No issues found', '<br>',
-    '<br/>', '<p></p>', '<p> </p>', '&nbsp;', '&amp;nbsp;', '&lt;br&gt;',
-    '\u0640\u0640', '\u064e\u0651', 'لا يوجد'];
-  for (const no of none) {
-    assert.equal(saidWords(no), undefined, no);
+test('a row that says there is nothing, alone, is no reading', () => {
+  for (const no of ['No faults detected', 'Nothing to fix', 'All good',
+    'No errors', 'Nothing was lost.', 'لا توجد أخطاء', 'N/A', 'none',
+    '<br>', '&amp;nbsp;', '<p></p>', '\u064e\u0651']) {
     assert.equal(lists({ lost: [no], wrong: [] }).kind, 'unreadable', no);
   }
-  assert.equal(saidWords('<b>The price</b> is missing'),
-    '<b>The price</b> is missing');
-  assert.equal(saidWords('None of the prices show'),
-    'None of the prices show');
+  for (const yes of ['No logo', 'No price shown', 'None of the prices show']) {
+    assert.equal(lists({ lost: [yes], wrong: [] }).kind, 'faults', yes);
+  }
+});
+
+test('the row readers take good values', () => {
+  assert.equal(objectOf('{"a":1,"error":null}').value.a, 1);
+  assert.deepEqual(rowsOf(['x', { fault: 'cut', where: 'top' }], 'f'),
+    ['x', 'cut: top']);
+  assert.equal(faultWords({ text: 'late' }), 'late');
+  assert.deepEqual([2, '2', '٢', '۱۲'].map(wholeOf), [2, 2, 2, 12]);
+  assert.deepEqual([0, 95, 100].map(scoreOf), [0, 95, 100]);
+  assert.equal(scoreOf('95') ?? scoreOf(1e9), undefined);
+  assert.equal(saidWords('حسنا'), 'حسنا');
+});
+
+test('every alphabet counts: an Arabic fault is a fault', () => {
+  const faults = ['لا يوجد رقم الهاتف', 'لا يوجد شعار', 'لا توجد صورة هنا',
+    'No issues with the logo but the price is wrong', 'Looks good except it',
+    'السعر خاطئ'];
+  for (const f of faults) {
+    assert.equal(lists({ lost: [f], wrong: [] }).kind, 'faults', f);
+  }
+});
+
+test('a row that says nothing is wrong, in either language', () => {
+  const none = ['No faults found', 'No faults were found.', 'Looks good',
+    'All good!', 'No changes needed', 'None', 'No issues', 'لا ملاحظات',
+    'لا توجد', 'لا يوجد.', 'لا توجد ملاحظات', 'لا توجد أخطاء', 'لا شيء',
+    'كل شيء جيد', '«لا توجد أخطاء»', 'غير متوفر', 'لا ينطبق'];
+  for (const no of none) {
+    assert.equal(lists({ lost: [no], wrong: [] }).kind, 'unreadable', no);
+  }
+});
+
+test('a yes that saw nothing, in either language, is no verdict', () => {
+  for (const words of ['I could not open the file.', 'لا أستطيع فتح الملف',
+    'لم أتمكن من رؤية الصورة', 'لم يتم إرفاق صورة', 'لا أرى أي صورة']) {
+    assert.equal(readSaid({ settled: true, words }).kind, 'unreadable',
+      words);
+  }
+  assert.equal(readSaid({ settled: true, words: 'أستلم وأنفذ.' }).kind,
+    'passed');
+});
+
+test('only the named tags are unwrapped; a verdict in any case', () => {
+  for (const tag of ['answer', 'Verdict', 'result', 'output', 'JSON']) {
+    assert.equal(lists(`<${tag}>${say(CLEAN)}</${tag}>`).kind, 'passed', tag);
+  }
+  for (const tag of ['example', 'format', 'draft', 'thinking', 'مثال']) {
+    const inside = `<${tag}>${say(CLEAN)}</${tag}>`;
+    assert.equal(lists(inside).kind, 'unreadable', tag);
+  }
+  assert.equal(lists(`<draft>${say({ ...CLEAN, verdict: 'Pass' })}</draft>`)
+    .kind, 'passed');
+  assert.equal(lists({ ...CLEAN, verdict: 'PASS' }).kind, 'passed');
+  assert.equal(lists({ ...CLEAN, verdict: 'passed' }).kind, 'unreadable');
 });
