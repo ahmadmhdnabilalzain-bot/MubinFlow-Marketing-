@@ -64,7 +64,7 @@ const TOLD = {
   'social-buyer-profile.mjs': ['social-order-context.mjs', 'orderTalks'],
   'social-direct.mjs': ['social-comment-ports.mjs', 'orderTalks'],
   'social-directions.mjs': ['social-directions.mjs', 'unfinished'],
-  'social-film-talk.mjs': ['../social-film-board.mjs', 'atHome'],
+  'social-film-talk.mjs': ['social-film-talk.mjs', 'atHome'],
   'social-ideas-first.mjs': ['social-order-context.mjs', 'orderTalks'],
   'social-lock.mjs': ['social-order-context.mjs', 'orderTalks'],
   'social-order-judge.mjs': ['social-order-context.mjs', 'orderTalks'],
