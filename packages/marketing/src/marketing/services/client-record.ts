@@ -11,6 +11,8 @@ import type {
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
+import { MARKETING_MONEY, marketingUnplacedMoney }
+  from "../ports/stored-money";
 import { MARKETING_ADJUSTMENT_ROUNDS } from "./job-adjust";
 
 type A<T extends object> = Promise<MarketingAnswer<T, string>>;
@@ -36,7 +38,10 @@ export type MarketingClientRecord = { client: string; number?: string;
   languages?: string[]; orders: MarketingRecordOrder[];
   messages: { id: string; at: string; direction: string; state: string;
     reason: string; job?: string }[];
-  followUps: MarketingFollowUp[]; openFollowUps: MarketingFollowUp[] };
+  followUps: MarketingFollowUp[]; openFollowUps: MarketingFollowUp[];
+  /** Money records of this client that are not read, and so not placed
+   * in any order above. */
+  moneyNotPlaced: number };
 
 const rows = async <T>(r: Promise<{ ok: boolean;
   records?: { record: T }[] }>): Promise<T[]> => {
@@ -97,6 +102,8 @@ export async function marketingClientRecord(s: MarketingStoreOps,
     rec.contact = { email: acct.record.email,
       ...(acct.record.mobile ? { phone: acct.record.mobile } : {}) };
   }
+  await Promise.all(MARKETING_MONEY.map((c) => s.list(client, c)));
+  rec.moneyNotPlaced = marketingUnplacedMoney(client);
   return marketingOk({ record: rec });
 }
 
@@ -111,5 +118,6 @@ function view(client: string, number: string,
     direction: m.direction, state: m.state, reason: m.reason,
     ...(m.jobNumber ? { job: m.jobNumber } : {}) }))
     .sort((a, b) => a.at.localeCompare(b.at)),
-  followUps: ups, openFollowUps: ups.filter((u) => u.state === "open") };
+  followUps: ups, openFollowUps: ups.filter((u) => u.state === "open"),
+  moneyNotPlaced: 0 };
 }

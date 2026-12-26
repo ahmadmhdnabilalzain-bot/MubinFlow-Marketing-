@@ -67,8 +67,8 @@ export const chosenMotion = (client: string, job: string,
   env: Env = process.env): Motion | null =>
   chosenOf(orderOf(env, client, job)?.o);
 
-/** The card of the job page: open once the pick is on the order and no
- * choice is made. */
+/** The card of the job page: open while no choice is made (5dq: it is
+ * asked before payment, so before any pick). */
 export async function motionCard(seat: Seat, client: string, job: string,
   env: Env = process.env, extra: object = {}): Promise<Result<MotionCard>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
@@ -80,7 +80,7 @@ export async function motionCard(seat: Seat, client: string, job: string,
   if (!got) return yes({ open: false, chosen: null, offered,
     motionOffered: on, canChoose });
   const chosen = chosenOf(got.o);
-  return yes({ open: (got.o.picks ?? []).length > 0 && !chosen,
+  return yes({ open: !chosen,
     chosen, offered, motionOffered: on,
     canChoose });
 }

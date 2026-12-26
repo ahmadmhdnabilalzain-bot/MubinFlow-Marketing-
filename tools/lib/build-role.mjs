@@ -122,7 +122,7 @@ function neverSection(id, never, org, packs) {
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
-        + ' release. Decline in one sentence with the reason and offer'
+        + ' release. Decline with the reason in full and offer'
         + ' the nearest workable alternative in the same reply;'
         + ' `escalate` to your manager with reason `outside-policy`'
         + ' only if the requester insists; the manager passes it to'
@@ -242,22 +242,20 @@ const OWNER_RULES = [
     + ' agency rule forbids: one reason, the nearest alternative. [4gi, 4qp,'
     + ' 4qz]',
   'The trade licence is for the invoice only, never a reason to decline (4gh);'
-    + ' the company stamp needs it (4hw). Intake is a conversation: the agent'
-    + ' decides what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).',
-  'Comment and DM replies belong to the ads management service, never the'
+    + ' the company stamp needs it (4hw). The whole list is a must before'
+    + ' payment; how and in what order is the agent\'s (4lq, 4rq, 4pj).',
+  'Comment and DM replies belong to the Paid ads management service, not the'
     + ' content service; complaints, refunds, health, legal, unconfirmed'
     + ' offers and anger go to the client and account manager. [4uo, 4hq]',
   'Decide copy and design by best practice and log why; ask no owner. [4hw,'
-    + ' 4ik]',
-  'Property adverts are held until their permit number is on them. Clinics,'
-    + ' finance, food and education give one sector document at intake. [4gk,'
-    + ' 4hb]',
-  'Five services (5di); another service\'s request gets a link to its own chat'
-    + ' (4rk). No shoots are sold (4so). No monthly'
-    + ' plans (4nr). A website pick locks nothing:'
-    + ' re-pick that day (4yc).',
+    + ' 4ik] Property adverts are held until their permit number is on them.'
+    + ' Clinics, finance, food and education give one sector document at'
+    + ' intake. [4gk, 4hb]',
+  'Five services (5di); for another service, link to its own chat (4rk).'
+    + ' No shoots (4so) or monthly plans (4nr). A website pick can change'
+    + ' that day (4yc).',
   'Social: content (12 or 24 a month, each with a story,'
-    + ' via connected accounts) and ads management (no organic '
+    + ' via connected accounts) and Paid ads management (no organic '
     + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'

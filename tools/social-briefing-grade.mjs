@@ -10,7 +10,7 @@ import { EXTRACT_SYSTEM, GRADE_SYSTEM, gradeTask } from
 
 export const PASS_MARK = 90;
 export const CRITERION_FLOOR = 6;
-const OK = new Set(["covered", "defaulted", "skipped-ok"]);
+const OK = new Set(["covered", "skipped-ok"]);
 
 /** The first JSON object in a model's answer. */
 export function jsonOf(text) {

@@ -1,6 +1,6 @@
-// A journal written before LEDGER 5di may hold keys and values the types
-// no longer have. The retired key is read at its one harmless value; all
-// else stops the folder opening, and the message says why.
+// A journal written before LEDGER 5di may hold keys, values and whole
+// kinds the types no longer have. None of them stops the folder opening;
+// a fault that nothing removed explains still does.
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -40,10 +40,41 @@ describe("a journal holding what 5di removed", () => {
     expect(got.ok && "cameBy" in got.record).toBe(false);
     await r.host.close();
   });
-  it("refuses any other cameBy by name", async () => {
+  it("opens with any old cameBy and does not read it back", async () => {
     const r = await open(await journalled({ cameBy: "proposal" }));
-    expect(r).toMatchObject({ ok: false, code: "damaged" });
-    expect((r as any).message).toContain('retired key "cameBy"');
+    if (!r.ok) throw new Error(r.message);
+    const got = await r.host.ports.store.get(A, "profile", A);
+    expect(got.ok && "cameBy" in got.record).toBe(false);
+    await r.host.close();
+  });
+  it("opens with a platform that has left, and leaves it out", async () => {
+    const r = await open(await journalled({ links: [{ platform:
+      "pinterest-ads", url: "https://pinterest.com/demo" }] }));
+    if (!r.ok) throw new Error(r.message);
+    const got = await r.host.ports.store.get(A, "profile", A);
+    expect(got.ok && got.record.links).toEqual([]);
+    await r.host.close();
+  });
+  it("opens with removed work in it, which is not read", async () => {
+    const dir = await journalled({});
+    const path = join(dir, "store", `${A}.jsonl`);
+    const line = JSON.parse((await readFile(path, "utf8")).trim());
+    const { sum: _s, n: _n, ...body } = line;
+    const at = (n: number, ...args: unknown[]) => {
+      const o = { ...body, n, ops: [{ ...body.ops[0], args }] };
+      return `${canonTop({ ...o, sum: sumTop(o) })}\n`;
+    };
+    await writeFile(path, at(1, "talent", { client: A, id: "t-1" })
+      + at(2, "service-price", { client: A, service: "email",
+        period: "2026-12-20-45d", priceForPeriod: "1500.00",
+        tier: "growth", writtenAt: "2026-12-06T09:00:00Z" })
+      + at(3, "profile", PROFILE));
+    const r = await open(dir);
+    if (!r.ok) throw new Error(r.message);
+    const rows = await r.host.ports.store.list(A, "service-price");
+    expect(rows.ok && rows.records).toEqual([]);
+    expect((await r.host.ports.store.get(A, "profile", A)).ok).toBe(true);
+    await r.host.close();
   });
   it("refuses any other unknown key, naming where", async () => {
     const r = await open(await journalled({ talent: "yes" }));

@@ -70,7 +70,7 @@ const STILL_ASK: Partial<Record<Question["id"], string>> = {
   "words-on-screen-readable": "Can every word shown in the picture be "
     + "read: size, contrast, nothing cut off or covered?",
   "about-after-two-seconds": "Looking at the picture for a moment, what "
-    + "is this about, in one plain sentence? If you cannot tell, say "
+    + "is this about? Say it in full. If you cannot tell, say "
     + "so: that is a problem found.",
   "first-frame-stops-a-scroll": "Would this picture stop someone "
     + "scrolling a feed, and why: what in it would catch the eye, or why "

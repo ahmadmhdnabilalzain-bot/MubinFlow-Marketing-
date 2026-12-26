@@ -8,7 +8,7 @@ import type { Ask } from "./search-doors";
 const SYSTEM = "You are the ads specialist. For one paid campaign that "
   + "bids for clicks, set the most one click may cost, in UAE dirhams, "
   + "so that the daily budget buys useful visits. Answer with JSON only: "
-  + "{\"cpcAed\": number, \"reason\": \"one short sentence\"}. The "
+  + "{\"cpcAed\": number, \"reason\": \"said in full\"}. The "
   + "figure is above 0 and no more than the daily budget.";
 
 const NONE = "the ads specialist has not set the click cap";

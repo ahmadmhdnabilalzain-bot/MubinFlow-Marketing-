@@ -1,0 +1,40 @@
+The real chat and Account Manager run on a scripted session, 2026-12-26.
+What each was actually handed. No model was called: how a live model
+talks under these lines is not proved by this run.
+
+chat: system prompt 22250 characters
+  holds  "Our terms in every talk"
+  holds  "nothing unused carries over"
+  holds  "no VAT line"
+  holds  "never a bare no"
+  lacks  "stage order"
+  lacks  "That is not something we do"
+  holds  "no fixed order and no scripted"
+account manager: system prompt 10703 characters
+  holds  "Our terms in every talk"
+  holds  "nothing unused carries over"
+  holds  "no VAT line"
+  holds  "never a bare no"
+  lacks  "stage order"
+  lacks  "That is not something we do"
+  lacks  "no fixed order and no scripted"
+set given to the chat: keys service, lines, directions, deliverablesConfirmed; 86 lines, no stages: true
+
+After the four mends (logo list, no promised person, paid ads question,
+one client sentence), run again the same way:
+
+chat:
+  holds  "The logo service is one service"
+  holds  "Never promise a call"
+  holds  "ask for ads they like, by name or link"
+  lacks  "steps into an order"
+  lacks  "something in mind"
+  one service: logo, cards, signatures, stamps, letterhead and presentation.
+account manager:
+  holds  "The logo service is one service"
+  holds  "Never promise a call"
+  holds  "ask for ads they like, by name or link"
+  lacks  "steps into an order"
+  lacks  "something in mind"
+  one service: logo, cards, signatures, stamps, letterhead and presentation.
+app's own answer: We only do websites, logos, social, search and paid ads.

@@ -146,7 +146,7 @@ export function marketingStepsOf(v: MarketingView,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
     paidAdvertising: v.paidAdvertising, triggers: [...triggers],
-    briefUnknown: v.briefUnknown, briefAssumed: v.briefAssumed,
+    briefUnknown: v.briefUnknown,
     stockHolds: v.stockHolds, orders: v.orders,
     ...(v.sourceReady === undefined ? {}
       : { sourceReady: v.sourceReady }),

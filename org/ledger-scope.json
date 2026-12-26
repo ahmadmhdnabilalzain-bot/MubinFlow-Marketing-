@@ -10,7 +10,10 @@
   "an entry here before it can be ingested (4uv).",
   "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
-  "long entry that one card cannot hold."
+  "long entry that one card cannot hold.",
+  "The chat and the Account Manager (packages/runner) read no card:",
+  "their rules stand in prompt lines and code, listed with each place",
+  "in org/chat-rules.json and held by tools/chat-rules.test.mjs."
  ],
  "active": true,
  "scope": {
@@ -1286,7 +1289,7 @@
   "5du": "lead",
   "5dx": "lead",
   "5dw": "lead",
-  "5dv": "lead",
+  "5dv": "all",
   "5ds": "lead",
   "5dj": [
    "social-content"
@@ -1336,6 +1339,10 @@
     "done at its full scope."],
   "4qv": ["Visuals and user experience at the level of a big international",
     "company: the standard is very high."],
+    "5dv": [
+      "Never copy an example the client likes: study it and make our own",
+      "work go above it."
+    ],
   "5cw": [
    "Only chance: this talk. Keep asking, openly, until sure you hold",
    "enough for the whole work; then payment, no question after."
@@ -2499,6 +2506,12 @@
   ]
  },
  "more": {
+    "4hm": [
+      {"services": ["social-campaigns"], "text": [
+        "Watch paid ads daily, adjust after three or four days of testing,",
+        "and give every ad its own settings, targeting, placement and link."
+      ]}
+    ],
   "4nt": [
    [
     "Visual pieces (page, concept, logo, card, post, story, ad, report,",
@@ -4180,7 +4193,6 @@
   "5dr": "how the lead applies an order; a test over the rows holds it",
   "5dx": "how the lead spends time; no order's agent does it",
   "5dw": "the payment gate in code carries it, with a test per door",
-  "5dv": "the intake list and the makers' asks carry it, with a test",
   "5du": "how the lead takes in the owner's paper, line by line",
   "5dt": "the code that builds a seat carries it, with a test",
   "5ds": "how the lead reports; the list itself carries it",

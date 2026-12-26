@@ -54,7 +54,7 @@ describe("the agent of a service", () => {
       expect(r.first).toMatch(/"questionSet"/);
       expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
-      expect(r.system).toMatch(/stage order/);
+      expect(r.system).toMatch(/no fixed order and no scripted/);
       expect(r.system).not.toMatch(/ordered a website/);
     });
 });
@@ -83,10 +83,12 @@ describe("the rules", () => {
         + "we do not do.");
     }
   });
-  it("name the stages, the three guardrails and the confirming word",
+  it("set no order, and keep the guardrails and the confirming word",
     () => {
       const t = stagedChatRules("website");
-      expect(t).toMatch(/stage order/);
+      expect(t).toMatch(/no fixed order and no scripted question/);
+      expect(t).toMatch(/Never show the client the list of lines/);
+      expect(t).not.toMatch(/stage order|a stage at a time/);
       expect(t).toMatch(/never a must/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
@@ -136,7 +138,8 @@ describe("the rules", () => {
   });
   it("show the set with each question answered or not", () => {
     const d = stagedSetData(st("website", { contact: { value: "x", at } }));
-    const q = d.stages[0]!.questions;
+    expect(d).not.toHaveProperty("stages");
+    const q = d.lines;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
     expect(d).not.toHaveProperty("directions");

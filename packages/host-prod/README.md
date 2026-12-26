@@ -67,9 +67,7 @@ pilot's and the application's kits take it, and:
   login's two secrets, else the report names the missing one.
   `vendors.firstShot` is the one gate of every paid call, given the
   rule table, the clients' asset locks (`vendors.locks`) and the best
-  route of each kind. Before each walk the host looks at the client's
-  brief; an answer that replaced an assumed field names, by
-  `marketingAssumptionReopens`, the documents to make again.
+  route of each kind.
 - `report()`: every part as `on`, `off` or `not-connected`, with why.
   The operator's health screen shows it as it is.
 

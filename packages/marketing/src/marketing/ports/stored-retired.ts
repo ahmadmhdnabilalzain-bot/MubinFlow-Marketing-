@@ -1,0 +1,129 @@
+// What was stored before services, seats, documents and platforms left
+// (LEDGER 5di). A removed value never stops the store. A list entry
+// that holds one is left out; a seat that has left is read as it is
+// named; a record that is itself removed work is not read. The stored
+// bytes are not touched.
+import { MarketingAgentId } from "@payroll/contract";
+import { MARKETING_COLLECTIONS, type MarketingCollection }
+  from "./collections";
+
+const words = (s: string) => new Set(s.split(" "));
+
+/** Seats that have left the roster. */
+const SEATS = words("business-kit-designer colourist community-manager "
+  + "compositor costing-analyst crm-email-specialist sound-designer "
+  + "trend-analyst");
+/** Every other value a stored field could hold and no longer can. */
+const VALUES = words("account-plan agency-only agency-scorecard "
+  + "assessment-conversion assessment-lifecycle authorised card-page "
+  + "build-flows-and-segments-in-draft change-claim-price-or-legal-wording "
+  + "conversion cost-model customer-content effectiveness-case email "
+  + "email-and-messaging experiment-plan landing-page-build "
+  + "landing-page-spec launch-test-outside-programme lifecycle-map "
+  + "lifecycle-report messaging ops-review out-of-home "
+  + "owner-scorecard-release pause-own-sends pinterest pinterest-ads "
+  + "process-unsubscribes-and-suppression profile proposal proposal-draft "
+  + "released resource-confirmation restart-stopped-test rounds-limit "
+  + "rounds-near run-tests-in-test-programme self-serve "
+  + "security-questionnaire-answers send-creator-brief "
+  + "send-monthly-scorecard-to-owner send-survey-or-message service-plan "
+  + "service-update show-service-update signage spend-extra-for-tests "
+  + "standalone status stop-own-running-test test-programme vehicle");
+/** Collections that are gone whole. */
+const GONE = words("talent ugc-request ugc-strike");
+/** Keys that are gone and held nothing anything reads. */
+const KEYS: Record<string, string> = { profile: "cameBy" };
+
+type Path = (string | number)[];
+type Held = Record<string | number, unknown>;
+const isHeld = (v: unknown): v is Held =>
+  v !== null && typeof v === "object";
+
+/** The first removed value at or under `v`, as a path, or null. */
+function removed(v: unknown, at: Path): Path | null {
+  if (typeof v === "string") return VALUES.has(v) ? at : null;
+  if (!isHeld(v)) return null;
+  for (const [k, x] of Object.entries(v)) {
+    const hit = removed(x, [...at, Array.isArray(v) ? Number(k) : k]);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/** `v` with every departed seat stood in for, to check the rest. */
+function seated(v: unknown): unknown {
+  if (typeof v === "string") {
+    return SEATS.has(v) ? MarketingAgentId.enum["account-manager"] : v;
+  }
+  if (Array.isArray(v)) return v.map(seated);
+  return isHeld(v) ? Object.fromEntries(Object.entries(v)
+    .map(([k, x]) => [k, seated(x)])) : v;
+}
+
+/** Takes out the list entry that `path` leads to; false when the
+ * value is part of what the record is. */
+function cut(root: unknown, path: Path): boolean {
+  for (let i = path.length - 1; i >= 0; i--) {
+    const of = path.slice(0, i).reduce<unknown>(
+      (v, k) => (v as Held)[k], root);
+    if (Array.isArray(of)) { of.splice(Number(path[i]), 1); return true; }
+  }
+  return false;
+}
+
+/** Whether a record holds anything that has been removed. */
+export function marketingHoldsRemoved(record: unknown): boolean {
+  return removed(record, []) !== null
+    || assumedChain("document", record)
+    || JSON.stringify(seated(record)) !== JSON.stringify(record);
+}
+
+/** How a stored record is read today: as `record`, or not at all. */
+export type MarketingRetiredRead =
+  { record: unknown } | { hidden: true };
+
+function without(collection: string, record: unknown): unknown {
+  const key = KEYS[collection];
+  if (!key || !isHeld(record) || !Object.hasOwn(record, key)) {
+    return record;
+  }
+  const { [key]: _, ...rest } = record;
+  return rest;
+}
+
+/** A disclosure chain that could say a hop was assumed. The record is
+ * not read: a chain with that hop dropped would tell something else. */
+function assumedChain(collection: string, record: unknown): boolean {
+  if (collection !== "document" || !isHeld(record)) return false;
+  const body = record["body"] as Held | undefined;
+  const hops = (body?.["chain"] as Held | undefined)?.["hops"];
+  return Array.isArray(hops)
+    && hops.some((h) => isHeld(h) && h["howKnown"] === "assumed");
+}
+
+export function marketingReadRetired(collection: string,
+  stored: unknown): MarketingRetiredRead {
+  if (GONE.has(collection) || assumedChain(collection, stored)) {
+    return { hidden: true };
+  }
+  const record = without(collection, stored);
+  if (!Object.hasOwn(MARKETING_COLLECTIONS, collection)
+    || removed(record, []) === null) {
+    return { record };
+  }
+  const { schema } = MARKETING_COLLECTIONS[
+    collection as MarketingCollection];
+  if (schema.safeParse(record).success) return { record };
+  const now = structuredClone(record);
+  for (let turn = 0; turn < 100; turn++) {
+    const r = schema.safeParse(seated(now));
+    if (r.success) return { record: now };
+    const hit = r.error.issues.map((i) => {
+      const at = i.path as Path;
+      return removed(at.reduce<unknown>(
+        (v, k) => (v as Held | undefined)?.[k], now), at);
+    }).find((p) => p !== null);
+    if (!hit || !cut(now, hit)) break;
+  }
+  return { hidden: true };
+}

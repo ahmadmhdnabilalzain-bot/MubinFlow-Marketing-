@@ -751,7 +751,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "copy-deliverable",
-    name: "Written content: captions, ads, articles, emails",
+    name: "Written content: captions, ads, articles",
     stage: "production",
     producer: "copywriter",
     inProduct: true,

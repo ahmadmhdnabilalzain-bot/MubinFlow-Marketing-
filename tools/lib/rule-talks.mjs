@@ -16,7 +16,7 @@ const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
 async function word(o, seat, task) {
   const a = await o.ask({ channel: 'rule-read',
     system: `Talk. You are the ${seat} of a UAE marketing agency. `
-      + 'Answer one JSON object: {"words":"<one or two plain sentences>"}.',
+      + 'Answer one JSON object: {"words":"<said in full>"}.',
     task, files: [] });
   return jsonOf(a.text, `the ${seat} words`).words;
 }

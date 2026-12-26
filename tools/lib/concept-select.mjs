@@ -62,7 +62,7 @@ export function rankTask(cards, t, sheetText) {
   return `${sheetText}\n\n## The cards\n${rows.join('\n\n')}\n\nScore `
     + `each card 1 to 5 on: ${RUBRIC.map(([k, w]) => `${k} (${w})`)
       .join('; ')}. Answer JSON only: {"scores": {"<letter>": {${
-      RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "one line"}}, `
+      RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "in full"}}, `
     + '"pairs": [{"a": "A", "b": "B", "same": false, "why": "..."}]}. '
     + '"pairs" holds every pair of cards once: "same" is true when both '
     + 'put the same subject in the same arrangement on the first screen.';

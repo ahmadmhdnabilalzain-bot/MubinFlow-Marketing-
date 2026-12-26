@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
 import {
   MarketingLooseMeasure,
+  marketingKnownAsked,
   MarketingPercent,
   marketingProse,
   marketingSection,
@@ -80,7 +81,8 @@ const Idea = z.strictObject({
   end: IsoDate,
   channels: marketingTextList(120),
   kpi: text(1, 120),
-  baseline: MarketingLooseMeasure,
+  baseline: marketingKnownAsked(
+    z.strictObject({ value: z.number(), unit: text(1, 40) })),
 }).superRefine((i, ctx) => {
   if (i.end < i.start) {
     ctx.addIssue({ code: "custom", path: ["end"],

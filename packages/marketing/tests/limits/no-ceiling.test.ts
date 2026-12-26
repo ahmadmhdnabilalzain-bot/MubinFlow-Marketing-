@@ -84,11 +84,6 @@ const LENGTH_ROWS: [string, string[]][] = [
   ]],
   ["an aim in the schema, not a ceiling: the runaway guard is the max", [
     "packages/contract/src/marketing-consult.ts:MARKETING_TALK_TURN_CHARS",
-    "packages/contract/src/marketing-meeting.ts:"
-      + "MARKETING_MEETING_AGENDA_CHARS",
-    "packages/contract/src/marketing-meeting.ts:MARKETING_MEETING_TEXT_CHARS",
-    "packages/contract/src/marketing-meeting.ts:MARKETING_MEETING_IDEA_CHARS",
-    "packages/contract/src/marketing-lesson.ts:MARKETING_LESSON_RULE_CHARS",
   ]],
   ["what is shown to a model or a cost estimate, the record is whole", [
     "packages/marketing/src/marketing/services/concept-pick.ts:MAX_LINES",

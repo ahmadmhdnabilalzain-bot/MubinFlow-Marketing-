@@ -65,9 +65,7 @@ export const FAMILY_RULE = [
   "lists; a feature of one product is never credited to the family; each",
   "hero note names its product; the first screen names every coming-soon",
   'product or shows "+N coming soon". Shape: every `layout` item is one',
-  "short line of at most 80 characters, so list sections, never prose;",
-  "`centralIdea` is at most 300 characters. A model that breaks a limit",
-  "is dropped; with the whole brief to carry, write less per item.",
+  "section; `centralIdea` is said in full.",
   "Code refuses a sentence that frames a thing as minor, even to deny",
   "it: never put just, only, merely or simply before a or an (not even",
   'after "not"), and no size adjective (small, simple, basic) before a',
@@ -147,7 +145,7 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
   kept: MarketingBrandKept) => [
   packet(i, kept), "",
   "Round 1, brainstorm. Answer as JSON with four keys;",
-  "three are paragraphs of at most 300 characters (a hard limit):",
+  "three are paragraphs, each in full:",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
   'this client\'s site attractive, "extraValue": what extra value we',
@@ -222,8 +220,8 @@ export function reviewPrompt(i: MarketingCouncilInput,
     "ones as a set: whole designs that differ from each other, bold,",
     "right for the client, totally different (no two share a statement,",
     "idea or belief), no screen in more than two. Answer",
-    `{"backs": [${backs} labels], "comment": a paragraph of at most`,
-    "80 words}."].join("\n");
+    `{"backs": [${backs} labels], "comment": in full: what, where,`,
+    "what it must become}."].join("\n");
 }
 
 const hidden = (shown: { label: string; draft: MarketingCouncilDraft }[]) =>

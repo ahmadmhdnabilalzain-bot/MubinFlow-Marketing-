@@ -1,0 +1,13 @@
+Approval of a plan that held a guess, run 2026-12-26 on the real plan
+service (in-memory store, test payment provider, no model):
+before settle stored {"ok":true,"version":4}
+before settle settle {"ok":false,"code":"hash-changed","message":"budget-alloc
+ation changed after it was shown"}
+before settle approve again {"ok":false,"code":"period-already-charged","messa
+ge":"this period's plan is already charged or being charged; ask for a top-up"
+}
+after settle stored {"ok":true,"version":4}
+after settle settle {"ok":false,"code":"hash-changed","message":"budget-alloca
+tion changed after it was shown"}
+after settle approve again {"ok":false,"code":"period-already-charged","messag
+e":"this period's plan is already charged or being charged; ask for a top-up"}

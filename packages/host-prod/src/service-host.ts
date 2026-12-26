@@ -12,7 +12,6 @@ import {
 import type { ProdHost } from "./build";
 import { opened } from "./open-client";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
-import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
 import { lockedOut, readBlocked, walkBlocked } from "./stopped";
@@ -46,8 +45,6 @@ export function serviceHost(h: ProdHost, site = h.launch):
           .talkTurns(r.client);
         return { ok: false, message: stuck };
       }
-      // an answer that replaced an assumed fact reopens what rests on it
-      await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
       const w = await o.runClient({ client: r.client, period: r.period });
       return w.ok ? { ok: true, walk: w.walk }

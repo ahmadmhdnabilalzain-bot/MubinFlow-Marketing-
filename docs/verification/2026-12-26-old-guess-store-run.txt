@@ -1,0 +1,20 @@
+A store written before a guessed client fact was refused. Run on
+2026-12-26: the code of 3380b90378~1 wrote two clients' briefs into a file
+store (one with a guessed monthly media budget), then that folder was
+opened again. No model was called. The database store is covered by
+packages/host-pg/tests/old-guess.test.ts, not by this run.
+
+Opened by the code before this change:
+  OPEN FAILED: store/demo-bakery.jsonl line 2: does not play again (the
+  stored client-brief holds a guess at budget.mediaMonthly ...)
+
+Opened by this change:
+  store opens: ok
+  demo-bakery records: 1
+    mediaMonthly: {"notKnown":"client demo-bakery, order C-0001-J001: the
+    figure stored at budget.mediaMonthly was a guess and is not read",
+    "askedOf":"the client"}
+    question: What is your own figure for: Monthly media budget?
+    waits: paid-media-plan, campaign-build, budget-allocation
+  demo-clinic records: 1  mediaMonthly: "25000.00"  question: none
+  journal untouched: true

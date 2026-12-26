@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
-import { MarketingOwner, MarketingRef } from "./marketing-fields";
+import { MarketingOwner, MarketingRef, marketingWhole }
+  from "./marketing-fields";
 import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { marketingSeatsAbove } from "./marketing-seats";
@@ -33,7 +34,7 @@ const Review = z.strictObject({
   by: MarketingAgentId,
   verdict: MarketingVerdict,
   date: IsoDate,
-  note: text(1, 500).optional(),
+  note: marketingWhole().optional(),
   /** The points this review raises; the verdict follows from them. */
   points: z.array(MarketingPoint).optional(),
   /** How it closed its own earlier blocking points. */
@@ -113,14 +114,15 @@ export const MarketingEnvelope = z.strictObject({
    * answers; a second or later version of a grade, sound or composite
    * pass names at least one, and no other document has the field. */
   fixes: z.array(Fix).min(1).optional(),
-  /** The brief fields that carry an assumed value (not the client's)
-   * and that this document rests on. A provisional document is never
-   * client-approved or released as final; the host re-opens it when an
-   * assumption is confirmed or replaced. */
+  /** The open values this document rests on. A provisional document is
+   * never client-approved or released as final; the host re-opens it
+   * when a value is settled. */
   provisional: z.array(z.strictObject({
     field: text(1, 120),
-    basis: text(1, 300),
-  })).min(1).optional(),
+    basis: marketingWhole(),
+    /** The agent whose work produces the value. */
+    owner: MarketingAgentId,
+  })).min(1).optional().describe("our open values; client facts are asked"),
   /** The conditions of the route or the brief that the maker found
    * true and acted on, each as a sentence. Not an open item and not a
    * hand-off: it records what the document assumes of the case. */

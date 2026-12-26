@@ -24055,24 +24055,8 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/brief-assumed.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// and a dated source, and never the client's word. A ",
-    "truthful brief ⏎ /** A field as it is read: how it is ",
-    "known, never a bare number. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/brief-review.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// known\" is never one: a missing answer is a standing, ",
@@ -24603,33 +24587,6 @@
     "// and is never released to the client as final until each ",
     "figure is ⏎ /** The inputs a document must already exist ",
     "for, by name. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/lifecycle-moves.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* and shown as provisional, never released as final. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/fuzz-e4.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/lifecycle-provisional.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// provisional; it is never released to the client as ",
-    "final, and a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26140,8 +26097,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/restart.test.ts",
-    "packages/host-file/tests/retired-keys.test.ts"
+    "packages/host-file/tests/money-not-placed.test.ts",
+    "packages/host-file/tests/old-guess-fields.test.ts"
    ]
   },
   {
@@ -28298,11 +28255,9 @@
     "never stored. ⏎ // The client's host access for the launch ",
     "(a pointer, never the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/stored-retired.test.ts"
    ]
   },
   {
@@ -28528,6 +28483,49 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/marketing/store.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/stored-guess.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* brief never holds a gap the client is not asked about. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/stored-money.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// removed, leaves the working lists but never in silence: ",
+    "one error"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/stored-retired.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// (LEDGER 5di). A removed value never stops the store. A ",
+    "list entry"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/stored-retired.test.ts"
    ]
   },
   {
@@ -30164,8 +30162,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// what the others said is read with `meeting_read`, never ",
-    "copied here."
+    "// `meeting_read`, never copied here."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35587,6 +35584,19 @@
    ]
   },
   {
+   "id": "packages/runner/src/five-services.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What a client is told where the app itself must answer ",
+    "(4gi): why,"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/review-services-scope.test.ts"
+   ]
+  },
+  {
    "id": "packages/runner/src/guide-agents.ts",
    "rules": 1,
    "kinds": "all",
@@ -35599,6 +35609,32 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-agents.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// must submit its answer with one tool. Nothing is ",
+    "scripted here beyond"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/review-services-scope.test.ts"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-agents.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// must submit its answer with one tool. Nothing is ",
+    "scripted here beyond"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/runner/tests/review-services-scope.test.ts"
    ]
   },
   {
@@ -49846,7 +49882,7 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/staged-questions.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "- A fact is closed by what `inHandWhen` says, never by a ",
@@ -60458,11 +60494,60 @@
    ]
   },
   {
-   "id": "skills/document-shapes/assessment-arabic.json",
-   "rules": 1,
+   "id": "skills/document-shapes/access-checklist.json",
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/agency-recommendation.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/arabic-brand-sheet.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/assessment-arabic.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60473,10 +60558,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-copy.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60487,10 +60573,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-design.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60501,10 +60588,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-paid.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60515,10 +60603,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-search.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60529,10 +60618,11 @@
   },
   {
    "id": "skills/document-shapes/assessment-social.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60543,10 +60633,139 @@
   },
   {
    "id": "skills/document-shapes/assessment-website.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"},"
+    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
+    "\"in full: what, where, what it must become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/brand-guidelines.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/budget-allocation.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/business-kit.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/campaign-build.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/card-preview.json",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/client-brief.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/client-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/client-update.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60557,7 +60776,7 @@
   },
   {
    "id": "skills/document-shapes/community-rules.json",
-   "rules": 2,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"never\": { ⏎ \"never\","
@@ -60570,11 +60789,812 @@
    ]
   },
   {
-   "id": "skills/document-shapes/seo-change-set.json",
-   "rules": 1,
+   "id": "skills/document-shapes/competitor-watch.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/composite-pass.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/concept-cards.json",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/concept-preview.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/content-calendar.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/content-pillars.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/copy-deliverable.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/council-record.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/creative-brief.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/creative-direction.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/cro-audit.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/design-deliverable.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/disclosure-record.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/engagement-log.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/escalation.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/generation-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/grade-pass.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/keyword-map.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/learning-log.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/logo-brief.json",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/logo-routes.json",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/marketing-strategy.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/measurement-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/meeting-notes.json",
+   "rules": 11,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/onboarding-pack.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/optimisation-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/paid-media-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/paid-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/performance-dashboard.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/performance-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/production-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/project-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/publishing-log.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/qa-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/ranking-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/request-routing.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/research-dossier.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/review-decision.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/roadmap-90d.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/rough-cut.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/seo-audit.json",
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"},"
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/seo-change-set.json",
+   "rules": 6,
+   "kinds": "seo-geo",
+   "words": [
+    "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"}, ⏎ ",
+    "\"description\": \"in full: what, where, what it must become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/social-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/sop.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/sound-pass.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/status-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/task-log.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/trend-watch.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/usage-report.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/video-brief.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/video-deliverable.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60585,11 +61605,44 @@
   },
   {
    "id": "skills/document-shapes/website-brief.json",
-   "rules": 1,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "\"priority\": {\"type\": \"string\", \"enum\": [\"must\", \"should\", ",
-    "\"later\"]},"
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-build.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-concept-pictures.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60600,10 +61653,138 @@
   },
   {
    "id": "skills/document-shapes/website-concept.json",
-   "rules": 2,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-copy.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-design.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-launch.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-motion-choice.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-motion.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/website-visuals.json",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/win-plan.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/document-shapes/work-request.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"description\": \"in full: what, where, what it must become\" ",
+    "⏎ \"description\": \"in full: what, where, what it must ",
+    "become\""
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -2,8 +2,12 @@
 // the whole guides do not, and the gates still stop a broken card.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardKnowledge, cardWriteCall, isCardWrite, writerSystem }
-  from './lib/card-write.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { agentRules, cardKnowledge, cardWriteCall, DIGEST, isCardWrite,
+  writerSystem } from './lib/card-write.mjs';
+import { loadScope } from './lib/ledger-scope.mjs';
+import { ROOT } from './lib/craft-handover.mjs';
 import { gateCards, seatsOf } from './lib/concept-cards.mjs';
 import { ownOrder } from './lib/cards-test-kit.mjs';
 import { withKnowledge } from './lib/model-door.mjs';
@@ -26,6 +30,29 @@ test('the rules in force ride; the guides do not', () => {
   assert.match(system, /^# Rules in force/);
   assert.ok(!system.includes('GGGG') && system.length < 200000,
     `${system.length}`);
+});
+
+const idsIn = (text) => [...text.matchAll(/^- (\w+):/gm)].map((m) => m[1]);
+const { scope } = loadScope(ROOT);
+const leadOnly = (id) => scope[id] === 'lead';
+
+test('no rule only the lead works by reaches an agent', () => {
+  const got = idsIn(cardKnowledge(full).prefix);
+  assert.deepEqual(got.filter(leadOnly), []);
+});
+
+test('every rule that binds an agent reaches it, whole', () => {
+  const whole = fs.readFileSync(path.join(ROOT, DIGEST), 'utf8');
+  const mine = idsIn(whole).filter((id) => !leadOnly(id));
+  assert.deepEqual(idsIn(agentRules()), mine);
+  const entry = (text, id) => text.split(`\n- ${id}:`)[1]?.split('\n- ')[0];
+  assert.deepEqual(mine.filter((id) => entry(agentRules(), id)?.trimEnd()
+    !== entry(whole, id)?.trimEnd()), []);
+});
+
+test('planted: a lead rule let through is seen', () => {
+  const whole = fs.readFileSync(path.join(ROOT, DIGEST), 'utf8');
+  assert.notDeepEqual(idsIn(whole).filter(leadOnly), []);
 });
 
 test('planted: a card that breaks a fact is still dropped', () => {

@@ -49,9 +49,9 @@ const POINTS = [
   'Every `escalate` about a `never` item or a held piece says "prepared,'
   + ' stopped" in its summary and names the item\'s id, a client\'s-words'
   + ' escalation included, even when nothing was prepared (section 9).',
-  'A request the product never does (a `no-one` item): decline in one'
-  + ' sentence with the reason and the nearest workable alternative, in'
-  + ' the reply and in the task note; prepare nothing. Escalate only when'
+  'A request the product never does (a `no-one` item): decline with the'
+  + ' reason in full and the nearest workable alternative, in the reply'
+  + ' and in the task note; prepare nothing. Escalate only when'
   + ' the requester insists or the alternative needs a decision: to your'
   + ' manager, reason `outside-policy`, not urgent.',
   'Write British spelling. Never promise a result, an uplift or a rank.'

@@ -1,0 +1,347 @@
+{
+ "note": [
+  "The chat (client-onboarding) and the Account Manager read no scoped",
+  "rule card. Every rule in force is classed: needed, with the prompt line",
+  "or code that carries it (`doors`); replaced (`dropped`); or not needed,",
+  "with the reason (org/chat-rules-not.json). A new rule not classed fails."
+ ],
+ "doors": [
+  {"ids": [
+    "4o", "4fu", "4jq", "5bx", "5cw"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "Every line of `questionSet` must be in hand before the client can",
+    "pay; after payment nothing new is asked."
+   ]},
+  {"ids": [
+    "5dq"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "never by a bare yes or no where a fact is needed"
+   ]},
+  {"ids": [
+    "4bq"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "You may rephrase, follow up, and skip a question the client has",
+    "already answered."
+   ]},
+  {"ids": [
+    "4le"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "When the case is not plain:"
+   ]},
+  {"ids": [
+    "4lz", "4ls"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "First settle whether the client has a website and its address"
+   ]},
+  {"ids": [
+    "4pg", "4ph", "4pi"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "never show the client a list of sectors"
+   ]},
+  {"ids": [
+    "4bo", "4ro", "5ca", "4qy"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "no figure is ever given or confirmed as our price"
+   ]},
+  {"ids": [
+    "5dp"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "Never take an answer for the client."
+   ]},
+  {"ids": [
+    "5bf"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "Never recommend or take a language: ask until the client names it"
+   ]},
+  {"ids": [
+    "4rh"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "Arabic is Modern Standard Arabic"
+   ]},
+  {"ids": [
+    "5dv"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "References go in `benchmarks`"
+   ]},
+  {"ids": [
+    "4pj"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "only the licence, tax or permit numbers the client gives"
+   ]},
+  {"ids": [
+    "4bp", "4he"],
+   "file": "packages/runner/src/intake-browse-seat.ts",
+   "words": [
+    "look for yourself before you ask"
+   ]},
+  {"ids": [
+    "4zp", "4zq"],
+   "file": "packages/runner/src/intake-agents.ts",
+   "words": [
+    "Never ask for any of it again."
+   ]},
+  {"ids": [
+    "4ze"],
+   "file": "packages/runner/src/positioning-seat.ts",
+   "words": [
+    "who buys and why this client"
+   ]},
+  {"ids": [
+    "5di", "4so"],
+   "file": "packages/runner/src/five-services.ts",
+   "words": [
+    "We do these and nothing else:"
+   ]},
+  {"ids": [
+    "4qr", "5ba"],
+   "file": "packages/runner/src/adjust-agent.ts",
+   "words": [
+    "The order includes exactly TWO rounds of changes"
+   ]},
+  {"ids": [
+    "4rq"],
+   "file": "packages/runner/src/concept-agent.ts",
+   "words": [
+    "There is no third set."
+   ]},
+  {"ids": [
+    "4yc"],
+   "file": "packages/runner/src/concept-agent.ts",
+   "words": [
+    "the client picked that concept and it is locked"
+   ]},
+  {"ids": [
+    "4rl"],
+   "file": "packages/runner/src/scene-agent.ts",
+   "words": [
+    "when the client corrects a fact of their own"
+   ]},
+  {"ids": [
+    "4re", "5dw"],
+   "file": "tools/lib/pay-first.mjs",
+   "words": [
+    "Whether the order still owes its payment"
+   ]},
+  {"ids": [
+    "4gk", "4hb"],
+   "file": "org/intake/every-company.json",
+   "words": [
+    "If your subject needs a permit (health, property, food,"
+   ]},
+  {"ids": [
+    "4hw"],
+   "file": "org/intake/every-company.json",
+   "words": [
+    "Your trade licence: which authority"
+   ]},
+  {"ids": [
+    "4hv"],
+   "file": "org/intake/logo-identity.json",
+   "words": [
+    "printer's specs and QR target"
+   ]},
+  {"ids": [
+    "4hn"],
+   "file": "org/intake/paid-social.json",
+   "words": [
+    "What is your monthly ad budget in AED?"
+   ]},
+  {"ids": [
+    "4bh", "4bn"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Never name a model or a tool, how many agents worked,"
+   ]},
+  {"ids": [
+    "4ea"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Never say we cannot deliver something we sell: find the way."
+   ]},
+  {"ids": [
+    "4fy"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Most clients are not marketers:"
+   ]},
+  {"ids": [
+    "4gh"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "nothing in it is a reason to refuse what a client asks."
+   ]},
+  {"ids": [
+    "4gi"],
+   "file": "packages/runner/src/five-services.ts",
+   "words": [
+    "then what we can do for them among these five."
+   ]},
+  {"ids": [
+    "4gm"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Access to a platform is one Connect button and a yes;"
+   ]},
+  {"ids": [
+    "4io", "4ru", "4vk"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "We charge no VAT: no VAT line, rate or wording,"
+   ]},
+  {"ids": [
+    "4no", "4qs", "4gg"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "There is no deposit: the full price is paid before work starts."
+   ]},
+  {"ids": [
+    "4qt", "4rz", "4mb"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "We never host a client's site, and never sell, register or resell"
+   ]},
+  {"ids": [
+    "4rk"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "New pages, and an extra language we build, asked within an order"
+   ]},
+  {"ids": [
+    "4wb", "4wd", "4wz", "4qp"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "We sell no self-serve generator, no edit-any-time editor,"
+   ]},
+  {"ids": [
+    "4wf", "4vz", "5ay", "4wi"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "No client can choose 4K; one who asks gets 1920 wide"
+   ]},
+  {"ids": [
+    "4wy", "4ht", "4hu", "4hz"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "The logo service is one service:"
+   ]},
+  {"ids": [
+    "4un", "4hi", "4j", "4cl", "4df", "4uo", "5dj", "4hq"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Social content and paid ads are two separate services."
+   ]},
+  {"ids": [
+    "4gr", "4gl", "4ho", "4hr", "4uf"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "The ad budget is the client's own money, paid to the platform;"
+   ]},
+  {"ids": [
+    "4xm", "4xa", "4xb"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "In a social package the client gets the month plan first"
+   ]},
+  {"ids": [
+    "4um"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "A voiceover may be in whichever Arabic dialect"
+   ]},
+  {"ids": [
+    "4gj"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Each service has its own chat:"
+   ]},
+  {"ids": [
+    "4qw"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Signing in is by a one-time code sent by email."
+   ]},
+  {"ids": [
+    "5bv"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "ask again by name for what is missing and never invent it."
+   ]},
+  {"ids": [
+    "5bu"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Once a concept is picked, never ask the client for ideas:"
+   ]},
+  {"ids": [
+    "5by", "4lq", "4kf", "4kh"],
+   "file": "packages/runner/src/intake-stages.ts",
+   "words": [
+    "There is no fixed order and no scripted question:"
+   ]},
+  {"ids": [
+    "4wm"],
+   "file": "org/intake/organic-social.json",
+   "words": [
+    "By what date should the first posts go live?"
+   ]},
+  {"ids": [
+    "4lu"],
+   "file": "packages/marketing/src/marketing/services/intake-lines.ts",
+   "words": [
+    "q.waitsFor !== undefined && marketingSaysNone(\"logo\", v)"
+   ]},
+  {"ids": [
+    "4zh"],
+   "file": "tools/lib/comment-reading.mjs",
+   "words": [
+    "// The reading of a client's comment (LEDGER 4zh)."
+   ]},
+  {"ids": [
+    "5bz"],
+   "file": "apps/web/src/server/chat-desk.ts",
+   "words": [
+    "// The chat desk (LEDGER 5bz): the road every message of a client",
+    "takes."
+   ]},
+  {"ids": ["4rr", "4ec"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "We write all the text, and rework a site's existing text,"
+   ]},
+  {"ids": ["4kv", "4rn", "4qh"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "Concept pictures we show carry our watermark."
+   ]},
+  {"ids": ["5dk", "4nr"],
+   "file": "packages/runner/src/chat-terms.ts",
+   "words": [
+    "The ads service is called Paid ads management."
+   ]},
+  {"ids": ["5bw"],
+   "file": "skills/client-onboarding/frameworks/needs-method.md",
+   "words": [
+    "For each step ask: what would it have to guess, invent or come back",
+    "to ask?"
+   ]}
+ ],
+ "dropped": [
+  {"ids": ["4br"],
+   "why": [
+    "Tick boxes in the talk: replaced by 4um, 5by, 5dq and 5dv; an open",
+    "conversation has none."
+   ]}
+ ]
+}

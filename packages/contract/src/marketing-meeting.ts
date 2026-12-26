@@ -8,7 +8,7 @@ import { z } from "zod";
 import { MarketingUsedRows } from "./marketing-used";
 import { IsoDate, Timestamp, text } from "./primitives";
 import {
-  MarketingOwner, MarketingPeriod, MarketingRef, marketingProse,
+  MarketingOwner, MarketingPeriod, MarketingRef, marketingWhole,
 } from "./marketing-fields";
 import { MarketingId } from "./marketing-id";
 import { MarketingAgentId } from "./marketing-org";
@@ -31,21 +31,17 @@ export const MARKETING_MEETING_CHAIRS: Record<MarketingMeetingKind,
 };
 
 /** The most characters of an agenda, a contribution and an idea. */
-export const MARKETING_MEETING_AGENDA_CHARS = 600;
-export const MARKETING_MEETING_TEXT_CHARS = 800;
-export const MARKETING_MEETING_IDEA_CHARS = 160;
 
 const client = text(1, 120);
 const meeting = MarketingId;
 
-/** The chair calls a meeting: who, about what, for how many rounds. */
+/** The chair calls a meeting: who and about what. */
 export const MarketingMeetingCallInput = z.strictObject({
   client,
   kind: MarketingMeetingKind,
-  attendees: z.array(MarketingAgentId).min(2),
-  agenda: marketingProse(MARKETING_MEETING_AGENDA_CHARS),
+  attendees: z.array(MarketingAgentId).min(1),
+  agenda: marketingWhole(),
   refs: z.array(MarketingRef).default([]),
-  rounds: z.union([z.literal(1), z.literal(2)]),
 }).superRefine((v, ctx) => {
   if (new Set(v.attendees).size !== v.attendees.length) {
     ctx.addIssue({ code: "custom", path: ["attendees"],
@@ -60,8 +56,8 @@ export const MarketingMeetingContributeInput = z.strictObject({
   used: MarketingUsedRows,
   client,
   meeting,
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).optional(),
+  text: marketingWhole(),
+  ideas: z.array(marketingWhole()).optional(),
 });
 export type MarketingMeetingContributeInput =
   z.infer<typeof MarketingMeetingContributeInput>;
@@ -69,7 +65,7 @@ export type MarketingMeetingContributeInput =
 /** One action the meeting agrees: a task for its owner. */
 export const MarketingMeetingAction = z.strictObject({
   owner: MarketingOwner,
-  what: text(1, 300),
+  what: marketingWhole(),
   due: IsoDate,
   ref: MarketingRef.optional(),
 });
@@ -78,7 +74,7 @@ export type MarketingMeetingAction = z.infer<typeof MarketingMeetingAction>;
 /** One attendee who disagreed, and why. */
 export const MarketingMeetingDissent = z.strictObject({
   attendee: MarketingAgentId,
-  why: text(1, 300),
+  why: marketingWhole(),
 });
 export type MarketingMeetingDissent =
   z.infer<typeof MarketingMeetingDissent>;
@@ -89,8 +85,10 @@ export const MarketingMeetingCloseInput = z.strictObject({
   used: MarketingUsedRows,
   client,
   meeting,
-  decisions: z.array(text(1, 300)),
+  decisions: z.array(marketingWhole()),
   actions: z.array(MarketingMeetingAction),
+  /** Not yet confirmed: another round opens and nothing is closed. */
+  again: marketingWhole().optional(),
 });
 export type MarketingMeetingCloseInput =
   z.infer<typeof MarketingMeetingCloseInput>;
@@ -104,10 +102,10 @@ export type MarketingMeetingReadInput =
 
 /** What an attendee said in one round. */
 export const MarketingMeetingContribution = z.strictObject({
-  round: z.union([z.literal(1), z.literal(2)]),
+  round: z.number().int().min(1),
   by: MarketingAgentId,
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
+  text: marketingWhole(),
+  ideas: z.array(marketingWhole()),
   at: Timestamp,
 });
 export type MarketingMeetingContribution =
@@ -116,7 +114,7 @@ export type MarketingMeetingContribution =
 /** What the close left: the words, and the task of each action. */
 export const MarketingMeetingClosed = z.strictObject({
   at: Timestamp,
-  decisions: z.array(text(1, 300)),
+  decisions: z.array(marketingWhole()),
   actions: z.array(MarketingMeetingAction.extend({
     task: MarketingId.optional() })),
   dissent: z.array(MarketingMeetingDissent),
@@ -127,7 +125,7 @@ export type MarketingMeetingClosed = z.infer<typeof MarketingMeetingClosed>;
  * the decisions or recorded dissent. */
 export const MarketingMeetingProposed = z.strictObject({
   at: Timestamp,
-  decisions: z.array(text(1, 300)),
+  decisions: z.array(marketingWhole()),
   actions: z.array(MarketingMeetingAction),
 });
 export type MarketingMeetingProposed =
@@ -139,10 +137,13 @@ export const MarketingMeeting = z.strictObject({
   client: MarketingClientId,
   kind: MarketingMeetingKind,
   chair: MarketingAgentId,
-  attendees: z.array(MarketingAgentId).min(2),
-  agenda: marketingProse(MARKETING_MEETING_AGENDA_CHARS),
+  attendees: z.array(MarketingAgentId).min(1),
+  agenda: marketingWhole(),
   refs: z.array(MarketingRef),
-  rounds: z.union([z.literal(1), z.literal(2)]),
+  /** The rounds opened so far; the chair opens the next. */
+  rounds: z.number().int().min(1),
+  /** What the chair said was still open, one for each later round. */
+  again: z.array(marketingWhole()).optional(),
   period: MarketingPeriod,
   /** The task of the chair that called it. */
   calledIn: MarketingId,

@@ -12,15 +12,15 @@ export function fitTask(business, copy) {
     + `"${business}". The copy of the post reads: "${copy}".`,
   'Does the picture show that business and its subject (what it sells or '
     + 'does), as a customer of that business would expect to see it?',
-  'Answer with exactly two lines. Line 1: FIT: yes or FIT: no. '
-    + 'Line 2: REASON: one short sentence saying what the picture shows.']
+  'Answer in this form. Line 1: FIT: yes or FIT: no. '
+    + 'Line 2: REASON: what the picture shows, in full.']
     .join('\n');
 }
 
 /** { fits, reason } from the seat's answer; throws on any other shape. */
 export function parseFit(text) {
   const m = /^\s*FIT:\s*(yes|no)\b/im.exec(text);
-  const r = /^\s*REASON:\s*(.+)$/im.exec(text);
+  const r = /^\s*REASON:\s*([\s\S]+)$/im.exec(text);
   if (!m || !r) throw new Error(`picture fit: unreadable answer: ${text}`);
   return { fits: m[1].toLowerCase() === 'yes', reason: r[1].trim() };
 }

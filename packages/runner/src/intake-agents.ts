@@ -4,6 +4,7 @@
 // one short run of the agent's own file: it may open public pages, and
 // must submit its answer with one tool. Nothing is scripted here beyond
 // how the answer is handed back.
+import { chatTerms } from "./chat-terms";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -301,7 +302,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       i.takenOver ? "account-manager" : "client-onboarding",
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
-        fiveServicesRule(cfg.root)}${
+        fiveServicesRule(cfg.root)}\n${
+        chatTerms(cfg.root)}${
         i.browse ? `\n${BROWSE_RULES}` : ""}`,
       replyTool(s, extraProps(i)), Turn, first,
       i.browse ? browseTools(i.browse) : undefined);

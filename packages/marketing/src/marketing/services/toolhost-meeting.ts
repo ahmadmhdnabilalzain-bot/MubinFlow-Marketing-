@@ -71,7 +71,7 @@ function newMeeting(env: MarketingToolEnv, i: MarketingMeetingCallInput,
   return { id: marketingKeyedId("meeting", run.client, run.task.id,
     i.kind, i.agenda), client: run.client, kind: i.kind,
   chair: run.agent, attendees: i.attendees, agenda: i.agenda,
-  refs: i.refs, rounds: i.rounds, period: run.task.period,
+  refs: i.refs, rounds: 1, period: run.task.period,
   calledIn: run.task.id, calledAt: at, state: "open", contributions: [] };
 }
 
@@ -103,7 +103,7 @@ export async function marketingToolMeetingContribute(
       return marketingRefuse("already-decided", "you spoke in this round");
     }
     const next = { ...m, contributions: [...m.contributions, { round:
-      no as 1 | 2, by: run.agent, text: i.text, ideas: i.ideas ?? [],
+      no, by: run.agent, text: i.text, ideas: i.ideas ?? [],
       at: now.instant }] };
     const w = await tx.replace(run.client, "meeting", next, got.version);
     return w.ok ? marketingOk({ round: no })
@@ -124,14 +124,14 @@ function checkSpeaker(env: MarketingToolEnv, m: MarketingMeeting) {
     return marketingRefuse("not-your-document", "you are not an attendee");
   }
   if (step === MEETING_STEPS[1]) return 1;
-  if (step === MEETING_STEPS[2]) return 2;
+  if (step === MEETING_STEPS[2] && m.rounds > 1) return m.rounds;
   return marketingRefuse("not-your-task", "this is not your task for "
     + "a round of the meeting");
 }
 
 /** `meeting_read`: what the task's step may see of the meeting. A
- * round 1 task sees no one's words; a round 2 task sees round 1; the
- * closing task sees all. */
+ * round 1 task sees no one's words; a later round's task sees the
+ * rounds before it; the closing task sees all. */
 export async function marketingToolMeetingRead(env: MarketingToolEnv,
   i: MarketingMeetingReadInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
@@ -146,7 +146,7 @@ export async function marketingToolMeetingRead(env: MarketingToolEnv,
   if (!got.ok) return marketingToolNo("no-such-document", "no such meeting");
   const m = got.record;
   const upto = step === MEETING_STEPS[1] ? 0
-    : step === MEETING_STEPS[2] ? 1 : 2;
+    : step === MEETING_STEPS[2] ? m.rounds - 1 : m.rounds;
   return marketingOk({ output: { asData: true, notice: NOTICE,
     kind: m.kind, chair: m.chair, attendees: m.attendees,
     agenda: m.agenda, refs: m.refs, rounds: m.rounds, state: m.state,

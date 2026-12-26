@@ -17,7 +17,8 @@ const RULING: SessionTool = { name: "ruling", description: "Your ruling: "
 inputSchema: { type: "object", required: ["enough", "words"],
   properties: { enough: { type: "boolean" }, words: str } } };
 const HAVE: SessionTool = { name: "have", description: "Say whether you "
-  + "confirm the ruling, and what you now do or why not. Call once.",
+  + "confirm the ruling, and what you now do, or say exactly what is not "
+  + "clear yet. The ruling stands; you do not refuse it. Call once.",
 inputSchema: { type: "object", required: ["confirmed", "words"],
   properties: { confirmed: { type: "boolean" }, words: str } } };
 
@@ -40,7 +41,9 @@ export function runnerIntakeRuler(cfg: IntakeAgentsConfig,
       + "whether a client's draft brief is enough. You rule; your ruling "
       + "is final.", RULING, Ruling, talk(t)),
     have: (who, t) => ask(who, "A manager has ruled a talk of yours. The "
-      + "ruling is final. Say whether you confirm it, in your own words.",
+      + "ruling is final. Say in your own words what you now do, or say "
+      + "exactly what is not clear yet: `confirmed` false means only that, "
+      + "and the manager answers it.",
     HAVE, Have, talk(t)),
   };
 }
