@@ -74,3 +74,41 @@ describe("waiting messages", () => {
     expect(x.turns.filter((t) => t.from === "agent")).toHaveLength(1);
   });
 });
+
+describe("a message that keeps failing", () => {
+  it.each(["agent-refused", "store-failed"])(
+    "does not hold back the ones after it for ever (%s)", async (code) => {
+      const turns: DeskTurn[] = [];
+      const asked: string[] = [];
+      const answer = async (text: string) => {
+        asked.push(text);
+        if (text === "one") return { ok: false, code, message: "boom" };
+        turns.push({ from: "agent", text: `re ${text}` });
+        return { ok: true };
+      };
+      const engine: DeskEngine = { turns: async () => [...turns],
+        reply: async (_c, _s, text) => {
+          turns.push({ from: "client", text });
+          return answer(text);
+        },
+        resume: async () => answer("one"),
+        start: async () => ({ ok: true }),
+        upload: async () => ({ ok: true }),
+        oneByOne: () => true };
+      let now = START;
+      const desk = chatDesk({ records: memoryRecords(), engine, id: "w",
+        now: () => now, judge: async () => ({ check: false, more: true }),
+        team: async () => {} });
+      for (const [id, text] of [["m1", "one"], ["m2", "two"]] as const) {
+        await desk.post("demo", "website", { id, text });
+        await desk.run("demo", "website").catch(() => {});
+      }
+      for (let i = 0; i < 60; i += 1) {
+        now += 30 * 60_000;
+        await desk.sweep().catch(() => {});
+      }
+      expect(asked.filter((t) => t === "two")).toHaveLength(1);
+      // the failing one is still tried, not dropped
+      expect(asked.filter((t) => t === "one").length).toBeGreaterThan(8);
+    });
+});

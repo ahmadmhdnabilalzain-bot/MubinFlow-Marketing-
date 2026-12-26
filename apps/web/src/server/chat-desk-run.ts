@@ -20,6 +20,12 @@ const AGAIN = new Set(["agent-refused", "reply-out-of-step",
 const answered = (turns: DeskTurn[]) => turns.some((x) =>
   x.from === "agent" && !marketingIsHeldLine(x.text));
 
+/** The oldest message, those that keep failing behind the others. */
+const oldest = (open: Msg[]) => {
+  const rank = (m: Msg) => Math.floor((m.tries ?? 0) / TOLD_AFTER_FAILS);
+  return [...open].sort((a, b) => rank(a) - rank(b)).slice(0, 1);
+};
+
 /** Takes the waiting messages under a lease, or nothing. */
 async function claim(d: DeskDeps, client: string, service: string) {
   const base = (await d.engine.turns(client, service)).length;
@@ -37,8 +43,9 @@ async function claim(d: DeskDeps, client: string, service: string) {
       : [];
     // while the reply is not reviewed, one reply for one message
     const single = d.engine.oneByOne?.();
-    const next = held.length > 0 ? [...held, ...(single ? [] : more)]
-      : single || open[0]?.kind !== "reply"
+    const next = single ? oldest(open)
+      : held.length > 0 ? [...held, ...more]
+      : open[0]?.kind !== "reply"
       ? open.slice(0, 1) : open.filter((m) => m.kind === "reply");
     if (next.length === 0) return;
     const ids = new Set(next.map((m) => m.id));
@@ -135,8 +142,15 @@ async function finish(d: DeskDeps, client: string, service: string,
       && m.state === "waiting");
     const out = { ...t, fails, since, lease: null,
       nextTry: news && refused ? 0 : nextTryAt(fails, since, now),
-      said: refused ? t.said.map((m) => ids.has(m.id)
-        ? { ...m, unanswered: true } : m) : t.said };
+      said: t.said.map((m) => {
+        if (!ids.has(m.id)) return m;
+        const tries = (m.tries ?? 0) + 1;
+        // gone behind: others' replies must not pass for its answer
+        const behind = d.engine.oneByOne?.()
+          && tries % TOLD_AFTER_FAILS === 0;
+        return { ...m, tries,
+          ...(refused || behind ? { unanswered: true } : {}) };
+      }) };
     // a client that has had the held line hears no second one
     return tell && !held ? addLine(out, now, "failed") : out;
   });

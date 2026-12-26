@@ -28,6 +28,8 @@ export type Msg = { id: string; at: number; text: string;
   settled?: boolean; order?: string; secret?: boolean;
   /** Its turn was refused: the held line is not its answer. */
   unanswered?: boolean;
+  /** Turns for it that failed: one that keeps failing goes behind. */
+  tries?: number;
   /** Who wrote it, for the order chats' own gates. */
   by?: string;
   files?: { name: string; ref: string }[] | undefined };
