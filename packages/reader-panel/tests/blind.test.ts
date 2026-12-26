@@ -41,15 +41,17 @@ describe("blind reader", () => {
   });
   it("offers pictures through view_picture only when given", async () => {
     const seen: string[][] = [];
+    const shown: number[] = [];
     const s: ModelSession = { run: async (r) => {
       seen.push(r.tools.map((t) => t.name));
-      const v = await r.dispatch("view_picture", { n: 1 });
-      expect(v.images.length).toBe(1);
-      expect((await r.dispatch("view_picture", { n: 9 })).images).toEqual([]);
+      for (const n of [1, 9]) {
+        shown.push((await r.dispatch("view_picture", { n })).images.length);
+      }
       await r.dispatch("submit_check", { verdict: "clear", why: "ok" });
       return end;
     } };
     await go(s, ["/tmp/a.png"]);
+    expect(shown).toEqual([1, 0]);
     expect(seen[0]).toContain("view_picture");
   });
 });

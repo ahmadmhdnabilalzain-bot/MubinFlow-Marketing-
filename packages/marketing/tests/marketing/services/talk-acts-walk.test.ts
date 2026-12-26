@@ -42,10 +42,12 @@ describe("the acts table", () => {
   it("refuses a channel it does not list", async () => {
     const r = await m2aRig();
     const t = ruled("no-such-channel");
+    let asked: boolean | undefined;
     await r.ports.store.transaction(CLIENT, async (tx) => {
-      expect(await marketingActAsk(tx, t, AT, [])).toBe(false);
+      asked = await marketingActAsk(tx, t, AT, []);
       return { ok: true as const };
     });
+    expect(asked).toBe(false);
     expect(t.acted).toBeUndefined();
   });
 });
