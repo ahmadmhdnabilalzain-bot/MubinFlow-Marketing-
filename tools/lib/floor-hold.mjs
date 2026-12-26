@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
+import { barFor } from './sector-bar.mjs';
 import { judgeSeats, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
 
@@ -57,22 +58,36 @@ export function orderFileOf(a) {
 export const underOrder = (file, run) => (file
   ? withOrderFile(file, run) : run());
 
+/** Why the maker could not be asked from this verdict, or null. */
+function unfit(v) {
+  if (!v.jobNumber) return 'the verdict names no job';
+  if (!v.orderFile || !fs.existsSync(v.orderFile)) {
+    return 'the verdict names no order file that can be read '
+      + `(${v.orderFile ?? 'none'}); give --order <order.json>`;
+  }
+  let order;
+  try {
+    order = JSON.parse(fs.readFileSync(v.orderFile, 'utf8'));
+  } catch {
+    return `the order file ${v.orderFile} is not JSON`;
+  }
+  const bar = barFor(order);
+  return bar.ok ? null : bar.why;
+}
+
 /** The release of a held floor piece, from its verdict file: the words
  * are filed and the ruling is put to the maker once more. */
 export async function reopenFloor(out, words, seats) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
-  // asked before anything is filed: the maker is asked under this order
-  if (!v.orderFile || !fs.existsSync(v.orderFile)) {
-    throw new Error(`${out}: the verdict names no order file that can be `
-      + `read (${v.orderFile ?? 'none'}): judge the piece again with `
-      + '--order <order.json>');
-  }
+  // every check comes before anything is filed
+  const bad = unfit(v);
+  if (bad) throw new Error(`${out}: ${bad}: judge the piece again`);
   const freed = reopen(t, words);
-  shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
     '../../packages/engine/src/marketing/index.ts');
+  shelfOf(out).put(freed);
   const ask = () => marketingTalkTake(freed,
     seats ?? judgeSeats({ job: v.jobNumber }), new Date().toISOString(),
     shelfOf(out).put);

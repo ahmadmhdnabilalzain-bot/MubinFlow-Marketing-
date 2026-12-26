@@ -159,6 +159,15 @@ async function rubricStep(a, seat, judge) {
   return { fit, cd };
 }
 
+/** Writes the verdict with what a release needs of it (the job and the
+ * order), and files what its talk calls for. */
+export function fileVerdict(a, v, order) {
+  const filed = { ...v, jobNumber: a.job,
+    ...(order ? { orderFile: order } : {}) };
+  fs.writeFileSync(a.out, JSON.stringify(filed, null, 2) + '\n');
+  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+}
+
 export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
@@ -227,8 +236,7 @@ export async function main(argv) {
       ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
-  if (order) v.orderFile = order;
-  fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
+  fileVerdict(a, v, order);
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
     + `references, not seen ${v.notSeen.length}; summaries `
@@ -240,7 +248,6 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 
