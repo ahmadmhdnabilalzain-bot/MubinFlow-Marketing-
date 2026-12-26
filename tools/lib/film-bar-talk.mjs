@@ -46,7 +46,8 @@ async function work(a, points) {
   const shots = a.shots.map((s) => ({ ...s,
     takes: takesOf(dir, id, s.id) }));
   const change = await remade({ points, shots, recut: record.recut,
-    say: d.barSay });
+    say: d.barSay,
+    talk: record.talks?.findLast((t) => t.channel === 'film-bar') });
   if (!change.recut) return change;
   record.recut = change.recut;
   a.changed = true;
