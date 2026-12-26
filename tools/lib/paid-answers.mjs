@@ -135,7 +135,14 @@ function slot(s, dir, print) {
 function filed(s, dir, print, free, renew) {
   const { file, use } = slot(s, dir, print);
   if (!fs.existsSync(file)) return null;
-  const rec = read(file);
+  let rec;
+  try {
+    rec = read(file);
+  } catch (e) {
+    // a file that cannot be read is nothing on file: bought over
+    if (!(e instanceof SyntaxError)) throw e;
+    return null;
+  }
   const entry = entryOf(file, s.run, rec);
   if (rec.state === 'accepted') {
     use();

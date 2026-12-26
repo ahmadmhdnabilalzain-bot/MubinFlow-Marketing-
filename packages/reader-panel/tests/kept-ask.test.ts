@@ -19,7 +19,7 @@ const session = { run: async (r: any) => {
   return { reason: "finished", costMicros: 9 };
 } };
 const read = (step: string, pictures?: string[]) => command(() =>
-  withUsage({ job: "INT-panel", step, role: "r", root }, () => ask({
+  withUsage({ job: "INT-intake-demo", step, role: "r", root }, () => ask({
     session: session as never, model: "m",
     limits: { maxSeconds: 30 } as never,
     ...(pictures ? { pictures } : {}) }, "s", "f", "submit", Shape)));

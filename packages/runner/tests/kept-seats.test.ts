@@ -12,7 +12,7 @@ import { modelSorter } from "../src/sorter";
 const root = mkdtempSync(path.join(tmpdir(), "seats-"));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 const run = <T>(fn: () => Promise<T>) => command(() => withUsage(
-  { job: "INT-seats", step: "s", role: "r", root }, fn)) as Promise<T>;
+  { job: "INT-intake-demo", step: "s", role: "r", root }, fn)) as Promise<T>;
 process.env["MF_JOBS_ROOT"] = root;
 
 describe("a seat whose answer is kept", () => {
@@ -29,7 +29,7 @@ describe("a seat whose answer is kept", () => {
       perCall: [] };
     const read = runnerMailReader({ session, limits: { maxSeconds: 30,
       maxTurns: 2, maxCostMicros: 1000 } } as never, stats as never);
-    const mail = { mail: "hello", figures: [], job: "INT-seats",
+    const mail = { mail: "hello", figures: [], job: "INT-intake-demo",
       role: "account-manager", service: "website" };
     for (let n = 0; n < 2; n += 1) {
       expect(await run(() => read(mail))).toEqual({ ok: true, reason: "" });

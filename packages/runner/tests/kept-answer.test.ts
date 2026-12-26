@@ -1,6 +1,8 @@
 // An answer of a session with no tools is kept once its reader took it: a
 // run that died after that is not sold the same request again.
-import { mkdtempSync, rmSync } from "node:fs";
+import {
+  mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -79,6 +81,41 @@ describe("a kept answer", () => {
     for (let n = 0; n < 3; n += 1) {
       await run("e", () => keptAnswer(ask, pay("yes"), took));
     }
+    expect(paid).toBe(2);
+  });
+
+  const files = (d: string): string[] => readdirSync(d,
+    { withFileTypes: true }).flatMap((e) => e.isDirectory()
+    ? files(path.join(d, e.name)) : [path.join(d, e.name)]);
+
+  it("buys anew over a kept answer cut in half", async () => {
+    paid = 0;
+    const cut = { ...ask, prompt: "cut" };
+    await run("cut", () => keptAnswer(cut, pay("yes"), took));
+    for (const f of files(root).filter((x) => x.includes("answers"))) {
+      writeFileSync(f, readFileSync(f, "utf8").slice(0, 40));
+    }
+    await expect(run("cut", () => keptAnswer(cut, pay("yes"), took)))
+      .resolves.toBe("yes");
+  });
+
+  it("is bought once by two workers at once", async () => {
+    paid = 0;
+    const slow = async () => {
+      paid += 1;
+      await new Promise((r) => setTimeout(r, 50));
+      return "yes";
+    };
+    await Promise.all([1, 2].map(() => run("two",
+      () => keptAnswer({ ...ask, prompt: "two" }, slow, took))));
+    expect(paid).toBe(1);
+  });
+
+  it("is not kept where nothing says whose words these are", async () => {
+    paid = 0;
+    const nobody = { system: "s", prompt: "p" };
+    await run("nobody", () => keptAnswer(nobody, pay("one"), took));
+    await run("nobody", () => keptAnswer(nobody, pay("two"), took));
     expect(paid).toBe(2);
   });
 });
