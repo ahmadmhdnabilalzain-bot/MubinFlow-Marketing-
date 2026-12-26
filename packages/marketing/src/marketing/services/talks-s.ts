@@ -15,6 +15,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
+import { marketingNewBuild } from "./build-new";
 import { marketingKeyedId } from "./common";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
@@ -61,12 +62,17 @@ export type MarketingBuildMove =
 
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
   move: MarketingBuildMove, words: string, by: string,
-  stands?: boolean) => {
+  stands?: boolean, built?: string | null) => {
   // after "does not stand": the maker hands a change in, then the
-  // reviewer's pass of it is the act. No record of the site is kept
-  // between rounds, so that it differs is the reviewer's to see
+  // reviewer's pass is the act, only where a new build is filed and
+  // the pass names its content
   if (move !== "confirmed" && move !== "ruled" && marketingTalkDue(t)) {
     if (move === "made") return marketingTalkFile(t, words, i.now);
+    if (move === "passed" && (!built || !words.includes(built))) {
+      return { ok: false as const, unproven: true,
+        why: built ? `the pass does not name the new build ${built}`
+          : "no build with new content was filed after the ruling" };
+    }
     if (marketingTalkFiled(t) && (move === "passed" || move === "asked")) {
       return marketingTalkRead(t, i.reviewer, move === "passed", words,
         i.now);
@@ -118,6 +124,11 @@ export async function marketingBuildTalk(store: MarketingStore,
   const id = marketingBuildTalkId(i.client, i.job, i.round);
   const words = marketingSaid(said);
   const period = await marketingTalkPeriod(store, i.client, i.now);
+  const was = await store.get(i.client, "consult", id);
+  const ruled = was.ok && move === "passed" && marketingTalkDue(was.record)
+    ? was.record.turns.filter((x) => x.kind === "ruling").at(-1) : undefined;
+  const built = ruled
+    ? await marketingNewBuild(store, i.client, i.job, ruled.at) : null;
   return store.transaction(i.client, async (tx) => {
     const got = await tx.get(i.client, "consult", id);
     if (!got.ok) {
@@ -128,8 +139,14 @@ export async function marketingBuildTalk(store: MarketingStore,
         to: i.maker, question: words, jobNumber: i.job }, i.now));
       return made.ok ? marketingOk({}) : made;
     }
-    const m = next(got.record, i, move, words, by, stands);
-    if (!m.ok) return marketingOk({});
+    const m = next(got.record, i, move, words, by, stands, built);
+    if (!m.ok) {
+      return !("unproven" in m) || await marketingTalkHeldAlarm(
+        tx as unknown as MarketingStore, i.client, got.record,
+        `${m.why}; the order is held`, i.now)
+        ? marketingOk({}) : marketingRefuse("store-failed",
+          "nobody was told");
+    }
     // two askings and still no word on it: the account manager is told
     if (move === "unclear" && marketingTalkUnclear(m.talk, by)
       && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,

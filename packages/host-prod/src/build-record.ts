@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { buildHash } from "./build-hash";
 import { publishSite } from "./site-publish";
 
 export type Doc = { envelope: object; body: object };
@@ -29,7 +30,8 @@ function newestBuild(file: string) {
   const all = records.filter((r) => r.artifact === "website-build"
     && r.buildDir);
   const last = all.at(-1);
-  return last ? { n: all.length, stamp:
+  return last ? { n: all.length,
+    dir: path.resolve(path.dirname(file), last.buildDir!), stamp:
     `${all.length}|${last.buildDir}|${last.finished ?? ""}` } : null;
 }
 
@@ -48,6 +50,15 @@ function docOf(s: Sync, n: number): Doc | undefined {
   const kept = keptPath(s, n);
   return fs.existsSync(kept)
     ? JSON.parse(fs.readFileSync(kept, "utf8")) as Doc : s.doc;
+}
+
+/** The document with the hash of what was built, and no other. */
+function hashed(doc: Doc, dir: string): Doc {
+  const { contentHash: _was, ...body } =
+    doc.body as { contentHash?: unknown };
+  const contentHash = buildHash(dir);
+  return { envelope: doc.envelope,
+    body: contentHash === null ? body : { ...body, contentHash } };
 }
 
 /** Why the filing was refused; null once the document stands. */
@@ -76,7 +87,8 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
   if (String(seen.rows[0]?.value) === built.stamp
     && (!served || fs.existsSync(served))) return;
   const doc = docOf(s, built.n);
-  const refused = doc ? await saveOnce(h, s, doc) : null;
+  const refused = doc
+    ? await saveOnce(h, s, hashed(doc, built.dir)) : null;
   if (doc && refused) {
     // not marked done: the next pass files it again from this copy
     keepDoc(s, built.n, doc);

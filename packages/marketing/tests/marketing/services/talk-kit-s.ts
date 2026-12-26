@@ -5,6 +5,7 @@ import {
   marketingAdjustmentAsked, marketingAdjustmentMade,
   marketingAdjustmentReviewed,
   marketingAnswerSupport, marketingFileSupport, marketingOpenJob,
+  marketingSaveVersion,
   marketingTalkHold, MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
   type MarketingSupportDrafter,
 } from "../../../src/marketing";
@@ -89,7 +90,19 @@ export async function buildWorld() {
       "changes-asked", words);
     expect(a.ok, a.ok ? "" : a.message).toBe(true);
   };
-  return { r, env, k, made, ask };
+  let version = 40;
+  /** A further build of the site, filed as the runner files it. */
+  const build = async (contentHash?: string) => {
+    version += 1;
+    const doc = { client: CLIENT, jobNumber: job, envelope: { ...base,
+      client: CLIENT, version, status: "signed-off",
+      signOff: { by: "operations-manager", date: "2027-07-01" } },
+    body: { ...f["body"] as object,
+      ...contentHash === undefined ? {} : { contentHash } } };
+    const b = await marketingSaveVersion(env, maker, doc);
+    expect(b.ok, b.ok ? "" : b.message).toBe(true);
+  };
+  return { r, env, k, made, ask, build };
 }
 
 const byOpener = async (r: Rig, id: string, settled: boolean, n = 0) => {

@@ -9,10 +9,13 @@ import { marketingKeyedId } from "./common";
 import type { MarketingStore } from "../ports/store";
 import type { MarketingSupportDrafter } from "./support-answer";
 import {
-  marketingSupportHash, marketingSupportRead, type MarketingSupportWords,
+  marketingSupportPassedBy, marketingSupportRead,
+  type MarketingSupportWords,
 } from "./support-words";
 import { marketingSupportHeld } from "./support-reask";
-import { marketingSupportRuled } from "./support-ruled";
+import {
+  marketingSupportBanned, marketingSupportRuled,
+} from "./support-ruled";
 import {
   marketingTalkDue, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -36,15 +39,11 @@ function passedOf(t: MarketingTalk): MarketingSupportWords | null {
     const said = t.turns.filter((x) => x.kind === "answer" && x.by === t.to);
     return marketingSupportRead(said.at(-1)?.text ?? "");
   }
-  const banned = t.turns.slice(0, ruled)
-    .filter((x) => x.kind === "answer" && x.by === t.to)
-    .flatMap((x) => marketingSupportRead(x.text) ?? [])
-    .map(marketingSupportHash);
   const filed = t.turns.slice(ruled + 1)
     .filter((x) => x.kind === "event" && x.text.includes(PASSED)).at(-1);
   const w = filed && marketingSupportRead(
     filed.text.slice(filed.text.indexOf(PASSED) + PASSED.length));
-  return w && !banned.includes(marketingSupportHash(w)) ? w : null;
+  return w && !marketingSupportBanned(t, w) ? w : null;
 }
 
 /** The one record of what may go out, written once. */
@@ -59,8 +58,8 @@ async function record(env: { store: MarketingStore; now: () => string },
   const next: MarketingSupportReply = { id, entry: e.id, client: e.client,
     round: 9, seat: t.to, outcome: "answered",
     message: `reply-${e.id}-passed`, at: env.now(),
-    passed: { lang: e.lang, ...w, hash: marketingSupportHash(w),
-      by: t.asker, ...(owner ? { decision: `od-${e.id}` } : {}) } };
+    passed: marketingSupportPassedBy(w, e.lang, t.asker,
+      owner ? `od-${e.id}` : undefined) };
   const made = await env.store.create(e.client, "support-reply", next);
   return made.ok ? next : null;
 }
@@ -71,6 +70,11 @@ export async function marketingSupportRelease(env: { store: MarketingStore;
   now: () => string }, draft: MarketingSupportDrafter,
 e: MarketingSupportEntry, prior: readonly MarketingSupportReply[]):
 Promise<boolean> {
+  // a record whose message was not queued is queued now
+  for (const r of prior) {
+    if (r.passed && r.message && !await marketingSupportQueue(env, e,
+      r.message, { en: r.passed.en, ar: r.passed.ar })) return false;
+  }
   const t = await env.store.get(e.client, "consult",
     marketingKeyedId("talk-support", e.client, e.id));
   if (!t.ok) return t.code === "not-found";
@@ -78,7 +82,7 @@ Promise<boolean> {
   if (marketingTalkDue(t.record)) {
     return marketingSupportRuled(env, draft, e, prior, t.record, t.version);
   }
-  if (!prior.some((r) => r.waits || r.passed)
+  if (!prior.some((r) => r.waits || r.id.endsWith("/r9"))
     && t.record.stands !== false) return true;
   const w = passedOf(t.record);
   if (w === null) {

@@ -104,15 +104,14 @@ export async function marketingSendQueued(env: MarketingJobEnv,
   return marketingOk(out);
 }
 
-/** A support reply that was passed is sent only in the very words its
- * record holds, checked by their hash at the moment of sending. */
+/** A support reply is sent only in the very words a record passed,
+ * checked by their hash at the moment of sending. */
 async function asPassed(env: MarketingJobEnv, m: MarketingClientMessage) {
-  const entry = m.reason === "support-reply"
-    && /^reply-(.+)-passed$/.exec(m.id)?.[1];
-  if (!entry) return true;
-  const r = await env.store.get(m.client, "support-reply", `${entry}/r9`);
-  return r.ok && r.record.passed !== undefined
-    && marketingSupportHash(m.text) === r.record.passed.hash;
+  if (m.reason !== "support-reply") return true;
+  const hash = marketingSupportHash(m.text);
+  const r = await env.store.list(m.client, "support-reply",
+    (x) => x.message === m.id && x.passed?.hash === hash);
+  return r.ok && r.records.length > 0;
 }
 
 function fileSent(env: MarketingJobEnv, m: MarketingClientMessage):

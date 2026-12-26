@@ -51,21 +51,17 @@ describe("the build check's ruling", () => {
     expect((await read()).turns.some((t) => t.kind === "ruling"))
       .toBe(false);
   });
-  it("that does not stand is owed until a change is handed in and passed",
+  // what does act is in build-acted.test.ts
+  it("that does not stand is not acted on by words handed in and passed",
     async () => {
-      const { move, read, open } = await goneUp();
+      const { move, read } = await goneUp();
       const ruler = (await read()).ruler!;
       await move("ruled", "Show the price.", ruler, false);
       await move("confirmed", "I will add it.", I.maker);
       await move("confirmed", "I have it.", I.reviewer);
-      // the reviewer's pass alone, with nothing handed in, is no act
-      await move("passed", "It reads well.");
-      expect(marketingTalkDue(await read())).toBe(true);
       await move("made", "I added the price under the headline.");
-      expect(marketingTalkDue(await read())).toBe(true);
       await move("passed", "The price reads well now.");
-      expect(marketingTalkDue(await read())).toBe(false);
-      expect(await open()).toEqual([]);
+      expect(marketingTalkDue(await read())).toBe(true);
     });
 });
 

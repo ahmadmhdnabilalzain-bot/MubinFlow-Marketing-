@@ -63,5 +63,11 @@ describe("the newest build is saved and published once", () => {
     await w.sync();
     expect(saved).toEqual([1, 2]);
     expect(w.served()).toBe("v2");
+    // each filing carries the hash of what was built then
+    const hashes = docs.map((d) => (d as { record: {
+      body: { contentHash?: string } } }).record.body.contentHash);
+    expect(hashes).toEqual([expect.stringMatching(/^[0-9a-f]{64}$/),
+      expect.stringMatching(/^[0-9a-f]{64}$/)]);
+    expect(hashes[0]).not.toBe(hashes[1]);
   });
 });

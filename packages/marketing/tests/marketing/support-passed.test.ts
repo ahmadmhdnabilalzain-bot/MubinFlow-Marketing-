@@ -120,8 +120,9 @@ describe.each(["en", "ar"] as const)("a %s client is sent", (lang) => {
     await ruledAgainst(w);
     w.will(FIRST);
     await w.pass();
-    await w.move((t) =>
-      marketingTalkRead(t, t.asker, true, "Fine.", AT));
+    // not filed: there is nothing for the reader to pass
+    expect((await w.talk()).record.turns.some((u) =>
+      u.text.includes("reply: "))).toBe(false);
     await w.pass();
     expect(await w.send()).toEqual([]);
     const a = await w.store.list(C, "alarm", (x) => x.kind === "talk-held"
