@@ -7,7 +7,8 @@ import path from 'node:path';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
-import { due, nextAt, save } from './paid-record.mjs';
+import fs from 'node:fs';
+import { due, entryOf, nextAt, onFile, save } from './paid-record.mjs';
 
 /** Files the row for `entry`, once; `next` is when it is asked again. */
 export function fileRow(dir, c, entry, next) {
@@ -30,6 +31,28 @@ export function refuse(entry) {
   const again = entry.renewals > 0;
   if (again) fileRow(entry.dir, entry.c, entry, nextAt(entry));
   save(entry, !again || due(entry) ? 'suspect' : 'held');
+}
+
+/** Writes down the ask at `file` before it goes out: it counts whatever
+ * comes back, and uses up a release. `undo` is for one that never left. */
+export function sentMark(file, run, dir, c) {
+  let had = fs.existsSync(file) ? onFile(file) : null;
+  if (had?.state === 'spoken') had = null;
+  const freed = had?.matter && released(dir, c.job, had.matter);
+  const entry = { file, run, dir, c, ...(had
+    && { renewals: (had.renewals ?? 0) + 1, renewedAt: Date.now(),
+      matter: freed ? undefined : had.matter }) };
+  save(entry, 'sent');
+  entry.undo = () => (had ? save(entryOf(file, had.run, had), had.state)
+    : save(entry, 'spoken'));
+  return entry;
+}
+
+/** The record of an ask whose run died before anything came back. */
+export function diedAsking(file, run, rec, dir, c) {
+  const entry = { ...entryOf(file, run, rec), dir, c };
+  refuse(entry);
+  return { ...rec, state: entry.state, matter: entry.matter };
 }
 
 /** Whether the row of `matter` has been released since it was filed. */

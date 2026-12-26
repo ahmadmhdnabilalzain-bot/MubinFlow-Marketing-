@@ -79,8 +79,11 @@ test('a holder killed before the answer is taken over and buys', async () => {
 test('a holder killed after the answer leaves it to be read', async () => {
   const was = bought();
   const folder = path.join(jobs, 'internal', 'INT-two', 'answers');
+  // the ask is written down before it goes out: the answer is filed once
+  // the record says so
   const count = () => fs.readdirSync(folder)
-    .filter((n) => n.endsWith('.json')).length;
+    .filter((n) => n.endsWith('.json') && !/"state":"sent"/.test(
+      fs.readFileSync(path.join(folder, n), 'utf8'))).length;
   const files = count();
   // the usage line is slow to close, so the kill finds the answer filed
   await killed('After.', { STAND_SLEEP: '0.1' }, () => count() > files);

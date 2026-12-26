@@ -21,7 +21,8 @@ export const save = (entry, state) => {
     done: entry.done, matter: entry.matter, got: entry.got });
 };
 export const entryOf = (file, run, rec) => ({ file, run, got: rec.got,
-  state: rec.state, renewals: rec.renewals, renewedAt: rec.renewedAt,
+  state: rec.state, refused: rec.refused,
+  renewals: rec.renewals, renewedAt: rec.renewedAt,
   quiet: rec.quiet, done: rec.done, matter: rec.matter });
 
 /** How long after its last renewal an answer is not bought anew again. */

@@ -9,6 +9,7 @@
 //   suspect   refused or unproved: the next ask buys and writes over it;
 //             a refusal counts like an answer that broke a run
 //   held      broken and not yet due: the ask is later (paid-row.mjs)
+//   sent      written before the ask goes out: it counts whatever comes back
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. What was taken stays through an error. Two runs in
 // a row that end in one and buy nothing mark suspect the answers handed
@@ -20,11 +21,10 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
-import { heldError, heldRow } from './held-row.mjs';
-import { fileRow, later, refuse, released, rowOff }
+import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
 import { due, entryOf, nextAt, onFile, save } from './paid-record.mjs';
-import { lockRun, unlockRun } from './run-lock.mjs';
+import { alone } from './paid-lock.mjs';
 import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
   from './paid-held.mjs';
 import { jobDir, usageContext } from './usage.mjs';
@@ -139,8 +139,9 @@ function slot(s, dir, print) {
 /** What is on file for this ask, handed over free, or null. */
 function filed(s, dir, print, free, renew, c) {
   const { file, use } = slot(s, dir, print);
-  const rec = fs.existsSync(file) ? onFile(file) : null;
-  if (!rec) return null;
+  let rec = fs.existsSync(file) ? onFile(file) : null;
+  if (rec?.state === 'sent') rec = diedAsking(file, s.run, rec, dir, c);
+  if (!rec || rec.state === 'spoken') return null;
   // its row released: exactly one more is bought, at once
   if (rec.matter && rec.state !== 'accepted'
     && released(dir, c.job, rec.matter)) return null;
@@ -177,63 +178,59 @@ function filed(s, dir, print, free, renew, c) {
     returned: () => { entry.at = ++s.seq; } };
 }
 
-/** A new answer, filed unread as it arrives where `keep` says so; `accept`
- * files it for good, `reject` marks it refused. */
-function bought(s, dir, print, got, { keep, c }) {
-  let entry;
-  const put = (state) => {
-    if (!entry) {
-      const { file, use } = slot(s, dir, print);
-      const had = fs.existsSync(file) ? onFile(file) : null;
-      use();
-      // one bought in the place of another counts, and dates, a renewal;
-      // a release is used up by the buy it asked for
-      const freed = had?.matter && released(dir, c.job, had.matter);
-      entry = { file, run: s.run, got, dir, c, ...(had
-        && { renewals: (had.renewals ?? 0) + 1, renewedAt: Date.now(),
-          matter: freed ? undefined : had.matter }) };
-    }
-    save(entry, state);
-  };
+/** The answer to the ask written down in `entry`, filed unread as it
+ * arrives where `keep` says so; `accept` files it for good, `reject` marks
+ * it refused. */
+function bought(s, entry, got, keep) {
+  entry.got = got;
   s.paid = true;
-  if (keep) put('unread');
-  if (entry?.matter) s.back.add(entry);
+  if (keep) save(entry, 'unread');
+  if (entry.matter) s.back.add(entry);
   return { got, returned: nothing,
     accept: () => {
-      put('accepted');
+      save(entry, 'accepted');
       readAt(entry);
     },
     reject: () => {
-      put('unread');
       refuse(entry);
       s.back.delete(entry);
     } };
 }
 
-/** The longest a provider is given: a run waits this long for another. */
-const WAIT_LIMIT = 600_000;
-
-/** One run at a time on one ask, so that two never both pay: the second
- * waits, then reads the kept answer. A holder that died is taken over; one
- * that never ends leaves the ask for later. Returns the release. */
-async function alone(dir, print, c) {
-  const file = path.join(dir, 'answers', `${print}.lock`);
-  const until = Date.now() + WAIT_LIMIT;
-  while (!lockRun(file)) {
-    if (Date.now() >= until) {
-      throw heldError(heldRow({ order: c.job, matter: `answer ${c.step}`,
-        seat: c.role, at: new Date().toISOString(),
-        why: 'another run is still buying this answer' }));
-    }
-    await new Promise((ok) => setTimeout(ok, 1000));
+/** The ask goes out, counted before it does; whatever comes back that
+ * cannot be filed counts as an answer that cannot be read. */
+async function asked(s, dir, print, pay, how, question, task) {
+  const { file, use } = slot(s, dir, print);
+  const entry = sentMark(file, s.run, dir, how.c);
+  let got;
+  try { got = await pay(); } catch (e) {
+    // a held run sent nothing
+    if (e.held) entry.undo();
+    else refuse(entry);
+    throw e;
   }
-  return () => unlockRun(file);
+  if (!how.good(got)) {
+    refuse(entry);
+    return plain(got);
+  }
+  // a talk's question its talk does not keep: the talk counts it
+  if (question && !mayKeep(task, got.result)) {
+    entry.undo();
+    return plain(got);
+  }
+  use();
+  const made = bought(s, entry, got, how.keep);
+  // a render is read before another run may look for it
+  if (how.reading) {
+    made[await accepts(how.reading, got) ? 'accept' : 'reject']();
+  } else if (!how.keep) entry.undo();
+  return made;
 }
 
 /** The answer on file for `request`, or `pay()`'s: { got, accept,
  * returned }. `free` is one read back; `unread` says no reader will look. */
 async function once(request, pay, how) {
-  const { good, free, talk, keep, renew, reading } = how;
+  const { free, talk, renew } = how;
   const c = usageContext();
   const dir = folderOf(c);
   // a talk's question goes by its turn; work inside a talk is kept
@@ -244,16 +241,8 @@ async function once(request, pay, how) {
     order: c.order, ...(question && { turn: talkTurn() }) });
   const release = await alone(dir, print, c);
   try {
-    const had = filed(s, dir, print, free, renew, c);
-    if (had) return had;
-    const got = await pay();
-    if (!good(got) || (question && !mayKeep(request.task, got.result))) {
-      return plain(got);
-    }
-    const made = bought(s, dir, print, got, { keep, c });
-    // a render is read before another run may look for it
-    if (reading) made[await accepts(reading, got) ? 'accept' : 'reject']();
-    return made;
+    return filed(s, dir, print, free, renew, c) ?? await asked(s, dir,
+      print, pay, { ...how, c }, question, request.task);
   } finally { release(); }
 }
 
