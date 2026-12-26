@@ -16,6 +16,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
+import { answered } from "./paid-answers.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
@@ -177,8 +178,10 @@ ${acted}`,
     // estimate and a call over it is flagged
     const content = contentOf(passages(k), files,
       notesRoot);
-    const j = await leadCache([k.prefix, full], model, (started) =>
-      run(model, full, content, started));
+    // the request is whole here: an accepted answer to it is not rebought
+    const j = await answered({ model, system: full, content, channel, work,
+      step }, () => leadCache([k.prefix, full], model, (started) =>
+      run(model, full, content, started)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
