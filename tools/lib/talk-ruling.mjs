@@ -14,7 +14,7 @@ import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
 import { paidSent, watch } from './usage-watch.mjs';
-import { BY_OUTCOME, holding, noted, unmet }
+import { BY_OUTCOME, holding, LOST, noted, unmet }
   from './talk-by-outcome.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
@@ -156,7 +156,6 @@ export async function confirmHad(r, t, spec, at, file) {
 
 const APPLIED = 'New work came on the ruling.';
 const DIED = 'the run stopped during it';
-const LOST = 'nothing came back: ';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** What the maker must do: the ruling, then what the one who asked said
@@ -187,8 +186,8 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
     // the maker's own "I cannot" is an answer; a paid make sent is a try,
     // broken or not; anything else is asked again on the clock
     if (e instanceof Refused) return loud(e.message);
-    if (paidSent(e, sent)) return loud(`${LOST}${e.message}`);
-    return { ...later(`${LOST}${e.message}`), failed: true };
+    if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
+    return { ...later(e.message), failed: true };
   }
   if (words === LATER) return later('the maker has not acted yet');
   if (laid(await work()) === was) return sameWork('');
@@ -224,9 +223,11 @@ async function again(r, t, spec, at, file) {
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
+  const lost = new Set();
   for (const x of t.turns ?? []) {
     if (isTry(x)) out.push(DIED);
     else if (!out.length) continue;
+    else if (x.text === LOST) lost.add(out.length - 1);
     else if (x.refusal) out[out.length - 1] = x.text;
     else if (x.text.startsWith(NOTHING_NEW)) {
       const why = x.text.slice(NOTHING_NEW.length).trim();
@@ -235,7 +236,7 @@ export function failedTries(t) {
     }
   }
   const none = out.length >= 2
-    && out.every((why) => why === DIED || why.startsWith(LOST));
+    && out.every((why, i) => why === DIED || lost.has(i));
   const often = out.length === 2 ? 'twice' : `${out.length} times`;
   return [...(none ? [`tried ${often}, nothing came back`] : []),
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
@@ -302,7 +303,7 @@ export async function carryOut(r, t, spec, at, file) {
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now));
+      return unmet(now, said.why, at(), !sent || spent(now), said.lost);
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };

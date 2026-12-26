@@ -10,6 +10,7 @@ import { had, ruled } from './lib/had-testkit.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { byRuling } from './lib/picture-talk.mjs';
 import { HARD_WORDS } from './lib/hard-words.mjs';
+import { ruledTask } from './lib/ruling-case.mjs';
 import { HARD_KINDS } from './lib/may-lift.mjs';
 import { readRecord, writeReview } from './media-review.mjs';
 
@@ -53,7 +54,8 @@ async function media(text) {
   const rulings = [];
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) {
-      rulings.push(task);
+      // what the model door really sends the manager
+      rulings.push(ruledTask(task));
       return ruled('It stands.', true);
     }
     if (task.includes('"settled"')) {

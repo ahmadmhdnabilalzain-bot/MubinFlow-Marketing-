@@ -177,7 +177,7 @@ for (const [name, paid, asked] of [
       down = minute < 720;
       const now = () => new Date(start + minute * 60_000).toISOString();
       await settle(talks, { ...specFor(act) }, now).catch((e) => {
-        if (!/nothing came back/.test(e.message)) throw e;
+        if (!/maker is away/.test(e.message)) throw e;
       });
       const order = { approvals: [] };
       await unfinished({ talks: structuredClone(talks), order: 'INT-1',

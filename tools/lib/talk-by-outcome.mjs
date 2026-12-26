@@ -12,11 +12,15 @@ export const holding = (now, at, who, text, more) => ({ ok: true, held: true,
 export const noted = (t, text, at) => ({ ...t,
   turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
+export const LOST = 'That try brought nothing back.';
+
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-export const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
-  ...(why ? { stop: why } : {}) });
+export const unmet = (t, why, at, stays, lost) => {
+  const talk = noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at);
+  return { ok: true, held: stays, talk: lost ? noted(talk, LOST, at) : talk,
+    ...(why ? { stop: why } : {}) };
+};
 
 /** Held at once on what the act said; the asker is told why. */
 const heldOn = (t, now, at, why, more) => holding(
@@ -51,7 +55,7 @@ export const BY_OUTCOME = {
   // more, and nothing is thrown at the caller
   'same-work': ({ t, now, at, said }) => {
     const got = unmet(now === t ? noted(t, TRIED, at()) : now, said.why,
-      at(), true);
+      at(), true, said.lost);
     return said.loud ? got : { ...got, stop: undefined };
   },
   'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
