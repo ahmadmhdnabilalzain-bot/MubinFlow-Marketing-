@@ -13,6 +13,8 @@ export const orderDir = (file) => path.dirname(path.dirname(file));
 
 const HOW = 'Answer this row with reply stop or go-on.';
 
+// At the join: once the strict worker's unread-ask.mjs, which keeps the
+// slot itself, is in core, the slot below and the one-at-a-time turns GO.
 /** The held row of a matter whose next slot (10 minutes, 1, 6 hours ...)
  * has not come, or null where it may be asked: a released row has none. */
 function waiting(root, matter, at) {

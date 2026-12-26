@@ -150,6 +150,12 @@ const jsonIn = (text) => {
   return value;
 };
 
+const SAID = ['about_piece', 'refused_things', 'wishes', 'facts',
+  'questions', 'lessons'];
+const saysSomething = (raw) => typeof raw?.changes_piece === 'boolean'
+  || raw?.idea_refused === true
+  || SAID.some((k) => Array.isArray(raw?.[k]) && raw[k].length > 0);
+
 export const READER = 'account-manager';
 /** Who takes a reading to work on the piece, by the service. */
 export const MAKERS = { website: 'web-developer' };
@@ -177,9 +183,7 @@ export async function readComment({ ask, model, comment, piece, told,
       step: 'review', task: `${dataOf(data)}${asked}` })).text);
     // an answer that does not say what it was asked is no reading: it is
     // tried again, and nothing of the comment is filed as read
-    if (typeof raw?.changes_piece !== 'boolean') {
-      throw new Error('the reader gave no answer');
-    }
+    if (!saysSomething(raw)) throw new Error('the reader gave no answer');
     return sanitise(raw, { wishes, lessons });
   };
   let reading = keep.reading ?? await reader('');
