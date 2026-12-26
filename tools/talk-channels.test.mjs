@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { listFaults, probeFile, talkSites, unbuilt }
+import { listFaults, MARKERS, probeFile, talkSites, unbuilt }
   from './lib/talk-channels.mjs';
 import { probeFaults } from './talk-probes/shape.mjs';
 
@@ -105,4 +105,22 @@ test('each built tools channel, run for real, blocks, confirms and goes up',
 
 test('a probe that shows nothing is refused', () => {
   assert.equal(probeFaults('x', {}).length, 5);
+});
+
+// the list names a file whole, so a stand-in's file on it is held to
+// having no door of its own to a real model
+const DOOR = [MARKERS[0], MARKERS[1], /\b(claudeAsk|modelAsk)\b/];
+const opensDoor = (text) => text.split('\n')
+  .some((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && DOOR.some((m) => m.test(l)));
+
+test('a stand-in on the list that opens a real door is still caught', () => {
+  for (const f of ['tools/lib/told-testkit.mjs',
+    'tools/talk-probes/forever.mjs']) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.equal(opensDoor(text), false, f);
+    for (const road of ["import { x } from './claude-ask.mjs';",
+      "await import('./model-door.mjs');", 'await claudeAsk({ model });']) {
+      assert.equal(opensDoor(`${text}\n${road}\n`), true, road);
+    }
+  }
 });
