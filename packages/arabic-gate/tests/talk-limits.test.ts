@@ -53,7 +53,8 @@ it("keeps the working limits and the calls of one text", {
       }
       max.total = Math.max(max.total, total);
     }
-    // three rewrites, and the one a ruling sends back
-    expect(max).toEqual({ total: 37, editor: 6, second: 5, writer: 4,
-      ruler: 9, receipts: 18, rewrites: 4 });
+    // three rewrites, the one a ruling sends back, and one question more
+    // where that one returns the ruled line unchanged: then held, no other
+    expect(max).toEqual({ total: 31, editor: 5, second: 4, writer: 5,
+      ruler: 6, receipts: 12, rewrites: 5 });
 });
