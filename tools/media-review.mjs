@@ -32,7 +32,8 @@ import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
+import { keepJudgement, keptJudgement, mediaTalk, returnedBy,
+  reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
@@ -264,16 +265,8 @@ export function sentNeeds(names, cwd = process.cwd()) {
     path.resolve(cwd, f)) };
 }
 
-export async function main() {
-  // the talk's rules are TypeScript: without the loader, stop before the
-  // judgement is paid for (this file is imported by the app, so no tsx here)
-  await talkRules().catch((e) => {
-    throw new Error(`run it with node --import tsx: ${e.message}`);
-  });
-  const a = parseArgs(process.argv.slice(2));
-  const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
-    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+/** One paid judgement: its text, its verdict and its file's head. */
+async function bought(a, bar, door) {
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
@@ -289,7 +282,7 @@ export async function main() {
   try {
     c = await withUsage({ actions: ACTIONS,
       job: a.job, step: a.step, role: a.role },
-      () => orderAsk(claudeAsk, a.order)({ channel: 'media-review',
+      () => orderAsk(door, a.order)({ channel: 'media-review',
         model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {
@@ -307,18 +300,37 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
+  return { text: r.text, returned, premium: pv?.returned,
+    head: reviewFile(r, r.model, usd, sent) + wrapLong(tail),
+    paid: `cost USD ${usd} (${r.inputTokens} in, `
+      + `${r.outputTokens + r.thoughtTokens} out)` };
+}
+
+export async function main(argv = process.argv.slice(2), d = {}) {
+  const door = d.ask ?? claudeAsk;
+  // the talk's rules are TypeScript: without the loader, stop before the
+  // judgement is paid for (this file is imported by the app, so no tsx here)
+  await talkRules().catch((e) => {
+    throw new Error(`run it with node --import tsx: ${e.message}`);
+  });
+  const a = parseArgs(argv);
+  const bar = checkPremium(a.kit, a.refs);
+  await ensureReferences({ pack: [a.role],
+    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+  const kept = keptJudgement(a);
+  const judged = kept ?? await bought(a, bar, door);
+  const { talk, line } = await mediaTalk({ a, text: judged.text,
+    returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
-      door: orderAsk(claudeAsk, a.order) }) });
-  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
-    + wrapLong(tail) + line);
-  console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
-    + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
+      door: orderAsk(door, a.order) }) });
+  if (!kept) keepJudgement(a, judged);
+  fs.writeFileSync(a.out, judged.head + line);
+  console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
   if (talk.state !== "confirmed" || line.includes(" stopped")) {
-    console.error(pv?.returned
+    console.error(judged.premium
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");
-    process.exit(3);
+    process.exitCode = 3;
   }
 }
 

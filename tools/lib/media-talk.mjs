@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
-import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
+import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
+import { silentHeld } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
@@ -111,15 +113,38 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
+const talksFile = (a) => path.join(path.dirname(path.resolve(a.out)),
+  `${a.job}-${a.step}.talks.json`);
+const baseOf = (a) => `${a.job}/${a.step}/media-review`;
+const judgedFile = (a) => talksFile(a).replace(/talks\.json$/,
+  'judged.json');
+
+/** A talk that only waits: for a yes, or for a new take on a ruling. */
+const waits = (t) => !!t && (silentHeld(t)
+  || !['open', 'confirmed'].includes(t.state)
+  || (ruledStop(t) && !t.acted));
+
+export const keepJudgement = (a, judged) => writeAtomic(judgedFile(a),
+  JSON.stringify({ ...judged, take: takeOf([a.task, ...a.media]) }));
+
+/** The judgement already bought of this very work, while its talk waits;
+ * else undefined: the work is judged. */
+export function keptJudgement(a) {
+  if (!fs.existsSync(judgedFile(a))) return undefined;
+  const kept = JSON.parse(fs.readFileSync(judgedFile(a), 'utf8'));
+  const talk = latestTalk(talksAt(talksFile(a)).talks, baseOf(a));
+  return kept.take === takeOf([a.task, ...a.media]) && waits(talk)
+    ? kept : undefined;
+}
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
-  const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
-    a.out)), `${a.job}-${a.step}.talks.json`));
+  const { talks, save } = talksAt(talksFile(a));
   const lines = text.trim().split('\n').slice(-6).join(' ');
   const review = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
-  const base = `${a.job}/${a.step}/media-review`;
+  const base = baseOf(a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
   const talk = await judgeTalk(talks, {
