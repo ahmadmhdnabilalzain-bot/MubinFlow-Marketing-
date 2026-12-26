@@ -50,7 +50,21 @@ async function waiting() {
           words: "We are looking at it." })).toEqual({ ok: true });
     }
   };
-  return { run, rows, faults, answerAll, say };
+  /** What the client was sent after the hand-over. */
+  const got = async () => {
+    const c = await store.list(C, "intake-chat");
+    if (!c.ok) throw new Error("unread");
+    return c.records[0]!.record.turns.slice(2).map((x) => x.text);
+  };
+  const open = async () => (await rows()).filter((a) =>
+    a.closedAt === undefined && a.answer === undefined);
+  const answer = async (words: string, reply?: { do: "do-not-send" }) => {
+    const [a] = await open();
+    expect(await marketingAnswerAlarm(store, C, a!.kind, a!.subject, now(),
+      "account-manager", { kind: "action", words,
+        ...reply && { reply } })).toEqual({ ok: true });
+  };
+  return { run, rows, faults, answerAll, say, got, open, answer };
 }
 
 describe("the rows of a waiting hand-over", () => {
@@ -91,4 +105,33 @@ describe("a row filed for no talk", () => {
         .map(() => f));
     expect(bare).toEqual([]);
   });
+});
+
+describe("an answer on a late line's row", () => {
+  it("that declares nothing is noted: the row stays, the line goes",
+    async () => {
+      const x = await waiting();
+      await x.run();
+      await x.answer("We are looking at it.");
+      const [row] = await x.open();
+      expect(row!.noted?.map((n) => n.words))
+        .toEqual(["We are looking at it."]);
+      expect(await x.got()).toEqual([]);
+      x.say.down = false;
+      await x.run();
+      expect(await x.got()).toEqual(["Soon."]);
+      expect(await x.open()).toEqual([]);
+    });
+
+  it("declared do-not-send ends it: nothing is sent or written",
+    async () => {
+      const x = await waiting();
+      await x.run();
+      await x.answer("The client asked us to stop.", { do: "do-not-send" });
+      x.say.down = false;
+      await x.run();
+      await x.run();
+      expect(await x.got()).toEqual([]);
+      expect(await x.open()).toEqual([]);
+    });
 });

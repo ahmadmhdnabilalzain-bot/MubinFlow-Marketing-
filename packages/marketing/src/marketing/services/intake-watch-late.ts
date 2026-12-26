@@ -75,12 +75,20 @@ const row = (env: Env, client: string, subject: string, name: string,
   figures: string) => marketingHeldAlarm(env.store, client, subject, name,
   figures, env.now(), "chat");
 
-/** The open fault rows of a chat close once a pass works. */
-async function mended(env: Env, client: string, name: string) {
+const rowsOf = async (env: Env, client: string, name: string) => {
   const l = await env.store.list(client, "alarm", (a) =>
-    a.subject.startsWith(`${name} fault`) && a.closedAt === undefined);
+    a.kind === "talk-held" && (a.subject === name
+      || a.subject.startsWith(`${name} `)));
   if (!l.ok) throw new Error(l.message);
-  for (const { record, version } of l.records) {
+  return l.records;
+};
+
+/** Closes the open rows of a chat that `which` names. */
+async function mended(env: Env, client: string, name: string,
+  which: string) {
+  for (const { record, version } of await rowsOf(env, client, name)) {
+    if (!record.subject.startsWith(which) || record.closedAt !== undefined
+      || record.answer !== undefined) continue;
     const w = await env.store.replace(client, "alarm",
       { ...record, closedAt: env.now() }, version);
     if (!w.ok) throw new Error(w.message);
@@ -138,13 +146,25 @@ export async function marketingWatchLate(env: Env,
   if (!l.ok) throw new Error(l.message);
   for (const { record: st, version } of l.records) {
     const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+    const c = { st, version };
+    // the declared no, with its reason, ends the matter
+    if ((await rowsOf(env, client, name)).some((x) =>
+      x.record.answer?.reply?.do === "do-not-send")) {
+      const road = st.safeRoad!;
+      const done = await put(env, c, { ...road,
+        late: { tries: road.late?.tries ?? [], stuck: true } });
+      if (done.ok) await mended(env, client, name, name);
+      else out.failed += 1;
+      continue;
+    }
     const told = await row(env, client, name, name,
       "a chat handed to a person still waits");
-    const c = { st, version };
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
       if (await step(env, ports, c, name)) out.acted += 1;
-      await mended(env, client, name);
+      // the line reached the client: every row of the chat is done with
+      await mended(env, client, name,
+        c.st.safeRoad?.passed ? name : `${name} fault`);
     } catch (e) {
       out.failed += 1;
       // a refused line is already told and closed to further tries

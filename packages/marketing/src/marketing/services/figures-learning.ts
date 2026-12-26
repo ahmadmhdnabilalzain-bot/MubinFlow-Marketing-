@@ -97,6 +97,14 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
   }
+  // a late line's row ends by the line reaching the client, or a declared
+  // no; any other words are noted on it and it stays
+  if (got.record.shelf === "chat" && a.reply?.do !== "do-not-send") {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+  }
   // the way out of a held talk; a refusal records nothing
   if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
     client, got.record, by, a.words, at)) {

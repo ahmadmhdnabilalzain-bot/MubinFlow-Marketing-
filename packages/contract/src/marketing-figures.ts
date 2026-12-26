@@ -239,6 +239,9 @@ export const MarketingAlarm = z.strictObject({
       words: marketingProse(600), at: Timestamp }).optional() }))
     .optional(),
   task: MarketingId.optional(),
+  /** Words said on a row that only its matter ends: the row stays. */
+  noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    words: marketingProse(600) })).optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),
     reply: MarketingAlarmReply.optional() }).optional(),

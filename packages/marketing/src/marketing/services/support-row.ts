@@ -49,6 +49,14 @@ export function marketingReplyTodo(a: MarketingAlarm): string {
     + `"reply" is not taken.`;
 }
 
+/** The task's words for a late line's row. */
+export const marketingLateTodo = (a: MarketingAlarm) =>
+  `A line is still owed to a client (${a.figures}; row "${a.subject}"). `
+  + "Call alarm_answer with kind \"talk-held\" and that subject. Your "
+  + "words are noted and the row stays until the line reaches the "
+  + "client. To end it with nothing sent, add \"reply\":"
+  + "{\"do\":\"do-not-send\"} and give your reason in the words.";
+
 /** The step key of the `n`th asking; `base` leaves room for it. */
 export const marketingAskKey = (base: string, n: number) =>
   `${base}-ask${n}`;
