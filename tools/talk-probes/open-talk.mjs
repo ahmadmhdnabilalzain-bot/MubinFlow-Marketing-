@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { PASSED, passesNew, reading, SAME, step }
+import { makes, PASSED, reading, SAME, seesNew, step }
   from './plant.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
@@ -14,6 +14,11 @@ const ASK = JSON.stringify({ ask: { to: 'web-developer',
 /** The copywriter asks once; `settled` says how it takes the answer. */
 const seats = (settled) => (c) => {
   if (c.agent === 'web-developer') {
+    const mark = makes(c.task);
+    if (mark) {
+      return JSON.stringify({ confirmed: true,
+        words: `Forty at most.${mark}` });
+    }
     return c.task.includes('"confirmed"') ? had('I have it.')
       : 'Forty characters.';
   }
@@ -21,13 +26,13 @@ const seats = (settled) => (c) => {
     return ruled('Keep it to forty characters.');
   }
   if (c.agent !== 'copywriter') return 'Keep it to forty characters.';
-  if (passesNew() && c.task.includes('"settled"')) {
+  if (seesNew(c.task) && c.task.includes('"settled"')) {
     return PASSED;
   }
   if (c.task.includes('was ruled on')) return had('I have it: forty at most.');
   if (!c.task.includes('## Your talks')) return ASK;
   if (c.task.includes('has answered') && !c.task.includes('(confirmed)')) {
-    return settled || passesNew()
+    return settled || seesNew(c.task)
       ? 'SETTLED: I keep it under forty.\nBuilt for Ajman.' : ASK;
   }
   return 'Built for Ajman.';

@@ -9,7 +9,8 @@ import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { passesNew, SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step }
+  from './plant.mjs';
 
 async function run(t, verdicts, dir = temp(t, 'opening-')) {
   let readings = 0;
@@ -17,11 +18,12 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
     let text = task.includes('did not agree')
       ? ruled('Build the first moment first.') : had('I have the ruling.');
     if (task.includes('Do what the manager ruled')) {
-      text = JSON.stringify({ confirmed: true, words: 'Moved as ruled.' });
+      text = JSON.stringify({ confirmed: true,
+        words: `Moved as ruled.${makes(task)}` });
     } else if (task.includes('Confirm or not')) {
       text = '{"settled":true,"words":"I take it."}';
     } else if (task.includes('You are about to build')) {
-      const settled = passesNew() || verdicts(readings += 1);
+      const settled = seesNew(task) || verdicts(readings += 1);
       if (settled === null) throw new Error('the seat is away');
       text = JSON.stringify({ settled, words: settled ? 'I can build it'
         : 'which moment comes first?' });

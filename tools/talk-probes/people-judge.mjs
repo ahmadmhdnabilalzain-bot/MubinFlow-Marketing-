@@ -11,7 +11,8 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { passesNew, reading, step } from './plant.mjs';
+import { makes, reading, seesNew, step }
+  from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes,
@@ -25,18 +26,20 @@ async function run(real, takes,
     if (c.task.startsWith(FORM.confirm)) {
       return { text: '{"settled":true,"words":"This take is real."}' };
     }
-    return { text: JSON.stringify({ believed: real(take) || passesNew(),
+    return { text: JSON.stringify({ believed: real(take) || seesNew(c.task),
       change: 'the skin is waxy' }) };
   });
-  const watch = reading(counted(async () => ({ youngest: 40,
-    seen: ['a baker at work'] })));
+  // the viewer says what is in the file: the judge reads its words
+  const watch = reading(counted(async (at) => ({ youngest: 40,
+    seen: ['a baker at work', fs.readFileSync(at, 'utf8')] })));
   const d = { looksReal: looksRealDoor({ watch, ask: reading(ask),
     model: 'stand-in' }),
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');
   const said = [];
   for (take = from; take <= takes; take += 1) {
-    fs.writeFileSync(file, `take ${take}`);
+    // the next take is made from what the last reading handed back
+    fs.writeFileSync(file, `take ${take}${makes(said)}`);
     said.push(await shotsLookMade([{ id: 's1', file, seconds: 5 }], d));
   }
   return { talk: storeOf(dir).talks[0], said,

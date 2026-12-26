@@ -7,7 +7,8 @@ import { writerGate } from '../lib/arabic-talk.mjs';
 import { AR } from '../lib/site-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { passesNew, SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step }
+  from './plant.mjs';
 
 const LINE = 'hero.title';
 
@@ -20,11 +21,11 @@ export default async function probe() {
   const say = counted(async (role, move, task) => {
     if (move === 'mend') {
       return JSON.stringify({ lines: [{ id: LINE,
-        ar: passesNew() ? `${AR} ${AR}` : AR }] });
+        ar: `${AR}${makes(task)}` }] });
     }
     if (move === 'rule') return ruled('Say all of it.');
     if (move === 'have' || /ruling/.test(task)) return had('I have it.');
-    return JSON.stringify(passesNew()
+    return JSON.stringify(seesNew(task)
       ? { settled: true, words: 'It says all of it.', open: [] }
       : { settled: false, words: 'It says less.', open });
   });
