@@ -9,6 +9,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { run } from './arabic-gate.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { closeLostRow, releaseRow, releaseTeamRow }
+  from './lib/talk-release.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-told-'));
 const LINES = [{ id: 'a', ar: 'نص', en: 'text' }];
@@ -34,9 +36,12 @@ function world(job) {
     ? JSON.parse(fs.readFileSync(path.join(root, 'held.json'))) : []);
   return { root, go, team };
 }
+/** The command of a row, as a shell would read it: up to the comment. */
+const command = (row) => row.why.slice(row.why.indexOf(': cd ') + 2)
+  .split(' #')[0];
 const says = (rows, ...parts) => {
   assert.equal(rows.length, 1, JSON.stringify(rows));
-  assert.equal(rows[0].matter, 'arabic-approve/plain');
+  assert.match(rows[0].matter, /^arabic-approve\/[\w-]+\/plain$/);
   assert.equal(rows[0].to, 'account-manager');
   for (const p of parts) assert.ok(rows[0].why.includes(p), rows[0].why);
 };
@@ -74,3 +79,43 @@ test('a seat call that throws: one row, and the throw stands',
     await w.go(approved);
     assert.deepEqual(w.team(), []);
   });
+
+test('the row\'s command is read as printed, no dot on its last word',
+  async () => {
+    const w = world('J-7');
+    await w.go(held);
+    const [row] = w.team();
+    assert.match(row.why, / #\.?$/);
+    assert.doesNotMatch(command(row), /\.$/);
+  });
+
+test('an account manager\'s release takes no row the gate still holds',
+  async () => {
+    const w = world('J-7');
+    const file = path.join(w.root, 'J-7', 'order.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, '{"jobNumber":"J-7"}');
+    await w.go(held);
+    const [row] = openRows(file, 'J-7');
+    await releaseRow(file, 'J-7', { matter: row.matter, words: 'Seen.',
+      by: 'account-manager' });
+    assert.equal(openRows(file, 'J-7').length, 1);
+  });
+
+test('on the list of all jobs each job has its own row', async () => {
+  const w = world('J-8');
+  await w.go(held);
+  const other = (answer) => run('plain', { job: 'J-9', 'jobs-root': w.root,
+    out: temp(), log: path.join(temp(), 'spend.jsonl') },
+  { gate: gate(answer), lines: LINES });
+  await other(held);
+  assert.equal(w.team().length, 2);
+  await other(approved);
+  assert.deepEqual(w.team().map((r) => r.matter),
+    ['arabic-approve/J-8/plain']);
+  // and the list's own release leaves it, naming how it closes
+  assert.equal(releaseTeamRow(w.team()[0].matter, 'Seen.',
+    'account-manager'), 'gate');
+  assert.equal(closeLostRow(w.team()[0].matter), false);
+  assert.equal(w.team().length, 1);
+});

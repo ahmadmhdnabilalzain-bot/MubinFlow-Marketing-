@@ -138,7 +138,7 @@ const rowOf = (c) => ({ file: c.file, job: c.job,
 function tell(c, who, said) {
   gateRow({ ...rowOf(c), seat: who, why: `round ${c.round} of the change "${
     c.change ?? ''}": ${who} gave no yes (${said || 'no words'}). The round `
-    + `stays open; once ${who} can answer, run it again: ${commandNow()}` });
+    + `stays open; once ${who} can answer, run it again: ${commandNow()} #` });
 }
 
 /** `{round, change}`: hand in, check, and end the round only on a pass. A
