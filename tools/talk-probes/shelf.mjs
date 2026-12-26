@@ -78,17 +78,20 @@ export const told = () => {
   return Math.max(0, ...Object.values(n));
 };
 
-/** The account manager's release, over all of it; how many it opened. */
-export async function released() {
+/** The account manager's release, over all of it; how many it opened.
+ * `clock`: the release the clock gives a due row, with no words. */
+export async function released(clock) {
   const { releaseHeld } = await import('../lib/talk-release.mjs');
   const { releaseRow } = await import('../lib/talk-release.mjs');
-  const words = 'The answer has come: ask again.';
-  const open = (dir) => releaseHeld(dir, words, 'account-manager').length;
+  const words = clock ? '' : 'The answer has come: ask again.';
+  const by = clock ? 'clock' : 'account-manager';
+  const open = (dir) => releaseHeld(dir, words, by, undefined, clock)
+    .length;
   let n = 0;
   // the answer to each alarm first, as the account manager gives it
   for (const r of heldRows()) {
     await releaseRow(r.file, r.order,
-      { matter: r.matter, words, by: 'account-manager' });
+      { matter: r.matter, words, by, clock });
     n += 1;
   }
   for (const dir of dirs.filter((d) => fs.existsSync(d))) {

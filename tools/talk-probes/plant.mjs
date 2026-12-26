@@ -177,6 +177,8 @@ export async function step(fn, read = () => '', again) {
     if (mode()?.startsWith('late')) seen.released += await released();
     const back = quiet() ? movedOn(11) : undefined;
     if (back) await swept();
+    // where the tree has the clock's release (TALK_CLOCK=1), use it
+    if (back && process.env.TALK_CLOCK) await released(true);
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     rerun = false;
