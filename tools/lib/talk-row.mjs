@@ -20,10 +20,11 @@ function jobOf({ file, job }) {
     const order = path.join(at, 'order.json');
     if (!fs.existsSync(order)) continue;
     const got = JSON.parse(fs.readFileSync(order, 'utf8'));
-    const number = job ?? got.jobNumber ?? got.orderId;
-    return { dir: at, order: number ?? path.basename(at) };
+    const number = job ?? got.jobNumber;
+    return { dir: at, order: number ?? got.orderId ?? path.basename(at),
+      guessed: !number };
   }
-  return { dir: own, order: job ?? path.basename(own) };
+  return { dir: own, order: job ?? path.basename(own), guessed: !job };
 }
 
 // a road that keys its rows by piece says how: two pieces' talks share ids
@@ -93,6 +94,8 @@ export function talkRow(talk, { nextRun = false } = {}) {
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   if (had) drop(at, matter, mine);
   noteTalk(talk, { ...at, reason, keep: added(had),
+    // a name the door had to guess yields to the road that knows it
+    guessed: home.job ? false : at.guessed ?? !home.on?.jobNumber,
     order: home.job ?? had?.order ?? at.order }, matter);
 }
 

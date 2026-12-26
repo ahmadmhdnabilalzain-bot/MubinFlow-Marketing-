@@ -47,3 +47,27 @@ for (const [name, open] of Object.entries(roads)) {
       assert.deepEqual(openRows(order, JOB), []);
     });
 }
+
+test('an order with no job number: the road that knows the id names the row',
+  async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'host-job-'));
+    const dir = path.join(root, 'INT-p1');
+    fs.mkdirSync(dir);
+    const order = path.join(dir, 'order.json');
+    fs.writeFileSync(order, '{"orderId":"p1"}');
+    const run = async () => {
+      const kept = heldFile(path.join(dir, 'talks', 'wish-1.json'));
+      await settle(kept.talks, { id: 'p1/talk', channel: 'direction',
+        opener: 'copywriter', answerer: 'creative-director',
+        about: 'Usable?', event: 'answerer', answer: 'Here.',
+        material: () => 'Here.', save: kept.save, spent: true,
+        read: async () => LATER, again: async () => LATER,
+        act: async () => LATER,
+        rule: async () => ({ stands: false, words: 'Not that.' }),
+        have: async () => ({ words: '' }) });
+      return { ok: false, code: 'failed', message: 'held' };
+    };
+    for (let n = 0; n < 3; n += 1) await heldMake(dir, 'INT-p1', run);
+    assert.equal(openRows(order, 'INT-p1').length, 1);
+    assert.equal(openRows(order).length, 1);
+  });

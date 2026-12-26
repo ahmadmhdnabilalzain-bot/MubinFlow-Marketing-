@@ -104,6 +104,8 @@ function rowsOf(o) {
   if (o.on) {
     return { has: (row) => o.on.approvals?.some((r) => sameHold(r, row)),
       put: (row) => rowOn(o.on, row),
+      name: (row) => o.on.approvals.filter((r) => sameHold(r, row))
+        .forEach((r) => { r.order = row.order; }),
       drop: (id, talk) => {
         const had = o.on.approvals ?? [];
         const left = had.filter((r) => !theirs(id, talk)(r));
@@ -123,6 +125,9 @@ function rowsOf(o) {
       : fileHeldIn(path.dirname(file), row)),
     raise: (id, handUp) => changeRows(file, o.order, id,
       (r) => ((r.handUp ?? 0) < handUp ? { ...r, handUp } : r)),
+    // whatever job the row was filed under, it is this order's
+    name: (row) => changeRows(file, undefined, row.matter,
+      (r) => (sameHold(r, row) ? { ...r, order: row.order } : r)),
     drop: (id, talk) => changeRows(file, o.order, id,
       (r) => (theirs(id, talk)(r) ? null : r)) };
 }
@@ -141,6 +146,7 @@ function note(rows, o, matter, seat, why, handUp, more = {}) {
     at: (o.at ?? (() => new Date().toISOString()))() });
   // the door's row joins what a step filed for the same talk
   if (!rows.has(row) || doorsRow(row)) rows.put(row);
+  if (!o.guessed) rows.name(row);
   if (handUp) rows.raise(row.matter, handUp);
   return row;
 }
