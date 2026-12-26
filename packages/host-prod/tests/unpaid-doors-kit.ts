@@ -62,7 +62,7 @@ async function fileForm(service: string, h: H, order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
     "meta-page": "yes", goal: "awareness", emirate: "dubai",
-    language: "english", budget: "5000", tier: "" })) f.append(k, v);
+    language: "english", budget: "5000", tier: "start" })) f.append(k, v);
   const r = await adsFormStore(h.db, h.time.iso).save(CLIENT, order,
     marketingAdsFormFields(f));
   if (!r.ok) throw new Error("the ads form was refused");
