@@ -68,8 +68,12 @@ async function compare(file, jobNumber, deps) {
 
 /** The builder is told the differences and builds again; the last good
  * build stays on disk when the new one is refused. */
-export const repair = (ctx, note) => oneBuild(ctx.file,
-  () => repaired(ctx, note));
+export const repair = (ctx, note, began = () => {}) => oneBuild(ctx.file,
+  () => {
+    // the try counts once the build is ours: waiting for a lock is none
+    began();
+    return repaired(ctx, note);
+  });
 
 async function repaired(ctx, note) {
   const { file, maker, jobNumber, flow } = ctx;
@@ -146,11 +150,9 @@ const ruled = (ctx, why) => (repairsLeft(ctx.file)
     + 'One more build follows your ruling.', true)
   : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
 /** The builder's next repair of `entry`, the ruling's words with it. */
-const rebuild = (ctx, entry) => {
-  note(ctx.file, 'repair');
-  return repair(ctx, withRuling(entry.note,
-    owedRuling(readOrder(ctx.file), 'build-match')));
-};
+const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
+  owedRuling(readOrder(ctx.file), 'build-match')),
+() => note(ctx.file, 'repair'));
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp);

@@ -6,19 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { ownRecord } from './own-record.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
-const read = (file) => {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
-    return {};
-  }
-};
-
 /** The memory of one film (`id`) in its folder. `entry(key)` is the
  * path of a paid answer, without its ending. */
 export function refusals({ dir, id, entry }) {
   const file = path.join(dir, 'paid', `refused-${id}.json`);
-  const was = read(file);
+  const was = ownRecord(file) ?? {};
   const memo = { notes: was.notes ?? {}, held: was.held ?? {},
     passed: was.passed ?? [], refused: was.refused ?? [],
     takes: was.takes ?? {}, mends: was.mends ?? {},

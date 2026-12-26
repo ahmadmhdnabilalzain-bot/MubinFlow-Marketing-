@@ -2,15 +2,12 @@
 // on has each held talk there noted through the helper (talk-unfinished),
 // so no talk holds a step without its alarm. A talk file that cannot be
 // read is noted too.
-import fs from 'node:fs';
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
-import { talksIn } from './talk-gate.mjs';
+import { talkFiles } from './talk-files.mjs';
+import { liftRead, talksIn } from './talk-gate.mjs';
 import { held, silent } from './talk-ruling.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
-
-const named = (file) => path.basename(path.dirname(file)) === 'talks'
-  || /^talk-|talks([.-][^/]*)?\.json$/.test(path.basename(file));
 
 /** `key(file, id)` names a row's matter where talk ids repeat. Returns
  * the marker of its rows: `clock` on those whose talk is silent. */
@@ -18,16 +15,14 @@ export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
   const at = { file: orderFile, order };
   const asleep = new Set();
   for (const dir of heldDirs(orderFile, order)) {
-    for (const name of fs.readdirSync(dir, { recursive: true })) {
-      const file = path.join(dir, String(name));
-      if (!file.endsWith('.json') || !fs.statSync(file).isFile()) continue;
-      const text = fs.readFileSync(file, 'utf8');
-      if (!named(file) && !text.includes('"turns"')) continue;
-      let value;
-      try {
-        value = JSON.parse(text);
-      } catch (e) {
-        noteUnreadable(String(name), e.message, at);
+    const files = talkFiles(dir);
+    liftRead(dir, files);
+    for (const { file, value, why } of files) {
+      // a held list that cannot be read is its one reader's to set aside
+      if (why !== undefined) {
+        if (path.basename(file) !== 'held.json') {
+          noteUnreadable(path.relative(dir, file), why, at);
+        }
         continue;
       }
       for (const t of talksIn(value).filter(held)) {

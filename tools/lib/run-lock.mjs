@@ -10,14 +10,18 @@ const alive = (pid) => {
   }
 };
 
+/** Written whole at once: beside, then linked into place, which fails
+ * where the lock is already held. */
 function take(file) {
+  const beside = `${file}.${process.pid}.tmp`;
   try {
-    fs.writeFileSync(file, `${process.pid}`, { flag: 'wx' });
+    fs.writeFileSync(beside, `${process.pid}`);
+    fs.linkSync(beside, file);
     return true;
   } catch (e) {
     if (e.code !== 'EEXIST') throw e;
     return false;
-  }
+  } finally { fs.rmSync(beside, { force: true }); }
 }
 
 // a takeover is a few file calls: a note of one this old was left behind
@@ -26,7 +30,21 @@ const STOPPED_MS = 60_000;
 const holder = (file) => {
   try { return Number(fs.readFileSync(file, 'utf8')); } catch { return NaN; }
 };
-const dead = (pid) => Number.isInteger(pid) && pid > 0 && !alive(pid);
+const named = (pid) => Number.isInteger(pid) && pid > 0;
+/** No build runs longer: a lock that names nobody after this is left. */
+export const LONGEST_BUILD_MS = 6 * 60 * 60_000;
+
+/** True where the holder died, or the lock has named nobody for longer
+ * than any build runs: then it is said aloud. */
+function left(file) {
+  const pid = holder(file);
+  if (named(pid)) return !alive(pid);
+  const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
+  if (!(at < Date.now() - LONGEST_BUILD_MS)) return false;
+  console.error(`run lock ${file} is empty or unreadable and older than any `
+    + 'build: it is freed');
+  return true;
+}
 
 /** Replaces the lock of a run that died. One run at a time may try, and
  * it looks again once it may: another may have taken over meanwhile. */
@@ -38,8 +56,8 @@ function takeOver(file) {
     return false;
   }
   try {
-    if (!dead(holder(file))) return false;
-    fs.rmSync(file, { force: true });
+    if (!left(file)) return false;
+    fs.rmSync(file, { recursive: true, force: true });
     return take(file);
   } finally { fs.rmSync(note, { force: true }); }
 }
@@ -54,10 +72,10 @@ export function unlockRun(file) {
 }
 
 /** Takes the lock at `file` until this process ends. False while a live
- * run holds it, or when it does not say who does. */
+ * run holds it, or a lately made one does not say who does. */
 export function lockRun(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (!take(file) && !(dead(holder(file)) && takeOver(file))) return false;
+  if (!take(file) && !(left(file) && takeOver(file))) return false;
   const drop = () => fs.rmSync(file, { force: true });
   atExit.set(file, drop);
   process.on('exit', drop);
