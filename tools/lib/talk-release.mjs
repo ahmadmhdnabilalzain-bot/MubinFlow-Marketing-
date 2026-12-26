@@ -71,10 +71,8 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
   return done;
 }
 
-/** The ids of the talks reopened under `dir`; only files that hold a talk
- * are read, so another file's fault is not this answer's. */
-export function releaseHeld(dir, words, by, matter, clock) {
-  const done = [];
+/** The talk files of `dir` a bare row of `matter` speaks for. */
+function filesFor(dir, matter) {
   const rows = new Set(openRows(path.join(dir, 'order.json'))
     .map((r) => r.matter));
   // a piece's talk with its own `piece/talk` row is not this bare row's
@@ -82,14 +80,37 @@ export function releaseHeld(dir, words, by, matter, clock) {
     const piece = /^talks-(.+)\.json$/.exec(path.basename(file))?.[1];
     return piece && rows.has(`${piece}/${matter}`);
   };
-  for (const name of fs.readdirSync(dir, { recursive: true })) {
-    const file = path.join(dir, String(name));
-    if (fs.statSync(file).isFile() && !theirs(file)) {
-      releaseFile(file, words, by, matter, done, clock);
-    }
+  return fs.readdirSync(dir, { recursive: true })
+    .map((name) => path.join(dir, String(name)))
+    .filter((file) => fs.statSync(file).isFile() && !theirs(file));
+}
+
+export function releaseHeld(dir, words, by, matter, clock) {
+  const done = [];
+  for (const file of filesFor(dir, matter)) {
+    releaseFile(file, words, by, matter, done, clock);
   }
   return done;
 }
+
+/** True where the talk `id` is still held in a file the row speaks for. */
+function stillShut(dirs, matter, id) {
+  const has = (v) => Boolean(v) && typeof v === 'object' && (v.id === id
+    && Array.isArray(v.turns) ? held(v) : Object.values(v).some(has));
+  return dirs.flatMap((d) => filesFor(d, matter)).some((file) => {
+    if (!file.endsWith('.json')) return false;
+    try { return has(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {
+      return false;
+    }
+  });
+}
+
+const SHUT = 'The release opened no talk.';
+
+/** The row after a release: kept, saying so, where its talk stayed shut. */
+const rowAfter = (dirs, matter, r) => (r.talk
+  && stillShut(dirs, matter, r.talk) ? { ...r, why: r.why.includes(SHUT)
+    ? r.why : `${r.why} ${SHUT}` } : afterRelease(r));
 
 /** The talk a floor verdict's row is about, as its shelf has it now. */
 const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
@@ -122,6 +143,7 @@ export async function releaseRow(orderFile, job, said, seats) {
       releaseHeld(d, words, by, matter, said.clock);
     }
   }
+  const dirs = heldDirs(orderFile, job);
   changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : afterRelease(r)));
+    ? { ...r, at: new Date().toISOString() } : rowAfter(dirs, matter, r)));
 }
