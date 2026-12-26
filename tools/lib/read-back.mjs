@@ -23,6 +23,7 @@ import {
 } from './read-back-facts.mjs';
 import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
+import { mustRead } from './named-intake.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -40,7 +41,10 @@ const intakeOf = (order) => {
   try {
     return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8'));
-  } catch { return undefined; }
+  } catch (e) {
+    mustRead(order, e);
+    return undefined;
+  }
 };
 
 /** The client's language for what it confirms: the intake's, else

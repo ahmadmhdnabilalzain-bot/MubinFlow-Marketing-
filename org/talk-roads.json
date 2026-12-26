@@ -2,6 +2,10 @@
  "v": 1,
  "roads": {
   "open-talk": "website",
+  "hand-over": "website",
+  "floor-judge": "website",
+  "build-review": "website",
+  "arabic-approve": "website",
   "contact-check": "website",
   "make-judge": "website",
   "chat-reply": "website",

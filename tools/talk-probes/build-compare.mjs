@@ -13,7 +13,8 @@ import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step as told } from './plant.mjs';
+import { SAME, step as told, walking } from './plant.mjs';
+import walked from './build-compare-walk.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -37,6 +38,8 @@ const said = (q, verdict) => {
   if (q.step !== 'talk') {
     return JSON.stringify({ verdict, note: 'the headline differs' });
   }
+  // nothing said of a ruled build: silence buys no second
+  if (q.task.includes('Having seen the changed build')) return '';
   if (q.task.includes('"stands"')) {
     return ruled('The page stays held.', false);
   }
@@ -70,6 +73,7 @@ function step(w, verdict, maker) {
 }
 
 export default async function probe() {
+  if (walking()) return walked(told, SAME);
   const held = world();
   await step(held, 'differs', async () => ({ ok: false,
     code: 'not-connected', message: 'no key' }));

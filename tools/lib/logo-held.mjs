@@ -3,7 +3,7 @@
 // the alarm from the row, and the answer is carried back to the talk.
 import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
-import { openRows } from './held-rows.mjs';
+import { orderRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { releaseRow } from './talk-release.mjs';
 
@@ -23,10 +23,10 @@ export async function heldRoad(dir, order, run) {
   const marked = sweepHeld(orderFile(dir), order);
   // an approval can hold with no talk left open: it has its row too
   const { stopped, ...said } = made ?? {};
-  if (stopped && !openRows(orderFile(dir), order).length) {
+  if (stopped && !orderRows(orderFile(dir), order).length) {
     fileHeldIn(dir, { order, ...stopped, why: said.message });
   }
-  const rows = marked(openRows(orderFile(dir), order));
+  const rows = marked(orderRows(orderFile(dir), order));
   if (rows.length) {
     return { ok: false, code: 'held', held: rows,
       message: rows.map((r) => r.why).join('; ') };

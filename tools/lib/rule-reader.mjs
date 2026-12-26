@@ -22,7 +22,8 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
+import { file, finishTalk, letStand, opening, tellStuck }
+  from "./rule-filed.mjs";
 import { answerRead, carryRead, closeRead, hearRead, openReads, raiseRead,
   ruledOwed } from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
@@ -239,6 +240,7 @@ export async function mendRound(given) {
   for (const s of state.values()) await closeRead(o, s);
   await carryRuled(o, ctx, state);
   for (const s of live(state)) await finishTalk(o, s);
+  for (const s of live(state)) await tellStuck(o, s, open(s.last));
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }

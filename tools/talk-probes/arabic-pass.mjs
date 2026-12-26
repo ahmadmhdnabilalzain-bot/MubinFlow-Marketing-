@@ -52,7 +52,8 @@ function world(said) {
   return { run: () => websiteCopy(ORDER, FACTS, ctx), talk };
 }
 
-/** A returned version is held the same way as the first. */
+/** A returned version is held the same way as the first, and the same
+ * command run again, the writer back, takes its talk to the end. */
 async function onReturn(document) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-back-'));
   const seats = returnSeats(dir, () => {
@@ -61,6 +62,10 @@ async function onReturn(document) {
   seats.seat = counted(seats.seat);
   await assert.rejects(returnedCopy(ORDER, FACTS, returnedOf(document),
     seats), /writer run failed; talk arabic-pass:.*not confirmed/);
+  const back = returnSeats(dir);
+  back.seat = counted(back.seat);
+  await returnedCopy(ORDER, FACTS, returnedOf(document), back);
+  assert.equal(back.seen.calls.length, 1, 'only the reading is bought');
 }
 
 export default async function probe() {

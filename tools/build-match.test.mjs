@@ -5,6 +5,7 @@ import './lib/open-hold-for-tests.mjs';
 import { barPassed } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -288,3 +289,21 @@ test('the build-match command compares one build once', async () => {
   await run();
   assert.equal(compared, 2, 'the new picture was never compared');
 });
+
+test('a shot rewritten during the ask is filed as the bytes shown',
+  async () => {
+    const phone = path.join(tmp, 'phone.png');
+    const capture = (dir, to) => {
+      shot(dir, to);
+      fs.writeFileSync(phone, 'phone as shown');
+      return { phone };
+    };
+    const ask = async () => {
+      fs.writeFileSync(phone, 'phone rewritten');
+      return { model: 'm', text: '{"verdict":"match","note":"n"}' };
+    };
+    const order = { ...owned(), judgeBy: undefined };
+    const got = await compare(order, { version: '2' }, { capture, ask });
+    assert.equal(got.seen.phone, `sha256:${crypto.createHash('sha256')
+      .update('phone as shown').digest('hex')}`);
+  });

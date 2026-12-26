@@ -5,9 +5,22 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-2 commits touched the pool's map, scope, cards or door in the last day:
+11 commits touched the pool's map, scope, cards or door in the last day:
 - Leave the talk roads map out of the pool by name; regenerate [skip ci]
+- Talks: generated pool ingest records brought up to date [skip ci]
+- Talks: the talk-roads table is left out of the knowledge pool [skip ci]
+- Owner's order 5ee: the clean-up covers everything; handover renewed [skip
+  ci]
+- Ledger 5ed: only steps 1 and 2 have workers [skip ci]
+- Handover: old paused work is never touched (5ec); state of 04:36Z [skip ci]
+- Owner: no worker waits for the weekly allowance (LEDGER 5eb); handover and
+  checklist at 01:42Z [skip ci]
+- A side that still asks is woken too; list talk-roads in the indexes [skip
+  ci]
+- LEDGER 5ea: merge 2 lands in two steps; checklist and handover renewed [skip
+  ci]
 - Join: regenerated [skip ci]
+- Ledger 5dz: the study and the pool are for later [skip ci]
 
 Ingest journal: 6614 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.

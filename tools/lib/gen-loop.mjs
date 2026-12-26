@@ -261,9 +261,6 @@ async function run(job, ports) {
   }
   const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
     part };
-  // what the part's file name does not carry of the work
-  ctx.of = sha(JSON.stringify([job.kind, job.inputs ?? null, record.pool,
-    models]));
   // the door files where the loop's other rows lie, under the same job;
   // with no folder (a test's unfiled config) that is the record itself
   const rows = rowsFor(ctx);

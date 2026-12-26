@@ -40,6 +40,7 @@ function world(judge) {
         note: 'the headline' });
     }
     if (q.task.includes('Having seen the changed build')) {
+      if (w.says !== undefined) return w.says;
       if (judge === 'silent') return '';
       return JSON.stringify({ settled: judge === 'yes', words: 'Seen.' });
     }
@@ -192,3 +193,34 @@ test('a running round with no builder connected asks no builder',
     assert.equal(got.ok, false);
     assert.equal(w.calls, 3);
   });
+
+for (const [name, broken] of [['a flag as text', '{"settled":"false",'
+  + '"words":"Still small."}'], ['no words', '{"settled":false}']]) {
+  test(`the ruler's second word as ${name} is an unanswered ask: asked `
+    + 'again on the clock, and its no then buys', async () => {
+    const w = world('no');
+    w.says = broken;
+    await walked(0, 4, () => w.run());
+    assert.deepEqual([w.bought, w.rows().length], [3, 1]);
+    delete w.says;
+    await walked(0, 8, () => w.run());
+    assert.equal(w.bought, 4);
+  });
+}
+
+test('ruled with no builder at run one, then another step rebuilds: the '
+  + 'row stands at every run and a release buys', async () => {
+  const w = world('yes');
+  await w.run(null);
+  assert.equal(w.rows().length, 1, 'a row at run one');
+  filedBy(w, 0);
+  const rows = [];
+  for (let i = 0; i < 6; i += 1) {
+    await w.run(null);
+    rows.push(w.rows().length);
+  }
+  assert.ok(rows.every((n) => n >= 1), rows.join());
+  await release(w);
+  for (let i = 0; i < 3; i += 1) await w.run();
+  assert.ok(w.bought > 0);
+});

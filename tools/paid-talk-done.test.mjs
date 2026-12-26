@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sheetOf } from './lib/document-sheet.mjs';
 import { settleScript } from './lib/social-film-talk.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, jobTalks } from './lib/had-testkit.mjs';
+import { settle } from './lib/talks.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -73,4 +74,22 @@ test('a script its talk has confirmed is not talked over again', async () => {
   await run();
   assert.equal(asked - was, 0);
   assert.equal(got.talks.length, 1);
+});
+
+test('the same points said twice: no call and no new number', async () => {
+  const talks = jobTalks();
+  let asked = 0;
+  const spec = (answer) => ({ id: 'points', channel: 'hand-over',
+    opener: 'copywriter', answerer: 'creative-director',
+    about: 'Is it usable?', answer, material: () => 'the draft',
+    read: async () => {
+      asked += 1;
+      return { settled: true, words: 'Taken.' };
+    } });
+  await settle(talks, spec('First points.'));
+  await settle(talks, spec('New points.'));
+  const was = asked;
+  await settle(talks, spec('New points.'));
+  assert.equal(asked - was, 0);
+  assert.deepEqual(talks.map((t) => t.id), ['points', 'points#2']);
 });

@@ -237,9 +237,13 @@ const stamp = (talks, i, spec) => {
   return true;
 };
 
+/** True where the call brings an answer the talk does not hold. */
+const saysNew = (t, spec) => spec.answer !== undefined && !t.turns.some(
+  (u) => u.text === words(spec.answer, 'answer'));
+
 /** The talk that settled this very work, asked the same, or -1: finished
- * work gets no new number. A new fact, or a finding the caller says is
- * `found`, is put in a talk of its own. */
+ * work, with nothing new said about it, gets no new number. A new fact, or
+ * a finding the caller says is `found`, is put in a talk of its own. */
 const settledOver = (talks, spec) => {
   if (spec.fact || spec.found) return -1;
   const base = spec.id.replace(/#\d+$/, '');
@@ -248,6 +252,7 @@ const settledOver = (talks, spec) => {
   const last = talks[i];
   if (!last?.settledOn) return -1;
   return !unsettled(last) && last.settledOn === workPrint(spec)
+    && !saysNew(last, spec)
     && (spec.about === undefined || last.question === spec.about.trim())
     ? i : -1;
 };

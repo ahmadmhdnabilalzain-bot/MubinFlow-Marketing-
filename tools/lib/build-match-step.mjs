@@ -165,7 +165,8 @@ const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
 () => note(ctx.file, 'repair'));
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
-  buildRecordOf(readOrder(file)).stamp);
+  buildRecordOf(readOrder(file)).stamp,
+  buildOf(readOrder(file), file)?.sha256);
 
 /** The last comparison of the build as it stands, or null. */
 export function standing(order, file) {
@@ -245,10 +246,10 @@ async function anew(ctx) {
   if (!talk || !unsettled(talk)) await heard(ctx);
 }
 
-/** A ruling that waits with no builder connected says so, once. */
-function unbuilt(ctx, had) {
+/** A ruling that waits with no builder connected says so, at once. */
+function unbuilt(ctx) {
   const talk = owedTalk(readOrder(ctx.file), 'build-match');
-  if (ctx.maker || !had || !talk) return;
+  if (ctx.maker || !talk) return;
   fileHeld(ctx.file, { order: ctx.jobNumber, matter: talk.id, seat: talk.to,
     why: 'build-match is held: no builder is connected for the ruled build' });
 }
@@ -332,7 +333,7 @@ export async function buildMatchStep(ctx) {
 async function stepped(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
-  if (!matchDue(order)) {
+  if (!matchDue(order, file)) {
     // a passed and confirmed build is never opened again
     closeRound(ctx, 'build-match');
     if (!buildRecordOf(order) || !passed(ctx.file)) await heard(ctx);
@@ -376,13 +377,11 @@ async function compared(ctx) {
     }
     if (onRuling(ctx)) continue;
     if (!maker || !repairsLeft(file)) {
-      // the ruling an earlier run made still has nobody to build on it
-      const had = Boolean(owedRuling(readOrder(file), 'build-match'));
       await ruled(ctx, maker ? 'the repairs are spent' : 'no builder is '
         + 'connected');
       keepRefused(ctx, 'build-match');
       if (passed(file)) return { ok: true, ...built };
-      unbuilt(ctx, had);
+      unbuilt(ctx);
       // the ruled build is owed though the repairs are spent
       if (onRuling(ctx)) continue;
       // with a repair or a ruler still to be heard the step stays open
