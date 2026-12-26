@@ -41,4 +41,22 @@ describe("a notice lost to a death", () => {
     await queueClientMessage(w.e, mail);
     expect(w.put).toHaveLength(1);
   });
+
+  it("is not blocked by one message that cannot be told", async () => {
+    const w = world();
+    await expect(queueClientMessage(w.e, mail)).rejects.toThrow("died");
+    await w.e.records.put("client-message", `${C}/a/bad`, { ...mail,
+      key: "a/bad", queued: true });
+    const real = (w.e.host.ports as never as { notify: { put: Function } })
+      .notify;
+    const put = real.put.bind(real);
+    let first = true;
+    real.put = async (c: string, n: object) => {
+      if (first) { first = false; throw new Error("bad record"); }
+      return put(c, n);
+    };
+    await tellMissed(w.e, C);
+    expect(w.put).toHaveLength(1);
+    expect((await w.e.records.list("senior-queue")).length).toBe(1);
+  });
 });

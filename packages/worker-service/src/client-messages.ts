@@ -8,6 +8,7 @@ import {
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
 import { ownerOf } from "./silence";
+import { fileMatter } from "./team-matter";
 
 export type ClientMessage = {
   client: string; key: string; kind: string; at: string;
@@ -147,7 +148,12 @@ export async function tellMissed(e: Sending, client: string) {
   const all = await e.records.list<ClientMessage>(COLLECTION,
     `${client}/`);
   for (const { key, value: m } of all) {
-    if (!m.told) await tell(e, key, m);
+    if (m.told) continue;
+    // each by itself: one that fails gets a row and blocks no other
+    await tell(e, key, m).catch((x) => fileMatter(e as never,
+      `${client}/notice-lost/${m.key}`, { client, order: "-",
+        kind: "notice-lost", at: m.at, reasons: [`the notice of a message `
+          + `could not be put: ${String((x as Error)?.message ?? x)}`] }));
   }
 }
 

@@ -46,6 +46,10 @@ export const KINDS: Record<string, L> = {
     + "Nothing was charged. Set the price, then tell the client",
     "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
     + "ثم أبلغوا العميل"),
+  "notice-lost": l("A client was not told of a message: its notice "
+    + "cannot be put. Put the record right, then it goes",
+    "لم يُبلَّغ العميل برسالة لأن إشعارها لا يُرسل. أصلحوا السجل "
+    + "فيُرسل"),
   "port-missing": l("A paid order cannot run: something it needs is not "
     + "joined. Join it, then the order runs on",
     "طلب مدفوع لا يمكن تنفيذه لأن أداة يحتاج إليها غير مربوطة. اربطوها "
