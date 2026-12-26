@@ -496,3 +496,21 @@ test('an empty take left in the ledger holds nothing up', async () => {
   assert.equal((await r.again()).outcome, 'passed');
   assert.equal(r.sent.length, 1, 'bought once');
 });
+
+test('a death while the card\'s row is written leaves no torn file',
+  async (t) => {
+    const real = fs.writeFileSync;
+    let out;
+    t.mock.method(fs, 'writeFileSync', (file, data, ...rest) => {
+      if (!String(file).includes('check.json')) {
+        return real(file, data, ...rest);
+      }
+      out = path.dirname(String(file));
+      real(file, String(data).slice(0, 10), ...rest);
+      throw new Error('the run died');
+    });
+    await assert.rejects(run([good]), /the run died/);
+    t.mock.restoreAll();
+    const check = path.join(out, 'check.json');
+    if (fs.existsSync(check)) JSON.parse(fs.readFileSync(check, 'utf8'));
+  });

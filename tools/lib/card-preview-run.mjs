@@ -20,6 +20,7 @@ import { alone, best, declare, fitting, heldOf, keptSeat, mayBuy,
   from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats, metByWork, takable, talksAt } from './talk-seats.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 import { talkProblems } from './talks.mjs';
 import { held } from './talk-ruling.mjs';
 import { waits } from './talk-state.mjs';
@@ -42,7 +43,7 @@ function fileRow(card, k, reasons, unjudged = false) {
     outcome: reasons.length ? 'held' : 'passed', reasons,
     rounds: k.rounds, costUsd: Number(k.cost.toFixed(4)),
     seconds: Math.round((Date.now() - k.start) / 1000) };
-  fs.writeFileSync(path.join(k.dir, 'check.json'), `${JSON.stringify(
+  writeAtomic(path.join(k.dir, 'check.json'), `${JSON.stringify(
     { ...row, linesRead: k.lines ?? [] }, null, 2)}\n`);
   return row;
 }
@@ -268,7 +269,7 @@ export async function runCardPreviews(cards, i, d) {
   const summary = { passed: rows.filter((r) => r.outcome === 'passed')
     .length, total: rows.length, costUsd: Number(rows.reduce((a, r) => a
       + r.costUsd, 0).toFixed(4)), cards: rows };
-  fs.writeFileSync(path.join(i.out, 'summary.json'),
+  writeAtomic(path.join(i.out, 'summary.json'),
     `${JSON.stringify(summary, null, 2)}\n`);
   return summary;
 }
