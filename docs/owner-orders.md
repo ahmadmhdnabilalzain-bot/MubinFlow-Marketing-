@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T05:12Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T05:57Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 7 of 57 kinds whole at last count; shared door: 209 of 4,330 tests red
+  `----` 12 of 58 kinds whole at last count; the shared door is being mended
 - **2.3** The manager's approval after checking the work is the confirmation
   `----` A manager says no, nothing changes, it goes on: 9 kinds; step 2
 - **2.4** Talks are open, like in a real company
@@ -40,9 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1: 41 of 48 parts passed, 3 faults found, one mended, two in work
+  `----` Step 1 is on main; my proof and GitHub run there again now
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` My proof passed so far (499 tests, types, app build); again on the last
+  `----` Step 1 on main since 05:50 UTC, 26 December; step 2 in work
 
 ## 3 Why an order stops, and how it never does
 
@@ -63,7 +63,7 @@ is added here the moment it comes.
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` Nine kinds passed with nothing changed; mended in step 2
+  `o---` Proven for 3 of 8 kinds by a reader; the other 5 in work, step 2
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited
@@ -97,15 +97,15 @@ is added here the moment it comes.
 - **5.1** Exactly five services, nothing else in the code
   `yo--` I ran it: 74 of 75 checks pass; dead lines out, not joined yet
 - **5.2** Letterhead and presentation are in service 2
-  `yyy-` Checked by me on the saved version; waits for main
+  `yyy-` Checked by me on the saved version; on main, check running
 - **5.3** Social media packages of 12 and 24 a month
   `yyy-` Checked by me: 3 or 6 of each kind; no 16 or 30 left
 - **5.4** Paid ads on all platforms, Meta added
-  `yyy-` Checked by me: eight platforms, Meta first; waits for main
+  `yyy-` Checked by me: eight platforms, Meta first; on main, check running
 - **5.5** No Pinterest ads
-  `yyy-` Checked by me: not one of the ad platforms; waits for main
+  `yyy-` Checked by me: not one of the ad platforms; on main, check running
 - **5.6** No email marketing, no email campaigns, no billboards
-  `yyy-` Checked by me: none in the product or the agents; waits for main
+  `yyy-` Checked by me: none in product or agents; on main, check running
 - **5.7** Proved by the code only, no service is tested
   `y---` My own run is by code and tests only; no service was started
 - **5.8** Proof before the merge and again on main

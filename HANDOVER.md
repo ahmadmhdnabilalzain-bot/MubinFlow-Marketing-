@@ -1,62 +1,65 @@
 # Handover
 
-Updated: 2026-12-26T05:20Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T05:57Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
 ## THE ORDER IN FORCE NOW (5db to 5ed, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
-services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
-5dw. Then four, five.
+services, step 1 ON MAIN, step 2 in work; 3 = first chat, 5dp rest, 5dq,
+5dt, 5dv, 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = `w-join-23-loops` 2773ed42 (M 2f4mwkwaPS2J9Z1aG4), joined on my
-   branch. GitHub's check of 15dcdd93: 46 of 48 good; its three faults (chat's
-   default service, words for held money, eval-run's first load) are mended in
-   2773ed42 and read by me. The whole check runs on MY head through PR 70
-   (pushed 05:2xZ without skip ci): push NOTHING to this branch until it ends,
-   a new push replaces the run. Then my proof anew (names, services, talks,
-   typecheck, web build: all good on 15dcdd93), PR 70 out of draft, main, the
-   same proof on main. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and
-   packages 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr: YES on its payment. Left
-   out on purpose: 41f764b9 (merge 3), 7d708a9c (step 2, in `w-app-clock-b`).
-   Known talk faults go to step 2, named in the proof.
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`. A reader's table of 57
-   kinds (never pushed): 7 whole. WAITS MOST FOR one door that files every
-   held row: 2ghZ3bdpHXz6ykAPau `w-talks-one-row` c956bb74 (209 of 4,330 red),
-   N 2dfyTdusDqehizQ4Sg helps on `w-one-row-n`. READERS' NO stands on:
-   `w-no-paid-repeat` (2gWqNddtE8CPqP3A4U; one fingerprint of everything the
-   model is given; its older head e7053106 is in core), D 2ecpFHfEvD3gRVAPpR
-   `w-talks-d` (builds bought without a yes), J 2h9orvwKfzN3Su1HbN `w-talks-j`
-   (compare pages opened in a browser, never source), H 2eNy3j6D6s93EfmEuV
-   `w-app-clock-engine` b9d2b129 (intake watch, seven points). Read by nobody
-   yet: H `w-wish-talk` 65fa1315, `w-talks-word` 37f5ff90, J `w-page-quiet`
-   a0e569c9 (P reads). Q 2fvRRW9QgeY1ubgwwe `w-full-talks-c`, web
-   2cfYPrHtCimGnQSWG1 `w-talks-copy` 3c9576a7 (not yet), L 2cfnmfnfSwqDsyZ7KA
-   `w-talks-l9` (then: a client's late photo must reach a running order), p2
-   2fb6Lf7Am818gLYsdC `w-chat-reply` (a failed chat turn is never lost). App:
-   2fnRiF7RtmfAjEJtiw `w-app-clock-b` 3adade7e. 2dcDznHVwUcBBfXqFQ checks its
-   old points on core. Readers: 2eyGofKkN6RMWLfFJC (the 57 again),
-   2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3, 2ehDAU9eN2GumQaRnf. Then check.yml
-   on core.
+   STEP 1 IS ON MAIN since 05:50Z (030b8e90, pull request 70; same tree as
+   b0801385, where GitHub's 48 parts and my proof all passed). NOW: the same
+   proof on main (99 of 99, talks 400 of 400 so far; typecheck and web build
+   running) and main's own check, run 51905347776. Both green = tell him, with
+   the open faults by name: talks not finished before step 2; the 48-hour
+   silence yes releases a design with an open talk; money paid twice; records
+   saved by the old code do not open (28 of 100 kinds on the main before, 53
+   now; cure in `w-agent-lines` 1f4ca134, merge 3): DEPLOY NOTHING over an old
+   store before that. A red goes to M 2f4mwkwaPS2J9Z1aG4 or
+   2fJsWnxv1b2qqWE2mW.
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` c328280b; it joins main,
+   `w-talks-l9` 20d9dc93, `w-page-quiet` a0e569c9. 12 of 58 kinds whole at the
+   last count. WAITS MOST FOR one door that files every held row:
+   2ghZ3bdpHXz6ykAPau `w-talks-one-row` c243fbc2 (9 red in its share) with N
+   2dfyTdusDqehizQ4Sg `w-one-row-n` b95a2a28; then `w-talks-i3` 6f3af825
+   through it. WITH A READER: D 2ecpFHfEvD3gRVAPpR `w-talks-d` 09545f4c
+   (reader 2ehDAU9eN2GumQaRnf), web 2cfYPrHtCimGnQSWG1 `w-talks-copy` 987e085d
+   and J 2h9orvwKfzN3Su1HbN `w-step1-ruled` b371c72c, pages compared in a
+   browser (reader 2dSUc8e1RYYRPeEGx3). READERS' NO stands on: word 37f5ff90
+   (a client's yes written for round 1), H 2eNy3j6D6s93EfmEuV
+   `w-app-clock-engine` f11c5aec (three points) and `w-wish-talk` b49ab5ae
+   (kept passes lost in parallel). A MANAGER'S CHANGE REACHES THE MAKER: test
+   in `w-review-loops-tools` 357ae791; 3 of 8 kinds proven; contact-check J,
+   ruled-used and build-compare D, people-judge N, ruled-brief-arabic web. In
+   work: 2gWqNddtE8CPqP3A4U `w-no-paid-repeat` 2b332bbb; K 2e6PQSRBPrWR6T2pZc
+   `w-talk-doors` (release, send, charge, publish wait for an open talk); Q
+   2fvRRW9QgeY1ubgwwe `w-full-talks-c` 94e39b58 (take-back); L
+   2cfnmfnfSwqDsyZ7KA, a client's late photo; p2 2fb6Lf7Am818gLYsdC
+   `w-chat-reply`; app join 2fnRiF7RtmfAjEJtiw `w-app-clock-b`. Other readers:
+   2eyGofKkN6RMWLfFJC (the 58 again when the door is in), 2ejzLyJih7An4ezfrB,
+   2eLuH5fiSqFcGyTiLC, 2gFGW8LK3XUjhKjAKr. Then check.yml on core.
 ONLY STEPS 1 AND 2 HAVE WORKERS (5ed, 04:51Z): "Start wrapping up the sub
 sessions that are not related to step 1 and 2." Those of merge 3 and of the
 clean-up save, hand over and stay idle; their branches are kept; nobody
 goes on with them before the owner's word.
-MERGE 3 (STOPPED). Joined: `w-old-pool-join` f36cda9a (2hLXYKhrvyYV7NYHEW;
-   reds ads-door 5, no-ceiling 3, no-count-end 1); then list A `w-tiers-out`
-   ad8fc320, step 1, the three old SIZES (docs/verification/tiers-readers.md)
-   on a new branch; agent lines `w-agent-lines` (I read 37baf3c9 first);
-   payment `w-payment-door` 224da4c0, refused: paid 12, form 24 made 24; ads
-   budget `w-paid-budget` 9fe6689b; journeys `w-journeys-reds` afad67ee, 12
-   red; examples 05910a45, 3bdbec5b, 453d2da8; `w-answers-reach-3` d87a267a,
-   `w-built-from` 10832ce1; browser `w-intake-browser` 0992dd07,
-   `w-intake-reds`; no limits 820ca445 (revert 88de7841, c0394f93); H
-   bb695614, `w-job-dir`, 862ea6bf, `w-service-order`; K 41f764b9, 7e30ea37,
-   17ae19aa; `w-old-ways` joins LAST, once (155 conflicts); file map 69e57f3c
-   (9,249 files, 551 MB) made anew at the end.
+MERGE 3 (STOPPED, all handed over). Joined: `w-old-pool-join` d5e6e047
+   (reds no-ceiling 3, no-count-end 1, ads-door 5, order-machines logo). Then
+   in order: no-limit mends; list A `w-tiers-out` ad8fc320; examples 453d2da8;
+   browser `w-intake-browser` ca033f80 (its
+   docs/verification/intake-browser-reds.md lists 30 reds and cures); step 1;
+   paid once green. Agent lines 1f4ca134 (I read 37baf3c9 first); payment
+   `w-payment-door` 224da4c0 is refused: paid 12, form 24 made 24;
+   `w-paid-budget` 9fe6689b; `w-journeys-reds` afad67ee, 12 red;
+   `w-answers-reach-3` d87a267a, `w-built-from` 10832ce1; the three old SIZES
+   (docs/verification/tiers-readers.md); no limits 820ca445 (revert 88de7841,
+   c0394f93); H bb695614, `w-job-dir`, 862ea6bf, `w-service-order`; K
+   41f764b9, 7e30ea37, 17ae19aa; `w-made-up-order` e131a1d1; `w-old-ways`
+   joins LAST, once; file map 69e57f3c made anew at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
@@ -217,7 +220,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5ee. A push of notes alone: [skip ci].
+- next ledger number: 5ef. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
