@@ -25,9 +25,17 @@ const tidy = {
     .replace(/ ?([{};:,]) ?/g, '$1').trim().replace(/([{}])/g, '$1\n'),
   js: (s) => s.replace(/^\s*\/\/.*$/gm, '').replace(/^\s*\/\*[\s\S]*?\*\//gm,
     '').split('\n').map((l) => l.trim()).filter(Boolean).join('\n'),
+  text: (s) => s.split('\n').map((l) => l.replace(/\s+/g, ' ').trim())
+    .filter(Boolean).join('\n'),
 };
 const KIND = { '.html': 'html', '.htm': 'html', '.css': 'css', '.js': 'js',
-  '.mjs': 'js', '.json': 'js', '.svg': 'html' };
+  '.mjs': 'js', '.json': 'js', '.svg': 'html', '.xml': 'html',
+  '.txt': 'text', '.md': 'text' };
+// files a search engine or an assistant reads as they are
+const TEXTS = /\.(txt|xml|md)$/i;
+// the day of the build, as site-layer-files.mjs writes it in these two
+const DATED = /(^|\/)llms(-full)?\.txt$/;
+const DAY_LINE = /^Last updated: \d{4}-\d{2}-\d{2}\r?$/m;
 
 /** { print, text: { file: its code tidied, or its bytes' print } } */
 export function codeOf(dir) {
@@ -38,7 +46,9 @@ export function codeOf(dir) {
   const text = Object.fromEntries(files.map((f) => {
     const kind = KIND[path.extname(f).toLowerCase()];
     const bytes = fs.readFileSync(path.join(dir, f));
-    return [f, kind ? tidy[kind](bytes.toString('utf8')) : sha(bytes)];
+    if (!kind) return [f, sha(bytes)];
+    const read = bytes.toString('utf8');
+    return [f, tidy[kind](DATED.test(f) ? read.replace(DAY_LINE, '') : read)];
   }));
   return { print: sha(JSON.stringify(text)), text };
 }
@@ -54,16 +64,19 @@ const plain = (s) => s.replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
 const pages = (text) => Object.keys(text).filter((f) => /\.html?$/i.test(f))
   .sort();
 
-/** Every page's text, labels, description and structured data. */
+/** Every page's text, labels, description and structured data, and each
+ * text file whole. */
 export function readOf(text) {
-  return JSON.stringify(pages(text).map((f) => {
+  const files = Object.keys(text).filter((f) => TEXTS.test(f)).sort()
+    .map((f) => [f, plain(text[f])]);
+  return JSON.stringify([files, ...pages(text).map((f) => {
     const html = text[f];
     const words = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
       .replace(/<[^>]*>/g, ' ');
     return [f, plain(words), [...html.matchAll(ATTRS)]
       .map((m) => plain(m[1] ?? m[2] ?? m[3])),
     html.match(META) ?? [], [...html.matchAll(LD)].map((m) => plain(m[1]))];
-  }));
+  })]);
 }
 
 // code a browser runs or lays out; every other file it shows
@@ -177,3 +190,7 @@ export function codeLines(was, now) {
   return { text: out.slice(0, MOST).join('\n'),
     complete: complete && out.length <= MOST };
 }
+
+/** The lines of the text files alone that differ. */
+export const textLines = (was, now) => codeLines(...[was, now].map((x) =>
+  Object.fromEntries(Object.entries(x).filter(([f]) => TEXTS.test(f)))));

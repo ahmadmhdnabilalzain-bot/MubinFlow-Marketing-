@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { textLines } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -177,7 +178,9 @@ async function sinceRuled(ctx, order) {
   if (was) files.push(...pictures(was, now));
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
-  return { files, text: `${names}${unshown}` };
+  const lines = was ? textLines(was.code.text, now.code.text).text : '';
+  return { files, text: `${names}${unshown}${lines
+    ? `\nText files, the lines that differ:\n${lines}` : ''}` };
 }
 
 /** Whether the newest build meets the ruling still owed, in the

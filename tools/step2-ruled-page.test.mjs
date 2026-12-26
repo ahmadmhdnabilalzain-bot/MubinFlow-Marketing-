@@ -260,3 +260,21 @@ test('a picture no view holds reaches the reviewer, old and new', async () => {
   assert.ok(names.includes('before offer.png'), names.join());
   assert.ok(names.includes('now offer.png'), names.join());
 });
+
+test('a price changed only in llms.txt reaches the reviewer as lines',
+  async () => {
+    const file = order();
+    const at = (price) => fs.writeFileSync(path.join(path.dirname(file),
+      read(file).records.at(-1).buildDir, 'llms.txt'), `Coffee AED ${price}\n`);
+    for (let n = 1; n <= 4; n += 1) {
+      if (n > 1) rebuild(file, n);
+      at(500);
+      await run(file, 3, NO);
+      if (read(file).talks.some((t) => t.ruler)) break;
+    }
+    copy(file, read(file).records.at(-1).buildDir, 'again');
+    at(600);
+    const asked = [];
+    await run(file, 9, refuses(true, asked));
+    assert.match(asked[0].task, /\+ Coffee AED 600/);
+  });

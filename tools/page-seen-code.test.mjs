@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assetsOf, codeLines, codeOf, readOf } from './lib/page-seen-code.mjs';
+import { assetsOf, codeLines, codeOf, otherwise, readOf }
+  from './lib/page-seen-code.mjs';
 
 function of(files) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'code-'));
@@ -114,4 +115,29 @@ test('a changed, added or removed picture, film or font is a change', () => {
   }
   assert.ok(!same(assetsOf, base, html('<p>A</p>')));
   assert.ok(same(assetsOf, base, { ...base, 's.css': 'body{color:blue}' }));
+});
+
+const llms = (day, price = '500') => `# Cafe\n\nLast updated: ${day}\n\n`
+  + `- Coffee AED ${price}\n`;
+const unchanged = (a, b) => of(a).print === of(b).print
+  && !otherwise(of(a).text, of(b).text);
+
+test('the date line of the two llms files is not compared', () => {
+  for (const f of ['llms.txt', 'llms-full.txt']) {
+    assert.ok(unchanged({ [f]: llms('2026-12-23') },
+      { [f]: llms('2026-12-30') }), f);
+    assert.ok(!unchanged({ [f]: llms('2026-12-23') },
+      { [f]: llms('2026-12-23').replace('Last updated:', 'Last updated') }));
+  }
+  assert.ok(!unchanged({ 'notes.txt': llms('2026-12-23') },
+    { 'notes.txt': llms('2026-12-30') }), 'only in those two files');
+});
+
+test('a word changed in a text, xml or markdown file is a change, shown '
+  + 'as lines', () => {
+  for (const f of ['llms.txt', 'sitemap.xml', 'notes.md', 'robots.txt']) {
+    const [a, b] = [{ [f]: 'Coffee AED 500\n' }, { [f]: 'Coffee AED 600\n' }];
+    assert.ok(otherwise(of(a).text, of(b).text), f);
+    assert.match(codeLines(of(a).text, of(b).text).text, /^\+ .*AED 600/m, f);
+  }
 });
