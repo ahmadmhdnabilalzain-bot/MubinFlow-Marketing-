@@ -28,6 +28,37 @@ export const marketingTalkActSubject = (t: MarketingTalk) =>
     : `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];
+type WaitsOn = MarketingAlarm["waitsOn"];
+
+const talkOver = (t: MarketingTalk) =>
+  t.state === "confirmed" && !marketingTalkDue(t);
+
+/** What ends each reason a row waits on: the one table the sweep asks. A
+ * thing not sent, not there or not begun has no line here: its talk may
+ * end long before it, so only the code that sees it done closes it. */
+const ENDS: Record<NonNullable<WaitsOn>,
+  (t: MarketingTalk) => boolean> = {
+  "talk-open": talkOver,
+  "act-owed": talkOver,
+};
+
+/** `was` brought up to what `now` says. The same matter keeps its first
+ * day and its deadline, or it would never fall overdue. */
+function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
+  const open = was.closedAt === undefined && was.answer === undefined;
+  const old = was.history ?? [];
+  // two reasons taking turns add each once, not a line a pass
+  const known = open && (was.figures === now.figures || old.some((h) =>
+    h.figures === was.figures && !h.closedAt && !h.answer));
+  const history = known ? old : [...old, { figures: was.figures,
+    raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }
+      : {}, ...was.answer ? { answer: was.answer } : {} }];
+  const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
+    ...kept } = was;
+  return { ...kept, figures: now.figures, clientWords: now.clientWords,
+    ...history.length ? { history } : {},
+    ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
+}
 
 /** A held matter's one row. True when a row of that subject stands: an
  * open one is brought up to now, and a closed or answered one whose
@@ -37,13 +68,13 @@ export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
   at: string, shelf?: Shelf,
   owner: MarketingAlarm["owner"] = "account-manager",
-  untilTalkEnds = false): Promise<boolean> {
+  waitsOn?: WaitsOn): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {},
-    ...untilTalkEnds ? { untilTalkEnds } : {} });
+    ...waitsOn ? { waitsOn } : {} });
   const w = await store.create(client, "alarm", alarm);
   if (w.ok) return true;
   if (w.code !== "exists") return false;
@@ -58,21 +89,11 @@ export async function marketingHeldAlarm(store: MarketingStore,
     if (was.answer !== undefined && subject.startsWith("talk ")) {
       return true;
     }
-    if (open && was.figures === alarm.figures) return true;
-    const history = [...was.history ?? [], { figures: was.figures,
-      raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }
-        : {}, ...was.answer ? { answer: was.answer } : {} }];
-    const { answer: _a, closedAt: _c, closedWhy: _w, escalatedAt: _e,
-      escalatedTo: _t, toldUp: _u, untilTalkEnds: _k, ...fresh } = was;
-    // the newest reason says whether the talk's end is its end
-    const { untilTalkEnds: _o, ...kept } = was;
-    const next = open ? { ...kept, ...untilTalkEnds ? { untilTalkEnds }
-      : {}, figures: alarm.figures,
-      clientWords: alarm.clientWords, history }
-      : { ...fresh, raisedAt: at, answerBy: alarm.answerBy,
-        figures: alarm.figures, clientWords: alarm.clientWords, history,
-        ...untilTalkEnds ? { untilTalkEnds } : {} };
-    if ((await store.replace(client, "alarm", next, got.version)).ok) {
+    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn) {
+      return true;
+    }
+    if ((await store.replace(client, "alarm", broughtUp(was, alarm),
+      got.version)).ok) {
       return true;
     }
   }
@@ -120,10 +141,10 @@ export async function marketingAboutHeld(ops: MarketingStoreOps,
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
-  shelf?: Shelf, untilTalkEnds = false): Promise<boolean> {
+  shelf?: Shelf, waitsOn?: WaitsOn): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
   return marketingHeldAlarm(store, client, name, name, figures, at, shelf,
-    "account-manager", untilTalkEnds);
+    "account-manager", waitsOn);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
@@ -133,7 +154,7 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
     if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
-      true)) {
+      "talk-open")) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }
@@ -193,7 +214,7 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
   client: string, at: string): Promise<void> {
   const rows = await store.list(client, "alarm", (a) =>
     a.kind === "talk-held" && a.closedAt === undefined
-    && a.untilTalkEnds === true);
+    && a.waitsOn !== undefined);
   const talks = await store.list(client, "consult");
   // a failed read says nothing is over
   if (!rows.ok || !talks.ok) return;
@@ -202,7 +223,7 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
       row.subject.split(" #")[0] === `talk ${c.id}`
       || row.subject === marketingTalkActSubject(c)
       || row.subject === `act ${c.consultTask}`);
-    if (t?.state !== "confirmed" || marketingTalkDue(t)) continue;
+    if (!t || !ENDS[row.waitsOn!](t)) continue;
     if (!await marketingHeldOver(store, client, row.subject,
       `talk ${t.id} is confirmed`, at)) {
       throw new Error(`talk-held/${row.subject} could not be closed`);

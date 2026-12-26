@@ -301,7 +301,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (noes.length > 0 && !marketingTalkNoDue(t)
     && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
       t.client, t, `${noes.join(" and ")} did not confirm the last `
-      + "ruling; the order is held", at.now)) {
+      + "ruling; the order is held", at.now, undefined, "talk-open")) {
     return marketingRefuse("store-failed", "nobody was told");
   }
   for (const who of next) {

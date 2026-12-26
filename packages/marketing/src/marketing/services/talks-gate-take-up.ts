@@ -103,7 +103,8 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     // no run is left to send the text back: the account manager hears
     if (after && marketingTalkDue(after)) {
       await marketingTalkHeldAlarm(store, client, after,
-        `release gate: ${after.to} owes the change the ruling asked`, now);
+        `release gate: ${after.to} owes the change the ruling asked`, now,
+        undefined, "act-owed");
     } else if (after) {
       await marketingTalksHeldTold(store, client, [after], "release gate",
         now);

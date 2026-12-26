@@ -49,7 +49,7 @@ export const marketingActHeld = async (store: MarketingStoreOps,
   `talk ${t.id}: ${marketingTalkFiled(t)
     ? `${t.asker} has not read the new version`
     : `${t.to} has not acted on the ruling`}; the order is held`,
-  at, undefined, "account-manager", true);
+  at, undefined, "account-manager", "act-owed");
 
 /** The one row of cancelled work that was ruled against. */
 export const marketingDroppedTold = (store: MarketingStoreOps,
@@ -57,7 +57,7 @@ export const marketingDroppedTold = (store: MarketingStoreOps,
   store as MarketingStore, t.client, marketingTalkActSubject(t),
   marketingTalkActSubject(t), `talk ${t.id}: cancelled; this version was `
     + "ruled against; a new version or the manager's express take-back "
-    + "frees the order", at, undefined, "account-manager", true);
+    + "frees the order", at, undefined, "account-manager", "act-owed");
 
 /** The document whose next version the maker may file, if the talk is
  * about one of its own. */

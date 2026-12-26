@@ -41,7 +41,7 @@ async function alarmed(store: MarketingStore, client: string,
   const subject = marketingTalkHeldSubject(t);
   if (!await marketingHeldAlarm(store, client, subject, subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
-    at, undefined, "account-manager", true)) {
+    at, undefined, "account-manager", "talk-open")) {
     throw new Error(`talk ${t.id}: no alarm could be raised`);
   }
   if (up) {

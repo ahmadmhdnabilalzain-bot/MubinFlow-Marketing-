@@ -191,7 +191,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
-      `talk ${t.id} on a team matter is held: ${t.question}`, now)) {
+      `talk ${t.id} on a team matter is held: ${t.question}`, now,
+      undefined, "talk-open")) {
       throw new Error(`talk ${t.id}: the account manager was not told`);
     }
     out.push(t);
