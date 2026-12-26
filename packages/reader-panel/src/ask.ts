@@ -1,8 +1,9 @@
 // One call to a model session that has one tool. What comes back is
 // checked against a zod shape; anything else is a failed answer.
-import {
-  keptAnswer, type ModelSession, type RunLimits,
+import type {
+  ModelSession, RunLimits,
 } from "@payroll/marketing-runner";
+import { keptAnswer } from "@payroll/marketing-runner/kept-answer";
 import { z } from "zod";
 
 export type Asked<T> = {

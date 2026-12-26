@@ -15,7 +15,7 @@ import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
 import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
-import { askedOnce } from "@payroll/marketing-runner";
+import { askedOnce } from "@payroll/marketing-runner/kept-answer";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 import { SONNET }
