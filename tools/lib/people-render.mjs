@@ -60,7 +60,7 @@ function planOf({ m, check, model, size, prompt, ratio, uploads }) {
 
 /** One render on fal of an endpoint, metered under the job. */
 export async function renderPeople({ model, size, prompt, ratio, uploads,
-  step, planId, job, dir, d }) {
+  step, planId, job, dir, d, work }) {
   await admit(prompt, d.read ?? makeReader({ job, dir, ask: d.small }),
     { editing: uploads.length > 0 });
   const u = await import('./usage.mjs');
@@ -72,7 +72,9 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     references: [], planId, checklist: files,
-    ...(placeNow() && { work: `${placeNow()}|${step}` }),
+    // a released take's own name, and the place and take it is made in
+    ...((work || placeNow()) && { work: [work, placeNow()
+      && `${placeNow()}|${step}`].filter(Boolean).join('|') }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
@@ -82,7 +84,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     throw Object.assign(new Error(got.message), { state: got.state });
   }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  // the job is let go by whoever files the piece or the take
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
-    paidRecords: got.record ? [got.record] : [] };
+    paidRecords: got.record ? [got.record] : [], stored: got.stored };
 }

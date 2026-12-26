@@ -19,17 +19,18 @@ export function ownCharacter(s, { business, order }, frame) {
 }
 
 /** One take of the frame; refused for age, it goes round (adult-shot). */
-const ownShot = ({ s, base, door, doors, words }) => adultShot({ ...doors,
+const ownShot = ({ s, base, door, doors, words, piece }) => adultShot({
+  ...doors,
   scene: s.own, people: true, shot: async (scene, people) => {
     const person = people ? await door.person(base, scene, s.people) : null;
     const r = await door.edit({ prompt: `${scene}${words}`, ratio: '4:5',
-      refs: [], scene, people, character: person?.id });
+      refs: [], scene, people, character: person?.id, piece });
     return { bytes: r.bytes, standIn: false };
   } });
 
 /** { slide index: take } for every slide with `own`. `doorFor(character)`
  * is the people door; `keep` returns a take already paid for. */
-export async function ownScenes({ w, who, doorFor, keep, pin, see,
+export async function ownScenes({ w, who, doorFor, keep, pin, see, piece,
   doors = doorsOf({}) }) {
   const out = {};
   for (const [i, s] of (w.design?.slides ?? []).entries()) {
@@ -38,7 +39,8 @@ export async function ownScenes({ w, who, doorFor, keep, pin, see,
     const door = doorFor(base);
     const shot = (words = '', n = 0) => keep(`scene-${i + 2}`,
       `own ${base.id} ${s.own}${words}${n ? ` take ${n}` : ''}`,
-      () => ownShot({ s, base, door, doors, words }));
+      () => ownShot({ s, base, door, doors, words,
+        piece: `${piece} slide-${i + 2}` }));
     // the take as paid for is kept; the closing in is redone from it
     const take = async (words, n) => {
       const r = await shot(words, n);

@@ -6,6 +6,7 @@
 import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { coverageProblems, evidenceNow } from './visual-floor.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const refuse = (problems) => {
@@ -34,7 +35,7 @@ export async function visualFloorCommand(file, verdictFile) {
     return refuse(gaps.map((g) => `floor of the whole list: ${g}`));
   }
   order.visualFloor = [...(order.visualFloor ?? []), v];
-  fs.writeFileSync(file, JSON.stringify(order, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(order, null, 2) + '\n');
   console.log(`RECORDED visual floor ${v.kind} ${v.subject} ${v.version}`
     + `: ${v.outcome}${v.falls.length ? ` (${v.falls.map((f) =>
       f.criterion).join(', ')} fell short)` : ''}`);

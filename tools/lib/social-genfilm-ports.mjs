@@ -173,12 +173,14 @@ export async function genFilmPorts(o) {
   const metered = (step, fn) => withUsage({ job: o.job, step,
     role: 'generation-specialist', service: 'social-content',
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
-  const send = async (step, op, run = m.runFalOp) => {
-    const got = await metered(step, () => run(ctx(), op));
+  // `work`: a released take's own name. The job is let go by whoever files
+  // the bytes: the loop (`paidRecords`), or the caller (`got.stored`)
+  const send = async (step, op, run = m.runFalOp, { work } = {}) => {
+    const got = await metered(step, () => run({ ...ctx(),
+      ...(work && { work }) }, op));
     if (got.ok === false) {
       throw Object.assign(new Error(got.message), { state: got.state });
     }
-    // let go by whoever files the bytes: the loop, or the paid store
     return { ...got, paidRecords: got.record ? [got.record] : [] };
   };
   const planned = (op) => { if (op.ok === false) throw new Error(
@@ -242,9 +244,9 @@ export async function genFilmPorts(o) {
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
-    portrait: ({ look, shape }) => metered('social-film-speaker', () =>
-      judgedPortrait({ look, shape, brief: o.brief, job: o.job, dir: o.dir,
-        tail: ONE_FACE })),
+    portrait: ({ look, shape, piece }) => metered('social-film-speaker',
+      () => judgedPortrait({ look, shape, piece, brief: o.brief, job: o.job,
+        dir: o.dir, tail: ONE_FACE })),
     /** The voice seat casts one voice from the live list (free reads),
      * for the character in the prepared list, and says why. */
     async castVoice({ film, list }) {
@@ -286,15 +288,19 @@ export async function genFilmPorts(o) {
         heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
-    async shot(a) {
+    async shot({ release, ...a }) {
       const filmModel = a.model ?? 'happy_wan';
-      return loop('film', a.prompt, async (text) => {
+      let stored;
+      const made = await loop('film', a.prompt, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
-        const got = await send('social-film-shot', op);
+        const got = await send('social-film-shot', op, undefined,
+          { work: release });
+        stored = got.stored;
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]), paidRecords: got.paidRecords };
       }, { model: filmModel });
+      return { ...made, stored };
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */

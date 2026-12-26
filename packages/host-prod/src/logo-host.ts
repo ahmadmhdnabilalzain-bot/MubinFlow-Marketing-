@@ -100,6 +100,7 @@ export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
     },
     ports: (dir: string, x: { brief: object; sheet: object;
       order: string; signed?: object }) => orderPorts({ dir,
-      job: `logo-${x.order}`, brief: x.brief, sheet: x.sheet,
+      job: `logo-${x.order}`, order: x.order, brief: x.brief,
+      sheet: x.sheet,
       signed: x.signed }) }) as LogoMakers;
 }

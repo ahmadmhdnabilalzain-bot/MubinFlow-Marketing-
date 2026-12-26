@@ -127,6 +127,7 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     prompt: s.extends ? call.prompt : prompt }, plate, speaker });
   const seconds = s.seconds + handleOf(s);
   const got = await d.shot({ fn: s.fn, seconds, shot: s.id,
+    ...(s.release && { release: s.release }),
     ...(s.model ? { model: s.model } : {}), size: film.size,
     ratio: shapeOfFilm(film).made, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });

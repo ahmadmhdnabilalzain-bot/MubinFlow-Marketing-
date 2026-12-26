@@ -3,7 +3,9 @@
 // row stays until the answer to its alarm has released it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
+import { NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
 
 /** The order's own folder and, where there is one, its job's. */
@@ -31,8 +33,11 @@ const rowsIn = (file, job) => {
   return Array.isArray(v) ? v : [];
 };
 /** A row holds the order it names, whichever folder it lies in. */
+// only the order's own folders are read, so a row with no known job there
+// is this order's: the folder holds, number or none
+const unknown = (r) => !r.order || r.order === NO_JOB;
 const isOf = (job) => (r) => r.kind === 'held'
-  && (!job || r.order === job);
+  && (!job || r.order === job || unknown(r));
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),
@@ -49,13 +54,17 @@ export function changeRows(orderFile, job, matter, to) {
   });
   const changed = (rows) => JSON.stringify(rows)
     !== JSON.stringify(change(rows));
-  const order = read(orderFile);
-  if (order?.approvals && changed(order.approvals)) {
-    writeOrderFile(orderFile,
-      { ...order, approvals: change(order.approvals) });
-  }
+  withFile(orderFile, () => {
+    const order = read(orderFile);
+    if (order?.approvals && changed(order.approvals)) {
+      writeOrderFile(orderFile,
+        { ...order, approvals: change(order.approvals) });
+    }
+  });
   for (const file of lists(orderFile, job)) {
-    const rows = rowsIn(file, job);
-    if (changed(rows)) writeList(file, change(rows));
+    withFile(file, () => {
+      const rows = rowsIn(file, job);
+      if (changed(rows)) writeList(file, change(rows));
+    });
   }
 }

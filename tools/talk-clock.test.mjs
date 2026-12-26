@@ -1,6 +1,7 @@
 // The come-back clock: a held talk with a silent side is asked again 10
 // minutes, 1 hour and then every 6 hours after it was held, by the order's
 // own run; nobody answers by hand. Only the missing confirmation is asked.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
 import { approve } from './lib/approval-run.mjs';
+import { atHome } from './lib/talk-home.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
 import { fileHeld } from './lib/held-file.mjs';
 import { heldRow } from './lib/held-row.mjs';
@@ -31,7 +33,7 @@ const material = () => 'the page';
 
 /** A talk of `channel`, ruled on and never confirmed. */
 async function left(channel) {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: `${channel}:p1`, channel,
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,
@@ -132,6 +134,8 @@ for (const [channel, road] of Object.entries(roads)) {
         by: 'clock', clock: true });
       const kept = readKept(file);
       const [t] = kept.talks;
+      // as every road does, the run that asks again names its job
+      atHome(kept.talks, { file, job: 'o1' });
       assert.ok(t.turns.at(-1).reasked);
       assert.ok(!t.turns.some((u) => u.released));
       // the silent side again: held as before

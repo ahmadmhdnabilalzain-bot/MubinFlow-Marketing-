@@ -1,5 +1,6 @@
 // A consult ruled against the document: the maker reworks it on the whole
 // ruling and the one who asked reads the changed one (the real approve()).
+import { jobTalks } from './lib/had-testkit.mjs';
 import 'tsx';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ const ask2 = () => ({ verdict: 'consult', reasons: ['one doubt'],
 async function ruledRun({ remake = true, take = true, maker = true }) {
   let doc = 'line one. line two.';
   const got = { given: [], read: [] };
-  const talks = [];
+  const talks = jobTalks();
   const base = seats({
     'creative-director': [ask2, ask2, ask2, ask2, ok] });
   const ask = async (i) => {

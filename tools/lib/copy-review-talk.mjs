@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
+import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
@@ -120,6 +121,7 @@ export async function copyTalk(record, next, io) {
   }
   record.settled ??= [];
   record.rounds ??= {};
+  if (io.home) atHome(record.talks, io.home);
   const id = waiting?.id ?? `copy-review:${record.talks.length + 1}`;
   const save = () => {
     noteSettled(record, id);

@@ -10,9 +10,11 @@ import { createHash } from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
+import { NO_ANSWER } from './picture-identity.mjs';
 import { atPlace } from './paid-place.mjs';
 import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
+import { heldRecord } from './paid-record.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
@@ -55,7 +57,7 @@ function taken(file) {
 /** What each paid slot (a door, a shot) was last bought with. */
 function bought(dir, id) {
   const file = path.join(dir, 'paid', `bought-${id}.json`);
-  const was = held(file) ?? {};
+  const was = heldRecord(file, dir) ?? {};
   return {
     /** Why this is a new purchase: the inputs that changed, [] when the
      * slot was never bought, null when the same ask was bought before. */
@@ -67,6 +69,8 @@ function bought(dir, id) {
       return [...new Set([...Object.keys(now), ...Object.keys(last.parts)])]
         .filter((k) => now[k] !== last.parts[k]);
     },
+    /** Whether this film's own record says it bought `key`. */
+    has: (slot, key) => Boolean(was[slot]?.keys.includes(key)),
     takes: (slot) => was[slot]?.keys.length ?? 0,
     add(slot, key, args) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
@@ -93,11 +97,15 @@ export function paidOnce(d, dir, id = 'film') {
   const memo = refusals({ dir, id, entry });
   const past = bought(dir, id);
   const buy = (name) => async (args) => {
-      const key = keyOf(name, args);
+      // a shot is judged, so it is this film's alone; one this film's own
+      // record bought under the bare ask is still its own
+      const bare = keyOf(name, args);
+      const key = name !== 'shot' || past.has(`shot ${args.shot ?? ''}`
+        .trim(), bare) ? bare : sha(`${id} ${bare}`);
       let had = taken(entry(key));
       if (name === 'shot') {
         const { start: _first, ...rest } = args;
-        const words = keyOf(name, rest);
+        const words = sha(`${id} ${keyOf(name, rest)}`);
         const held = !had && args.start && memo.heldFor(args.shot, words);
         // accepted last run: kept, though the frame it opens on is new
         had ??= held ? taken(entry(held)) : null;
@@ -111,7 +119,8 @@ export function paidOnce(d, dir, id = 'film') {
       // the same shot, whatever its words: they are rewritten on a retry
       // the real doors count their own sends (paid-call.mjs)
       const ask = d.counted ? NONE : asking(path.join(dir, 'paid'),
-        sha(JSON.stringify([id, name, args.shot ?? '', args.model ?? ''])));
+        sha(JSON.stringify([id, name, args.shot ?? '', args.model ?? '',
+          ...(args.release ? [args.release] : [])])));
       const slot = `${name} ${args.shot ?? ''}`.trim();
       if (ask.refused) {
         throw Object.assign(new Error(`${name}${args.shot
@@ -135,12 +144,18 @@ export function paidOnce(d, dir, id = 'film') {
         past.add(slot, key, args);
         ask.done();
         if (name === 'shot') memo.boughtNow(args.shot);
+        // the answer is kept: only now may the provider's job be let go
+        got.stored?.();
         return answerOf(got);
       } catch (e) {
         // a lost answer is looked up, not bought again
         // only a provider's no counts: a look, a wait and a lost send
         // are not tries of the ask (paid-call.mjs)
         if (openCall(e)) ask.unsent(); else ask.failed(e);
+        const change = args.release
+          && (e.state === 'lost' || NO_ANSWER.test(e.message))
+          && memo.unmend(args.release);
+        if (change) d.talk.unanswered(change.talk, change.slot, e);
         throw e;
       }
   };

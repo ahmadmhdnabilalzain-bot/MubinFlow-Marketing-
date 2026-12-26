@@ -12,6 +12,8 @@ export const TALK = new RegExp([
   'given the material below to work from', 'about to build from the material',
   'Your cards below were dropped', 'The writer agrees with your drop',
   'The writer objects to your drop',
+  'The ruling is final: ',
+  'A judge and a maker did not agree on a piece',
   '"step":"talk', '"step":"arabic-talk-(?!mend)', '"seat":"talk"',
   '"kind":"(answer|confirm|rule|have)"', '^\\["[a-z-]+",\\{"agent"',
   '^\\["managing-director","\\{\\\\"turns',

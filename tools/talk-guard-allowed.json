@@ -5,7 +5,7 @@
     "reason": "Scripted stand-in seats (file header): no agent is called." },
   {
     "file": "tools/lib/hand-over.mjs",
-    "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
+    "line": "again: (words, x) => (hold ? null : heard(c, x, h.maker,",
     "reason":
       "The maker's reply is the turn; the literal is its instruction" },
   {
@@ -57,7 +57,7 @@
     "reason": "The turn is the seat's mended lines." },
   {
     "file": "tools/lib/make-signoff.mjs",
-    "line": "round: 1, done: true, talks: [],",
+    "line": "round: mark.version ?? 1, done: true, talks: [],",
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {

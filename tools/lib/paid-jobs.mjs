@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { tryLock } from './file-lock.mjs';
+import { heldRecord } from './paid-record.mjs';
 import { usageContext } from './usage.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
@@ -96,7 +97,12 @@ export function claim(dir, key) {
   if (!release) return TAKEN;
   const beat = setInterval(() => touch(lock), BEAT_MS);
   beat.unref();
-  const found = read(file);
+  let found;
+  try { found = heldRecord(file) ?? null; } catch (e) {
+    clearInterval(beat);
+    release();
+    throw e;
+  }
   const old = found?.keepMs && Date.now() - found.at > found.keepMs;
   return {
     rec: old ? null : found,
@@ -134,7 +140,7 @@ export const unknownWords = (dir, key) => 'an earlier submit of this work '
 export function openJobs(dir, kind) {
   if (!dir || !fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((n) => n.endsWith('.json'))
-    .map((n) => ({ key: n.slice(0, -5), ...read(path.join(dir, n)) }))
+    .map((n) => ({ key: n.slice(0, -5), ...heldRecord(path.join(dir, n)) }))
     .filter((r) => r.kind === kind);
 }
 
@@ -192,7 +198,7 @@ export function keptFrame(dir, key) {
   const file = path.join(dir, 'frames', `${key}.png`);
   if (!fs.existsSync(file)) return null;
   const png = fs.readFileSync(file);
-  const meta = read(`${file}.json`);
+  const meta = heldRecord(`${file}.json`);
   return wholePng(png) && meta ? { png, meta } : null;
 }
 

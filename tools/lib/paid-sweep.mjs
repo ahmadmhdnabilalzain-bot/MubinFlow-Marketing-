@@ -63,7 +63,8 @@ export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
     if (rec.job && now() < Date.parse(rec.nextAt)) continue;
     const got = await withUsage({ job: rec.home.job, dir: rec.home.dir,
       step: 'paid-sweep' }, () => paidCall({ jobs: dir, key, now,
-      how: rec.how, kind: rec.how.kind, due: true, send: never,
+      // the record is the piece: the sweep only looks, and never sends
+      piece: key, how: rec.how, kind: rec.how.kind, due: true, send: never,
       look: (job) => LOOKERS[rec.how.by](rec.how, job, reads) }));
     out.push({ key, state: got.state });
   }
