@@ -30457,12 +30457,11 @@
    ]
   },
   {
-   "id": "org/approvals.json:7",
+   "id": "org/approvals.json:8",
    "file": "org/approvals.json",
-   "line": 7,
+   "line": 8,
    "words": [
-    "\"ask. The client approves its own steps; this file never ",
-    "names it.\""
+    "\"file never names it.\""
    ],
    "kinds": "all",
    "check": "code",
