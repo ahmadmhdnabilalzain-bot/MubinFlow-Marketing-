@@ -44,7 +44,8 @@ export const marketingActTask = (t: MarketingTalk) =>
 /** Told once for each task placed: the order is held on the maker. */
 export const marketingActHeld = async (store: MarketingStoreOps,
   t: MarketingTalk, at: string) => own(t) || marketingHeldAlarm(
-  store as MarketingStore, t.client, marketingTalkActSubject(t),
+  store as MarketingStore, t.client,
+  { talk: t, subject: marketingTalkActSubject(t) },
   marketingTalkActSubject(t),
   `talk ${t.id}: ${marketingTalkFiled(t)
     ? `${t.asker} has not read the new version`
@@ -54,7 +55,8 @@ export const marketingActHeld = async (store: MarketingStoreOps,
 /** The one row of cancelled work that was ruled against. */
 export const marketingDroppedTold = (store: MarketingStoreOps,
   t: MarketingTalk, at: string) => marketingHeldAlarm(
-  store as MarketingStore, t.client, marketingTalkActSubject(t),
+  store as MarketingStore, t.client,
+  { talk: t, subject: marketingTalkActSubject(t) },
   marketingTalkActSubject(t), `talk ${t.id}: cancelled; this version was `
     + "ruled against; a new version or the manager's express take-back "
     + "frees the order", at, undefined, "account-manager", "act-owed");

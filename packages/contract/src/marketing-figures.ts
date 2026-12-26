@@ -211,9 +211,6 @@ export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
-/** A talk's own row: its answer is taken by the talk itself. */
-const TALKS_OWN = /^(talk|act|cancelled) /;
-
 const AlarmRow = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAlarmKind,
@@ -258,6 +255,8 @@ const AlarmRow = z.strictObject({
   closedAt: Timestamp.optional(),
   /** What closed a held matter's row. */
   closedWhy: text(1, 400).optional(),
+  /** The talk whose own row this is: the talk takes the answer. */
+  ofTalk: z.string().min(1).max(200).optional(), // bound: id
   /** Its writer named no shelf: filed with "run", to be answerable. */
   shelfForgotten: z.literal(true).optional(),
   /** Why the row waits, where the sweep of finished talks may end it. A
@@ -276,7 +275,7 @@ const AlarmRow = z.strictObject({
  * is filed with the shelf "run": never refused, never lost. */
 export const MarketingAlarm = AlarmRow.transform((a) =>
   a.kind === "talk-held" && a.shelf === undefined
-    && !TALKS_OWN.test(a.subject)
+    && a.ofTalk === undefined
     ? { ...a, shelf: "run" as const, shelfForgotten: true as const } : a);
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>

@@ -1,6 +1,6 @@
 // The asking of a support seat, shared by the pass and the re-ask.
 import {
-  MARKETING_TALK_ASKS, marketingSpoken,
+  marketingSpoken,
 } from "@payroll/contract";
 import type {
   MarketingSupportAsk, MarketingSupportDrafter,
