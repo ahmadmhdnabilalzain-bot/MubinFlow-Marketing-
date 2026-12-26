@@ -87,7 +87,7 @@ const clocked = (name, body) => test(name, async (t) => {
 const boom = () => { throw new Error('the call never connected'); };
 const nothing = () => '';
 
-for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
+for (const [how, broke] of [['arrives broken', () => '{"outcomes":[]}']]) {
   for (const kind of ['picture', 'text']) {
     clocked(`a mend that ${how} (${kind}): twice, then held until released`,
       async (t) => {
@@ -118,12 +118,42 @@ for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
   }
 }
 
+for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
+  for (const kind of ['picture', 'text']) {
+    clocked(`a mend that ${how} (${kind}): one row, asked without end`,
+      async (t) => {
+        let down = true;
+        let first = kind === 'text';
+        const w = world({ review: (c) => faults(kind === 'text' || made(c)
+          ? bent : [], c),
+        adjust: (c, me) => {
+          if (first) { first = false; return outcome('draft v2'); }
+          return down ? broke(c) : outcome(`draft v${me.renders + 3}`);
+        },
+        confirm: () => (down ? said(false) : said(true)) }, { kind });
+        const at = await thirty(w, 'adjust');
+        t.diagnostic(`${kind} mend ${how}: asked at ${at}; rows ${
+          w.rows().length}`);
+        assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
+        assert.ok(at.length <= 9, `asked ${at.length}`);
+        assert.equal(w.rows().length, 1);
+        down = false;
+        for (let m = 36; m <= 48 && w.rows().length; m += 6) {
+          mock.timers.setTime(START + m * 60 * MIN);
+          await w.run();
+        }
+        assert.deepEqual(w.rows(), [], w.why);
+      });
+  }
+}
+
 test('a mend refused by the spend gate stays a loud throw', async () => {
   const w = world({ adjust: () => {
     throw new UsageRefusal('the cap is reached'); } });
   assert.equal(await w.run(), 'held');
   assert.match(w.why, /the cap is reached/);
-  assert.deepEqual(w.rows(), []);
+  assert.equal(w.rows().length, 1, 'one row says why');
+  assert.match(w.rows()[0].why, /the cap is reached/);
 });
 
 const unsaid = () => 'hm';
@@ -259,15 +289,14 @@ for (const [how, broke] of Object.entries(nothingBack)) {
     });
 }
 
-clocked('a ruled remake answered in prose: two tries, then held', async () => {
-  const w = world({
-    adjust: (c) => (String(c.task).includes('The ruling') ? 'I will not.'
-      : outcome('draft v1')),
-    rule: () => ruled('Mend it.', false) });
-  await thirty(w, 'adjust');
-  const paid = w.calls.adjust;
-  await thirty(w, 'adjust');
-  assert.equal(w.calls.adjust, paid, 'held: nothing more is asked');
-  assert.equal(w.renders, 1);
-  assert.equal(w.rows().length, 1);
-});
+clocked('a ruled remake answered in prose is unread: the clock, no try',
+  async () => {
+    const w = world({
+      adjust: (c) => (String(c.task).includes('The ruling') ? 'I will not.'
+        : outcome('draft v1')),
+      rule: () => ruled('Mend it.', false) });
+    const at = await thirty(w, 'adjust');
+    assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
+    assert.equal(w.renders, 1);
+    assert.equal(w.rows().length, 1);
+  });

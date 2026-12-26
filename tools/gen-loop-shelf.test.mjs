@@ -135,9 +135,11 @@ test("a make the spend gate refused is not counted", async () => {
     model: seat(passes), render: async () => {
       asked += 1;
       throw new UsageRefusal("the order's cap is reached"); } });
-  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, UsageRefusal);
-  // no retry within a run: the gate would refuse again
-  assert.equal(asked, 2);
+  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, /cap is/);
+  // held with its row: the gate is not asked again on the next run
+  assert.equal(asked, 1);
+  // the row answered: it is looked at again
+  fs.rmSync(path.join(shelf.dir, "held.json"));
   const r = await run(shelf, passes, calls);
   assert.equal(String(r.content), "made 1");
 });
