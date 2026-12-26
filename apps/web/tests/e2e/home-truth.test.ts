@@ -101,6 +101,7 @@ function nothingMade(en: Record<string, string>) {
   expect(en["home"]).not.toMatch(
     /pictures were made|concepts are ready|Your site was built/i);
   expect(en["home"]).toContain("Website");
+  expect(en["home"]).not.toMatch(/Set-up steps done/);
   expect(all(en)).not.toMatch(/\bLean\b|→/);
 }
 
@@ -151,6 +152,7 @@ describe("a walk of the order's states", () => {
     const { en } = await walk(browser, world.job, "paid", 3182, log);
     expect(all(en)).not.toMatch(/Waiting for (your )?payment/i);
     expect(en["orders"]).toMatch(/In progress/);
+    expect(en["home"]).toMatch(/Set-up steps done/);
   }, 400_000);
   it("delivered by zip: reads delivered, never no reply", async () => {
     await moveOn(deliver);

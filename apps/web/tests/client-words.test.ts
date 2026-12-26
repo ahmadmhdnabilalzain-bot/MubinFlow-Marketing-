@@ -112,7 +112,7 @@ vi.mock("../src/server/data/mine-setup", () => ({
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
 // no host here: an order's own words come from its records
 vi.mock("../src/server/data/order-truth", async (real) => ({
-  ...await real<object>(), orderName: async () => "",
+  ...await real<object>(), orderServices: async () => [],
   answersDue: async () => undefined }));
 
 import ClientHome from "../src/app/client/page";

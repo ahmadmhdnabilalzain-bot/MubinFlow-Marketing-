@@ -20,6 +20,7 @@ import { appLine } from "../../lib/app-lines";
 import { shownDir, shownLang }
   from "../../../../../org/client-arabic/lines";
 
+import { AppHome } from "./app-home-line";
 export type More = { owed: OwedOrder[]; steps: DueStep[]; docs: boolean;
   /** Orders that wait for answers before they can be paid. */
   answers: (Answers & { id: string })[];
@@ -56,10 +57,8 @@ export async function moreWaiting(seat: Seat): Promise<More> {
 /** The held words of an order that waits for answers. */
 function AnswersDue({ count, href, lang, linkClass }:
   Answers & { lang: "en" | "ar"; linkClass: string }) {
-  const line = (id: string, vars = {}) => <span
-    lang={shownLang(lang, `app-home.${id}`)}
-    dir={shownDir(lang, `app-home.${id}`)}>
-    {appLine("app-home", id, lang, vars)}</span>;
+  const line = (id: string, vars = {}) =>
+    <AppHome id={id} lang={lang} vars={vars} />;
   return <>
     <h2 className="text-lg font-semibold">{line("answers-title")}</h2>
     <p className="mt-1 text-sm">{line("answers-lead", { n: count })}</p>
@@ -83,10 +82,8 @@ export async function OwedCards({ more, client }:
     {more.owed.map((x) => <Card key={x.id}>
       <h2 className="text-lg font-semibold">
         {s(x.failed ? "payment-failed" : "awaiting-payment")}</h2>
-      <p className="mt-1 text-sm"
-        lang={shownLang(lang, "app-home.work-starts")}
-        dir={shownDir(lang, "app-home.work-starts")}>
-        {appLine("app-home", "work-starts", lang)}</p>
+      <p className="mt-1 text-sm">
+        <AppHome id="work-starts" lang={lang} /></p>
       <Link className={go} href={`/checkout/${client}?order=${x.id}`}>
         {o("pay")}</Link></Card>)}
     {more.answers.map((x) => <Card key={x.id} data-testid="answers-due">

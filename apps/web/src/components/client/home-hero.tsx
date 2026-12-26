@@ -4,12 +4,14 @@ import { Button } from "../app";
 import { cn } from "../../lib/cn";
 
 const STAGES = ["received", "in-progress", "delivered", "closed"] as const;
-export type HeroOrder = { name: string; period: string; stage: string;
+export type HeroOrder = { name: React.ReactNode; period: string;
+  stage: string;
   job: string | null;
   /** The step the client must take now, with its own action. */
-  action?: { href: string; label: string } | null };
+  action?: { href: string; label: React.ReactNode } | null };
 export type HeroWords = { hello: string; title: string; lead: string;
-  orderTitle: string; stages: Record<string, string>; open: string;
+  orderTitle: string; stages: Record<string, React.ReactNode>;
+  open: string;
   emptyTitle: string; emptyLead: string; emptyAction: string };
 
 /** The first thing on the home: a dark hero with the greeting in large
