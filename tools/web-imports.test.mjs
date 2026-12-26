@@ -83,3 +83,32 @@ test('the app\'s server graph holds no run-time loader', () => {
   assert.ok(seen > 300, `only ${seen} files were walked`);
   assert.deepEqual(bad, []);
 });
+
+/** The tools a bundled chat file may import: each needs nothing of where
+ * it lies on disk. */
+const LIGHT = ['turn-stop', 'chat-intake-job', 'talk-due', 'usage'];
+
+/** The files Node loads by their address (`loadServer`). */
+const nodeLoaded = (dir, names) => new Set(names.flatMap((f) => [
+  ...fs.readFileSync(path.join(dir, f), 'utf8')
+    .matchAll(/["'](chat[\w-]*)\.ts["']\)/g)].map((m) => `${m[1]}.ts`)));
+
+/** Bundled chat files that pull a server-only tool into the app. */
+const chatPulls = (read, names, loaded) => names.filter((f) =>
+  !loaded.has(f)).flatMap((f) => [...read(f).matchAll(
+  /^import (?!type)[^;]*?from\s+["'][./]*tools\/(?:lib\/)?([\w-]+)\.mjs/gms)]
+  .filter((m) => !LIGHT.includes(m[1])).map((m) => `${f}: ${m[1]}`));
+
+test('no bundled chat file pulls a server-only tool into the app', () => {
+  const dir = path.join(APP, 'server');
+  const names = fs.readdirSync(dir).filter((f) => /^chat.*\.ts$/.test(f));
+  const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+  const loaded = nodeLoaded(dir, fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.ts')));
+  assert.ok(names.length > 8 && loaded.has('chat-desk-marks.ts'));
+  assert.deepEqual(chatPulls(read, names, loaded), []);
+  // it fails on the import that broke the build
+  assert.deepEqual(chatPulls(() => 'import { markSent } from '
+    + '"../../../../tools/lib/chat-settle.mjs";', ['chat.ts'], loaded),
+  ['chat.ts: chat-settle']);
+});
