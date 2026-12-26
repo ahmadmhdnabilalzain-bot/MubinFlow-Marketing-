@@ -64,11 +64,12 @@ test('held runs: paid once, however often it runs again', async () => {
     [1, 0, 0, 0]);
 });
 
-test('a throw with it as the last answer: one free repeat, then bought',
+test('a throw with it as the last answer: one free repeat, bought once more',
   async () => {
     const one = () => ask('bad');
+    // bought anew once: after that the fault is not paid for
     assert.deepEqual(await times(one, ['throw', 'throw', 'throw', 'throw',
-      'well', 'well']), [1, 0, 1, 0, 1, 0]);
+      'well', 'well']), [1, 0, 1, 0, 0, 0]);
   });
 
 test('the same run asking again buys, and never gets the unread one back',

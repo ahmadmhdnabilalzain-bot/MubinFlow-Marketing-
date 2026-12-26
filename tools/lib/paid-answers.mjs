@@ -9,7 +9,10 @@
 //   suspect   not to be read back: the next ask buys and writes over it
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. One ending in an error also marks suspect what its
-// unfinished pieces accepted.
+// unfinished pieces accepted. Two such ends in a row that bought nothing
+// mark suspect the answers with no reader that were handed back in them.
+// An answer bought to replace another is never marked suspect again, so
+// each is bought anew once at most.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -25,7 +28,7 @@ const pieces = new AsyncLocalStorage();
 const live = new Map();
 
 const fresh = () => ({ run: randomUUID(), seq: 0, taken: new Map(),
-  groups: new Map(), given: new Set() });
+  groups: new Map(), given: new Set(), back: new Set(), paid: false });
 let whole = null;
 
 const write = (file, record) => {
@@ -37,8 +40,16 @@ const write = (file, record) => {
 };
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'),
   (k, v) => (v?.$bytes !== undefined ? Buffer.from(v.$bytes, 'base64') : v));
-const file_ = (entry, state) => write(entry.file,
-  { state, run: entry.run, got: entry.got });
+/** Writes the entry's record in `state`. */
+const file_ = (entry, state) => {
+  entry.state = state;
+  write(entry.file, { state, run: entry.run, blind: entry.blind,
+    renewed: entry.renewed, quiet: entry.quiet, done: entry.done,
+    got: entry.got });
+};
+const entryOf = (file, run, rec) => ({ file, run, got: rec.got,
+  state: rec.state, blind: rec.blind, renewed: rec.renewed,
+  quiet: rec.quiet, done: rec.done });
 
 /** The run went on: what it was given is its own now. */
 function prove(s, before = Infinity) {
@@ -49,14 +60,35 @@ function prove(s, before = Infinity) {
   }
 }
 
-/** The end of a command: `ok` keeps all, else the unfinished pieces'
- * answers are not read back; what was only given stays unproved. */
-function end(s, ok) {
-  if (ok) prove(s);
-  else for (const group of s.groups.values()) {
+/** A run that went on: what it was handed back needs no renewal. */
+function wentOn(s) {
+  prove(s);
+  for (const e of s.back) {
+    if (e.done) continue;
+    Object.assign(e, { done: true, quiet: undefined });
+    file_(e, e.state);
+  }
+}
+
+/** A run that threw: what its unfinished pieces accepted is suspect, and
+ * what it was handed back counts one more quiet throw. */
+function threw(s) {
+  for (const group of s.groups.values()) {
     for (const e of group) file_(e, 'suspect');
   }
+  for (const e of s.back) {
+    if (e.done || e.renewed) continue;
+    e.quiet = s.paid ? undefined : (e.quiet ?? 0) + 1;
+    file_(e, e.quiet >= 2 ? 'suspect' : e.state);
+  }
+}
+
+/** The end of a command: `ok` is well or held. */
+function end(s, ok) {
+  if (ok) wentOn(s);
+  else threw(s);
   s.given.clear();
+  s.back.clear();
   s.groups.clear();
 }
 
@@ -133,18 +165,27 @@ function filed(s, dir, print, free) {
   const { file, use } = slot(s, dir, print);
   if (!fs.existsSync(file)) return null;
   const rec = read(file);
+  const entry = entryOf(file, s.run, rec);
   if (rec.state === 'accepted') {
     use();
+    if (rec.blind) s.back.add(entry);
     return plain(free(rec.got));
   }
-  if (rec.state !== 'unread' || rec.run === s.run) return null;
+  // one given by a run that stopped is suspect, unless it is a renewal
+  const open = rec.state === 'unread' || (rec.state === 'given'
+    && rec.renewed);
+  if (!open || rec.run === s.run) return null;
   use();
   // marked before it is handed out
-  const entry = { file, run: s.run, got: rec.got };
   file_(entry, 'given');
   s.given.add(entry);
+  s.back.add(entry);
   return { got: free(rec.got),
-    accept: () => { file_(entry, 'accepted'); s.given.delete(entry); },
+    accept: () => {
+      entry.blind = false;
+      file_(entry, 'accepted');
+      s.given.delete(entry);
+    },
     returned: () => { entry.at = ++s.seq; } };
 }
 
@@ -156,10 +197,12 @@ function bought(s, dir, print, got, { unread, tag }) {
     if (!entry) {
       const { file, use } = slot(s, dir, print);
       use();
-      entry = { file, run: s.run, got };
+      entry = { file, run: s.run, got, renewed: fs.existsSync(file) };
     }
+    entry.blind = state === 'unread';
     file_(entry, state);
   };
+  s.paid = true;
   if (unread) put('unread');
   return { got, returned: nothing, accept: () => {
     put('accepted');
