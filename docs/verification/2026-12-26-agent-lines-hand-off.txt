@@ -1,0 +1,178 @@
+Agent lines: hand-off, 2026-12-26. Work stopped on the owner's order.
+
+HEADS
+claude/w-agent-lines: the commit that adds this file; code at 0c53014134.
+claude/w-old-ways: de78aa8bf1. Nothing is half merged.
+The old-pool join d5e6e04731 holds the agent lines up to d1a4094190 only.
+
+NEXT, IN ORDER
+1. Join claude/w-agent-lines again: the old store does not open without
+   1f4ca134dc and the commits around it.
+2. Join claude/w-old-ways once (155 conflicted files when tried). The
+   reading of old "assumed" words is already in 0c53014134.
+3. In refusal.not-offered conflicts, take the agent lines' sentence in
+   en.json and ar.json (the keeper of the Arabic says the same).
+4. Later: should any of the 27 unread old kinds be read with a gap?
+
+Does the old-journal blocker exist on 15dcdd93a7? YES: line 2 does not
+play again (envelope.handOff.5.to). One run of host-file old-store.
+
+TOOL TESTS, e82bef1593, eight legs: 10050 tests, 9900 pass, 135 fail,
+133 different names. 0c53014134 came after; it was checked with host-file
+(105 pass), marketing "stored" tests (38 pass), tsc and line length only.
+No model was called. The legs ran in two copies that lacked
+packages/studio/three-d/node_modules.
+
+WEB TESTS, claude/w-old-ways against 64f2702a69, red only on old-ways:
+- tests/e2e/timeline.test.ts, six (cause likely the old order store not
+  opening; not proven)
+- tests/motion-choice.test.ts "refuses before the pick and for another
+  job's file" (47e02e6d28 brought back "motion before payment")
+Also on old-ways: 16 "nothing of ..." rows red until their holders join.
+
+A. RED ALSO ON THE JOIN HEAD d34bbfdd9a (same files run there): 23
+--preflight prints the worst case seat by seat and asks nothing
+4nz: every exempt export still exists, with a reason
+4qf: no preview, no sign-off; every concept held still files the record but
+nothing is signed
+4qf: one concept the judge fails twice is held and the other four pass; the
+next step is the director's sign-off, never a person's go
+5dq-later: nothing of "something left to be asked after payment"
+a client job without a job number, or twice, is refused
+a council of Claude seats is not refused for a cap (LEDGER 4nd)
+a logo order runs with no human of ours and delivers a whole kit
+a run held at the third slip keeps its answers, and a run again pays only for
+what is missing
+a run refused in round 2 resumes without asking round 1 again
+am-7: bold statement labels are revised once, then accepted
+am-8: a read the reviewer returns is revised and signed
+an accepted council run becomes the order's council-record
+every role on the path has an agent file and a model
+every sold document is handed on, and no row is without a step
+no talk in tools/ is written over
+the app's server graph holds no run-time loader
+the live command refuses when the cap is under the worst case
+the live command refuses when the order changed after the rehearsal
+the live command refuses with no rehearsal, before any ask
+the live command refuses with repair or resume off
+the live command, with every condition met, runs and records
+the order gate step refuses a kit that breaks a ban
+
+B. RED IN THE COPIES, GREEN IN THE REAL CHECKOUT: 14
+3D: a model of the list asks for its file; bad type refused
+3D: type on a spline, shot on a transparent ground
+5ax: the real check refuses words too long to read, and a shape no platform has
+every film road refuses through the one validator
+liquid: the order's own clip is the layer, or it is refused
+no drawn-blender: a Blender tower template
+no drawn-film: a film plate drawn from shapes
+pin: a lost track or a failed clip is said in words, never held
+pin: the clip is tracked at the asked point, the track kept
+the composition lays the made source under or over the plate
+the other makers refuse: templates, shaders, starters
+the studio accepts each component and refuses a wrong prop
+the writer is told of all four in the catalogue it reads
+three components are made first, the rest are not
+
+C. ALREADY RED IN THE FULL RUN OF 03:46 ON THE AGENT LINES: 96
+(not re-run one by one, so some may be the copies' set-up too).
+Of these, 5dk-pins is red here and green on d34bbfdd9a: it finds
+'pinterest-ads' in ports/stored-retired.ts:24, where old records
+are read. To decide: allow that line in the search.
+"prores" writes a .mov that keeps its alpha channel
+4gj 4gk: services on their own, straight questions, sectors
+4gl: the content hand-off is a fallback zip (packs, 4ul)
+4lg: the priced search item carries the five-part name
+4lg: the search service names all five parts in both languages
+4me: no client-facing Arabic in code bypasses the gate
+4mx: the real ledger, map and debt list agree
+4nz: no export that looks like a choice is unlisted
+4pt: the register is sound and holds the seen mistakes
+4rd: the final seat returning it holds the document, filed with no record and
+no person asked
+5dk-name: nothing of "the fifth service under another name"
+5dk-pins: nothing of "Pinterest ads"
+5dp-answer: nothing of "an answer taken for a client who is silent or later"
+5dp-cut: nothing of "words between agents cut to a length"
+5dp-nothing: nothing of "a stop named "no usable answer""
+5dp-short: nothing of "words between agents asked to be short"
+5dp-told: nothing of "an agent's words shortened with a "cut" mark"
+5dq-assumed: nothing of "the agency assuming what the client did not say"
+Arabic is written right to left, Encoding 178, safe zone kept
+a bad captions option is refused in words before any render
+a client's Lottie, Rive file and 3D model render for real
+a confirmed talk does not swallow a later same raise
+a correction is the writer's adjust step, not a review
+a director who accepts a piece code still refuses ends nothing
+a gate that is no longer exported is refused
+a made layer renders through the order seam; a person does not
+a missing voice-over is reported in words, the film stands
+a motion renders over a plate, with alpha and a loop check
+a prompt that breaks a rule is stopped by the reading
+a ratio the subject cannot fill is left out, the others made
+a real fault goes back to the writer and is read again
+a ruling on the film is told to whoever remakes it
+a ruling on the motion choice is carried out
+a ruling words the next take and the stop, with no extra take
+a second stop files nothing and says so for the owner
+a second stop goes its rounds to a ruling both confirm
+a subject too big for every crop is refused in words
+an Arabic reel is written right to left, Encoding 178
+an Arabic write-on renders from its text alone
+an English reel gets caption files, level sound and a burn
+another road: remade once and signed by the final seat
+app matrix: state valid, backing files exist
+bad reframe options and a lost subject are refused
+business-kit matrix: state valid, backing files exist
+client-onboarding matrix: state valid, backing files exist
+delivery says the approved posts are scheduled
+each ratio has its own frame and margin in the ASS
+every act: null is listed with the line that stops on it
+every allow entry still matches a line and names a reason
+every call site of the repository is in a list
+every file with a rule line has a row, and every row is true
+every line naming a removed thing is listed with its reason
+every named place is real and still needed
+every order of the ledger from 5db on has a row
+every row has a search that is there to be run
+every ruling in packages/ is read
+every ruling in tools/ is read
+every way one agent reaches another is on the list
+every written request names its channel or its work
+live as a readiness mark is returned, mended, read again
+music with no clear beat is refused, never guessed
+no craft map claims a page that is not there
+no file or path names a removed seat
+no model call defaults its service; path-only ones are listed
+no row of the allowed list is dead
+no talk in packages/ is written over
+no turn in packages/ is written by code
+no turn in tools/ is written by code
+one master becomes 9:16, 4:5 and 1:1 with the subject inside
+only the client knows: a plain question, in both languages
+planted: flow.json edited by hand is stale
+real tools: cuts of a real film sit on the beats of a real bed
+the beats of the bed are found and cuts snap to them
+the cases ran
+the check runs on the vendored dictionary
+the clips are written so the real OTIO library opens them
+the data is sound: paths, names, statuses, live runs
+the flow map on disk is what the code gives, with no problem
+the hand-off is OpenTimelineIO with markers and a bed
+the ink stays inside the safe zone of every ratio, worst lines
+the order refuses bad options in words and takes good ones
+the order renders and keeps the three steps
+the real cases ran
+the real chart: every node has agents read from code
+the real repository's cards drop nothing that is not known
+the real tree meets the senior bar
+the repository has no new one and no stale entry
+the story words name exactly the platforms that get one
+the sweep files are current
+the ten guarding tests show what did happen
+the tree as it stands is current
+the tree scan: no unclassed word check beside a fault
+the website intake asks for both, optionally, in both languages
+the writer is told the captions option
+the writer refuses an Arabic job that is not Encoding 178
+true is unchanged: a WebM, VP9, with alpha
