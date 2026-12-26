@@ -95,8 +95,9 @@ test('a film picture with references: the refused one goes beside them, '
   const { last, next } = await w.released();
   assert.ok(next.uploads.length > 1, 'never the only reference');
   assert.equal(String(next.uploads.at(-1).bytes), String(last.bytes));
-  assert.match(next.prompt,
-    /last reference picture was refused[^\n]*hand is wrong/i);
+  assert.match(next.prompt, new RegExp('last reference picture is the '
+    + `refused one, to be changed as follows[^\\n]*${ORDER}[^\\n]*hand is `
+    + 'wrong', 'i'));
 });
 
 test('a film picture with no reference: the image model gets no refused one',

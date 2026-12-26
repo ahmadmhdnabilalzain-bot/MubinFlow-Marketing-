@@ -25,6 +25,7 @@ function world() {
   const writer = fakeModel({});
   const asked = [], renders = [], writes = [];
   let believed = true;
+  let by;
   let made = 0;
   const ask = async (c) => {
     if (c.task.startsWith(TALK_FORM.rule)) {
@@ -51,7 +52,8 @@ function world() {
         uploads = more.uploads;
         return { prompt: body.prompt };
       } },
-    judge: async () => ({ believed, tells: [], change: 'waxy skin' }), ask,
+    judge: async () => ({ believed: by ? by() : believed, tells: [],
+      change: 'waxy skin' }), ask,
     look: async () => ({ ok: true, youngest: 'nobody' }),
     run: async (_ctx, op) => {
       made += 1;
@@ -67,12 +69,15 @@ function world() {
       JSON.stringify([{ talk: talk.id, by: 'A. Person', on: '2026-12-25' }]));
   };
   return { dir, door, asked, renders, writes, release,
-    refuse: () => { believed = false; } };
+    refuse: () => { believed = false; },
+    judgeBy: (fn) => { by = fn; } };
 }
 
 const refusedUpload = (render) => render.uploads.filter((u) =>
   u.label === 'refused-take').map((u) => String(u.bytes));
-const LINE = /last reference picture was refused[^\n]*waxy skin/i;
+const LINE = new RegExp('last reference picture is the refused one, to be '
+  + 'changed as follows, never a likeness to copy: ' + ORDER
+  + '[^\\n]*waxy skin', 'i');
 /** The writing seat's draft under the ruling, since `from`. */
 const drafts = (w, from) => w.writes.slice(from).filter((c) =>
   c.step === 'draft' && c.task.includes(ORDER));
@@ -249,4 +254,23 @@ test('a call with no piece buys nothing, not even the casting', async () => {
     character: who }), /names its piece/);
   assert.equal(w.renders.length, 0);
   assert.equal(w.writes.length, 0);
+});
+
+test('a casting full view goes with the face, the refused one named as the '
+  + 'one to change', async () => {
+  const w = world();
+  const faceOk = () => w.renders.length < 2;
+  w.judgeBy(faceOk);
+  const cast = () => w.door.person(who, 'a woman at a desk');
+  await assert.rejects(cast());
+  const last = w.renders.at(-1);
+  const before = w.renders.length;
+  const from = w.writes.length;
+  w.release();
+  await cast().catch(() => {});
+  const next = w.renders[before];
+  assert.equal(next.uploads.length, 2, 'the face and the refused one');
+  assert.deepEqual(refusedUpload(next), [String(last.bytes)]);
+  assert.match(next.prompt, LINE);
+  writerHas(w, from, last);
 });

@@ -85,10 +85,13 @@ export const ruledTask = (task, words, refused) => `${task}\n\n--- the `
     + `${refused.why}\n\n--- the prompt it was made from ---\n${
       refused.prompt}` : ''}\n\nAnswer with the whole prompt only.`;
 
+const oneLine = (text) => unbanned(text).replace(/\s+/g, ' ').trim();
+
 /** `{ task, uploads, files, lines }` of a take under a ruling. The writer
  * of the prompt is shown the refused picture (`files`). The image model is
- * given it only beside other references, and then its prompt says it was
- * refused and for what (`lines`): alone it could be drawn again. */
+ * given it only beside other references, and then its prompt names it the
+ * refused one and says what to change (`lines`): alone or unnamed it could
+ * be drawn again. */
 export function ruledTake(task, uploads, words, refused) {
   const beside = Boolean(refused && uploads.length);
   return { task: ruledTask(task, words, refused),
@@ -96,9 +99,9 @@ export function ruledTake(task, uploads, words, refused) {
       bytes: refused.bytes }] : uploads,
     files: refused ? [{ name: 'refused-picture.png',
       bytes: refused.bytes }] : [],
-    lines: beside ? [`The last reference picture was refused and must not `
-      + `be repeated: ${unbanned(refused.why).replace(/\s+/g, ' ').trim()}`]
-      : [] };
+    lines: beside ? [oneLine('The last reference picture is the refused '
+      + 'one, to be changed as follows, never a likeness to copy: '
+      + `${words}. Wrong in it: ${refused.why}`)] : [] };
 }
 
 export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
