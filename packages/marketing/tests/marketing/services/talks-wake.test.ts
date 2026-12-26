@@ -118,4 +118,30 @@ describe("the due-talks reader", () => {
       x.record.subject])).toEqual([["talk-held",
       "operations-manager", "silent talk talk-1"]]);
   });
+  it("is still asked after twelve wakes: one alarm, never closed",
+    async () => {
+      const { asked, pass, r } = await rig();
+      for (let day = 7; day < 19; day += 1) {
+        const d = String(day).padStart(2, "0");
+        await pass(`2026-12-${d}T09:00:00.000Z`);
+      }
+      expect(asked).toHaveLength(12);
+      const t = await r.ports.store.list(CLIENT, "consult");
+      expect(t.ok && t.records[0]!.record.state).toBe("open");
+      const a = await r.ports.store.list(CLIENT, "alarm");
+      expect(a.ok && a.records.length).toBe(1);
+    });
+  it("is never woken where a seat said no", async () => {
+    const r = await m2aRig();
+    await r.ports.store.create(CLIENT, "consult",
+      { ...silent(), turns: [...silent().turns, { by: "creative-director",
+        kind: "event", text: "A hard rule forbids it.", at: AT,
+        refusal: true }] });
+    const asked: string[] = [];
+    await marketingTalksWake(r.ports.store, CLIENT,
+      "2026-12-30T09:00:00.000Z", { consult: async (_c, _t, who) => {
+        asked.push(who);
+      } });
+    expect(asked).toEqual([]);
+  });
 });

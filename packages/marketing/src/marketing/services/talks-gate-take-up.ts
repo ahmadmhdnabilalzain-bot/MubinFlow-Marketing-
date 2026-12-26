@@ -16,6 +16,21 @@ const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
 export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
 
+/** A wake is one asking: the walk stops before a second seat is called,
+ * and what was said is kept, so a later pass goes on from it. */
+class Asked extends Error {}
+
+function once(seats: MarketingTalkSeats): MarketingTalkSeats {
+  let called = false;
+  const only = <T>(call: () => Promise<T>) => {
+    if (called) throw new Asked("one asking a wake");
+    called = true;
+    return call();
+  };
+  return { ...seats, rule: (t) => only(() => seats.rule(t)),
+    have: (who, t) => only(() => seats.have(who, t)) };
+}
+
 /** How many were finished. One that fails is asked again next time. */
 export async function marketingGateTalksTakeUp(store: MarketingStore,
   client: string, seats: MarketingTalkSeats, now: string):
@@ -39,12 +54,12 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
-        await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
-          () => now, shelf.put));
+        await shelf.put(await marketingTalkUp(marketingTalkForced(t),
+          t === held ? seats : once(seats), () => now, shelf.put));
         done += 1;
       }
     } catch (x) {
-      failed = `${record.id}: ${String(x)}`;
+      if (!(x instanceof Asked)) failed = `${record.id}: ${String(x)}`;
     }
     const after = await shelf.get(record.id);
     // no run is left to send the text back: the account manager hears

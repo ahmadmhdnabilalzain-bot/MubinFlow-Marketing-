@@ -169,6 +169,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       // a new ruling is a new question for each side
       if (m.talk.turns.at(-1)?.kind === "ruling"
         || m.talk.turns.at(-2)?.kind === "ruling") asked.clear();
+      // a wake is one asking: the rest goes on at the next pass
+      if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
       `talk ${t.id} on a team matter is held: ${t.question}`, now)) {
