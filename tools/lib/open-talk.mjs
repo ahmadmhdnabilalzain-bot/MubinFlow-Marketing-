@@ -203,7 +203,8 @@ const nameOf = (t) => printOf([t.seat.job, t.seat.step, t.o.channel,
   actionContext().pieceId ?? ''].join('/'));
 
 /** Other work under one name, with no pieceId to tell them apart: nothing
- * is guessed, it is held with its row. */
+ * is guessed, that talk is held with its row and the run goes on with its
+ * own work. A test run throws, so that the walk finds the caller. */
 function whichPiece(t, talk) {
   const why = `which piece is this? ${t.seat.step} on ${t.o.channel} came `
     + `with other work while talk ${talk.id} is open: its caller names no `
@@ -211,7 +212,7 @@ function whichPiece(t, talk) {
   fileHeldIn(path.dirname(path.dirname(t.seat.file)), heldRow({
     order: t.seat.job, matter: talk.id, seat: 'operations-manager', why,
     at: new Date().toISOString() }));
-  throw new Error(`open talk: ${why}`);
+  if (process.env.NODE_TEST_CONTEXT) throw new Error(`open talk: ${why}`);
 }
 
 async function talkWith(t, ask) {
@@ -252,6 +253,7 @@ async function takeUp(t) {
       && !running.has(`${t.seat.file}#${x.id}`)) {
       if (!actionContext().pieceId && x.content !== printOf(t.o.task)) {
         whichPiece(t, x);
+        continue;
       }
       r = await run(t, x);
     }

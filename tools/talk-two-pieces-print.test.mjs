@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { withActions } from './lib/actions.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
@@ -75,4 +75,43 @@ test('open-talk: other work under one name with no piece id is held',
       'utf8'));
     assert.equal(rows.length, 1);
     assert.match(rows[0].why, /which piece is this/i);
+    // outside a test run the row stands and the run does its own work
+    const was = process.env.NODE_TEST_CONTEXT;
+    delete process.env.NODE_TEST_CONTEXT;
+    try {
+      const got = await w.run(() => 'work for B', 'web-copy', 'PIECE-B');
+      assert.equal(got.text, 'work for B');
+    } finally { process.env.NODE_TEST_CONTEXT = was; }
+    assert.equal(w.talks().filter((t) => t.state !== 'confirmed').length, 1);
+  });
+
+test('media-review: a take made before the ruling is no try on it',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'early-'));
+    const order = path.join(dir, 'order.json');
+    fs.writeFileSync(order, '{"jobNumber":"J1"}');
+    const file = path.join(dir, 'a.png');
+    const asked = [];
+    const run = (bytes, at) => {
+      fs.writeFileSync(file, bytes);
+      if (at) fs.utimesSync(file, at, at);
+      const text = `Read ${bytes}.\nVerdict: returned`;
+      return mediaTalk({ a: { role: 'creative-director', maker: 'film-editor',
+        job: 'J1', order, step: 'pictures', piece: 'item-1', media: [file],
+        out: path.join(dir, 'review.md') }, text, returned: true,
+      say: async (who, c) => {
+        asked.push(c.task);
+        if (c.task.includes('"stands"')) return ruled('Show it.', false);
+        if (c.task.includes('"confirmed"')) return had('I have it.');
+        return '{"settled":false,"words":"Not yet."}';
+      } });
+    };
+    let talk;
+    for (let n = 1; n <= 3; n += 1) ({ talk } = await run(`take ${n}`));
+    assert.equal(talk.stands, false, 'not ruled');
+    const before = asked.length;
+    // take 4 was made before the ruling: it is no try
+    await run('take 4', new Date(Date.now() - 3_600_000));
+    assert.ok(!asked.slice(before).some((t) => t.includes('Confirm or not')),
+      'an early take was judged on the ruling');
   });

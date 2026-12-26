@@ -81,8 +81,17 @@ const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
+  // only a take made after the ruling is a try on it
+  const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
+  const early = a.media.every((f) => fs.statSync(f, {
+    throwIfNoEntry: false })?.mtimeMs < ruled);
   const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
   if (now === seen) return LATER;
+  if (early) {
+    fs.mkdirSync(path.dirname(mark), { recursive: true });
+    fs.writeFileSync(mark, now);
+    return LATER;
+  }
   const keep = () => {
     fs.mkdirSync(path.dirname(mark), { recursive: true });
     fs.writeFileSync(mark, now);
