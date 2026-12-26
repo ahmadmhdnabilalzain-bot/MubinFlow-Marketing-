@@ -9,7 +9,8 @@ import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { handedOver } from './lib/gap-handover.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
-import { openingTalk } from './lib/opening-talk.mjs';
+import { DIRECTOR, openingTalk } from './lib/opening-talk.mjs';
+import { WRITER } from './lib/preview-prompt.mjs';
 
 const OLD = 'The study.';
 const NEW = 'The study, with the first screen named.';
@@ -120,3 +121,19 @@ for (const [name, run] of Object.entries(SITES)) {
     await assert.rejects(run({ taken: false }), /not acted on|did not take/);
   });
 }
+
+test('opening note: the prompt writer, who uses it, is the one who takes it',
+  async () => {
+    const s = seats();
+    const [ctx, deps] = job(s.seat);
+    await openingTalk(ctx, deps, OLD);
+    const file = path.join(path.dirname(ctx.file), 'docs',
+      'opening-talks.json');
+    const [talk] = [JSON.parse(fs.readFileSync(file, 'utf8'))].flat()
+      .flatMap((x) => x.talks ?? x);
+    const taking = talk.turns.filter((x) => x.takes);
+    assert.deepEqual(taking.map((x) => [x.kind, x.by]),
+      [['confirm', WRITER]]);
+    assert.notEqual(WRITER, DIRECTOR);
+    assert.match(s.asked[0], /wrote it again/);
+  });

@@ -31,4 +31,4 @@ export const ruledText = (t) => [...new Set(t.turns
 /** The asker's own readable "no" to ruled work: it sends the work back
  * and holds nothing by itself. Silence is filed as an event, and holds. */
 export const askerNo = (t, x) => x.refusal === true && x.kind === 'again'
-  && x.by === t.asker;
+  && (x.by === t.asker || x.takes === true);

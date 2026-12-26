@@ -7,10 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { handedOver } from './lib/gap-handover.mjs';
-import { runHandOvers } from './lib/hand-over.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { studyReport } from './lib/study-talk.mjs';
-import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
@@ -20,15 +18,14 @@ const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'talk-maker-'));
 
 /** One seat by what it is asked. `maker`: its answer to the ruling, as
  * {confirmed, words}; `taken`: the asker takes the new work. */
-const seats = ({ changes, refuses, doubts, taken = true, same = 'As before.',
-  edit }, seen = []) => {
+const seats = ({ changes, refuses, doubts, taken = true,
+  same = 'As before.' }, seen = []) => {
   let doubted = false;
   return (task) => {
   // a writer asked to rework its record hands nothing back
   if (task.includes('cannot stay as it is')) return '';
   if (task.includes('Do what the manager ruled')) {
     seen.push('maker');
-    edit?.();
     return JSON.stringify({ confirmed: !refuses,
       words: changes ? 'Moved as ruled.' : same });
   }
@@ -87,47 +84,6 @@ test('open talk: the same answer holds; a new one ends it', async () => {
   assert.equal((await run(true)).text, 'Built.');
   assert.equal((await run(true, true)).text, 'Built.');
 });
-
-/** An order with one signed document to hand over. */
-function signed() {
-  const root = dir();
-  fs.writeFileSync(path.join(root, 'copy.md'), 'The hero line.');
-  const file = path.join(root, 'order.json');
-  const made = { artifact: 'website-copy', role: 'copywriter', round: 1,
-    files: ['copy.md'] };
-  fs.writeFileSync(file, JSON.stringify({ records: [
-    { ...made, kind: 'make' },
-    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
-    directorSignOff({}, { ...made, role: 'creative-director' },
-      { version: 1, model: 'stand-in' })] }));
-  return file;
-}
-
-test('hand-over: only a changed document the reader takes ends it',
-  async () => {
-    const unread = { 'website-copy': { usable: false, words: 'Which?' } };
-    const go = async (text, taken) => {
-      const file = signed();
-      const doc = path.join(path.dirname(file), 'copy.md');
-      const edit = text && (() => fs.writeFileSync(doc, text));
-      const seen = [];
-      const seat = seats({ changes: true, taken, edit }, seen);
-      const ask = async ({ task }) => ({ text: task.includes('"usable"')
-        ? JSON.stringify(unread) : seat(task) });
-      const left = await runHandOvers(file, {}, { ask });
-      return { left: left.join(' '), seen };
-    };
-    // words alone, then spacing alone: held, and the reader is not asked
-    for (const text of [null, ' The  hero\u200B line. ']) {
-      const got = await go(text);
-      assert.match(got.left, /has not confirmed/);
-      assert.ok(!got.seen.includes('asker'));
-    }
-    assert.match((await go('A new line.', false)).left, /has not confirmed/);
-    const yes = await go('A new line.');
-    assert.equal(yes.left, '');
-    assert.deepEqual(yes.seen, ['maker', 'asker']);
-  });
 
 test('handed over: the same answer on a rerun is still no act', async () => {
   const talks = [];

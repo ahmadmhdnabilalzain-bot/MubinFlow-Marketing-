@@ -12,16 +12,12 @@ import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
-// a maker who delivers rewrites the document; words alone are no work
-const seats = (delivers, seen, file) => async (q) => {
-  if (q.task.includes('Do what the manager ruled')) {
+// a maker who delivers gives the document again, changed
+const seats = (delivers, seen) => async (q) => {
+  if (q.task.includes('cannot stay as it is')) {
     seen.push('maker');
-    if (delivers && file) {
-      fs.writeFileSync(path.join(path.dirname(file), 'copy.md'),
-        'The hero line, for phones.');
-    }
-    return { text: JSON.stringify({ confirmed: delivers,
-      words: delivers ? 'Named the screen.' : 'As before.' }) };
+    return { text: delivers ? 'The hero line, for phones.'
+      : 'The hero line.' };
   }
   if (q.task.includes('Confirm or not')) {
     return { text: '{"settled":true,"words":"I take it."}' };
@@ -54,7 +50,7 @@ async function ruledOpen() {
 
 const clock = (file, delivers, seen) => websiteOrderPort('c', { o: file },
   { main: async () => {} }, false,
-  { 'hand-overs': { ask: seats(delivers, seen, file) } }).state('c', 'o');
+  { 'hand-overs': { ask: seats(delivers, seen) } }).state('c', 'o');
 
 test('the clock tries a ruled, open hand-over again', async () => {
   const { file, order } = await ruledOpen();
@@ -88,7 +84,7 @@ test('the line drops at the one who asked: a try left, no row', async () => {
   fs.writeFileSync(file, JSON.stringify({ ...was, approvals: [],
     talks: [reopen(was.talks[0], 'Try again.')] }));
   const seen = [];
-  const answer = seats(true, seen, file);
+  const answer = seats(true, seen);
   const drops = async (q) => {
     if (q.task.includes('Confirm or not')) throw new Error('line dropped');
     return answer(q);

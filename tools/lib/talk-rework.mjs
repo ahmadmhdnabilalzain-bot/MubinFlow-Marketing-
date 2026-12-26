@@ -19,8 +19,9 @@ const askedBy = (t) => t.turns
 
 /** The `act` of a talk about `record`. `write(task, t)`: its writer;
  * `check(task, t)`: the one who asked; `save` counts the asking; `by`:
- * the writer's seat, where it is not the one that answers the talk. */
-export function rework({ record, write, check, save, by }) {
+ * the writer's seat, where it is not the one that answers the talk;
+ * `taker`: who takes it, where the asker is the writer. */
+export function rework({ record, write, check, save, by, taker }) {
   let now = record;
   return realWork(() => now, async (order, t) => {
     const task = `${REWORK}\nThe ruling: ${order}\nThe one who asked: ${
@@ -33,5 +34,5 @@ export function rework({ record, write, check, save, by }) {
       at: new Date().toISOString() });
     // words returned are filed as the answerer's: only its own are
     return author === t.to ? made : '';
-  }, check, save);
+  }, check, save, taker);
 }

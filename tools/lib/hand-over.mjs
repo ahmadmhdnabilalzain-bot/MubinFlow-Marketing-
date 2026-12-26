@@ -13,8 +13,10 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
-import { newWords } from './talk-maker.mjs';
-import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle, unsettled } from './talks.mjs';
+import { awaitsSign, nextRound, unsigned } from './hand-over-round.mjs';
+import { PRODUCER } from './site-doc-frame.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
+  from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -56,7 +58,9 @@ function hadOf(order) {
 function draftDocs(order) {
   const docs = new Map();
   for (const r of order.records ?? []) {
-    if (r.kind !== 'make' || !r.files?.length) continue;
+    if (r.kind !== 'make' || !r.files?.length || unsigned(order, r)) {
+      continue;
+    }
     docs.set(r.artifact, { artifact: r.artifact, version: versionOf(r),
       files: r.files });
   }
@@ -118,9 +122,10 @@ export function handOvers(order) {
 /** Why hand-overs still hold the order; [] when every one is confirmed. */
 export function handOverProblems(order) {
   const had = hadOf(order);
-  return handOvers(order).filter((h) => !had(h, h.reader))
+  return [...awaitsSign(order), ...handOvers(order)
+    .filter((h) => !had(h, h.reader))
     .map((h) => `hand-over: ${h.reader} has not confirmed ${h.artifact} `
-      + `v${h.version} (hand-overs)`);
+      + `v${h.version} (hand-overs)`)];
 }
 
 /** Records name files from where the tool ran, or beside the order. */
@@ -181,9 +186,11 @@ function talkOf(c, talks, h, first, hold) {
       `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
       RULE_ASK}`),
-    act: newWords({ save: c.save, work: () => textOf(c.dir, h, Infinity),
-      ask: (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
-      check: (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`) }),
+    // one road a talk: a website document is made again by make
+    act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
+      record: textOf(c.dir, h, Infinity),
+      write: (task) => seatCall(c, h.maker, task),
+      check: (task) => seatCall(c, h.reader, task) }),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }
@@ -198,6 +205,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
+    order,
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
   const waiting = handOvers(order).filter((h) => !had(h, h.reader)
