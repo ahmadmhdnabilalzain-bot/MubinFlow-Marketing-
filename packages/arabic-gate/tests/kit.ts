@@ -37,3 +37,14 @@ export function seat(name: string, model: "sonnet" | "opus",
 export const rewrite = (id: string, ar: string) =>
   `LINE ${id}: ${ar}\nSAID: I put that line right.`;
 export const NOW = () => "2026-12-17T09:00:00+04:00";
+/** A writer that writes `before` until a ruling is put to it, then
+ * `after`: a rewrite on a ruling changes the line. */
+export function obeys(before: string, after: string) {
+  const w = seat("writer", "sonnet", [before]);
+  const ask = w.ask;
+  w.ask = async (task) => {
+    const said = await ask(task);
+    return task.includes("has ruled, as data:") ? after : said;
+  };
+  return w;
+}

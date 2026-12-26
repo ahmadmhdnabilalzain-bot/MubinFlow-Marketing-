@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { liveSay } from './arabic-say.mjs';
 import { OWN } from './social-own-order.mjs';
-import { gateShelf } from './talk-shelf.mjs';
+import { onGateShelf } from './talk-shelf.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const SHEET = 'jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json';
@@ -37,14 +37,14 @@ const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
     name, { repo, role, job: jobOf(o), jobsRoot,
       service: 'social-content', order: o,
       step: `social-arabic-${id}` }, model), sheet);
-  return g.marketingArabicApproved({ subject: `social-${o}-${id}`, lines,
+  return onGateShelf(jobsRoot, jobOf(o), (talks) =>
+    g.marketingArabicApproved({ subject: `social-${o}-${id}`, lines,
     ...(ours(o) ? { keptBrand: { name: OUR_BRAND } } : {}) }, {
     editor: seat('arabic-editor', 'arabic-editor', rt.editor),
     second: seat('arabic-second', 'arabic-editor', rt.second),
     writer: seat('writer', 'copywriter', rt.editor),
     ruler: seat('ruler', 'creative-director',
       g.marketingRulerModel(runtime)),
-    talks: gateShelf(jobsRoot, jobOf(o)) })
-    .then((r) => ({ approved: r.approved, lines: r.lines,
+    talks })).then((r) => ({ approved: r.approved, lines: r.lines,
       record: r.record, heldBecause: r.record.heldBecause }));
 };

@@ -65,10 +65,18 @@ test('the answer at a wake confirms the side, and it goes on', async () => {
   assert.equal(s.talks[0].state, 'confirmed');
 });
 
-test('a side that still asks is no silence: never woken', async () => {
-  const s = talk({ confirmed: false, words: 'Which line?' });
-  await s.run(0);
-  const was = s.asked;
-  assert.deepEqual(await asksAt(s, [11, 61, 361, 721]), []);
-  assert.equal(s.asked, was);
-});
+test('a side that still asks has not confirmed: asked again (4rd)',
+  async () => {
+    const s = talk({ confirmed: false, words: 'Which line?' });
+    await s.run(0);
+    assert.deepEqual((await asksAt(s, [5, 11])).map(([m]) => m), [11]);
+  });
+
+test('two takes made and refused: used-up work is never woken',
+  async () => {
+    const s = talk({ words: '' });
+    await s.run(0);
+    s.talks[0].turns.push({ by: 'copywriter', kind: 'event',
+      refusal: true, text: 'No further take is bought.', at: at(1)() });
+    assert.deepEqual(await asksAt(s, [11, 61, 361]), []);
+  });

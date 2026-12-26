@@ -12,7 +12,7 @@ import { writerGate } from './arabic-talk.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
-import { gateShelf } from './talk-shelf.mjs';
+import { onGateShelf } from './talk-shelf.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -124,14 +124,15 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
     const o = { repo: root, role: 'arabic-editor', job,
       jobsRoot, step: 'arabic-headlines', service: 'website' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
-    const r = await g.marketingArabicApproved({ subject: 'headlines',
+    const r = await onGateShelf(jobsRoot, job, (talks) =>
+      g.marketingArabicApproved({ subject: 'headlines',
       lines, known: [], keptBrand: { name: 'MubinFlow' } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor),
       ruler: seat('ruler', 'creative-director',
         g.marketingRulerModel(runtime)),
-      talks: gateShelf(jobsRoot, job) });
+      talks }));
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];
     return { approved: r.approved, models, lines: r.lines, heldBecause:
