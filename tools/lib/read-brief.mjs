@@ -7,6 +7,7 @@
 // Pure but for the intake file and the order's store it reads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { quoted } from './hand-in.mjs';
 import { mustRead } from './named-intake.mjs';
 
 /** The version of the order's signed client brief (its signed intake);
@@ -85,8 +86,9 @@ export function staleReadProblems(order, file = '<order>') {
   if (!Number.isInteger(had) && signedAfterIntake(order, file)) return [];
   const was = Number.isInteger(had) ? `client brief v${had}`
     : 'no recorded client brief version';
+  const name = file === '<order>' ? file : quoted(file);
   return [`make-read-stale: the business read was made on ${was}; the `
     + `signed client brief is v${now}; make the read again before any `
-    + `paid call: node tools/visual-flow.mjs make ${file} business-read `
+    + `paid call: node tools/visual-flow.mjs make ${name} business-read `
     + '--job-number <job>'];
 }
