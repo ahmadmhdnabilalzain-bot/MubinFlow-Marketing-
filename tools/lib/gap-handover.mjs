@@ -3,7 +3,8 @@
 // a dropped guide hears why and answers.
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
-import { cleared, lastSaid, newWords } from './talk-maker.mjs';
+import { cleared, lastSaid } from './talk-maker.mjs';
+import { rework } from './talk-rework.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -42,10 +43,9 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
-    act: newWords(talks, id, undefined,
-      (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
-        'guide-dropped'),
-      (task) => say(maker, 'confirm', task, 'guide-dropped'), save),
+    act: rework({ record: blockOf(x), save,
+      write: (task) => say(researcher, 'answer', task, 'guide-dropped'),
+      check: (task) => say(maker, 'confirm', task, 'guide-dropped') }),
     ...bossTalk(say) });
   return `\n\n### the research seat on its dropped guide\n${
     lastSaid(cleared(talk)) ?? talk.answer}`;
@@ -64,6 +64,7 @@ function onFile(talks, prefix, notes) {
 export async function handedOver(done, { talks, save, say, maker: named }) {
   // a seat name that is no agent's is the generation seat's work
   const maker = onRoster(named) ? named : 'generation-specialist';
+  // the record the talk is about; what is said of it gathers in `block`
   const notes = done.map(blockOf).join('\n\n');
   let block = notes;
   const researcher = maker === 'generation-specialist' ? 'quality-reviewer'
@@ -77,9 +78,9 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
   const had = onFile(talks, prefix, notes);
   if (had) return ruledBlock(had.talk, had.block);
-  const act = newWords(talks, nextTalkId(talks, prefix), block,
-    (task) => say(researcher, 'answer', `From these notes only, answer. ${
-      holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'));
+  const act = rework({ record: notes, save,
+    write: (task) => say(researcher, 'answer', task, 'guide-research'),
+    check: (task) => say(maker, 'confirm', task, 'guide-research') });
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,
     maker, director: researcher, material: () => block, say, save,

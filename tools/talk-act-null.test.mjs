@@ -77,6 +77,9 @@ test('every beat fails its command on a ruling against it', () => {
  * a person's words release it, by `talk-reopen.mjs`. */
 const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
   .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
+// the beats' hold goes the same way
+FLOORS['lib/judge-held.mjs'] = ['lib/judge-held.mjs',
+  /holdRuled\(\{ out, job, kind, subject \}, talk\)/];
 
 test('each floor gate files the hold of a ruled piece', () => {
   same(/import \{[^}]*\bholdRuled\b/, FLOORS);

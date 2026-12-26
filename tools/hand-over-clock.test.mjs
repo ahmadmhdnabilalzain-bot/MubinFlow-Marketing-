@@ -12,11 +12,12 @@ import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
+// a maker who delivers gives the document again, changed
 const seats = (delivers, seen) => async (q) => {
-  if (q.task.includes('Do what the manager ruled')) {
+  if (q.task.includes('cannot stay as it is')) {
     seen.push('maker');
-    return { text: JSON.stringify({ confirmed: delivers,
-      words: delivers ? 'Named the screen.' : 'As before.' }) };
+    return { text: delivers ? 'The hero line, for phones.'
+      : 'The hero line.' };
   }
   if (q.task.includes('Confirm or not')) {
     return { text: '{"settled":true,"words":"I take it."}' };

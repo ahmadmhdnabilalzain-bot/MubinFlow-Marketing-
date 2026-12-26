@@ -751,7 +751,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"h02a07da48c",
+   "hash":"h64e2ca773e",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","mail","client"
   ],"sections":[
@@ -761,10 +761,10 @@
    [48,2,"3. SPF"],
    [100,2,"4. DKIM"],
    [114,2,"5. DMARC"],
-   [170,2,"6. What Gmail and Yahoo require of bulk senders"],
-   [191,2,"7. CMS and store roles"],
-   [205,2,"8. Tests to run after each change"],
-   [214,2,"9. Choosing, in one place"]
+   [168,2,"6. What Gmail and Yahoo require of bulk senders"],
+   [188,2,"7. CMS and store roles"],
+   [202,2,"8. Tests to run after each change"],
+   [211,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-ga4-bigquery.md",

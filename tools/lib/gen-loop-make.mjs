@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { changed } from "./really-changed.mjs";
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, stopped }
@@ -118,7 +119,7 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
   const words = mended.rows.map((r) => r.reason).filter(Boolean)
     .join("; ");
   // the same sheet again would buy the same fault: the words answer
-  const bought = plan !== at.plan;
+  const bought = changed(at.plan, plan);
   if (bought) {
     Object.assign(at, { plan, made: undefined });
     await buy(ctx, shelf, at, steps);

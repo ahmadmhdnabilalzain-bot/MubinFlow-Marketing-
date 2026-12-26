@@ -169,7 +169,7 @@ export async function marketingTalkTake(t: MarketingTalk,
     return note(asked.t, t.to, TAKES + marketingSaid(got.words, t.to), at);
   }
   return hold(asked.t, t.to, `${t.to} did not take the ruling: ${
-    got?.words ?? "asked three times, it said nothing"}`, at);
+    got?.words ?? "asked three times, it said nothing"}`, at, got === null);
 }
 
 /** The judge's reading of the piece the maker worked on again: its yes
@@ -343,7 +343,7 @@ async function makersWord(t: MarketingTalk, v: MarketingTalkVerdict,
   if (asked.got !== null) return { t: asked.t, v: { ...v,
     mended: asked.got } };
   return { t: hold(asked.t, t.to, `${t.to} was asked three times and said `
-    + "nothing on the new work", v.at), v: null };
+    + "nothing on the new work", v.at, true), v: null };
 }
 
 /** A passed piece whose judge said nothing: the judge is asked for its
@@ -353,22 +353,30 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
   const { confirm } = seats;
   if (!confirm || v.open !== null || spoke(v.words) || stuck(t)
     || t.state !== "answered" || t.ruler !== undefined) return t;
+  // a no is words too: only an asker that said nothing is woken later
+  let said = false;
   const asked = await marketingTalkAsked(t, t.asker, "its word on the pass",
-    v.at, keep, confirm, (x) => x.confirmed && spoke(x.words));
+    v.at, keep, async (x) => {
+      const got = await confirm(x);
+      said ||= spoke(got.words);
+      return got;
+    }, (x) => x.confirmed && spoke(x.words));
   return asked.got ? took(marketingTalkConfirm(asked.t, t.asker,
     marketingSaid(asked.got.words, t.asker), v.at))
     : hold(asked.t, t.asker, `${t.asker} passed the work and did not say `
-      + "the matter is closed", v.at);
+      + "the matter is closed", v.at, !said);
 }
 
 /** A ruled talk no call can move any more, a side silent or still not
  * confirming, is held: its row is filed and a release opens it. */
-function ended(t: MarketingTalk, at: string): MarketingTalk {
+export function marketingTalkEnded(t: MarketingTalk,
+  at: string): MarketingTalk {
   if (t.ruler === undefined || t.state === "confirmed" || stuck(t)
     || !marketingTalkNeedsPerson(t)) return t;
   const who = marketingTalkSilenced(t)[0] ?? marketingTalkNoes(t)[0];
   return who === undefined ? t
-    : hold(t, who, `${who} did not confirm the ruling`, at);
+    : hold(t, who, `${who} did not confirm the ruling`, at,
+      marketingTalkNoes(t).length === 0);
 }
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */
@@ -392,7 +400,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
     await shelf.put(t);
     t = await openersWord(t, v, seats, shelf.put);
     t = await marketingTalkUp(t, seats, () => v.at, shelf.put);
-    t = ended(t, v.at);
+    t = marketingTalkEnded(t, v.at);
   }
   await shelf.put(t);
   return t;

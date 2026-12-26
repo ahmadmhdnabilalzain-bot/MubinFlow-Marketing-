@@ -74,13 +74,12 @@ export function talkCard(card, k, paid, d, remake) {
       return (await wordOf(ask, MAKER, spent(words))).text;
     },
     read: async (t, answer) => {
-      if (fresh) {
-        const got = fresh;
-        fresh = null;
-        return { settled: !got.faults.length, words: got.said };
-      }
-      return verdictOf((await wordOf(ask, READER,
-        `${FORM.confirm}\n${dataOf({ answer })}`)).text);
+      const got = fresh;
+      fresh = null;
+      // a picture it faults is its no; a clean one needs its own yes
+      if (got?.faults.length) return { settled: false, words: got.said };
+      return verdictOf((await wordOf(ask, READER, `${FORM.confirm}\n${
+        dataOf({ answer, ...(got && { reading: got.said }) })}`)).text);
     }, have: seats.have,
     rule: async (t) => {
       const reply = await seats.rule(t);
