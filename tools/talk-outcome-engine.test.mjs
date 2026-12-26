@@ -114,6 +114,15 @@ test('the one who asked is silent on the new work: asked without end, and '
     await settle(talks, spec,
       () => new Date(start + m * 60_000).toISOString());
     if (seen.asks > was) asked.push(m);
+    if (m === 30 * 60 - 10) {
+      const order = { approvals: [] };
+      await assert.rejects(unfinished({ talks, order: 'INT-1',
+        matter: 'job-1', on: order, of: () => true,
+        at: () => new Date(start + m * 60_000).toISOString() }),
+      { name: 'TalkHeld' });
+      assert.equal(order.approvals.length, 1, 'one row while unread');
+      assert.equal(talks[0].acted, undefined, 'unread is never passed');
+    }
   }
   assert.ok(ruledYet);
   assert.equal(seen.makes, 1, 'nothing is bought again');
