@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { CARDS, PREFIX, rent } from './lib/visit/rent.mjs';
 import { KEEPER, rentKeeper } from './lib/visit/store.mjs';
 import { backIn, giveBack, record } from './lib/visit/rental.mjs';
@@ -190,4 +191,24 @@ test('a machine of ours with no rental here is told once, never ended',
     c.pods = [];
     await giveBack(c.gql, PREFIXES);
     assert.equal(rows().length, 0);
+  });
+
+const runner = (world, token, how) => new Promise((done) => {
+  const p = spawn(process.execPath, ['--import', 'tsx',
+    'tools/fixtures/rent-runner.mjs', world, token, how ?? ''],
+  { cwd: path.resolve(import.meta.dirname, '..'), env: { ...process.env } });
+  let out = '';
+  p.stdout.on('data', (d) => (out += d));
+  p.on('close', (code, signal) => done({ out: out.trim(), code, signal }));
+});
+
+test('two real processes rent one machine, after one killed in the lock',
+  async () => {
+    const dir = fresh();
+    const world = path.join(dir, 'pods.json');
+    fs.writeFileSync(world, '[]');
+    assert.equal((await runner(world, 't0', 'die')).signal, 'SIGKILL');
+    const got = await Promise.all([runner(world, 't1'), runner(world, 't2')]);
+    assert.deepEqual(got.map((g) => g.out), ['m1', 'm1']);
+    assert.equal(JSON.parse(fs.readFileSync(world, 'utf8')).length, 1);
   });
