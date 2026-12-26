@@ -1,5 +1,6 @@
 // A reviewer who keeps answering "consult" is not asked for ever: where
 // nothing new is said the review stops, held (the real approve()).
+import { jobTalks } from './lib/had-testkit.mjs';
 import 'tsx';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -86,7 +87,7 @@ for (const [name, make] of [['consults', consult],
   ['sends back', (w) => () => sendBack(w)]]) {
   test(`a reviewer that ${name} in new words each time ends closed`,
     async () => {
-      const talks = [];
+      const talks = jobTalks();
       await review([consult()], { talks, ...stands(true) });
       const before = talks.length;
       const { r, log } = await review([reworded((w) => make(w)())],
@@ -102,7 +103,7 @@ for (const [name, make] of [['consults', consult],
 }
 
 test('a manager who says nothing: held, no verdict is made up', async () => {
-  const talks = [];
+  const talks = jobTalks();
   await review([consult()], { talks, ...stands(true) });
   const { r } = await review([consult('Another way of asking?')],
     { talks, same: () => ({ same: true, which: 9, words: '' }) });

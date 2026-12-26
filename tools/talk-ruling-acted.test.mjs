@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { composedTalk, reviewTalk } from './lib/picture-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
@@ -19,7 +19,7 @@ const events = (t) => t.turns.filter((x) => x.kind === 'event')
 
 test('a ruling that stops the work is kept stopped, never acted',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await settle(talks, spec({ act: null }));
     assert.ok(talks[0].stopped);
     assert.equal(talks[0].acted, undefined);
@@ -28,7 +28,7 @@ test('a ruling that stops the work is kept stopped, never acted',
 
 test('a maker that returns nothing is asked once more, then it stops',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     let asked = 0;
     const nothing = spec({ act: async () => { asked += 1; } });
     await assert.rejects(settle(talks, nothing), /did not act/);
@@ -42,7 +42,7 @@ test('a maker that returns nothing is asked once more, then it stops',
 
 test('a ruling with no flag is paid for twice in all, on record',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     let bought = 0;
     let saved;
     const bare = spec({ rule: async () => { bought += 1; return 'Cut.'; },
@@ -56,7 +56,7 @@ test('a ruling with no flag is paid for twice in all, on record',
   });
 
 test('a run lost between the two asks has one ask left', async () => {
-  const talks = [];
+  const talks = jobTalks();
   let bought = 0;
   const rule = async () => {
     bought += 1;

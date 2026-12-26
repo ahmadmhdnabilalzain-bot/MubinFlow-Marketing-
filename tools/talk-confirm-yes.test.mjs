@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ruled } from './lib/had-testkit.mjs';
+import { ruled, jobTalks } from './lib/had-testkit.mjs';
 import { test } from 'node:test';
 import { haveOf, LATER, settle, talkProblems } from './lib/talks.mjs';
 
@@ -20,7 +20,7 @@ const run = (talks, replies, seen = []) => settle(talks, { id: 'J/x',
   } });
 
 test('a no twice keeps the talk open and holds the work', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const seen = [];
   const t = await run(talks, [no], seen);
   assert.notEqual(t.state, 'confirmed');

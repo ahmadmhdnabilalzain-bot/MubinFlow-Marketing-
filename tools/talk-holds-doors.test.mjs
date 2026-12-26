@@ -1,5 +1,6 @@
 // A talk the maker does not confirm, even after the manager's ruling,
 // holds the work at every door that opens one: nothing is taken on.
+import { jobTalks } from './lib/had-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -50,7 +51,7 @@ test('rich media are not taken on', async () => {
 });
 
 test('the screens found are not taken on', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const seats = await monitorsOf({ brandFor: async () => ({}),
     seeScreens: async () => [], door: async (_s, _r, _c, _o, run) => run(),
     talksOf: () => ({ talks }), talkSay: () => say })('c', 'o');

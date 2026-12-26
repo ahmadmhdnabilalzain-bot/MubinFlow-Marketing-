@@ -13,7 +13,7 @@ import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
 import { held2 } from './lib/logo-rows.mjs';
 import { agentSeat } from './lib/talk-seats.mjs';
 import { makerWords } from './talk-probes/version-kit.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 
 const REFUSES = JSON.stringify({ confirmed: false, words: 'Which line?' });
 const haveOf = (silent, who) => (who === silent ? REFUSES
@@ -60,7 +60,8 @@ for (const silent of ['copywriter', 'account-manager']) {
         ? ruled('Keep it as read.', true) : READING };
     });
     await assert.rejects(readComment({ ask, model: 'm', service: 'social',
-      comment: 'bigger photo', keep: { talks: [], id: 'c/a1/reading' } }),
+      comment: 'bigger photo',
+      keep: { talks: jobTalks(), id: 'c/a1/reading' } }),
     /the reading is held/);
   });
 }

@@ -8,7 +8,7 @@ import { loadApprovals } from './lib/approvals.mjs';
 import { agentsOf } from './lib/approval-gate.mjs';
 import { approve } from './lib/approval-run.mjs';
 import { makerOf } from './lib/approval-talks.mjs';
-import { ruled } from './lib/had-testkit.mjs';
+import { ruled, jobTalks } from './lib/had-testkit.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { LATER, settle } from './lib/talks.mjs';
 
@@ -17,7 +17,7 @@ const NO = { confirmed: false, words: 'Say it again.' };
 
 test('a tools talk: released, still no: answered once, held again',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     let answers = 0;
     const spec = { id: 'copy-review:1', channel: 'copy-review',
       opener: 'creative-director', answerer: 'copywriter',
@@ -57,7 +57,7 @@ test('an approval: released, the maker still says no: held again',
       }
       return { words: 'Mended.' };
     };
-    const talks = [];
+    const talks = jobTalks();
     const run = () => approve({ artifact: A, matrix: loadApprovals(root),
       agents: agentsOf(root), order: 'J1', talks, ask });
     assert.equal((await run()).status, 'held');

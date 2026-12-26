@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { reopen } from './lib/talk-ruling.mjs';
 import { askerCheck, received } from './lib/talk-seat.mjs';
 import { talkProblems } from './lib/talks.mjs';
@@ -14,7 +14,7 @@ const NO = '{"settled":false,"words":"The hour is missing."}';
 
 /** `reads`: what the maker replies to each asking, the last one for good. */
 function world({ reads, change = true }) {
-  const w = { reads, asks: 0, redos: [], talks: [], material: 'v1',
+  const w = { reads, asks: 0, redos: [], talks: jobTalks(), material: 'v1',
     filed: [], dead: undefined };
   const say = async (_role, step) => {
     if (step === 'rule') return ruled('Say the hour.', false);

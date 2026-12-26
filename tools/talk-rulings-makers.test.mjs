@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { settleScript } from './lib/social-film-talk.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
@@ -36,7 +36,8 @@ test('the ruling reaches the writer of the ideas', async () => {
     const tag = c.task.includes(WORDS) ? 'Ruled' : 'Line';
     return { text: JSON.stringify({ ideas: [1, 2, 3, 4]
       .map((n) => idea(n, tag)) }) };
-  })({ talks: [], brief: { positioning: P }, door: (_s, _r, fn) => fn() });
+  })({ talks: jobTalks(), brief: { positioning: P },
+      door: (_s, _r, fn) => fn() });
   assert.ok(tasks.some((t) => t.includes(WORDS)), 'the writer never saw it');
 });
 

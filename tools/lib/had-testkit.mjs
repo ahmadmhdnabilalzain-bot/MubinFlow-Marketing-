@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
 export const had = (words) => JSON.stringify({ confirmed: true, words });
@@ -34,3 +35,8 @@ export const ruleFolder = () => {
   const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-round-'));
   return { kept: path.join(rows, 'rule-reads'), rows, job: 'INT-test' };
 };
+
+/** A list of talks that belongs to a job, as every road's does (LEDGER
+ * 5dp): a held talk in it files its row on an order in memory. */
+export const jobTalks = (talks = []) => atHome(talks,
+  { on: {}, job: 'J-test' });

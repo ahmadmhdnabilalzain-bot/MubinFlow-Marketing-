@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { mendTalk } from './lib/talk-seats.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
@@ -15,7 +15,7 @@ const up = { rule: async () => ruled(ORDER, false),
   reread: async () => ({ settled: true, words: 'It reads right.' }) };
 
 function world(remake) {
-  const w = { talks: [], asked: [] };
+  const w = { talks: jobTalks(), asked: [] };
   w.run = () => mendTalk(w.talks, { id: 'J/screens', channel: 'app-look',
     opener: 'creative-director', answerer: 'graphic-designer',
     points: ['the button is hidden'], spent: true,

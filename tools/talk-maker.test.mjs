@@ -9,7 +9,7 @@ import path from 'node:path';
 import { handedOver } from './lib/gap-handover.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { studyReport } from './lib/study-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
 const NO = '{"settled":false,"words":"Not yet."}';
@@ -86,7 +86,7 @@ test('open talk: the same answer holds; a new one ends it', async () => {
 });
 
 test('handed over: the same answer on a rerun is still no act', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const seat = seats({});
   const go = () => handedOver(
     [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
@@ -101,7 +101,7 @@ test('handed over: the same answer on a rerun is still no act', async () => {
 
 test('a dropped guide still unconfirmed holds a second run', async () => {
   const gap = { action: 'voice-over', is: 'a voice over', why: 'none' };
-  const talks = [];
+  const talks = jobTalks();
   const run = (note, guide) => handedOver([{ gap, near: [], note }], {
     talks, maker: 'film-editor', say: async (_r, _s, t, channel) =>
       (channel === 'guide-dropped' ? guide(t)

@@ -4,12 +4,12 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const world = (rewrite) => {
-  const w = { page: 'first', asked: [], talks: [] };
+  const w = { page: 'first', asked: [], talks: jobTalks() };
   w.run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
@@ -66,7 +66,7 @@ test('the try is on file before the maker is asked, two over all runs',
         asked += 1;
         dead = structuredClone(filed);
       }) });
-    let talks = [];
+    let talks = jobTalks();
     for (let n = 0; n < 4; n += 1) {
       dead = undefined;
       await run(talks);
@@ -105,7 +105,7 @@ test('a try whose run stopped is named too', async () => {
 });
 
 test('a ruler not ready is not an unread ruling', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const run = () => settle(talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
