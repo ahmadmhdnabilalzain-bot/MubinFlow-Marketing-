@@ -106,7 +106,8 @@ describe("the chat page's hand-over gate", () => {
       text: "all, I like example.com" });
     expect(await act(ports, who, { kind: "reopen", client: C,
       text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
-    await act(ports, who, { kind: "confirm", ...shownNone, client: C, text: "Confirmed" });
+    await act(ports, who, { kind: "confirm", ...shownNone, client: C,
+      text: "Confirmed" });
     await act(ports, who, { kind: "hand-over", client: C });
     expect((await act(ports, who, { kind: "reopen", client: C,
       text: "add horizonx.so" })).ok).toBe(true);

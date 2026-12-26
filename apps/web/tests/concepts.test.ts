@@ -177,7 +177,8 @@ describe("the brief", () => {
       pages: ["Home", "Menu", "Our story", "Gallery", "Contact"] });
     expect(r.value.make).toHaveLength(3);
     expect(r.value.vision).toContain("most loved bakery");
-    const a = await chatAct(w.kit.ports, people, { kind: "approve", ...shownNone,
+    const a = await chatAct(w.kit.ports, people, { ...shownNone,
+      kind: "approve",
       client: CLIENT });
     expect(a.ok).toBe(true);
     const after = await briefOf(w.owner, CLIENT);
