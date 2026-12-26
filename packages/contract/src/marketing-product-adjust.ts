@@ -122,6 +122,7 @@ export const MarketingJobRequestRouting = z.strictObject({
   reason: z.enum(["second-adjustment", "not-a-revision"]),
   state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
+  answers: MarketingAnswersTo,
   /** What a record from the quoting days held, kept as it was. */
   was: z.strictObject({
     state: z.enum(["awaiting-quote", "quoted", "paid", "used"]),

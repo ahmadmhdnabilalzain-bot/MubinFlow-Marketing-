@@ -3,6 +3,7 @@
 // itself asked of the engine, the hosting question, and the one place
 // where an adjustment is asked and its patch round opened. The web
 // app and the command line call these same functions.
+import { marketingFiledFor } from "./chat-once";
 import type { MarketingJobBy, MarketingJobHosting, MarketingStoredDocument }
   from "@payroll/contract";
 import {
@@ -140,7 +141,13 @@ export async function marketingHostingAnswered(env: Env, client: string,
  * chat both come here. */
 export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
-  paidBy?: string): A<{ round: number }> {
+  paidBy?: string, answers?: string[]): A<{ round: number }> {
+  const rounds = await env.store.list(client, "job-adjustment",
+    (x) => x.jobNumber === job);
+  if (!rounds.ok) return rounds;
+  const had = marketingFiledFor(rounds.records.map((x) => x.record),
+    answers);
+  if (had) return marketingOk({ round: had.round });
   const no = await marketingAdjustmentRefusal(env.store, client, job,
     allowed);
   if (no) return marketingRefuse(no.code, no.message);
@@ -151,7 +158,8 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
       "no-job", "this client has no such job");
     const asked = await marketingAskAdjustmentIn(tx, env.now, by,
       { client, jobNumber: job, request,
-        ...(paidBy ? { paidBy } : {}) });
+        ...(paidBy ? { paidBy } : {}),
+        ...(answers?.length ? { answers } : {}) });
     if (!asked.ok) return asked;
     const round = asked.round;
     const step = await marketingStartStepIn(tx, env.now, { client, job,

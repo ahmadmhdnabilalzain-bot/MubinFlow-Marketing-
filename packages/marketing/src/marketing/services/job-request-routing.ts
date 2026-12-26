@@ -7,6 +7,7 @@ import { marketingClientLine, type MarketingJobBy,
   type MarketingJobRequestRouting } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
+import { marketingFiledFor } from "./chat-once";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
 
@@ -20,15 +21,20 @@ export const MARKETING_OUTSIDE_ORDER =
  * written; nothing waits for a price). */
 export function marketingRequestRoutingOpen(env: MarketingJobEnv,
   by: MarketingJobBy, o: { client: string; job: string; request: string;
-    reason: MarketingJobRequestRouting["reason"] }): A<{ n: number }> {
+    reason: MarketingJobRequestRouting["reason"];
+    answers?: string[] | undefined }): A<{ n: number }> {
   return env.store.transaction(o.client, async (tx) => {
     const all = await tx.list(o.client, "job-request-routing",
       (x) => x.jobNumber === o.job);
     if (!all.ok) return all;
+    const had = marketingFiledFor(all.records.map((x) => x.record),
+      o.answers);
+    if (had) return marketingOk({ n: had.n });
     const n = all.records.length + 1;
     const rec: MarketingJobRequestRouting = { client: o.client,
       jobNumber: o.job, n, request: o.request, reason: o.reason,
-      state: "recorded", askedAt: env.now() };
+      state: "recorded", askedAt: env.now(),
+      ...(o.answers?.length ? { answers: o.answers } : {}) };
     const put = await tx.create(o.client, "job-request-routing", rec);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: o.client,

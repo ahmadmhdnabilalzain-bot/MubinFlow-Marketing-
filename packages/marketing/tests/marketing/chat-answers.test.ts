@@ -112,3 +112,136 @@ describe("one reply for one message in the order chats", () => {
     expect(agents(st!.turns)).toHaveLength(1);
   });
 });
+
+/** The chat's next save fails, as a death after the filing would. */
+function failing(store: ReturnType<typeof marketingMemoryStore>,
+  kind: string) {
+  const w = { fail: false };
+  const real = store.replace.bind(store);
+  store.replace = (async (c: string, k: string, ...rest: unknown[]) => {
+    if (w.fail && k === kind) {
+      w.fail = false;
+      return { ok: false, code: "store-failed", message: "disk" };
+    }
+    return real(c, k as never, ...rest as [never, never]);
+  }) as never;
+  return w;
+}
+
+describe("a round filed before the chat save failed", () => {
+  it.each(["revision", "request"])("adjustment chat: %s", async (route) => {
+    const w = await world();
+    let ids = ["website/m1"];
+    const turns = [{ say: "I will make the number larger. Shall I?",
+      request: "make the number larger",
+      points: [{ target: "header", change: "make the number larger" }] },
+    { say: "Done, passed on.", confirmed: true }];
+    let n = 0;
+    const agent = async () => turns[Math.min(n++, 1)]!;
+    const chat = marketingAdjustChat({ ports: w.ports, agent,
+      answers: () => ids, rounds: route === "request" ? 0 : undefined });
+    const down = failing(w.store, "adjust-chat");
+    await chat.reply(C, w.job, "make the number larger", ME);
+    ids = ["website/m2"];
+    down.fail = true;
+    const lost = await chat.reply(C, w.job, "yes", ME);
+    expect(lost.ok).toBe(false);
+    const again = await chat.reply(C, w.job, "yes", ME);
+    expect(again.ok).toBe(true);
+    const filed = await w.store.list(C, "job-adjustment");
+    expect(filed.ok && filed.records.length).toBe(route === "request"
+      ? 0 : 1);
+    const g = await w.store.get(C, "adjust-chat", w.job);
+    expect(g.ok && g.record.turns.some((t) =>
+      t.answers?.includes("website/m2"))).toBe(true);
+  });
+
+  it("scene chat", async () => {
+    const w = await world();
+    const state = marketingSceneStateMemory();
+    let down = false;
+    const real = state.set.bind(state);
+    state.set = async (c, j, r) => {
+      if (down) { down = false; throw new Error("disk"); }
+      return real(c, j, r);
+    };
+    let ids = ["website/m1"];
+    const schema = marketingEditorSchema("beams" as never);
+    const turns = [{ say: "I will set the speed to 0.4. Shall I?",
+      kind: "scene" as const, changes: { scrollRate: 0.4 } },
+    { say: "Done, passed on.", confirmed: true }];
+    let n = 0;
+    const chat = marketingSceneChat({ ports: w.ports, state, schema,
+      agent: async () => turns[Math.min(n++, 1)]!, answers: () => ids });
+    await chat.reply(C, w.job, "slower please", ME);
+    ids = ["website/m2"];
+    down = true;
+    await chat.reply(C, w.job, "yes", ME).catch(() => {});
+    const again = await chat.reply(C, w.job, "yes", ME);
+    expect(again.ok).toBe(true);
+    const filed = await w.store.list(C, "job-adjustment");
+    expect(filed.ok && filed.records.length).toBe(1);
+  });
+
+  it("combined-order chat", async () => {
+    const all = new Map<string, unknown>();
+    let down = false;
+    const records = {
+      get: async <T>(c: string, k: string) =>
+        structuredClone(all.get(`${c}|${k}`)) as T | undefined,
+      put: async (c: string, k: string, v: unknown) => {
+        if (down && c === "combo-chat") {
+          down = false;
+          throw new Error("disk");
+        }
+        all.set(`${c}|${k}`, structuredClone(v));
+      } };
+    await records.put("combo-order", `${C}/c1`, { id: "c1", client: C,
+      orders: { logo: "o-l" }, changes: [], openedAt: AT });
+    const turns: ComboAgentTurn[] = [{ say: "Warmer logo. Shall I?",
+      change: { half: "logo", matter: "taste", text: "warmer" } },
+    { say: "Done.", confirmed: true }];
+    let n = 0, ids = ["website/m1"];
+    const chat = marketingComboChat({ records, ports: { clock } as never,
+      agent: async () => turns[Math.min(n++, 1)]!, answers: () => ids });
+    const ctx = { concepts: [], limits: { logo: 2 } as never };
+    await chat.reply(C, "c1", "warmer please", ME as never, ctx);
+    ids = ["website/m2"];
+    down = true;
+    await chat.reply(C, "c1", "yes", ME as never, ctx).catch(() => {});
+    const again = await chat.reply(C, "c1", "yes", ME as never, ctx);
+    expect(again.ok).toBe(true);
+    const c = await records.get<ComboRecord>("combo-order", `${C}/c1`);
+    expect(c!.changes).toHaveLength(1);
+  });
+
+  it("concept chat", async () => {
+    const w = await world();
+    let down = false;
+    const real = w.store.replace.bind(w.store);
+    w.store.replace = (async (c: string, k: string, ...rest: unknown[]) => {
+      if (down && k === "concept-chat") {
+        down = false;
+        return { ok: false, code: "store-failed", message: "disk" };
+      }
+      return real(c, k as never, ...rest as [never, never]);
+    }) as never;
+    const change = "make the headline warmer";
+    const turns = [{ say: `I would ${change}. Shall I go ahead?`,
+      request: { concept: "council-3", change } },
+    { say: "Done.", confirmed: true }];
+    let n = 0, ids = ["website/m1"];
+    const chat = marketingConceptChat({ ports: w.ports,
+      agent: async () => turns[Math.min(n++, 1)]!, answers: () => ids });
+    const ctx = { setsMade: 2, concepts: [{ id: "council-3",
+      headline: "Approved.", idea: "a ledger", set: 1 as const }] };
+    await chat.reply(C, w.job, "warmer please", ME, ctx);
+    ids = ["website/m2"];
+    down = true;
+    await chat.reply(C, w.job, "yes", ME, ctx);
+    const again = await chat.reply(C, w.job, "yes", ME, ctx);
+    expect(again.ok).toBe(true);
+    const filed = await w.store.list(C, "concept-adjustment");
+    expect(filed.ok && filed.records.length).toBe(1);
+  });
+});

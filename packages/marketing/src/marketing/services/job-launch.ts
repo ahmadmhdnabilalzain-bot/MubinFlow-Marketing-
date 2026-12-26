@@ -1,6 +1,7 @@
 // Filing the hosting answer, each adjustment round, the client's final
 // approval and the live check of a website job (LEDGER 4lo). Each is
 // one record and one history event in one transaction.
+import { marketingFiledFor } from "./chat-once";
 import {
   MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
 } from "./job-adjust";
@@ -69,7 +70,7 @@ async function marketingConnected(tx: MarketingStoreOps,
 }
 
 type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
-  | "request" | "paidBy">;
+  | "request" | "paidBy" | "answers">;
 
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
@@ -86,6 +87,8 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
   const all = await tx.list(a.client, "job-adjustment",
     (x) => x.jobNumber === a.jobNumber);
   if (!all.ok) return all;
+  const had = marketingFiledFor(all.records.map((x) => x.record), a.answers);
+  if (had) return marketingOk({ round: had.round });
   if (all.records.some((x) => !x.record.done)) return marketingRefuse(
     "round-open", "the last change is not done yet");
   const round = all.records.reduce((m, x) =>

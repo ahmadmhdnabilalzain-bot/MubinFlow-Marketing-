@@ -35,3 +35,12 @@ export function marketingStoredOnce<S extends { turns: Turn[] }>(st: S,
   return { ...st, turns: st.turns.filter((t, i) =>
     i < from || !t.answers || !had.has(key(t.answers))) };
 }
+
+/** The record already filed on the yes of these messages, if one was: a
+ * turn run again finds it and files nothing twice. */
+export const marketingFiledFor = <R extends { answers?:
+  string[] | undefined }>(records: readonly R[],
+  ids: readonly string[] | undefined) => {
+  const want = key(ids);
+  return want ? records.find((r) => key(r.answers) === want) : undefined;
+};

@@ -284,7 +284,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     at: string): Promise<SceneAnswer> {
     const p = st.pending as NonNullable<SceneChatRecord["pending"]>;
     const r = await marketingAdjustmentAsked({ store, now: () => at },
-      client, job, by, p.request, d.rounds);
+      client, job, by, p.request, d.rounds, undefined, d.answers?.());
     if (!r.ok) return r;
     const l = marketingRoundLine(r.round);
     const text = `${say} ${l.ar === l.en ? l.en : `${l.en} / ${l.ar}`}.`;

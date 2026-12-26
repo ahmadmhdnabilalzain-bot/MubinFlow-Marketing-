@@ -10,7 +10,9 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
-import { marketingAnsweringTurns, marketingRepliedWith }
+import {
+  marketingAnsweringTurns, marketingFiledFor, marketingRepliedWith,
+}
   from "./chat-once";
 import { marketingCardRefusal } from "./card-words";
 import {
@@ -30,7 +32,8 @@ export type ComboBy = { kind: "client"; id: string };
 export type ComboConcept = ComboShown & { said: string; by: ComboBy;
   at: string };
 export type ComboChange = { half: ComboHalf; matter: "taste" | "fact";
-  change: string; said: string; by: ComboBy; at: string };
+  change: string; said: string; by: ComboBy; at: string;
+  answers?: string[] };
 
 /** The combined order: the member order of each service it holds, the
  * one concept, and the changes asked (each belongs to one service). */
@@ -264,9 +267,11 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (p.kind === "concept") {
       combo.concept = { id: p.concept, headline: p.headline,
         idea: p.idea, said, by, at };
-    } else {
+    } else if (!marketingFiledFor(combo.changes, d.answers?.())) {
+      const answers = d.answers?.();
       combo.changes.push({ half: p.half, matter: p.matter,
-        change: p.change, said, by, at });
+        change: p.change, said, by, at,
+        ...(answers?.length ? { answers } : {}) });
     }
     await d.records.put("combo-order", `${combo.client}/${combo.id}`,
       combo);

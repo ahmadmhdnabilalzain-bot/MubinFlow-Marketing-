@@ -5,7 +5,9 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
-import { marketingAnsweringTurns, marketingRepliedWith }
+import {
+  marketingAnsweringTurns, marketingFiledFor, marketingRepliedWith,
+}
   from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
@@ -142,8 +144,13 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     if (!at || said.length === 0) {
       return marketingRefuse("empty", "say something");
     }
-    const no = await marketingAdjustmentRefusal(store, client, job,
-      d.rounds);
+    // a round these words filed already does not refuse their own reply
+    const filed = await store.list(client, "job-adjustment",
+      (x) => x.jobNumber === job);
+    const mine = filed.ok && marketingFiledFor(filed.records.map((x) =>
+      x.record), d.answers?.());
+    const no = mine ? null : await marketingAdjustmentRefusal(store,
+      client, job, d.rounds);
     if (no && no.code !== "rounds-used") {
       return marketingRefuse(no.code, no.message);
     }
@@ -224,6 +231,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       if (st.pending.route === "request-routing") {
         const r = await marketingRequestRoutingOpen(env, by, {
           client: st.client, job: st.jobNumber,
+          answers: d.answers?.(),
           request: st.pending.request, reason: st.pending.reason
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
@@ -234,7 +242,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         say += ` ${line}`;
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
-          st.jobNumber, by, st.pending.request, d.rounds);
+          st.jobNumber, by, st.pending.request, d.rounds, undefined,
+          d.answers?.());
         if (!r.ok) return r;
         round = r.round;
         const l = marketingRoundLine(r.round);

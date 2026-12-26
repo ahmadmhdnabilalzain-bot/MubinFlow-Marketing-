@@ -28446,7 +28446,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/adjust-chat.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// and the request is recorded only when the client ",
