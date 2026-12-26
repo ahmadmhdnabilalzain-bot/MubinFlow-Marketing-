@@ -39,7 +39,9 @@ export function chatTalkStep(h: ProdHost,
     if (!root) return { open: 0 };
     let open = 0;
     await eachClient(await clients(), async (client) => {
-      for (const dir of clientFolders(root, client)) {
+      const file = await h.ports.store.get(client, "client-file", client);
+      const number = file.ok ? file.record.number : undefined;
+      for (const dir of clientFolders(root, client, number)) {
         if (!fs.existsSync(dir) || !hasOpenChat(dir)) continue;
         open += 1;
         await run(h, client, dir, chat);
