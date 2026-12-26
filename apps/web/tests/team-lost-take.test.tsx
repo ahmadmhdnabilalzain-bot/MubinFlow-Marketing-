@@ -93,12 +93,15 @@ describe("a lost take on the team's screen", () => {
     const f = new FormData();
     f.set("client", CLIENT);
     f.set("subject", held[0].subject);
+    // the clock is pinned: a person presses after the run was lost
+    state.ports.clock = { ...state.ports.clock, now: async () => ({
+      ok: true, instant: "2026-12-06T11:00:00.000Z" }) };
     // pressed twice at once, by the page's button and by two people:
     // one take each
     await Promise.all([release(f), release(f)]);
     const two = await Promise.all([1, 2].map(() =>
       buyNewTake(seat as never, CLIENT, held[1].subject)));
-    expect(two.filter(Boolean)).toHaveLength(1);
+    expect([...two].sort()).toEqual(["allowed", "refused"]);
     for (let n = 0; n < 4; n += 1) await x.walk();
     const id = held[0].subject.slice(4);
     expect(x.cut.runs.filter((t) => t === id)).toHaveLength(2);
@@ -120,8 +123,36 @@ describe("a lost take on the team's screen", () => {
     x.cut.on = false;
     for (let n = 0; n < 4; n += 1) await x.walk();
     const [row] = await x.rows();
-    expect(await buyNewTake(who as never, CLIENT, row.subject)).toBe(false);
+    expect(await buyNewTake(who as never, CLIENT, row.subject))
+      .toBe("refused");
     expect((await x.rows())[0].answer).toBeUndefined();
+  });
+
+  it("says a closed month bought nothing", async () => {
+    const x = await rig();
+    await x.walk();
+    x.cut.on = false;
+    for (let n = 0; n < 4; n += 1) await x.walk();
+    const [row] = await x.rows();
+    const id = row.subject.slice(4);
+    const s = state.ports.store;
+    const t = await s.get(CLIENT, "task", id);
+    await s.replace(CLIENT, "task",
+      { ...t.record, artifact: "content-calendar" }, t.version);
+    state.ports.clock = { ...state.ports.clock, now: async () => ({
+      ok: true, instant: "2027-03-10T06:00:00.000Z" }) };
+    const f = new FormData();
+    f.set("client", CLIENT);
+    f.set("subject", row.subject);
+    await release(f);
+    expect(state.to).toBe("/team/queue?e=month-closed");
+    expect((await x.rows()).map((a: any) => a.subject))
+      .not.toContain(row.subject);
+    state.lang = "en";
+    const page = renderToStaticMarkup(await TeamQueue({
+      searchParams: Promise.resolve({ e: "month-closed" }) }));
+    expect(page).toContain("This month&#x27;s work is closed; nothing was "
+      + "bought.");
   });
 
   it("says so when the rows cannot be read", async () => {

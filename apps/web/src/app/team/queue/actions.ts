@@ -35,5 +35,6 @@ export async function release(f: FormData) {
   const seat = await requireTeam();
   const done = await buyNewTake(seat, String(f.get("client") ?? ""),
     String(f.get("subject") ?? ""));
-  redirect(`/team/queue?${done ? "r=ok" : "e=failed"}`);
+  redirect(`/team/queue?${done === "allowed" ? "r=ok"
+    : done === "closed" ? "e=month-closed" : "e=failed"}`);
 }

@@ -14,3 +14,4 @@ export * from "./services/talks-wake";
 export * from "./services/orchestrator-consult";
 export * from "./services/talks-a";
 export { marketingRunRow } from "./services/orchestrator-keep";
+export * from "./services/take-press";

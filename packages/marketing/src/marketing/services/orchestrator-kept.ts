@@ -13,6 +13,7 @@ import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts,
 } from "./orchestrator";
 import { marketingSetTask } from "./orchestrator-tasks";
+import { marketingCloseTake, marketingTakeOver } from "./take-press";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
 import {
   marketingKept, marketingKeptAll, marketingUnreadTell,
@@ -84,6 +85,23 @@ async function found(p: Ports, d: Deps, task: MarketingTask,
   return true;
 }
 
+/** The released take: placed again, unless its month is over. */
+async function again(p: Ports, task: MarketingTask,
+  start: MarketingRunStart, version: number) {
+  const at = await marketingRunInstant(p);
+  // unread: the period is asked again on the next walk
+  const over = await marketingTakeOver(p.store, task, at)
+    .catch(() => undefined);
+  if (over === undefined) return;
+  if (over) {
+    await marketingCloseTake(p.store, task.client, task.id, version,
+      marketingRunSubject(task.id), at);
+    return;
+  }
+  await ended(p, start, version, "one more take was allowed");
+  await marketingSetTask(p.store, task.client, task.id, "queued");
+}
+
 /** Takes up every start on file; how many were finished. */
 export async function marketingFinishKept(p: Ports, d: Deps,
   client: string): Promise<number> {
@@ -102,8 +120,7 @@ export async function marketingFinishKept(p: Ports, d: Deps,
         n += 1;
       }
     } else if (await released(p, start)) {
-      await ended(p, start, version, "one more take was allowed");
-      await marketingSetTask(p.store, client, task.id, "queued");
+      await again(p, task, start, version);
     } else if (await found(p, d, task, start, version)) {
       n += 1;
     } else {
