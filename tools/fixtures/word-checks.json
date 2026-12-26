@@ -14,6 +14,7 @@
     "It drops no work: the net may hold too much (the lead, LEDGER 5dp).",
     "tools/lib/media-talk.mjs: reads the shape of the verdict line.",
     "tools/lib/build-release.mjs: picks files by their extension.",
+    "tools/lib/build-needs.mjs: picks files by their extension.",
     "tools/lib/card-preview.mjs: the words only name which screen a card",
     "promises; the refusal rests on whether that screen file is there:",
     "a missing file is refused, never passed."
@@ -119,6 +120,7 @@
     "tools/lib/asset-3d/props/classify.mjs",
     "tools/lib/bar-judge.mjs",
     "tools/lib/brand-rules.mjs",
+    "tools/lib/build-needs.mjs",
     "tools/lib/build-release.mjs",
     "tools/lib/business-read.mjs",
     "tools/lib/cache-check-static.mjs",

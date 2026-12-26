@@ -2,6 +2,7 @@
 // the figures are the contract's own (LEDGER 4nt, 4lc), the references
 // are the sector's (5af), every point where ours falls short says the
 // page and what was seen.
+import { judgingObject } from './judging-object.mjs';
 import { register } from 'tsx/esm/api';
 import { spread } from './sector-bar-sheets.mjs';
 
@@ -37,9 +38,9 @@ const num = (x, at) => (typeof x === 'number' && x >= 0 && x <= 10 ? x
 /** The judge's answer checked: every site, every point asked, scored and
  * said where and what. */
 export function readScores(text, labels, arabic) {
-  const found = /\{[\s\S]*\}/.exec(String(text ?? ''));
+  const found = judgingObject(String(text ?? ''));
   if (!found) fail('the judge gave no scores');
-  const sites = JSON.parse(found[0]).sites ?? {};
+  const sites = found.sites ?? {};
   return Object.fromEntries(labels.map((l) => {
     const points = Object.fromEntries([...JUDGED, ...extrasFor(arabic)]
       .map((p) => {

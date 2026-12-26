@@ -1,6 +1,7 @@
 // What a film has in hand before its first paid shot: its parts made and
 // judged, the gate passed, every shot's made files bound, and the person
 // taken from the cast sheet.
+import { keptOrWait } from './needed-file.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +19,17 @@ export function castPicture(list, dir, n) {
   const cast = Array.isArray(list?.cast) ? list.cast : [];
   const lead = cast.find((c) => c.lead) ?? cast[0];
   const who = [lead, ...cast.filter((c) => c !== lead)][n];
-  return who?.sheet ? { bytes: fs.readFileSync(at(dir, who.sheet)),
+  return who?.sheet ? { bytes: face(at(dir, who.sheet)),
     costUsd: 0 } : undefined;
+}
+
+/** The cast picture at `file`; unreadable or gone, the film waits. */
+function face(file) {
+  const bytes = keptOrWait(file, 'cast picture');
+  if (bytes) return bytes;
+  throw Object.assign(new Error(`unreadable: the cast picture ${file} `
+    + 'cannot be read (it is gone): put it back; the film waits until then'),
+  { unprepared: true });
 }
 
 /** The plan with each shot's made files; throws before anything is paid

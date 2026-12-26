@@ -4,8 +4,8 @@
 // caller asks again, and never passes or files it.
 //
 // It reads by shape. An object standing alone is read by its fields; with
-// anything beside it, only its own "verdict" makes it count. A pass is
-// clean: the asked keys and nothing else filled.
+// anything beside it, only a fault that says its own "verdict" counts. A
+// pass counts only alone, and clean: the asked keys and nothing else filled.
 //
 // Every alphabet counts: a letter or digit is \p{L} or \p{N}, never \w.
 // Known to slip: a yes whose words say in some other way than BLIND's that
@@ -183,8 +183,9 @@ export function judged(got, kind, keys) {
     && String(value.verdict).toLowerCase() !== kind) {
     return unreadable('"verdict" does not agree with the answer');
   }
-  if (beside && value.verdict === undefined) {
-    return unreadable('words stand beside the object and it has no verdict');
+  // words beside may take a yes back, or be a form quoted by a blind seat
+  if (beside && (kind === 'pass' || value.verdict === undefined)) {
+    return unreadable('words stand beside the object');
   }
   if (kind === 'fault') {
     return ['passed', 'pass'].some((k) => value[k] === true)
