@@ -127,15 +127,9 @@ test('two ruled documents: one passing leaves the other held', async () => {
   assert.equal(rowsAt(file).length, 1, 'the first document is still held');
 });
 
-// the silent side back, the piece is ruled against: the row then asks its
-// maker for the new one, and goes when that passes
-test('a floor row asks for the new piece once its side is back',
-  async () => {
-    const road = await ROADS.floor();
-    await road.hold();
-    await road.back();
-    assert.equal(road.rows().length, 1);
-    assert.match(road.rows()[0].why, /hands in a new piece/);
-    await road.close();
-    assert.equal(road.rows().length, 0);
-  });
+test('a floor row goes when its silent side comes back', async () => {
+  const road = await ROADS.floor();
+  await road.hold();
+  await road.back();
+  assert.equal(road.rows().length, 0);
+});

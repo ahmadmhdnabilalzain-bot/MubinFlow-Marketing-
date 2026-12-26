@@ -1,12 +1,11 @@
 // A floor piece the manager ruled against. The ruling goes to its maker,
-// whose new piece the next judgement reads: the judge's yes ends it. Until
-// then, and where the maker will not take it or a new piece is still
-// refused, the job's held row (people/held.json) tells the account
-// manager. Only a person's words release a held talk, by
+// whose new piece the next judgement reads: the judge's yes ends it. A
+// maker that will not take it, or a new piece still refused, holds the
+// talk: that is filed, once, as the job's held row for the account manager
+// (people/held.json). Only a person's words release it, by
 // `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
-import { handInWhy } from './hand-in.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
@@ -17,9 +16,8 @@ import { goesOn } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
-/** The held row of the job, one a talk; `said` in place of the talk's own
- * words, where the row asks for a new piece. */
-function tell(a, t, said) {
+/** The held row of the job, filed once a talk. */
+function tell(a, t) {
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (!root || !a.job) {
     console.log('  no jobs folder: the held row is not filed');
@@ -27,9 +25,10 @@ function tell(a, t, said) {
   }
   const file = path.join(root, a.job, 'people', 'held.json');
   const rows = heldList(file, a.job) ?? [];
+  if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
-  const why = said ?? (ruling ? `${t.ruler} ruled against it: ${ruling}`
-    : t.turns.at(-1).text);
+  const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
+    : t.turns.at(-1).text;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
@@ -38,31 +37,24 @@ function tell(a, t, said) {
   // the order's clock asks a silent talk again (held-sweep.mjs)
   const quiet = silentHeld(t)
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  // one row a talk, saying what holds it now
-  if (rows.some((r) => r.matter === t.id && r.why === row.why)) return;
-  writeList(file, [...rows.filter((r) => r.matter !== t.id), { ...row,
-    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }]);
+  writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
+    ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
-/** Ruled against, agreed and no new piece passed yet. No road starts the
- * maker of a floor piece: the piece is handed in. */
-export const owesPiece = (t) => Boolean(t && t.state === 'confirmed'
-  && t.stands === false && t.stopped === undefined && !goesOn(t));
-
-/** The ruled talk `talk` of the verdict `a`: the row where it is held, or
- * where it waits for its maker's new piece, naming them, the ruling and
- * the command that hands it in. */
+/** The ruled talk `talk` of the verdict `a`: the row where it is held,
+ * else the ruling for the maker of the next piece. */
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
-  if (owesPiece(t)) return tell(a, t, handInWhy(t, t.to));
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
-  return undefined;
+  if (goesOn(t)) return undefined;
+  console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
+    + 'works again to the next judgement');
 }
 
 /** The order a judging is for: the one named, else the job's own. */
