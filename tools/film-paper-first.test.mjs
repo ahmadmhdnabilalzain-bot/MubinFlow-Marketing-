@@ -10,6 +10,7 @@ import path from 'node:path';
 import { libraryBed } from './lib/social-genfilm-bed.mjs';
 import { readRef } from './lib/social-genfilm-shotrefs.mjs';
 import { castPicture } from './lib/social-genfilm-ready.mjs';
+import { drawCast } from './lib/social-genfilm-draw.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'fp-'));
 const FILM = { sector: 'cafe', shots: [{ scene: 'A cup', seconds: 5 }] };
@@ -56,3 +57,16 @@ test('a cast picture emptied or gone is named, never sent', () => {
   fs.writeFileSync(path.join(dir, 'face.png'), '');
   assert.throws(() => castPicture(list, dir, 0), named);
 });
+
+for (const [how, make] of Object.entries(spoil)) {
+  test(`a drawn cast picture ${how} is named, and no seat is asked`,
+    async () => {
+      const dir = tmp();
+      make(path.join(dir, 'p1-cast-1.png'));
+      await assert.rejects(drawCast({ dir, id: 'p1', d: {}, film: {},
+        made: { cast: [{ role: 'the baker', sheet: 'p1-cast-1.png' }] },
+        keep() {} }), (e) => e.unprepared === true
+        && /unreadable: the kept picture .*p1-cast-1\.png/.test(e.message)
+        && /put it back/.test(e.message));
+    });
+}

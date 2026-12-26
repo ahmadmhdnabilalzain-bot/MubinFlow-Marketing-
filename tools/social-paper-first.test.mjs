@@ -96,3 +96,36 @@ test('a logo step on a cut talk file: one row, gone when it reads',
     assert.equal((await run()).ok, true);
     assert.deepEqual(rows(dir), []);
   });
+
+test('a row stays while its file is broken, whatever else the order makes',
+  async () => {
+    const dir = tmp();
+    const shot = path.join(dir, 'p1-shot.png');
+    fs.writeFileSync(shot, '');
+    const said = `unreadable: the kept picture ${shot} cannot be read (x)`;
+    assert.equal((await step(dir, () => { throw new Error(said); })).code,
+      'held');
+    // another piece makes well, then one fails for another reason
+    await step(dir, () => {});
+    await step(dir, () => { throw new Error('the seat is down'); });
+    assert.equal(rows(dir).length, 1);
+    assert.match(rows(dir)[0].why, /p1-shot\.png/);
+    fs.writeFileSync(shot, 'png');
+    await step(dir, () => {});
+    assert.deepEqual(rows(dir), []);
+  });
+
+test('two files broken are both named until each reads', async () => {
+  const dir = tmp();
+  const [a, b] = ['a.png', 'b.png'].map((f) => path.join(dir, f));
+  for (const f of [a, b]) {
+    fs.writeFileSync(f, '');
+    await step(dir, () => { throw new Error(
+      `unreadable: the kept picture ${f} cannot be read (x)`); });
+  }
+  assert.match(rows(dir)[0].why, /a\.png.*b\.png/);
+  fs.writeFileSync(a, 'png');
+  await step(dir, () => {});
+  assert.doesNotMatch(rows(dir)[0].why, /a\.png/);
+  assert.match(rows(dir)[0].why, /b\.png/);
+});
