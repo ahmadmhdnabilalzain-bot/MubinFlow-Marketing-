@@ -7,7 +7,7 @@ import { changeRows, openRows } from './held-rows.mjs';
 import { homeOf } from './talk-home.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
-const INSIDE = new Set(['docs', 'talks', 'arabic-talk']);
+const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
 
 /** The job of a talk's home: { dir, order }. The folder holding the order,
  * else the job folder itself, whose rows go to held.json. */
