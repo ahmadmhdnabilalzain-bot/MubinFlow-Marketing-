@@ -40,8 +40,16 @@ const readable = (ask) => async (q) => {
 async function oneCard(card, i, c) {
   // check.json also keeps the lines read; the record's row does not
   const row = () => {
-    const { linesRead, ...r } = json(path.join(i.out, card.id,
-      'check.json'), {});
+    let kept;
+    try {
+      kept = json(path.join(i.out, card.id, 'check.json'), {});
+    } catch (e) {
+      // a half-written row is no row: the card is run again, and what was
+      // paid for is read from its ledger, never bought again
+      if (!(e instanceof SyntaxError)) throw e;
+      return null;
+    }
+    const { linesRead, ...r } = kept;
     return r.card ? r : null;
   };
   if (row()?.outcome === 'passed') return row();

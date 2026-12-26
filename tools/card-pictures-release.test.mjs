@@ -107,3 +107,18 @@ for (const [name, talks] of [['answering', true], ['silent', 'silent']]) {
       }
     });
 }
+
+// what a death in the middle of a plain write left, on a disk in use
+test('a half-written card row is made again from what was paid',
+  async () => {
+    const c = await faulted(true);
+    await c.step('card-preview');
+    const dir = path.join(path.dirname(c.file), 'docs', 'card-preview');
+    const torn = fs.readdirSync(dir, { recursive: true }).map(String)
+      .filter((f) => f.endsWith('check.json'));
+    assert.equal(torn.length, 5);
+    for (const f of torn) fs.writeFileSync(path.join(dir, f), '{"card":"ca');
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    assert.equal(c.images(), 6, 'nothing is bought again');
+    assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
+  });

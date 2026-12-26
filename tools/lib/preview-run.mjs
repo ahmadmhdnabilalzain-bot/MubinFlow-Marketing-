@@ -20,6 +20,7 @@ import { held as talkHeld } from './talk-ruling.mjs';
 import { passes } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { conceptText } from './preview-prompt.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
 import { ownerFixOf, ownerJudges } from './judge-by.mjs';
@@ -108,7 +109,7 @@ async function oneRound(c, i, d, k) {
   if (!j.said.trim()) {
     throw new Error(`preview ${c.id}: the judge gave no words of its own`);
   }
-  fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
+  writeAtomic(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
   const passed = passes(j.verdict);
   // a held floor talk has its row: no further picture, and no pass
