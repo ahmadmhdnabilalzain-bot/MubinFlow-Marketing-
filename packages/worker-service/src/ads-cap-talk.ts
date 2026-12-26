@@ -7,6 +7,7 @@
 // no count ends it. A new budget is a new matter. Code writes no seat's
 // words.
 import { createHash } from "node:crypto";
+import { marketingEmptyWords } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
@@ -57,9 +58,13 @@ function due(o: Run, who: string) {
   }
 }
 
-/** One seat's answer: words and a plain yes or no. The asking is put on
- * the talk as unanswered before the call, so one that throws or is lost
- * counts too, and taken off by an answer. */
+/** Words, not marks alone, a bare object or a lone JSON value. */
+const spoken = (w: string) => !marketingEmptyWords(w)
+  && !/^\s*(\{[\s\S]*\}|true|false|null)\s*$/i.test(w);
+
+/** One seat's words and yes or no. The asking goes on the talk as
+ * unanswered before the call; it comes off only as the talk takes the
+ * answer, the move being made on the talk as it stood before. */
 async function seat(o: Run, ask: CapAsk) {
   const call = o.r.p.capSeat;
   if (!call) throw held("no seat is joined to confirm it");
@@ -69,15 +74,13 @@ async function seat(o: Run, ask: CapAsk) {
   if (was && Date.parse(o.r.at) - Date.parse(was) < GAP_MS) {
     throw held(`${ask.role} is asked again at a later pass`);
   }
-  const before = o.kept.talk;
   asked[ask.role] = o.r.at;
-  o.kept.talk = marketingTalkUnheard(before, ask.role, o.r.at);
+  o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
-  if (typeof got.yes !== "boolean" || !got.words.trim()) {
+  if (typeof got.yes !== "boolean" || !spoken(got.words)) {
     throw held(`${ask.role} gave no answer`);
   }
-  o.kept.talk = before;
   delete asked[ask.role];
   return { yes: got.yes, words: whole(got.words) };
 }
@@ -251,7 +254,7 @@ async function release(o: Run) {
  * joined. */
 async function alarm(o: Run, error: string) {
   const { r } = o;
-  // the reason goes whole, on the one line these fields take
+  // whole, on the one line these fields take
   const why = error.replace(/\s+/g, " ").trim();
   if (r.p.capDoor) {
     if (!await r.p.capDoor.held(r.client, o.kept.talk,

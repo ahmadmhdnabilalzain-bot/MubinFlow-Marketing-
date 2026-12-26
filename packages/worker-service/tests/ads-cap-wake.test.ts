@@ -3,8 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { marketingTalkWakeAt, type MarketingTalk }
   from "@payroll/engine/marketing";
-import type { CapAsk } from "../src/ads-ports";
-import { FORM, own, rig, START } from "./ads-kit";
+import type { AdsPlan, CapAsk } from "../src/ads-ports";
+import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
 
 const plus = (iso: string, min: number) =>
   new Date(Date.parse(iso) + min * 60_000).toISOString();
@@ -107,5 +107,62 @@ describe("the click-cap seat that says nothing", () => {
     }
     expect((await w.talk()).state).toBe("confirmed");
     expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+});
+
+const ODD = ["-", "...", "\u200b", "{}", "true", "False", "null",
+  "{\"error\":\"x\"}"];
+
+describe("an answer a talk cannot take", () => {
+  it.each(ODD)("%j with a yes is silence: not bought at every pass",
+    async (words) => {
+      const w = cap(() => ({ yes: true, words }));
+      const rows: string[] = [];
+      w.r.ports.capDoor = { held: async (_c, t) => (rows.push(t.id), true),
+        released: async (_c, t) => t };
+      await w.r.pay();
+      for (let m = 0; m < 120; m += 1) await w.r.tick(plus(START, m));
+      // three first askings, then the wakes at 10 and 60 minutes
+      expect(w.asked).toHaveLength(5);
+      expect(w.bids()).toBe(1);
+      expect(new Set(rows).size).toBe(1);
+      expect((await w.talk()).state).not.toBe("confirmed");
+      expect(w.r.st.shows).toBe(0);
+    });
+
+  it("counts too where the talk itself refuses the move", async () => {
+    // the manager's ruling and each side's word on it go the same way
+    const w = cap((a) => a.flag === "stands"
+      ? { yes: true, words: "It stands." }
+      : a.material.includes("ruling") ? { yes: true, words: "-" } : NAY);
+    await w.r.pay();
+    for (let m = 0; m < 120; m += 1) await w.r.tick(plus(START, m));
+    expect(w.asked.length).toBeLessThanOrEqual(16);
+    expect((await w.talk()).state).not.toBe("confirmed");
+  });
+});
+
+describe("a campaign already running", () => {
+  it("keeps its cap while nothing is confirmed", async () => {
+    let mute = false;
+    const w = cap(() => mute ? MUTE : AYE);
+    await w.r.pay();
+    await w.r.tick(START);
+    const key = `${C}/${ORDER}`;
+    type State = { plan: AdsPlan; launched: object };
+    const state = (await w.r.records.get<State>("ads-order", key))!;
+    const cap1 = state.plan.platforms[0]!.bid;
+    expect(cap1).toBeDefined();
+    await w.r.records.put("ads-order", key, { ...state,
+      launched: { youtube: { campaignId: "youtube-c1", at: START } } });
+    mute = true;
+    w.r.st.form!.adBudget.monthlyAed = 9000;
+    const from = [w.asked.length, w.bids()];
+    for (let m = 1; m < 30; m += 1) await w.r.tick(plus(START, m));
+    const after = (await w.r.records.get<State>("ads-order", key))!;
+    expect(after.plan.platforms[0]!.bid).toEqual(cap1);
+    expect([w.asked.length, w.bids()]).toEqual(from);
+    expect(w.r.log.filter((x) => /^(build|start):/.test(x)))
+      .toEqual(w.r.log.filter((x) => x === "build:youtube"));
   });
 });
