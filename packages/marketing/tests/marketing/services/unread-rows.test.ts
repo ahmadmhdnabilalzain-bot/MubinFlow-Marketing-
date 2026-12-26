@@ -2,7 +2,9 @@
 // next good read and opens again, and the verdict of a judged attempt is
 // on file beside its decision.
 import { beforeEach, describe, expect, it } from "vitest";
-import { marketingMemoryStore } from "../../../src/marketing";
+import {
+  marketingAnswerAlarm, marketingMemoryStore,
+} from "../../../src/marketing";
 import {
   marketingKeptAll, marketingUnreadForget, marketingUnreadTell,
 } from "../../../src/marketing/services/talks-read";
@@ -15,11 +17,11 @@ import { heldRows, unreadable } from "./unread-kit";
 const AT = "2026-12-06T09:00:00.000Z";
 beforeEach(marketingUnreadForget);
 
-const fail = async (s: any, n: number) => {
+const fail = async (s: any, n: number, at = AT) => {
   const bad = unreadable(s, "consult", Infinity);
   for (let i = 0; i < n; i += 1) {
     await marketingKeptAll(bad, CLIENT, "consult");
-    await marketingUnreadTell(s, CLIENT, AT);
+    await marketingUnreadTell(s, CLIENT, at);
   }
 };
 const read = async (s: any) => {
@@ -127,5 +129,21 @@ describe("a judged attempt over an unread talk", () => {
     await r.ports.store.remove(CLIENT, "consult", t!.record.id, t!.version);
     { const a = await refuse(); expect(a.ok, a.message).toBe(true); }
     expect(await talks()).toHaveLength(1);
+  });
+});
+
+describe("an answered row of a failing read", () => {
+  it("opens again on the next outage only", async () => {
+    const s = marketingMemoryStore();
+    await fail(s, 3);
+    await marketingAnswerAlarm(s, CLIENT, "talk-held",
+      "unread the consult records", AT, "account-manager",
+      { kind: "action", words: "It is being seen to." });
+    await fail(s, 4);
+    expect((await open(s)).filter((r: any) => !r.answer)).toEqual([]);
+    await read(s);
+    const later = "2027-01-20T09:00:00.000Z";
+    await fail(s, 3, later);
+    expect((await open(s)).filter((r: any) => !r.answer)).toHaveLength(1);
   });
 });

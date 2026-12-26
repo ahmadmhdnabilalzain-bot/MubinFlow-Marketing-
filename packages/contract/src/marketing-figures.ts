@@ -212,9 +212,14 @@ export const MarketingAlarm = z.strictObject({
   shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
   /** A held talk's matter gone up a level past a silent manager: who was
-   * told, for which hand-up. Absent: the account manager alone. */
+   * told, for which hand-up, in which talk, and what that seat said.
+   * No `have`: not answered yet. Absent: the account manager alone. */
   toldUp: z.array(z.strictObject({ to: MarketingAgentId,
-    handUp: z.int().min(1), at: Timestamp })).optional(),
+    handUp: z.int().min(1), at: Timestamp,
+    talk: MarketingId.optional(),
+    have: z.strictObject({ confirmed: z.boolean(),
+      words: marketingProse(600), at: Timestamp }).optional() }))
+    .optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600) })
@@ -225,9 +230,10 @@ export const MarketingAlarm = z.strictObject({
   closedAt: Timestamp.optional(),
   /** What closed a held matter's row. */
   closedWhy: text(1, 400).optional(),
-  /** The row only waits for its talk: it closes when the talk has ended
-   * with nothing owed. Any other row is closed by who raised it. */
-  untilTalkEnds: z.boolean().optional(),
+  /** Why the row waits, where the sweep of finished talks may end it. A
+   * row with none is closed only by the code that raised it. */
+  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget"])
+    .optional(),
   /** What the row said before it was brought up to now or reopened. An
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),
@@ -247,6 +253,8 @@ export const MarketingReadFault = z.strictObject({
   id: text(1, 80),
   what: text(1, 300),
   count: z.int().min(1),
+  /** When this outage began: its row's words name it. */
+  since: Timestamp,
   at: Timestamp,
 });
 export type MarketingReadFault = z.infer<typeof MarketingReadFault>;

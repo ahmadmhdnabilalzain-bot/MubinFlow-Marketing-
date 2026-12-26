@@ -81,30 +81,34 @@ export async function marketingKeptAll<C extends MarketingCollection>(
 /** The row itself. A store that takes none is the service's to tell:
  * the throw goes down its fault road, to the operator. */
 async function row(store: MarketingStore, client: string, what: string,
-  at: string) {
+  at: string, since?: string) {
+  // each outage says its own start, so an answered row opens on the next
+  const began = since === undefined ? "" : ` since ${since}`;
   if (!await marketingHeldAlarm(store, client, subjectOf(client, what),
-    sentence(what), `${sentence(what)}, again and again; the work holds`,
-    at)) {
+    sentence(what),
+    `${sentence(what)}, again and again${began}; the work holds`, at)) {
     throw new Error(`nobody could be told that ${sentence(what)}`);
   }
 }
 
-/** Adds `n` failures to the count, in one write; the count now, or
- * null where the store would not keep it. */
+/** Adds `n` failures to the count, in one write; the count now and when
+ * it began, or null where the store would not keep it. */
 async function counted(store: MarketingStore, client: string,
-  what: string, n: number, at: string): Promise<number | null> {
+  what: string, n: number, at: string):
+  Promise<{ count: number; since: string } | null> {
   const id = subjectOf(client, what);
   const done = await store.transaction(client, async (tx) => {
     const had = await tx.get(client, "read-fault", id);
     if (!had.ok && had.code !== "not-found") return had;
     const count = (had.ok ? had.record.count : 0) + n;
-    const next = { client, id, what, count, at };
+    const since = had.ok ? had.record.since : at;
+    const next = { client, id, what, count, since, at };
     const w = had.ok
       ? await tx.replace(client, "read-fault", next, had.version)
       : await tx.create(client, "read-fault", next);
-    return w.ok ? { ok: true as const, count } : w;
+    return w.ok ? { ok: true as const, count, since } : w;
   });
-  return done.ok ? done.count : null;
+  return done.ok ? { count: done.count, since: done.since } : null;
 }
 
 /** The counts of reads that answer again end, and their rows close. */
@@ -131,10 +135,10 @@ export async function marketingUnreadTell(store: MarketingStore,
   client: string, at: string): Promise<void> {
   await ended(store, client, at);
   for (const [what, n] of lost.get(client) ?? []) {
-    const count = await counted(store, client, what, n, at);
-    if (count !== null) lost.get(client)!.delete(what);
-    if (count === null || count >= TOLD_AT) {
-      await row(store, client, what, at);
+    const kept = await counted(store, client, what, n, at);
+    if (kept !== null) lost.get(client)!.delete(what);
+    if (kept === null || kept.count >= TOLD_AT) {
+      await row(store, client, what, at, kept?.since);
     }
   }
 }
