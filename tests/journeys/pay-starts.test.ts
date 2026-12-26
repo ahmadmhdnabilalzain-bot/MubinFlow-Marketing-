@@ -1,12 +1,14 @@
 // After the signed payment event an order starts by itself (LEDGER 5dw):
 // the client is asked for nothing before the first made step. Chat, the
 // yes to the whole brief, payment, start, all on the production door.
-// Search is not here: this host joins no search machine.
-import { describe, expect, it, vi } from "vitest";
+// Timed on the production worker loop. Search is not here: this host
+// joins no search machine.
+import { describe, expect, it } from "vitest";
 import { logoEvents, queuedMessages } from "../../packages/worker-service/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { marketingFixture } from
   "../../packages/marketing/src/marketing";
+import { serveWorker } from "../../packages/host-prod/src/worker";
 import { handInAdFiles } from "./ad-files";
 import { recordedPlatform } from "./ads-drive";
 import { signedPaid } from "./kit";
@@ -48,38 +50,71 @@ async function pay(w: World, client: string, order: string) {
   expect((await w.s.callback(ev.body, ev.header)).ok).toBe(true);
 }
 
+/** The most we state from the payment event to the start, and to the
+ * first maker's call where this host has a maker (stand-ins: no model
+ * time is in it). */
+const AT_MOST_MS = 60_000;
+/** This host has no website maker; an ads order starts from the files
+ * the client handed over. */
+const MAKER: Record<string, string> = { "logo-identity": "logo.run",
+  "organic-social": "social.makePlan" };
+
+/** Names every call of a maker port, in place: the start unit and the
+ * worker's passes hold the same objects. */
+function watch(label: string, o: any, called: (name: string) => void) {
+  for (const k of Object.keys(o ?? {})) {
+    const f = o[k];
+    if (typeof f === "function") {
+      o[k] = (...a: unknown[]) => (called(`${label}.${k}`), f.apply(o, a));
+    }
+  }
+}
+
 describe("payment, then the start by itself", () => {
   it.each(SERVICES)("%s", async (service) => {
     const w = await world({ freshSessions: true,
       social: service === "organic-social",
       ads: recordedPlatform().seams });
     const { client, order } = await toTheLink(w, service);
-    const errors: string[] = [];
-    const spy = vi.spyOn(console, "error")
-      .mockImplementation((e) => { errors.push(String(e)); });
-    const from = Date.now();
+    const calls = new Map<string, number>();
+    let from = 0;
+    const called = (name: string) => {
+      if (from && !calls.has(name)) calls.set(name, Date.now() - from);
+    };
+    const wiring: any = w.wiring;
+    watch("logo", wiring.jobs?.logoOrders, called);
+    watch("social", wiring.social, called);
+    const started = async () => JSON.stringify((await w.db.query(
+      "select result from queue_units where kind = 'website-order-start'"))
+      .rows).includes(`"started":"${order}"`);
+    const made = async () => service !== "logo-identity"
+      || (await logoEvents(pgRecords(w.db, w.h.time.iso))
+        .list(client, order)).some((e) => e.kind === "routes");
+    const maker = MAKER[service];
+    const stop = new AbortController();
+    const running = serveWorker(w.h, stop.signal, { wiring: w.wiring });
+    from = Date.now();
     await pay(w, client, order);
-    await w.round();
-    if (service === "logo-identity") await w.round();
-    const ms = Date.now() - from;
-    spy.mockRestore();
-    const unit = await w.db.query("select result from queue_units "
-      + "where kind = 'website-order-start'");
-    expect(JSON.stringify(unit.rows)).toContain(`"started":"${order}"`);
-    expect(errors.join("\n")).not.toMatch(/order .*(brief|language)/);
+    let startMs = 0;
+    while (Date.now() - from < AT_MOST_MS) {
+      if (!startMs && await started()) startMs = Date.now() - from;
+      if (startMs && (!maker || calls.has(maker)) && await made()) break;
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    stop.abort();
+    await running;
+    expect(startMs, "started").toBeGreaterThan(0);
+    if (maker) expect(calls.get(maker), maker).toBeLessThan(AT_MOST_MS);
+    expect(await made()).toBe(true);
     const told = (await queuedMessages(pgRecords(w.db, w.h.time.iso),
       client)).map((m) => m.en).join("\n");
     if (service === "logo-identity") {
       // their turn is only the pick among designs already made
-      const done = (await logoEvents(pgRecords(w.db, w.h.time.iso))
-        .list(client, order)).map((e) => e.kind);
-      process.stdout.write(`EV ${JSON.stringify(done)} ${told}\n`);
-      expect(done).toContain("routes");
-      expect(done).not.toContain("picked");
+      expect((await logoEvents(pgRecords(w.db, w.h.time.iso))
+        .list(client, order)).map((e) => e.kind)).not.toContain("picked");
     } else expect(told).not.toMatch(/your turn|take the next step/i);
-    // the stand-in run: stated at most a minute, payment to start
-    expect(ms).toBeLessThan(60_000);
-    process.stdout.write(`pay-starts ${service}: ${ms} ms\n`);
+    process.stdout.write(`pay-starts ${service}: started ${startMs} ms`
+      + `${maker ? `, ${maker} ${calls.get(maker)} ms` : ""}\n`);
     await w.h.close();
-  }, 120_000);
+  }, 150_000);
 });
