@@ -332,9 +332,8 @@ const writerFor = (langs: Lang[]) => [
     : `Each post has one caption, in ${FORMAL[langs[0]!]}, no longer `
       + "than a short paragraph. ") + "Use the business's real "
   + "offer, place and season from the brief; invent no price, offer, "
-  + "date, address or claim the brief does not hold. Say the product's "
-  + "name as MubinFlow - Marketing only if the post is about us; these "
-  + "posts are about the client. The senior seat reads each post "
+  + "date, address or claim the brief does not hold. "
+  + "The senior seat reads each post "
   + "against this list, so write to it: say only what the brief holds "
   + "(a promise of delivery, a discount, an opening hour or a product "
   + "the brief does not name is a fault); " + (langs.length > 1

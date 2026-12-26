@@ -13,23 +13,11 @@ export type FactsBody = {
   offerAndSalesProcess?: { competitivePosition?: unknown };
   brandAndAssets?: { reputation?: unknown } };
 
-// instructions for a website say nothing to a social post
-const SITE_ONLY = new RegExp("\\b(footer|domain|privacy|terms of use|"
-  + "privacy and terms|app address|contact form|form for a demo|"
-  + "Start opens|Start leading|managing director|final preview|"
-  + "after launch|pages? of the site)\\b", "i");
-
-/** A filed line without the numbers of our own amendments. */
+/** A filed line without the numbers of our own amendments. Nothing is
+ * dropped or cut for its words: the client's lines reach the seats. */
 export const plain = (s: string) => s
   .replace(/\s*\((Amendments?|Vision)[^)]*\)/g, "")
-  .replace(/^Amendment \d+:\s*/i, "").replace(/,\s*$/, "").trim();
-
-/** The rules that bear on a post: website instructions are dropped, and
- * a rule said "of the site" holds everywhere. */
-export const socialRules = (rules: string[]) => rules
-  .filter((r) => !SITE_ONLY.test(r))
-  .map((r) => plain(r.replace(/,? on (the site|any page[^(]*)/i, " "))
-    .replace(/\s+/g, " "));
+  .replace(/^Amendment \d+:\s*/i, "").trim();
 
 const UNKNOWN = /^\s*(not (known|stated)|unknown|none\b|n\/a)/i;
 const STATED = /stated reasons to choose:\s*/i;

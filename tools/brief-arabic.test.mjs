@@ -92,11 +92,12 @@ test('planted: a short, English, renamed or AI draft is refused', () => {
   const ok = ['\u0627\u0644\u0646\u0637\u0627\u0642: MubinFlow - Marketing'
     + ' \u0645\u0641\u0639\u0651\u0644', '\u0627\u0644\u062e\u0637\u0648'
     + '\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629'];
-  assert.deepEqual(arabicDraftProblems(en, ok), []);
+  const kept = ['MubinFlow - Marketing'];
+  assert.deepEqual(arabicDraftProblems(en, ok, undefined, kept), []);
   assert.equal(arabicDraftProblems(en, ok.slice(1)).length, 1);
   assert.ok(arabicDraftProblems(en, ['Scope', ok[1]]).length > 0);
-  assert.ok(arabicDraftProblems(en, [ok[1], ok[1]]).some((p) =>
-    p.includes('changes the name')));
+  assert.ok(arabicDraftProblems(en, [ok[1], ok[1]], undefined, kept)
+    .some((p) => p.includes('changes the name')));
   assert.ok(arabicDraftProblems(en, [ok[0] + ' AI', ok[1]]).some((p) =>
     p.includes('AI')));
 });

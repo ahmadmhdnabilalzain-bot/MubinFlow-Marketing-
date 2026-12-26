@@ -10,7 +10,6 @@ import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
   from './social-languages.mjs';
-import { gateClientText } from './owner-terms-gate.mjs';
 import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { inParallel } from './parallel.mjs';
@@ -145,13 +144,12 @@ export function scriptSeams(k) {
         `${p.id}: the render needed a change to the approved script`);
       return { ...k.asPiece(p.id, m.w, r, m.film), day: p.day };
     }),
-    /** The writer's own checks on the client's edit: the text through
-     * the client-text gate, the writer revising the plan to it, then the
-     * gate, the motion and script rules, and the plan against the text.
+    /** The writer's own checks on the client's edit: the writer revises
+     * the plan to it, then the motion and script rules, and the plan
+     * against the text.
      * Nothing is kept unless every one passes. */
     async checkScript(c, o, p, text) {
       try {
-        gateClientText(text, 'post-copy');
         const old = k.written(c, o, p.id);
         const b = await k.briefOf(c, o);
         const w = gateCopy(await k.door('social-revise', 'copywriter', c,

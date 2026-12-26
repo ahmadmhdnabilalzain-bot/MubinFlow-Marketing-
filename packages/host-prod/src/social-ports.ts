@@ -28,7 +28,7 @@ import {
 import { socialDialect } from "./social-dialect";
 import { requestedLanguages }
   from "../../../tools/lib/social-languages.mjs";
-import { briefFacts, plain, socialRules, type FactsBody }
+import { briefFacts, plain, type FactsBody }
   from "./social-brief-facts";
 
 /** The service id of the content package at sign-up. */
@@ -77,10 +77,10 @@ type BriefBody = FactsBody & { positioning?: MarketingPositioning;
 /** The writer's brief from the body of a signed client brief: what the
  * client forbids travels with it. `client` names a brief with no name. */
 export function briefOfBody(b: BriefBody, client: string) {
-  const mustNotSay = socialRules(b.brandAndAssets?.forbiddenClaims ?? []);
+  const mustNotSay = (b.brandAndAssets?.forbiddenClaims ?? []).map(plain);
   // rules on claims say what may be said too: kept apart, obeyed
-  const claimRules = socialRules(
-    b.constraintsAndPermits?.claimsRestrictions ?? []);
+  const claimRules = (b.constraintsAndPermits?.claimsRestrictions ?? [])
+    .map(plain);
   const facts = briefFacts(b);
   return { business: b.snapshot?.tradeName ?? client,
     sector: b.sectorWords ?? (b.snapshot?.serviceLines ?? []).join("; "),

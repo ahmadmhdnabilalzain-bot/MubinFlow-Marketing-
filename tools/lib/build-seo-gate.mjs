@@ -8,6 +8,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { checkSeoGeoDir } from './seo-geo-gates.mjs';
 import { CHROMES, missingTools } from './build-machine.mjs';
+import { namesOf } from './client-names.mjs';
+
+/** The record's gate settings, the order's own brand and product names
+ * added: on an Arabic page they are names, not untranslated words. */
+export function gateSettings(rec, orderFile, extra = {}) {
+  const config = { ...(rec.seoGeo ?? {}), ...extra };
+  const order = fs.existsSync(orderFile)
+    ? JSON.parse(fs.readFileSync(orderFile, 'utf8')) : {};
+  return { ...config, brand: [...(config.brand ?? []), ...namesOf(order)] };
+}
 
 /** Refusal lines for a build record; [] when the gates pass. */
 export function seoGeoRefusals(rec, orderFile, opts = {}) {
@@ -18,7 +28,7 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
     + 'does not exist'];
   // WL-17: a build is one page; the site-level gates run at delivery
   const r = checkSeoGeoDir(dir, { origin: rec.origin, level: 'page',
-    config: { ...(rec.seoGeo ?? {}), ...(opts.config ?? {}) },
+    config: gateSettings(rec, orderFile, opts.config),
     lighthouse: rec.lighthouse && path.resolve(path.dirname(orderFile),
       rec.lighthouse) });
   const lines = r.problems.map((p) => `website-build: SEO `

@@ -3,9 +3,7 @@
 // gate every post's copy passes. Split from social-order-seams.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { gateClientText } from './owner-terms-gate.mjs';
 import { oneProductOnly } from './one-product.mjs';
-import { gateDesign } from './social-order-design.mjs';
 import { lostCaptions, namesOf, onlyAsked }
   from './social-languages.mjs';
 
@@ -59,16 +57,13 @@ export function writeBrief(jobsRoot, order, brief, date) {
       proof: 'read-back confirmed' } }, body: brief }, null, 1));
 }
 
-/** The post copy leaves the writer only when it keeps the owner terms
- * (the one gate of every client-facing text, `post-copy`); a refused
- * post is thrown, never kept, shown or sent. Only the order's languages
- * stay (`langs`), and one of them missing is refused. */
+/** The post copy leaves the writer only with the order's languages
+ * (`langs`), one of them missing refused, and one product per post. It
+ * is the client's own voice: no term of ours binds it. */
 export function gateCopy(w, langs) {
   onlyAsked(w, langs);
   const lost = lostCaptions(w.caption, langs);
   if (lost.length) throw new Error(`the ${w.kind ?? 'post'} has no `
     + `${namesOf(lost)} caption`);
-  for (const l of langs) gateClientText(w.caption[l], 'post-copy');
-  gateDesign(w.design);
   return oneProductOnly(w);
 }

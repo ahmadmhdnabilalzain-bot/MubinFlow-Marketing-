@@ -129,9 +129,9 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 /** The owner terms a page's words must keep (the brand written right). */
 // the isolation of a Latin name on an Arabic page is not a break in its
 // sentence: the signed credit is still read whole
-export const termFaults = (html, credits) => clientTextFaults(
+export const termFaults = (html, credits, own) => clientTextFaults(
   withoutCredits(visibleText(String(html).replace(/<\/?bdi>/g, '')),
-    credits), 'page-text')
+    credits), 'page-text', [], own)
   .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
 
 export const banFaults = (html) => scanText('index.html',
@@ -203,17 +203,17 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-const pageGates = (credits, onFile) => (html, signed) => [...pageFaults(html,
-  signed),
-  ...banFaults(html), ...termFaults(html, credits), ...removedWords(html),
+const pageGates = (credits, onFile, own) => (html, signed) => [
+  ...pageFaults(html, signed),
+  ...banFaults(html), ...termFaults(html, credits, own), ...removedWords(html),
   ...claimTextFaults(html, onFile)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid
 const asPage = (text) => text.split('\n').filter(Boolean)
   .map((l) => `<p>${l.replace(/^[#\-* ]+/, '')}</p>`).join('\n');
 // (Latin names in Arabic are isolated as the pages do it)
-const textGates = (text) => [...banFaults(isolateLatin(asPage(text))),
-  ...termFaults(text),
+const textGates = (own) => (text) => [
+  ...banFaults(isolateLatin(asPage(text))), ...termFaults(text, [], own),
   ...(CLAIM_WORD.test(text) ? ['a claim of compliance'] : [])];
 
 /** What the comparison with the approved picture found (4qh), told to
@@ -272,8 +272,9 @@ export function buildMaker(deps = {}) {
       const costUsd = (opening.costUsd ?? 0) + studied.costUsd;
       return withPlanCost({ ...opening, costUsd }, await siteStep(ctx, c, {
         ...deps, actions, interaction: tried }, { check: pageGates(
-        creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
-        textCheck: textGates, doc: buildDoc,
+        creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order),
+        ctx.order.ownSite), textCheck: textGates(ctx.order.ownSite),
+        doc: buildDoc,
         differences: differenceNote(ctx.differences) + opening.note
           + studied.note,
         hero: (out, name) => copyHero(ctx.order, out, name) }));
@@ -352,7 +353,8 @@ export function buildMaker(deps = {}) {
     for (let round = 0; round < ROUNDS; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
-        ...termFaults(html, creditsOfIntake(intakeFile(ctx.order))),
+        ...termFaults(html, creditsOfIntake(intakeFile(ctx.order)),
+          ctx.order.ownSite),
         ...claimTextFaults(html, onFileOf(ctx.order))];
       if (bad.length === 0) {
         // 4vy: the mounts become the vetted runtime, after the model's

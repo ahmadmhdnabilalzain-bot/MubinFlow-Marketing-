@@ -202,8 +202,24 @@ it("what the signed brief forbids travels with the writer's brief", () => {
   expect(briefOfBody({}, "c")).not.toHaveProperty("mustNotSay");
 });
 
+it("a client's lines reach the social seats whole, whatever their words",
+  () => {
+    for (const [name, line] of [
+      ["Noor DENTAL", "Never name the managing director on any page"],
+      ["rimal & Co", "No footer, privacy or domain wording on the site"],
+    ] as const) {
+      const got = briefOfBody({ snapshot: { tradeName: name },
+        brandAndAssets: { forbiddenClaims: [line] },
+        constraintsAndPermits: { claimsRestrictions: [line] } }, "c");
+      expect(got.business).toBe(name);
+      expect(got.mustNotSay).toEqual([line]);
+      expect(got.claimRules).toEqual([line]);
+      expect(JSON.stringify(got)).not.toMatch(/mubin/i);
+    }
+  });
+
 it("audience, pain, offer and proof travel with their source; website "
-  + "instructions and unknown fields do not", () => {
+  + "lines of the brief arrive as filed; unknown fields do not", () => {
   const got = briefOfBody({
     snapshot: { serviceLines: ["Catering (live)"] },
     customers: { idealCustomerWho: "Office managers (Amendment 3)",
@@ -221,8 +237,10 @@ it("audience, pain, offer and proof travel with their source; website "
     .toEqual(["cooked the same morning"]);
   expect(got.facts?.offers?.[0]?.say).toBe("Catering (live)");
   expect(got.facts).not.toHaveProperty("proof");
-  expect(got.claimRules).toEqual(["No results"]);
-  expect(got.mustNotSay).toEqual(["Naming a rival", "Any price"]);
+  expect(got.claimRules).toEqual(["No results",
+    "Footer lines exactly as given", "Domain: the client owns it"]);
+  expect(got.mustNotSay).toEqual(["Naming a rival on the site",
+    "Any price"]);
 });
 
 it("the brief's positioning travels to the writers, buyer as a line", () => {

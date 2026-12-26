@@ -175,16 +175,17 @@ test('gateClientText returns a clean text and names the place', () => {
   assert.throws(() => gateClientText('x', 'elsewhere'), /no such place/);
 });
 
-test('post copy and page text are the client voice: brand terms only', () => {
+test('a client piece is the client voice; ours keeps the brand terms', () => {
   const own = 'Our prices include 5% VAT. We offer hosting and a discount.';
   assert.deepEqual(clientTextFaults(own, 'post-copy'), []);
   assert.deepEqual(clientTextFaults(`<p>${own}</p>`, 'page-text'), []);
   const html = '<style>.a{}</style><p>Built by MubinFlow</p>';
   assert.ok(visibleText(html).includes('Built by MubinFlow'));
   assert.ok(!visibleText(html).includes('.a{}'));
-  assert.deepEqual(clientTextFaults(html, 'page-text')
+  assert.deepEqual(clientTextFaults(html, 'page-text'), []);
+  assert.deepEqual(clientTextFaults(html, 'page-text', [], true)
     .map((f) => f.id), ['4sv']);
-  assert.deepEqual(clientTextFaults('مبين فلو', 'post-copy')
+  assert.deepEqual(clientTextFaults('مبين فلو', 'post-copy', [], true)
     .map((f) => f.id), ['4pu']);
 });
 
@@ -199,8 +200,9 @@ test('the scheduling service posts, so 4gl does not bind its mail', () => {
 import { termFaults } from './lib/website-build-maker.mjs';
 
 test('a built page that names the brand wrongly is refused', () => {
-  assert.deepEqual(termFaults('<footer>Made with MubinFlow</footer>')
-    .length, 1);
+  const html = '<footer>Made with MubinFlow</footer>';
+  assert.equal(termFaults(html, undefined, true).length, 1);
+  assert.deepEqual(termFaults(html), []);
   assert.deepEqual(termFaults('<footer>Made with MubinFlow - Marketing'
     + '</footer>'), []);
 });

@@ -106,7 +106,13 @@ describe("an opened order keeps its signed records", () => {
     expect(on.records.map((r: { artifact: string }) => r.artifact)).toEqual([
       "client-brief",
     ]);
-    expect(slotTable(on).products.length).toBeGreaterThan(1);
+    // the buttons come from the signed intake's answer, as for any order
+    const said = { floor: { action: { value: "Book a visit" } } };
+    const answered = keepSignedIntake(path.dirname(file),
+      new TextEncoder().encode(JSON.stringify(said)));
+    const table = slotTable({ ...on, intake: { file: answered } });
+    expect(table.products.length).toBeGreaterThan(1);
+    expect(table.actions).toEqual({ primary: "Book a visit" });
   });
 
   it("leaves a brief the client has not approved off", async () => {

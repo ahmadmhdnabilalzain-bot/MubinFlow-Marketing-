@@ -35,10 +35,8 @@ test('audience, pain, offer and proof each carry their source', () => {
   assert.doesNotMatch(JSON.stringify(f), /source\.js|AI specialists/);
 });
 
-test('no website instruction reaches a social prompt', () => {
-  const all = JSON.stringify(got.brief);
-  assert.doesNotMatch(all, /footer|privacy|domain|contact form/i);
-  assert.doesNotMatch(all, /Amendment/);
+test('no amendment number of ours reaches a social prompt', () => {
+  assert.doesNotMatch(JSON.stringify(got.brief), /Amendment/);
 });
 
 test('the design brand holds our wordmark and labelled screens', () => {

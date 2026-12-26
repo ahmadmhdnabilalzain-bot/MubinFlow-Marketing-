@@ -5,7 +5,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { dirOf } from './make-util.mjs';
-import { gateClientText } from './owner-terms-gate.mjs';
 import { scriptOf } from './social-order-script.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 
@@ -45,9 +44,6 @@ export function approveFilmScript(file, n) {
 export function changeFilmScript(file, words) {
   const s = filmScriptOf(read(file));
   if (!s || s.approved || s.change) return no('no script is open');
-  try { gateClientText(words, 'post-copy'); } catch (e) {
-    return no(e.message);
-  }
   save(file, { ...s, change: String(words) });
   return { ok: true };
 }
