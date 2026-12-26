@@ -13,6 +13,7 @@ import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { superseded } from './talk-superseded.mjs';
+import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
@@ -44,6 +45,11 @@ function released(value, how, done) {
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     // two works under one name: the release ends the older talk
     if (value.unclear && how.wanted(value.id)) {
+      done.push(value.id);
+      return superseded(value, `the release of ${how.by}`);
+    }
+    // a "stands" that lifted nothing: the release closes it, for a new one
+    if (unlifted(value) && how.wanted(value.id)) {
       done.push(value.id);
       return superseded(value, `the release of ${how.by}`);
     }

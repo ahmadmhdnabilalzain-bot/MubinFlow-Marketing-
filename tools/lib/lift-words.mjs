@@ -6,7 +6,8 @@
 export const ASKS = 4;
 
 export const WAY_OUT = 'hand over a changed piece, or a person releases it '
-  + 'for a new one';
+  + 'for a new one (answer this row, or node tools/talk-reopen.mjs <its talk '
+  + 'file> --talk <this talk> --words "…" --by <who>)';
 
 export const whyRefused = (id) => `${id} is held: a ruling of "stands" `
   + 'lifts nothing here, because no two marks say the fault is taste; the '
