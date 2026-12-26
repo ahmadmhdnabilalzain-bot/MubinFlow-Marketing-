@@ -25,7 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { talkAsks } from './paid-held.mjs';
+import { heard, talkAsks } from './paid-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -243,14 +243,20 @@ async function move(r, t, spec, at, file) {
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
-    const said = await spec.again(t.turns.at(-1).text, t);
-    return said === LATER ? LATER : answerOf(r, t, said, at);
+    // a seat's answer the talk cannot take is refused at the paid door
+    return heard(async () => {
+      const said = await spec.again(t.turns.at(-1).text, t);
+      return said === LATER ? LATER : answerOf(r, t, said, at);
+    });
   }
-  const v = await spec.read(t, t.answer);
+  const v = await heard(async () => {
+    const got = await spec.read(t, t.answer);
+    if (got !== LATER && typeof got?.settled !== 'boolean') {
+      throw new Error('talk: the opener did not say settled or not');
+    }
+    return got;
+  });
   if (v === LATER) return LATER;
-  if (typeof v?.settled !== 'boolean') {
-    throw new Error('talk: the opener did not say settled or not');
-  }
   return v.settled
     ? r.marketingTalkConfirm(t, t.asker, words(v.words, t.asker), at())
     : r.marketingTalkAgain(t, t.asker, words(v.words, t.asker), at());

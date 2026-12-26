@@ -8,12 +8,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { sawHeld, TALK_ASKS } from './paid-held.mjs';
+import { noteBought, onRefused, sawHeld, TALK_ASKS }
+  from './paid-held.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
 const own = new AsyncLocalStorage();
-/** What was bought while one answer was asked for, to be refused. */
-const bought = new AsyncLocalStorage();
 const pieces = new AsyncLocalStorage();
 /** Pieces that are still running, by name. */
 const live = new Map();
@@ -93,9 +92,6 @@ export async function piece(name, fn) {
   }
 }
 
-/** Runs `fn`; every answer it buys or reads back is noted in `files`. */
-export const asking = (files, fn) => bought.run(files, fn);
-
 /** Those answers were refused by their reader: never kept. */
 export function refused(files) {
   const s = own.getStore() ?? whole;
@@ -103,8 +99,13 @@ export function refused(files) {
   for (const file of files) {
     for (const group of s.groups.values()) group.due.delete(file);
     fs.rmSync(file, { force: true });
+    // the next ask of the same words takes the refused one's place
+    const [, print, n] = /([^/\\]+)-(\d+)\.json$/.exec(file);
+    if (s.seen.get(print) === Number(n)) s.seen.set(print, n - 1);
   }
 }
+
+onRefused(refused);
 
 /** The caller's own words, not the guides sent with them. */
 const wordsOf = (request) => String(request.task ?? '');
@@ -135,7 +136,7 @@ async function once(request, pay, { good, free }) {
   const n = (s.seen.get(print) ?? 0) + 1;
   s.seen.set(print, n);
   const file = path.join(dir, 'answers', `${print}-${n}.json`);
-  bought.getStore()?.push(file);
+  noteBought(file);
   group.of.add(file);
   if (fs.existsSync(file)) return free(read(file));
   const got = await pay();

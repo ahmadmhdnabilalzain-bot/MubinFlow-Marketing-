@@ -4,7 +4,8 @@
 // each threw paid work away). What still cannot be used is refused as
 // before, and nothing in it is guessed.
 import { LoopRefusal } from "./gen-loop-config.mjs";
-import { asking, refused } from "./paid-answers.mjs";
+import { refused } from "./paid-answers.mjs";
+import { asking } from "./paid-held.mjs";
 
 export const ANSWER_REPAIRS = 2;
 
