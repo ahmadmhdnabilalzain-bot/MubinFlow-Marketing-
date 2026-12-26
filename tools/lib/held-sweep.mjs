@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FLOOR_HAND_IN, handInOf } from './hand-in-note.mjs';
 import { afterTalk } from './held-join.mjs';
-import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { changeRows, heldDirs, orderRows } from './held-rows.mjs';
 import { atRoot, holdFor, neededFiles, unreadFaults }
   from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
@@ -118,7 +118,7 @@ function dropClosed(orderFile, order) {
       .every((c) => !unsettled(c.t))
       : copies.some((c) => c.t.id.startsWith(`${id}#`));
   };
-  for (const { talk, matter } of openRows(orderFile, order)) {
+  for (const { talk, matter } of orderRows(orderFile, order)) {
     if (talk && closed(talk)) {
       changeRows(orderFile, order, matter,
         (r) => (r.talk === talk ? afterTalk(r) : r));
