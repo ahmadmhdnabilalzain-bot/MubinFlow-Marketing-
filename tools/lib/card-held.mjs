@@ -28,7 +28,9 @@ export function refusedParts(rec) {
  * counts, so a stopped run replays what it already paid for. */
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
-  if (before?.status === 'held') {
+  // a ruled talk still waiting asks nothing afresh: its ruling stands
+  if (before?.status === 'held' && !(before.talks ?? []).some((t) => t.state
+    !== 'confirmed' && t.turns.some((x) => x.kind === 'ruling'))) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }
   return asked;
