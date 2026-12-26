@@ -1,5 +1,5 @@
 // The runner: runs the task's agent against a model session, with
-// only its own prompt, packs and tools, and records the run.
+// only its own prompt and tools, and records the run.
 import { past } from "./quiet";
 import { longWatch, type LongRun } from "./long-run";
 import { existsSync, readFileSync } from "node:fs";
@@ -8,7 +8,6 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
-import { modelReader, type AskModel } from "./sorter";
 import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -17,14 +16,6 @@ import {
 import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
-import { Knowledge } from "./knowledge";
-import { STRICT_STEPS, searchBlock }
-  from "../../../tools/lib/search-gate.mjs";
-import { scopeFor } from "../../../tools/lib/knowledge-meta.mjs";
-import { resolve } from "../../../tools/lib/pool-packs.mjs";
-import { packsInScope } from "./pack-scope";
-import { PackAccess } from "./packs";
-import { stepPreload, type ArtifactInfo } from "./preload";
 import { asData, buildSystemPrompt } from "./prompt";
 import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
@@ -45,13 +36,7 @@ export function marketingBatchable(artifact: string, tools: number,
 
 /** What the caller gives the runner. */
 export type RunnerConfig = {
-  /** Set by every host that runs real orders: a making or reviewing
-   * step stops when the knowledge search cannot run in full. */
-  strictSearch?: boolean;
-  /** The model that chooses passages by meaning; a host whose sessions
-   * are real (strictSearch) has one by default. */
-  reader?: AskModel;
-  /** The repository root that holds `agents/` and `skills/`. */
+  /** The repository root that holds `agents/` and `org/`. */
   root: string; session: ModelSession; sink: RunSink;
   /** Client material every agent of the client shares (brand source,
    * business read, signed brief). It joins the system prompt, so it
@@ -62,13 +47,12 @@ export type RunnerConfig = {
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
   /** The services of the job (`org/services.json` ids), or a lookup
-   * of them for a task: the agent opens only the packs that serve them
-   * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
+   * of them for a task (LEDGER 4on). */
   services?: readonly string[]
     | ((t: MarketingTask) => Promise<readonly string[]>);
   /** The services whose pool the call carries (LEDGER 4tz), when they
-   * are not the job's: a council sitting, which may open every pack,
-   * carries the rules once and the pool of the service in question
+   * are not the job's: a council sitting carries the rules once and the
+   * pool of the service in question
    * only. Unset, the job's services. `[]` is refused by the door. */
   doorServices?: readonly string[];
   /** The generation loop's config (a test's own); else org/gen-loop.json. */
@@ -76,8 +60,8 @@ export type RunnerConfig = {
   /** The order's job number and run folder of this step, by which an
    * owner's one-step lift of the hold is matched (4ym). Unset, held. */
   liftStep?: { jobNumber: string; runsDir: string };
-  /** Text put before the first message of every run (the pool segments
-   * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
+  /** Text put before the first message of every run (the owner's rules
+   * of the job, LEDGER 4ty, 5dt): not in the cached system prefix. */
   preamble?: string;
   /** Told once of a run past an hour or two hundred turns. */
   onLong?: (a: LongRun) => void;
@@ -97,15 +81,6 @@ const EPOCH = "1970-01-01T00:00:00.000Z";
 export function sessionFor(model: string, cfg: RunnerConfig): ModelSession {
   if (/^claude-/.test(model)) return cfg.session;
   throw new Error(`no model session for the model "${model}"`);
-}
-
-function artifactInfo(root: string, id: string): ArtifactInfo | undefined {
-  try {
-    const all = JSON.parse(readFileSync(path.join(root, "org",
-      "artifacts.json"), "utf8")) as { artifacts: { id: string;
-      name: string; stage: string }[] };
-    return all.artifacts.find((a) => a.id === id);
-  } catch { return undefined; }
 }
 
 function why(e: SessionEnd, ok: boolean, stop?: string):
@@ -130,12 +105,10 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
       if (t.client !== client) {
         return marketingRefuse("client-mismatch", "another client's task");
       }
-      // An agent whose pack is not written has no definition either:
-      // nothing stands in for it.
-      if (!existsSync(path.join(cfg.root, "agents", t.agent, "agent.md"))
-        && !existsSync(path.join(cfg.root, "skills", t.agent, "SKILL.md"))) {
+      // no definition, no run: nothing stands in for it
+      if (!existsSync(path.join(cfg.root, "agents", t.agent, "agent.md"))) {
         return marketingRefuse("unavailable", `The agent ${t.agent} has no `
-          + "pack yet, so it does not run.");
+          + "definition yet, so it does not run.");
       }
       let agent: AgentFile;
       try { agent = readAgentFile(cfg.root, t.agent); } catch {
@@ -146,18 +119,14 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
       try {
         services = typeof cfg.services === "function"
           ? await cfg.services(t) : cfg.services ?? [];
-        agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
-          agent.packs, services) };
       } catch (e) {
         // a service the job names but the map does not know is a failed
         // run with its reason, not a unit retried every minute for ever
         // (LEDGER 4tz); a job that names none waits, as it always did
-        return marketingRefuse(services.length ? "pool-refused"
-          : "unavailable", "the job's services do not "
-          + `give the agent its packs: ${e instanceof Error ? e.message
-            : "failed"}`);
+        return marketingRefuse("unavailable", "the job's services are "
+          + `not known: ${e instanceof Error ? e.message : "failed"}`);
       }
-      // the lifecycle form of the loop (LEDGER 4ty): the pool segments
+      // the lifecycle form of the loop (LEDGER 4ty): the owner's rules
       // join the shared block, a maker runs on Sonnet, a signer on Opus,
       // and while the owner's hold (4ua) stands no sign-off runs
       let lc: ReturnType<typeof lifecycleOf>;
@@ -188,25 +157,6 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
   return marketingGuard(port, "unavailable");
 }
 
-// One rerank score cache a job: its maker and its reviewers share it.
-const ORDER_CACHES = new Map<string, Map<string, number>>();
-function orderCache(job: string): Map<string, number> {
-  if (!ORDER_CACHES.has(job) && ORDER_CACHES.size >= 50) {
-    ORDER_CACHES.delete(ORDER_CACHES.keys().next().value as string);
-  }
-  const c = ORDER_CACHES.get(job) ?? new Map<string, number>();
-  ORDER_CACHES.set(job, c);
-  return c;
-}
-
-/** The search filter a task gives: its job's pool services, the
- * segments of its step kind, and the channel and asset kind its
- * artifact names. */
-function scopeOf(services: readonly string[], t: MarketingTask) {
-  return scopeFor({ services: resolve([...services]),
-    artifact: t.artifact, step: t.step });
-}
-
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   agent: AgentFile, t: MarketingTask,
   host: Parameters<MarketingRunner["run"]>[1]["tools"],
@@ -220,20 +170,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       lost = true;
     });
   };
-  const packs = new PackAccess(agent.packs, agent.body);
-  const know = new Knowledge(cfg.root, agent.packs, agent.body,
-    orderCache(t.jobNumber ?? t.id));
-  know.setScope(scopeOf(services, t));
-  const reader = cfg.reader ?? (cfg.strictSearch ? modelReader()
-    : undefined);
-  if (reader) know.readWith(reader);
-  know.setStepContext({ artifact: t.artifact,
-    name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
-    sector: t.sector ?? "" });
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
-    buildFirstMessage(cfg.root, t, stepPreload(know, t,
-      artifactInfo(cfg.root, t.artifact)))}`;
+    buildFirstMessage(cfg.root, t)}`;
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);
   // a talk turn reaches no paid search either
@@ -241,23 +180,14 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const budget = new Budget(cfg.limits, agent.model, system.length
     + first.length + JSON.stringify(tools).length);
   record({ kind: "start", at: startedAt, system, task: first,
-    model: agent.model, limits: cfg.limits, skills: packs.ids(),
+    model: agent.model, limits: cfg.limits,
     tools: [...tools.map((x) => x.name), ...native] });
   const ctl = new AbortController();
   // the first thing to stop a run is the one it is reported as ended by
   let stop: string | undefined;
-  // a real making or reviewing step needs the full search (4vc)
-  if (cfg.strictSearch && STRICT_STEPS.includes(t.step)) {
-    const weak = searchBlock(cfg.root);
-    if (weak) stop = `knowledge search: ${weak}`;
-    know.requireFull((why) => {
-      stop ??= `knowledge search: ${why}`;
-      ctl.abort();
-    });
-  }
   const long = longWatch({ client: t.client, run: t.id,
     jobNumber: t.jobNumber, agent: t.agent }, cfg.onLong);
-  const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
+  const inner = makeDispatch({ agent, host, record,
     only, now: () => new Date().toISOString() });
   // between turns: what the next turn carries is noted; no money cap
   // stops a Claude run (LEDGER 4ui)
@@ -271,7 +201,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     if (stop) throw new Error(stop);
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot, ...(reader ? { reader } : {}),
+      role: t.agent, root: cfg.jobsRoot,
       services: [...(cfg.doorServices ?? services)],
       kind: t.step,
       // a document step opens what its artifact opens (4zn)
@@ -330,10 +260,6 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,
     ...(end.batch ? { batch: true as const } : {}),
-    packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
-    knowledgeSections: know.sectionsHit(),
-    ...(know.rerank ? { knowledgeRerank: know.rerank } : {}),
-    ...(know.dense ? { knowledgeDense: know.dense } : {}),
     seconds: secs });
   await chain;
   if (!lost) await end.recorded?.().catch(() => {});

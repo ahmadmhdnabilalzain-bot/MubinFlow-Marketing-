@@ -10,7 +10,6 @@ import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
-import { receiptFaults } from './social-receipt.mjs';
 import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
 import { against } from './talk-ruling.mjs';
@@ -41,7 +40,6 @@ import { readHeard, secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
-import { inRuleStep } from './rule-binding.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -343,14 +341,6 @@ export const reportBarProblems = (order, artifact, body) => artifact
     order.clientRecord?.reportPeriod ?? new Date().toISOString()
       .slice(0, 7)) : [];
 
-// a page or design whose calls opened no guide is not shown (4zt)
-function unguided(w, artifact, docFile, deps) {
-  const at = deps.jobsRoot && w.usageJob
-    && jobDir(deps.jobsRoot, w.usageJob);
-  return at ? receiptFaults({ dir: at, keepIn: path.dirname(docFile),
-    artifact }) : [];
-}
-
 /** Files the made document and its records on the order (the same
  * gates `step` applies), the history, and says what is next. */
 export async function file(w, fileName, order, artifact, made, life, deps) {
@@ -361,7 +351,7 @@ export async function file(w, fileName, order, artifact, made, life, deps) {
   }
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
-    ...unguided(w, artifact, docFile, deps)];
+    ];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);
@@ -405,10 +395,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (artifact === 'website-concept-pictures' && onCardPath(order)) {
     return makeCardPictures(fileName);
   }
-  // every seat of the step is sent the step's rules (4vc)
-  const asStep = (fn) => inRuleStep(artifact, fn);
   const council = artifact === 'website-concept'
-    ? await asStep(() => councilOf(order, opts)) : undefined;
+    ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
     jobFolder: folder, opts, file: fileName, signed: council?.signed
@@ -442,15 +430,15 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     if (artifact === 'website-concept') {
-      return await asStep(() => makeConcept(w, fileName, order, life, base,
-        d, council));
+      return await makeConcept(w, fileName, order, life, base,
+        d, council);
     }
     if (artifact === 'concept-preview') {
       return await makePreview(w, fileName, order, life, { ...d, opts });
     }
     if (SITE_DOCS.includes(artifact)) {
-      return await asStep(() => makeSiteDoc(w, fileName, order, { ...life,
-        artifact }, base, d, { makeDoc, file, supersede }));
+      return await makeSiteDoc(w, fileName, order, { ...life,
+        artifact }, base, d, { makeDoc, file, supersede });
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);

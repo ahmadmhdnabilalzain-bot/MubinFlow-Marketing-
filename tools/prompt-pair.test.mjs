@@ -1,5 +1,5 @@
 // A set prompt is paid for on two calls (4tz, 5bq): its writer's, and a
-// rule reading that carried the pool's rules and passed this very text.
+// rule reading that carried the owner's rules and passed this very text.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -57,7 +57,7 @@ test('planted: a prompt changed after the reading is refused', async () => {
     /no rule reading of this prompt/);
 });
 
-test('planted: a reading that carried no pool is refused', async () => {
+test('planted: a reading that carried no rules is refused', async () => {
   const s = await written();
   const bare = { system: `${SYSTEM}\nRead it.`,
     task: `--- the draft ---\nBrief: a\nBrand: b\nPrompt: ${WORDS}` };
@@ -66,7 +66,7 @@ test('planted: a reading that carried no pool is refused', async () => {
       query: bare.task, estimateUsd: 0.01, ruleRead: bare },
     async () => ({ costUsd: 0, text: '{"findings":[],"notes":[]}' })));
   const lines = s.lines().filter((l) => l.callId !== s.reading);
-  assert.match(planProblem(s.plan, lines, WORDS), /carried no pool/);
+  assert.match(planProblem(s.plan, lines, WORDS), /carried no rules/);
 });
 
 test('planted: a text the reading faulted is not passed', async () => {

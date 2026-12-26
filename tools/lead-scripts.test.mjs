@@ -14,16 +14,13 @@ const MAP = 'org/ledger-map/a.json';
 const rule = (n) => `- **${n}** rule ${n}\n`;
 const SIDES = {
   base: { 'spend/d.jsonl': 'one\n', [MAP]: '[]\n', 'LEDGER.md': 'top\n',
-    'org/ledger-scope.json': '{}\n', 'other.txt': 'base\n',
-    'org/pool-ingests.json': '{"ingests":[]}' },
+    'org/ledger-scope.json': '{}\n', 'other.txt': 'base\n' },
   ours: { 'spend/d.jsonl': 'one\ntwo\n', [MAP]: '[{"id":"4b"}]\n',
     'LEDGER.md': `top\n${rule('4b')}`,
-    'org/ledger-scope.json': '{"rules":{"4b":1}}\n', 'other.txt': 'ours\n',
-    'org/pool-ingests.json': '{"ingests":[{"n":1}]}' },
+    'org/ledger-scope.json': '{"rules":{"4b":1}}\n', 'other.txt': 'ours\n' },
   theirs: { 'spend/d.jsonl': 'one\nthree\n', [MAP]: '[{"id":"4a"}]\n',
     'LEDGER.md': `top\n${rule('4a')}`,
-    'org/ledger-scope.json': '{"rules":{"4a":2}}\n', 'other.txt': 'theirs\n',
-    'org/pool-ingests.json': '{"ingests":[{"n":1},{"n":2}]}' },
+    'org/ledger-scope.json': '{"rules":{"4a":2}}\n', 'other.txt': 'theirs\n' },
 };
 
 // A repository stopped in the middle of a conflicted merge.
@@ -51,8 +48,8 @@ function conflicted() {
 }
 
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8');
-const resolve = (dir, ...args) => execFileSync('python3',
-  [path.join(LEAD, 'resolve.py'), ...args], { cwd: dir, encoding: 'utf8' });
+const resolve = (dir) => execFileSync('python3',
+  [path.join(LEAD, 'resolve.py')], { cwd: dir, encoding: 'utf8' });
 
 test('resolve keeps both sides of the known files', () => {
   const dir = conflicted();
@@ -63,14 +60,6 @@ test('resolve keeps both sides of the known files', () => {
     { rules: { '4b': 1, '4a': 2 } });
   assert.equal(read(dir, 'LEDGER.md'), `top\n${rule('4a')}${rule('4b')}`);
   assert.match(out, /left other\.txt/);
-  assert.match(out, /left org\/pool-ingests\.json/);
-});
-
-test('resolve --ingests adds only the ingests we lack', () => {
-  const dir = conflicted();
-  resolve(dir, '--ingests');
-  assert.deepEqual(JSON.parse(read(dir, 'org/pool-ingests.json')),
-    { ingests: [{ n: 1 }, { n: 2 }] });
 });
 
 test('sheet lays pictures out in rows with a gap', () => {

@@ -39,7 +39,7 @@ import {
   FIXED, IDEA, keptProblems, OVERLAP_FLOOR,
 } from './make-concept-kept.mjs';
 import { producedFaults } from './make-facts.mjs';
-import { sectorBarFaults, sectorBarLists } from './sector-bar-concept.mjs';
+import { sectorBarFaults } from './sector-bar-concept.mjs';
 import { intakeOf } from './order-context.mjs';
 import { readText } from './read-text.mjs';
 import {
@@ -250,10 +250,7 @@ export const CONCEPT_GATES = [
     checks: 'Each approved concept records its `depth`, one of live-3d, '
       + 'film or pre-made-3d, and states `scenes`, one per scene, each '
       + 'with its subject, its model or picture `source`, the `camera` '
-      + 'path and what the `visitor` can do; and `barPoints`, one '
-      + '{point, how} for every point of the sector bar listed below. '
-      + 'The order\'s sector guide and any-site.md must be studied.',
-    lists: (c) => sectorBarLists(c.order),
+      + 'path and what the `visitor` can do.',
     run: (c) => sectorBarFaults(c.order, c.body) },
   { id: 'live-only', ledger: '4ya', by: 'host',
     checks: 'When the suite record holds only live products, no '

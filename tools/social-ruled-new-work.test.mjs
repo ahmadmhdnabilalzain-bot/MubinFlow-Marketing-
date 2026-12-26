@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { scriptHolds, settleScript } from './lib/social-film-script.mjs';
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
@@ -203,7 +203,7 @@ test('ideas: new ones the buyer takes none of: held, not acted',
     const [talk] = w.talks();
     assert.equal(talk.acted, undefined);
     assert.equal(talkProblems([talk]).length, 1);
-    assert.match(talk.work.left, /it names the hour/);
+    assert.match(talkProblems([talk])[0], /it names the hour/);
     // a no is final: no new round
     const bought = [w.tasks.length, w.picks];
     await assert.rejects(w.run(), /ruling/);

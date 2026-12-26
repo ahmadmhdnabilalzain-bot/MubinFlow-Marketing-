@@ -7,7 +7,6 @@ import { assemble as assembleRaw, REPO } from './lib/model-door.mjs';
 // every call names a service (4tz); the website carries every module
 const assemble = (r, root, o) => assembleRaw(r, root,
   { service: 'website', ...o });
-import { open } from './lib/knowledge-pool.mjs';
 import { build, OUT } from './gen-ui-bans-judge.mjs';
 import {
   allItems, GATES, GATE_BY_ID, GENERATED_QUESTION, judgeCriteria,
@@ -83,13 +82,6 @@ test('prompt coverage: every agent carries every standard and item', () => {
     assert.match(t, /The 200 banned patterns/, a);
     assert.deepEqual(missing(t), [], a);
   }
-});
-
-test('the judge criteria sit in review-bar, which judge seats open', () => {
-  const j = open('website', 'review-bar', { text: 'all' }).files
-    .find((f) => f.path === 'docs/standards/ui-bans-judge.md');
-  assert.match(j.text, /Judge criteria for the banned patterns/);
-  assert.ok(j.text.includes(GENERATED_QUESTION));
 });
 
 test('planted: a prompt that lost an item is named', () => {

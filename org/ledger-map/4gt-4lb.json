@@ -86,8 +86,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "skills/ppc-specialist/scripts/check-meta-build.test.mjs",
-      "skills/ppc-specialist/scripts/platform-flag.mjs",
+      "tools/gates/check-meta-build.test.mjs",
+      "tools/gates/platform-flag.mjs",
       "org/release-policy/never.json",
       "packages/engine/src/marketing/flags-routes.ts"
     ]

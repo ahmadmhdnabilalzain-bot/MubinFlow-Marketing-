@@ -136,7 +136,7 @@ export async function main(argv) {
   const pairs = cfg.pairs.map(normalisePair)
     .filter((p) => !a.pair || p.id === a.pair);
   if (!pairs.length) throw new Error('no pair matches');
-  await ensureReferences({ pack: [ROLE], pictures: rivalFiles(pairs) });
+  await ensureReferences({ pictures: rivalFiles(pairs) });
   process.env.MF_JOBS_ROOT ??= J('lab/w-gap-mcp/jobs');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');

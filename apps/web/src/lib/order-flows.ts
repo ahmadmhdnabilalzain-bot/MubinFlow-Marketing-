@@ -34,7 +34,7 @@ export const FLOW: readonly FlowStep[] = [
 
 /** Flow steps never listed to the client: internal, or with no record
  * that says whether they are done. */
-export const NOT_LISTED: readonly string[] = ["floor-guidelines",
+export const NOT_LISTED: readonly string[] = [
   "council-record", "website-concept-pictures", "build-match",
   "bar-compare"];
 

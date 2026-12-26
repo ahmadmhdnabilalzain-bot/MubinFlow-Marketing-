@@ -6,9 +6,9 @@ import path from 'node:path';
 import { parse, proof, spendText } from './fal-proof.mjs';
 
 // A recorded seat: it writes the two lines a real plan call leaves in
-// the job's usage file (pending, then answered with the pool). It makes
+// the job's usage file (pending, then answered with the rules). It makes
 // no call and holds no key.
-const POOL = { delivered: true, pool: { segments: [{ sha: 'a1' }] } };
+const RULED = { delivered: true, rules: { version: 'a1' } };
 const recorded = (root, job) => async (a) => {
   const dir = path.join(root, 'internal', job);
   fs.mkdirSync(dir, { recursive: true });
@@ -17,7 +17,7 @@ const recorded = (root, job) => async (a) => {
     model: 'claude-sonnet-5-5', basis: 'reported', callId: 'plan-1' };
   fs.appendFileSync(path.join(dir, 'usage.jsonl'), [
     { ...base, outcome: 'pending', costUsd: 'unknown' },
-    { ...base, outcome: 'ok', costUsd: 0.0123, ...POOL }]
+    { ...base, outcome: 'ok', costUsd: 0.0123, ...RULED }]
     .map((l) => JSON.stringify(l) + '\n').join(''));
 };
 const args = (root) => parse(['--job', 'INT-t', '--service', 'social',
@@ -48,7 +48,7 @@ test('the plan call comes first, its id reaches the render, both '
   assert.match(fs.readFileSync(file, 'utf8'), /\[plan\]/);
 });
 
-test('a plan call that did not carry the pool stops the proof before '
+test('a plan call that did not carry the rules stops the proof before '
   + 'any render', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fp-'));
   const seat = async (a) => {
@@ -59,7 +59,7 @@ test('a plan call that did not carry the pool stops the proof before '
   };
   let ran = false;
   await assert.rejects(proof(args(root), { root, seat,
-    run: async () => { ran = true; } }), /did not carry the pool/);
+    run: async () => { ran = true; } }), /did not carry the rules/);
   assert.equal(ran, false);
 });
 

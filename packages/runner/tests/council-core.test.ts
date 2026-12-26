@@ -1,26 +1,27 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingReadCouncilCore } from "../src";
 
 const root = path.resolve(__dirname, "../../..");
 
-describe("the council's core, read from the repository", () => {
-  const core = marketingReadCouncilCore(root, { sector: "software",
-    stage: "concept" });
-  it("holds the never list and the minimum bar whole", () => {
-    expect(core.files).toEqual(["website-guide/anti-patterns-2.md",
-      "website-guide/anti-patterns.md", "website-guide/minimum-bar.md"]);
-    expect(core.text).toContain("### L2. Cookie-cutter hero");
-    expect(core.ruleIds).toEqual(expect.arrayContaining(["L2", "M1", "T1",
-      "G1"]));
+describe("the council's standard, built from the owner's rules", () => {
+  const core = marketingReadCouncilCore(root);
+  it("is the website service's rules, each with its ledger id", () => {
+    expect(core.text).toContain("Owner rules for website work");
+    expect(core.ruleIds).toEqual(expect.arrayContaining(["4t", "4fq"]));
+    for (const id of core.ruleIds) {
+      expect(core.text).toContain(`- ${id}: `);
+    }
   });
-  it("adds sections that match the stage and the sector", () => {
-    const heads = core.sections.map((s) => s.heading);
-    expect(heads).toEqual(expect.arrayContaining(["Colour", "Typography",
-      "Concept", "Navigation and wayfinding"]));
+  it("carries no page of the old pool", () => {
+    const guide = readFileSync(path.join(root,
+      "skills/website-guide/anti-patterns.md"), "utf8");
+    const item = /^### L2\..*$/m.exec(guide)![0];
+    expect(core.text).not.toContain(item);
+    expect(core.text).not.toContain("skills/");
   });
   it("is the same text, and hash, each time", () => {
-    expect(marketingReadCouncilCore(root, { sector: "software",
-      stage: "concept" }).hash).toBe(core.hash);
+    expect(marketingReadCouncilCore(root).hash).toBe(core.hash);
   });
 });

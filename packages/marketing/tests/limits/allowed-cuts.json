@@ -12,7 +12,6 @@
  },
  "files": {
     "packages/worker-service/src/ads-preflight.ts": [1, "i"],
-  "packages/worker-service/src/order-read-back.ts": [1, "s"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],
@@ -68,8 +67,6 @@
   "packages/marketing/src/marketing/services/finish-picture.ts": [1, "d"],
   "packages/marketing/src/marketing/services/finish-types.ts": [1, "d"],
   "packages/marketing/src/marketing/services/floor-all-judge.ts": [3, "x"],
-  "packages/marketing/src/marketing/services/floor-guide-guard.ts": [1, "d"],
-  "packages/marketing/src/marketing/services/floor-guide-prompts.ts": [3, "x"],
   "packages/marketing/src/marketing/services/floor-judge.ts": [5, "s"],
   "packages/marketing/src/marketing/services/floor-live-judge.ts": [1, "x"],
   "packages/marketing/src/marketing/services/floor-pair.ts": [1, "x"],

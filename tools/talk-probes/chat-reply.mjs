@@ -7,7 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
-  where: 'all', rule: 'support/bar' }], checked: [] });
+  where: 'all', rule: 'account-manager/bar' }], checked: [] });
 
 async function run(settled) {
   const rec = [];

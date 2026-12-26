@@ -18,7 +18,7 @@ export const META_ZONE = { unit: "fraction" as const, top: 0.14,
 
 export const NO_BITRATE = np("no bit rate above which the platform "
   + "re-encodes is published; the figure is the YouTube 1080p table "
-  + "(8 Mbps at 30 fps) used as a stand-in, as the pack's rule says");
+  + "(8 Mbps at 30 fps) used as a stand-in, by our delivery rule");
 
 export const NO_AUDIO = np("audio settings are not published for this "
   + "placement; AAC-LC stereo 48 kHz 128 kbps is the common figure "

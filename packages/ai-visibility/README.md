@@ -53,7 +53,7 @@ its site is to be quoted. No engine is called here and no key is held.
 ## Sources
 
 Method from elmohq/elmo (MIT) for the prompt-set and share-of-voice
-approach; no code copied. See `NOTICE` and `skills/ai-search`.
+approach; no code copied. See `NOTICE`.
 
 ## Run
 

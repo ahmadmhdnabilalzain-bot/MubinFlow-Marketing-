@@ -27,7 +27,6 @@ describe("the exam of a held pack", () => {
     const r = await runEval({ root: REAL, pack, agentSession: a,
       judgeSession: judge(() => 2), first: 1 });
     expect(r.pack).toBe(pack);
-    expect(a.seen[0]?.system).toContain(`\`${pack}\``);
     expect(r.scenarios[0]?.runs).toHaveLength(1);
     expect(r.scenarios[0]?.runs[0]?.judgings).toHaveLength(2);
     expect(p.heldBy).toBeDefined();

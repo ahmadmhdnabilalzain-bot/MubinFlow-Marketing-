@@ -6,13 +6,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './craft-handover.mjs';
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 import { requiredGuides } from './prompt-record.mjs';
 import { bindingPage } from './rule-binding.mjs';
+import { ownForMaker } from './makers-own.mjs';
 
 export const SYSTEM = 'You are the generation specialist of a UAE agency. '
   + 'You write the prompt one maker receives, following its guide pages.';
-const REALISM = 'skills/media-generation/photographed-people.md';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -30,9 +30,9 @@ const numbered = (file, lines) => read(file).split('\n').map((l) => {
 export const writerSystem = (maker) => {
   const lines = guideLines(maker);
   return [SYSTEM, bindingPage(ROOT),
-    `## Realism guide ${REALISM}\n${read(REALISM)}`,
     ...requiredGuides(maker).map((f) => `## Guide ${f}\n${
       numbered(f, lines)}`),
+    ...ownForMaker(requiredGuides(maker), ROOT),
     'Where a "followed" list is asked for, give the numbers in square '
       + 'brackets of one to three guide lines you followed.'].join('\n\n');
 };

@@ -238,15 +238,11 @@ class TheKitIsInTheRepo(unittest.TestCase):
     """LEDGER 4jd: the agent brings its own tools; nothing is made by
     the lead outside the repository."""
 
-    def test_the_gpu_scripts_and_recipes_are_committed(self):
+    def test_the_gpu_scripts_are_committed(self):
         here = Path(__file__).resolve().parent
-        root = here.parents[1]
         for f in ("setup.sh", "zimage.py", "blender_job.py", "handler.py",
                   "studio_jobs.py", "Dockerfile"):
             self.assertTrue((here / f).is_file(), f)
-        for r in ("media-make.md", "media-render.md"):
-            recipe = root / "skills/web-developer/library/tools" / r
-            self.assertTrue(recipe.is_file(), r)
 
     def test_the_web_agent_reaches_them_through_its_own_tools(self):
         root = Path(__file__).resolve().parents[2]

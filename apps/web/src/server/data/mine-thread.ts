@@ -17,8 +17,8 @@ import type { Seat } from "../seat";
 import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
-  logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
-  socialDelivery, waitingReadBack,
+  logoDelivery, socialDeliveries, serviceMessages,
+  socialDelivery,
 }
   from "../social-view";
 import { releaseFacts, releaseTool } from "../release-load";
@@ -34,7 +34,7 @@ type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
   | { chat: "adjust"; job: string }
   /** The page that reads a paid order back waits for the client. */
-  | { chat: "readback"; job: string };
+  ;
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null;
@@ -88,7 +88,13 @@ async function noticesOf(k: HostKit, client: string, tos: To[],
   for (const to of tos) {
     const l = await k.ports.notify.list(client, to);
     for (const it of l.ok ? l.items : []) {
-      const [what, lower] = it.refersTo;
+      const [what, lower, , service] = it.refersTo;
+      if (it.kind === "to-read" && what === "month-ends" && lower) {
+        out.push({ id: it.id, kind: "month-ends", end: lower, at: it.at,
+          read: it.read, ...(service ? { service } : {}) });
+        if (!it.read) marks.push({ to, id: it.id });
+        continue;
+      }
       if (it.kind !== "to-read" || !lower
         || (what !== "site-live" && what !== "site-waiting")) continue;
       const job = jobs.find((j) => j.toLowerCase() === lower);
@@ -164,11 +170,9 @@ export async function threadOf(seat: Seat, client: string,
     adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
       turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
-  const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
-    : page ? { chat: "readback", job: page }
-      : job ? { chat: "adjust", job } : null;
+    : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null, brief: shownBrief(g.chat) } : null });
@@ -187,20 +191,6 @@ Promise<Result<{ marked: number }>> {
 
 const NOT_HERE = "that chat is not open to a reply now";
 
-/** The client's own reply to the read-back page: a confirming word
- * starts the order, anything else is kept as a correction. */
-async function confirmPage(seat: Seat, client: string,
-  text: string): Promise<Result<true>> {
-  const s = await seatFor(seat, client, OWN);
-  if (!s.ok) return s;
-  const set = marketingIntakeSet("website");
-  const said = await replyReadBack(client, { text,
-    by: seat.signer.userId, at: new Date().toISOString(),
-    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.ports,
-  s.value.records);
-  return said ? yes(true) : no("not-open", NOT_HERE);
-}
-
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
   to: { chat: ReplyTarget["chat"] | "facts";
@@ -216,7 +206,6 @@ export async function threadSay(seat: Seat, client: string,
   const r = t.value.reply;
   if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
-  if (r.chat === "readback") return confirmPage(seat, client, text);
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",

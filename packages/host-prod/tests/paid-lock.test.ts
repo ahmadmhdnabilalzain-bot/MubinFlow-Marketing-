@@ -25,7 +25,7 @@ const walk = (w: Awaited<ReturnType<typeof unpaid>>) =>
 describe("the launch lock on a paid client", () => {
   it("holds the walk and tells the client and the team, once", async () => {
     const w = await unpaid("website");
-    w.h.launch = undefined;
+    delete w.h.launch;
     await walk(w);
     expect((await read(w)).told).toBe(0);
     expect((await read(w)).matter).toBeUndefined();
@@ -45,7 +45,7 @@ describe("the launch lock on a paid client", () => {
     "search-optimisation"])("%s: the order starter asks no machine",
     async (service) => {
       const w = await unpaid(service);
-      w.h.launch = undefined;
+      delete w.h.launch;
       await w.s.callback(w.ev.body, w.ev.signature);
       let asked = 0;
       const machines = (await machinesOf(w.h, w.wiring, "w")).map((m) =>
@@ -61,7 +61,7 @@ describe("the launch lock on a paid client", () => {
   it.each(["website", "organic-social", "logo-identity", "paid-social",
     "search-optimisation"])("%s: no road reaches a maker", async (service) => {
     const w = await unpaid(service);
-    w.h.launch = undefined;
+    delete w.h.launch;
     await w.s.callback(w.ev.body, w.ev.signature);
     await everyDoor(w, "paid-locked");
     expect(made).toEqual({ model: 0, fetch: 0, steps: [] });

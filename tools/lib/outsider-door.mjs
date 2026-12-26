@@ -2,7 +2,7 @@
 // must not hold the agency's knowledge or the test would be unfair. The
 // gateway meters them like any call and hands them nothing. Allowed by
 // what is sent, and only in a practice job that belongs to no order.
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 
 export const OUTSIDER = 'You are not part of the agency and hold none of '
   + 'its knowledge, packs or rules.';

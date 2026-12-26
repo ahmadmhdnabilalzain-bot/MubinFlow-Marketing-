@@ -133,9 +133,8 @@ export async function drive(p: Pilot, d: Decisions,
     for (const x of e.entered) log(`entered ${x.id}: ${x.result}`);
     if (e.entered.length === 0) {
       const notes = [...heldLines(held), ...leftLines(d, left),
-        ...e.pending.map((x) => x.early
-        ? `The decision "${x.id}" on file is early: ${x.message}.`
-        : `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
+        ...e.pending.map((x) =>
+          `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
       return await stop(p, d, "waiting", waiting, sessionOf, notes);
     }
   }

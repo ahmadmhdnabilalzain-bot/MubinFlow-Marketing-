@@ -14,7 +14,7 @@ import type { Scenario } from "./pack";
 export type Answered = {
   model: string; state: "done" | "failed"; reason: string; turns: number;
   seconds: number; costMicros: number; answer: string; shape:
-  "document" | "words" | "none"; actions: Action[]; packFilesRead: string[];
+  "document" | "words" | "none"; actions: Action[];
 };
 
 const clock: MarketingClock = {
@@ -103,6 +103,5 @@ export async function answerScenario(a: { root: string; agent: string;
     turns: end?.kind === "end" ? end.turns : 0,
     seconds: end?.kind === "end" ? end.seconds : 0,
     costMicros: end?.kind === "end" ? end.costMicros : 0,
-    ...p, actions, packFilesRead: end?.kind === "end"
-      ? end.packFilesRead : [] };
+    ...p, actions };
 }

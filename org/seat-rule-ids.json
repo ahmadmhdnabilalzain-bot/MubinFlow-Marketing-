@@ -1,0 +1,84 @@
+{
+ "note": [
+  "The owner's rule ids each seat held (role file and door text) on the",
+  "last head before the knowledge pool was cut (LEDGER 5dt). A seat on a",
+  "service holds that service's row and its own. An id leaves only with",
+  "the ledger entry that replaced it, named under `left`."
+ ],
+ "ours": [
+  "The lines of tools/lib/seat-lines.mjs that cite no id are ours, not the",
+  "owner's: never quote them as the owner's words."
+ ],
+ "left": {
+  "4sw": "about our own site only"
+ },
+ "common": [
+  "4mn", "4ne", "4no", "4nr", "4nt", "4nu", "4og", "4oh", "4oi", "4ox",
+  "4pa", "4pb", "4pc", "4pg", "4ph", "4pi", "4pj", "4pu", "4px", "4qb",
+  "4qo", "4qp", "4qq", "4qr", "4qs", "4qt", "4qw", "4qx", "4qy", "4qz",
+  "4rb", "4re", "4rg", "4rh", "4rk", "4rl", "4rm", "4ro", "4rq", "4ru",
+  "4ry", "4rz", "4sd", "4se", "4sf", "4sg", "4sl", "4sn", "4so", "4sp",
+  "4sq", "4ss", "4st", "4su", "4sv", "4sw", "4sx", "4tm", "4to", "4tp",
+  "4tq", "4tt", "4tx", "4ty", "4tz", "4ua", "4uc", "4uf", "4uj", "4uk",
+  "4ul", "4un", "4uo", "4vc", "4vf", "4vi", "4vk", "4vy", "4wa", "4wk",
+  "4xs", "4xt", "4yc", "4yj", "4yk", "4yn", "4za", "4zd", "4ze", "4zh",
+  "4zl", "4zm", "4zo", "4zp", "4zq", "4zt", "5ba", "5bb", "5bc", "5bd",
+  "5bf", "5bp", "5bq", "5br", "5bs", "5bu", "5bv", "5bw", "5bx", "5by",
+  "5bz", "5ca", "5cw", "5di"
+ ],
+ "services": {
+  "logo-and-identity": [
+   "4mt", "4nk", "4ns", "4sa", "4sh", "4sz", "4ta", "4tb", "4wb", "4wd",
+   "4wy", "4xm", "5ad", "5ai", "5ap", "5be", "5cu", "5dj"
+  ],
+  "seo-geo": [
+   "4nj", "4qj", "4rx", "4tc", "4xm"
+  ],
+  "social-campaigns": [
+   "4ns", "4or", "4os", "4oy", "4oz", "4pk", "4sa", "4sh", "4um", "4vz",
+   "4wf", "4wh", "4wi", "4wj", "4wl", "4wz", "4xa", "4xb", "4yy", "4zb",
+   "4zi", "4zj", "4zk", "5ad", "5ai", "5ap", "5ar", "5as", "5at", "5av",
+   "5aw", "5ax", "5ay", "5ck", "5cm", "5cu", "5dk"
+  ],
+  "social-content": [
+   "4nm", "4ns", "4or", "4os", "4oy", "4oz", "4pk", "4rt", "4rx", "4sa",
+   "4sh", "4tc", "4um", "4vz", "4wf", "4wh", "4wi", "4wj", "4wl", "4wm",
+   "4xa", "4xb", "4yy", "4zb", "4zi", "4zj", "4zk", "5ad", "5ai", "5ap",
+   "5ar", "5as", "5at", "5av", "5aw", "5ax", "5ay", "5ck", "5cm", "5cu",
+   "5dj"
+  ],
+  "website": [
+   "4mi", "4ms", "4mt", "4mw", "4nf", "4ng", "4nh", "4nj", "4nl", "4ns",
+   "4or", "4os", "4oy", "4qg", "4qh", "4qj", "4qm", "4qn", "4rf", "4rn",
+   "4rp", "4rr", "4rx", "4sa", "4sh", "4tc", "4tj", "4vz", "4wf", "4xm",
+   "4xn", "4xp", "4xq", "4xr", "4yb", "4yg", "4yh", "4zf", "4zi", "4zj",
+   "4zk", "4zx", "5ad", "5af", "5ag", "5ah", "5ai", "5ap", "5av", "5aw",
+   "5ay", "5cb", "5cd", "5ck", "5cm", "5cu", "5cv", "5cz"
+  ]
+ },
+ "seats": {
+  "account-manager": [],
+  "arabic-editor": [],
+  "client-onboarding": [],
+  "copywriter": [],
+  "creative-director": [],
+  "cro-specialist": [],
+  "film-editor": [],
+  "film-producer": [],
+  "generation-specialist": [],
+  "graphic-designer": [],
+  "gulf-reader": [],
+  "logo-designer": [],
+  "managing-director": [],
+  "marketing-analyst": [],
+  "marketing-strategist": [],
+  "operations-manager": [],
+  "performance-lead": [],
+  "ppc-specialist": [],
+  "project-manager": [],
+  "quality-reviewer": [],
+  "seo-specialist": [],
+  "social-media-manager": [],
+  "web-developer": []
+ }
+}

@@ -1,30 +1,32 @@
-// LEDGER 4vc, 4vb: long prop lists and enums are not in the always-on
-// segment; they are in skills/web-blocks/enums.md, a section a block,
+// LEDGER 4vc, 4vb: long prop lists and enums are not on a block's line;
+// they are under "Long prop lists" in the text every build call carries,
 // and a value outside a list is refused with the section named.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { catalogue } from './lib/web-mounts.mjs';
 import { placeable, blockLine } from './lib/web-assemble.mjs';
-import { ENUMS_FILE, LONG_ENUM, MOVE_AT, enumsRef, enumsText, hasSection,
+import { LONG_ENUM, MOVE_AT, enumsRef, enumsText, hasSection,
   withEnumRef } from './lib/web-enums.mjs';
 import { schemaTools } from './lib/web-mounts.mjs';
+import { blockSection } from './lib/web-block-list.mjs';
 
 const cat = catalogue();
 const blocks = placeable(cat);
-const read = (f) => fs.readFileSync(f, 'utf8');
 
-test('the enums file is what the generator writes, and current', () => {
-  assert.equal(read(ENUMS_FILE), enumsText(placeable(cat)));
+test('the build list carries the long lists, after the blocks', () => {
+  const all = blockSection();
+  assert.ok(all.indexOf('## Long prop lists')
+    > all.indexOf('## Blocks you may place'));
+  assert.ok(all.includes(enumsText(blocks)));
 });
 
 test('every long enum slug and every moved prop is in its section', () => {
-  const text = read(ENUMS_FILE);
+  const text = enumsText(blocks);
   let n = 0;
   for (const d of blocks.filter(hasSection)) {
-    const at = text.indexOf(`\n## ${d.id}\n`);
+    const at = text.indexOf(`\n### ${d.id}\n`);
     assert.ok(at >= 0, `${d.id} has no section`);
-    const end = text.indexOf('\n## ', at + 1);
+    const end = text.indexOf('\n### ', at + 1);
     const sec = text.slice(at, end < 0 ? undefined : end)
       .replace(/\s+/g, ' ');
     for (const [k, v] of Object.entries(d.props.properties)) {
@@ -67,5 +69,5 @@ test('a short enum is refused as before, with no pointer', async () => {
   if (!key) return;
   const bad = withEnumRef(d, t.validateValue(d.props, { [key]: 'zz' },
     `${d.id}.props`));
-  assert.ok(bad.length > 0 && !bad[0].includes('enums.md'));
+  assert.ok(bad.length > 0 && !bad[0].includes('Long prop lists'));
 });

@@ -37,6 +37,7 @@ export const FLOOR: Walk = {
   site: { line: "site", in: ["website", ...SEARCH] },
   testimonials: { line: "testimonials", in: ["website"] },
   notReady: line("notReady"),
+  action: { line: "action", in: ["website"] },
 };
 
 /** The ad forms' needs, one platform question each. */

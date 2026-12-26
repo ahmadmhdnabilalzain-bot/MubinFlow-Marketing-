@@ -8,12 +8,13 @@ import { writeAtomic } from './atomic-write.mjs';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
-import { roleText } from './lean-door.mjs';
+import { roleWords } from './role-words.mjs';
 import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
-import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle } from './talks.mjs';
+import { newWords } from './talk-maker.mjs';
+import { RULE_ASK, HAVE_ASK, TALK_CHARS, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -43,8 +44,9 @@ const versionOf = (r) => r.version ?? r.round;
 
 /** Says of a hand-over whether it is confirmed and its document stands. */
 function hadOf(order) {
+  // ruled and not acted on is not confirmed
   const ids = new Set((order.talks ?? [])
-    .filter((t) => t.state === 'confirmed').map((t) => t.id));
+    .filter((t) => !unsettled(t)).map((t) => t.id));
   return (h, reader) => ids.has(idOf(h, reader))
     && !against(order.talks, `${h.artifact}@${h.version}`).length;
 }
@@ -138,7 +140,7 @@ export function seatCall(c, agent, task) {
   return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,
     () => c.ask({ channel: 'hand-over', model, task,
-      system: roleText(agent, null).skill }))).then((r) => r.text);
+      system: roleWords(agent) }))).then((r) => r.text);
 }
 
 const askAll = (c, reader, list) => seatCall(c, reader,
@@ -177,6 +179,9 @@ function talkOf(c, talks, h, first, hold) {
       `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
       RULE_ASK}`),
+    act: newWords(talks, idOf(h, h.reader), undefined,
+      (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
+      (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`), c.save),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }

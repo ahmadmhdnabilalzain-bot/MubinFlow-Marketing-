@@ -55,10 +55,10 @@ test('the list lifts nothing: a held run stays held', () => {
 
 test('a scoped run needs its scope on the list', () => {
   withFiles(OPEN, [entry], () => {
-    assert.equal(withScope('pool-exam', () => judgingOpenHere()), false);
+    assert.equal(withScope('arabic-gate', () => judgingOpenHere()), false);
   });
-  withFiles(OPEN, [{ ...entry, order: undefined, scope: 'pool-exam' }],
-    () => assert.equal(withScope('pool-exam', () => judgingOpenHere()),
+  withFiles(OPEN, [{ ...entry, order: undefined, scope: 'arabic-gate' }],
+    () => assert.equal(withScope('arabic-gate', () => judgingOpenHere()),
       true));
 });
 
@@ -77,5 +77,5 @@ test('only the dry runs with a fake seat set the hold override', () => {
     && !/test|cases|kit/.test(f)).filter((f) =>
     /env(\.|\[['"])MF_JUDGING_HOLD_FILE(['"]\])?\s*=[^=]/.test(
       fs.readFileSync(`${root}${f}`, 'utf8')));
-  assert.deepEqual(sets.sort(), ['door-ab.mjs', 'pool-exam.mjs']);
+  assert.deepEqual(sets.sort(), []);
 });

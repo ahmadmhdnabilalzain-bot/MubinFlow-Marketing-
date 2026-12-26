@@ -295,13 +295,6 @@
     "// the shared rule was trimmed to fit: same two services, shorter ",
     "words"]
   ],
-  "tools/pool-ingest-generated.test.mjs": [
-   ["subset",
-    "/** A planted git root at its baseline, the catalogue given to 3 s",
-    "ervices. */"],
-   ["subset",
-    "test(\"a changed family catalogue is recorded with three services\","]
-  ],
   "tools/lib/socpack-4un.mjs": [
    ["subset",
     "// Social is two services (LEDGER 4uk, 4ul, 4um, 4un, 4uo): (1) co",
@@ -310,11 +303,6 @@
   "tools/lib/ledger-fixture.mjs": [
    ["subset",
     "// scope file, a knowledge map of two services and, as asked, the"]
-  ],
-  "tools/knowledge-pool.test.mjs": [
-   ["subset",
-    "test(\"a read-back carries the website rules; two services both\", (",
-    ") => {"]
   ],
   "tools/brief-coverage.test.mjs": [
    ["theirs","headline: 'Four services, one plan.',"],
@@ -1077,11 +1065,6 @@
     "\"proposal\": { \"never\": \"a price of ours ",
     "while none is set (5ca)\","]
   ],
-  "org/floor-guidelines.json": [
-   ["third",
-    "\"A newsletter sign-up is optional and si",
-    "ts in the footer, and\","]
-  ],
   "org/horizonx-catalogue/b.json": [
    ["third",
     "\"A creative-professional profile card in",
@@ -1789,11 +1772,6 @@
    ["sense",
     "/** One day as the roll-up reads it. */"]
   ],
-  "packages/marketing/tests/marketing/floor-guide.test.ts": [
-   ["sense",
-    "expect(s.sites.map((x) => x.id)).toConta",
-    "in(\"useformat.ai/podcasts\");"]
-  ],
   "packages/marketing/tests/marketing/services/billing.test.ts": [
    ["guard",
     "[{ id: uid(3), item: \"email-marketing\" }",
@@ -1808,37 +1786,6 @@
    ["guard",
     "const SIGNS = [\"billboard\", \"signboard\",",
     " \"banner\", \"stage\"];"]
-  ],
-  "packages/runner/tests/pack-scope.test.ts": [
-   ["guard",
-    "it(\"gives a website-only graphic designe",
-    "r no social or out-of-home pack\","],
-   ["guard",
-    "const hit = know.search(\"billboard bleed",
-    " and safe area for a mall \""],
-   ["guard",
-    "expect(hit).not.toMatch(/out-of-home\\/|p",
-    "latform-specs\\//);"],
-   ["guard",
-    "expect(know.filesHit().filter((f) => /^(",
-    "out-of-home|platform-specs)\\//"],
-   ["guard",
-    "{ path: \"out-of-home/SKILL.md\" })).text;"],
-   ["guard",
-    "{ query: \"digital billboard network spec",
-    " sheet\" });"],
-   ["guard",
-    "expect(said).not.toContain(\"`out-of-home",
-    "`\");"],
-   ["guard",
-    "expect(hits.filter((f) => /^(out-of-home",
-    "|platform-specs)\\//.test(f)))"],
-   ["guard",
-    "// 5di: the out-of-home pack left with i",
-    "ts service"],
-   ["guard",
-    "expect(a.packs.map((p) => p.id)).not.toC",
-    "ontain(\"out-of-home\");"]
   ],
   "packages/signup/tests/parts.test.ts": [
    ["guard",
@@ -4233,6 +4180,11 @@
     "(\"Print and signage\", \"Mon\", \"- AED 1,15",
     "0\", False),"]
   ],
+  "packages/site-workspace/starters/blender-products-starter/blen*": [
+   ["site",
+    "(\"Print and signage\", \"Mon\", \"- AED 1,15",
+    "0\", False),"]
+  ],
   "skills/web-library/open-3d-threejs-4.md": [
    ["data",
     "### Fluid billboards (https://github.com",
@@ -4362,11 +4314,6 @@
     ".map(([f]) => `${f}: wires WhatsApp mark",
     "eting (LEDGER 4ho)`);"]
   ],
-  "tools/lib/pool-map-seed.mjs": [
-   ["fault",
-    "[140, \"asking twice\"], [157, \"newsletter",
-    " popups\"], [159, \"404 pages\"],"]
-  ],
   "tools/lib/rival-gaps.mjs": [
    ["fixture",
     "* a newsletter of our own. A newsletter ",
@@ -4450,14 +4397,6 @@
    ["footage",
     "delete n.sheet.continuity; // the ugc st",
     "retch needs sheet B too"]
-  ],
-  "tools/pool-fix-role.test.mjs": [
-   ["fixture",
-    "['4so', /Outside talent \\(UGC, photograp",
-    "hers, shooters\\)/],"],
-   ["fixture",
-    "'Outside talent (UGC, photographers, sho",
-    "oters): book at their own',"]
   ],
   "tools/review-profile.test.mjs": [
    ["fixture",

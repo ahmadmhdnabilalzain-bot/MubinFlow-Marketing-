@@ -77,8 +77,8 @@ const READ_SIGNER = " Read the document in parts with `artifact_read`, in "
   + "read to the end of those parts: the host refuses it.";
 const READ_REVIEWER = " Read the document in parts with `artifact_read`: "
   + "the outline (no part), then the part `ledger` and the part "
-  + "`answers` where it has any, then every section your checklist "
-  + "names (part `sections`), each to its last page. A long part is "
+  + "`answers` where it has any, then every section under review "
+  + "(part `sections`), each to its last page. A long part is "
   + "paged by `cursor`. Do not review what you have not read: the host "
   + "refuses it.";
 

@@ -23,8 +23,8 @@ import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
 import { contactDue, contactStep, lineOf } from './contact-check.mjs';
-import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
-  POINTS_TASK, readPoints, readRanking, verdictOf }
+import { barDue, blindSet, combineDuels, compareTask, enough,
+  readRanking, verdictOf }
   from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
@@ -88,20 +88,16 @@ async function duel(ask, { name, set }) {
     by: ranked.model };
 }
 
-/** The entry of one comparison: a blind ranking against each reference,
- * then every point of the bar answered about our site alone. */
+/** The entry of one comparison: a blind ranking against each
+ * reference. */
 async function compare(ctx, got) {
   const ask = asker(ctx);
   const duels = [];
   for (const d of got.duels) duels.push(await duel(ask, d));
-  const checked = await ask({ channel: 'build-compare',
-    step: 'review', task: POINTS_TASK,
-    files: oursAlone(got.ours) });
-  const points = readPoints(checked.barAnswers, got.bar.points);
   return { version: got.rec.rec.version ?? got.rec.n,
     record: got.rec.stamp, build: { sha256: got.dir.sha256 },
-    row: got.bar.row.id, frames: got.duels[0].set.counts, points,
-    ...verdictOf(combineDuels(duels), 'ours', points), by: duels[0].by,
+    row: got.bar.row.id, frames: got.duels[0].set.counts,
+    ...verdictOf(combineDuels(duels), 'ours'), by: duels[0].by,
     at: uae(Date.now()) };
 }
 

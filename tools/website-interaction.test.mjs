@@ -4,68 +4,55 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { entries } from './lib/interaction-index.mjs';
 import { planFaults } from './lib/interaction-plan.mjs';
-import { deps, planOf, scratch, selectionOf }
+import { deps, planOf, scratch }
   from './lib/interaction-testkit.mjs';
 import { openingFor, withPlanCost } from './lib/interaction-build.mjs';
 import { interactionStep, needsInteraction, PLAN_DOC }
   from './lib/website-interaction.mjs';
 
-const list = entries();
-const open = selectionOf(list).open.map((x) => x.id);
-const faults = (p, own = null) => planFaults(p, { open, own }).join('; ');
+const faults = (p, own = null) => planFaults(p, { own }).join('; ');
 
-test('the whole step, free: each agent, its model and its guides',
+test('the whole step, free: each agent and its model',
   async (t) => {
   const { ctx, dir } = scratch(t);
-  const d = deps(list);
+  const d = deps();
   const got = await interactionStep(ctx, d);
   assert.equal(got.ok, true, got.message);
   assert.deepEqual(d.calls.map((c) => c.name),
-    ['intent', 'select', 'plan', 'review']);
+    ['intent', 'plan', 'review']);
   assert.deepEqual(d.calls.map((c) => c.model.split('-')[1]),
-    ['opus', 'sonnet', 'opus', 'opus']);
+    ['opus', 'opus', 'opus']);
   const rows = got.record.calls;
-  assert.ok(rows.find((r) => r.step.endsWith('-plan')).guides
-    .some((f) => f.endsWith('scene-craft-techniques.md')));
-  assert.equal(got.record.opened.length, 5);
-  assert.ok(got.record.opened.every((r) => r.chars > 200 && r.why));
-  for (const r of rows) {
-    t.diagnostic(`${r.step} ${r.model} task ${r.taskChars} guides ${
-      r.guideChars} ${r.guides.map((g) => path.basename(g)).join(' ')}`);
-  }
-  t.diagnostic(`index ${got.record.index.chars}; opened ${got.record.opened
-    .map((r) => `${r.id}:${r.chars}`).join(' ')}`);
   const doc = JSON.parse(fs.readFileSync(path.join(dir, PLAN_DOC), 'utf8'));
   assert.equal(doc.status, 'final');
-  const again = deps(list);
+  const again = deps();
   assert.equal((await interactionStep(ctx, again)).ok, true);
   assert.equal(again.calls.length, 0, 'a final plan is not bought twice');
 });
 
 test('planted: under 90 is adjusted and scored again', async (t) => {
-  const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
+  const d = deps({ review: (calls) => ({ score: calls.filter((c) =>
     c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
     where: 'press', rule: 'way back' }] }) });
   assert.equal((await interactionStep(scratch(t).ctx, d)).ok, true);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
+  assert.deepEqual(d.calls.map((c) => c.name).slice(2),
     ['review', 'adjust', 'review']);
 });
 
 test('planted: stays under 90: refused, to our team', async (t) => {
-  const d = deps(list, { review: () => ({ score: 70, adjustments: [{ what: 'x',
+  const d = deps({ review: () => ({ score: 70, adjustments: [{ what: 'x',
     where: 'y', rule: 'z' }] }) });
   const got = await interactionStep(scratch(t).ctx, d);
   assert.equal(got.ok, false);
   assert.match(got.message, /stays under 90/);
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3), ['review', 'adjust',
+  assert.deepEqual(d.calls.map((c) => c.name).slice(2), ['review', 'adjust',
     'review', 'adjust', 'review', 'rule', 'have', 'have']);
 });
 
 test('planted: the owner\'s hold keeps the plan from being final',
   async (t) => {
-    const got = await interactionStep(scratch(t).ctx, deps(list, {}, true));
+    const got = await interactionStep(scratch(t).ctx, deps({}, true));
     assert.equal(got.ok, false);
     assert.match(got.message, /review held \(4ts\)/);
   });
@@ -74,8 +61,6 @@ test('planted: two ideas, unknown source, no way back, no pointer', () => {
   const p = planOf();
   assert.match(faults({ ...p, ideas: p.ideas.slice(0, 2) }),
     /fewer than three/);
-  assert.match(faults({ ...p, ideas: p.ideas.map((i) => ({ ...i,
-    sources: ['study:nothing'] })) }), /names no source that was opened/);
   assert.match(faults({ ...p, behaviours: p.behaviours.filter((b) =>
     !['back', 'pointer'].includes(b.trigger)) }),
   /no behaviour for pointer; no behaviour for back/);
@@ -101,7 +86,7 @@ test('planted: a picture drawn by code is stopped by the reading',
     made.plan.rest = LIQUID;
     assert.equal(faults(made), '', 'no word stops a plan by itself (5br)');
     const read = [];
-    const d = deps(list, { plan: () => made, adjust: () => made,
+    const d = deps({ plan: () => made, adjust: () => made,
       review: () => ({ score: 40, adjustments: [{ what: 'code draws the '
         + 'ground', where: 'rest', rule: 'code never makes it' }] }) });
     const { ask } = d;
@@ -123,16 +108,6 @@ test('planted: the client asked for their own idea and lost it', () => {
   assert.match(faults(p, own), /it wins/);
 });
 
-test('planted: a selection with an id not in the index is refused',
-  async (t) => {
-    const bad = { open: [{ id: 'study:made-up', why: 'a long enough reason' }],
-      passed: [] };
-    const got = await interactionStep(scratch(t).ctx,
-      deps(list, { select: () => bad }));
-    assert.equal(got.ok, false);
-    assert.match(got.message, /not in the index/);
-  });
-
 test('only a live-3D site is planned, and a dry build calls nothing',
   async (t) => {
     const { ctx } = scratch(t);
@@ -146,7 +121,7 @@ test('the build gets the plan, the live-scene guides and the check',
   async (t) => {
     const { ctx } = scratch(t);
     let tried;
-    const got = await openingFor(ctx, { ...deps(list), interact: async (f, p) =>
+    const got = await openingFor(ctx, { ...deps(), interact: async (f, p) =>
       (tried = p.picked, ['interaction: a press that does nothing']) },
     ['page-layout']);
     assert.deepEqual(got.actions, ['page-layout', 'live-3d-scene',
@@ -161,7 +136,7 @@ test('the build gets the plan, the live-scene guides and the check',
 
 test('planted: a refused plan stops the build', async (t) => {
   const got = await openingFor(scratch(t).ctx,
-    deps(list, {}, true), ['page-layout']);
+    deps({}, true), ['page-layout']);
   assert.equal(got.refusal.ok, false);
 });
 
@@ -171,13 +146,13 @@ test('planted: the picked card and the intake reach the planner',
     const intake = path.join(dir, 'intake.json');
     fs.writeFileSync(intake, JSON.stringify({ business: 'Ghaf eyewear' }));
     ctx.order.intake = { file: intake };
-    const d = deps(list);
+    const d = deps();
     const tasks = [];
     const ask = d.ask;
     d.ask = (c) => (tasks.push(c.task), ask(c));
     await interactionStep(ctx, d);
-    assert.ok(tasks.length >= 3);
-    for (const task of tasks.slice(0, 3)) {
+    assert.ok(tasks.length >= 2);
+    for (const task of tasks.slice(0, 2)) {
       assert.match(task, /Frames made for your face/);
       assert.match(task, /Ghaf eyewear/);
     }
@@ -186,11 +161,11 @@ test('planted: the picked card and the intake reach the planner',
 test('planted: an answer that is not JSON is asked for again',
   async (t) => {
     let n = 0;
-    const d = deps(list);
+    const d = deps();
     const ask = d.ask;
-    d.ask = async (c) => (c.task.startsWith('Choose by meaning') && !n++
-      ? { text: 'I would open these.', costUsd: 0 } : ask(c));
+    d.ask = async (c) => (c.task.startsWith('Plan the live 3D') && !n++
+      ? { text: 'I would do this.', costUsd: 0 } : ask(c));
     const got = await interactionStep(scratch(t).ctx, d);
     assert.equal(got.ok, true, got.message);
-    assert.ok(got.record.calls.some((r) => r.step.endsWith('select-repair')));
+    assert.ok(got.record.calls.some((r) => r.step.endsWith('plan-repair')));
   });

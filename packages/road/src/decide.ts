@@ -12,7 +12,7 @@ export async function decide(w: World, d: { client: string;
   period: string }, session: string, waiting: readonly Waiting[],
 x: Record<string, unknown>) {
   const shim = { queue: w.services.queue, ports: w.ports,
-    plan: w.services.plan, switches: w.services.switches,
+    switches: w.services.switches,
     host: { capabilities: w.h.capabilities }, folder: "" };
   return enterOne(shim as never, d as never, { id: `road-${Date
     .now()}-${Math.random()}`, by: "owner", at: w.time.iso(), ...x } as

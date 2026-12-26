@@ -38,6 +38,7 @@ import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingYesOnOrder } from "./intake-chat-yes";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
@@ -194,8 +195,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (unfiled) return marketingRefuse("not-ready", unfiled);
       await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
+      const yes = { at, by: who.by ?? client, hash };
+      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
+        yes)) return marketingRefuse("store-failed", "your yes was not "
+        + "kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
-        briefYes: { order: st.order, at, by: who.by ?? client, hash },
+        briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
@@ -225,6 +230,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const { confirmedAt: _c, review: _r, signedRef: _s,
         briefYes: _y, ...rest } = st;
       const list = st.deliverables;
+      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
+        null)) return marketingRefuse("store-failed", "not reopened");
       return advance({ ...rest, status: "open", ready: false,
         ...(list ? { deliverables: { list: list.list,
           sha256: list.sha256 } } : {}),

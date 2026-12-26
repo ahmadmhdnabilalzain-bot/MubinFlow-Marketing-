@@ -1,20 +1,21 @@
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  FORMAT_NOTE, buildSystem, checkPremium, kitFiles, parseArgs,
-  premiumNote, premiumVerdict, reviewFile, systemText,
+  FORMAT_NOTE, buildSystem, checkPremium, parseArgs,
+  premiumNote, premiumVerdict, reviewFile,
   wrapLong,
 } from "./media-review.mjs";
 
 test("parseArgs reads media until the next flag", () => {
   const a = parseArgs(["--role", "creative-director", "--task", "t.md",
-    "--frameworks", "a.md,b.md", "--media", "x.jpg", "y.png",
+    "--media", "x.jpg", "y.png",
     "--out", "o.md", "--maker", "film-editor"]);
   assert.deepEqual(a.media, ["x.jpg", "y.png"]);
-  assert.deepEqual(a.frameworks, ["a.md", "b.md"]);
   assert.equal(a.out, "o.md");
 });
 
@@ -23,14 +24,13 @@ test("parseArgs refuses a missing or unknown argument", () => {
   assert.throws(() => parseArgs(["--zap"]), /unknown argument/);
 });
 
-test("systemText joins the pack and the named frameworks", () => {
-  const t = systemText("creative-director", ["critique-method.md"]);
-  assert.match(t, /Creative Director/);
-  assert.match(t, /# Framework: critique-method\.md/);
-  assert.throws(() => systemText("creative-director", ["nope.md"]),
-    /framework not found/);
-  assert.throws(() => systemText("no-such-role", []), /no pack/);
-});
+test("5dt: the system text is the seat's agent file and no pack page",
+  () => {
+    const { text, sent } = buildSystem("creative-director");
+    assert.match(text, /Creative Director/);
+    assert.deepEqual(sent, ["agents/creative-director/agent.md"]);
+    assert.throws(() => buildSystem("no-such-role"), /no agent file/);
+  });
 
 test("parseArgs reads --kit and --business", () => {
   const a = parseArgs(["--role", "creative-director", "--task", "t.md",
@@ -40,55 +40,16 @@ test("parseArgs reads --kit and --business", () => {
   assert.equal(a.business, "b.md");
 });
 
-test("every kit in the pack lists files that exist", () => {
-  for (const k of ["route", "picture", "render", "film", "sound", "web"]) {
-    const { sent } = buildSystem("creative-director", { kit: k });
-    assert.ok(sent.length > 5, k);
-    assert.equal(sent[0], "skills/creative-director/SKILL.md");
-    assert.equal(new Set(sent).size, sent.length, `${k}: no repeats`);
-  }
-});
-
-test("a kit sends its files, the business read second", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
+test("the business read follows the seat's own text", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "biz-"));
   const biz = path.join(dir, "business.md");
   fs.writeFileSync(biz, "Category: invented test case\n");
-  const { text, sent } = buildSystem("creative-director",
-    { kit: "picture", business: biz, frameworks: ["critique-method.md"] });
-  const root = path.resolve(import.meta.dirname, "..");
-  assert.equal(sent[1], path.relative(root, biz));
-  assert.match(text, /# Business read: /);
+  const { text, sent } = buildSystem("creative-director", { business: biz });
+  assert.equal(sent.length, 2);
+  assert.match(text, /# Business read\n\n/);
   assert.match(text, /invented test case/);
-  assert.match(text, /# File: skills\/taste\/great-visual\.md/);
-  assert.equal(sent.filter((f) => f.endsWith("critique-method.md"))
-    .length, 1, "a file named twice is sent once");
-});
-
-test("an unknown kit, a missing business read: refused", () => {
-  assert.throws(() => kitFiles("creative-director", "nope"),
-    /unknown kit nope \(known: route, picture/);
   assert.throws(() => buildSystem("creative-director",
-    { kit: "picture", business: "/no/such/read.md" }),
-  /business read not found/);
-  assert.throws(() => kitFiles("no-such-role", "picture"),
-    /no review kits/);
-});
-
-test("a kit that names a missing file is refused", () => {
-  // a temporary root: a pack made in the repository would be read by
-  // other tests that walk skills/ at the same time
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
-  const pack = path.join(root, "skills", "zz-kit-test");
-  fs.mkdirSync(pack, { recursive: true });
-  try {
-    fs.writeFileSync(path.join(pack, "SKILL.md"), "# T\n");
-    fs.writeFileSync(path.join(pack, "review-kits.md"),
-      "## bad\n\n- zz-kit-test/gone.md\n");
-    assert.throws(() => buildSystem("zz-kit-test", { kit: "bad", root }),
-      /kit file missing: zz-kit-test\/gone\.md/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
+    { business: "/no/such/read.md" }), /business read not found/);
 });
 
 test("wrapLong breaks at spaces and loses no word", () => {
@@ -151,4 +112,11 @@ test("a not-premium verdict, or none, returns the work", () => {
   assert.equal(gap.returned, true);
   assert.deepEqual(gap.verdicts[1], ["two.png", "missing"]);
   assert.equal(premiumVerdict("It is lovely.", work).returned, true);
+});
+
+// cd-judge and the image-effects beat load it too
+test("the tool loads under plain node, with no loader", () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL(
+    "./media-review.mjs", import.meta.url))], { encoding: "utf8" });
+  assert.match(r.stderr, /--role is required/);
 });

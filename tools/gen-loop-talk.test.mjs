@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { roleWords } from './lib/role-words.mjs';
 import { generate } from './lib/gen-loop.mjs';
 import { recordProblems } from './lib/gen-loop-record.mjs';
 import { usageContext } from './lib/usage.mjs';
@@ -53,9 +54,7 @@ test('the ruling comes from the manager, with its own instructions',
     const call = seen.find((c) => c.step === 'rule');
     assert.equal(call.role, 'managing-director');
     assert.match(call.task, /you are managing-director/);
-    const own = fs.readFileSync(new URL(
-      '../skills/managing-director/SKILL.md', import.meta.url), 'utf8');
-    assert.ok(call.task.includes(own.slice(-200)));
+    assert.ok(call.task.includes(roleWords('managing-director')));
   });
 
 test('each side is shown the mended text with the ruling', async () => {
@@ -77,7 +76,9 @@ test('a ruling the maker refuses delivers nothing', async () => {
 
 test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
-  assert.equal(saved.length, talk.turns.length - 1);
+  // one a move after the opening, and one before each side is asked to
+  // confirm the ruling: the asking is on file before it is made
+  assert.equal(saved.length, talk.turns.length - 1 + 2);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
 });
 

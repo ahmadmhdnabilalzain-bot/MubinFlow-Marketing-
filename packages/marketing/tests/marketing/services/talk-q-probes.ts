@@ -10,7 +10,8 @@ import { adsPreviewOver }
 import { ADS_TALKS } from "../../../../worker-service/src/ads-talk";
 import { C as ADS_CLIENT, ORDER, rig as adsRig, START }
   from "../../../../worker-service/tests/ads-kit";
-import { yesSigner } from "../../../../worker-service/tests/ads-sign-kit";
+import { yesSigner }
+  from "../../../../worker-service/tests/ads-sign-kit";
 import { scriptedWith, verdicts, YES } from "./intake-chat-kit";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { answer, close, talkOf } from "./talk-kit";

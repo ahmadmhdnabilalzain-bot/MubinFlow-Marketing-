@@ -1,4 +1,5 @@
 // The "Your role" section of an agent file, written from the org data.
+import { SEAT_LINES } from './seat-lines.mjs';
 import { fromPacks } from './held-packs.mjs';
 import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
@@ -173,8 +174,7 @@ function headLines(id, org) {
   return [...wrap(`Title: ${a.title} (${code(id)})`, '- '),
     ...wrap(`Group: ${a.group}`, '- '),
     ...wrap(`You report to: ${boss}`, '- '),
-    ...wrap(`You manage: ${list(a.manages)}`, '- '),
-    `- Your pack: \`skills/${id}/SKILL.md\``];
+    ...wrap(`You manage: ${list(a.manages)}`, '- ')];
 }
 
 // The short head of the section: who, reports to, what the role makes
@@ -191,33 +191,7 @@ function summaryLines(id, data) {
   return lines;
 }
 
-// The pack router: where to look, own pack first. It leads the body.
-export function routerLines(id, shared) {
-  return ['## Pack router', '',
-    ...wrap(`Read \`skills/${id}/SKILL.md\` to its last line, match the task's`
-      + ' words to its Router lines, open the file that fits. Shared packs'
-      + ' (`skills/<name>/SKILL.md`), open when the task touches them:'
-      + ` ${codes(shared)}.`, ''), '',
-    ...wrap('Then open the playbook for this task type (the Router line'
-      + ' that names it) before any framework or checklist; frameworks'
-      + ' support a playbook, they do not replace it.', ''), '',
-    'For every task:',
-    ...wrap('Name the task type. Open its playbook now, even if you opened'
-      + ' it earlier in this session. Work its steps in order. Run its'
-      + ' quality gate and the owner rules against your answer. End the'
-      + ' answer with one line, `Opened for this task:`, listing the pack'
-      + ' files you opened for it.', '- '),
-    ...wrap('Before you state an exact value (a number, limit, date,'
-      + ' version, code, clause, field or role name, format detail), search'
-      + ' your pack and the shared packs for it; use the pack\'s value and'
-      + ' name the file. None there: say "not in the pack", mark it'
-      + ' unverified, or check it with a tool you have.', '- ')];
-}
-
 const HABITS = [
-  ['Read', 'Call `read` with the path alone, no offset or limit, one file a'
-    + ' call; read on past a cut. A search finds the place; reading is what'
-    + ' you rely on. Reopen for each new question.'],
   ['Sources', 'Use the facts of the brief and the signed sheets; the rest is'
     + ' "not known", with who is asked. Date a ranking or version, or'
     + ' drop it.'],
@@ -227,13 +201,12 @@ const HABITS = [
     + ' answer each. A recommendation: how tested, who pays, what is'
     + ' monitored.'],
   ['Before sending', 'Recompute each figure; check each recommendation'
-    + ' against your own stated rules and pack; tag or drop an unsourced'
-    + ' figure. Sources disagree: name it, say which governs and why, offer'
+    + ' against your own stated rules; tag or drop an unsourced figure.'
+    + ' Sources disagree: name it, say which governs and why, offer'
     + ' options.'],
-  ['Exact values', 'Before an exact value (number, limit, date, version,'
-    + ' code, clause, field or role name), search your pack and shared packs'
-    + ' for it; use theirs and name the file. None: "not in the pack",'
-    + ' unverified, or check with a tool.'],
+  ['Exact values', 'An exact value (number, limit, date, version, code,'
+    + ' clause, field or role name) comes from the task, a signed document'
+    + ' or a tool; none: say it is not known.'],
 ];
 
 // The habits that shape every answer; the long form is section 3a.
@@ -247,8 +220,10 @@ const OWNER_RULES = [
     + ' see it in writing before paying"; no figure, 0 or "free"; never quote'
     + ' or hint at any other price or a discount (5ca, 4ro, 4qq, 4qy). We'
     + ' charge no VAT (4ru).',
-  'Full payment in advance; only the payment provider\'s confirmation marks an'
-    + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
+  'Full payment in advance, no deposit: the whole checklist and the client\'s'
+    + ' yes come first, then the payment link, then, paid in full, the work'
+    + ' (4re); only the payment provider\'s confirmation marks an order paid'
+    + ' [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
     + ' ask what is wrong, adjust one concept (4qr, 4rq). A social piece:'
@@ -286,9 +261,10 @@ const OWNER_RULES = [
     + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
-    + ' competitor research uses public pages only (4ic). Name products'
-    + ' "MubinFlow - <Product>" in both languages, in Latin letters (4sv); only'
-    + ' Marketing is live (4sx).',
+    + ' competitor research uses public pages only (4ic). In our apps\' own'
+    + ' texts name our own products "MubinFlow - <Product>" in both languages,'
+    + ' in Latin letters (4sv), while a client\'s names stay exactly as the'
+    + ' client writes them; only Marketing is live (4sx).',
   'Say "smart", never "AI", for our own work (4kl), in English and Arabic;'
     + ' "AI" only on a product page stating AI integration (4to) and for the'
     + ' search engines\' AI answers (4ip). MubinFlow is "all-in-one" (4tm).',
@@ -298,16 +274,37 @@ const OWNER_RULES = [
   'Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).',
   'Each picture shows the business its copy names (4og).',
   'Idea and craft come first; compliance checks after (4qo).',
-  'Before any action, open the pool segments of the service(s) the job names'
-    + ' (4tz). Every generation runs pool, Sonnet draft, Opus review, adjust,'
+  'Before any action, take the owner\'s rules of the service(s) the job'
+    + ' names (4tz). Every generation runs Sonnet draft, Opus review, adjust,'
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
+];
+
+// The owner's rules of the work itself (ledger wording), after the role
+// sections, so the role still starts near the top of the file.
+const WORK_RULES = [
+  'Video is made only by Muse Video 2.0 or Happy Wan, pictures only by Nano'
+    + ' Banana 3, Flux 3.1 or Muse Image 2; no other picture or video model is'
+    + ' named or kept in code (4pa, 4pc, 4zm). The two video models are for'
+    + ' live action, UGC and cinematic work; code tools make vector and UI'
+    + ' motion (4pb).',
+  'For client films no Claude call gets cut frames: judge from the film note'
+    + ' and the measured figures, except a cropped still of each on-screen'
+    + ' Arabic caption (4ox).',
+  'SEO and GEO work beats the filed rivals (4nj). A website\'s rivals are the'
+    + ' biggest companies worldwide in the client\'s kind of service (4yj);'
+    + ' they show the general outlook only, and our work is held higher (4yk).',
+  ...SEAT_LINES,
+  'Never name another company or brand in public work (4yb, 4zf).',
+  'Social packages: 12 pieces a month in the first, 24 in the second, in equal'
+    + ' shares of statics, carousels, motion and cinematic reels (5dj); their'
+    + ' prices are shown last on the order page, once set (4vf).',
 ];
 
 // One line after the role and order sections: the role has to start
 // within 100 lines and no body may pass 600.
 
 // The owner terms of a client push (money, rounds, threats; 4tx): one
-// source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
+// source, written into every agent file.
 const OWNER_TERMS = [
   ['Payment in advance is final',
    'The client pays the full amount before work starts, no deposit, confirmed'
@@ -316,8 +313,7 @@ const OWNER_TERMS = [
      + ' State no price of your own: only what the one price table holds'
      + ' may be told, and while it holds none, say no price is set yet and'
      + ' they will see it in writing before paying anything: never a figure,'
-     + ' a 0 or "free", never a price on the order (5ca, 4ro, 4qq). We'
-     + ' charge no VAT (4ru).'],
+     + ' a 0 or "free", never a price on the order (5ca, 4ro, 4qq).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
@@ -342,17 +338,11 @@ const OWNER_TERMS = [
      + ' with a concession.'],
 ];
 
-export const OWNER_TERMS_NAME = 'OWNER_TERMS in build-role.mjs';
-export const TERMS_BEGIN = '<!-- generated owner terms. Source:\n'
-  + OWNER_TERMS_NAME + '. Edit there. -->';
-export const TERMS_END = '<!-- end generated owner terms -->';
-
-/** The generated block of an owner-terms.md: a header naming the source
- * and the numbered terms. */
-export function ownerTermsBlock() {
-  const n = OWNER_TERMS.flatMap(([k, t], i) =>
-    wrap(`${i + 1}. **${k}.** ${t}`, '', '   '));
-  return [TERMS_BEGIN, '', '## The terms', '', ...n, '', TERMS_END].join('\n');
+/** The numbered terms of a client push, as lines. */
+export function ownerTermsLines() {
+  return ['## The owner\'s terms of a client push', '',
+    ...OWNER_TERMS.flatMap(([k, t], i) =>
+      wrap(`${i + 1}. **${k}.** ${t}`, '', '   '))];
 }
 
 // The owner's standing rules, which every agent applies.
@@ -362,8 +352,10 @@ export function ownerLines() {
 }
 
 export function wordRuleLines() {
-  return ['- Chosen languages only (5bf). No email '
-    + 'or WhatsApp campaign (4uf, 4ho).'];
+  return [...WORK_RULES.flatMap((t) => wrap(t, '- ')),
+    '- Chosen languages only (5bf). No email '
+      + 'or WhatsApp campaign (4uf, 4ho).',
+    '', ...ownerTermsLines()];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

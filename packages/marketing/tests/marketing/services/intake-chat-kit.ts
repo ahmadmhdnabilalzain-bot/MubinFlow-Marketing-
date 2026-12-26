@@ -34,6 +34,14 @@ export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);
 }
 
+/** As the real agent does: the actions are filed with their line. */
+const filing = <T extends { floor?: { field: string }[] | undefined }>(
+  t: T): T & { actions?: unknown } =>
+  !("actions" in t) && t.floor?.some((f) => f.field === "action")
+    ? { ...t, actions: ACTIONS } : t;
+export const ACTIONS = [{ action: "Order a cake",
+  target: "WhatsApp 0501234567" }];
+
 /** As `scripted`; with `first` false the scripts are given as they are. */
 export function scriptedWith(first: boolean, ...steps: Script[]) {
   const seen: MarketingIntakeAgentInput[] = [];
@@ -45,8 +53,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const t = withPositioning(s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
-    const n2 = t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t;
+    const n2 = filing(t.ready && !i.state.needs && t.needs === undefined
+      ? { ...t, needs: NEEDS } : t);
     return first && spoke && i.state.sector === undefined
       && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
   };

@@ -6,7 +6,6 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { forCall } from './lib/actions.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
@@ -171,11 +170,6 @@ test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
   // the take's blocking clip is billed too; worst: two takes a framing
   assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 25.32 });
-});
-
-test('film-prepare opens the film method', () => {
-  const got = forCall({ declared: ['film-prepare'] });
-  assert.match(got.block, /film-method/);
 });
 
 test('a blocking scene is boxes and a camera move, a pose a frame', () => {

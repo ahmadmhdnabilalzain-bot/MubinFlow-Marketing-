@@ -1,3 +1,4 @@
+import path from 'node:path';
 // Card fidelity (pool upgrade unit 6): a card that drops a rule clause
 // of its ledger entry is found, by code, with no model call.
 import test from "node:test";
@@ -6,7 +7,7 @@ import { clausesOf, keeps, ruleText, repoDrops, fidelityFaults,
   droppedClauses, fingerprint } from "./lib/card-fidelity.mjs";
 import { ledgerRows } from "./lib/ledger-digest.mjs";
 import { fixtureRoot } from "./lib/ledger-fixture.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 const LEDGER = `# Project Ledger
 

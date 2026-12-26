@@ -74,7 +74,7 @@ function director(ctx, f, order, base, { name = 'page-review',
     fs.writeFileSync(path.join(dir, `${name}.md`), reviewFile({
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
-    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+    r.costUsd.toFixed(4)));
     put(kept, { of, text: r.text });
     return r.text;
   };

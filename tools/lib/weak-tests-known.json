@@ -381,19 +381,6 @@
   "every:d9c036e6be",
   "loop-only:4c5462a3e8"
  ],
- "packages/marketing/tests/marketing/floor-guide-pre.test.ts": [
-  "loop-only:eb6f83ce91",
-  "loop-only:98648cf0fe"
- ],
- "packages/marketing/tests/marketing/floor-guide-read.test.ts": [
-  "loop-only:0bc62a7e0b"
- ],
- "packages/marketing/tests/marketing/floor-guide-use.test.ts": [
-  "every:c24afc3476"
- ],
- "packages/marketing/tests/marketing/floor-guide.test.ts": [
-  "loop-only:b1e07d6a7e"
- ],
  "packages/marketing/tests/marketing/floor-judge.test.ts": [
   "every:51d89cc521"
  ],
@@ -610,11 +597,7 @@
  "packages/road/tests/road.test.ts": [
   "no-assertion:cb763c0833"
  ],
- "packages/runner/tests/council-floor.test.ts": [
-  "loop-only:ed79b7bb4c"
- ],
  "packages/runner/tests/council-members.test.ts": [
-  "every:adb9071a9a",
   "loop-only:115c0cbe8f"
  ],
  "packages/runner/tests/social-agents.test.ts": [
@@ -983,6 +966,9 @@
  "skills/ppc-specialist/scripts/check-meta-build.test.mjs": [
   "loop-only:9b4aa46855"
  ],
+ "tools/gates/check-meta-build.test.mjs": [
+  "loop-only:9b4aa46855"
+ ],
  "skills/web-developer/scripts/review-starter-form.test.mjs": [
   "source-search:355d184cff"
  ],
@@ -1004,9 +990,6 @@
  "tools/action-steps.test.mjs": [
   "source-search:144cd35d10",
   "source-search:c9c3e0ae8b"
- ],
- "tools/actions-sites.test.mjs": [
-  "loop-only:7fa27cbfbf"
  ],
  "tools/app-look-apply.test.mjs": [
   "every:aab3363cf9"
@@ -1110,9 +1093,6 @@
  "tools/domain-connect.test.mjs": [
   "source-search:871c73a10a"
  ],
- "tools/door-split.test.mjs": [
-  "loop-only:9ebee640af"
- ],
  "tools/element-library.test.mjs": [
   "loop-only:ce51ab1576"
  ],
@@ -1121,7 +1101,6 @@
  ],
  "tools/flow-map.test.mjs": [
   "loop-only:a57f4bdd28",
-  "loop-only:7b2841059a",
   "every:8da51c7ae8"
  ],
  "tools/hand-edit.test.mjs": [
@@ -1153,13 +1132,7 @@
  ],
  "tools/judging-service.test.mjs": [
   "loop-only:9078a04fcb",
-  "source-search:156051166e"
- ],
- "tools/knowledge-pool.test.mjs": [
-  "every:00bafc2a66",
-  "loop-only:b9c5ecb907",
-  "every:b9c5ecb907",
-  "loop-only:80818de716"
+  "source-search:4c95982072"
  ],
  "tools/landed-arabic-editor.test.mjs": [
   "loop-only:a33c3cc9ef"
@@ -1253,9 +1226,6 @@
  "tools/logo-kit.test.mjs": [
   "every:f503f25d72"
  ],
- "tools/model-door.test.mjs": [
-  "loop-only:63cbd230c9"
- ],
  "tools/motion-notes-path.test.mjs": [
   "source-search:f7ca1e64e2"
  ],
@@ -1278,21 +1248,6 @@
  "tools/pack-services.test.mjs": [
   "loop-only:98c33a28c1"
  ],
- "tools/pool-audit-full.test.mjs": [
-  "loop-only:b3d64b9864"
- ],
- "tools/pool-ingest.test.mjs": [
-  "every:793acb5702"
- ],
- "tools/pool-map-3b.test.mjs": [
-  "every:80e026fa05"
- ],
- "tools/pool-report.test.mjs": [
-  "every:8a1f545371"
- ],
- "tools/pool-retrieve.test.mjs": [
-  "every:36fb83d7bb"
- ],
  "tools/practical-tests.test.mjs": [
   "loop-only:35f4d35c54"
  ],
@@ -1301,15 +1256,6 @@
  ],
  "tools/reference-consumers.test.mjs": [
   "loop-only:5830e7f03f"
- ],
- "tools/retrieval-loop.test.mjs": [
-  "source-search:452238d451"
- ],
- "tools/retrieval-rerank.test.mjs": [
-  "loop-only:36f05e8252"
- ],
- "tools/retrieval.test.mjs": [
-  "loop-only:df119c9c30"
  ],
  "tools/review-arabic-gate.test.mjs": [
   "loop-only:bd96b5a82b"
@@ -1320,11 +1266,6 @@
  ],
  "tools/review-expand.test.mjs": [
   "every:7cefad943f"
- ],
- "tools/review-fixes.test.mjs": [
-  "every:b8e4a787a0",
-  "every:f6796ed17b",
-  "every:19d5371dbe"
  ],
  "tools/review-image-branches.test.mjs": [
   "loop-only:3352b253c9"
@@ -1420,9 +1361,6 @@
  "tools/social-cover.test.mjs": [
   "every:edda86ba88"
  ],
- "tools/sound-craft-plan.test.mjs": [
-  "loop-only:cabd4f0e4e"
- ],
  "tools/sound-library.test.mjs": [
   "loop-only:0996a58cbe",
   "loop-only:a649f1c7d5",
@@ -1455,9 +1393,6 @@
  "tools/vitest-config.test.mjs": [
   "source-search:68f934b819"
  ],
- "tools/w-door-batch.test.mjs": [
-  "loop-only:47477e6863"
- ],
  "tools/web-assemble-fx.test.mjs": [
   "every:bd0088e859"
  ],
@@ -1466,9 +1401,6 @@
  ],
  "tools/web-corner-controls.test.mjs": [
   "source-search:7863856249"
- ],
- "tools/web-guide.test.mjs": [
-  "source-search:ad6049bef6"
  ],
  "tools/web-orders.test.mjs": [
   "loop-only:d5326f69df"

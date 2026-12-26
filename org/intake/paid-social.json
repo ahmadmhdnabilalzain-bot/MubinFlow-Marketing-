@@ -21,8 +21,8 @@
     {
      "id": "offer",
      "en": [
-      "In one plain sentence, what do you sell and who is your",
-      "ideal buyer?"
+      "Tell me fully what you sell: each thing you offer, who it is",
+      "for, what it costs or the range, and what sets you apart."
      ]
     },
     {
@@ -43,7 +43,7 @@
      "id": "buyer",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
-      "and who decides? A few words or a voice note is enough."
+      "and who decides? Tell me all you can; a voice note is fine."
      ]
     },
     {

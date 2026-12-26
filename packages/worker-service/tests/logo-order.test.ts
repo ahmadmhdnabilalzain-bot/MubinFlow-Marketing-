@@ -22,9 +22,9 @@ describe("the logo order's ladder", () => {
   it("makes the routes only after payment (4rp)", () => {
     expect(logoState(base, T0).ahead).toContain("routes");
     expect(logoState(base, T0).step).not.toBe("routes");
-    // paid: the brief first, then the client's yes, then the designs
+    // paid: the brief is written, then the designs; no second yes (5dw)
     expect(logoState(paid, T0).step).toBe("brief");
-    expect(logoState(signed.slice(0, -1), T0).step).toBe("brief-approval");
+    expect(logoState(signed.slice(0, -1), T0).step).toBe("routes");
     expect(logoState(signed, T0).step).toBe("routes");
   });
   it("waits for the pick, then for its five minutes, then makes the kit",

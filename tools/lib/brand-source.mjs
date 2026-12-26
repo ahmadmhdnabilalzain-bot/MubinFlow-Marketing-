@@ -217,10 +217,10 @@ function afterCouncil(order, readDoc) {
 }
 
 /** What the website job does next: the intake and the brand first (the
- * logo job, a linked order, when there is no brand), then the floor
- * guidelines and the council, then the concepts and the director's
+ * logo job, a linked order, when there is no
+ * brand), then the council, then the concepts and the director's
  * approval, then the picture steps. It reads what the order records. */
-export function nextStep(order, floorReady = true, readDoc) {
+export function nextStep(order, readDoc) {
   const s = order?.brand;
   if (!s) return { step: 'intake', why: 'the brand source is not recorded' };
   if (s.kind === 'none' && !brandKept(order)) {
@@ -229,10 +229,5 @@ export function nextStep(order, floorReady = true, readDoc) {
   }
   if (onCardPath(order)) return cardNext(order);
   if (made(order, 'council-record')) return afterCouncil(order, readDoc);
-  if (!floorReady) {
-    return { step: 'floor-guidelines', command: 'node '
-      + 'tools/floor-guidelines.mjs', why: 'the makers work from the '
-      + 'floor guidelines (LEDGER 4mj): the council comes after them' };
-  }
   return { step: 'council-record', why: 'the brand is settled' };
 }

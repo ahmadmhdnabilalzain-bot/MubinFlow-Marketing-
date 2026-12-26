@@ -34,7 +34,7 @@ test('5aw: the film music prompt is written and judged', async () => {
     fs.mkdirSync(at, { recursive: true });
     fs.appendFileSync(path.join(at, 'usage.jsonl'), `${JSON.stringify({
       outcome: 'ok', delivered: true, step: `social-film-${c.step}`,
-      pool: { segments: [{ id: 'x' }] }, callId: `call-${c.step}` })}\n`);
+      rules: { version: 'r1' }, callId: `call-${c.step}` })}\n`);
     return seat(c);
   };
   try {

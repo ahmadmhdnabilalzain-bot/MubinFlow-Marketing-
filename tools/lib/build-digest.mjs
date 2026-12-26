@@ -61,16 +61,10 @@ const POINTS = [
 ];
 
 export function digestLines() {
-  return ['## Protocol digest', '',
-    ...wrap('The whole protocol is in `protocol/operating-protocol.md`'
-      + ' (read it with `read`; section numbers below point into it). It'
-      + ' binds every role; where your pack is stricter, follow your'
-      + ' pack.', ''),
-    '', ...POINTS.flatMap((p) => wrap(p, '- '))];
+  return ['## Protocol digest', '', ...POINTS.flatMap((p) => wrap(p, '- '))];
 }
 
-// The part of the protocol a run carries in its prompt: the rest is
-// in "Protocol digest" above and in the packs, found by search.
+// The short protocol every run carries in its prompt.
 const CORE = [
   'You work only through your tools; you cannot run commands or write'
   + ' files. Anything outward goes through `release_request`; a person'
@@ -87,16 +81,13 @@ const CORE = [
   'Only the account manager speaks to the client; one client\'s facts'
   + ' never appear in another\'s work.',
   'Before you state an exact value (a number, limit, date, name, rule),'
-  + ' call `knowledge_search` for it, `read` the file it names and cite'
-  + ' that file. Not in your skills: say "not in the pack".',
+  + ' take it from the task, a signed document or a tool; none: say it is'
+  + ' not known.',
 ];
 
 /** The short operating protocol of the prompt. */
 export function coreLines() {
-  return ['## Core protocol', '',
-    ...wrap('The full digest and the owner rules are in your role file,'
-      + ' `my-role/role.md`; search it like a skill.', ''),
-    '', ...CORE.flatMap((p) => wrap(p, '- '))];
+  return ['## Core protocol', '', ...CORE.flatMap((p) => wrap(p, '- '))];
 }
 
 // The rules that never bend, as short as they can be said.

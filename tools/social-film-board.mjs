@@ -8,7 +8,8 @@ import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureReferences } from './lib/ensure-references.mjs';
-import { citeFigures, reviseScript, scriptHolds, settleScript,
+import { scriptHolds, settleScript } from './lib/social-film-talk.mjs';
+import { citeFigures, reviseScript,
   writeFilmScript } from './lib/social-film-script.mjs';
 import { filmPage } from './lib/film-board-page.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
@@ -149,8 +150,7 @@ async function page() {
  * check runs under this order, so the judging hold is asked, not passed
  * by: it opens only for an order the owner lifted. */
 export async function main() {
-  await metered('draft', 'copywriter', () => ensureReferences({
-    pack: ['copywriter', 'creative-director', 'generation-specialist'] }));
+  await metered('draft', 'copywriter', () => ensureReferences({}));
   if (verb === 'board') await board(rest.length && rest.map(Number));
   else if (verb === 'page') await page();
   else await writeScript(verb);

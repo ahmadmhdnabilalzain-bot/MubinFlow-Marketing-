@@ -2,11 +2,10 @@
 // every automatic reply and tells the client what the crisis playbook
 // now does; only the client's own signed-in act lifts it, silence never
 // does. The ad doors are recorded stand-ins (4uo); nothing is real.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   adsCrisisJobs, crisisReplyGate, crisisSpendGate, guardReplies,
-  guardSpend, PLAYBOOK, recordedNegative,
+  guardSpend, recordedNegative,
 } from "../src/ads-crisis";
 import type { AdsInbound, AdsPlatform } from "../src/ads-ports";
 import { BASE, crisis, KEY, say, type Crisis } from "./ads-crisis-kit";
@@ -57,22 +56,16 @@ describe("a spike in negative comments", () => {
     expect((await spend(C, ORDER, "launch")).ok).toBe(false);
   });
 
-  it("alerts with the pool's crisis playbook, in its steps", async () => {
+  it("alerts with the crisis steps, and logs them", async () => {
     const r = await crisis();
     r.t.inbox = storm(40, 30);
     await r.watch(at(30));
-    const book = readFileSync(new URL(`../../../${PLAYBOOK}`,
-      import.meta.url), "utf8");
-    expect(book).toContain("Safe-stop your own automatic replies");
-    expect(book).toContain("Never hide criticism by keyword");
-    expect(book).toContain("a person has\n   released it");
     const [m] = await ALERT(r);
     for (const w of ["one calm voice", "never hidden", "saved with its times",
       "Nothing restarts by itself", "Silence never restarts"]) {
       expect(m!.en).toContain(w);
     }
     const log = (await r.state())!.log.map((l) => l.what);
-    expect(log.some((l) => l.includes(PLAYBOOK))).toBe(true);
     expect(log.some((l) => l.startsWith("paused meta"))).toBe(true);
   });
 

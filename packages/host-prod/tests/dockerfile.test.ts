@@ -140,7 +140,7 @@ describe("production Dockerfile, pinned and unprivileged", () => {
       .toBeLessThan(body.indexOf("apt-get install"));
   });
   it("installs every venv under its full list of versions", () => {
-    for (const f of ["rerank-constraints.txt", "media-constraints.txt"]) {
+    for (const f of ["media-constraints.txt"]) {
       expect(body).toContain(f);
       const list = pins(`packages/host-prod/deploy/${f}`);
       expect(list.size).toBeGreaterThan(10);
@@ -191,7 +191,6 @@ describe("GPU studio Dockerfile", () => {
     .map((n) => `tools/${n.trim().split(/[. ]/)[0]}.py`)
     .filter((f) => existsSync(new URL(f, root)));
   it("copies every local module its tools scripts import", () => {
-    expect(copied).toContain("tools/rerank.py");
     // each copied file is checked, so imports of imports are too
     const missing = copied.flatMap(localImports)
       .filter((f) => !copied.includes(f));

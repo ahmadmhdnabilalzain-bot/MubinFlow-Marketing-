@@ -2,6 +2,7 @@
 // 4lu), and both answers the client can give, through the real chat and
 // the real payment door.
 import { marketingOrderAsk } from "@payroll/marketing/marketing";
+import { marketingChatKey } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { chatRig, CLIENT } from
   "../../marketing/tests/marketing/services/intake-chat-kit";
@@ -57,5 +58,26 @@ describe("the client's two answers", () => {
       .toContain("If not, we design it first");
     await rig.chat.reply(CLIENT, "here is my logo file");
     expect(await door()).toBeUndefined();
+  }, 60_000);
+});
+
+describe("a website whose chat records no brand", () => {
+  it("stays shut: paid, it would stop on a logo approval", async () => {
+    const rig = await chatRig([() => ({ say: "Hi" }),
+      () => ({ say: "Thank you.", brandSource: { kind: "none" },
+        floor: [{ field: "site", value: "none" },
+          { field: "logoFiles", value: "a friend drew something" }] })
+    ] as never);
+    await rig.chat.start({ client: CLIENT, order: "o-1",
+      service: "website" });
+    await rig.chat.reply(CLIENT, "a friend drew something, no website");
+    const st = await rig.r.ports.store.get(CLIENT, "intake-chat",
+      marketingChatKey(CLIENT, "website"));
+    expect(st.ok && st.record.brandSource?.kind).toBe("none");
+    expect(await checkoutHolds(rig.r.ports.store, undefined)
+      .readyToPay(CLIENT, { id: "o-1", service: "website",
+        createdAt: "2026-12-25T00:00:00Z" }))
+      .toEqual({ code: "order-waits",
+        message: `Your website needs your logo. ${LOGO}` });
   }, 60_000);
 });

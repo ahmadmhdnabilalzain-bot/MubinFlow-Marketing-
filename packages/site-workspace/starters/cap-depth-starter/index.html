@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dunes at golden hour</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <section class="travel" id="travel">
+    <div class="stage">
+      <div class="poster" aria-hidden="true"><!-- flat fallback --></div>
+      <canvas id="depth"></canvas>
+      <div class="copy">
+        <h1>Dunes at golden hour</h1>
+        <p>Scroll to walk toward the ridge.</p>
+      </div>
+    </div>
+  </section>
+  <section class="lamp" id="lamp">
+    <div class="stage">
+      <img class="still" src="/art/full.webp" alt="" />
+      <canvas id="light"></canvas>
+      <div class="copy light">
+        <h2>Carry a lamp across the sand</h2>
+        <p>Move the pointer and the light follows, ripple by ripple.</p>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

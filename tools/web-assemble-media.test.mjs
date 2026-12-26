@@ -11,6 +11,7 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { assemble, summaryOf, assembledFaults, fileNotes }
   from './lib/web-assemble.mjs';
+import { blockSection } from './lib/web-block-list.mjs';
 import { ADAPTERS, UNPLACEABLE } from './lib/web-runtime/registry.mjs';
 import { glbFacts, MODEL_MAX } from './lib/web-media-files.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
@@ -60,16 +61,15 @@ test('the media blocks all have an adapter and a one-line registry row',
       assert.ok(cat.has(id), id);
       assert.ok(ADAPTERS[id], `${id} has no adapter`);
     }
-    // a long prop list is in the block's section of enums.md (4vb)
-    const sum = summaryOf();
-    const line = sum.slice(sum.indexOf('explode-product:'));
-    const doc = fs.readFileSync('skills/web-blocks/enums.md', 'utf8');
-    const sec = doc.split('\n## ').find((x) => x.startsWith(
-      'explode-product\n')) ?? '';
-    assert.ok(/glbUrl:string/.test(line.split('\n')[0])
-      || (/props: <\d+ props in skills\/web-blocks\/enums\.md#explode-p/
-        .test(line) && /glbUrl:string/.test(sec)),
-    'glbUrl is written where the maker reads it');
+    // a long prop list is in the block's section of the long lists (4vb)
+    const all = blockSection();
+    const at = all.indexOf('\n### explode-product\n');
+    const sec = at < 0 ? '' : all.slice(at, all.indexOf('\n### ', at + 5));
+    const line = summaryOf().split('\n')
+      .find((l) => l.startsWith('- explode-product:'));
+    assert.ok(/glbUrl:string/.test(line)
+      || (/props in "Long prop lists", explode-product/.test(line)
+        && /glbUrl:string/.test(sec)), 'glbUrl is where the maker reads it');
     assert.ok(ADAPTERS['ar-viewer']);
   });
 

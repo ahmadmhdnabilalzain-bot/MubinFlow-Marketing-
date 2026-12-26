@@ -2,7 +2,6 @@
 // a tag with a hole, a ribbon or a star burst is a drawn thing.
 import { describe, expect, it } from 'vitest';
 import { drawnRefusal } from '../src/drawn';
-import { section } from '../src/catalogue';
 import { componentOf } from '../src/registry';
 
 describe('badge shapes that draw a thing are refused', () => {
@@ -20,8 +19,4 @@ describe('badge shapes that draw a thing are refused', () => {
     expect(JSON.stringify(def)).not.toContain('burst');
   });
 
-  it('the catalogue offers the circle only', () => {
-    const text = section(componentOf('gfx-badge')!);
-    expect(text).not.toMatch(/burst|ribbon|\btag\b/);
-  });
 });

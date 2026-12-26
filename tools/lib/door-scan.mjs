@@ -23,7 +23,6 @@ export const NOT_CALLS = {
   "tools/lib/concept-testkit.mjs": "scripted answers for tests",
   "tools/lib/motion-model-testkit.mjs": "scripted answers for tests",
   "tools/lib/sector-bar-live-make-testkit.mjs": "scripted answers for tests",
-  "tools/lib/motion-model-kit.mjs": "scripted answers for tests",
   "tools/lib/prompt-pair-testkit.mjs": "scripted answers for tests",
   "tools/lib/usage.mjs": "the gateway itself",
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
@@ -31,7 +30,7 @@ export const NOT_CALLS = {
 
 /** Door callers that send no task text to retrieve from (and why). */
 export const NO_QUERY = {
-  "packages/runner/src/floor-seats.ts": "a council question holds 2,000 "
+  "packages/runner/src/metered-seat.ts": "a council question holds 2,000 "
     + "characters, so no passages ride in it; its rules ride in the system",
 };
 

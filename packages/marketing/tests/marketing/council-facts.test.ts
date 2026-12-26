@@ -87,11 +87,11 @@ describe("am-12: the logo follows the ground", () => {
 
 describe("am-11: the cites are ids of the core", () => {
   it("leaves out an id that is not an item of the core", () => {
-    const d = read(text((c) => { c["cites"] = ["L1", "G52", "G1"]; }));
-    expect(d.cites).toEqual(["L1", "G1"]);
+    const d = read(text((c) => { c["cites"] = ["4t", "9z", "4u"]; }));
+    expect(d.cites).toEqual(["4t", "4u"]);
   });
   it("keeps every cite of a long list (rule 4za)", () => {
-    const ids = Array.from({ length: 15 }, (_, n) => `L${n + 1}`);
+    const ids = Array.from({ length: 15 }, (_, n) => `${n + 1}a`);
     const wide = { ...input, core: { ...input.core, ruleIds: ids } };
     const d = read(text((c) => { c["cites"] = ids; }), wide);
     expect(d.cites).toEqual(ids);
@@ -125,11 +125,11 @@ describe("am-11: the suite is set from the order's record", () => {
     how: "A row" }; }), rec);
     expect(d.suite).toEqual({ live: ["Brokers"], next: ["Marketing"],
       coming: [], comingCount: 6, how: "A row" });
-    const p = draftPrompt(rec, kept, [], false, ["S1"], []);
+    const p = draftPrompt(rec, kept, [], ["S1"], []);
     expect(p).toContain("not live yet Marketing; coming 6, no names");
   });
   it("is told to the model: the suite names are not asked", () => {
-    const p = draftPrompt(fam, kept, [], false, ["S1"], []);
+    const p = draftPrompt(fam, kept, [], ["S1"], []);
     expect(p).toContain("the council sets the names");
     expect(p).not.toMatch(/suite\.live 1 to 8/);
   });
@@ -147,7 +147,7 @@ describe("am-11: the draft question states the hard limits", () => {
     expect(l).not.toContain("logo");
   });
   it("is in the question a model without a record is asked", () => {
-    const p = draftPrompt(input, kept, [], false, ["S1"], [])
+    const p = draftPrompt(input, kept, [], ["S1"], [])
       .replace(/\s+/g, " ");
     expect(p).toContain("Aims, never refused");
     expect(p).toMatch(/suite\.live 1\+ of 60/);
@@ -158,8 +158,8 @@ describe("am-11: the draft question states the hard limits", () => {
         "favicon.svg", "app-icon-180.png"] };
     for (const i of [input, fam]) {
       for (const p of [
-        draftPrompt(i, long, [], true, ["S1", "S2"], [["a", "b"], ["c"]]),
-        draftPrompt(i, long, [], true, ["S1"], [["a"]], "avoid x")]) {
+        draftPrompt(i, long, [], ["S1", "S2"], [["a", "b"], ["c"]]),
+        draftPrompt(i, long, [], ["S1"], [["a"]], "avoid x")]) {
         const task = `${PREFACE}\n\n${p.slice(questionAt(p))}`;
         expect(task.length).toBeLessThanOrEqual(TASK_MAX - 20);
       }

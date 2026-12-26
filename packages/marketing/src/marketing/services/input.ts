@@ -62,13 +62,6 @@ export const MarketingFundingIn = z.object({ client, period,
   balances: z.array(z.object({ provider: slug,
     balance: MarketingUsdMicros })).max(200) });
 
-/** A plan approval. Free: none. */
-export const MarketingPlanIn = z.object({
-  session: token, client, id, period, cardRef,
-  documents: z.array(z.object({ artifact: MarketingArtifactId,
-    version: z.number().int().min(1) })).max(50),
-  standingReleases: z.array(MarketingStandingReleaseRecordId).max(50),
-});
 /** A top-up. Free: reason. */
 export const MarketingTopUpIn = z.object({
   session: token, client, id, period, cardRef,

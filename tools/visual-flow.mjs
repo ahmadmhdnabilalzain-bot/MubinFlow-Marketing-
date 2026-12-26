@@ -254,8 +254,7 @@ export async function main(argv) {
     try {
       // the hold reads the order from the job's folder: name the job
       const job = await holdJob(cmd, argv, () => read(file), file);
-      const check = () => ensureReferences({ pack: ['creative-director'],
-        guidelines: true, evidence: true });
+      const check = () => ensureReferences({ evidence: true });
       await (job ? withUsage({ job, step: cmd, service: 'website',
         root: process.env.MF_JOBS_ROOT }, check) : check());
     } catch (e) {

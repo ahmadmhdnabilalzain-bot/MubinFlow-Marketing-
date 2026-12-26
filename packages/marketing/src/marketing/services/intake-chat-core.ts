@@ -55,6 +55,8 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
+import { marketingActionsFault, marketingActionsKept }
+  from "./intake-chat-actions";
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingReadApply, marketingReadLines }
@@ -198,7 +200,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (unopened) { r.notice = unopened; return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
-    r.cur = a.state; r.notice = undefined;
+    r.cur = marketingActionsKept(r.cur, a.state, t.actions);
+    r.notice = undefined;
     if (t.orderForm) r.cur = { ...r.cur,
       orderForm: { ...r.cur.orderForm, ...t.orderForm } };
     if (so?.ok) r.sa = so.answers;
@@ -217,7 +220,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const g = marketingChatProblems(r.cur, true);
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
-    const owed = await marketingFormFault(d.forms, r.cur);
+    const owed = marketingActionsFault(r.cur)
+      ?? await marketingFormFault(d.forms, r.cur);
     if (owed) { r.notice = `not ready: ${owed}`; return "again"; }
     const v = await review(r.cur, at, t.words);
     if ("silent" in v) {

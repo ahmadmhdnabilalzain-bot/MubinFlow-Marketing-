@@ -4,12 +4,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
-      "packages/marketing/tests/marketing/floor-guide.test.ts",
-      "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
-      "tools/floor-guidelines.test.mjs",
-      "lab/w-floor-guide/planted-faults.md",
-      "lab/w-floor-guide/rehearsal.json"
+      "tools/council-gate.test.mjs",
+      "tools/council-flow.test.mjs"
     ],
     "fix": "None needed here; other paid runs need the same"
   }

@@ -42,7 +42,6 @@ const COUNTS: [string, string[]][] = [
       + "MARKETING_TALK_UNCLOSED_TURNS",
     "packages/host-prod/src/form-tidy.ts:ROUNDS",
     "packages/host-prod/src/runner-mail.ts:MAX_TRIES",
-    "packages/host-prod/src/read-back-order.ts:TRIES",
     "packages/host-prod/src/stopped.ts:STUCK_TRIES",
     "packages/host-prod/src/stopped.ts:STEP_TRIES",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_DEFERRALS",
