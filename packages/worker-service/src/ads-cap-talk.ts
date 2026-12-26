@@ -7,7 +7,8 @@
 import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
+  marketingMarkOf, marketingTalkActed, marketingTalkAgain,
+  marketingTalkAnswer, marketingTalkConfirm, marketingTalkDue,
   marketingTalkEvent, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -25,7 +26,8 @@ const ASKINGS = 3, GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
   /** Askings of each seat not yet answered, and when the last was. */
   asked: Record<string, { n: number; at: string }>;
-  redone?: boolean; held?: string };
+  /** The figures ruled on, and whether they have changed since. */
+  ruled?: string; redone?: boolean; held?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
 
@@ -77,8 +79,44 @@ async function again(o: Run, note: string) {
   }
 }
 
+const figures = (o: Run) => marketingMarkOf(o.lines.map((l) =>
+  o.kept.caps[l.platform]!.aed));
+
+/** A cap ruled not to stand: the figure itself must change. One asking
+ * of the specialist a pass, with the ruling, then held. */
+async function redo(o: Run, ruling: string) {
+  const { asked } = o.kept;
+  const was = asked[SPECIALIST], n = was?.n ?? 0;
+  if (n >= ASKINGS) {
+    throw held(`the click cap is unchanged after ${ASKINGS} askings`);
+  }
+  if (was && Date.parse(o.r.at) - Date.parse(was.at) < GAP_MS) {
+    throw held("the specialist is asked again at a later pass");
+  }
+  const before = o.kept.ruled ??= figures(o);
+  await again(o, n === 0 ? ruling : `${ruling} The click cap is unchanged `
+    + `and must change (asking ${n + 1} of ${ASKINGS}).`);
+  if (figures(o) === before) {
+    asked[SPECIALIST] = { n: n + 1, at: o.r.at };
+    await o.save();
+    throw held("the click cap is unchanged since the ruling");
+  }
+  delete asked[SPECIALIST];
+  o.kept.redone = true;
+  await o.save();
+}
+
+/** The changed cap, passed by the Lead in its confirmation, is the act. */
+async function acted(o: Run) {
+  o.kept.talk = took(marketingTalkActed(o.kept.talk, {
+    event: "The click cap was changed on the ruling and the Lead passed it.",
+    words: whole(o.lines.map((l) => o.kept.caps[l.platform]!.why)
+      .join("; ")) }, o.r.at));
+  await o.save();
+}
+
 /** The manager's ruling, then each side's own word on it. A cap ruled
- * not to stand is set once more before either side speaks. */
+ * not to stand is changed before either side speaks. */
 async function ruled(o: Run) {
   const next = await marketingTalkUp(o.kept.talk, {
     rule: marketingRuling(async (t) => {
@@ -90,14 +128,15 @@ async function ruled(o: Run) {
     }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {
-        await again(o, whole(t.turns.filter((x) => x.kind === "ruling")
+        await redo(o, whole(t.turns.filter((x) => x.kind === "ruling")
           .at(-1)!.text));
-        o.kept.redone = true;
-        await o.save();
       }
       const got = await seat(o, { role: who, flag: "confirmed",
-        question: "The manager has ruled on the click cap. Do you accept "
-          + "the ruling and work by it?",
+        question: t.stands === false && who === LEAD
+          ? "The manager ruled that the click cap does not stand; the cap "
+            + "below is the new one. Do you pass it, and work by it?"
+          : "The manager has ruled on the click cap. Do you accept the "
+            + "ruling and work by it?",
         material: `${history(t)}\n${shown(o)}` });
       return { confirmed: got.yes, words: got.words };
     },
@@ -116,8 +155,13 @@ async function ruled(o: Run) {
 
 /** The talk from where it stands to its confirmation. */
 async function settle(o: Run) {
-  while (o.kept.talk.state !== "confirmed") {
+  while (o.kept.talk.state !== "confirmed"
+    || marketingTalkDue(o.kept.talk)) {
     const t = o.kept.talk;
+    if (marketingTalkDue(t)) {
+      await acted(o);
+      continue;
+    }
     if (t.ruler !== undefined) {
       await ruled(o);
       continue;

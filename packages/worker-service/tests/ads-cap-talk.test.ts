@@ -3,7 +3,8 @@
 // org/talk-channels.json): no plan reaches the client until the Lead has
 // confirmed it in its own words.
 import { describe, expect, it, vi } from "vitest";
-import type { MarketingTalk } from "@payroll/engine/marketing";
+import { marketingTalkDue, type MarketingTalk }
+  from "@payroll/engine/marketing";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import type { CapAsk } from "../src/ads-ports";
 import { at, C, FORM, ORDER, own, rig } from "./ads-kit";
@@ -177,6 +178,55 @@ describe("the click cap before the plan", () => {
     expect(w.notes).toHaveLength(4);
     expect((await w.talks())[0]!.state).toBe("confirmed");
     expect((await w.state()).plan.platforms[0].bid.why).toBe("reason 4");
+  });
+
+  /** Ruled not to stand, with a specialist whose figure is `aed(n)`. */
+  function ruledDown(aed: (n: number) => number) {
+    const w = world((a) => a.flag === "stands"
+      ? { yes: false, words: "Set it lower." }
+      : a.role === "performance-lead" && !a.material.includes("ruling")
+        ? NO : YES);
+    let n = 0;
+    w.r.ports.bid = vi.fn(async (_c, _o, _l, note) => {
+      w.notes.push(note);
+      n += 1;
+      return { aed: aed(n), why: `reason ${n}` };
+    });
+    return w;
+  }
+
+  it("the same figure after the ruling is asked again, then held",
+    async () => {
+      // three rounds give 1, 2, 3; from then the figure never moves
+      const w = ruledDown((n) => Math.min(n, 3));
+      const door = doorOf(w.r);
+      await w.r.pay();
+      await w.run(1);
+      const first = w.notes.length;
+      await w.run(8, 1);
+      expect(w.notes.length).toBe(first + 2);
+      expect(w.notes.at(-1)).toContain("Set it lower.");
+      expect(w.notes.at(-1)).toContain("unchanged");
+      // raised on every held pass, under the one talk: one alarm
+      expect(new Set(door.raised).size).toBe(1);
+      expect(w.asks.filter((a) => a.flag === "confirmed"
+        && a.material.includes("ruling"))).toEqual([]);
+      await nothing(w.r);
+    });
+
+  it("a changed figure, passed by the Lead, is the act", async () => {
+    const w = ruledDown((n) => (n === 4 ? 3 : n));
+    await w.r.pay();
+    await w.run(6);
+    const t = (await w.talks())[0]!;
+    expect(t).toMatchObject({ state: "confirmed", stands: false });
+    expect(t.acted).toBeDefined();
+    expect(marketingTalkDue(t)).toBe(false);
+    const pass = w.asks.find((a) => a.role === "performance-lead"
+      && a.material.includes("ruling") && a.flag === "confirmed")!;
+    expect(pass.question).toContain("pass");
+    expect(pass.material).toContain("AED 5");
+    expect((await w.state()).plan.platforms[0].bid.aed).toBe(5);
   });
 
   it("a ruling refused holds the plan and calls no seat again",
