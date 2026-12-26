@@ -19,7 +19,7 @@ test('a kind that goes on for ever, with no end, is red', async () => {
   }
 });
 
-test('a run with no talk of its own is red, though nothing is open', () => {
+test('a run with no talk of its own is red, with nothing open', () => {
   const run = { id: 'x', refused: 1, step: 'held', again: '', third: '', left: [],
     open: [], told: 1, channels: [] };
   for (const channels of [[], ['another']]) {
