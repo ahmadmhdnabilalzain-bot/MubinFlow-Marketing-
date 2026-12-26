@@ -41,12 +41,12 @@ function glb() {
 }
 
 /** `order` with a design that names `kinds` on the home page and the
- * marketing page, and the files those kinds are made of. `media`: real
+ * bookings page, and the files those kinds are made of. `media`: real
  * picture and film bytes for a proof ({ desk, phone, still, frames }). */
 export async function orderWithMedia(dir, order, kinds, sharp, media = {}) {
   const records = [{ artifact: 'website-design', kind: 'make', design: 'c1',
     richMedia: { routes: kinds.map((kind) => ({ kind, why: 'shows it' })),
-      pages: ['marketing'], references: ['https://example.com/'] } }];
+      pages: ['bookings'], references: ['https://example.com/'] } }];
   if (kinds.includes('film')) {
     const still = media.still ?? await sharp({ create: { width: 640,
       height: 360, channels: 3, background: '#223344' } }).webp().toBuffer();

@@ -11,7 +11,7 @@ import { briefFixture, pagesCopyFixture } from
 
 const IDS = ['content-calendar', 'concepts', 'dashboard', 'dashboard-ar',
   'order-timeline', 'approvals', 'results'].map((n) => `marketing-${n}`);
-const captures = IDS.map((id) => ({ id, product: 'MubinFlow - Marketing' }));
+const captures = IDS.map((id) => ({ id, product: 'Nakhla - Bookings' }));
 
 function setup() {
   const copy = pagesCopyFixture();
@@ -21,7 +21,7 @@ function setup() {
   const screens = Object.fromEntries(IDS.map((id) => [id,
     { src: `assets/${id}.png`, w: 1600, h: 1000,
       focus: { src: `assets/${id}-focus.png`, w: 9, h: 7 } }]));
-  const page = pages.find((p) => p.key === 'marketing');
+  const page = pages.find((p) => p.key === 'bookings');
   return { page, ctx: { pages, first, screens, captures } };
 }
 const bodyOf = (lang) => {

@@ -14,7 +14,7 @@ import { briefFixture, pagesCopyFixture } from
 const textOf = (html) => html.replace(/<[^>]*>/g, ' ')
   .replace(/\s+/g, ' ');
 const count = (s, part) => s.split(part).length - 1;
-const name = 'MubinFlow - Marketing';
+const name = 'Nakhla - Bookings';
 const AIM = 'We aim high. That aim shapes us.';
 const PRODUCTS = `${name} does one thing. It stays. ${name} does two.`;
 
@@ -66,12 +66,12 @@ test('Contact: intro, then the form, then each question', () => {
 test('a product page: one button a call, a label under each stand', () => {
   const copy = pagesCopyFixture();
   const { pages } = sitePlanOf(briefFixture(), copy);
-  const ids = ['broker-home', 'client-claims', 'company-fleet',
-    'company-medical'];
+  const ids = ['stock-home', 'client-orders', 'store-room',
+    'store-invoices'];
   const first = stageOf(copy, { pages,
-    assets: [{ id: 'mk', product: 'MubinFlow - Marketing' }],
+    assets: [{ id: 'mk', product: 'Nakhla - Bookings' }],
     concept: { screenIds: [...ids, 'mk'], motion: ids.join(', ') } });
-  const page = pages.find((p) => p.key === 'insurance-brokers');
+  const page = pages.find((p) => p.key === 'stock');
   const calls = page.copy.callsToAction;
   page.copy.callsToAction = [...calls, ...calls];
   const screens = Object.fromEntries(ids.map((id) => [id,

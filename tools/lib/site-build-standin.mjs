@@ -12,21 +12,12 @@ import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { madeSiteOrder } from './made-site.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  '..', '..');
-const CLIENT = path.join(ROOT, 'docs/briefs/site-v3-client');
-
 // the samples say the same stand-in lines on every page, which the SEO
 // gate refuses: each page's lines name it. The app's button is left as the
 // document has it: changed here, a fault in it was found only when paid.
 const named = (text, name) => text.split('\n').map((line) => (
-  !line.trim() || /^(#\s|---|MubinFlow is made|DET |©)/.test(line)
+  !line.trim() || /^(#\s|---|Nakhla is made|Made-up Licence|©)/.test(line)
     ? line : `${line} (${name})`)).join('\n');
-
-// the client's filed Marketing line names AI twice; the word rule allows
-// once on a page, so the free run words the second one differently
-const oneAi = (text) => text.replace('named in AI answers',
-  'named in search answers');
 
 function distinct({ body }) {
   const filed = byLanguage('website-copy', body);
@@ -35,13 +26,13 @@ function distinct({ body }) {
     const tag = (v) => `${v} (${name})`;
     const text = Object.fromEntries(Object.entries(page.text)
       .map(([code, t]) => [code, { seoTitle: tag(t.seoTitle),
-        seoDescription: tag(t.seoDescription), body: named(code === 'en'
-          ? oneAi(t.body) : t.body, name) }]));
+        seoDescription: tag(t.seoDescription), body: named(t.body,
+          name) }]));
     return { ...page, text };
   }) } };
 }
 
-const MARKETING = ['marketing-content-calendar', 'marketing-concepts'];
+const SECOND = ['bookings-day', 'bookings-form'];
 
 // a sample written before the form's own words were part of the copy
 const withForm = (doc) => {
@@ -49,14 +40,10 @@ const withForm = (doc) => {
   return doc;
 };
 
-// the accounts the owner confirmed, from the client's own site source
-const SOCIAL = [
-  ['linkedin', 'https://www.linkedin.com/company/quotesdone/'],
-  ['instagram', 'https://www.instagram.com/quotesdone.technologies'],
-  ['tiktok', 'https://www.tiktok.com/@quotesdone.technologies'],
-  ['youtube', 'https://youtube.com/@quotesdone.technologies'],
-  ['facebook', 'https://www.facebook.com/share/1Bm84ttJGy/'],
-].map(([platform, url]) => ({ platform, url }));
+// the made client's own accounts
+const SOCIAL = [['linkedin', 'https://www.linkedin.com/company/nakhla-made/'],
+  ['instagram', 'https://www.instagram.com/nakhla.made']]
+  .map(([platform, url]) => ({ platform, url }));
 
 // the made website order the copy is put on when none is given
 const MADE = (await madeSiteOrder()).dir;
@@ -89,19 +76,19 @@ export function standInOrder(dir, job = MADE,
     .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true, talks: [],
       files: [write(`${artifact}.json`, doc)] })));
   approveAsStandIn(order);
-  order.origin = 'https://mubinflow.ae';
+  order.origin = 'https://nakhla.example';
   // a test kit's own copy of the order; the intake wrote the real one
-  Object.assign(order, { brand: { ...order.brand, name: 'MubinFlow' } });
+  Object.assign(order, { brand: { ...order.brand, name: 'Nakhla' } });
   // the business that receives the form's enquiries
-  order.legalName = 'QuotesDone Technologies';
+  order.legalName = 'Nakhla Software';
   order.socialLinks = SOCIAL;
-  order.screensDir = path.join(CLIENT, 'screens/insurance-brokers');
+  order.screensDir = path.join(job, 'screens');
   // the second product's screens, registered as the order's own
-  if (samples) order.screenAssets = MARKETING.map((id) => ({ id,
-    product: 'MubinFlow - Marketing',
-    file: path.join(CLIENT, 'screens/marketing', `${id}.png`) }));
+  if (samples) order.screenAssets = SECOND.map((id) => ({ id,
+    product: 'Nakhla - Bookings', demo: true,
+    file: path.join(job, 'screens', `${id}.png`) }));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify(order, null, 1));
-  return { file, order, deps: { brandDir: path.join(CLIENT, 'brand'),
+  return { file, order, deps: { brandDir: path.join(job, 'brand'),
     jobsRoot: path.join(dir, 'jobs') } };
 }

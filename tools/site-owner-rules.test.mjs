@@ -12,7 +12,6 @@ import { inboxFaults, productPageFaults, socialFaults, startFaults }
   from './lib/site-owner-facts.mjs';
 import { madeOrder } from './lib/made-order.mjs';
 import { applyOwnerAnswers, ownerJudges } from './lib/judge-by.mjs';
-import { SOURCE } from '../docs/briefs/site-v3-client/source.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const has = (f) => fs.existsSync(path.join(root, f));
@@ -21,8 +20,9 @@ const BUILD = has('tools/lib/site-build/maker.mjs')
 const skip = BUILD ? false : 'the site build has not landed';
 const APP = 'https://app.example.test';
 const INBOX = 'inbox-sentinel@example.test';
-// 4xi, 4yw: every account of the client material is the owner's own
-const CONFIRMED = SOURCE.social.map((s) => s.url);
+// 4xi, 4yw: only the accounts the client confirmed
+const CONFIRMED = ['https://www.linkedin.com/company/nakhla-made/',
+  'https://www.instagram.com/nakhla.made'];
 const page = (file, body) => ({ file, html: `<main>${body}</main>` });
 const link = (h) => `<a href="${h}">x</a>`;
 
@@ -64,8 +64,8 @@ test('4xh: no app address is written into the site code', () => {
 /** The wordmark and the screens, placed where the build reads them. */
 function siteFiles(out, order, deps, screens) {
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  return [path.join(deps.brandDir, 'mubinflow-wordmark-paper.svg'),
-    ...screens.map((id) => path.join(order.screensDir, `${id}.webp`))]
+  return [path.join(deps.brandDir, 'nakhla-logo.svg'),
+    ...screens.map((id) => path.join(order.screensDir, `${id}.png`))]
     .map((file) => {
       const to = `assets/${path.basename(file)}`;
       fs.copyFileSync(file, path.join(out, to));
@@ -90,7 +90,7 @@ async function built() {
   const ask = async ({ unit }) => ({ content: (await answer({ unit })).text,
     costUsd: 0 });
   const r = await buildSite({ order, concept, files, out, ask,
-    brand: 'MubinFlow', hero: null, board: [], harden: false,
+    brand: 'Nakhla', hero: null, board: [], harden: false,
     cache: workCache(path.join(dir, 'site-work')), check: () => [],
     textCheck: () => [], qa: async () => [],
     layout: async () => ({ faults: new Map(), lab: new Map() }) });

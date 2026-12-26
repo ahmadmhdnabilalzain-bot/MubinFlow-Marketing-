@@ -12,8 +12,8 @@ export function setup(dir, { qa = () => [], held = false, log = [],
   const { order, deps } = standInOrder(dir);
   const out = path.join(dir, 'build');
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  const shots = SCREENS.map((id) => path.join(order.screensDir, `${id}.webp`));
-  const files = [path.join(deps.brandDir, 'mubinflow-wordmark-paper.svg'),
+  const shots = SCREENS.map((id) => path.join(order.screensDir, `${id}.png`));
+  const files = [path.join(deps.brandDir, 'nakhla-logo.svg'),
     ...shots].map((f) => {
     const to = `assets/${path.basename(f)}`;
     fs.copyFileSync(f, path.join(out, to));
@@ -33,7 +33,7 @@ export function setup(dir, { qa = () => [], held = false, log = [],
   };
   const seen = {};
   const seenAt = (file) => path.relative(out, file);
-  return { order, concept, files, out, ask, brand: 'MubinFlow', hero: null,
+  return { order, concept, files, out, ask, brand: 'Nakhla', hero: null,
     cache: workCache(path.join(dir, 'site-work')), board: [], harden: false,
     check: () => [], textCheck: () => [], layout: async () =>
       ({ faults: new Map(), lab: new Map() }),

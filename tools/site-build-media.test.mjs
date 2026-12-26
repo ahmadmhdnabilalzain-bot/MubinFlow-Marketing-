@@ -41,7 +41,7 @@ test('films: desk and phone, still poster, nothing preloaded, page words '
   assert.match(home, /data-src="\/assets\/site-desktop\.mp4"/);
   assert.match(home, /class="mf-words">\n?<section/);
   assert.match(html('ar/index.html'), /site-film/);
-  assert.match(html('en/marketing.html'), /site-film/);
+  assert.match(html('en/bookings.html'), /site-film/);
   assert.doesNotMatch(html('en/about.html'), /site-film|<video/);
   assert.deepEqual(writePlan(order, d.out), []);
   assert.deepEqual(mediaFaults(d.out, siteMedia(order), order), []);
@@ -70,8 +70,8 @@ test('live 3D: the order\'s model in the ktx2 block, loaded near', async () => {
 test('a medium on no page and a foreign one fail by name', async () => {
   const { d, order } = await built(['film']);
   const media = siteMedia(order);
-  for (const f of ['en/index.html', 'ar/index.html', 'en/marketing.html',
-    'ar/marketing.html']) {
+  for (const f of ['en/index.html', 'ar/index.html', 'en/bookings.html',
+    'ar/bookings.html']) {
     fs.writeFileSync(path.join(d.out, f), '<html><p>nothing</p></html>');
   }
   assert.match(mediaFaults(d.out, media, order).join('; '),

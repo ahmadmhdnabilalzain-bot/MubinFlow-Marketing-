@@ -7,8 +7,8 @@ import { pagesBriefFixture, pagesCopyFixture } from
 import { sitePlanOf } from './lib/site-build/inputs.mjs';
 import { keyFaults } from './lib/site-build/text-keys.mjs';
 
-const first = { groups: ['MubinFlow - Insurance Brokers',
-  'MubinFlow - Marketing'].map((en) => ({ product: { en, ar: en },
+const first = { groups: ['Nakhla - Stock',
+  'Nakhla - Bookings'].map((en) => ({ product: { en, ar: en },
   screens: [] })) };
 const faultsOf = (change) => {
   const copy = pagesCopyFixture();
@@ -27,11 +27,11 @@ const CASES = [
   ['home.about.heading.en', (c) => delete c.home.about.heading],
   ['home.about.text.ar', (c) => delete c.home.about.text.ar],
   ['home.closing.heading.ar', (c) => delete c.home.closing],
-  ['home.products[MubinFlow - Marketing].line.en',
+  ['home.products[Nakhla - Bookings].line.en',
     (c) => c.home.products.pop()],
-  ['pages[/marketing].faq', (c) => delete faqOf(c, '/marketing').faq],
-  ['pages[/insurance-brokers].faq[1].answer.ar',
-    (c) => delete faqOf(c, '/insurance-brokers').faq[1].answer.ar],
+  ['pages[/bookings].faq', (c) => delete faqOf(c, '/bookings').faq],
+  ['pages[/stock].faq[1].answer.ar',
+    (c) => delete faqOf(c, '/stock').faq[1].answer.ar],
   ['languageSwitch.en', (c) => delete c.languageSwitch.en],
   ['contactForm.product.ar', (c) => delete c.contactForm.product.ar],
 ];

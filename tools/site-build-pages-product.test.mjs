@@ -14,8 +14,8 @@ import { homeMotion } from './lib/site-build/pages/index.mjs';
 import { briefFixture, pagesCopyFixture } from
   './fixtures/site-pages-copy.mjs';
 
-const SCREENS = ['broker-home', 'client-claims', 'company-fleet',
-  'company-medical'];
+const SCREENS = ['stock-home', 'client-orders', 'store-room',
+  'store-invoices'];
 const concept = { screenIds: SCREENS, motion: SCREENS.join(', ') };
 const MARKET = ['marketing-concepts'];
 
@@ -23,15 +23,15 @@ function setup(copy = pagesCopyFixture()) {
   const { pages } = sitePlanOf(briefFixture(), copy);
   const first = stageOf(copy, { pages, concept: { ...concept,
     screenIds: [...SCREENS, ...MARKET] },
-  assets: [{ id: MARKET[0], product: 'MubinFlow - Marketing' }] });
+  assets: [{ id: MARKET[0], product: 'Nakhla - Bookings' }] });
   const screens = Object.fromEntries(SCREENS.map((id) => [id,
     { src: `assets/${id}.png`, w: 1600, h: 1000 }]));
-  const page = pages.find((p) => p.key === 'insurance-brokers');
+  const page = pages.find((p) => p.key === 'stock');
   return { page, ctx: { pages, first, screens } };
 }
 
 const linkOf = (d) => (d.startsWith('/contact')
-  ? '/en/contact?product=insurance-brokers#contact' : null);
+  ? '/en/contact?product=stock#contact' : null);
 const bodyOf = (lang = 'en') => {
   const { page, ctx } = setup();
   return productBody(page, lang, ctx, linkOf);
@@ -41,7 +41,7 @@ const count = (s, part) => s.split(part).length - 1;
 
 test('a product page is the one a first-screen product names', () => {
   const { page, ctx } = setup();
-  assert.equal(productOf(page, ctx).name, 'MubinFlow - Insurance Brokers');
+  assert.equal(productOf(page, ctx).name, 'Nakhla - Stock');
   assert.equal(productOf(ctx.pages[0], ctx), null);
   assert.equal(productOf(ctx.pages.find((p) => p.key === 'about'), ctx),
     null);
@@ -49,15 +49,15 @@ test('a product page is the one a first-screen product names', () => {
 
 test('it names the product in full, marks nothing and labels demos', () => {
   const html = bodyOf();
-  assert.ok(html.includes('MubinFlow - Insurance Brokers'));
-  assert.doesNotMatch(textOf(html), /MubinFlow(?! - )/);
+  assert.ok(html.includes('Nakhla - Stock'));
+  assert.doesNotMatch(textOf(html), /Nakhla(?! - )/);
   assert.ok(!html.includes('>Live<') && !html.includes('></i>Live'));
   assert.ok(html.includes('Example: demo with fictional data'));
 });
 
 test('Book a demo goes to Contact with the product chosen', () => {
   assert.ok(count(bodyOf(),
-    'href="/en/contact?product=insurance-brokers#contact"') >= 2);
+    'href="/en/contact?product=stock#contact"') >= 2);
 });
 
 test('every screen and every section of the copy is shown', () => {
@@ -91,15 +91,15 @@ test('a missing word or screen is refused by name', () => {
 });
 
 test('a section stands beside the screen it speaks of', () => {
-  const ids = ['broker-home', 'company-fleet', 'company-medical',
-    'client-claims'];
+  const ids = ['stock-home', 'store-room', 'store-invoices',
+    'client-orders'];
   const s = (h, p) => [{ k: 'h2', t: h }, { k: 'p', t: p }];
-  const sections = [s('The book of business', 'The broker home shows it.'),
-    s('Claims, followed', 'A person starts a claim.'),
-    s('A company fleet', 'Vehicles and cover.'),
-    s('Group medical cover', 'Members and employees.')];
-  assert.deepEqual(pairScreens(sections, ids), [['broker-home'],
-    ['client-claims'], ['company-fleet'], ['company-medical']]);
+  const sections = [s('The shelf at a glance', 'The stock home shows it.'),
+    s('Orders, followed', 'A client asks for an item.'),
+    s('The store room', 'Shelves and counts.'),
+    s('Invoices beside the goods', 'What came in, and when.')];
+  assert.deepEqual(pairScreens(sections, ids), [['stock-home'],
+    ['client-orders'], ['store-room'], ['store-invoices']]);
 });
 
 test('screens no section names keep their order, none is left out', () => {
@@ -132,7 +132,7 @@ test('exact facts refuse the page by name; words are noted', () => {
 
 test('the stand-in copy refuses no product page', () => {
   const { ctx } = setup();
-  for (const key of ['insurance-brokers', 'marketing']) {
+  for (const key of ['stock', 'bookings']) {
     const page = ctx.pages.find((p) => p.key === key);
     assert.deepEqual(productFaults(page, { ...ctx,
       screens: { ...ctx.screens, 'marketing-concepts': {} } },
@@ -143,7 +143,7 @@ test('the stand-in copy refuses no product page', () => {
 test('a phone gets the readable crop of the screen a scene speaks of', () => {
   const { page, ctx } = setup();
   // as focusScreens returns a screen: both pictures in WebP too
-  Object.assign(ctx.screens['client-claims'], {
+  Object.assign(ctx.screens['client-orders'], {
     webp: [{ src: 'assets/c-full.webp', w: 1600 }],
     focus: { src: 'assets/c-focus.png', w: 9, h: 7,
       webp: { src: 'assets/c-focus.webp', w: 9 } } });
@@ -178,16 +178,16 @@ test('a scene is not a scroll box, or its motion never runs', () => {
 
 test('a window whose scenes use every capture still opens on one', () => {
   const { page, ctx } = setup();
-  const marketing = sitePlanOf(briefFixture(), pagesCopyFixture()).pages
-    .find((p) => p.key === 'marketing');
+  const bookings = sitePlanOf(briefFixture(), pagesCopyFixture()).pages
+    .find((p) => p.key === 'bookings');
   const id = MARKET[0];
   const full = { ...ctx, captures: [{ id,
-    product: 'MubinFlow - Marketing' }], first: stageOf(pagesCopyFixture(), {
+    product: 'Nakhla - Bookings' }], first: stageOf(pagesCopyFixture(), {
     pages: ctx.pages, concept: { ...concept, screenIds: [...SCREENS, id] },
-    assets: [{ id, product: 'MubinFlow - Marketing' }] }),
+    assets: [{ id, product: 'Nakhla - Bookings' }] }),
   screens: { ...ctx.screens, [id]: { src: 'assets/m.png', w: 1600,
     h: 1000 } } };
-  assert.ok(page && marketing.doc.en.sections.length >= 1);
-  const body = productBody(marketing, 'en', full, linkOf);
+  assert.ok(page && bookings.doc.en.sections.length >= 1);
+  const body = productBody(bookings, 'en', full, linkOf);
   assert.match(body.slice(0, body.indexOf('pp-scene')), /assets\/m\.png/);
 });

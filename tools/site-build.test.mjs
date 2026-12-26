@@ -22,7 +22,7 @@ test('the page list is the signed brief: five pages, two files each', () => {
   assert.deepEqual(p.languages, ['en', 'ar']);
   assert.equal(p.pages[0].key, 'home');
   assert.deepEqual(p.pages.map((x) => x.files.ar).slice(0, 2),
-    ['ar/index.html', 'ar/insurance-brokers.html']);
+    ['ar/index.html', 'ar/stock.html']);
 });
 
 test('a brief page with no copy stops the plan; "later" is skipped', () => {

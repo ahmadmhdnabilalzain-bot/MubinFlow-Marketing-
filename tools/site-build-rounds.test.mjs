@@ -17,7 +17,7 @@ test('a clean build asks the system once and each page once', async () => {
   assert.equal(r.ok, true);
   assert.deepEqual(r.fallbacks, []);
   assert.deepEqual(log.map((x) => x.unit).sort(), ['page-about',
-    'page-contact', 'page-home', 'page-insurance-brokers', 'page-marketing',
+    'page-bookings', 'page-contact', 'page-home', 'page-stock',
     'system']);
 });
 
@@ -99,10 +99,10 @@ test('a copy fault stops the build before any seat is paid', async () => {
 test('a coded page that fails by our own code is never paid for',
   async () => {
     const log = [];
-    const qa = (f) => (f === 'insurance-brokers.html' ? ['wide: w'] : []);
+    const qa = (f) => (f === 'stock.html' ? ['wide: w'] : []);
     const d = setup(tmp(), { log, qa });
     const plan = { pages: [{ key: 'x', files: { en:
-      'insurance-brokers.html' } }], languages: ['en'] };
+      'stock.html' } }], languages: ['en'] };
     const state = { cost: 0, design: {}, fallbacks: [], ctx: { out: d.out,
       systemCss: '', plans: {}, pages: plan.pages } };
     const { gateRounds } = await import('./lib/site-build/gate-rounds.mjs');
