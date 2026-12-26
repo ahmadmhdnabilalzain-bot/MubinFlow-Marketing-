@@ -28,7 +28,8 @@ export function marketingAsksSpent(same: readonly MarketingConsent[]) {
   return same.length - last - 1 >= ASKS;
 }
 
-const rowSubject = (r: Pick<MarketingConsent, "kind" | "subject">) =>
+export const marketingAskSubject = (r: Pick<MarketingConsent,
+  "kind" | "subject">) =>
   `consent asks ${marketingPrint(Buffer.from(`${r.kind} ${r.subject}`))}`;
 
 /** The one row: what was asked, of what, and what the client wrote. */
@@ -46,7 +47,7 @@ export async function marketingAskRow(store: MarketingStore,
     + ask;
   const figures = whole.length <= 400 ? whole
     : `A picture: asked twice; their words are on the record. ${ask}`;
-  const subject = rowSubject(last);
+  const subject = marketingAskSubject(last);
   await marketingHeldAlarm(store, client, subject, subject, figures, at);
 }
 
@@ -70,7 +71,7 @@ export async function marketingPhoneSaid(store: MarketingStore,
     return undefined;
   }
   const row = await store.get(client, "alarm",
-    `talk-held/${rowSubject(q)}`);
+    `talk-held/${marketingAskSubject(q)}`);
   const a = row.ok ? row.record.answer : undefined;
   if (!a) return undefined;
   const words = marketingPlain(a.words).replace(/\.$/, "");

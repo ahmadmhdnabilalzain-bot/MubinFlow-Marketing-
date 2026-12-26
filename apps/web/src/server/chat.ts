@@ -12,7 +12,8 @@ import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
 import { loadServer } from "./load";
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+import { marketingIntakeJob, marketingKeyedId }
+  from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople, chatServiceOf,
@@ -117,8 +118,7 @@ export async function runChat(a: ChatAct,
     throw new Error("the intake chat has no watch: no interview runs");
   }
   // the call names its job, step and role: the door (4sk) needs them
-  const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
+  const job = marketingIntakeJob(String(a.client ?? "chat"));
   return withUsage({ job, step: "intake-chat", role: "client-onboarding",
       service: (a as { service?: string }).service,
       preBrief: true },

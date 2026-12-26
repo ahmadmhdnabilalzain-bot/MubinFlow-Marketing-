@@ -2,6 +2,7 @@
 // read is read again when due, and a question about a picture left
 // unanswered past the usual reminders goes to the account manager.
 import { marketingAskRow, marketingAsksOf } from "./consent-asks";
+import { marketingConsentLift } from "./consent-lift";
 import { marketingReadSaid, type MarketingSaidPorts }
   from "./consent-said";
 
@@ -24,4 +25,5 @@ export async function marketingConsentDue(p: MarketingSaidPorts,
       || Date.parse(q.askedAt) > late) continue;
     await marketingAskRow(p.store, client, same, now);
   }
+  await marketingConsentLift(p.store, client, now);
 }

@@ -4,7 +4,9 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import type { MarketingSecondSeat } from "@payroll/marketing/marketing";
+import {
+  marketingIntakeJob, type MarketingSecondSeat,
+} from "@payroll/marketing/marketing";
 import {
   marketingRunnerOne, newStats, type IntakeAgentsConfig,
   type IntakeAgentStats,
@@ -17,7 +19,7 @@ const SAYS = ["yes", "no", "unclear", "not_mentioned"] as const;
 const Read = z.strictObject({ pictures: z.array(z.strictObject({
   picture: z.string(), says: z.enum(SAYS), condition: z.boolean() })) });
 
-const TOOL: SessionTool = { name: "read", description: "What the "
+const TOOL: SessionTool = { name: "said", description: "What the "
   + "message says of each picture. Call it once.", inputSchema: {
   type: "object", required: ["pictures"], properties: { pictures: {
     type: "array", items: { type: "object",
@@ -42,13 +44,14 @@ export function runnerConsentReader(cfg: IntakeAgentsConfig,
       question: i.question ?? null, message: i.words,
       pictures: i.pictures }, null, 1));
     // every paid call is in the usage ledger, under its own step
-    // the usage gateway pays nothing without a job and its folder: a
-    // client with none yet is read under the agency's own intake job
+    // the job is the answering agent's; a numbered one with no folder
+    // is read under the client's own intake job
     const root = process.env["MF_JOBS_ROOT"] ?? path.join(cfg.root, "jobs");
-    const dir = i.job ? jobDir(root, i.job) : null;
-    const job = i.job && dir && existsSync(dir) ? i.job : "INT-intake";
+    const dir = jobDir(root, i.job);
+    const job = i.job.startsWith("INT-") || (dir && existsSync(dir))
+      ? i.job : marketingIntakeJob(i.client);
     const r = await withUsage({ role: "account-manager", root,
-      step: "consent-read", order: i.job ?? i.client,
+      step: "consent-read",
       service: "social-content",
       // it reads words only, and may come before any brief (4su)
       preBrief: true,

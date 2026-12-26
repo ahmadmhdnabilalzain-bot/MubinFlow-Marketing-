@@ -7,8 +7,9 @@ import {
   marketingClientChats, type MarketingChats,
 } from "./consent-chats";
 import { marketingConsentSettle } from "./consent-record";
-import { marketingAgainst, type MarketingSaidSoFar }
-  from "./consent-state";
+import {
+  marketingAgainst, MARKETING_STANDING, type MarketingSaidSoFar,
+} from "./consent-state";
 import type { MarketingStore } from "../ports";
 
 export type MarketingThingAsked = { kind: MarketingAskKind;
@@ -16,7 +17,9 @@ export type MarketingThingAsked = { kind: MarketingAskKind;
 /** `needsYes`: only a recorded yes allows it. Else `standing` allows it
  * until the client takes it back after `since`. */
 export type MarketingRule = { needsYes: boolean; standing: string;
-  since?: string | undefined };
+  since?: string | undefined;
+  /** Their own yes to the page it was taken from stands for it. */
+  ofPage?: boolean | undefined };
 export type MarketingMay =
   | { ok: true; line: string; yes: boolean; id?: string; words?: string }
   | { ok: false; why: string; no: boolean };
@@ -47,6 +50,10 @@ export function marketingMayFrom(all: readonly MarketingConsent[],
       id: latest.id, words };
   }
   if (rule.needsYes) return no("the client has not said yes to it");
+  if (!rule.ofPage && said.some((s) => s.subject === MARKETING_STANDING)) {
+    return no("the client's answer is unclear, said before any picture "
+      + "was there");
+  }
   const against = marketingAgainst(chats, said, thing.subject,
     rule.since ?? "");
   if (against) {

@@ -2,6 +2,7 @@
 // wrote and what the answering agents declared. A yes is only an answer
 // in the chat that was asked, declared yes, with no word of refusal. A
 // declared no holds from any chat. Everything else is doubt.
+import { createHash } from "node:crypto";
 import type {
   MarketingConsent, MarketingConsentAnswer, MarketingConsentSaid,
 } from "@payroll/contract";
@@ -9,6 +10,12 @@ import type { MarketingChatLine, MarketingChats } from "./consent-chats";
 import { marketingNet, marketingRefusalWord } from "./consent-words";
 
 export type MarketingSaidSoFar = readonly MarketingConsentSaid[];
+/** The subject a refusal said before any picture existed is kept by. */
+export const MARKETING_STANDING = "standing";
+/** The key one message is kept by. */
+export const marketingMessageKey = (chat: string, at: string): string =>
+  createHash("sha256").update([chat, at].join("\n"))
+    .digest("base64url");
 const of = (said: MarketingSaidSoFar, subject: string) =>
   said.filter((s) => s.subject === subject || s.subject === "*");
 const theirs = (l: MarketingChatLine) =>

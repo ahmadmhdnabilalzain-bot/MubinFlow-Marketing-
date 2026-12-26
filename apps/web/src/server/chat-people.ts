@@ -40,7 +40,7 @@ export function runnerChatPeople(
     console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
-    second: runnerConsentReader(cfg, seats.stats),
+    second: runnerSecondSeatOf(root, seats.stats),
     reader: createIntakeReader({ see: sdkSee() }).reader };
 }
 
@@ -98,8 +98,10 @@ export function runnerConceptAgentOf(
 
 /** The second seat of a client's consent: the words alone, read cold. */
 export function runnerSecondSeatOf(
-  root = path.resolve(process.cwd(), "..", "..")) {
-  return runnerConsentReader({ root, session: chatSession(
-    doorSession(sdkSession(), { estimateUsd: 0.12, actions: ACTIONS })),
-    limits: CHAT_LIMITS });
+  root = path.resolve(process.cwd(), "..", ".."),
+  stats?: Parameters<typeof runnerConsentReader>[1]) {
+  // it never speaks to the client, so it is on no chat loop
+  return runnerConsentReader({ root, session: doorSession(sdkSession(),
+    { estimateUsd: 0.12, actions: ACTIONS }), limits: CHAT_LIMITS },
+  stats);
 }

@@ -6,10 +6,15 @@
 // seat is asked. What a message said is kept by its chat and time.
 import { createHash } from "node:crypto";
 import type { MarketingDeclared } from "@payroll/contract";
+import { marketingReadingJob } from "./consent-job";
+import { marketingJoined } from "./consent-joined";
+import { marketingConsentLift } from "./consent-lift";
 import { marketingOrderPicturesRows } from "./consent-order";
 import { marketingPicturesOf, type MarketingPictureRef }
   from "./consent-pictures";
-import { marketingRefusalWord } from "./consent-words";
+import { marketingMessageKey, MARKETING_STANDING }
+  from "./consent-state";
+import { marketingNet, marketingRefusalWord } from "./consent-words";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingPorts, MarketingStore } from "../ports";
 
@@ -18,9 +23,9 @@ type Says = MarketingDeclared[number]["says"];
  * pictures' names, and never what the first seat said. */
 export type MarketingSecondSeat = (i: { question?: string | undefined;
   words: string; pictures: string[];
-  /** Whose money and which chat: the call is in the usage ledger, under
-   * this job when there is one. */
-  client: string; chat: string; job?: string | undefined }) =>
+  /** Whose money and which chat: the call is in the usage ledger,
+   * under the job the chat's answering agent runs under. */
+  client: string; chat: string; job: string }) =>
   Promise<{ picture: string;
     says: Says; condition: boolean }[]>;
 
@@ -38,19 +43,6 @@ const entryOf = <E extends { picture: string }>(list: readonly E[]
   | undefined, p: MarketingPictureRef) => list?.find((e) =>
   e.picture === p.name || p.also.includes(e.picture))
   ?? list?.find((e) => e.picture === "*");
-
-/** The two seats' word on one picture; null: neither spoke of it. */
-function joined(first: Says | undefined,
-  second: { says: Says; condition: boolean } | undefined):
-  "yes" | "no" | "unclear" | null {
-  // a message that had to be read and was not is held
-  if (!second) return "unclear";
-  if (first === "not_mentioned" && second.says === "not_mentioned") {
-    return null;
-  }
-  return first === second.says && !second.condition
-    && (first === "yes" || first === "no") ? first : "unclear";
-}
 
 async function file(p: MarketingSaidPorts, m: MarketingMessage,
   subject: string, says: "yes" | "no" | "unclear" | null) {
@@ -77,7 +69,7 @@ async function file(p: MarketingSaidPorts, m: MarketingMessage,
 /** One row with the client's words, where a person must look. */
 async function row(p: MarketingSaidPorts, m: MarketingMessage,
   why: string) {
-  const subject = `consent words ${id(m.chat, m.at)}`;
+  const subject = `consent words ${marketingMessageKey(m.chat, m.at)}`;
   const whole = `${why} They wrote: ${m.words}`;
   await marketingHeldAlarm(p.store, m.client, subject, subject,
     whole.length <= 400 ? whole
@@ -102,17 +94,6 @@ const needed = async (p: MarketingSaidPorts, m: MarketingMessage,
   || pictures.some((x) => entryOf(m.first, x)?.says !== "not_mentioned")
   || await atStake(p, m.client);
 
-/** The job the reading is paid under: the chat's own, else the
- * client's latest. */
-async function jobOf(p: MarketingSaidPorts, m: MarketingMessage) {
-  const all = await p.store.list(m.client, "job");
-  const jobs = all.ok ? all.records.map((r) => r.record) : [];
-  const own = m.chat.split("/")[1];
-  return jobs.find((j) => j.number === own)?.number
-    ?? jobs.sort((a, b) => a.openedAt.localeCompare(b.openedAt)).at(-1)
-      ?.number;
-}
-
 /** The second seat's answer: the one kept for these very words, question
  * and pictures, else asked and kept. Undefined when it gives none. */
 async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
@@ -124,7 +105,7 @@ async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
   if (had.ok) return had.record.pictures;
   const got = await p.second?.({ question: m.question, words: m.words,
     pictures: names, client: m.client, chat: m.chat,
-    job: await jobOf(p, m) })
+    job: await marketingReadingJob(p.store, m.client, m.chat) })
     .catch(() => undefined);
   if (got) {
     await p.store.create(m.client, "consent-answer",
@@ -133,33 +114,47 @@ async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
   return got;
 }
 
-/** A no that one seat heard and the other did not: a person looks. */
-const oneNo = (first: MarketingDeclared | undefined,
+/** Why a person must look at this message, if they must. */
+function why(m: MarketingMessage, pictures: MarketingPictureRef[],
   second: Awaited<ReturnType<MarketingSecondSeat>> | undefined,
-  pictures: MarketingPictureRef[]) => pictures.some((x) => {
-  const a = entryOf(first, x)?.says;
-  const b = second && entryOf(second, x)?.says;
-  return b !== undefined && (a === "no") !== (b === "no");
-});
+  held: boolean): string | null {
+  if (second?.some((s) => s.condition)) {
+    return "They set a condition: held.";
+  }
+  if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
+    return "The reading left a picture out: held.";
+  }
+  return second && held ? "Their words may refuse a picture: held." : null;
+}
 
 /** Reads one message into what it says of each picture. */
 async function read(p: MarketingSaidPorts, m: MarketingMessage,
   pictures: MarketingPictureRef[]): Promise<boolean> {
   if (!await needed(p, m, pictures)) return true;
   const second = await secondAnswer(p, m, pictures);
+  // a page has no answering agent; everywhere else one owes its word
+  const owed = !m.chat.startsWith("page/");
+  let held = false;
   for (const x of pictures) {
-    await file(p, m, x.subject, joined(entryOf(m.first, x)?.says,
-      second && entryOf(second, x)));
+    const says = marketingJoined({ first: entryOf(m.first, x)?.says,
+      second: second && entryOf(second, x), owed,
+      net: marketingNet(m.words) });
+    held ||= says === "unclear";
+    await file(p, m, x.subject, says);
   }
-  if (second?.some((s) => s.condition)) {
-    await row(p, m, "They set a condition: held.");
-  } else if (oneNo(m.first, second, pictures)) {
-    await row(p, m, "One reading heard a no: held.");
-  }
-  if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
-    await row(p, m, "The reading left a picture out: held.");
-  }
+  const look = why(m, pictures, second, held);
+  if (look) await row(p, m, look);
   return second !== undefined;
+}
+
+/** A refusal before any picture is there stands: every later one waits
+ * for its own yes. */
+async function standing(p: MarketingSaidPorts, m: MarketingMessage) {
+  if (!marketingNet(m.words) && !m.first?.some((x) => x.says === "no")) {
+    return;
+  }
+  await file(p, m, MARKETING_STANDING, "unclear");
+  await row(p, m, "A refusal before any picture: each is asked first.");
 }
 
 /** The pictures the first seat's answer leaves out. */
@@ -190,7 +185,7 @@ async function pending(p: MarketingSaidPorts, m: MarketingMessage,
  * With no second seat it is held, and read again by the clock. */
 export async function marketingReadSaid(p: MarketingSaidPorts,
   m: MarketingMessage, now: string = m.at): Promise<void> {
-  const key = id(m.chat, m.at);
+  const key = marketingMessageKey(m.chat, m.at);
   const had = await p.store.get(m.client, "consent-read", key);
   const pictures = await marketingPicturesOf(p, m.client);
   if (pictures.length && !(had.ok && had.record.done)) {
@@ -205,7 +200,9 @@ export async function marketingReadSaid(p: MarketingSaidPorts,
       throw new Error(`the reading could not be filed: ${w.message}`);
     }
   }
+  if (!pictures.length) await standing(p, m);
   await marketingOrderPicturesRows(p.store, m.client);
+  await marketingConsentLift(p.store, m.client, now);
 }
 
 /** Words typed where no agent answers: the second seat reads them when

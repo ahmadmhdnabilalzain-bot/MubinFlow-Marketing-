@@ -24,12 +24,13 @@ export function marketingMaterialHeld(all: readonly MarketingConsent[],
   const held: MarketingHeldMaterial[] = [];
   for (const record of material) {
     const look = looks.get(record.print ?? "");
-    const may = marketingMayFrom(all, chats, said, { kind: "picture",
-      subject: record.print ?? record.ref },
-    { needsYes: false, standing: record.permission, since: record.date });
     const asked = all.find((r) => r.id === record.consent);
     const page = asked && all.filter((r) => r.kind === asked.kind
       && r.subject === asked.subject).at(-1);
+    const may = marketingMayFrom(all, chats, said, { kind: "picture",
+      subject: record.print ?? record.ref },
+    { needsYes: false, standing: record.permission, since: record.date,
+      ofPage: asked?.kind === "page" });
     const why = !look ? "no look at these bytes is on file"
       : look.privateData || look.face || look.child
         ? "our look refuses it" : !may.ok ? may.why

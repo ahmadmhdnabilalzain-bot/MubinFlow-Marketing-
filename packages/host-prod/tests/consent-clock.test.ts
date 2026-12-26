@@ -5,7 +5,9 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { marketingFixture } from "@payroll/marketing/marketing";
+import {
+  marketingFixture, marketingMessageKey,
+} from "@payroll/marketing/marketing";
 import { serveWorker, wiringOf } from "../src";
 import { CLIENT, ENV, freshDb, hand, host } from "./kit";
 
@@ -24,8 +26,8 @@ describe("the worker's consent clock", () => {
       calls += 1;
       throw new Error("no model here");
     } };
-    const h = await host(await freshDb(),
-      { now: hand(Date.UTC(2026, 11, 28, 6), 1), session });
+    const clock = hand(Date.UTC(2026, 11, 28, 6), 1);
+    const h = await host(await freshDb(), { now: clock, session });
     const rec = own("period-budget") as unknown as { period: string };
     for (const [c, r] of [["period-budget", rec],
       ["scope", own("scope", { period: rec.period })],
@@ -42,7 +44,8 @@ describe("the worker's consent clock", () => {
       kind: "picture", subject: PRINT, words: "May we use it?",
       chat: "intake-chat/website", askedAt: AT, after: {},
       answer: "open" });
-    await put("consent-read", { client: CLIENT, id: "r1",
+    const id = marketingMessageKey("intake-chat/website", AT);
+    await put("consent-read", { client: CLIENT, id,
       chat: "intake-chat/website", at: AT, done: false, tries: 1,
       due: AT, words: "hmm" });
     const stop = new AbortController();
@@ -55,10 +58,18 @@ describe("the worker's consent clock", () => {
     };
     for (let i = 0; i < 300 && !(await rows() && calls);
       i++) await new Promise((r) => setTimeout(r, 100));
+    // the failed reading is due again in ten minutes, then an hour: the
+    // running worker's own later tick asks for it once that has passed
+    const first = calls;
+    clock.add(61 * 60_000);
+    for (let i = 0; i < 800 && calls === first; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    expect(calls).toBeGreaterThan(first);
     stop.abort();
     await run;
     expect(await rows()).toBe(1);
     expect(calls).toBeGreaterThan(0);
     await h.close();
-  }, 60_000);
+  }, 150_000);
 });

@@ -193,6 +193,14 @@ export async function marketingOrderPicturesShut(ops: MarketingPictureOps,
     names.join(", ")}`;
 }
 
+/** How many of the client's pictures hold anything now. */
+export async function marketingPicturesHeld(ops: MarketingPictureOps,
+  client: string): Promise<number> {
+  const r = await read(ops, client);
+  if (!r) throw new Error(UNREAD);
+  return holding(r, new Set()).length;
+}
+
 /** Files each order's row as soon as something holds it, outside any
  * door: a door that asks inside a transaction it then refuses keeps no
  * row of its own. */
