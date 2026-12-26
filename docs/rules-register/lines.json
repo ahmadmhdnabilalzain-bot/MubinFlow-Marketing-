@@ -26333,9 +26333,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:111",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:110",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 111,
+   "line": 110,
    "words": [
     "is found in both languages; unsure is returned when text ",
     "cannot be read, never"
@@ -26349,9 +26349,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:119",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:118",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 119,
+   "line": 118,
    "words": [
     "and permits in `uae.md`; what to refuse or route in"
    ],
@@ -26364,9 +26364,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:284",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:283",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 284,
+   "line": 283,
    "words": [
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
    ],
@@ -26379,9 +26379,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:288",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:287",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 288,
+   "line": 287,
    "words": [
     "`uae.md`; secrets never kept in ",
     "`collect-access-assets.md`."
@@ -31757,21 +31757,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3391",
-   "file": "org/knowledge-map.json",
-   "line": 3391,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3395",
    "file": "org/knowledge-map.json",
    "line": 3395,
@@ -31805,6 +31790,21 @@
    "id": "org/knowledge-map.json:3403",
    "file": "org/knowledge-map.json",
    "line": 3403,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3407",
+   "file": "org/knowledge-map.json",
+   "line": 3407,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36046,6 +36046,262 @@
    "words": [
     "\"never\": [\"description\", \"button\", \"link\", \"action\", ",
     "\"hover\"]"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:433",
+   "file": "org/old-ways.json",
+   "line": 433,
+   "words": [
+    "\"never (asked )?a second time\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:443",
+   "file": "org/old-ways.json",
+   "line": 443,
+   "words": [
+    "\"text\": \"// followed up once, never a second time\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:635",
+   "file": "org/old-ways.json",
+   "line": 635,
+   "words": [
+    "\"do not hold the order\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:643",
+   "file": "org/old-ways.json",
+   "line": 643,
+   "words": [
+    "\"do not hold the order\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:648",
+   "file": "org/old-ways.json",
+   "line": 648,
+   "words": [
+    "\"text\": \"Do not hold the order on it.\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:673",
+   "file": "org/old-ways.json",
+   "line": 673,
+   "words": [
+    "\"id\": \"5dp-refuse\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:678",
+   "file": "org/old-ways.json",
+   "line": 678,
+   "words": [
+    "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:694",
+   "file": "org/old-ways.json",
+   "line": 694,
+   "words": [
+    "\"text\": \"A maker may refuse the manager's decision.\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:746",
+   "file": "org/old-ways.json",
+   "line": 746,
+   "words": [
+    "\"old\": \"a must the order goes on without, to be settled ",
+    "later\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:748",
+   "file": "org/old-ways.json",
+   "line": 748,
+   "words": [
+    "\"a detail of the later build[^.]{0,80}is not such a must\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:749",
+   "file": "org/old-ways.json",
+   "line": 749,
+   "words": [
+    "\"must stays `?open`? only when no concept\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:763",
+   "file": "org/old-ways.json",
+   "line": 763,
+   "words": [
+    "\"A must stays `open` only when no concept co\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:786",
+   "file": "org/old-ways.json",
+   "line": 786,
+   "words": [
+    "\"never a client's fact\"],"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:915",
+   "file": "org/old-ways.json",
+   "line": 915,
+   "words": [
+    "\"at most 160 each\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:943",
+   "file": "org/old-ways.json",
+   "line": 943,
+   "words": [
+    "\"At most five notes\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:1008",
+   "file": "org/old-ways.json",
+   "line": 1008,
+   "words": [
+    "\"old\": \"a must-have taken as a default\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/old-ways.json:1023",
+   "file": "org/old-ways.json",
+   "line": 1023,
+   "words": [
+    "\"must-haves are asked or defaulted with h\","
    ],
    "kinds": "all",
    "check": "review",

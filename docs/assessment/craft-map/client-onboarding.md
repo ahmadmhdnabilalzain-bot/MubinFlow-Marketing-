@@ -38,7 +38,7 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Plain-word intake for a non-marketer (~frameworks/plain-word-intake.md,
   ~playbooks/lead-a-non-marketer.md)
 - HELD: Goal and ceiling setting (~frameworks/goal-and-ceiling.md)
-- HELD: Assumed path when information is missing (~frameworks/assumed-path.md)
+- HELD: A fact not given stays not given, and is asked (~frameworks/open-fields-and-stock.md)
 - HELD: Question design and question banks (~frameworks/question-design.md,
   ~frameworks/question-banks.md)
 - HELD: Risk flags (~frameworks/risk-flags.md)
