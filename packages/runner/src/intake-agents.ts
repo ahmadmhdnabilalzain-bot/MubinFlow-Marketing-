@@ -4,6 +4,7 @@
 // one short run of the agent's own file and packs: it may read its
 // packs, open public pages, and must submit its answer with one tool.
 // Nothing is scripted here beyond how the answer is handed back.
+import { replyBox } from "./reply-tool";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
@@ -165,7 +166,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const agent: AgentFile = readAgentFile(cfg.root, id);
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
-  let got: unknown;
+  const reply = replyBox(tool);
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
   stats.calls += 1;
@@ -180,14 +181,9 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
         maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
       signal: ctl.signal,
       emit: extra?.emit ?? (() => {}),
-      dispatch: async (name, input): Promise<ToolReply> => {
+      dispatch: async (name, input, again): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
-        if (name === tool.name) {
-          if (got !== undefined) return { text: "Already received.",
-            images: [] };
-          got = input;
-          return { text: "Received.", images: [] };
-        }
+        if (name === tool.name) return reply.receive(input, again);
         const own = await extra?.call(name, input);
         if (own !== undefined) {
           return typeof own === "string"
@@ -213,6 +209,12 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
       turns: end.turns, ...end.usage });
     for (const f of packs.filesRead()) stats.packFilesRead.add(f);
     for (const f of know.filesHit()) stats.knowledgeHits.add(f);
+    // words a check refused are not handed on
+    if (reply.speaks && end.reason === "error") {
+      stats.failed += 1;
+      return { error: end.error ?? "the reply was refused" };
+    }
+    const got = reply.value();
     if (got === undefined) {
       stats.failed += 1;
       return { error: `no answer (${end.reason}${end.error

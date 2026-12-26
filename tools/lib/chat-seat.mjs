@@ -13,7 +13,8 @@ export const carried = (segs) => segs
 const FORM = "Review this reply to a client against the segments. Answer "
   + 'one JSON object {"adjustments":[{"what","where","rule"}],"checked":'
   + '[{"segment","reason"}]}. An empty list needs a reason per segment.';
-export const NOTE = "\n\nAdjust your reply as told, say it again whole, "
+export const NOTE = "\n\nAdjust your reply as told, say it again whole "
+  + "(a reply given by a tool: call it again, the whole reply in `say`), "
   + "and end with a fenced block ```outcomes holding {\"outcomes\":[{\"index\","
   + '"status":"applied|refused","reason"}]}.';
 export const OUT = /```outcomes\s*([\s\S]*?)```/;

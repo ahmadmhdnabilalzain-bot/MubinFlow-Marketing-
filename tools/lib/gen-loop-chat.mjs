@@ -37,21 +37,31 @@ import { usageContext } from "./usage.mjs";
 export { talkSay };
 export { chatAsk } from "./chat-ask.mjs";
 
+/** The words of the reply tool's last call, where the seat has one. */
+const spokenIn = (r, calls) => calls.findLast((c) =>
+  c.name === r.tools?.at(-1)?.name && typeof c.input?.say === "string")
+  ?.input.say;
+
 /** One run with its messages held back; tools run as they are, and the
  * calls are noted in `calls`. */
-async function held(inner, r, first, model, calls) {
+async function held(inner, r, first, model, calls, again = false) {
   const messages = [];
   const end = await inner.run({ ...r, first, model, dispatch: (name, input) => {
-    calls.push({ name, input });
-    return r.dispatch(name, input);
+    calls.push({ name, input, again });
+    // a mend says so: its words replace the refused ones
+    return r.dispatch(name, input, again);
   }, emit: (e) => {
     if (e.kind === "message") messages.push(e.text); else r.emit(e);
   } });
   if (end.reason !== "finished") throw new Error(`the reply run ended: `
     + `${end.reason}${end.error ? ` (${end.error})` : ""}`);
-  // one run, one reply: every message it wrote, so that all are read
-  const said = messages.filter((m) => m.trim()).join("\n\n");
-  return { end, messages: said ? [said] : [], said };
+  // one run, one reply: every message it wrote, so that all are read.
+  // A seat that answers by its tool sends that `say`, never its prose
+  const prose = messages.filter((m) => m.trim()).join("\n\n");
+  const spoken = spokenIn(r, calls);
+  const said = spoken ?? prose;
+  return { end, messages: said ? [said] : [], said, prose,
+    spoke: spoken !== undefined };
 }
 
 async function chat(inner, r, o) {
@@ -122,10 +132,12 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const mend = async (list) => {
     t = await held(inner, r, `${first}\n\n--- your reply ---\n${t.said}\n\n`
       + `--- adjustments ---\n${JSON.stringify(list)}${NOTE}`,
-    cfg.models.draft, calls);
-    const m = OUT.exec(t.said);
-    t.said = t.said.replace(OUT, "").trimEnd();
-    t.messages = t.said ? [t.said] : [];
+    cfg.models.draft, calls, true);
+    const m = OUT.exec(t.prose);
+    if (!t.spoke) {
+      t.said = t.said.replace(OUT, "").trimEnd();
+      t.messages = t.said ? [t.said] : [];
+    }
     cost.micros += t.end.costMicros;
     const outs = m ? outcomesOf(m[1]) : [];
     return list.map((a, i) => ({ ...a, outcome:
