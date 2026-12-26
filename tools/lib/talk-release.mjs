@@ -127,6 +127,10 @@ export async function releaseRow(orderFile, job, said, seats) {
       releaseHeld(d, words, by, matter, said.clock);
     }
   }
-  changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : afterRelease(r)));
+  // a talk a dead run left open keeps its one row until it closes: the
+  // clock only starts its step again
+  changeRows(orderFile, job, matter, (r) => {
+    if (stillHeld) return { ...r, at: new Date().toISOString() };
+    return said.clock && r.open ? r : afterRelease(r);
+  });
 }

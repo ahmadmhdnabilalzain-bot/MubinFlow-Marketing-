@@ -61,11 +61,9 @@ const LONG = 'Open at seven, never six. '.repeat(700).trim();
 
 test('a ruling carries the signed brief and the client\'s words, whole',
   async () => {
-    // every paper the order names is there: none unread may be paid for
-    const intake = path.join(process.env.MF_JOBS_ROOT, 'internal',
-      'INT-full', 'intake.json');
-    const name = job('INT-full', { 'intake.json': {},
-      'docs/client-brief.json': {
+    // the intake the order names is there, under the name a reader opens
+    const intake = put('intake.json', '{}');
+    const name = job('INT-full', { 'docs/client-brief.json': {
       envelope: { status: 'signed-off', signOff: {}, clientApproval: {},
         version: 2, date: '2026-12-01' }, body: { aim: 'THE BRIEF AIM' } },
     'order.json': { intake: { kind: 'chat', file: intake },

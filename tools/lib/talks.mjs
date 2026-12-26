@@ -30,6 +30,7 @@ import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readAs, writeRead } from './file-lock.mjs';
+import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
@@ -287,6 +288,16 @@ async function move(r, t, spec, at, file) {
  * it stopped. */
 export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
+  // the host's sweep leaves a talk alone for as long as a run works on it
+  const at0 = homeOf(talks);
+  const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
+    ?? (at0?.dir && path.join(at0.dir, 'order.json')));
+  try {
+    return await settled(talks, spec, at);
+  } finally { free(); }
+}
+
+async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
   // a talk held by silence whose time has come is asked before anything;
