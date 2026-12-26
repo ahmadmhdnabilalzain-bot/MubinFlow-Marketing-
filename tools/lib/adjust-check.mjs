@@ -58,12 +58,21 @@ const turns = (t) => (t?.turns ?? []).map((x) => ({ by: x.by,
 async function verdict(c, request) {
   const dir = path.resolve(path.dirname(c.file),
     buildOf(c.order, c.file).dir);
+  // the code hands over the build and keeps its hash; nobody types it
+  const { buildHash } = await import(pkg('host-prod/src/build-hash.ts'));
+  const handed = buildHash(dir) ?? undefined;
+  const { marketingBuildsJudged } = await import(
+    pkg('marketing/src/marketing/services/build-new.ts'));
+  const seen = await marketingBuildsJudged(c.w.store, c.w.client, c.job);
   const sheets = await (c.opts.walk ?? walkSite)(dir);
   const v = await seat(c, c.w.m.MARKETING_BUILD_REVIEWER, 'adjust-check',
     VERDICT, { asked: request, changed: c.change,
+      build: { folder: buildOf(c.order, c.file).dir,
+        sameAsOneJudgedBefore: seen?.includes(handed) ?? null },
       talk: turns((await talkOf(c)).t), page: pageWords(dir, c.order).piece },
     oursAlone(sheets));
-  return typeof v?.pass === 'boolean' && words(v) ? v : null;
+  return typeof v?.pass === 'boolean' && words(v)
+    ? { ...v, handed } : null;
 }
 
 /** A talk gone up: the manager rules, then each side confirms. */
@@ -129,6 +138,11 @@ export async function checkRound(w, i, opts) {
   const c = { w, opts, job: w.job, ...i };
   if (!buildOf(c.order, c.file)) return refuse('there is no built site');
   const k = { client: w.client, job: w.job, round: c.round };
+  // a ruling still unconfirmed is confirmed before anything is judged
+  const open = (await talkOf(c)).t;
+  if (open?.turns.some((x) => x.kind === 'ruling') && !await rule(c)) {
+    return refuse('the ruling is not confirmed yet: run again');
+  }
   const made = await w.m.marketingAdjustmentMade(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_MAKER }, c.change ?? '');
   if (!made.ok) return refuse(made.message);
@@ -138,9 +152,11 @@ export async function checkRound(w, i, opts) {
   if (!v) return refuse('the check gave no verdict: the round stays open');
   const r = await w.m.marketingAdjustmentReviewed(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_REVIEWER },
-    v.pass ? 'approved' : 'changes-asked', words(v), c.change);
+    v.pass ? 'approved' : 'changes-asked', words(v), c.change, v.handed);
   if (!r.ok) return refuse(r.message);
   if (r.backToClient) return console.log(`RECORDED round ${c.round} done`);
+  // a pass that cannot be acted on: the round stays open
+  if (r.held) return refuse(`${r.held}: held, the account manager is told`);
   console.log(`CHANGES ASKED round ${c.round}: ${words(v)}`);
   if (await rule(c)) return;
   const held = (await talkOf(c)).t;

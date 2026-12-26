@@ -1,10 +1,11 @@
-// A cancelled task drops the ruling its talk had, and with it the word on
-// whether the work stands: the opener confirming the cancellation is
-// neither both sides' yes to that ruling nor an order to act on it.
+// Cancelling a task never lifts "does not stand": only the take-back does.
+// Where the work stood, the cancelled task drops the ruling, and the
+// opener confirming the cancellation is no order to act on it.
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkCancel, marketingTalkConfirm, marketingTalkDue,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkOpen, marketingTalkRule, marketingTalkRuleAnswer,
+  marketingTalkRuledAgain, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "../../src/marketing/talks";
 import { marketingTalkForced } from "../../src/marketing/talk-verdict";
@@ -22,12 +23,32 @@ const ruled = (stands: boolean) => {
 };
 
 describe("a ruled talk whose task is cancelled", () => {
-  it.each([true, false])("keeps no verdict (stands %s)", (stands) => {
-    let t = ok(marketingTalkCancel(ruled(stands), "operations-manager",
+  it("keeps no verdict where the work stood", () => {
+    let t = ok(marketingTalkCancel(ruled(true), "operations-manager",
       "The task is cancelled.", AT));
     expect(t.stands).toBeUndefined();
     expect(marketingTalkWaits(t)).toEqual(["copywriter"]);
     t = ok(marketingTalkConfirm(t, "copywriter", "Understood.", AT));
     expect(marketingTalkDue(t)).toBe(false);
+  });
+  it("keeps \"does not stand\" through every confirmation", () => {
+    let t = ok(marketingTalkCancel(ruled(false), "operations-manager",
+      "The task is cancelled.", AT));
+    expect(t).toMatchObject({ stands: false });
+    for (const who of marketingTalkWaits(t)) {
+      t = ok(marketingTalkConfirm(t, who, "Understood.", AT));
+    }
+    expect(marketingTalkDue(t)).toBe(true);
+  });
+  it("is not lifted by a later \"stands\" from any mover", () => {
+    const t = ruled(false);
+    expect(marketingTalkRuleAnswer(t, t.ruler!, "Fine.", AT, true).ok)
+      .toBe(false);
+    let due = t;
+    for (const who of marketingTalkWaits(due)) {
+      due = ok(marketingTalkConfirm(due, who, "Understood.", AT));
+    }
+    expect(marketingTalkRuledAgain(due, due.ruler!, "Fine.", AT, true).ok)
+      .toBe(false);
   });
 });

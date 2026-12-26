@@ -2,12 +2,15 @@
 // move, the task where the next agent makes its move; the gate that
 // keeps a task from ending while a talk waits for its agent; and the
 // hold on delivering an order while a talk is not confirmed.
+import { marketingTalkTask } from "./talks-unclosed";
+import { marketingKeepHave } from "./talks-told";
 import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { MARKETING_TALK_ROUNDS, type MarketingTask }
   from "@payroll/contract";
 import {
   marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
@@ -21,11 +24,14 @@ import {
 import {
   marketingActAsk, marketingActHeld,
   marketingActTask,
+  marketingDroppedTold,
 } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
+import { MARKETING_TALK_WAIT } from "./talks-confirm-wait";
 import { marketingTalkOldPast } from "./talks-before";
+import { marketingKeptAll } from "./talks-read";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -130,10 +136,13 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
 }
 
 /** The task for `who` to make its move of a talk, made once. */
-async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
-  at: { now: string; period: string },
+export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
+  who: Agent, at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
+  const held = await waitingTask(tx, t, who);
+  if (held === null) return null;
+  if (held) return queuedAgain(tx, t, held, todo, built);
   const version = t.turns.length;
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
@@ -145,6 +154,35 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
   return w.ok || w.code === "exists" ? id : null;
+}
+
+/** The seat's one task waiting on `t` after its silence, told or not. */
+const silentOn = (t: MarketingTalk, x: MarketingTask) => {
+  const note = `waiting for consult ${t.id}`;
+  return x.state === "blocked" && x.blockedReason === "consult"
+    && marketingTalkTask(x)
+    && (x.blockedNote === note || x.blockedNote?.startsWith(`${note};`)
+      === true);
+};
+
+async function waitingTask(tx: Tx, t: MarketingTalk, who: Agent) {
+  const l = await marketingKeptAll(tx, t.client, "task",
+    (x) => x.agent === who && silentOn(t, x));
+  // unread is not "no task": a second matter would be opened beside it
+  if (l.is === "unread") throw new Error(l.why);
+  return l.records[0];
+}
+
+/** A held talk has one open matter: the same task is asked again, never
+ * a second one beside it. */
+async function queuedAgain(tx: Tx, t: MarketingTalk,
+  held: { record: MarketingTask; version: number }, todo: string,
+  built: MarketingTask["builtFrom"]) {
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+    = held.record;
+  const w = await tx.replace(t.client, "task", { ...rest, todo,
+    builtFrom: built, state: "queued" }, held.version);
+  return w.ok ? rest.id : null;
 }
 
 /** Another talk the same task opened is still out: the opener runs
@@ -161,8 +199,10 @@ async function moreOut(tx: Tx, t: MarketingTalk): Promise<boolean> {
 async function resumeOpener(tx: Tx, t: MarketingTalk):
   Promise<boolean> {
   const got = await tx.get(t.client, "task", t.askerTask);
+  // a task whose run already ended is not run again to confirm
   if (!got.ok || got.record.state !== "blocked"
-    || got.record.blockedReason !== "consult") return false;
+    || got.record.blockedReason !== "consult"
+    || got.record.blockedNote === MARKETING_TALK_WAIT) return false;
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = got.record;
   const pick = t.choice === undefined ? undefined : t.options?.[t.choice];
@@ -229,6 +269,19 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   return w.ok || unmoved(moved, w.message);
 }
 
+/** A talk's own task left waiting on a silent seat ends once the talk
+ * no longer waits for that seat. A wake makes a task of its own, so the
+ * one left waiting is found by the talk it waits on. */
+async function closeSilent(tx: Tx, t: MarketingTalk) {
+  const l = await tx.list(t.client, "task", (x) => silentOn(t, x)
+    && !marketingTalkWaits(t).includes(x.agent));
+  if (!l.ok) return false;
+  for (const { record } of l.records) {
+    if (!await closeMoved(tx, t, record.id)) return false;
+  }
+  return true;
+}
+
 /** The tasks of the next move, and the talk stored with their ids. */
 export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   version: number, at: MarketingTalkAfter) {
@@ -236,6 +289,12 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   const built = t.refs ?? (t.ref ? [t.ref] : []);
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
+  }
+  if (!await closeSilent(tx, t)) {
+    return marketingRefuse("store-failed", "a waiting task did not close");
+  }
+  if (!await marketingKeepHave(tx, t)) {
+    return marketingRefuse("store-failed", "the words were not kept");
   }
   // a question back is the manager's to answer before anyone confirms;
   // a side that said no is not asked again until then
@@ -245,7 +304,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (noes.length > 0 && !marketingTalkNoDue(t)
     && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
       t.client, t, `${noes.join(" and ")} did not confirm the last `
-      + "ruling; the order is held", at.now)) {
+      + "ruling; the order is held", at.now, undefined, "talk-open")) {
     return marketingRefuse("store-failed", "nobody was told");
   }
   for (const who of next) {
@@ -253,13 +312,18 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)
       || await resumeOpener(tx, t) || await atWork(tx, t))) continue;
-    const id = await moveTask(tx, t, who, at,
+    const id = await marketingTalkMoveTask(tx, t, who, at,
       marketingTalkTodo(t, who), built);
     if (id === null) return marketingRefuse("store-failed", "no task");
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
+  if (marketingTalkDue(t) && marketingTalkDropped(t)) {
+    // nothing is bought for cancelled work: one row, with both ways out
+    if (!await marketingDroppedTold(tx, t, at.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  } else if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
     // after as many noes as there are rounds, a person is told instead
     const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
       ? await marketingActAsk(tx, t, at, built)

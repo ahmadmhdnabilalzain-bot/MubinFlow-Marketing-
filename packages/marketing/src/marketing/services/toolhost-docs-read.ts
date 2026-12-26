@@ -1,5 +1,8 @@
 // `artifact_read`: what a caller may read of the task's client, and the
 // views that plan the work. Who calls is the run's, never the input's.
+import { marketingOrdersAsked, marketingPickDoc } from "./doc-pick";
+import { marketingHeldAlarm } from "./talks-held";
+import { marketingRunAt } from "./toolhost-moves";
 import type {
   MarketingAgentId, MarketingArtifactReadInput,
 } from "@payroll/contract";
@@ -46,10 +49,25 @@ async function editorMayRead(env: MarketingToolEnv,
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === s.artifact
     && d.envelope.version === s.version);
-  const from = l.ok ? l.records[0]?.record.envelope.builtFrom : undefined;
+  const from = l.ok ? marketingPickDoc(l.records, marketingRunAt(run))
+    ?.record.envelope.builtFrom : undefined;
   return row !== undefined && (from ?? []).some((b) => b.artifact
     === i.artifact) && row.reviewers.some((r) => mayRead(r, i.artifact))
     ? "built" : null;
+}
+
+// none is picked: our team is told once which orders there are
+async function askWhichOrder(env: MarketingToolEnv, artifact: string,
+  orders: string[]): Promise<MarketingToolAnswer> {
+  const words = `${artifact} is on file under ${orders.join(", ")}`;
+  const now = await env.ports.clock.now();
+  if (!now.ok || !await marketingHeldAlarm(env.ports.store, env.run.client,
+    `which-order ${artifact} ${orders.join(" ")}`, "a run with no order",
+    `${words}: which order is meant?`, now.instant, "run")) {
+    return marketingToolNo("store-failed", "the question was not kept");
+  }
+  return marketingToolNo("no-such-document",
+    `${words}: none is picked, our team is asked; end your run`);
 }
 
 /** The effort view, for the agents who plan the work. */
@@ -104,9 +122,18 @@ export async function marketingToolRead(env: MarketingToolEnv,
     d.envelope.artifact === i.artifact
     && (version === undefined || d.envelope.version === version));
   if (!l.ok) return marketingToolNo("store-failed", l.message);
-  const top = l.records.map((r) => r.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
-  if (!top) return marketingToolNo("no-such-document", "none stored");
+  const top = marketingPickDoc(l.records,
+    { ...marketingRunAt(run), period: run.task.period })?.record;
+  if (!top) {
+    const several = marketingOrdersAsked(l.records,
+      { ...marketingRunAt(run), period: run.task.period });
+    if (several.length > 0) {
+      return askWhichOrder(env, i.artifact, several);
+    }
+    return marketingToolNo("no-such-document", l.records.length === 0
+      ? "none stored" : `no ${i.artifact} for ${run.task.period} on file: `
+        + "say so and end your run");
+  }
   const now = await ports.clock.now();
   if (!now.ok || !await marketingHandOverRead(ports.store, run.task, top,
     now.instant)) {

@@ -24,6 +24,8 @@ export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   jobNumber: MarketingTaskJobNumber.optional(),
+  /** Declared: a support matter of a client with no order. */
+  noOrder: z.literal(true).optional(),
   agent: MarketingAgentId,
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
@@ -74,6 +76,8 @@ export const MarketingAgentRun = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber.optional(),
   task: MarketingId,
+  /** As on its task: a support matter with no order. */
+  noOrder: z.literal(true).optional(),
   agent: MarketingAgentId,
   model: boundedText(1, 80, "id"),
   state: z.enum(["running", "done", "failed", "cancelled"]),
@@ -93,3 +97,14 @@ export const MarketingAgentRun = z.strictObject({
   }
 });
 export type MarketingAgentRun = z.infer<typeof MarketingAgentRun>;
+
+/** A paid run on its way: written before it leaves, so that nothing is
+ * bought again where no result followed; the result is kept on it until
+ * the run and its cost are on the books. Key: the task. */
+export const MarketingRunStart = z.strictObject({
+  client: MarketingClientId,
+  id: MarketingId,
+  at: Timestamp,
+  run: MarketingAgentRun.optional(),
+});
+export type MarketingRunStart = z.infer<typeof MarketingRunStart>;

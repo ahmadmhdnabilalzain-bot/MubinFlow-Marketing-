@@ -6,8 +6,10 @@ import { describe, expect, it } from "vitest";
 import {
   marketingIntakeAsked, marketingIntakeJudged, marketingStoreTalks,
   marketingAttemptOwes, marketingAttemptVerdict,
-  marketingAttemptAnswered, marketingAttemptTalkId,
+  marketingAttemptAnswered,
 } from "../../../src/marketing/services/talks-n";
+import { marketingKeyedId }
+  from "../../../src/marketing/services/common";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { TIMES, unreadable } from "./unread-kit";
 
@@ -17,7 +19,7 @@ const SEAT = "generation-specialist";
 
 async function intake() {
   const r = await m2aRig();
-  const c = { client: CLIENT, order: ORDER, at: AT };
+  const c = { client: CLIENT, order: ORDER, at: AT, work: {} };
   const first = await marketingIntakeJudged(r.ports.store, { ...c,
     enough: false, gaps: ["No photos of the shop"], words: "Photos." });
   expect(first.held).not.toBeNull();
@@ -80,7 +82,8 @@ it("an ok read with nothing in it is unreadable too", async () => {
 const PIECE = { piece: "p1", asset: "a1" };
 async function owing() {
   const r = await m2aRig();
-  const id = marketingAttemptTalkId(CLIENT, PIECE.piece, PIECE.asset);
+  const id = marketingKeyedId("talk", CLIENT, "attempt", PIECE.piece,
+    PIECE.asset);
   await r.ports.store.create(CLIENT, "consult", marketingTalkOpen({ id,
     client: CLIENT, channel: "attempt-judge", opener: "quality-reviewer",
     to: SEAT, question: "The hand is wrong." }, AT));
@@ -120,7 +123,8 @@ describe.each(TIMES)("the attempt's talk unread %s", (_n, times) => {
   it("leaves the talk open on the maker's answer", async () => {
     const { r, env, kept } = await owing();
     const before = await kept();
-    await marketingAttemptAnswered(env(broken(r)), attempt, "Mended.");
+    await marketingAttemptAnswered(env(broken(r)), attempt, "Mended.",
+      []);
     expect(await kept()).toEqual(before);
   });
 });

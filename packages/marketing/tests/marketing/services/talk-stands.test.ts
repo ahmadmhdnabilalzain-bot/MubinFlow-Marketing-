@@ -219,3 +219,25 @@ describe("a ruling in the app says whether the work stands", () => {
     expect(await next("research-dossier", 2)).toBeDefined();
   });
 });
+
+describe("a \"stands\" given to a question on \"does not stand\"", () => {
+  it.each([false, true])("lifts only by takeBack %s", async (takeBack) => {
+    const { r, id, ruler } = await up();
+    await rule(r, id, ruler, { stands: false });
+    await close(r, id, TO, false, "Which price?");
+    expect((await rule(r, id, ruler, { stands: true })).ok).toBe(true);
+    expect((await talkOf(r, id)).stands).toBe(false);
+    const back = await moveOf(r, id, ruler);
+    expect(back.task.todo).toContain("`takeBack`");
+    // neither another "stands" nor no field answers it
+    for (const more of [{ stands: true }, {}]) {
+      expect((await rule(r, id, ruler, more)).ok).toBe(false);
+    }
+    expect((await close(r, id, "copywriter", true).catch(() => ({
+      ok: false }))).ok).toBe(false);
+    expect((await rule(r, id, ruler, { takeBack })).ok).toBe(true);
+    await settled(r, id);
+    expect(await talkOf(r, id)).toMatchObject({ state: "confirmed",
+      stands: takeBack });
+  });
+});

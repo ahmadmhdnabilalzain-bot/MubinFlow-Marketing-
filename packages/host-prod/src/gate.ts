@@ -35,7 +35,7 @@ async function bodyOf(s: Pick<MarketingStore, "get">,
  * for. Null when no words are stored (the gate then holds Arabic). */
 export function pieceFinder(s: Pick<MarketingStore, "get">):
 NonNullable<MarketingGateConfig["pieceOf"]> {
-  return async (a): Promise<GatePiece | null> => {
+  return async (a): Promise<Omit<GatePiece, "client"> | null> => {
     const lines = wordsOf(await bodyOf(s, a));
     if (lines.length === 0) return null;
     const channel = a.platform ?? a.classId;

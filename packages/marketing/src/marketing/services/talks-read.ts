@@ -67,6 +67,18 @@ export async function marketingKept<C extends MarketingCollection>(
   return marketingUnreadNote(client, what);
 }
 
+/** A read that failed, for a caller with no third answer of its own. */
+export class MarketingUnread extends Error {}
+
+/** The record, or none; an unread one is thrown, never none. */
+export async function marketingKeptOrThrow<C extends MarketingCollection>(
+  ops: Pick<MarketingStoreOps, "get">, client: string, collection: C,
+  key: string): Promise<MarketingRecordOf<C> | undefined> {
+  const got = await marketingKept(ops, client, collection, key);
+  if (got.is === "unread") throw new MarketingUnread(got.why);
+  return got.is === "found" ? got.record : undefined;
+}
+
 export async function marketingKeptAll<C extends MarketingCollection>(
   ops: Pick<MarketingStoreOps, "list">, client: string, collection: C,
   filter?: (r: MarketingRecordOf<C>) => boolean):
@@ -132,9 +144,11 @@ async function ended(store: MarketingStore, client: string, at: string) {
  * whose count the store will not keep. Called outside any transaction:
  * a refused step would take the row with it. */
 export async function marketingUnreadTell(store: MarketingStore,
-  client: string, at: string): Promise<void> {
+  client: string, at: string, only = (_what: string) => true):
+  Promise<void> {
   await ended(store, client, at);
   for (const [what, n] of lost.get(client) ?? []) {
+    if (!only(what)) continue;
     const kept = await counted(store, client, what, n, at);
     if (kept !== null) lost.get(client)!.delete(what);
     if (kept === null || kept.count >= TOLD_AT) {

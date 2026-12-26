@@ -50,13 +50,14 @@ import {
   MarketingGrowthTargets, MarketingPublishedFigures,
   MarketingDailyReading, marketingDailyKey, MarketingPostReading,
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
-  MarketingReadFault,
+  MarketingReadFault, MarketingRunStart,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, MarketingConceptTurn, marketingConceptMoreKey,
+  MarketingArabicAsk, MarketingConceptMore, MarketingConceptTurn,
+  marketingConceptMoreKey,
   marketingConceptTurnKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
@@ -227,6 +228,7 @@ export const MARKETING_COLLECTIONS = {
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
   "read-fault": def(MarketingReadFault, (r) => r.id),
+  "run-start": def(MarketingRunStart, (r) => r.id),
   // A question from one agent to a colleague, and the answer.
   consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,
@@ -249,6 +251,8 @@ export const MARKETING_COLLECTIONS = {
   // One more set of five, once for each job (LEDGER 4rf).
   "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
   // Which of the two a set of ideas got: the pick or the ask.
+  // A claimed question to the manager on an Arabic text, written once.
+  "arabic-ask": def(MarketingArabicAsk, (r) => r.id, true),
   "concept-turn": def(MarketingConceptTurn, marketingConceptTurnKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),

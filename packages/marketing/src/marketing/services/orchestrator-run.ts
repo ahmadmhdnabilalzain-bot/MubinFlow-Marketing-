@@ -19,8 +19,9 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingFinishKept, marketingKeepRun, marketingTellOnce as tellOnce,
+  marketingKeepRun, marketingRunStarted, marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
+import { marketingFinishKept } from "./orchestrator-kept";
 import { marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
 
@@ -85,6 +86,8 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
     if (at.ok) await marketingUnreadTell(p.store, client, at.instant);
     return "pending";
   }
+  // the start is on file before anything is bought; one start at a time
+  if (!await marketingRunStarted(p, task)) return "pending";
   const live = { ...task, state: "running" as const };
   const tools = d.tools.forRun({ client, agent: task.agent, task: live,
     step: s });
@@ -97,7 +100,7 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
  * Returns how many were taken up. */
 export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   period: string): Promise<number> {
-  let n = await marketingFinishKept(p, client, period);
+  let n = await marketingFinishKept(p, d, client);
   if (p.runner.collect === undefined) return n;
   const l = await p.store.list(client, "task",
     (x) => x.state === "running"
@@ -142,7 +145,13 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
-  if (!t.ok) return "stopped";
+  if (!t.ok) {
+    // a task the store refuses is named, never swallowed
+    const task = marketingTaskId(v.client, s);
+    w.stopped.push({ task, why: t.message });
+    await tellOnce(p, v.client, task, "stopped");
+    return "stopped";
+  }
   const o = t.outcome;
   if (o.kind === "stopped") {
     await marketingTellUnclosed(p, v.client, o.task);

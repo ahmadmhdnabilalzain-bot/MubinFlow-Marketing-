@@ -18,12 +18,13 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
-import { marketingKeyedId } from "./common";
+import { marketingFitTodo } from "./orchestrator-todo";
+import { marketingTalkFollow } from "./talks";
+import { marketingHandOverTalkId } from "./talk-ids";
+import { marketingPickDoc } from "./doc-pick";
 import {
   marketingKept, marketingKeptAll, marketingUnreadTell,
 } from "./talks-read";
-import { marketingFitTodo } from "./orchestrator-todo";
-import { marketingTalkFollow } from "./talks";
 
 type Agent = MarketingTask["agent"];
 type Rows = NonNullable<MarketingUsedRows>;
@@ -38,10 +39,9 @@ const makerOf = (d: MarketingStoredDocument): Agent => {
  * holds another. The order is the task's, or else the document's. */
 const orderOf = (task: MarketingTask, doc: MarketingStoredDocument) =>
   task.jobNumber ?? doc.jobNumber;
-const talkId = (task: MarketingTask, ref: MarketingRef,
-  doc: MarketingStoredDocument) =>
-  marketingKeyedId("handover", task.client, ref.artifact,
-    String(ref.version), task.agent, orderOf(task, doc) ?? "");
+const talkId = (task: MarketingTask, doc: MarketingStoredDocument) =>
+  marketingHandOverTalkId({ client: task.client, doc,
+    order: orderOf(task, doc), reader: task.agent });
 const name = (r: MarketingRef) => `${r.artifact}@${r.version}`;
 const same = (a: MarketingRef, b: MarketingRef) =>
   a.artifact === b.artifact && a.version === b.version;
@@ -64,9 +64,11 @@ async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
     // a document listed twice is used once
     if (ref.artifact === task.artifact
       || out.some((u) => same(u.ref, ref))) continue;
-    const all = await docsOf(ops, task.client, ref.artifact);
-    if (all === null) return null;
-    const doc = all.find((d) => d.envelope.version === ref.version);
+    const found = await marketingKeptAll(ops, task.client, "document",
+      (d) => d.envelope.artifact === ref.artifact
+        && d.envelope.version === ref.version);
+    if (found.is === "unread") return null;
+    const doc = marketingPickDoc(found.records, task)?.record;
     if (doc && makerOf(doc) !== task.agent) out.push({ ref, doc });
   }
   return out;
@@ -80,7 +82,7 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
   for (const { ref, doc } of used) {
     const maker = makerOf(doc);
     const talk = { ...marketingTalkOpen({
-      id: talkId(task, ref, doc), client: task.client,
+      id: talkId(task, doc), client: task.client,
       channel: "hand-over", opener: task.agent, to: maker,
       jobNumber: orderOf(task, doc),
       // what happened, not anyone's words: the receiver speaks next
@@ -99,8 +101,8 @@ export async function marketingHandOverLeft(ops: MarketingStoreOps,
   const ids: string[] = [];
   const used = await usedBy(ops, task);
   if (used === null) return null;
-  for (const { ref, doc } of used) {
-    const id = talkId(task, ref, doc);
+  for (const { doc } of used) {
+    const id = talkId(task, doc);
     const t = await marketingKept(ops, task.client, "consult", id);
     if (t.is === "unread") return null;
     if (t.is === "found"
@@ -119,7 +121,7 @@ export async function marketingHandOverTodo(ops: MarketingStoreOps,
   if (used === null) throw new Error(UNREAD);
   if (used.length === 0) return task.todo;
   const list = used.map((u) => `${name(u.ref)} (talk "${
-    talkId(task, u.ref, u.doc)}")`).join(", ");
+    talkId(task, u.doc)}")`).join(", ");
   return marketingFitTodo("Your hand-in carries `used`: your own sentence "
     + `for each of ${list}, on what you took from it, or \`wrong\` true `
     + "and what is wrong, which goes to its maker. ", task.todo);
@@ -191,7 +193,7 @@ async function unsaid(ops: MarketingStoreOps, task: MarketingTask,
   const used = await usedBy(ops, task);
   if (used === null) return UNREAD;
   for (const { ref, doc } of used) {
-    const id = talkId(task, ref, doc);
+    const id = talkId(task, doc);
     const got = await marketingKept(ops, task.client, "consult", id);
     if (got.is !== "found") {
       return `the hand-over of ${name(ref)} could not be read`;
@@ -252,8 +254,9 @@ export async function marketingHandOverRows(ops: MarketingStore,
   run: MarketingTask, rows: Rows, now: string): Promise<string | null> {
   const got = await stored(ops, run);
   if (got === "none") return null;
-  if (got === "lost") return unread(ops, run.client, now,
-    "the task could not be read");
+  if (got === "lost") {
+    return unread(ops, run.client, now, "the task could not be read");
+  }
   const task = got.record;
   if (!await marketingHandOverOpen(ops, task, now)) {
     return unread(ops, run.client, now, "the documents this task uses "
@@ -318,7 +321,7 @@ export async function marketingHandOverConfirm(ops: MarketingStore,
   return async (tx) => {
     for (const { ref, doc } of used) {
       const bad = await confirmOne(tx, got.record,
-        talkId(got.record, ref, doc),
+        talkId(got.record, doc),
         rows.find((r) => same(r.ref, ref))?.words, now);
       if (bad !== null) return bad;
     }

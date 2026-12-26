@@ -31,6 +31,7 @@ async function pending(store: MarketingStore,
     c.channel === "intake-watch" && c.id.startsWith(mine(st.order)));
   if (!l.ok) return { n: 0 };
   const r = l.records.find((x) => x.record.state !== "confirmed"
+    && (x.record.service ?? st.service) === st.service
     && x.record.ruler === undefined);
   return { n: l.records.length,
     ...(r ? { held: { talk: r.record, version: r.version } } : {}) };
@@ -46,7 +47,8 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
     return v.ok ? undefined : { ...marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: asked(v.reason || v.words) }, at), order: st.order };
+      question: asked(v.reason || v.words) }, at), order: st.order,
+    service: st.service };
   }
   // nothing is filled in: a move with no words of its own is not made
   const a = say.trim() === "" ? undefined

@@ -257,7 +257,8 @@ Promise<CreativeMaker> {
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
-  h.time.iso);
+  h.time.iso, read ? (role, system, task) => read({ role, system, task })
+    : undefined);
 }
 
 /** The client's signed-in lift of a comment alarm: written under the

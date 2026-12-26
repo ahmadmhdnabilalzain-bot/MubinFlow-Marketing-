@@ -87,6 +87,7 @@ test('site-return: the writer has the ruling and the old copy', () => {
     .map((c) => c.role));
   assert.deepEqual([...askers].filter((a) => !read3.has(a)), [],
     'an asker was not asked about the change');
+  assert.ok(talks.length > 0, 'no talk is on file');
   assert.ok(talks.every((t) => t.acted), 'a talk is not closed as acted');
 });
 

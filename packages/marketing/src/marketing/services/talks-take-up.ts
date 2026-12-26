@@ -1,7 +1,11 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
+import {
+  marketingTalkHeldAlarm, marketingTalkRowsOver,
+} from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
+  marketingTalkAct, marketingTalkBefore, marketingTalkDropped,
   marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -12,10 +16,15 @@ import {
 import { marketingHandOverLeft } from "./talks-a";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
+import { marketingHeldAlarm } from "./talks-held";
+import { MARKETING_TALK_NAME } from "./talk-ids";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
 import { marketingActHeld, marketingActTask } from "./talks-acted";
+import {
+  MARKETING_TALK_WAIT, marketingConfirmedTasksEnd,
+} from "./talks-confirm-wait";
 import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
 import {
   marketingKept, marketingKeptAll, marketingUnreadTell,
@@ -125,14 +134,33 @@ async function askAnew(store: MarketingStore, client: string,
   return done;
 }
 
+const ABOUT_A_PIECE = ["hand-over", "review-point", "return", "override"];
+
+/** An open talk about a piece under an old name is found by no run, and
+ * none renames it: one row for the account manager, never silence. */
+async function oldNames(ops: MarketingStore, client: string,
+  open: readonly MarketingTalk[], now: string) {
+  const old = open.filter((t) => ABOUT_A_PIECE.includes(t.channel)
+    && !t.id.startsWith(MARKETING_TALK_NAME) && !marketingTalkBefore(t));
+  for (const t of old) {
+    const name = `talk-old-name ${t.id}`;
+    if (!await marketingHeldAlarm(ops, client, name, name,
+      `talk ${t.id} (${t.channel}) is under an old name and is not renamed;`
+      + ` the way out: ${t.asker} closes it with talk_close`, now)) {
+      throw new Error(`no alarm could be raised on talk ${t.id}`);
+    }
+  }
+}
+
 /** Each talk that waits in a task now done or cancelled (an answer that
  * came as the run ended, a report still owed): asked again on a talk
  * task, which the orchestrator then runs. How many were. */
 export async function marketingTalksTakeUp(ops: MarketingStore,
   client: string, now: string): Promise<number> {
   const taken = await takeUp(ops, client, now);
-  // what could not be read is counted, and after three told
-  await marketingUnreadTell(ops, client, now);
+  // the reads made here: a talk's own reads have the talk's row
+  await marketingUnreadTell(ops, client, now, (what) =>
+    what.startsWith("the consult ") || what.startsWith("the task record "));
   return taken;
 }
 
@@ -141,11 +169,15 @@ async function takeUp(ops: MarketingStore, client: string,
   const l = await marketingKeptAll(ops, client, "consult",
     (c) => c.state !== "confirmed");
   if (l.is === "unread") return 0;
+  await marketingConfirmedTasksEnd(ops, client);
+  await marketingTalkRowsOver(ops, client, now);
   let taken = await askAnew(ops, client, now);
   // a task to act that ended without the act: never a silent hold
   const owed = await marketingKeptAll(ops, client, "consult",
     marketingTalkDue);
   for (const { record } of owed.is === "found" ? owed.records : []) {
+    // cancelled work has its own one row, raised when it was confirmed
+    if (marketingTalkDropped(record)) continue;
     const t = await marketingKept(ops, client, "task",
       marketingActTask(record));
     if (t.is === "found"
@@ -153,14 +185,31 @@ async function takeUp(ops: MarketingStore, client: string,
       await marketingActHeld(ops, record, now);
     }
   }
+  await oldNames(ops, client, l.records.map((r) => r.record), now);
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
-      const t = await marketingKept(ops, client, "task", taskOf(c, who));
-      if (t.is !== "found" || t.record.agent !== who
-        || t.record.artifact === "consult"
-        || !["done", "cancelled"].includes(t.record.state)) continue;
+      const t = await ops.get(client, "task", taskOf(c, who));
+      // a channel that acts in its own code has no task to look for, and
+      // the receiver of a hand-over gets its task only when its turn runs
+      if (!t.ok && (marketingTalkAct(c.channel) === "own"
+        || (t.code === "not-found" && c.channel === "hand-over"
+          && who === c.asker && !c.turns.some((x) => x.by === who)))) {
+        continue;
+      }
+      // a failed read is never "nothing to do": told, and asked again
+      if (!t.ok && !await marketingTalkHeldAlarm(ops, client, c,
+        `talk ${c.id}: the task of ${who} ${t.code === "not-found"
+          ? "is gone" : "cannot be read"}; it is asked again`, now,
+        undefined, "talk-open")) {
+        throw new Error(`talk ${c.id}: nobody was told`);
+      }
+      if (t.ok ? t.record.agent !== who || t.record.artifact === "consult"
+        || !(["done", "cancelled"].includes(t.record.state)
+          || t.record.blockedNote === MARKETING_TALK_WAIT)
+        : t.code !== "not-found") continue;
       const r = await again(ops, client, c.id,
-        { now, period: t.record.period! });
+        { now, period: t.ok ? t.record.period!
+          : (await whereAsked(ops as Tx, c, now)).period! });
       if (r === true) taken += 1;
     }
   }

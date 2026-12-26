@@ -23,6 +23,8 @@ export type WalkRequest = {
 
 /** Where the service gets its work done. */
 export interface ServiceHost {
+  /** The clock's pass over one client's due talks (the host's own). */
+  wakeTalks?(client: string, clientAt?: string): Promise<void>;
   ports: ServicePorts;
   /** The capability that takes a run lease and nothing else. */
   run: MarketingRunCapability;
@@ -56,7 +58,9 @@ export type JobResult =
 export type HeldRow = { order: string | null; matter: string; why: string;
   at: string; clock?: boolean;
   /** How often its matter went up past a silent manager. */
-  handUp?: number };
+  handUp?: number;
+  /** Where not the account manager: a manager with nobody above. */
+  to?: "operations-manager" };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform

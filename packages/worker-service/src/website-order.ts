@@ -24,7 +24,7 @@ import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
 import { holdReleased, holdRun } from "./order-held";
-import { AFTER_TALK, waitLasts } from "./order-stuck";
+import { AFTER_TALK, unstuck, waitLasts } from "./order-stuck";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
 /** An endless-loop guard, well above the real count of steps. */
@@ -77,7 +77,11 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   for (let n = 0; n < MAX_STEPS; n++) {
     const st = await p.state(client, order);
     let rec = await e.records.get<OrderRecord>(k.record, rk);
-    if (rec?.closed) return;
+    if (rec?.closed) return unstuck(e, client, order, at);
+    // another step than the one told: that wait is over
+    if (rec !== undefined && rec.step !== st.step) {
+      await unstuck(e, client, order, at);
+    }
     // handing the files over, or calling the order finished, is delivery
     if (st.done ? !rec?.done : st.step.split(":").at(-1) === "delivery") {
       const why = await deliveryHold(e, client, order);
