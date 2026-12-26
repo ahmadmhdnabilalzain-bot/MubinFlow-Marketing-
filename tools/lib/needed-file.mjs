@@ -125,3 +125,14 @@ export function holdIn(dir, job, faults, matter) {
   }
   return faults;
 }
+
+/** keptBytes() for work that must wait for a person: the fault says so
+ * and is never repaired by asking a seat again. */
+export function keptOrWait(file, what) {
+  try {
+    return keptBytes(file, what);
+  } catch (e) {
+    throw Object.assign(new Error(`${e.message}: put it back; the film `
+      + 'waits until then'), { unprepared: true });
+  }
+}
