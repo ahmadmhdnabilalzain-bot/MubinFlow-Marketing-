@@ -1820,6 +1820,15 @@
   "why": "how the lead runs the workers; no code acts on it"
  },
  {
+  "id": "5ef",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "step 2 is being closed; done when it is on main with its proof"
+ },
+ {
   "id": "5ee",
   "class": "rule",
   "grade": "partial",

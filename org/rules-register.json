@@ -31628,6 +31628,27 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ef",
+   "source": {
+    "ledger": "5ef",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Wrap up step 2\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Close the named points, join, prove, merge step 2 to main; ",
+    "then stop."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T05:57Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T06:18Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -40,9 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1 is on main; my proof and GitHub run there again now
+  `----` My proof on main passed; 3 of GitHub's 48 parts there are red
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1 on main since 05:50 UTC, 26 December; step 2 in work
+  `----` Step 1 on main; step 2 held at 06:18 UTC by your word
 
 ## 3 Why an order stops, and how it never does
 

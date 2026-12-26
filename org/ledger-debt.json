@@ -1686,6 +1686,19 @@
   "added": "2026-12-26"
  },
  {
+  "id": "5ef",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Close the named points, join, prove, merge step 2 to main; then stop."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
   "id": "5ee",
   "grade": "partial",
   "unit": "lead",
