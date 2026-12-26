@@ -303,6 +303,11 @@ test('a repeat uses a try and is read once as the same; two hold it',
     assert.equal(stand.count('rule'), 0);
     assert.equal(stand.count('maker'), 3);
     assert.equal(b.rows().length, 1, JSON.stringify(b.rows()));
+    const { why } = b.rows()[0];
+    for (const said of [/sent the same text twice/, /"As read\."/,
+      /a release, which gives the maker one more try/]) {
+      assert.match(why, said);
+    }
   });
 
 // reader: after a "stands" that lifts nothing

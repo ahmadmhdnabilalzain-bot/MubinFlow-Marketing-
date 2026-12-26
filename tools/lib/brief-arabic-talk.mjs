@@ -76,7 +76,11 @@ const readingOf = (run, ids) => (text) => {
 };
 
 const SAME_TEXT = ' This is the same text you did not accept before.';
-const TWICE = 'The same text came back twice.';
+/** What the held row says of it: what happened, what the checker found
+ * in its own words, and what a release does. */
+const twice = (found) => 'The maker sent the same text twice. The checker '
+  + `found, word for word: "${found}". Nothing is made or asked until a `
+  + 'release, which gives the maker one more try.';
 
 /** The rounds, since a release, that brought the same text back; this
  * one counted once, however often a run comes to it. */
@@ -101,7 +105,8 @@ async function reading(run, t) {
   // held until a release
   const same = kept.no?.print === refusedPrint(ar);
   if (same && repeated(t) > 1) {
-    t.turns.push({ by: t.to, kind: 'event', text: TWICE, refusal: true,
+    t.turns.push({ by: t.to, kind: 'event', text: twice(kept.no.words),
+      refusal: true,
       at: new Date().toISOString() });
     await run.save();
     return LATER;
