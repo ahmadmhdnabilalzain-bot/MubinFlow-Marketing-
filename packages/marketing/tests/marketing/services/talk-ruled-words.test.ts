@@ -64,7 +64,7 @@ describe("the maker's task after a ruling", () => {
     expect(todo).toContain(old);
   });
   it("a long refused work is named where it is, never cut", async () => {
-    const t = talk("return", SHORT);
+    const t = talk("attempt-judge", SHORT);
     t.turns[0]!.text = LONG;
     const todo = await placed(t);
     expect(todo).toContain("read the whole of it with `talk_read`");
