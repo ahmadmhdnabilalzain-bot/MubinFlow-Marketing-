@@ -208,7 +208,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const list = st.deliverables;
       const yes = { at, by: who.by ?? client, hash };
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        yes)) return marketingRefuse("store-failed", "your yes was not "
+        yes, st.orderForm)) return marketingRefuse("store-failed",
+        "your yes was not "
         + "kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },

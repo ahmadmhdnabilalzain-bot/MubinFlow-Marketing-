@@ -79,7 +79,7 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
       ports: h.ports,
       settings: { agencyAccountIds: z.agencyAccountIds, zernio: {
         keySecret: z.keySecret, live: z.live,
-        redirectUrl: `${origin}/client/connect/zernio/return` } },
+        redirectUrl: `${origin}/client/connect/posting/return` } },
       secrets: { get: async (n) => (await h.vault.open(n)) ?? undefined },
       socialFacts: async (c) => ({ regulated: await regulated(h, c) }),
       maySpend: o.maySpend ?? spendGates(h.ports.store, h.time.ms).unit,
