@@ -4,7 +4,7 @@
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { docOf, logEvent, openMakeHost } from './make-util.mjs';
-import { CHECK_ASK } from './site-remake.mjs';
+import { CHECK_ASK, itemsOf } from './site-remake.mjs';
 import { uaeToday } from './uae-today.mjs';
 
 const COPY = 'website-copy';
@@ -17,8 +17,11 @@ const BY = 'cro-specialist';
  * items; else why not. The Conversion Specialist sends it, and `asks`
  * are its own findings: no words are written for it. */
 export async function sendBack(w, asks) {
-  const words = asks.join(' | ').slice(0, 300);
-  if (!words.trim()) return 'the Conversion Specialist gave no words';
+  const said = asks.join(' | ');
+  if (!said.trim()) return 'the Conversion Specialist gave no words';
+  // the move and the log hold 300: never a cut ruling, a pointer instead
+  const words = said.length <= 300 ? said
+    : `Contact check: ${asks.length} asks, whole in the open items.`;
   const found = await docOf(w, COPY);
   if (!found) return 'no website copy is filed';
   const today = uaeToday(Date.now());
@@ -26,8 +29,8 @@ export async function sendBack(w, asks) {
     kind: 'source-corrected', by: BY, date: today, reason: words },
   { today, major: false, newerSignedOff: false });
   if (!moved.ok) return `the copy cannot be returned: ${moved.message}`;
-  const openItems = [...asks.map((a) => ({
-    item: `${CHECK_ASK}${a}`.slice(0, 300), owner: 'copywriter' })),
+  const openItems = [...asks.flatMap((a) => itemsOf(CHECK_ASK, a)
+    .map((item) => ({ item, owner: 'copywriter' }))),
   ...(moved.envelope.openItems ?? [])];
   const put = await w.store.replace(w.client, 'document', { ...found.record,
     envelope: { ...moved.envelope, openItems } }, found.version);

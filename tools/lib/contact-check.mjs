@@ -5,16 +5,19 @@
 // (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { modelOfSeat } from './talk-say.mjs';
+import { askSeat, askWaits, holdAsk, takeAnswer } from './contact-ask.mjs';
+import { auditOf, signOf, worded } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
-import { closeFindings, letGo, openFindings, openSign, ruledOn, SIGNER,
-  signTalk, SPECIALIST, unended, withRulings } from './contact-talk.mjs';
+import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
+  signedTalk, SIGNER, signTalk, SPECIALIST, unended, withRulings }
+  from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
-import { talkProblems } from './talks.mjs';
-import { withUsage } from './usage.mjs';
+import { noteTalk } from './talk-unfinished.mjs';
+import { held as holds } from './talk-ruling.mjs';
+import { keepable, talkProblems } from './talks.mjs';
 
 register();
 const c = await import('../../packages/contract/src/index.ts');
@@ -28,17 +31,12 @@ export function contactDue(order) {
     r.record === build.stamp && r.outcome === 'pass');
 }
 
-const metered = ({ file, jobNumber, deps }, role) => (q) => withUsage({
-  job: jobNumber, step: 'contact-check', role, service: 'website',
-  root: deps.jobsRoot, spend: readOrder(file).spend }, () => deps.ask({
-  model: modelOfSeat(role,
-    path.resolve(import.meta.dirname, '../../org/runtime.json')),
-  ...q }));
+/** A side's word in a talk of this channel, '' where the call failed. */
+const sayOf = (ctx) => async (role, step, task) => (await askSeat(ctx, role,
+  { step, task, files: [] }, (text) => worded(text)
+    && keepable(task, text))).text;
 
-const jsonIn = (text) => JSON.parse(String(text)
-  .slice(String(text).indexOf('{'), String(text).lastIndexOf('}') + 1));
-
-function askTask(pages, again) {
+function askTask(pages) {
   return 'You check one thing only: does every page below lead a visitor to '
     + 'contact the business or to buy? "ways" and "other" are everything '
     + 'to click that the page holds; "ways" are the likely ones, but judge '
@@ -52,7 +50,7 @@ function askTask(pages, again) {
     + 'for all else. Answer JSON only: {"summary":"...","findings":[{"page":'
     + '"...","problem":"...","evidence":"...","recommendation":"...",'
     + '"owner":"web-developer|copywriter","kind":"fact|judgement"}],'
-    + `"leads":[{"page":"...","way":"..."}]}${again ? `\n\n${again}` : ''}`
+    + '"leads":[{"page":"...","way":"..."}]}'
     + `\n\n${JSON.stringify(pages)}`;
 }
 
@@ -93,75 +91,57 @@ function bodyOf(said, pages, order, stamp, dead) {
     findings });
 }
 
-/** The specialist's audit as { audit }; asked once more if it gave no
- * summary or left a page unanswered, for code writes neither for it. */
+/** The specialist's audit as { audit, judged }; asked again if it gave
+ * none or left a page unanswered, for code writes neither for it. */
 async function readBy(ctx, pages, stamp, dead, note) {
-  let again = note;
-  let refused;
-  for (let n = 0; n < 2; n += 1) {
-    const read = await metered(ctx, SPECIALIST)({ step: 'contact-check',
-      task: askTask(pages, again), files: [] });
-    const said = jsonIn(read.text);
-    const open = unanswered(said, pages);
-    if (!String(said.summary ?? '').trim()) {
-      refused = 'the Conversion Specialist gave no summary';
-      again = 'Your last answer had no summary. Answer with one.';
-    } else if (open.length) {
-      refused = `the Conversion Specialist did not answer for: ${
-        open.join(', ')}`;
-      again = `Your last answer left out ${open.join(', ')}. Answer each.`;
-    } else {
-      return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead),
-        judged: judgements(namedIn(said, pages, dead)) };
-    }
-  }
-  return { refused };
+  const read = (text) => {
+    const out = auditOf(text);
+    const open = out.got && unanswered(out.got, pages);
+    if (!open?.length) return out;
+    return { why: `the Conversion Specialist did not answer for: ${
+      open.join(', ')}`, again: `Your last answer left out ${
+      open.join(', ')}. Answer each.` };
+  };
+  const said = await takeAnswer(ctx, { kind: 'audit', role: SPECIALIST,
+    step: 'contact-check', read,
+    task: `${askTask(pages)}${note ? `\n\n${note}` : ''}` });
+  return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead),
+    judged: judgements(namedIn(said, pages, dead)) };
 }
 
-/** The director's answer: { yes } or { why }. A refusal without words is
- * asked again, then it is no answer at all. */
-async function asked(ctx, audit, pages, dead) {
-  for (let n = 0; n < 2; n += 1) {
-    const answer = jsonIn((await metered(ctx, SIGNER)({
-      step: 'contact-sign', files: [],
-      task: 'Sign this audit of whether every page leads to contact or buy, '
-        + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
-        + ` with a reason when you do not sign.\n\n${JSON.stringify(
-          { audit, codeFoundDeadEnds: dead, pages })}` })).text);
-    if (answer.sign === true) return { yes: true };
-    if (String(answer.why ?? '').trim()) return { why: String(answer.why) };
-  }
-  return {};
-}
+/** The director's answer: { yes } or { why }. `talk`: the signature talk
+ * so far, so that a later round is a question of its own. */
+const asked = (ctx, audit, pages, dead, talk) => takeAnswer(ctx, {
+  kind: 'sign', role: SIGNER, step: 'contact-sign', read: signOf,
+  task: 'Sign this audit of whether every page leads to contact or buy, '
+    + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
+    + ` with a reason when you do not sign.\n\n${JSON.stringify(
+      { audit, codeFoundDeadEnds: dead, pages })}${
+      talk ? `\n(turn ${talk.turns.length})` : ''}` });
 
 /** The audit the director signs, or the Managing Director rules on. */
 async function signed(ctx, pages, stamp, dead) {
-  const say = (role, step, task) => metered(ctx, role)({ step, task,
-    files: [] }).then((r) => r.text);
-  const read = await readBy(ctx, pages, stamp, dead);
-  if (read.refused) return read;
-  let { audit, judged } = read;
-  const first = await asked(ctx, audit, pages, dead);
+  const done = signedTalk(ctx.file, stamp);
+  if (done) {
+    return { audit: done.signed.audit, by: done.ruler ?? SIGNER,
+      judged: new Set(done.signed.judged) };
+  }
+  let { audit, judged } = await readBy(ctx, pages, stamp, dead);
   // a talk once opened ends by the talk, never by a fresh yes beside it
   const open = openSign(ctx.file);
-  if (first.yes && !open) return { audit, judged, by: SIGNER };
-  const none = { refused: 'the creative director refused to sign without '
-    + 'a reason' };
-  if (!first.why && !open) return none;
-  const talk = await signTalk({ file: ctx.file, say }, open?.stamp ?? stamp, {
-    why: first.why ?? open.question,
-    work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
-    sign: async () => {
-      const got = await asked(ctx, audit, pages, dead);
-      if (got.yes) return '';
-      if (!got.why) throw new Error(none.refused);
-      return got.why;
-    },
-    again: async (why) => {
-      const next = await readBy(ctx, pages, stamp, dead,
-        `The director did not sign your last audit: ${why}`);
-      if (next.audit) ({ audit, judged } = next);
-    } });
+  const first = open ? { why: open.question }
+    : await asked(ctx, audit, pages, dead);
+  if (first.yes) return { audit, judged, by: SIGNER };
+  const talk = await signTalk({ file: ctx.file, say: sayOf(ctx) },
+    open?.stamp ?? stamp, {
+      why: first.why,
+      work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
+      signed: () => ({ audit, judged: [...judged] }),
+      sign: async (t) => (await asked(ctx, audit, pages, dead, t)).why ?? '',
+      again: async (why) => {
+        ({ audit, judged } = await readBy(ctx, pages, stamp, dead,
+          `The director did not sign your last audit: ${why}`));
+      } });
   if (talk.state !== 'confirmed') {
     return { refused: `the talk on the signature is not confirmed (${
       talk.id})` };
@@ -182,9 +162,7 @@ async function checked(ctx, stamp) {
     buildOf(order, ctx.file).dir);
   const pages = builtPages(dir);
   const dead = deadEnds(pages).map((f) => ({ ...f, by: 'code' }));
-  const say = (role, step, task) => metered(ctx, role)({ step, task,
-    files: [] }).then((r) => r.text);
-  await closeFindings({ file: ctx.file, say, dir,
+  await closeFindings({ file: ctx.file, say: sayOf(ctx), dir, ctx,
     jobNumber: ctx.jobNumber }, stamp, pages);
   const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
@@ -195,37 +173,61 @@ async function checked(ctx, stamp) {
   const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
     at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
     open };
+  // the talks first: an entry on file says they are open
+  await openFindings({ file: ctx.file, dir }, stamp, open, pages);
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
-  await openFindings({ file: ctx.file }, stamp, open, pages);
   return { entry };
+}
+
+const stop = (message) => ({ ok: false, code: 'failed', told: true,
+  message });
+
+/** A seat that gave nothing holds the order on its own talk and row; so
+ * does a talk its manager never ruled on. */
+function heldBy(ctx, e) {
+  if (e.name === 'Unread') {
+    return holdAsk(ctx, { kind: e.kind, seat: e.seat, message: e.message })
+      .then(() => stop(e.message));
+  }
+  const mine = list(readOrder(ctx.file).contactTalks).filter(holds);
+  if (!mine.length || !/gave no ruling/.test(e.message)) throw e;
+  for (const t of mine) {
+    noteTalk(t, { file: ctx.file, order: ctx.jobNumber }, t.id);
+  }
+  return stop(e.message);
+}
+
+async function step(ctx) {
+  const order = readOrder(ctx.file);
+  if (!contactDue(order)) return { ok: true };
+  const stamp = buildRecordOf(order).stamp;
+  ctx = { ...ctx, of: stamp };
+  const asleep = askWaits(ctx);
+  if (asleep) return stop(asleep);
+  const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
+    say: sayOf(ctx) });
+  if (waiting) return stop(waiting);
+  let entry = list(order.contactChecks).findLast((r) => r.record === stamp);
+  if (!entry) {
+    const made = await checked(ctx, stamp);
+    if (made.refused) return stop(made.refused);
+    entry = made.entry;
+  }
+  if (entry.outcome === 'pass') {
+    const left = talkProblems(list(readOrder(ctx.file).contactTalks));
+    return left.length ? stop(left.join('; ')) : { ok: true };
+  }
+  return { ok: false, findings: withRulings(ctx.file, [...entry.facts,
+    ...entry.open ?? entry.audit.findings]) };
 }
 
 /** { ok: true } when the build passed or none is due; { ok: false,
  * findings } with what goes back; else why it could not be read. */
 export async function contactStep(ctx) {
-  const order = readOrder(ctx.file);
-  if (!contactDue(order)) return { ok: true };
-  const stamp = buildRecordOf(order).stamp;
-  const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
-    say: (role, step, task) => metered(ctx, role)({ step, task, files: [] })
-      .then((r) => r.text) });
-  if (waiting) {
-    return { ok: false, code: 'failed', told: true, message: waiting };
-  }
-  let entry = list(order.contactChecks).findLast((r) => r.record === stamp);
-  if (!entry) {
-    const made = await checked(ctx, stamp);
-    if (made.refused) {
-      return { ok: false, code: 'failed', told: true, message: made.refused };
-    }
-    entry = made.entry;
-  }
-  if (entry.outcome === 'pass') {
-    const held = talkProblems(list(readOrder(ctx.file).contactTalks));
-    return held.length ? { ok: false, code: 'failed', told: true,
-      message: held.join('; ') } : { ok: true };
-  }
-  return { ok: false, findings: withRulings(ctx.file, [...entry.facts,
-    ...entry.open ?? entry.audit.findings]) };
+  keepRows(ctx.file, ctx.jobNumber);
+  let out;
+  try { out = await step(ctx); } catch (e) { out = await heldBy(ctx, e); }
+  keepRows(ctx.file, ctx.jobNumber);
+  return out;
 }

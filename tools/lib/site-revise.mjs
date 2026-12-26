@@ -1,7 +1,7 @@
 // A returned website document is rebuilt from the repaired facts as the
 // next version (W-SITE-DOCS), answering each open blocking point. The
 // writer states what the new version does about each; it may say none.
-import { asksOf } from './site-remake.mjs';
+import { asksOf, itemsOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -47,8 +47,9 @@ export async function revised(ctx, facts, before, built, notes = []) {
   const done = (id) => said.answers.find((a) => a.point === id).done.trim();
   document.envelope.answers = openBlocking(before)
     .map((p) => ({ point: p.id, done: done(p.id) }));
-  document.envelope.openItems = [...asks.map((a) => ({ owner: 'client',
-    item: `Our answer to "${a.text}": ${done(a.id)}` })),
+  document.envelope.openItems = [...asks.flatMap((a) => itemsOf('',
+    `Our answer to "${a.text}": ${done(a.id)}`)
+    .map((item) => ({ owner: 'client', item }))),
   ...list(document.envelope.openItems)];
   return { document, done: Object.fromEntries(all.map((p) =>
     [p.id, done(p.id)])) };

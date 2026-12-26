@@ -18,6 +18,26 @@ const ASK = 'The client asks: ';
 /** How our contact check words what it asks of the copywriter. */
 export const CHECK_ASK = 'Our contact check asks: ';
 
+/** The most an open item holds (the hand-off envelope). */
+const ITEM = 300;
+
+/** `text` after `prefix`, as open items: nothing is cut. A long one goes
+ * in numbered parts, broken between words where it can be. */
+export function itemsOf(prefix, text) {
+  if (prefix.length + text.length <= ITEM) return [`${prefix}${text}`];
+  const room = ITEM - prefix.length - '(part 999 of 999) '.length;
+  const parts = [];
+  for (let left = text.trim(); left;) {
+    const at = left.length <= room ? left.length
+      : left.lastIndexOf(' ', room);
+    const end = at > 0 ? at : room;
+    parts.push(left.slice(0, end));
+    left = left.slice(end).trim();
+  }
+  return parts.map((p, i) => `${prefix}(part ${i + 1} of ${
+    parts.length}) ${p}`);
+}
+
 export const asksOf = (envelope) => list(envelope?.openItems)
   .flatMap((o) => [ASK, CHECK_ASK].filter((p) => o.item.startsWith(p))
     .map((p) => o.item.slice(p.length)));

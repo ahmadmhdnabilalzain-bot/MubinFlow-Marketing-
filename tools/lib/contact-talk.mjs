@@ -13,17 +13,20 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { held } from './talk-ruling.mjs';
-import { holds, verdictOf } from './talk-say.mjs';
+import { holds } from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
 import { waits } from './talk-state.mjs';
-import { fileHeld } from './held-file.mjs';
+import { answered, CHANNEL, isAsk, takeAnswer, Unread }
+  from './contact-ask.mjs';
+import { saidOf } from './contact-read.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { seenOf, seenVerdict } from './page-seen.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle, unsettled }
   from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-export const CHANNEL = 'contact-check';
+export { CHANNEL };
 export const SPECIALIST = 'cro-specialist';
 export const SIGNER = 'creative-director';
 
@@ -38,16 +41,30 @@ function store(file) {
   return { talks, save };
 }
 
+/** A seat's own word in a talk, where nothing taken is no answer. */
+const heard = (file, who, run) => run().then((got) => {
+  answered(file, `word-${who}`);
+  return got;
+}, (e) => {
+  throw new Unread(`word-${who}`, who, e.message);
+});
+
 /** The seats of a contact talk: the mender's own line and the opener's
  * own yes as on every road, the ruling and the word on it as here. */
-const above = (say) => ({
-  ...upSeats((who, task) => say(who, 'contact-word', task)),
+const above = (say, file) => {
+  const up = upSeats((who, task) => say(who, 'contact-word', task));
+  return { ...up,
+    reread: (t) => heard(file, t.asker, () => up.reread(t)),
+    holds: (t, points) => heard(file, t.asker, () => up.holds(t, points)),
+    mended: (who, t, points) => heard(file, who,
+      () => up.mended(who, t, points)),
   rule: (t) => say(t.ruler, 'contact-rule', 'Two of our agents did not '
     + `agree after three rounds. You are the manager above both. ${DATA} ${
       RULE_ASK}${RULE_FORM}\n\n${turnsOf(t)}`),
   have: (who, t) => say(who, 'contact-have',
     `The ruling is final: ${t.answer}\n${HAVE_ASK}`),
-});
+  };
+};
 
 const SIGN = `${CHANNEL}:sign:`;
 
@@ -64,10 +81,11 @@ export function openSign(file) {
  * else null: meanwhile nothing is read again and no new round opens. */
 export async function unended({ file, say, jobNumber }) {
   const kept = store(file);
-  const ids = new Set(kept.talks.filter((t) => unsettled(t)
-    && (wasRuled(t) || held(t))).map((t) => t.id));
+  // a ruled talk both confirmed waits for the mended page, not for a yes
+  const ids = new Set(kept.talks.filter((t) => unsettled(t) && !isAsk(t)
+    && (held(t) || (wasRuled(t) && !waits(t)))).map((t) => t.id));
   if (!ids.size) return null;
-  const { rule, have } = above(say);
+  const { rule, have } = above(say, file);
   try {
     await unfinished({ ...kept, file, order: jobNumber,
       matter: 'the contact check', of: (t) => ids.has(t.id), rule, have });
@@ -78,21 +96,35 @@ export async function unended({ file, say, jobNumber }) {
   return null;
 }
 
-/** The director's refusal, argued to its end. `sign()` -> '' for a yes,
- * else why not; `again(why)` has the specialist read once more; `work()`
- * is the audit and pages a ruling is on. */
+/** The signature talk of this build, ended and not stopped, with what it
+ * signed: a run that died before the entry takes it up from here. */
+export const signedTalk = (file, stamp) => store(file).talks.findLast(
+  (t) => t.id.startsWith(`${SIGN}${stamp}`) && !unsettled(t)
+    && t.stands !== false && t.signed);
+
+/** The director's refusal, argued to its end. `sign(talk)` -> '' for a
+ * yes, else why not; `again(why)` has the specialist read once more;
+ * `work()` is the audit and pages a ruling is on; `signed()` what is kept
+ * with the talk. */
 export async function signTalk({ file, say }, stamp,
-  { why, sign, again, work }) {
+  { why, sign, again, work, signed }) {
   const kept = store(file);
+  const id = `${SIGN}${stamp}`;
+  const mine = () => kept.talks.findLast((t) => t.id.startsWith(id));
+  const save = () => {
+    const t = mine();
+    if (t) t.signed = signed();
+    kept.save();
+  };
   let left = why;
   return mendTalk(kept.talks, {
-    id: `${CHANNEL}:sign:${stamp}`, channel: CHANNEL, opener: SIGNER,
+    id, channel: CHANNEL, opener: SIGNER,
     answerer: SPECIALIST, points: [why],
     look: async () => {
-      left = await sign();
+      left = await sign(mine());
       return left ? [left] : [];
     },
-    remake: () => again(left), up: above(say), save: kept.save,
+    remake: () => again(left), up: above(say, file), save,
     material: work });
 }
 
@@ -100,13 +132,18 @@ export async function signTalk({ file, say }, stamp,
 export const ruledOn = (t) => (t.turns ?? [])
   .findLast((x) => x.kind === 'ruling')?.text ?? '';
 
+const names = (t, f) => t.question.includes(`${f.page}: `);
+
 /** The findings, each with the manager's words still owed by the one who
- * must mend it, so the maker is handed them whole. */
+ * must mend it, so the maker is handed them whole. A ruling goes to the
+ * findings on the pages its talk names; where none of the owner's is on
+ * one, to all of them, for it must still arrive. */
 export function withRulings(file, findings) {
-  const owed = store(file).talks.filter(waits);
+  const owed = store(file).talks.filter((t) => waits(t)
+    && t.asker === SPECIALIST);
   return findings.map((f) => {
-    const t = owed.findLast((x) => x.to === f.owner
-      && x.asker === SPECIALIST);
+    const t = owed.findLast((x) => x.to === f.owner && (names(x, f)
+      || !findings.some((o) => o.owner === x.to && names(x, o))));
     return t ? { ...f, ruling: ruledOn(t) } : f;
   });
 }
@@ -115,7 +152,7 @@ export function withRulings(file, findings) {
  * caller asks for no fault the specialist called a fact. */
 export const letGo = (talks, f) => talks.some((t) => t.to === f.owner
   && t.asker === SPECIALIST && !unsettled(t) && t.stands === true
-  && t.question.includes(`${f.page}: `));
+  && names(t, f));
 
 const wordsOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
 const openFor = (talks, who) => talks.findLast((t) => t.to === who
@@ -123,76 +160,112 @@ const openFor = (talks, who) => talks.findLast((t) => t.to === who
 const madeAgain = (stamp) => `[build ${stamp}] made again`;
 
 const SEEN = /^\[seen ([0-9a-f]+) ([0-9a-f]+)\]/;
+const CANNOT = '[cannot] ';
 
-/** A ruling against is met only by a page that shows something else, and
- * only when the one who asked says it does what the manager ruled. The
- * page last looked at is kept in the talk. */
-const meetsRuling = ({ file, say, dir, jobNumber, save }, who, pages) =>
+const seenTurn = (now, words) => ({ by: SPECIALIST, kind: 'event',
+  text: `[seen ${now.mark} ${now.files}] ${words}`,
+  at: new Date().toISOString() });
+const seenIn = (t) => t.turns.map((x) => SEEN.exec(x.text)).findLast(Boolean);
+
+/** The print of the page a talk is about, taken as it opens. */
+async function keepPrint(t, dir) {
+  if (!t || seenIn(t) || !unsettled(t)) return false;
+  const now = await seenOf(dir);
+  if (now.cannot) return false;
+  t.turns.push(seenTurn(now, 'the page the talk is about'));
+  return true;
+}
+
+/** One row for each talk where nobody can say what a visitor sees, kept
+ * until that talk is settled and acted on. */
+export function keepRows(file, jobNumber) {
+  for (const t of store(file).talks) {
+    const why = t.turns.findLast((x) => x.text.startsWith(CANNOT));
+    if (!why) continue;
+    if (!unsettled(t)) rowGone(file, t.id);
+    else {
+      fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
+        why: why.text.slice(CANNOT.length) });
+    }
+  }
+}
+
+/** A ruling against is met only by a page that shows something else than
+ * the one the talk was opened about, and only when the one who asked says
+ * it does what the manager ruled. The page last looked at is kept. */
+const meetsRuling = ({ file, ctx, dir, save }, who, pages) =>
   async (order, t) => {
     const now = await seenOf(dir);
-    const cannot = (why) => {
-      fileHeld(file, { order: jobNumber, matter: t.id, seat: who,
-        why: `the page is held: cannot say what a visitor sees: ${why}` });
+    const cannot = async (why) => {
+      const text = `${CANNOT}the page is held: cannot say what a visitor `
+        + `sees: ${why}`;
+      if (!t.turns.some((x) => x.text === text)) {
+        t.turns.push({ by: SPECIALIST, kind: 'event', text,
+          at: new Date().toISOString() });
+        await save();
+      }
       return LATER;
     };
     if (now.cannot) return cannot(now.cannot);
-    const got0 = t.turns.map((x) => SEEN.exec(x.text)).findLast(Boolean);
-    const was = got0 && { mark: got0[1], files: got0[2] };
-    const verdict = was && seenVerdict(was, now);
+    const got0 = seenIn(t);
+    if (!got0) return cannot('the page the talk is about was never seen');
+    const verdict = seenVerdict({ mark: got0[1], files: got0[2] }, now);
     if (verdict === 'unchanged') return LATER;
     if (verdict === 'cannot') {
       return cannot('the files changed and nothing that shows did');
     }
-    const note = (words) => t.turns.push({ by: SPECIALIST, kind: 'event',
-      text: `[seen ${now.mark} ${now.files}] ${words}`,
-      at: new Date().toISOString() });
-    // the first look is at the page the ruling was made on
-    if (!was) {
-      note('the page ruled on');
-      await save();
-      return LATER;
-    }
-    const got = verdictOf(await say(SPECIALIST, 'contact-confirm', 'You '
-      + 'named a fault and the manager ruled. The page has changed. Say in '
-      + `your own words whether it now does what the manager asked. ${DATA}`
-      + ' Answer one JSON object only: {"settled":true|false,"words":"..."}.'
-      + `\n\n--- the manager's ruling ---\n${order}\n\n--- the pages ---`
-      + `\n${JSON.stringify(pages)}`));
+    const got = await takeAnswer(ctx, { kind: `ruled-${who}`,
+      role: SPECIALIST, step: 'contact-confirm', read: saidOf,
+      task: 'You named a fault and the manager ruled. The page has changed. '
+        + 'Say in your own words whether it now does what the manager '
+        + `asked. ${DATA} Answer one JSON object only: `
+        + '{"settled":true|false,"words":"..."}.'
+        + `\n\n--- the manager's ruling ---\n${order}\n\n--- the pages `
+        + `---\n${JSON.stringify(pages)}` });
     if (got.settled) {
       return { event: `The changed page does what was ruled: ${got.words}` };
     }
-    note(`not yet what was ruled: ${got.words}`);
+    t.turns.push(seenTurn(now, `not yet what was ruled: ${got.words}`));
     await save();
     return LATER;
   };
 
 /** The specialist's own reading of the mended pages, per open talk. */
 export async function closeFindings(at, stamp, pages) {
-  const { file, say } = at;
+  const { file, say, dir } = at;
   const kept = store(file);
   const read = [];
   for (const who of ['web-developer', 'copywriter']) {
     const open = openFor(kept.talks, who);
-    if (!open || (!waits(open)
-      && open.question.startsWith(`[build ${stamp}]`))) continue;
+    if (!open) {
+      answered(file, `fix-${who}`);
+      answered(file, `ruled-${who}`);
+      continue;
+    }
+    if (!waits(open) && open.question.startsWith(`[build ${stamp}]`)) {
+      // a run that died as the talk opened left it without its print
+      if (await keepPrint(open, dir)) kept.save();
+      continue;
+    }
     read.push(await settle(kept.talks, { id: open.id, save: kept.save,
       again: async (_, t) => (t.turns.some((x) => x.text
         === madeAgain(stamp)) ? LATER : { event: madeAgain(stamp) }),
-      read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
-        'You named these faults. Read the mended pages and say whether '
-        + `each is put right. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"what you accept, or what is '
-        + `still open"}. ${holds('approval', 'change')}\n\n${turnsOf(t)}`
-        + `\n\n${JSON.stringify(pages)}`)),
+      read: async (t) => takeAnswer(at.ctx, { kind: `fix-${who}`,
+        role: SPECIALIST, step: 'contact-confirm', read: saidOf,
+        task: 'You named these faults. Read the mended pages and say '
+          + `whether each is put right. ${DATA} Answer one JSON object `
+          + 'only: {"settled":true|false,"words":"what you accept, or what '
+          + `is still open"}. ${holds('approval', 'change')}\n\n${
+            turnsOf(t)}\n\n${JSON.stringify(pages)}` }),
       // a ruling against is owed until a changed page meets it
-      ...above(say), act: meetsRuling({ ...at, save: kept.save }, who,
+      ...above(say, file), act: meetsRuling({ ...at, save: kept.save }, who,
         pages), material: () => JSON.stringify(pages) }));
   }
   return read;
 }
 
 /** One talk for each who must answer; none while one is still open. */
-export async function openFindings({ file }, stamp, findings, pages) {
+export async function openFindings({ file, dir }, stamp, findings, pages) {
   const kept = store(file);
   const opened = [];
   for (const who of ['web-developer', 'copywriter']) {
@@ -204,6 +277,7 @@ export async function openFindings({ file }, stamp, findings, pages) {
       about: `[build ${stamp}] ${mine.map(wordsOf).join(' | ')}`,
       again: async () => LATER,
       material: () => JSON.stringify({ findings: mine, pages }) }));
+    if (await keepPrint(opened.at(-1), dir)) kept.save();
   }
   return opened;
 }
