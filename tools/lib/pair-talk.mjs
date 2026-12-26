@@ -8,7 +8,7 @@ import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
@@ -42,7 +42,9 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
           text: got.words || `${maker} gave no answer on the ruling.`,
           ...(got.words ? {} : { silent: true }),
           at: new Date().toISOString() });
-        throw new Error(t.turns.at(-1).text);
+        // words are the maker's "I cannot"; silence is asked again
+        const No = got.words ? Refused : Error;
+        throw new No(t.turns.at(-1).text);
       }
       had = { talk: t.id, version: first ? version : had.version,
         said: got.words, freed };
@@ -52,7 +54,8 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
     }
     if (!version || !had.version || version === had.version) return LATER;
     if (!await check(t, { ruling: order, maker: had.said })) {
-      throw new Error(t.turns.at(-1).text);
+      const No = t.turns.at(-1).silent ? Error : Refused;
+      throw new No(t.turns.at(-1).text);
     }
     seen = version;
     return had.said;

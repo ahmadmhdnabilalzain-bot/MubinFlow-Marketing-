@@ -75,7 +75,7 @@ test('a maker who never delivers: counted tries, then held with a row',
     assert.equal(rows[0].to, 'account-manager');
   });
 
-test('the line drops after the one released try: held, one row', async () => {
+test('the line drops after the one released try: no try, later', async () => {
   const { file, order } = await ruledOpen();
   // held once, then released by the account manager: one try more
   await clock(file, false, []);
@@ -92,10 +92,10 @@ test('the line drops after the one released try: held, one row', async () => {
   await websiteOrderPort('c', { o: file }, { main: async () => {} }, false,
     { 'hand-overs': { ask: drops } }).state('c', 'o');
   assert.deepEqual(seen, ['maker']);
-  // the maker answered, so the try is used, whatever became of the check
-  assert.ok(held(order().talks[0]));
-  assert.equal((order().approvals ?? []).filter((r) => r.kind === 'held')
-    .length, 1);
+  // a call that drops is no try: the ruled work is asked again later
+  assert.ok(!held(order().talks[0]));
+  assert.ok(!order().talks[0].acted);
+  assert.ok(order().talks[0].notBefore);
 });
 
 test('released and then delivered: the clock takes the row off', async () => {

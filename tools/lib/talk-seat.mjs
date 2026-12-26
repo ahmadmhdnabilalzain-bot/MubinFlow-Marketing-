@@ -132,7 +132,7 @@ export const checked = (act, check) => Object.assign(async (order, t) => {
   if (await check(t, did?.words)) return did;
   // the asker's no is a counted try; its silence is none
   const silent = t.turns.slice(had).some((x) => x.silent);
-  return { ...(silent ? later('no word on the new work') : sameWork('')),
+  return { ...(silent ? later('') : sameWork('')),
     made: madeOf(did) };
 }, { counted: act?.counted, free: act?.free, check });
 

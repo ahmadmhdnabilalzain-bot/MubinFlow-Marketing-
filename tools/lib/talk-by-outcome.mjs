@@ -45,10 +45,11 @@ export const BY_OUTCOME = {
       since: t.broke?.since ?? at(), why: said.why };
     const due = broke ? new Date(Date.parse(broke.since)
       + dueAfter(broke.n - 1) * 60_000).toISOString() : said.at;
-    if (now !== t || due) {
-      await file({ ...t, ...(broke ? { broke } : {}),
-        ...(due ? { notBefore: due } : {}) });
-    }
+    const kept = { ...t, ...(broke ? { broke } : {}),
+      ...(due ? { notBefore: due } : {}) };
+    // a failure is said aloud to the caller, and no try is counted
+    if (broke) return { ok: true, held: true, talk: kept, stop: said.why };
+    if (now !== t || due) await file(kept);
     return LATER;
   },
   // the same work back is an answer: one of the two tries, then asked once
