@@ -120,29 +120,51 @@ export function grant(file, words, by) {
 }
 
 const neverSent = (e) => /usage refused/.test(String(e?.message))
-  || openCall(e);
+  || e?.state === 'unsent' || openCall(e);
 
-/** Buys one more picture by `buy()` and files it; null where none may
- * be. `a.forced`: it is the take of a release. Every call that may have
- * been sent counts, so a stop can only leave fewer pictures, never more.
- * `a.name(n)` is the picture's file. */
-export async function bought(paid, a, buy) {
+/** A take counted and not yet in hand, which the paid door can still be
+ * asked for: the run died, or the door holds it. */
+export const pendingOf = (paid, drawn) => paid.pictures
+  .find((p) => !p.file && !p.dead && p.to && (p.drawn ?? drawn) === drawn);
+
+/** Counts a new take, or null where none may be bought. */
+function counting(paid, a) {
   if (!mayBuy(paid, a.drawn, a.talks)) return null;
   const released = owed(paid, a.talks)
     && (a.forced || counted(paid, a.drawn).length >= TRIES);
   const entry = { drawn: a.drawn, era: paid.declared.length,
-    prompt: a.prompt, model: 'picture seat',
+    prompt: a.prompt, model: 'picture seat', ...a.keep,
     ...(released ? { released } : {}) };
   paid.pictures.push(entry);
   // named before it is bought, so that a later run finds it
   entry.to = a.name(paid.pictures.length);
   if (released) paid.taken = (paid.taken ?? 0) + 1;
   paid.save();
+  return entry;
+}
+
+/** The take was never sent: it is not counted. */
+function uncount(paid, entry) {
+  paid.pictures.splice(paid.pictures.indexOf(entry), 1);
+  if (entry.released) paid.taken -= 1;
+  paid.save();
+}
+
+/** Buys one more picture by `buy(entry)` and files it, or asks again for
+ * the take still out; null where none may be. `a.forced`: it is the take
+ * of a release. Every call that may have been sent counts, so a stop can
+ * only leave fewer pictures, never more. `a.name(n)` is the picture's
+ * file, `a.keep` what a later run needs to ask for it again. */
+export async function bought(paid, a, buy) {
+  const out = pendingOf(paid, a.drawn);
+  const entry = out ?? counting(paid, a);
+  if (!entry) return null;
   let img;
-  try { img = await buy(); } catch (e) {
-    if (neverSent(e)) {
-      paid.pictures.splice(paid.pictures.indexOf(entry), 1);
-      if (released) paid.taken -= 1;
+  try { img = await buy(entry); } catch (e) {
+    if (neverSent(e) && !out) uncount(paid, entry);
+    // a failure no door can be asked about again is a lost take
+    else if (!e?.state && !neverSent(e)) {
+      entry.dead = true;
       paid.save();
     }
     throw e;
@@ -153,6 +175,7 @@ export async function bought(paid, a, buy) {
   writeAtomic(path.join(path.dirname(paid.file), entry.to), img.png);
   entry.file = entry.to;
   paid.save();
+  img.stored?.();
   return { ...img, entry };
 }
 

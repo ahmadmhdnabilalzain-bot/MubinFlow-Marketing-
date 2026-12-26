@@ -37,7 +37,7 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
 
 export { DETAIL, fixOf, plainOf, scoreOf };
 import { alone, bought, declare, gated, keptSeat, mayBuy, noSpentRow, owed,
-  paidOf, refusedToo, refusedWork, refuseGate, releases,
+  paidOf, pendingOf, refusedToo, refusedWork, refuseGate, releases,
   TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { takable } from './talk-seats.mjs';
@@ -187,7 +187,9 @@ async function make(c, i, d, k) {
     filePrompts(k);
     return { ...shown(k, had), had: true };
   }
-  const w = await writePrompt(c, i, d, k);
+  const out = pendingOf(k.paid, k.drawn);
+  const w = out ? { prompt: out.prompt, planId: out.planId }
+    : await writePrompt(c, i, d, k);
   filePrompts(k);
   if (w.faults) {
     k.writer.drop();
@@ -195,8 +197,10 @@ async function make(c, i, d, k) {
     return { kind: 'gate', plain: w.faults };
   }
   const img = await bought(k.paid, { drawn: k.drawn, prompt: w.prompt,
-    forced: k.forced, talks: k.talks(), name: (n) => `make-${n}.png` },
-  () => d.image({ prompt: w.prompt, refs: k.refs, planId: k.planId }));
+    forced: k.forced, talks: k.talks(), name: (n) => `make-${n}.png`,
+    keep: { planId: k.planId } }, (take) => d.image({ prompt: take.prompt,
+    refs: k.refs, planId: take.planId,
+    work: `preview/${i.order.orderId}/${c.id}/${take.to}` }));
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   return shown(k, img.entry);
@@ -259,7 +263,7 @@ export async function refsOf(i, d, found) {
 async function rounds(c, i, d, k) {
   for (;;) {
     const had = mine(k).filter((p) => p.file)[k.round];
-    if (!had) {
+    if (!had && !pendingOf(k.paid, k.drawn)) {
       const no = gated(k.paid, k.drawn, k.talks());
       if (no) k.reasons = [...k.reasons ?? [], ...no];
       if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;

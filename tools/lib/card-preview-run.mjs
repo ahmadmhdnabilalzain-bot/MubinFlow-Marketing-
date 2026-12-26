@@ -14,9 +14,10 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
-import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat, mayBuy,
-  noSpentRow, owed, paidOf, print, refusedToo, refusedWork, releasedNote,
-  refuseGate, releases, spentRow } from './paid-pictures.mjs';
+import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat,
+  mayBuy, noSpentRow, owed, paidOf, pendingOf, print, refusedToo,
+  refusedWork, releasedNote, refuseGate, releases, spentRow }
+  from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats, metByWork, takable } from './talk-seats.mjs';
 import { writerModel } from './card-prompt-write.mjs';
@@ -64,17 +65,42 @@ async function written(card, k, d, fix, no) {
     keep: (e) => fs.appendFileSync(path.join(k.dir, 'drafts.jsonl'),
       `${JSON.stringify(e)}\n`) }, files, faults);
   if (got.faults) return got;
-  const refs = [k.refs[0], ...await Promise.all(k.ids.map(async (id, n) => ({
-    label: `screen ${id}`, bytes: await cropOf(k.screenFiles[n],
-      got.crops.find((c) => c.screen === id).box) })))];
-  return { ...got, refs };
+  return { ...got, refs: await cropsOf(k, got.crops) };
 }
 
-/** The next picture while one may be bought (null where none may): its
- * prompt written, the picture filed, and read. Without a sound record of
- * its prompt no picture is bought. Under a ruling, or as a release's take,
- * the writer is given the refused work. */
+/** The next picture while one may be bought (null where none may), or
+ * the take still out: its prompt written, the picture filed, and read.
+ * Without a sound record of its prompt no picture is bought. Under a
+ * ruling, or as a release's take, the writer is given the refused work. */
 async function attempt(card, k, d, paid, fix, forced) {
+  const out = pendingOf(paid, k.drawn);
+  const w = out ? await again(k, out) : await fresh(card, k, d, paid, fix,
+    forced);
+  if (!w) return null;
+  k.sent = w.refs;
+  k.sending = true;
+  const img = await bought(paid, { drawn: k.drawn, prompt: w.prompt, forced,
+    talks: [k.talks], name: (n) => `${card.id}-picture-${n}.png`,
+    keep: w.keep }, (take) => d.image({ prompt: take.prompt, refs: w.refs,
+    planId: take.planId,
+    work: `preview/${k.order}/${card.id}/${take.to}` }));
+  k.sending = false;
+  if (!img) return null;
+  k.rounds += 1;
+  k.cost += img.costUsd ?? 0;
+  return readEntry(card, k, d, paid, img.entry);
+}
+
+/** The references of a take still out, as it was sent. */
+const again = async (k, take) => ({ prompt: take.prompt, keep: {},
+  refs: await cropsOf(k, take.crops) });
+
+const cropsOf = async (k, crops) => [k.refs[0], ...await Promise.all(k.ids
+  .map(async (id, n) => ({ label: `screen ${id}`, bytes: await cropOf(
+    k.screenFiles[n], crops.find((c) => c.screen === id).box) })))];
+
+/** A new take's written prompt and references; null where none may be. */
+async function fresh(card, k, d, paid, fix, forced) {
   const no = gated(paid, k.drawn, [k.talks]);
   // with a picture to show, the talk goes on without a further one
   if (no && !fitting(paid, k.drawn).some((p) => p.file)) throw stop(no);
@@ -92,17 +118,8 @@ async function attempt(card, k, d, paid, fix, forced) {
     null, 2)}\n`);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);
-  k.sent = w.refs;
-  k.sending = true;
-  const img = await bought(paid, { drawn: k.drawn, prompt: w.prompt, forced,
-    talks: [k.talks], name: (n) => `${card.id}-picture-${n}.png` },
-  () => d.image({ prompt: w.prompt, refs: w.refs,
-    planId: w.record.writerCallId ?? card.planId }));
-  k.sending = false;
-  if (!img) return null;
-  k.rounds += 1;
-  k.cost += img.costUsd ?? 0;
-  return readEntry(card, k, d, paid, img.entry);
+  return { prompt: w.prompt, refs: w.refs, keep: { crops: w.crops,
+    planId: w.record.writerCallId ?? card.planId } };
 }
 
 const stop = (why) => Object.assign(new Error(why.join('; ')),
@@ -183,7 +200,7 @@ async function worked(card, i, d) {
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
-    facts: i.facts, rounds: 0, cost: 0,
+    facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops
@@ -259,6 +276,8 @@ async function decided(card, k, d) {
     }
     await readEntry(card, k, d, paid, p);
   }
+  // a take paid for and not in hand is collected before anything else
+  if (pendingOf(paid, k.drawn)) await attempt(card, k, d, paid, []);
   const first = mine().find((p) => p.file)
     ?? await attempt(card, k, d, paid, []);
   if (!first) {
