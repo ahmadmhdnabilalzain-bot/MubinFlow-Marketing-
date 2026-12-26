@@ -101,3 +101,17 @@ test('a release with a change is one new rewrite, told the words',
     assert.equal(w.made, made + 1, 'one release, one rewrite');
     assert.match(asked.at(-1), /Cut the claim\./);
   });
+
+test('a ruling starts the page\'s send-back count afresh', async () => {
+  const w = world();
+  const counted = [];
+  const save = w.io.save;
+  w.io.save = (record, pages) => {
+    counted.push(record.rounds?.Home);
+    return save(record, pages);
+  };
+  await w.run().catch(() => {});
+  assert.ok(counted.includes(1), 'the page was sent back once');
+  assert.equal(w.talk().stands, false);
+  assert.equal(counted.at(-1), undefined);
+});

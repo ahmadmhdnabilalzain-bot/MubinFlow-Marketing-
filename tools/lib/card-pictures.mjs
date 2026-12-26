@@ -2,7 +2,6 @@
 // each, the fact reader, and a failed picture tried again alone, at most
 // PICTURE_TRIES times in all; then the step is held with the reasons.
 // Passed pictures are never made again, and every answer is journalled.
-import { mostMakes } from './make-count.mjs';
 import { draftSay } from './draft-say.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,10 +45,7 @@ async function oneCard(card, i, c) {
   };
   if (row()?.outcome === 'passed') return row();
   let last = row();
-  // a release of a ruling against the card buys one more try
-  const most = () => mostMakes(talksAt(path.join(i.out,
-    `talks-${card.id}.json`)).talks, PICTURE_TRIES);
-  while ((triesOf(i.out)[card.id] ?? 0) < most()) {
+  while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
     const n = triesOf(i.out)[card.id] ?? 0;
     const dir = path.join(c.journal, `${card.id}-${n}`);
     const image = (q) => inSlot(c.file, `card:${card.id}`,
