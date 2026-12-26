@@ -130,3 +130,45 @@ describe("a row of the list of all jobs, with no order behind it", () => {
     await h.close();
   });
 });
+
+describe("a row that is gone", () => {
+  it("closes its alarm at the next pass, and it goes to nobody", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    const at = h.time.iso();
+    const rows = ["talk-1", "talk-2"].map((matter) => (
+      { ...row("job unknown")[0], matter, at }));
+    const step = async () => {
+      process.env["MF_JOBS_ROOT"] = root;
+      try {
+        await runnerSteps(h, {}, "runner")
+          .find((s) => s.id === "job-rows")!.run();
+      } finally { delete process.env["MF_JOBS_ROOT"]; }
+    };
+    const alarms = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return (got.ok ? got.records.map((r) => r.record) : [])
+        .sort((a, b) => a.subject.localeCompare(b.subject));
+    };
+    put(root, "held.json", rows);
+    await step();
+    // one is released: its row leaves the list
+    put(root, "held.json", rows.slice(1));
+    await step();
+    expect((await alarms()).map((a) => Boolean(a.closedAt)))
+      .toEqual([true, false]);
+    now.add(3 * 86_400_000);
+    await putPasses(h);
+    await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+      handlers: h.queue.handlers, settings: h.queue.settings,
+      budgetFallback: h.config.queue.dailyBudgetMicros });
+    expect((await alarms()).map((a) => a.escalatedTo))
+      .toEqual([undefined, "operations-manager"]);
+    // the list itself gone: what it told is closed with it
+    fs.rmSync(path.join(root, "held.json"));
+    await step();
+    expect((await alarms()).every((a) => a.closedAt)).toBe(true);
+    await h.close();
+  });
+});
