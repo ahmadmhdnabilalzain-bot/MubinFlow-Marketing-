@@ -433,3 +433,13 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
     : { ...add(next, by as Agent, "cancel", words, at),
       answer: words, answeredAt: at });
 }
+
+/** Work ruled not to stand whose task was then cancelled: it stays held,
+ * and nothing is bought to redo it. */
+export const marketingTalkDropped = (t: MarketingTalk): boolean => {
+  // a take-back adds rulings: the cancel is read from the first one on
+  const turns = t.turns ?? [];
+  const ruled = turns.findIndex((x) => x.kind === "ruling");
+  return t.stands === false && ruled >= 0
+    && turns.slice(ruled + 1).some((x) => x.kind === "cancel");
+};

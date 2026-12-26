@@ -16,7 +16,7 @@ import {
   AnswerLost, StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPorts, type AdsSeen,
 } from "./ads-ports";
-import type { AdsState } from "./ads-core";
+import { COLL, type AdsState } from "./ads-core";
 import type { JobEnv } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -143,6 +143,9 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
   await caughtUp(e, s);
   if (to === "live" && wanted(s) !== "live") return;
+  // nothing of ours starts while the client's lower budget is not met
+  if (to === "live" && (await e.records.get<AdsState>(COLL,
+    `${s.client}/${s.order}`))?.overBudget) return;
   if (to === "live") s.starting ??= at;
   else s.paused ??= at;
   await keep(e, s);

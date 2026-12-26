@@ -56,6 +56,8 @@ export type AdsState = { step: AdsStep; since: string;
   plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** A campaign spends over the client's budget: nothing is started. */
+  overBudget?: true;
   /** Daily figures declared set on a platform by hand, each with what
    * the client asked for then. */
   setByHand?: Partial<Record<AdsPlatform, { aed: number; asked: number }>>;
