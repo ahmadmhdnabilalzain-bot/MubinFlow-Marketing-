@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { clockHandOvers } from './lib/hand-over-clock.mjs';
 import { usedRows } from './lib/site-used.mjs';
 
 const AT = 'assessment-website@1';
@@ -110,3 +111,16 @@ for (const [name, over, tries] of [['the asker refuses', { takes: false }, 3],
     assert.equal(w.order.records, undefined);
   });
 }
+
+test('the clock keeps the row of a ruling not yet met', async () => {
+  const file = path.join(tmp(), 'order.json');
+  const id = `hand-over/${AT}>account-manager`;
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', records: [],
+    talks: [{ id, channel: 'hand-over', asker: 'account-manager',
+      to: 'web-developer', state: 'confirmed', stands: false, turns: [] }],
+    approvals: [{ kind: 'held', order: 'J1', matter: id,
+      seat: 'web-developer' }] }));
+  await clockHandOvers(file, 'J1', { ask: async () => assert.fail('asked') });
+  const rows = () => JSON.parse(fs.readFileSync(file, 'utf8')).approvals;
+  assert.equal(rows().length, 1);
+});
