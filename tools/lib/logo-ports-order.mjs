@@ -98,7 +98,7 @@ export function signBrief(jobDir, job, s) {
 
 /** The brief's writing and review: intake work, before the order has a
  * brief, so it is metered under its own internal job. */
-function briefWriter({ dir, job, orderFile, facts, call = raw }) {
+function briefWriter({ dir, job, order, orderFile, facts, call = raw }) {
   const jobDir = path.join(dir, 'brief-job');
   const id = `${gateJob(job)}-brief`;
   const metered = (step, role, fn) => {
@@ -109,7 +109,8 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const ask = orderAsk(call, orderFile);
   const at = path.join(dir, 'brief-talks.json');
   const { talks, save } = talksAt(at);
-  atHome(talks, { file: at, job });
+  // the host asks the order's held rows by the order's own id
+  atHome(talks, { file: at, job: order });
   fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, job, agents: AGENTS,
     talks, save,
@@ -131,7 +132,8 @@ export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
   : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
 
 /** { ask, seatAsk, readBack, symbols } of one order's folder. */
-export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
+export function orderPorts({ dir, job, order = job, brief, sheet, signed,
+  cap = 3 }) {
   const jobDir = path.join(dir, 'job');
   fs.mkdirSync(jobDir, { recursive: true });
   writeCap(jobDir, cap);
@@ -139,10 +141,11 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   const id = gateJob(job);
   if (signed) signBrief(jobDir, job, signed);
   const orderFile = orderFileOf(dir, brief, sheet);
-  return { brief: briefWriter({ dir, job, orderFile,
+  return { brief: briefWriter({ dir, job, order, orderFile,
     facts: { brief, sheet } }),
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
-    symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }) };
+    symbols: symbolPorts({ job: id, order, dir: jobDir, maxUsd: cap,
+      orderFile }) };
 }

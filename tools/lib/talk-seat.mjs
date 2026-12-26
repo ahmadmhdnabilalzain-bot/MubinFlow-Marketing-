@@ -4,6 +4,7 @@
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
 import { talkRow } from './talk-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -181,9 +182,14 @@ export function fileTalks(file) {
   return files.get(at);
 }
 
-/** The talks of one client order, beside its pieces. */
-export const orderTalks = (base, c, o) => fileTalks(path.join(base,
-  'pieces', c, o, 'talks.json'));
+/** The talks of one client order, beside its pieces; `job` is the id the
+ * host asks the order's held rows by (never the folder's name). */
+export function orderTalks(base, c, o, job) {
+  const at = path.join(base, 'pieces', c, o, 'talks.json');
+  const kept = fileTalks(at);
+  atHome(kept.talks, { file: at, job });
+  return kept;
+}
 
 /** A seat of a talk over the metered call `ask`, on `model`. */
 export const channelSeat = (ask, model) => async (task, channel) =>
