@@ -19,7 +19,7 @@ import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
-import { ownWords } from "./own-words";
+import { firstAsk } from "./first-ask";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -29,6 +29,8 @@ const READER = "quality-reviewer", WRITER = "copywriter";
 /** A turn holds 600; a longer one is told as cut. */
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
+  /** First readings still unanswered, by talk id. */
+  asking?: Record<string, MarketingTalk>;
   /** The rulings the ads are already redone to: talk#number. */
   redone?: string[];
   /** The ads each seat has been shown (core). */
@@ -212,8 +214,16 @@ export async function talkedAds(o: AdsTalkRun,
     const id = `${o.order}/ad/${c.id}`.slice(-120);
     let i = state.talks.findIndex((t) => t.id === id);
     if (i < 0) {
-      const first = await ownWords(() => readCreative(o.read, c),
-        (x) => open(x).length ? openWords(x) : "none", "the reader of the ad");
+      const first = await firstAsk({ store: o.env.host.ports.store,
+        client: o.client, order: o.order, id: `${id}/first`.slice(-120),
+        channel: "ad-reading", reader: READER, writer: WRITER,
+        shelf: "ads", what: "An ad", now: o.now, kept: state.asking?.[id],
+        keep: async (t) => {
+          const { [id]: _, ...rest } = state.asking ?? {};
+          state.asking = t ? { ...rest, [id]: t } : rest;
+          await save();
+        } }, () => readCreative(o.read, c),
+      (x) => !open(x).length || openWords(x) !== "");
       if (!open(first).length) continue;
       const talk = marketingTalkOpen({ id, client: o.client,
         channel: "ad-reading", opener: READER, to: WRITER,

@@ -136,16 +136,30 @@ export function inAdviceOrder(cs: AdsCreative[], a: PreflightAdvice):
   return [...cs].sort((x, y) => at.get(x.id)! - at.get(y.id)!);
 }
 
+const READS = "ads-reads";
+type Reads = Record<string, Awaited<ReturnType<PanelRead>>>;
+const READING = new Set([...CRITERIA, GATE].map((k) => k.question));
+
 /** One reading for one question on one text: an ad that did not change
- * is not read twice. A failed reading is not kept, so it is tried. */
-function once(read: PanelRead): PanelRead {
-  const kept = new Map<string, Awaited<ReturnType<PanelRead>>>();
+ * is not read twice. A failed reading is not kept, so it is tried. The
+ * readings of an ad are kept over passes too: a pass that breaks off buys
+ * none of them again. */
+async function once(read: PanelRead, records: Env["records"], key: string):
+  Promise<PanelRead> {
+  const stored = await records.get<Reads>(READS, key) ?? {};
+  const kept = new Map(Object.entries(stored));
   return async (q) => {
     const k = JSON.stringify(q), had = kept.get(k);
     if (had) return { ...had, costMicros: 0 };
     const r = await read(q);
     // a wordless answer is not kept: it is asked for again
-    if (r.verdict !== "failed" && r.why.trim()) kept.set(k, r);
+    if (r.verdict !== "failed" && r.why.trim()) {
+      kept.set(k, r);
+      if (READING.has(q.question)) {
+        stored[k] = r;
+        await records.put(READS, key, stored);
+      }
+    }
     return r;
   };
 }
@@ -166,7 +180,7 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
       cost += r.costMicros;
       return r;
     };
-    const read = once(counted);
+    const read = await once(counted, e.records, `${client}/${order}`);
     // the whole note, not its start, tells two changes apart
     const of = change ? `/${change.old.id}/${createHash("sha256")
       .update(change.note).digest("hex").slice(0, 16)}` : "";

@@ -148,6 +148,11 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
  * in this pass, resting or not, and that seat is asked. */
 async function woke(e: JobEnv, o: SearchOrder, at: string) {
   let any = false;
+  if (o.asking) {
+    const next = await marketingTalkWoken(e.host.ports.store, o.client,
+      o.asking, at);
+    if (next !== o.asking) [o.asking, any] = [next, true];
+  }
   for (const [i, t] of (o.talks ?? []).entries()) {
     const next = await marketingTalkWoken(e.host.ports.store, o.client, t,
       at);
@@ -167,7 +172,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
       marketingTalkReleased(e.host.ports.store, o.client, t)));
   }
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
-    held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
+    held: (client) => deliveryHold(e, client, o.id), ...memory(e),
+    talkStore: e.host.ports.store }, at,
     p.rules);
   await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
     `search order ${o.id}`, at, "search");
