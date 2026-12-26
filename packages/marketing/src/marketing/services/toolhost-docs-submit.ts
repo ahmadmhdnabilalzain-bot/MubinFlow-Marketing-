@@ -1,7 +1,7 @@
 // `artifact_submit`: a new version by its producer, as a draft or into
 // review, through the status machine and the checks that guard it.
 import {
-  MARKETING_OLD_COPY, marketingIsOldCopy,
+  MARKETING_OLD_COPY, marketingIsOldCopy, MarketingJobNumber,
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
   type MarketingEnvelope,
 } from "@payroll/contract";
@@ -83,6 +83,13 @@ function identityOf(env: MarketingToolEnv) {
     ? { key: step.key } : {}) };
 }
 
+/** The order a filed version carries: its task's, never a word of the
+ * agent's. An internal run's number names no job folder. */
+function orderOf(env: MarketingToolEnv) {
+  const n = MarketingJobNumber.safeParse(env.run.task.jobNumber);
+  return n.success ? { jobNumber: n.data } : {};
+}
+
 /** What a step's own gates say of a body (the host's code, given to
  * the tool host as `opts.stepGates`); [] when none are given. */
 async function stepFaults(env: MarketingToolEnv, artifact: string,
@@ -131,7 +138,8 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
       message: view.message }] };
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
-  const doc = { client: env.run.client, body: i.document.body,
+  const doc = { client: env.run.client, ...orderOf(env),
+    body: i.document.body,
     ...identityOf(env), ...(major === undefined ? {} : { major }),
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);
