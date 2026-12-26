@@ -3,7 +3,7 @@
 // step.
 import { richProblems, KINDS } from './rich-media-record.mjs';
 import { conceptText } from './preview-prompt.mjs';
-import { received } from './talk-seat.mjs';
+import { heldAnswer, received } from './talk-seat.mjs';
 import { SONNET }
   from './claude-pair.mjs';
 import { talkProblems } from './talks.mjs';
@@ -31,10 +31,12 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
   const choose = (asked) => ask({ work: 'website-motion-choice',
     step: 'draft', model: SONNET,
     system: SYSTEM, task: `${richTask(concept, chosen, kinds)}${asked}` });
-  let got = judged(await choose(''), chosen, kinds);
+  const { talks = [], say, save } = talk;
+  const kept = heldAnswer(talks, 'direction/rich-media');
+  let got = kept ? { richMedia: JSON.parse(kept), costUsd: 0 }
+    : judged(await choose(''), chosen, kinds);
   if (got.refusal) return got;
   let costUsd = got.costUsd;
-  const { talks = [], say, save } = talk;
   const redo = async (asked) => {
     got = judged(await choose(`\n\n${asked}`), chosen, kinds);
     if (got.refusal) throw new Error(got.refusal);

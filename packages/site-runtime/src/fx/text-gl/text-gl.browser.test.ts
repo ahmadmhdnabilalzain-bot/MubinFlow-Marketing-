@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it }
+  from "vitest";
 import type { Browser, Page } from "playwright-core";
 import { launch } from "../../../tests/serve";
 
@@ -38,10 +39,14 @@ beforeAll(async () => {
     contentType: "font/ttf" }));
   await page.route("**/", (r) => r.fulfill({ body: PAGE,
     contentType: "text/html" }));
+}, 120000);
+// a fresh page each time: after slow frames the governor draws every
+// effect at a smaller scale for as long as its page lives (rule 5ai)
+beforeEach(async () => {
   await page.goto("http://x.test/");
   await page.addScriptTag({ content: js });
   await page.evaluate(() => document.fonts.ready);
-}, 120000);
+});
 afterAll(async () => { await browser.close(); });
 
 const inkBox = (d: Uint8ClampedArray, w: number, h: number,

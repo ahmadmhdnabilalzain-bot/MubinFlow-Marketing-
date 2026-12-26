@@ -64,6 +64,28 @@ export function shownNow(ctx) {
     }));
 }
 
+/** The build ruled against, kept under the ruling's own number and print
+ * when the ruling is made; every later try is handed this one. `seen`: the
+ * ruled build the manager has since said no to. Undefined where no ruling
+ * or no build folder is. */
+export function keepRefused(ctx, kind, seen = '') {
+  const order = readOrder(ctx.file);
+  const talk = owedTalk(order, kind);
+  const rel = buildRecordOf(order)?.rec.buildDir;
+  if (!talk || !rel) return undefined;
+  const base = path.dirname(path.resolve(ctx.file));
+  const name = createHash('sha256').update(`${talk.id}|${seen}`)
+    .digest('hex').slice(0, 12);
+  const kept = path.join(base, 'refused', `${name}${seen}`);
+  if (!fs.existsSync(kept)) {
+    const part = `${kept}.part`;
+    fs.rmSync(part, { recursive: true, force: true });
+    fs.cpSync(path.resolve(base, rel), part, { recursive: true });
+    fs.renameSync(part, kept);
+  }
+  return kept;
+}
+
 export const roundOf = (ctx, kind) =>
   readOrder(ctx.file).releasedRounds?.[kind];
 
@@ -199,7 +221,8 @@ export async function nextInRound(ctx, kind, note) {
   if (!no) return {};
   keepRound(ctx, kind, { ...roundOf(ctx, kind), built: 2,
     seen: shownNow(ctx), no, asks: undefined });
-  return { words: `${ruling} Having seen the changed build: ${no}` };
+  return { words: `${ruling} Having seen the changed build: ${no}`,
+    seen: '-seen' };
 }
 
 /** One build of the round by `build(words)`: { again } what it returned,
@@ -209,10 +232,10 @@ export async function roundBuild(ctx, kind, note, build) {
   const on = owedTalk(readOrder(ctx.file), kind)?.id;
   const was = roundOf(ctx, kind) ?? { built: 0, on };
   if (was.done) return { over: true };
-  const { words, wait } = await nextInRound(ctx, kind, note);
+  const { words, wait, seen } = await nextInRound(ctx, kind, note);
   if (wait) return { wait };
   if (!words) return { over: true };
-  const again = await build(words);
+  const again = await build(words, keepRefused(ctx, kind, seen));
   // not connected: the build may still be made later, in a second try
   // the two tries are each ruled build's own
   const unmade = (was.unmadeOf === was.built ? was.unmade : 0) + 1;

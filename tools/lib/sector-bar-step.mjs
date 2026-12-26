@@ -8,9 +8,12 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { rowGone } from './held-file.mjs';
+import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
-import { closeRound, endRound, releasedRound, roundBuild, roundOf, roundOpen,
-  rowFiled, spentRound, takeRelease, unchanged } from './build-release.mjs';
+import {
+  closeRound, endRound, keepRefused, releasedRound, roundBuild, roundOf,
+  roundOpen, rowFiled, spentRound, takeRelease, unchanged
+} from './build-release.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, latestMaker, owedRuling,
@@ -125,8 +128,11 @@ const note = (file, kind) => noteTry(file, KEY, kind);
 const tries = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 
 /** The talk brought up to the latest comparison on file. */
-const heard = (ctx) => buildTalks(ctx, 'bar-compare',
-  ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+const heard = async (ctx) => {
+  await buildTalks(ctx, 'bar-compare',
+    ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+  keepRefused(ctx, BAR);
+};
 /** A released round is talked of by its ruler alone until it passes. */
 const unlessRound = (ctx) => (releasedRound(ctx, BAR) || spent(ctx) ? null
   : heard(ctx));
@@ -171,10 +177,11 @@ async function inRound(ctx, told, why) {
   // the ruled build answers the hold: its row goes as the first is bought
   const talk = owedTalk(readOrder(ctx.file), BAR);
   if (talk && !roundOf(ctx, BAR)?.built) rowGone(ctx.file, talk.id);
-  const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
-    note(ctx.file, 'repair');
-    return repair(ctx, withRuling(told, words), true);
-  });
+  const { again, over, wait } = await roundBuild(ctx, BAR, why,
+    (words, refused) => {
+      note(ctx.file, 'repair');
+      return repair(ctx, withRuling(told, words), refused);
+    });
   if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {
     return { ok: true, rebuilt: true,
@@ -198,6 +205,12 @@ async function sendBack(ctx, entry) {
   // nothing is left to buy: a site that falls short is held as it stands
   if (spent(ctx)) {
     if (passed(ctx, entry)) return { ok: true };
+    // after a finished talk this is a new matter, with its own
+    const talk = latestMaker(readOrder(ctx.file), BAR);
+    if (!talk || !unsettled(talk)) {
+      await heard(ctx);
+      await ruled(ctx, 'no build is left', true, true);
+    }
     return heldOut(ctx, why);
   }
   const onRuling = () => ctx.maker && mine.length
@@ -206,6 +219,7 @@ async function sendBack(ctx, entry) {
   if (onRuling()) return built();
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
     await ruled(ctx, 'no repair is left for the builder', mine.length > 0);
+    keepRefused(ctx, BAR);
     // the ruled build is owed though the repairs are spent
     if (onRuling()) return built();
     pageHeld(ctx.file, ctx.jobNumber);

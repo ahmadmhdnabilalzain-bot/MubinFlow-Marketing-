@@ -35,7 +35,8 @@ function world(judge) {
   const w = { dir, file, bought: 0 };
   const answer = (q) => {
     if (q.step !== 'talk') {
-      return JSON.stringify({ verdict: w.verdict ?? 'differs',
+      return JSON.stringify({ verdict: w.verdict
+        ?? (w.bought >= w.passAt ? 'match' : 'differs'),
         note: 'the headline' });
     }
     if (q.task.includes('Having seen the changed build')) {
@@ -100,23 +101,46 @@ for (const [judge, bought] of [['no', 4], ['silent', 3], ['yes', 3],
   });
 }
 
-test('a later difference with nothing left is held, nothing bought',
-  async () => {
-    const w = world('yes');
-    w.verdict = 'differs';
-    for (let i = 0; i < 4; i += 1) await w.run();
-    // the ruled build passes, then others file builds that differ
-    const bought = w.bought;
-    for (let n = 0; n < 4; n += 1) {
-      put(path.join(w.dir, 'build', 'index.html'), `<h1>later ${n}</h1>`);
-      const o = read(w.file);
-      fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
-        { artifact: 'website-build', buildDir: 'build',
-          finished: `x${n}` }] }));
-      for (let i = 0; i < 3; i += 1) await w.run();
-    }
-    assert.deepEqual([w.bought, w.rows().length], [bought, 1]);
-  });
+/** A build someone else files. */
+const filedBy = (w, n) => {
+  put(path.join(w.dir, 'build', 'index.html'), `<h1>later ${n}</h1>`);
+  const o = read(w.file);
+  fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
+    { artifact: 'website-build', buildDir: 'build', finished: `x${n}` }] }));
+};
+
+test('after a round passed, a later difference is a new matter: its row '
+  + 'stays, nothing is bought, a release buys again', async () => {
+  const w = world('yes');
+  // the ruled build, the third, meets the picture
+  w.passAt = 3;
+  for (let i = 0; i < 3; i += 1) await w.run();
+  assert.equal(w.rows().length, 0, 'the round passed');
+  const bought = w.bought;
+  w.verdict = 'differs';
+  filedBy(w, 0);
+  const rows = [];
+  for (let i = 0; i < 4; i += 1) {
+    await w.run();
+    rows.push(w.rows().length);
+  }
+  assert.deepEqual([w.bought, rows], [bought, [1, 1, 1, 1]]);
+  const [row] = w.rows();
+  assert.doesNotMatch(row.matter, /1\|build\|a$/, 'its own talk');
+  await release(w);
+  for (let i = 0; i < 3; i += 1) await w.run();
+  assert.ok(w.bought > bought, 'the release buys');
+});
+
+test('no builder ever connected: once ruled, one row says so', async () => {
+  const w = world('yes');
+  for (let i = 0; i < 6; i += 1) await w.run(null);
+  const [row, ...more] = w.rows();
+  assert.deepEqual([more.length, w.bought], [0, 0]);
+  assert.match(row.why, /no builder is connected/);
+  await w.run();
+  assert.ok(w.bought > 0, 'once connected it builds');
+});
 
 const release = async (w) => {
   for (const r of w.rows()) {

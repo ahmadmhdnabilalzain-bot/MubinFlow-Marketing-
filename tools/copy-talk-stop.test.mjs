@@ -1,0 +1,81 @@
+// A ruled "no" on copy is met only by new pages the director passes in
+// their own words; a stopped one files its row, comes back on the clock
+// and a release reaches it; a second run makes nothing again.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import 'tsx';
+import { reviewPages } from './lib/copy-review.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { sweepHeld } from './lib/held-sweep.mjs';
+import { openRows } from './lib/held-rows.mjs';
+
+const page = (english) => ({ name: 'Home', en: { english, heading: 'H' } });
+const NOT = '## Home\n1: not, the heading still claims it';
+const YES = '## Home\n1: mended';
+
+function world() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'copy-stop-'));
+  fs.mkdirSync(path.join(dir, 'docs'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"INT-c","approvals":[]}');
+  const kept = path.join(dir, 'docs', 'website-copy-pages-review.json');
+  const w = { order, made: 0, said: NOT, quiet: false };
+  const io = {
+    save: (r, pages) => fs.writeFileSync(kept,
+      JSON.stringify({ ...r, pages })),
+    ask: async () => '## Home\nSCORE: 60/100\n1. No proof.',
+    rewrite: async () => page(`version ${w.made += 1}`),
+    confirm: async () => (w.quiet ? '' : w.said),
+    rule: async () => ruled('Say only what the facts hold.', false),
+    have: async () => had('I have the ruling.') };
+  w.talk = () => JSON.parse(fs.readFileSync(kept, 'utf8')).talks[0];
+  w.run = () => {
+    const before = fs.existsSync(kept)
+      ? JSON.parse(fs.readFileSync(kept, 'utf8')) : {};
+    return reviewPages(before.pages ?? [page('version 0')], before, io);
+  };
+  w.rows = () => {
+    const marked = sweepHeld(order, 'INT-c');
+    return marked(openRows(order, 'INT-c'));
+  };
+  return w;
+}
+
+test('new pages the director does not pass leave the ruling unmet: held, '
+  + 'one row, and a second run makes nothing', async () => {
+  const w = world();
+  await w.run().catch(() => {});
+  const t = w.talk();
+  assert.equal(t.stands, false);
+  assert.equal(t.acted, undefined, 'a no is not acted on');
+  assert.ok(t.turns.some((x) => x.kind === 'again' && x.refusal
+    && x.by === 'creative-director' && /still claims/.test(x.text)));
+  assert.equal(w.rows().length, 1);
+  assert.equal(w.rows()[0].clock, undefined, 'a no is never woken');
+  const made = w.made;
+  await w.run().catch(() => {});
+  assert.equal(w.made, made);
+});
+
+test('a release reaches it; the director\'s yes, in their words, ends it',
+  async () => {
+    const w = world();
+    await w.run().catch(() => {});
+    const [row] = w.rows();
+    await releaseRow(w.order, 'INT-c', { matter: row.matter,
+      words: 'Cut the claim.', by: 'account-manager' });
+    w.said = YES;
+    await w.run();
+    const t = w.talk();
+    assert.equal(t.acted !== undefined, true);
+    assert.ok(t.turns.some((x) => x.kind === 'confirm'
+      && x.by === 'creative-director' && /mended/.test(x.text)));
+    assert.deepEqual(w.rows(), []);
+    const made = w.made;
+    await w.run();
+    assert.ok(made > 0);
+  });

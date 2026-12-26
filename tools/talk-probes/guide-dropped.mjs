@@ -9,13 +9,22 @@ import { fillGaps } from '../lib/action-gaps.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
 
 const GAP = { action: 'voice-over', is: 'a voice over', why: 'no guide' };
 
-async function run(settled) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-drop-'));
+async function run(settled,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-drop-'))) {
   const file = path.join(dir, 'talks.json');
   const say = async (_role, step, task) => {
+    // the maker's new words on a ruling, and the asker's take of them
+    if (task.includes('Do what the manager ruled')) {
+      return JSON.stringify({ confirmed: true,
+        words: 'Moved as ruled.' });
+    }
+    if (task.includes('Confirm or not')) {
+      return '{"settled":true,"words":"I take it."}';
+    }
     if (task.includes('you have this ruling')) {
       return had('I have the ruling.');
     }
@@ -37,7 +46,8 @@ async function run(settled) {
 
 export default async function probe() {
   const confirmed = await run(true);
-  const third = await run(false);
+  const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-drop-'));
+  const third = await step(() => run(false, kept), undefined, SAME);
   return { block: talkProblems([{ ...confirmed, state: 'open' }]), confirmed,
     third };
 }

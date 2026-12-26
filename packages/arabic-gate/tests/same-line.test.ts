@@ -12,6 +12,8 @@ const NOW = () => "2026-12-25T09:00:00.000Z";
 const FIXED = "سجّل الدخول إلى حسابك.";
 // the same line to a reader: a direction mark, a stretch, doubled space
 const DRESSED = "\u200Fسجّل  الدخـول إلى حسابك. ";
+// characters nobody sees: joiners, isolates, a soft hyphen
+const UNSEEN = "\u2067سجّل\u200C الدخول\u00AD إلى\u200D حسابك.\u2069";
 const OTHER = "ادخل إلى حسابك.";
 const ruled = JSON.stringify({ stands: false, words: "Say it plainly." });
 
@@ -29,7 +31,8 @@ const run = async (after: string[]) => {
 
 describe("the same line back is not an act", () => {
   for (const [name, line] of [["to the letter", FIXED],
-    ["but for marks and spaces", DRESSED]] as const) {
+    ["but for marks and spaces", DRESSED],
+    ["but for unseen characters", UNSEEN]] as const) {
     it(`${name}: asked once more, then held`, async () => {
       const { d, r, t } = await run([line, line]);
       expect(r.approved).toBe(false);

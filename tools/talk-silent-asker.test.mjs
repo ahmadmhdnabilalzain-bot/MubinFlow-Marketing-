@@ -11,6 +11,7 @@ import './lib/ts-load.mjs';
 import { onNewWork, silent } from './lib/talk-ruling.mjs';
 import { askerCheck, checked } from './lib/talk-seat.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
+import { unsettled } from './lib/talk-state.mjs';
 import { LATER, settle } from './lib/talks.mjs';
 
 const T0 = Date.parse('2026-12-01T08:00:00Z');
@@ -34,6 +35,7 @@ function world() {
     rule: async () => { w.rules += 1;
       return w.rules === 1 ? { stands: false, words: 'Mend it.' }
         : { stands: true, words: 'It will do.' }; } };
+  w.spec = spec;
   w.run = (m) => settle(w.talks, spec, at(m)).catch((e) => e);
   /** The minutes at which a run asked the asker. */
   w.asked = async (minutes) => {
@@ -133,3 +135,86 @@ test('after unfinished() takes the wake, the real caller asks in that run',
     assert.ok(w.talks[0].acted);
     assert.equal(w.made, 1);
   });
+
+/** A talk whose asker is silent on the ruled work, up to the manager.
+ * `shown` is the work the manager is given; `answer` its second word. */
+async function toManager(shown, answer) {
+  const w = world();
+  const asked = [];
+  w.spec.material = () => shown(w);
+  w.spec.rule = async (t) => {
+    asked.push(t.answer);
+    return asked.length === 1 ? { stands: false, words: 'Name the price.' }
+      : answer;
+  };
+  await w.run(0);
+  await w.asked([10, 60, 360]);
+  await w.run(720);
+  return { w, asked, t: w.talks[0] };
+}
+
+test('changed work: the manager is shown the ruling, old and new whole',
+  async () => {
+    const { asked, t } = await toManager((w) => (w.made
+      ? 'Book now. AED 50.' : 'Book now.'),
+    { stands: true, words: 'The price is there: AED 50.' });
+    const q = asked.at(-1);
+    for (const part of ['Name the price.', 'Book now.', 'Book now. AED 50.',
+      'What changed', 'is what was asked there']) {
+      assert.ok(q.includes(part), part);
+    }
+    assert.ok(!unsettled(t), 'passed on the manager\'s own words');
+  });
+
+test('changed work only in marks: the manager is told which', async () => {
+  const { asked } = await toManager((w) => (w.made
+    ? 'Book now' : 'Book now!'), { stands: false, words: 'No price.' });
+  assert.ok(asked.at(-1).includes('only these marks changed: removed "!"'));
+});
+
+test('changed work and no word that it is there: not passed', async () => {
+  const { t } = await toManager((w) => `page ${w.made}`,
+    { stands: true, words: '...' });
+  assert.ok(unsettled(t));
+  assert.ok(!t.acted);
+});
+
+test('unchanged work passes only on an express take-back', async () => {
+  const kept = await toManager(() => 'the page',
+    { stands: false, words: 'The price is still missing.' });
+  const q = kept.asked.at(-1);
+  for (const part of ['Name the price.', 'the work has not changed since',
+    'do you take that ruling back']) assert.ok(q.includes(part), part);
+  assert.ok(unsettled(kept.t), 'the first ruling stays in force');
+  const back = await toManager(() => 'the page', { stands: true,
+    words: 'I take it back: the price is on the card beside it.' });
+  assert.ok(!unsettled(back.t));
+});
+
+test('the work kept on a ruling holds no file bytes', async () => {
+  const bytes = Buffer.alloc(4096, 7);
+  const w = world();
+  w.spec.material = () => ({ text: 'the page',
+    files: [{ name: 'p.png', bytes }] });
+  await w.run(0);
+  const kept = JSON.stringify(w.talks);
+  assert.ok(kept.includes('the page'), 'the text is kept whole');
+  assert.ok(kept.includes('p.png'));
+  assert.ok(kept.length < 2000, `kept ${kept.length} characters`);
+});
+
+test('silence never lifts a "does not stand"', async () => {
+  const w = world();
+  w.spec.material = () => 'the page';
+  w.spec.act = checked(async () => {}, (t) => askerCheck(t, async () => {
+    w.asks += 1;
+    return w.say;
+  }, { work: 0 }));
+  await w.run(0);
+  await w.asked([10, 60, 360]);
+  await w.run(720);
+  const [t] = w.talks;
+  assert.equal(w.made, 0, 'nothing was made again');
+  assert.ok(!t.acted, 'nobody passed the work');
+  assert.ok(unsettled(t), 'the unchanged work went through on silence');
+});

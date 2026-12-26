@@ -22,8 +22,11 @@ new PerformanceObserver((l) => {
 }).observe({ type: "largest-contentful-paint", buffered: true });
 w["__lcp"] = seen;
 
+// when the script ran and what it cost, told when the paint test fails
+const at = performance.now();
 if (q.get("mount") !== "0") {
   const env = detectEnv();
+  const probed = performance.now();
   const cap = q.get("cap");
   const h = mountLoader({
     manifest: MANIFEST, lang: q.get("lang") === "ar" ? "ar" : "en", env,
@@ -31,7 +34,12 @@ if (q.get("mount") !== "0") {
     storage: q.get("seen") === "1" ? { getItem: () => "1",
       setItem: () => undefined } : null,
   });
+  w["__spent"] = { at: Math.round(at), probe: Math.round(probed - at),
+    mount: Math.round(performance.now() - probed) };
   w["__form"] = h.form;
   void h.done.then((r: LoaderResult) => { w["__res"] = r; });
-} else w["__form"] = "none";
+} else {
+  w["__spent"] = { at: Math.round(at) };
+  w["__form"] = "none";
+}
 w["__ready"] = true;

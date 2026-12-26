@@ -11,6 +11,7 @@ import { barCompareStep } from './lib/sector-bar-step.mjs';
 import { deps, judge, put, read, world }
   from './lib/sector-bar-step-testkit.mjs';
 import { walked } from './lib/kill-writes-testkit.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const TICKS = 12;
 
@@ -21,7 +22,8 @@ function site(said) {
   const maker = async () => {
     w.bought += 1;
     put(path.join(w.dir, 'build', 'index.html'),
-      `<!doctype html><p>${w.bought}</p>`);
+      `<!doctype html><h1>Menu</h1><p>${w.bought}</p>`
+      + '<a href="tel:+97140000000">Call us</a>');
     return { records: [{ artifact: 'website-build', buildDir: 'build',
       finished: `r${w.bought}` }], doc: { envelope: { version: 1 },
       body: {} } };
@@ -33,7 +35,7 @@ function site(said) {
     fs.renameSync(next, file);
   } };
   const seat = () => {
-    const base = judge(0);
+    const base = judge(w.bought >= w.passAt ? 3 : 0);
     return async (q) => {
       const say = (text) => ({ model: 'claude-opus-5-6', costUsd: 0, text });
       if (q.step === 'talk' && q.task.includes('Having seen the changed')) {
@@ -77,3 +79,32 @@ for (const said of ['no', 'silent', 'yes', 'ruler-throws']) {
     assert.deepEqual(bad, [], `${clean.writes} writes`);
   });
 }
+
+test('bar: a shortfall after a passed round keeps its row and a release '
+  + 'buys again', async () => {
+  const w = site('yes');
+  // the ruled build, the third, stands above the references
+  w.passAt = 3;
+  // past the comparison the page review asks a seat this judge is not
+  for (let i = 0; i < 8; i += 1) await w.run().catch(() => {});
+  assert.equal(w.rows().length, 0, 'the round passed');
+  const bought = w.bought;
+  w.passAt = 99;
+  put(path.join(w.dir, 'build', 'index.html'), '<!doctype html>'
+    + '<h1>Menu</h1><a href="tel:+97140000000">Call us</a>');
+  const o = read(w.file);
+  fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
+    { artifact: 'website-build', buildDir: 'build', finished: 'x' }] }));
+  const rows = [];
+  for (let i = 0; i < 6; i += 1) {
+    await w.run().catch(() => {});
+    rows.push(w.rows().length);
+  }
+  assert.deepEqual([w.bought, rows.slice(-3)], [bought, [1, 1, 1]]);
+  for (const r of w.rows()) {
+    await releaseRow(w.file, r.order, { matter: r.matter,
+      words: 'Larger.', by: 'account-manager' });
+  }
+  for (let i = 0; i < 4; i += 1) await w.run().catch(() => {});
+  assert.ok(w.bought > bought, 'the release buys');
+});

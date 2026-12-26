@@ -192,13 +192,21 @@ describe("other ways in", () => {
   it("changes softly with no travel under reduced motion", async () => {
     const { page } = await open("", { ...LAPTOP,
       reducedMotion: "reduce" });
-    const drawn = (await state(page)).frames;
+    // count the frames the walk itself takes: others are drawn before
+    // it begins, while the page's picture is still loading
+    await page.evaluate(() => {
+      const stage = window.walkIn!.stage!, enter = stage.enter;
+      stage.enter = async (...a) => {
+        const from = stage.state().frames;
+        await enter(...a);
+        (window as never as { took: number }).took =
+          stage.state().frames - from;
+      };
+    });
     await page.getByRole("link", { name: "Product a" }).click();
-    // the first frame drawn for the walk must already have ended it
-    await page.waitForFunction((n) => location.hash === "#/a"
-      && window.walkIn!.stage!.state().frames > n, drawn);
-    expect((await state(page)).travelling).toBe(false);
     await arrived(page);
+    // the first frame drawn for the walk must already have ended it
+    expect(await page.evaluate("window.took")).toBe(1);
   });
 });
 

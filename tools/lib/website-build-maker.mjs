@@ -264,7 +264,7 @@ export function buildMaker(deps = {}) {
       return got.refusal;
     };
     const refused = await refusedPage(deps.live ? ctx.refused : undefined,
-      deps.refusedShots);
+      { shots: deps.refusedShots, finding: ctx.differences ?? '' });
     // a signed website-brief and its copy: the whole site, every page
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',
@@ -279,9 +279,9 @@ export function buildMaker(deps = {}) {
         ...deps, actions, interaction: tried }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
-        differences: differenceNote(ctx.differences) + refused.note
+        differences: differenceNote(ctx.differences)
           + (given.notes || `\n\n${given.concept}`),
-        refused: refused.files,
+        refused,
         hero: (out, name) => copyHero(ctx.order, out, name) }));
     }
     const known = orderContext(ctx.order);
