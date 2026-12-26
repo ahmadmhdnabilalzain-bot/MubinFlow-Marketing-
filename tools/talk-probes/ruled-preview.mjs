@@ -1,5 +1,6 @@
 // A ruled talk on a preview picture (lib/preview-talk.mjs): the ruling is
-// followed by one new picture, the same judge passes it, and the talk ends.
+// followed by one new picture, made by a writer handed the ruling; the same
+// judge passes it only where it changed, and the talk then ends.
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,17 +27,33 @@ export default async function probe() {
   // a paid try is left, so the new picture is what follows the ruling
   const door = () => previewTalk({ dir, job: 'INT-x', concept: 'a', ask,
     room: () => true });
+  // the writer of the pictures: its prompt before, and the one it makes to
+  // a ruling, each asked once and kept, as a run keeps them
+  const kept = new Map();
+  const written = async (task) => {
+    if (!kept.has(task)) {
+      kept.set(task, (await cold({ agent: 'generation-specialist',
+        system: 'You write the picture prompt.', task })).text);
+    }
+    return kept.get(task);
+  };
+  const FIRST = 'Write the prompt.';
+  const cold = counted(async (q) => ({ text: q.task === FIRST
+    ? 'A hand holding a cup.' : 'A cup alone on a table.' }));
+  const first = await written(FIRST);
   for (let round = 1; round <= 4; round += 1) {
     // each run opens the folder anew, as a run of the command does
     const heard = async () => {
       const on = door();
       const ruling = await on.heard({ bytes: Buffer.from(`p${round}`),
         round, passed: false, plain: ['cut off'],
-        judged: 'The hand is cut off.', prompt: 'A hand holding a cup.' });
+        judged: 'The hand is cut off.', prompt: first });
       if (ruling) {
-        await on.heard({ bytes: Buffer.from('new'), round: round + 1,
-          passed: true, plain: [], judged: 'The cup stands alone.',
-          prompt: 'A cup alone on a table.' });
+        const next = await written(`Ruling to follow: ${ruling}`);
+        const passed = next !== first;
+        await on.heard({ bytes: Buffer.from(next), round: round + 1, passed,
+          plain: passed ? [] : ['cut off'], prompt: next, judged: passed
+            ? 'The cup stands alone.' : 'The hand is cut off.' });
       }
       // as the run does: what is still owed on the talk is asked for
       await on.unended();
