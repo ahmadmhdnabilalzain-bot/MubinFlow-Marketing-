@@ -794,19 +794,19 @@ For every task:
   content service; complaints, refunds, health, legal, unconfirmed offers and
   anger go to the client and account manager. [4uo, 4hq]
 - Decide copy and design by best practice and log why; ask no owner. [4hw, 4ik]
-- Property adverts are held until their permit number is on them. Clinics,
+  Property adverts are held until their permit number is on them. Clinics,
   finance, food and education give one sector document at intake. [4gk, 4hb]
-- Five services (5di); another service's request gets a link to its own chat
-  (4rk). No shoots are sold (4so). No monthly plans (4nr). A website pick locks
-  nothing: re-pick that day (4yc).
+- Five services (5di); for another service, link to its own chat (4rk). No
+  shoots (4so) or monthly plans (4nr). A website pick can change that day (4yc).
 - Social: content (12 or 24 a month, each with a story, via connected accounts)
   and Paid ads management (no organic posts). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor
-  research uses public pages only (4ic). Name products "MubinFlow - <Product>"
-  in both languages, in Latin letters (4sv); only Marketing is live (4sx).
-- Say "smart", never "AI", for our own work (4kl), in English and Arabic; "AI"
-  only on a product page stating AI integration (4to) and for the search
-  engines' AI answers (4ip). MubinFlow is "all-in-one" (4tm).
+  research uses public pages only (4ic). For a client's order: write the
+  client's brand and product names exactly as the client writes them, from the
+  order's records. In our app's own texts only: "MubinFlow - <Product>" (4sv);
+  only Marketing is live (4sx); "all-in-one" (4tm). Say "smart", never "AI", for
+  our own work (4kl); "AI" only for search engines' AI answers (4ip) and a
+  product page stating AI integration (4to).
 - Arabic is formal MSA unless asked for a dialect (4rh); only Claude Opus makes
   its second check, no human (4mn); a Latin-letter brand stays Latin (4pu).
 - Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).
