@@ -23,13 +23,6 @@
    "by": "owner"
   },
   {
-   "scope": "pool-exam",
-   "what": "the exam of the knowledge pool",
-   "why": "the owner lifted the hold for it",
-   "rule": "4va",
-   "by": "owner"
-  },
-  {
    "scope": "arabic-gate",
    "what": "the Arabic gate run",
    "why": "the owner lifted the hold for it",

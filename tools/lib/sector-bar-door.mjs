@@ -14,7 +14,7 @@ const store = new AsyncLocalStorage();
 const list = (v) => (Array.isArray(v) ? v : []);
 /** Runs that are not a client's order: the owner's lifted scopes. */
 const MODEL_PROVIDERS = ['anthropic', 'google', 'fal', 'elevenlabs'];
-const NOT_ORDERS = ['pool-exam', 'arabic-gate'];
+const NOT_ORDERS = ['arabic-gate'];
 /** Steps that make a picture or film before the concept is written:
  * the concept's own pictures, which the client picks from (4yh). */
 const CONCEPT_PICTURES = /preview|card|concept/i;
