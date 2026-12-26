@@ -77,7 +77,9 @@ export function releaseHeld(dir, words, by, matter, clock) {
   const done = [];
   for (const name of fs.readdirSync(dir, { recursive: true })) {
     const file = path.join(dir, String(name));
-    if (fs.statSync(file).isFile()) {
+    // a piece's talks have `piece/talk` rows, released by their own road
+    if (fs.statSync(file).isFile()
+      && !/^talks-.+\.json$/.test(path.basename(file))) {
       releaseFile(file, words, by, matter, done, clock);
     }
   }
