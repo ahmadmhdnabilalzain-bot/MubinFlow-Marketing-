@@ -87,8 +87,12 @@ export async function returnCopy(file, asks, { flow, jobNumber }) {
   // an earlier failure of this run stands, whatever the revision does
   const before = process.exitCode;
   process.exitCode = 0;
-  await flow.main(['make', file, COPY, '--job-number', jobNumber]);
-  const failed = process.exitCode;
-  process.exitCode = before;
+  let failed;
+  try {
+    await flow.main(['make', file, COPY, '--job-number', jobNumber]);
+  } finally {
+    failed = process.exitCode;
+    process.exitCode = before;
+  }
   return failed ? no('the copy was not revised') : { ok: true };
 }
