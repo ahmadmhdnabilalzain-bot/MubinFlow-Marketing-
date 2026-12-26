@@ -7,7 +7,6 @@ import path from 'node:path';
 import { imageSize } from './rules-assets.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const PICTURE = /\.(png|jpe?g|webp)$/i;
 const MARK = /wordmark|logo|favicon|app-icon/i;
 
 /** The signed intake of an order; {} for a stand-in brief or none. */
@@ -19,21 +18,21 @@ export function signedIntake(order) {
   } catch { return {}; }
 }
 
-/** Why a looked-at file may not be used; [] when it may, or when
- * nobody looked (then it is judged by its name alone here; the door
- * that files it holds it until it is looked at). */
-export function refusals(look) {
-  if (!look) return [];
-  return [...(look.own ? [] : ["not the client's own"]),
-    ...(look.sharp ? [] : ['not sharp or large enough']),
-    ...(look.privateData ? ['shows private data'] : []),
-    ...(look.face ? ['shows a real face'] : []),
-    ...(look.child ? ['shows a child'] : [])];
+const RASTER = /\.(png|jpe?g|webp)$/i;
+
+/** Why a file of the signed intake may not be used; [] when it may. A
+ * picture is read by the door's mark alone, written when the intake was
+ * filed: no mark, it is held. Any other file is not a picture. */
+export function refusals(upload) {
+  if (!RASTER.test(upload.name)) return [];
+  if (upload.use?.allowed === true) return [];
+  return [upload.use?.why
+    ?? 'held: no mark of the door (file the intake again)'];
 }
 
-/** The uploads that may travel. */
+/** The one function by which the order's tools take uploads. */
 export const usableUploads = (uploads) => list(uploads)
-  .filter((u) => refusals(u.look).length === 0);
+  .filter((u) => refusals(u).length === 0);
 
 /** The names (without extension) of files refused and never sent clean
  * again: no folder may bring one back. */
@@ -52,7 +51,7 @@ export function intakePictures(order) {
   const signed = signedIntake(order);
   const by = new Map(list(signed.materials).map((m) => [m.ref, m]));
   return usableUploads(signed.uploads)
-    .filter((u) => u.look && u.ref && PICTURE.test(u.name)
+    .filter((u) => u.look && u.ref && RASTER.test(u.name)
       && !MARK.test(u.name) && slug(u.name))
     .map((u) => {
       const m = by.get(u.ref);

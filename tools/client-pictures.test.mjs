@@ -13,6 +13,7 @@ import {
   copyScreens, screenNames, screensOf,
 } from './lib/preview-screens.mjs';
 import { applyOrder } from './lib/order-profile.mjs';
+import { refileIntake } from './intake-refile.mjs';
 import {
   marketingEmptyDossier,
 } from '../packages/contract/src/marketing-dossier.ts';
@@ -23,6 +24,12 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
 const look = (more = {}) => ({ shows: 'the copper roaster in their shop',
   own: true, sharp: true, privateData: false, face: false, child: false,
   ...more });
+
+// what the stand-in looker sees: the look each upload carries
+const lookerOf = (intake) => async ({ name }) => JSON.parse(
+  fs.readFileSync(intake, 'utf8')).uploads.find((u) => u.name === name).look;
+const marked = async ({ file, order }) => refileIntake(file,
+  { looker: lookerOf(order.intake.file) });
 
 function standIn() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'client-pics-'));
@@ -54,7 +61,9 @@ const io = { read: (f) => JSON.parse(fs.readFileSync(f, 'utf8')),
 
 test('an accepted upload reaches the concept sheet and the build',
   async () => {
-    const { dir, file } = standIn();
+    const made = standIn();
+    const { dir, file } = made;
+    await marked(made);
     await syncFiledScreens(file, io);
     const order = io.read(file);
     assert.deepEqual(order.screenAssets.map((a) => a.id), ['roaster']);
@@ -72,24 +81,43 @@ test('an accepted upload reaches the concept sheet and the build',
       ['roaster.png']);
   });
 
-test('every file is in the profile with whether it may be used', () => {
-  const { order } = standIn();
+test('every file is in the profile with whether it may be used', async () => {
+  const made = standIn();
+  await marked(made);
+  const { order } = made;
   const { added } = applyOrder(marketingEmptyDossier('marsa-roasters'),
     order);
   const all = added.join('\n');
   assert.match(all, /roaster\.png: the copper roaster.*May be used/);
-  assert.match(all, /staff-list\.png may not be used: shows private data/);
+  assert.match(all, /staff-list\.png may not be used: .*found private data/);
   assert.doesNotMatch(all, /pay of staff/);
 });
 
+test('a picture with no mark is held until the intake is filed again',
+  async () => {
+    const made = standIn();
+    await syncFiledScreens(made.file, io);
+    assert.equal(io.read(made.file).screenAssets, undefined);
+    const before = io.read(made.order.intake.file);
+    await marked(made);
+    const after = io.read(made.order.intake.file);
+    assert.deepEqual({ ...after,
+      uploads: after.uploads.map(({ use, ...u }) => u) }, before);
+    assert.deepEqual(after.uploads.filter((u) => u.use.allowed)
+      .map((u) => u.name), ['roaster.png']);
+  });
+
 test('a look that cannot say of a face or a child files nothing',
   async () => {
-    const { dir, file, order } = standIn();
+    const made = standIn();
+    const { dir, file, order } = made;
     fs.writeFileSync(order.intake.file, JSON.stringify({
       signedAt: '2026-12-24T10:00:00.000Z', uploads: [
         { name: 'shop.png', ref: path.join(dir, 'roaster.png'),
           read: true, look: { shows: 'their shop front', own: true,
             sharp: true, privateData: false } }] }));
+    await marked(made);
+    assert.equal(io.read(order.intake.file).uploads[0].use.allowed, false);
     await syncFiledScreens(file, io);
     assert.equal(io.read(file).screenAssets, undefined);
   });

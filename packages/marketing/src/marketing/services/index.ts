@@ -246,3 +246,4 @@ export * from "./consent-record";
 export * from "./consent-door";
 export * from "./consent-material";
 export * from "./consent-look";
+export * from "./consent-mark";

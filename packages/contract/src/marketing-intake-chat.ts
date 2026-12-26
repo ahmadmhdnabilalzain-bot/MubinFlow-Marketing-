@@ -99,7 +99,13 @@ export const MarketingIntakeUpload = z.strictObject({
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),
   /** What an agent saw when it looked at a picture. */
-  look: MarketingUploadLook.optional() });
+  look: MarketingUploadLook.optional(),
+  /** The door's answer for this picture, written when the intake is
+   * filed. The order's tools read this and nothing else of it; absent,
+   * the picture is held. */
+  use: z.strictObject({ allowed: z.boolean(),
+    print: z.string().max(64), consent: z.string().max(60).optional(),
+    why: marketingData(300).optional() }).optional() });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */

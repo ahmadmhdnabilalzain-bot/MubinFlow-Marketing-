@@ -10,10 +10,8 @@ const ASK = "After you pay we connect the accounts. Do you agree?";
 const ask: Script = () => ({ say: ASK });
 /** The agent reports the client's latest message as `answer`. */
 const report = (answer: "yes" | "no" | "unclear",
-  question = ASK): Script => (i) => {
-  const words = i.state.turns.filter((t) => t.from === "client")
-    .at(-1)!.text;
-  return { say: ASK, floor: [{ field: LINE, value: "yes", answer, words,
+  question = ASK): Script => () => {
+  return { say: ASK, floor: [{ field: LINE, value: "yes", answer,
     question }] } as MarketingIntakeAgentTurn;
 };
 

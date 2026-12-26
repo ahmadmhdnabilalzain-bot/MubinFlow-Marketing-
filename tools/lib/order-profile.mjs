@@ -101,7 +101,7 @@ function uploadFacts(order) {
   const signed = signedIntake(order);
   const ref = `the signed intake of order ${jobOf(order)}`;
   return list(signed.uploads).filter((u) => u.look).map((u) => {
-    const why = refusals(u.look);
+    const why = refusals(u);
     const say = why.length ? `Their file ${u.name} may not be used: ${
       why.join(', ')}.` : `Their file ${u.name}: ${u.look.shows}. `
       + 'May be used.';

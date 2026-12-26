@@ -51,7 +51,7 @@ Promise<Result<BriefView>> {
   if (!g.ok) {
     return g.code === "not-found" ? yes({ state: "none" as const,
       make: [], pages: [], languages: [], vision: "",
-      approvedAt: null }) : no(g.code, g.message);
+      approvedAt: null, list: "" }) : no(g.code, g.message);
   }
   return yes(readBrief(g.record as unknown as Chat));
 }
