@@ -1,5 +1,7 @@
 // LEDGER 5bf: a social piece is made in the languages the client chose;
 // with no answer nothing is made.
+import path from 'node:path';
+import os from 'node:os';
 import { scratchFolder } from './lib/scratch-folder.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -116,10 +118,15 @@ test('the prompts of an English order never mention Arabic', async () => {
 });
 
 test('English takes every screen; Arabic only those with a twin', () => {
-  const social = { screens: [{ id: 'a', label: { en: 'x' } },
-    { id: 'b', fileAr: 'b-ar.png', label: { en: 'x', ar: 'y' } }] };
-  assert.equal(screensOf(social, ['en']).length, 2);
-  assert.deepEqual(screensOf(social, ['en', 'ar']).map((s) => s.id), ['b']);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'screens-'));
+  const ids = ['a', 'b', 'b-ar'];
+  fs.writeFileSync(path.join(dir, 'screens.json'),
+    JSON.stringify(ids.map((id) => ({ id, label: `label ${id}` }))));
+  const order = { screenAssets: ids.map((id) => ({ id,
+    file: path.join(dir, `${id}.png`) })) };
+  assert.deepEqual(screensOf(order, ['en']).map((s) => s.id), ['a', 'b']);
+  assert.deepEqual(screensOf(order, ['en', 'ar']).map((s) => s.label),
+    [{ en: 'label b', ar: 'label b-ar' }]);
 });
 
 test('an Arabic order files no screen without an Arabic twin',

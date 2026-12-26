@@ -1,6 +1,7 @@
 // A cover drawn by code of the client's own screens, for a piece whose
 // brief asks to show the product itself (4zb: never the usual first
 // picture; most covers are a scene).
+import fs from 'node:fs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,11 +25,14 @@ await sharp({ create: { width: 1440, height: 900, channels: 3,
   background: '#ffffff' } }).composite([{ input: { create: { width: 1440,
   height: 90, channels: 3, background: '#12302a' } }, top: 0, left: 0 }])
   .png().toFile(page);
-const shots = made.order.screenAssets.map((s) => ({ id: s.id,
-  file: page, shows: s.id, label: { en: 'Example' } }));
+const shots = made.order.screenAssets.map((s) => ({ ...s,
+  file: path.join(made.dir, `${s.id}.png`) }));
+for (const s of shots) fs.copyFileSync(page, s.file);
+fs.writeFileSync(path.join(made.dir, 'screens.json'), JSON.stringify(
+  shots.map((s) => ({ id: s.id, label: 'Example' }))));
 const records = memoryRecords();
-await openFolderOrder(records, madeSocialOrder(undefined,
-  { screens: shots }).dir, ['en']);
+await openFolderOrder(records, madeSocialOrder(undefined, {},
+  { screenAssets: shots }).dir, ['en']);
 const brand = await records.get('social-brand', made.key);
 const ASK = `product: ${shots.map((s) => s.id).join(', ')}`;
 

@@ -16,7 +16,7 @@ const POST = { copy: COVER };
 const CAROUSEL = { copy: COVER, slides: [
   copy('You say what you do', 'تقول ماذا تعمل'),
   copy('You see each piece first', 'ترى كل قطعة أولاً'),
-  copy('MubinFlow - Insurance Brokers', 'مع MubinFlow - Insurance Brokers')] };
+  copy('All in one place', 'كل شيء في مكان واحد')] };
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'One team.', lang: 'en' }, size: 150, build: 'word',
   y: 0.4 } };
@@ -34,9 +34,12 @@ const written = (form, day, n) => ({
   ...BY_FORM.find(([re]) => re.test(form))[1], platform: 'instagram', day,
   picture: `A quiet desk in morning light, view ${n}`,
   hashtags: ['#UAE', '#Dubai'],
-  caption: { en: `Piece ${`ABCDEFGH`[n - 1] ?? n}: one team, one place.`,
-    // a letter, never a figure: nothing on file would hold one
-    ar: `القطعة ${'أبجدهوزح'[n - 1] ?? 'ط'}: فريق واحد في مكان واحد.` } });
+  caption: { en: `Piece ${'ABCDEFGHIJKLMNOPQRSTUVWX'[n - 1]}`
+    + ': one team, one place.',
+    // a letter, never a figure: nothing on file would hold one (a month
+    // is at most 24 pieces)
+    ar: `القطعة ${'أبجدهوزحطيكلمنسعفصقرشتثخ'[n - 1]}`
+      + ': فريق واحد في مكان واحد.' } });
 
 const voiceOf = (t) => /^Voice: (.*)$/m.exec(t)?.[1];
 

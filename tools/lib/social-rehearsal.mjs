@@ -71,7 +71,7 @@ function answer(pieces, said) {
 async function drive(run, say) {
   const said = {};
   let last = '', idle = 0;
-  for (let i = 0; i < 60 && idle < 4; i++) {
+  for (let i = 0; i < 20 * run.of.count && idle < 4; i++) {
     for (const x of await run.tick()) {
       if (x.status !== 'done') say(`  job: ${JSON.stringify(x)}`);
     }
@@ -159,7 +159,7 @@ export async function rehearse(say, from) {
   handedOver(folder, rec, say);
   await realWriter(run, say, folder);
   const good = Boolean(rec.delivered)
-    && rec.pieces.length === run.of.social.count
+    && rec.pieces.length === run.of.count
     && rec.pieces.every((p) => p.status === 'approved');
   say(good ? 'RESULT: every piece approved and handed over.'
     : 'RESULT: NOT delivered.');

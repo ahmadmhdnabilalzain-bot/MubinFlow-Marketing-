@@ -3,58 +3,162 @@ Posts and carousels are laid out per order (stand-in designer,
 real renderer); the held design families are not used.
 No publisher or social account is configured.
   job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:0","state":"done"}
-  tick 1: p1 carousel waiting, 4 file(s)
+  tick 1: p1 static waiting, 1 file(s)
   owner: comment on p1
   job: {"job":"social-order:nakhla-site:revise:p1:0","slot":"nakhla-site:revise","state":"done"}
   job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:1","state":"done"}
-  tick 2: p1 carousel waiting, 4 file(s) | p2 motion held, script open, 0 file(s)
+  tick 2: p1 static waiting, 1 file(s) | p2 cinematic held, script open, 0 file(s)
   owner: approve on p1
-  tick 3: p1 carousel approved, 4 file(s) | p2 motion held, script open, 0 file(s)
-  owner: script-approve on p2
-  job: {"job":"social-order:nakhla-site:video:p2:0:0","slot":"nakhla-site:video","state":"done"}
-  tick 4: p1 carousel approved, 4 file(s) | p2 motion waiting, script approved, 2 file(s)
+  tick 3: p1 static approved, 1 file(s) | p2 cinematic held, script open, 0 file(s)
+  owner: script-edit on p2
+  job: {"job":"social-order:nakhla-site:video:p2:1:0","slot":"nakhla-site:video","state":"done"}
+  tick 4: p1 static approved, 1 file(s) | p2 cinematic waiting, script approved, 2 file(s)
   owner: approve on p2
   job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:2","state":"done"}
-  tick 5: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic held, script open, 0 file(s)
-  owner: script-edit on p3
-  job: {"job":"social-order:nakhla-site:video:p3:1:0","slot":"nakhla-site:video","state":"done"}
-  tick 6: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic waiting, script approved, 2 file(s)
+  tick 5: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion held, script open, 0 file(s)
+  owner: script-approve on p3
+  job: {"job":"social-order:nakhla-site:video:p3:0:0","slot":"nakhla-site:video","state":"done"}
+  tick 6: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion waiting, script approved, 2 file(s)
   owner: approve on p3
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:3","state":"done"}
+  tick 7: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel waiting, 4 file(s)
+  owner: approve on p4
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:4","state":"done"}
+  tick 8: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static waiting, 1 file(s)
+  owner: approve on p5
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:5","state":"done"}
+  tick 9: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic held, script open, 0 file(s)
+  owner: script-edit on p6
+  job: {"job":"social-order:nakhla-site:video:p6:1:0","slot":"nakhla-site:video","state":"done"}
+  tick 10: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic waiting, script approved, 2 file(s)
+  owner: approve on p6
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:6","state":"done"}
+  tick 11: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion held, script open, 0 file(s)
+  owner: script-approve on p7
+  job: {"job":"social-order:nakhla-site:video:p7:0:0","slot":"nakhla-site:video","state":"done"}
+  tick 12: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion waiting, script approved, 2 file(s)
+  owner: approve on p7
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:7","state":"done"}
+  tick 13: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel waiting, 4 file(s)
+  owner: approve on p8
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:8","state":"done"}
+  tick 14: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static waiting, 1 file(s)
+  owner: approve on p9
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:9","state":"done"}
+  tick 15: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic held, script open, 0 file(s)
+  owner: script-edit on p10
+  job: {"job":"social-order:nakhla-site:video:p10:1:0","slot":"nakhla-site:video","state":"done"}
+  tick 16: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic waiting, script approved, 2 file(s)
+  owner: approve on p10
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:10","state":"done"}
+  tick 17: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic approved, script approved, 2 file(s) | p11 motion held, script open, 0 file(s)
+  owner: script-approve on p11
+  job: {"job":"social-order:nakhla-site:video:p11:0:0","slot":"nakhla-site:video","state":"done"}
+  tick 18: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic approved, script approved, 2 file(s) | p11 motion waiting, script approved, 2 file(s)
+  owner: approve on p11
+  job: {"job":"social-order:nakhla-site","slot":"nakhla-site:make:11","state":"done"}
+  tick 19: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic approved, script approved, 2 file(s) | p11 motion approved, script approved, 2 file(s) | p12 carousel waiting, 4 file(s)
+  owner: approve on p12
   job: {"job":"social-order:nakhla-site","slot":"nakhla-site:deliver","state":"done"}
-  tick 7: p1 carousel approved, 4 file(s) | p2 motion approved, script approved, 2 file(s) | p3 cinematic approved, script approved, 2 file(s)
+  tick 20: p1 static approved, 1 file(s) | p2 cinematic approved, script approved, 2 file(s) | p3 motion approved, script approved, 2 file(s) | p4 carousel approved, 4 file(s) | p5 static approved, 1 file(s) | p6 cinematic approved, script approved, 2 file(s) | p7 motion approved, script approved, 2 file(s) | p8 carousel approved, 4 file(s) | p9 static approved, 1 file(s) | p10 cinematic approved, script approved, 2 file(s) | p11 motion approved, script approved, 2 file(s) | p12 carousel approved, 4 file(s)
 the brief names no language: English only, no Arabic made
-writer was told: goal "brand awareness", 3 forbidden things, 3 notes on the last piece
-stand-in calls: write 3, repair 0, revise 2, seat 4, picture 3, design 2, motion-render 1
-messages to the owner: delivery, done, making, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p2/script-approved, p2/script-ready, p3/preview/first, p3/script-approved, p3/script-ready
-delivered piece p1 carousel approved, 4 file(s): p1.png p1-2.png p1-3.png p1-4.png
-delivered piece p2 motion approved, script approved, 2 file(s): p2.mp4 p2.png
-delivered piece p3 cinematic approved, script approved, 2 file(s): p3.mp4 p3.png
-changed script of p3, voice line now: One team, and you approve it.
-delivery zip, 25 files (folders -02 are the story copies, 4ul):
+writer was told: goal "We want shop and clinic owners to try the two systems.", 3 forbidden things, 12 notes on the last piece
+stand-in calls: write 12, repair 0, revise 4, seat 13, picture 12, design 7, motion-render 3
+messages to the owner: delivery, done, making, p10/preview/first, p10/script-approved, p10/script-ready, p11/preview/first, p11/script-approved, p11/script-ready, p12/preview/first, p1/preview/first, p1/revised/final, p1/revising, p2/preview/first, p2/script-approved, p2/script-ready, p3/preview/first, p3/script-approved, p3/script-ready, p4/preview/first, p5/preview/first, p6/preview/first, p6/script-approved, p6/script-ready, p7/preview/first, p7/script-approved, p7/script-ready, p8/preview/first, p9/preview/first
+delivered piece p1 static approved, 1 file(s): p1.png
+delivered piece p2 cinematic approved, script approved, 2 file(s): p2.mp4 p2.png
+delivered piece p3 motion approved, script approved, 2 file(s): p3.mp4 p3.png
+delivered piece p4 carousel approved, 4 file(s): p4.png p4-2.png p4-3.png p4-4.png
+delivered piece p5 static approved, 1 file(s): p5.png
+delivered piece p6 cinematic approved, script approved, 2 file(s): p6.mp4 p6.png
+delivered piece p7 motion approved, script approved, 2 file(s): p7.mp4 p7.png
+delivered piece p8 carousel approved, 4 file(s): p8.png p8-2.png p8-3.png p8-4.png
+delivered piece p9 static approved, 1 file(s): p9.png
+delivered piece p10 cinematic approved, script approved, 2 file(s): p10.mp4 p10.png
+delivered piece p11 motion approved, script approved, 2 file(s): p11.mp4 p11.png
+delivered piece p12 carousel approved, 4 file(s): p12.png p12-2.png p12-3.png p12-4.png
+changed script of p2, voice line now: One team, and you approve it.
+delivery zip, 81 files (folders -02 are the story copies, 4ul):
   README.txt
   usage-guide.txt
+  2026-12-30-instagram-01/caption.txt
+  2026-12-30-instagram-01/p1.png
+  2026-12-30-instagram-02/caption.txt
+  2026-12-30-instagram-02/p1.png
+  2027-01-01-instagram-01/caption.txt
+  2027-01-01-instagram-01/p2.mp4
+  2027-01-01-instagram-01/p2.png
+  2027-01-01-instagram-02/caption.txt
+  2027-01-01-instagram-02/p2.mp4
+  2027-01-01-instagram-02/p2.png
+  2027-01-03-instagram-01/caption.txt
+  2027-01-03-instagram-01/p3.mp4
+  2027-01-03-instagram-01/p3.png
+  2027-01-03-instagram-02/caption.txt
+  2027-01-03-instagram-02/p3.mp4
+  2027-01-03-instagram-02/p3.png
   2027-01-06-instagram-01/caption.txt
-  2027-01-06-instagram-01/p1.png
-  2027-01-06-instagram-01/p1-2.png
-  2027-01-06-instagram-01/p1-3.png
-  2027-01-06-instagram-01/p1-4.png
+  2027-01-06-instagram-01/p4.png
+  2027-01-06-instagram-01/p4-2.png
+  2027-01-06-instagram-01/p4-3.png
+  2027-01-06-instagram-01/p4-4.png
   2027-01-06-instagram-02/caption.txt
-  2027-01-06-instagram-02/p1.png
-  2027-01-06-instagram-02/p1-2.png
-  2027-01-06-instagram-02/p1-3.png
-  2027-01-06-instagram-02/p1-4.png
+  2027-01-06-instagram-02/p4.png
+  2027-01-06-instagram-02/p4-2.png
+  2027-01-06-instagram-02/p4-3.png
+  2027-01-06-instagram-02/p4-4.png
+  2027-01-08-instagram-01/caption.txt
+  2027-01-08-instagram-01/p5.png
+  2027-01-08-instagram-02/caption.txt
+  2027-01-08-instagram-02/p5.png
+  2027-01-10-instagram-01/caption.txt
+  2027-01-10-instagram-01/p6.mp4
+  2027-01-10-instagram-01/p6.png
+  2027-01-10-instagram-02/caption.txt
+  2027-01-10-instagram-02/p6.mp4
+  2027-01-10-instagram-02/p6.png
   2027-01-13-instagram-01/caption.txt
-  2027-01-13-instagram-01/p2.mp4
-  2027-01-13-instagram-01/p2.png
+  2027-01-13-instagram-01/p7.mp4
+  2027-01-13-instagram-01/p7.png
   2027-01-13-instagram-02/caption.txt
-  2027-01-13-instagram-02/p2.mp4
-  2027-01-13-instagram-02/p2.png
+  2027-01-13-instagram-02/p7.mp4
+  2027-01-13-instagram-02/p7.png
+  2027-01-15-instagram-01/caption.txt
+  2027-01-15-instagram-01/p8.png
+  2027-01-15-instagram-01/p8-2.png
+  2027-01-15-instagram-01/p8-3.png
+  2027-01-15-instagram-01/p8-4.png
+  2027-01-15-instagram-02/caption.txt
+  2027-01-15-instagram-02/p8.png
+  2027-01-15-instagram-02/p8-2.png
+  2027-01-15-instagram-02/p8-3.png
+  2027-01-15-instagram-02/p8-4.png
+  2027-01-17-instagram-01/caption.txt
+  2027-01-17-instagram-01/p9.png
+  2027-01-17-instagram-02/caption.txt
+  2027-01-17-instagram-02/p9.png
   2027-01-20-instagram-01/caption.txt
-  2027-01-20-instagram-01/p3.mp4
-  2027-01-20-instagram-01/p3.png
+  2027-01-20-instagram-01/p10.mp4
+  2027-01-20-instagram-01/p10.png
   2027-01-20-instagram-02/caption.txt
-  2027-01-20-instagram-02/p3.mp4
-  2027-01-20-instagram-02/p3.png
+  2027-01-20-instagram-02/p10.mp4
+  2027-01-20-instagram-02/p10.png
+  2027-01-22-instagram-01/caption.txt
+  2027-01-22-instagram-01/p11.mp4
+  2027-01-22-instagram-01/p11.png
+  2027-01-22-instagram-02/caption.txt
+  2027-01-22-instagram-02/p11.mp4
+  2027-01-22-instagram-02/p11.png
+  2027-01-24-instagram-01/caption.txt
+  2027-01-24-instagram-01/p12.png
+  2027-01-24-instagram-01/p12-2.png
+  2027-01-24-instagram-01/p12-3.png
+  2027-01-24-instagram-01/p12-4.png
+  2027-01-24-instagram-02/caption.txt
+  2027-01-24-instagram-02/p12.png
+  2027-01-24-instagram-02/p12-2.png
+  2027-01-24-instagram-02/p12-3.png
+  2027-01-24-instagram-02/p12-4.png
   schedule.csv
 real writer, committed config: stops with "review held (4ts)"
 RESULT: every piece approved and handed over.

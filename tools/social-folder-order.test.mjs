@@ -20,10 +20,14 @@ test('4yu: the order opens through the flow with its named pieces',
     // a client's order is paid first: only our own order says it is ours
     assert.equal(f.ownOrder, undefined);
     assert.equal(f.business, 'Nakhla');
-    assert.equal(f.brief.goals, 'brand awareness');
+    // goals and offer are the brief's, count and mix the package's
+    const brief = JSON.parse(fs.readFileSync(
+      `${made.dir}/docs/client-brief.json`, 'utf8')).body;
+    assert.equal(f.brief.goals, brief.businessGoal.quote);
+    assert.equal(f.brief.offer, brief.snapshot.business);
     assert.deepEqual(f.perPeriod,
-      { carousel: 1, motion: 1, cinematic: 1 });
-    assert.equal(f.count, 3);
+      { static: 3, carousel: 3, motion: 3, cinematic: 3 });
+    assert.equal(f.count, 12);
     assert.equal(f.briefConfirmed, true);
     assert.equal(await records.get('social-publisher', made.key),
       undefined);

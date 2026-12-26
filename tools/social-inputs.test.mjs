@@ -17,7 +17,7 @@ test('audience, pain, offer and proof each carry their source', () => {
     assert.ok(f[k].length, k);
     assert.ok(f[k].every((x) => x.say && x.source), k);
   }
-  assert.match(got.brief.offer, /keeps the stock of a UAE shop/);
+  assert.match(got.brief.offer, /stock and bookings/);
   assert.ok(f.proof.some((x) => /real screen/.test(x.say)));
 });
 

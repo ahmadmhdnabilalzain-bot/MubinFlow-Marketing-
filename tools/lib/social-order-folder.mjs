@@ -1,6 +1,8 @@
-// A social order opened from its order folder: order.json (its `social`
-// block says the set), the signed client brief in docs/, and the client's
-// own files it names. Nothing of any client is written in code.
+// A social order opened from its order folder: order.json, the signed
+// client brief in docs/ and the client's own files they name. The order's
+// `social` block says only what nothing else does: its package (count and
+// period), its wordmark for dark and light, and whether it runs one piece
+// at a time. Nothing of any client is written in code.
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,16 +19,21 @@ export function folderArg(given, tool) {
   return path.resolve(given);
 }
 
-/** The order of a folder, refused when it does not say its social set. */
+const packageOf = (id) => read(path.join(root, 'org/packages.json'))
+  .packages.find((p) => p.id === id);
+
+/** The order of a folder, refused when it names no package or wordmark. */
 export function socialOf(folder) {
   const order = read(path.join(folder, 'order.json'));
   const s = order.social;
-  if (!s?.count || !s.perPeriod || !s.goals || !s.wordmark) {
-    throw new Error(`${folder}: order.json "social" must say count, `
-      + 'perPeriod, goals and wordmark');
+  const pack = packageOf(s?.package);
+  if (!pack || !s.wordmark) {
+    throw new Error(`${folder}: order.json "social" must name a package of `
+      + 'org/packages.json and its wordmark');
   }
   return { order, social: s, client: order.client, id: order.orderId,
-    business: s.business ?? order.names?.en };
+    business: order.names.en, count: pack.piecesPerMonth,
+    perPeriod: pack.perPeriod };
 }
 
 const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -42,12 +49,24 @@ export function brandFrom(name, colours) {
     ink: `#${by(light).at(-1)}`, accent: `#${by(chroma).at(-1)}` } };
 }
 
-/** The order's screens for its languages: every one for English; with
- * Arabic, only those with an Arabic twin and an Arabic label, because
- * nothing English sits in an Arabic frame. */
-export function screensOf(social, languages = ['en']) {
-  return (social.screens ?? []).filter((s) => !languages.includes('ar')
-    || (s.fileAr && s.label.ar));
+/** The order's screens, each with the label filed beside it: every one
+ * for English; with Arabic, only those with an `-ar` twin, because nothing
+ * English sits in an Arabic frame. */
+export function screensOf(order, languages = ['en']) {
+  const rows = (order.screenAssets ?? []).map((s) => {
+    const list = read(path.join(path.dirname(at(s.file)), 'screens.json'));
+    const label = list.find((x) => x.id === s.id)?.label;
+    if (!label) throw new Error(`screen ${s.id}: no label filed beside it`);
+    return { id: s.id, file: s.file, shows: s.id.replaceAll('-', ' '),
+      label };
+  });
+  const twin = (s) => rows.find((x) => x.id === `${s.id}-ar`);
+  return rows.filter((s) => !(s.id.endsWith('-ar')
+    && rows.some((x) => `${x.id}-ar` === s.id)))
+    .filter((s) => !languages.includes('ar') || twin(s))
+    .map((s) => ({ ...s, label: { en: s.label,
+      ...(twin(s) ? { ar: twin(s).label } : {}) },
+    ...(twin(s) ? { fileAr: twin(s).file } : {}) }));
 }
 
 const marks = (w) => ({ onDark: fs.readFileSync(at(w.onDark), 'utf8'),
@@ -78,11 +97,11 @@ async function briefFor(folder, o, languages) {
   const body = signedBrief(folder);
   const got = briefOfBody(body, o.client);
   const positioning = got.positioning ?? o.order.positioning?.brand;
-  const proof = screensOf(o.social, languages).map((s) => ({
+  const proof = screensOf(o.order, languages).map((s) => ({
     say: `A real screen of the product, with made-up demo data: ${s.shows}`,
     source: s.file }));
-  return { ...got, business: o.business, goals: o.social.goals, days: [],
-    offer: o.social.offer ?? body.snapshot?.business,
+  return { ...got, business: o.business, days: [],
+    offer: body.snapshot?.business,
     ...(positioning ? { positioning } : {}),
     claimRules: [...(got.claimRules ?? []),
       ...(positioning?.notYet ?? []).map((x) => x.say)],
@@ -97,17 +116,17 @@ export async function openFolderOrder(records, folder, languages) {
   const ws = await import(
     '../../packages/worker-service/src/social-order-store.ts');
   const o = socialOf(folder);
-  const { client, id, business, social, order } = o;
-  await ws.openSocialOrder(records, { client, order: id, business,
-    count: social.count, perPeriod: social.perPeriod, regulated: false,
+  const { client, id, business, count, perPeriod, social, order } = o;
+  await ws.openSocialOrder(records, { client, order: id, business, count,
+    perPeriod, regulated: false,
     ...(social.oneByOne ? { oneByOne: true } : {}),
     ...(order.ownSite === true ? { ownOrder: true } : {}) });
   await ws.confirmSocialBrief(records, client, id,
     await briefFor(folder, o, languages));
   await records.put('social-brand', `${client}/${id}`, {
-    ...brandFrom(business, order.brand.colours), product: social.product,
+    ...brandFrom(business, order.brand.colours),
     wordmark: marks(social.wordmark),
-    screens: screensOf(social, languages), ...arabicOf(folder, order) });
+    screens: screensOf(order, languages), ...arabicOf(folder, order) });
   return o;
 }
 

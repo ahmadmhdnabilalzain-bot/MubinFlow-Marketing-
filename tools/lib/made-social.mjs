@@ -4,7 +4,7 @@
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { madeOrder, STOCK } from './made-order.mjs';
+import { madeOrder } from './made-order.mjs';
 import { openFolderOrder } from './social-order-folder.mjs';
 
 const line = (say) => ({ say, source: 'the client, in the chat' });
@@ -24,8 +24,9 @@ const svg = (fill) => '<svg xmlns="http://www.w3.org/2000/svg" '
   + `viewBox="0 0 200 40"><text x="0" y="30" fill="${fill}">Nakhla`
   + '</text></svg>\n';
 
-/** A copy of the made order with its social set on it. */
-export function madeSocialOrder(top, social = {}) {
+/** A copy of the made order with its social set on it; `social` changes
+ * the set, `order` other parts of the order. */
+export function madeSocialOrder(top, social = {}, patch = {}) {
   const made = madeOrder(top);
   const order = JSON.parse(fs.readFileSync(made.file, 'utf8'));
   const mark = (name, fill) => {
@@ -34,16 +35,10 @@ export function madeSocialOrder(top, social = {}) {
     return file;
   };
   order.positioning = { ...order.positioning, brand: POSITIONING };
-  order.social = { product: STOCK, goals: 'brand awareness', count: 3,
-    oneByOne: true, perPeriod: { carousel: 1, motion: 1, cinematic: 1 },
-    offer: 'Nakhla - Stock keeps the stock of a UAE shop or clinic',
+  order.social = { package: 'social-package-1', oneByOne: true,
     wordmark: { onDark: mark('paper', '#F3EEE2'),
-      onLight: mark('ink', '#12302A') },
-    screens: order.screenAssets.filter((s) => s.product === STOCK)
-      .map((s) => ({ id: s.id, file: s.file,
-        shows: `the ${s.id.replace('-', ' ')} screen`,
-        label: { en: 'Example: demo with fictional data' } })),
-    ...social };
+      onLight: mark('ink', '#12302A') }, ...social };
+  Object.assign(order, patch);
   fs.writeFileSync(made.file, `${JSON.stringify(order, null, 2)}\n`);
   return { ...made, order, client: order.client, id: order.orderId,
     key: `${order.client}/${order.orderId}` };
