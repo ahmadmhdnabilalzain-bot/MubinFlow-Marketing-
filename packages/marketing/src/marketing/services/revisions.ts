@@ -141,7 +141,7 @@ async function orderFor(d: Deps, a: RevisionAsk,
     const same = marketingPrint(Buffer.from(`${a.piece}\n${a.words}`));
     await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
       "The client asks a change past what the package includes.", a.words,
-      (d.now ?? (() => new Date().toISOString()))());
+      (d.now ?? (() => new Date().toISOString()))(), v.message);
   }
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,

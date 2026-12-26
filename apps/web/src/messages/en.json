@@ -54,6 +54,7 @@
     "too-long": "Too long to keep. Please shorten it and send it again.",
     "too-many": "No more files fit this chat. Send the rest to support.",
     "other": "That did not go through. Try again, or ask us for help.",
+    "request-routing": "Your changes are used up. Our team has your request.",
     "final-check": "Our final checks are running. Please approve shortly.",
     "hash-changed": "This changed since you looked. Please look again.",
     "action-closed": "This is already closed.",

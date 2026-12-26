@@ -12,6 +12,13 @@ const W1 = "please swap the photo for our morning loaves";
 const W2 = "please move the Friday posts to Saturday";
 const W3 = "please warm up the colours once more";
 
+const ask2 = async (m: Awaited<ReturnType<typeof month>>, words: string,
+  n: { action: string; post: string }) => marketingRequestRevision(
+  { store: m.store, changes: m.changes }, { client: CLIENT,
+    period: (await marketingPeriodAt(m.store, CLIENT, "2026-12-07"))!,
+    piece: n.post, action: n.action, id: randomUUID(), session: m.session,
+    words, chosen: "minor" });
+
 describe("a change the client asks", () => {
   it("on a post, on the plan and past the allowance", async () => {
     const m = await month();
@@ -23,35 +30,33 @@ describe("a change the client asks", () => {
       piece: n.post, action: n.action, id, session: m.session, words,
       chosen: "minor" });
 
+    const docs = await m.store.list(CLIENT, "document");
+    // in the same ticks: a paper sent back is due, so its maker is asked;
+    // without that, a silent count would only mean a sleeping rig
     let from = m.prompts.length;
     const one = await m.post(1);
     const first = await ask(W1, one, randomUUID());
-    await m.ticks();
+    let sent = "";
+    for (const { record } of docs.ok ? docs.records : []) {
+      const e = record.envelope;
+      if (e.status !== "signed-off") continue;
+      const second = await m.changes.ask({ client: CLIENT,
+        id: randomUUID(), session: m.session, about: { type: "document",
+          artifact: e.artifact, version: e.version,
+          ...(record.key ? { key: record.key } : {}),
+          ...(e.period ? { period: e.period } : {}) }, wordsData: W2 });
+      if (second.ok) { sent = e.artifact; break; }
+    }
+    expect(sent).not.toBe("");
     expect(first).toMatchObject({ ok: true });
+    await m.ticks();
+    const doc = await reached(m, W2, from);
+    expect(doc.makers).toBeGreaterThan(0);
     expect(await reached(m, W1, from)).toMatchObject({ rows: 1 });
     // the same request pressed again is the same request
     await ask(W1, one, randomUUID());
     await m.ticks();
     expect(await reached(m, W1, from)).toMatchObject({ rows: 1 });
-
-    from = m.prompts.length;
-    const docs = await m.store.list(CLIENT, "document");
-    // the first signed-off paper the client may send back
-    let second: unknown, sent = "";
-    for (const { record } of docs.ok ? docs.records : []) {
-      const e = record.envelope;
-      if (e.status !== "signed-off") continue;
-      second = await m.changes.ask({ client: CLIENT, id: randomUUID(),
-        session: m.session, about: { type: "document", artifact:
-          e.artifact, version: e.version,
-        ...(record.key ? { key: record.key } : {}),
-        ...(e.period ? { period: e.period } : {}) }, wordsData: W2 });
-      if ((second as { ok: boolean }).ok) { sent = e.artifact; break; }
-    }
-    await m.ticks();
-    const doc = await reached(m, W2, from);
-    expect(sent).not.toBe("");
-    expect(doc.makers).toBeGreaterThan(0);
 
     const again = await m.post(2);
     await ask("one small change first", again, randomUUID());
@@ -62,7 +67,21 @@ describe("a change the client asks", () => {
     expect(last).toMatchObject({ code: "request-routing" });
     await m.ticks();
     expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
+    const l = await m.store.list(CLIENT, "alarm",
+      (a) => a.figures.includes(W3));
+    expect(l.ok && l.records[0]!.record.figures).toContain("We told them:");
     await ask(W3, again, randomUUID());
     expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
+  }, 300_000);
+
+  it("files its row for words too long to quote", async () => {
+    const m = await month();
+    const long = `${"the bread photo is wrong again ".repeat(40)}end`;
+    const one = await m.post(1);
+    const first = await ask2(m, long, one);
+    expect(first).toMatchObject({ ok: true });
+    const l = await m.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("sent back "));
+    expect(l.ok && l.records[0]!.record.figures).toContain("on the record");
   }, 300_000);
 });

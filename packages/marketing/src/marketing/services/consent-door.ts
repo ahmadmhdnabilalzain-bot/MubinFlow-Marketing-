@@ -9,9 +9,8 @@ import {
 import { marketingConsentSettle } from "./consent-record";
 import { marketingClientQuote } from "./consent-row";
 import {
-  marketingAgainst, marketingAnswerPending, marketingNoWords, marketingRefusalOf,
-  MARKETING_ASKING,
-  MARKETING_STANDING,
+  marketingAgainst, marketingAnswerPending, marketingNoWords,
+  marketingRefusalOf, MARKETING_ASKING, MARKETING_STANDING,
   type MarketingSaidSoFar,
 } from "./consent-state";
 import { marketingUnreadLines } from "./consent-unread";

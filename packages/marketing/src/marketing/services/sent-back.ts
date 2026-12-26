@@ -4,12 +4,18 @@ import { marketingClientQuote } from "./consent-row";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 
+/** `told` is what the client was told. Past what a row holds, their
+ * words are pointed to, never cut. */
 export async function marketingSentBackRow(store: MarketingStoreOps,
   client: string, subject: string, what: string, words: string,
-  at: string): Promise<void> {
-  const whole = `${what} Take it up with them; nothing makes it by itself. `
-    + marketingClientQuote(words);
-  const told = await marketingHeldAlarm(store as MarketingStore, client,
-    subject, subject, whole, at);
-  if (!told) throw new Error("the account manager could not be told");
+  at: string, told = ""): Promise<void> {
+  const head = `${what} Nothing makes it by itself: take it up.`;
+  const after = told ? ` We told them: "${told}"` : "";
+  const fits = [`${head} ${marketingClientQuote(words)}${after}`,
+    `${head} ${marketingClientQuote(words)}`,
+    `${head} Their words are on the record, on the client's change.`]
+    .find((x) => x.length <= 400)!;
+  const ok = await marketingHeldAlarm(store as MarketingStore, client,
+    subject, subject, fits, at);
+  if (!ok) throw new Error("the account manager could not be told");
 }
