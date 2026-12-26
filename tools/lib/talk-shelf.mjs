@@ -4,18 +4,35 @@
 // have the ruling.
 import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+/** The talk filed at `file` stays beside it where `next` is another one:
+ * named by the print of its first turn, so a put done again after a stop
+ * writes the same file. No talk is ever written over another. */
+function keepBefore(file, next) {
+  const old = readKept(file, undefined);
+  const first = (t) => JSON.stringify(t?.turns?.[0]);
+  if (!old?.turns || first(old) === first(next)) return;
+  const print = createHash('sha256').update(first(old)).digest('hex');
+  keepJson(file.replace(/\.json$/, `~${print.slice(0, 12)}.json`), old);
+}
+
+/** One file a talk id: the talk now open under it; the ones before it
+ * stand beside it as `talk-<id>~<print>.json`. */
 export function talkShelf(dir) {
   const file = (id) => path.join(dir,
     `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
   return {
     get: (id) => readKept(file(id), undefined),
-    put: (t) => keepJson(file(t.id), t),
+    put: (t) => {
+      keepBefore(file(t.id), t);
+      keepJson(file(t.id), t);
+    },
   };
 }
 
@@ -39,7 +56,8 @@ async function dropFreed(root, job, dir) {
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
     const t = readKept(path.join(dir, name), undefined);
-    if (!t?.turns || held(t)) continue;
+    // an earlier talk of the same id says nothing of the row
+    if (name.includes('~') || !t?.turns || held(t)) continue;
     for (const r of openRows(file, job)) {
       if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
         changeRows(file, job, r.matter, () => null);
