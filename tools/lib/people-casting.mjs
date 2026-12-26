@@ -47,6 +47,7 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     const asked = carried ? ruledTake(task, before, carried,
       talk.gate(key).refused) : { task, uploads: before };
     last = await turnTake({ turn, files, carried,
+      failed: (e) => talk.unanswered(key, turn, e),
       make: () => takeOf(own, { ...asked, sizes: VIEW_SIZES,
         role: before.length ? 'The same person as image 1, unchanged: '
           : '' }),

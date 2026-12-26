@@ -72,11 +72,16 @@ export async function judged(judge, bytes) {
 
 /** One turn: the filed take, or a new one, judged and filed. */
 export async function turnTake({ turn, make, judge, files = {}, keep,
-  carried }) {
+  carried, failed }) {
   let take = files.filed?.(turn);
   let paid = 0;
   if (!take) {
-    take = { ...await make(), ...(carried && { carried }) };
+    try {
+      take = { ...await make(), ...(carried && { carried }) };
+    } catch (e) {
+      failed?.(e);
+      throw e;
+    }
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
   }
@@ -119,7 +124,8 @@ export async function shootJudged(ports) {
   let ruled;
   const run = async (turn, make, { judge = ports.judge, carried } = {}) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
-      keep: ports.keep, carried });
+      keep: ports.keep, carried,
+      failed: (e) => ports.unanswered?.(turn, e) });
     // a ruling that the take does not stand orders the next one
     const order = await hearOnce(ports.files, turn, t,
       () => ports.heard?.({ verdict: t.verdict, bytes: t.bytes ?? turn,

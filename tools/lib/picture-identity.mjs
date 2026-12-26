@@ -40,17 +40,43 @@ export const releasesOf = (dir, talk) => read(at(dir, 'releases.json'), [])
   .filter((r) => (r.talk === talk || r.talk?.startsWith(`${talk}#`))
     && r.by?.trim() && r.on?.trim());
 
-/** Spends one of the talk's releases on the make named `slot`: the one
- * place a release is spent. True once a slot, and never past the rows. */
-export function spendRelease(dir, talk, slot) {
-  const file = at(dir, 'spent.json');
-  const spent = read(file, []);
-  const used = spent.filter((s) => s.talk === talk);
-  if (used.some((s) => s.slot === slot)
-    || used.length >= releasesOf(dir, talk).length) return false;
-  keep(file, JSON.stringify([...spent, { talk, slot }]));
+const slots = (dir) => at(dir, 'spent.json');
+const lastOf = (rows, talk, slot) => rows.findLast((s) => s.talk === talk
+  && s.slot === slot);
+
+/** Claims one of the talk's releases for the make named `slot`: the one
+ * place a release is used. The same slot claimed again is the same make,
+ * taken up after a death: the provider's own record then says whether it
+ * is still to be sent or only to be collected. Never past the rows. */
+export function claimRelease(dir, talk, slot) {
+  const rows = read(slots(dir), []);
+  const last = lastOf(rows, talk, slot);
+  if (last && !last.lost) return true;
+  if (rows.filter((s) => s.talk === talk).length
+    >= releasesOf(dir, talk).length) return false;
+  keep(slots(dir), JSON.stringify([...rows, { talk, slot }]));
   return true;
 }
+
+/** Whether `slot` holds a release still waiting for its take. */
+export const claimed = (dir, talk, slot) => {
+  const last = lastOf(read(slots(dir), []), talk, slot);
+  return Boolean(last && !last.lost);
+};
+
+/** The make was sent and nothing came back: that release is used. True
+ * where the slot held one. */
+export function loseRelease(dir, talk, slot) {
+  const rows = read(slots(dir), []);
+  const last = lastOf(rows, talk, slot);
+  if (!last || last.lost) return false;
+  last.lost = true;
+  keep(slots(dir), JSON.stringify(rows));
+  return true;
+}
+
+/** What the provider layer says of a submit nothing came back from. */
+export const NO_ANSWER = /got no answer|no answer came/;
 
 const refusedAt = (dir, talk, ext) => at(dir,
   `refused-${print(talk)}.${ext}`);

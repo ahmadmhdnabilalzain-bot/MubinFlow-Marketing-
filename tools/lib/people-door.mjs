@@ -68,6 +68,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene,
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
     spend: (turn) => talk.spend(key, turn),
+    unanswered: (turn, e) => talk.unanswered(key, turn, e),
     spent: () => talk.spent({ key }),
     held: (why) => talk.told({ key, why }),
     first: (words) => (words ? ruledOne(words) : take()),
@@ -116,7 +117,8 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
       && !talk.spend(key, turn)) break;
     const carried = files.filed?.(turn) ? undefined : talk.gate(key).order;
     const asked = `${task}${more}`;
-    t = await turnTake({ turn, files, carried, judge: async (bytes) => {
+    t = await turnTake({ turn, files, carried,
+      failed: (e) => talk.unanswered(key, turn, e), judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
       const passed = seen.ok && seen.youngest === 'nobody';
       // only a take that code passes is the judge's to read

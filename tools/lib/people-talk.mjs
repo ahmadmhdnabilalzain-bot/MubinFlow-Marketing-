@@ -20,8 +20,8 @@ import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
-import { bar, barred, keepRefused, refusedTake, releasesOf, spendRelease }
-  from './picture-identity.mjs';
+import { bar, barred, claimed, claimRelease, keepRefused, loseRelease,
+  NO_ANSWER, refusedTake, releasesOf } from './picture-identity.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -182,8 +182,18 @@ export function peopleTalks({ job, dir, ask }) {
         how: waiting ? 'the release waits, unspent, until the ruling is '
           + `confirmed; ${how(base)}` : how(base) };
     },
-    /** True once a released make, spending that release. */
-    spend: (key, slot) => spendRelease(dir, idOf(key), slot),
+    /** True where the make named `slot` has a release to run on. */
+    spend: (key, slot) => claimRelease(dir, idOf(key), slot),
+    /** Whether `slot` holds a release whose take has not arrived. */
+    waiting: (key, slot) => claimed(dir, idOf(key), slot),
+    /** A released make that got no answer uses its release: the row
+     * opens again and says so, and only a new release buys. */
+    unanswered(key, slot, e) {
+      const base = idOf(key);
+      if (!NO_ANSWER.test(e.message) || !loseRelease(dir, base, slot)) return;
+      throw heldError(tellHeld(dir, base,
+        'released, tried, nothing came back', job), how(base));
+    },
     /** A picture no ruling lifts: never to be filed for use. */
     barred: (bytes) => barred(dir, bytes),
     /** The one take a ruling lets stand: the last refused, refused for

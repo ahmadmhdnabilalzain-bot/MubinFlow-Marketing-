@@ -42,7 +42,8 @@ function mayTake(k, name, row) {
   const gate = talk?.gate(row.talk);
   if (gate?.spent) return false;
   if (!gate?.order && row.n < PICTURE_TAKES) return true;
-  return Boolean(gate?.releases && talk.spend(row.talk, `${name}#${row.n}`));
+  return Boolean(gate?.releases
+    && talk.spend(row.talk, `${name}#${row.n + 1}`));
 }
 
 /** No take is left: the manager rules on the talk. A picture ruled to
@@ -103,6 +104,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   /** Take `n`, from file where it is there: judged once, then kept. */
   const look = async (n, make) => {
     const t = await turnTake({ turn: `${n}`, files, make, carried: had,
+      failed: (e) => parts.talk?.unanswered?.(talk, `${name}#${n}`, e),
       judge: (bytes) => parts.judge({ kind, bytes, entry }) });
     had = await hearOnce(files, `${n}`, t, () => parts.talk?.heard({
       key: talk, verdict: t.verdict, bytes: t.bytes ?? `${name}#${n}`,
@@ -111,26 +113,32 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     k.keep();
     return t;
   };
-  // what is on file is read before anything is bought
-  let lost = 0;
-  for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
-    if (!files.filed(`${n}`)) {
-      lost += 1;
-      continue;
-    }
-    const t = await look(n);
-    if (t.verdict.believed) return t.bytes;
-  }
-  while (mayTake(k, name, row)) {
+  const make = () => {
     const ask = nextAsk(k, row, prompt, refs, had);
-    row.n += 1;
-    k.keep();
-    k.pay(parts.price, `${kind} picture`);
-    const t = await look(row.n, async () => {
+    return async () => {
       const got = await parts.picture({ kind, entry, ...ask, piece: k.id,
         same: refs.length > 0, shape: shapeOfFilm(k.film) });
       return { ...got, prompt: got.prompt ?? ask.prompt };
-    });
+    };
+  };
+  // what is on file is read before anything is bought; a released take
+  // that never arrived is taken up in its own slot
+  let lost = 0;
+  for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
+    const there = files.filed(`${n}`);
+    if (!there && !parts.talk?.waiting?.(talk, `${name}#${n}`)) {
+      lost += 1;
+      continue;
+    }
+    const t = await look(n, there ? undefined : make());
+    if (t.verdict.believed) return t.bytes;
+  }
+  while (mayTake(k, name, row)) {
+    const next = make();
+    row.n += 1;
+    k.keep();
+    k.pay(parts.price, `${kind} picture`);
+    const t = await look(row.n, next);
     if (t.verdict.believed) return t.bytes;
   }
   return spentOn(k, what, row, lost);

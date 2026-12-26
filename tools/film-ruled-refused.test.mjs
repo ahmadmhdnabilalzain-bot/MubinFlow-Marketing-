@@ -36,8 +36,10 @@ function world({ stands = false, refuses = () => true,
   } });
   let looked = 0;
   const pictures = [];
+  const fault = { dies: false };
   const doors = { talk, list: textList(dir),
     picture: async (a) => {
+      if (fault.dies) throw new Error('the render call died');
       const bytes = Buffer.from(`picture ${pictures.length + 1}`);
       pictures.push({ ...a, bytes });
       return { bytes, costUsd: 0.1 };
@@ -61,7 +63,7 @@ function world({ stands = false, refuses = () => true,
   };
   const places = () => pictures.filter((p) => p.kind === 'place');
   const rows = () => openRows(path.join(dir, 'order.json'));
-  return { run, release, places, rows, pictures, dir,
+  return { run, release, places, rows, pictures, dir, fault,
     rulings: () => rulings };
 }
 
@@ -141,4 +143,17 @@ test('a crash between the saved talk and its row: the rerun files the row',
     await w.run().catch(() => {});
     assert.deepEqual(w.rows().map((r) => r.matter), [row.matter]);
     assert.equal(w.places().length, 2, 'no more paid makes');
+  });
+
+test('a released take whose render dies is taken up, one picture for it',
+  async () => {
+    const w = world();
+    await w.run().catch(() => {});
+    const paid = w.places().length;
+    w.release(1);
+    w.fault.dies = true;
+    await w.run().catch(() => {});
+    w.fault.dies = false;
+    for (let n = 0; n < 3; n += 1) await w.run().catch(() => {});
+    assert.equal(w.places().length, paid + 1);
   });
