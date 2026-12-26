@@ -40,6 +40,7 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
       if (!got.takes || !got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,
           text: got.words || `${maker} gave no answer on the ruling.`,
+          ...(got.words ? {} : { silent: true }),
           at: new Date().toISOString() });
         throw new Error(t.turns.at(-1).text);
       }

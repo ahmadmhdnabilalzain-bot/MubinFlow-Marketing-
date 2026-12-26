@@ -165,7 +165,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       if (!(n > 0)) {
         t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
           text: said?.why ?? SILENT, at: new Date().toISOString(),
-          refusal: true });
+          refusal: true, ...(said ? {} : { silent: true }) });
         return;
       }
       taken = await askerCheck(t, (task) => say('creative-director',

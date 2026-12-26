@@ -25,7 +25,8 @@ export const marketingTalkStuck = (t: MarketingTalk): boolean => {
 
 /** A fact filed on a talk, whatever its state. */
 export function marketingTalkNote(t: MarketingTalk, by: string,
-  words: string, at: string, more: { refusal?: boolean } = {}):
+  words: string, at: string,
+  more: { refusal?: boolean; silent?: boolean } = {}):
   MarketingTalk {
   const turn = { by, kind: "event", text: marketingSaid(words, by),
     at, ...more };
@@ -34,8 +35,9 @@ export function marketingTalkNote(t: MarketingTalk, by: string,
 
 /** `t` held until a person releases it, for `words`. */
 export const marketingTalkHold = (t: MarketingTalk, by: string,
-  words: string, at: string): MarketingTalk =>
-  marketingTalkNote(t, by, words, at, { refusal: true });
+  words: string, at: string, silent = false): MarketingTalk =>
+  marketingTalkNote(t, by, words, at,
+    { refusal: true, ...(silent && { silent }) });
 
 /** `by` asked for `what` until `ok`; `got` is null once its asks are
  * used up. */
