@@ -10,7 +10,7 @@ import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
-  const a = { role: 'creative-director', maker: 'compositor', job: 'J1',
+  const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
     step: 'pictures', media: ['a.png'], out: path.join(dir, 'review.md') };
   let got;
   for (const v of verdicts) {
