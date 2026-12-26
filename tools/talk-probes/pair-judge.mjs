@@ -32,7 +32,8 @@ async function run(ours, t = ends(),
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
     // as each judging command does: the talk, then its own stop
-    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer', job: 'INT-logo-beat',
+    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+      job: 'INT-logo-beat',
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
