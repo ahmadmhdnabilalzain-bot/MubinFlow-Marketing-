@@ -10,8 +10,8 @@ import 'tsx';
 import { writeSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, ruledTalks, talkCount,
-  told, unconfirmed }
+import { folders, heldRows, released, ruledTalks,
+  talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
 import { onReplay } from '../lib/call-journal.mjs';
@@ -225,7 +225,7 @@ export async function step(fn, read = () => '', again) {
     if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;
     seen.open = unconfirmed();
-    seen.onFile = talkCount();
+    seen.channels = talkChannels();
     seen.ruledOn = ruled.length;
     const now = new Set(ruledTalks());
     seen.lost = ruled.filter((id) => !now.has(id));

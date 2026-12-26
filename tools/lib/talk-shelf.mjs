@@ -35,14 +35,29 @@ function filesOf(dir, id) {
 
 const first = (t) => t?.turns?.[0];
 
+/** What a matter is: its first words and who said them. Never a time or
+ * anything else that differs from one run to the next. */
+const matter = (x) => `${x.by} ${x.kind} ${x.text}`;
+
 /** `t` where `there`, filed under its id, is an unfinished talk on another
  * matter: it takes an id of its own, and `there` stays and is asked on. */
 function ownId(there, t) {
   const [a, b] = [first(there), first(t)];
-  if (!a?.at || !b?.at || !unsettled(there)
-    || (a.at === b.at && a.text === b.text)) return;
-  t.id = `${t.id.slice(0, LONG)}~m${printOf(`${b.at} ${b.text}`, 12)}`;
+  // only a filed turn has a time: a bare record is written over
+  if (!a?.at || !b?.at || !unsettled(there) || matter(a) === matter(b)) return;
+  t.id = `${ownOf(t.id)}${printOf(matter(b), 12)}`;
 }
+
+/** How the id of a talk filed beside `id` begins. */
+const ownOf = (id) => `${id.slice(0, LONG)}~m`;
+
+/** The ids of the open talks filed beside `id`. */
+const besideIn = (dir, id) => (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
+  .filter((f) => /^talk-.*\.json$/.test(f))
+  .map((f) => readKept(path.join(dir, f), undefined))
+  .filter((t) => t?.id?.startsWith(ownOf(id)) && t.turns?.length
+    && unsettled(t))
+  .map((t) => t.id).sort();
 
 /** One file a talk. `put` may give `t` another id (ownId), which the
  * talk keeps from then on. A talk with no turns is no talk. */
@@ -60,6 +75,7 @@ export function talkShelf(dir) {
   };
   return {
     get,
+    beside: (id) => besideIn(dir, id),
     // one writer at a time: the look and the write are one step
     put: (t) => {
       fs.mkdirSync(dir, { recursive: true });

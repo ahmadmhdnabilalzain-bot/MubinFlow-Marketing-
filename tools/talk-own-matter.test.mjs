@@ -99,3 +99,48 @@ test('a long id has a file name of bounded length', () => {
   assert.equal(shelf.get(again.id).turns[0].text, 'Too dark.');
   for (const f of fs.readdirSync(dir)) assert.ok(f.length < 200, f);
 });
+
+const { marketingTalkJudged, marketingTalkLine, marketingTalkNextId } =
+  await import('../packages/engine/src/marketing/talk-verdict.ts');
+
+/** A judge's verdict on 'piece-1', by the base id as every road asks. */
+const verdict = (words, minute, open_ = words) => ({ id: 'piece-1',
+  client: 'c', channel: 'floor-judge', opener: 'creative-director',
+  answerer: 'web-developer', open: open_, words,
+  at: `2026-01-01T00:0${minute}:00Z` });
+const onFile = (dir) => fs.readdirSync(dir).filter((f) => f
+  .startsWith('talk-'));
+/** Two runs judging at once: both look before either files. */
+const atOnce = async (one, two) => {
+  const dir = temp();
+  const [a, b] = [talkShelf(dir), talkShelf(dir)];
+  await Promise.all([marketingTalkJudged(a, one),
+    marketingTalkJudged(b, two)]);
+  return { dir, shelf: a };
+};
+
+test('two runs judging the same piece at once are one talk', async () => {
+  const { dir } = await atOnce(verdict('Crowded.', 1),
+    verdict('Crowded.', 2));
+  assert.equal(onFile(dir).length, 1);
+});
+
+test('two matters at once: both asked, and both end', async () => {
+  const { dir, shelf } = await atOnce(verdict('Crowded.', 1),
+    verdict('Too small.', 2));
+  assert.equal(onFile(dir).length, 2);
+  const line = await marketingTalkLine(shelf, 'piece-1');
+  assert.equal(line.length, 2);
+  assert.equal(line.at(-1).id, 'piece-1');
+  assert.equal(marketingTalkNextId(line, 'piece-1'), 'piece-1');
+  // the maker's new piece is read, and passed, by the base id
+  await marketingTalkJudged(shelf, { ...verdict('', 3, 'Still off.'),
+    words: 'Still off.', mended: 'I moved it.' });
+  for (const t of await marketingTalkLine(shelf, 'piece-1')) {
+    assert.ok(t.turns.some((x) => x.text === 'I moved it.'), t.id);
+  }
+  await marketingTalkJudged(shelf, { ...verdict('', 4, null),
+    words: 'It reads well now.', mended: 'It is done.' });
+  assert.deepEqual(onFile(dir).map((f) => JSON.parse(fs.readFileSync(
+    path.join(dir, f), 'utf8')).state), ['confirmed', 'confirmed']);
+});

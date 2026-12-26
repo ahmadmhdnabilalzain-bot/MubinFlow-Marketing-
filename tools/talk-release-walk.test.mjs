@@ -21,9 +21,9 @@ test('a kind that goes on for ever, with no end, is red', async () => {
 
 test('a run that filed no talk is red, though nothing is open', () => {
   const run = { refused: 1, step: 'held', again: '', third: '', left: [],
-    open: [], told: 1, onFile: 0 };
+    open: [], told: 1, channels: [] };
   assert.match(walkFault(run, 'quiet1'), /no talk on file/);
-  assert.equal(walkFault({ ...run, onFile: 1 }, 'quiet1'), '');
+  assert.equal(walkFault({ ...run, channels: ['x'] }, 'quiet1'), '');
 });
 
 test('a release, or the clock alone, moves every held talk', async () => {

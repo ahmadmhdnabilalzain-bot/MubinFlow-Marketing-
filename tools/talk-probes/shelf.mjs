@@ -82,8 +82,10 @@ export function unconfirmed() {
     .filter((t) => t.state !== 'confirmed').map((t) => t.id))];
 }
 
-/** How many talks the step has: none, and a run proved nothing. */
-export const talkCount = () => talksOnFile().length + lists.flat().length;
+/** The channels of the talks the step has: a row's run proves nothing
+ * unless a talk of its own matter is among them. */
+export const talkChannels = () => [...new Set([...talksOnFile(),
+  ...lists.flat()].map((t) => t.channel))];
 
 /** The ids of every ruled talk filed under the probe's folders. */
 export function ruledTalks() {

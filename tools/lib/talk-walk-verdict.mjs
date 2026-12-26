@@ -10,4 +10,4 @@ export const ended = (run) => run.again === '' && run.third === ''
 export const walkFault = (run, mode) => yesFault(ended(run)
   ? { ...run, misnamed: [] } : run, mode)
   // nothing open also where nothing was filed at all
-  || (run.onFile === 0 ? 'no talk on file: the run proved nothing' : '');
+  || (run.channels?.length === 0 ? 'no talk on file: the run proved nothing' : '');

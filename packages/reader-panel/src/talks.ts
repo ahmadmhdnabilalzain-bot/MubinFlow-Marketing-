@@ -86,10 +86,16 @@ export class PanelTalks {
       const rec = final.find((x) => x.reader === r);
       const found = openOf(r, rec, drift);
       if (found === undefined) continue;
-      const t = marketingTalkVerdict(was, { id, client: "mubinflow-arabic",
-        channel: "reader-panel", opener: PANEL_READER_AGENT[r],
-        answerer: WRITER, ...found, words: rec?.words, at: o.at });
-      if (t) await this.shelf.put(t);
+      // an open talk beside it, on another matter, reads the verdict too
+      const beside = line.filter((x) => x.id.includes("~m"));
+      for (const to of [{ was, id }, ...beside.map((b) => (
+        { was: b, id: b.id }))]) {
+        const t = marketingTalkVerdict(to.was, { id: to.id,
+          client: "mubinflow-arabic", channel: "reader-panel",
+          opener: PANEL_READER_AGENT[r], answerer: WRITER, ...found,
+          words: rec?.words, at: o.at });
+        if (t) await this.shelf.put(t);
+      }
     }
   }
 
