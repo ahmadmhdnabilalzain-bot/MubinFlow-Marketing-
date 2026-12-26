@@ -281,8 +281,8 @@ export async function producerSays(ctx, artifact, agent, document,
     const { words, why } = refused || !doubt
       ? { words: said.words, why: refused }
       : await talked(ctx, agent, sources[i], doubt);
-    const now = await gone();
-    if (now) return now;
+    const late = await gone();
+    if (late) return late;
     if (why) {
       // a talk still to be ended gives the row its name, so that a release
       // of the row reopens it

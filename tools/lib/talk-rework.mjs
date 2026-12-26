@@ -4,6 +4,7 @@
 // the old ones stay in its history. It goes on only changed and taken
 // (talk-maker realWork), within the talk's own count of tries.
 import { realWork } from './talk-maker.mjs';
+import { NOTHING_NEW } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { whole } from './talks.mjs';
 
@@ -22,9 +23,10 @@ const askedBy = (t) => t.turns
 const after = (t) => t.turns
   .slice(t.turns.findLastIndex((x) => x.kind === 'ruling') + 1);
 
-/** The paid text on `t` that no one has refused: a run that died after it
- * was filed finishes from it. */
-function kept(t, record) {
+/** The paid text on `t` of a try that was never ended: a run that died
+ * after it was filed finishes from it. A try that came to nothing, a no
+ * or a release asks the maker again. */
+function kept(t, record, taker) {
   const turns = after(t);
   const i = turns.findLastIndex((x) => x.kind === 'event'
     && x.text.startsWith(FILED));
@@ -33,10 +35,13 @@ function kept(t, record) {
   const before = turns.slice(0, i).findLast((x) => x.kind === 'event'
     && x.text.startsWith(FILED))?.text.slice(FILED.length) ?? record;
   if (turns[i].text.slice(FILED.length) === before) return undefined;
-  const since = turns.slice(i + 1).filter((x) => x.by === t.asker);
-  if (since.some((x) => x.kind === 'again' || x.refusal)) return undefined;
+  // a no from whoever checks it: that seat is not always the one who asked
+  const since = turns.slice(i + 1);
+  if (since.some((x) => x.kind === 'again' || x.refusal || x.released
+    || x.text.startsWith(NOTHING_NEW))) return undefined;
   return { words: turns[i].text.slice(FILED.length),
-    taken: since.some((x) => x.kind === 'confirm') };
+    taken: since.some((x) => x.kind === 'confirm'
+      && x.by === (taker ?? t.asker)) };
 }
 
 const isText = (text) => /[\p{L}\p{N}]/u.test(text);
@@ -49,7 +54,7 @@ export function rework({ record, write, check, save, by, taker }) {
   let now = record;
   let made;
   const real = realWork(() => now, async (order, t) => {
-    const had = kept(t, record);
+    const had = kept(t, record, taker);
     if (had) {
       made = had.words;
       now = made;
@@ -71,7 +76,7 @@ export function rework({ record, write, check, save, by, taker }) {
       at: new Date().toISOString() });
     // words returned are filed as the answerer's: only its own are
     return author === t.to ? made : '';
-  }, check, save, taker, (t) => kept(t, record)?.taken);
+  }, check, save, taker, (t) => kept(t, record, taker)?.taken);
   // a silent asker is asked about the same text on the clock, none made anew
   return Object.assign(async (order, t) => {
     made = undefined;
