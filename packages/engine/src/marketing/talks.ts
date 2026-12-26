@@ -241,24 +241,21 @@ function spent(t: MarketingTalk, who: string, fact: string,
 export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
   spent(t, who, SILENT, MARKETING_TALK_ASKS);
 
-/** When `who` was first left unheard since it last spoke, or since a
- * try was asked for: what its wakes are counted from. */
-export function marketingTalkHeldSince(t: MarketingTalk,
-  who: string): string | undefined {
-  const now = since(t) as (MarketingTalkTurn & { released?: boolean })[];
-  const from = now.map((x) => x.released === true
-    || (x.kind === "event" && x.text === RETRY)
-    || (x.by === who && x.kind !== "event" && x.kind !== "ask"))
-    .lastIndexOf(true);
-  return now.slice(from + 1).find((x) => x.by === who && (x.silent
-    || x.text === `${who} ${SILENT}` || x.text === `${who} ${UNCLEAR}`))?.at;
+/** When the silence now on the talk began: its first mark since the last
+ * answer, ruling, release or try. Every wake is counted from it. */
+export function marketingTalkHeldSince(
+  t: MarketingTalk): string | undefined {
+  return marketingTalkAfterWord(t).find((x) => x.silent
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`))?.at;
 }
 
-/** When `who` was last asked and brought nothing. */
-export const marketingTalkUnheardAt = (t: MarketingTalk, who: string) =>
-  since(t).filter((x) => x.by === who && x.kind === "event" && (x.silent
-    || x.text === `${who} ${SILENT}` || x.text === `${who} ${UNCLEAR}`))
-    .at(-1)?.at;
+/** The turns since the last answer, ruling, release or try. */
+export function marketingTalkAfterWord(t: MarketingTalk) {
+  const now = since(t) as (MarketingTalkTurn & { released?: boolean })[];
+  return now.slice(now.map((x) => x.released === true || x.kind === "answer"
+    || x.kind === "ruling" || (x.kind === "event" && x.text === RETRY))
+    .lastIndexOf(true) + 1);
+}
 
 /** The ruler was asked as often as allowed and never said whether the
  * work stands: the talk waits for a person. */

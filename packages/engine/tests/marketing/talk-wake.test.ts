@@ -46,21 +46,23 @@ describe("a talk held by silence", () => {
     expect(marketingTalkWakeAt(marketingTalkUnheard(open(), to, at(1))))
       .toBeUndefined();
   });
-  it("is due 10 minutes after the hold, then an hour and every six "
-    + "hours after the last asking, for ever", () => {
+  it("is due 10 minutes, an hour, six hours after the hold, then every "
+    + "further six, for ever", () => {
     let t = hushed(open(), to, 0);
-    let due = 10;
-    for (const next of [60, 360, 360, 360, 360, 360, 360, 360]) {
+    for (const due of [10, 60, 360, 720, 1080, 1440, 1800, 2160]) {
       expect(marketingTalkWakeAt(t)).toBe(at(due));
-      t = marketingTalkWake(t, at(due + 5));
+      t = marketingTalkWake(t, at(due));
       expect(marketingTalkSilent(t, to)).toBe(false);
-      expect(marketingTalkWakeAt(t)).toBeUndefined();
       // one asking per wake: the next silence holds it again
-      t = marketingTalkUnheard(t, to, at(due + 6));
+      t = marketingTalkUnheard(t, to, at(due + 1));
       expect(marketingTalkSilent(t, to)).toBe(true);
-      due += 6 + next;
     }
     expect(marketingTalkWaits(t)).toEqual([to]);
+  });
+  it("asks once for the times missed, then waits for the next", () => {
+    let t = marketingTalkWake(hushed(open(), to, 0), at(800));
+    t = marketingTalkUnheard(t, to, at(801));
+    expect(marketingTalkWakeAt(t)).toBe(at(1080));
   });
   it("wakes the silent side only, and is no retry", () => {
     let t = ok(marketingTalkAnswer(open(), to, "warm", at(0)));
@@ -78,22 +80,20 @@ describe("a talk held by silence", () => {
       consultTask: "b" }).success).toBe(true);
     expect(marketingTalkWaits(woke)).toEqual([to]);
   });
-  it("wakes one seat a time, the earliest due, and names it", () => {
-    let t = ok(marketingTalkAnswer(open(), to, "warm", at(0)));
-    t = marketingTalkForced(t);
-    t = ok(marketingTalkRule(t, t.ruler!, "Go warm.", at(0)));
-    const ruled = t;
-    t = hushed(hushed(t, "copywriter", 5), to, 0);
-    const first = wake(t, at(10));
-    expect(first.who).toBe(to);
-    expect(marketingTalkSilent(first.talk, "copywriter")).toBe(true);
-    expect(marketingTalkWakeAt(first.talk)).toBe(at(15));
-    expect(wake(first.talk, at(15)).who).toBe("copywriter");
-    // both due at one minute: the first in the order waited for
-    const both = hushed(hushed(ruled, to, 0), "copywriter", 0);
-    expect(wake(both, at(10)).who).toBe(marketingTalkWaits(both)[0]);
-    expect(wake(open(), at(10))).toEqual({ talk: open(), who: undefined });
-  });
+  it("wakes one seat a slot, both silent sides in turn, and names it",
+    () => {
+      let t = ok(marketingTalkAnswer(open(), to, "warm", at(0)));
+      t = marketingTalkForced(t);
+      t = ok(marketingTalkRule(t, t.ruler!, "Go warm.", at(0)));
+      t = hushed(hushed(t, to, 0), "copywriter", 0);
+      const order = marketingTalkWaits(t);
+      const first = wake(t, at(10));
+      expect(first.who).toBe(order[0]);
+      expect(marketingTalkSilent(first.talk, order[1]!)).toBe(true);
+      expect(marketingTalkWakeAt(first.talk)).toBe(at(60));
+      expect(wake(first.talk, at(60)).who).toBe(order[1]);
+      expect(wake(open(), at(10))).toEqual({ talk: open(), who: undefined });
+    });
   it("wakes the maker who says nothing on a ruling not yet acted on", () => {
     let t = marketingTalkForced(open());
     t = ok(marketingTalkRule(t, t.ruler!, "Stop it.", at(0), false));
@@ -102,6 +102,14 @@ describe("a talk held by silence", () => {
     expect(marketingTalkDue(t)).toBe(true);
     t = hushed(t, to, 0);
     expect(wake(t, at(10)).who).toBe(to);
+  });
+  it("asks again at the next slot where the asking was lost", () => {
+    const lost = marketingTalkWake(hushed(open(), to, 0), at(10));
+    // the run stopped before anything of the asking was filed
+    expect(marketingTalkWakeAt(lost)).toBe(at(60));
+    expect(wake(lost, at(60)).who).toBe(to);
+    const heard = ok(marketingTalkAnswer(lost, to, "warm", at(11)));
+    expect(marketingTalkWakeAt(heard)).toBeUndefined();
   });
   it("counts afresh once the seat has spoken", () => {
     let t = marketingTalkWake(hushed(open(), to, 0), at(10));
