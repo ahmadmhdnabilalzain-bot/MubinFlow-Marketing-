@@ -62,7 +62,7 @@ test('the plan writer\'s own line is its turn', async (t) => {
   const plan = JSON.parse((await base.ask({ name: 'adjust', task:
     'Apply every adjustment', system: '' })).text);
   const d = deps(entries(), { review: () => ((n += 1) > 1
-    ? { score: 95, adjustments: [] }
+    ? { score: 95, adjustments: [], words: 'It holds up now.' }
     : { score: 60, adjustments: [{ what: 'x', where: 'press',
       rule: 'way back' }] }),
   adjust: () => ({ ...plan, answer: 'I added a way back on press.' }) });

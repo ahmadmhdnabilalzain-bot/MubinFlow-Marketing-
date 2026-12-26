@@ -27,7 +27,7 @@ function world() {
       return { text: JSON.stringify(ideas(`set ${w.asked}`)) };
     }
     if (w.stop) throw new Error('the run stopped');
-    return { text: '{"pick":1,"why":"true"}' };
+    return { text: '{"pick":1,"why":"true","words":"I take the first."}' };
   };
   w.choose = (more) => ideaChooser(ask)({ brief: { positioning: P },
     door: (_s, _r, fn) => fn(), ...w.talks(), ...more });
