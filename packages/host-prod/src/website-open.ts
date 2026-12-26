@@ -13,8 +13,7 @@ import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
 import {
-  actionsOnOrder, brandOnOrder, briefOnOrder,
-  keepSignedIntake, keepUploads, namesOnOrder,
+  brandOnOrder, briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
 } from "./order-inputs";
 import { ensureJobFolder } from "./job-usage";
 import { underOrderFile } from "./order-file-lock";
@@ -101,7 +100,6 @@ async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
   file: string) {
   await namesOnOrder(h, client, file);
   brandOnOrder(file);
-  actionsOnOrder(file);
   const on = JSON.parse(fs.readFileSync(file, "utf8")) as
     { jobNumber?: string; orderId?: string };
   const job = on.jobNumber;

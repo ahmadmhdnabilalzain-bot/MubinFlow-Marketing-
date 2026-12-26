@@ -15,7 +15,9 @@ const SAFE = /^[a-z0-9][a-z0-9-]{0,98}$/;
 /** What an order keeps of a signed intake's guardrail answers. */
 export function intakeFields(signed) {
   return { benchmarks: benchmarkRecords(signed),
-    assetsMissing: signed?.assetsMissing };
+    assetsMissing: signed?.assetsMissing,
+    // the visitor's actions, the only thing a button is made from
+    ...(signed?.actions ? { actions: signed.actions } : {}) };
 }
 
 /** The benchmarks of a signed intake as records: an id, the address,

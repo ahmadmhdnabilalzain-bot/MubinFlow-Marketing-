@@ -105,16 +105,3 @@ export async function namesOnOrder(h: ProdHost, client: string,
   writeAtomic(orderFile, `${JSON.stringify({ ...order,
     names: { en: business, ar: business } }, null, 2)}\n`);
 }
-
-/** The signed visitor actions on the order file, where the signed intake
- * holds them: the site's buttons are read from the order alone. */
-export function actionsOnOrder(orderFile: string): void {
-  const signed = path.join(path.dirname(orderFile), "signed-intake.json");
-  if (!fs.existsSync(signed)) return;
-  const { actions } = JSON.parse(fs.readFileSync(signed, "utf8")) as
-    { actions?: unknown };
-  if (actions === undefined) return;
-  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as object;
-  writeAtomic(orderFile, JSON.stringify({ ...order, actions }, null, 2)
-    + "\n");
-}
