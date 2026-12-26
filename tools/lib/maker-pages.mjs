@@ -7,6 +7,7 @@ import path from "node:path";
 import { actionContext, actionMap } from "./actions.mjs";
 import { actionsFor } from "./action-steps.mjs";
 import { craftFor, markOf, craftMap } from "./craft-handover.mjs";
+import { ownBlocks } from "./makers-own.mjs";
 
 /** The craft work of one action id, judged or made. */
 const workOf = (id, map) => {
@@ -60,6 +61,8 @@ export function makerPages(c, { order, root }) {
   const has = new Set(got.flatMap((x) => x.files));
   got.push(...manualsOf(ids, map, root).filter((x) => !has.has(x.files[0])
     && !text.includes(`### from ${x.files[0]}`)));
+  got.push(...ownBlocks(ids, root)
+    .filter((x) => !text.includes(x.text.split('\n')[0])));
   return { block: got.map((x) => x.text).join("\n\n"),
     files: [...new Set(got.flatMap((x) => x.files))],
     fixed: c.askStep === undefined };

@@ -9,6 +9,7 @@ import { ROOT } from './craft-handover.mjs';
 import { sha16 } from './ledger-scope.mjs';
 import { requiredGuides } from './prompt-record.mjs';
 import { bindingPage } from './rule-binding.mjs';
+import { ownForMaker } from './makers-own.mjs';
 
 export const SYSTEM = 'You are the generation specialist of a UAE agency. '
   + 'You write the prompt one maker receives, following its guide pages.';
@@ -31,6 +32,7 @@ export const writerSystem = (maker) => {
   return [SYSTEM, bindingPage(ROOT),
     ...requiredGuides(maker).map((f) => `## Guide ${f}\n${
       numbered(f, lines)}`),
+    ...ownForMaker(requiredGuides(maker), ROOT),
     'Where a "followed" list is asked for, give the numbers in square '
       + 'brackets of one to three guide lines you followed.'].join('\n\n');
 };

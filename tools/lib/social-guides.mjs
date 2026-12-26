@@ -4,6 +4,7 @@
 import { HOOK, IDEA } from './social-idea.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
 import { TITLED, noTitleAsked } from './social-genfilm-title.mjs';
+import { PEOPLE_LINES } from './makers-own.mjs';
 
 const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
@@ -57,7 +58,8 @@ const PEOPLE = 'A scene may show a person: then set `design.people` to '
   + 'apron. A slide about another main person carries its own `people` '
   + 'with the same fields; other people are described in the scene. They '
   + 'are invented, adult, never named or like anyone real; '
-  + 'their face may be seen, and a feeling on it carries the moment. ';
+  + 'their face may be seen, and a feeling on it carries the moment. '
+  + `${PEOPLE_LINES} `;
 
 const carousel = (langs) => 'For the carousel: kind "carousel" with '
   + '`design` as '
