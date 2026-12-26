@@ -4,6 +4,7 @@
 // flow's own `step`. While judging (4oj) or the review step (4ua) is
 // held nothing is asked and nothing is signed: the step waits and says
 // why.
+import { signedNow } from './hand-over-round.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,7 +69,7 @@ export async function signStep({ file, step, flow }, made,
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
-  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
+  return signedNow(readOrder(file), step) ? { ok: true }
     : unsignedResult(step, why);
 }
 
@@ -172,7 +173,7 @@ export async function reviewOf(order, step, made, file, ctx) {
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
-  if ((order.signed ?? []).includes(step)) return { ok: true };
+  if (signedNow(order, step)) return { ok: true };
   const made = (order.records ?? []).findLast((r) => r.artifact === step
     && r.kind === 'make');
   if (!JUDGED_STEPS.includes(step) || !made) {
