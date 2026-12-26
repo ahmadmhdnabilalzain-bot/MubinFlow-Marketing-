@@ -5791,9 +5791,8 @@ The owner's words are in
   Rule: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when
   the lead has seen it in the code, run its test, searched for anything
-  against it and found it on main with green checks. The owner is given the
-  list with what is confirmed and what is not. No test the owner directs
-  is run before all these points pass again. No limit ends a conversation.
+  against it and found it on main with green checks. The owner gets the
+  list, confirmed or not. No test the owner directs is run before all these points pass again. No limit ends a conversation.
 - **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
   confirmation that there isn't a single agent or anywhere in the code where
   those agents are linked to the old pool. So the old pool is gone totally.
@@ -5854,7 +5853,7 @@ The owner's words are in
   honestly what I gave and why I gave it at that moment"; on those reported
   by others: "You have to audit that".
   Rule: the tool guides (docs/benchmarks/makers) stay and move to the new
-  pool when work on it starts, after the five tasks. Every line in them that
+  pool after the five tasks. Every line in them that
   is not the maker's own is checked first: where it came from, why, and
   whether it is true today; the owner sees the list.
 - **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
@@ -5868,4 +5867,4 @@ The owner's words are in
   The same night, asked whether step 1 may go to main with the talk faults
   still open mended in step 2: "Move them to step 2". So step 1 waits for
   GitHub's full check, the two payment mends and the lead's proof only.
-  Rule: merge 2 lands in two steps; loops are not called done before both.
+  Rule: merge 2 lands in two steps; loops are done only after both.

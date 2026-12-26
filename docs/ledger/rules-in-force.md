@@ -2848,9 +2848,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ds: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when the
   lead has seen it in the code, run its test, searched for anything against it
-  and found it on main with green checks. The owner is given the list with what
-  is confirmed and what is not. No test the owner directs is run before all
-  these points pass again. No limit ends a conversation.
+  and found it on main with green checks. The owner gets the list, confirmed or
+  not. No test the owner directs is run before all these points pass again. No
+  limit ends a conversation.
 - 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
   its index and every copy). There is no switch and no way back to it. Its files
   stay until the owner says delete.
@@ -2874,9 +2874,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   until that order is paid; then the concepts start by themselves.
 - 5dx: no work on cost figures, tables or estimates until the owner asks.
 - 5dy: the tool guides (docs/benchmarks/makers) stay and move to the new pool
-  when work on it starts, after the five tasks. Every line in them that is not
-  the maker's own is checked first: where it came from, why, and whether it is
-  true today; the owner sees the list.
+  after the five tasks. Every line in them that is not the maker's own is
+  checked first: where it came from, why, and whether it is true today; the
+  owner sees the list.
 - 5dz: the study and the pool wait until after the five tasks; no work on them
   and no question about them before.
-- 5ea: merge 2 lands in two steps; loops are not called done before both.
+- 5ea: merge 2 lands in two steps; loops are done only after both.
