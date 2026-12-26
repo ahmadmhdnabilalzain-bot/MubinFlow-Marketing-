@@ -66,6 +66,8 @@ async function run({ takes, stands, changes, reads: answer, dir = fs
         asks.push(step);
         return answer ? answer(asks.length) : say(reads > takes, OWN);
       }
+      // the director takes the piece made on the ruling
+      if (step === 'confirm') return '{"settled":true,"words":"I take it."}';
       return step === 'have' ? had('I have the ruling.')
         : ruled('Name the hour.', stands);
     },
@@ -82,7 +84,7 @@ test('a ruling that does not stand reaches the writer', async () => {
 
 test('a writer who changes nothing on the ruling holds', async () => {
   const r = await run({ takes: 99, stands: false, changes: false });
-  await assert.rejects(r.done, /ruled and not acted on/);
+  await assert.rejects(r.done, /changed nothing of what was ruled on/);
   // held: no buyer is paid to read the same words again
   assert.equal(r.paid.at(-1), 'ruled');
 });
