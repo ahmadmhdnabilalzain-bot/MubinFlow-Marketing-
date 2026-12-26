@@ -103,7 +103,7 @@ async function oneCall(a, { model, system, task, step, read }) {
       task) }, async (k) => {
     const full = withKnowledge(system, k);
     door = await asked({ model, full, sent: withPassages(task, k),
-      step: step ?? a.step, read: reading });
+      step: step ?? a.step });
     const j = door.got;
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
@@ -120,17 +120,17 @@ async function oneCall(a, { model, system, task, step, read }) {
   }));
   // kept as proved only once its reader took it
   if (await accepts(reading, r.text)) door.accept();
+  else if (reading) door.reject();
   door.returned();
   return r;
 }
 
 /** The command's answer, from the store where this request was paid: the
  * result as the command reports it, and `accept`, `returned`. */
-function asked({ model, full, sent, step, read }) {
+function asked({ model, full, sent, step }) {
   return answered({ model, task: sent, system: full, step }, async () =>
     JSON.parse(await claude(model, full, sent)),
-  (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))),
-  { unread: !read });
+  (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
 }
 
 /** A seat's own drafting (`--work`) is a generation: it runs the

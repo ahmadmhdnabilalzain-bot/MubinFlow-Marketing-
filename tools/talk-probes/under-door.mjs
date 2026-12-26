@@ -57,7 +57,7 @@ export const underDoor = (seat, name, { work, world } = {}) => (...args) =>
   const door = await answered(request, async () => {
     out = await seat(...args);
     return { result: textOf(out), value: plain([out])[0] };
-  }, () => true, { unread: true });
+  }, () => true);
   door.returned();
   return out ?? door.got.value;
 });

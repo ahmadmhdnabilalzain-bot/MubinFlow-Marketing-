@@ -4,9 +4,9 @@
 // a run that is killed loses only what was in flight. A file is never
 // deleted here, only rewritten with its state:
 //   accepted  a reader took it (or a later run went on with it): read back
-//   unread    no reader: given once to a later run, never to its own
+//   unread    not read yet: given once to a later run, never to its own
 //   given     handed to that later run; suspect unless that run went on
-//   suspect   not to be read back: the next ask buys and writes over it
+//   suspect   refused or unproved: the next ask buys and writes over it
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. What was taken stays through an error. Two runs in
 // a row that end in one and buy nothing mark suspect the answers handed
@@ -39,13 +39,13 @@ const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'),
 /** Writes the entry's record in `state`. */
 const file_ = (entry, state) => {
   entry.state = state;
-  write(entry.file, { state, run: entry.run, blind: entry.blind,
+  write(entry.file, { state, run: entry.run, refused: entry.refused,
     renewed: entry.renewed, quiet: entry.quiet, done: entry.done,
     got: entry.got });
 };
 const entryOf = (file, run, rec) => ({ file, run, got: rec.got,
-  state: rec.state, blind: rec.blind, renewed: rec.renewed,
-  quiet: rec.quiet, done: rec.done });
+  state: rec.state, renewed: rec.renewed, quiet: rec.quiet,
+  done: rec.done });
 
 /** The run went on: what it was given is its own now. */
 function prove(s, before = Infinity) {
@@ -121,7 +121,8 @@ const folderOf = (c) => c.dir
   ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 
 const nothing = () => {};
-const plain = (got) => ({ got, accept: nothing, returned: nothing });
+const plain = (got) => ({ got, accept: nothing, reject: nothing,
+  returned: nothing });
 
 /** The record of this ask of `request`: the next one not yet used in this
  * run. The same words asked again are another call. */
@@ -166,34 +167,47 @@ function filed(s, dir, print, free, renew) {
   if (renew) s.back.add(entry);
   return { got: free(rec.got),
     accept: () => {
-      entry.blind = false;
       file_(entry, 'accepted');
       s.given.delete(entry);
+    },
+    reject: () => {
+      refuse(entry);
+      s.given.delete(entry);
+      s.back.delete(entry);
     },
     returned: () => { entry.at = ++s.seq; } };
 }
 
-/** A new answer: with no reader it is filed unread at once; `accept` files
- * it for good, in the piece `tag` while that piece is open. */
-function bought(s, dir, print, got, { unread }) {
+/** A refused answer is never read back; the next ask buys in its place,
+ * and that one may still be renewed. */
+const refuse = (entry) => {
+  entry.refused = true;
+  file_(entry, 'suspect');
+};
+
+/** A new answer, filed unread as it arrives where `keep` says so; `accept`
+ * files it for good, `reject` marks it refused. */
+function bought(s, dir, print, got, { keep }) {
   let entry;
   const put = (state) => {
     if (!entry) {
       const { file, use } = slot(s, dir, print);
+      const had = fs.existsSync(file) ? onFile(file) : null;
       use();
-      entry = { file, run: s.run, got, renewed: fs.existsSync(file) };
+      entry = { file, run: s.run, got,
+        renewed: Boolean(had && !had.refused) };
     }
-    entry.blind = state === 'unread';
     file_(entry, state);
   };
   s.paid = true;
-  if (unread) put('unread');
-  return { got, returned: nothing, accept: () => put('accepted') };
+  if (keep) put('unread');
+  return { got, returned: nothing, accept: () => put('accepted'),
+    reject: () => entry && refuse(entry) };
 }
 
 /** The answer on file for `request`, or `pay()`'s: { got, accept,
  * returned }. `free` is one read back; `unread` says no reader will look. */
-async function once(request, pay, { good, free, talk, unread, renew }) {
+async function once(request, pay, { good, free, talk, keep, renew }) {
   const c = usageContext();
   const dir = folderOf(c);
   // a talk's question goes by its turn; work inside a talk is kept
@@ -208,7 +222,7 @@ async function once(request, pay, { good, free, talk, unread, renew }) {
   if (!good(got) || (question && !mayKeep(request.task, got.result))) {
     return plain(got);
   }
-  return bought(s, dir, print, got, { unread });
+  return bought(s, dir, print, got, { keep });
 }
 
 /** True where the caller's reading function took the answer. */
@@ -224,12 +238,12 @@ export async function accepts(reading, answer) {
 const says = (text) => /[\p{L}\p{N}]/u.test(text);
 
 /** The model door's call: `request` is all that is sent; `right(got)` says
- * the model asked for answered. A caller with a reading function accepts
- * once it has taken the answer; `unread` says it has none. */
-export const answered = (request, pay, right, { unread } = {}) =>
+ * the model asked for answered. The answer is filed as it arrives; the
+ * caller then accepts or rejects it once its reading function has run. */
+export const answered = (request, pay, right) =>
   once(request, pay, {
     talk: true,
-    unread,
+    keep: true,
     renew: true,
     good: (got) => !got.is_error && right(got)
       && says(String(got.result ?? '')),

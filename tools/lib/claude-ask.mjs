@@ -165,6 +165,7 @@ async function askOnce({ model, system = "", task, files = [],
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
   let accept = () => {};
+  let reject = () => {};
   let returned = () => {};
   const out = await gatedCommand({ provider: "anthropic", model,
     query: task, queries,
@@ -188,10 +189,9 @@ ${acted}`,
     const door = await answered({ model, task, system: full, content,
       channel, work, step }, () => leadCache([k.prefix, full], model,
       (started) => run(model, full, content, started)),
-    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))),
-    { unread: !read });
+    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
     const j = door.got;
-    ({ accept, returned } = door);
+    ({ accept, reject, returned } = door);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
@@ -205,6 +205,7 @@ ${acted}`,
   // A seat's question to a colleague is read by the open talk itself
   if ((invite && askedIn(out.text))
     || await accepts(read, out.text)) accept();
+  else if (read) reject();
   returned();
   return out;
 }
