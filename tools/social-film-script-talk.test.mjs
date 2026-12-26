@@ -98,8 +98,8 @@ test('a mend that breaks a rule is an event the writer answers', async () => {
 test('a script the buyer faults in nothing is still the director\'s to take',
   async () => {
     const s = seats({ write: () => script('Bread by 6.'), content: true });
-    const got = { talks: jobTalks(), script: script('Bread by 6.'), base: '',
-      reading: reading(true), talks: [] };
+    const got = { script: script('Bread by 6.'), base: '',
+      reading: reading(true), talks: jobTalks() };
     await settleScript({ ...s, brief: BRIEF, got });
     const turns = got.talks[0].turns;
     assert.equal(turns.at(-1).text, 'I shoot it as written.');
@@ -113,8 +113,8 @@ test('the director\'s no holds a script the buyer faults in nothing',
     const s = seats({ write: () => script('Bread by 6.'), content: true });
     const no = { ...s, ask: async (a) => (a.task.includes('Confirm or not')
       ? { text: '{"settled":false,"words":"Show the loaf."}' } : s.ask(a)) };
-    const got = { talks: jobTalks(), script: script('Bread by 6.'), base: '',
-      reading: reading(true), talks: [] };
+    const got = { script: script('Bread by 6.'), base: '',
+      reading: reading(true), talks: jobTalks() };
     await settleScript({ ...no, brief: BRIEF, got }).catch(() => {});
     assert.ok(got.talks[0].turns.some((t) => t.text === 'Show the loaf.'));
     assert.ok(!got.talks[0].turns.some((t) => t.kind === 'confirm'
