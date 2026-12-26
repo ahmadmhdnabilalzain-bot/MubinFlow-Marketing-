@@ -1,0 +1,54 @@
+base 3e175a427a (claude/w-join-23-loops); git apply --index; tree ca3df2d2125e6ebadffb7d2958f5570778c11d1a
+
+diff --git a/tools/lib/drop-testkit.mjs b/tools/lib/drop-testkit.mjs
+index 5bc40eba9c..decaef615d 100644
+--- a/tools/lib/drop-testkit.mjs
++++ b/tools/lib/drop-testkit.mjs
+@@ -2,9 +2,10 @@
+ 
+ /** Calls counted over every run; the `at`-th throws, once. */
+ export function dropper(at) {
+-  const calls = { n: 0, dropped: null };
++  const calls = { n: 0, dropped: null, names: [] };
+   const may = (name) => {
+     calls.n += 1;
++    calls.names.push(name);
+     if (calls.n === at) {
+       calls.dropped = name;
+       throw new Error(`dropped: ${name}`);
+diff --git a/tools/sector-bar-step.test.mjs b/tools/sector-bar-step.test.mjs
+index b6bb2b36b1..2d6f625113 100644
+--- a/tools/sector-bar-step.test.mjs
++++ b/tools/sector-bar-step.test.mjs
+@@ -64,6 +64,12 @@ function world(over = {}) {
+ const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
+   asked.push(q);
+   const base = { model: 'claude-opus-5-6', costUsd: 0 };
++  // the contact check of a rebuilt site: the specialist, then the signer
++  if (q.step === 'contact-check') {
++    return { ...base, text: JSON.stringify({ findings: [], leads: [],
++      summary: 'Every page leads a visitor to contact.' }) };
++  }
++  if (q.step === 'contact-sign') return { ...base, text: '{"sign":true}' };
+   if (q.step === 'talk') {
+     const asks = (w) => q.task.includes(w);
+     const text = asks('"stands"') ? ruled('It goes back.', false)
+@@ -267,7 +273,8 @@ async function bounced(plan, at) {
+     if (plan[told.length - 1] === 'refuse') {
+       return { ok: false, code: 'failed', message: 'no' };
+     }
+-    put(path.join(w.dir, 'build', 'index.html'), `<p>${told.length}</p>`);
++    put(path.join(w.dir, 'build', 'index.html'),
++      `<p>${told.length}</p><a href="tel:+97140000000">Call us</a>`);
+     return { records: [{ artifact: 'website-build', buildDir: 'build',
+       finished: `r${told.length}` }], doc: { envelope: { version: 1 },
+       body: {} } };
+@@ -292,6 +299,8 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
+   test(`bar ${plan.join(' then ')}: a drop at any call ends the same`,
+     async () => {
+       const want = await bounced(plan, 0);
++      assert.deepEqual(want.threw, [], 'the clean run throws nothing');
++      assert.ok(want.calls.names.includes('contact-check'));
+       assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
+       const bad = [];
+       for (let at = 1; at <= want.calls.n; at += 1) {
