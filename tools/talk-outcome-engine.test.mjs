@@ -7,6 +7,8 @@ import { acted, cannotSay, later, nobodyToAct, noneLeft, sameWork }
   from './lib/talk-outcome.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 import { settle } from './lib/talks.mjs';
+import { onNewWork } from './lib/talk-ruling.mjs';
+import { askerCheck, checked } from './lib/talk-seat.mjs';
 
 const at = () => '2026-12-01T08:00:00.000Z';
 
@@ -79,4 +81,42 @@ test('later: not counted, asked again only from its time', async () => {
 
 test('an unknown outcome is a fault', async () => {
   await assert.rejects(run({ outcome: 'maybe' }), /unknown outcome/);
+});
+
+test('the one who asked is silent on the new work: asked without end, and '
+  + 'the work is read when they are back', async () => {
+  let silent = true;
+  let ruledYet = false;
+  const seen = { asks: 0, makes: 0 };
+  const start = Date.parse(at());
+  const talks = [];
+  const act = checked(onNewWork(() => seen.makes, async () => {
+    seen.makes += 1;
+  }), async (t) => askerCheck(t, async () => {
+    seen.asks += 1;
+    return silent ? '' : '{"settled":true,"words":"Straight."}';
+  }, { work: 'the new picture' }));
+  const spec = { id: 'job-1/made', channel: 'make-judge',
+    opener: 'quality-reviewer', answerer: 'generation-specialist',
+    about: 'the handle is bent', answer: 'It is straight.',
+    material: () => 'the sheet',
+    read: async () => ({ settled: false, words: 'Still bent.' }),
+    again: async () => 'It is straight.',
+    rule: async () => {
+      ruledYet = true;
+      return '{"stands":false,"words":"Draw it straight."}';
+    },
+    have: async () => '{"confirmed":true,"words":"I have it."}', act };
+  const asked = [];
+  for (let m = 0; m <= 48 * 60; m += 10) {
+    silent = m < 30 * 60;
+    const was = seen.asks;
+    await settle(talks, spec,
+      () => new Date(start + m * 60_000).toISOString());
+    if (seen.asks > was) asked.push(m);
+  }
+  assert.ok(ruledYet);
+  assert.equal(seen.makes, 1, 'nothing is bought again');
+  assert.ok(asked.some((m) => m >= 30 * 60), `asked at ${asked}`);
+  assert.ok(talks[0].acted, 'the work is read');
 });
