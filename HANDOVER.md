@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T17:24Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T17:48Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,30 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 17:24Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 17:48Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md.
-- core: closed-loop bfaa8b95: its own reds of check 51974090288 mended;
-  engine 2974/2974; the rest wait for the joins. Next whole run on the
-  lead's word. Joins: i3, people, full-talks-c, talks-d, the rest.
-- door: talks-i3 cd2961d7: NO (four points), mend unpushed. people +
-  one lock: w-one-lock d8d24ecc: lock file 3a4ef8fe NO, mended, reruns.
-- take-back: full-talks-c 79f7f6b6: DONE, with the tools reader; the two
-  seats: w-may-lift 104b8005, run goes. Untold: w-told-walk 9f9c0c89.
-- outcomes: w-outcomes 51ae13c1. Refused work: work-returned 1939eaea:
-  builds reader; people-door:68 and build-compare still to mend.
-- failed reads: w-failed-reads 397dc258: NO (sign and gate over missing
-  papers), w-open-sweep 94e0a07c; app w-failed-reads-app 77c3ef6f: NO.
-- builds: talks-d 10762c6f; hand-over a80b1244 with tools reader 2, newer
-  8227caf6; step1-ruled 9e972700: in work (page worker).
-- contact check 0638ab6e: tools reader 2; previews 73f7d7c6: tools reader.
-- website talks: talks-copy 022d7b22: hash for two readers to come.
-- nothing paid twice: no-paid-repeat f428f215; w-paid-collected 429f2358.
-- strict reading: strict-verdicts c81788aa: the 58-kinds reader has it.
-- app engine: app-clock-engine 73c30b2b (never 6e5da063: loses an answer);
-  support-person 31603014; app-clock-b 92b06f98; app with core:
-  app-core-join 629a22c2; w-app-paid-once 8998feb6. VOID: w-held-answers.
-- chat-reply 96f3fc81, outward doors talks-k 7052596a: read by the
-  app-core-join session (both app readers have no machine). Names: talk-ids
-  fe272d04; wish-talk cb3e4e01: NO, a stop is declared.
-- a client's yes: ANEW w-client-yes-b 03847e3f (never w-client-yes). Nine
+- READ, YES: hand-over 5299655d (final). Small last hash to come: refused
+  work work-returned 7fc27077; website talks-copy 6b48eadb; app engine
+  app-clock-engine 4d3a6c26 (never 6e5da063: loses an answer).
+- core: closed-loop 6cb26047; engine 2974/2974; scratch tree with door and
+  take-back. REAL joins on the lead's word, the door first.
+- door: talks-i3 6220be91: the 58-kinds reader has it. Lock w-one-lock
+  32b53681, then take-back full-talks-c 79f7f6b6: tools reader.
+- two seats: w-may-lift 104b8005, whole run goes. Outcomes 2fd8c095: run.
+- untold: w-told-walk 24463431: NO mended in part, talk set runs.
+- failed reads: w-failed-reads 397dc258: NO (papers of an order);
+  w-open-sweep 94e0a07c; app w-failed-reads-app 1b80f056: in work.
+- builds: talks-d 879a4b2e holds an old take-back (ef38fcbc): must take
+  79f7f6b6. step1-ruled 6f98a937: last live run (page worker).
+- contact check 22416a97, no-paid-repeat 8a090cb0: tools reader 2.
+- previews talks-release 22ca09cc: waits for w-paid-collected e85238fc.
+- strict reading: strict-verdicts 930153c7, module by shape: 58-kinds
+  reader; four parts swap it in at the yes (never c81788aa).
+- app: chat-reply 687676af: NO, mending; talk-ids fe272d04: NO, mending;
+  wish-talk 1a247960: three small points; talks-k 7052596a: read by the
+  app-core-join session; support-person 31603014 next; app-clock-b
+  ceda18f4; w-app-paid-once 7e8c7a59. VOID: w-held-answers.
+- a client's yes: w-client-yes-b 755d71d8 (never w-client-yes). Nine
   test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
 - Machines: about 30 run at once is the limit; close what is done first.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
