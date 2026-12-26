@@ -203,3 +203,17 @@ test('ruled "stands" and unconfirmed: the trial does not go on, one row',
     assert.deepEqual(order.approvals.map((a) => [a.kind, a.matter]),
       [['held', talksOf(dir)[0].id]]);
   });
+
+test('a page let through by a ruling is not looked at again', async (t) => {
+  const { file } = built(t);
+  const looks = [];
+  const deps = seats(true, looks);
+  const run = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+    PLAN)(file);
+  await run();
+  await run();
+  assert.deepEqual(await run(), [], 'the ruling lets it through');
+  const bought = looks.length;
+  assert.deepEqual(await run(), []);
+  assert.equal(looks.length, bought, 'the same page was looked at again');
+});

@@ -184,7 +184,6 @@ export function trialOf(ctx, deps, plan) {
   let seats = null;
   const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial');
-  let looked = false;
   const check = async (file) => {
     const dir = folder(file);
     kept = talksAt(path.join(dir, 'talks.json'));
@@ -198,7 +197,6 @@ export function trialOf(ctx, deps, plan) {
       const got = await look(ctx, deps, plan, file, n + 1);
       if (got.unread) throw new Error(got.unread);
       faults = got;
-      looked = !got.length;
       return { settled: !got.length, words: got.reply };
     };
     // the ruled work was made again: one look says whether it passes
@@ -234,7 +232,7 @@ export function trialOf(ctx, deps, plan) {
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
-  // a build and plan that passed a look are not looked at again
+  // a build and plan let through, by a look or a ruling, are not looked at
   const once = async (file) => {
     const dir = folder(file);
     const passed = path.join(dir, 'passed.json');
@@ -244,9 +242,8 @@ export function trialOf(ctx, deps, plan) {
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     if (had.includes(of)) return judged;
-    looked = false;
     const out = await check(file);
-    if (looked && !out.length) keepJson(passed, [...had, of]);
+    if (!out.length) keepJson(passed, [...had, of]);
     return out;
   };
   return Object.assign(once, {
