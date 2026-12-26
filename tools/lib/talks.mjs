@@ -117,8 +117,9 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
 
 /** Words hold a letter or a figure in some script: marks, dashes and
  * invisible characters alone say nothing (LEDGER 5dp). */
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
 export const worded = (s) => typeof s === 'string'
-  && /[\p{L}\p{N}]/u.test(s);
+  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {

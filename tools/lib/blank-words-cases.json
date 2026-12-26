@@ -1,0 +1,13 @@
+[
+  {"name": "Hangul filler", "words": "\u3164", "said": false},
+  {"name": "choseong filler", "words": "\u115f", "said": false},
+  {"name": "jungseong filler", "words": "\u1160", "said": false},
+  {"name": "halfwidth filler", "words": "\uffa0", "said": false},
+  {"name": "blank braille", "words": "\u2800", "said": false},
+  {"name": "fillers and a stop", "words": "\u3164 \u2800.", "said": false},
+  {"name": "joiner and selector", "words": "\u200d\ufe0f", "said": false},
+  {"name": "a letter beside a filler", "words": "\u3164ok", "said": true},
+  {"name": "a digit beside blank braille", "words": "\u28005", "said": true},
+  {"name": "Arabic", "words": "\u0646\u0639\u0645", "said": true},
+  {"name": "a Hangul syllable", "words": "\ub124", "said": true}
+]

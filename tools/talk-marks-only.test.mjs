@@ -1,6 +1,7 @@
 // A reply of marks alone is no words, so it confirms nothing (as in
 // tools/talk-vague-rulings.test.mjs of the merge-3 line).
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { ruled } from './lib/had-testkit.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
@@ -43,4 +44,14 @@ test('a yes of marks alone is no yes where the asker checks the work',
 test('a ruling of marks alone is no ruling', () => {
   assert.equal(ruleOf({ stands: true, words: '...' }), null);
   assert.equal(ruleOf({ stands: false, words: 'Mend it.' }).stands, false);
+});
+
+const BLANKS = JSON.parse(fs.readFileSync(new URL(
+  './lib/blank-words-cases.json', import.meta.url), 'utf8'));
+
+test('a yes holds a letter or a digit that is really drawn', () => {
+  for (const c of BLANKS) {
+    assert.equal(haveOf({ confirmed: true, words: c.words }).words !== '',
+      c.said, c.name);
+  }
 });
