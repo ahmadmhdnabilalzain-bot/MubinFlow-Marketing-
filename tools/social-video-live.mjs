@@ -11,6 +11,8 @@
 // one run can ask for the techniques a client would name (soc-motion).
 // Writes the order record, the films, the contact sheets, the verdicts
 // and ffprobe of each film to the out dir (default lab/reach/social-video).
+import { SEAT_YES } from './lib/seat-yes.mjs';
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -66,7 +68,7 @@ const agents = { ...real,
   seat: async (b, p, who, film, pics) => { if (process.env.SOC_NO_SEAT) {
     log.verdicts.push({ kind: p.kind, day: p.day, seat: who,
       skipped: 'not asked: a judged run is not part of this unit' });
-    return { ok: true }; }
+    return SEAT_YES; }
     const r = await real.seat(b, p,
     who, film, pics); log.verdicts.push({ kind: p.kind, day: p.day,
     seat: who, film, pictures: (pics ?? []).map((x) => x.path),

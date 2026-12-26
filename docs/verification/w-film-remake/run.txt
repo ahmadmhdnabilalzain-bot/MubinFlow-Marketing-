@@ -1,0 +1,14 @@
+joined: opens red, 6.00 s
+asked: film-editor (answer)
+joined: opens green, 5.00 s
+error: none
+shots bought: s1, s2
+lines: 5, all pass: true
+recut: {"order":["s2","s1"],"seconds":{"s1":2}}
+talk: confirmed
+  film-editor event: film 8460cb0b6e3f compared with the bar
+  film-editor event: film 8460cb0b6e3f
+  creative-director again: - quality: opens red, 6.00 s / - editing: opens red, 6.00 s
+  film-editor event: Changed: order, seconds
+  film-editor answer: Bread first, and a shorter tray.
+  creative-director confirm: opens green, 5.00 s; opens green, 5.00 s; opens green, 5.00 s; opens green, 5.00 s; opens green, 5.0

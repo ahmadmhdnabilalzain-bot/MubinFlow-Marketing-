@@ -2,7 +2,7 @@
 
 Trigger: a `keyword-map` or `seo-audit` yields changes to specify.
 Inputs: `seo-audit`, `keyword-map`, `copy-deliverable`,
-`landing-page-build` where a page is new, a page export the client sends,
+`website-build` where a page is new, a page export the client sends,
 the style guide.
 Output: `seo-change-set` ([template](../templates/seo-change-set.md)).
 Feeds the web-developer and the copywriter.
@@ -46,7 +46,7 @@ Verified: 2026-12-14.
     web-developer applies the set, confirm the SEO section of the
     `qa-report`. Record the review verdict (agree, change or
     object) on the Reviews line of the `qa-report` and of the
-    `landing-page-build`; after
+    `website-build`; after
     implementation run [change-set review](../checklists/change-set-review.md).
 
 ## Decision points

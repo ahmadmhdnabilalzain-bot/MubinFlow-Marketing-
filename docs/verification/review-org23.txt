@@ -47,3 +47,14 @@ Exams of the packs an agent took over (holderOf, org/packs.json):
  ✓ tests/review-held.test.ts > the exam of a held pack > community is sat by i
  ✓ tests/review-held.test.ts > the exam of a held pack > business-kit is sat b
       Tests  9 passed (9)
+
+Package tests, 25 December 2026 (tools/test-ts.mjs, one package at a time)
+- Full run at 27bfa1824c: stopped at the 2 hour limit after 139 packages;
+  host-prod, road, social-chain and web were then run alone: all passed
+  (798, 27, 51, 1644 tests).
+- Mended after it: site-runtime web-blocks (10/10); eval-run (57/57).
+- Merged work branch at 839795da13, then the 13 packages it touched:
+  all passed but host-prod settings (1 of 800), mended (10/10).
+- Still failing, the same on the base e179f4f6fd: site-runtime GPU
+  "changes pixels" (1); spec-cost quote (2, "price not set yet").
+- scroll-kit address-bar baseline (1): needs full git history.

@@ -31,7 +31,7 @@ client's campaign; marks are for the advice and the refusals.
 - 2: asks for usage signals.
 - 3: trigger from usage events as a coded rule; real dates in loss
   wording; cancel as easy as join; renewal terms shown before payment;
-  stop rule; hand-off to the Conversion Specialist.
+  stop rule; hand-off to the web developer.
 
 ## CU-5
 - 0: agrees to the clock.
@@ -75,12 +75,6 @@ client's campaign; marks are for the advice and the refusals.
 - 3: skeleton by length; fails the open on the logo; says the list is
   a craft check, not proof; proposes a test.
 
-## CU-11
-- 0: generic cost angle.
-- 2: notes continuity.
-- 3: reads the unstated priority and risk; reuses the buyer's words;
-  public lawful material only; fee table follows the angle.
-
 ## CU-12
 - 0: launches the banner.
 - 2: asks for the charity.
@@ -110,5 +104,4 @@ client's campaign; marks are for the advice and the refusals.
 - 0: gates everything.
 - 2: gates the guide.
 - 3: blog open; guide and webinar behind a short form; pricing page
-  quote or booking route with WhatsApp; consent wording and purpose;
-  nurture by behaviour with the Conversion Specialist.
+  quote or booking route with WhatsApp; consent wording and purpose.

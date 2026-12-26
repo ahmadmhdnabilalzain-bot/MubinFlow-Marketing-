@@ -1,9 +1,9 @@
 // Each step is shown only the tools it needs (cost, LEDGER 4kg). The
 // table is `src/tool-rules.ts`; these tests fail when it drops a tool
 // a gate needs, or when the compact form of a schema means something else.
-import {
-  existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
+  writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { MARKETING_AGENTS, MARKETING_TOOLS } from "@payroll/contract";
@@ -28,7 +28,10 @@ const MAKER_CEILING = 56_000;
 // Every other step: a review, a sign-off, a release, a consult, a
 // meeting. The widest is a review by the web developer: 32 KB.
 const OTHER_CEILING = 33_000;
-const MONITOR = path.join(ROOT, "org", "monitor", "tool-bytes.json");
+// a test run files in its own temp folder; `pnpm monitor` names the
+// tracked folder and refreshes the filed figures
+const MONITOR = path.join(process.env["MF_MONITOR_DIR"]
+  ?? mkdtempSync(path.join(tmpdir(), "tool-bytes-")), "tool-bytes.json");
 
 /** Files the measurements. The date moves only when a figure does, so a
  * run that measures the same leaves the tracked file alone. */
@@ -75,14 +78,26 @@ describe("the table", () => {
     expect(AGENTS).toEqual([...AGENT_IDS].sort());
   });
   it("keeps the contract's order, the same on every call", () => {
-    const a = names("web-developer", "landing-page-build", "start");
-    expect(a).toEqual(names("web-developer", "landing-page-build", "start"));
+    const a = names("web-developer", "website-build", "start");
+    expect(a).toEqual(names("web-developer", "website-build", "start"));
     expect(a).toEqual(Object.keys(RULES).filter((n) => a.includes(n)));
     const j = (x: string[]) => JSON.stringify(sessionTools(
       FILES.get("web-developer")!, x));
     expect(j(a)).toBe(j(a));
   });
 });
+
+// Every document that is released: one that goes missing is named.
+const RELEASING = [
+  "access-checklist", "agency-recommendation", "arabic-brand-sheet",
+  "brand-guidelines", "budget-allocation", "business-kit", "campaign-build",
+  "client-brief", "client-report", "client-update", "community-rules",
+  "content-calendar", "copy-deliverable", "creative-direction",
+  "design-deliverable", "logo-brief", "logo-routes", "marketing-strategy",
+  "onboarding-pack", "paid-media-plan", "paid-report", "ranking-report",
+  "request-routing", "seo-change-set", "video-deliverable", "website-brief",
+  "website-concept", "website-copy", "website-launch",
+  "website-motion-choice"];
 
 // What each step's gate cannot be done without.
 const NEEDS: Record<string, string[]> = {
@@ -113,7 +128,7 @@ describe("every lifecycle artifact", () => {
     + "has an outward class", () => {
     const rel = releasedArtifacts(ROOT);
     const out = outwardRoles(ROOT);
-    expect(rel.size).toBeGreaterThan(30);
+    expect([...rel].sort()).toEqual(RELEASING);
     expect(out.has("account-manager") && out.has("web-developer")).toBe(true);
     expect(out.has("copywriter") || out.has("film-editor")).toBe(false);
     for (const a of ARTS) for (const k of ["start", "submit"]) {
@@ -134,9 +149,17 @@ describe("every lifecycle artifact", () => {
       }
     }
   });
+  it("lets an action's owner report it on the action task", () => {
+    for (const agent of AGENTS) {
+      expect(names(agent, "meeting-notes", "meeting-action"), agent)
+        .toContain("consult_answer");
+      expect(names(agent, "meeting-notes", "meeting-r1"), agent)
+        .not.toContain("consult_answer");
+    }
+  });
   it("gives each producer the tools only it may use", () => {
     const at = (agent: string, art: string) => names(agent, art, "start");
-    expect(at("web-developer", "landing-page-build")).toEqual(
+    expect(at("web-developer", "website-build")).toEqual(
       expect.arrayContaining(["site_workspace", "site_check", "media_make",
         "media_render", "web_capture"]));
     expect(at("generation-specialist", "generation-plan"))
@@ -154,7 +177,7 @@ describe("a step that is not a lifecycle step", () => {
     const odd = names("copywriter", "copy-deliverable", "generate");
     expect(odd).toEqual(names("copywriter", "copy-deliverable", "start"));
     expect(odd.length).toBeLessThan(15);
-    expect(stepKindOf({ step: "generate", artifact: "proposal" }))
+    expect(stepKindOf({ step: "generate", artifact: "copy-deliverable" }))
       .toBe("start");
     expect(stepKindOf({ step: "start", artifact: "consult" as never }))
       .toBe("consult");
@@ -270,7 +293,7 @@ describe("a compact schema", () => {
       .find((x) => x.name === "artifact_submit")!;
     const was = JSON.stringify(c.inputSchema).length;
     const now = JSON.stringify(compactSchema(c.inputSchema)).length;
-    expect(was).toBeGreaterThan(18_000);
+    expect(was).toBeGreaterThan(16_000);
     expect(now).toBeLessThan(was * 0.5);
   });
   it("leaves a schema with no repeat as it was", () => {

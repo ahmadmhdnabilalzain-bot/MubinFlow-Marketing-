@@ -9,6 +9,7 @@ import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 import { barDue } from './sector-bar-compare.mjs';
 import { pageReviewDue } from './page-review.mjs';
+import { contactDue } from './contact-check.mjs';
 import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
@@ -25,6 +26,13 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+/** A build made again is a step of its own on the clock, which never
+ * runs a done step twice. */
+export function buildRound(state, order) {
+  const had = state.step === 'website-build' && buildRecordOf(order);
+  return had ? { ...state, round: had.n + 1 } : state;
+}
 
 /** Where an order stands: the flow's next step, with the client's
  * moves (pick, motion choice, payment, approval) named as steps. */
@@ -68,7 +76,8 @@ export function stateOf(order, floorReady = true) {
     // only our own site has a launch; a client's ends at the hand-over
     step = order.approved ? (order.hosting && order.ownSite ? 'launch'
       : 'hosting') : matchDue(order) ? 'build-match'
-      : barDue(order) || pageReviewDue(order) ? 'bar-compare' : 'approve';
+      : contactDue(order) || barDue(order) || pageReviewDue(order)
+        ? 'bar-compare' : 'approve';
   }
   // 4xa: a film's script waits for the client; what they then say runs
   // the maker again, each time as a new round
@@ -91,10 +100,10 @@ export function stateOf(order, floorReady = true) {
   // each build record is compared afresh: its number names the run
   const build = ['build-match', 'bar-compare'].includes(step)
     ? buildRecordOf(order) : null;
-  return { step, ahead: aheadOf(order, step),
+  return buildRound({ step, ahead: aheadOf(order, step),
     // the reviewer's run of bar-compare is named apart from the comparison
     ...(build ? { round: build.n + (step === 'bar-compare'
-      && !barDue(order) ? 1000 : 0) } : {}) };
+      && !barDue(order) ? 1000 : 0) } : {}) }, order);
 }
 
 /** The steps after `step`; live 3D is made in the build, so its time

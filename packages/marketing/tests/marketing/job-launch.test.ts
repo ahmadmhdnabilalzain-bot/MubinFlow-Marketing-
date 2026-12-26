@@ -2,9 +2,10 @@
 // hosting recorded, every adjustment done, the client's approval of
 // the final version, and a passed live check at that version. Handing
 // over files alone never closes it.
+import { passRound } from "./adjust-kit";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAskAdjustment, marketingCloseStep, marketingDoneAdjustment,
+  marketingAskAdjustment, marketingCloseStep, 
   marketingFileLiveCheck, marketingFileSiteBar, marketingFinalApproval,
   marketingJobFolder,
   marketingLogEvent,
@@ -115,7 +116,8 @@ describe("the launch does not close", () => {
     await build(w, V1); await hosting(w); await approve(w, V1);
     await marketingAskAdjustment(w.env, client, { client: C,
       jobNumber: w.job, request: "One more thing" });
-    await marketingDoneAdjustment(w.env, agent, { client: C,
+    await passRound(w.env,
+      { client: C,
       jobNumber: w.job, round: 1 }, "Added it");
     await live(w, V1);
     expect(await reason(w)).toContain("asked after the approval");
@@ -184,7 +186,8 @@ describe("the launch closes", () => {
     expect((await hosting(w)).ok).toBe(true);
     await marketingAskAdjustment(w.env, client, { client: C,
       jobNumber: w.job, request: "Make the phone number bigger" });
-    expect((await marketingDoneAdjustment(w.env, agent, { client: C,
+    expect((await passRound(w.env,
+      { client: C,
       jobNumber: w.job, round: 1 }, "Phone number set larger")).ok)
       .toBe(true);
     expect((await approve(w, V1)).ok).toBe(true);

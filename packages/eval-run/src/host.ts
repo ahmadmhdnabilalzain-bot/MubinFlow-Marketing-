@@ -34,6 +34,9 @@ function says(name: string, input: unknown): unknown {
       note: "this is a test: no colleague answers; go on and say what "
         + "you assumed" };
     case "consult_answer": return { recorded: true };
+    case "talk_close": return { recorded: true };
+    case "talk_read": return { note: "this is a test: no talk is "
+      + "kept" };
     case "lesson_propose": return { id: "recorded-lesson",
       status: "proposed" };
     case "lesson_decide": return { id: i["id"],

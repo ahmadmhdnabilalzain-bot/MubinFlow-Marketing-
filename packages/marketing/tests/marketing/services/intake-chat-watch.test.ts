@@ -12,11 +12,14 @@ import {
   scriptedWith, verdicts, YES,
 } from "./intake-chat-kit";
 
-const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "" };
+const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
+  words: "I have read it and this is my finding." };
 const BAD: MarketingWatchVerdict = { ok: false, lost: false,
-  reason: "repeats a question the client answered" };
+  reason: "repeats a question the client answered",
+  words: "I have read it and this is my finding." };
 const LOST: MarketingWatchVerdict = { ok: false, lost: true,
-  reason: "the client says they are leaving" };
+  reason: "the client says they are leaving",
+  words: "I have read it and this is my finding." };
 
 async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
   const r = await t9Rig({});
@@ -36,7 +39,7 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
       return v;
     }, notify: async (x) => { told.push(x); } } });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
-  return { chat, s, read, told, again };
+  return { chat, s, read, told, again, ports: r.ports };
 }
 
 const state = async (c: Awaited<ReturnType<typeof rig>>["chat"]) => {
@@ -74,6 +77,16 @@ describe("the watch on a live conversation", () => {
     expect(g.told).toHaveLength(1);
     expect(g.told[0]).toMatchObject({ client: CLIENT, order: "o1",
       reason: BAD.reason });
+  });
+
+  it("keeps a long reason whole, on record and in its talk", async () => {
+    const reason = "it asks again ".repeat(100).trim();
+    const g = await rig(OK, { ...BAD, reason });
+    await g.chat.reply(CLIENT, "We fit kitchens.");
+    expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
+    const l = await g.ports.store.list(CLIENT, "consult");
+    if (!l.ok) throw new Error(l.message);
+    expect(l.records[0]!.record.question).toBe(reason);
   });
 
   it("takes the safe road at once when the client is lost", async () => {

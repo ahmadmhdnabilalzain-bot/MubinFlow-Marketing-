@@ -13,19 +13,21 @@ import { defaultBrand } from './social-design-spec.mjs';
 import { socialMemory } from './social-order-memory.mjs';
 import { inTerms } from './social-order-terms.mjs';
 import { signedWriter } from './social-writer-seat.mjs';
+import { keepsForm } from './social-month-forms.mjs';
 import { gateCopy, writeBrief } from './social-order-text.mjs';
 import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
 import { makeTagged } from './social-order-form.mjs';
 import { root } from './social-order-kept.mjs';
+import { orderTalks } from './talk-seat.mjs';
 
 export function contextDoors(k) {
   const {
     base, job, jobsRoot, catalogue, brandOf, hashtags, memory, filesGiven,
-    designer, given, plainBrief
+    designer, given, plainBrief, talkSeat
   } = k;
-  const agents = signedWriter(byPieceAgents(inTerms(
-    carryRetrieved(given))));
+  const agents = keepsForm(signedWriter(byPieceAgents(inTerms(
+    carryRetrieved(given)))));
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
   // attached on the order form: the writer is told their ids, the
@@ -72,7 +74,16 @@ export function contextDoors(k) {
   const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
+  // the order's talks between our agents, kept with its work, and the
+  // seat each side of one is asked by
+  const talksOf = (c, o) => orderTalks(base, c, o);
+  const talkSay = (c, o) => (role, step, task, channel) => {
+    if (!talkSeat) throw new Error('this order has no seat for its talks');
+    return door(`social-talk-${step}`, role, c, o,
+      () => talkSeat(task, channel));
+  };
   return {
+    talksOf, talkSay,
     agents, jobOf, clientFiles, catFor, door, matrix, org, names, dir,
     sidecar, filed, written, mem, remembered, briefOf, brandFor, langsOf,
     gated, lay, tagged

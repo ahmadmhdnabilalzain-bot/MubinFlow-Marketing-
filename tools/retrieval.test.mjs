@@ -17,7 +17,7 @@ const questions = loadQuestions();
 const meta = (o) => metaOf({ pack: 'p', rel: 'x.md', services: ['website'],
   segment: 'craft', ...o });
 
-test('the question set: 120 or more, six services, three kinds', () => {
+test('the question set: 120 or more, every subject, three kinds', () => {
   assert.ok(questions.length >= 120);
   const by = (k) => questions.reduce((m, q) => ({ ...m, [q[k]]:
     (m[q[k]] ?? 0) + 1 }), {});
@@ -128,7 +128,8 @@ test('4vc: the maker\'s sections go on its record, the reviewer gets '
   assert.equal(rec.sections[0].sha, hashOf(hits[0].doc.text));
   const block = reviewerBlock(rec);
   for (const s of rec.sections) assert.ok(block.includes(`### ${s.id} (`));
-  const same = { ...rec, reviewSections: rec.sections };
+  // a done step carries its talks; here none was opened
+  const same = { ...rec, reviewSections: rec.sections, talks: [] };
   assert.deepEqual(doneProblems(same), []);
 });
 
@@ -149,7 +150,8 @@ test('4vc: planted: a reviewer with other sections fails the step', () => {
 });
 
 test('a record with no sections is not held to them (older steps)', () => {
-  assert.deepEqual(doneProblems({ orderFileVersion: 1, points: [] }), []);
+  assert.deepEqual(doneProblems({ orderFileVersion: 1, points: [],
+    talks: [] }), []);
 });
 
 test('the reranker decision: the gain clears the bar and it is kept '

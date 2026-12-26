@@ -1,0 +1,47 @@
+Intake chat browser: live run, 2026-12-25 (LEDGER 5dq).
+Real Chromium and the real browser code over made-up pages served
+on this machine under made-up names. No model, no social platform,
+no paid source, nothing sent. Not tried live: the provider, Google
+listing and search; their tests use stand-ins.
+
+## open the given site
+{"title":"Dune Bakery","system":"WordPress","part":1,"parts":1,"tail":"op,
+  Jumeirah. MenuStaffOldShop","links":4}
+
+## follow a link it showed: long page, part 1
+{"title":"Menu","part":1,"parts":2,"tail":"bread bread bread bread bread
+  ","links":0}
+
+## part 2
+{"part":2,"parts":2,"tail":"ad bread bread bread LAST-LINE"}
+
+## a page robots.txt closes
+{"refused":"robots.txt does not allow this page for a visitor like this one"}
+
+## a missing page
+{"refused":"the page answered 404: not read"}
+
+## the same again (final)
+{"refused":"the page answered 404: not read"}
+
+## a redirect to another domain
+{"refused":"the page left the client's own site for http://dune-
+  shop.example/new"}
+
+## an address nobody gave
+{"refused":"not opened: this address is not one the client wrote, a page linked
+  or a search found. Never compose or change one; open it as it stands, or ask
+  the client."}
+
+## a person's profile
+{"refused":"a person's own profile is never looked up: ask the client for the
+  business's page"}
+
+## look on a phone
+{"pictures":3}
+
+## reply claims
+{"read":[],"unread":["dune.example.com:36731/gone"]}
+
+## counted
+{"reads":5,"looks":1,"figures":0,"listings":0,"searches":0,"micros":0}

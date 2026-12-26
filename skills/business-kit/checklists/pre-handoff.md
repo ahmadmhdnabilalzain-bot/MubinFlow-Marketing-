@@ -7,7 +7,8 @@ check that ran.
 
 - [ ] The job note holds the average version that was left, the chosen
   direction in one sentence and the two studies it was held against.
-- [ ] Rendered pictures of the cover, one spread and both card faces
+- [ ] Rendered pictures of the cover slide, one content
+  slide and both card faces
   exist in the order's scripts; nothing in them copies a studied design.
 
 ## Facts
@@ -44,7 +45,7 @@ check that ran.
 - [ ] Editable sources open in the target app and keep their styles.
 - [ ] Fonts and licences are in the delivery; every bought picture has a
   licence line.
-- [ ] QR decoded in code from the rendered proof. A phone, vCard or mail
+- [ ] QR decoded in code from the rendered proof. A phone or mail
   app check nobody ran is written "not checked".
 
 ## Handing over

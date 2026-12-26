@@ -4,7 +4,7 @@
 // facts, the chosen idea and what the writer casts for it. The owner
 // approves the script before the film is made.
 import { adultsOnly, MIN_AGE } from './people-age.mjs';
-import { buyerFaults, buyerReader } from './social-buyer.mjs';
+import { buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 
@@ -124,10 +124,10 @@ export function scriptChecks(s, f) {
   ].filter(Boolean);
 }
 
-const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
+export const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
 
 // a caller on an order names each call's step and role by `door`
-const bare = (_step, _role, fn) => fn();
+export const bare = (_step, _role, fn) => fn();
 
 /** The buyer's reading of a script, as of any piece. */
 export const readScript = ({ ask, brief, script, door = bare }) => door(
@@ -141,14 +141,14 @@ export const readScript = ({ ask, brief, script, door = bare }) => door(
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
 export async function writeFilmScript({ ask, write, brief, onFile,
-  door = bare }) {
+  door = bare, kept = {} }) {
   const f = filmOrder(brief);
   let ideas;
   const chosen = await ideaChooser(ask)({ brief, kind: 'cinematic reel of '
     + `${f.seconds.join(' to ')} seconds, one story in shots`,
   opening: false, used: [], request: onFile && 'Start from this filed idea; '
     + `better it if you can: "${onFile}".`, door,
-  onChoice: (x) => { ideas = x; } });
+  onChoice: (x) => { ideas = x; }, ...kept });
   const base = `${chosen}\n<facts>${JSON.stringify(f.facts)}</facts>`;
   let script, why = [];
   for (let n = 0; n < 3; n += 1) {
@@ -163,22 +163,6 @@ export async function writeFilmScript({ ask, write, brief, onFile,
   const reading = await readScript({ ask, brief, script, door });
   return { ideas, script, reading, base };
 }
-
-/** One rewrite on what the buyer's reading asks, held to the same
- * checks; the old script stays when the new one breaks a rule. */
-export async function mendScript({ ask, write, brief, got, door }) {
-  const asks = buyerFaults(got.reading);
-  if (!asks.length) return got;
-  const f = filmOrder(brief);
-  const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this script: `;
-  const script = read(await write(`${task}${JSON.stringify(got.script)}`
-    + `\nMend exactly this and keep the rest: ${asks.join('; ')}`));
-  const why = scriptChecks(script, f);
-  if (why.length) return { ...got, mendRefused: why };
-  return { ...got, script, first: got.script, firstReading: got.reading,
-    reading: await readScript({ ask, brief, script, door }) };
-}
-
 
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */
@@ -202,7 +186,7 @@ export async function reviseScript({ ask, write, brief, got, notes,
   }
   for (const x of script.shots) adultsOnly(x.still ?? '');
   const reading = await readScript({ ask, brief, script, door });
-  return { ...got, script, reading, before: got.script };
+  return { ...got, script, reading, before: got.script, unread: true };
 }
 
 /** Each printed figure names the filed fact it comes from, as its group

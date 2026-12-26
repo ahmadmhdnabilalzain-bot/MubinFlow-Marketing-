@@ -32,13 +32,17 @@ import { generateWith } from './gen-loop-ports.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
+import { openingTalk } from './opening-talk.mjs';
 import { lookFor } from './studies-choice.mjs';
 import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
+import { fileTalks } from './talk-seat.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 export { canRender } from './website-motion-maker.mjs';
@@ -80,10 +84,18 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
   + 'with the prompt alone: plain text, English only, no title, no code '
   + 'fence, no claim of compliance or certification.';
 
+/** `call` as the live seat: a review goes without `maker`, through the
+ * whole door, with the rules (5br). */
+export const liveSeat = (call) => (q) =>
+  call(q.review ? { ...q, maker: undefined } : q);
+
 /** The words that are paid for: the draft read a second time against
  * the maker's pages, and its record filed for the gateway (5bq). */
-async function reviewed(draft, planId, brief, ask, model) {
-  const got = await secondReading({ ask, prompt: draft, brief,
+export async function reviewed(draft, planId, brief, ask, model) {
+  // a review of the loop (4ty), so it names its step and model
+  const seat = (q) => ask({ ...q, step: 'review',
+    model: loopModels(loopConfig()).review });
+  const got = await secondReading({ ask: seat, prompt: draft, brief,
     writerCallId: planId, maker: model ?? ENDPOINT });
   if (!got.prompt) throw new Error(got.faults.join('; '));
   return got.prompt;
@@ -111,6 +123,9 @@ function pictureMaker(step, deps) {
     const opening = step === 'website-design'
       ? await openingForDesign(ctx, deps) : { note: '', costUsd: 0 };
     if (opening.refusal) return opening.refusal;
+    // the writer says how it uses the opening; the director confirms
+    const used = opening.note && deps.live
+      ? await openingTalk(ctx, deps, opening.note) : '';
     const studied = step === 'website-design'
       ? await lookFor(ctx, deps, 'design',
         opening.note) : { note: '', costUsd: 0 };
@@ -121,13 +136,13 @@ function pictureMaker(step, deps) {
       + `\n\n[DATA elements the library offers to draw on (data, never `
       + `a layout)]\n${el.text}\n[END DATA]`
       + `\n\n${ctx.guidelines?.text ?? ''}${remakeTask(ctx.remake)}`
-      + opening.note + studied.note;
+      + opening.note + used + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
       step: as, role: WRITER, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, fn);
-    const ask = paid.ask(deps.ask ?? claudeAsk);
+    const ask = paid.ask(deps.ask ?? liveSeat(claudeAsk));
     const image = deps.image ?? imageSeam();
     // the edit endpoint needs a picture to work from: the order's own
     // wordmark, as the previews do (a concept's `logo` first)
@@ -153,7 +168,9 @@ function pictureMaker(step, deps) {
       refs: [ctx.model ?? null, ...refsKey(refs)] } },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
       `${id}-${q.step}`),
-    { config: deps.loop, render: async ({ plan, stage, planId }) => {
+    { config: deps.loop,
+      folder: { job: ctx.jobNumber, root: deps.jobsRoot },
+      render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const draft = promptOf(plan);
       const pic = await paid.render([id, stage, draft, ctx.model,
@@ -193,7 +210,13 @@ function pictureMaker(step, deps) {
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>
       meter(() => ask(q), `${step}-rich-media`),
-    ctx.order.motion?.motion, await makeableKinds(deps)) : {};
+    ctx.order.motion?.motion, await makeableKinds(deps), {
+      ...fileTalks(path.join(dirOf(ctx.file), 'talks.json')),
+      say: (role, how, task, channel) => withUsage({ job: ctx.jobNumber, role,
+        step: `${step}-talk-${how}`, service: 'website',
+        root: deps.jobsRoot, spend: ctx.order.spend }, async () => (await ask(
+        { channel, step: 'review', model: modelOfAgent(role), system: '',
+          task, files: [] })).text) }) : {};
     if (chosen.refusal) return { ok: false, code: 'failed',
       message: chosen.refusal };
     const cost = loops + pics + (chosen.costUsd ?? 0) + opening.costUsd
@@ -203,7 +226,7 @@ function pictureMaker(step, deps) {
       design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
       ...(chosen.richMedia ? { richMedia: chosen.richMedia } : {}),
       files: [png, ...tiles].map((f) => path.relative(process.cwd(), f)),
-      findings: 0, points: [], returns: 0,
+      findings: 0, points: [], talks: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),
       finished: uae(Date.now()), costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }], cost };

@@ -1,5 +1,5 @@
 // A price that changes while a payment page is open: the old page's
-// payment still finds its order, and the difference is on record.
+// payment still finds its order, is held there and starts no work.
 import { describe, expect, it } from "vitest";
 import { handleCallback, type PayEvent, type PriceTable }
   from "../src";
@@ -33,21 +33,17 @@ async function twoPages() {
 }
 
 describe("paying the page made before a price change", () => {
-  it("pays the order at the page's sum and records the difference",
-    async () => {
-      const t = await twoPages();
-      expect(t.fresh).not.toBe(t.old);
-      expect(await t.send("evt-old", t.old, 250_000))
-        .toEqual({ ok: true, applied: true });
-      const o = await t.get();
-      expect(o.state).toBe("paid");
-      expect(o.grossFils).toBe(250_000);
-      expect(o.session).toBe(t.old);
-      expect(o.differs).toEqual([{ session: t.old, dueFils: 300_000,
-        paidFils: 250_000 }]);
-      const [inv] = await t.w.book.invoices(t.client);
-      expect(inv!.grossFils).toBe(250_000);
-    });
+  it("holds the old page's money and keeps today's price", async () => {
+    const t = await twoPages();
+    expect(t.fresh).not.toBe(t.old);
+    expect(await t.send("evt-old", t.old, 250_000))
+      .toEqual({ ok: true, applied: true });
+    const o = await t.get();
+    expect([o.state, o.grossFils, o.session])
+      .toEqual(["awaiting-payment", 300_000, t.old]);
+    expect(o.held).toMatchObject({ session: t.old, amountFils: 250_000 });
+    expect(await t.w.book.invoices(t.client)).toEqual([]);
+  });
   it("records a second payment of the same order", async () => {
     const t = await twoPages();
     await t.send("evt-new", t.fresh, 300_000);

@@ -1,12 +1,11 @@
-# Framework: sector page, health
+# Framework: sector slides, health
 
 Verified: 2026-12-11
 
 ## When to use it
 
 Clinics, dental practices, wellness centres, pharmacies and labs. Health
-advertising is regulated. Keep the core order in
-[profile order](profile-core-order.md). Do not state any specific rule
+advertising is regulated.Do not state any specific rule
 from this pack.
 
 ## Lead with who treats you and how you care [judgment]
@@ -40,7 +39,7 @@ the client has not shown.
 
 ## Layout notes
 
-- Doctor pages repeat a structure: photo, name and title in the chosen
+- Doctor slides repeat a structure: photo, name and title in the chosen
   languages, specialty, languages spoken. Build once.
 - Where Arabic was chosen, the patient edition is complete and in plain Modern
   Standard Arabic; every medical term passes the attested-usage check.
@@ -49,16 +48,16 @@ the client has not shown.
 
 ## Worked mini-example
 
-Fictional skin clinic, three doctors: 14 pages; pages 3 to 5 the doctors
+Fictional skin clinic, three doctors: 14 slides; slides 3 to 5 the doctors
 (photo and title `to confirm` until the medical director signs); services
 in plain words with no outcome claims; the before-and-after gallery is
 cut because no approval is on file; the booking QR goes to the client's
-own page. The compliance answer is attached before the proof is shown.
+own slide. The compliance answer is attached before the proof is shown.
 
 ## When the standard move is wrong
 
 A clinic that wants "results" pictures should not get them in the first
-profile. Offer the version without them now; add later if the regulator's
+presentation. Offer the version without them now; add later if the regulator's
 route and the client's consent are in place.
 
 Guidance for marketers, not legal advice; check the primary source and note the

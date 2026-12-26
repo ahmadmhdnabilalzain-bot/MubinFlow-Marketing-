@@ -27,6 +27,7 @@ import { ENDPOINT, makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
 import { guidesText, secondReading } from './prompt-write.mjs';
 import { screensOf } from './preview-screens.mjs';
+import { previewTalk } from './preview-talk.mjs';
 
 /** A refused prompt gets one rewrite; a judge's fail, two remakes. */
 export const REVISIONS = { gate: 1, floor: 2 };
@@ -104,7 +105,8 @@ async function writePrompt(c, i, d, k) {
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
-    const r = await d.ask({ model: i.model, system: i.system,
+    const r = await d.ask({ work: 'concept-preview',
+      model: i.model, system: i.system,
       task: `${guidesText(ENDPOINT)}\n\n${task}` });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
@@ -231,7 +233,7 @@ async function make(c, i, d, k) {
   fs.writeFileSync(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  return { png };
+  return { png, prompt: w.prompt };
 }
 
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
@@ -248,10 +250,24 @@ async function oneRound(c, i, d, k) {
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
+  // the talk's turn is the judge's own reply: code never speaks for it
+  if (!j.said.trim()) {
+    throw new Error(`preview ${c.id}: the judge gave no words of its own`);
+  }
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
-  if (j.verdict.outcome === 'pass') return { kind: 'pass' };
+  const passed = j.verdict.outcome === 'pass';
+  const ruling = await k.talk.heard({ bytes: fs.readFileSync(m.png),
+    round: k.round,
+    passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
+    judged: j.said });
+  if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
+  // a ruled concept buys no further picture
+  if (ruling) {
+    return { kind: 'ruled', plain: [...plainOf(j.verdict),
+      `ruled: ${ruling}`] };
+  }
   return { kind: 'floor', plain: plainOf(j.verdict),
     fix: fixOf(j.verdict) };
 }
@@ -277,7 +293,9 @@ async function rounds(c, i, d, k) {
     if (r.kind !== 'floor') break;
     k.fix = r.fix;
   }
-  return rowOf(c, i, k, { reasons: k.reasons });
+  const ruled = await k.talk.giveUp();
+  return rowOf(c, i, k, { reasons: [...k.reasons ?? [],
+    ...ruled ? [`ruled: ${ruled}`] : []] });
 }
 
 /** One concept's preview. `i`: the run's facts, `d`: its seams.
@@ -294,6 +312,11 @@ export async function previewOne(c, i0, d) {
     fix: ownerFixOf(i.before, c.id),
     log: [], verdicts: [],
     labels: [], calls: { writer: 0, image: 0, judge: 0 } };
+  k.talk = previewTalk({ dir, job: i.job, concept: c.id, ask: async (q) => {
+    const r = await (d.talkAsk ?? d.ask)(q);
+    spend(i, k, r.costUsd ?? 0);
+    return r;
+  } });
   const sc = screensOf(c, i.order, i.opts);
   const stop = (reasons) => rowOf(c, i, k, { reasons });
   if (sc.missing.length > 0) return stop([`no file for the screen ${

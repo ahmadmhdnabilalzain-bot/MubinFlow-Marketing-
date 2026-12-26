@@ -103,6 +103,8 @@ const notes = (url) => JSON.stringify({ steps: ["Read each line aloud once",
   .map((text) => ({ text, source: url })) });
 const fakeAsk = (seen) => async (q) => {
   seen.push(q);
+  // the side of a talk that takes what was handed over
+  if (q.system === "") return '{"settled":true,"words":"Taken."}';
   if (/Answer YES or NO/.test(q.system)) return "NO";
   if (/CRAFT or REFUSE/.test(q.system)) return "CRAFT";
   if (/audit/.test(q.system)) {

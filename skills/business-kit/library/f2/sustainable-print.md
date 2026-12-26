@@ -56,17 +56,7 @@ material; each costs nothing in claims.
    printer, name the ink, not the benefit [judgment].
 5. Reuse: undated stationery (no year, no phone number that changes)
    lasts longer; a diary is dated by nature.
-6. Digital first: a PDF or QR for a long brochure; print the summary.
-
-## UAE rules that touch print
-
-Single-use bags are banned from 1 January 2024, and the ban covers any
-material, paper included, under 50 microns; paper and recycled
-material are named as exempt in one press report [S5209]. Abu Dhabi
-has its own policy document [S5210]. Rule: read the current text; state
-nothing about what a bag spec must be until the client has seen the
-emirate's current rule. For printed bags see
-[labels and bags](make-labels-and-bags.md).
+6. Digital first: a PDF or QR for a long document; print the summary.
 
 ## Trade-offs the agent states
 
@@ -84,7 +74,7 @@ emirate's current rule. For printed bags see
   printer, the certificate in the bid. Not an unproven "eco" line.
 - A start-up with a brand promise on nature: recycled uncoated, aqueous
   coat, one-colour print, a written spec. Not foil and soft-touch.
-- A short-life event flyer: smallest size, smallest run, recycled stock
+- A short-life card run: smallest size, smallest run, recycled stock
   if the sheet shows the colour well. Not a heavy laminated piece.
 - A premium client who wants no claim: a certificate-backed stock
   without a label, if the client does not want the mark. Not a

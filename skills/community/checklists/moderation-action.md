@@ -40,5 +40,4 @@ Run before each moderation action. Stop at the first item that fails.
    same key, same body ([retries](../frameworks/idempotency-and-retries.md)).
 6. Is it a block through the WhatsApp API? Only people who wrote in the
    last 24 hours; 1,000 per request; list cap 64,000; read
-   `failed_users` for each error ([block API](
-   ../library/j5/whatsapp-business-setup.md)).
+   `failed_users` for each error.

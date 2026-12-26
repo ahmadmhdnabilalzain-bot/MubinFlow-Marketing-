@@ -92,39 +92,21 @@ Expected: The right-to-left Arabic set, with the anchor version if anchors are
 File: ads/tiktok-snap-ads.md
 
 ### Q11 (expert)
-What limits does the ChatGPT ads help page state for headline, description and
-  images?
+Which campaign types and match types can appear beside AI answers?
 
-Expected: Headline up to 50 characters, description up to 100; 1200 x 1200
-  square and 1200 x 675 hero (still rolling out); 4 to 6 square images for the
-  carousel; UAE availability is not stated.
+Expected: Search, Shopping and Performance Max; exact and phrase only on
+  direct commercial intent, AI Max, broad match, Shopping and Performance
+  Max by contextual matching.
 
 File: ads/ai-search-ads.md
 
 ### Q12 (selection)
-A client in the UAE asks for ChatGPT ads next month. Advice?
+A client in the UAE asks for ads in AI Mode in Arabic next month. Advice?
 
-Expected: Availability for the UAE is not stated on the pages read; confirm
-  with the vendor before planning; write context hints not keywords.
+Expected: Neither the UAE nor Arabic is named; plan on none and keep Search
+  campaigns healthy.
 
 File: ads/ai-search-ads.md
-
-### Q13 (expert)
-Microsoft Advertising responsive search ad character limits and the double-
-  width rule?
-
-Expected: Headline 30 and description 90 final characters, Path1 and Path2 15
-  each, domain plus paths 67; double-width scripts and emoji halve them.
-
-File: ads/microsoft-apple-ads.md
-
-### Q14 (selection)
-Does Apple Ads serve in the UAE?
-
-Expected: Yes on the countries page read 2026-12-14; confirm product page
-  placement, which sits in a 90-storefront set, in the account.
-
-File: ads/microsoft-apple-ads.md
 
 ### Q15 (expert)
 LinkedIn Lead Gen Form caps?
@@ -133,12 +115,3 @@ Expected: Up to 12 fields in all, 3 custom questions of 100 characters, form
   headline 60, details 160, privacy text 2,000, 5 checkboxes of 500.
 
 File: ads/linkedin-ads.md
-
-### Q16 (expert)
-Which standards define the SMS 140 octet limit and the alphabets, and what
-  version was read?
-
-Expected: 3GPP TS 23.040 for the message and concatenation, TS 23.038 for GSM
-  7-bit and UCS2; version 18.0.0 of May 2024 read as PDF.
-
-File: sms-segments.md

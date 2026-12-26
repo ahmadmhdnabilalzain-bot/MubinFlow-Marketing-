@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { flat, urlOf } from './horizonx-catalogue.mjs';
 import { readHeld } from './references.mjs';
+import { openRuled } from './talk-state.mjs';
 import { verdictCounts, voidReason } from './verdict-void.mjs';
 
 export const MAX_CHARS = 24000;
@@ -131,6 +132,7 @@ export function verdictProblems(root, file) {
   if (!verdictCounts({ at: v.date })) {
     bad.push(`${file}: made before the cut or undated (4op)`);
   }
+  if (openRuled(v.talks)) bad.push(`${file}: its ruled talk is not settled`);
   if (v.rounds?.length < 2) bad.push(`${file}: fewer than two rounds`);
   else if (overall(v.rounds) !== v.outcome) {
     bad.push(`${file}: outcome does not follow from its rounds`);
@@ -180,7 +182,8 @@ const lines = (s) => (s.length <= 62 ? s : wrap(s));
 export function rowAfter(row, pair, v) {
   const r = structuredClone(row);
   const live = verdictCounts({ at: v.date });
-  if (v.outcome === 'ours' && live) {
+  const open = openRuled(v.talks);
+  if (v.outcome === 'ours' && live && !open) {
     const keep = (r.ours ?? []).map(flat);
     r.ours = [...new Set([...keep, ...pair.files, verdictPath(pair.id)])];
     delete r.gap;

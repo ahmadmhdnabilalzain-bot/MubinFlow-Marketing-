@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { keepOrderFile } from './order-profile.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -148,5 +149,5 @@ export function writeOrderFile(file, order) {
   stampNew(file, order);
   // 4zq: what the client said is on their profile in the same step
   const kept = keepOrderFile(file, order);
-  fs.writeFileSync(file, `${JSON.stringify(kept, null, 2)}\n`);
+  writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
 }

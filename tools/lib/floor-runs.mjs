@@ -9,16 +9,36 @@ import { medianVerdict } from './floor-median.mjs';
  * shuffler of run i, `c` the contract, `out` the verdict path. */
 export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
   const runs = [];
+  // one piece judged n times is one verdict of its talk, not n rounds
+  const { talks, seats, ...one } = deps;
+  // the runs carry no talk: the judge's words are read off its replies
+  const id = m.marketingFloorTalkId('visual', input.kind, input.subject);
+  let words;
+  const each = n === 1 ? deps : { ...one,
+    judge: async (x) => {
+      const r = await deps.judge(x);
+      words = m.marketingJudgeWords(r.text) ?? words;
+      return r;
+    } };
   for (let i = 0; i < n; i++) {
     const r = await m.marketingVisualJudge(
-      { ...deps, shuffle: shuffleFor(i) }, input);
+      { ...each, shuffle: shuffleFor(i) }, input);
     if (n > 1) fs.writeFileSync(`${out}.run${i + 1}.json`,
       JSON.stringify(r, null, 2) + '\n');
     runs.push(r);
   }
   if (n === 1) return runs[0];
-  const v = medianVerdict(runs, c);
+  const { talk: _first, ...v } = medianVerdict(runs, c);
   const gate = c.marketingCdGateProblems({ kind: input.kind, at: v.at,
     cd: input.cd });
-  return gate.length > 0 ? { ...v, outcome: 'fail' } : v;
+  const verdict = gate.length > 0 ? { ...v, outcome: 'fail' } : v;
+  const talk = await m.marketingFloorTalk({ talks, seats }, {
+    id, words, made: input.words,
+    maker: input.maker ?? (input.kind === 'page' ? 'web-developer'
+      : 'graphic-designer'), version: input.version, at: verdict.at,
+    open: verdict.outcome === 'pass' ? null : [...verdict.falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`),
+    ...verdict.aspectFalls.map((f) => `${f.aspect} falls short`)].join('; ')
+      || undefined });
+  return talk ? { ...verdict, talk } : verdict;
 }

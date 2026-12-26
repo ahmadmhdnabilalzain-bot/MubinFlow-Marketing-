@@ -23,9 +23,11 @@ import {
 } from "./council-kit";
 import { marketingBuildCouncilCore } from "../../src/marketing";
 
-/** A call that carries the core: not the bench, not the judge. */
-const NOT_BENCH = (k: { phase: string }) => k.phase !== "bench"
-  && k.phase !== "distinct";
+/** A call that carries the core: not the bench, not the judge, not the
+ * seat's confirmation of the ruling. */
+const NOT_BENCH = (k: { phase: string; prompt: string }) =>
+  k.phase !== "bench" && k.phase !== "distinct"
+  && !k.prompt.startsWith("Confirm the ruling");
 const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
 const run = (m = three(), o = {}) => marketingRunCouncil(input, m,
   { rng: seeded(), ...o });
@@ -110,7 +112,7 @@ describe("the time limit", () => {
       targetMs: 120_000, limitMs: 300_000, withinTarget: false,
       phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0,
         bench: 0 },
-      costUsd: 0 };
+      costUsd: 0, talks: [] };
     const e = MarketingCouncilRun.safeParse(base);
     expect(e.success).toBe(false);
     expect(JSON.stringify(e.error?.issues)).toMatch(/past the limit/);
@@ -232,7 +234,8 @@ describe("the blind bench", () => {
 describe("the record", () => {
   it("adds up each member's cost", async () => {
     const r = await run(three({ costUsd: 0.25 }));
-    expect(r.costUsd).toBeCloseTo(0.25 * 13, 5);
+    // 13 rounds' asks and each of the two other seats' confirmation
+    expect(r.costUsd).toBeCloseTo(0.25 * 15, 5);
     expect(r.seats[0]!.costUsd).toBeCloseTo(1.25, 5);
   });
 });

@@ -39,14 +39,6 @@ grain or noise, perspective. If the pieces were shot apart under different
 lights, reshoot a plate or choose another picture; add shared noise last. File:
 `library/f1/retouching.md`
 
-### Q5 (basic)
-What does Gmail do to an email over 102 KB, and what working limit does the pack
-set?
-
-Expected answer: It clips the message behind a View entire message link [S5123];
-keep the HTML under about 80 KB; the limit is on message size, not on linked
-pictures [judgment]. File: `library/f1/email-design.md`
-
 ### Q6 (basic)
 State the Open Graph image sizes for Facebook: advised, minimum for a large link
 image, and the file limit.
@@ -61,28 +53,24 @@ Expected answer: At least 1200 x 627 px, ratio 1.91:1, at most 5 MB [S5119].
 File: `library/f1/share-image-matrix.md`
 
 ### Q8 (expert)
-Give the WhatsApp sticker pack limits and the tray icon limits, and what the
-script does with an animated sticker of 430,000 bytes.
+Give the LinkedIn link image floor and size limit, and the Open Graph tags
+that are required.
 
-Expected answer: 3 to 30 stickers; each exactly 512 x 512 px; static at most 100
-KB, animated at most 500 KB; tray icon 96 x 96 px at most 50 KB [S5115]. With
-`--animated`, 430,000 bytes passes; without it, over 100 KB fails. File:
-`library/f1/stickers.md`, `scripts/asset-spec-check.mjs`
+Expected answer: At least 1200 x 627 px, up to 5 MB [S5119]; og:title,
+og:type, og:image and og:url [S5120]. File:
+`library/f1/share-image-matrix.md`, `scripts/asset-spec-check.mjs`
 
 ### Q9 (basic)
-What does Apple require of an iOS app icon master regarding size and corners?
+Which icon sizes does a site ship besides its favicon?
 
-Expected answer: 1024 x 1024 px; supply square layers because the system applies
-the rounded mask; dark and tinted variants are supported [S5117]. File:
-`library/f1/iconography.md`
+Expected answer: A 180 px touch icon and 192 and 512 px manifest
+icons, with a maskable 512. File: `library/f1/sahaab-retouch-and-icons.md`
 
 ### Q10 (expert)
-An Android adaptive icon layer is exported at 432 px. How large is the safe
-zone, and why?
+A mark's small leaf lines vanish at 16 px. What is done?
 
-Expected answer: Layers are 108 x 108 dp; the centre 66 x 66 dp is never clipped
-by an OEM mask; at 4x (432 px) that is 264 px [S5116]. No masks or shadows in
-the layers. File: `library/f1/iconography.md`
+Expected answer: A simplified small version is drawn; detail is cut,
+not shrunk. File: `library/f1/iconography.md`
 
 ### Q11 (basic)
 On a 1,200 px container with 12 columns and 24 px gutters, how wide is each
@@ -97,20 +85,6 @@ width? And what condition does the pack set on the text area height?
 Expected answer: Text width 499.28 pt; (499.28 - 5 x 12) / 6 = 73.21 pt. The
 text area height is a whole number of baseline steps (for example 58 lines of 12
 pt = 696 pt) so text sits on the lines. File: `library/f1/grids.md`
-
-### Q13 (basic)
-Why must a saddle-stitched booklet have a page count that is a multiple of 4?
-
-Expected answer: Pages are printed on folded sheets, each sheet giving four
-pages; perfect-bound books follow the press sheet (8 or 16) [judgment]. File:
-`library/f1/long-documents.md`
-
-### Q14 (expert)
-How does binding and page one change for an Arabic book, and who must know?
-
-Expected answer: Arabic books bind on the right and page one opens on the right;
-the printer must know, and the layout grid is mirrored. File:
-`library/f1/long-documents.md`, `library/f1/grids.md`
 
 ### Q15 (expert)
 What did the Scribus 1.6.1 run show about PDF/X-3 export from a script, and what
@@ -158,4 +132,3 @@ mode; a semantic collection (surface, text, border, accent) with light and dark
 modes, aliasing the primitives; bind every fill and spacing to a variable; a
 language mode can hold strings. Trap: modes multiply, so keep them to the axes
 shipped [S5112]. File: `library/f1/tools-figma-depth.md`
-

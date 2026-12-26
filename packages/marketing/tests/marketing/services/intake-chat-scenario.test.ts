@@ -5,7 +5,7 @@
 // the reviewer are stubs; every gate is the real code.
 import { describe, expect, it } from "vitest";
 import {
-  BRAND_NONE, BRIEF, CLIENT, LIST, READBACK, chatRig,
+  BRAND_NONE, BRIEF, CLIENT, LIST, READBACK, allOf, chatRig,
 } from "./intake-chat-kit";
 
 const FLOOR = (f: [string, string][]) => f.map(([field, value]) =>
@@ -40,11 +40,13 @@ describe("a Dubai clinic start-up", () => {
       () => ({ say: "Last: does the footer show your DHA licence number?",
         floor: FLOOR([["pages", "Home, treatments, team, contact"],
           ["tools", "WhatsApp booking"], ["language", "English and Arabic"],
-          ["domain", "Not yet"], ["launch", "1 March"],
+          ["domain", "None yet: we buy one"], ["launch", "1 March"],
           ["enquiries", "WhatsApp, answered by the front desk"]]) }),
-      () => ({ say: `Here is what we deliver: ${READBACK} Press Approve `
+      (i) => ({ say: `Here is what we deliver: ${READBACK} Press Approve `
         + "or say yes.",
-      floor: FLOOR([["licence", "DHA licence shown as given"]]),
+      floor: allOf("website", FLOOR([["licence",
+        "DHA licence shown as given"]])).filter((f) => !i.state.floor[
+        f.field]),
       brief: BRIEF, brandSource: BRAND_NONE, assets: { copy: true,
         photos: true, logo: true }, deliverables: LIST, ready: true }),
     ]);

@@ -133,12 +133,7 @@ test('4ru: no kept file is stale, and the named files are clean', () => {
   const stale = Object.values(VAT_KEPT).flatMap((g) => Object.keys(g))
     .filter((f) => !have.has(f));
   assert.deepEqual(stale, []);
-  for (const f of ['business-kit/playbooks/plan-the-book-print',
-    'business-kit/playbooks/plan-large-format-and-fleet',
-    'business-kit/examples/hadaf-book-plan',
-    'business-kit/examples/wahat-fleet-and-facade-sizing',
-    'managing-director/playbooks/pricing-and-packaging',
-    'film-producer/library/money-development/budget-lines',
+  for (const f of ['managing-director/playbooks/pricing-and-packaging',
     'costing/examples/package-daily']) {
     assert.deepEqual(vatFaults(read(`skills/${f}.md`)), [], f);
   }
@@ -206,10 +201,6 @@ test('4qr: the free-revision check sees the old rule, not a quote', () => {
 test('4qr: the code counts two rounds, and a third is refused', () => {
   const eng = read('packages/engine/src/marketing/revisions.ts');
   assert.match(eng, /REVISION_ROUNDS = 2/);
-  const bill = read('packages/marketing/src/marketing/services/'
-    + 'billing-order.ts');
-  assert.match(bill, /MARKETING_REVISION_ROUNDS - o\.roundsUsed/);
-  assert.doesNotMatch(bill, /1 - o\.roundsUsed/);
 });
 
 test('4uc: the release scorecard in code and shape is the six scores', () => {
@@ -220,15 +211,6 @@ test('4uc: the release scorecard in code and shape is the six scores', () => {
   const shape = read('skills/document-shapes/review-decision.json');
   assert.doesNotMatch(shape, /objective-and-audience-fit/);
   assert.match(shape, /"restraint"/);
-});
-
-test('4ru: the proposal carries no VAT object, in code or shape', () => {
-  const src = read('packages/contract/src/marketing-art-proposal.ts');
-  assert.doesNotMatch(src, /\bvat:/);
-  assert.doesNotMatch(read('skills/document-shapes/proposal.json'),
-    /"vat"/);
-  assert.doesNotMatch(read(
-    'packages/contract/tests/fixtures/marketing/proposal.json'), /"vat"/);
 });
 
 test('4qs, 4ru: no contract record or shape has a deposit or vat field', () => {

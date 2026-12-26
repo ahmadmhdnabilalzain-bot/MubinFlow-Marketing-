@@ -116,23 +116,10 @@ test('4hl: the ten sector studies exist, legal per emirate', () => {
   assert.deepEqual(real.perEmirate, ['legal-services']);
 });
 
-test('4he: the quote flow reads the stored study, not a search', () => {
-  const root = new URL('../', import.meta.url);
-  const dir = new URL('skills/trends/playbooks/', root);
-  const text = fs.readFileSync(new URL('refresh-category-rivals.md', dir),
-    'utf8');
-  assert.match(text, /category-rivals/);
-  const onb = JSON.parse(fs.readFileSync(
-    new URL('org/lifecycle/onboarding.json', root), 'utf8'));
-  assert.ok(onb.order.includes('proposal'));
-  assert.ok(onb.artifacts['cost-model'].feeds.includes('proposal'),
-    'the costing feeds the proposal');
-  const needs = onb.artifacts.proposal.needs.map(
-    (n) => `${n.artifact}:${n.status}`);
-  assert.ok(needs.includes('cost-model:signed-off'),
-    'the proposal waits for the signed costing');
-  const at = (a) => onb.order.indexOf(a);
-  assert.ok(at('cost-model') < at('proposal'), 'costing comes first');
+test('4he: the trends page reads the stored study, not a search', () => {
+  const page = new URL('../skills/trends/playbooks/'
+    + 'refresh-category-rivals.md', import.meta.url);
+  assert.match(fs.readFileSync(page, 'utf8'), /category-rivals/);
 });
 
 test('4hl: a study part may be a list of lines', () => {

@@ -14,7 +14,8 @@ const Z = await import(new URL(
  * is in it. Refuses a kit that holds a guide or README of its own. */
 export function buildLogoZip(name, files, languages) {
   const langs = languagesOf({ languages });
-  const own = guideFiles(name, langs);
+  const stamp = files.some((f) => f.path.startsWith('stamp/'));
+  const own = guideFiles(name, langs, stamp);
   for (const f of [...own, { path: 'README.txt' }]) {
     if (files.some((x) => x.path === f.path)) {
       throw new Error(`the kit already holds ${f.path}`);

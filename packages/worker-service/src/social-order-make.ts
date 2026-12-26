@@ -9,6 +9,7 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import {
@@ -17,7 +18,7 @@ import {
 import type { PicturePipe } from "./social-look";
 import type { PieceState, SeniorAnswer, SocialFacts, SocialPiece }
   from "./social-order-types";
-import type { JobResult } from "./types";
+import type { HeldRow, JobResult } from "./types";
 
 /** How long a held piece waits before the seat judges it again. */
 export const RECHECK_HOURS = 24;
@@ -35,7 +36,8 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.left ? { left: [...p.left] } : {}) });
 
 type Verdict = { piece: SocialPiece }
-  | { reasons: string[]; unprepared?: boolean };
+  | { reasons: string[]; unprepared?: boolean; held?: boolean;
+    rows?: HeldRow[] };
 
 /** The gates of words first, then the senior seat; a piece the seat
  * mends is read by the gates again. */
@@ -62,21 +64,29 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
     if (no) return no;
     const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
+    // a talk holds it: a make would answer nothing
+    if (a.held) return heldVerdict(a);
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
   const no = held();
   if (no) return no;
   const last = await judge(c, cur);
   return last.ok ? { piece: last.piece ?? cur }
-    : { reasons: last.reasons };
+    : last.held ? heldVerdict(last) : { reasons: last.reasons };
 }
+
+const heldVerdict = (a: SeniorAnswer & { ok: false }): Verdict =>
+  ({ reasons: a.reasons, held: true,
+    ...(a.rows ? { rows: a.rows } : {}) });
 
 const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
-/** The client is told once; the agency's queue holds the reasons. */
+/** The client is told once. A talk's hold has its alarm; any other
+ * hold's reasons go on the agency's queue. */
 export async function tellHold(c: Ctx, p: PieceState) {
   await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
+  if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
     order: c.order, piece: p.id, seat: SEAT, kind: "piece-held",
@@ -103,6 +113,7 @@ export async function carry(c: Ctx, p: PieceState) {
     else Object.assign(p, { check: v.unprepared ? "unprepared"
       : "returned", reasons: v.reasons,
       checkedAt: c.at });
+    if (!("piece" in v)) await raiseHeld(c, p, v.rows);
     await save(c);
   }
   if (p.left) await tellLeft(c, p);
@@ -178,26 +189,37 @@ export async function resumeHeld(c: Ctx) {
   }
 }
 
-/** A held piece the seat now passes goes to the client. The seat is
- * asked again once a day, never every tick. */
+/** A held piece the seat now passes goes to the client. One held on a
+ * talk waits for its alarm's answer and is then asked at once; any
+ * other is asked again once a day, never every tick. */
 export async function releaseHeld(c: Ctx) {
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
       && p.check !== "passed" && p.check !== "script"
       && p.check !== "unprepared";
-    if (!held || (p.checkedAt !== undefined
-      && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
-    const a = await judge(c, plain(p));
-    p.checkedAt = c.at;
-    if (!a.ok) p.reasons = a.reasons;
-    else {
-      Object.assign(p, a.piece ?? {}, { check: "passed" });
-      keepStory(c.rec, p);
-      if (c.rec.making?.shownAt) await show(c, p);
-      const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
-      if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
-        status: "released", releasedAt: c.at });
-    }
+    if (!held) continue;
+    const talk = p.talkHeld !== undefined;
+    if (talk && !await heldAnswered(c, p, () => save(c))) continue;
+    if (!talk && p.checkedAt !== undefined
+      && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
+    await rejudge(c, p);
     await save(c);
   }
+}
+
+async function rejudge(c: Ctx, p: PieceState) {
+  const a = await judge(c, plain(p));
+  p.checkedAt = c.at;
+  if (!a.ok) {
+    p.reasons = a.reasons;
+    await raiseHeld(c, p, a.held ? a.rows : undefined);
+    if (p.talkHeld) return;
+    return tellHold(c, p);
+  }
+  Object.assign(p, a.piece ?? {}, { check: "passed" });
+  keepStory(c.rec, p);
+  if (c.rec.making?.shownAt) await show(c, p);
+  const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
+  if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
+    status: "released", releasedAt: c.at });
 }

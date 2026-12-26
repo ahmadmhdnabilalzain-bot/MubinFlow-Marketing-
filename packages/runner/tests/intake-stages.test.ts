@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { readFileSync } from "node:fs";
 // What the staged questions add to the intake agents (LEDGER 4pj): the
 // reply tool takes the fields of this service only, the agent is shown
 // the service's set with what is answered, and the rules name the
@@ -49,7 +51,7 @@ describe("the agent of a service", () => {
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
         "benchmarks", "directionPick", "assets", "deliverables"]));
       expect(r.first).toMatch(/"questionSet"/);
-      expect(r.first).toMatch(/Organic social/);
+      expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
       expect(r.system).toMatch(/stage order/);
       expect(r.system).not.toMatch(/ordered a website/);
@@ -80,17 +82,38 @@ describe("the rules", () => {
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
-      expect(stagedChatRules("conversion")).not.toMatch(
+      expect(stagedChatRules("logo-identity")).not.toMatch(
         /has a website and its address/);
     });
-  it("never ask a third time: a recommended answer is taken", () => {
-    for (const svc of ["website", "search-optimisation",
-      "paid-social"] as const) {
+  it("tells a client plainly we run no install ads and no lists", () => {
+    const t = stagedChatRules("paid-social");
+    expect(t).toMatch(/We do not run app-install ads/);
+    expect(t).toMatch(/do not build audiences from customer lists/);
+    expect(t).toMatch(/visits, enquiries, bookings and sales/);
+  });
+  // LEDGER 5dp: nothing a later step needs is taken for the client
+  it("no answer is ever taken for a silent client", () => {
+    for (const svc of ["website", "logo-identity", "organic-social",
+      "search-optimisation", "paid-social"] as const) {
       const t = stagedChatRules(svc);
-      expect(t).toMatch(/Never ask the same question a third time/);
-      expect(t).toMatch(/take that recommended answer/);
-      expect(t).toMatch(/corrects it at the read-back/);
+      expect(t).not.toMatch(/take that recommended answer|move on/);
+      expect(t).toMatch(/Never take an answer for the client/);
+      expect(t).toMatch(/record the choice once they confirm it/);
+      expect(t).toMatch(/never for a fact, a file, a licence, a language/);
+      expect(t).toMatch(/or a price/);
+      expect(t).toMatch(/the order waits/);
+      expect(t).toMatch(/send it later/);
     }
+  });
+  it("the guides the chat reads say the same", () => {
+    const guide = (p: string) => readFileSync(join(ROOT,
+      "skills/client-onboarding", p), "utf8").replace(/\s+/g, " ");
+    const needs = guide("frameworks/needs-method.md");
+    expect(needs).not.toMatch(/do not hold the order/);
+    expect(needs).toMatch(/send it later[^.]*stays `open`/);
+    const lead = guide("playbooks/lead-a-non-marketer.md");
+    expect(lead).not.toMatch(/blank[^.]*choose the recommended answer/);
+    expect(lead).toMatch(/only when the client says "you decide"/);
   });
   it("ask the reviewer for the list and the assets", () => {
     expect(stagedReviewRules("website")).toMatch(/upgrade/);

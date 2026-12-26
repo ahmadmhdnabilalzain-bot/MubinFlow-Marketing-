@@ -1,3 +1,4 @@
+import { AppHome } from "./app-home-line";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -12,31 +13,41 @@ import { AutoRefresh } from "./auto-refresh";
  * The steps run down the page in a list, so the order reads the same
  * in English and in Arabic; the line between them flips with it. */
 export async function JobProgress({ rows, progress, paid, payHref,
-  paymentsOn = true, ended, noOrder = false }:
+  paymentsOn = true, ended, noOrder = false, answers }:
   { rows: StageRow[]; progress: Progress;
     paid: boolean; payHref?: string | undefined;
     paymentsOn?: boolean | undefined;
     /** The job is over: nothing runs and no time is left. */
     ended?: "delivered" | "closed" | undefined;
     /** The job names no order: there is nothing to pay. */
-    noOrder?: boolean | undefined }) {
+    noOrder?: boolean | undefined;
+    /** What is owed before the order can be paid. */
+    answers?: { count: number; href: string } | undefined }) {
   const t = await getTranslations("me.jobProgress");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const held = (k: string) => appLine("app-client-job", k, lang);
+  const home = (id: string) => <AppHome id={id} lang={lang} />;
   // payments off, or nothing to pay: we have the order, no more
-  const idle = !paid && !ended && (!paymentsOn || noOrder);
+  const idle = !paid && !ended && (!paymentsOn || noOrder || !!answers);
   const owed = !paid && paymentsOn && !idle;
   const pt = await getTranslations("me.job.pay");
   const os = await getTranslations("me.plan.orderState");
   const ao = await getTranslations("app.orders");
   const running = !ended && progress.current !== "ready"
     && progress.current !== "live" && paid;
-  const label = (s: Stage) => s === "paid" && idle
+  const label = (s: Stage) => s === "paid" && answers
+    ? home("answers-title") : s === "paid" && idle
     ? ao("stage.received") : s === "paid" && owed
     ? os("awaiting-payment") : t(`stage.${s}` as never);
   const over = ended === "closed" ? ao("closedNew")
     : ended ? ao("stage.delivered") : null;
-  const note = (s: Stage) => over ? over : s === "paid" && idle
+  const note = (s: Stage) => over ? over : s === "paid" && answers
+    ? <><AppHome id="answers-lead" lang={lang}
+      vars={{ n: answers.count }} />
+      {" "}<Link data-testid="stage-action" href={answers.href}
+        className="inline-flex min-h-11 items-center underline">
+        {home("answers-go")}</Link></>
+    : s === "paid" && idle
     ? appLine("app-home", "not-started", lang)
     : s === "paid" && owed ? <>{pt("ask")}
     {payHref ? <> <Link data-testid="stage-action" href={payHref}

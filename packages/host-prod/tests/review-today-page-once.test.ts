@@ -22,7 +22,10 @@ describe("a website client's correction", () => {
     fs.writeFileSync(file, JSON.stringify({ client: "c1",
       intake: { kind: "chat", file: path.join(dir, "none.json") } }));
     const tasks: string[] = [];
-    const ask = async (a: { task: string }) => {
+    const ask = async (a: { task: string; system: string }) => {
+      // asked to take the page, the account manager says so
+      if (a.system.includes("Confirm or not")) return { text:
+        '{"settled":true,"words":"I take the page."}' };
       tasks.push(a.task);
       return { text: '{"summary":{"en":"","ar":""},"facts":{}}' };
     };
@@ -47,7 +50,7 @@ async function paid(page: () => Promise<unknown>) {
     list: async () => ({ ok: true, records: [{ record:
       { order: "o1" } }] }),
     get: async (_c: string, kind: string) => ({ ok: true, record:
-      kind === "signup-order" ? { service: "logo-identity" }
+      kind === "signup-order" ? { service: "logo-identity", state: "paid" }
         : { floor: answers } }) } } };
   let asked = 0;
   const step = readBackStep(h as never, { page: async () => {

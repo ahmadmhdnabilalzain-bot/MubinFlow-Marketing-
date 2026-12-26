@@ -54,6 +54,16 @@ const arabic = async (p: Page) => {
 };
 const loaded = (p: Page) => p.locator("main img").evaluateAll((l) =>
   l.map((i) => (i as HTMLImageElement).naturalWidth > 0));
+/** Looks at each picture, as a client scrolling does, and waits until
+ * every one has finished or failed: a lazy one does not hold back the
+ * page's load. A failed one has no width and fails the test. */
+const allLoaded = async (p: Page) => {
+  for (const i of await p.locator("main img").all()) {
+    await i.scrollIntoViewIfNeeded();
+  }
+  await p.waitForFunction(() => [...document.querySelectorAll("main img")]
+    .every((i) => (i as HTMLImageElement).complete));
+};
 const opened = async (p: Page, route: string) => {
   await p.goto(`${app!.url}${route}`);
   return mainText(p);
@@ -115,6 +125,7 @@ describe("a website concept screen while the site is not yet built", () => {
     const { p, ctx } = await as("owner");
     const text = await opened(p, `/client/job/${job}/concepts`);
     expect(await has(p, "input[name=concept]")).toBe(5);
+    await allLoaded(p);
     expect((await loaded(p)).length).toBeGreaterThanOrEqual(5);
     expect((await loaded(p)).every(Boolean)).toBe(true);
     expect(text.length).toBeGreaterThan(40);
@@ -158,6 +169,7 @@ describe("the client's front on the real screens (made-up bakery)", () => {
     expect(text).toContain("Waiting for you");
     expect(text).toContain("Fresh from the oven");
     expect(text).toContain("Silence counts as approval");
+    await allLoaded(p);
     expect((await loaded(p)).length).toBeGreaterThan(0);
     expect((await loaded(p)).every(Boolean)).toBe(true);
     expect(await has(p, "button:has-text('Approve')")).toBe(1);

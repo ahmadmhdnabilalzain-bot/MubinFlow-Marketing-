@@ -1,0 +1,68 @@
+// A support talk nobody drafted in: the account manager is told, and the
+// answer to that alarm asks the seat once more, on the same road, with
+// the words given. The client has its line already and is not written to.
+import type { MarketingSupportEntry } from "@payroll/contract";
+import {
+  marketingTalkAnswer, marketingTalkBookkeeping, marketingTalkRetries,
+  marketingTalkUnheard, type MarketingTalk,
+} from "@payroll/engine/marketing";
+import { marketingOk, type MarketingStore } from "../ports";
+import { marketingKeyedId } from "./common";
+import type { MarketingSupportDrafter } from "./support-answer";
+import {
+  marketingSupportAsked, marketingSupportLine, marketingSupportSaid,
+} from "./support-asked";
+import { marketingTalkFollow } from "./talks";
+import { marketingTalkHeldAlarm } from "./talks-held";
+import { marketingTalkPeriod } from "./talks-s";
+
+const talkOf = (store: MarketingStore, e: MarketingSupportEntry) =>
+  store.get(e.client, "consult",
+    marketingKeyedId("talk-support", e.client, e.id));
+
+/** Tells the account manager of the talk as it stands. */
+export async function marketingSupportHeld(store: MarketingStore,
+  e: MarketingSupportEntry, seat: string, at: string): Promise<boolean> {
+  const t = await talkOf(store, e);
+  return t.ok && marketingTalkHeldAlarm(store, e.client, t.record,
+    `support entry ${e.id}: ${seat} drafted nothing`, at);
+}
+
+/** The words that released the talk and are not yet put to the seat. */
+function waiting(t: MarketingTalk): string | undefined {
+  const [before, last] = [t.turns.at(-2), t.turns.at(-1)];
+  return t.state === "open" && marketingTalkRetries(t) > 0 && before
+    && marketingTalkBookkeeping(before) && last?.kind === "ask"
+    ? last.text : undefined;
+}
+
+export async function marketingSupportReask(env: { store: MarketingStore;
+  now: () => string }, draft: MarketingSupportDrafter,
+  e: MarketingSupportEntry): Promise<void> {
+  const got = await talkOf(env.store, e);
+  const note = got.ok ? waiting(got.record) : undefined;
+  if (!got.ok || note === undefined) return;
+  const t = got.record, now = env.now();
+  const d = await marketingSupportAsked(draft, { seat: t.to, round: 2,
+    matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
+    order: e.order, message: e.message, from: t.asker, final: true, note });
+  // refused before it was asked: the next pass asks
+  if (!d.ok) return;
+  if (!marketingSupportSaid(d)) {
+    const next = marketingTalkUnheard(t, t.to, now);
+    const w = await env.store.replace(e.client, "consult", next, got.version);
+    if (w.ok && !await marketingSupportHeld(env.store, e, t.to, now)) {
+      throw new Error(`no alarm could be raised on support entry ${e.id}`);
+    }
+    return;
+  }
+  const m = marketingTalkAnswer(t, t.to, marketingSupportLine(d.en), now);
+  if (!m.ok) throw new Error(`support talk ${t.id}: ${m.why}`);
+  const period = await marketingTalkPeriod(env.store, e.client, now);
+  const r = await env.store.transaction(e.client, async (tx) => {
+    const bad = await marketingTalkFollow(tx, m.talk, got.version,
+      { now, period });
+    return bad ?? marketingOk({});
+  });
+  if (!r.ok) throw new Error(`support talk ${t.id}: ${r.message}`);
+}

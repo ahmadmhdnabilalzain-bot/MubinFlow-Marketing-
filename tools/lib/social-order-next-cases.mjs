@@ -1,5 +1,6 @@
 // Runs the cases of tools/social-order-next.test.mjs under tsx: the real
 // wiring and seams, stand-in writer, seats and pictures (no paid call).
+import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,7 +23,7 @@ const agents = {
       picture: `Loaf ${'ABCDEFGHIJKLMNOP'[n]} on marble, morning light`,
       caption: { en: `Loaf ${'ABCDEFGHIJKLMNOP'[n]}, ready by 3 pm.`,
         ar: `رغيف ${'أبتثجحخدذرزسشصضط'[n]} جاهز.` } }]; },
-  seat: async () => ({ ok: true }), repair: async (_b, p) => p,
+  seat: async () => SEAT_YES, repair: async (_b, p) => p,
   revise: async (_b, p) => p };
 const { ports } = await socialOrderWiring({ arabicGate: standInArabic,
   records: memoryRecords(),
@@ -43,7 +44,9 @@ const grey = await socialOrderWiring({ arabicGate: standInArabic,
     business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
     goals: 'orders', tone: 'warm' }) });
 
-const month = { count: 16, firstDay: '2026-12-28' };
+// a month of posts: these cases are about one picture piece at a time
+const month = { count: 16, firstDay: '2026-12-28',
+  mix: { static: 16, carousel: 0, motion: 0, cinematic: 0 } };
 const at = '2026-12-22T08:00:00Z';
 const a = await ports.makeNext('c', 'o', 0, at, [], month);
 const b = await ports.makeNext('c', 'o', 1, at, ['warmer light'], month);

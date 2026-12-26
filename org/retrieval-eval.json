@@ -151,7 +151,7 @@
    "expect": [
     [
      "^skills/(ppc-specialist|performance-lead|",
-     "marketing-strategist|uae-media-buying|measurement|",
+     "marketing-strategist|measurement|",
      "google-data|zernio|marketing-analyst)/"
     ]
    ]
@@ -168,12 +168,12 @@
     [
      "^skills/(marketing-strategist|social-media-manager|",
      "zernio|cro-specialist|performance-lead|",
-     "social-media-manager|uae-media-buying)/"
+     "social-media-manager)/"
     ]
    ]
   },
   {
-   "service": "ugc-photo-video",
+   "service": "pictures-and-video",
    "role": "film-producer",
    "task": [
     "Plan a 30-second product film for a perfume brand: shot ",
@@ -190,10 +190,10 @@
    ]
   },
   {
-   "service": "ugc-photo-video",
+   "service": "pictures-and-video",
    "role": "film-editor",
    "task": [
-    "Edit a UGC-style testimonial video for a skincare shop: ",
+    "Edit a client testimonial video for a skincare shop: ",
     "cut, Arabic and English captions, sound levels and ",
     "vertical formats."
    ],

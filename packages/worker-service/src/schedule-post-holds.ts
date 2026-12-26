@@ -7,6 +7,7 @@ import { postHolds } from "./schedule-post-release";
 import * as say from "./schedule-order-texts";
 
 export const heldWhy = (why: string[]) => why.includes("send-failed")
+  || why.includes("talk-not-confirmed")
   ? "we could not send it yet"
   : why.includes("client-paused")
     ? "your account is paused, and it goes once the pause ends"

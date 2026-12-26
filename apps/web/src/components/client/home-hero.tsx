@@ -4,12 +4,14 @@ import { Button } from "../app";
 import { cn } from "../../lib/cn";
 
 const STAGES = ["received", "in-progress", "delivered", "closed"] as const;
-export type HeroOrder = { tier: string; period: string; stage: string;
+export type HeroOrder = { name: React.ReactNode; period: string;
+  stage: string;
   job: string | null;
   /** The step the client must take now, with its own action. */
-  action?: { href: string; label: string } | null };
+  action?: { href: string; label: React.ReactNode } | null };
 export type HeroWords = { hello: string; title: string; lead: string;
-  orderTitle: string; stages: Record<string, string>; open: string;
+  orderTitle: string; stages: Record<string, React.ReactNode>;
+  open: string;
   emptyTitle: string; emptyLead: string; emptyAction: string };
 
 /** The first thing on the home: a dark hero with the greeting in large
@@ -29,7 +31,8 @@ export function HomeHero({ w, order }: { w: HeroWords;
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 className="app-t-label !text-app-on-ink">{w.orderTitle}</h2>
         <p className="app-t-small !text-app-on-ink opacity-75" dir="auto">
-          {order.tier}{"\u00a0·\u00a0"}<bdi>{order.period}</bdi></p>
+          {order.name}{order.name && order.period ? "\u00a0·\u00a0" : ""}
+          <bdi>{order.period}</bdi></p>
       </div>
       <ol className="m-0 mt-3 grid list-none grid-cols-4 gap-1.5 p-0">
         {STAGES.map((s, i) => <li key={s}

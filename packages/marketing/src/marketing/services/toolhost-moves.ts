@@ -1,3 +1,4 @@
+import { marketingFiling } from "./toolhost-types";
 // A move on a stored document, applied through the status machine:
 // the facts it needs are read in the transaction, and the document is
 // replaced there. Nothing here decides who may move it: the engine does.
@@ -91,9 +92,11 @@ function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
 /** Applies one move to a stored document, in a transaction. */
 export async function marketingMoveStored(env: MarketingToolEnv,
   ref: { artifact: string; version: number }, move: MarketingMove,
-  patch: Partial<MarketingEnvelope> = {}) {
+  patch: Partial<MarketingEnvelope> = {},
+  also?: (tx: MarketingStoreOps, before: Doc, after: MarketingEnvelope) =>
+    Promise<ReturnType<typeof marketingRefuse<string>> | null>) {
   const { ports, run } = env;
-  return ports.store.transaction(run.client, async (tx: MarketingStoreOps) => {
+  return marketingFiling(env, async (tx: MarketingStoreOps) => {
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
@@ -113,6 +116,8 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     const w = await tx.replace(run.client, "document", { ...d,
       envelope: next }, got.version);
     if (!w.ok) return marketingRefuse("store-failed", w.message);
+    const talk = also ? await also(tx, d, next) : null;
+    if (talk) return talk;
     const a = await marketingAuditMove(ports, run.client, run.agent,
       [ref.artifact, String(ref.version), move.kind]);
     return a.ok ? marketingOk({ status: next.status }) : a;

@@ -50,7 +50,8 @@ export async function runCalls(row, { root, jobs, dry }) {
       const step = `live-${row.id.toLowerCase()}-${c.step}`;
       const r = await withUsage({ job: jobOf(row.id), step,
         role: c.role, root: jobs, service: row.service }, () =>
-        claudeAsk({ model: state.model, system: "You are the "
+        claudeAsk({ work: 'live-proof',
+          model: state.model, system: "You are the "
           + `${c.seat ?? c.role} of a UAE marketing agency.`,
         task: c.task, step }));
       done.push({ ...c, model: state.model, step, text: r.text,

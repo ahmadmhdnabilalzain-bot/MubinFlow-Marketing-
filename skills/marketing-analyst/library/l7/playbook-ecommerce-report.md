@@ -30,7 +30,7 @@ mixed with orders; a trend drawn from a few orders.
 
 ## Choosing
 - Fits: shops with their own store platform. Does not fit: marketplace
-  sellers (platform owns orders); use retail-media measurement in the
+  sellers (platform owns orders); use marketplace measurement in the
   `ecommerce` pack.
 - Near alternative: the general monthly client report; it lacks
   contribution and the order reconciliation.

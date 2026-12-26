@@ -61,7 +61,7 @@ Verified: 2026-12-14
 - Home services (Daleel Home Care): complaints and prices in
   comments; peaks in April to September.
 - Food and drink (Rimal Roastery): giveaways, discount codes and
-  influencer unboxings; check the rules for promotions and
+  gifted unboxings; check the rules for promotions and
   disclosure before copying a format.
 
 ## Platforms

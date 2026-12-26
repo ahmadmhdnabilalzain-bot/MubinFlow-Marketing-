@@ -41,7 +41,8 @@ async function script({ ask, concept, dir, id }, words) {
   const held = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
   if (held && !words) return held;
-  const said = await ask({ step: 'draft', model: SONNET,
+  const said = await ask({ work: 'website-motion',
+    step: 'draft', model: SONNET,
     task: task(concept) + (held ? revision(held.film, words) : ''),
     files: [] });
   const film = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0]

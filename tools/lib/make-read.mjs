@@ -10,13 +10,16 @@ import { producedFaults } from './make-facts.mjs';
 import { carriedFaults } from './read-carry.mjs';
 import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
+import { makeTalks } from './make-talk.mjs';
 import {
-  MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
+  dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 /** One run of the strategist on the read; with `fix`, the faults of
  * its last try and that try, as data, for its one revision. */
-function readRun(w, base, deps, fix, last, asked) {
+function readRun(w, base, deps, fix, last, asked, ruled) {
   const why = asked ? `The account manager asked for changes to your last `
     + `read: ${asked}\nWrite it again with each change made. ` : '';
   const again = fix ? ` ${why}Your last read said what the record does `
@@ -25,7 +28,9 @@ function readRun(w, base, deps, fix, last, asked) {
     + `Your last read (data):\n${last}` : '';
   return runStep(w, specOf(w, base, { agent: READ_WRITER, kind: 'start',
     artifact: 'client-brief', name: 'business-read', version: 1,
-    extra: makeTodo(READ) + again }), deps);
+    extra: makeTodo(READ) + again, ...(ruled ? { shared: `${base.shared}`
+      + `\n\n--- the manager ruled on this read, do all of it ---\n${
+        ruled}` } : {}) }), deps);
 }
 
 /** What is wrong with a read, each with whether it is the shape (the
@@ -44,13 +49,14 @@ function readFaults(w, base, text) {
  * refuses. */
 async function writeRead(w, fileName, base, deps, back) {
   let r = back ? await readRun(w, base, deps, ['the reviewer\'s words '
-    + 'above'], back.last, back.words) : await readRun(w, base, deps);
+    + 'above'], back.last, back.words, back.ruled)
+    : await readRun(w, base, deps);
   if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
   let bad = readFaults(w, base, r.text);
   if (bad.content.length + bad.shape.length > 0) {
     const first = r;
     r = await readRun(w, base, deps, [...bad.content, ...bad.shape],
-      r.text.trim(), back?.words);
+      r.text.trim(), back?.words, back?.ruled);
     if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
     bad = readFaults(w, base, r.text);
@@ -95,25 +101,55 @@ async function reviewRead(w, order, got, base, deps) {
   return { words: r.text.trim(), run: r };
 }
 
+/** The writer's run on a ruling: `at.redone` is the read it makes, which
+ * the account manager then reads like any other. */
+const rewriteOn = (w, fileName, base, deps, at) => ({
+  work: async () => at.latest.text,
+  make: async (words) => {
+    const got = await writeRead(w, fileName, base, deps,
+      { last: at.latest.text, ruled: words });
+    if (!got) throw new Error('the read was not written on the ruling');
+    at.spent.push(got.run);
+    at.latest = at.redone = got;
+  } });
+
 /** Writer and reviewer in turn: a read the account manager returns is
- * revised by the strategist with the reviewer's words (am-8), the same
- * limit as a document's (MAX_RUNS runs); refused only at the limit,
- * with the last words. Every version meets the same checks. */
+ * revised by the strategist with the reviewer's words (am-8), for the
+ * rounds two agents have (MARKETING_TALK_ROUNDS), one version each;
+ * refused only then, with the last words. Every version meets the same
+ * checks. */
 async function readSigned(w, fileName, order, base, deps) {
   let back;
-  const spent = [];
-  for (let runs = 0; runs + 2 <= MAX_RUNS; runs += 2) {
-    const got = await writeRead(w, fileName, base, deps, back);
+  let rounds = ROUNDS;
+  const at = { latest: null, redone: null, spent: [] };
+  const { spent } = at;
+  const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
+  talk.remakes(rewriteOn(w, fileName, base, deps, at));
+  for (let version = 1; version <= rounds; version += 1) {
+    const got = at.redone ?? await writeRead(w, fileName, base, deps, back);
     if (!got) return;
+    at.latest = got;
+    at.redone = null;
     const review = await reviewRead(w, order, got, base, deps);
     if (!review) return;
-    spent.push(got.run, review.signed ?? review.run);
+    if (!spent.includes(got.run)) spent.push(got.run);
+    spent.push(review.signed ?? review.run);
+    if (review.signed) talk.signedBy(READ_SIGNER, review.signed.text);
+    const why = review.signed ? await talk.end()
+      : await talk.returnedBy(READ_SIGNER, review.words);
+    if (why) return refuse([why]);
+    // a read made on a ruling is reviewed before it is taken
+    if (at.redone) {
+      rounds += 1;
+      back = { words: undefined, last: at.redone.text };
+      continue;
+    }
     if (review.signed) return { got, review: review.signed,
       costUsd: sum(spent) };
     back = { words: review.words, last: got.text };
   }
   return refuse([`make-read-returned: ${READ_SIGNER} did not sign the `
-    + `read after ${MAX_RUNS / 2} versions: ${back.words}`]);
+    + `read after ${ROUNDS} versions: ${back.words}`]);
 }
 
 /** The business read: written, signed, and taken by the order where

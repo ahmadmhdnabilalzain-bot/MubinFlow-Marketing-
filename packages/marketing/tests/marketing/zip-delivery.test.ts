@@ -1,6 +1,7 @@
 // A client with no host (LEDGER 4qt): we never host, so the site goes
 // out as a zip, the order closes on our side, a follow-up "no host
 // yet" is raised, and our own client record holds the whole history.
+import { passRound } from "./adjust-kit";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
@@ -11,7 +12,7 @@ import { filedArabic } from "../../../../org/client-arabic/lines";
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingClientRecord, marketingDeliverZip,
-  marketingDoneAdjustment, marketingFollowUpTick,
+  marketingFollowUpTick,
   marketingHostingAnswered, marketingLogEvent, marketingRecordHosting,
 } from "../../src/marketing";
 import {
@@ -56,6 +57,19 @@ describe("4tc: the handover waits for the domain", () => {
     expect(rows[0]?.text.en).toMatch(/domain name/);
     expect(filedArabic("handover.originNeeded")).toMatch(/[\u0600-\u06FF]/);
     expect(marketingClientArabicLines("handover").length).toBeGreaterThan(0);
+  });
+  it("a talk between agents not confirmed holds the zip", async () => {
+    const w = await world();
+    await ready(w);
+    await none(w);
+    const at = w.now();
+    await w.store.create(C, "consult", { id: "k9", client: C,
+      channel: "consult", asker: "copywriter", to: "web-developer",
+      askerTask: "t1", consultTask: "t2", n: 1, question: "Which?",
+      state: "open", askedAt: at,
+      turns: [{ by: "copywriter", kind: "ask", text: "Which?", at }] });
+    const d = await deliver(w);
+    expect(d.ok ? "" : d.message).toContain("k9");
   });
   it("a host of none and a domain named: the handover goes", async () => {
     const w = await world();
@@ -194,7 +208,8 @@ describe("4qt: our own client record", () => {
     await ready(w, async () => {
       await marketingAskAdjustment(w.env, client, { client: C,
         jobNumber: w.job, request: "Make the phone number bigger" });
-      await marketingDoneAdjustment(w.env, agent, { client: C,
+      await passRound(w.env,
+      { client: C,
         jobNumber: w.job, round: 1 }, "Phone number set larger");
     });
     await none(w);

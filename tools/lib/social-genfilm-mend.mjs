@@ -1,18 +1,19 @@
 // A shot the realism judge refuses (LEDGER 4zj) is made once more on the
-// same inputs. Refused again, no person is waited for and nothing more is
-// bought on those inputs: the director's seat is told both takes' faults
-// and rewrites the shot or picks the other model (5av), twice at most;
-// then another planned shot of the same beat serves it. What the judge
-// said and what was decided are kept beside the paid answers, so a rerun
-// takes the same road and buys nothing.
+// same inputs, in the judge's words: two takes in all (4k). Refused again,
+// another planned shot of the same beat serves it, or the film is held and
+// the Account Manager told. One release on record (people-takes.mjs) buys
+// one more take, rewritten by the director's seat (5av) under the manager's
+// ruling. What was said and decided is kept beside the paid answers, so a
+// rerun takes the same road and buys nothing.
+import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { sceneFaults } from './social-people.mjs';
 import { lookOf, lookRefusal } from './social-genfilm-look.mjs';
 import { shotsLookMade } from './social-genfilm-people.mjs';
+import { TAKES } from './people-takes.mjs';
 
-export const REWRITES = 2;
 export const MODELS = ['muse_video_2_0', 'happy_wan'];
 
 const sha = (x) => createHash('sha256').update(x).digest('hex').slice(0, 24);
@@ -55,7 +56,7 @@ function sameBeat({ film, made, id }) {
 
 /** The director's new words for a refused shot, checked. */
 async function rewrite({ s, now, faults, d }) {
-  if (!d.direct) throw held(`shot ${s.id} was refused twice and this host `
+  if (!d.direct) throw held(`shot ${s.id} is released and this host `
     + 'has no director seat to rewrite it');
   const got = await d.direct({ shot: s.id, scene: now.scene,
     model: now.model, faults, models: MODELS });
@@ -75,21 +76,32 @@ async function rewrite({ s, now, faults, d }) {
     }` };
 }
 
-/** The next step for one refused shot: 'remake', 'again' (rewritten now)
- * or 'replaced'. Throws where nothing is left. */
+/** The next step for one refused shot: 'remake', 'again' (rewritten now,
+ * on a release) or 'replaced'. Throws where nothing is left. */
 async function step({ x, s, now, film, made, keys, memo, d }) {
   const key = keys.get(x.id);
   const takes = memo.refusedTakes(key);
-  if (takes.length < 2) return 'remake';
+  if (takes.length < TAKES) return 'remake';
+  const talk = `film ${x.id}`;
   const mends = memo.mended(key);
-  // a take refused after the last rewrite is what calls for the next step
-  if (mends.length < REWRITES && takes.length >= mends.length + 2) {
-    memo.mend(key, x.id, await rewrite({ s, now, faults: takes, d }));
+  const carried = await d.talk?.spent({ key: talk });
+  // one released take each time the last one bought was refused as well
+  if (mends.length < (d.talk?.gate(talk).releases ?? 0)
+    && takes.length >= TAKES + mends.length) {
+    const faults = carried ? [...takes, `The manager ruled: ${carried}`]
+      : takes;
+    memo.mend(key, x.id, { ...await rewrite({ s, now, faults, d }),
+      ...(carried && { carried }) });
     return 'again';
   }
   const other = !s.spoken && sameBeat({ film, made, id: x.id });
-  if (!other) throw held(`shot ${x.id} is still refused after ${REWRITES} `
-    + 'rewrites and no other planned shot serves its beat');
+  if (!other) {
+    const why = `shot ${x.id} is still refused after its ${takes.length} `
+      + 'takes and no other planned shot serves its beat'
+      + (carried ? `; the manager ruled: ${carried}` : '');
+    const row = d.talk?.told({ key: talk, why });
+    throw row ? heldError(row) : held(why);
+  }
   memo.replace(key, other.id);
   return 'replaced';
 }
@@ -106,12 +118,14 @@ export async function lookedShots({ plan, film, dir, d, make }) {
     for (const m of made) {
       const by = memo.replacedBy(keys.get(m.id));
       if (by) Object.assign(m, { absorbed: true, replaced: by });
+      // the take made after a release was written under its ruling
+      m.carried = memo.mended(keys.get(m.id)).at(-1)?.carried ?? null;
     }
     let again = false;
     const why = await shotsLookMade(made, d, (x, say) => {
       memo.refuse(keys.get(x.id), x.id, sha(fs.readFileSync(
         made.find((m) => m.id === x.id).file)), say);
-      return memo.refusedTakes(keys.get(x.id)).length > 1;
+      return memo.refusedTakes(keys.get(x.id)).length >= TAKES;
     });
     if (!why) return made;
     const no = why.no;
@@ -120,6 +134,10 @@ export async function lookedShots({ plan, film, dir, d, make }) {
       const next = await step({ x, s: plan.shots.find((s) => s.id === x.id),
         now: { model: now.model, scene: cur.film.shots[
           Number(x.id.slice(1)) - 1].scene }, film, made, keys, memo, d });
+      if (next === 'replaced') {
+        await d.talk?.replaced({ key: `film ${x.id}`,
+          by: `shot ${memo.replacedBy(keys.get(x.id))}` });
+      }
       if (next === 'remake') throw held(why.text);
       again = true;
     }
@@ -130,13 +148,14 @@ export async function lookedShots({ plan, film, dir, d, make }) {
 /** The real director seat: the faults in words, its answer as JSON. */
 export const directDoor = ({ ask, model }) => async ({ shot, scene,
   model: was, faults, models }) => {
-  const task = 'You direct a short film. A shot was made twice and a judge '
-    + 'refused both takes as looking made. Change the shot so the next take '
+  const task = 'You direct a short film. A judge refused every take of a '
+    + 'shot as looking made. Change the shot so the next take '
     + 'has none of those faults: rewrite its scene (same beat, English, no '
     + 'text on screen), or keep the scene and name the other video model. '
     + `Shot ${shot}, model ${was}, one of ${models.join(' or ')}.\nSCENE: `
     + `${scene}\nFAULTS:\n${faults.map((f) => `- ${f}`).join('\n')}\n`
     + 'Answer with JSON only: {"scene"?:"...","model"?:"...","why":"..."}';
-  const r = await ask({ step: 'direct', model, task, files: [] });
+  const r = await ask({ channel: 'people-judge',
+    step: 'direct', model, task, files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
 };

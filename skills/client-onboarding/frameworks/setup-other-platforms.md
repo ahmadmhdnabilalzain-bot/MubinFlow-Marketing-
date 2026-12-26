@@ -1,14 +1,14 @@
-# Set-up: TikTok, Snapchat, LinkedIn, app stores
+# Set-up: TikTok, Snapchat, LinkedIn
 
 Verified: 2026-12-13. Read when a client buys paid media outside
-Google and Meta, or has an app. Campaign builds sit in the
+Google and Meta. Campaign builds sit in the
 ppc-specialist playbooks (`tiktok-campaign-build`,
 `snapchat-campaign-build`, `linkedin`); this file holds the account,
 tag and role side. Access rules:
 [platform access models](platform-access-models.md).
 
 Map: choosing a platform first (1); TikTok (2); Snapchat (3);
-LinkedIn (4); Apple (5); Google Play (6); fails (7).
+LinkedIn (4); fails (5).
 
 ## 1. Choose before you set up
 
@@ -17,7 +17,7 @@ billing surface with no return. Rule of thumb [judgment]:
 - TikTok: product or place that sells to under-35s, video exists or
   can be made, budget at least AED 10,000 a month for the test.
 - Snapchat: strong with 18 to 34 in the UAE; fits retail,
-  food, entertainment, app installs. It does not fit B2B.
+  food, entertainment. It does not fit B2B.
 - LinkedIn: business buyers, high deal values; the cost per click is
   the highest of the four, so it fits only deals worth more than
   about AED 20,000.
@@ -63,8 +63,7 @@ Center; assets then cannot be moved.
   [S5614].
 - Snap Pixel through Tag Manager for custom sites; the partner plugin
   for shops.
-Choosing: the app fits a client whose goal is app install (use the
-mobile measurement partner's integration). The web pixel fits leads
+Choosing: the web pixel fits leads
 and shop sales. A client with no website and a WhatsApp number runs
 click to chat with a placed destination and a mapped event [judgment].
 Trap: audience under 1,000 matched users after upload gives nothing:
@@ -115,36 +114,7 @@ the direct tag fits a one-page site. Lead Gen Forms fit B2B offers that
 need two fields; a landing page fits offers that need a long form or
 a calculator.
 
-## 5. Apple: Developer account and App Store Connect
-
-- The client enrols as an organisation with a D-U-N-S number; the
-  account holder is the client's legal signatory, not the agency
-  [unverified]. Enrolment as an organisation takes days; start early.
-- Roles (App Store Connect, Users and Access): Account Holder, Admin,
-  App Manager, Developer, Marketing, Customer Support, Finance
-  [unverified]. Give the agency Marketing or App Manager for the app
-  only; Finance and Admin stay with the client.
-- Ad tracking: SKAdNetwork and App Tracking Transparency shape what
-  install data returns; the mobile measurement partner is set up
-  before the first campaign.
-Trap: a developer's personal account holding the app. Ask for an app
-transfer to the company account before any launch work.
-
-## 6. Google Play Console
-
-- The client creates the developer account in the company name; the
-  owner or an admin invites users, can grant account-level or
-  app-level permissions, can group them, and can give access an expiry
-  date [S5608]. The agency gets app-level permissions with an expiry
-  date matched to the project term [S5608].
-- Only the account owner links a payments profile for paid apps
-  [S5608].
-- Without an expiry date a user keeps access indefinitely [S5608].
-Choosing: permission groups fit an agency with several named staff on
-one app; a single user entry fits one named person. Account-level rights
-are for the client only.
-
-## 7. What fails in practice
+## 5. What fails in practice
 
 - Business Center, Business Manager or Campaign Manager created by a
   freelancer: ownership transfer is the first job, before any spend.

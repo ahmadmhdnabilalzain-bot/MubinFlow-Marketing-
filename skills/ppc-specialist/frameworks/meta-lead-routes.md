@@ -14,9 +14,7 @@ holds the build steps and the Meta set-up facts [S110]).
 - Click-to-WhatsApp: the ad opens a chat with a start message; the lead
   speaks first; the business answers in the thread, where it already
   works for most UAE service buyers [S110]. The first reply opens a free
-  entry window of up to 7 days; Meta Business Agent messages stay charged
-  (see
-  crm-email frameworks/whatsapp-cost-model.md).
+  entry window of up to 7 days; Meta Business Agent messages stay charged.
 
 ## Decide
 

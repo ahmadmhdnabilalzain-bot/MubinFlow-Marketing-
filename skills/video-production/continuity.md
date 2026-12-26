@@ -1,12 +1,10 @@
 # Continuity: the sheet and the method
 
-Advice only: shoots are not a service we sell.
-
-Read before a shoot with more than one set-up or day, and before
-planning a sequence of generated shots that must look like one world.
+Read before planning a sequence of generated
+shots that must look like one world.
 The agent writes and keeps the continuity sheet and checks stills
-against it. Where there is no shoot, the system generates the shots
-from the sheet or uses the client's own footage. A detail the sheet
+against it. The system generates the shots from the sheet or uses the
+client's own footage. A detail the sheet
 or a still does not confirm is treated as changed (the safe default):
 the shot is regenerated or cut away, never assumed to match.
 Wardrobe, props and the look of the set:
@@ -44,34 +42,6 @@ One row per shot, one block per scene. Fields:
 10. **Sound**: background sound level and type (air conditioner, traffic)
     so the edit can match room tone.
 
-## The method on a shoot
-
-1. **Before**: from the storyboard, list per scene the facts that
-   will change (a glass fills, a plate empties, the sun moves). Done
-   when each has a row and a start and end state.
-2. **Reference stills**: at the start of each scene a person photographs
-   the wide, the main subject, the props and the screens, with the
-   sheet's shot id in the file name. Done when every field above has a
-   still or a note.
-3. **Between takes**: the system compares each take's still with the
-   previous one: hands, object positions, glass level, screen,
-   clothing. Done when it records "match" or "changed: <what>". A
-   take it cannot confirm is "changed": reshoot is not planned; the
-   shot is regenerated or covered by a cutaway.
-4. **Resets**: prop and product resets are listed (new cup, re-fill,
-   wipe the table); duplicates are ready
-   ([production-design.md](production-design.md)).
-5. **At wrap**: the sheet is saved with the stills in one folder named
-   by the date and the scene; the agent compares stills for obvious
-   breaks and lists them. Done when every scene has "no break found on
-   stills" or a list.
-6. **For the edit**: a note on each shot says what may be hidden by a
-   cutaway and what must be reshot; break found in the room is fixed
-   in the room.
-7. What a still cannot show (a wobble, a change in motion speed, a
-   sound change) is `viewer-or-check`; the agent never says it
-   watched the takes.
-
 ## Continuity rules a senior applies
 
 - Match on the action: the second shot of a movement starts at the
@@ -83,9 +53,6 @@ One row per shot, one block per scene. Fields:
   shot (the product, the face, the screen) is not.
 - Eyelines and screen direction: keep the person's look and the
   mover's direction the same side across cuts.
-- Chronology: shoot a scene in an order that does not need a
-  deliberate break (a glass that fills: shoot the full glass last, or
-  use a second glass).
 - Time of day in a story of one day: dawn, noon and dusk look
   different; plan three light states, or shoot all in one band.
 - Weather: heat shimmer and haze change between hours; for the UAE's
@@ -148,39 +115,19 @@ Breaks found: none        Hide with cutaway: n/a
 - The sheet written at wrap from memory: write it on the day.
 - A glass level, a watch or a screen time that jumps between shots: the
   commonest break; the first fields to check.
-- Two days of shooting with two light states: re-plan the scene.
 - A generated sequence where each shot was described anew: reuse the
   block.
 - The sheet kept for the shoot but not passed to the edit: send it with
   the footage ([video-editing](../video-editing/SKILL.md) owns the
   conform).
 
-## Worked mini-example (Daleel Home Care, a two-day service shoot)
-
-A technician services a unit in an Abu Dhabi villa across two days.
-The sheet records: the technician's uniform and name tag, the
-unit's panel on or off, the filter's state (dirty before, clean
-after), the screwdriver in the right hand, the sun at the window
-(morning on day 1, afternoon on day 2 shifts the light direction: the
-scene is shot in the morning both days), and a duplicate filter for the
-"before" shot. The system compares a reference still before each take; the
-agent compares the end-of-day stills for breaks and finds the tag
-turned the other way: a cutaway of the filter hides it in the edit.
-
 ## Choosing
 
 Deepened 2026-12-14.
 
-- A one-day shoot with one location: a sheet with people, product
-  state, screens and hands per shot; not a full script supervisor
-  report.
-- A two-day service shoot: the full sheet and a photo of every set-up
-  at the end of day one; not memory, which fails on the second
-  morning.
 - A run of generated shots: a character and product sheet from
   stills, and regenerate or cut away when a detail does not match; not
   assume it matches.
 - A screen in shot: freeze the time, battery and open app; not
   whatever the phone shows.
-- Near alternative: shoot each scene in one go, when the budget cannot
-  carry a sheet; fewer cuts, fewer continuity risks.
+- Near alternative: fewer cuts, when a sheet costs more than the risk.

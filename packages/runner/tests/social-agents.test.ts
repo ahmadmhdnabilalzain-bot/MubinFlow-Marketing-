@@ -143,9 +143,9 @@ describe("the social seat sees pixels (fix-seat-sees)", () => {
 describe("the social seat", () => {
   it("approves, or returns with the reasons", async () => {
     const ok = agentsOf(async (r) => { await r.dispatch("verdict",
-      { verdict: "approve", reasons: [] }); });
+      { verdict: "approve", reasons: ["it stops a busy reader"] }); });
     expect(await ok.seat(BRIEF, POST, "creative-director", undefined,
-      EYES)).toEqual({ ok: true });
+      EYES)).toEqual({ ok: true, reasons: ["it stops a busy reader"] });
     const no = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "return", reasons: ["the Arabic reads translated"] }); });
     expect(await no.seat(BRIEF, POST, "creative-director", undefined,

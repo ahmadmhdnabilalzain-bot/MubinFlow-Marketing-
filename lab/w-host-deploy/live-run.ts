@@ -13,7 +13,8 @@ import { request } from "node:https";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import {
-  marketingAskAdjustment, marketingCloseStep, marketingDoneAdjustment,
+  marketingAskAdjustment, marketingCloseStep, marketingAdjustmentMade,
+  marketingAdjustmentReviewed,
   marketingFileLiveCheck, marketingFinalApproval, marketingJobFolder,
   marketingLogEvent, marketingOpenJob, marketingRecordHosting,
   marketingStartJobStep,
@@ -127,8 +128,11 @@ for (const [i, ask] of ["Make the phone number bigger",
   "Swap the second photo"].entries()) {
   await marketingAskAdjustment(env, owner, { client: C, jobNumber: job,
     request: ask });
-  await marketingDoneAdjustment(env, agent, { client: C, jobNumber: job,
-    round: i + 1 }, `Done: ${ask}`);
+  await marketingAdjustmentMade(env, { client: C, job: job,
+  round: i + 1 }, { kind: "agent", id: "web-developer" }, `Done: ${ask}`);
+await marketingAdjustmentReviewed(env, { client: C, job: job,
+  round: i + 1 }, { kind: "agent", id: "quality-reviewer" },
+  "approved", `Done: ${ask}`);
   out(`round ${i + 1}: asked, changed, done`);
 }
 

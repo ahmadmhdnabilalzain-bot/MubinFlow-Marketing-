@@ -16,7 +16,7 @@ const FRAMEWORKS = ['montage-and-match', 'multicam-method',
   'bins-and-selects', 'grade-in-the-edit'];
 const SEATS = ['resolve-edit-page', 'premiere-and-ae-reference',
   'final-cut-reference'];
-const PLAYBOOKS = ['documentary-edit', 'series-edit'];
+const PLAYBOOKS = ['series-edit'];
 const ALL = [...FRAMEWORKS, ...SEATS, ...PLAYBOOKS, 'index'];
 
 test('every topic has a file in the unit library', () => {
@@ -97,7 +97,7 @@ test('router item, UAE only, British spelling, no claims', () => {
 
 test('the craft map marks the unit topics as held with a file', () => {
   const m = read('docs/assessment/craft-map/film-editor.md');
-  for (const t of ['T05', 'T06', 'T07', 'T11', 'T17', 'T27', 'T43', 'T45',
+  for (const t of ['T06', 'T07', 'T11', 'T17', 'T27', 'T43', 'T45',
     'T52', 'T53', 'T54']) {
     const line = m.split('\n').find((l) => l.startsWith(`- ${t} `));
     assert.match(line, /HELD/, t);

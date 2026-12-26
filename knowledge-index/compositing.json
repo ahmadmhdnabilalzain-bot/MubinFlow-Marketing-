@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ced5e6f13b",
+   "hash":"he633c094f1",
    "tags":[
-   "reads","playbooks","framework","shot","work","pass","checked",
+   "reads","framework","playbooks","shot","work","pass","checked",
    "product"
   ],"sections":[
    [14,1,"Compositing"],
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"3931fd2eed",
+   "hash":"h6e152dc50d",
    "tags":[
    "https","publisher","title","published","retrieved","supports","tier",
    "wikipedia"
@@ -63,93 +63,82 @@
    [351,2,"S38"],
    [361,2,"S39"],
    [371,2,"S40"],
-   [381,2,"S41"],
-   [391,2,"S42"],
-   [401,2,"S43"],
-   [411,2,"S44"],
-   [422,2,"S45"],
-   [433,2,"S46"],
-   [443,2,"S47"],
-   [453,2,"S48"],
-   [463,2,"S49"],
-   [473,2,"S50"],
-   [483,2,"S51"],
-   [492,2,"S52"],
-   [502,2,"S53"],
-   [511,2,"S54"],
-   [521,2,"S55"],
-   [530,2,"S56"],
-   [540,2,"S57"],
-   [553,2,"S58"],
-   [564,2,"S7200"],
-   [574,2,"S7201"],
-   [584,2,"S7202"],
-   [594,2,"S7203"],
-   [604,2,"S7204"],
-   [614,2,"S7205"],
-   [624,2,"S7206"],
-   [634,2,"S7207"],
-   [644,2,"S7208"],
-   [656,2,"S7209"],
-   [666,2,"S7210"],
-   [676,2,"S7211"],
-   [686,2,"S7212"],
-   [695,2,"S7213"],
-   [705,2,"S7214"],
-   [715,2,"S7215"],
-   [725,2,"S7216"],
-   [735,2,"S7217"],
-   [745,2,"S7218"],
-   [754,2,"S7219"],
-   [764,2,"S7220"],
-   [773,2,"S7221"],
-   [783,2,"S7222"],
-   [792,2,"S7223"],
-   [801,2,"S7224"],
-   [810,2,"S7225"],
-   [820,2,"S7226"],
-   [830,2,"S7227"],
-   [840,2,"S7228"],
-   [850,2,"S10800"],
-   [860,2,"S10801"],
-   [870,2,"S10802"],
-   [880,2,"S10803"],
-   [889,2,"S10804"],
-   [899,2,"S10805"],
-   [909,2,"S10806"],
-   [918,2,"S10807"],
-   [928,2,"S10808"],
-   [937,2,"S10809"],
-   [946,2,"S10810"],
-   [955,2,"S10811"],
-   [965,2,"S10812"],
-   [974,2,"S10813"],
-   [984,2,"S10814"],
-   [994,2,"S10815"],
-   [1004,2,"S10816"],
-   [1014,2,"S10817"],
-   [1024,2,"S15400"],
-   [1034,2,"S15401"],
-   [1044,2,"S15402"],
-   [1054,2,"S15403"],
-   [1063,2,"S16450"],
-   [1072,2,"S16451"],
-   [1081,2,"S16452"],
-   [1090,2,"S16453"],
-   [1099,2,"S35600"],
-   [1110,2,"S35601"],
-   [1120,2,"S35602"],
-   [1130,2,"S35603"],
-   [1140,2,"S35604"],
-   [1150,2,"S35605"],
-   [1159,2,"S35606"],
-   [1168,2,"S35607"],
-   [1177,2,"S35608"],
-   [1186,2,"S35609"]
+   [381,2,"S42"],
+   [391,2,"S43"],
+   [401,2,"S44"],
+   [412,2,"S45"],
+   [423,2,"S46"],
+   [433,2,"S47"],
+   [443,2,"S48"],
+   [453,2,"S50"],
+   [463,2,"S51"],
+   [472,2,"S52"],
+   [482,2,"S53"],
+   [491,2,"S54"],
+   [501,2,"S55"],
+   [510,2,"S56"],
+   [520,2,"S57"],
+   [533,2,"S58"],
+   [544,2,"S7200"],
+   [554,2,"S7201"],
+   [564,2,"S7202"],
+   [574,2,"S7203"],
+   [584,2,"S7204"],
+   [594,2,"S7205"],
+   [604,2,"S7206"],
+   [614,2,"S7207"],
+   [624,2,"S7208"],
+   [636,2,"S7209"],
+   [646,2,"S7210"],
+   [656,2,"S7211"],
+   [666,2,"S7213"],
+   [676,2,"S7215"],
+   [686,2,"S7216"],
+   [696,2,"S7217"],
+   [706,2,"S7218"],
+   [715,2,"S7219"],
+   [725,2,"S7220"],
+   [734,2,"S7221"],
+   [744,2,"S7222"],
+   [753,2,"S7223"],
+   [762,2,"S7224"],
+   [771,2,"S7225"],
+   [781,2,"S7226"],
+   [791,2,"S7227"],
+   [801,2,"S7228"],
+   [811,2,"S10800"],
+   [821,2,"S10801"],
+   [831,2,"S10802"],
+   [841,2,"S10803"],
+   [850,2,"S10806"],
+   [859,2,"S10807"],
+   [869,2,"S10808"],
+   [878,2,"S10809"],
+   [887,2,"S10810"],
+   [896,2,"S10811"],
+   [906,2,"S10814"],
+   [916,2,"S15400"],
+   [926,2,"S15401"],
+   [936,2,"S15402"],
+   [946,2,"S15403"],
+   [955,2,"S16450"],
+   [964,2,"S16451"],
+   [973,2,"S16452"],
+   [982,2,"S16453"],
+   [991,2,"S35600"],
+   [1002,2,"S35601"],
+   [1012,2,"S35602"],
+   [1022,2,"S35603"],
+   [1032,2,"S35604"],
+   [1042,2,"S35605"],
+   [1051,2,"S35606"],
+   [1060,2,"S35607"],
+   [1069,2,"S35608"],
+   [1078,2,"S35609"]
   ]},
   {"file":
    "tools.md",
-   "hash":"f773f2c9a1",
+   "hash":"h987a7ebf34",
    "tags":[
    "tools","track","draft","work","agent","engine","file","finished"
   ],"sections":[
@@ -157,17 +146,17 @@
    [10,2,"The edit bench (this repository)"],
    [29,2,"FFmpeg filters (draft engine, host program)"],
    [48,2,"Desk compositing artists (knowledge; we hold no seat)"],
-   [85,2,"Services (a model, a hosted API)"],
-   [98,2,"Measures from frames"],
-   [116,2,"File and colour handling"],
-   [123,2,"Pitfalls across tools"],
-   [129,2,"filmfinish (the host's finishing tool)"],
-   [144,2,"Choosing"],
-   [167,2,"Decision rule"]
+   [82,2,"Services (a model, a hosted API)"],
+   [95,2,"Measures from frames"],
+   [113,2,"File and colour handling"],
+   [120,2,"Pitfalls across tools"],
+   [126,2,"filmfinish (the host's finishing tool)"],
+   [141,2,"Choosing"],
+   [164,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
-   "hash":"d9d8aa11b8",
+   "hash":"hd9d8aa11b8",
    "tags":[
    "plate","light","product","shadows","real","compositing","dress",
    "edge"
@@ -186,7 +175,7 @@
   ]},
   {"file":
    "vendor-read-2026-12.md",
-   "hash":"1ee9c96f0c",
+   "hash":"h1ee9c96f0c",
    "tags":[
    "page","read","resolve","vendor","changes","december","depth","faster"
   ],"sections":[
@@ -196,7 +185,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"cb6a1140c9",
+   "hash":"hcb6a1140c9",
    "tags":[
    "file","frame","shot","pass","every","frames","limits","work"
   ],"sections":[
@@ -210,7 +199,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"816f89d19c",
+   "hash":"h32396d5593",
    "tags":[
    "frame","asset","reads","right","composite","edge","look","written"
   ],"sections":[
@@ -225,7 +214,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-composite-pass.md",
-   "hash":"bac6f5199c",
+   "hash":"hbac6f5199c",
    "tags":[
    "frames","reads","generated","panel","rejected","shots","tracked",
    "patch"
@@ -237,21 +226,8 @@
    [100,2,"Hand-off"]
   ]},
   {"file":
-   "mawj-vendor-package.md",
-   "hash":"ebc66dea35",
-   "tags":[
-   "shots","background","package","hero","weeks","worked","cinema",
-   "vendors"
-  ],"sections":[
-   [1,1,"Worked example: Mawj Air, vendors for a route film (fic…"],
-   [13,2,"The money"],
-   [23,2,"The package"],
-   [29,2,"The matrix"],
-   [36,2,"The rhythm"]
-  ]},
-  {"file":
    "nawras-cream-hero.md",
-   "hash":"3061b46281",
+   "hash":"h3061b46281",
    "tags":[
    "cent","glass","bench","photographs","camera","cream","degrees",
    "light"
@@ -261,7 +237,7 @@
   ]},
   {"file":
    "rimal-composite-pass.md",
-   "hash":"03bb151158",
+   "hash":"h03bb151158",
    "tags":[
    "frames","cent","reads","label","rejected","generated","limit",
    "supplied"
@@ -274,7 +250,7 @@
   ]},
   {"file":
    "sahaab-declined-composite.md",
-   "hash":"7cd309484f",
+   "hash":"h7cd309484f",
    "tags":[
    "composite","film","result","shot","skin","change","director","note"
   ],"sections":[
@@ -285,7 +261,7 @@
   ]},
   {"file":
    "wahat-trailer-effects.md",
-   "hash":"0f236ca64b",
+   "hash":"h0f236ca64b",
    "tags":[
    "frames","plate","container","hours","shot","frame","method","quarter"
   ],"sections":[
@@ -296,7 +272,7 @@
   ]},
   {"file":
    "wasl-launch-clock.md",
-   "hash":"ff2d883286",
+   "hash":"hff2d883286",
    "tags":[
    "hours","shot","planned","price","first","method","checks","reserve"
   ],"sections":[
@@ -311,7 +287,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "aces-gamut-compression-in-comp.md",
-   "hash":"7d27cab3a4",
+   "hash":"h7d27cab3a4",
    "tags":[
    "s35604","applied","pulls","s35605","aces","despill","inverted",
    "returned"
@@ -325,7 +301,7 @@
   ]},
   {"file":
    "alpha-colour-and-bit-depth.md",
-   "hash":"1bd91a5807",
+   "hash":"h1bd91a5807",
    "tags":[
    "colour","alpha","file","test","white","blend","clip","edge"
   ],"sections":[
@@ -340,26 +316,11 @@
    [94,2,"Failure modes"]
   ]},
   {"file":
-   "cinema-delivery-exr-acescg.md",
-   "hash":"ba40667b62",
-   "tags":[
-   "size","file","cinema","mastering","plate","colour","made","never"
-  ],"sections":[
-   [1,1,"Framework: cinema delivery, EXR and ACEScg"],
-   [9,2,"When to use"],
-   [24,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
-   [42,2,"The working files"],
-   [67,2,"The chain"],
-   [81,2,"What to say honestly"],
-   [92,2,"Tests before hand-off"],
-   [100,2,"Failure modes"]
-  ]},
-  {"file":
    "content-credentials-handback.md",
-   "hash":"6b0021368a",
+   "hash":"hc0a016b9ee",
    "tags":[
-   "manifest","records","c2pa","label","read","write","ingredients",
-   "known"
+   "manifest","records","c2pa","read","write","ingredients","known",
+   "signs"
   ],"sections":[
    [1,1,"Framework: Content Credentials on the hand-back"],
    [5,2,"When to use"],
@@ -369,12 +330,12 @@
    [52,2,"Record of changes, in the pass"],
    [60,2,"Platform labels and UAE"],
    [68,2,"A request to remove credentials or the label"],
-   [93,2,"Worked example (Rimal Roastery)"],
-   [101,2,"Failure modes"]
+   [91,2,"Worked example (Rimal Roastery)"],
+   [99,2,"Failure modes"]
   ]},
   {"file":
    "crop-arithmetic-phone-footage.md",
-   "hash":"35af5151b0",
+   "hash":"h35af5151b0",
    "tags":[
    "crop","clips","frames","width","edge","short","cent","enlargement"
   ],"sections":[
@@ -391,7 +352,7 @@
   ]},
   {"file":
    "enlargement-and-added-frames.md",
-   "hash":"295a23c92c",
+   "hash":"h295a23c92c",
    "tags":[
    "frames","face","enlargement","added","reads","source","film",
    "inserts"
@@ -408,7 +369,7 @@
   ]},
   {"file":
    "grain-sharpness-and-colour-match.md",
-   "hash":"9f83b4f1c9",
+   "hash":"h9f83b4f1c9",
    "tags":[
    "grain","plate","insert","cent","match","colour","judgment","noise"
   ],"sections":[
@@ -425,7 +386,7 @@
   ]},
   {"file":
    "landmarks-and-the-dead.md",
-   "hash":"2e1b0d1ec3",
+   "hash":"h2e1b0d1ec3",
    "tags":[
    "real","reads","compliance","landmarks","building","effect","face",
    "never"
@@ -445,7 +406,7 @@
   ]},
   {"file":
    "licensed-element-log.md",
-   "hash":"6cb8475972",
+   "hash":"h6cb8475972",
    "tags":[
    "element","term","generated","simulated","used","licence","pass",
    "media"
@@ -460,7 +421,7 @@
   ]},
   {"file":
    "light-shadow-reflection.md",
-   "hash":"73304a3acf",
+   "hash":"h73304a3acf",
    "tags":[
    "shadow","light","cent","object","judgment","plate","reflection",
    "colour"
@@ -477,7 +438,7 @@
   ]},
   {"file":
    "matte-quality.md",
-   "hash":"fa6c4a42e2",
+   "hash":"hfa6c4a42e2",
    "tags":[
    "matte","edge","subject","band","plate","soft","frame","alpha"
   ],"sections":[
@@ -492,7 +453,7 @@
   ]},
   {"file":
    "merge-filters-and-app-limits.md",
-   "hash":"e5d03819f4",
+   "hash":"he5d03819f4",
    "tags":[
    "limits","merge","default","above","plus","smoothing","alpha","edges"
   ],"sections":[
@@ -504,7 +465,7 @@
   ]},
   {"file":
    "openexr-compression-and-metadata.md",
-   "hash":"6b45c1b442",
+   "hash":"h6b45c1b442",
    "tags":[
    "file","float","line","read","scene","cent","channel","half"
   ],"sections":[
@@ -519,7 +480,7 @@
   ]},
   {"file":
    "owner-reply-in-arabic.md",
-   "hash":"598a739ba7",
+   "hash":"h598a739ba7",
    "tags":[
    "arabic","line","english","owner","reply","copy","wait","words"
   ],"sections":[
@@ -533,7 +494,7 @@
   ]},
   {"file":
    "perspective-scale-and-lens.md",
-   "hash":"0728270535",
+   "hash":"h0728270535",
    "tags":[
    "insert","plate","blurred","focus","same","edge","depth","plate's"
   ],"sections":[
@@ -549,7 +510,7 @@
   ]},
   {"file":
    "phone-and-encode-test.md",
-   "hash":"75e7420589",
+   "hash":"h75e7420589",
    "tags":[
    "band","encode","phone","test","master","reads","blacks","cent"
   ],"sections":[
@@ -564,7 +525,7 @@
   ]},
   {"file":
    "product-truth-and-honest-edits.md",
-   "hash":"26fe4803f6",
+   "hash":"h2e4c088598",
    "tags":[
    "mark","product","photographs","never","supplied","date","colour",
    "compliance"
@@ -581,7 +542,7 @@
   ]},
   {"file":
    "safe-areas-and-bands.md",
-   "hash":"2ff989df84",
+   "hash":"h2ff989df84",
    "tags":[
    "areas","cent","lines","edge","safe","broadcast","graphic","bands"
   ],"sections":[
@@ -593,24 +554,8 @@
    [63,2,"Failure modes"]
   ]},
   {"file":
-   "vendor-package-form.md",
-   "hash":"68929039d7",
-   "tags":[
-   "vendor","return","master","shot","delivery","films","check",
-   "composition"
-  ],"sections":[
-   [1,1,"Framework: the vendor package"],
-   [9,2,"When to use"],
-   [17,2,"The form (copy into the pass; fill every field)"],
-   [42,2,"The return note (one per shot, per version)"],
-   [54,2,"The integrity check (first on every return, before any …"],
-   [69,2,"The delivery matrix (one row per delivery)"],
-   [97,2,"Choosing"],
-   [109,2,"Failure modes"]
-  ]},
-  {"file":
    "who-does-the-work.md",
-   "hash":"9f2238d355",
+   "hash":"h20b17290ef",
    "tags":[
    "bench","work","frames","reads","agent","result","service","shot"
   ],"sections":[
@@ -622,14 +567,14 @@
    [66,2,"Routing table"],
    [86,2,"What the agent never claims"],
    [94,2,"When a task is hard"],
-   [102,2,"Licences"],
-   [111,2,"Failure modes"]
+   [101,2,"Licences"],
+   [110,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/h5","files":[
   {"file":
    "ai-matting.md",
-   "hash":"34eb0df29d",
+   "hash":"h34eb0df29d",
    "tags":[
    "models","edges","matting","licence","mask","still","shot","click"
   ],"sections":[
@@ -644,7 +589,7 @@
   ]},
   {"file":
    "camera-match.md",
-   "hash":"b46330c1ac",
+   "hash":"hb46330c1ac",
    "tags":[
    "blur","lens","plate","shutter","haze","focus","distance","here"
   ],"sections":[
@@ -659,7 +604,7 @@
   ]},
   {"file":
    "camera-solve-and-screens.md",
-   "hash":"b6534ede98",
+   "hash":"hb6534ede98",
    "tags":[
    "tracking","solve","camera","face","frame","screen","content","fits"
   ],"sections":[
@@ -672,7 +617,7 @@
   ]},
   {"file":
    "clean-and-screen-job.md",
-   "hash":"e009fc8a83",
+   "hash":"he009fc8a83",
    "tags":[
    "solve","fill","screen","clean","plate","track","ghost","inpaint"
   ],"sections":[
@@ -686,7 +631,7 @@
   ]},
   {"file":
    "clean-plates-and-beauty.md",
-   "hash":"28c2654a9c",
+   "hash":"h28c2654a9c",
    "tags":[
    "plate","fill","models","clean","inpainting","frames","median","hole"
   ],"sections":[
@@ -700,7 +645,7 @@
   ]},
   {"file":
    "element-library.md",
-   "hash":"d64593dc50",
+   "hash":"hd64593dc50",
    "tags":[
    "elements","crowds","shafts","layer","shot","smoke","beam","light"
   ],"sections":[
@@ -714,7 +659,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"9a54cfa143",
+   "hash":"h7bff0a0887",
    "tags":[
    "read","models","matte","blur","brief","clean","elements","plate"
   ],"sections":[
@@ -724,12 +669,12 @@
    [23,2,"Tracking and repair"],
    [30,2,"Set and elements"],
    [37,2,"Tools"],
-   [46,2,"Playbooks (brief to hand-in)"],
-   [56,2,"Worked examples (fictional UAE businesses)"]
+   [44,2,"Playbooks (brief to hand-in)"],
+   [54,2,"Worked examples (fictional UAE businesses)"]
   ]},
   {"file":
    "integration-match-job.md",
-   "hash":"6b9ca2f34b",
+   "hash":"h6b9ca2f34b",
    "tags":[
    "blur","element","lens","plate","black","angle","disc","distance"
   ],"sections":[
@@ -743,7 +688,7 @@
   ]},
   {"file":
    "marsa-sky-and-extension.md",
-   "hash":"2e46019eac",
+   "hash":"h2e46019eac",
    "tags":[
    "boats","cards","frame","hour","marina","blue","camera","extension"
   ],"sections":[
@@ -759,7 +704,7 @@
   ]},
   {"file":
    "matte-craft-2.md",
-   "hash":"3003e3f560",
+   "hash":"h3003e3f560",
    "tags":[
    "edge","despill","screen","core","matte","subject","colour","hair"
   ],"sections":[
@@ -773,7 +718,7 @@
   ]},
   {"file":
    "matte-job.md",
-   "hash":"ddeb5b868e",
+   "hash":"hddeb5b868e",
    "tags":[
    "frame","matte","edge","model","screen","read","hair","licence"
   ],"sections":[
@@ -787,7 +732,7 @@
   ]},
   {"file":
    "nakhil-screen-and-solve.md",
-   "hash":"f95c0daf22",
+   "hash":"hf95c0daf22",
    "tags":[
    "screen","phone","track","solve","needs","plane","show","table"
   ],"sections":[
@@ -803,7 +748,7 @@
   ]},
   {"file":
    "qamar-matte-and-clean.md",
-   "hash":"0f0c27a410",
+   "hash":"h0f0c27a410",
    "tags":[
    "edge","model","reads","hand","wall","frame","matte","patch"
   ],"sections":[
@@ -819,7 +764,7 @@
   ]},
   {"file":
    "relight-with-depth.md",
-   "hash":"f8d6073aeb",
+   "hash":"hf8d6073aeb",
    "tags":[
    "depth","light","subject","wrap","normal","edge","model","blur"
   ],"sections":[
@@ -832,7 +777,7 @@
   ]},
   {"file":
    "set-and-elements-job.md",
-   "hash":"69ef6daa1c",
+   "hash":"h69ef6daa1c",
    "tags":[
    "reads","elements","real","plate","camera","card","background",
    "claims"
@@ -847,7 +792,7 @@
   ]},
   {"file":
    "set-extension.md",
-   "hash":"ae95842994",
+   "hash":"hae95842994",
    "tags":[
    "building","painting","camera","card","plate","frameworks","generated",
    "match"
@@ -861,7 +806,7 @@
   ]},
   {"file":
    "tools-fusion.md",
-   "hash":"e2ee282971",
+   "hash":"he2ee282971",
    "tags":[
    "fusion","free","resolve","tools","comp","need","rendering","studio"
   ],"sections":[
@@ -873,7 +818,7 @@
   ]},
   {"file":
    "tools-natron.md",
-   "hash":"8a51476312",
+   "hash":"h5d02d6fc11",
    "tags":[
    "files","natron","project","read","node","render","blender","frame"
   ],"sections":[
@@ -883,26 +828,12 @@
    [43,2,"Where it stops"],
    [60,2,"Command line"],
    [82,2,"File interchange"],
-   [126,2,"Choosing"],
-   [149,2,"Decision rule"]
-  ]},
-  {"file":
-   "tools-nuke.md",
-   "hash":"7072180480",
-   "tags":[
-   "nuke","read","script","colour","graph","merge","matte","artist"
-  ],"sections":[
-   [1,1,"Nuke: node graph, channels, Python, hand-off"],
-   [15,2,"When to use"],
-   [24,2,"Graph"],
-   [43,2,"Keying and ID mattes"],
-   [57,2,"Python"],
-   [68,2,"Hand-off to Nuke"],
-   [77,2,"Choosing"]
+   [122,2,"Choosing"],
+   [145,2,"Decision rule"]
   ]},
   {"file":
    "tools-open-code.md",
-   "hash":"dc92aceb24",
+   "hash":"hdc92aceb24",
    "tags":[
    "model","opencv","alpha","ffmpeg","frames","here","python","default"
   ],"sections":[
@@ -917,7 +848,7 @@
  {"dir":"library/m9","files":[
   {"file":
    "alternatives-rejected.md",
-   "hash":"bea72ad7a1",
+   "hash":"hcb9a5a3c72",
    "tags":[
    "rejected","pass","route","tried","fact","routes","rule","because"
   ],"sections":[
@@ -931,7 +862,7 @@
   ]},
   {"file":
    "capture-to-comp.md",
-   "hash":"d4b503203d",
+   "hash":"hd4b503203d",
    "tags":[
    "splats","photographs","product","capture","client","rule","shot",
    "client's"
@@ -944,21 +875,8 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "comfyui-repair.md",
-   "hash":"882efd261f",
-   "tags":[
-   "models","still","frame","image","mask","comfyui","hole","node"
-  ],"sections":[
-   [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
-   [15,2,"What it is"],
-   [25,2,"Inpaint"],
-   [44,2,"Upscale"],
-   [59,2,"Licences"],
-   [70,2,"Choosing"]
-  ]},
-  {"file":
    "compositing-colour-viewing.md",
-   "hash":"892c746632",
+   "hash":"h306acc45dc",
    "tags":[
    "view","config","file","space","colour","data","displays","read"
   ],"sections":[
@@ -971,9 +889,9 @@
   ]},
   {"file":
    "exr-aovs-cryptomatte.md",
-   "hash":"70cf432b1b",
+   "hash":"h3bf0e3078e",
    "tags":[
-   "channels","cryptomatte","ranks","name","depth","file","float",
+   "cryptomatte","ranks","channels","name","depth","file","float",
    "pixels"
   ],"sections":[
    [1,1,"EXR, AOVs and Cryptomatte: what to ask a renderer for, …"],
@@ -985,7 +903,7 @@
   ]},
   {"file":
    "film-defects-repair.md",
-   "hash":"57280b93fe",
+   "hash":"h57280b93fe",
    "tags":[
    "banding","frame","frames","level","flicker","steps","mean","median"
   ],"sections":[
@@ -999,7 +917,7 @@
   ]},
   {"file":
    "glow-bloom-flare.md",
-   "hash":"d7692fdf98",
+   "hash":"hd7692fdf98",
    "tags":[
    "light","blurred","glow","screen","flare","bloom","bright","lens"
   ],"sections":[
@@ -1012,19 +930,19 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3015890062",
+   "hash":"h18e024625e",
    "tags":[
-   "file","read","capture","compositing","cryptomatte","licences",
-   "script","unit"
+   "file","capture","compositing","cryptomatte","read","unit",
+   "alternatives-rejected","band"
   ],"sections":[
    [1,1,"Unit M9 library: ids, colour, repair, glow, capture and…"],
    [11,2,"Frameworks"],
-   [32,2,"Playbook"],
-   [37,2,"What this unit did not close"]
+   [28,2,"Playbook"],
+   [33,2,"What this unit did not close"]
   ]},
   {"file":
    "playbook-finish-pass.md",
-   "hash":"cdf21a2464",
+   "hash":"hcdf21a2464",
    "tags":[
    "repair","colour","glow","plate","matte","pass","renders","banding"
   ],"sections":[
@@ -1038,33 +956,21 @@
   ]},
   {"file":
    "tools-fusion-and-natron-notes.md",
-   "hash":"2ab511036e",
+   "hash":"h034252621a",
    "tags":[
-   "free","natron","read","fusion","library","limits","resolve","tool"
+   "free","natron","read","fusion","limits","resolve","tool","version"
   ],"sections":[
    [1,1,"Fusion free and Natron: what to check before relying on…"],
    [10,2,"What it is"],
    [20,2,"Limits that matter"],
    [39,2,"What to check on any returned project"],
    [48,2,"Choosing"]
-  ]},
-  {"file":
-   "tools-scripts-and-expressions.md",
-   "hash":"047acc34b9",
-   "tags":[
-   "nuke","read","effects","scripting","file","rendering","text","nodes"
-  ],"sections":[
-   [1,1,"Nuke scripting and After Effects expressions: read a ha…"],
-   [14,2,"What it is"],
-   [24,2,"Nuke"],
-   [54,2,"After Effects"],
-   [75,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "accept-returned-work.md",
-   "hash":"eb219d2fdb",
+   "hash":"heb219d2fdb",
    "tags":[
    "returned","frame","frames","accept","numbers","check","note","reads"
   ],"sections":[
@@ -1079,7 +985,7 @@
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
-   "hash":"1e7aa04e6d",
+   "hash":"h4017dd4b01",
    "tags":[
    "frames","frame","flash","plate","first","light","shot","effects"
   ],"sections":[
@@ -1087,17 +993,17 @@
    [5,2,"When to use"],
    [13,2,"What the bench can and cannot do"],
    [22,2,"Step 1: judge the plate before any effect"],
-   [45,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
-   [72,2,"Step 3: the explosion, as numbers"],
-   [110,2,"Step 4: light on the world (not a glow layer)"],
-   [127,2,"Step 5: smaller effects"],
-   [142,2,"Step 6: routes, hours, order"],
-   [163,2,"Landmarks and credentials"],
-   [170,2,"Failure modes"]
+   [44,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
+   [71,2,"Step 3: the explosion, as numbers"],
+   [109,2,"Step 4: light on the world (not a glow layer)"],
+   [126,2,"Step 5: smaller effects"],
+   [141,2,"Step 6: routes, hours, order"],
+   [162,2,"Landmarks and credentials"],
+   [169,2,"Failure modes"]
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"999d911333",
+   "hash":"h999d911333",
    "tags":[
    "face","generated","shot","rate","frames","never","reads","resize"
   ],"sections":[
@@ -1110,28 +1016,8 @@
    [75,2,"Failure modes"]
   ]},
   {"file":
-   "brief-the-desk.md",
-   "hash":"556ad423cb",
-   "tags":[
-   "brief","shot","hand","hour","plate","works","frame","hair"
-  ],"sections":[
-   [1,1,"Playbook: brief the desk (roto, clean-up, relight)"],
-   [9,2,"Trigger"],
-   [17,2,"Order of work"],
-   [28,2,"The brief, every task (copy these fields)"],
-   [44,2,"Roto (hair, hands, glass, motion blur)"],
-   [80,2,"Clean-up (moving removal, paint)"],
-   [102,2,"Relight"],
-   [124,2,"Estimating a list of shots"],
-   [162,2,"Worked example (Rimal Roastery)"],
-   [172,2,"Failure modes"],
-   [178,2,"Choosing"],
-   [195,2,"Traps"],
-   [201,2,"Decision rule"]
-  ]},
-  {"file":
    "clean-up-and-remove.md",
-   "hash":"5343a8524a",
+   "hash":"h5343a8524a",
    "tags":[
    "shot","patch","object","rung","still","check","frame","plate"
   ],"sections":[
@@ -1147,24 +1033,8 @@
    [100,2,"Effort"]
   ]},
   {"file":
-   "client-in-the-room.md",
-   "hash":"6f7c52c6a3",
-   "tags":[
-   "change","note","review","room","truth","client's","look","claim"
-  ],"sections":[
-   [1,1,"Playbook: client in the room (review at the desk)"],
-   [9,2,"Trigger"],
-   [18,2,"Before the room (you write)"],
-   [33,2,"Choosing"],
-   [42,2,"Note sheet (the person fills it in the room)"],
-   [50,2,"Answer script (the person says)"],
-   [67,2,"After the room (you do)"],
-   [79,2,"Worked example (Sahaab Skin Clinic)"],
-   [87,2,"Failure modes"]
-  ]},
-  {"file":
    "cut-out-a-subject.md",
-   "hash":"aa0318dfe3",
+   "hash":"haa0318dfe3",
    "tags":[
    "edge","matte","shot","frame","plate","hair","background","hand"
   ],"sections":[
@@ -1181,7 +1051,7 @@
   ]},
   {"file":
    "deadline-clock.md",
-   "hash":"14c1bee49c",
+   "hash":"h14c1bee49c",
    "tags":[
    "hour","shots","step","never","pass","plate","repair","reserve"
   ],"sections":[
@@ -1199,7 +1069,7 @@
   ]},
   {"file":
    "enlarge-and-add-frames.md",
-   "hash":"eabae71de3",
+   "hash":"heabae71de3",
    "tags":[
    "shot","size","generated","film","frames","needs","resize","ramp"
   ],"sections":[
@@ -1216,7 +1086,7 @@
   ]},
   {"file":
    "glass-caustics-and-hero-finish.md",
-   "hash":"5e5039e713",
+   "hash":"h684ac75895",
    "tags":[
    "bottle","glass","light","photographs","plate","step","caustics",
    "cent"
@@ -1231,13 +1101,13 @@
    [87,2,"Step 5: when the plate was resized"],
    [96,2,"Step 6: the cap, the label, the liquid"],
    [108,2,"Step 7: pipeline and delivery"],
-   [118,2,"Answer the wishes in one table"],
-   [132,2,"2.5D: when a flat layer will do"],
-   [141,2,"Hours and holds"]
+   [117,2,"Answer the wishes in one table"],
+   [131,2,"2.5D: when a flat layer will do"],
+   [140,2,"Hours and holds"]
   ]},
   {"file":
    "graphics-over-film.md",
-   "hash":"9b97ee0504",
+   "hash":"h9b97ee0504",
    "tags":[
    "graphics","space","arabic","logo","screen","tracked","type","code"
   ],"sections":[
@@ -1254,25 +1124,8 @@
    [96,2,"Effort"]
   ]},
   {"file":
-   "hand-off-to-nuke-and-after-effects.md",
-   "hash":"04525056a3",
-   "tags":[
-   "shot","works","effects","files","framework","returned","tool",
-   "object"
-  ],"sections":[
-   [1,1,"Playbook: hand off to Nuke, Fusion and After Effects"],
-   [9,2,"Trigger"],
-   [16,2,"Choosing the desk tool"],
-   [46,2,"What goes in (the package)"],
-   [62,2,"What comes back (the return)"],
-   [74,2,"UAE and agency specifics"],
-   [83,2,"Worked example (Daleel Home Care)"],
-   [92,2,"Failure modes"],
-   [98,2,"Files and nodes (see also)"]
-  ]},
-  {"file":
    "open-the-job.md",
-   "hash":"060c3e82b4",
+   "hash":"h060c3e82b4",
    "tags":[
    "shots","work","task","needs","product","frame","inserts","plate"
   ],"sections":[
@@ -1290,7 +1143,7 @@
   ]},
   {"file":
    "put-a-product-in-a-scene.md",
-   "hash":"7bb4f80c9b",
+   "hash":"h7bb4f80c9b",
    "tags":[
    "product","plate","shadow","shot","light","surface","generated",
    "label"
@@ -1308,7 +1161,7 @@
   ]},
   {"file":
    "relight-a-shot.md",
-   "hash":"90234e155b",
+   "hash":"h90234e155b",
    "tags":[
    "light","shot","grade","face","subject","relight","bench","direction"
   ],"sections":[
@@ -1326,7 +1179,7 @@
   ]},
   {"file":
    "repair-generated-faults.md",
-   "hash":"da0808efb8",
+   "hash":"hda0808efb8",
    "tags":[
    "shots","faults","repair","still","detail","frame","texture","attempt"
   ],"sections":[
@@ -1342,27 +1195,8 @@
    [91,2,"Effort"]
   ]},
   {"file":
-   "run-many-vendors.md",
-   "hash":"fac5d05b1e",
-   "tags":[
-   "shots","vendors","package","step","week","return","work","delivery"
-  ],"sections":[
-   [1,1,"Playbook: running many vendors"],
-   [9,2,"When to use"],
-   [17,2,"Step 1: tier the shots and apply the ladder first"],
-   [36,2,"Step 2: the money against the signed estimate"],
-   [56,2,"Step 3: one package for all ([vendor package]("],
-   [66,2,"Step 4: the delivery matrix"],
-   [76,2,"Step 5: prove the path, then fan out"],
-   [83,2,"Step 6: the rhythm"],
-   [95,2,"Step 7: counts and records"],
-   [101,2,"Step 8: what goes to the Creative Director, in this ord…"],
-   [109,2,"Choosing"],
-   [121,2,"Failure modes"]
-  ]},
-  {"file":
    "stills-pass.md",
-   "hash":"78693ab5b6",
+   "hash":"h78693ab5b6",
    "tags":[
    "layered","stills","same","colour","frame","matches","objects",
    "photographs"
@@ -1377,7 +1211,7 @@
   ]},
   {"file":
    "track-and-attach.md",
-   "hash":"5defa8c674",
+   "hash":"h5defa8c674",
    "tags":[
    "track","frame","frames","shot","point","width","judgment","plate"
   ],"sections":[
@@ -1396,7 +1230,7 @@
   ]},
   {"file":
    "turntable-and-3d-jobs.md",
-   "hash":"a9273223e5",
+   "hash":"ha9273223e5",
    "tags":[
    "product","still","title","turntable","arabic","turn","model",
    "samples"
@@ -1414,7 +1248,7 @@
   ]},
   {"file":
    "when-not-to-composite.md",
-   "hash":"a1a84337ee",
+   "hash":"ha1a84337ee",
    "tags":[
    "rules","shot","product","cheaper","consent","director","work",
    "alternative"
@@ -1430,7 +1264,7 @@
   ]},
   {"file":
    "where-a-cut-out-runs.md",
-   "hash":"74170808ce",
+   "hash":"h74170808ce",
    "tags":[
    "film","estimate","costs","starts","place","seconds","budget","frame"
   ],"sections":[
@@ -1449,7 +1283,7 @@
   ]},
   {"file":
    "write-the-composite-pass.md",
-   "hash":"035ce53f8b",
+   "hash":"h035ce53f8b",
    "tags":[
    "shots","files","frame","pass","work","held","check","count"
   ],"sections":[
@@ -1468,7 +1302,7 @@
  {"dir":"templates","files":[
   {"file":
    "composite-pass.md",
-   "hash":"0729f2b929",
+   "hash":"h0729f2b929",
    "tags":[
    "shot","count","reads","signed","file","frame","frames","work"
   ],"sections":[

@@ -11,7 +11,7 @@ the client.
 ## Trigger
 
 - The `roadmap-90d` is signed off and the `onboarding-pack` and
-  `resource-confirmation` exist, before you build the `project-plan`.
+  resource check exist, before you build the `project-plan`.
 - A new phase or a large new order opens work that touches three
   or more disciplines.
 - A project restarts after a pause longer than two weeks. [judgment]
@@ -37,8 +37,8 @@ pre-approve it. Leave out anyone with no task in the first 30 days.
 
 ## What to read first (put them in `refs`)
 
-`roadmap-90d`, `marketing-strategy`, `onboarding-pack`,
-`resource-confirmation`, the `client-brief`, and the
+`roadmap-90d`, `marketing-strategy`, `onboarding-pack`, the `client-brief`, and
+the
 [stakeholder map](stakeholder-map-and-contact-report.md). Name the
 business date the work must meet in the agenda.
 
@@ -90,8 +90,8 @@ every clash named in Round 1 has a fix or an owner for finding one.
   `account-manager` (a client date). Do not absorb it.
 - Attendees disagree on a date: take the later date into the plan,
   with the earlier as a stretch. Record the dissent.
-- Two rounds finished, a decision still missing: it becomes an action
-  for its owner with a date, not a third round.
+- Three rounds finished, a decision still missing: the manager above
+  both rules, both confirm, and it becomes an action with a date.
 
 ## Quality gate
 
@@ -151,5 +151,5 @@ a house method [judgment].
 - An agenda over 600 characters; nobody reads it.
 - Asking for opinions on others' work in round 1.
 - Closing with no dated owner per action.
-- Running it before the `onboarding-pack` and `resource-confirmation`
+- Running it before the `onboarding-pack`
   exist; the team starts on guesses.

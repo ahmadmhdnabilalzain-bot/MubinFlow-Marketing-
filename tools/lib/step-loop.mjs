@@ -6,6 +6,7 @@ import { CONCEPT_COUNT } from './concept-set.mjs';
 import { designProblems } from './concept-breadth.mjs';
 import { internalOf, split } from './client-lines.mjs';
 import { sectionProblems } from './step-sections.mjs';
+import { talkProblems } from './talks.mjs';
 import { PERSON_WORDS, chainOf, deciderOf, loadApprovals, matterOf,
   seatFor }
   from './approvals.mjs';
@@ -35,7 +36,7 @@ export function doneProblems(rec) {
     }
   }
   // the reviewer read what the maker read (LEDGER 4vc)
-  return [...out, ...sectionProblems(rec)];
+  return [...out, ...sectionProblems(rec), ...talkProblems(rec.talks)];
 }
 
 /** Who decides once the work has gone back `returns` times (LEDGER

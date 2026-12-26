@@ -1,0 +1,32 @@
+Talk words, live run of the real functions. The model seats are scripted;
+no paid call was made, so no real model wrote these words.
+Real: intake chat functions, media_make through the tool host, the floor
+judge and its talk. An answer and a confirmation show what that seat
+returned. The opening "ask" and "again" lines are findings the host
+puts together from the judge's scores, as before this change.
+
+## intake-review: confirmed
+  ask account-manager: no audience is named
+  answer client-onboarding: I named the audience, version 2.
+  confirm account-manager: The audience is named now.
+## attempt-judge: confirmed
+  ask quality-reviewer: Attempt 1 of asset still-one, piece k1, is refused: 
+prompt-fault: Cold light
+  answer generation-specialist: I warmed the light in the prompt.
+  confirm quality-reviewer: The light is warm now.
+## floor-judge: confirmed
+  ask creative-director: Is this piece at the mark?
+  answer web-developer: I set the type and spacing, round 1.
+  again creative-director: type 5 under 6; colour 5 under 6; layout 5 under 
+6; navigation 5 under 6; imagery 5 under 6; motion 5 under 6; interaction 5 
+under 6; clarity 5 under 6; phone 5 under 6; aesthetics 5 under 7; usability 
+6 under 7.8; originality 5 under 7
+  answer web-developer: I set the type and spacing, round 2.
+  confirm creative-director: A holds up best; the rest read alike.
+## maker redo with no words
+  {"ok":false,"code":"refused","message":"bad-input: a talk on this asset 
+waits for you: give `words`, one sentence in your own words to the other 
+seat"}
+## talk after it: open
+  ask quality-reviewer: Attempt 1 of asset still-one, piece k1, is refused: 
+prompt-fault: Cold light

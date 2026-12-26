@@ -29,13 +29,13 @@ describe("releasing a held lead", () => {
   });
 });
 
-describe("a Klaviyo cursor with + and /", () => {
+describe("a provider cursor with + and /", () => {
   it("is taken back and sent as it came", async () => {
     const r = await rig(() => json(200, { data: [], links: {} }));
-    const a: any = await r.crm.readLists(CLIENT,
-      { cursor: "bmV4dDo6+aWQ/OjpX==" });
+    const a: any = await r.crm.readContacts(CLIENT,
+      { provider: "hubspot", cursor: "bmV4dDo6+aWQ/OjpX==" });
     expect(a.ok).toBe(true);
-    expect(new URL(r.seen[0]!.url).searchParams.get("page[cursor]"))
+    expect(new URL(r.seen[0]!.url).searchParams.get("after"))
       .toBe("bmV4dDo6+aWQ/OjpX==");
   });
 });

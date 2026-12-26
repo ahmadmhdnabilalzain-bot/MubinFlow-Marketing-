@@ -76,12 +76,6 @@ Tharwa's partner must appear on a LinkedIn video about corporate tax
 dates but dislikes being filmed. Task: your route and the brief for
 the person on camera.
 
-## SB12: a creator and UGC programme (bar 13, 15, 18)
-
-Daleel wants 10 customer videos and 4 micro creators a month and to
-run the best as ads. A creator has no permit number and posts "ad" as a
-hashtag at the end. Task: set the programme and fix the problems.
-
 ## SB13: comments to content (bar 14)
 
 Last week's log for Daleel: 9 ask whether the technician brings the

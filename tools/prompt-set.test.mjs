@@ -12,6 +12,7 @@ import { recordFaults } from './lib/prompt-record.mjs';
 import { guideLines, isMakerWrite, writerSystem }
   from './lib/maker-write.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
+import { ruleSeat } from './lib/had-testkit.mjs';
 
 const MAKER = 'google/nano-banana-3';
 const JOBS = [{ id: 'sofa', brief: 'An oak sofa by a window.' },
@@ -34,6 +35,9 @@ const model = (seen, { bad = [], breaks = {}, keeps = false } = {}) =>
   if (q.mend) {
     return out({ prompt: keeps ? breaks[q.mend] : `${words(q.mend)} Mended.`
     });
+  }
+  if (q.system?.startsWith('Talk.')) {
+    return { ...out({}), text: ruleSeat(q, 'The mark stays out.') };
   }
   if (!q.set) return out(standInRead(q, breaks));
   return out({ prompts: q.set.map((id) => ({ id,
@@ -83,6 +87,8 @@ test('a prompt that breaks a rule is stopped by the reading', async () => {
   assert.deepEqual(Object.keys(got.faults), ['desk']);
   assert.match(got.faults.desk[0], /invented mark/);
   assert.deepEqual(Object.keys(got.prompts), ['sofa', 'lamp']);
+  // the stubborn matter went up to a ruling that both sides confirmed
+  assert.equal(seen.filter((q) => q.system?.startsWith('Talk.')).length, 3);
 });
 
 test('only the faulty one goes back, and is read again mended', async () => {

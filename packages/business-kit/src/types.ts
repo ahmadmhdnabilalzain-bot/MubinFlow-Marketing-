@@ -22,22 +22,8 @@ const unit = z.number().min(0).max(1);
 const person = z.object({
   name: both, title: both,
   phone: text.optional(), email: z.string().email().optional(),
-  /** Optional portrait for the digital card, as a small data URI. */
-  photo: z.string().max(80_000).regex(
-    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
-  /** A large 3:4 portrait for the portrait-led page (2x of 390 wide). */
-  photoLarge: z.string().max(160_000).regex(
-    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
-  /** Where the face sits in the large portrait, as fractions of its
-   * width and height: the page frames the picture on it. */
-  photoFace: z.object({ x: unit, y: unit, w: unit, h: unit }).strict()
-    .optional(),
   status,
 }).strict();
-
-/** A small picture for the card page: cover or work, as a data URI. */
-const pic = z.string().max(300_000).regex(
-  /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/);
 
 const credential = z.object({
   kind: z.enum(["certificate", "membership", "award", "client-logo"]),
@@ -59,7 +45,7 @@ export const sheetSchema = z.object({
   trn: fact.optional(),
   address: bothFact,
   /** A shop or clinic that people visit: only then may a card, a
-   * card page or a signature show the street address (card ban 43). */
+   * signature show the street address (card ban 43). */
   store: z.boolean().default(false),
   phones: z.array(text).min(1),
   whatsapp: text.optional(),
@@ -74,11 +60,11 @@ export const sheetSchema = z.object({
   people: z.array(person).default([]),
   credentials: z.array(credential).default([]),
   stampWording: both.optional(),
+  /** The client's yes to the exact words of the stamp. */
   wordingCleared: z.boolean().default(false),
+  /** A health business's own statement about its public wording. */
+  publicWordingApproved: z.boolean().default(false),
   logoUrl: z.string().url().optional(),
-  /** Card page: a cover picture and up to three pictures of the work. */
-  cover: pic.optional(),
-  work: z.array(pic).max(3).default([]),
   signed: z.object({ by: text, role: text,
     on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict().optional(),
 }).strict();

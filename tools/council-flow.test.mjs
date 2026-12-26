@@ -48,6 +48,9 @@ function member(id, vendor, bench = 'council') {
       const cols = /colours: ([0-9A-F, ]+)/.exec(p)?.[1].split(', ') ?? [];
       const ids = pick(p, /^(S\d+): /gm);
       const out = (o) => ({ text: JSON.stringify(o), costUsd: 0.01 });
+      if (p.startsWith('Confirm the ruling')) {
+        return out({ confirm: true, words: 'Agreed: I take the five.' });
+      }
       if (a.phase === 'brainstorm') {
         return out({ sector: 's', attractive: 'a', extraValue: 'v',
           core: /website knowledge core, id (\w{16})/.exec(p)?.[1] });

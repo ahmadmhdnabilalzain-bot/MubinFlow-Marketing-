@@ -18,6 +18,8 @@ describe("an order covered whole by the study credit", () => {
       pay: w.pay.port, supplier: w.supplier, texts: w.texts, now: w.now,
       tiers: (await import("../src")).storeTiers(w.host.ports.store,
         w.now), studyFee: async () => 9_000_000,
+      listMissing: async () => [],
+      prices: { "search-optimisation": 100_000 },
       onPaid: async (o) => { starts.push(o.id); } });
     const o = await flow.choose(client, "standard",
       { start: "2027-03-01", days: PERIOD.days }, "search-optimisation");

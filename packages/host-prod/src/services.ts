@@ -33,7 +33,8 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     o.claude) });
   const classifier = marketingScriptedClassifier(() => undefined);
   const gate = o.gate ?? hostGate({ session: h.session,
-    model: h.config.vendors.model.name, store: h.ports.store });
+    model: h.config.vendors.model.name, store: h.ports.store,
+    now: () => new Date(h.time.ms()) });
   const s = marketingServices(h.ports, { settings: h.operator.read,
     caps: h.capabilities, tools: h.queue.tools,
     gate,
@@ -44,12 +45,8 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   let world: ReturnType<typeof signupOf> | undefined;
-  // the same billing, with the service terms the operator has set; it
-  // reads them at each call and refuses `no-terms` while there are none
-  const terms = h.terms.get as unknown as NonNullable<
-    Parameters<typeof marketingBilling>[3]>["serviceTerms"];
   const billing = marketingBilling(h.ports, h.capabilities.billing,
-    h.operator.read, { serviceTerms: terms });
+    h.operator.read);
   return { ...s, billing, gate, openClient: h.openClient, tools: h.queue.tools,
     flagger: marketingFlagger({ ...h.ports, classifier }),
     figures: figuresJobs({ store: h.ports.store, read: (c, i) =>

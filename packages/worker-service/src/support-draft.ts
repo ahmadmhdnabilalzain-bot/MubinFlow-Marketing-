@@ -51,7 +51,7 @@ export const SUPPORT_SYSTEM = (seat: string, matter: string,
   "quote a price or a figure you were not given. British spelling.",
   "Arabic is formal Modern Standard Arabic.",
   'Answer with one JSON object only: {"en": "...", "ar": "...",',
-  '"settled": true or false}. Each text is one line, under 600 characters.',
+  '"settled": true or false}. Give each text whole.',
 ].join(" ");
 
 /** Reads the model's answer: the JSON object in it, or null. */
@@ -106,7 +106,8 @@ export function claudeSeatDrafter(root: string, jobs: string,
       writeFileSync(path.join(dir, "task.md"), JSON.stringify({
         topic: a.topic, language: a.lang, order: a.order ?? null,
         message: a.message, round: a.round,
-        passedUpFrom: a.from ?? null }));
+        passedUpFrom: a.from ?? null,
+        ...a.note ? { accountManagerSays: a.note } : {} }));
       const r = await run(root, ["--model", marketingModelOf(a.seat),
         "--system",
         path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),

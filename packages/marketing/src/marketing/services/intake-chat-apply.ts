@@ -14,10 +14,13 @@ import {
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
-  marketingChatAddress, marketingChatClean, marketingChatKeep,
+  marketingChatClean, marketingChatKeep,
   marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
-import { marketingIntakeKnown } from "./intake-chat-sets";
+import {
+  marketingFloorOf, marketingIntakeSpoke as spoke, tooLong,
+} from "./intake-chat-floor";
+import { marketingLogoListed } from "./intake-logo";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
@@ -32,18 +35,15 @@ import {
 } from "./intake-needs";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
-const VALUE_HELD = 600;
 const HEADING_HELD = 60;
 const SECTION_HELD = 2000;
 const SECTOR_HELD = 300;
-const tooLong = (what: string, max: number) =>
-  `${what} is longer than ${max} characters: say it in ${max} or less, `
-  + "or split it, and leave nothing out";
-
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
   say: string;
+  /** To the reviewer, while its points are open: what was changed. */
+  words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
@@ -98,40 +98,6 @@ const arabicShare = (say: string): number => {
   const arabic = say.match(/[\u0621-\u064A]/g)?.length ?? 0;
   return letters === 0 ? 0 : arabic / letters;
 };
-
-const spoke = (st: MarketingIntakeChatState) =>
-  st.turns.some((t) => t.from === "client");
-
-function floorOf(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, at: string) {
-  const floor = { ...st.floor };
-  const problems: string[] = [];
-  let site: string | null = null;
-  const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
-  for (const f of t.floor ?? []) {
-    const known = marketingIntakeKnown(st.service).includes(f.field);
-    const v = marketingWords(f.value);
-    if (!spoke(st)) problems.push("nothing is recorded before the client "
-      + "speaks");
-    else if (!known) problems.push(`"${f.field}" is not a field of the `
-      + "questions; write it in the brief");
-    else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
-    else if (f.field === "site" && siteKept) {
-      const a = v.toLowerCase() === "none" ? "none"
-        : marketingChatAddress(v);
-      if (!a) problems.push(`site is a web address, or exactly the word `
-        + `none when the client has no website (you wrote "${v.slice(0,
-          60)}")`);
-      else {
-        if (a !== "none" && a !== st.floor["site"]?.value) site = a;
-        floor["site"] = { value: a, at };
-      }
-    } else floor[f.field] = { value: v, at };
-  }
-  return { floor, problems, site };
-}
 
 function briefOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
@@ -220,7 +186,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
 | { ok: false; problems: string[] } {
-  const f = floorOf(st, t, at);
+  const f = marketingFloorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
   const early = siteFirst(st, f.floor, t);
@@ -249,6 +215,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const answered = new Set((t.floor ?? []).map((x) => x.field));
   const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
     .filter(([k]) => !answered.has(k)));
+  const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
+    sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     prefilled: left,
     brief: b.brief, scenario, ready: false,
@@ -258,7 +226,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     benchmarks: s.benchmarks,
     ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
-    ...(s.deliverables ? { deliverables: s.deliverables } : {}),
+    ...(listed ? { deliverables: listed } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
@@ -267,6 +235,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(needs.needs ? { needs: needs.needs } : {}),
     ...(needs.materials.length > 0 ? { materials: needs.materials } : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed
+      || listed?.sha256 !== s.deliverables?.sha256
+        && listed?.sha256 !== st.deliverables?.sha256
       || needs.changed || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);
@@ -280,7 +250,7 @@ function unshown(say: string,
   const left = marketingPositioningUnshown(say, p);
   return left.length === 0 ? [] : ["ready: show the client in `say`, "
     + "in the same words, each line of why it is the stronger choice "
-    + `(not shown: ${left.join(" | ").slice(0, 200)})`];
+    + `(not shown: ${left.join(" | ")})`];
 }
 
 const changedPositioning = (st: MarketingIntakeChatState,

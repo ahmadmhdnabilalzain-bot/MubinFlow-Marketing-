@@ -1,9 +1,12 @@
 // The three small tools: say how a task stands, hand a matter on, and
 // ask a linked platform a read-only question.
+import { marketingFirstPart, marketingNextPart, type MarketingPart }
+  from "@payroll/contract";
 import type {
   MarketingEscalateInput, MarketingPlatformReadInput,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
+import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -13,10 +16,11 @@ import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
 import { refusal } from "./toolhost-refusal";
 import { marketingEffortBook } from "./effort";
-import {
+import { marketingTalksLeftBy } from "./talks-take-up";
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
-import { marketingToldCut } from "./told-cut";
+import { marketingTalkCancelled } from "./talks";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -42,7 +46,7 @@ export async function marketingToolTask(env: MarketingToolEnv,
   if (i.task !== run.task.id && !cancel) {
     return marketingToolNo("not-your-task", "not your task");
   }
-  const r = await ports.store.transaction(run.client, (tx) =>
+  const r = await marketingFiling(env, (tx) =>
     cancel ? cancelTask(env, tx, i) : setOwn(env, tx, i));
   if (r.ok && cancel) await logCancel(env, i.task);
   if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
@@ -83,10 +87,16 @@ async function cancelTask(env: MarketingToolEnv, tx: Tx,
       + "cancelled" : null;
   if (why !== null) return marketingRefuse("already-decided", why);
   const { blockedReason: _r, blockedAt: _a, ...rest } = s;
-  const w = await tx.replace(run.client, "task", { ...rest, state:
-    "cancelled", blockedNote: marketingToldCut(i.note ?? "", 200) }, t.version);
-  return w.ok ? marketingOk({ state: "cancelled" })
-    : marketingRefuse("store-failed", w.message);
+  const note = i.note ?? "";
+  const w = await tx.replace(run.client, "task",
+    { ...rest, state: "cancelled", blockedNote: note }, t.version);
+  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingRefuse("store-failed", "no clock");
+  const bad = await marketingTalkCancelled(tx, s, run.agent, note,
+    now.instant) ?? await marketingTalksLeftBy(tx, s,
+    { now: now.instant, period: env.run.task.period });
+  return bad ?? marketingOk({ state: "cancelled" });
 }
 
 /** The cancelling is in the audit trail, as a move of the task. */
@@ -139,15 +149,33 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   }
   // Only a reference and a reason from the closed list: the escalating
   // agent's own words are never put where another agent reads its task.
-  const todo = marketingEscalationTodo(i.reason);
-  const w = await ports.store.create(run.client, "task", { id: key,
-    client: run.client, agent: i.to, artifact: "escalation", todo,
-    step: "start", version: 1, key: key.slice(0, 36),
-    builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
-    state: "queued", createdAt: now.instant });
-  const ok = w.ok || w.code === "exists";
-  return ok ? marketingOk({ output: { to: i.to, task: key,
-    replay: !w.ok } }) : marketingToolNo("store-failed", w.message);
+  const todo = marketingEscalationTodo(i.reason) + ` Answer with a `
+    + `\`consult_answer\` (consult "${key}"): your decision.`;
+  const talk = marketingTalkOpen({ id: key, client: run.client,
+    channel: "escalation", opener: run.agent, to: i.to,
+    // a fact from the closed list of reasons, not the agent's speech
+    event: "answerer",
+    question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
+    consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
+  const r = await ports.store.transaction(run.client, async (tx) => {
+    const job = run.task.jobNumber;
+    const w = await tx.create(run.client, "task", { id: key,
+      ...(job === undefined ? {} : { jobNumber: job }),
+      client: run.client, agent: i.to as never, artifact: "escalation",
+      todo, step: "start", version: 1, key: key.slice(0, 36),
+      builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
+      state: "queued", createdAt: now.instant });
+    if (!w.ok && w.code !== "exists") {
+      return marketingRefuse("store-failed", w.message);
+    }
+    const made = await tx.create(run.client, "consult",
+      i.ref ? { ...talk, ref: i.ref } : talk);
+    return made.ok || made.code === "exists"
+      ? marketingOk({ replay: !w.ok })
+      : marketingRefuse("store-failed", made.message);
+  });
+  return r.ok ? marketingOk({ output: { to: i.to, task: key, talk: key,
+    replay: r.replay } }) : marketingToolNo("store-failed", r.message);
 }
 
 const SIGNED = ["signed-off", "released"];
@@ -204,6 +232,9 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   if (i.client !== env.run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
+  if (i.to === env.run.agent) {
+    return marketingToolNo("bad-input", "you cannot escalate to yourself");
+  }
   const asked = await askedField(env, i);
   if (asked !== null) {
     return marketingToolNo("not-ready", `${asked} is already asked of the `
@@ -225,19 +256,23 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
     : toAgent(env, i, key);
 }
 
-/** Cuts a platform's answer to `max` characters of its JSON text. */
-function cut(v: unknown, max: number): { text: string; cut: boolean } {
-  const s = JSON.stringify(v) ?? "null";
-  return { text: s.slice(0, max), cut: s.length > max };
-}
-
 /** `platform_read`: one read-only question to a linked platform, for the
- * task's client; the answer is data, cut to a size. It changes nothing. */
+ * task's client; the data comes in parts where long. Changes nothing. */
 export async function marketingToolPlatform(env: MarketingToolEnv,
   i: MarketingPlatformReadInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  const { part = 1, ...asked } = i;
+  const key = `platform:${JSON.stringify(asked)}`;
+  const data = (k: MarketingPart) => marketingOk({ output: { asData: true,
+    platform: i.platform, question: i.question, dataText: k.text,
+    part: k.part, parts: k.parts } });
+  if (part > 1) {
+    const k = marketingNextPart(run, key, part);
+    return k ? data(k) : marketingToolNo("bad-input", "there is no such "
+      + "part: read part 1 first, which says how many there are");
   }
   const link = await ports.store.get(run.client, "connection", i.platform);
   if (!link.ok || link.record.state !== "linked") {
@@ -248,8 +283,6 @@ export async function marketingToolPlatform(env: MarketingToolEnv,
     return marketingToolNo(r.code === "rate-limited" ? "over-quota"
       : "store-failed", r.message);
   }
-  const max = env.opts.readBytes ?? 8000;
-  const c = cut(r.answer.data, max);
-  return marketingOk({ output: { asData: true, platform: i.platform,
-    question: i.question, dataText: c.text, cut: c.cut, cutTo: max } });
+  return data(marketingFirstPart(run, key,
+    JSON.stringify(r.answer.data) ?? "null", env.opts.readBytes ?? 8000));
 }

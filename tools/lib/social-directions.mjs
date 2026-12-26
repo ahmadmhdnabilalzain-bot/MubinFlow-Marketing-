@@ -3,6 +3,8 @@
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
 import { gateClientText } from './owner-terms-gate.mjs';
+import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
   + 'Emirates. Give exactly three campaign directions that are truly '
@@ -46,14 +48,27 @@ export function parseDirections(text) {
 
 /** `ask` is the metered seat call; one more try when the first answer
  * is not three different directions. */
-export async function makeDirections({ ask, model, brief }) {
-  let why = '';
-  for (let tries = 0; ; tries++) {
-    const r = await ask({ model, system: TASK, step: 'make',
-      task: `<brief>${JSON.stringify(brief)}</brief>${why}` });
-    try { return parseDirections(r.text); } catch (e) {
-      if (tries === 1) throw e;
-      why = `\nYour last answer was refused: ${e.message}.`;
+export async function makeDirections({ ask, model, brief, say, talks = [],
+  save }) {
+  const three = async (asked) => {
+    let why = '';
+    for (let tries = 0; ; tries++) {
+      const r = await ask({ work: 'creative-direction',
+        model, system: TASK, step: 'make',
+        task: `<brief>${JSON.stringify(brief)}</brief>${why}${asked}` });
+      try { return parseDirections(r.text); } catch (e) {
+        if (tries === 1) throw e;
+        why = `\nYour last answer was refused: ${e.message}.`;
+      }
     }
-  }
+  };
+  let got = await three('');
+  const talk = await received(talks, {
+    prefix: 'direction/campaign', channel: 'direction',
+    maker: 'copywriter', director: 'creative-director', say, save,
+    material: () => JSON.stringify(got),
+    redo: async (q) => { got = await three(`\nThe writer asks: ${q}`); } });
+  const [open] = talkProblems([talk]);
+  if (open) throw new Error(`the campaign is not taken on: ${open}`);
+  return got;
 }

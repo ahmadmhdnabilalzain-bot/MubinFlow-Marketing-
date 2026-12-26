@@ -201,7 +201,7 @@
    },
    "attempt": {
     "file": "packages/engine/tests/marketing/proposal.test.ts",
-    "test": "refuses an item not in the table: no price"
+    "test": "refuses an item not in the table as no service"
    }
   }
  ]

@@ -23,11 +23,11 @@ function readForm(f: FormData) {
     .map((p) => ({ platform: p as string, handle: text(f, `handle-${p}`) }));
   const day = text(f, "firstDay");
   const pkg = Number(text(f, "package"));
-  // package 2's 16 videos: the client's split, 8 and 8 when blank
+  // package 2's 12 videos: the client's split, 6 and 6 when blank
   const motion = text(f, "motion"), film = text(f, "cinematic");
   const split = pkg === 2 && (motion !== "" || film !== "")
-    ? { videoSplit: { motion: Number(motion === "" ? 8 : motion),
-      cinematic: Number(film === "" ? 8 : film) } } : {};
+    ? { videoSplit: { motion: Number(motion === "" ? 6 : motion),
+      cinematic: Number(film === "" ? 6 : film) } } : {};
   // 5bf: whatever the client chose is filed; nothing is assumed
   const asked = ASKED[text(f, "languages")];
   const dialect = text(f, "dialect");
@@ -70,7 +70,7 @@ export async function sendFirstDay(f: FormData) {
   redirect(`${here}&e=first-day`);
 }
 
-/** Package 2's 16 videos: how many are motion reels (LEDGER 4wn); the
+/** Package 2's 12 videos: how many are motion reels (LEDGER 5dj); the
  * rest are cinematic. A split that does not add up is refused. */
 export async function sendVideoSplit(f: FormData) {
   const seat = await requireSeat();

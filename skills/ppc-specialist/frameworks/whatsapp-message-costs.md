@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Click-to-WhatsApp ads cost media money; the chat that follows can cost
+Click-to-WhatsApp promotions cost media money; the chat that follows can cost
 messaging money. Price both before approving a chat funnel. Rates
 change only on 1 January, 1 April, 1 July and 1 October, with at least
 a month's notice for a rate change [S16900].

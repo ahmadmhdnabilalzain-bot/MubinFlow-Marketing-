@@ -256,11 +256,9 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   frameworks/pass-through-lines.md
 - Backed by: packages/engine/src/marketing/rates-reach.ts,
   packages/engine/src/marketing/rates-table.ts,
-  packages/engine/tests/marketing/rates-table.test.ts,
-  skills/uae-media-buying/SKILL.md
+  packages/engine/tests/marketing/rates-table.test.ts
 - Gap: the tests pass on fixture rates; no UAE platform rate
-  is read from a live page or quote; no rate is checked against the
-  buying pack's ranges.
+  is read from a live page or quote.
 
 ### K12. Agency price benchmarks for the UAE
 

@@ -53,7 +53,7 @@ test('4nr: the pack scan catches a planted monthly plan', () => {
     ['month-to-month', 'Month-to-month contract, cancel any time.'],
     ['fee-a-month', 'The agency fee is AED 5,000 a month.'],
     ['fee-a-month', 'Package 1: AED 8,000 per month, no VAT.'],
-    ['a-month-fee', 'AED 9,000 a month package of 16 pieces'],
+    ['a-month-fee', 'AED 9,000 a month package of 12 pieces'],
     ['fee-per-month', 'Agency fee per month: AED 12,000.'],
     ['month-term', 'A 12-month contract with one approver.'],
     ['month-slot', 'The slot id is slot-2027-01-14, one per month.'],
@@ -68,7 +68,7 @@ test('4nr: the pack scan catches a planted monthly plan', () => {
 test('4nr: the pack scan lets a period and a client budget through',
 () => {
   for (const line of [
-    'Package 1 is AED 5,000 per period, 16 pieces.',
+    'Package 1 is AED 5,000 per period, 12 pieces.',
     'Fee: AED 14,500 per period. Media budget: AED 18,000 a month.',
     'The client spends AED 35,000 a month on Meta.',
     'Plan a fixed term of 12 months, signed once.',

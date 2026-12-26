@@ -1,4 +1,6 @@
 // The panel's shapes. A piece carries no author: readers are blind.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import { z } from "zod";
 
 export type Piece = {
@@ -23,28 +25,34 @@ export type Risk = typeof RISKS[number];
 
 export const Finding = z.strictObject({
   line: z.number().int().min(1),
-  span: z.string().min(1).max(500),
-  problem: z.string().min(1).max(1000),
-  fix: z.string().max(1000),
+  span: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+  fix: z.string().max(MARKETING_RUNAWAY_CHARS),
   risk: z.enum([...RISKS, "none"]).default("none"),
 });
 export type Finding = z.infer<typeof Finding>;
 
+/** The reader's own words on its verdict, filed in its talk. */
+const Words = z.string().min(1).max(MARKETING_RUNAWAY_CHARS)
+  .describe("Your own words on your verdict: each point, in full.");
+
 export const Reading = z.strictObject({
   verdict: z.enum(["passed", "failed", "unsure"]),
+  words: Words,
   findings: z.array(Finding).max(60),
 });
 export const BackReading = z.strictObject({
   verdict: z.enum(["passed", "failed", "unsure"]),
+  words: Words,
   findings: z.array(Finding).max(60),
   /** The English meaning, one entry per Arabic line, in order. */
-  english: z.array(z.string().min(1).max(1000)).max(200),
+  english: z.array(z.string().min(1).max(MARKETING_RUNAWAY_CHARS)).max(200),
 });
 export const Drift = z.strictObject({
   drift: z.boolean(),
   points: z.array(z.strictObject({
-    english: z.string().min(1).max(500),
-    problem: z.string().min(1).max(1000),
+    english: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
+    problem: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
   })).max(40),
 });
 
@@ -54,7 +62,7 @@ export type ReadingRecord = {
   round: number; attempt: 1 | 2;
   model: string; at: string; seconds: number; costMicros: number;
   ok: boolean; error?: string;
-  verdict?: Verdict; findings: Finding[];
+  verdict?: Verdict; findings: Finding[]; words?: string;
   english?: string[]; drift?: boolean;
 };
 
@@ -70,4 +78,6 @@ export type PanelResult = {
   risks: RiskHit[];
   records: ReadingRecord[];
   costMicros: number;
+  /** The readers' talks with the writer, as they stand. */
+  talks: MarketingTalk[];
 };

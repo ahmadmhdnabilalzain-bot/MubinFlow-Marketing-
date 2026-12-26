@@ -83,7 +83,7 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
     samples ? sample('website-brief') : { body: briefFixture() }],
   ['website-copy', samples ? withForm(distinct(sample('website-copy')))
     : { body: copyFixture() }]]
-    .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true,
+    .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true, talks: [],
       files: [write(`${artifact}.json`, doc)] })));
   approveAsStandIn(order);
   order.origin = 'https://mubinflow.ae';

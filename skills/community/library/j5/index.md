@@ -9,22 +9,10 @@ S8100 to S8112 in [sources](../../sources.md); paid tools are marked
 
 ## Channels and tools
 
-- [Discord](discord-setup-and-moderation.md): read to open or audit a
-  server.
-- [Telegram](telegram-groups-and-bots.md): read for channels, groups,
-  invite links, bots and rate limits.
-- [Slack](slack-communities.md): read for a professional or partner
-  community.
-- [Forums](forums-discourse.md): read when answers must be found by
-  search, or the client wants to own the space.
-- [Chatbots and hand-off](chatbot-handoff.md): read before any
-  automated answer.
 - [Ticketing and routing](ticketing-routing.md): read when several people
   answer and a miss costs.
 - [Inbox suites and studios](inbox-suites-and-studios.md): read to choose
   where the team reads and replies.
-- [WhatsApp set-up](whatsapp-business-setup.md): read to open a client's
-  number.
 - [Moderation settings by platform](moderation-settings-by-platform.md):
   read to switch on or audit controls.
 
@@ -45,7 +33,6 @@ S8100 to S8112 in [sources](../../sources.md); paid tools are marked
 
 ## Playbooks
 
-- [Open a channel](open-a-channel.md): read to open a members' space.
 - [Code and report comments](code-and-report-comments.md): read at month
   end.
 - [Rumour response](rumour-response.md): read when a claim passes 20
@@ -53,7 +40,6 @@ S8100 to S8112 in [sources](../../sources.md); paid tools are marked
 
 ## Examples (invented)
 
-- [Majlis Games, Discord](opening-the-majlis-server.md)
 - [Hayat Clinic, a month coded](month-of-comments-hayat-clinic.md)
 - [Tamar Bakery, a Ramadan rumour](ramadan-rumour-tamar-bakery.md)
 

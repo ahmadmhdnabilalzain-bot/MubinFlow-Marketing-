@@ -1,7 +1,7 @@
 # Strategy approval checks
 
 Run before approving a major strategy. Other sign-offs (`budget-
-allocation`, `account-plan`, `request-routing`) use the same gates with the
+allocation`, `request-routing`) use the same gates with the
 items that apply. All must pass for approval; one fail with a small fix
 is "approve with changes".
 

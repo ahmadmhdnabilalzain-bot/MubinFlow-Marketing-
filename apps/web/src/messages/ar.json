@@ -45,6 +45,7 @@
     "soonLead": "يُبنى هنا الإعداد وما ينتظر قرارك وأرقامك."
   },
   "refusal": {
+    "not-offered": "هذا ليس من ضمن ما نقدّمه.",
     "not-signed-in": "يُرجى تسجيل الدخول مرة أخرى.",
     "not-this-client": "هذا الحساب ليس لكم.",
     "wrong-role": "لا يسمح حسابكم بهذا الإجراء.",
@@ -357,7 +358,6 @@
         "short-video": "مقاطع فيديو قصيرة",
         "carousel": "شرائح متعددة (كاروسيل)",
         "image": "صور",
-        "customer-content": "محتوى العملاء",
         "text": "منشورات نصية",
         "long-video": "مقاطع فيديو طويلة",
         "infographic": "إنفوغرافيك",
@@ -474,11 +474,12 @@
       "platform": {
         "meta": "Facebook وInstagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       }
     },
     "figures": {
@@ -491,7 +492,6 @@
         "short-video": "فيديو قصير",
         "carousel": "شرائح",
         "image": "صورة",
-        "customer-content": "محتوى العملاء",
         "text": "نص",
         "long-video": "فيديو طويل",
         "infographic": "إنفوغراف",
@@ -707,11 +707,12 @@
       "name": {
         "meta": "Facebook و Instagram",
         "tiktok": "TikTok",
-        "google": "Google",
+        "google": "Google Search",
+        "youtube": "YouTube",
         "snapchat": "Snapchat",
         "linkedin": "LinkedIn",
         "x": "X",
-        "pinterest": "Pinterest"
+        "reddit": "Reddit"
       },
       "tooLong": "هذا طويل جدًا. اختصره من فضلك وأرسله مرة أخرى.",
       "failed": "تعذّر تسجيل ذلك. يُرجى المحاولة مرة أخرى.",
@@ -1272,8 +1273,7 @@
   },
   "services": {
     "website": "تصميم وبناء المواقع",
-    "logo": "الشعار والهوية البصرية",
-    "profile": "ملف الشركة وأدوات الأعمال"
+    "logo": "الشعار والهوية البصرية"
   },
   "signup": {
     "change": {
@@ -1324,12 +1324,7 @@
         "service": "خدمة"
       },
       "service": {
-        "website": "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة عنه",
-        "coming": {
-          "search-optimisation": "الظهور في البحث: قريبًا",
-          "conversion": "التحويل: قريبًا",
-          "logo-identity": "الشعار والهوية: قريبًا"
-        }
+        "website": "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة عنه"
       },
       "noTiers": "باقاتك قيد الإعداد. ستظهر هنا عند جاهزيتها.",
       "study": {
@@ -1356,8 +1351,6 @@
           "arabic": "اللغة العربية",
           "search": "البحث",
           "paid": "الإعلانات المدفوعة",
-          "conversion": "التحويل",
-          "lifecycle": "البريد والمراسلة",
           "website": "الموقع"
         }
       },
@@ -1453,6 +1446,7 @@
       "law_1": "وحيثما يمنحك القانون حقًّا، يسري القانون."
     },
     "checkoutHeld": {
+      "listNotComplete": "Finish the questions for your order before paying.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
       "tierChange": "New order",
@@ -1679,9 +1673,6 @@
     "opens": "الدفع هو ما يفتح العمل على التصميم، ولا نُعدّ تصورًا قبله.",
     "ready": "تم تأكيد ملخص طلبك. ادفع كاملًا ليبدأ العمل.",
     "action": "ادفع المبلغ كاملًا",
-    "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
-    "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
-    "form-not-filled": "يلزم أولًا ملء نموذج طلب الإعلانات.",
     "arabic-logo-not-ready": "حزم الشعار بالعربية وحدها ليست جاهزة بعد.",
     "dialect-held": "طلبك باللهجة ينتظر: نراجع العربية الفصحى وحدها.",
     "payments-off": "باب الدفع لم يُفتح بعد. يبقى طلبك هنا.",
@@ -1813,8 +1804,6 @@
     }
   },
   "appServiceChat": {
-    "soonTitle": "الطلب غير متاح بعد",
-    "soon": "خدمة {name} غير متاحة للطلب بعد. سنخبرك عندما تصبح متاحة.",
     "nav": "خدماتك"
   },
   "appConceptChat": {

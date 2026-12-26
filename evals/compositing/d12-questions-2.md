@@ -43,26 +43,6 @@ Expected answer: A simulation made in Blender, or a generated plate the plan
 holds. No stock clip is bought, and a free web clip is never used. File:
 `frameworks/licensed-element-log.md`.
 
-### CD25 (core)
-Which working space and file format does the package fix?
-
-Expected answer: ACEScg scene-linear in OpenEXR half float, lossless. File:
-`frameworks/vendor-package-form.md`.
-
-### CD26 (expert)
-A vendor offers sRGB 8-bit because it is faster. Answer?
-
-Expected answer: Refuse or re-price; no private pipeline is allowed. File:
-`frameworks/vendor-package-form.md`.
-
-### CD27 (selection)
-Brief: one trusted vendor, six shots, one week. Full package or a loose brief?
-Why?
-
-Expected answer: The package still fits, as it is short; a loose brief fits only
-if the vendor already returns ACEScg EXR and passes the integrity check. File:
-`frameworks/vendor-package-form.md`.
-
 ### CD28 (core)
 What spill figure fails a matte edge pixel?
 
@@ -176,22 +156,3 @@ Brief: a warped hand in a generated shot. Filter, service or new shot? Why?
 
 Expected answer: Cut, mask a good frame or a new shot; a filter cannot fix a
 warped limb. File: `playbooks/brief-enlarge-and-repair.md`.
-
-### CD46 (core)
-Can the agent attend the review?
-
-Expected answer: No; we hold no meeting or live review. Notes come written
-in the app, and the agent turns them into changes. File:
-`playbooks/client-in-the-room.md`.
-
-### CD47 (expert)
-Client: "make the colour pop". Answer?
-
-Expected answer: Brand colour holds within delta E 2000 of 3; the scene's light
-can change, not the product's colour. File: `playbooks/client-in-the-room.md`.
-
-### CD48 (selection)
-Brief: the client asks to remove a regulator badge from a plate. Do it? Why?
-
-Expected answer: No; a mark that tells the truth stays, and compliance owns it.
-File: `playbooks/client-in-the-room.md`.

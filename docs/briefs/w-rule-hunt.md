@@ -13,6 +13,8 @@ way: one rule at a time, the whole pool, by meaning.
 
 You are given ONE family of rules (in the message that started you).
 
+Read `docs/briefs/attachments/lean-rules.md` first (token use).
+
 ## Steps
 
 1. List your family's rules whole: `org/owner-noes/*.json`, the answers in

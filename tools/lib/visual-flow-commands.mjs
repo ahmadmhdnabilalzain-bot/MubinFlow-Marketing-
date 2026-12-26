@@ -8,6 +8,7 @@ import { holdProblems } from './order-holds.mjs';
 import { readText } from './read-text.mjs';
 import { profileRefusals } from './order-profile.mjs';
 import { refuse } from './make-util.mjs';
+import { decidedElsewhere } from './approve-remake.mjs';
 
 /** A command's module is loaded when the command is run: the owner's
  * signing waits for what signing needs and nothing else (the whole tool
@@ -45,7 +46,6 @@ const newConceptsCommand = from('./visual-flow-new-concepts.mjs',
 const floorReady = from('./visual-flow-council.mjs', 'floorReady');
 const legalCommand = from('./visual-flow-legal.mjs', 'legalCommand');
 const makeDispatch = from('./visual-flow-make.mjs', 'makeDispatch');
-const askSenior = from('./second-read.mjs', 'askSenior');
 const signoffCommand = from('./make-signoff.mjs', 'signoffCommand');
 const materialCommand = from('./visual-flow-material.mjs',
   'materialCommand');
@@ -62,10 +62,11 @@ const READS_SCREENS = new Set(['cards', 'cards-preview', 'cards-expand',
 const io = ({ read, write }) => ({ read, write });
 
 /** `make` and `signoff`: the agents make or a seat signs a document. */
-const make = (c) => {
+const make = async (c) => {
+  const { freshReadSeats } = await import('./second-read-wiring.mjs');
   const { read, write, needsOf, agents, root, refusals } = c.flow;
   const deps = { read, write, needsOf, agents, root, refusals,
-    secondRead: (ask) => askSenior(ask) };
+    ...freshReadSeats() };
   return c.cmd === 'signoff'
     ? signoffCommand(c.file, c.rec, c.opts, deps)
     : makeDispatch(c.cmd, c.file, c.rec, c.opts, deps);
@@ -151,6 +152,8 @@ export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
   }
+  const elsewhere = ['make', 'signoff'].includes(cmd) && decidedElsewhere(rec);
+  if (elsewhere) return refuse([`${cmd}: ${elsewhere}`]);
   if (READS_SCREENS.has(cmd)) await syncFiledScreens(file, io(flow));
   // 4zq: no paid step while the profile lacks what the order holds
   if (PAID.has(cmd)) {

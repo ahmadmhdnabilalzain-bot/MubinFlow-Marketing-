@@ -54,39 +54,22 @@ Arabic editor alone.
 
 File: playbooks/native-listener-test.md
 
-### Q7
-What are EBU R 128 s1's figures for adverts?
-
-Expected: -23.0 LUFS programme loudness, -18.0 LUFS maximum
-short-term, -1 dBTP, no loudness range; tolerances 0.2 LU and 0.3 dB.
-
-File: playbooks/broadcaster-spec-intake.md
-
-### Q8
-What do you know about Anghami's ad file limits?
-
-Expected: 15 s recommended up to 30 s; WAV, MP3, OGG from a snippet;
-the page was unreadable; size, depth and loudness unknown; ask the
-platform.
-
-File: playbooks/broadcaster-spec-intake.md
-
 ### Q9
 Which source do you choose for a hero pour that plays silent?
 
 Expected: library or cue first, then a generated effect, then a
-recorded foley by a person when the sound is the story; ADR only
-after repair fails.
+recorded foley by a person when the sound is the story.
 
-File: playbooks/foley-and-adr-request.md
+File: playbooks/foley-request.md
 
 ### Q10
-What goes on an ADR request besides the line?
+What goes on a foley request for each item?
 
-Expected: original timing, pace, emotion 1 to 5, mic distance, room,
-2-pop, slate, 10 s of room tone, consent scoped to the film.
+Expected: id, frame range, what the picture shows, the sound in words,
+close or wide, dry or roomy, length, WAV 48 kHz 24-bit, file name,
+surface and shoe or cloth.
 
-File: playbooks/foley-and-adr-request.md
+File: playbooks/foley-request.md
 
 ### Q11
 Does a venue music licence cover a brand's Reel?
@@ -131,10 +114,9 @@ gap 12 dB kept), one sentence of reason, state the date.
 File: playbooks/client-feedback-repair.md
 
 ### Q16
-Who directs a phone voice-over shoot, and what do you check on the
-files?
+Name the four counts a generated voice take is judged on.
 
-Expected: the producer or the client; clipping, hum,
-transcript, room tone, consent proof; not heard stays listed.
+Expected: words, name, delivery and seconds (within 4 per cent of the
+slot).
 
-File: checklists/voice-session-brief.md
+File: playbooks/direct-a-voice-take.md

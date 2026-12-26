@@ -23,8 +23,7 @@ line from this list; each reason maps to a scale of change.
 4. The mark carries a harm (a clash, a lawsuit, a cultural reading):
    replace, and plan the exit.
 5. Fashion, boredom or a new manager: advise against a redraw and
-   offer a variant; take the order if they still want it. An audit
-   alone is not a service we sell.
+   offer a variant; take the order if they still want it.
 
 ## Starting point: the audit
 

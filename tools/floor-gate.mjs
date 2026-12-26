@@ -16,8 +16,14 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--order order.json]  (its shared context goes to the judge, 4px)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
+import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { holdRuled, orderFileOf, underOrder }
+  from './lib/floor-hold.mjs';
+import { held } from './lib/talk-ruling.mjs';
+import { passes, unsettled, waits } from './lib/talk-state.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +52,8 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order',
+      '--words'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
@@ -96,7 +103,7 @@ async function referenceCapture(url, kind, cap, at) {
 }
 
 /** Writes the verdict and says what it is; exit code 3 unless it passed. */
-function finish(a, v) {
+export function finish(a, v) {
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
     + `${v.outcome}; ours ${v.oursOverall}; summaries `
@@ -108,7 +115,10 @@ function finish(a, v) {
   }
   for (const r of v.reskin) console.log(`  re-skin (${r.by}): ${r.url}: `
     + r.reason);
-  if (v.outcome !== 'pass') process.exitCode = 3;
+  if (v.talk && unsettled(v.talk)) console.log(
+    `  talk ${v.talk.id} is not settled: it holds the work`);
+  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (!passes(v)) process.exitCode = 3;
 }
 
 /** The floor verdict of one set of arguments (`parseArgs`), the one
@@ -144,34 +154,40 @@ export async function floorVerdict(a, d = {}) {
     const judge = d.judge ?? (async ({ task, files }) => {
       const r = await withUsage({ actions: ACTIONS,
         job: a.job, step: 'floor-gate',
-        role: 'creative-director' }, () => claudeAsk({ model: seat,
+        role: 'creative-director' }, () => claudeAsk({ channel: 'floor-judge',
+          model: seat,
         system, task, files }));
       // Every answer is filed beside the verdict, as the judge said it.
       fs.appendFileSync(`${a.out}.answers.txt`,
         `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     });
-    const deps = { shuffle: shuffler(a.seed === undefined ? undefined
-      : Number(a.seed)), now,
+    const deps = { talks: talkShelf(path.dirname(path.resolve(a.out))),
+      seats: judgeSeats({ job: a.job }),
+      shuffle: shuffler(a.seed === undefined ? undefined
+        : Number(a.seed)), now,
     capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(withContext(judge, a.context), seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
+      ...(a.words ? { words: a.words } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
-export async function main(argv) {
+export async function main(argv, d = {}) {
   const a = parseArgs(argv);
   if (a.order) {
     const { orderContext } = await import('./lib/order-context.mjs');
     a.context = orderContext(JSON.parse(
       fs.readFileSync(a.order, 'utf8')));
   }
-  finish(a, await floorVerdict(a));
+  const order = orderFileOf(a);
+  const v = await underOrder(order, () => floorVerdict(a, d));
+  finish(a, order ? { ...v, orderFile: order } : v);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

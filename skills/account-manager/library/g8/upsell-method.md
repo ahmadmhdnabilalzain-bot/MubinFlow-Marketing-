@@ -6,8 +6,7 @@ visit with a client below as a written message in the client's app or email.
 Verified: 2026-12-13
 
 Read when you plan growth inside an existing account. Expansion is
-earned by proof: raise it after results, not before. It extends the
-growth section of [the account plan](../../templates/account-plan.md).
+earned by proof: raise it after results, not before. 
 
 ## Method
 

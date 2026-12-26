@@ -1,20 +1,61 @@
 // The steps a consult calls for: the colleague's answer to each open
 // consult. Like the figures' steps, one task each, made when the
 // question was asked (by the tool host), run once, closed on the answer.
-import type { MarketingStep } from "@payroll/engine/marketing";
+import {
+  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
+  type MarketingStep,
+} from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingTalkTask } from "./talks-unclosed";
 
-/** The open consults of a client for a period, as steps for the
- * colleagues asked. */
+/** The talks not ended of a client, whatever period they began in, as steps
+ * of this one for the agents whose move they wait for: a move lost with
+ * its run is taken up again, and one whose run ended without it shows as
+ * stuck. An opener with another answer still out is not yet due. */
 export async function marketingConsultSteps(ops: MarketingStoreOps,
   client: string, period: string): Promise<MarketingStep[]> {
-  const l = await ops.list(client, "consult", (c) => c.state === "open");
+  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return [];
-  const tasks = await ops.list(client, "task", (t) => t.period === period
-    && t.artifact === "consult");
-  const mine = new Set(tasks.ok ? tasks.records.map((t) => t.record.id)
-    : []);
-  return l.records.filter((c) => mine.has(c.record.consultTask))
-    .map((c) => ({ kind: "start", artifact: "consult" as never,
-      version: 1, period, key: c.record.id, by: c.record.to }));
+  // whatever period it was asked in: a talk does not end with a month
+  const tasks = await ops.list(client, "task",
+    marketingTalkTask);
+  if (!tasks.ok) return [];
+  const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
+  const notDue = (c: (typeof l.records)[number]["record"]) =>
+    l.records.some(({ record: o }) => o.id !== c.id && o.state === "open"
+      && o.askerTask === c.askerTask && o.asker === c.asker);
+  // a task may carry several talks: one step for it
+  const steps = new Map<string, MarketingStep>();
+  for (const { record: c } of l.records) {
+    for (const who of marketingTalkWaits(c)) {
+      // the opener's turn waits while another of its talks is open
+      if (who === c.asker && c.state === "answered" && notDue(c)) continue;
+      const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);
+      if (task?.agent !== who) continue;
+      // an escalation's task has the id it was made with, told here
+      const step: MarketingStep & { task?: string } = { kind: "start",
+        artifact: task.artifact as never, version: task.version, period,
+        key: task.key ?? c.id, by: who,
+        ...(task.artifact === "escalation" ? { task: task.id } : {}) };
+      steps.set(task.id, step);
+    }
+  }
+  // a ruling to act on: the talk has ended, its maker's task has not
+  const owed = await ops.list(client, "consult", marketingTalkDue);
+  for (const { record: c } of owed.ok ? owed.records : []) {
+    const read = marketingTalkFiled(c);
+    const t = await ops.get(client, "task", read ? c.askerTask
+      : c.consultTask);
+    // the maker's is a task on a document, the asker's one of the talk
+    if (!t.ok || t.record.agent !== (read ? c.asker : c.to)
+      || (!read && t.record.artifact === "consult")
+      || ["done", "cancelled"].includes(t.record.state)) continue;
+    const step: MarketingStep & { task: string } = {
+      kind: t.record.step as "submit",
+      artifact: t.record.artifact as never, version: t.record.version,
+      period, by: t.record.agent as never, task: t.record.id,
+      ...(t.record.key === undefined ? {} : { key: t.record.key }) };
+    steps.set(t.record.id, step);
+  }
+  return [...steps.values()];
 }

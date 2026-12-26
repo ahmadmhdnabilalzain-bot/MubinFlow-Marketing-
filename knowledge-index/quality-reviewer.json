@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9d2c4d23b5",
+   "hash":"h14b0274559",
    "tags":[
-   "frameworks","playbooks","plan","attempt","examples","film",
-   "checklists","read"
+   "frameworks","playbooks","plan","attempt","examples","film","read",
+   "checklists"
   ],"sections":[
    [20,1,"Quality Reviewer"],
    [21,2,"Role in brief"],
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"d45015057b",
+   "hash":"hd45015057b",
    "tags":[
    "round","client","never","work","hours","price","terms","free"
   ],"sections":[
@@ -27,186 +27,184 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c302a7fd11",
+   "hash":"ha1137cc918",
    "tags":[
-   "supports","published","https","publisher","retrieved","tier","title",
-   "understanding"
+   "supports","published","retrieved","tier","https","publisher","title",
+   "content"
   ],"sections":[
    [1,1,"Sources"],
    [6,2,"S1"],
    [16,2,"S2"],
    [25,2,"S3"],
-   [34,2,"S4"],
-   [46,2,"S5"],
-   [55,2,"S6"],
-   [65,2,"S7"],
-   [74,2,"S8"],
-   [85,2,"S9"],
-   [94,2,"S10"],
-   [103,2,"S11"],
-   [113,2,"S12"],
-   [122,2,"S13"],
-   [131,2,"S14"],
-   [140,2,"S17"],
-   [149,2,"S18"],
-   [158,2,"S19"],
-   [167,2,"S20"],
-   [182,2,"S21"],
-   [193,2,"S22"],
-   [203,2,"S23"],
-   [212,2,"S24"],
-   [222,2,"S25"],
-   [231,2,"S26"],
-   [240,2,"S27"],
-   [249,2,"S28"],
-   [259,2,"S29"],
-   [269,2,"S30"],
-   [279,2,"S31"],
-   [288,2,"S32"],
-   [298,2,"S33"],
-   [307,2,"S34"],
-   [317,2,"S35"],
-   [327,2,"S36"],
-   [339,2,"S37"],
-   [349,2,"S38"],
-   [358,2,"S39"],
-   [368,2,"S40"],
-   [378,2,"S41"],
-   [388,2,"S42"],
-   [401,2,"S43"],
-   [413,2,"S44"],
-   [423,2,"S45"],
-   [433,2,"S46"],
-   [446,2,"S47"],
-   [457,2,"S48"],
-   [468,2,"S49"],
-   [478,2,"S50"],
-   [489,2,"S51"],
-   [500,2,"S52"],
-   [511,2,"S4001"],
-   [522,2,"S4002"],
-   [533,2,"S4003"],
-   [543,2,"S61"],
-   [554,2,"S62"],
-   [565,2,"S63"],
-   [575,2,"S64"],
-   [585,2,"S65"],
-   [597,2,"S6800"],
-   [610,2,"S6801"],
-   [620,2,"S6802"],
-   [630,2,"S6803"],
-   [639,2,"S6804"],
-   [649,2,"S6805"],
-   [659,2,"S6807"],
-   [670,2,"S6808"],
-   [680,2,"S6809"],
-   [690,2,"S6810"],
-   [699,2,"S6811"],
-   [708,2,"S6812"],
-   [717,2,"S6813"],
-   [727,2,"S6814"],
-   [737,2,"S6815"],
-   [747,2,"S6816"],
-   [756,2,"S6817"],
-   [766,2,"S6818"],
-   [775,2,"S6819"],
-   [784,2,"S6820"],
-   [794,2,"S6821"],
-   [803,2,"S6822"],
-   [812,2,"S6823"],
-   [821,2,"S6824"],
-   [831,2,"S6825"],
-   [841,2,"S6826"],
-   [850,2,"S6827"],
-   [860,2,"S6828"],
-   [870,2,"S6829"],
-   [880,2,"S7500"],
-   [891,2,"S7501"],
-   [902,2,"S7502"],
-   [913,2,"S7503"],
-   [924,2,"S7504"],
-   [935,2,"S7505"],
-   [945,2,"S7506"],
-   [956,2,"S7507"],
-   [967,2,"S7508"],
-   [977,2,"S7509"],
-   [987,2,"S13800"],
-   [999,2,"S13801"],
-   [1009,2,"S13802"],
-   [1019,2,"S13803"],
-   [1029,2,"S13804"],
-   [1038,2,"S13805"],
-   [1047,2,"S13806"],
-   [1057,2,"S13807"],
-   [1067,2,"S13808"],
-   [1076,2,"S13809"],
-   [1085,2,"S13810"],
-   [1095,2,"S13811"],
-   [1104,2,"S13812"],
-   [1114,2,"S13813"],
-   [1124,2,"S13814"],
-   [1135,2,"S13815"],
-   [1145,2,"S13816"],
-   [1156,2,"S15610"],
-   [1166,2,"S15611"],
-   [1175,2,"S15612"],
-   [1185,2,"S15613"],
-   [1195,2,"S15614"],
-   [1205,2,"S15615"],
-   [1215,2,"S15616"],
-   [1225,2,"S16310"],
-   [1240,2,"S16311"],
-   [1253,2,"S17110"],
-   [1265,2,"S18600"],
-   [1279,2,"S18601"],
-   [1290,2,"S18602"],
-   [1301,2,"S18603"],
-   [1311,2,"S18604"],
-   [1323,2,"S18605"],
-   [1333,2,"S18606"],
-   [1344,2,"S18607"],
-   [1353,2,"S18608"],
-   [1365,2,"S18609"],
-   [1377,2,"S18610"],
-   [1390,2,"S18611"],
-   [1402,2,"S18612"],
-   [1412,2,"S18613"],
-   [1424,2,"S18614"],
-   [1438,2,"S18615"],
-   [1448,2,"S18616"],
-   [1462,2,"S18617"],
-   [1473,2,"S18618"],
-   [1483,2,"S18619"],
-   [1499,2,"S18620"],
-   [1515,2,"S18621"],
-   [1527,2,"S18622"],
-   [1539,2,"S18623"],
-   [1551,2,"S18624"],
-   [1563,2,"S18625"],
-   [1578,2,"S21000"],
-   [1593,2,"S21001"],
-   [1607,2,"S21002"],
-   [1618,2,"S21003"],
-   [1630,2,"S21004"],
-   [1641,2,"S21005"],
-   [1652,2,"S21006"],
-   [1666,2,"S21007"],
-   [1675,2,"S36000"],
-   [1696,2,"S37700"],
-   [1708,2,"S39500"],
-   [1758,2,"S39501"],
-   [1777,2,"S40900"],
-   [1810,2,"S40901"],
-   [1829,2,"S40902"],
-   [1845,2,"S40903"],
-   [1857,2,"S40904"],
-   [1869,2,"S40905"],
-   [1880,2,"S40906"],
-   [1891,2,"S40907"]
+   [34,2,"S5"],
+   [43,2,"S6"],
+   [53,2,"S7"],
+   [62,2,"S8"],
+   [73,2,"S9"],
+   [82,2,"S10"],
+   [91,2,"S11"],
+   [101,2,"S12"],
+   [110,2,"S13"],
+   [119,2,"S14"],
+   [128,2,"S17"],
+   [137,2,"S18"],
+   [146,2,"S19"],
+   [155,2,"S20"],
+   [170,2,"S21"],
+   [181,2,"S22"],
+   [191,2,"S23"],
+   [200,2,"S24"],
+   [210,2,"S25"],
+   [219,2,"S26"],
+   [228,2,"S27"],
+   [237,2,"S28"],
+   [247,2,"S29"],
+   [257,2,"S30"],
+   [267,2,"S31"],
+   [276,2,"S32"],
+   [286,2,"S33"],
+   [295,2,"S34"],
+   [305,2,"S35"],
+   [315,2,"S36"],
+   [327,2,"S37"],
+   [337,2,"S38"],
+   [346,2,"S39"],
+   [356,2,"S40"],
+   [366,2,"S41"],
+   [376,2,"S42"],
+   [389,2,"S43"],
+   [401,2,"S44"],
+   [411,2,"S45"],
+   [421,2,"S46"],
+   [434,2,"S47"],
+   [445,2,"S48"],
+   [456,2,"S49"],
+   [466,2,"S50"],
+   [477,2,"S52"],
+   [488,2,"S4001"],
+   [499,2,"S4002"],
+   [510,2,"S4003"],
+   [520,2,"S61"],
+   [531,2,"S62"],
+   [542,2,"S63"],
+   [552,2,"S64"],
+   [562,2,"S65"],
+   [574,2,"S6800"],
+   [587,2,"S6801"],
+   [597,2,"S6802"],
+   [607,2,"S6803"],
+   [616,2,"S6804"],
+   [626,2,"S6805"],
+   [636,2,"S6807"],
+   [647,2,"S6808"],
+   [657,2,"S6809"],
+   [667,2,"S6810"],
+   [676,2,"S6811"],
+   [685,2,"S6812"],
+   [694,2,"S6813"],
+   [704,2,"S6814"],
+   [714,2,"S6815"],
+   [724,2,"S6816"],
+   [733,2,"S6817"],
+   [743,2,"S6818"],
+   [752,2,"S6819"],
+   [761,2,"S6820"],
+   [771,2,"S6821"],
+   [780,2,"S6822"],
+   [789,2,"S6823"],
+   [798,2,"S6824"],
+   [808,2,"S6825"],
+   [818,2,"S6826"],
+   [827,2,"S6827"],
+   [837,2,"S6828"],
+   [847,2,"S6829"],
+   [857,2,"S7500"],
+   [868,2,"S7501"],
+   [879,2,"S7502"],
+   [890,2,"S7503"],
+   [901,2,"S7504"],
+   [912,2,"S7505"],
+   [922,2,"S7506"],
+   [933,2,"S7507"],
+   [944,2,"S7508"],
+   [954,2,"S7509"],
+   [964,2,"S13800"],
+   [976,2,"S13801"],
+   [986,2,"S13802"],
+   [996,2,"S13803"],
+   [1006,2,"S13804"],
+   [1015,2,"S13805"],
+   [1024,2,"S13806"],
+   [1034,2,"S13807"],
+   [1044,2,"S13808"],
+   [1053,2,"S13809"],
+   [1062,2,"S13810"],
+   [1072,2,"S13811"],
+   [1081,2,"S13812"],
+   [1091,2,"S13813"],
+   [1101,2,"S13814"],
+   [1112,2,"S13815"],
+   [1122,2,"S13816"],
+   [1133,2,"S15610"],
+   [1143,2,"S15611"],
+   [1152,2,"S15612"],
+   [1162,2,"S15613"],
+   [1172,2,"S15614"],
+   [1182,2,"S15615"],
+   [1192,2,"S15616"],
+   [1202,2,"S16310"],
+   [1217,2,"S16311"],
+   [1230,2,"S17110"],
+   [1242,2,"S18600"],
+   [1256,2,"S18601"],
+   [1267,2,"S18602"],
+   [1278,2,"S18603"],
+   [1288,2,"S18604"],
+   [1300,2,"S18605"],
+   [1310,2,"S18606"],
+   [1321,2,"S18607"],
+   [1330,2,"S18608"],
+   [1342,2,"S18609"],
+   [1354,2,"S18610"],
+   [1367,2,"S18611"],
+   [1379,2,"S18612"],
+   [1389,2,"S18613"],
+   [1401,2,"S18614"],
+   [1415,2,"S18615"],
+   [1425,2,"S18616"],
+   [1439,2,"S18617"],
+   [1450,2,"S18618"],
+   [1460,2,"S18619"],
+   [1476,2,"S18620"],
+   [1492,2,"S18621"],
+   [1504,2,"S18622"],
+   [1516,2,"S18623"],
+   [1528,2,"S18624"],
+   [1540,2,"S18625"],
+   [1555,2,"S21000"],
+   [1570,2,"S21001"],
+   [1584,2,"S21002"],
+   [1595,2,"S21003"],
+   [1607,2,"S21004"],
+   [1618,2,"S21005"],
+   [1629,2,"S21006"],
+   [1643,2,"S21007"],
+   [1652,2,"S36000"],
+   [1673,2,"S37700"],
+   [1685,2,"S39500"],
+   [1735,2,"S39501"],
+   [1754,2,"S40900"],
+   [1787,2,"S40901"],
+   [1806,2,"S40902"],
+   [1822,2,"S40903"],
+   [1834,2,"S40904"],
+   [1846,2,"S40905"],
+   [1857,2,"S40906"],
+   [1868,2,"S40907"]
   ]},
   {"file":
    "tools.md",
-   "hash":"73780e7147",
+   "hash":"h73780e7147",
    "tags":[
    "check","file","host","film","gemini","read","page","viewer"
   ],"sections":[
@@ -222,7 +220,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"123099fc57",
+   "hash":"hdf643d97a9",
    "tags":[
    "judgment","dress","read","brand","pages","sheet","person",
    "compliance"
@@ -242,7 +240,7 @@
  {"dir":"checklists","files":[
   {"file":
    "attempt-acceptance.md",
-   "hash":"d09d260794",
+   "hash":"hd09d260794",
    "tags":[
    "checked","held","plan","viewer","voice","asset","attempt","clean"
   ],"sections":[
@@ -256,7 +254,7 @@
   ]},
   {"file":
    "blind-score-sheet.md",
-   "hash":"e0405e3057",
+   "hash":"he0405e3057",
    "tags":[
    "judge","rank","line","piece","order","sheet","part","score"
   ],"sections":[
@@ -270,16 +268,8 @@
    [57,2,"Failure modes"]
   ]},
   {"file":
-   "creator-piece.md",
-   "hash":"01f6a457dc",
-   "tags":[
-   "file","price","creator","piece","claim","release","check","creator's"
-  ],"sections":[
-   [1,1,"Checklist: a creator-led piece"]
-  ]},
-  {"file":
    "design-review.md",
-   "hash":"e7d1d64a5a",
+   "hash":"he7d1d64a5a",
    "tags":[
    "check","equals","every","arabic","export","item","order","none"
   ],"sections":[
@@ -291,7 +281,7 @@
   ]},
   {"file":
    "film-audit.md",
-   "hash":"9f61c43021",
+   "hash":"h9f61c43021",
    "tags":[
    "equals","file","captions","held","second","approved","checked",
    "export"
@@ -312,7 +302,7 @@
   ]},
   {"file":
    "final-listen.md",
-   "hash":"ae12bd6cac",
+   "hash":"hae12bd6cac",
    "tags":[
    "read-back","file","words","against","fault","matches","pass","script"
   ],"sections":[
@@ -324,7 +314,7 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"b5b37df1c5",
+   "hash":"hb5b37df1c5",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
@@ -337,7 +327,7 @@
   ]},
   {"file":
    "plan-review.md",
-   "hash":"d9ef6ac23d",
+   "hash":"hd9ef6ac23d",
    "tags":[
    "every","asset","plan","fails","item","pass","person","real"
   ],"sections":[
@@ -348,7 +338,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"c47b0080df",
+   "hash":"hc47b0080df",
    "tags":[
    "review","every","held","input","item","anything","attempt",
    "checklist"
@@ -357,7 +347,7 @@
   ]},
   {"file":
    "regulator-rows.md",
-   "hash":"b8e9c1b049",
+   "hash":"hb8e9c1b049",
    "tags":[
    "piece","approval","compliance","file","regulator","licence","rules",
    "number"
@@ -372,7 +362,7 @@
   ]},
   {"file":
    "set-consistency.md",
-   "hash":"0ace1356a0",
+   "hash":"h0ace1356a0",
    "tags":[
    "plan","carries","checks","client","dates","every","files","goes"
   ],"sections":[
@@ -380,7 +370,7 @@
   ]},
   {"file":
    "social-post-sheet.md",
-   "hash":"a7a1342996",
+   "hash":"ha7a1342996",
    "tags":[
    "line","post","first","size","check","evidence","film","labels"
   ],"sections":[
@@ -393,7 +383,7 @@
   ]},
   {"file":
    "website-sheet.md",
-   "hash":"48c3fb6d38",
+   "hash":"h48c3fb6d38",
    "tags":[
    "line","check","gates","page","pass","evidence","fail","score"
   ],"sections":[
@@ -409,7 +399,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"bb8efec1df",
+   "hash":"hbb8efec1df",
    "tags":[
    "caption","pass","arabic","clean","holds","opening","dbtp","export"
   ],"sections":[
@@ -427,7 +417,7 @@
   ]},
   {"file":
    "daleel-picture-attempt.md",
-   "hash":"61ac2e2959",
+   "hash":"h61ac2e2959",
    "tags":[
    "badge","pass","attempt","chest","picture","door","drawn","reference"
   ],"sections":[
@@ -444,7 +434,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"6e5a2fdd4b",
+   "hash":"h6e5a2fdd4b",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -462,7 +452,7 @@
   ]},
   {"file":
    "disclosure-record-picture.md",
-   "hash":"da52886b55",
+   "hash":"hda52886b55",
    "tags":[
    "page","post","generated","label","organic","record","account",
    "assumed"
@@ -481,7 +471,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"24c535ed05",
+   "hash":"h24c535ed05",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -499,7 +489,7 @@
   ]},
   {"file":
    "hayat-routes-review.md",
-   "hash":"dae574774d",
+   "hash":"hdae574774d",
    "tags":[
    "route","arabic","search","string","approved","letter","sheets",
    "squeezed"
@@ -514,7 +504,7 @@
   ]},
   {"file":
    "jazeel-plan-review.md",
-   "hash":"3db7922e0d",
+   "hash":"h3db7922e0d",
    "tags":[
    "pass","assets","label","stop","honey","plan","compliance","consent"
   ],"sections":[
@@ -532,7 +522,7 @@
   ]},
   {"file":
    "nakhla-reel-beats-field.md",
-   "hash":"8ff8daba76",
+   "hash":"h75ffba9338",
    "tags":[
    "pass","reel","against","d-08","equal","fail","ours","ratings"
   ],"sections":[
@@ -545,7 +535,7 @@
   ]},
   {"file":
    "qamar-site-verdict.md",
-   "hash":"e4a885a0fe",
+   "hash":"he4a885a0fe",
    "tags":[
    "against","arabic","designer","field","site","blind","level","checks"
   ],"sections":[
@@ -559,7 +549,7 @@
   ]},
   {"file":
    "rimal-logo-critique.md",
-   "hash":"ea171e143b",
+   "hash":"hea171e143b",
    "tags":[
    "beans","arabic","latin","logo","name","route","sheets","stroke"
   ],"sections":[
@@ -571,7 +561,7 @@
   ]},
   {"file":
    "rimal-plan-review.md",
-   "hash":"8b91db5f7d",
+   "hash":"h8b91db5f7d",
    "tags":[
    "names","pass","assets","return","fall-back","hands","total","fail"
   ],"sections":[
@@ -588,7 +578,7 @@
   ]},
   {"file":
    "rimal-shot-attempt.md",
-   "hash":"023a4dfe8c",
+   "hash":"h023a4dfe8c",
    "tags":[
    "pass","stream","accept","attempt","clip","note","light","range"
   ],"sections":[
@@ -605,7 +595,7 @@
   ]},
   {"file":
    "sahaab-design-review.md",
-   "hash":"2865058281",
+   "hash":"h2865058281",
    "tags":[
    "card","arabic","pass","story","sah-f3","approval","attempt","file"
   ],"sections":[
@@ -622,24 +612,8 @@
    [79,2,"Hand-off"]
   ]},
   {"file":
-   "wahat-cinema-review.md",
-   "hash":"fa57dd9b67",
-   "tags":[
-   "shots","film","owner","change","line","arabic","cinema","editor"
-  ],"sections":[
-   [1,1,"Example: Wahat Clinics, 45-second cinema film"],
-   [9,2,"Verdict: return"],
-   [19,2,"Fix list, by timecode and owner"],
-   [44,2,"Shot 7, the hero hand"],
-   [58,2,"The mix"],
-   [65,2,"The voice"],
-   [71,2,"The Arabic"],
-   [76,2,"The entry (held)"],
-   [82,2,"Quality line"]
-  ]},
-  {"file":
    "zahra-batch-under-deadline.md",
-   "hash":"a957d17d28",
+   "hash":"ha957d17d28",
    "tags":[
    "arabic","cards","stills","cent","code","groups","asset","critical"
   ],"sections":[
@@ -655,7 +629,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"e397eadf79",
+   "hash":"he397eadf79",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
@@ -673,7 +647,7 @@
   ]},
   {"file":
    "accessibility-rows.md",
-   "hash":"cf53c8a1c5",
+   "hash":"hcf53c8a1c5",
    "tags":[
    "text","fail","order","read","export","contrast","words","test"
   ],"sections":[
@@ -693,7 +667,7 @@
   ]},
   {"file":
    "arabic-edition-rows.md",
-   "hash":"82fd8f573b",
+   "hash":"h82fd8f573b",
    "tags":[
    "arabic","direction","icons","mirrored","reads","right","first","left"
   ],"sections":[
@@ -706,7 +680,7 @@
   ]},
   {"file":
    "arabic-letterforms.md",
-   "hash":"3610abe607",
+   "hash":"h3610abe607",
    "tags":[
    "lettering","arabic","joining","size","words","drawn","latin","dots"
   ],"sections":[
@@ -722,23 +696,8 @@
    [124,2,"Traps"]
   ]},
   {"file":
-   "award-entry-hold.md",
-   "hash":"ff44f84e9c",
-   "tags":[
-   "held","read","rule","until","film","case","entry","never"
-  ],"sections":[
-   [1,1,"Award entry: what is held until it is read"],
-   [8,2,"The rule"],
-   [18,2,"Rows to fill before an entry goes in"],
-   [52,2,"Reading the film for the jury"],
-   [65,2,"Output"],
-   [73,2,"Failure modes"],
-   [79,2,"Choosing"],
-   [93,2,"Traps"]
-  ]},
-  {"file":
    "blind-comparison.md",
-   "hash":"a8263ad22d",
+   "hash":"ha8263ad22d",
    "tags":[
    "judge","ours","piece","order","judged","rank","result","model"
   ],"sections":[
@@ -757,7 +716,7 @@
   ]},
   {"file":
    "brand-conformance.md",
-   "hash":"a6d88adc8b",
+   "hash":"ha6d88adc8b",
    "tags":[
    "brand","arabic","guideline","rule","logo","colour","export","checked"
   ],"sections":[
@@ -776,7 +735,7 @@
   ]},
   {"file":
    "critique-rubric.md",
-   "hash":"4ae5bd9774",
+   "hash":"h4071248cc7",
    "tags":[
    "levels","piece","logo","arabic","idea","library","cards","studied"
   ],"sections":[
@@ -787,7 +746,7 @@
    [74,3,"Websites and landing pages (websites/)"],
    [91,3,"Social posts and campaigns (social/)"],
    [108,3,"Business cards (cards/)"],
-   [121,3,"Profiles, brochures and reports (profiles/)"],
+   [121,3,"Presentations (profiles/ studies)"],
    [143,2,"How to give a level"],
    [157,2,"What each level means for the verdict"],
    [169,2,"Choosing"],
@@ -795,7 +754,7 @@
   ]},
   {"file":
    "evidence-and-sampling.md",
-   "hash":"08ae1c2692",
+   "hash":"h08ae1c2692",
    "tags":[
    "interval","share","accepts","kappa","units","count","asset","first"
   ],"sections":[
@@ -812,7 +771,7 @@
   ]},
   {"file":
    "expected-spend.md",
-   "hash":"ff2d3be9e3",
+   "hash":"hff2d3be9e3",
    "tags":[
    "assets","attempts","expected","plan","share","ceiling","redo","cost"
   ],"sections":[
@@ -828,7 +787,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"1c545661d0",
+   "hash":"h1c545661d0",
    "tags":[
    "cure","shows","major","code","shot","critical","faults","picture"
   ],"sections":[
@@ -845,7 +804,7 @@
   ]},
   {"file":
    "field-data-after-launch.md",
-   "hash":"b64f638832",
+   "hash":"hb64f638832",
    "tags":[
    "read","field","page","public","data","dataset","site","visitors"
   ],"sections":[
@@ -862,7 +821,7 @@
   ]},
   {"file":
    "independence.md",
-   "hash":"2a99990a2f",
+   "hash":"h2a99990a2f",
    "tags":[
    "review","record","same","maker","piece","fault","reviewer","verdict"
   ],"sections":[
@@ -879,7 +838,7 @@
   ]},
   {"file":
    "inspection-switching.md",
-   "hash":"acceb364d2",
+   "hash":"hacceb364d2",
    "tags":[
    "normal","lots","inspection","accepted","tightened","rejected",
    "reduced","limit"
@@ -892,7 +851,7 @@
   ]},
   {"file":
    "inspection-tables.md",
-   "hash":"30e8589608",
+   "hash":"h30e8589608",
    "tags":[
    "letters","plans","read","s37700","size","level","normal","inspection"
   ],"sections":[
@@ -907,7 +866,7 @@
   ]},
   {"file":
    "judge-calibration.md",
-   "hash":"f5630a031e",
+   "hash":"hf5630a031e",
    "tags":[
    "judge","scores","line","agreement","calibration","pass","swap","cent"
   ],"sections":[
@@ -924,7 +883,7 @@
   ]},
   {"file":
    "marks-through-the-chain.md",
-   "hash":"f64cf1d9d1",
+   "hash":"hf64cf1d9d1",
    "tags":[
    "credentials","label","read","marks","file","platform","visible",
    "export"
@@ -941,7 +900,7 @@
   ]},
   {"file":
    "named-moves.md",
-   "hash":"6f7888cc67",
+   "hash":"h6f7888cc67",
    "tags":[
    "moves","websites","logos","meaning","piece","place","social","bolder"
   ],"sections":[
@@ -960,7 +919,7 @@
   ]},
   {"file":
    "reading-the-viewer.md",
-   "hash":"c2f1f695a0",
+   "hash":"hc2f1f695a0",
    "tags":[
    "viewer","answer","questions","reading","measured","clean","motion",
    "problem"
@@ -978,7 +937,7 @@
   ]},
   {"file":
    "reference-sets.md",
-   "hash":"be5ad33d8a",
+   "hash":"hbe5ad33d8a",
    "tags":[
    "sector","piece","never","pieces","record","anchor","judge","date"
   ],"sections":[
@@ -996,30 +955,30 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"3c74a62f3c",
+   "hash":"h7e438c4483",
    "tags":[
    "checked","hold","client","once","colour","first","voice","arabic"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
-   [15,2,"social-piece"],
-   [21,2,"film"],
-   [33,2,"logo"],
-   [44,2,"brand-deck"],
-   [53,2,"business-kit"],
-   [62,2,"pictures"],
-   [71,2,"copy"],
-   [80,2,"proposal"],
-   [92,2,"plan"],
-   [105,2,"audit"],
-   [117,2,"change-set"],
-   [125,2,"report"],
-   [141,2,"reply"],
-   [151,2,"brief"]
+   [14,2,"social-piece"],
+   [20,2,"film"],
+   [32,2,"logo"],
+   [43,2,"brand-deck"],
+   [52,2,"business-kit"],
+   [61,2,"pictures"],
+   [70,2,"copy"],
+   [79,2,"proposal"],
+   [90,2,"plan"],
+   [102,2,"audit"],
+   [113,2,"change-set"],
+   [121,2,"report"],
+   [136,2,"reply"],
+   [146,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",
-   "hash":"54b673ba04",
+   "hash":"h54b673ba04",
    "tags":[
    "cent","sample","drawing","critical","fault","share","assets","groups"
   ],"sections":[
@@ -1038,7 +997,7 @@
   ]},
   {"file":
    "severity-and-the-budget.md",
-   "hash":"ac256d93e9",
+   "hash":"hac256d93e9",
    "tags":[
    "fault","second","range","attempt","accept","shot","three","cost"
   ],"sections":[
@@ -1053,7 +1012,7 @@
   ]},
   {"file":
    "the-bar-at-the-reviewers-desk.md",
-   "hash":"a0f3380e35",
+   "hash":"ha0f3380e35",
    "tags":[
    "fault","attempt","accepted","answer","piece","reference","viewer",
    "critical"
@@ -1070,7 +1029,7 @@
   ]},
   {"file":
    "the-critique.md",
-   "hash":"4f23fbfef5",
+   "hash":"h4f23fbfef5",
    "tags":[
    "piece","pass","check","level","read","first","idea","three"
   ],"sections":[
@@ -1088,7 +1047,7 @@
   ]},
   {"file":
    "voice-and-likeness-stop.md",
-   "hash":"296d478cdf",
+   "hash":"h296d478cdf",
    "tags":[
    "consent","voice","stop","file","person","like","name","record"
   ],"sections":[
@@ -1104,7 +1063,7 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"daf65c08ac",
+   "hash":"hdaf65c08ac",
    "tags":[
    "lines","page","score","fails","loaded","check","first","read"
   ],"sections":[
@@ -1123,7 +1082,7 @@
   ]},
   {"file":
    "words-on-screen-and-captions.md",
-   "hash":"221b09eaa7",
+   "hash":"h221b09eaa7",
    "tags":[
    "line","arabic","read","seconds","counting","holds","captions","words"
   ],"sections":[
@@ -1144,7 +1103,7 @@
  {"dir":"library/film-review","files":[
   {"file":
    "side-by-side-films.md",
-   "hash":"943ec92ae9",
+   "hash":"h943ec92ae9",
    "tags":[
    "film","page","reference","stills","round","claimed","critique",
    "frameworks"
@@ -1163,7 +1122,7 @@
  {"dir":"library/measured-qc","files":[
   {"file":
    "artefact-guide.md",
-   "hash":"3d202b6484",
+   "hash":"h19f88d8fe8",
    "tags":[
    "looks","test","banding","blocking","frame","here","judgment","edges"
   ],"sections":[
@@ -1185,22 +1144,22 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"34fa6b2f17",
+   "hash":"h9276ad3a73",
    "tags":[
-   "judgment","size","text","print","line","read","test","arabic"
+   "judgment","size","text","print","line","arabic","card","test"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
-   [99,2,"4. Print preflight, run from a PDF"],
-   [161,2,"Choosing"],
-   [172,2,"Traps"],
-   [180,2,"5. The glance test as a reviewer's row"]
+   [98,2,"4. Print preflight, run from a PDF"],
+   [157,2,"Choosing"],
+   [168,2,"Traps"],
+   [176,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",
-   "hash":"6fe0817e74",
+   "hash":"h6fe0817e74",
    "tags":[
    "measured","read","page","test","film","rules","vmaf","brief"
   ],"sections":[
@@ -1213,7 +1172,7 @@
   ]},
   {"file":
    "measured-qc-run.md",
-   "hash":"902d50c236",
+   "hash":"h902d50c236",
    "tags":[
    "file","film","pass","done","lines","against","held","steps"
   ],"sections":[
@@ -1227,7 +1186,7 @@
   ]},
   {"file":
    "measured-qc.md",
-   "hash":"2b0a807955",
+   "hash":"h2b0a807955",
    "tags":[
    "read","black","file","freeze","here","film","frame","clips"
   ],"sections":[
@@ -1244,7 +1203,7 @@
   ]},
   {"file":
    "qc-tools-register.md",
-   "hash":"0a8d56e87e",
+   "hash":"h0a8d56e87e",
    "tags":[
    "reads","here","tools","s18616","host","installed","paid","build"
   ],"sections":[
@@ -1257,7 +1216,7 @@
   ]},
   {"file":
    "timed-text-conformance.md",
-   "hash":"6c88d72a45",
+   "hash":"h6c88d72a45",
    "tags":[
    "line","file","cues","read","judgment","language","text","film"
   ],"sections":[
@@ -1271,7 +1230,7 @@
   ]},
   {"file":
    "video-metrics.md",
-   "hash":"5c4bda9d6f",
+   "hash":"h5c4bda9d6f",
    "tags":[
    "file","ssim","psnr","vmaf","here","frame","s6800","clip"
   ],"sections":[
@@ -1284,7 +1243,7 @@
   ]},
   {"file":
    "web-qa-run.md",
-   "hash":"681b8acb96",
+   "hash":"h681b8acb96",
    "tags":[
    "site","done","held","page","failing","field","steps","baseline"
   ],"sections":[
@@ -1296,7 +1255,7 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"8c23381b23",
+   "hash":"h8c23381b23",
    "tags":[
    "page","here","judgment","site","test","blocking","field","pass"
   ],"sections":[
@@ -1314,7 +1273,7 @@
  {"dir":"library/review-method","files":[
   {"file":
    "acceptance-sampling.md",
-   "hash":"045e7c5a0d",
+   "hash":"h045e7c5a0d",
    "tags":[
    "plans","cent","accepted","rules","sample","faulty","fault","read"
   ],"sections":[
@@ -1327,7 +1286,7 @@
   ]},
   {"file":
    "approach-fit.md",
-   "hash":"c32f698516",
+   "hash":"hc32f698516",
    "tags":[
    "plan","brief","alternatives","misfit","film","approach","rejected",
    "change"
@@ -1341,7 +1300,7 @@
   ]},
   {"file":
    "arabic-proof-rows.md",
-   "hash":"1c04ac7906",
+   "hash":"h1c04ac7906",
    "tags":[
    "line","mark","reads","spelling","arabic","word","fault","names"
   ],"sections":[
@@ -1356,7 +1315,7 @@
   ]},
   {"file":
    "back-translation-panel.md",
-   "hash":"5b2166c6f0",
+   "hash":"h5b2166c6f0",
    "tags":[
    "line","read","reader","back-translation","panel","source","arabic",
    "forward"
@@ -1371,7 +1330,7 @@
   ]},
   {"file":
    "brief-traceability.md",
-   "hash":"496e399184",
+   "hash":"h496e399184",
    "tags":[
    "brief","plan","line","matrix","every","answers","cost","read"
   ],"sections":[
@@ -1385,7 +1344,7 @@
   ]},
   {"file":
    "c2pa-validation.md",
-   "hash":"e2dfab1859",
+   "hash":"he2dfab1859",
    "tags":[
    "c2pa","assertion","failure","manifest","ocsp","action",
    "signingcredential","actions"
@@ -1401,7 +1360,7 @@
   ]},
   {"file":
    "claim-substantiation.md",
-   "hash":"87b977e64b",
+   "hash":"h87b977e64b",
    "tags":[
    "claim","compliance","evidence","price","grade","offers","record",
    "results"
@@ -1417,7 +1376,7 @@
   ]},
   {"file":
    "claims-and-provenance-run.md",
-   "hash":"588326cfd8",
+   "hash":"h588326cfd8",
    "tags":[
    "claims","platform","done","provenance","every","file","piece",
    "record"
@@ -1432,7 +1391,7 @@
   ]},
   {"file":
    "defect-root-cause.md",
-   "hash":"5f565cf629",
+   "hash":"h5f565cf629",
    "tags":[
    "cause","defect","check","causes","change","code","record","counts"
   ],"sections":[
@@ -1448,7 +1407,7 @@
   ]},
   {"file":
    "gulf-register-rubric.md",
-   "hash":"e0c5cc282a",
+   "hash":"he0c5cc282a",
    "tags":[
    "line","word","arabic","register","criterion","read","scored","reader"
   ],"sections":[
@@ -1462,7 +1421,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e495ac8ed3",
+   "hash":"he495ac8ed3",
    "tags":[
    "read","rows","claims","file","arabic","beside","check","method"
   ],"sections":[
@@ -1475,7 +1434,7 @@
   ]},
   {"file":
    "platform-policy-rows.md",
-   "hash":"6fe87a2d8e",
+   "hash":"hf04ef25a97",
    "tags":[
    "read","page","areas","policy","platform","compliance","content",
    "review"
@@ -1487,11 +1446,11 @@
    [86,2,"3. The method"],
    [123,2,"4. What to write down"],
    [130,2,"5. Choosing"],
-   [150,2,"6. Traps"]
+   [147,2,"6. Traps"]
   ]},
   {"file":
    "provenance-check.md",
-   "hash":"46f57272bb",
+   "hash":"hc27657b7ac",
    "tags":[
    "file","manifests","marks","read","claim","record","valid","found"
   ],"sections":[
@@ -1502,11 +1461,11 @@
    [67,2,"3. The method"],
    [105,2,"4. What to do with the result"],
    [126,2,"5. Choosing"],
-   [150,2,"6. Traps"]
+   [151,2,"6. Traps"]
   ]},
   {"file":
    "regression-review.md",
-   "hash":"32f0ba0961",
+   "hash":"h32f0ba0961",
    "tags":[
    "changes","change","diff","same","impact","list","pass","regression"
   ],"sections":[
@@ -1521,7 +1480,7 @@
   ]},
   {"file":
    "review-method-run.md",
-   "hash":"4a1756f455",
+   "hash":"h4a1756f455",
    "tags":[
    "done","plan","arabic","checks","brief","cause","every","fault"
   ],"sections":[
@@ -1535,7 +1494,7 @@
   ]},
   {"file":
    "test-case-design.md",
-   "hash":"59220e0dd6",
+   "hash":"h59220e0dd6",
    "tags":[
    "pairwise","test","case","faults","rule","inputs","lines","limit"
   ],"sections":[
@@ -1552,7 +1511,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-a-picture.md",
-   "hash":"fbf6a89c21",
+   "hash":"hfbf6a89c21",
    "tags":[
    "picture","attempts","accept","product","critical","fault","refused",
    "check"
@@ -1571,7 +1530,7 @@
   ]},
   {"file":
    "accept-a-shot.md",
-   "hash":"b6fe56e73f",
+   "hash":"hb6fe56e73f",
    "tags":[
    "clean","shot","range","accept","last","note","check","clip"
   ],"sections":[
@@ -1589,7 +1548,7 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"cb8ac67673",
+   "hash":"hcb8ac67673",
    "tags":[
    "voice","audio","test","read","track","blocked","match","route"
   ],"sections":[
@@ -1610,7 +1569,7 @@
   ]},
   {"file":
    "audit-finished-film.md",
-   "hash":"f3ec9a19a8",
+   "hash":"h32725b6d46",
    "tags":[
    "file","platform","film","flash","line","seconds","test","every"
   ],"sections":[
@@ -1630,7 +1589,7 @@
   ]},
   {"file":
    "beat-the-field-side-by-side.md",
-   "hash":"22f77a061f",
+   "hash":"h22f77a061f",
    "tags":[
    "piece","dimension","beat","rated","mark","type","same","every"
   ],"sections":[
@@ -1648,7 +1607,7 @@
   ]},
   {"file":
    "check-contact-points.md",
-   "hash":"8cf291c8a8",
+   "hash":"h59ca512cde",
    "tags":[
    "string","numbers","link","phone","test","contacting","export","sheet"
   ],"sections":[
@@ -1657,15 +1616,15 @@
    [9,2,"What the agent can and cannot do"],
    [18,2,"Inputs"],
    [24,2,"Steps"],
-   [61,2,"The contact test (automated)"],
-   [79,2,"Choosing"],
-   [93,2,"Decision points"],
-   [103,2,"Failure modes"],
-   [112,2,"Worked example"]
+   [60,2,"The contact test (automated)"],
+   [78,2,"Choosing"],
+   [92,2,"Decision points"],
+   [102,2,"Failure modes"],
+   [111,2,"Worked example"]
   ]},
   {"file":
    "critique-rendered-work.md",
-   "hash":"058241753a",
+   "hash":"h058241753a",
    "tags":[
    "level","piece","check","pass","moves","returns","done","critique"
   ],"sections":[
@@ -1683,7 +1642,7 @@
   ]},
   {"file":
    "first-attempt-share.md",
-   "hash":"a9e38640bf",
+   "hash":"ha9e38640bf",
    "tags":[
    "share","attempt","assets","counted","report","accepted","blank",
    "fault"
@@ -1702,7 +1661,7 @@
   ]},
   {"file":
    "hold-or-release.md",
-   "hash":"02b0fe028e",
+   "hash":"h02b0fe028e",
    "tags":[
    "hold","item","answered","pass","bleed","checked","cost","accept"
   ],"sections":[
@@ -1727,7 +1686,7 @@
   ]},
   {"file":
    "hook-and-journey.md",
-   "hash":"cfa0360730",
+   "hash":"hcfa0360730",
    "tags":[
    "film","seconds","hold","results","hook","opening","paid","promise"
   ],"sections":[
@@ -1743,9 +1702,9 @@
   ]},
   {"file":
    "label-the-piece.md",
-   "hash":"72e01d46d7",
+   "hash":"hb57979dbba",
    "tags":[
-   "piece","label","rule","platform","read","pages","record","every"
+   "piece","label","platform","rule","pages","read","record","every"
   ],"sections":[
    [1,1,"Label the piece"],
    [8,2,"Trigger"],
@@ -1757,12 +1716,12 @@
    [101,2,"Failure modes"],
    [111,2,"Effort"],
    [120,2,"Choosing"],
-   [134,2,"Traps"],
-   [141,2,"Platform rule pages read on 2026-12-14"]
+   [133,2,"Traps"],
+   [140,2,"Platform rule pages read on 2026-12-14"]
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"3e18fc861a",
+   "hash":"h3e18fc861a",
    "tags":[
    "film","arabic","page","read","check","stills","clipped","finding"
   ],"sections":[
@@ -1777,7 +1736,7 @@
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"ddc17940d4",
+   "hash":"hddc17940d4",
    "tags":[
    "page","checks","lines","done","pass","arabic","never","numbers"
   ],"sections":[
@@ -1790,26 +1749,8 @@
    [86,2,"Choosing"]
   ]},
   {"file":
-   "review-cinema-frames.md",
-   "hash":"8cee41b954",
-   "tags":[
-   "film","cinema","frame","line","read","shot","note","hand"
-  ],"sections":[
-   [1,1,"Playbook: review a film for the big screen, frame by fr…"],
-   [3,2,"Trigger"],
-   [11,2,"Inputs"],
-   [17,2,"Steps"],
-   [57,2,"Hands and small anatomy"],
-   [75,2,"Choosing"],
-   [88,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [102,2,"Output"],
-   [106,2,"Failure modes"],
-   [112,2,"Effort"]
-  ]},
-  {"file":
    "review-design-deliverable.md",
-   "hash":"c9ca6f83f8",
+   "hash":"hc9ca6f83f8",
    "tags":[
    "reads","check","exports","same","sizes","arabic","conditions","every"
   ],"sections":[
@@ -1830,7 +1771,7 @@
   ]},
   {"file":
    "review-generation-plan.md",
-   "hash":"be089a0973",
+   "hash":"hbe089a0973",
    "tags":[
    "plan","asset","money","return","expected","shot","check","done"
   ],"sections":[
@@ -1850,7 +1791,7 @@
   ]},
   {"file":
    "review-under-deadline.md",
-   "hash":"f2b56bbba1",
+   "hash":"hf2b56bbba1",
    "tags":[
    "group","asset","list","minutes","plan","hours","rank","booked"
   ],"sections":[
@@ -1869,7 +1810,7 @@
   ]},
   {"file":
    "run-a-blind-comparison.md",
-   "hash":"ad144b733f",
+   "hash":"had144b733f",
    "tags":[
    "judge","done","judges","result","piece","sheet","blind","calibration"
   ],"sections":[
@@ -1885,7 +1826,7 @@
   ]},
   {"file":
    "sample-in-bulk.md",
-   "hash":"c80a1e7955",
+   "hash":"hc80a1e7955",
    "tags":[
    "assets","sample","fault","cent","batch","critical","every","list"
   ],"sections":[
@@ -1905,7 +1846,7 @@
   ]},
   {"file":
    "search-for-look-alikes.md",
-   "hash":"9d1ce3a57e",
+   "hash":"h9d1ce3a57e",
    "tags":[
    "search","mark","near","copy","date","class","sources","words"
   ],"sections":[
@@ -1923,7 +1864,7 @@
   ]},
   {"file":
    "write-a-refusal.md",
-   "hash":"46a0f6f777",
+   "hash":"h46a0f6f777",
    "tags":[
    "attempt","change","fault","cause","fall-backs","refusal","shot",
    "maker"
@@ -1945,7 +1886,7 @@
  {"dir":"templates","files":[
   {"file":
    "disclosure-record.md",
-   "hash":"1c2c2b0d32",
+   "hash":"h62af09d4f6",
    "tags":[
    "record","date","read","client","page","version","file","line"
   ],"sections":[
@@ -1953,7 +1894,7 @@
   ]},
   {"file":
    "review-attempt.md",
-   "hash":"45f59cdbef",
+   "hash":"h45f59cdbef",
    "tags":[
    "asset","attempt","review","accept","inputs","line","verdict",
    "against"
@@ -1962,7 +1903,7 @@
   ]},
   {"file":
    "review-design-deliverable.md",
-   "hash":"7b50ca6eca",
+   "hash":"h7b50ca6eca",
    "tags":[
    "exports","review","against","none","pass","arabic","check","fail"
   ],"sections":[
@@ -1970,7 +1911,7 @@
   ]},
   {"file":
    "review-finished-film.md",
-   "hash":"0ae9f865b8",
+   "hash":"h0ae9f865b8",
    "tags":[
    "against","destinations","name","pass","result","review","sound",
    "approved"
@@ -1979,7 +1920,7 @@
   ]},
   {"file":
    "review-generation-plan.md",
-   "hash":"a7055a5b93",
+   "hash":"ha7055a5b93",
    "tags":[
    "assets","plan","rows","pass","return","review","fall-back","line"
   ],"sections":[

@@ -30,16 +30,13 @@ const FIXES = re("\\b(?:is|are|now|new|wrong|correct|update|moved|"
 const SEO = re("\\b(?:seo|geo|search engines?)\\b", "محركات البحث");
 const CAMPAIGN = re("\\b(?:campaigns?|schedul\\w*|ads?|advert\\w*)\\b",
   "حملة|حملات|جدولة|إعلان");
-const LATER = re("\\b(?:ugc|photograph\\w*|videograph\\w*)\\b",
-  "تصوير|فيديو");
-
 /** Which kind of change these words ask for. */
 function serviceOf(words: string): string | null {
   if (LOGO.test(words)) return "logo";
   if (SEO.test(words)) return "seo-geo";
   if (CAMPAIGN.test(words)) return "social-campaigns";
   if (SOCIAL.test(words)) return "social-content";
-  return LATER.test(words) ? "photography" : null;
+  return null;
 }
 
 export function classifyChange(words: string):
@@ -63,9 +60,6 @@ export const USE_PICK_SCREEN = {
 export const ANOTHER_SERVICE = {
   en: "That is a different service, with its own chat:",
   ar: "هذه خدمة مختلفة ولها محادثتها الخاصة:" } as const;
-export const COMING_LATER = {
-  en: "That service is coming later. We will tell you when it opens.",
-  ar: "هذه الخدمة قادمة لاحقًا، وسنخبرك عند إطلاقها." } as const;
 export const FACT_DONE = {
   en: "Noted. We put that right now; it does not use a round.",
   ar: "تم. نصحّح ذلك الآن ولا يُحسب جولة تعديل." } as const;

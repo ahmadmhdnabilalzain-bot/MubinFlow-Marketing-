@@ -27,8 +27,7 @@ here: the marketing strategy owns it.
 - Author: `client-onboarding`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: the intake record and the set-up, named in words;
-  `proposal-draft` v<n> only when the client came by a proposal
+- Built from: the intake record and the set-up, named in words
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>

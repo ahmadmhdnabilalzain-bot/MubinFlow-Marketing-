@@ -32,8 +32,7 @@ describe("a platform share under its own minimum never spends", () => {
 
 import { newOrder, tick, type SearchPorts } from "../src/search-order";
 
-const RULES = { seat: "performance-lead", escalateTo: "cto",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead", escalateTo: "cto" };
 const NOW = "2026-12-21T09:00:00.000Z";
 
 describe("a retried audit step does not repeat its findings", () => {

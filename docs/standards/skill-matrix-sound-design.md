@@ -40,7 +40,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 6 rows. Partly built: 10. Not built: 3. Rows: 19.
+Built: 4 rows. Partly built: 11. Not built: 3. Rows: 18.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
 passed, 7 skipped), the edit suite (81 passed, 2 skipped),
@@ -58,18 +58,16 @@ S10 and S11 were corrected. S13 to S19 are new.
   nicest demo, and records why and how it may be used.
 - Proof task: cast voices for a bank, a clinic and a snack brand from
   five candidates each; the panel ranks fit.
-- Measured by: the voice session brief and the panel's blind rank.
+- Measured by: the panel's blind rank.
 - Pass line: the panel ranks the choice first or second in 3 of 3
   brands; each choice has a written reason and a usage record.
   Reference: published brand voice and casting guides.
 - State: partly built
 - Taught in: playbooks/cast-a-brand-voice.md,
   frameworks/gulf-voice-shortlist.md,
-  frameworks/speech-models-and-settings.md,
-  checklists/voice-session-brief.md
+  frameworks/speech-models-and-settings.md
 - Backed by: skills/sound-design/playbooks/cast-a-brand-voice.md,
   skills/sound-design/frameworks/gulf-voice-shortlist.md,
-  skills/sound-design/checklists/voice-session-brief.md,
   packages/media-gen/src/eleven-voice.ts
 - Gap: the voices are listed; no blind ranking of a cast has been run.
   Under 4er a model reader would rank them; that needs the key.
@@ -123,24 +121,20 @@ S10 and S11 were corrected. S13 to S19 are new.
 
 - Mastery: every piece lands at its platform's loudness with true
   peak under the limit, measured, never judged by ear.
-- Proof task: mix five pieces for feed, story, TV and radio and run
-  the checks.
-- Measured by: the loudness tests and the audio profile checker.
+- Proof task: mix five pieces for feed and story and run the
+  checks.
+- Measured by: the loudness tests.
 - Pass line: every piece within 1 LU of target and under the true-peak
-  limit; a file off its profile is refused. Reference: the
-  delivery spec of each platform or station.
-- State: built
+  limit. Reference: the delivery spec of each platform.
+- State: partly built
 - Taught in: frameworks/levels-ducking-and-bands.md,
-  playbooks/broadcaster-spec-intake.md, playbooks/mix-the-piece.md
+   playbooks/mix-the-piece.md
 - Backed by: skills/sound-design/frameworks/levels-ducking-and-bands.md,
-  skills/sound-design/playbooks/broadcaster-spec-intake.md,
   packages/edit/src/loudnorm.ts,
-  packages/edit/tests/loudnorm.test.ts,
-  packages/delivery-profiles/src/audio-check.ts
-- Gap: none for the measured levels. Run on 2026-12-11: five pieces
-  (very quiet to very loud) at each of feed and story (-14), radio
-  (-16) and TV (-23 LUFS): 20 of 20 within 1 LU, true peak under -1.
-  The feed profile's own tolerance is 2 LU, wider than this line.
+  packages/edit/tests/loudnorm.test.ts
+- Gap: levels are measured; no profile checker refuses a file, it
+  left the code with the broadcast service (5di). Run on 2026-12-11:
+  feed and story pieces (-14 LUFS) were within 1 LU, true peak under -1.
 
 ### S05. The mix: ducking and bands
 
@@ -231,7 +225,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Pass line: every line fits its shot; the panel finds 0 lines that
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
-- Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-and-adr-request.md
+- Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-request.md
 - Backed by: skills/sound-design/playbooks/dub-an-arabic-film.md,
   skills/film-editor/frameworks/picture-side-of-a-dub.md,
   packages/media-gen/src/eleven-dub.ts
@@ -317,31 +311,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: none for the timing. Arabic pace is a word rate, not measured on
   a heard take.
 
-### S14. Radio and streaming spots
-
-- Mastery: a 30 second radio or streaming spot leaves in the form the
-  platform takes: file type, channels, sample rate, bit rate, length
-  and loudness, and a file off its row is refused.
-- Proof task: check a good Spotify file, a too-loud one, a mono one and
-  a UAE radio file.
-- Measured by: `checkAudioFile` in delivery-profiles.
-- Pass line: the good files pass; the loud and the mono files are
-  refused with the reason. Reference: the platform's published audio
-  ad specification.
-- State: built
-- Taught in: playbooks/radio-and-audio-spot.md,
-  playbooks/broadcaster-spec-intake.md
-- Backed by: skills/sound-design/playbooks/broadcaster-spec-intake.md,
-  packages/delivery-profiles/src/audio-check.ts,
-  packages/delivery-profiles/src/audio-data.ts,
-  packages/delivery-profiles/src/broadcast-data.ts,
-  packages/delivery-profiles/tests/market-check.test.ts
-- Gap: none for the checks. Run on 2026-12-11: Spotify good file passed,
-  a -7.3 LUFS file and a mono file were refused, the UAE radio file
-  passed. The UAE radio row says "confirm with the
-  platform"; no broadcaster page was read.
-
-### S15. Sound that must not go under an advertisement
+### S14. Sound that must not go under an advertisement
 
 - Mastery: no recitation, call to prayer, anthem or royal music is
   used to sell, and Ramadan sound is calm; the rule is named with its
@@ -360,7 +330,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: only the dialect rule is code (`dialectAllowed`, tested); no
   step reads a music choice for these cases. No claim of compliance.
 
-### S16. A client's sound identity
+### S15. A client's sound identity
 
 - Mastery: a sound logo and a sound palette (voice, tempo, key,
   effects) kept across a client's films, so each sounds like the last.
@@ -377,15 +347,15 @@ audio check with no person, the cost of sound, and cinema formats.
 - Gap: no store of a client's sound choices and no check that a new film
   used them. Size M.
 
-### S17. The audio check that runs with no person
+### S16. The audio check that runs with no person
 
 - Mastery: every spot is read back by speech-to-text against its
   script, measured for loudness and held to its profile before it
   leaves; Arabic wording goes to the Arabic gate (4me); a failure blocks.
-- Proof task: run the read-back, the loudness check, the profile check
+- Proof task: run the read-back, the loudness check
   and the Arabic gate (4me) on five spots.
-- Measured by: the stt, audio-check and Arabic gate (4me) tests.
-- Pass line: every check returns; a failed word, level or profile
+- Measured by: the stt, loudness and Arabic gate (4me) tests.
+- Pass line: every check returns; a failed word or level
   blocks delivery; the report says "checked by automated readers".
   Reference: `docs/standards/automated-review.md`.
 - State: partly built
@@ -393,12 +363,11 @@ audio check with no person, the cost of sound, and cinema formats.
   playbooks/native-listener-test.md
 - Backed by: skills/sound-design/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
-  packages/arabic-check,
-  packages/delivery-profiles/src/audio-check.ts
+  packages/arabic-check
 - Gap: the parts pass on recorded answers; nothing joins them into one
   blocking gate; the live reads wait for the key (4eg).
 
-### S18. The cost of sound before it is bought
+### S17. The cost of sound before it is bought
 
 - Mastery: voice, music, dubbing and transcription are priced from the
   dated table before the call, and no paid sound call is made without
@@ -419,7 +388,7 @@ audio check with no person, the cost of sound, and cinema formats.
   packages/media-gen/tests/first-shot.test.ts
 - Gap: none for the gate. Prices follow the pages read on their date.
 
-### S19. Sound for cinema and large screens
+### S18. Sound for cinema and large screens
 
 - Mastery: a spot for a cinema chain or a large outdoor screen keeps
   its dialogue clear in a loud room and in the format the venue takes.

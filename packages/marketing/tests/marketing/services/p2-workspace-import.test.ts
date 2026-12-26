@@ -44,7 +44,7 @@ async function rig(puts: Put[], agent = "web-developer") {
     agent: agent as never, task: run.task, step: run.step },
   opts: { workspace: host(puts) } };
   const put = async (client: string, ext: string, bytes: Uint8Array,
-    purpose: "media" | "customer-list" = "media") => {
+    purpose: "media" | "licence" = "media") => {
     const f = await r.ports.files.put(client, { purpose, bytes,
       extension: ext });
     if (!f.ok) throw new Error("fixture file not stored");
@@ -80,7 +80,7 @@ describe("site_workspace import", () => {
     async () => {
       const puts: Put[] = [];
       const { env, put } = await rig(puts);
-      const ref = await put(CLIENT, "json", PNG, "customer-list");
+      const ref = await put(CLIENT, "json", PNG, "licence");
       expect(said(ask(await call(env, ref, "a.json"))))
         .toMatch(/^action-refused: only a picture/);
       expect(puts).toEqual([]);
@@ -152,7 +152,7 @@ describe("site_workspace import of a frame set", () => {
     });
   it.each([
     ["another client's", "other-client-9", "media"],
-    ["a list, not art", CLIENT, "customer-list"],
+    ["a list, not art", CLIENT, "licence"],
   ] as const)("refuses a source that is %s", async (_n, who, purpose) => {
     const puts: Put[] = [];
     const { env, put } = await rig(puts);

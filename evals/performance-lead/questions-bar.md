@@ -219,12 +219,12 @@ Expected: None on our fees: the agency charges no VAT. The client's tax
 File: checklists/agency-vendor-contract.md
 
 ### Q27
-What are the SKAdNetwork conversion windows?
+How does one platform's count of a conversion differ from another's?
 
-Expected: Days 0 to 2, 3 to 7 and 8 to 35 from first launch, up to three
-  postbacks; the first arrives 24 to 48 hours after its window.
+Expected: One counts a lead form, another a purchase, a third a call; the
+  totals do not add.
 
-File: ../app-marketing/skan-adattributionkit.md (shared pack)
+File: frameworks/blended-vs-platform.md
 
 ### Q28
 What cap does a fully automated campaign start with, and when does it roll back?
@@ -242,7 +242,7 @@ What is Rimal's break-even ad cost of sale on a AED 62 bag, and the launch
 Expected: At most 34.9 per cent (lower with real fees); launch 5 to 10 points
   below.
 
-File: ../ecommerce/marketplace-advertising.md (shared pack)
+
 
 ### Q30
 How do you score a test idea and what runs first?
@@ -269,12 +269,3 @@ Expected: Licence number, health licence and credentials, review counts quoted
   certifications actually held; each needs an approver.
 
 File: frameworks/creative-lever.md
-
-### Q33
-What must an email-campaign report show, and why not opens?
-
-Expected: Revenue or qualified outcomes per recipient; opens are unreliable
-  where mail apps preload images (62 per cent of Rimal's opens are Apple
-  Mail).
-
-File: checklists/review-lifecycle.md

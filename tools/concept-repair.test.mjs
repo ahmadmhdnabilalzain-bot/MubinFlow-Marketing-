@@ -27,7 +27,7 @@ function scripted(answers) {
 test('the wire repairs an unreadable answer without redoing the pass',
   async () => {
     const d = scripted(['Here: {"concepts": [oops', FIVE, 'no json', FIVE]);
-    const r = await runWire(d, CTX, CFG);
+    const r = await runWire(d, CTX, CFG, { talks: [] });
     assert.equal(r.ok, true, JSON.stringify(r.faults));
     assert.equal(d.asked.length, 4);
     assert.match(d.asked[1].task, /\{"concepts": \[oops/);
@@ -39,7 +39,7 @@ test('the wire repairs an unreadable answer without redoing the pass',
 test('a repair that is still unreadable fails after that one repair',
   async () => {
     const d = scripted(['nothing', 'still nothing', FIVE]);
-    await assert.rejects(runWire(d, CTX, CFG), /JSON/);
+    await assert.rejects(runWire(d, CTX, CFG, { talks: [] }), /JSON/);
     assert.equal(d.asked.length, 2);
   });
 

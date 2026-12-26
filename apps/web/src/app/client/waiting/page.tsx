@@ -39,7 +39,8 @@ export default async function Waiting({ searchParams }: {
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const more = await moreWaiting(seat);
   const clear = !more.unread && !more.docs
-    && r.value.length + more.owed.length + more.steps.length === 0;
+    && r.value.length + more.owed.length + more.answers.length
+      + more.steps.length === 0;
   const card = async (a: Ask) => {
     if (a.type === "piece") return <Card key={a.action}>
       <Badge tone="warn">{t("piece")}</Badge>

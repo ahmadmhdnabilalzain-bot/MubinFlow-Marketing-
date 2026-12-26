@@ -16,6 +16,8 @@ import { claudeAsk } from './claude-ask.mjs';
 import { readOrRepair } from './concept-repair.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
+import { EDITOR, sayBy, takeEdit } from './concept-edit-talk.mjs';
+import { answerBar } from './concept-bar-talk.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['page-layout', 'headline-hook'];
@@ -91,7 +93,8 @@ export async function ask(deps, ctx, step, role, system, task, kind) {
   return withUsage({ actions: ACTIONS,
     job: ctx.job, step, role, service: 'website',
     root: deps.jobsRoot }, () => call({ model: MODEL, system, task,
-    ...(kind ? { step: kind } : {}) }));
+    ...(kind ? { step: kind, channel: 'concept-judge' }
+      : { work: 'website-concept' }) }));
 }
 
 /** The concepts in a pass's answer; throws when it holds none. */
@@ -101,10 +104,11 @@ function conceptsIn(reply) {
   return got;
 }
 
-/** One pass of the director's seat, its answer repaired if unreadable:
- * { dirs, costUsd }. */
-async function pass(deps, ctx, step, system, task) {
-  const call = (sys, t) => ask(deps, ctx, step, 'creative-director', sys, t);
+/** One pass of a seat (the director's, or the editor's), its answer
+ * repaired if unreadable: { dirs, costUsd }. */
+async function pass(deps, ctx, step, system, task,
+  role = 'creative-director') {
+  const call = (sys, t) => ask(deps, ctx, step, role, sys, t);
   const got = await readOrRepair(await call(system, task), conceptsIn,
     '{"concepts": [the five, each as written]}', call);
   return { dirs: got.value, costUsd: got.costUsd };
@@ -134,7 +138,7 @@ async function create(deps, ctx, reasons) {
 async function edit(deps, ctx, dirs, faults = []) {
   const rules = [...list(ctx.rules), ...faults];
   const r = await pass(deps, ctx, 'concept-edit', EDIT_SYSTEM,
-    editTask({ concepts: dirs, rules, facts: ctx.facts }));
+    editTask({ concepts: dirs, rules, facts: ctx.facts }), EDITOR);
   const got = r.dirs;
   const out = dirs.map((d, i) => {
     const e = got[i] ?? d;
@@ -165,34 +169,56 @@ async function bar(deps, ctx, dirs) {
   return { ...v, costUsd: (v.costUsd ?? 0) + f.costUsd };
 }
 
+/** The edit pass, its code faults fixed once, then the director's
+ * reading of what the editor changed: { dirs, faults, costUsd }. */
+async function edited(deps, ctx, made, file) {
+  let cost = 0;
+  const pay = (r) => { cost += r.costUsd; return r.dirs; };
+  const mend = async (more) => {
+    let dirs = pay(await edit(deps, ctx, made, more));
+    const faults = directionFaults(dirs);
+    if (faults.length) dirs = pay(await edit(deps, ctx, dirs, faults));
+    return dirs;
+  };
+  const first = await mend([]);
+  let faults = directionFaults(first);
+  if (faults.length) return { faults, costUsd: cost };
+  const dirs = await takeEdit(ctx.job, made, first, file,
+    editTools(deps, ctx, (words) => mend(words), (c) => { cost += c; }));
+  faults = directionFaults(dirs);
+  return { dirs, faults, costUsd: cost };
+}
+
+/** The two seats of the edit's talk. */
+export const editTools = (deps, ctx, redo, spent) => ({ redo,
+  say: sayBy(async (agent, system, task) => {
+    const r = await ask(deps, ctx, 'concept-edit-read', agent, system,
+      task, 'review');
+    spent(r.costUsd ?? 0);
+    return r;
+  }) });
+
 /** The whole of the wire: `{ ok, directions, narrow, rounds, costUsd }`
  * or `{ ok: false, faults }`. Round 1 is the first five; a lost bar
  * test sends the five back to the create pass once more (barRetries). */
-export async function runWire(deps, ctx, cfg = wireConfig()) {
+export async function runWire(deps, ctx, cfg, file) {
   const rounds = [];
-  let cost = 0; let reasons = null; let dirs = [];
+  let cost = 0; let reasons = null; let dirs = []; let v = null;
   for (let n = 0; n <= cfg.barRetries; n++) {
     const made = await create(deps, ctx, reasons);
     cost += made.costUsd;
     dirs = made.dirs;
     if (!ctx.directorLed) {
-      const e = await edit(deps, ctx, dirs);
+      const e = await edited(deps, ctx, dirs, file);
       cost += e.costUsd;
+      if (e.faults.length) return { ok: false, faults: e.faults };
       dirs = e.dirs;
-      let faults = directionFaults(dirs);
-      if (faults.length) {
-        const again = await edit(deps, ctx, dirs, faults);
-        cost += again.costUsd;
-        dirs = again.dirs;
-        faults = directionFaults(dirs);
-      }
-      if (faults.length) return { ok: false, faults };
     } else {
       const faults = directionFaults(dirs);
       if (faults.length) return { ok: false, faults };
     }
     // judgeBy owner (4xe, 4xl): no blind judge ranks the five
-    const v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
+    v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
       reasons: [], costUsd: 0 } : await bar(deps, ctx, dirs);
     cost += v.costUsd;
     const hand = dirs.map((d, i) => d.narrow === true ? i + 1 : 0)
@@ -204,6 +230,19 @@ export async function runWire(deps, ctx, cfg = wireConfig()) {
     reasons = JSON.stringify(v.reasons);
   }
   const last = rounds.at(-1);
+  // what the judge narrowed is answered by its maker before it holds
+  const judged = await answerBar(ctx, dirs, narrowOf(v), v, file,
+    async (role, model, system, task) => {
+      const r = await withUsage({ actions: ACTIONS, job: ctx.job, role,
+        step: 'concept-talk', service: 'website', root: deps.jobsRoot },
+      () => (deps.ask ?? claudeAsk)({ model, system, task, step: 'review',
+        channel: 'concept-bar' }));
+      cost += r.costUsd ?? 0;
+      return r;
+    });
+  last.narrow = [...new Set([...dirs.map((d, i) => d.narrow === true
+    ? i + 1 : 0).filter(Boolean), ...judged])].sort();
   return { ok: true, directions: dirs, narrow: last.narrow, rounds,
-    oursWins: last.oursWins, retried: rounds.length > 1, costUsd: cost };
+    oursWins: last.oursWins, retried: rounds.length > 1, costUsd: cost,
+    talks: file.talks };
 }

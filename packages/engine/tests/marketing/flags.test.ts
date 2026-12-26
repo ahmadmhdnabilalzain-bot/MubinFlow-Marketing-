@@ -142,11 +142,12 @@ describe("a regulated client's advert", () => {
 });
 
 describe("audiences, destinations, consent, settings", () => {
-  it("flags a list without consent, and a first use", () => {
+  it("flags any customer list, and a first use", () => {
     expect(ids(marketingFlagAudience({ source: "customer-list" })))
       .toHaveLength(2);
     expect(ids(marketingFlagAudience({ source: "customer-list",
-      usedBefore: true, consentOnRecord: true }))).toEqual([]);
+      usedBefore: true, consentOnRecord: true }))).toEqual(
+      ["use-customer-list-without-consent"]);
     expect(ids(marketingFlagAudience({ source: "targeting" }))).toEqual([]);
   });
   it("flags a new destination only", () => {

@@ -26,14 +26,17 @@ import {
 } from "./floor-match";
 import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
-import { marketingToldCut } from "./told-cut";
+import {
+  MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
+  marketingJudgeWords, type MarketingJudgeTalkDeps,
+} from "./talks-n-judge";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
 export type MarketingFloorCapture = {
   files: MarketingFloorFile[]; notes?: string[];
   measures?: { lcpMs: number | null; loadMs: number | null } | null };
-export type MarketingFloorJudgeDeps = {
+export type MarketingFloorJudgeDeps = MarketingJudgeTalkDeps & {
   /** A live capture of a floor site (desktop and phone, and a film). */
   capture: (url: string) => Promise<MarketingFloorCapture>;
   /** The judge seat: one call, metered by the caller. */
@@ -44,6 +47,8 @@ export type MarketingFloorJudgeDeps = {
   now: () => string;
 };
 export type MarketingFloorJudgeInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   job: string; kind: "pictures" | "page"; subject: string; round: number;
   /** The business's sector, in a floor sector's name or its own words. */
   sector: string; ours: MarketingFloorCapture;
@@ -53,6 +58,8 @@ export type MarketingFloorJudgeInput = {
   /** The concept ours is the picture of (LEDGER 4qh): the judge says
    * whether ours matches it; a point not met sends ours back. */
   concept?: string;
+  /** The agent who made ours; a page's is the web developer. */
+  maker?: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -87,7 +94,7 @@ async function captureThree(d: MarketingFloorJudgeDeps, sector: string) {
     try { return { s, e: { who: s.url, cap: await d.capture(s.url) } }; }
     catch (e) {
       notes.push(`${s.url} was not captured and was replaced: ${String(
-        (e as Error).message).split("\n")[0]!.slice(0, 160)}`);
+        (e as Error).message).split("\n")[0]!}`);
       return null;
     }
   };
@@ -133,7 +140,7 @@ const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
   + "null where there is none. ";
 
 const ABSENT = "Where you give null for a point, add to that candidate's "
-  + 'object "absent": {"<point>": "a short reason that what the point '
+  + 'object "absent": {"<point>": "why, in full: what the point '
   + 'scores is not in the piece, e.g. no words in the picture"}; a null '
   + "with no reason is refused. Layout and colour are never null, and "
   + `a candidate has at most ${MARKETING_FLOOR_ABSENT_MAX} nulls. `;
@@ -179,7 +186,7 @@ function marketingFloorGuidelineAsk(order: Entry[],
   return [`Then, for candidate ${at} only, say whether each guideline is `
     + "met, judging only what you see and the measures given. Add to the "
     + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
-    + 'false, "note": "one short reason"}, ...} for every id:',
+    + 'false, "note": "why, in full"}, ...} for every id:',
   ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
 }
 
@@ -253,7 +260,7 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
   for (const c of nulls) {
     const why = given[c];
     if (typeof why === "string" && why.trim() !== "") {
-      out[c] = marketingToldCut(why.trim(), 200);
+      out[c] = why.trim();
     } else bad.push(`null for ${c} with no reason that it is absent `
       + `(add "absent": {"${c}": "<reason>"})`);
   }
@@ -281,17 +288,24 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
     absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
       still), marks: marketingFloorMarks(t, want),
     reskin: marketingFloorReskins(t, floorSites(order)),
-    matches: marketingFloorMatches(t, asked) });
+    matches: marketingFloorMatches(t, asked), said: said(t) });
   const r = await d.judge({ task, files });
   try { return { ...read(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
       + "answer broke the shape asked for: "
-      + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
-      + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
+      + `${String((e as Error).message)}\nYOUR ANSWER:\n`
+      + `${r.text}\nAnswer again with the whole `
       + "corrected JSON object, nothing else." });
     return { ...read(again.text), r: { ...again,
       costUsd: r.costUsd + again.costUsd } };
   }
+}
+
+/** The judge's words; a reply without them is asked for again. */
+function said(t: string): string {
+  const w = marketingJudgeWords(t);
+  if (w === null) throw new Error("floor judge: no words");
+  return w ?? undefined;
 }
 
 /** Judges ours beside three floor sites and returns the verdict. */
@@ -304,10 +318,12 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     ...caps]);
   const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
-  const { j, marks, reskin, absent, r, matches } = await askAndRead(d,
-    order, marketingFloorTask(order, i.kind, want, marketingStandardsFor(
-      still ? "concept" : "page", undefined, true,
-      marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
+  const id = marketingFloorTalkId("floor", i.job, i.kind, i.subject);
+  const { j, marks, reskin, absent, r, matches, said: words } =
+    await askAndRead(d, order, [marketingFloorTask(order, i.kind, want,
+      marketingStandardsFor(still ? "concept" : "page", undefined, true,
+        marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
+    MARKETING_JUDGE_WORDS].join("\n"),
     want, still, (i.concept ?? "") !== "");
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
@@ -327,6 +343,19 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     originality: original(s.url) }));
   const c = marketingFloorCompare(ours, floor.map((f) => f.scores),
     { ours: original("ours"), floor: floor.map((f) => f.originality) });
+  const at = d.now();
+  const outcome = marketingFloorOutcome(c.falls, i.round,
+    marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
+      .length, reskin.length);
+  const talk = await marketingFloorTalk(d, {
+    id, words, made: i.words,
+    maker: i.maker ?? (i.kind === "page" ? "web-developer"
+      : "graphic-designer"), version: `round ${i.round}`, at,
+    open: outcome === "pass" ? null : [...c.falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`),
+    ...marks.filter((g) => !g.met).map((g) => `guideline ${g.id} not met`),
+    ...matches.filter((x) => !x.met).map(() => "a concept point not met"),
+    ...reskin.map(() => "a re-skin of a floor site")].join("; ") });
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
@@ -335,9 +364,7 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
       original("ours"), floor, ...c,
     ...(Object.keys(absent).length > 0 ? { absent } : {}),
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
-    outcome: marketingFloorOutcome(c.falls, i.round,
-      marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
-        .length, reskin.length), at: d.now(),
+    outcome, at, ...(talk ? { talk } : {}),
     ...(matches.length > 0 ? { matches } : {}) });
 }
 
@@ -355,7 +382,7 @@ export function marketingFloorMarks(answer: string,
       throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
     }
     const note = typeof x.note === "string"
-      ? marketingToldCut(x.note.trim(), 300) : "";
+      ? x.note.trim() : "";
     return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
   });
 }

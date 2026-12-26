@@ -159,7 +159,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
-    { config: d.config,
+    { config: d.config, folder: dir && { dir, job },
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
     if (tooYoung) throw tooYoung;
     // the made picture is looked at for age too (not a test's stand-in)
@@ -177,8 +177,12 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   }
 }
 
-const failed = (e) => ({ ok: false, why: String(e?.message ?? e),
-  ...(e?.underAge ? { underAge: true } : {}) });
+/** Why no picture came. A held run is thrown on: no stand-in covers it. */
+const failed = (e) => {
+  if (e?.held) throw e;
+  return { ok: false, why: String(e?.message ?? e),
+    ...(e?.underAge ? { underAge: true } : {}) };
+};
 
 async function adultPicture({ job, dir, d, bytes }) {
   const { ageOf } = await import('./people-verdict.mjs');

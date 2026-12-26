@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"25739a725c",
+   "hash":"habb0d3ec9f",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -15,9 +15,9 @@
   ]},
   {"file":
    "access-decision.md",
-   "hash":"355bc10bce",
+   "hash":"hf60a244dd5",
    "tags":[
-   "search","training","bots","robots","blocking","allow","user","brief"
+   "search","training","bots","robots","blocking","allow","user","rule"
   ],"sections":[
    [1,1,"The access decision"],
    [6,2,"The rule of three questions"],
@@ -28,13 +28,13 @@
    [79,2,"Vendor settings read 2026-12-14"],
    [101,2,"Advanced methods"],
    [118,2,"More Choosing"],
-   [130,2,"More traps"],
-   [138,2,"Failure modes"],
-   [146,2,"Output"]
+   [127,2,"More traps"],
+   [135,2,"Failure modes"],
+   [143,2,"Output"]
   ]},
   {"file":
    "ai-agent-readiness.md",
-   "hash":"2cb4e5edde",
+   "hash":"h2cb4e5edde",
    "tags":[
    "agents","protocols","checkout","site","booking","google","forms",
    "verified"
@@ -50,7 +50,7 @@
   ]},
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"f07c5bf121",
+   "hash":"hf07c5bf121",
    "tags":[
    "arabic","page","language","english","facts","names","answers","brief"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "arabic-prompt-sets.md",
-   "hash":"71ab12d42e",
+   "hash":"h71ab12d42e",
    "tags":[
    "arabic","forms","prompt","answer","pages","colloquial","english",
    "intent"
@@ -86,7 +86,7 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"e3e43a5cfe",
+   "hash":"he3e43a5cfe",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -102,7 +102,7 @@
   ]},
   {"file":
    "crawlers-and-access.md",
-   "hash":"af60b89bd4",
+   "hash":"haf60b89bd4",
    "tags":[
    "search","robots","training","page","user","allow","disallowing",
    "google"
@@ -119,7 +119,7 @@
   ]},
   {"file":
    "entity-and-brand-signals.md",
-   "hash":"88f12ecd45",
+   "hash":"h88f12ecd45",
    "tags":[
    "name","s12202","google","brand","profile","facts","licence","markup"
   ],"sections":[
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "evidence-table.md",
-   "hash":"4e92976f4b",
+   "hash":"h4e92976f4b",
    "tags":[
    "firm","claims","google","hype","unproven","search","test","pages"
   ],"sections":[
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "geo-decision-test.md",
-   "hash":"2d44f5aa52",
+   "hash":"h2d44f5aa52",
    "tags":[
    "questions","verdicts","prompt","invest","pilot","search","test",
    "answer"
@@ -163,7 +163,7 @@
   ]},
   {"file":
    "how-ai-search-works.md",
-   "hash":"ac56f692ba",
+   "hash":"hac56f692ba",
    "tags":[
    "search","answer","pages","google","s12201","chatgpt","read",
    "training"
@@ -178,47 +178,42 @@
   ]},
   {"file":
    "measurement.md",
-   "hash":"1cb583b50a",
+   "hash":"h02961dc917",
    "tags":[
-   "page","reports","search","prompt","shows","citations","judgment",
+   "reports","page","search","prompt","shows","citations","judgment",
    "queries"
   ],"sections":[
    [1,1,"Measuring AI visibility"],
    [6,2,"First-party data"],
    [28,2,"Referral traffic in analytics"],
-   [54,2,"The prompt set"],
-   [67,2,"Arabic and English are reported apart"],
-   [81,2,"Reading the Search Console AI data"],
-   [103,2,"Choosing"],
-   [120,2,"The audit sheet and the readiness score"],
-   [132,2,"What tools can and cannot show"],
-   [140,2,"Report format"],
-   [148,2,"Failure modes"]
+   [53,2,"The prompt set"],
+   [66,2,"Arabic and English are reported apart"],
+   [80,2,"Reading the Search Console AI data"],
+   [102,2,"Choosing"],
+   [119,2,"The audit sheet and the readiness score"],
+   [131,2,"What tools can and cannot show"],
+   [139,2,"Report format"],
+   [147,2,"Failure modes"]
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"de638ee5b9",
+   "hash":"ha2d2846192",
    "tags":[
-   "page","campaign","client","answers","budget","conversion","listed",
-   "overviews"
+   "answers","overviews","google","mode","organic","compliance","inside",
+   "page"
   ],"sections":[
    [1,1,"Paid placements in AI answers"],
    [8,2,"The one-line position"],
-   [18,2,"ChatGPT ads"],
-   [76,2,"Google: ads in AI Overviews and AI Mode"],
-   [96,2,"Bing and Copilot"],
-   [109,2,"Decision rules [judgment]"],
-   [127,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
-   [152,2,"Advanced methods"],
-   [169,2,"More Choosing"],
-   [181,2,"Measurement"],
-   [196,2,"Compliance pointer"],
-   [209,2,"Failure modes"],
-   [220,2,"Choosing"]
+   [13,2,"Google: ads in AI Overviews and AI Mode"],
+   [33,2,"Decision rules [judgment]"],
+   [43,2,"Measurement"],
+   [51,2,"Compliance pointer"],
+   [64,2,"Failure modes"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "products.md",
-   "hash":"996d6d56c5",
+   "hash":"h996d6d56c5",
    "tags":[
    "searches","site","products","google","page","arabic","assistants",
    "bing"
@@ -234,7 +229,7 @@
   ]},
   {"file":
    "shopping-and-local.md",
-   "hash":"b8accd0134",
+   "hash":"hb8accd0134",
    "tags":[
    "business","feeds","product","listings","local","page","google",
    "merchant"
@@ -250,7 +245,7 @@
   ]},
   {"file":
    "signposts.md",
-   "hash":"49b40758bb",
+   "hash":"h49b40758bb",
    "tags":[
    "sitemaps","search","google","data","file","page","llms","read"
   ],"sections":[
@@ -266,9 +261,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"49ac4b45f3",
+   "hash":"he6a9e486d5",
    "tags":[
-   "supports","published","google","https","tiers","title","publisher",
+   "supports","google","search","published","https","title","publisher",
    "retrieved"
   ],"sections":[
    [1,1,"Sources"],
@@ -308,92 +303,84 @@
    [303,2,"S39"],
    [312,2,"S40"],
    [321,2,"S41"],
-   [330,2,"S42"],
-   [339,2,"S43"],
-   [348,2,"S45"],
-   [357,2,"S46"],
-   [366,2,"S47"],
-   [375,2,"S48"],
-   [384,2,"S49"],
-   [393,2,"S51"],
-   [402,2,"S8900"],
-   [411,2,"S8901"],
-   [421,2,"S8902"],
-   [430,2,"S8903"],
-   [440,2,"S12200"],
-   [451,2,"S12201"],
-   [463,2,"S12202"],
-   [474,2,"S12203"],
-   [484,2,"S12204"],
-   [495,2,"S12205"],
-   [507,2,"S12206"],
-   [516,2,"S12211"],
-   [527,2,"S12212"],
-   [538,2,"S12213"],
-   [549,2,"S14050"],
-   [561,2,"S14051"],
-   [572,2,"S14052"],
-   [582,2,"S14053"],
-   [593,2,"S14054"],
-   [604,2,"S14055"],
-   [616,2,"S14056"],
-   [629,2,"S14057"],
-   [641,2,"S14058"],
-   [651,2,"S14059"],
-   [662,2,"S14060"],
-   [673,2,"S14061"],
-   [685,2,"S14062"],
-   [696,2,"S17000"],
-   [707,2,"S17001"],
-   [717,2,"S17002"],
-   [727,2,"S17003"],
-   [738,2,"S17004"],
-   [750,2,"S17005"],
-   [760,2,"S17006"],
-   [770,2,"S17007"],
-   [780,2,"S17008"],
-   [791,2,"S17009"],
-   [803,2,"S17010"],
-   [813,2,"S17011"],
-   [822,2,"S17012"],
-   [834,2,"S17013"],
-   [844,2,"S17014"],
-   [856,2,"S17015"],
-   [867,2,"S17016"],
-   [877,2,"S17017"],
-   [888,2,"S17018"],
-   [899,2,"S17019"],
-   [910,2,"S17020"],
-   [921,2,"S17021"],
-   [931,2,"S17022"],
-   [941,2,"S17047"],
-   [953,2,"S17048"],
-   [963,2,"S17055"]
+   [330,2,"S49"],
+   [339,2,"S51"],
+   [348,2,"S8901"],
+   [358,2,"S8902"],
+   [367,2,"S8903"],
+   [377,2,"S12200"],
+   [388,2,"S12201"],
+   [400,2,"S12202"],
+   [411,2,"S12203"],
+   [421,2,"S12204"],
+   [432,2,"S12205"],
+   [444,2,"S12206"],
+   [453,2,"S12211"],
+   [464,2,"S12212"],
+   [475,2,"S12213"],
+   [486,2,"S14050"],
+   [498,2,"S14051"],
+   [509,2,"S14052"],
+   [519,2,"S14053"],
+   [530,2,"S14054"],
+   [541,2,"S14055"],
+   [553,2,"S14056"],
+   [566,2,"S14057"],
+   [578,2,"S14058"],
+   [588,2,"S14059"],
+   [599,2,"S14060"],
+   [610,2,"S14061"],
+   [622,2,"S14062"],
+   [633,2,"S17000"],
+   [644,2,"S17001"],
+   [654,2,"S17002"],
+   [664,2,"S17003"],
+   [675,2,"S17004"],
+   [687,2,"S17005"],
+   [697,2,"S17006"],
+   [707,2,"S17007"],
+   [717,2,"S17008"],
+   [728,2,"S17009"],
+   [740,2,"S17010"],
+   [750,2,"S17011"],
+   [759,2,"S17012"],
+   [771,2,"S17013"],
+   [781,2,"S17014"],
+   [793,2,"S17015"],
+   [804,2,"S17016"],
+   [814,2,"S17017"],
+   [825,2,"S17018"],
+   [836,2,"S17019"],
+   [847,2,"S17020"],
+   [858,2,"S17021"],
+   [868,2,"S17022"],
+   [878,2,"S17047"],
+   [890,2,"S17048"]
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"55fa9c5c38",
+   "hash":"hf4b4d304bc",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
   ],"sections":[
    [1,1,"Earning third-party citations"],
-   [6,2,"Evidence base"],
-   [18,2,"Method"],
-   [42,2,"Choosing"],
-   [58,2,"Roundups and comparison posts"],
-   [79,2,"Link and mention rules read from Google, 2026-12-14"],
-   [97,2,"Advanced methods"],
-   [116,2,"More Choosing"],
-   [128,2,"More traps"],
-   [135,2,"Rules"],
-   [144,2,"Failure modes"]
+   [7,2,"Evidence base"],
+   [19,2,"Method"],
+   [43,2,"Choosing"],
+   [59,2,"Roundups and comparison posts"],
+   [80,2,"Link and mention rules read from Google, 2026-12-14"],
+   [98,2,"Advanced methods"],
+   [117,2,"More Choosing"],
+   [129,2,"More traps"],
+   [136,2,"Rules"],
+   [145,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"6c56da2872",
+   "hash":"h6c56da2872",
    "tags":[
    "facts","page","access","search","check","steps","test","arabic"
   ],"sections":[
@@ -412,7 +399,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"5c11a82603",
+   "hash":"h8dddc7a768",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[
@@ -431,7 +418,7 @@
   ]},
   {"file":
    "snippet-format-test.md",
-   "hash":"bae3f36ad1",
+   "hash":"hbae3f36ad1",
    "tags":[
    "page","snippet","queries","list","arabic","control","language",
    "brief"
@@ -446,7 +433,7 @@
   ]},
   {"file":
    "wrong-facts.md",
-   "hash":"0ae508ecc7",
+   "hash":"h0ae508ecc7",
    "tags":[
    "pages","source","facts","tool","correct","product","removals",
    "search"

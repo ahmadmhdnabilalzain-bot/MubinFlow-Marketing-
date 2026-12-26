@@ -33,8 +33,8 @@ from the Creative Director, `content-calendar`, `community-rules`.
    LEDGER 4a), which is then a standing release for the posts in it
    (level 1 and up). A post outside it needs its own release by the
    client.
-6. Permits and disclosures verified before release: creator permit
-   reference, paid-partnership label planned, promotion permit where a
+6. Permits and disclosures verified before release: paid-partnership label
+   planned, promotion permit where a
    giveaway or offer runs.
 
 ## Standing releases
@@ -107,7 +107,7 @@ Ten minutes per post; one hour a month for the standing releases.
 
 ## Platform steps that sit inside the chain (read 2026-12-14)
 
-- A creator or partner post: the brand's approval of the first paid
+- A partner post: the brand's approval of the first paid
   partnership tag is a platform step, separate from client approval of
   the content [S15005]; the chain records both, with times.
 - A realistic generated element: the label step is on the sign-off checklist
@@ -128,7 +128,6 @@ Time-stamped versions end the usual dispute about "what was approved".
 - Calling sign-off, approval and release the same thing.
 - Approval of a caption that was later edited.
 - A standing release used outside its limits.
-- A platform step (tag approval) left to the creator alone.
 - A banked item released after the news changed.
 
 ## Choosing (additional)
@@ -136,4 +135,3 @@ Time-stamped versions end the usual dispute about "what was approved".
 - A regulated claim: the client's expert approves the exact words.
   Not the account manager.
 - A reactive post: the fast lane with its limits. Not an ad hoc yes.
-- A creator post: both content approval and tag approval. Not one.

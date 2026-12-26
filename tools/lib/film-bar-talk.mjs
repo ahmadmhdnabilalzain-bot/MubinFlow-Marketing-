@@ -1,0 +1,143 @@
+// The judge's talk about a film that fails the bar (channel film-bar). The
+// judge's "no" goes whole, line by line, to the maker, who answers in their
+// own words by changing the film (film-remake.mjs); the judge reads the new
+// one. After a ruling the maker works once more on all of it and the judge
+// confirms the changed film. Code writes no one's word, and no ruling lifts
+// the bar.
+import { heldError } from './held-row.mjs';
+import { TAKES, tellHeld } from './people-takes.mjs';
+import { EDITOR, remade, takesOf } from './film-remake.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
+import { ruledText } from './talk-state.mjs';
+import { fileWork } from './ruling-case.mjs';
+import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
+
+export const OPENER = 'creative-director';
+
+const linesOf = (record, bar) => bar.aspects.map(({ id }) => ({ id,
+  ...record.aspects?.[id] })).filter((a) => a.pass !== true)
+  .map((a) => `- ${a.id}: ${a.seen ?? ''}`).join('\n');
+
+/** The film held, with one row that shows all of it. */
+function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
+  open) {
+  const takes = shots.map((s) => `${s.id} ${takesOf(dir, id, s.id)} of `
+    + `${TAKES} takes`).join(', ');
+  const unmet = fault() || open || 'the ruling is not confirmed by both';
+  const why = [held(unmet).message, ruling && `ruled: ${ruling}`,
+    `changed: ${JSON.stringify(record.recut)}`, takes].filter(Boolean)
+    .join('; ');
+  return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER));
+}
+
+/** One go of the makers at `points`: their words, and `what` they changed
+ * where they changed something. */
+async function work(a, points) {
+  const { record, dir, id, d, save } = a;
+  // with nobody to mend it, the film is held in the judge's own lines
+  if (!d.barSay) throw a.held(a.fault());
+  const shots = a.shots.map((s) => ({ ...s,
+    takes: takesOf(dir, id, s.id) }));
+  const change = await remade({ points, shots, recut: record.recut,
+    say: d.barSay });
+  if (!change.recut) return change;
+  record.recut = change.recut;
+  a.changed = true;
+  await save();
+  return change;
+}
+
+const orderText = (points, ruling) => `${points}\nthe manager ruled, and `
+  + `the ruling is final: ${ruling}`;
+
+// the ruling as it now is, the manager's later answers in it
+const rulingOf = (t) => (t ? ruledText(t) || undefined : undefined);
+
+/** The maker's one go on the ruling, then the judge's word on the film. */
+function onRuling(a) {
+  return Object.assign(async (order, t) => {
+    const { record, bar, d, save } = a;
+    if (!record.recut.ruled) {
+      const change = await work(a, orderText(linesOf(record, bar), order));
+      if (!change.recut) return { nothing: true };
+      record.recut.ruled = change.words;
+      await save();
+      return LATER;
+    }
+    if (a.fault()) return { nothing: true };
+    const ok = await askerCheck(t, (task) => d.barSay(OPENER, 'confirm',
+      task), { ruling: order, film: record.aspects }, save);
+    return ok ? { words: record.recut.ruled } : { nothing: true };
+  }, { counted: true });
+}
+
+function spec(a, talkId) {
+  const { record, bar, d, save } = a;
+  const film = record.film.slice(0, 12);
+  return { id: talkId, channel: 'film-bar', opener: OPENER,
+    answerer: EDITOR,
+    // the question and the hand-over are facts, nobody's speech
+    event: 'answerer', about: `film ${film} compared with the bar`,
+    handed: `film ${film}`, save,
+    material: () => fileWork(`film ${film}`, a.out),
+    read: async () => {
+      // the judge reads the film the makers changed, not this one again
+      if (a.changed) return LATER;
+      const settled = !a.fault();
+      const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
+      const words = settled
+        ? all.map((x) => x?.seen).filter(Boolean).join('; ')
+        : linesOf(record, bar);
+      return words ? { settled, words } : LATER;
+    },
+    again: async (points) => {
+      const change = await work(a, points);
+      const event = change.recut ? `Changed: ${change.what.join(', ')}`
+        : 'Nothing was changed.';
+      return { event, ...(change.words && { words: change.words }) };
+    },
+    ...bossTalk(async (...said) => {
+      if (!d.barSay) throw a.held('this host has no seat to rule the talk');
+      return d.barSay(...said);
+    }),
+    act: onRuling(a) };
+}
+
+/** Runs the talk on this film. Returns { remake } where the makers changed
+ * something to assemble, or { hold } with the error that holds the film. */
+export async function barTalk(a) {
+  const { record, fault, save } = a;
+  const last = record.talks.at(-1);
+  // a ruling that let the work stand asks no rework of the talk itself:
+  // the maker still has their one go, outside it
+  const over = last?.state === 'confirmed' && last.ruler
+    && last.stands !== false;
+  const talk = over ? last : await settle(record.talks,
+    spec(a, nextTalkId(record.talks, 'film-bar')));
+  if (a.changed) return { remake: true };
+  const ruling = rulingOf(talk);
+  // a ruled talk one side never confirmed holds the film, whatever it ruled
+  if (ruling && talk.state !== 'confirmed') {
+    return { hold: holdRow(a, ruling, talkProblems([talk])[0]) };
+  }
+  if (ruling && talk.stands !== false) {
+    if (fault() && !record.recut.ruled) {
+      const change = await work(a, orderText(linesOf(record, a.bar),
+        ruling));
+      if (change.recut) {
+        record.recut.ruled = change.words;
+        await save();
+        return { remake: true };
+      }
+    } else if (!fault() && record.recut.ruled && !await askerCheck(talk,
+      (task) => a.d.barSay(OPENER, 'confirm', task),
+      { ruling, film: record.aspects }, save)) {
+      return { hold: holdRow(a, ruling) };
+    }
+  }
+  const unsure = ruling && talk.stands === false && !talk.acted;
+  // a talk left open holds as well, ruled or not
+  const open = talkProblems([talk])[0];
+  return fault() || unsure || open
+    ? { hold: holdRow(a, ruling, open) } : {};
+}

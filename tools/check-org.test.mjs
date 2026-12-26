@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const CLI = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   'check-org.mjs');
 const agent = (id, reportsTo, manages) => ({ id, reportsTo, manages });
+import { checkApprovals } from './lib/approvals.mjs';
+
 const ORG = {
   agents: [agent('boss', null, ['worker']), agent('worker', 'boss', [])],
   stages: [{ id: 'onboarding' }], supportStages: [{ id: 'planning' }],
@@ -50,16 +52,13 @@ const POLICY = {
 };
 const SERVICES = { services: ['always', 'organic-social', 'paid',
   'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
-  'email-and-messaging', 'conversion', 'website', 'agency-only',
-  'logo-identity', 'standalone'].map(
-  (id) => ({ id, available: id !== 'agency-only',
+  'website', 'logo-identity'].map(
+  (id) => ({ id, available: id !== 'search-keywords',
     ...(id === 'always' ? { artifacts: ['plan'] }
       : { artifacts: [], partOf: 'always' }) })),
-  routes: ['marketing', 'website', 'logo', 'profile', 'content', 'ugc',
-    'scheduling', 'campaigns', 'all-in-one',
-    'all-in-one-plus-rework'].map((id) => ({
+  routes: ['marketing', 'website', 'logo'].map((id) => ({
     id, name: id, available: false, pendingLead: 'boss', rounds: 1,
-    services: id === 'marketing' ? ['always'] : ['always', 'standalone'],
+    services: id === 'marketing' ? ['always'] : ['always', 'website'],
     skips: [], conditional: [], roles: { producers: {}, signers: {} } })) };
 const doc = { artifact: 'plan', when: 'always' };
 const shot = (o = {}) => ({ person: 'client', verb: 'release',
@@ -89,7 +88,6 @@ const PRODUCT = {
       after: 'terms', starts: 'after-charge', refund: 'none' }),
     concepts: shot({ verb: 'confirm' }),
     handover: shot({ actions: ['launch'] }),
-    status: { person: 'client', gesture: 'Read.', shows: ['plan'] },
   } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
@@ -107,7 +105,7 @@ function approvalsFor(arts, org) {
     matters[a.signOff].artifacts.push(a.id);
   }
   const up = (id) => org.agents.find((g) => g.id === id)?.reportsTo ?? null;
-  return { maxReturns: 2, maxConsults: 2, matters,
+  return { matters,
     escalation: Object.fromEntries(Object.keys(matters)
       .map((k) => [k, up(k)])),
     noApproval: arts.filter((a) => !a.signOff).map((a) => a.id) };
@@ -179,6 +177,14 @@ test('unknown producer fails', () => {
 
 test('unknown signOff fails', () => {
   fails((s) => { s.arts[0].signOff = 'ghost'; }, 'signOff: "ghost"');
+});
+
+test('5dg: approvals may hold no cap or second number of rounds', () => {
+  const none = { matters: {} };
+  assert.deepEqual(checkApprovals(none, [], { agents: [] }), []);
+  const two = checkApprovals({ ...none, maxReturns: 2, maxConsults: 2 },
+    [], { agents: [] });
+  assert.equal(two.length, 2, two.join());
 });
 
 test('null signOff passes', () => {

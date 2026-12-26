@@ -43,17 +43,23 @@ describe("search follows the chosen languages", () => {
   });
   it("the report's figures are in the chosen languages only", () => {
     expect(figuresText(noFacts(), ["en"])).not.toMatch(ARABIC);
-    expect(figuresText(noFacts(), ["ar"])).toMatch(ARABIC);
-    expect(figuresText(noFacts(), ["ar"])).not.toMatch(/Search Console is/);
+    for (const impressions of [0, 40]) {
+      const ar = figuresText({ ...noFacts(), searchConsole: {
+        state: "read", from: "2026-12-01", to: "2026-12-07", clicks: 0,
+        impressions, position: 3 } }, ["ar"]);
+      expect(ar).toMatch(ARABIC);
+      expect(ar).not.toMatch(/Search Console is|in any search/);
+    }
   });
   it("an order with no language answer stops and says why", async () => {
     const o = newOrder("S-1", "c1", SITE, false, BRIEF);
     o.done = ["brief", "readback", "payment"]; o.paid = true;
     const ports = { audit: async () => [f("title-missing")],
+      seen: async (_o: unknown, work: string) =>
+        ({ brief: "b", client: "c", work }),
       approve: async () => { throw new Error("not reached"); },
       store: async () => {} } as SearchPorts;
-    await tick(o, ports, "2026-12-24",
-      { seat: "performance-lead", escalateTo: "x", maxReturns: 1 });
+    await tick(o, ports, "2026-12-24", { seat: "performance-lead" });
     expect(o.log.join()).toMatch(/no language answer/);
     expect(o.set).toBeUndefined();
   });

@@ -118,7 +118,7 @@ own villa with a staff member.
 ## What the sources add, read 14 Dec 2026
 
 - The ICC code requires truthful, honest ads, and its 2024 edition
-  addresses influencer marketing, AI, environmental claims and children
+  addresses AI, environmental claims and children
   [S84]. Meta's ad standards and Google's misrepresentation policy
   both set rules against misleading ads [S13410][S13411]; read the
   page of the day before a composite or generated picture runs.

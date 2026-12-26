@@ -46,7 +46,8 @@ writeCap(job, 100);
 const ctx = (role, step) => ({ job: "INT-cache", step, role,
   service: "logo-and-identity" });
 const ask = (role, step, task) => withUsage(ctx(role, step), () =>
-  claudeAsk({ model: "claude-sonnet-5-6", system: "You answer.", task }));
+  claudeAsk({ model: "claude-sonnet-5-6", system: "You answer.", task,
+    work: "draft" }));
 const read = (n) => JSON.parse(fs.readFileSync(path.join(seen,
   `${n}.json`), "utf8"));
 

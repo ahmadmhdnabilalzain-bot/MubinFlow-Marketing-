@@ -21,16 +21,39 @@ const COLLECTION = "client-message";
 /** The second reader of a mail that states a sum: whether a sum in it
  * is given as our price is a question of meaning (5ca). */
 export type MarketingMailReader = (i: { mail: string;
-  figures: string[] }) => Promise<{ ok: boolean; reason: string }>;
+  figures: string[]; job: string; role: string; service: string }) =>
+  Promise<{ ok: boolean; reason: string }>;
 let reader: MarketingMailReader | undefined;
 export const marketingUseMailReader = (r: MarketingMailReader
   | undefined): void => { reader = r; };
 
-async function refusedSum(texts: string[]): Promise<string | undefined> {
+// the service a mail is about, by how its key begins
+const SERVICE: [RegExp, string][] = [[/^google-ads\//, "paid-search"],
+  [/^ads/, "paid-social"], [/^search\//, "search-optimisation"],
+  [/^logo\//, "logo-identity"],
+  [/^(schedule|social|comment|pacing)\//, "organic-social"]];
+
+/** The metered number, seat and service a mail's read runs under; the
+ * number is the client's mail job, and without one nothing is read. */
+function meterOf(m: { client: string; key: string }) {
+  const name = m.client.toLowerCase().replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (!name) {
+    throw new Error(`the mail "${m.key}" has no job number: not sent`);
+  }
+  return { job: `INT-mail-${name}`, role: "account-manager",
+    // a key that names no service runs under one that needs no order
+    // file, which a mail does not have
+    service: SERVICE.find(([re]) => re.test(m.key))?.[1]
+      ?? "organic-social" };
+}
+
+async function refusedSum(m: { client: string; key: string },
+  texts: string[]): Promise<string | undefined> {
   for (const mail of texts) {
     const figures = marketingStatedSums(mail);
     if (!reader || figures.length === 0) continue;
-    const v = await reader({ mail, figures });
+    const v = await reader({ mail, figures, ...meterOf(m) });
     if (!v.ok) return v.reason || "the reader gave no reason";
   }
   return undefined;
@@ -61,14 +84,15 @@ export function plainProblems(whole: string): string[] {
 
 // Where a message is read by the owner-terms gate: the scheduling and
 // campaigns services post for the client, so their mail keeps 4gl aside.
+// The social order's mail is the scheduling service's: its package
+// includes scheduling (4ul).
 const mailPlace = (m: { key: string }): string =>
-  /^schedule\//.test(m.key) ? "mail:scheduling"
+  /^(schedule|social)\//.test(m.key) ? "mail:scheduling"
     : /^campaign/.test(m.key) ? "mail:campaigns" : "mail";
 
-/** Queues a message once per key; false when it was queued already. */
-export async function queueClientMessage(
-  e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
-    ClientMessage, "queued">): Promise<boolean> {
+/** Why a message may not be sent, thrown; nothing is queued. */
+export async function checkClientMessage(m: Omit<ClientMessage, "queued">):
+  Promise<void> {
   const bad = [...plainProblems(m.en), ...plainProblems(m.ar)];
   if (bad.length > 0) {
     throw new Error(`client message not plain (${bad.join(", ")})`);
@@ -79,12 +103,19 @@ export async function queueClientMessage(
   if (terms.length > 0) {
     throw new Error(`client message breaks an owner term: ${terms[0]}`);
   }
-  const key = `${m.client}/${m.key}`;
-  if (await e.records.get(COLLECTION, key) !== undefined) return false;
-  const ours = await refusedSum([m.en, m.ar]);
+  const ours = await refusedSum(m, [m.en, m.ar]);
   if (ours !== undefined) {
     throw new Error(`client message breaks an owner term: 5ca ${ours}`);
   }
+}
+
+/** Queues a message once per key; false when it was queued already. */
+export async function queueClientMessage(
+  e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
+    ClientMessage, "queued">): Promise<boolean> {
+  const key = `${m.client}/${m.key}`;
+  if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
   const owner = await ownerOf(e.host.ports, m.client);
   if (owner !== undefined) {

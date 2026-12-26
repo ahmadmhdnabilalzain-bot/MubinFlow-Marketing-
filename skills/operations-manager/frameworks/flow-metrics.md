@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06
 
-Use when you have a task log with timestamps and need numbers for an
-`ops-review`. Do not use on fewer than 10 finished items: report the
+Use when you have a task log with timestamps and need numbers for a monthly
+operations figures. Do not use on fewer than 10 finished items: report the
 raw items instead and say the sample is too small.
 
 ## The log you need

@@ -167,7 +167,7 @@ describe("publish: film, document, article", () => {
 });
 
 describe("publish: what is refused, and why", () => {
-  it.each(["story", "interactive", "shoppable", "customer-content"])(
+  it.each(["story", "interactive", "shoppable"])(
     "%s is not offered", async (kind) => {
       const { r, publish } = await ready();
       const n = r.seen.length;

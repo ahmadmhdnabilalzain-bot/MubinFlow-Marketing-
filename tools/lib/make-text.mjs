@@ -80,7 +80,7 @@ const WORDS = {
   'read-review': 'Review the business read under review in the shared '
     + 'material against the signed intake. Your final message starts '
     + 'with `VERDICT: approved` or `VERDICT: changes-asked`, then your '
-    + 'reasons in a few lines. Ask for changes when the read has no '
+    + 'reasons in full. Ask for changes when the read has no '
     + '`Ambition:` section or frames the client as small, modest or '
     + 'limited (4rb). Approve only when each field rests on the '
     + 'intake or says `Not known:`, the buyer is not guessed from the '
@@ -143,6 +143,16 @@ export function intakeRecordOf(order, at) {
   return { client: order.client, files: [], socialLinks: [],
     ...(url ? { website: url } : {}),
     notesData: clean(notesOf(order)), submittedAt: at };
+}
+
+/** What a signer or reviewer is told of its own open points, to close
+ * in its own words. */
+export function ownOf(envelope, by) {
+  const own = (envelope.ledger ?? [])
+    .filter((p) => p.state === 'open' && p.by === by)
+    .map((p) => `${p.id}: ${p.text}`);
+  return own.length === 0 ? undefined : { openItems: [], back: {
+    status: envelope.status, by: [], notes: [], own } };
 }
 
 /** What the maker of a returned document is told (as the orchestrator

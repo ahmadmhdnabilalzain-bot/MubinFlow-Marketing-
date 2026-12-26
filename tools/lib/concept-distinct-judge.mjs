@@ -72,7 +72,8 @@ const SHAPE = '{"difference": n, "reason": "one short line"}';
 
 /** One pair rated; an unreadable answer is repaired, not asked again. */
 async function ratePair(ask, a, b, swap) {
-  const call = (system, task) => ask({ model: JUDGE_MODEL, system, task });
+  const call = (system, task) => ask({ channel: 'concept-judge',
+    model: JUDGE_MODEL, system, task });
   const got = await readOrRepair(await call(JUDGE_SYSTEM,
     pairTask(a, b, swap)), parseDifference, SHAPE, call);
   return { a: a.id, b: b.id, cost: got.costUsd, ...got.value };

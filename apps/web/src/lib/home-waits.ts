@@ -39,7 +39,7 @@ export function dueSteps(rows: readonly { id: string }[],
   return [...out.values()];
 }
 
-export type BannerKind = "several" | "pay" | "docs" | "one" | "step"
+export type BannerKind = "several" | "pay" | "answers" | "docs" | "one" | "step"
   | "closed" | "ask" | "waiting-us" | "clear";
 
 /** Which banner the home shows. Questions have their own tile: they
@@ -47,12 +47,15 @@ export type BannerKind = "several" | "pay" | "docs" | "one" | "step"
 export function bannerOf(f: { pay: number; asks: number;
   docs: boolean; questions: number; step?: boolean;
   /** Steps a page takes now; a step with none only names itself. */
-  steps?: number; closed?: boolean; waitingUs?: boolean }):
+  steps?: number; closed?: boolean; waitingUs?: boolean;
+  /** Orders that wait for answers before they can be paid. */
+  answers?: number }):
   { kind: BannerKind; things: number } {
-  const things = f.pay + f.asks + (f.docs ? 1 : 0)
+  const things = f.pay + (f.answers ?? 0) + f.asks + (f.docs ? 1 : 0)
     + (f.steps ?? (f.step ? 1 : 0));
   if (things > 1) return { kind: "several", things };
-  const kind: BannerKind = f.pay ? "pay" : f.docs ? "docs"
+  const kind: BannerKind = f.pay ? "pay" : f.answers ? "answers"
+    : f.docs ? "docs"
     : f.asks ? "one" : f.step ? "step" : f.closed ? "closed"
       : f.questions > 0 ? "ask" : f.waitingUs ? "waiting-us" : "clear";
   return { kind, things };

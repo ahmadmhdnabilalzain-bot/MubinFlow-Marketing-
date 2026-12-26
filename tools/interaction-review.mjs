@@ -3,6 +3,7 @@
 //   node --import tsx tools/interaction-review.mjs <order.json>
 // The plan is made, or its held draft read back from disk, then scored by
 // the second agent and adjusted. A lift not on file keeps it held.
+import 'tsx';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';

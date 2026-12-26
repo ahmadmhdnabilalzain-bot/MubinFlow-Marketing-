@@ -34,7 +34,8 @@ test("sheet, review on Opus, adjusted, then one picture and mesh",
     assert.equal(r.held, false);
     assert.equal(r.record.status, "final");
     assert.deepEqual(asked.map((c) => c.step), ["draft", "review",
-      "adjust", "review"]);
+      "adjust", "confirm",
+      "review"]);
     assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 1);
     assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
     const where = { client: "c", jobNumber: "J", path: "assets/cot.glb",

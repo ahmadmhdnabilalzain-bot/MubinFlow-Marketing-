@@ -1,8 +1,9 @@
-// The search order's form, filed from the client's page (LEDGER 4rw):
+// The search order's form, filed from the client's page (LEDGER 5di):
 // site, sector, UAE areas, goals. The checks and the writer are the
 // host's own (host-prod), loaded by file address as Node loads it. A
 // filed form is the client's own brief and read-back: it starts the
 // search order, which the clock takes on once the payment is verified.
+import { closeOpenPage } from "../pay-page";
 import { loadServer } from "../load";
 import type { Seat } from "../seat";
 import { moneyOf } from "./mine-money";
@@ -63,6 +64,8 @@ Promise<Result<SearchFiled> & { field?: string }> {
   const f = await form();
   const r = f.searchFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
+  const open = await closeOpenPage(o.value.client, "search-optimisation");
+  if (open) return no(open.code, open.message);
   const w = await f.fileSearchOrder(r, o.value.client, order, input);
   if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };

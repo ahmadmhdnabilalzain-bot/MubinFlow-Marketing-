@@ -6,7 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // (Claude, org/runtime.json), through tools/lib/claude-ask.mjs and the
 // usage gateway. The verdict is written for `visual-flow.mjs
 // visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
-//   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
+//   node --import tsx tools/floor-all.mjs --kind kit --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
 //     [--seed n] [--runs n] [--capture dir] [--probe dir] [--film file]
 //     [--arabic yes|no]
@@ -26,7 +26,13 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // so that each picture is checked to show the business (LEDGER 4og);
 // a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
+import 'tsx';
 import fs from 'node:fs';
+import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { holdRuled, orderFileOf, underOrder }
+  from './lib/floor-hold.mjs';
+import { held } from './lib/talk-ruling.mjs';
+import { passes, waits } from './lib/talk-state.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashedPictures } from './check-visual-evidence.mjs';
@@ -52,7 +58,7 @@ const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
 
 const CD_KINDS = Object.keys(rubric.kinds);
 /** The pool service each kind's judge calls name (4vc). */
-export const SERVICE_OF_KIND = { page: 'website', 'card-page': 'website',
+export const SERVICE_OF_KIND = { page: 'website',
   'app-screen': 'website', effect: 'website', post: 'social-content',
   story: 'social-content', ad: 'social-campaigns' };
 // An effect is asked about its picture in tools/effects-beat.mjs; every
@@ -61,7 +67,8 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector', '--order', '--arabic'];
+  '--lang', '--business', '--sector', '--order', '--arabic',
+  '--words'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -160,6 +167,7 @@ export async function main(argv) {
       evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
     ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
       : {}) });
+  const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
@@ -181,12 +189,14 @@ export async function main(argv) {
     const r = await withUsage({ actions: ACTIONS,
       job: a.job, step: 'floor-all',
       role: 'creative-director', service: SERVICE_OF_KIND[a.kind] },
-    () => claudeAsk({ model: seat, system, task, files }));
+    () => claudeAsk({ channel: 'floor-judge',
+      model: seat, system, task, files }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
-  const { fit, cd } = await rubricStep(a, seat, judge);
+  const { fit, cd } = await underOrder(order,
+    () => rubricStep(a, seat, judge));
   if (misfits(fit).length > 0) {
     fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
       subject: a.subject, judge: seat, outcome: 'fail', reason: 'a '
@@ -202,17 +212,23 @@ export async function main(argv) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
-    deps: { judge, now: () => new Date().toISOString() },
+  const v = await underOrder(order, () => judgeRuns({ m, c, n:
+    Number(a.runs ?? 1), out: a.out,
+    deps: { judge, now: () => new Date().toISOString(),
+      talks: talkShelf(path.dirname(path.resolve(a.out))),
+      seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
     input: { kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
-      ...(cd ? { cd } : {}) } });
+      ...(a.words ? { words: a.words } : {}),
+      ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
+  v.jobNumber = a.job;
+  if (order) v.orderFile = order;
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
@@ -225,7 +241,8 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.outcome !== 'pass') process.exitCode = 3;
+  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (!passes(v)) process.exitCode = 3;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

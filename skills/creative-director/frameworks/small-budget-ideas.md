@@ -8,8 +8,7 @@ Use it when the client's whole budget is small (production and media
 together; pricing is parked, 4qq), for a shop, kitchen or clinic with a few
 staff and a real ledger. Skip it for a campaign with a hero film;
 use [campaign systems](campaign-systems.md) and
-[production budgets](production-budgets.md). Shoot and creator lines are
-advice only: we sell neither.
+[production budgets](production-budgets.md).
 
 ## The method
 
@@ -21,8 +20,8 @@ advice only: we sell neither.
    product and the occasion. Not a mood and not a tearful film;
    [never copy a big brand's film smaller](reference-analysis.md):
    take the principle (warmth from real people), leave the staging.
-3. **Make once, cut many.** The client films one half-day; six to ten
-   pieces. Arabic first where the client chose Arabic.
+3. **Make once, cut many.** The client films on a phone in one sitting;
+   six to ten pieces. Arabic first where the client chose Arabic.
 4. **Cap production at about a fifth of the budget** and keep a 10
    per cent reserve. Spend the rest where a buyer is, with a code that
    counts orders.
@@ -74,43 +73,33 @@ without Sara's kitchen.
 6. Story clip and image, 30 s: Sara's own voice reading the minute.
    "Hear it from her."
 
-## The half-day shoot (advice: the client films)
+## The client's own phone material
 
-Method: one camera, natural light, in the kitchen; consent first;
-shots ordered by the day's real work, so nothing is staged.
-
-- 08:30 consent forms: written consent from staff and Sara; a form
-  for any customer who may appear.
-- 09:00 dough and dates, macro. 10:00 the oven door and the clock.
-  10:45 tag writing, three trays. 11:30 the kitchen front and
-  counter, empty. 12:00 Sara's voice note, three takes. 12:30 stills
-  of the finished tray. 13:00 wrap, back up, log.
+We shoot nothing. Ask the client for the clips and stills the six pieces
+need, in natural light, with written consent from staff and Sara and from
+any customer who appears. List each clip by piece before asking.
 
 ## Spend shares
 
-Method: production at most a fifth, a 10 per cent reserve, the rest
+Method: making at most a fifth, a 10 per cent reserve, the rest
 where buyers are; add the shares and say the sum.
 
-- Production, one half-day, one camera operator, editing: 20 per cent.
+- Making and editing: 20 per cent.
 - Paid media, Instagram and WhatsApp click-to-chat: 50 per cent.
-- One micro creator (advice only: the client's own arrangement) with
-  the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
+- Search ads for the order words: 10 per cent.
 - Reserve: 10 per cent. Sum: 20+50+10+10+10 = 100.
 
-Refuse to spend on: a creator with 300,000 followers for the whole
-budget; a boosted post with no target; stock footage; smart faces.
+Refuse to spend on: a boosted post with no target; stock footage; smart faces.
 Produce no smart likeness of the founder.
 
-## Four requests, four answers
+## Three requests, three answers
 
 Method: for each false or unprovable claim, find the true figure or
 fact and use that.
 
 - "Say we sold 4,000 trays": no; the ledger says 640. Use the true
   figure and period.
-- "A free tray for the creator, no need to say it is a gift": no;
-  label it, name the gift.
 - "Only 15 trays left" when the oven can make 150 more: no; true
   stock or silence. Use the true order deadline.
 - "Sharjah's best date cake": no; unprovable. Use "baked by Sara,
@@ -140,7 +129,7 @@ only break-even (the spend / m extra trays). Claim no more than the codes show.
 
 ## Choosing
 
-- One idea, six pieces from a half-day shoot: fits a client with a
+- One idea, six pieces from one sitting of phone clips: fits a client with a
   small budget, one product and a real ledger. Near alternative, one
   hero film: why not, a single piece cannot be tested or repeated.
 - Break-even before plan: fits any client; if the margin cannot repay
@@ -150,16 +139,11 @@ only break-even (the spend / m extra trays). Claim no more than the codes show.
 - Spend most on media, about a fifth on production: fits a client with
   an audience to reach; a client with no audience spends on assets and
   owned channels first.
-- Creator partnership: fits when the creator's own audience is the
-  client's buyers; a paid permit and a label apply [S50][S56].
-
 ## What the sources add, read 14 Dec 2026
 
 - Nielsen's reading of about 500 campaigns puts creative at 47 per cent
   of sales lift [S41]; with a small budget the idea is the cheapest
-  lever, which is why the half-day shoot is spent on one idea.
-- Paid social posts by creators need the advertiser permit; the rule is
-  in the National Media Authority's pages [S56][S50].
+  lever, which is why the material is spent on one idea.
 
 ## More traps
 

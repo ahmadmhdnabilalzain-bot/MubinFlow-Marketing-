@@ -67,6 +67,17 @@ describe("walking through the host", () => {
     expect(no.message).toMatch(/your role/);
   }, 60_000);
 
+  it("refuses aloud an address too long to keep, never cuts it",
+    async () => {
+      const t = await rig();
+      // short as typed; the browser spells each letter in six characters
+      const long = `${app.url}/jobs?q=${"é".repeat(500)}`;
+      const out = await t.call({ do: "open", address: long });
+      expect(JSON.stringify(out)).toMatch(/nothing is cut/);
+      const trail = await t.r.ports.store.list(CLIENT, "web-walk-step");
+      expect(trail.ok && trail.records).toEqual([]);
+    }, 60_000);
+
   it("closes pressing that would act", async () => {
     const t = await rig();
     const v = await t.call({ do: "open", address: `${app.url}/jobs` });

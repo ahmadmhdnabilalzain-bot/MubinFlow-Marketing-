@@ -1,7 +1,12 @@
 // The release gate's shapes: the piece it reads, what each check
 // left on record, and the answer. See docs/standards/automated-review.md.
 import type { ModelSession } from "@payroll/marketing-runner";
-import type { Piece, Returned } from "@payroll/marketing-reader-panel";
+import type {
+  Piece, Returned, Rewritten,
+} from "@payroll/marketing-reader-panel";
+import type {
+  MarketingTalkSeats, MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 import type { Brief } from "@payroll/marketing-stranger-test";
 import type { CheckInput } from "@payroll/marketing-arabic-check";
 
@@ -14,6 +19,9 @@ export type GatePiece = {
   lines: string[];
   audience: string; channel: string; intent: string;
   brandSheet?: string;
+  /** The job and order the piece is for, where it has them: its
+   * talks carry both. */
+  job?: string; order?: string;
   /** A logo's artwork and what it is meant to read as. */
   svg?: string; brief?: Brief;
   /** How a rendered piece is read back (text, font, page, image). */
@@ -47,8 +55,12 @@ export type GateResult = {
 export type GatePorts = {
   /** The model session; none means every model check is held. */
   session?: ModelSession; model?: string;
+  /** Rules a reader's talk with the writer that goes up. */
+  ruler?: MarketingTalkSeats;
+  /** Where the talks are kept; without it they end with the run. */
+  talks?: MarketingTalkShelf;
   /** The writer, given the findings once more. */
-  rewrite?: (piece: Piece, back: Returned) => Promise<string[]>;
+  rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   /** The machine render check; the default is arabic-check's. */
   checkRender?: (i: CheckInput) => Promise<{ verdict:
     "passed" | "failed" | "unsure"; reasons: string[] }>;

@@ -4,6 +4,7 @@
 //   node tools/live/site-blocks-shoot.mjs [id,id] [--look night]
 //     [--dir cinematic] [--widths 390,1440] [--out dir] [--photos]
 //     [--frames]
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

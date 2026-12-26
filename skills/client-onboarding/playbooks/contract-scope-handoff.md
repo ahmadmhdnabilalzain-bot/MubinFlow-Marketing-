@@ -11,7 +11,7 @@ and terms are on record before work starts. It never drafts, alters
 or interprets legal terms; wording, price and terms belong to the
 account manager and counsel.
 
-Inputs: `proposal` when one exists; the terms record (who accepted,
+Inputs: the terms record (who accepted,
 when); the brief draft; the budgets set at set-up.
 
 ## What "start work" means

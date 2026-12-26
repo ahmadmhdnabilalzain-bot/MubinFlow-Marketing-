@@ -10,7 +10,8 @@ description: >-
   picture lock, Arabic and English captions, the edit suite's tools, and
   how an edit hides or exposes the faults of generated footage, auto
   captions, optional hand-over to an editing application, archive and
-  close-out, same-day event edits and smart-assisted post. Load to
+  close-out
+  and smart-assisted post. Load to
   make a rough-cut, to take in the grade, sound and composite passes, or
   to deliver a video-deliverable.
 ---
@@ -145,7 +146,7 @@ Playbooks:
   "call by call" or a "new order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
-  `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
+  `edit_try`, `edit_render`; [native style](playbooks/cut-native-style.md).
 - [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit
   app; [auto captions](playbooks/auto-captions.md): speech to timed words.
 - [Keep generated sources](playbooks/keep-generated-sources.md): clips to
@@ -160,9 +161,8 @@ Playbooks:
   signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
-- [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
-  [smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
-  [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
+- [Smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
+  [cut a teaser](playbooks/cut-a-teaser.md): a teaser post.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "empty frame".
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
@@ -200,10 +200,9 @@ Frameworks:
 - [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut;
   [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   motion graphics or a CapCut source.
-- [Trailer structure](frameworks/trailer-structure.md): acts, pace;
+- [Teaser structure](frameworks/teaser-structure.md): acts, pace;
   [action cut rules](frameworks/action-cut-rules.md): six rules for action;
-  [cinema master route](frameworks/cinema-master-route.md): cinema only.
-- Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
+- Ask another role: [teaser sound](frameworks/teaser-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.
 
@@ -221,7 +220,7 @@ Templates, checklists, examples:
   [home care](examples/daleel-rough-cut.md),
   [roastery video](examples/rimal-video-deliverable.md),
   [clinic](examples/sahaab-video-deliverable.md),
-  [trailer](examples/najd-trailer-cut.md),
+  [teaser](examples/najd-teaser-cut.md),
   [reference film](examples/reference-the-fall-cut.md),
   [live fix](examples/rahaal-live-fix.md),
   [recitation](examples/sidr-recitation-cut.md),
@@ -243,8 +242,7 @@ Shared packs, by entry only: [editing](../video-editing/SKILL.md),
 [compliance](../compliance/SKILL.md), [media](../media-generation/SKILL.md),
 [elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions),
 [city and environment](../blender/playbook-city-and-environment.md).
-Outdoor screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
-and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
+ Load [taste](../taste/SKILL.md) when making
 or checking work.
 - Library: [edit craft](library/h4/index.md), [open tools](library/h9/index.md)
   ("EDL", "XML"), [premix, music, upscale, flash](library/m10/index.md).

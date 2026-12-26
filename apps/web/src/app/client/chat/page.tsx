@@ -43,7 +43,6 @@ export default async function Messages({ searchParams }: {
   const seat = await requireClientPerson();
   const q = await searchParams;
   const asked = serviceChat(q["service"] ?? "website");
-  if (asked && !asked.launch) return <SoonService id={asked.id} />;
   // the intake set (and the order's service) this chat is for
   const sid = asked?.intake ?? "website";
   const t = await getTranslations("me.thread");
@@ -218,18 +217,6 @@ export default async function Messages({ searchParams }: {
 }
 
 const ARABIC = /\p{Script=Arabic}/u;
-
-/** A service no client can order yet: said plainly, with a way back. */
-async function SoonService({ id }: { id: string }) {
-  const t = await getTranslations("appServiceChat");
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const name = serviceChat(id)!.name[lang];
-  return <div className="rise" data-testid="service-soon">
-    <h1 className="app-t-h1">{name}</h1>
-    <EmptyState className="mt-6" icon={<MessagesSquare size={20} />}
-      title={t("soonTitle")} body={t("soon", { name })} />
-  </div>;
-}
 
 /** The name before its parenthesis, for a short link. */
 const shortName = (n: string) => n.replace(/\s*[(（].*$/, "");

@@ -27,6 +27,8 @@ import {
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
+import { hearConcept, heldBefore, liftRuled } from './concept-talk.mjs';
+import { talksAt } from './talk-seats.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
@@ -40,9 +42,9 @@ import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
 import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
-import {
-  currentOf, logRuns, recordProblems, runOne, supersede,
-} from './visual-flow-make.mjs';
+import { currentOf, runOne } from './visual-flow-make.mjs';
+import { logRuns, supersede } from './visual-flow-filing.mjs';
+import { recordProblems } from './visual-flow-records.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import {
   dirOf, docOf, json, markOf, refuse, rel, uae,
@@ -68,21 +70,23 @@ const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
-/** One metered question to the creative director's model. Each one
+/** One metered question to a judging seat's model. Each one
  * judges work, so its notes are review text, never client copy (step
  * review: usage.mjs reviewFaults). */
-async function ask(deps, step, job, task, system) {
+async function ask(deps, step, job, task, system,
+  role = 'creative-director') {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ actions: ACTIONS,
-    job, step, role: 'creative-director',
+    job, step, role,
     service: 'website', root: deps.jobsRoot }, () => call({
-    model: MODEL, system, task, step: 'review' }));
+    channel: 'concept-judge', model: MODEL, system, task,
+    step: 'review' }));
 }
 
 /** The question, asked once more when its answer broke a rule it
  * carried; `verdict`: what the retry may not change (ask-again). */
-const askJudge = (deps, step, job, task, system, verdict) => askAgain(
-  (t) => ask(deps, step, job, t, system), task, verdict);
+const askJudge = (deps, step, job, task, system, verdict, role) => askAgain(
+  (t) => ask(deps, step, job, t, system, role), task, verdict);
 
 /** The blind bench of the five against the owner's five, filed; the
  * record, or why the five are beaten. */
@@ -157,16 +161,20 @@ async function freshEyes(order, job, body, deps) {
   return faultsOf(r.text);
 }
 
-/** The creative director's review of the document, filed under its own
+/** Who signs a website concept, and so reviews it (LEDGER 5de). */
+const SIGNER = 'managing-director';
+
+/** The managing director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
 async function review(order, job, doc, deps, file, earlier, c = {}) {
-  const { text: system, sent } = buildSystem('creative-director', {
+  const { text: system, sent } = buildSystem(SIGNER, {
     business: order.businessRead?.file });
   const r = await askJudge(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
     reviewContext(order, c.directions), earlier,
-    c.before ? changedPaths(c.before, doc.record.body) : []), system);
+    c.before ? changedPaths(c.before, doc.record.body) : []), system,
+  undefined, SIGNER);
   // a point the reviewer answers no is not approved, whatever the
   // verdict says or the maker claimed (5af)
   const said = withNo(r.text, r.barAnswers);
@@ -219,6 +227,45 @@ const cardHeld = (order, base, deps, c, ahead = 0) => (cardPickOf(order)
   ? reviewBlock(order, base.runsDir, deps.loopCfg,
     c.doc.record.envelope.version + ahead) : null);
 
+/** The independent seat's reading of this version, kept on file: a
+ * resumed run neither skips it nor pays for it twice. */
+async function seatRead(c, deps, body) {
+  const file = path.join(c.dir,
+    `${ART}-independent-${c.doc.record.envelope.version}.json`);
+  if (fs.existsSync(file)) {
+    return { ...JSON.parse(fs.readFileSync(file, 'utf8')), costUsd: 0 };
+  }
+  const s = await independentCheck(deps, c.ctx, (body.landingConcepts
+    ?? []).filter((x) => x.status === 'approved'), c.seat);
+  fs.mkdirSync(c.dir, { recursive: true });
+  fs.writeFileSync(file, json(s));
+  return s;
+}
+
+/** The seat's words go into the review the maker is given. */
+function addToReview(review, words) {
+  if (review.text.includes(words)) return;
+  review.text += `\n\n${words}`;
+  const had = fs.readFileSync(review.abs, 'utf8');
+  const at = had.indexOf('\n---\n\nFiles sent');
+  fs.writeFileSync(review.abs, at < 0 ? `${had}\n\n${words}\n`
+    : `${had.slice(0, at)}\n\n${words}${had.slice(at)}`);
+}
+
+/** The director has approved; the independent seat, where there is
+ * one, reads the same version. */
+async function bySeat(c, deps, body) {
+  if (!c.seat) return { approved: true };
+  const s = await seatRead(c, deps, body);
+  const review = c.reviews.at(-1);
+  review.costUsd += s.costUsd;
+  if (s.ok) return { approved: true, independent: s };
+  const words = `The independent seat asks for changes: ${s.text}`;
+  addToReview(review, words);
+  return { kind: 'review', directorOk: true, independent: s,
+    fix: [pointerOf(c.reviews.length)], whole: [words] };
+}
+
 /** The gates on the stored document, then (if they stand) the creative
  * director's review: approved, or the kind of fault, the words to send
  * back and every reason in full. The review reaches the maker whole,
@@ -231,13 +278,16 @@ async function judge(w, order, base, deps, c) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
+  bad = liftRuled(c, bad);
   if (bad.length > 0) {
     const fix = [...bad, ...(bad.some((f) => COUNCIL_FIELDS.test(f))
       ? [COUNCIL_RULE] : [])];
     return { kind: 'gate', fix, whole: fix };
   }
   // this very document was approved and paid for by a stopped run
-  if (c.approved === c.doc.record.envelope.version) return { approved: true };
+  if (c.approved === c.doc.record.envelope.version) {
+    return bySeat(c, deps, body);
+  }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const held = deps.ask ? null : cardHeld(order, base, deps, c);
@@ -254,19 +304,11 @@ async function judge(w, order, base, deps, c) {
     spendLift(order, base.runsDir, c.doc.record.envelope.version,
       deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
   }
-  if (r.verdict === 'approved' && c.seat) {
-    const s = await independentCheck(deps, c.ctx, (body.landingConcepts
-      ?? []).filter((x) => x.status === 'approved'), c.seat);
-    if (!s.ok) r.text += `\n\nThe independent seat asks for changes: ${
-      s.text}`;
-    r.costUsd += s.costUsd;
-    if (!s.ok) r.verdict = 'changes-asked';
-  }
-  if (r.verdict === 'approved') return { approved: true };
+  if (r.verdict === 'approved') return bySeat(c, deps, body);
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
-    `The creative director's review ${n} asks for changes: ${r.text}`] };
+    `The managing director's review ${n} asks for changes: ${r.text}`] };
 }
 
 /** How many revisions each kind of fault gets (4mq, am-18): a gate fault
@@ -315,17 +357,41 @@ async function loop(w, order, life, base, deps, c) {
   if (c.doc && !had.sentBack && !had.approved) {
     c.doc = await sealedVersion(w, c.doc, c.seal, c.docFile);
   }
+  const made = async (brief) => {
+    const r = await runOne(w, ART, life, brief, c.doc, base, deps);
+    runs.push(r);
+    if (r.ok) c.doc = currentOf(await docOf(w, ART), life);
+    return r;
+  };
+  const remake = async (ruling) => {
+    const r = await made(revision(start, c, [ruling]));
+    if (!r.ok) throw new Error(`${r.role}: ${r.why}`);
+  };
+  let ruled;
   for (let n = 0; n < 8; n++) {
     if (next) {
-      const r = await runOne(w, ART, life, next, c.doc, base, deps);
-      runs.push(r);
+      const r = await made(next);
       if (!r.ok) return { runs, why: `make-run-failed: ${r.role}: ${r.why}` };
-      c.doc = currentOf(await docOf(w, ART), life);
+      next = null;
     }
     if (!c.doc) return { runs, why: `make-no-document: ${ART} was not `
       + 'submitted to the product store' };
     const j = await judge(w, order, base, deps, c);
-    if (j.approved) return { runs, doc: c.doc };
+    // a matter the judge or the director raised ends on its own reading
+    const up = await hearConcept(c, j, base, { ...deps, remake });
+    // made again under a ruling: that version is judged before any other
+    if (up?.remade) { ruled = true; continue; }
+    // a talk this round left without its confirmations holds here
+    const left = await heldBefore(c, base, deps);
+    if (left) return { runs, why: left };
+    // stands, but a gate stopped it: that fault is lifted, the review runs
+    if (up?.accept && j.kind === 'gate') {
+      c.lifted = c.doc.record.envelope.version;
+      continue;
+    }
+    if (j.approved || up?.accept) return { runs, doc: c.doc };
+    if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
+      + 'the ruling on the open talk refuses this document', [up.reject]) };
     const { kind, fix, whole } = j;
     if (kind === 'unscored') {
       return { runs, why: 'make-unscored: the review gave no `SCORE: '
@@ -337,8 +403,9 @@ async function loop(w, order, life, base, deps, c) {
         + 'review of this document is held, so nothing is filed', whole) };
     }
     if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
-      `make-out-of-step: ${ART} still fails after its ${kind} revision`
-      + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
+      `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still fails `
+      + `after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
+      + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`, whole) };
     spent[kind] += 1;
     next = revision(start, c, fix);
   }
@@ -358,6 +425,8 @@ export function runTime(runs, k) {
 }
 
 /** The record of the made concept, awaiting the director's sign-off. */
+const talksOfRun = (c) => [...(c.wireTalks ?? []), ...c.talks.talks];
+
 function recordOf(order, runs, c, cost) {
   return { artifact: ART, role: 'creative-director', kind: 'make',
     model: runs.at(-1)?.model ?? 'unknown',
@@ -368,7 +437,8 @@ function recordOf(order, runs, c, cost) {
     finished: runTime(runs, -1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
-    reviewFiles: c.reviews.map((x) => rel(x.abs)) };
+    reviewFiles: c.reviews.map((x) => rel(x.abs)),
+    talks: talksOfRun(c) };
 }
 
 /** `make <order> website-concept`: the whole step. `council`: the
@@ -376,12 +446,16 @@ function recordOf(order, runs, c, cost) {
 export async function makeConcept(w, fileName, order, life, base, deps,
   council) {
   const dir = path.join(dirOf(fileName), 'docs');
-  const c = { order, docFile: path.join(dir, `${ART}.json`),
+  const c = { order, orderFile: fileName,
+    docFile: path.join(dir, `${ART}.json`),
     dir, reviews: [],
     benchAbs: path.join(dir, `${ART}-bench.json`),
-    distinctAbs: path.join(dir, `${ART}-distinct.json`) };
+    distinctAbs: path.join(dir, `${ART}-distinct.json`),
+    talks: talksAt(path.join(dir, `${ART}-talks.json`)) };
   c.benchRel = rel(c.benchAbs);
   c.distinctRel = rel(c.distinctAbs);
+  const stuck = await heldBefore(c, base, deps);
+  if (stuck) return refuse([stuck]);
   const rule = await import('../../packages/contract/src/index.ts');
   if (cardPickOf(order)) {
     return expandCard(w, fileName, order, life, base, deps, council, c, rule);
@@ -393,7 +467,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
     wire.faults.join(' | ')}`]);
   const five = applyDirections(set.five, wire);
   Object.assign(c, { ctx, directions: directionsBlock(wire,
-    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '' });
+    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '',
+    wireTalks: wire.talks });
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
   // the maker's `artifact_check` runs the gates `judge` runs (am-40)

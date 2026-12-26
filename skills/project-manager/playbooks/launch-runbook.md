@@ -15,7 +15,7 @@ The `project-plan`, the `task-log` and `content-calendar` (publish
 dates).
 
 Tracks the status of (does not read): `campaign-build`,
-`measurement-plan`, `budget-allocation`, `landing-page-build`,
+`measurement-plan`, `budget-allocation`, `website-build`,
 `qa-report` and the approved creative.
 
 ## Steps
@@ -73,7 +73,7 @@ Tracks the status of (does not read): `campaign-build`,
       agency's working window for messages is a limit, not a target.
 7. **Launch hour: production check on the live address.** Staging
    passing is not the live site passing. The web developer's `qa-report`
-   and `landing-page-build` are staging evidence; they are not this
+   and `website-build` are staging evidence; they are not this
    check. On the live URL, in this order: the page loads in every
    chosen language on a phone; a real form submission lands in the inbox of
    the person who answers, with its source; the tags fire once; no

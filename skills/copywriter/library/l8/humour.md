@@ -60,8 +60,7 @@ writer cannot judge their own joke.
 - A young, digital-first brand with a clear voice: everyday observation
   or self-deprecation.
 - A serious moment (recall, apology, bereavement, Ramadan messaging):
-  no humour
-  ([crisis copy](../../playbooks/crisis-and-recall-copy.md)).
+  no humour.
 - A low-risk, high-reach format (a pun in a story sticker): wordplay,
   after the gate.
 

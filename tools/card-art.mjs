@@ -4,6 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // (job INT-card-art, a runaway guard only, no budget). Files go to
 // packages/site-shaders/demo/art/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/card-art.mjs [--only n] [--redo]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

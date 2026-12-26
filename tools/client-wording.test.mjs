@@ -74,6 +74,8 @@ test('words not in the text, or Arabic not approved, are refused',
     assert.match((await fileWording(file, wrong, standInGate)).faults[0],
       /does not hold/);
     const no = async () => ({ approved: false, heldBecause: 'a fault' });
+    no.say = () => async () => JSON.stringify({ settled: true,
+      words: 'I accept the refusal.', open: [] });
     assert.match((await fileWording(file, change, no)).faults[0],
       /did not approve.*a fault/);
     assert.equal(read(file).wording, undefined);

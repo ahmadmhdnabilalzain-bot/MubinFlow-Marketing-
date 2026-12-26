@@ -2,6 +2,7 @@
 // Cloudflare: a made-up order's approved build goes to staging, live, a
 // second version and back. Nothing real is called or mailed.
 // usage: node --import tsx tools/site-launch-scenario.mjs [out.txt]
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

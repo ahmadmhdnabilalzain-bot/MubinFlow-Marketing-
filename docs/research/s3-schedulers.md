@@ -6,7 +6,7 @@ schedulers here are not used and no plan here is to be bought.
 Read on 2026-12-06 with `curl`. Facts are `verified` (page named, read
 that date), `reported` (secondary source) or `not found: <what was
 searched>`. Vendor pages are self-description. No recommendation, no
-ranking. Part of: `docs/briefs/s3-scouts-4.md`; follows
+ranking. Part of the S3 scout brief; follows
 `docs/research/s3-routes.md`, whose verified facts are not repeated.
 
 ## Contents

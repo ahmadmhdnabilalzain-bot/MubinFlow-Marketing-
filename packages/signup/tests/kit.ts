@@ -46,7 +46,7 @@ export function world(opts: { fee?: string; strict?: boolean;
   const now = () => new Date(t);
   const proof = scriptedProof(() => t);
   const pay = scriptedPay();
-  const brief = { confirmed: opts.brief?.confirmed ?? false };
+  const brief = { confirmed: opts.brief?.confirmed ?? true };
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
@@ -54,8 +54,8 @@ export function world(opts: { fee?: string; strict?: boolean;
     tiers: storeTiers(host.ports.store, now),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer),
     ...(opts.strict ? { strictJobs: true } : {}),
-    // a job order is paid for only on a confirmed brief and a price
-    briefConfirmed: async () => brief.confirmed,
+    // every order is paid for only on a full intake list and a price
+    listMissing: async () => brief.confirmed ? [] : ["your brief"],
     ...(opts.prices ? { prices: opts.prices } : {}),
     ...(opts.practice ? { practice: async () => true } : {}),
     ...(opts.unpriced

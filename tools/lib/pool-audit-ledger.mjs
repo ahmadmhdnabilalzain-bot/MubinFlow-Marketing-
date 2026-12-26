@@ -27,7 +27,7 @@ export const SERVICE_WORDS = {
     "search engine"),
   "social-campaigns": words("ads?", "paid", "campaigns?", "ppc",
     "ad platform", "comments? and dms?", "replies to comments"),
-  "ugc-photo-video": words("ugc", "photograph\\w*", "videograph\\w*",
+  "pictures-and-video": words("pictures?", "photograph\\w*",
     "footage", "film", "video"),
 };
 

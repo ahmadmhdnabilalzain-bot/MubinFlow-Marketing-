@@ -3,8 +3,7 @@
 ## Trigger
 
 The client's founder or an owner will speak to camera for the brand,
-on the brand's own account or their own. For a creator's own account
-use [creator scripts](creator-scripts.md); for brand-voiced video use
+on the brand's own account or their own. For brand-voiced video use
 [video scripts](video-and-reel-scripts.md). Inputs: `creative-brief`,
 the founder's last posts or a voice note, claims the client approved,
 the platform format.

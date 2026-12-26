@@ -28,7 +28,7 @@ const c = await import('../packages/contract/src/index.ts');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'visual-floor-'));
 const PIC = path.join(root, 'docs/references/owner-heroes/owner-r1.jpg');
-const KIND = 'card-page';
+const KIND = 'kit';
 const ids = referencesOf(KIND);
 const at = 'shown';
 evidenceFile(dir, [KIND]);
@@ -216,7 +216,7 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
     'org/category-rivals.json'), 'utf8')).categories.flatMap((x) =>
     x.accounts.map((a) => a.handle)));
   for (const e of raw.entries) {
-    const inFloor = referencesOf('post').concat(referencesOf('card-page'),
+    const inFloor = referencesOf('post').concat(referencesOf('kit'),
       referencesOf('report'), referencesOf('page'), referencesOf('logo'),
       referencesOf('ui-component')).includes(e.id);
     assert.ok(inFloor || rivals.has(e.id),

@@ -1,7 +1,7 @@
 // Steps 7 to 10: the plan the study moved, the media spec with its
 // takes, the cost sheet and the cost line of the price step. The price
 // itself is the owner's fixed price, never worked out from cost (4ml).
-import { BeatsRefused, planMix, planPackage, total }
+import { BeatsRefused, packageFault, planMix, planPackage, total }
   from "@payroll/marketing-package-plan";
 import { coverShot, costMonth, costText, outputFor, planShots }
   from "@payroll/marketing-spec-cost";
@@ -17,6 +17,8 @@ const stop = <T>(step: "plan" | "spec" | "cost", reason: string):
  * A kind with nothing to compare with cannot have a bar: stop. */
 export async function makePlan(b: BarsOutput, topics: string[],
   i: ChainInput, s: ChainSeams): Promise<Step<PlanOutput>> {
+  const unsold = packageFault(i.pkg);
+  if (unsold) return stop("plan", unsold);
   const findings = studyFindings(b);
   const mix = planMix(i.pkg, findings);
   const bare = KINDS.filter((k) => mix[k] > 0

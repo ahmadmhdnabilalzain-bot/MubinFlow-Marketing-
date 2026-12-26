@@ -5,6 +5,7 @@
 // the picture attached. The seat's reasons are filed beside the usage
 // line that shows the call carried images.
 //   node --import tsx tools/seat-sees-social-live.mjs [out-dir]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sdkSession, doorSession, runnerSocialAgents } from

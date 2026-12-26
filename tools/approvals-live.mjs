@@ -4,11 +4,13 @@
 // only the seats' answers are scripted (no paid call). Every matter's
 // seat decides one step; one is sent back; one escalates on a consult
 // that disagrees. Prints what the order holds afterwards.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { approveCommand } from './lib/approve-command.mjs';
 import { loadApprovals, seatFor } from './lib/approvals.mjs';
+import { makerOf } from './lib/approval-talks.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -26,7 +28,7 @@ const deps = { read: () => structuredClone(order),
 const PLAN = [
   ['direction', 'website-concept'],
   ['creative', 'website-design', 'consult-disagree'],
-  ['copy', 'copy-deliverable', 'return-once'],
+  ['copy', 'website-copy', 'return-once'],
   ['arabic', 'arabic-brand-sheet'], ['brand', 'brand-guidelines'],
   ['strategy', 'marketing-strategy'], ['client-comms', 'client-brief'],
   ['build-qa', 'qa-report'], ['performance', 'seo-audit'],
@@ -39,6 +41,10 @@ function askFor(mode, returned) {
   return async (i) => {
     if (i.kind === 'consult') return { stance: 'return',
       reasons: ['the layout hides the offer'] };
+    if (i.kind === 'answer') return { words: 'I remade it on that point.' };
+    if (i.kind === 'confirm') {
+      return { settled: true, words: 'I take the decision.' };
+    }
     if (mode === 'consult-disagree' && i.seat === matrix.matters.creative
       .seat && i.consults.length === 0) return { verdict: 'consult',
       reasons: [], consult: { seat: 'graphic-designer',
@@ -52,6 +58,9 @@ function askFor(mode, returned) {
 }
 
 const say = (s) => console.log(s);
+// each piece is on the order under the seat that made it
+order.records = PLAN.filter(([, id]) => makerOf(id)).map(([, id]) =>
+  ({ artifact: id, kind: 'make', role: makerOf(id) }));
 for (const [matter, subject, mode] of PLAN) {
   const needs = needsOf(subject).needs;
   order.signed = [...new Set([...order.signed, ...needs])];
@@ -74,4 +83,11 @@ say(`\nfiled ${order.approvals.length}: ${JSON.stringify(kinds)}`);
 say(`deciders: ${[...deciders].join(', ')}`);
 const people = [...deciders].filter((d) => !agents.has(d));
 say(`decided by a person: ${people.length}`);
-process.exitCode = people.length === 0 ? 0 : 1;
+say('\ntalks (LEDGER: no talk ends without the opener confirming):');
+for (const t of order.talks ?? []) {
+  say(`  ${t.id} | ${t.asker} -> ${t.to} | ${t.state} | `
+    + (t.turns ?? []).map((x) => `${x.by}:${x.kind}`).join(' '));
+}
+const held = (order.talks ?? []).filter((t) => t.state !== 'confirmed');
+say(`talks ${order.talks?.length ?? 0}, not confirmed: ${held.length}`);
+process.exitCode = people.length === 0 && held.length === 0 ? 0 : 1;

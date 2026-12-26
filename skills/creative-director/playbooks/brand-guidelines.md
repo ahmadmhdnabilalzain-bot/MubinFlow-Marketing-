@@ -25,8 +25,8 @@ assets, competitor set, languages and markets.
    each adjective has a "this, not that" pair.
 3. **Choose the distinctive assets** to keep, build or drop
    ([distinctive assets](../frameworks/distinctive-assets.md)).
-4. **Decide the architecture** if needed (naming is not sold)
-   ([architecture](../frameworks/brand-architecture-naming.md)).
+4. **Decide the architecture** if needed
+   ([architecture](../frameworks/brand-architecture.md)).
 5. **Design the logo system** ([logo](../frameworks/logo-identity.md)),
    Latin lockups, and Arabic and bilingual ones only for an existing
    Arabic name; two colours at most for a new logo. A calligraphic logotype is

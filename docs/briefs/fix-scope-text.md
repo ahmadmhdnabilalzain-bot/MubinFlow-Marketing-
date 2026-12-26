@@ -43,7 +43,7 @@ taste (FIX-GEN-PRICE owns those); `org/pool-scope-allow.json`;
   audited fully for no conflicts and in the best way possible"; every
   finding is fixed, not listed. 4tx: common knowledge is copied into
   every service that needs it. Order of authority:
-  `docs/briefs/pool-fixes-rulings.md` R0 (the owner ledger wins).
+  pool-fix ruling R0 (the owner ledger wins).
 - Never hand-edit generated files (`skills/*/owner-terms.md`,
   `knowledge-index/`, `org/knowledge-pool.json`, the rules register,
   `docs/ledger/rules-in-force.md`): regenerate them.

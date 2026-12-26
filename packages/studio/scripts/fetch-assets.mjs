@@ -97,8 +97,29 @@ function dropStaleStandIns(standin, media, real) {
   console.warn('stand-ins were made by an older generator: made again');
 }
 
-// One polite attempt per file, with an honest agent name. A host that
-// refuses (rate limit, no route) is not argued with: stand-ins follow.
+/** Tries at one media file: CI must have the real one, so it asks again,
+ * after a pause; anywhere else one polite attempt is enough. */
+const TRIES = process.env.CI ? 3 : 1;
+const PAUSE = Number(process.env.STUDIO_ASSETS_PAUSE ?? 20);
+
+function mediaFile(url, file) {
+  for (let t = 1; ; t += 1) {
+    try {
+      sh('curl', ['-sSfL', '--connect-timeout', '8', '-m', '120', '-A',
+        'studio-asset-fetch/1.0', '-o', file, url]);
+      if (!decodes(file)) throw new Error('not a picture or film');
+      return;
+    } catch (e) {
+      fs.rmSync(file, { force: true });
+      if (t >= TRIES) throw e;
+      console.warn(`media download: try ${t} of ${TRIES} failed`);
+      sh('sleep', [String(PAUSE * t)]);
+    }
+  }
+}
+
+// With an honest agent name. A host that still refuses (rate limit, no
+// route) is not argued with: stand-ins follow.
 function media() {
   const dir = path.join(assets, 'media');
   fs.mkdirSync(dir, { recursive: true });
@@ -109,13 +130,10 @@ function media() {
     if (fs.existsSync(file)) { real.push(out); continue; }
     try {
       if (offline) throw new Error('offline');
-      sh('curl', ['-sSfL', '--connect-timeout', '8', '-m', '120', '-A',
-        'studio-asset-fetch/1.0', '-o', file,
-        `${COMMONS}${encodeURIComponent(name)}${query}`]);
-      if (!decodes(file)) throw new Error('not a picture or film');
+      mediaFile(`${COMMONS}${encodeURIComponent(name)}${query}`, file);
       real.push(out);
     } catch {
-      // One refusal means the host is out of reach: no more waiting.
+      // Out of tries means the host is out of reach: no more waiting.
       offline = true;
       fs.rmSync(file, { force: true });
       console.warn(`${out}: not fetched; a neutral stand-in is made`);
@@ -138,7 +156,7 @@ function media() {
   // CI must test the real media, never a quiet stand-in
   if (process.env.CI && real.length < MEDIA.length) {
     const lost = MEDIA.map((m) => m[0]).filter((o) => !real.includes(o));
-    throw new Error(`CI: media not fetched: ${lost.join(', ')}`);
+    throw new Error(`CI: media download failed: ${lost.join(', ')}`);
   }
 }
 

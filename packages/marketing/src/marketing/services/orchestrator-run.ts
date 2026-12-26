@@ -18,6 +18,10 @@ import { marketingTaskId } from "./orchestrator-todo";
 import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
+import {
+  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
+  marketingTellUnclosed, marketingUnclosedMark,
+} from "./talks-unclosed";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -74,7 +78,7 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   task: task.id, agent: task.agent, model: "none", state: "failed",
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
+  errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
   await p.store.create(task.client, "agent-run", run);
 }
 
@@ -84,6 +88,20 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
   const t = await p.store.get(client, "task", id);
   return t.ok && t.record.state === "blocked"
     && t.record.blockedReason === "consult";
+}
+
+/** The talk is still this seat's to move: queued again, or, its turns
+ * used up, held and told. */
+async function askAgain(p: Ports, task: MarketingTask) {
+  if (!(await marketingTalkTurns(p.store, task)).spent) {
+    await marketingSetTask(p.store, task.client, task.id, "queued");
+    return;
+  }
+  const now = await p.clock.now();
+  await marketingSetTask(p.store, task.client, task.id, "blocked", {
+    reason: "no-progress", note: "a talk is still open",
+    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
+  await marketingTellUnclosed(p, task.client, task.id);
 }
 
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
@@ -119,13 +137,21 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     await marketingSetTask(p.store, client, task.id, "queued");
     return "not-started";
   }
+  const waits = await waitsForColleague(p, client, task.id);
+  const owed = waits ? []
+    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+  const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
-    await failedRun(p, task, r.message);
-    await marketingSetTask(p.store, client, task.id, "failed");
+    await failedRun(p, task, owed.length > 0
+      ? marketingUnclosedMark(owed, r.message) : r.message);
+    if (again) await askAgain(p, task);
+    else await marketingSetTask(p.store, client, task.id, "failed");
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
-  const kept = await p.store.create(client, "agent-run", r.run);
+  const kept = await p.store.create(client, "agent-run", owed.length > 0
+    ? { ...r.run, errorData: marketingUnclosedMark(owed, r.run.errorData) }
+    : r.run);
   if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
     // the cost of a run is a cost entry linked to its task, agent and
@@ -137,9 +163,8 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  if (!await waitsForColleague(p, client, task.id)) {
-    await marketingSetTask(p.store, client, task.id, state);
-  }
+  if (again) await askAgain(p, task);
+  else if (!waits) await marketingSetTask(p.store, client, task.id, state);
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }
@@ -151,7 +176,8 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   period: string): Promise<number> {
   if (p.runner.collect === undefined) return 0;
   const l = await p.store.list(client, "task",
-    (x) => x.state === "running" && x.period === period);
+    (x) => x.state === "running"
+      && (x.period === period || x.artifact === "consult"));
   if (!l.ok) return 0;
   let n = 0;
   for (const t of l.records) {
@@ -187,7 +213,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
-  const gate = stepGate(p, d, s.artifact);
+  const gate = stepGate(p, d, s.artifact, marketingTaskId(v.client, s));
   if (gate) await marketingResumePaid(p.store, v.client,
     marketingTaskId(v.client, s), v.period, gate);
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
@@ -196,6 +222,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   if (!t.ok) return "stopped";
   const o = t.outcome;
   if (o.kind === "stopped") {
+    await marketingTellUnclosed(p, v.client, o.task);
     w.stopped.push({ task: o.task, why: o.why });
     if (o.first) await tellOnce(p, v.client, o.task, "stopped");
     return "stopped";
@@ -223,10 +250,12 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
 }
 
 /** The payment rule for a step on this document; undefined: no gate. */
-export function stepGate(p: Ports, d: Deps, artifact: string) {
+export function stepGate(p: Ports, d: Deps, artifact: string,
+  task?: string) {
   const may = d.maySpend;
   return may && ((client: string, period: string) => marketingStepGate(
-    p.store, may, { client, period, artifact }));
+    p.store, may, { client, period, artifact,
+      ...(task ? { task } : {}) }));
 }
 
 /** Asked before every agent step: an unpaid one is blocked for payment,
@@ -234,7 +263,7 @@ export function stepGate(p: Ports, d: Deps, artifact: string) {
 export async function marketingStepPaid(p: Ports, d: Deps,
   task: MarketingTask, period: string, w: MarketingWalk, at: string):
   Promise<boolean> {
-  const gate = stepGate(p, d, task.artifact);
+  const gate = stepGate(p, d, task.artifact, task.id);
   if (!gate) return true;
   const g = await gate(task.client, period);
   if (g.ok) return true;

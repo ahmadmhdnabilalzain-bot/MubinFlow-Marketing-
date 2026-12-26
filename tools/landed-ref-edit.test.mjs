@@ -44,9 +44,9 @@ test('the editor pack has the rules, playbook and example, linked', () => {
   }
   has('skills/film-editor/playbooks/cut-an-action-sequence.md',
     '../frameworks/action-cut-rules.md');
-  has('skills/film-editor/playbooks/cut-a-trailer.md',
+  has('skills/film-editor/playbooks/cut-a-teaser.md',
     'cut-an-action-sequence.md');
-  has('skills/film-editor/frameworks/trailer-structure.md',
+  has('skills/film-editor/frameworks/teaser-structure.md',
     'action-cut-rules.md');
   has('skills/film-editor/examples/reference-the-fall-cut.md',
     'reference-the-fall-edit.md');

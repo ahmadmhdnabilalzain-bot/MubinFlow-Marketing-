@@ -13,8 +13,7 @@ When you need X, read from the line of Y:
 ## When to use
 
 Use when a key looks ragged on a phone file, red text shimmers on a
-dark picture, or a mixed-light shot will not balance. Mixed light on
-set is `../../playbooks/brief-the-shooter.md`; the editing pack covers
+dark picture, or a mixed-light shot will not balance. The editing pack covers
 correction (`../../../video-editing/SKILL.md`).
 
 ## Chroma subsampling
@@ -75,9 +74,8 @@ memory-colour based metric tracked viewers' preference best [S7027].
 For cameras the European Broadcasting Union notes that CRI was not
 meant for television; its TLCI scores a light as a camera and display
 would see it [S39]. Rule: judge a light for film by TLCI or by
-shooting a chart under it, not by CRI alone. Start: ask the shooter or
-venue for the TLCI or a test chart frame of the lamp
-(`../../playbooks/brief-the-shooter.md`). Trap: accepting "CRI 95"
+shooting a chart under it, not by CRI alone. Start: ask the client for the
+TLCI or a test chart frame of the lamp. Trap: accepting "CRI 95"
 on a sheet without a chart frame.
 
 ## Choosing

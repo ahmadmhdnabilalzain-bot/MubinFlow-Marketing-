@@ -59,7 +59,7 @@ A custom steel rule die cuts the shape. A cut line is a spot swatch
 named CUT, 100 per cent magenta preview, 0.25 pt stroke, overprint, on
 its own layer [S5211]. The die maker's floor is text 1 mm from cut and
 fold lines [S5212]; our card and fold margins still apply.
-Minimum line 0.5 pt positive and 1 pt reverse in a packaging finish
+Minimum line 0.5 pt positive and 1 pt reverse in a print finish
 guide [S5212]. Cost: the die. A standard die the printer already owns
 costs nothing extra: ask for it first (rounded corners, a flap, a
 window).
@@ -90,7 +90,7 @@ before promising it.
   the client's own set.
 - A folder with a pocket and a window: die cut, standard pocket die if
   one exists. Not a custom die for 200 folders.
-- A flyer run of 5,000: no finish beyond a matt aqueous coat. Not foil
+- A letterhead run of 5,000: no finish beyond a matt aqueous coat. Not foil
   or die: dies and a second pass are bigger than the whole print.
 - A hotel keycard sleeve, 20,000: offset with spot UV on a logo. Not
   foil on every sleeve; unit cost climbs.

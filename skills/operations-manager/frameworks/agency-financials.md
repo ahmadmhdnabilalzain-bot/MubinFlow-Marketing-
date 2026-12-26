@@ -32,7 +32,7 @@ seat) signs the numbers that leave the agency.
 - Fees invoiced: accountant's books or invoice list; a person exports
   a CSV and the agent reads it.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
-- Hours sold: signed `proposal` and `resource-confirmation`, read with
+- Hours sold: signed accepted order and resource check, read with
   `artifact_read`. A delivery plan and a burn measure; price is the
   owner's fixed price (4ml).
 - Estimate to check against: the Project Manager's cost sheet for
@@ -284,5 +284,4 @@ cost-sheet review of A.
 
 [Cost control](../playbooks/cost-control.md) holds model and tool
 spend; [cost per piece](../playbooks/cost-per-piece-and-messages.md)
-holds unit costs; [ops review](../playbooks/ops-review.md) carries this
-page as its money section.
+holds unit costs.

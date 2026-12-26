@@ -110,6 +110,6 @@ export async function makeModel3d(what, job, d) {
     task: 'Write the full prompt of one studio product photograph that a '
       + `3D model is made from. Answer with the prompt only.\n\n${
         productPrompt(what)}` },
-  d.ask, { config: d.config, render });
+  d.ask, { config: d.config, folder: d.folder, render });
   return { ...made, prompt };
 }

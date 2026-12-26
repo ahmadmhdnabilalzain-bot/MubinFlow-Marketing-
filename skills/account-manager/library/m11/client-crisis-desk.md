@@ -47,7 +47,7 @@ Starting points [judgment]; the client's own rules win.
 
 1. The approver's yes is a message with the exact words and a time. A
    yes given any other way is followed by the words in writing before posting.
-   An urgent level 3 or 4 comment: app alert and email every 15 minutes,
+   An urgent level 3 or 4 comment: an app alert every 15 minutes,
    replies and next posts wait, no phone call.
 2. A statement under adviser gate waits for the adviser; say so to the
    approver with the time it is waiting since.
@@ -73,8 +73,8 @@ step. It checks the clock; it decides nothing.
   so in the thread).
 - Two-person desk (you and the approver): fits a small client and a
   factual error; does not fit anything under adviser gate.
-- Wait and watch: fits a matter with under a handful of mentions and no
-  press; does not fit a post that is spreading by the hour.
+- Wait and watch: fits a matter with under a handful of mentions; does not fit a
+  post that is spreading by the hour.
 - Near alternative: the Managing Director takes it over; it fits
   agency liability, not the client's voice.
 

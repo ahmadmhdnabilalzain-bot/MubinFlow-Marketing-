@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { AFTER, film, trialOf } from './lib/interaction-trial.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const PLAN = { picked: 'i1', ideas: [{ id: 'i1' }], plan: {},
   behaviours: [{ id: 'o', trigger: 'press', target: '#s' }] };
@@ -35,19 +36,143 @@ test('frames are taken at rest, on the pointer and after the press',
     assert.ok(frames.every((f) => fs.statSync(f).size > 0));
   });
 
-test('planted: an ordinary opening fails twice, then goes to our team',
+const low = { score: 70, adjustments: [{ what: 'ordinary',
+  where: 'press', rule: 'the idea' }] };
+const seats = (proceed, looks) => ({ loop: config(), ask: async (c) => {
+  if (c.files) {
+    assert.ok(c.files.length >= 3);
+    looks.push(c.task);
+    return { costUsd: 0, text: JSON.stringify(low) };
+  }
+  return { costUsd: 0, text: c.task.startsWith('Rule on')
+    ? ruled('the ruling', proceed) : had('I have it.') };
+} });
+const talksOf = (dir) => JSON.parse(fs.readFileSync(path.join(dir,
+  'interaction-trial', 'talks.json'), 'utf8'));
+
+test('planted: an ordinary opening is looked at again, then ruled',
   async (t) => {
-    const { file } = built(t);
+    const { dir, file } = built(t);
+    const looks = [];
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} },
+      seats(false, looks), PLAN)(file);
+    assert.match((await check()).join(), /scored 70: ordinary.*not confirmed/);
+    assert.equal(talksOf(dir)[0].state, 'open');
+    assert.match((await check()).join(), /scored 70/);
+    assert.match((await check()).join(), /ruling stops the trial/);
+    assert.match((await check()).join(), /ruling stops the trial/);
+    assert.equal(looks.length, 3);
+    const [talk] = talksOf(dir);
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.ruler, 'managing-director');
+    assert.deepEqual(talk.turns.filter((x) => x.kind === 'confirm')
+      .map((x) => x.by).sort(), ['creative-director', 'web-developer']);
+  });
+
+test('planted: a ruling waits for a new page, told in its own words',
+  async (t) => {
+    const { dir, file } = built(t);
+    let score = 70;
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files ? { costUsd: 0, text: JSON.stringify(
+      { ...low, score }) } : ask(c));
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+      PLAN)(file);
+    await check();
+    await check();
+    // these words go into the next page's ask (the builder's refusal)
+    assert.match((await check()).join(), /until a new page.*the ruling/);
+    assert.match((await check()).join(), /the ruling/);
+    assert.ok(!talksOf(dir)[0].acted, 'the same page is not acted');
+    fs.appendFileSync(file, '<p>made again</p>');
+    score = 95;
+    assert.deepEqual(await check(), []);
+    assert.ok(talksOf(dir)[0].acted);
+  });
+
+test('planted: a new page the director still faults is not acted',
+  async (t) => {
+    const { dir, file } = built(t);
+    const deps = seats(false, []);
+    const { ask } = deps;
     let looks = 0;
-    const deps = { loop: config(), ask: async (c) => { looks += 1;
-      assert.ok(c.files.length >= 3);
-      return { costUsd: 0, text: JSON.stringify({ score: 70, adjustments:
-        [{ what: 'ordinary', where: 'press', rule: 'the idea' }] }) }; } };
-    const check = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
-    assert.match((await check(file)).join(), /scored 70: ordinary/);
-    assert.match((await check(file)).join(), /scored 70/);
-    assert.match((await check(file)).join(), /our own team/);
-    assert.equal(looks, 2);
+    deps.ask = async (c) => {
+      if (!c.files) return ask(c);
+      looks += 1;
+      return { costUsd: 0, text: JSON.stringify(low) };
+    };
+    const trial = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    fs.appendFileSync(file, '<p>made again</p>');
+    assert.match((await trial(file)).join(), /ruling stops/);
+    assert.ok(!talksOf(dir)[0].acted, 'the director did not accept it');
+    assert.equal(looks, 4, 'one look for the one new page');
+    await trial(file);
+    assert.equal(looks, 4, 'the refused page is not read again');
+    fs.appendFileSync(file, '<p>and again</p>');
+    await trial(file);
+    fs.appendFileSync(file, '<p>a third time</p>');
+    assert.match((await trial(file)).join(), /ruling stops/);
+    assert.equal(looks, 5, 'two new pages in all, then held');
+    assert.ok(!talksOf(dir)[0].acted);
+  });
+
+test('planted: a page that differs only in comments is no new page',
+  async (t) => {
+    const { dir, file } = built(t);
+    const deps = seats(false, []);
+    const { ask } = deps;
+    let looks = 0;
+    deps.ask = async (c) => {
+      if (!c.files) return ask(c);
+      looks += 1;
+      return { costUsd: 0, text: JSON.stringify(low) };
+    };
+    const trial = trialOf({ jobNumber: 'INT-t', order: {} }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    const bought = looks;
+    fs.appendFileSync(file, '<!-- made again -->\n/* and\n again */\n'
+      + '  // once more\n\n');
+    assert.match((await trial(file)).join(), /until a new page/);
+    assert.equal(looks, bought, 'no look is bought for a comment');
+    assert.ok(!talksOf(dir)[0].acted);
+  });
+
+test('planted: the director says no on a later page: one held row',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files
+      ? { costUsd: 0, text: JSON.stringify(low) } : ask(c));
+    const trial = trialOf({ jobNumber: 'INT-t', order }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    fs.appendFileSync(file, '<p>made again</p>');
+    await trial(file);
+    await trial(file);
+    assert.equal(order.approvals, undefined, 'one more page is left');
+    fs.appendFileSync(file, '<p>and again</p>');
+    await trial(file);
+    await trial(file);
+    assert.ok(!talksOf(dir)[0].acted);
+    assert.deepEqual(order.approvals.map((a) => [a.kind, a.to]),
+      [['held', 'account-manager']]);
+  });
+
+test('planted: no further page due: the held row is filed, not acted',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const trial = trialOf({ jobNumber: 'INT-t', order }, seats(false, []),
+      PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    assert.equal(await trial.close('3 pages were generated'), false);
+    assert.ok(!talksOf(dir)[0].acted);
+    assert.equal(order.approvals.length, 1);
+    assert.deepEqual([order.approvals[0].kind, order.approvals[0].to,
+      order.approvals[0].order], ['held', 'account-manager', 'INT-t']);
   });
 
 test('a director who passes it leaves no fault', async (t) => {
@@ -57,4 +182,7 @@ test('a director who passes it leaves no fault', async (t) => {
       where: 'y', rule: 'z' }] }) }) };
   assert.deepEqual(await trialOf({ jobNumber: 'j', order: {} }, deps,
     PLAN)(file), []);
+  const [talk] = talksOf(path.dirname(path.dirname(file)));
+  assert.equal(talk.state, 'confirmed');
+  assert.equal(talk.turns.at(-1).by, 'creative-director');
 });

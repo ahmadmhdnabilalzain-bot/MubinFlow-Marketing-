@@ -54,9 +54,7 @@ export async function marketingBriefCheck(env: MarketingToolEnv,
   const entered = b.ok ? b.records.flatMap((r) => [
     `AED ${r.record.budgets.contentCreating}`,
     `AED ${r.record.budgets.boostingAndOthers}`]).join("\n") : "";
-  const cameBy = p.ok && (p.record as { cameBy?: string }).cameBy
-    === "proposal" ? "proposal" as const : "self-serve" as const;
-  const r = marketingBriefReview({ cameBy, body: i.document.body,
+  const r = marketingBriefReview({ body: i.document.body,
     stated: t.ok ? t.record.notesData : "", observed: "", entered,
     recorded: recordedFrom(t.ok ? t.record : null, p.ok) });
   const own = [...(r.ok ? [] : r.faults.filter((f) => OWN.includes(f.code))

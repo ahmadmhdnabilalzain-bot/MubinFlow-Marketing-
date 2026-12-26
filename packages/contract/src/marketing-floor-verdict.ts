@@ -14,6 +14,7 @@ import { MarketingFloorSector } from "./marketing-floor";
 import { marketingVerdictCounts } from "./marketing-verdict-void";
 import margin from "../../../org/floor-margin.json";
 import { boundedText } from "./marketing-bounds";
+import { MarketingConsult } from "./marketing-consult";
 
 /** The ten points of the floor (LEDGER 4mi), in the owner's order:
  * type, colour, layout and grid, navigation and menus (desktop, phone,
@@ -167,8 +168,10 @@ export function marketingFloorOutcome(falls: unknown[], round: number,
 }
 
 const Url = z.url();
+export const MarketingFloorJob = z.string()
+  .regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/);
 const shape = {
-  jobNumber: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
+  jobNumber: MarketingFloorJob,
   kind: z.enum(["pictures", "page"]),
   /** A concept id for a picture, `v<n>` for the build's version n. */
   subject: text(1, 120),
@@ -230,6 +233,10 @@ const shape = {
   notes: z.array(text(1, 300)),
   outcome: z.enum(["pass", "back", "held"]),
   at: Timestamp,
+  /** The judge's talk with the maker (channel `floor-judge`). */
+  talk: MarketingConsult.optional(),
+  /** The order the piece was judged for: a release reads it here. */
+  orderFile: text(1, 500).optional(),
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
 

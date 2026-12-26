@@ -102,7 +102,7 @@ automated cross-channel campaign.
 - Read channel performance to see where money went; availability
   differs by account [S28][S29].
 
-- Amazon and noon ads are in ecommerce amazon-ads.md and noon-ads.md.
+
 
 ## Quality gate
 

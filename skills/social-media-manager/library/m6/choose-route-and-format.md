@@ -1,4 +1,4 @@
-# Choosing: organic, paid or creator; live, short, carousel or series
+# Choosing: organic or paid; live, short, carousel or series
 
 Verified: 2026-12-14
 
@@ -11,26 +11,17 @@ the agent must pick.
 Use at planning and when a result misses. Do not use it to override a
 client's legal limit or a platform rule: those decide first.
 
-## Route: organic, paid or creator
+## Route: organic or paid
 
-The creator route is advice only: we sell no creator work until
-talent signs up (4so).
+We sell no creator route (4so).
 
-- **Trust in a new service**: fits creator, then paid on the best post;
-  misfit organic alone with no audience.
-- **Launch on a fixed date**: fits paid plus creator;
-  misfit organic only.
-- **Owned community**: fits organic;
-  misfit paid-only, which rents reach.
-- **Leads**: fits paid with a landing page, organic proof;
-  misfit creator alone.
-- **Reach in a cold category**: fits paid;
-  misfit organic on a small account.
+- **Launch on a fixed date**: fits paid; misfit organic only.
+- **Owned community**: fits organic; misfit paid-only, which rents reach.
+- **Leads**: fits paid with a landing page, organic proof; misfit organic
+  alone.
+- **Reach in a cold category**: fits paid; misfit organic on a small account.
 
-Reasons: paid buys reach on a date; creators lend trust; organic builds
-an owned base. The split is in
-[budget split](../j2/budget-split.md); creator money is in
-[creator contracts](../j2/creator-contracts.md).
+Reasons: paid buys reach on a date; organic builds an owned base.
 
 ## Format: live, short video, carousel or series
 

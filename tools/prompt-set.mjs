@@ -6,6 +6,7 @@
 // "services":["social"],
 // "out":"dir","jobs":[{"id":"sofa","brief":""}]}. Pay for the pictures in
 // one process after `fileSet(records.prompts)` (lib/prompt-set.mjs).
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { estimateSet, rereadSet, writeSet }

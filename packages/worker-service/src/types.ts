@@ -51,7 +51,13 @@ export type JobResult =
     /** The step was made without a picture, every one being refused:
      * the client is told once. */
     composed?: true }
-  | { ok: false; code: "not-connected" | "failed"; message: string };
+  | { ok: false; code: "not-connected" | "failed"; message: string }
+  /** The run ended held: it is not tried again until answered. */
+  | { ok: false; code: "held"; message: string; held: HeldRow[] };
+
+/** One open held row of a tool's run (tools/lib/held-row.mjs). */
+export type HeldRow = { order: string | null; matter: string; why: string;
+  at: string };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform
@@ -112,7 +118,7 @@ export interface JobPorts {
   searchOrders?: import("./search-jobs").SearchJobPorts;
   /** The social content orders of a client; absent: none are run. */
   socialOrders?: import("./social-order-types").SocialOrderPorts;
-  /** The scheduling and campaigns orders of a client (LEDGER 4rw);
+  /** The scheduling and campaigns orders of a client (LEDGER 5di);
    * absent: none are run. */
   scheduleOrders?: import("./schedule-order").SchedulePorts;
   /** The account's best hours, read daily from Zernio (LEDGER 4wm);
@@ -164,6 +170,10 @@ export interface WebsiteOrderPorts {
   /** Asks the spend rule before a paid step; a refusal holds it. */
   maySpend(client: string, order: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** The answer to the alarm of one held row: that matter's talk starts
+   * again with these words. Absent: the order keeps none. */
+  release?(client: string, order: string,
+    said: { matter: string; words: string; by: string }): Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

@@ -22,7 +22,6 @@
   "pptx",
   "svg",
   "txt",
-  "vcf",
   "webmanifest",
   "webp",
   "xml"
@@ -51,9 +50,6 @@
   "socialCovers": 10,
   "appIcons": 32,
   "businessCards": 2,
-  "digitalCardPages": 2,
-  "vcards": 1,
-  "nfcRecords": 1,
   "qrCodes": 1,
   "emailSignatures": 1,
   "letterheads": 2,

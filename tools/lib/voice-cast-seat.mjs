@@ -18,7 +18,8 @@ export async function pickVoice({ o, rows, want }) {
     task: 'Cast the one voice for this character of an advert: '
       + `${JSON.stringify(want)}. Pick from this list only. Answer with `
       + 'JSON only: {"voice_id": "", "reason": ""}.\n\n'
-      + lines.join('\n') }, ask, { config: o.config });
+      + lines.join('\n') }, ask, { config: o.config,
+    folder: { job: o.job, root: o.jobsRoot } });
   if (r.held) throw new Error('review held (4ts): no voice is cast');
   return JSON.parse(String(r.content).replace(/^```(json)?|```$/g, ''));
 }

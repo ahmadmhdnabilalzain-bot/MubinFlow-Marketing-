@@ -143,7 +143,7 @@ reach for commercial ads [S76]. So:
 - Competitor ads from the Ad Library: fits a category scan; not a
   proof of performance [S76].
 - A client's own past assets: these are rules, not references.
-- A moodboard that steers: fits a shoot or a design brief; limit it to
+- A moodboard that steers: fits a picture or design brief; limit it to
   one page and say what to take and what to avoid.
 
 ## More traps

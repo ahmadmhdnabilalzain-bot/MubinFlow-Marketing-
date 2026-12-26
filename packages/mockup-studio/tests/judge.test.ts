@@ -37,6 +37,15 @@ describe("mockup judge", () => {
     expect(v.ours.imagery).toBe(3);
     expect(v.outcome).toBe("lose");
   });
+  it("asks a judge with no sentence twice, then stops", async () => {
+    let n = 0;
+    const silent = answer(3, 9).replace('"verdict":"v"', '"verdict":""');
+    const d = { ...deps(""), judge: async () => { n++;
+      return { costUsd: 0.1, model: "m", text: silent }; } };
+    await expect(marketingMockupJudge(d, input))
+      .rejects.toThrow("no verdict sentence");
+    expect(n).toBe(2);
+  });
   it("asks again once when the first answer is broken", async () => {
     let n = 0;
     const d = { ...deps(""), judge: async () => ({ costUsd: 0.1, model: "m",
@@ -44,5 +53,20 @@ describe("mockup judge", () => {
     const v = await marketingMockupJudge(d, input);
     expect(n).toBe(2);
     expect(v.costUsd).toBeCloseTo(0.2);
+  });
+});
+
+describe("a mockup judge's long reason", () => {
+  it("is kept whole, never cut", async () => {
+    const long = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
+    const text = answer(9, 6).replace('"reason":"a"', `"reason":"${long}"`)
+      .replace('"reason":"b"', `"reason":"${long}"`)
+      .replace('"verdict":"v"', `"verdict":"${long}"`);
+    const v = await marketingMockupJudge(deps(text), input);
+    const reasons = Object.values(v.reasons);
+    expect(reasons).toHaveLength(3);
+    for (const lines of reasons) {
+      expect(lines.join(" ")).toBe(long);
+    }
   });
 });

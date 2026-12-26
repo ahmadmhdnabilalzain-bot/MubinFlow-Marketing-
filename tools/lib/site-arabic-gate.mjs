@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { standingOf } from './site-gate-again.mjs';
+import { gateShelf } from './talk-shelf.mjs';
 
 /** A held gate is kept whole, so the reason is read and not guessed. */
 function keepHeld({ jobsRoot, jobNumber }, step, record) {
@@ -23,15 +24,19 @@ export function livePageGate({ root, jobNumber, jobsRoot, brand }) {
     if (!jobNumber) return { approved: false,
       heldBecause: 'no job number to meter the Arabic seats under' };
     const g = await import('../../packages/arabic-gate/src/index.ts');
-    const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-      `${root}/org/runtime.json`, 'utf8')));
+    const runtime = JSON.parse(fs.readFileSync(
+      `${root}/org/runtime.json`, 'utf8'));
+    const rt = g.marketingRuntimeSeats(runtime);
     const seat = (name, role, model) => g.marketingClaudeSeat(name,
       { repo: root, role, job: jobNumber, jobsRoot, step }, model);
     const r = await g.marketingArabicApproved({ subject: step, lines,
       known, keptBrand: { name: brand } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
-      writer: seat('writer', 'copywriter', rt.editor) });
+      writer: seat('writer', 'copywriter', rt.editor),
+      ruler: seat('ruler', 'creative-director',
+        g.marketingRulerModel(runtime)),
+      talks: gateShelf(jobsRoot, jobNumber) });
     const kept = jobsRoot ?? process.env.MF_JOBS_ROOT;
     if (!r.approved && kept) keepHeld({ jobsRoot: kept, jobNumber }, step,
       r.record);

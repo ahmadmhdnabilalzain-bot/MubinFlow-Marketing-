@@ -25,7 +25,8 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   if (card) await forgetTyped(seat, job);
   const lost = card ? false : await noteTyped(seat, job, f, !r.ok);
   if (r.ok && r.url) redirect(r.url);
-  const u = new URLSearchParams(r.ok ? { r: "ok" } : {
+  const u = new URLSearchParams(r.ok
+    ? { r: "ok", ...(r.note ? { n: r.note } : {}) } : {
     e: lost ? "too-long" : r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);

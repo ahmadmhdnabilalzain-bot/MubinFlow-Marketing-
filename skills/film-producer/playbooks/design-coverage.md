@@ -80,8 +80,7 @@ Pace by genre, shots per minute of the final cut [judgment]:
 
 - Social short or Reel, 15 to 60 s: 12 to 24 (a cut every 2.5 to 5 s).
 - Brand film, 60 to 120 s: 8 to 15.
-- Hero or cinema film: 6 to 12; a trailer 20 to 40 (see [plan a cinema
-  trailer](plan-a-cinema-trailer.md)).
+- Hero film: 6 to 12.
 - Slow product or interior film: 4 to 8.
 
 Pace follows meaning, not fashion: more cuts for a claim the viewer must

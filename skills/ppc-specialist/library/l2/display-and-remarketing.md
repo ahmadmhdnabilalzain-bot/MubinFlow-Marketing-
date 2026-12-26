@@ -4,8 +4,7 @@ Use when a client wants banners, remarketing to site visitors or
 app users, or a clean-up of where ads show. Google is merging Display
 into Demand Gen; read "The Display change" first. YouTube and Demand
 Gen builds are in
-[Demand Gen and YouTube](../../playbooks/demand-gen-youtube.md);
-programmatic buys are in [programmatic](../../playbooks/programmatic.md).
+[Demand Gen and YouTube](../../playbooks/demand-gen-youtube.md).
 
 Decision rule: remarket only to lists big enough to serve, exclude
 buyers and junk placements before launch, and cap frequency by the

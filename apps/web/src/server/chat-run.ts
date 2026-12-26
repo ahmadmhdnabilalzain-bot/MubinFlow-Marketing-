@@ -18,7 +18,7 @@ import {
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
 /** Each act names the client and, for a service's own chat, the
- * service (LEDGER 4rw, 4rk): the website's chat when it is absent. */
+ * service (LEDGER 5di, 4rk): the website's chat when it is absent. */
 type Of = { client: string; service?: string };
 export type ChatAct =
   | ({ kind: "start"; order: string } & Of)
@@ -31,7 +31,7 @@ export type ChatAct =
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
 export type ChatSaid = { ok: boolean; code?: string; message?: string;
-  /** Which order machine the signed intake started (LEDGER 4rw). */
+  /** Which order machine the signed intake started (LEDGER 5di). */
   machine?: string; note?: string };
 
 /** The agent of a host that has none: every turn is refused loudly. */
@@ -47,6 +47,8 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** Rules a brief talk that goes up. */
+  ruler?: NonNullable<MarketingIntakeChatDeps["ruler"]>;
   /** Looks at the pictures a client hands over. */
   looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
   /** The service's records: the search order is filed here. */
@@ -56,6 +58,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   social?: NonNullable<MarketingIntakeChatDeps["social"]>;
   /** Keeps a paying client out while no practice round stands. */
   release?: MarketingIntakeChatDeps["release"];
+  /** Closes the order's open payment page before a change. */
+  beforeChange?: MarketingIntakeChatDeps["beforeChange"];
   /** What the client typed into the order's forms (5ca). */
   form?: MarketingIntakeChatDeps["form"];
   /** Reads each reply before it goes; the app may not run without. */
@@ -103,7 +107,7 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   return machine ? { ok: true, machine } : { ok: true };
 }
 
-/** The signed intake starts its service's order machine (4rw). */
+/** The signed intake starts its service's order machine (5di). */
 async function startOf(ports: ChatPorts, client: string, service: string) {
   const g = await ports.store.get(client, "intake-chat",
     marketingChatKey(client, service));

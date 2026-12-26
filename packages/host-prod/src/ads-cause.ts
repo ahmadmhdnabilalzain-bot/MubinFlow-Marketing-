@@ -13,8 +13,9 @@ import { liveCauses } from "../../worker-service/src/ads-crisis-cause";
 import { platformAds } from "../../worker-service/src/platform-names";
 
 export const ADS_CAUSES = "ads-cause";
-const ABOUT = ["all", "meta", "tiktok", "google", "snapchat", "linkedin",
-  "x", "pinterest"];
+const ABOUT = ["all", "meta", "tiktok", "google", "youtube",
+  "snapchat", "linkedin",
+  "x", "reddit"];
 type Rec = Pick<ServiceRecords, "get" | "put" | "list">;
 export type CauseInput = { about: string; words: string };
 

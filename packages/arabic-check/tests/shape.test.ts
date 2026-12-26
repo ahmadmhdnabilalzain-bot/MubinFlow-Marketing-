@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { ensureFont } from "@payroll/marketing-vector-kit";
 import { textFindings } from "../src/check";
 import { makeShaper, shapeText } from "../src/shape";
-import { SANS, fontReady, kufi, skipWhy } from "./helpers";
+import { SANS, kufi } from "./helpers";
 
-describe.skipIf(!fontReady)("shaping", () => {
+describe("shaping", () => {
   it("passes clean Arabic: joined forms, no .notdef", () => {
     const f = textFindings("مرحبا بكم في مبين فلو", "western", kufi());
     expect(f).toEqual([]);
@@ -43,8 +43,4 @@ describe.skipIf(!fontReady)("shaping", () => {
     const f = textFindings("دا‌ر", "western", kufi());
     expect(f.filter((x) => x.kind === "join-broken")).toEqual([]);
   });
-});
-
-describe.skipIf(fontReady)("shaping (skipped)", () => {
-  it.skip(skipWhy, () => {});
 });

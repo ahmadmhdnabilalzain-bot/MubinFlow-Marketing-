@@ -89,6 +89,7 @@ export function toolNamesFor(root: string, agent: string,
     const maker = rel && (r.whenRelease?.includes(kind) ?? false);
     const also = (r.also ?? []).some((a) => a.roles.includes(agent)
       && a.kinds.includes(kind));
-    return base || maker || also;
+    const talk = kind === "start" && (r.onTalk?.includes(t.artifact) ?? false);
+    return base || maker || also || talk;
   }).map(([n]) => n);
 }

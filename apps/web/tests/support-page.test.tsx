@@ -129,7 +129,6 @@ describe("the page", () => {
       "social-campaigns"]) {
       expect(h).toContain(`href="/start?service=${id}"`);
     }
-    expect(h).not.toContain("service=ugc");
     expect(plain(h)).toContain("Website");
   });
   it("prefills a signed-in client's e-mail (read-only) and orders",

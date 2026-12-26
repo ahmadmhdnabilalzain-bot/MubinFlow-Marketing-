@@ -36,7 +36,7 @@ const Base = {
 /** Settings of a Meta campaign plan (`spec.platform.settings`). */
 export const MetaSettings = z.strictObject({
   ...Base,
-  /** Optional for leads, sales, messages and app installs, where the
+  /** Optional for leads, sales and messages, where the
    * objective fixes them; refused when it does not fit. */
   optimizationGoal: word.optional(), billingEvent: word.optional(),
   /** Each creative id of the plan to the Facebook post it promotes
@@ -63,13 +63,12 @@ export function categoriesOk(c: readonly string[]): string | undefined {
   return new Set(c).size === c.length ? undefined : "a category twice";
 }
 
-/** `leads`, `sales`, `messages` and `app-installs` are mapped by
+/** `leads`, `sales` and `messages` are mapped by
  * `ads-goal.ts`, from the destination the plan carries. */
 const OBJECTIVES: Record<string, string> = { awareness:
   "OUTCOME_AWARENESS", traffic: "OUTCOME_TRAFFIC", engagement:
   "OUTCOME_ENGAGEMENT", leads: "OUTCOME_LEADS", sales: "OUTCOME_SALES",
-  messages: "OUTCOME_ENGAGEMENT", "app-installs":
-  "OUTCOME_APP_PROMOTION" };
+  messages: "OUTCOME_ENGAGEMENT" };
 /** Meta's objective for the plan's, or why there is none. */
 export const objectiveOf = (o: string): string | undefined =>
   OBJECTIVES[o];

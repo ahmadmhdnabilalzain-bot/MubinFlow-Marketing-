@@ -18,8 +18,7 @@ are starting points. [judgment]
 ## Gaps against the voice (short-term loudness)
 
 - Music under speech after ducking: 12 to 18 dB below the voice, never
-  under 12, a music-led spot with one line included (a cinema trailer's
-  third act in a calibrated room is the one exception, below).
+  under 12, a music-led spot with one line included.
 - Music unducked, between lines: 6 to 8 dB below the voice; never above
   the voice.
 - Accent effects 6 to 10 dB below the voice; beds 20 to 30 dB below.
@@ -99,18 +98,14 @@ real recorded speech was not tested. [engine note]
   by 3 LU or less on the whole piece, and a centre line by under
   3 dB. A correlation meter that goes negative means a phase fault:
   find the stereo widener or the out-of-phase layer.
-- Cinema numbers (calibrated room, Leq(m)) are in
-  [trailer and theatrical sound](trailer-and-theatrical-sound.md) and
-  apply only to a cinema job. A social piece takes its network's own
-  loudness and delivery profile from `packages/delivery-profiles`.
+- A social piece takes its network's own loudness and delivery profile
+  from `packages/delivery-profiles`.
 
 ## Which gap applies
 
 - 12 dB or more, voice over music in speech: every film, spot and
-  audio ad meant for phones, speakers, radio or a lobby, where the
+  piece meant for phones or speakers, where the
   music is a bed. Check it at low volume. [judgment]
-- 6 dB or more: only a cinema trailer's Act III, in a calibrated
-  room, at the lines (see the trailer file). Act I keeps 12 to 18 dB.
 - Method: name where it plays first; a piece that can reach a phone
   takes 12.
 
@@ -155,17 +150,8 @@ Each line is the owner of the number, read from its own page today.
   number from the platform's own specification or call it "not
   confirmed". Never quote a figure from memory.
 
-Channel weights, dialnorm and the -2 dBTP re-encode ceiling are in
-[broadcast loudness documents](broadcast-loudness-documents.md).
-
-A UAE broadcaster or cinema chain writes its own delivery sheet; its
-number overrides every line above (see the broadcaster-spec-intake
-playbook).
-
 ## Choosing
 
-- A spot for a UAE broadcaster that gives no sheet: ask for it; if
-  none comes, hold the delivery and say so. Do not use the social target.
 - Paid social or a website film: -14 LUFS, -1 dBTP, 12 dB speech gap.
   Fits phones in noise; does not fit a lobby TV played at broadcast
   level, where the same file sounds loud beside -23 programmes.

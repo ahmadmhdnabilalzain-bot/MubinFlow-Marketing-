@@ -23,7 +23,7 @@ For every agent unit, also:
 
 - logo-designer: a check plan in every deliverable (what will be
   checked, how, against which file); link trade mark filing to the
-  compliance pack (F5) and BIMI to the CRM email pack (F7).
+  compliance pack (F5).
 - creative-director: short-form loudness: the short-term loudness
   tolerance and when it applies (link film-editor's loudness
   file); WCAG-EM evaluation steps; the render options of the video

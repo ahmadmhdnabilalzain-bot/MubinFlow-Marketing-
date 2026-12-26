@@ -7,7 +7,7 @@ someone. The rule: there is no "we cannot deliver". Every step has a
 second route, a blocked task goes up the chart the same day, and a
 paid job stays open until it is delivered. No agent closes a paid job
 as undeliverable; only the managing director decides a stuck job.
-**Inputs**: `service-plan`, `site-spec`, the task log.
+**Inputs**: order terms, `site-spec`, the task log.
 **Output**: a second route written beside every step, an `escalation`
 when one is used, and an at-risk flag before the date.
 

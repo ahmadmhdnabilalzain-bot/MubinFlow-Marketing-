@@ -111,3 +111,4 @@ export async function marketingSafely<R extends { ok: boolean }, X>(
 /** The answer when something failed inside a method. */
 export const marketingRefuseInternal = (message: string) =>
   marketingRefuse("internal-error", message);
+

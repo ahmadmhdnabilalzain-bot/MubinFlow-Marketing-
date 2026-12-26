@@ -119,7 +119,7 @@ async function one(h: ProdHost, t: MailTransport, id: string, row: Row,
   if (won.rows.length === 0) { out.busy += 1; return; }
   const sent = await t.send({ id, to: row.to, subject: row.subject,
     ...bodyOf(row) }).catch((x) => ({ ok: false as const,
-    error: String((x as Error)?.message ?? x).slice(0, 120) }));
+    error: String((x as Error)?.message ?? x) }));
   const res: Try = sent.ok ? { ...rec, result: "sent",
     providerId: sent.providerId } : { ...rec, result: "failed",
     error: sent.error, ...(n < MAX_TRIES ? { nextAt: new Date(

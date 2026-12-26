@@ -24,8 +24,8 @@ Attribution describes paths; incrementality estimates cause (see
 
 The agency tools are `packages/lift` (matched markets, power, readout:
 `matchMarkets`, `minimumDetectableLift`, `readout`; a held-out
-audience: `holdoutMdl`, `inHoldout`) and `packages/mix-model`
-(`runMixModel`). Pick between them and read their output with
+audience: `holdoutMdl`, `inHoldout`). Pick between them and read their output
+with
 [choosing a method](choosing-a-method.md) and
 [reading results](reading-method-results.md).
 
@@ -54,9 +54,6 @@ to existing buyers, where many people were already going to buy.
      conversions a month [S18008]. A run of at least 7 days (over 14
      recommended) and a 7 to 14 day pre-period were read on 2026-12-06
      [S93] and are absent from the page today [unverified].
-   - Owned channels (the client runs these; we sell no email or WhatsApp
-     campaigns): hold out a random 10 to 20 percent of its list from a
-     campaign; compare purchases in the window.
 2. **Geographic experiment**: non-overlapping regions are assigned at
    random to treatment and control; treatment regions receive the ads
    through geo-targeting [S113]. Google's open-source Meridian GeoX
@@ -99,9 +96,6 @@ Decision rules [judgment]:
   file's figures, not these). Sahaab at AED 25,000 a month and Daleel
   at AED 18,000 do not meet Google's minimum of 1,000 observed
   conversions a month [S18008]; do not promise a lift study.
-- Randomised email or SMS holdouts: possible for any client with a list
-  of several thousand and a meaningful purchase rate; size them first
-  (see below).
 - Geo tests: need many comparable regions. UAE advertisers have few
   (emirates, or districts for a one-city business). Use them for
   national brands (Rimal across the emirates) and not for a single-clinic

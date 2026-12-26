@@ -1,0 +1,51 @@
+// Files, once a matter and seat, that work is held, so the Account Manager
+// is told: on the order's approval road, or in held.json of a job folder
+// with no order (the rows are lib/held-row.mjs).
+import fs from 'node:fs';
+import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
+import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
+import { heldRow } from './held-row.mjs';
+
+const has = (rows, { matter, seat }) => rows.some((r) => r.kind === 'held'
+  && r.matter === matter && r.seat === seat);
+const rowOf = (row) => heldRow({ ...row, at: new Date().toISOString() });
+
+/** `row` added to an order held in memory, whose caller writes it. */
+export function rowOn(order, row) {
+  const rows = order.approvals ?? [];
+  if (!has(rows, row)) order.approvals = [...rows, rowOf(row)];
+}
+
+/** Takes away the rows on `matters`; true where there was one. */
+export function rowsOff(order, matters) {
+  const rows = order.approvals ?? [];
+  const left = rows.filter((r) => r.kind !== 'held'
+    || !matters.includes(r.matter));
+  if (left.length === rows.length) return false;
+  order.approvals = left;
+  return true;
+}
+
+/** `row`: { order (job number), matter, seat, why }. */
+export function fileHeld(file, row) {
+  const order = readOrderFile(file);
+  const rows = order.approvals ?? [];
+  if (has(rows, row)) return;
+  const named = { ...row, order: row.order ?? order.jobNumber
+    ?? order.orderId };
+  writeOrderFile(file, { ...order, approvals: [...rows, rowOf(named)] });
+}
+
+/** The same for the job folder `dir`, which may hold no order. */
+export function fileHeldIn(dir, row) {
+  const order = path.join(dir, 'order.json');
+  if (fs.existsSync(order)) return fileHeld(order, row);
+  const file = path.join(dir, 'held.json');
+  const rows = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  if (has(rows, row)) return;
+  const next = JSON.stringify([...rows, rowOf(row)], null, 1);
+  fs.mkdirSync(dir, { recursive: true });
+  writeAtomic(file, `${next}\n`);
+}

@@ -3,6 +3,15 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/opening-talk.mjs', call: 'opening talk',
+    needle: 'orderAsk(deps.ask ?? claudeAsk' },
+  { file: 'tools/lib/adjust-check.mjs',
+    call: 'adjustment check and its talk',
+    needle: 'orderAsk(c.opts.ask ?? claudeAsk, c.file)' },
+  { file: 'tools/lib/hand-over.mjs', call: 'hand-over confirmation',
+    needle: 'orderAsk(claudeAsk, file)' },
+  { file: 'tools/lib/site-used.mjs', call: 'source use and its talk',
+    needle: 'orderAsk(claudeAsk, ctx.file)' },
   { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
@@ -32,8 +41,6 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
     needle: 'orderAsk(call, order)' },
-  { file: 'tools/profile-pictures.mjs', call: 'picture art direction',
-    needle: 'orderAsk(raw, fs.existsSync(orderFile)' },
   { file: 'tools/lib/social-pictures.mjs', call: 'picture prompt writer',
     needle: 'orderAsk(claudeAsk, d.order)' },
   { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
@@ -43,6 +50,8 @@ export const ORDER_CALL_SITES = [
   { file: 'tools/lib/logo-symbol-ports.mjs', call: 'logo symbol seats',
     needle: 'orderAsk(net, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
+    needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/opening-receipt.mjs', call: 'opening receipt',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
@@ -64,6 +73,11 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/open-talk-testkit.mjs',
+    why: 'the stand-in for the model in the talk tests: no real call' },
+  { file: 'tools/lib/talk-shelf.mjs',
+    why: 'the ruler of a talk reads only what the two sides said; it '
+      + 'writes nothing for the order' },
   { file: 'tools/lib/copy-review-command.mjs',
     why: 'one paid review of pages already filed, judged from each '
       + 'product\'s filed facts; it scores and writes nothing for the '
@@ -71,6 +85,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/screen-choice-command.mjs',
     why: 'screens are read against the signed brief\'s stock line; the '
       + 'blind reader goes by the picture alone, so no order context' },
+  { file: 'tools/lib/judge-talk.mjs',
+    why: 'a ruling and its receipt read only the talk\'s own words, which '
+      + 'come from calls already made with the order context' },
   { file: 'tools/lib/interaction-trial.mjs',
     why: 'the director sees filmed frames and the plan made from the '
       + 'order context; it scores and writes nothing for the order' },
@@ -119,6 +136,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/social-direct.mjs',
     why: 'the director is given the piece\'s filed brief, its words and '
       + 'what the review saw, by its caller; not the order itself' },
+  { file: 'tools/lib/film-bar-door.mjs',
+    why: 'the bar talk is about one finished film and the lines of the '
+      + 'bar, both handed to the seat; no order field bears on the ruling' },
   { file: 'tools/lib/social-order-wiring.mjs',
     why: 'the writer is given the order\'s confirmed brief (business, '
       + 'sector, goals, tone) from its records, not the order context' },
@@ -136,6 +156,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/cards-command.mjs',
     why: 'the card path\'s idea step reads the concept sheet only, by '
       + 'design: no order context, packs or lessons (4yg)' },
+  { file: 'tools/lib/concept-talk.mjs',
+    why: 'a seat hears the faults and turns of one talk on a document '
+      + 'already made; it writes nothing for the order' },
   { file: 'tools/lib/concept-distinct-paid.mjs',
     why: 'the blind pairwise judge sees two concepts\' fields and no '
       + 'order context, by design (4rf)' },

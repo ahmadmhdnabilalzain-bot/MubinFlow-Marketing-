@@ -8,7 +8,7 @@ get a card.
 ## The job note
 
 - Items: business card (two people), A4 letterhead with DOCX template,
-  DL envelope, compliment slip, email signature with vCard and QR.
+  email signature and QR.
 - Editions: card has English front and Arabic back; letterhead has two
   versions, English and Arabic, from one grid.
 - Licence kind: free-zone authority, as the client states.
@@ -58,13 +58,10 @@ get a card.
   no line under 6.5 pt (card bans).
 - Licence line absent from the card: the client chose to show it only on
   the letterhead, and it is `to confirm`, so the slot is blank.
-- QR to the contact page, on the Arabic face only, error correction
+- QR to the website, on the Arabic face only, error correction
   level Q because uncoated board softens edges; at most 14 x 14 mm with
   a short link; quiet zone four modules; decoded from the rendered
   proof.
-- vCard 4.0 with the English name as the first `FN` and the Arabic name
-  as the second with a `LANGUAGE` parameter, tied by one `ALTID`; also
-  in `NICKNAME`; passes a strict reader, phones not checked.
 
 ## The letterhead
 
@@ -75,11 +72,6 @@ get a card.
   colour recipe as the card.
 - Details line: licence line slot blank, noted "to confirm"; the final
   PDF is searched for the word "confirm" before the file leaves.
-
-## The compliment slip and envelope
-
-DL 110 x 220 mm window envelope: the window position and dieline come
-from the maker's sheet. The slip is 210 x 99 mm, no signature block.
 
 ## The email signature
 
@@ -100,5 +92,5 @@ Arabic goes through the Arabic gate (4me).
 
 Contacts matched by the automated second pass; Arabic face read back
 at actual size by `packages/arabic-check`, passed after the role line
-went from 7 pt to 8 pt; QR decoded and vCard read in code; styles hold in
+went from 7 pt to 8 pt; QR decoded in code; styles hold in
 Word and Google Docs; preflight saved; proof signed by Hessa.

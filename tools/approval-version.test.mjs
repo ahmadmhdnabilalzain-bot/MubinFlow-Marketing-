@@ -33,7 +33,7 @@ test('an approval of one version does not sign the next', async () => {
   const doc = path.join(dir, 'doc.json');
   fs.writeFileSync(doc, '{"v":1}');
   let order = { signed: [], records: [{ artifact: ART, kind: 'make',
-    files: [doc] }] };
+    role: 'brand-strategist', files: [doc] }] };
   const log = console.log;
   console.log = () => {};
   try {
@@ -57,4 +57,19 @@ test('a review after a return files a fresh approval', () => {
   assert.equal(withApproval(old, step, 'now').approvals.length, 3);
   const kept = { approvals: [old.approvals[0]] };
   assert.equal(withApproval(kept, step, 'now').approvals.length, 1);
+});
+
+const ruled = (more) => ({ approvals: [approval], talks: [{
+  id: `approval-return:${ART}:1`, asker: SEAT, to: 'copywriter',
+  state: 'confirmed', stands: false, ...more }] });
+
+test('a ruling that does not stand holds the sign-off until acted on',
+  () => {
+    const faults = trailProblems(ruled(), signOff);
+    assert.equal(faults.length, 1);
+    assert.match(faults[0], /ruled and not acted on/);
+  });
+
+test('the same ruling, acted on, holds nothing', () => {
+  assert.deepEqual(trailProblems(ruled({ acted: true }), signOff), []);
 });

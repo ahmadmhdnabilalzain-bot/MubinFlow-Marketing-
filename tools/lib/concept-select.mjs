@@ -52,20 +52,27 @@ export const rankSystem = 'You are a senior designer choosing among '
   + 'concept cards you did not write. You do not know who wrote which. '
   + 'Score only what is written. Answer JSON only.';
 
+// the ranker's own word on a note it gave, in the call that scores again
+const CONFIRMATION = ' On each card that shows your note, its scores also '
+  + 'hold "confirmation": {"confirmed": true or false, "words": "in your '
+  + 'own words and in full: what you now accept, or what is still open"}.';
+
 /** The ranking task: the cards under letters, no writer, no lens. */
-export function rankTask(cards, t, sheetText) {
+export function rankTask(cards, t, sheetText, notes = new Map()) {
   const rows = cards.map((c, i) => { const f = text(c, t);
     return `[${String.fromCharCode(65 + i)}]\nIdea: ${f.idea}\n`
       + `First screen: ${f.firstScreen}\nHeadline: ${f.headline}\n`
       + `Lead: ${f.lead}\nLook: ${f.look}\nMotion: ${f.motion}\n`
-      + `Pattern: ${f.sectorPattern}`; });
+      + `Pattern: ${f.sectorPattern}`
+      + (notes.has(c.id) ? `\nYour note on it: ${notes.get(c.id)}` : ''); });
   return `${sheetText}\n\n## The cards\n${rows.join('\n\n')}\n\nScore `
     + `each card 1 to 5 on: ${RUBRIC.map(([k, w]) => `${k} (${w})`)
       .join('; ')}. Answer JSON only: {"scores": {"<letter>": {${
       RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "one line"}}, `
     + '"pairs": [{"a": "A", "b": "B", "same": false, "why": "..."}]}. '
     + '"pairs" holds every pair of cards once: "same" is true when both '
-    + 'put the same subject in the same arrangement on the first screen.';
+    + 'put the same subject in the same arrangement on the first screen.'
+    + (cards.some((c) => notes.has(c.id)) ? CONFIRMATION : '');
 }
 
 /** The scores out of the ranker's text: letter to { ...rubric, why }. */
@@ -114,7 +121,8 @@ export function rankedOf(cards, scores) {
 // the reader and the ranking judge cards: their notes are review text,
 // never client copy (stepKind review)
 const call = (d, role, step, q) => withUsage({ job: d.job, step, role,
-  service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+  service: 'website', root: d.jobsRoot }, () => d.ask({ channel: 'cards-review',
+    ...q,
   step: 'review' }));
 
 /** The reader: the cards it could not read as the client's business
@@ -125,14 +133,16 @@ export async function readFresh(order, cards, d) {
     note: 'the order records no freshEyes expectation: reader skipped' };
   const t = slotTable(order);
   const views = cards.map((c) => freshView(c, t));
-  const r = await call(d, 'creative-director', STEP_SELECT, {
+  const r = await call(d, 'quality-reviewer', STEP_SELECT, {
     model: d.models.sonnet, system: FRESH_SYSTEM, task: freshTask(views) });
-  const faults = freshFaults(freshAnswers(r.text), views, order.freshEyes);
+  const answers = freshAnswers(r.text);
+  const faults = freshFaults(answers, views, order.freshEyes);
   const bad = new Set(views.filter((v) => faults.some((f) => f.startsWith(
     `concept ${v.id}:`))).map((v) => v.id));
   return { stands: cards.filter((c) => !bad.has(c.id)),
     dropped: cards.filter((c) => bad.has(c.id)).map((c) => ({ id: c.id,
-      faults: faults.filter((f) => f.startsWith(`concept ${c.id}:`)) })),
+      faults: faults.filter((f) => f.startsWith(`concept ${c.id}:`)),
+      said: JSON.stringify(answers?.[c.id] ?? answers) })),
     costUsd: r.costUsd ?? 0 };
 }
 
@@ -157,7 +167,13 @@ function sift(ranked, blind, same, prior) {
       : other ? [`the same subject in the same arrangement as ${
         other.card.id} (4rf): ${twin.get(`${other.card.id} ${x.card.id}`)}`]
         : [];
-    if (faults.length) below.push({ id: x.card.id, faults });
+    // the ranker's own words on it, beside what code holds
+    const said = mark < PASS || !other ? x.scores?.why
+      : twin.get(`${other.card.id} ${x.card.id}`);
+    if (faults.length) {
+      below.push({ id: x.card.id, faults,
+        said: String(said ?? JSON.stringify(x.scores)) });
+    }
     else kept.push(x);
   }
   return { kept: kept.sort((a, b) => b.total - a.total), below };
@@ -166,19 +182,21 @@ function sift(ranked, blind, same, prior) {
 /** The blind ranking by a seat that wrote no card (graphic
  * designer); of those at the
  * pass mark, no two the same, the top `KEEP`. `prior`: id to the score a
- * card already passed with. { kept: [{ card, total, scores }], below:
- * [{ id, faults }], costUsd }. */
+ * card already passed with; `notes`: id to the ranker's own note on it.
+ * { kept: [{ card, total, scores }], below:
+ * [{ id, faults }], spare: [passed, past `KEEP`], costUsd }. */
 export async function rankCards(order, cards, sheetText, d,
-  prior = new Map()) {
+  prior = new Map(), notes = new Map()) {
   const t = slotTable(order);
   const blind = shuffled(cards, order.orderId ?? order.client ?? 'cards');
   const r = await call(d, 'graphic-designer', STEP_SELECT, { model: d.models
-    .cd, system: rankSystem, task: rankTask(blind, t, sheetText) });
+    .cd, system: rankSystem,
+  task: rankTask(blind, t, sheetText, notes) });
   const ranked = rankedOf(blind, parseScores(r.text)).map((x) => ({ ...x,
     ...prior.get(x.card.id) }));
   // an unscored card was not chosen by anyone: it is never kept
   const got = sift(ranked.filter((x) => scored(x.scores)), blind,
     samePairs(r.text, blind.length), prior);
-  return { kept: got.kept.slice(0, KEEP), below: got.below,
-    costUsd: r.costUsd ?? 0 };
+  return { kept: got.kept.slice(0, KEEP), spare: got.kept.slice(KEEP),
+    below: got.below, costUsd: r.costUsd ?? 0 };
 }

@@ -147,11 +147,11 @@ describe("the page reader", () => {
 const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));
 const matter = approvals.matters.performance;
-const rules = { seat: matter.seat as string, escalateTo:
-  approvals.escalation[matter.seat] as string,
-maxReturns: approvals.maxReturns as number };
+const rules = { seat: matter.seat as string };
 const ev = [{ url: SITE }];
 const ports = (pages?: PageRead[]): SearchPorts => ({
+  seen: async (_o: unknown, work: string) =>
+    ({ brief: "b", client: "c", work }),
   audit: async (s) => s === "audit-onpage" ? [{ id: "title-missing",
     level: "high", owner: "seo-specialist", count: 1, evidence: ev }] : [],
   approve: async (_s, seat): Promise<Approval> => ({ seat,

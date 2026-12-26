@@ -12,8 +12,7 @@ import {
 } from "../src/search-fixes";
 import type { Approval, FindingIn } from "../src/search-set";
 
-const RULES = { seat: "performance-lead", escalateTo: "creative-director",
-  maxReturns: 2 };
+const RULES = { seat: "performance-lead" };
 const AT = "2026-12-20T08:00:00.000Z";
 const ev = [{ url: "https://demo.example/p1/" }];
 const FOUND: FindingIn[] = [{ id: "title-missing", level: "high",
@@ -33,6 +32,8 @@ async function lane(connected = true) {
     return x.ok ? { ...x, left: [] } : x;
   } };
   const p: SearchPorts = {
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => s === "audit-onpage" ? FOUND : [],
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),

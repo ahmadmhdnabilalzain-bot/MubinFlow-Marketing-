@@ -12,6 +12,7 @@
 // `--pictures` runs only the picture step again (when the key exists).
 // The pictures are real (Nano Banana 3 on fal, metered, cap USD 3);
 // the writer and seats here are scripted seams.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -92,7 +93,7 @@ async function senior(p) {
         : { verdict: 'return', reasons: ['the Arabic caption is missing'] };
   };
   const r = await approve({ artifact: 'copy-deliverable', matrix, agents,
-    ask, now: () => new Date(now).toISOString() });
+    order: ORDER,    ask, now: () => new Date(now).toISOString() });
   say(`${stamp()} senior seat ${r.by} on ${p.id}: ${r.status}`
     + (r.status === 'held' ? ' (sent back)' : ''));
   return r.status === 'signed-off' ? { ok: true }

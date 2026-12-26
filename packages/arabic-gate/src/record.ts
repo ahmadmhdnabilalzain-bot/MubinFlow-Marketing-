@@ -4,9 +4,12 @@
 // (two Claude models), and their verdicts. Pure: no tool runs
 // here, so a server can read a record without any checker installed.
 import { z } from "zod";
+import {
+  MARKETING_RUNAWAY_CHARS, MarketingConsult } from "@payroll/contract";
 import { marketingToolsRecordProblems } from "./tools-record";
 import type { MarketingToolsRecord } from "./tools-record";
 import { judgedProblems } from "./judged-lines";
+import { Retired, retiredProblems } from "./retired";
 import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
 
@@ -16,26 +19,29 @@ const Finding = z.strictObject({
   ref: z.string().min(1).max(20),
   source: z.string().min(1).max(40),
   line: z.string().min(1).max(80),
-  excerpt: z.string().max(5000), message: z.string().max(2000),
-  fix: z.string().max(5000).optional(),
+  excerpt: z.string().max(5000), message: z.string().max(
+    MARKETING_RUNAWAY_CHARS),
+  fix: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
 });
 const Clear = z.strictObject({ ref: z.string().min(1).max(20),
-  because: z.string().min(3).max(2000) });
+  because: z.string().min(3).max(MARKETING_RUNAWAY_CHARS) });
 const Fault = z.strictObject({ line: z.string().min(1).max(80),
-  fault: z.string().min(1).max(2000), fix: z.string().max(5000).optional() });
+  fault: z.string().min(1).max(MARKETING_RUNAWAY_CHARS), fix: z.string().max(
+    MARKETING_RUNAWAY_CHARS).optional() });
 const Review = z.strictObject({
   role: z.enum(["editor", "second"]), seat: z.string().min(1).max(80),
   model: z.string().min(1).max(120),
   verdict: z.enum(["pass", "faults"]),
   faults: z.array(Fault).max(200), clears: z.array(Clear).max(500),
+  words: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   at: z.string().min(10).max(40),
 });
 const Round = z.strictObject({
-  n: z.number().int().min(0).max(2),
+  n: z.number().int().min(0).max(4),
   textHash: z.string().regex(/^[0-9a-f]{64}$/),
   engineFaults: z.array(Finding).max(500),
   tools: z.array(z.strictObject({ tool: z.string().max(40),
-    ran: z.boolean(), why: z.string().max(500).optional(),
+    ran: z.boolean(), why: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
     findings: z.array(Finding).max(500) })).max(10),
   reviews: z.array(Review).max(2),
   /** The writer's note on the round that followed, if any. */
@@ -50,11 +56,16 @@ export const MarketingArabicRecord = z.strictObject({
     en: z.string().optional() })).min(1).max(2000),
   /** Words the checkers were told not to judge, joined by `|` (a
   * list of strings would be joined by the file's own wrapping). */
-  known: z.string().max(2000).optional(),
+  known: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
   date: z.string().min(10).max(40),
   verdict: z.enum(["approved", "held"]),
-  heldBecause: z.string().max(2000).optional(),
-  rounds: z.array(Round).min(1).max(3),
+  heldBecause: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
+  // the first reading, three rewrites, and the one a ruling sends back
+  rounds: z.array(Round).min(1).max(5),
+  retired: Retired.optional(),
+  /** The readers' talks with the writer (channel `arabic-approve`). */
+  // per reader the last ruled talk and the one after it
+  talks: z.array(MarketingConsult).max(4).optional(),
 });
 export type MarketingArabicRecord = z.infer<typeof MarketingArabicRecord>;
 export type MarketingArabicReview = z.infer<typeof Review>;
@@ -99,6 +110,16 @@ export const marketingArabicRecordJson = (
   r: MarketingArabicRecord | MarketingToolsRecord,
 ): string => `${JSON.stringify(wrap(r), null, 1)}\n`;
 
+/** The manager ruled, both sides confirmed, that the text stands
+ * against this reader. The checkers' findings are still judged. */
+const ruledStands = (r: MarketingArabicRecord, role: string) => {
+  const base = `${r.subject.slice(0, 100)}:${role}`;
+  const t = (r.talks ?? []).filter((x) => x.id === base
+    || x.id.startsWith(`${base}:`)).at(-1);
+  return t?.state === "confirmed" && t.ruler !== undefined
+    && t.stands === true;
+};
+
 /** Why a record does not pass for this text; [] when it passes. */
 export function marketingArabicRecordProblems(
   raw: unknown, lines: readonly MarketingArabicLine[],
@@ -117,12 +138,17 @@ export function marketingArabicRecordProblems(
   if (r.textHash !== hash) out.push("the record is for another text");
   if (r.verdict !== "approved") out.push("the record is held");
   const last = r.rounds[r.rounds.length - 1]!;
-  if (last.textHash !== hash) out.push("the last round is of another text");
+  // retired rows leave the rounds as judged
+  if (last.textHash !== (r.retired?.judgedTextHash ?? hash)) {
+    out.push("the last round is of another text");
+  }
+  out.push(...retiredProblems(r));
   const by = Object.fromEntries(last.reviews.map((v) => [v.role, v]));
   for (const role of ["editor", "second"] as const) {
     const v = by[role];
     if (!v) out.push(`no ${role} review`);
-    else if (v.verdict !== "pass" || v.faults.length > 0) {
+    else if ((v.verdict !== "pass" || v.faults.length > 0)
+      && !ruledStands(r, role)) {
       out.push(`the ${role} review failed`);
     }
   }

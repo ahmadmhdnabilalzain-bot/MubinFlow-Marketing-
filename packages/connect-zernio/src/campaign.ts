@@ -1,5 +1,5 @@
 // A paid campaign runs in the client's own ad account, on the client's
-// own budget, and only as the client approved it (LEDGER 4rw, 4re).
+// own budget, and only as the client approved it (LEDGER 5di, 4re).
 // Silence never approves a budget. Every rule is a function that
 // returns the reason, so a test plants the fault. Pure.
 import type { LinkedAccount } from "./accounts";
@@ -149,7 +149,7 @@ export function readLiveStatus(body: unknown): CampaignState {
  * zernio.com/ad-campaigns/update-ad-campaign-status (read 2026-12-21):
  * Meta ads are `facebook` or `instagram`, X is `twitter`. */
 export const STATUS_PLATFORMS = ["facebook", "instagram", "tiktok",
-  "linkedin", "pinterest", "google", "twitter", "openai", "reddit",
+  "linkedin", "google", "twitter", "openai", "reddit",
   "microsoft", "amazon", "tradedesk", "snapchat", "apple"] as const;
 
 /** The status-change platform of a linked account's platform name (the

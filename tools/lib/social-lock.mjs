@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { bibleOf, filePerson } from './people-cast.mjs';
+import { received } from './talk-seat.mjs';
+import { talkProblems } from './talks.mjs';
 
 const sharp = createRequire(new URL(
   '../../packages/asset-pipe/package.json', import.meta.url))('sharp');
@@ -73,18 +75,33 @@ async function views(picture, seen, verdict) {
 
 /** `w` with the take locked as its cover, its main person filed as the
  * cast person. `ask` is the seat that looks at the picture. */
-export async function lockStep({ w, dir, take, character, ask, model }) {
+export async function lockStep({ w, dir, take, character, ask, model, say,
+  talks = [], save }) {
   const files = takeFiles(dir, take);
   if (!files) throw new Error(`no such take: ${take}`);
   const { verdict } = JSON.parse(fs.readFileSync(files.record, 'utf8'));
   if (!verdict?.believed) throw new Error('only a take the judge believed '
     + 'can be locked');
   const bytes = fs.readFileSync(files.picture);
-  const { text } = await ask({ step: 'lock-person', model, task: LOOK,
-    files: [{ name: 'picture.png', bytes }] });
-  const seen = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
-  if (!seen.head || !seen.person) throw new Error('the main person was '
-    + 'not found in the take');
+  const look = async (asked) => {
+    const { text } = await ask({ channel: 'direction',
+      step: 'lock-person', model,
+      task: `${LOOK}${asked}`, files: [{ name: 'picture.png', bytes }] });
+    const got = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
+    if (!got.head || !got.person) throw new Error('the main person was '
+      + 'not found in the take');
+    return got;
+  };
+  let seen = await look('');
+  const talk = await received(talks, { prefix: `direction/lock/${take}`,
+    channel: 'direction', maker: 'generation-specialist',
+    director: 'creative-director', material: () => JSON.stringify(seen), say,
+    save, handlesHeld: 'the lock stops below, saying nothing is locked',
+    redo: async (q) => {
+      seen = await look(`\nThe maker asks: ${q}`);
+    } });
+  const [held] = talkProblems([talk]);
+  if (held) throw new Error(`nothing is locked: ${held}`);
   if (character) {
     const { face, skin, signature } = seen;
     filePerson(dir, character.id, { ...bibleOf(character, w.picture),

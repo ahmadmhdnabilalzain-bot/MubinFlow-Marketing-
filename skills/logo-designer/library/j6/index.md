@@ -43,8 +43,7 @@ and a "Choosing" part: what each option fits, what it does not and why
 
 ## Script and evals
 
-- `scripts/logo-checks.mjs` (tests beside it): `ladder`, `contrast`,
-  `safezone`.
+- `scripts/logo-checks.mjs` (tests beside it): `ladder`, `contrast`.
 - Questions with keys: `evals/logo-designer/j6-questions.md`.
 - Sources: S8200 to S8220 in [sources](../../sources.md).
 

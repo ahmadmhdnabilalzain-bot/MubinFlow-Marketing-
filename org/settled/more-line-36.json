@@ -22,25 +22,7 @@
    ],
    "authority": "Higher standard wins an unsettled clash; [judgment].",
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/ppc-specialist/playbooks",
-     "file": "linkedin.md",
-     "line": 18,
-     "says": [
-      "require stage CPA at least 3 times your estimated cost per",
-      "click times clicks per lead"
-     ]
-    },
-    {
-     "dir": "skills/ppc-specialist/playbooks",
-     "file": "paid-media-plan.md",
-     "line": 85,
-     "says": [
-      "at least 3 times the typical cost per click for the audience"
-     ]
-    }
-   ]
+   "places": []
   }
  ]
 }

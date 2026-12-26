@@ -3,12 +3,17 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { withOutcome } from './run-outcome.mjs';
+import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
   siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
+import { ruledOn } from './site-ruled.mjs';
+import { reopenForRuling, ruledDocs, SITE_DOCS } from './site-stale.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { answerFrom, askSenior } from './second-read.mjs';
+import { answerFrom } from './second-read.mjs';
+import { freshReadSeats } from './second-read-wiring.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
@@ -21,11 +26,13 @@ import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
+import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
 import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
 import { launchView } from './site-launch-view.mjs';
+import { clockHandOvers } from './hand-over-clock.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -43,11 +50,10 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 /** The products a step needs that nothing else makes, in order: those
  * the order does not hold yet. The copy comes after the brand sheet it
  * needs; the build's documents are made before the design. */
-const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
-  'website-copy'];
-const held = (o, a) => (SITE_APPROVED.includes(a)
-  ? buildable(o, a) : o.signed?.includes(a));
-const missing = (o) => SITE.filter((a) => !held(o, a));
+// a ruled document is not held, however it was signed: it is made again
+const held = (o, a) => ruledOn(o, a).length === 0
+  && (SITE_APPROVED.includes(a) ? buildable(o, a) : o.signed?.includes(a));
+const missing = (o) => SITE_DOCS.filter((a) => !held(o, a));
 // a card order holds no council: its first later step makes the read
 const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
 const PRE = {
@@ -85,6 +91,14 @@ function standing(order) {
   return { ...stateOf(order), ...(documents ? { documents } : {}) };
 }
 
+/** What the step needs made, and before it every ruled document. */
+function wanted(order, step) {
+  const pre = PRE[step]?.(order) ?? [];
+  const ruled = ruledDocs(order);
+  return [...pre.filter((a) => !SITE_DOCS.includes(a)),
+    ...SITE_DOCS.filter((a) => pre.includes(a) || ruled.includes(a))];
+}
+
 /** Makes each missing product once, by the flow's own `make`. A wait
  * (held review, client approval) stops the step cleanly; the others are
  * still made where their needs stand, and a product that needs a waiting
@@ -94,7 +108,7 @@ export async function makePre(flow, file, step, jobNumber) {
   const failed = [];
   // what only our seats signed goes back to the client, or is made again
   if (PRE[step] === missing) requeueUnapproved(file);
-  for (const pre of PRE[step]?.(readJson(file)) ?? []) {
+  for (const pre of wanted(readJson(file), step)) {
     process.exitCode = 0;
     await flow.main(['make', file, pre, '--job-number', jobNumber]);
     const order = readJson(file);
@@ -171,7 +185,15 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
+    release: (c, id, said) => releaseRow(files[id],
+      jobNumberOf(files[id], id), said, makers.floorSeats),
     state: async (c, id) => {
+      // a ruling is met before the order goes on, wherever it stands
+      if (!dry) reopenForRuling(files[id]);
+      if (!dry) {
+        await clockHandOvers(files[id], jobNumberOf(files[id], id),
+          makers['hand-overs']);
+      }
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       await takeWords(c, id);
@@ -186,7 +208,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { secondRead: askSenior,
+        deps: makers[JUDGE] && { ...freshReadSeats(),
           root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
           make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
@@ -211,7 +233,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       // the finished site blind beside the sector's references (5af)
       if (step === BAR) {
         return barCompareStep({ file: files[id], flow, jobNumber,
-          deps: makers[BAR], maker: makers['website-build'] });
+          deps: makers[BAR], maker: makers['website-build'],
+          copy: (asks) => returnCopy(files[id], asks, { flow, jobNumber }) });
       }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council
@@ -242,6 +265,8 @@ function barred(port, files) {
     job: jobNumberOf(files[id], id), service: 'website',
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
-  return { ...port, state: wrap(port.state), judge: jobbed(port.judge),
-    run: jobbed(port.run) };
+  const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
+    () => fn(c, id, step), jobNumberOf(files[id], id)));
+  return { ...port, state: wrap(port.state), judge: told(port.judge),
+    run: told(port.run) };
 }

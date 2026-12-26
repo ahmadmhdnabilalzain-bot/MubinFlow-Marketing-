@@ -116,13 +116,18 @@ describe("a study fee of AED 250.00", () => {
 });
 
 describe("the study's progress", () => {
-  it("counts the brief, nine assessments and the recommendation",
+  it("counts the brief, seven assessments and the recommendation",
     () => {
       const p = progressOf([
         { artifact: "client-brief", status: "signed-off" },
         { artifact: "assessment-social", status: "draft" },
         { artifact: "assessment-copy", status: "released" }]);
-      expect(p.of).toBe(11);
+      // 9: the brief, these seven and the recommendation; the
+      // conversion and lifecycle assessments left with their services
+      expect(p.assessments.map((a) => a.discipline).sort()).toEqual([
+        "arabic", "copy", "design", "paid", "search", "social",
+        "website"]);
+      expect(p.of).toBe(9);
       expect(p.done).toBe(2);
       expect(p.brief).toBe("done");
       expect(p.recommendation).toBe("waiting");

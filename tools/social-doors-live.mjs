@@ -12,6 +12,8 @@
 // comes back). Nothing is spent.
 //   node --import tsx tools/social-doors-live.mjs [file]
 // Writes the run to docs/verification/gs-social-doors.txt.
+import { SEAT_YES } from './lib/seat-yes.mjs';
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -76,7 +78,7 @@ const agents = {
         ar: `عطر المساء ${i + 1}.` }, ...a }));
   },
   repair: async () => { throw new Error('no repair was expected'); },
-  seat: async () => ({ ok: true, reasons: [] }),
+  seat: async () => SEAT_YES,
   revise: async (_b, w) => w };
 
 const records = memoryRecords();

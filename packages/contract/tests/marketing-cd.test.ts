@@ -38,7 +38,7 @@ describe("the aspects, their weights and deductions (4oh 1)", () => {
 
 describe("which kinds carry which aspects (4oh 2)", () => {
   it("pages, ads and posts carry all six", () => {
-    for (const k of ["page", "card-page", "ad", "post", "story"]) {
+    for (const k of ["page", "ad", "post", "story"]) {
       expect(marketingCdAspectsOf(k), k).toEqual(ALL);
     }
   });

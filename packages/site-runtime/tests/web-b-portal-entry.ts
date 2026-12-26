@@ -3,9 +3,14 @@
 // The outer scene is an orange knot on the page colour; the inner
 // scene is a grid of magenta spheres, drawn over a teal frame fill.
 // Colours are flat (no lights) so a pixel can be named by its colour.
+import { FrameMeter } from "../src/scenes/form";
 import type * as T from "three";
 import { mountPortal, type PortalLayer } from "../src/web-b/portal";
 import type { Env } from "../src/capabilities";
+
+// The frame budget has its own tests. Here a slow software renderer must
+// not end the block half way through what these tests are about.
+FrameMeter.prototype.over = () => false;
 import { setThree } from "../src/three-kit";
 import * as FULL from "three";
 

@@ -6,7 +6,10 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingJobRule, marketingOk, marketingRefuse, marketingUpgradeStored,
+  marketingJobRule, marketingOk, marketingRefuse, marketingStoredRefusal,
+  marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
+  MARKETING_TALK_EMPTY, marketingUpgradeStored, marketingTalkDropped,
+  MARKETING_TALK_KEPT,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -50,6 +53,15 @@ function taken(data: MarketingClientData, c: string, key: string, r: any) {
   return false;
 }
 
+/** The refusal for a collection that holds a record no read takes. */
+function unread(data: MarketingClientData, c: string) {
+  for (const e of data.get(c)?.values() ?? []) {
+    const why = marketingStoredRefusal(c, e.record);
+    if (why) return no("invalid-record", why);
+  }
+  return null;
+}
+
 type Checked = { key: string; record: unknown };
 function check(client: string, c: MarketingCollection, value: unknown):
 Checked | ReturnType<typeof no> {
@@ -72,6 +84,7 @@ Checked | ReturnType<typeof no> {
 export function marketingStoreOps(
   data: (client: string) => MarketingClientData, only?: string,
   open: () => boolean = () => true,
+  replaying: () => boolean = () => false,
 ): MarketingStoreOps {
   const guard = (client: string) => {
     if (!open()) return no("transaction-closed", "the transaction ended");
@@ -98,10 +111,23 @@ export function marketingStoreOps(
       named === undefined ? null : d.get("job")?.get(named)?.record
         ?? null);
     if (why) return no("invalid-record", why);
+    // a write played again was accepted when it was made
+    const live = !replaying();
+    if (live && marketingTalkEmpty(c, k.record, version !== null)) {
+      return no("invalid-record", MARKETING_TALK_EMPTY);
+    }
+    const talk = live && version === null
+      ? marketingTalkNamed(c, k.record) : undefined;
+    if (talk !== undefined && !d.get("consult")?.has(talk)) {
+      return no("invalid-record", MARKETING_TALK_UNHELD);
+    }
     if (version === null && at) return no("exists", "the key is taken");
     if (version !== null && !at) return no("not-found", "no such record");
     if (version !== null && at!.version !== version) {
       return no("version-mismatch", "the record has changed");
+    }
+    if (live && at && marketingTalkDropped(c, at.record, k.record)) {
+      return no("invalid-record", MARKETING_TALK_KEPT);
     }
     if (taken(d, c, k.key, k.record)) {
       return no("duplicate-key", "a unique key is already held");
@@ -117,6 +143,8 @@ export function marketingStoreOps(
       const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
+      const why = e && marketingStoredRefusal(c, e.record);
+      if (why) return no("invalid-record", why);
       return e ? marketingOk({ record: marketingCopy(
         marketingUpgradeStored(c, e.record)) as never,
         version: e.version }) : no("not-found", "no such record");
@@ -127,6 +155,8 @@ export function marketingStoreOps(
         && typeof filter !== "function")) {
         return no("invalid-record", "no such collection or filter");
       }
+      const why = unread(data(client), c);
+      if (why) return why;
       const rows = [...(data(client).get(c) ?? [])]
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .map(([, e]) => ({ record: marketingCopy(
@@ -140,6 +170,8 @@ export function marketingStoreOps(
       if (!defOf(c) || !marketingValidRange(q)) {
         return no("invalid-record", "no such collection or range");
       }
+      const why = unread(data(client), c);
+      if (why) return why;
       const rows = [...(data(client).get(c) ?? [])]
         .filter(([k]) => k >= q.from && k <= q.to)
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

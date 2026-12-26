@@ -104,4 +104,4 @@ It is qualitative: it finds unclear pages, not winning variants.
 ## Check first when results are bad
 
 Bounce and scroll depth by ad group; the match score above; load time
-of the first screen ([page speed](page-speed-and-mobile.md)).
+of the first screen.

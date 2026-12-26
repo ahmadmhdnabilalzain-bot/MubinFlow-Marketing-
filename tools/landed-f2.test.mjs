@@ -16,11 +16,8 @@ const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['paper-stocks', 'print-processes', 'finishes-reference',
   'colour-and-proofs', 'imposition', 'sustainable-print',
   'uae-print-vendors'];
-const PLAYBOOKS = ['specify-the-print-job', 'make-certificates-and-vouchers',
-  'make-id-and-passes', 'make-uniform-marks', 'make-diaries',
-  'make-labels-and-bags', 'make-promo-products',
-  'make-exhibition-graphics'];
-const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'najma-print-spec', 'index'];
+const PLAYBOOKS = ['specify-the-print-job'];
+const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
 
 test('every topic has a file in the unit library', () => {
   for (const n of ALL) {
@@ -52,13 +49,12 @@ test('playbooks have a gate, a Choosing part and a worked example', () => {
   }
 });
 
-test('sources S5200 to S5231 are in sources.md and are cited', () => {
+test('S52xx sources in sources.md are cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read('evals/business-kit/f2-questions.md');
-  for (let i = 5200; i <= 5231; i++) {
-    assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
-    assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
+  for (const [, id] of src.matchAll(/^## (S52\d\d)$/gm)) {
+    assert.match(text, new RegExp(`${id}\\b`), `${id} cited`);
   }
   assert.match(src, /retrieved: 2026-12-13/);
 });
@@ -73,13 +69,12 @@ test('runs are stated and paid tools are marked for the owner', () => {
 
 test('the script has two tests per command and runs', () => {
   const t = read(`${PACK}/scripts/print-checks.test.mjs`);
-  for (const cmd of ['fit', 'spine', 'tac', 'grain', 'stitch']) {
+  for (const cmd of ['fit', 'tac', 'grain']) {
     const n = (t.match(new RegExp(`test\\('${cmd}:`, 'g')) || []).length;
     assert.ok(n >= 2, `${cmd} has ${n} tests`);
   }
   assert.equal(run(['fit', '320', '450', '90', '50', '--bleed', '3',
     '--margin', '5']).count, 21);
-  assert.equal(run(['spine', '96', '110']).spineMm, 5.28);
 });
 
 test('questions: 30 or more, a third expert, six selection', () => {
@@ -112,7 +107,8 @@ test('the craft map marks the unit topics held', () => {
     assert.ok(map.includes(`library/f2/${n}.md`), `map names ${n}`);
   }
   assert.match(map, /Paper stocks, weights and grain: held/);
-  assert.match(map, /Promotional products and gifts: held/);
+  // cut (5di): 'Promotional products and gifts'
+  assert.doesNotMatch(map, /Promotional products and gifts: held/);
 });
 
 test('no file leaves a named client or a compliance claim', () => {

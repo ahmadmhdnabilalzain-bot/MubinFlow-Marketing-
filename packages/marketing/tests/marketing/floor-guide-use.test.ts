@@ -9,7 +9,7 @@ import {
   type MarketingFloorCapture,
 } from "../../src/marketing";
 import {
-  checkerOn, edit, floorRoot, goodDraft, studyOf, verdicts, writerOn,
+  checkerOn, edit, floorRoot, goodDraft, studyOf, verdicts, writerOn, rulerOn,
 } from "./floor-guide-kit";
 
 const enc = new TextEncoder();
@@ -23,7 +23,7 @@ const at = (n: number) => ({ type: n, colour: n, layout: n, navigation: n,
 const written = async () => {
   const root = floorRoot();
   const sites = studyOf(root).sites;
-  const out = await marketingFloorGuidelines({ root,
+  const out = await marketingFloorGuidelines({ ruler: rulerOn(), root,
     writer: writerOn(() => JSON.stringify(goodDraft(sites))),
     checker: checkerOn((_, k) => verdicts(k.prompt)) });
   expect(out.status).toBe("accepted");
@@ -45,7 +45,8 @@ const judge = (met: (id: string) => boolean | undefined) =>
     const ids = [...task.matchAll(/^- (\S+): /gm)].map((m) => m[1] as string);
     out["guidelines"] = Object.fromEntries(ids.flatMap((id) =>
       met(id) === undefined ? [] : [[id, { met: met(id), note: "seen" }]]));
-    return { text: JSON.stringify(out), costUsd: 0.1, model: "gemini-test" };
+    return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.1, model: "gemini-test" };
   };
 const run = (root: string, j: ReturnType<typeof judge>, o: {
   round?: number; kind?: "pictures" | "page" } = {}) => {

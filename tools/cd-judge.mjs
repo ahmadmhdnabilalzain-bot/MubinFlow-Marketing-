@@ -12,6 +12,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // brief.json: { business, facts: [...], results: [...] }; the results
 // are real and sourced, or empty (proof is then not applicable).
 // piece.json: { headline, ctas: [...], copy: [...] }.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,7 +77,8 @@ export async function main(argv) {
   const ask = checkedSeat(async ({ task, files: f }) => {
     const r = await withUsage({ actions: ACTIONS,
       job: a.job, step: 'cd-judge',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'picture-judge',
+        model: seat, system,
       task, files: f }));
     fs.appendFileSync(`${a.out}.answers.txt`,
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);

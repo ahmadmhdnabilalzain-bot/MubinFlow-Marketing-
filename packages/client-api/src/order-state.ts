@@ -9,7 +9,7 @@ export type OrderStageName = "received" | "in-progress" | "delivered"
 
 export type OrderNowCode = "payment-due" | "payment-failed"
   | "received" | "in-progress" | "approval-due" | "question-due"
-  | "delivered" | "closed" | "refunded";
+  | "delivered" | "closed" | "refunded" | "answers-due";
 
 /** The one thing the client can do now, or null when we hold it. */
 export type OrderNext = "pay" | "approve" | "answer" | null;
@@ -26,6 +26,8 @@ export type OrderFacts = {
   /** False when the checkout would refuse a payment now (the brief is
    * not confirmed, or no price is set). */
   payable?: boolean;
+  /** Unpaid, and the client still owes answers before paying (5dp). */
+  answersDue?: boolean;
   /** Something of this order waits for the client's approval. */
   approvalDue?: boolean;
   /** A question of this order waits for the client's answer. */
@@ -41,6 +43,10 @@ const at = (code: OrderNowCode, stage: OrderStageName,
 /** Unpaid work has not started: the stage stays "received" even when a
  * job record exists, and nothing is asked that cannot be done. */
 function unpaid(f: OrderFacts): OrderNow | null {
+  if (f.payment !== "paid" && f.payment !== "refunded"
+    && f.paymentsOn !== false && f.answersDue) {
+    return at("answers-due", "received", "answer");
+  }
   if (f.payment !== "paid" && f.payment !== "refunded"
     && (f.paymentsOn === false || f.payable === false)) {
     return at("received", "received");

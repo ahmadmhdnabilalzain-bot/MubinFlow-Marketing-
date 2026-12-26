@@ -9,11 +9,13 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { heldAsFiled, holdSet, talkReply, talkWaits } from './card-hold.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { afreshAsk, askedAfresh } from './card-held.mjs';
+import { briefSource, cardSay } from './card-say.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
@@ -36,6 +38,8 @@ export const isCardStep = (order, step) => onCardPath(order)
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
   try {
+    const talk = talkReply(q, text);
+    if (talk !== undefined) return talk;
     if (isRuleSystem(q.system)) {
       const got = jsonOf(text, 'the rule read');
       return Boolean(got.findings ?? got.drafts);
@@ -68,20 +72,29 @@ function filed(file) {
 async function cardsStep({ file, deps, jobNumber }) {
   const order = readOrder(file);
   const dir = path.join(docsDir(file), 'journal', 'cards');
-  const asked = askedAfresh(filed(file));
+  const before = filed(file);
+  const waits = heldAsFiled(file, before, jobNumber);
+  if (waits) return fail('failed', waits);
+  const asked = askedAfresh(before);
   const rec = await runCards(order, { models: deps.models,
     job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) });
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
+    ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
+  holdSet(file, rec, jobNumber);
   if (rec.status !== 'ready') {
     return fail('failed', `concept-cards held: ${rec.reasons
       .join(' | ')}`);
   }
+  const held = await cardSay({ file, deps, jobNumber }, 'concept-cards',
+    'creative-director', body, briefSource(readOrder(file)));
+  if (held) return fail('failed', held);
   fileStep(file, 'concept-cards', { role: 'creative-director',
-    model: deps.models.cd, files: [doc], costUsd: rec.costUsd });
+    model: deps.models.cd, files: [doc], costUsd: rec.costUsd,
+    talks: rec.talks });
   return { ok: true, doc: { artifact: 'concept-cards', body } };
 }
 

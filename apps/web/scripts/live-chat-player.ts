@@ -24,7 +24,7 @@ export async function answerAs(agent: string): Promise<string> {
   const out = await withUsage({ step: "chat-presence",
     role: "client-onboarding", service: "website",
     job: "INT-played-client", preBrief: true },
-  () => claudeAsk({ model: SONNET, system: PERSONA,
+  () => claudeAsk({ work: 'live-proof', model: SONNET, system: PERSONA,
     task: `The agent said:\n${agent}` }));
   return (out as { text: string }).text.trim();
 }

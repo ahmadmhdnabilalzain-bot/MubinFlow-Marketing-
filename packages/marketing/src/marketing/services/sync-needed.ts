@@ -23,14 +23,11 @@ const refsOfAsset = (a: MarketingMediaAsset) => [
 export async function syncLibraryFacts(
   p: MarketingSyncPorts, client: string,
 ): Promise<MarketingLibraryFacts | null> {
-  const [assets, posts, actions, audiences, intake] = await Promise.all([
+  const [assets, posts, actions, intake] = await Promise.all([
     p.store.list(client, "media-asset"), p.store.list(client, "post"),
-    p.store.list(client, "action"), p.store.list(client, "audience-spec"),
-    p.store.get(client, "intake", client)]);
-  if (!assets.ok || !posts.ok || !actions.ok || !audiences.ok) return null;
+    p.store.list(client, "action"), p.store.get(client, "intake", client)]);
+  if (!assets.ok || !posts.ok || !actions.ok) return null;
   const byId = new Map(posts.records.map((r) => [r.record.id, r.record]));
-  const lists = new Map(audiences.records.map((r) =>
-    [r.record.id, r.record.listFile ? [r.record.listFile] : []]));
   const needs: { id: string; refs: string[] }[] = [];
   for (const { record: a } of assets.records) {
     if (a.state === "approved" || a.state === "scheduled") {
@@ -44,7 +41,7 @@ export async function syncLibraryFacts(
   }
   for (const { record: a } of actions.records) {
     if (!OPEN.includes(a.state)) continue;
-    const refs = byId.get(a.payload.ref)?.media ?? lists.get(a.payload.ref);
+    const refs = byId.get(a.payload.ref)?.media;
     needs.push({ id: a.id, refs: refs ?? [] });
   }
   const files = intake.ok ? intake.record.files.map((f) => f.ref) : [];

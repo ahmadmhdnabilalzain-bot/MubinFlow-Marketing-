@@ -1,7 +1,12 @@
 // The creative director's review of made work (the regular review, not
 // the bar judge). Only the parts it faults go back to their maker; the
 // words of a fault are kept under private/, never in the pushed order.
-import { askJson, DIRECTOR } from './seat.mjs';
+import { heldError } from '../held-row.mjs';
+import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
+import { agentSeat, NoWords, readingOf, upSeats } from '../talk-seats.mjs';
+import { FORM } from '../talk-say.mjs';
+import { sha } from './order.mjs';
+import { askJson, askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
 export const ROUNDS = 2;
@@ -11,6 +16,43 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
   + 'large technology company would before release. You judge what is '
   + 'visible. You make no claim of compliance or certification. Answer '
   + 'with one JSON object only.';
+
+/** `ask()`, or the order held: one row tells the Account Manager, and
+ * nothing more is bought on the matter until a person releases it. */
+async function orHeld(ctx, t, seat, ask) {
+  const dir = ctx.jobsRoot;
+  const matter = `app-look/${t.id ?? sha(t.question).slice(0, 8)}`;
+  const had = heldFor(dir, matter);
+  if (had && !releasesOf(dir, matter).length) throw heldError(had);
+  try {
+    return await ask();
+  } catch (e) {
+    if (!(e instanceof NoWords)) throw e;
+    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat));
+  }
+}
+
+/** The seat above director and maker, and each side's word that it has
+ * the ruling, on this order's own door and meter. Whoever confirms the
+ * work is shown `pictures()`; with none, nothing is confirmed. */
+export function lookSeats(ctx, pictures) {
+  const up = upSeats(async (role, task) => {
+    const files = task.includes(FORM.confirm) ? await pictures?.() : [];
+    if (!files) throw new Error('talk: no picture to confirm');
+    if (task.includes(FORM.confirm) && !files.length) {
+      throw new Error('talk: no picture to confirm');
+    }
+    const { system } = await agentSeat(role);
+    return askSeat(ctx, { step: `app-talk-${role}`, role, system, task,
+      files, check: readingOf(task), judging: true });
+  });
+  return { ...up,
+    reread: (t) => orHeld(ctx, t, t.asker, () => up.reread(t)),
+    holds: (t, points) => orHeld(ctx, t, t.asker,
+      () => up.holds(t, points)),
+    mended: (who, t, points) => orHeld(ctx, t, who,
+      () => up.mended(who, t, points)) };
+}
 
 /** { id: [fault] } for the parts named; an empty list passes. */
 export async function directorReview(ctx, { step, what, ids, files, ask,
@@ -26,12 +68,16 @@ export async function directorReview(ctx, { step, what, ids, files, ask,
   return describe ? { faults, shows: out.shows ?? {} } : faults;
 }
 
-/** The record's points: what was returned, with no words of it. A part
- * still faulted after the last round stays open as advice: the owner
- * judges by picking. */
-export function pointsOf(returned, left) {
+/** The words the opener of `talk` confirmed with. */
+export const confirmedBy = (talk) => talk?.turns
+  ?.findLast((x) => x.kind === 'confirm' && x.by === talk.asker)?.text;
+
+/** The record's points: what was returned, each closed with the words its
+ * opener confirmed with (`words[id]`). A part still faulted after the last
+ * round stays open as advice: the owner judges by picking. */
+export function pointsOf(returned, left, words) {
   return returned.map((id) => (left.includes(id)
     ? { id, kind: 'advisory', status: 'open', raisedBy: DIRECTOR }
     : { id, kind: 'blocking', status: 'closed', raisedBy: DIRECTOR,
-      answer: 'made again by its maker and passed', closedBy: DIRECTOR }));
+      answer: words[id], closedBy: DIRECTOR }));
 }

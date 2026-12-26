@@ -33,7 +33,6 @@ export const MARKETING_STATUS_CODES = [
   "already-client-approved",
   "approval-missing",
   "client-approval-missing",
-  "client-approval-not-given",
   "client-approval-unexpected",
   "standing-at-level-0",
   "standing-release-invalid",
