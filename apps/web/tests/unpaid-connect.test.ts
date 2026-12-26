@@ -173,7 +173,7 @@ describe.each(WALKED)("%s", (file) => {
     const out = await walk(file);
     // a page may only show its button; a route or act asks the platform
     if (file.endsWith("page.tsx")) expect(out).not.toContain(SAYS);
-    else expect(w.asked.length).toBeGreaterThan(0);
+    else expect(w.asked.length > 0 || out.includes("r=ok")).toBe(true);
   });
 });
 
@@ -316,4 +316,21 @@ describe("what the client said yes to", () => {
     expect(await signIn("tiktok-ads")).toEqual([]);
     expect(await signIn("google-ads")).toEqual([]);
   });
+});
+
+// the link the scheduler sends a social client comes back to its own page
+describe("the return of a posting link", () => {
+  const BACK = "client/connect/posting/return/route.ts";
+  it("says kept to a paid content client, not that it was wrong",
+    async () => {
+      w.orders = [{ id: "o3", state: "paid", service: "organic-social" }];
+      const out = await call(BACK, "-");
+      expect(out).toContain("r=ok");
+      expect(w.asked).toEqual([]);
+    });
+  it("says it waits for payment when only advertising is paid",
+    async () => {
+      w.orders = both("paid", "pending");
+      expect(await call(BACK, "-")).toContain("w=pay");
+    });
 });

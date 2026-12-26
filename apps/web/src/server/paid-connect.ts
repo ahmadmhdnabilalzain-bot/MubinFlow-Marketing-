@@ -16,13 +16,15 @@ const ADS_SIGN_INS: Record<string, readonly string[]> = {
 
 type Ask = Seat & { client: string };
 
-/** One paid order's platforms: a content order's by name, an ads
- * order's each as `ads:name`, and `ads` itself for the order. */
+/** One paid order's platforms: a content order's by name and `posts`
+ * for the order, an ads order's each as `ads:name` and `ads`. */
 async function namedBy(client: string, order: string,
   service: string | undefined) {
   if (service !== "organic-social" && service !== "paid-social") return [];
   const all = await agreedPlatforms(client, service, order);
-  if (service === "organic-social") return all;
+  if (service === "organic-social") {
+    return all.length ? ["posts", ...all] : [];
+  }
   return all.length ? ["ads", ...all.map((p) => `ads:${p}`)] : [];
 }
 
@@ -41,8 +43,8 @@ const opens = (names: Set<string>, platform: string) =>
   (ADS_SIGN_INS[platform] ?? [platform]).some((p) => names.has(p));
 
 /** Whether this sign-in is open: a posting platform by its name, an
- * advertising one by `google-ads`, `tiktok-ads`, `ads:<platform>`, or
- * `ads` for any paid ads order. */
+ * advertising one by `google-ads`, `tiktok-ads`, `ads:<platform>`;
+ * `ads` or `posts` for any paid ads or content order. */
 export async function mayConnect(seat: Ask, platform: string,
   order?: string): Promise<boolean> {
   return opens(await named(seat, order), platform);
