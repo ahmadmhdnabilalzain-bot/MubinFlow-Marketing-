@@ -302,3 +302,28 @@ test('a repeat uses a try and is read once as the same; two hold it',
     assert.equal(stand.count('maker'), 3);
     assert.equal(b.rows().length, 1, JSON.stringify(b.rows()));
   });
+
+// reader: after a "stands" that lifts nothing
+const spin = async (t, b) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  for (let i = 0; i < 40; i += 1) {
+    const r = await b.run().catch((e) => e);
+    if (r.briefArabic) return;
+    t.mock.timers.tick(11 * 60_000);
+  }
+};
+const stands = (next) => seats({ ruledRoad: true, odd: {
+  rule: () => ruled('It goes as it is.', true),
+  maker: (q) => said(q, q.system.includes('The ruling, which you follow')
+    ? next : BAD),
+  read: (q) => say(next !== BAD && q.task.includes(next[0])) } });
+
+test('the same text back is bought once, then only held', async (t) => {
+  const stand = stands(BAD);
+  const b = bench(stand);
+  await spin(t, b);
+  assert.equal(b.rows().length, 1);
+  const paid = stand.calls.filter((c) => c.m === 'maker'
+    && c.q.system.includes('The ruling, which you follow')).length;
+  assert.ok(paid <= 2, `${paid} paid translations`);
+});

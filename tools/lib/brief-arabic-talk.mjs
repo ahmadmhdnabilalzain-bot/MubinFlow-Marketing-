@@ -7,13 +7,12 @@
 import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { isRefused, printOf, refusedPrint } from './brief-arabic-print.mjs';
-import { fileHeld } from './held-file.mjs';
 import { changeRows } from './held-rows.mjs';
 import { cannotLift } from './may-lift.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { sinceRelease } from './talk-manager.mjs';
-import { silent } from './talk-ruling.mjs';
+import { silent, silentHeld } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
 import { LATER, RULE_ASK, settle, talkProblems, unsettled }
@@ -95,6 +94,7 @@ function repeated(t) {
 
 async function reading(run, t) {
   const { lines, ar, kept } = run;
+  if (silentHeld(t)) return LATER;
   const open = new Set(kept.open.map((o) => o.id));
   const sent = lines.map((en, i) => ({ id: `line-${i + 1}`, en, ar: ar[i] }))
     .filter((l) => !open.size || open.has(l.id));
@@ -163,12 +163,33 @@ async function remake(run, ruling = '', unrefused = !run.ar.length) {
   return why;
 }
 
+/** A turn that holds `t` until a release: nothing more is bought. */
+async function holdTalk(run, t, why) {
+  t.turns.push({ by: run.seat, kind: 'event', text: why, refusal: true,
+    at: new Date().toISOString() });
+  await run.save();
+  return LATER;
+}
+
 /** The maker's answer in a round, or LATER where it gave none: two tries
- * a run, then the clock. */
+ * a run, then the clock. After a "stands" that lifted nothing the maker
+ * writes one more; the text it was refused, or a second "stands", holds
+ * the talk. */
 async function answered(run, t) {
+  if (silentHeld(t)) return LATER;
+  const after = run.note && !t.turns.some((x) => x.kind === 'answer');
+  if (after && run.hold && !t.turns.some((x) => x.released)) {
+    return holdTalk(run, t, NOT_LIFTED);
+  }
+  if (after && isRefused(run.kept.refused, run.ar)) run.kept.made = undefined;
   t.asks = { [run.seat]: 1, ...t.asks };
-  const theirs = await receipt(t, async () => (await remake(run)
-    ? '' : JSON.stringify(run.ar)), run.save, run.seat, (x) => x || undefined);
+  const theirs = await receipt(t, async () => {
+    const why = await (after ? remake(run, run.note, true) : remake(run));
+    if (why === SAME_REFUSED) {
+      return holdTalk(run, t, `${SAME_REFUSED}: ${NOT_LIFTED}`);
+    }
+    return why ? '' : JSON.stringify(run.ar);
+  }, run.save, run.seat, (x) => x || undefined);
   return theirs;
 }
 
@@ -212,13 +233,13 @@ const NOT_LIFTED = `${cannotLift([{ finding: 'the writer refused this '
 const overRefused = (run, t) => Boolean(t && !unsettled(t) && t.ruler
   && t.stands !== false && run.kept.no?.print === printOf(run.ar));
 
-const spec = (run, id) => ({
+const spec = (run, id, fresh = !run.ar.length) => ({
   id: `${PREFIX}${id}`, channel: CHANNEL, opener: briefWriter(),
   answerer: run.seat, about: 'the Arabic of the brief says what was meant',
   save: run.save, handedOver: true,
   // no draft yet: the maker's first text is its first answer
-  event: run.ar.length ? 'opener' : 'answerer',
-  ...(run.ar.length ? { answer: JSON.stringify(run.ar) } : {}),
+  event: fresh ? 'answerer' : 'opener',
+  ...(fresh ? {} : { answer: JSON.stringify(run.ar) }),
   material: () => JSON.stringify(run.ar),
   read: (t) => reading(run, t),
   again: (_, t) => answered(run, t),
@@ -246,11 +267,9 @@ async function rowFor(run, t, rows) {
   }
 }
 
-/** The maker writes one more after a "stands" that lifted nothing: the
- * new text gets a talk of its own. A second time, or none, is held with
- * its row. */
-async function oneMore(run, t, all, rows, id, settled) {
-  const { ar } = run;
+/** After a "stands" that lifted nothing, said beside the ruling on the
+ * talk; the maker's one more text then has a talk of its own. */
+async function oneMore(run, t, next, settled) {
   const i = run.kept.talks.findIndex((x) => x.id === t.id);
   if (!t.turns.some((x) => x.hard)) {
     run.kept.talks[i] = { ...t, turns: [...t.turns, { by: t.to,
@@ -259,26 +278,16 @@ async function oneMore(run, t, all, rows, id, settled) {
     refuse(run, NOT_LIFTED);
     await run.save();
   }
-  const hold = (why) => {
-    if (rows?.file) {
-      fileHeld(rows.file, { order: rows.order, matter: t.id,
-        seat: run.seat, why: `${t.id} is held: ${why}` });
-    }
-    throw new Error(`brief-arabic: ${why}`);
-  };
-  if (all().filter((x) => x.turns.some((y) => y.hard)).length > 1) {
-    hold(NOT_LIFTED);
-  }
-  const ruling = t.turns.findLast((x) => x.kind === 'ruling').text;
-  // the refused text is no work already made; a new one saved before a
-  // death is
-  if (isRefused(run.kept.refused, ar)) run.kept.made = undefined;
-  const why = await remake(run, `The ruling, which you follow: ${ruling}. `
-    + `${NOT_LIFTED}\nThe refused text: ${JSON.stringify(ar)}`, true);
-  if (why) hold(`${NOT_LIFTED}; ${why}`);
-  const next = await settled(`${id}#${all().length + 1}`);
-  if (overRefused(run, next)) hold(NOT_LIFTED);
-  return next;
+  return settled(next(), true);
+}
+
+/** What the maker is told after a "stands" that lifted nothing. */
+function noteOf(talks, run) {
+  const hard = talks.filter((x) => x.turns.some((y) => y.hard));
+  if (!hard.length) return {};
+  const ruling = hard.at(-1).turns.findLast((x) => x.kind === 'ruling').text;
+  return { hold: hard.length > 1, note: `The ruling, which you follow: ${
+    ruling}. ${NOT_LIFTED}\nThe refused text: ${JSON.stringify(run.ar)}` };
 }
 
 /** `ar`, drafted where empty and mended in place until the writer
@@ -304,9 +313,10 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
     }
     await save?.();
   };
-  const settled = async (name) => {
+  const settled = async (name, fresh) => {
+    Object.assign(run, noteOf(all(), run));
     try {
-      return await settle(kept.talks, spec(run, name));
+      return await settle(kept.talks, spec(run, name, fresh));
     } catch (e) {
       if (mine() && talkProblems([mine()]).length) {
         await rowFor(run, mine(), rows);
@@ -317,8 +327,10 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   let t = mine();
   if (!(t && !unsettled(t) && kept.yes === printOf(ar))) {
     if (!overRefused(run, t)) t = await settled(talkId);
-    if (overRefused(run, t)) t = await oneMore(run, t, all, rows, id,
-      settled);
+    // a second "stands" opens a talk that is held at once, so this ends
+    while (overRefused(run, t)) {
+      t = await oneMore(run, t, () => `${id}#${all().length + 1}`, settled);
+    }
   }
   await rowFor(run, t, rows);
   const open = talkProblems([t]);
