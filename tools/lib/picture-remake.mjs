@@ -11,7 +11,7 @@ import { refusedBy } from './flow-step.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
-import { fileHeld, rowGone } from './held-file.mjs';
+import { fileHeld } from './held-file.mjs';
 import { changedSince } from './work-print.mjs';
 import { openCall } from './paid-job.mjs';
 import { excused, isOutage, mayHaveBilled } from './picture-outage.mjs';
@@ -82,28 +82,41 @@ export const makeLeft = (order, step, deps) => Boolean(deps.make)
 export const makeSpent = (order, step) => roundOf(order, step) >= 2
   || Boolean(order.remakeTried?.includes(step));
 
-/** The prints a ruling on the step's picture still waits on. */
-const ruledPrints = (order, step) => order.talks?.findLast((t) => t.id
-  .split('#')[0] === `${step}/picture` && t.prints && !t.acted)?.prints;
+/** The talk whose ruling on the step's picture still waits. */
+const ruledTalk = (order, step) => order.talks?.findLast((t) => t.id
+  .split('#')[0] === `${step}/picture` && t.prints && !t.acted);
+
+const FILE_ROW = 'it goes on when the file is back';
+
+/** Takes away the rows that only say a file is not as it was. */
+function dropFileRows(file) {
+  const order = readOrder(file);
+  const rows = order.approvals ?? [];
+  const left = rows.filter((r) => !String(r.why).includes(FILE_ROW));
+  if (left.length < rows.length) {
+    writeOrderFile(file, { ...order, approvals: left });
+  }
+}
 
 /** A step whose picture file is gone, or is not the one ruled on, holds
  * with one row naming it, which the order's clock asks again: nothing is
- * made from a name alone or from other bytes. Gives the reason, or null
+ * made from a name alone or from other bytes. A ruled talk's row is on the
+ * talk, so that releasing it reaches the manager. Gives the reason, or null
  * where every file is as it was and the row is gone. */
 export function fileGone(file, step, made, order) {
   const gone = made.files.filter((f) => !fs.existsSync(path.resolve(f)));
+  const talk = ruledTalk(readOrder(file), step);
   const changed = gone.length ? { name: gone.map((f) => path.basename(f))
-    .join(', '), how: 'is missing' }
-    : changedSince(ruledPrints(readOrder(file), step));
-  const matter = `${step}/file`;
+    .join(', '), how: 'is missing' } : changedSince(talk?.prints);
   if (!changed) {
-    rowGone(file, matter);
+    dropFileRows(file);
     return null;
   }
-  const why = `held: ${changed.name} ${changed.how}; it goes on when the `
-    + 'file is back as it was or a new version is filed';
-  fileHeld(file, { order, matter, seat: 'creative-director',
-    why: `${step}: ${why}`, clock: true });
+  const why = `held: ${changed.name} ${changed.how}; ${FILE_ROW} as it was`
+    + (talk ? ', or release this row and the manager is asked about it as it '
+      + 'is now' : ' or a new version is filed');
+  fileHeld(file, { order, matter: talk?.id ?? `${step}/file`,
+    seat: 'creative-director', why: `${step}: ${why}`, clock: true });
   return why;
 }
 

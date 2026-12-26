@@ -41,14 +41,42 @@ export function changedSince(prints) {
   return null;
 }
 
-/** What is said of a changed file. */
+const END = { '.png': '49454e44ae426082', '.jpg': 'ffd9',
+  '.jpeg': 'ffd9' };
+
+/** False where the manager cannot be asked about the file as it is now:
+ * not there to be read, empty, or a picture cut off before its end. */
+export function rulable({ file }) {
+  const now = read(file);
+  if (now.none || !now.bytes) return false;
+  const end = END[path.extname(file).toLowerCase()];
+  return !end || fs.readFileSync(file).toString('hex').endsWith(end);
+}
+
+/** What is said of a changed file, and the ways out of the hold. */
 export const changedSays = ({ name, how }) => `The file ${name} ${how}: `
-  + 'nothing is made until it is back as it was ruled on.';
+  + 'nothing is made. Put it back as it was ruled on, or release the row '
+  + 'and the manager is asked about it as it is now.';
+export const notRulable = ({ name, how }) => `The file ${name} ${how}: it `
+  + 'cannot be ruled on. Only putting it back as it was frees it.';
+
+const lastChange = (t) => (t.turns ?? []).findLastIndex((x) => x.changed);
+
+/** True where a release came after the file was said changed. */
+export const releasedSince = (t) => lastChange(t) >= 0
+  && t.turns.slice(lastChange(t)).some((x) => x.released);
+
+/** True while the talk is held for a changed file. */
+export const onFile = (t) => !t.acted && lastChange(t) >= 0
+  && !releasedSince(t);
+
+/** What is said of the file of a talk held for it. */
+export const fileSaid = (t) => t.turns[lastChange(t)].text;
 
 /** `t` held because a file of its work is not as ruled on, said once on
- * the talk; a later run goes on when the file is back. */
+ * the talk until it is released; a later run goes on when the file is back. */
 export function heldOnFile(t, text, at) {
-  const said = t.turns.some((x) => x.text === text);
-  return { ok: true, held: true, talk: said ? t : { ...t, turns: [...t.turns,
-    { by: t.to, kind: 'event', text, at }] } };
+  const mark = { by: t.to, kind: 'event', text, at, changed: true };
+  return { ok: true, held: true,
+    talk: onFile(t) ? t : { ...t, turns: [...t.turns, mark] } };
 }

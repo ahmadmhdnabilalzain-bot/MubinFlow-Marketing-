@@ -10,6 +10,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { had } from './lib/had-testkit.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { doorSeats } from './lib/talk-seats.mjs';
 import { changedSince, printsOf } from './lib/work-print.mjs';
 
 const STEP = 'website-visuals';
@@ -23,7 +25,10 @@ const temp = (t) => {
 const SPOIL = {
   'is empty': (f) => fs.writeFileSync(f, ''),
   'is cut short': (f) => fs.writeFileSync(f, 'the'),
-  'holds other bytes': (f) => fs.writeFileSync(f, 'a wholly other picture'),
+  // another whole picture: it ends as a PNG does
+  'holds other bytes': (f) => fs.writeFileSync(f, Buffer.concat(
+    [Buffer.from('a wholly other picture'), Buffer.from('49454e44ae426082',
+      'hex')])),
   'is missing': (f) => fs.rmSync(f),
   'is a folder': (f) => { fs.rmSync(f); fs.mkdirSync(f); },
   'is a link that goes round': (f) => { fs.rmSync(f); fs.symlinkSync(f, f); },
@@ -55,10 +60,16 @@ function world(t, spoil) {
   fs.writeFileSync(hold, '{"held":false,"needs":[]}');
   process.env.MF_JUDGING_HOLD_FILE = hold;
   const bought = [];
+  const asked = [];
+  const w = { file, png, made, bought, asked };
   const answer = (task) => {
+    asked.push(task);
+    if (/ruling back/.test(task)) {
+      return '{"takeBack":false,"words":"Redraw it still."}';
+    }
     if (task.includes('"confirmed"')) return had('I have it.');
     if (task.includes('"stands"')) {
-      spoil(png);
+      if (!w.quiet) spoil(png);
       return '{"stands":false,"words":"Redraw it."}';
     }
     return '{"settled":false,"words":"The light is flat."}';
@@ -71,12 +82,12 @@ function world(t, spoil) {
       return { ok: false, code: 'failed', message: 'stand-in' };
     } };
   const flow = { main: async () => {} };
-  return { file, png, made, bought, ctx: { file, step: STEP, made, flow,
-    jobNumber: 'J-1', deps } };
+  return Object.assign(w, { ctx: { file, step: STEP, made, flow,
+    jobNumber: 'J-1', deps } });
 }
 
 const rows = (w) => (read(w.file).approvals ?? []).filter((r) => r.kind
-  === 'held' && r.matter === `${STEP}/file`);
+  === 'held' && /\.png/.test(r.why));
 
 async function ruled(w) {
   for (const version of ['a', 'b', 'c', 'd']) {
@@ -101,3 +112,30 @@ for (const [how, spoil] of [['is empty', SPOIL['is empty']],
       assert.equal(rows(w).length, 0);
     });
 }
+
+const release = (w) => releaseRow(w.file, 'J-1', { matter: rows(w)[0].matter,
+  words: 'Look at it again.', by: 'account-manager' },
+doorSeats(w.ctx.deps.ask));
+
+test('released on other bytes: the manager is asked anew, one bought',
+  async (t) => {
+    const w = world(t, SPOIL['holds other bytes']);
+    await ruled(w);
+    w.quiet = true;
+    await release(w);
+    await ruled(w);
+    await ruled(w);
+    // once at the ruling, once more on the file as it is now
+    assert.equal(w.asked.filter((x) => x.startsWith('Rule on')).length, 2);
+    assert.equal(w.bought.length, 1);
+  });
+
+test('released on an empty file: it stays held', async (t) => {
+  const w = world(t, SPOIL['is empty']);
+  await ruled(w);
+  await release(w);
+  await ruled(w);
+  assert.equal(w.bought.length, 0);
+  assert.match(rows(w)[0].why, /a\.png is empty/);
+  assert.equal(rows(w).length, 1);
+});

@@ -12,8 +12,8 @@ import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
 import { askerNo } from './talk-state.mjs';
 import { orderOf } from './ruled-order.mjs';
 import { missingFiles } from './work-read.mjs';
-import { changedSays, changedSince, heldOnFile, printsOf }
-  from './work-print.mjs';
+import { changedSays, changedSince, heldOnFile, notRulable, printsOf,
+  releasedSince, rulable } from './work-print.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
@@ -291,7 +291,14 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   // nothing is made from another file than the one ruled on
   const changed = changedSince(t.prints);
-  if (changed) return heldOnFile(t, changedSays(changed), at());
+  if (changed && !releasedSince(t)) {
+    return heldOnFile(t, changedSays(changed), at());
+  }
+  // released: the manager is asked anew, once, about the file as it is now
+  if (changed) {
+    return rulable(changed) ? again(r, t, spec, at, file)
+      : heldOnFile(t, notRulable(changed), at());
+  }
   const work = await inHand(spec);
   // nor from a name alone
   const [gone] = missingFiles(work);

@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -71,6 +72,7 @@ const heldBy = (t) => {
       .text})` : '';
     return `${t.state}, not confirmed${why}`;
   }
+  if (onFile(t)) return `held: ${fileSaid(t)}`;
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
     t.turns ? ruledText(t) : ''}"`;
