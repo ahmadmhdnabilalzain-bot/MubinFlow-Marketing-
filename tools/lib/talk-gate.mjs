@@ -178,8 +178,7 @@ function goneProblems(order, files, dirs) {
 export function orderTalkProblems(order, root = process.env.MF_JOBS_ROOT,
   file) {
   const own = [...valueTalkProblems(order), ...handOverProblems(order)];
-  const unread = unreadFaults(order,
-    file && path.dirname(path.resolve(file)));
+  const unread = unreadFaults(order);
   const job = order?.jobNumber ?? order?.orderId;
   if (!root || !order?.orderId) {
     if (file) holdFor(file, job, unread);

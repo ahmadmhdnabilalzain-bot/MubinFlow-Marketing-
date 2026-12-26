@@ -83,7 +83,7 @@ function arabicOf(order, d) {
 function briefView(file, order, wait) {
   const at = () => waitFile(file, order, wait.doc);
   const { doc, why } = waiting(at);
-  const faults = unreadFaults(order, path.dirname(path.resolve(file)));
+  const faults = unreadFaults(order);
   holdFor(file, order.jobNumber ?? order.orderId,
     why && faults.length === 0 ? [why] : faults);
   return { version: wait.version ?? 1, since: wait.since,
@@ -138,7 +138,7 @@ export function ownerSign(file, step, { typed, by }) {
   // every paper of the order, not only the one being signed
   const order = read(file);
   const unread = [...holdFor(file, order.jobNumber ?? order.orderId,
-    unreadFaults(order, path.dirname(path.resolve(file)))),
+    unreadFaults(order)),
     ...[step === 'brief' && ownerView(file).brief?.unread].filter(Boolean)];
   if (unread.length) {
     return Promise.resolve({ ok: false,

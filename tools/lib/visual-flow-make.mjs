@@ -277,8 +277,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
   // nothing is judged, or paid for, on a file that cannot be read
-  const unread = holdFor(fileName, opts['job-number'],
-    unreadFaults(order, path.dirname(path.resolve(fileName))));
+  const unread = holdFor(fileName, opts['job-number'], unreadFaults(order));
   if (unread.length) return refuse(unread);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
