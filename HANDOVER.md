@@ -1,45 +1,45 @@
 # Handover
 
-Updated: 2026-12-26T01:19Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T01:42Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
 never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5ea, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5eb, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
 services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
+Weekly AI allowance: 86% at 01:30Z, resets 30 Dec 04:00Z; no worker is held
+back for it (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b1890f6b, FROZEN. Owner:
-   "Move them to step 2": waits ONLY for a green check (51873625164: 1 red,
-   dead Arabic records, 2ehDAU9eN2GumQaRnf `w-step1-records`), two payment
+   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e7087f82, check 51878425240.
+   Owner: "Move them to step 2": waits ONLY for a green check, two payment
    mends (2ea827aggcuDG88VCF, reader P 2gFGW8LK3XUjhKjAKr) and my proof, PR 70.
-   Two more pushes, both closed lists. Talk repairs ready by then go in: H
-   `w-step1-app` 7d8c4776, J `w-step1-ruled`; the rest and the cards' hold:
-   step 2. Two files in jobs/internal/guide-gaps: delete at my join (owner's
-   yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: each talk comes back. web
-   2cfYPrHtCimGnQSWG1 eab9071e: settle() asks, 4 of 56 still held (shelf real;
-   rule-read, make-return, second-read), 5 redo; silent manager: Q
-   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; concept-judge,
-   module-review: D (G has no machine); read-back goes in merge 3; 24 app
-   channels: p2 2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV
-   038cdd74; rule-read D 2ecpFHfEvD3gRVAPpR; J 2h9orvwKfzN3Su1HbN f83f1de2.
-   Judges: tools 2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB,
-   2dSUc8e1RYYRPeEGx3. 10 min, 1 h, 6 h, 12 h; one asking a wake.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5d9d4633, now `w-tiers-out` (lists to the lead
-   before deletion); payment 2eRR9MBAvVreW15gMw a91128fd (level = paid and yes;
+   ONE last push, on my word: H `w-step1-app` 5b7aa353, L 2d87cfdf, K 2b345cf7,
+   CI 2fJsWnxv1b2qqWE2mW 1b518364 (browser tests one at a time), J
+   `w-step1-ruled`, records 2ehDAU9eN2GumQaRnf `w-step1-records`. Two files in
+   jobs/internal/guide-gaps: a tools test writes them; delete at my join.
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 6c89d1c2: each talk comes
+   back. web 2cfYPrHtCimGnQSWG1 dacc4ffd (arabic-approve); Q
+   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; D 2ecpFHfEvD3gRVAPpR; app
+   channels: p2 2fb6Lf7Am818gLYsdC 14acc2d8, 2fnRiF7RtmfAjEJtiw; engine H
+   2eNy3j6D6s93EfmEuV 60d201d6: ONE table of what "acted" is per channel (said
+   so, work CHANGED, judge says yes); J 2h9orvwKfzN3Su1HbN 1bc265ef; read-back
+   goes in merge 3. Judges: tools 2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB,
+   2dSUc8e1RYYRPeEGx3. 10 min, 1 h, 6 h, 12 h.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw ad2061f0, now `w-tiers-out` (removal begun);
+   payment 2eRR9MBAvVreW15gMw a91128fd (level = paid and yes;
    nothing public or paid without its yes); `w-org-23`, `w-answers-reach`: NO
    of reader N 2dfyTdusDqehizQ4Sg, C on `w-answers-reach-3`; browser
    2cubj9sbXTYXePY6LW c23a4e42; chat join 2ehDAU9eN2GumQaRnf a8eccc1e,
    `w-join-floor-line` c8977352; examples, ad signature 2gAiQEg8oUhH1EZipz
    f1895ce6; no limits 820ca445; Q `w-full-talks-c` d388c360; H bb695614; C
    2fg5y8GQYiGh914xG7 bc8a439f; `w-job-dir` J; pool cut 2gWqNddtE8CPqP3A4U
-   ae72ebf5 with 2hLXYKhrvyYV7NYHEW c58cdea3: judge P 2gFGW8LK3XUjhKjAKr: 58
+   d60355d7 with 2hLXYKhrvyYV7NYHEW d5206c0e: judge P 2gFGW8LK3XUjhKjAKr: 58
    rule ids gone, read one by one by meaning, go back from LEDGER;
    2g3XogYceJ7Gevey7p `w-agent-lines`, `w-old-ways` joins last; map
    2ghZ3bdpHXz6ykAPau, made anew at the end.

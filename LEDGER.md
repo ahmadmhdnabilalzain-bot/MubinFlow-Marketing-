@@ -5859,8 +5859,8 @@ The owner's words are in
   whether it is true today; the owner sees the list.
 - **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
   the 53 and the pool are later."
-  Rule: the study and the pool wait until after the five tasks; no work on
-  them and no question about them before.
+  Rule: no work on, or question about, the study and the pool before the
+  five tasks end.
 - **5ea** (2026-12-26) Owner, asked whether merge 2 may go to main in two
   steps, the five services and the closed loops as they stand first, the
   repair that brings every silent talk back by itself second: "Merge in two
@@ -5869,3 +5869,7 @@ The owner's words are in
   still open mended in step 2: "Move them to step 2". So step 1 waits for
   GitHub's full check, the two payment mends and the lead's proof only.
   Rule: merge 2 lands in two steps; loops are done only after both.
+- **5eb** (2026-12-26) Owner, told that 86% of the week's AI allowance was
+  used and that the workers of later steps were paused for it: "dont worry
+  about weekly balance". The workers went back to work the same minute.
+  Rule: no worker waits for the weekly allowance.

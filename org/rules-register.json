@@ -31698,6 +31698,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5eb",
+   "source": {
+    "ledger": "5eb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont worry about weekly balance\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The lead holds no worker back for the weekly allowance."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

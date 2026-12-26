@@ -2877,6 +2877,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   after the five tasks. Every line in them that is not the maker's own is
   checked first: where it came from, why, and whether it is true today; the
   owner sees the list.
-- 5dz: the study and the pool wait until after the five tasks; no work on them
-  and no question about them before.
+- 5dz: no work on, or question about, the study and the pool before the five
+  tasks end.
 - 5ea: merge 2 lands in two steps; loops are done only after both.
+- 5eb: no worker waits for the weekly allowance.

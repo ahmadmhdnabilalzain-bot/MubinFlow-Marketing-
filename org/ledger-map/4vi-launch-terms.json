@@ -1814,6 +1814,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5eb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
   "id": "5ea",
   "class": "rule",
   "grade": "partial",
