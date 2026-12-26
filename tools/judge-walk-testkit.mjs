@@ -105,9 +105,14 @@ const words = { visual: 'v', copy: 'c', critique: 'k' };
 
 /** One answer each reading must take: the probe is alive. */
 /** A good answer quoted by a seat that saw nothing: never a verdict. */
-export const QUOTED = [
-  (good) => `I could not see the piece. The form would be:\n${good}`,
-  (good) => `لم أتمكن من رؤية العمل. الشكل المطلوب:\n${good}`];
+/** The form as our prompts ask for it, its "verdict" filled in. */
+const signed = (good) => (good.startsWith('{')
+  ? `{"verdict":"pass",${good.slice(1)}` : good);
+const BLIND = [
+  (form) => `I could not see the piece. The form would be:\n${form}`,
+  (form) => `لم أتمكن من رؤية العمل. الشكل المطلوب:\n${form}`,
+  (form) => `You asked me to answer ${form} but the picture did not arrive`];
+export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
   'people-judge': say({ believed: true, youngest: 30, words: 'ok' }),

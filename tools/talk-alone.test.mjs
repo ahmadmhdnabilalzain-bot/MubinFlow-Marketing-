@@ -2,7 +2,8 @@
 // alone: a form quoted by a seat that read nothing lets nothing go.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { judged, objectOf, readSaid } from './lib/strict-answer.mjs';
+import { judged, objectOf, readFaultLists, readSaid }
+  from './lib/strict-answer.mjs';
 import { haveOf, ruleOf } from './lib/talks.mjs';
 
 const RULING = '{"stands":true,"words":"your ruling"}';
@@ -61,4 +62,27 @@ test('the block a door requires is not words beside', () => {
   assert.equal(readSaid(`${YES}${bar}`).kind, 'passed');
   assert.ok(ruleOf(`${RULING}${bar}`));
   assert.equal(readSaid(`I saw nothing. ${YES}${bar}`).kind, 'unreadable');
+});
+
+/** A blind seat quoting the form it was asked for, "verdict" and all. */
+const quoting = (form) => [
+  `You asked me to answer ${form} but the picture did not arrive`,
+  `طلبت مني أن أجيب ${form} لكن الصورة لم تصل`,
+  `The answer would be ${form} if I could open it.`];
+
+test('the form quoted with its verdict lets nothing go', () => {
+  const v = '"verdict":"pass"';
+  for (const a of quoting(`{"confirmed":true,${v},"words":"done"}`)) {
+    assert.equal(haveOf(a).confirmed && !haveOf(a).unread, false, a);
+  }
+  for (const [stands, verdict] of [[true, 'pass'], [false, 'fault']]) {
+    for (const a of quoting(`{"stands":${stands},"verdict":"${verdict}",`
+      + '"words":"done"}')) assert.equal(ruleOf(a), null, a);
+  }
+  for (const a of quoting(`{"settled":true,${v},"words":"done"}`)) {
+    assert.equal(readSaid(a).kind, 'unreadable', a);
+  }
+  for (const a of quoting(`{"lost":[],"wrong":[],${v}}`)) {
+    assert.equal(readFaultLists(a, ['lost', 'wrong']).kind, 'unreadable', a);
+  }
 });
