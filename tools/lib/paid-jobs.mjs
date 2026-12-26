@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { tryLock } from './file-lock.mjs';
 import { usageContext } from './usage.mjs';
@@ -15,11 +16,16 @@ import { usageContext } from './usage.mjs';
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
 const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
+// a folder named relative is read from the repository, never from where
+// a process happened to start: one order, one folder, one lock
+const REPO = fileURLToPath(new URL('../../', import.meta.url));
+
 /** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
  * keeps across deploys; else (a developer's machine) the home folder. */
-export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
-  || (env.MF_JOBS_ROOT ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
-    : path.join(os.homedir(), '.mubinflow', 'paid-jobs'));
+export const paidJobsDir = (env = process.env) => path.resolve(REPO,
+  env.MARKETING_PAID_JOBS || (env.MF_JOBS_ROOT
+    ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
+    : path.join(os.homedir(), '.mubinflow', 'paid-jobs')));
 
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);

@@ -130,6 +130,20 @@ test('a caller with no folder of its own still has one, and its lock',
     assert.ok(fs.readdirSync(path.join(w.root, 'default')).length);
   });
 
+test('every start directory finds the same folder for one order', () => {
+  const url = new URL('./lib/paid-jobs.mjs', import.meta.url).href;
+  const from = (cwd, env) => spawnSync(process.execPath, [
+    '--input-type=module', '-e', `import { paidJobsDir } from '${url}';`
+    + 'process.stdout.write(paidJobsDir())'], { cwd, encoding: 'utf8',
+    env: { PATH: process.env.PATH, HOME: os.homedir(), ...env } }).stdout;
+  for (const env of [{ MF_JOBS_ROOT: 'jobs' },
+    { MARKETING_PAID_JOBS: 'paid' }, {}]) {
+    const one = from(tmp(), env);
+    assert.ok(path.isAbsolute(one), one);
+    assert.equal(from(tmp(), env), one);
+  }
+});
+
 /** Every file that reaches a paid door, and how it names folder and piece.
  * A new one fails here until it is listed. */
 const CALLERS = {
