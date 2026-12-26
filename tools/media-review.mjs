@@ -266,7 +266,7 @@ export function sentNeeds(names, cwd = process.cwd()) {
 }
 
 /** One paid judgement: its text, its verdict and its file's head. */
-async function bought(a, bar, door) {
+async function bought(a, bar, ask) {
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
@@ -282,7 +282,7 @@ async function bought(a, bar, door) {
   try {
     c = await withUsage({ actions: ACTIONS,
       job: a.job, step: a.step, role: a.role },
-      () => orderAsk(door, a.order)({ channel: 'media-review',
+      () => ask({ channel: 'media-review',
         model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {
@@ -307,7 +307,6 @@ async function bought(a, bar, door) {
 }
 
 export async function main(argv = process.argv.slice(2), d = {}) {
-  const door = d.ask ?? claudeAsk;
   // the talk's rules are TypeScript: without the loader, stop before the
   // judgement is paid for (this file is imported by the app, so no tsx here)
   await talkRules().catch((e) => {
@@ -317,12 +316,15 @@ export async function main(argv = process.argv.slice(2), d = {}) {
   const bar = checkPremium(a.kit, a.refs);
   await ensureReferences({ pack: [a.role],
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+  // the order context goes with every call; `d.ask` stands in for tests
+  const ask = d.ask ? orderAsk(d.ask, a.order)
+    : orderAsk(claudeAsk, a.order);
   const kept = keptJudgement(a);
-  const judged = kept ?? await bought(a, bar, door);
+  const judged = kept ?? await bought(a, bar, ask);
   const { talk, line } = await mediaTalk({ a, text: judged.text,
     returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
-      door: orderAsk(door, a.order) }) });
+      door: ask }) });
   if (!kept) keepJudgement(a, judged);
   fs.writeFileSync(a.out, judged.head + line);
   console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
