@@ -5,6 +5,7 @@ import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
+import { ruledOnWork, secondAsk } from './talk-second.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -31,7 +32,11 @@ export async function ruling(r, t, spec, at) {
   const reply = await asRuling(() => spec.rule(t), work);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
-  if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+  if (v) {
+    const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+    return m.ok && v.stands === false
+      ? { ...m, talk: ruledOnWork(m.talk, work) } : m;
+  }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
     ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
@@ -285,7 +290,8 @@ const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
  * ruling as it now is, which both sides then confirm. */
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
-  const got = await answered(now, spec, now, file);
+  const got = await answered(now, spec, secondAsk(now, await workNow(spec)),
+    file);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
