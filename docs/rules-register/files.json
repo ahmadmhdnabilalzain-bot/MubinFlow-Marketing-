@@ -29710,6 +29710,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-yes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** False only when the order is on file and the write was ",
+    "refused. A"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/yes-per-orde",
+     "r.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat.ts",
    "rules": 2,
    "kinds": "all",

@@ -76,6 +76,9 @@ describe("payment, then the start by itself", () => {
       social: service === "organic-social",
       ads: recordedPlatform().seams });
     const { client, order } = await toTheLink(w, service);
+    // the yes stands on the order itself, not only on the chat
+    expect((await w.s.book.order(client, order))?.briefYes?.hash)
+      .toMatch(/^[0-9a-f]{64}$/);
     const calls = new Map<string, number>();
     let from = 0;
     const called = (name: string) => {
