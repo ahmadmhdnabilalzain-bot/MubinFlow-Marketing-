@@ -7,6 +7,7 @@
  ],
  "service": "website", "name": {"en": "Website"},
  "needs": {"site": true, "brandSource": true}, "with": ["every"],
+ "without": ["term", "calendar"],
 
  "stages": [
   {
@@ -383,10 +384,17 @@
     },
     {
      "id": "maintainer", "field": "maintainer", "required": true,
-     "en": ["Who will update text, prices or blog posts after launch?"],
-     "what": "Who changes the site later",
-     "usedBy": ["website/website-build", "website/sop"], "readFrom": [],
-     "inHand": "A name, or that we do", "answer": "fact", "ownYes": true
+     "en": [
+      "After launch, what on the site will change (stock, listings,",
+      "staff, offers, subscriptions), how often, and who changes it?",
+      "Give any dates you already plan."
+     ],
+     "what": "What changes on the site after launch, how often, by whom",
+     "usedBy": [
+      "website/website-build", "website/sop", "website/project-plan"
+     ], "readFrom": [],
+     "inHand": "What changes and how often, who does it, dated plans",
+     "answer": "fact", "ownYes": true
     },
     {"id": "launch", "en": ["By what date do you need the site live?"]},
     {
