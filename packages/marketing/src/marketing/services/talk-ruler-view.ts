@@ -8,10 +8,29 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import { MARKETING_NO_ORDER } from "./gate-seen";
-import { marketingChatted, marketingSignedBrief } from "./talk-seen";
+import { marketingIntakeTalk } from "./talk-before-payment";
+import {
+  marketingBriefOnFile, marketingClientWords, marketingSignedBrief,
+} from "./talk-seen";
 
-export const MARKETING_NO_WORDS = "The client has written nothing in "
-  + "the chat; their answers stand in the brief.";
+export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
+  + "chat is the source.";
+
+/** The signed brief. Before one stands, an intake talk says so and shows
+ * the list as filled so far. */
+async function briefOf(store: MarketingStore, t: MarketingTalk) {
+  if (t.jobNumber === undefined) return MARKETING_NO_ORDER;
+  if (!marketingIntakeTalk(t)) {
+    return marketingSignedBrief(store, t.client, t.jobNumber);
+  }
+  const signed = await marketingBriefOnFile(store, t.client, t.jobNumber);
+  if (signed !== null) return signed;
+  const chats = await store.list(t.client, "intake-chat", (c) =>
+    c.client === t.client);
+  if (!chats.ok) throw new Error(`the list so far: ${chats.message}`);
+  return `${MARKETING_NO_BRIEF_YET} The list as filled so far: `
+    + JSON.stringify(chats.records.map((r) => r.record.brief));
+}
 
 /** The documents the talk names, else the asking task's filed one, else
  * what that task was told to make. A talk no task asked (an alarm sent
@@ -52,11 +71,9 @@ async function workOf(tx: MarketingStoreOps, t: MarketingTalk) {
 export async function marketingRulerTodo(tx: MarketingStoreOps,
   t: MarketingTalk, todo: string): Promise<string> {
   const store = tx as unknown as MarketingStore;
-  const said = await marketingChatted(store, t.client);
   const view = marketingSeenText({
-    brief: t.jobNumber === undefined ? MARKETING_NO_ORDER
-      : await marketingSignedBrief(store, t.client, t.jobNumber),
-    client: said.length ? said.join("\n") : MARKETING_NO_WORDS,
+    brief: await briefOf(store, t),
+    client: await marketingClientWords(store, t.client),
     work: await workOf(tx, t),
   });
   const all = `${view}\n\n${todo}`;

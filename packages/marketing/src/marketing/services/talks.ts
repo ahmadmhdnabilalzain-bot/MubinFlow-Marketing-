@@ -23,6 +23,7 @@ import {
   marketingActTask,
 } from "./talks-acted";
 import { marketingRulerTodo } from "./talk-ruler-view";
+import { MarketingUnread } from "./talk-seen";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
@@ -262,8 +263,9 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
       } catch (e) {
         // not ruled unshown: told once, and taken up by a later pass
         t.unshown = true;
-        if (!await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
-          t.client, t, (e as Error).message, at.now)) {
+        if (!(e instanceof MarketingUnread)
+          && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+            t.client, t, (e as Error).message, at.now)) {
           return marketingRefuse("store-failed", "nobody was told");
         }
         continue;

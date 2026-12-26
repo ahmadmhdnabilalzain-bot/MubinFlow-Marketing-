@@ -17,6 +17,8 @@ const chats: Record<string, unknown[]> = {
     envelope: { artifact: "client-brief", status: "signed-off", version,
       clientApproval: {} }, body: { goal: `goal v${version}` } } })),
 };
+const NOTHING = "The client has written nothing in the chat; their "
+  + "answers stand in the brief.";
 const raised: { subject: string; kind: string; figures: string }[] = [];
 const store = { get: async () => ({ ok: false }),
   create: async (_c: string, _k: string, a: never) => {
@@ -29,8 +31,7 @@ describe("what the ruler reads of the client", () => {
   it("is every client message, whole, oldest first", async () => {
     const got = await marketingClientWords(store, "c1");
     expect(got).toBe(`The client's messages:\n${long}\nlater: no red`);
-    await expect(marketingClientWords(store, "other")).rejects
-      .toThrow(/no chat message/);
+    expect(await marketingClientWords(store, "other")).toBe(NOTHING);
   });
   it("is what was typed in a form, beside the chat", async () => {
     const form = { goal: "more walk-ins", areas: ["Deira", "Al Quoz"] };
@@ -40,16 +41,18 @@ describe("what the ruler reads of the client", () => {
       + `The client's messages:\n${long}\nlater: no red`);
     expect(await marketingClientWords(store, "other", form))
       .toContain("goal: more walk-ins");
-    await expect(marketingClientWords(store, "other", {})).rejects
-      .toThrow(/no form answers and no chat message.*account manager/);
+    expect(await marketingClientWords(store, "other", {})).toBe(NOTHING);
   });
-  it("tells the account manager where there are none", async () => {
+  it("tells the account manager where they cannot be read", async () => {
     raised.length = 0;
-    await expect(marketingClientWords(store, "nobody")).rejects.toThrow();
+    const down = { ...(store as object),
+      list: async () => ({ ok: false, message: "down" }) } as never;
+    await expect(marketingClientWords(down, "nobody")).rejects
+      .toThrow("down");
     expect(raised).toHaveLength(1);
     expect(raised[0]).toMatchObject({ kind: "talk-held",
-      owner: "account-manager", subject: "no words of client nobody" });
-    expect(raised[0]!.figures).toContain("no form answers");
+      owner: "account-manager", subject: "words of nobody unread" });
+    expect(raised[0]!.figures).toContain("down");
   });
   it("is the newest brief the client signed, whole", async () => {
     expect(await marketingSignedBrief(store, "c1", "J1"))

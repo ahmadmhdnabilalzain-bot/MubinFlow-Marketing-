@@ -4,6 +4,7 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { MARKETING_NO_BRIEF_YET } from "./talk-ruler-view";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
@@ -119,7 +120,8 @@ export async function marketingIntakeJudged(store: MarketingStore,
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
     const seats: MarketingTalkSeats = { have: ruler.have,
-      seen: async () => ({ brief: `draft, not signed yet: ${c.draft}`,
+      seen: async () => ({ brief: `${MARKETING_NO_BRIEF_YET} The list `
+        + `as filled so far: ${c.draft}`,
         client: await marketingClientWords(store, c.client, c.form, c.said),
         work: c.draft }),
       rule: marketingRuling(async (x: MarketingTalk, s?: MarketingSeen) => {

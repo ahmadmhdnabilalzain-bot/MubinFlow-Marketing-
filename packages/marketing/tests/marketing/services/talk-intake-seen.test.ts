@@ -28,7 +28,8 @@ describe("the manager who rules on a draft brief", () => {
         said: [{ from: "client", text: "we sell to families",
           at: c.at }] }, ruler);
     }
-    expect(shown).toEqual([{ brief: "draft, not signed yet: THE DRAFT",
+    expect(shown).toEqual([{ brief: "No brief stands yet: the client's "
+      + "chat is the source. The list as filled so far: THE DRAFT",
       client: "The form, as the client filled it:\nThey typed: families\n"
         + "The client's messages:\nwe sell to families",
       work: "THE DRAFT" }]);

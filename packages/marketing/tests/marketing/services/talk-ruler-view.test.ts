@@ -60,6 +60,11 @@ async function asking(r: Rig) {
   return h.task;
 }
 
+const told = async (r: Rig) => {
+  const l = await r.ports.store.list(CLIENT, "alarm");
+  return l.ok ? l.records.map((x) => x.record.figures) : [];
+};
+
 describe("the ruling manager's task", () => {
   it.each(CHANNELS)("%s shows brief, words, work and talk", async (c) => {
     const r = await m2aRig();
@@ -72,6 +77,21 @@ describe("the ruling manager's task", () => {
       "not filed yet", task.todo, QUESTION]) {
       expect(got.todo, part).toContain(part);
     }
+  });
+  it.each(CHANNELS)("%s rules on a client who never wrote", async (c) => {
+    const r = await m2aRig();
+    const task = await asking(r);
+    const got = await goesUp(r, { id: `talk-${c}`, channel:
+      (STORED[c] ?? c) as never, askerTask: task.id });
+    expect(got.todo).toContain("The client has written nothing in the "
+      + "chat; their answers stand in the brief.");
+  });
+  it.each(CHANNELS)("%s is held where the work is gone", async (c) => {
+    const r = await m2aRig();
+    const got = await goesUp(r, { id: `talk-${c}`, channel:
+      (STORED[c] ?? c) as never, askerTask: "task-gone" });
+    expect(got.todo).toBe("");
+    expect(await told(r)).toHaveLength(1);
   });
   it("shows the order's signed brief and the documents named", async () => {
     const r = await m2aRig();
@@ -87,19 +107,6 @@ describe("the ruling manager's task", () => {
     expect(got.todo).toContain(JSON.stringify(brief.body));
     expect(got.todo).not.toContain("No order is tied");
   });
-  it("rules on a client who never wrote in the chat", async () => {
-    const r = await m2aRig();
-    const task = await asking(r);
-    const got = await goesUp(r, { id: "talk-mute", channel:
-      "consult" as never, askerTask: task.id });
-    expect(got.fault).toBe("");
-    expect(got.todo).toContain("The client has written nothing in the "
-      + "chat; their answers stand in the brief.");
-  });
-  const told = async (r: Rig) => {
-    const l = await r.ports.store.list(CLIENT, "alarm");
-    return l.ok ? l.records.map((x) => x.record.figures) : [];
-  };
   it("holds with one alarm where the brief cannot be read, and takes "
     + "it up by itself once it can", async () => {
     const r = await m2aRig();
