@@ -12,6 +12,8 @@ import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
+import { orderText, workRead } from './ruled-order.mjs';
+import { ruledText } from './talk-state.mjs';
 import { rowGone } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
@@ -32,14 +34,14 @@ export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
  * what the next take is to be made from. Asked once; kept in `file`. */
-async function nextAsk(talk, a, say, file) {
-  const ruling = talk.turns.findLast((t) => t.kind === 'ruling').text;
+async function nextAsk(talk, a, say, file, review) {
   if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  const work = fileWork(review, ...a.media);
   const made = String(await say(a.maker, { ...await agentSeat(a.maker),
-    channel: talk.channel,
+    channel: talk.channel, files: workRead(work).files,
     task: `The manager ruled that your work does not stand. The ruling, in `
-      + `full:\n${ruling}\nWrite, in full, what the next take is to be made `
-      + 'from so that it meets the ruling.' })).trim();
+      + `full:\n${orderText(talk, work)}\nWrite, in full, what the next take `
+      + 'is to be made from so that it meets the ruling.' })).trim();
   writeAtomic(file, made);
   return made;
 }
@@ -47,12 +49,12 @@ async function nextAsk(talk, a, say, file) {
 /** The ruling the next take must meet, whole, for its maker; else ''. */
 const owed = (talk) => (ruledStop(talk) && !talk.acted
   ? `\nThe manager's ruling, to be met by the next take:\n${
-    talk.turns.findLast((t) => t.kind === 'ruling').text}\n` : '');
+    ruledText(talk)}\n` : '');
 
 /** The review file's part on a ruling not yet met. */
-const owedWith = async (talk, a, say, file) => (owed(talk)
+const owedWith = async (talk, a, say, file, review) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
-    await nextAsk(talk, a, say, file)}\n` : '');
+    await nextAsk(talk, a, say, file, review)}\n` : '');
 
 /** One row on the order's file for the account manager, while no take has
  * met the ruling: the take itself is made by the step's worker. */
@@ -132,7 +134,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
-    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
+    line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line

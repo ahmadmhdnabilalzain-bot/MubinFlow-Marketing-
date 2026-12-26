@@ -8,6 +8,7 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed }
   from './talk-second.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
+import { orderOf } from './ruled-order.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
@@ -51,6 +52,11 @@ async function workNow(spec) {
   throw new Error(`talk ${spec.id}: a ruling was asked with no work; give `
     + 'material, or say in it why none exists');
 }
+
+/** The work the maker is to change, where the channel holds one: `refused`
+ * says it where what the manager is shown is not the work itself. */
+const inHand = async (spec) => (spec.refused ? spec.refused()
+  : (await workNow(spec).catch(() => undefined)));
 
 const haveRead = (reply) => {
   const h = haveOf(reply);
@@ -268,13 +274,6 @@ export function reopen(t, words, by = 'person') {
     at: new Date().toISOString(), released: true }] };
 }
 
-/** What the maker must do: the ruling, then what the one who asked said
- * of the new work, and what released each hold. */
-const orderOf = (t) => [ruledText(t),
-  ...t.turns.filter((x) => x.released || askerNo(t, x))
-    .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
-      : 'of the new work'}: ${x.text}`)].join('\n');
-
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
@@ -368,7 +367,7 @@ export async function carryOut(r, t, spec, at, file) {
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
-  const order = orderOf(t);
+  const order = orderOf(t, await inHand(spec));
   const now = act?.counted
     ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
   if (now !== t) await file(now);

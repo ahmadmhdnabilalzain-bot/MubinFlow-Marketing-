@@ -3,6 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
@@ -12,7 +13,9 @@ import { step } from './plant.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
-    step: 'pictures', media: ['a.png'], out: path.join(dir, 'review.md') };
+    step: 'pictures', media: [path.join(dir, 'a.png')],
+    out: path.join(dir, 'review.md') };
+  fs.writeFileSync(a.media[0], 'a take');
   let got;
   for (const v of verdicts) {
     const text = `Read.\nVerdict: ${v}`;

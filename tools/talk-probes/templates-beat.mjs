@@ -7,6 +7,7 @@ import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
+const STILLS = [{ name: 'ours-desktop.png', bytes: new Uint8Array([1]) }];
 const lost = (round) => ({ template: 't', round, rival: { slug: 'r' },
     outcome: 'lose',
     reasons: { verdict: ['weak type'] } });
@@ -16,12 +17,13 @@ async function run(rounds, wins, t = ends(),
   file = path.join(temp(t, 'beat-'), 'v.json'), keep = {}) {
   const say = counted(async (who, c) => makerWords(c.task));
   // the last judging command once more: it files its verdict again
-  keep.again = () => fileBeat(file, lost(rounds), say);
+  keep.again = () => fileBeat(file, lost(rounds), say, STILLS);
   for (let n = 1; n <= rounds; n += 1) {
-    await fileBeat(file, lost(n), say);
+    await fileBeat(file, lost(n), say, STILLS);
   }
   if (wins) {
-    await fileBeat(file, { ...lost(rounds + 1), outcome: 'win' }, say);
+    await fileBeat(file, { ...lost(rounds + 1), outcome: 'win' }, say,
+      STILLS);
   }
   const { talks } = read(file);
   return talks[0];

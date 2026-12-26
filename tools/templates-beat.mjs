@@ -40,12 +40,12 @@ export function parseArgs(argv) {
 const file = (name, bytes) => ({ name, bytes: new Uint8Array(bytes) });
 
 /** Files the verdict and runs its talk with the maker of the template. */
-export async function fileBeat(file, v, say) {
+export async function fileBeat(file, v, say, pictures) {
   const rec = readVerdicts(fs.existsSync(file)
     ? fs.readFileSync(file, 'utf8') : '');
   fs.writeFileSync(file, `${JSON.stringify(fileVerdict(rec, v), null, 1)}\n`);
   return stopIfRuled(await pairTalk(file, v, {
-    maker: 'web-developer', say,
+    maker: 'web-developer', say, pictures,
     channel: 'templates-beat', piece: `${v.template}--${v.rival.slug}`,
     words: v.outcome === 'win' ? 'it beats the rival'
       : [v.reasons?.ours, v.reasons?.verdict].flat().filter(Boolean)
@@ -127,7 +127,8 @@ export async function main(argv) {
       answer: beatParse(r.text), model: r.model, costUsd: r.costUsd,
       now: () => new Date().toISOString() });
     v.version = by.ours.version;
-    await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }));
+    await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }),
+      by.ours);
     console.log(`${p.template} vs ${p.rival.slug} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} vs ${v.rivalOverall}; falls `
       + `${v.falls.map((f) => `${f.criterion} ${f.ours}<${f.rival}`)

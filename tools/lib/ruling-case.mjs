@@ -7,6 +7,7 @@ import path from 'node:path';
 import { briefOf } from './model-door.mjs';
 import { contextParts } from './order-context.mjs';
 import { deciding, modelNow, workDecided } from './ruling-model.mjs';
+import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
 const briefSaid = (job, dir) => {
@@ -26,34 +27,6 @@ function wordsSaid(dir) {
   const said = [talk, amendments].filter((x) => x && x !== 'none recorded');
   return said.join('\n\n') || 'The client\'s own words are not attached: '
     + 'the order records no conversation and no later change.';
-}
-
-const SHOWN = /\.(png|jpe?g|webp|gif|mp4|mov|webm)$/i;
-const READ = /\.(json|md|txt|html|svg|m?js|css|csv)$/i;
-
-/** The work a ruling is on: its words, and its files by name. A picture
- * or film is attached; any other file is read in whole. */
-function workOf(work) {
-  if (work === undefined || work === null) return { said: [], files: [] };
-  const { text, files = [] } = typeof work === 'object' && work.files
-    ? work : { text: work };
-  const said = ['--- the work as it stands ---',
-    typeof text === 'string' ? text : JSON.stringify(text ?? '')];
-  const shown = [];
-  for (const f of files) {
-    const at = typeof f === 'string' ? f : f.name;
-    const bytes = () => f.bytes ?? fs.readFileSync(f);
-    // another kind (a sound, a binary) is named, never read in as words
-    if (!SHOWN.test(at) && !READ.test(at)) {
-      said.push(`${at}: not attached`);
-      continue;
-    }
-    if (SHOWN.test(at)) shown.push({ name: path.basename(at),
-      bytes: bytes() });
-    said.push(SHOWN.test(at) ? `attached: ${at}`
-      : `${at}:\n${bytes().toString()}`);
-  }
-  return { said, files: shown };
 }
 
 /** The brief and the words of the order `at` = { job, root } works on. */

@@ -7,14 +7,19 @@
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import 'tsx';
-import { writeSync } from 'node:fs';
+import { appendFileSync, writeSync } from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
-export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
+export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
+/** A ruling of 2,500 characters and more, its last sentence its own. */
+export const LONG = `${SHORT}. ${Array.from({ length: 66 }, (_, n) =>
+  `Point ${n + 1} of the ruling stands as said.`).join(' ')} `
+  + 'THE-LAST-SENTENCE-9K stands too.';
+export const MARK = process.env.TALK_PLANT === 'whole' ? LONG : SHORT;
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
@@ -255,6 +260,11 @@ export function plant(fn) {
         return v;
       }
       if (given.includes(MARK)) seen.reached += 1;
+      // what a seat other than one saying it has the ruling is sent
+      if (process.env.TALK_PROMPTS && !asked) {
+        appendFileSync(process.env.TALK_PROMPTS,
+          `${JSON.stringify(given)}\n`);
+      }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
       if (!work.has(had)) seen.fresh += 1;

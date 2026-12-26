@@ -26,7 +26,8 @@ export const versionOf = (...parts) => parts.reduce((h, p) => h
 
 /** `rec.ruledOn` keeps what was ruled on and what the maker answered.
  * `check(t, work)` is the judge's own reading of the new version. */
-function onNewPiece({ rec, base, version, maker, say, check, save }) {
+function onNewPiece({ rec, base, version, maker, say, check, save,
+  pictures }) {
   let seen = rec.ruledOn?.[base]?.version;
   return onNewWork(() => seen, async (order, t) => {
     let had = rec.ruledOn?.[base];
@@ -35,7 +36,10 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
     const freed = t.turns.filter((x) => x.released).length;
     if (first || had.freed !== freed) {
       const got = workOf(await say(maker, { ...await agentSeat(maker),
-        channel: t.channel, task: `${TAKE_ASK}\n\n${order}` }));
+        channel: t.channel, files: pictures,
+        task: `${TAKE_ASK}\n\n${order}${pictures.length ? '\n\nThe '
+          + `refused piece is attached: ${pictures.map((p) => p.name)
+            .join(', ')}` : ''}` }));
       // a refusal or silence is filed and holds the talk until reopened
       if (!got.takes || !got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,
@@ -77,7 +81,8 @@ export function stopIfRuled(talk) {
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = sentence(v), handed = `round ${v.round}` }) {
+  words = sentence(v), handed = `round ${v.round}`, pictures = [],
+  text: pieceText = '' }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
   const base = `${piece
@@ -96,7 +101,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
       task: `${task}\n${JSON.stringify({ ...work, finding: words })}` })
     : JSON.stringify({ settled: false, words })), work, save);
   const up = upSeats(say, onNewPiece({ rec, base, version: v.version, maker,
-    say, check, save }));
+    say, check, save, pictures }));
   // a verdict filed with no sentence is asked of the judge
   const look = async () => (words ? { settled: passed, words }
     : up.reread(latestTalk(rec.talks, base)));
@@ -105,7 +110,9 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     answerer: maker, event: 'opener', handed,
     about: `${handed} was handed over to be judged beside the rival's.`,
     look, up, save,
-    material: () => fileWork(`${handed}\n${words ?? ''}`, file) };
+    material: () => fileWork(`${handed}\n${words ?? ''}`, file),
+    // the verdict file is the judge's record; the piece goes as pictures
+    refused: () => [handed, words, pieceText].filter(Boolean).join('\n') };
   let talk;
   try {
     talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });

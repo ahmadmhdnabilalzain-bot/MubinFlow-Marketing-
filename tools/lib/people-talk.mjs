@@ -3,7 +3,8 @@
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
-import { goesOn, ruledText, waits } from './talk-state.mjs';
+import { goesOn, waits } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +45,7 @@ const stores = new Map();
 /** The ruling's words where the work does not stand and no take has been
  * made under it yet: the next paid take does what they say. */
 const ordered = (t) => (t && waits(t)
-  ? ruledText(t) : undefined);
+  ? orderText(t) : undefined);
 /** The take the ruling asks for is made outside the talk. */
 const later = async () => LATER;
 
