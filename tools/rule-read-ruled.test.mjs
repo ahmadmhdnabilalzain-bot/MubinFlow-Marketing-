@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mendRound } from './lib/rule-reader.mjs';
+import { ruleFolder } from './lib/had-testkit.mjs';
 
 const BAD = 'marked live';
 const RULED = 'Drop the mark from the first line and keep the rest.';
@@ -29,7 +30,7 @@ async function round(write, yes = true) {
     return opus({ confirmed: true, words: 'The writer drops it.' });
   };
   const given = [];
-  const got = await mendRound({ sections: SECTIONS, ask,
+  const got = await mendRound({ ...ruleFolder(), sections: SECTIONS, ask,
     role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
     write: async (text, found) => {
       given.push(JSON.stringify(found));

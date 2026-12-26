@@ -122,7 +122,7 @@ async function readLoop(order, rows, d, spend) {
   if (!by.size) return;
   const dir = d.jobsRoot && jobDir(d.jobsRoot, d.job);
   const got = await mendRound({ services: 'website', job: d.job,
-    ...(dir ? { kept: path.join(dir, 'rule-reads'), rows: dir } : {}),
+    kept: dir && path.join(dir, 'rule-reads'), rows: dir,
     drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
       by: r.by,
       notes: cardFindings(order, r.card).notes })),

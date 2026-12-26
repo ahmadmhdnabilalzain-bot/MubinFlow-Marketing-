@@ -10,7 +10,8 @@ import { mendRound } from './lib/rule-reader.mjs';
 import { priceRound } from './lib/rule-price.mjs';
 import { ruleAnswer } from './lib/rule-read-standin.mjs';
 import { STABLE_MARK, unstable } from './lib/stable-mark.mjs';
-import { ruleSeat } from './lib/had-testkit.mjs';
+import { ruleSeat, ruleFolder }
+  from './lib/had-testkit.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const file = (name, text) => ({ path: name, sha: 'y', lines: 1, text });
@@ -41,7 +42,7 @@ function reader(calls) {
 
 const DRAFTS = [{ id: 'c1', text: 'A warm cup.' },
   { id: 'c2', text: `Ours, ${BAD}.` }, { id: 'c3', text: 'Open daily.' }];
-const run = (calls, o = {}) => mendRound({ drafts: DRAFTS,
+const run = (calls, o = {}) => mendRound({ ...ruleFolder(), drafts: DRAFTS,
   sections: SECTIONS, batchChars: 20, ask: reader(calls),
   write: async (d) => d.replace(BAD, 'ready'), ...o });
 

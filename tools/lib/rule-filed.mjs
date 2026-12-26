@@ -14,7 +14,6 @@ const fileOf = (dir, s, kind) => path.join(dir,
 /** The filed talks and draft in place of those handed in, where they are
  * of the same first draft. */
 export function takeUp(kept, s) {
-  if (!kept) return;
   s.from = shaOf(s.draft.text);
   const had = readKept(fileOf(kept, s, 'draft'), null);
   if (had?.from !== s.from) return;
@@ -41,22 +40,19 @@ export async function opening(o, s) {
 }
 
 export function file(kept, s) {
-  if (!kept) return;
   keepJson(fileOf(kept, s, 'draft'), { from: s.from, text: s.draft.text });
   keepJson(fileOf(kept, s, 'talks'), s.talks);
 }
 
 /** A ruled talk a side has not confirmed is finished: before the round
  * redoes anything, and after it. The helper files and removes its held row,
- * in `rows` (the job's folder); a round that files nothing has no row to
- * file. Still without the word, it stays open and the draft stays blocked. */
+ * in `rows` (the job's folder). Still without the word, it stays open and
+ * the draft stays blocked. */
 export async function finishTalk(o, s) {
-  const dir = o.rows ?? o.kept;
   try {
-    await unfinished({ talks: s.talks, save: o.save,
-      order: o.job ?? (dir ? path.basename(dir) : 'unfiled'),
-      matter: `rule-read-${s.draft.id}`, of: () => true,
-      ...(dir ? { dir } : { on: {} }), ...ruleSeats(o) });
+    await unfinished({ talks: s.talks, save: o.save, order: o.job,
+      dir: o.rows, matter: `rule-read-${s.draft.id}`, of: () => true,
+      ...ruleSeats(o) });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }

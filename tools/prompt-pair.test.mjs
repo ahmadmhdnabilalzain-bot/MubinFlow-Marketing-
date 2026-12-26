@@ -10,6 +10,7 @@ import { guideLines } from './lib/maker-write.mjs';
 import { rereadSet, writeSet } from './lib/prompt-set.mjs';
 import { planProblem } from './lib/render-plan.mjs';
 import { SYSTEM } from './lib/rule-reader.mjs';
+import { ruleFolder } from './lib/had-testkit.mjs';
 import { gatedCommand, jobDir, readUsage, withUsage }
   from './lib/usage.mjs';
 
@@ -20,7 +21,7 @@ const WORDS = 'sofa: photographed in soft daylight.';
 const written = async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-'));
   process.env.MF_SPEND_ROOT = path.join(root, 'spend');
-  const got = await writeSet({ maker: MAKER,
+  const got = await writeSet({ ...ruleFolder(), maker: MAKER,
     jobs: [{ id: 'sofa', brief: 'An oak sofa by a window.' }],
     ask: standInAsk({ job: JOB, root }, () => ({ prompts: [{ id: 'sofa',
       prompt: WORDS, followed: [1] }] })) });
@@ -83,7 +84,7 @@ test('a reread marks the reading and writes nothing anew', async () => {
     writerCallId: s.plan, followed: [guideLines(MAKER)[0]] } } } };
   const calls = [];
   const ask = standInAsk({ job: JOB, root: s.root }, () => ({}));
-  const got = await rereadSet({ maker: MAKER, jobs, records,
+  const got = await rereadSet({ ...ruleFolder(), maker: MAKER, jobs, records,
     ask: async (q) => { calls.push(q); return ask(q); } });
   assert.deepEqual(got.faults, {});
   assert.equal(calls.filter((q) => q.maker).length, 0);

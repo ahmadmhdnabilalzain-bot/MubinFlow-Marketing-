@@ -58,6 +58,7 @@ for (const [id, made] of Object.entries(filed.prompts)) {
   await pay(`${id} as filed`, made.record.writerCallId, made.prompt);
 }
 const got = await rereadSet({ maker: set.maker, jobs, records: filed,
+  kept: path.join(dir, 'rule-reads'), rows: dir, job: set.job,
   brand: text(set.brand), services: set.services,
   ask: standInAsk({ job: set.job, root }, () => ({})) });
 console.log(`reread: ${Object.keys(got.prompts).length} passed, ${

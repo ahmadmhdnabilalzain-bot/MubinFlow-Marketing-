@@ -40,7 +40,7 @@ if (!rest.includes('--estimate')) {
       // the round is filed: a held one run again pays for nothing twice
       kept: path.join(set.out, 'rule-reads'), job: set.job,
       rows: process.env.MF_JOBS_ROOT
-        ? jobDir(process.env.MF_JOBS_ROOT, set.job) : undefined,
+        ? jobDir(process.env.MF_JOBS_ROOT, set.job) : set.out,
       // the asked model writes; the rule reader is always the seat's Opus
       ask: (q) => seatAsk(q.maker ? { ...q, model } : q) }));
   fs.mkdirSync(set.out, { recursive: true });

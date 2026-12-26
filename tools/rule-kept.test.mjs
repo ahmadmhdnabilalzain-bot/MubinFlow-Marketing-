@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { generate, PieceBlocked } from './lib/gen-loop.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, ruleFolder } from './lib/had-testkit.mjs';
 import { writeSet } from './lib/prompt-set.mjs';
 import { mendRound } from './lib/rule-reader.mjs';
 import { releaseHeld } from './lib/talk-release.mjs';
@@ -114,7 +114,8 @@ test('a held prompt set run again writes and reads nothing', async () => {
       }
       return out(read(q));
     };
-    return writeSet({ ask, maker: MAKER, jobs: JOBS, kept });
+    return writeSet({ ask, maker: MAKER, jobs: JOBS, kept,
+      rows: kept, job: 'INT-test' });
   };
   const first = [];
   assert.ok((await run(false, first)).faults.desk);
@@ -124,10 +125,11 @@ test('a held prompt set run again writes and reads nothing', async () => {
   assert.deepEqual([...new Set(second)], ['talk']);
 });
 
-/** A round on a draft that brings `talks` on its record, filing nothing. */
+/** A round on a draft that brings `talks` on its record, in a new folder. */
 const carried = async (yes, seen, talks) => {
   const read = reader(yes, seen, 'marked live');
-  const out = await mendRound({ sections: SECTIONS, role: 'copywriter',
+  const out = await mendRound({ ...ruleFolder(), sections: SECTIONS,
+    role: 'copywriter',
     ask: async (r) => ({ text: read(r), model: 'claude-opus-5-6' }),
     write: async (d) => { seen.push('write'); return d; },
     drafts: [{ id: 'c1', text: 'Ours, marked live.', talks }] });
@@ -142,6 +144,16 @@ const afterRelease = (talks) => {
   releaseHeld(dir, 'The answer has come: ask again.', 'account-manager');
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 };
+
+test('a round with nowhere to file is refused before any call', async () => {
+  for (const gone of ['kept', 'rows', 'job']) {
+    const none = async () => assert.fail('called');
+    await assert.rejects(mendRound({ ...ruleFolder(), [gone]: undefined,
+      sections: SECTIONS, ask: none, write: none,
+      drafts: [{ id: 'c1', text: 'Ours.' }] }),
+    new RegExp(`files nowhere: no ${gone}`));
+  }
+});
 
 test('a draft brought with a ruled talk is not written again', async () => {
   const first = await carried(false, []);
