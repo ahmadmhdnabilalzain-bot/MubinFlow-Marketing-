@@ -13,19 +13,24 @@ import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
 
+/** A talk's own subject: the talk takes the answer, no shelf is named. */
+export type MarketingTalkSubject = string & { readonly talksOwn: true };
+
 /** The alarm of this hold of `t`: a later hold has its own. */
-export function marketingTalkHeldSubject(t: MarketingTalk): string {
+export function marketingTalkHeldSubject(t: MarketingTalk):
+MarketingTalkSubject {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  return `talk ${t.id}` + again;
+  return `talk ${t.id}${again}` as MarketingTalkSubject;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
-export const marketingTalkActSubject = (t: MarketingTalk) =>
+export const marketingTalkActSubject = (t: MarketingTalk) => (
   // cancelled work waits on no task: one name for its one row. Else the
   // task it waits on: the asker's read once a version is filed
   marketingTalkDropped(t) ? `cancelled ${t.id}`
-    : `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
+    : `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`
+) as MarketingTalkSubject;
 
 type Shelf = MarketingAlarm["shelf"];
 type WaitsOn = MarketingAlarm["waitsOn"];
@@ -99,14 +104,20 @@ async function firstHold(store: MarketingStore, client: string,
   return got.ok ? got.record : undefined;
 }
 
-/** A held matter's one row. True when a row of that subject stands: an
- * open one is brought up to now, a closed one whose matter stands again
- * is reopened, and an answered one only as its reason says. */
+type Held = [what: string, figures: string, at: string];
+type Rest = [owner?: MarketingAlarm["owner"] | undefined,
+  waitsOn?: WaitsOn | undefined];
+
+/** Who takes the answer is part of the call: a shelf, or a talk's own
+ * subject. A call with neither does not typecheck. */
 export async function marketingHeldAlarm(store: MarketingStore,
-  client: string, subject: string, what: string, figures: string,
-  at: string, shelf?: Shelf,
-  owner: MarketingAlarm["owner"] = "account-manager",
-  waitsOn?: WaitsOn): Promise<boolean> {
+  client: string, ...row:
+  | [subject: MarketingTalkSubject, ...held: Held, shelf?: Shelf | undefined,
+    ...rest: Rest]
+  | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
+Promise<boolean> {
+  const [subject, what, figures, at, shelf,
+    owner = "account-manager", waitsOn] = row;
   const first = await firstHold(store, client, subject);
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: first?.raisedAt ?? at,

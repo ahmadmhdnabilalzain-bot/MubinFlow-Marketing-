@@ -6,13 +6,15 @@ import { marketingAlarmsToEscalate } from "@payroll/engine/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingMemoryStore,
 } from "../../../src/marketing";
+import type { MarketingTalkSubject } from
+  "../../../src/marketing/services/talks-held";
 
 const C = "c1";
 const AT = "2026-12-20T09:00:00.000Z", LATER = "2026-12-21T09:00:00.000Z";
 const world = () => {
   const s = marketingMemoryStore();
   const raise = (why: string, at = AT) =>
-    marketingHeldAlarm(s, C, "m1", "the matter", why, at);
+    marketingHeldAlarm(s, C, "m1", "the matter", why, at, "run");
   const rows = async () => {
     const l = await s.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];
@@ -133,8 +135,8 @@ describe("a held matter's row", () => {
   });
   it("leaves an answered hold's row for its shelf to read", async () => {
     const w = world();
-    const told = () => marketingHeldAlarm(w.s, C, "talk T1", "talk T1",
-      "silent", AT);
+    const told = () => marketingHeldAlarm(w.s, C,
+      "talk T1" as MarketingTalkSubject, "talk T1", "silent", AT);
     await told();
     const got = await w.s.get(C, "alarm", "talk-held/talk T1");
     if (!got.ok) throw new Error(got.message);
