@@ -49,7 +49,12 @@ function world(judge) {
     return q.task.includes('this ruling') ? had('I have it.')
       : 'Understood.';
   };
+  w.calls = 0;
   const maker = async () => {
+    w.calls += 1;
+    if (w.off?.includes(w.calls)) {
+      return { ok: false, code: 'not-connected', message: 'no line' };
+    }
     w.bought += 1;
     put(path.join(dir, 'build', 'index.html'), `<h1>b${w.bought}</h1>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
@@ -63,7 +68,8 @@ function world(judge) {
       records: [...o.records, read(rec)] }));
     fs.renameSync(next, at);
   } };
-  w.run = () => buildMatchStep({ file, jobNumber: 'J1', flow, maker,
+  w.run = (built = maker) => buildMatchStep({ file, jobNumber: 'J1', flow,
+    maker: built,
     deps: { jobsRoot: dir, loop: config(false), ask: async (q) => ({
       model: 'claude-opus-5-6', costUsd: 0, text: answer(q) }),
     capture: (_f, to) => put(to, 'shot') } });
@@ -144,3 +150,21 @@ for (const [judge, more] of [['no', 2], ['silent', 1], ['yes', 1]]) {
       assert.deepEqual(bad, [], `${clean.writes} writes`);
     });
 }
+
+test('each ruled build has its own two tries to connect', async () => {
+  const w = world('no');
+  // calls 3 and 5: the first try of each ruled build finds no line
+  w.off = [3, 5];
+  await walked(0, TICKS, () => w.run());
+  assert.deepEqual([w.calls, w.bought, w.rows().length], [6, 4, 1]);
+});
+
+test('a running round with no builder connected asks no builder',
+  async () => {
+    const w = world('no');
+    w.off = [3];
+    await w.run();
+    const got = await w.run(null);
+    assert.equal(got.ok, false);
+    assert.equal(w.calls, 3);
+  });
