@@ -73,9 +73,11 @@ next run asks that side afresh, and the row goes on the gate's own yes.
 A ruler that gives no ruling now ends the run held with its record, where
 it threw before. Red first: tools/arabic-gate-clock.test.mjs.
 
-tools/talk-clock-kinds.test.mjs places each kind on one clock. Named as
-on neither: floor-guide (no order), read-back (goes in merge 3) and
-floor-judge (app judges and tool shelf talks: two homes).
+tools/talk-clock-kinds.test.mjs places each kind, by where a talk of it
+is kept (app records or a job folder), on exactly one clock, and shows
+neither clock takes up the other's talk. floor-judge has both homes (one
+kind, not split: lead's ruling). read-back: not clocked, deleted in merge
+3. floor-guide: on the app's clock, a todo row until that work joins.
 
 ## Arabic gate: the most calls for one text, with a writer that obeys
 
