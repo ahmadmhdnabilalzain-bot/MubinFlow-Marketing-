@@ -57,44 +57,34 @@ async function world1(day = "2026-12-20T09:00:00Z") {
   return { w, fake };
 }
 
-describe("SOC-L3: a verified payment writes the plan approval", () => {
-  it("writes it once, naming the payment event; never when unpaid",
-    async () => {
-      const { w } = await world1();
-      const t = new Trail("fix-social-launch", "en", "SOC-L3");
-      const unpaid = await ready(w, t);
-      const store = w.h.ports.store;
-      const none = await store.list(unpaid.client, "plan-approval");
-      expect(none.ok && none.records.length).toBe(0);
-      const up = await ready(w, t);
-      await payAndStart(w, t, up);
-      const key = marketingPeriodKey(up.order.period);
-      const l = await store.list(up.client, "plan-approval");
-      expect(l.ok).toBe(true);
-      const plans = l.ok ? l.records.map((r) => r.record) : [];
-      expect(plans).toHaveLength(1);
-      const a = plans[0]!;
-      expect(a.period).toBe(key);
-      expect(a.approvedBy.role).toBe("client-owner");
-      const pay = await store.list(up.client, "signup-payment");
-      const ev = pay.ok ? pay.records[0]!.record : undefined;
-      const c = await store.get(up.client, "charge", a.charge!);
-      expect(c.ok && c.record.state).toBe("succeeded");
-      expect(c.ok && c.record.providerRef).toBe(ev!.id);
-      const o = (await w.s.book.order(up.client, up.order.id))!;
-      const fils = o.grossFils;
-      expect(c.ok && Number(c.record.amount)).toBe(fils / 100);
-      // the run budget's gate now says yes to a post of this order
-      expect(await w.wiring.schedule!.maySpend(up.client, up.order.id,
-        "post")).toMatchObject({ ok: true });
-      // the same event twice changes nothing
-      await w.round();
-      const again = await store.list(up.client, "plan-approval");
-      expect(again.ok && again.records.length).toBe(1);
-      // the other client, never paid, still has none
-      const still = await store.list(unpaid.client, "plan-approval");
-      expect(still.ok && still.records.length).toBe(0);
-    }, DRAWN);
+describe("SOC-L3: a verified payment makes the period's budget", () => {
+  it("makes it once, from the sum paid; never when unpaid", async () => {
+    const { w } = await world1();
+    const t = new Trail("fix-social-launch", "en", "SOC-L3");
+    const unpaid = await ready(w, t);
+    const store = w.h.ports.store;
+    const none = await store.list(unpaid.client, "period-budget");
+    expect(none.ok && none.records.length).toBe(0);
+    const up = await ready(w, t);
+    await payAndStart(w, t, up);
+    const l = await store.list(up.client, "period-budget");
+    const made = l.ok ? l.records.map((r) => r.record) : [];
+    expect(made).toHaveLength(1);
+    expect(made[0]!.period).toBe(marketingPeriodKey(up.order.period));
+    const o = (await w.s.book.order(up.client, up.order.id))!;
+    expect(Number(made[0]!.budgets.contentCreating))
+      .toBe(o.grossFils! / 100);
+    // the run budget's gate now says yes to a post of this order
+    expect(await w.wiring.schedule!.maySpend(up.client, up.order.id,
+      "post")).toMatchObject({ ok: true });
+    // the same event twice changes nothing
+    await w.round();
+    const again = await store.list(up.client, "period-budget");
+    expect(again.ok && again.records.length).toBe(1);
+    // the other client, never paid, still has none
+    const still = await store.list(unpaid.client, "period-budget");
+    expect(still.ok && still.records.length).toBe(0);
+  }, DRAWN);
 });
 
 describe("SOC-L2: scheduling takes the order's own period", () => {
