@@ -2,7 +2,7 @@
 // longer be used: the outward door's one question, on the app's store.
 import { describe, expect, it } from "vitest";
 import {
-  marketingMarkUploads, marketingOrderPicturesShut,
+  marketingGoingOf, marketingMarkUploads, marketingOrderPicturesShut,
 } from "../../../src/marketing";
 import { CLIENT, rig } from "./order-pictures-rig";
 
@@ -78,4 +78,27 @@ describe("the whole-order hold", () => {
     expect(again[0]!.use).toMatchObject({ allowed: false, was: true });
     expect(await x.shut()).toMatch(/shop\.png/);
   });
+});
+
+describe("what is going out decides", () => {
+  it.each(["charge", "words"] as const)("%s carries no picture",
+    async (going) => {
+      const x = await filed();
+      await x.sign();
+      expect(await marketingOrderPicturesShut(x.ports.store, CLIENT,
+        "order-unknown", going)).toBeNull();
+      expect(await x.shut()).toMatch(/shop\.png/);
+    });
+
+  it.each(["Yes, we open at nine.", "نعم، نفتح الساعة ٩"])(
+    "a plain reply is words: %s", (text) => {
+      expect(marketingGoingOf({ op: "reply", words: text })).toBe("words");
+    });
+
+  it.each([{ words: "Here it is: https://example.ae/p" },
+    { words: "see demo-bakery/evidence/0123456789abcdef.png" },
+    { words: "shop-front.jpg" }, { words: "Here.", media: ["m1"] }])(
+    "a reply that carries or links a file is work: %o", (reply) => {
+      expect(marketingGoingOf(reply)).toBe("work");
+    });
 });

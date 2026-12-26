@@ -22,6 +22,27 @@ type Ids = readonly (string | undefined)[];
 type OrderMeant = { jobs?: Ids; orders?: Ids; periods?: Ids }
   | "order-unknown";
 
+/** What is going out: money only, text only, or work, which may carry
+ * the order's pictures. */
+export type MarketingGoing = "charge" | "words" | "work";
+
+/** A link, a filed file or a file's name anywhere in the text. */
+const CARRIES = new RegExp("https?://|www\\.|[\\w-]+/[a-z]+/[0-9a-f]{8,}|"
+  + "[\\w-]\\.(png|jpe?g|webp|gif|pdf|zip|mp4|mov|svg)\\b", "i");
+const ATTACHED = ["file", "files", "attachments", "media", "assets"];
+
+/** Whether a reply is only words, or carries or links a file: then it
+ * is work going out. */
+export function marketingGoingOf(reply: unknown): MarketingGoing {
+  if (typeof reply === "string") {
+    return CARRIES.test(reply) ? "work" : "words";
+  }
+  if (!reply || typeof reply !== "object") return "words";
+  return Object.entries(reply).some(([k, v]) => (ATTACHED.includes(k)
+    && (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null))
+    || marketingGoingOf(v) === "work") ? "work" : "words";
+}
+
 /** The manager's declared answer that ends a row. */
 export const MARKETING_NONE_IN_IT = "none of them is in it";
 const UNREAD = "the order's pictures cannot be read, so nothing goes";
@@ -113,7 +134,10 @@ async function declared(ops: MarketingPictureOps, client: string,
 /** Why nothing of this order that carries pictures may go, or null. The
  * one question of every way out; unreadable is a reason, never null. */
 export async function marketingOrderPicturesShut(ops: MarketingPictureOps,
-  client: string, order: OrderMeant): Promise<string | null> {
+  client: string, order: OrderMeant, going: MarketingGoing = "work"):
+  Promise<string | null> {
+  // a payment and plain words carry no picture
+  if (going !== "work") return null;
   const r = await read(ops, client).catch(() => null);
   if (!r) return UNREAD;
   const names = holding(r, order);
