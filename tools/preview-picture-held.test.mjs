@@ -70,12 +70,10 @@ test('a ruled, unconfirmed picture talk holds the concept with a row',
     const [first] = read(rec.files[0]).body.previews;
     assert.equal(first.outcome, 'held');
     assert.match(first.reasons.join(' '), /is held/);
-    // run again twice while it is held: the other concepts are made, the
-    // held one buys no picture and no judging
-    const others = f.ids.length - 1;
+    // run again twice while it is held: no picture and no judging
     for (let again = 1; again <= 2; again += 1) {
       const out = await make();
-      assert.equal(images, first_ + others * again, out.out);
+      assert.equal(images, first_, out.out);
       assert.equal(bought.length, asked, 'no further judging');
       assert.equal(openRows(f.w.file, job)
         .filter((r) => r.matter === rows[0].matter).length, 1);

@@ -90,7 +90,7 @@ for (const outcome of ['back', 'pass']) {
     const made = images();
     for (let n = 1; n <= 2; n += 1) {
       await again();
-      assert.equal(images(), made + (f.ids.length - 1) * n);
+      assert.equal(images(), made, 'a passed concept is not bought again');
       assert.deepEqual(bought, [1], 'no judging while held');
     }
     await releaseRow(f.w.file, job, { matter: rows[0].matter,

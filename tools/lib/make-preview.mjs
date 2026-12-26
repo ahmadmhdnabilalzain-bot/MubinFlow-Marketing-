@@ -116,6 +116,7 @@ async function factsOf(w, order, opts, deps, model) {
   const limits = await import('../../packages/media-gen/src/'
     + 'prompt-limits.ts');
   return { order, opts, m, root, model, before: previewOf(order)?.doc,
+    orderFile: path.resolve(deps.file),
     sector: order.sector ?? sector,
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
