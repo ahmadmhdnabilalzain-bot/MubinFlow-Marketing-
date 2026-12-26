@@ -68,7 +68,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
     if (!held(floorTalk(file) ?? { turns: [] })) continue;
-    await reopenAny({ file, words }, seats);
+    await reopenAny({ file, words, by }, seats);
     stillHeld ||= held(floorTalk(file));
   }
   if (!stillHeld) {

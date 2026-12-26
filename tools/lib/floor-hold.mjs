@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { judgeSeats, talkShelf } from './talk-shelf.mjs';
+import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
 import { held, reopen } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { endedWell } from './talk-state.mjs';
@@ -85,17 +85,27 @@ async function checkOrderNumber(out, job) {
   }
 }
 
+/** The seat a release is signed with; a made-up name is never filed. */
+async function releaser(out, by) {
+  const { MarketingAgentId } = await import(
+    '../../packages/contract/src/marketing-org.ts');
+  if (MarketingAgentId.safeParse(by).success) return by;
+  throw new Error(`${out}: the release names no seat (${by ?? 'none'}): `
+    + 'say who releases it (--by <seat>)');
+}
+
 /** The release of a held floor piece, from its verdict file: the words
- * are filed and the ruling is put to the maker once more. */
-export async function reopenFloor(out, words, seats) {
+ * are filed as `by`'s and the ruling is put to the maker once more. */
+export async function reopenFloor(out, words, seats, { by } = {}) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
+  const who = await releaser(out, by);
   // all checked before anything is filed: the maker is asked under this
   // order, and its call is booked to this order's number
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
-  const freed = reopen(t, words);
+  const freed = plain(reopen(t, words, who));
   shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
     '../../packages/engine/src/marketing/index.ts');
