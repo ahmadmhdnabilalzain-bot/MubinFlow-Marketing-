@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
+import { keepHandIn } from './hand-in-note.mjs';
+import { commandNow } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { askAgain, judgeSeats, plain, talkShelf }
@@ -67,6 +69,9 @@ export function holdRuled(a, talk) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
+  // whoever tells of this talk says how the new piece is handed in
+  keepHandIn(path.dirname(path.resolve(a.out)), t.id, commandNow(a.order
+    ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }

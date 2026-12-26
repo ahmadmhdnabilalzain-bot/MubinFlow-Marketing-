@@ -52,6 +52,10 @@ const NAMED = /['"`](?:tsx|jiti|ts-node|esbuild-register)(?:\/[\w/.-]*)?['"`]/;
  * `next build` fails on it. */
 const TOOL = /[\\/]tools[\\/].*\.mjs$/;
 const AT_LOAD = /^(?:export\s+)?const\s[^;{]*?import\.meta\.dirname/m;
+// a folder URL made into a path, wherever it stands: no folder resolves
+// (seen failing `next build`; `.pathname` of one builds)
+const FOLDER_URL = new RegExp(String.raw`fileURLToPath\(\s*new URL\(\s*['"]`
+  + String.raw`(?:[./]+|[^'"]*\/)['"]\s*,\s*import\.meta\.url`);
 
 function importsOf(f) {
   const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
@@ -81,9 +85,11 @@ function walkApp(from = APP) {
       }
     }
   }
-  const atLoad = [...via.keys()].filter((f) => TOOL.test(f)
-    && AT_LOAD.test(fs.readFileSync(f, 'utf8'))).map((f) => road(f)
-    .join(' > '));
+  const atLoad = [...via.keys()].filter((f) => {
+    if (!TOOL.test(f)) return false;
+    const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
+    return AT_LOAD.test(text) || FOLDER_URL.test(text);
+  }).map((f) => road(f).join(' > '));
   return { bad, atLoad, seen: via.size };
 }
 
@@ -93,7 +99,7 @@ test('the app\'s server graph holds no run-time loader', () => {
   assert.deepEqual(bad, []);
 });
 
-test('no tools module the app bundles finds its folder at load', () => {
+test('no bundled tools module asks its folder as next build cannot', () => {
   // from the routes: what is only loaded by file address is not bundled
   assert.deepEqual(walkApp(path.join(APP, 'app')).atLoad, []);
 });
