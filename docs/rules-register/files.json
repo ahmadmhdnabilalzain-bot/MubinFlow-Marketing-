@@ -25306,8 +25306,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talk-words.test.ts",
-    "packages/engine/tests/marketing/talks-resume.test.ts"
+    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts",
+    "packages/engine/tests/marketing/talk-words.test.ts"
    ]
   },
   {
@@ -25322,7 +25322,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talk-top.test.ts"
+    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts"
    ]
   },
   {
@@ -27310,8 +27310,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/team-decide.test.ts",
-    "packages/host-prod/tests/team-kit.ts"
+    "packages/host-prod/tests/team-acts.test.ts",
+    "packages/host-prod/tests/team-decide.test.ts"
    ]
   },
   {
@@ -29259,12 +29259,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/floor-guide-talks.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// talks.ts): a guideline the checker refuses is a talk ",
-    "the checker ⏎ /** Both sides say they have the ruling; ",
-    "they cannot refuse it. */"
+    "the checker"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31257,12 +31256,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-stands.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/talk-share-a",
+     ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talks-acted-",
-     "name.test.ts"
+     "packages/marketing/tests/marketing/services/talk-stands.",
+     "test.ts"
     ]
    ]
   },
@@ -31306,6 +31305,25 @@
     "// ruled on again, three rulings at most; a silent seat ",
     "gets three askings ⏎ * to act on. `fact` is what was done: ",
     "filed as an event, never as a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/talks-meeting-",
+    "redo.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A ruling that a meeting's decisions, or an action's ",
+    "report, do not ⏎ // stand has no document to redo, and the ",
+    "ruling is never its own answer."
    ],
    "check": "review",
    "reasonKey": "guidance",
