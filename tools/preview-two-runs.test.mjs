@@ -21,3 +21,18 @@ for (const kind of ['concept', 'card']) {
     assert.equal(rows(dir).length, 1, JSON.stringify(rows(dir)));
   });
 }
+
+// on a first run too, with no release behind it: one send, never two
+for (const kind of ['concept', 'card']) {
+  test(`${kind}: two first runs at once buy one picture`, async () => {
+    process.env.SLOW_MS = '300';
+    for (let n = 0; n < 4; n += 1) {
+      const dir = tmp();
+      const both = await Promise.all([run(kind, dir, 'pass'),
+        run(kind, dir, 'pass')]);
+      for (const r of both) assert.equal(r.status, 0, r.err);
+      assert.equal(count(dir).image, 1, JSON.stringify(count(dir)));
+    }
+    delete process.env.SLOW_MS;
+  });
+}
