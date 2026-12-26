@@ -11,6 +11,9 @@ import { changeRows } from './held-rows.mjs';
 export function openingRow(ctx, talk, matter, seat, why) {
   const row = heldRow({ order: ctx.jobNumber, matter: talk?.id ?? matter,
     seat, why: `${matter} is held: ${why}`, at: new Date().toISOString() });
+  // this row names the step: it takes the place of the talk door's own
+  changeRows(ctx.file, ctx.jobNumber, row.matter, (r) => (r.why
+    .startsWith(`Talk ${r.matter} is held: `) ? null : r));
   if (fs.existsSync(ctx.file)) fileHeld(ctx.file, row);
   else fileHeldIn(path.dirname(ctx.file), row);
 }

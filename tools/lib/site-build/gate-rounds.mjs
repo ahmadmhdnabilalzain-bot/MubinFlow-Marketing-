@@ -68,7 +68,8 @@ async function repair(state, plan, faults, round, c, deps) {
   if (shared.length && (round === 0 || !bad.length)) {
     const task = `${systemTask(c)}\n\nThe built site was refused: ${
       steady(shared).join('; ')}. Answer with the whole corrected JSON.`;
-    const r = await seatDesign({ unit: 'system', task, files: c.board,
+    const r = await seatDesign({ unit: 'system', task,
+      files: [...c.board ?? [], ...c.refused?.files ?? []],
       check: systemFaults }, deps);
     state.cost += r.cost;
     state.held = r.held;
@@ -88,6 +89,7 @@ async function repair(state, plan, faults, round, c, deps) {
       .systemJson) }, page)}\n\nThe built page was refused: ${steady(said).join(
       '; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: `page-${page.key}`, task,
+      files: c.refused?.picturesOf(page),
       check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
     state.cost += r.cost;
     state.held = r.held;

@@ -30,4 +30,4 @@ await Promise.all(Array.from({ length: 2 }, async () => {
     same.calls ?? '?'}]`;
   }
 }));
-for (const id of ids) console.log(`${id}: ${got[id].slice(0, 200)}`);
+for (const id of ids) console.log(`${id}: ${got[id]}`);

@@ -90,6 +90,7 @@ export async function peopleFrames({ ws, business, order, job, dir, door,
   const set = await makePeopleSet({ character: { ...c.character,
     ...(written.sex ? written : {}) },
     scenes: idx.map((i) => ws[i].picture), ratio,
+    pieces: idx.map((i) => `p${i + 1} frame`),
     ...(door ?? falDoor({ job, dir })) });
   if (!set.ok) throw new Error(set.why);
   return Object.fromEntries(idx.map((i, k) => [i, { bytes:

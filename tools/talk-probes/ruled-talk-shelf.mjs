@@ -29,8 +29,10 @@ export default async function probe() {
     open: passed ? null : 'Still crowded.',
     words: passed ? 'Clear now.' : 'Still crowded.',
     mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
-  for (let n = 1; n <= 4; n += 1) third = await judge(n);
-  await step(() => third, (t) => talkProblems([t]).join('; '),
-    () => judge(4, true));
+  // the rounds run inside the step: a run stopped in one is run again
+  await step(async () => {
+    for (let n = 1; n <= 4; n += 1) third = await judge(n);
+    return third;
+  }, (t) => talkProblems([t]).join('; '), () => judge(4, true));
   return { third };
 }

@@ -1,5 +1,6 @@
 // The talk on file is finished before anything is redone: only the missing
 // confirmation is asked, bounded over all runs, and a held one holds.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,7 +19,7 @@ const silent = async () => ({ words: '' });
 
 /** A talk ruled on and never confirmed, as an earlier run left it. */
 async function left({ stands = true, have = silent, spent = true } = {}) {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent,
@@ -48,7 +49,7 @@ function run(talks, have = silent, stands = true,
 test('no talk, or a round still open: none, and nothing is asked',
   async () => {
     assert.equal(await run([]).done, 'none');
-    const talks = [];
+    const talks = jobTalks();
     await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
       opener: 'creative-director', answerer: 'copywriter',
       about: 'the heading', answer: 'the page',
@@ -137,7 +138,7 @@ test('a ruling against the work, confirmed, is left for the maker: closed',
 
 test('unruled work the asker never confirmed: only its yes is asked, from '
   + 'the shelf, and the talk is filed back', async () => {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'gate:p1', channel: 'gate',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', read: async () => LATER, again: async () => LATER });
@@ -165,7 +166,7 @@ test('a ruled work whose tries are used is held with nothing asked',
 
 test('an asker silent on unruled work: held with a row, asked again in time',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await settle(talks, { id: 'gate:p1', channel: 'gate',
       opener: 'creative-director', answerer: 'copywriter', about: 'x',
       answer: 'y', read: async () => LATER, again: async () => LATER });

@@ -31,6 +31,10 @@ const pack = (_k, v) => (v?.type === 'Buffer' && Array.isArray(v.data)
 const unpack = (_k, v) => (typeof v?.$b64 === 'string'
   ? Buffer.from(v.$b64, 'base64') : v);
 
+/** Told of each answer replayed from file: a probe counting what a run
+ * buys again cannot see those. */
+export const onReplay = new Set();
+
 /** `call(req)` with its answers kept in `dir` under `scope`. */
 export function journaled(dir, scope, call) {
   const seen = new Map();
@@ -40,6 +44,7 @@ export function journaled(dir, scope, call) {
     seen.set(same, n + 1);
     const file = path.join(dir, `${same.slice(0, 32)}-${n}.json`);
     if (fs.existsSync(file)) {
+      onReplay.forEach((told) => told(req));
       return JSON.parse(fs.readFileSync(file, 'utf8'), unpack);
     }
     const answer = await call(req);

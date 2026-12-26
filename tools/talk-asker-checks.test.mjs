@@ -4,6 +4,9 @@
 // asked, one more, then the matter is held.
 import 'tsx';
 import { test } from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import { chatAsk } from './lib/gen-loop-chat.mjs';
 import { generate } from './lib/gen-loop.mjs';
@@ -40,7 +43,10 @@ async function chat(after) {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  const run = chatAsk(ask, { ask, config: config(false),
+  // a chat with no job is told on the client's own record
+  const usage = { client: 'C-0001',
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')) };
+  const run = chatAsk(ask, { ask, config: config(false), usage,
     onRecord: (r) => seen.records.push(r) })({ task: 'a question' });
   return { run, seen };
 }
