@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMade } from './picture-record.mjs';
-import { fitting, mayBuy, print, releasedNote, spentRow }
+import { fitting, mayBuy, pendingOf, print, releasedNote, spentRow }
   from './paid-pictures.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 
@@ -23,10 +23,16 @@ export const spentAt = (c, i, k) => ({ job: i.job, dir: k.dir,
   root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,
   matter: `preview-makes:${i.job}/preview-${c.id}` });
 
+/** Where the gate's row of a concept lies. */
+export const gateAt = (c, i, k) => ({ job: i.job, dir: k.dir,
+  root: i.jobsRoot ?? process.env.MF_JOBS_ROOT, piece: `concept ${c.id}` });
+
 /** Held with no make left to buy: the Account Manager's one row. */
 export function told(c, i, k, reasons) {
   const gate = k.paid.gate?.drawn === k.drawn;
   if (!k.ruled && !gate && mayBuy(k.paid, k.drawn, k.talks())) return;
+  // a take the paid door holds has the door's row
+  if (pendingOf(k.paid, k.drawn)) return;
   const note = releasedNote(k.paid);
   if (note && !reasons.includes(note)) reasons.push(note);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,

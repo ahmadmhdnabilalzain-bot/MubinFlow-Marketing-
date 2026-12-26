@@ -228,18 +228,38 @@ const rowsAt = ({ root, job, dir }) => (root && job
 /** A held talk has its own row, which is then the piece's one row. */
 export const noSpentRow = (a) => rowGoneIn(rowsAt(a), a.matter);
 
-/** The one row of a piece whose makes are spent and which did not pass,
- * filed once; the release of it grants one more (talk-release.mjs). */
-export function spentRow(a) {
-  const { job, matter, why, ledger } = a;
+/** `row` filed once beside the piece's job, with what `more` adds. */
+function fileRow(a, row, more) {
   const at = rowsAt(a);
   const file = path.join(at, 'held.json');
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  if (rows.some((r) => r.matter === matter)) return;
-  const row = heldRow({ order: job ?? 'preview', matter,
-    seat: 'account-manager', why, at: new Date().toISOString() });
+  if (rows.some((r) => r.matter === row.matter)) return;
   fs.mkdirSync(at, { recursive: true });
-  writeAtomic(file, `${JSON.stringify([...rows,
-    { ...row, makes: path.resolve(ledger) }], null, 1)}\n`);
+  writeAtomic(file, `${JSON.stringify([...rows, { ...heldRow({
+    order: a.job ?? 'preview', seat: 'account-manager',
+    at: new Date().toISOString(), ...row }), ...more }], null, 1)}\n`);
 }
+
+/** The one row of a piece whose makes are spent and which did not pass;
+ * the release of it grants one more (talk-release.mjs). */
+export const spentRow = (a) => fileRow(a, { matter: a.matter, why: a.why },
+  { makes: path.resolve(a.ledger) });
+
+const gateMatter = (a) => `preview-gate:${a.job ?? 'preview'}/${a.piece}`;
+
+/** True for the spend gate's no: nothing was sent and nothing is owed. */
+export const gateSaidNo = (e) => /usage refused/.test(String(e?.message));
+
+/** The gate's no on a piece: one open row, with its own reason and what
+ * to do. It stays until the picture is made; the clock only looks. */
+export function gateRow(a, e) {
+  const why = String(e.message).replace(/^.*?usage refused: /, '')
+    .replace(/; nothing was sent$/, '');
+  fileRow(a, { matter: gateMatter(a), why: `the preview of ${a.piece} waits: `
+    + `the spend gate refused the picture (${why}). Raise the cap or lift `
+    + 'the hold, then run the picture step again' },
+  { gate: true, clock: true });
+}
+
+export const noGateRow = (a) => rowGoneIn(rowsAt(a), gateMatter(a));

@@ -8,7 +8,17 @@ import path from 'node:path';
 const [kind, dir, story, nth = '0'] = process.argv.slice(2);
 const log = path.join(dir, 'calls.log');
 const append = fs.appendFileSync;
-export const called = (what) => append(log, `${what}\n`);
+/** One call, filed; a picture asked for again under its take is the one
+ * send the paid door collects, so it counts once. */
+export const called = (what, work) => {
+  const sends = path.join(dir, 'sends.log');
+  if (work) {
+    if (fs.existsSync(sends) && fs.readFileSync(sends, 'utf8')
+      .split('\n').includes(work)) return;
+    append(sends, `${work}\n`);
+  }
+  append(log, `${what}\n`);
+};
 let writes = 0;
 for (const name of ['writeFileSync', 'renameSync', 'copyFileSync',
   'appendFileSync', 'mkdirSync', 'rmSync', 'unlinkSync']) {

@@ -31,6 +31,9 @@ export function doorOf(dir) {
     }
     return withUsage({ job: 'INT-test', step: STEP, root,
       service: 'social', role: 'generation-specialist' },
-    () => onRecord(path.join(dir, 'out'), makeImage)(a));
+    // a card's written record is filed from its folder, as the command
+    // does; a concept's is filed as it is written
+    () => (fs.existsSync(path.join(dir, 'out'))
+      ? onRecord(path.join(dir, 'out'), makeImage) : makeImage)(a));
   };
 }

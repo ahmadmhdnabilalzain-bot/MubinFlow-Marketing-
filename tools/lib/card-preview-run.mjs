@@ -15,8 +15,9 @@ import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
 import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat,
-  mayBuy, noSpentRow, owed, paidOf, pendingOf, print, refusedToo,
-  refusedWork, releasedNote, refuseGate, releases, spentRow }
+  mayBuy, noGateRow, noSpentRow, gateRow, gateSaidNo, owed, paidOf,
+  pendingOf, print, refusedToo, refusedWork, releasedNote, refuseGate,
+  releases, spentRow }
   from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats, metByWork, takable } from './talk-seats.mjs';
@@ -88,6 +89,7 @@ async function attempt(card, k, d, paid, fix, forced) {
     work: `preview/${k.order}/${card.id}/${take.to}` }));
   k.sending = false;
   if (!img) return null;
+  noGateRow(gateAt(card, k));
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
   return readEntry(card, k, d, paid, img.entry);
@@ -206,6 +208,7 @@ async function worked(card, i, d) {
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
     facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
+    root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops
@@ -220,16 +223,22 @@ async function worked(card, i, d) {
     declare(k.paid, amended.length ? print(amended) : undefined, [k.talks]);
     row = await decided(card, k, d);
   } catch (e) {
+    // the row first: a run that dies here is refused and files it again
+    if (gateSaidNo(e)) gateRow(gateAt(card, k), e);
     row = failed(card, k, e);
   }
   return told(card, k, d, row);
 }
 
+/** Where the gate's row of a card lies. */
+const gateAt = (card, k) => ({ root: k.root, dir: k.out,
+  job: k.job === 'preview' ? undefined : k.job, piece: card.id });
+
 /** The row of a card a failure stopped. */
 function failed(card, k, e) {
   if (e.stop) return fileRow(card, k, e.stop, true);
   // a call that was never sent leaves nothing spent, and is tried again
-  const free = !k.sending || /usage refused/.test(String(e.message))
+  const free = !k.sending || gateSaidNo(e)
     || openCall(e);
   // a talk the failure left open says so beside it
   return fileRow(card, k, [...openTalk(card, k), `the call failed: ${
@@ -241,7 +250,7 @@ function failed(card, k, e) {
 async function told(card, k, d, row) {
   const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
   const seats = doorSeats(door(card, k, d));
-  const at = { root: process.env.MF_JOBS_ROOT, dir: k.out,
+  const at = { root: k.root, dir: k.out,
     job: k.job === 'preview' ? undefined : k.job,
     matter: `preview-makes:${k.job}/card-preview-${card.id}` };
   try {
@@ -257,8 +266,13 @@ async function told(card, k, d, row) {
   const gate = k.paid && k.paid.gate?.drawn === k.drawn;
   const spent = k.paid && (gate || !mayBuy(k.paid, k.drawn, [k.talks])
     || (k.paid.verdict && !owed(k.paid, [k.talks])));
-  if (row.outcome === 'passed') noSpentRow(at);
-  if (row.outcome === 'held' && spent) {
+  if (row.outcome === 'passed') {
+    noSpentRow(at);
+    noGateRow(gateAt(card, k));
+  }
+  // a take the paid door holds has the door's row
+  if (row.outcome === 'held' && spent && !pendingOf(k.paid, k.drawn)
+    && !row.reasons.some((r) => /usage refused/.test(r))) {
     spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
       card.id} is held, ${gate
   ? 'its prompt was refused twice and a release writes it once more'

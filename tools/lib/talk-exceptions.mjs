@@ -6,7 +6,6 @@ export const NEVER_GOES_ON = {
   'card-preview': 'the card must carry the signed copy, exactly',
   'wish-check': 'a client\'s standing wish is never overruled',
   'ruled-carried': 'a fault held on the picked direction is mended or no pass',
-  'ruled-preview': 'a concept whose picture was ruled out never passes',
   'film-bar': 'a ruled film is held, whatever the next compare says',
 };
 

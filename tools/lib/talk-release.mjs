@@ -124,6 +124,8 @@ export async function releaseRow(orderFile, job, said, seats) {
       releaseHeld(d, words, by, matter, said.clock);
     }
   }
+  // the clock's look never takes away a row that waits on the spend gate
   changeRows(orderFile, job, matter, (r) => (stillHeld
+    || (said.clock && r.gate)
     ? { ...r, at: new Date().toISOString() } : null));
 }

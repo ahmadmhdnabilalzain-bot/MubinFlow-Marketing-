@@ -64,11 +64,12 @@ async function oneCard(card, i, c) {
 }
 
 /** The run's inputs: the order, where the pictures go and the facts. */
-function inputs(order, file, deps) {
+function inputs(order, file, deps, job) {
   const out = path.join(docsDir(file), 'card-preview');
   fs.mkdirSync(out, { recursive: true });
-  return { order, out, facts: cardFacts(order), opts: {
-    'brand-dir': deps.brandDir, 'screens-dir': deps.screensDir } };
+  return { order, out, facts: cardFacts(order), jobsRoot: deps.jobsRoot,
+    opts: { 'job-number': job, 'brand-dir': deps.brandDir,
+      'screens-dir': deps.screensDir } };
 }
 
 const summaryOf = (rows) => ({ passed: rows.filter((r) => r.outcome
@@ -86,7 +87,7 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
     lines);
-  const i = inputs(order, file, deps);
+  const i = inputs(order, file, deps, jobNumber);
   const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
     image: onRecord(i.out, deps.image),
     ask: deps.ask, model: deps.readerModel } };

@@ -36,12 +36,13 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
   from './preview-row.mjs';
 
 export { DETAIL, fixOf, plainOf, scoreOf };
-import { alone, bought, declare, gated, keptSeat, mayBuy, noSpentRow, owed,
-  paidOf, pendingOf, refusedToo, refusedWork, refuseGate, releases,
-  TRIES } from './paid-pictures.mjs';
+import { alone, bought, declare, gated, gateRow, gateSaidNo, noGateRow,
+  keptSeat, mayBuy, noSpentRow, owed, paidOf, pendingOf, refusedToo,
+  refusedWork, refuseGate, releases, TRIES }
+  from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { takable } from './talk-seats.mjs';
-import { keptBefore, mine, printsOf, shown, spentAt, told }
+import { gateAt, keptBefore, mine, printsOf, shown, spentAt, told }
   from './preview-kept.mjs';
 
 /** A refused prompt gets one rewrite; a judge's fail, one remake. */
@@ -201,6 +202,7 @@ async function make(c, i, d, k) {
     keep: { planId: k.planId } }, (take) => d.image({ prompt: take.prompt,
     refs: k.refs, planId: take.planId,
     work: `preview/${i.order.orderId}/${c.id}/${take.to}` }));
+  noGateRow(gateAt(c, i, k));
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   return shown(k, img.entry);
@@ -377,6 +379,7 @@ async function worked(c, i, d, dir) {
       // a run that died after the pass left its row: closed here
       await k.talk.unended();
       noSpentRow(spentAt(c, i, k));
+      noGateRow(gateAt(c, i, k));
       return before;
     }
     for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
@@ -387,7 +390,8 @@ async function worked(c, i, d, dir) {
     return await rounds(c, i, d, k);
   } catch (e) {
     const reasons = [`the call failed: ${String(e.message)}`];
-    if (k.drawn) told(c, i, k, reasons);
+    if (gateSaidNo(e)) gateRow(gateAt(c, i, k), e);
+    else if (k.drawn) told(c, i, k, reasons);
     return stop(reasons);
   }
 }
