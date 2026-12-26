@@ -139,8 +139,39 @@ async function ended(store: MarketingStore, client: string, at: string) {
   good.delete(client);
 }
 
+/** What a talk's row says of the reads that fail now: what cannot be
+ * read and what to do, so that one cause has one row. */
+export async function marketingUnreadSaid(store: MarketingStoreOps,
+  client: string): Promise<string> {
+  const l = await store.list(client, "read-fault");
+  return l.ok ? l.records.map((r) => `; ${sentence(r.record.what)}: `
+    + "it moves once that can be read").join("") : "";
+}
+
+/** A failing read has its own row, unless a talk's open row already
+ * says it; when that row closes and the read still fails, its own row
+ * stands again. */
+async function oneRow(store: MarketingStore, client: string, at: string,
+  only: (what: string) => boolean) {
+  const [faults, talks] = await Promise.all([
+    store.list(client, "read-fault", (r) => r.count >= TOLD_AT),
+    store.list(client, "alarm", (a) => a.kind === "talk-held"
+      && a.closedAt === undefined && a.answer === undefined
+      && !a.subject.startsWith(MARKETING_UNREAD))]);
+  // unread here too: the next telling asks again
+  if (!faults.ok || !talks.ok) return;
+  for (const { record } of faults.records) {
+    if (!only(record.what)) continue;
+    const said = talks.records.some((a) =>
+      a.record.figures.includes(sentence(record.what)));
+    if (!said) await row(store, client, record.what, at, record.since);
+    else await marketingHeldOver(store, client, record.id,
+      "a talk's row says it", at);
+  }
+}
+
 /** Writes down what failed and what answered since the last telling,
- * with one row for each read that has failed three times in a row, or
+ * with one row for each cause that has failed three times in a row, or
  * whose count the store will not keep. Called outside any transaction:
  * a refused step would take the row with it. */
 export async function marketingUnreadTell(store: MarketingStore,
@@ -151,10 +182,9 @@ export async function marketingUnreadTell(store: MarketingStore,
     if (!only(what)) continue;
     const kept = await counted(store, client, what, n, at);
     if (kept !== null) lost.get(client)!.delete(what);
-    if (kept === null || kept.count >= TOLD_AT) {
-      await row(store, client, what, at, kept?.since);
-    }
+    else await row(store, client, what, at);
   }
+  await oneRow(store, client, at, only);
 }
 
 /** For tests: as a process that has just started. */
