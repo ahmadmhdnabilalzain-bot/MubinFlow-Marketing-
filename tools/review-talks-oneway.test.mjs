@@ -93,6 +93,8 @@ const out = (n) => `reply ${n}\n\`\`\`outcomes\n{"outcomes":[{"index":0,`
   + '"status":"applied","reason":"shortened"}]}\n```';
 const ADJ = [{ what: "shorter", where: "all", rule: "support/bar" }];
 
+const chatDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "chat-"));
+
 /** A chat with the hold lifted; `reads` are the reviewer's verdicts. */
 async function chat(reads) {
   const log = { said: [], asks: [], rec: [] };
@@ -116,7 +118,8 @@ async function chat(reads) {
   };
   const s = chatSession(inner, { services: ["support"], ask,
     config: config(false), onRecord: (x) => log.rec.push(x) });
-  await withUsage({ job: "J", step: "chat", role: "account-manager" },
+  await withUsage({ job: "J", step: "chat", role: "account-manager",
+    dir: chatDir() },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, runs: n };
@@ -161,6 +164,7 @@ test("A: a single ask is confirmed the same way", async () => {
   };
   const rec = [];
   const r = await chatAsk(ask, { services: ["support"], ask,
+    usage: { dir: chatDir() },
     config: config(false), onRecord: (x) => rec.push(x) })({ task: "q" });
   assert.equal(r.text, "answer 2");
   assert.equal(rec[0].talks[0].state, "confirmed");

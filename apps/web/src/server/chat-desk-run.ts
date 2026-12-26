@@ -2,7 +2,7 @@
 // stopped the last try, the record says what already happened, so no
 // message is sent to the agent twice.
 import {
-  addLine, edit, LEASE_MS, nextTryAt, pending, TOLD_AFTER_FAILS,
+  addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, TOLD_AFTER_FAILS,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
@@ -172,7 +172,9 @@ function attempt(d: DeskDeps, client: string, service: string,
       resolve({ ok: false, code: why, message: `the turn was ${why}` });
     };
   });
-  const done = inTurn({ signal: ctl.signal, beat }, () =>
+  // a retry answers the same message; a newer one is a new draft
+  const message = `${talkKey(client, service)}/${mine.at(-1)!.id}`;
+  const done = inTurn({ signal: ctl.signal, beat, message }, () =>
     perform(d, client, service, mine, step, () => live)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));

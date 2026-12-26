@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
+import { turnMessage } from "../../../tools/lib/turn-stop.mjs";
 import { chatRig } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -14,8 +15,10 @@ const MIN = 60_000;
 async function world(fails: number) {
   let left = 0;
   const heard: string[][] = [];
+  const named: (string | undefined)[] = [];
   const team: string[] = [];
   const { chat } = await chatRig([(i) => {
+    named.push(turnMessage());
     heard.push(i.state.turns.filter((t) => t.from === "client")
       .map((t) => t.text));
     if (left > 0) {
@@ -51,7 +54,7 @@ async function world(fails: number) {
     .map((t) => `${t.from} ${t.text.split(" I like")[0]!.slice(0, 16)}`);
   const view = () => desk.view("demo-bakery", "website");
   return { post, after, said, view, team, tries: () => heard.length - 1,
-    heard };
+    heard, named };
 }
 
 const HELD = "agent Thank you, I hav";
@@ -114,5 +117,14 @@ describe("a turn that failed", () => {
     expect(await w.said()).toEqual(["client We sell cakes", HELD,
       "client And we deliver", "agent real answer 2"]);
     expect((await w.view()).busy).toBe(false);
+  });
+
+  it("names the message a retry answers, a newer one anew", async () => {
+    const w = await world(2);
+    await w.post("m1", "We sell cakes");
+    await w.after(5_000);
+    expect(w.named.slice(-2)).toEqual([`${KEY}/m1`, `${KEY}/m1`]);
+    await w.post("m2", "And we deliver");
+    expect(w.named.at(-1)).toBe(`${KEY}/m2`);
   });
 });

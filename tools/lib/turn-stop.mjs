@@ -10,6 +10,9 @@ const turns = globalThis[KEY] ??= new AsyncLocalStorage();
 /** Runs `fn` as a turn: `signal` stops it, `beat` hears it is alive. */
 export const inTurn = (turn, fn) => turns.run(turn, fn);
 
+/** The client message this turn answers, where the host named it. */
+export const turnMessage = () => turns.getStore()?.message;
+
 /** Tells the turn this call is alive; nothing outside a turn. */
 export const turnBeat = () => turns.getStore()?.beat ?? (() => {});
 

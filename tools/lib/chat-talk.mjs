@@ -2,30 +2,17 @@
 // points changed a reply to a client reads the changed reply before it
 // is sent. The client waits, so after two rounds the manager above both
 // rules; the maker applies the ruling and both sides confirm having it.
-import { createHash } from 'node:crypto';
-import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
-import { LATER, settle, talkProblems, talksAt, unsettled }
-  from './talks.mjs';
+import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
+import { tagOf } from './chat-kept.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
-
-/** The talks of a reply: what the job's folder keeps, where there is
- * one. The reply's record holds this same list. */
-export function replyBook(ctx, key) {
-  const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : null);
-  const talks = [];
-  if (!dir) return { talks, save: undefined };
-  const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
-  return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
-}
 
 /** The checker's yes or no on the reply as it now is. Silent in every
  * asking: the talk is held for the clock, which asks it once a wake. */
@@ -65,8 +52,12 @@ export async function replyTalk(o) {
     text = a.text;
     return a;
   };
-  const done = await settle(talks, {
-    id: `${ctx.job ?? 'chat'}/reply`, channel: 'chat-reply',
+  // an open talk is taken up; after a settled one, other words are
+  // another talk, never the yes given to the earlier ones
+  const id = open ? talks.at(-1).id : `${ctx.job ?? 'chat'}/reply-${
+    tagOf(o.reply).slice(0, 8)}`;
+  const spec = {
+    id, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
@@ -88,10 +79,28 @@ export async function replyTalk(o) {
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
-  });
+  };
+  let done;
+  try {
+    done = await settle(talks, spec);
+  } finally { await rows(o, talks); }
   // a reply the talk still holds is not sent
   if (unsettled(done)) {
     throw new LoopRefusal(talkProblems([done]).join('; '));
   }
-  return { text };
+  return { text, talk: done.id };
+}
+
+/** One row for a held reply talk, gone once it confirms: filed through
+ * the one door (talk-unfinished), and by the run that found it held. */
+async function rows(o, talks) {
+  const { book, ctx } = o;
+  if (!book.dir || !ctx.job || !talks.length) return;
+  const last = talks.at(-1).id;
+  try {
+    await unfinished({ talks, save: book.save, order: ctx.job,
+      matter: ctx.job, dir: book.dir, of: (t) => t.id === last });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
 }
