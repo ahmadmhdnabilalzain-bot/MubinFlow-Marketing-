@@ -110,7 +110,8 @@ export class ArabicTalks {
   async verdict(role: ArabicRole, open: string | null, words: string) {
     const line = await marketingTalkLine(this.shelf, this.id(role));
     const id = marketingTalkNextId(line, this.id(role));
-    const v = { id, client: "mubinflow-arabic", channel: "arabic-approve",
+    const v = { id, client: "mubinflow-arabic",
+      channel: "arabic-approve" as const,
       opener: READER, answerer: WRITER, open, words, at: this.now() };
     const t = marketingTalkVerdict(line.at(-1), v);
     if (t) await this.shelf.put(t);
