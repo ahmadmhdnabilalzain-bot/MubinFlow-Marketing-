@@ -82,18 +82,22 @@ const heldOf = (prod: ProdHost | undefined) =>
       return;
     }
     const records = pgRecords(prod.db, prod.time.iso);
-    const file = async (kind: string, at: string, reasons: string[]) => {
-      const key = `${o.client}/${o.id}/${at}`;
-      if (await records.get("senior-queue", key)) return;
-      await records.put("senior-queue", key, { client: o.client,
-        order: o.id, seat: "account-manager", kind, status: "open",
-        at: prod.time.iso(), reasons,
-        by: { kind: "system", id: "payments" } });
-    };
-    if (o.held) await file("payment-held", "payment-held", heldReasons(o));
+    const matter = (reasons: string[]) => ({ client: o.client,
+      order: o.id, seat: "account-manager", status: "open",
+      at: prod.time.iso(), reasons,
+      by: { kind: "system", id: "payments" } });
+    const filed = (key: string) => records.get("senior-queue", key);
+    // each kind stands at its own put: team-kinds.test reads it there
+    const held = `${o.client}/${o.id}/payment-held`;
+    if (o.held && !await filed(held)) {
+      await records.put("senior-queue", held,
+        { kind: "payment-held", ...matter(heldReasons(o)) });
+    }
     for (const x of secondsOf(o)) {
-      await file("payment-twice", `payment-twice/${x.session}`,
-        [secondReason(o, x)]);
+      const twice = `${o.client}/${o.id}/payment-twice/${x.session}`;
+      if (await filed(twice)) continue;
+      await records.put("senior-queue", twice,
+        { kind: "payment-twice", ...matter([secondReason(o, x)]) });
     }
   };
 
