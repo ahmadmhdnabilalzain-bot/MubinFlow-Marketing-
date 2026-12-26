@@ -331,6 +331,16 @@ function dieAt(n) {
     return writes >= n; };
 }
 
+/** The shared order file's lock, left by a process that died, goes: a
+ * real next run breaks it by the dead pid, and this pid lives. */
+const unlockOrder = (w) => {
+  for (const f of fs.readdirSync(w.dir)) {
+    if (f.startsWith('order.json.lock')) {
+      fs.rmSync(path.join(w.dir, f), { recursive: true, force: true });
+    }
+  }
+};
+
 for (const both of [false, true]) {
   clocked(`a death at any write, ${both ? 'one reply for both'
     : 'two messages open'}: the client gets each`, async (t) => {
@@ -340,10 +350,12 @@ for (const both of [false, true]) {
       const back = dieAt(n);
       w.pass = false;
       await w.send('m1', 'hours?');
+      unlockOrder(w);
       const second = both ? { messages: ['m1', 'm2'] } : {};
       await w.send('m2', 'price?', second);
       const died = back();
       // a dead process's lock is broken by the next run; this one lives
+      unlockOrder(w);
       fs.rmSync(path.join(w.dir, 'locks'), { recursive: true, force: true });
       // an asking cut off by the death is used: the clock asks at its next
       w.pass = true;
