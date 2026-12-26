@@ -1,12 +1,13 @@
 # After "does not stand": only changed work, taken by the asker
 
-Stand-in answers, no model call. Run at 098e6786af.
+Stand-in answers, no model call. Run at 534ba52f5e.
 
 ```
 node --import tsx --test \
   tools/talk-rework.test.mjs \
   tools/talk-rework-hand.test.mjs \
   tools/talk-replaced.test.mjs \
+  tools/talk-one-note.test.mjs \
   tools/talk-maker.test.mjs \
   tools/talk-real-work.test.mjs \
   tools/talk-real-work-reader.test.mjs \
@@ -66,30 +67,34 @@ ok 46 - open talk: the same answer holds; a new one ends it
 ok 47 - handed over: the same answer on a rerun is still no act
 ok 48 - a dropped guide still unconfirmed holds a second run
 ok 49 - open talk: "Done." comes back with the open point; a full answer closes
-ok 50 - stranger-buyer: spaces alone are no work on a ruling
-ok 51 - stranger-buyer: changed words need the director's own yes
-ok 52 - wish check: a re-spaced piece is no work and no one is asked
-ok 53 - wish check: a changed piece passes only on the director's yes
-ok 54 - wish check: a talk the director leaves unconfirmed shows nothing
-ok 55 - studies choice: the builder reads the new record, not the old
-ok 56 - opening note: the design reads the new note, not the old
-ok 57 - research notes: the block holds the new record, not the old
-ok 58 - a dropped guide: the block holds the new record, not the old
-ok 59 - another document: round 2 is filed unsigned and used by nobody
-ok 60 - another document given back unchanged holds; nothing is filed
-ok 61 - another document the reader does not take is not filed
-ok 62 - a website document: the hand-over leaves it to make, and the tries over 
-ok 63 - studies choice: the director reworks, the developer takes it
-ok 64 - studies choice: the same record again holds, no one asked
-ok 65 - studies choice: a rework the developer does not take holds
-ok 66 - research notes: its writer reworks it and the asker takes it
-ok 67 - research notes: the same record, or a no, holds
-ok 68 - dropped guide: its writer reworks it and the asker takes it
-ok 69 - dropped guide: the same record, or a no, holds
-ok 70 - opening note: its writer reworks it and the asker takes it
-ok 71 - opening note: the same record, or a no, holds
-ok 72 - opening note: the prompt writer, who uses it, is the one who takes it
-# tests 72
-# pass 72
+ok 50 - the builder reads the note the director rewrote, not the plan's
+ok 51 - a refused studies talk leaves a held row, through runBound
+ok 52 - studies talk: the row is filed when refused and taken off once the talk 
+ok 53 - design talk: the row is filed when refused and taken off once the talk c
+ok 54 - stranger-buyer: spaces alone are no work on a ruling
+ok 55 - stranger-buyer: changed words need the director's own yes
+ok 56 - wish check: a re-spaced piece is no work and no one is asked
+ok 57 - wish check: a changed piece passes only on the director's yes
+ok 58 - wish check: a talk the director leaves unconfirmed shows nothing
+ok 59 - studies choice: the builder reads the new record, not the old
+ok 60 - opening note: the design reads the new note, not the old
+ok 61 - research notes: the block holds the new record, not the old
+ok 62 - a dropped guide: the block holds the new record, not the old
+ok 63 - another document: round 2 is filed unsigned and used by nobody
+ok 64 - another document given back unchanged holds; nothing is filed
+ok 65 - another document the reader does not take is not filed
+ok 66 - a website document: the hand-over leaves it to make, and the tries over 
+ok 67 - studies choice: the director reworks, the developer takes it
+ok 68 - studies choice: the same record again holds, no one asked
+ok 69 - studies choice: a rework the developer does not take holds
+ok 70 - research notes: its writer reworks it and the asker takes it
+ok 71 - research notes: the same record, or a no, holds
+ok 72 - dropped guide: its writer reworks it and the asker takes it
+ok 73 - dropped guide: the same record, or a no, holds
+ok 74 - opening note: its writer reworks it and the asker takes it
+ok 75 - opening note: the same record, or a no, holds
+ok 76 - opening note: the prompt writer, who uses it, is the one who takes it
+# tests 76
+# pass 76
 # fail 0
 ```
