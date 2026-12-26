@@ -29,6 +29,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import { findingsOf } from './lib/may-lift.mjs';
 import { worded } from './lib/talks.mjs';
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
@@ -341,6 +342,9 @@ export async function main() {
   const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(readHeld(ROOT,
       path.resolve(process.cwd(), f))) }));
+  // the print of what the judge is shown: a later change is not it
+  a.shown = files.slice(0, a.media.length).reduce((h, f) => h
+    .update(f.bytes), createHash('sha256')).digest('hex');
   let c;
   try {
     c = await withUsage({ actions: ACTIONS,

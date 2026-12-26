@@ -30,6 +30,7 @@ async function world(t) {
     if (task.startsWith('Rule on')) return ruled('Show the shop.', false);
     if (!task.includes('"settled"')) return had('I have it.');
     looked.push(task);
+    w.during?.();
     return JSON.stringify({ settled: w.yes === true, words: 'Seen.' });
   };
   const run = () => mediaTalk({ a, returned: true, say,
@@ -95,3 +96,23 @@ test('run again once confirmed, no judge is asked', async (t) => {
   fs.writeFileSync(w.media, png('a third take'));
   assert.equal(alreadyConfirmed(w.a), '', 'another take is judged');
 });
+
+test('a take rewritten while the asker reads: not acted, judged anew',
+  async (t) => {
+    const w = await world(t);
+    w.yes = true;
+    const shown = png('a second take, longer');
+    fs.writeFileSync(w.media, shown);
+    w.during = () => fs.writeFileSync(w.media, png('bytes nobody saw'));
+    const got = await w.run();
+    assert.equal(got.talk.acted, undefined, 'passed unseen bytes');
+    fs.writeFileSync(w.a.out, `Verdict: returned\n${got.line}`);
+    assert.equal(alreadyConfirmed(w.a), '');
+    w.during = undefined;
+    const next = await w.run();
+    assert.ok(next.talk.acted);
+    fs.writeFileSync(w.a.out, `Verdict: returned\n${next.line}`);
+    assert.equal(alreadyConfirmed(w.a), next.talk.id);
+    fs.writeFileSync(w.media, shown);
+    assert.equal(alreadyConfirmed(w.a), '', 'names bytes it did not pass');
+  });

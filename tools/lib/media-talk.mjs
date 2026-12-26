@@ -11,7 +11,7 @@ import { judgeTalk, latestTalk, ruledStop, upSeats }
 import { baseOf, nameless, ownOf, pieceStore, takeOf, talksFile }
   from './media-piece.mjs';
 import { dropRows, fileRow, holdFor, owed } from './media-rows.mjs';
-import { fileOf, newTake, noteTake, rulingsOf, noteMet }
+import { fileOf, newTake, noteTake, rulingsOf }
   from './media-take.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
@@ -85,6 +85,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   const file = talksFile(a);
   const { talks, save } = pieceStore(file, () => base);
   const own = ownOf(a);
+  // the print of the bytes the judges are shown, taken before any ask
+  const shown = a.shown ?? takeOf(a.media);
   dropRows(a, file, own);
   // the manager is told what their word cannot lift
   const hard = returned ? cannotLift(findingsOf(text)) : '';
@@ -101,7 +103,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
   const back = `${mark}-returned.json`;
-  const print = returnedPrint(back, takeOf(a.media), returned, text);
+  const print = returnedPrint(back, shown, returned, text);
   const bare = print === 'held' && heldTalk(talks, own);
   if (bare) {
     fileRow(a, bare.id, `${bare.id} is held: its returned take was passed `
@@ -117,7 +119,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   const spent = `${mark}-hard`;
   const before = latestTalk(talks, base);
   const same = hard && before?.stands === true && fs.existsSync(spent)
-    && fs.readFileSync(spent, 'utf8') === takeOf(a.media);
+    && fs.readFileSync(spent, 'utf8') === shown;
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
@@ -129,14 +131,13 @@ export async function mediaTalk({ a, text, returned, say }) {
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
-    fs.writeFileSync(spent, takeOf(a.media));
+    fs.writeFileSync(spent, shown);
   }
   holdFor(a, talk, unlifted);
   if (print === 'withdrawn' && talk?.state === 'confirmed' && !owed(talk)) {
-    accepted(back, takeOf(a.media));
+    accepted(back, shown);
   }
   if (!unlifted) dropRows(a, file, own);
-  noteMet(a, talk);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk, unlifted,
     line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };

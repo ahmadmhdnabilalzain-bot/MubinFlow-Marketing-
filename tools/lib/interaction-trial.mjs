@@ -120,8 +120,9 @@ const made = (page) => String(page)
  * director accepts it by `judge`; a no holds the talk. */
 const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
   const mark = path.join(dir, 'ruled-page.sha256');
-  const page = fs.existsSync(file) ? fs.readFileSync(file) : '';
-  const now = createHash('sha256').update(made(page)).digest('hex');
+  const print = () => createHash('sha256').update(made(fs.existsSync(file)
+    ? fs.readFileSync(file) : '')).digest('hex');
+  const now = print();
   if (!fs.existsSync(mark)) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(mark, now);
@@ -129,6 +130,8 @@ const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
   }
   if (fs.readFileSync(mark, 'utf8') === now) return LATER;
   if (await askerCheck(t, judge)) {
+    // rebuilt while it was looked at: nobody saw that page
+    if (print() !== now) return LATER;
     return { event: 'A new page was built on the ruling.' };
   }
   // the refused page is marked: it is never read a second time

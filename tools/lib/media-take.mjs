@@ -69,6 +69,11 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
       text: 'No further take is bought: two are made.',
       at: new Date().toISOString() });
   }
+  // bytes rewritten while the asker read them were seen by nobody: not
+  // acted, and a later run judges what is there then
+  if (yes && takeOf(a.media) !== now) return LATER;
+  // the print filed is the one of the bytes shown, never read anew
+  if (yes) fs.writeFileSync(metFile(a, t), now);
   return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
@@ -76,10 +81,6 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
 /** The take a ruling was met by, filed so that no later run judges it. */
 const metFile = (a, talk) => path.join(path.dirname(path.resolve(a.out)),
   `${a.job}-${a.step}.met-${fileOf(talk.id)}`);
-
-export function noteMet(a, talk) {
-  if (talk?.acted) fs.writeFileSync(metFile(a, talk), takeOf(a.media));
-}
 
 /** The talk already confirmed on these very files and filed in the review;
  * '' where there is something to judge. */
