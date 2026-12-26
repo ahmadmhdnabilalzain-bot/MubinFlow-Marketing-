@@ -12,7 +12,12 @@ vi.mock("../src/server/data/waiting", () => ({
   waitingFor: async () => [] }));
 vi.mock("../src/server/flags", async (real) => ({
   ...await real<object>(), paymentsOn: () => true }));
+const seat = vi.hoisted(() => ({ now: undefined as unknown }));
+vi.mock("../src/server/seat", async (real) => ({
+  ...await real<object>(), requireClientPerson: async () => seat.now }));
+import ClientHome from "../src/app/client/page";
 import Checkout from "../src/app/checkout/[client]/page";
+import Invoices from "../src/app/invoices/[client]/page";
 import { heldWhy, payNeed, truthOf } from
   "../src/server/data/order-truth";
 import { JobPay } from "../src/components/client/job-cards";
@@ -21,7 +26,7 @@ import { CLIENT, jobWorld } from "./job-world";
 const WHY = "We have your payment. Work starts by itself once we have: "
   + "the website questions.";
 const NEVER = new RegExp("unpaid order|Payment is not open|[Pp]ay in full|"
-  + "you pay\b|package is paid|Payment opens");
+  + "you pay\\b|package is paid|Payment opens");
 let w: Awaited<ReturnType<typeof jobWorld>>;
 let id: string;
 beforeAll(async () => {
@@ -66,4 +71,21 @@ it("the job's pay card says it too, and nothing of paying", async () => {
   expect(card).toContain(WHY);
   expect(card).not.toMatch(NEVER);
   expect(card).not.toMatch(/order is paid|Pay this order/);
+});
+
+it("the invoices page says it, not that nothing is paid", async () => {
+  const page = words(await html(await Invoices({
+    params: Promise.resolve({ client: CLIENT }) })));
+  expect(page).not.toMatch(NEVER);
+  expect(page.split(WHY)).toHaveLength(2);
+});
+
+it("home says it once, and offers no way to pay", async () => {
+  seat.now = w.owner;
+  const raw = await html(await ClientHome());
+  const page = words(raw);
+  expect(page).not.toMatch(NEVER);
+  expect(page).not.toMatch(/Waiting for payment|Payment did not/);
+  expect(raw).not.toContain("/checkout");
+  expect(page.split(WHY)).toHaveLength(2);
 });
