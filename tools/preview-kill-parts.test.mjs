@@ -42,3 +42,11 @@ test('the parts together walk every point once', () => {
     assert.deepEqual(first, [...Array(300).keys()].map((n) => n + 1));
   }
 });
+
+test('each part of the release walk is there once', () => {
+  const files = fs.readdirSync(dir).filter((f) => /^preview-release-kill-/
+    .test(f)).map((f) => /releaseKill\('(\w+)', (\d+), (\d+)\)/.exec(
+    fs.readFileSync(path.join(dir, f), 'utf8')).slice(1).join(' '));
+  assert.deepEqual(files.sort(), ['card 0 2', 'card 1 2', 'concept 0 4',
+    'concept 1 4', 'concept 2 4', 'concept 3 4']);
+});

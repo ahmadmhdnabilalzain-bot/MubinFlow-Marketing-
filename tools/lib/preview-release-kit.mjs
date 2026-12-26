@@ -1,15 +1,17 @@
 // A release after two refused takes, the released take then judged good:
 // the piece passes with no row left, also where the release run dies at
 // any of its writes; a take that never arrived is never called refused.
-// Real preview runs, stand-ins only.
-import './lib/open-hold-for-tests.mjs';
+// Real preview runs, stand-ins only. The walk is split into files
+// (preview-release-kill-*.test.mjs) so that none runs past the test limit.
+import './open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { count, out, rows, run, tmp } from './lib/preview-kill-kit.mjs';
-import { releaseRow } from './lib/talk-release.mjs';
-import { openRows } from './lib/held-rows.mjs';
+import { count, out, pointsFrom, rows, run, tmp }
+  from './preview-kill-kit.mjs';
+import { releaseRow } from './talk-release.mjs';
+import { openRows } from './held-rows.mjs';
 
 const fileWith = (dir, row) => fs.readdirSync(dir, { recursive: true })
   .map((f) => path.join(dir, f)).filter((f) => /held\.json$/.test(f))
@@ -52,17 +54,25 @@ async function after(kind, nth) {
   return true;
 }
 
-for (const kind of ['concept', 'card']) {
-  test(`${kind}: a released take that passes, passes`, async () => {
+/** The release run of one kind killed at every `of`th write from `part`. */
+export function releaseKill(kind, part, of) {
+  test(`${kind}: the release run killed at each write, part ${part + 1}`,
+    async (t) => {
+      let points = 0;
+      for (let batch = 0, more = true; more; batch += 1) {
+        const some = await Promise.all(pointsFrom(part, of, batch)
+          .map((nth) => after(kind, nth)));
+        more = some.every(Boolean);
+        points += some.filter(Boolean).length;
+      }
+      t.diagnostic(`${kind}: ${points} kill points (part ${part + 1} of ${
+        of})`);
+      assert.ok(points > 0, 'no write was reached');
+    });
+}
+
+/** The released take with no death at all. */
+export const releasedPasses = (kind) => test(
+  `${kind}: a released take that passes, passes`, async () => {
     await after(kind, 0);
   });
-  test(`${kind}: the release run killed at each write`, async () => {
-    let nth = 1;
-    for (let more = true; more; nth += 4) {
-      const some = await Promise.all([0, 1, 2, 3].map((n) =>
-        after(kind, nth + n)));
-      more = some.every(Boolean);
-    }
-    assert.ok(nth > 4);
-  });
-}

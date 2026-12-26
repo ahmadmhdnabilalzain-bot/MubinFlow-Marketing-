@@ -293,8 +293,9 @@ async function rounds(c, i, d, k) {
     k.fix = r.fix;
     if (r.kind === 'ruled') {
       // the ruling starts one new picture where a paid try is left, and
-      // pictures on file the talk has not judged are still looked at
-      if (!mayBuy(k.paid, k.drawn, k.talks())
+      // pictures on file the talk has not judged are still looked at, and
+      // a take counted but not in hand is still collected
+      if (!mayBuy(k.paid, k.drawn, k.talks()) && !pendingOf(k.paid, k.drawn)
         && !mine(k).filter((p) => p.file)[k.round]) {
         k.ruled = true;
         break;
