@@ -87,7 +87,9 @@ export const MarketingAdsFormInput = z.strictObject({
   destination: MarketingAdsDestination.nullable().optional(),
   /** The answers `ADS_NEEDS` asks for the ticked platforms. */
   accounts: z
-    .partialRecord(z.enum(ADS_NEEDS.map((n) => n.field)), z.string().trim()
+    .partialRecord(z.enum([...ADS_NEEDS.map((n) => n.field),
+      // the own film's file: "yes" it is the linked one, or "no-file"
+      "youtube-film-same"]), z.string().trim()
     // bound: answer: an id or a yes, far under this
     .max(MARKETING_RUNAWAY_CHARS)).optional(),
 }).superRefine((v, ctx) => {
