@@ -30,7 +30,7 @@ const rows = (dir) => {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
 };
 
-test('app-look: three unread answers hold the step on the clock', async () => {
+test('app-look: two unread answers hold the step on the clock', async () => {
   for (const text of JUDGED_NOTHING) {
     const { dir, file } = order();
     let asked = 0;
@@ -39,16 +39,16 @@ test('app-look: three unread answers hold the step on the clock', async () => {
     const run = () => directorReview(ctx, { step: 'screens-1',
       ids: ['a', 'b'], what: 'w', files: [], ask: 'fit?' });
     await assert.rejects(run, /no readable answer/, text);
-    assert.equal(asked, 3, text);
+    assert.equal(asked, 2, text);
     assert.equal(rows(dir).length, 1, text);
     assert.equal(rows(dir)[0].clock, true);
     // run again before the row's time: nothing is bought
     await assert.rejects(run, /no readable answer/, text);
-    assert.equal(asked, 3, text);
+    assert.equal(asked, 2, text);
     // released (by a person or the clock), it asks once
     changeRows(file, 'APP-1', rows(dir)[0].matter, () => null);
     await assert.rejects(run, /no readable answer/, text);
-    assert.equal(asked, 4, text);
+    assert.equal(asked, 3, text);
     assert.equal(rows(dir).length, 1, text);
   }
 });
@@ -95,7 +95,10 @@ test('the card reader: what was asked must be said', () => {
     assert.equal(parseRead(JSON.stringify(bad), ['a']), null,
       JSON.stringify(bad));
   }
-  assert.ok(parseRead(JSON.stringify({ ...good, notes: ['x'] }), ['a']));
+  assert.ok(parseRead(JSON.stringify({ ...good, note: null }), ['a']));
+  // a clean pass carries nothing else
+  assert.equal(parseRead(JSON.stringify({ ...good, notes: ['x'] }), ['a']),
+    null);
 });
 
 test('the helper counts over runs and holds with no verdict', async () => {
@@ -121,7 +124,7 @@ test('social: a silent reader holds the order, the writer is not paid',
     fs.writeFileSync(pic, 'x');
     await assert.rejects(seenBy('c', 'o', { id: 'p1', kind: 'post' },
       [{ path: pic, mediaType: 'image/png' }]), /no readable answer/);
-    assert.equal(asked, 3);
+    assert.equal(asked, 2);
     assert.equal(writes, 0);
     assert.deepEqual(rows(dir).map((r) => [r.matter, r.clock]),
       [['p1/unread-stranger', true]]);
@@ -170,14 +173,14 @@ test('the clock asks at its time, and a saved answer is never bought',
         : { kind: 'unreadable', why: 'no' }) });
     await assert.rejects(run('2026-01-01T00:00:00Z'));
     await assert.rejects(run('2026-01-01T00:09:00Z'));
-    assert.equal(asked, 3);
+    assert.equal(asked, 2);
     await assert.rejects(run('2026-01-01T00:10:00Z'));
-    assert.equal(asked, 4);
+    assert.equal(asked, 3);
     await assert.rejects(run('2026-01-01T00:30:00Z'));
-    assert.equal(asked, 4);
+    assert.equal(asked, 3);
     said = 'yes';
     assert.equal((await run('2026-01-01T01:00:00Z')).a, 'yes');
     assert.equal((await run('2026-01-01T02:00:00Z')).a, 'yes');
-    assert.equal(asked, 5);
+    assert.equal(asked, 4);
     assert.deepEqual(rows(dir), []);
   });

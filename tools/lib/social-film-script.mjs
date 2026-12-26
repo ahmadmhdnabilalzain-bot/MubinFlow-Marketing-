@@ -138,9 +138,10 @@ export async function readScript({ ask, brief, script, door = bare, hold }) {
       x.place}: ${x.action}. Sound: ${x.sound}`,
     line: [x.words, x.text].filter(Boolean).join(' / ') })) },
     caption: { en: script.caption } };
-  const asked = async (tries) => {
+  const asked = async (tries, again) => {
     const got = await door('social-script-read', 'creative-director',
-      () => buyerReader(ask)({ positioning: brief.positioning, w, tries }));
+      () => buyerReader(ask)({ positioning: brief.positioning, w, tries,
+        again }));
     // a silent buyer faults nothing and passes nothing
     if (got?.unread !== undefined) throw new Unreadable(got.unread);
     return got;
@@ -150,7 +151,8 @@ export async function readScript({ ask, brief, script, door = bare, hold }) {
   return (await askRead({ ...hold, seat: 'creative-director',
     matter: `${hold.order}/unread-film-script`,
     print: createHash('sha256').update(JSON.stringify(w)).digest('hex'),
-    ask: () => asked(1), read: (value) => ({ kind: 'passed', value }) })).value;
+    ask: (again) => asked(1, again),
+    read: (value) => ({ kind: 'passed', value }) })).value;
 }
 
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed

@@ -56,8 +56,8 @@ export function judgingDoors(k) {
   const heard = async (c, o, w, who, ask) => (await askRead({
     root: k.dir(c, o), order: k.jobOf(o), seat: 'creative-director',
     matter: `${w.id ?? 'p1'}/unread-${who}`,
-    ask: async () => {
-      const got = await ask();
+    ask: async (again) => {
+      const got = await ask(again);
       // a buyer with no positioning to read by says nothing: null
       if (got?.unread !== undefined
         || (who === 'stranger' && typeof got?.stops !== 'boolean')) {
@@ -71,8 +71,8 @@ export function judgingDoors(k) {
     const { left: _l, buyer: _b, stranger: _s, ...piece } = w;
     return resume(c, o, 'stranger', { w: piece,
       files: files?.map((f) => fileSha(f.path)) }, () => heard(c, o, w,
-      'stranger', () => door('social-stranger', 'creative-director', c, o,
-        () => withPiece(w, () => stranger({ w, files, tries: 1 })))));
+      'stranger', (again) => door('social-stranger', 'creative-director', c, o,
+        () => withPiece(w, () => stranger({ w, files, tries: 1, again })))));
   };
   const coldLook = async (c, o, w, heard) => {
     if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
@@ -87,8 +87,8 @@ export function judgingDoors(k) {
     const told = { w: piece, positioning: b.positioning,
       refused: refusedIdeas(c, o), facts: b.facts?.proof };
     const a = await resume(c, o, 'read', told, () => heard(c, o, w,
-      'buyer', () => door('social-buyer', 'creative-director', c, o,
-        () => withPiece(w, () => buyer({ ...told, tries: 1 })))));
+      'buyer', (again) => door('social-buyer', 'creative-director', c, o,
+        () => withPiece(w, () => buyer({ ...told, tries: 1, again })))));
     filed(c, o, { read: w.design?.copy ?? w.caption, answer: a });
     return a;
   };

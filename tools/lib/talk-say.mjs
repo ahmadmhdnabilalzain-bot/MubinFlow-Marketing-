@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
 import { CONTENT, pointsOf } from './talk-content.mjs';
-import { readSaid } from './strict-answer.mjs';
+import { HONEST, readSaid } from './strict-answer.mjs';
 
 export { FULL };
 
@@ -24,7 +24,7 @@ export const holds = (yes, no) => (no
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
     + 'Answer one JSON object: {"settled":true|false,"words":"what you now '
-    + `do, or what is still open"}. ${FULL}`,
+    + `do, or what is still open"}. ${FULL} ${HONEST}`,
   rule: `Rule on this talk: the two seats did not agree. ${RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
@@ -40,7 +40,8 @@ export const dataOf = (v) => `<data>${JSON.stringify(v)}</data>`;
 /** A seat's confirmation: a real yes or no in words of its own, else a
  * throw, so it is an unanswered ask. */
 export function verdictOf(text) {
-  const got = readSaid(text);
+  // "points" and "open" are asked beside the yes by some prompts
+  const got = readSaid(text, { keys: ['points', 'open'] });
   if (got.kind === 'unreadable') {
     throw new Error(`talk: the confirmation is not the JSON asked: ${
       got.why}`);

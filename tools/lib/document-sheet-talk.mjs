@@ -27,7 +27,8 @@ const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
 
 /** The second reader's answer, both lists said (strict-answer.mjs). */
 export const readSheetCheck = (said) => readFaultLists(said,
-  ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf } });
+  ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf },
+    keys: ['leftOut', 'facts'] });
 
 /** The reader's answer as taken, asked again where it cannot be read; a
  * sheet nobody read is never filed. */

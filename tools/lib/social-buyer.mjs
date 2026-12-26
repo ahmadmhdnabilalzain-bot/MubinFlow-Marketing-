@@ -3,6 +3,7 @@
 // before a picture or a film is paid for and again when it is made, and
 // says what is offered, how it differs, what rings false and what it
 // would ask. Its answer counts only in its fixed shape.
+import { AGAIN } from './strict-answer.mjs';
 import { parseDoc } from './social-layout.mjs';
 import { coverShows } from './social-cover.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -88,7 +89,8 @@ const answerOf = (text) => {
  * positioning. Told the buyer and their today, never the difference or
  * the idea. */
 export const buyerReader = (ask, { config } = {}) => async ({ w,
-  positioning, refused = [], facts = [], tries: asks = 2 }) => {
+  positioning, refused = [], facts = [], tries: asks = 2,
+  again }) => {
   if (missingPositioning(positioning).length) return null;
   const task = `${TASK}\n\n<buyer>${whoIs(positioning)}</buyer>\n\n`
     + (refused.length ? `<refused>${refused.join('\n')}</refused>\n\n` : '')
@@ -99,8 +101,12 @@ export const buyerReader = (ask, { config } = {}) => async ({ w,
   for (let tries = 0; tries < asks; tries++) {
     const r = await ask({ channel: 'stranger-buyer',
       model: loopModels(config ?? loopConfig()).draft,
-      system: '', task: tries ? `${task}\nAnswer the JSON object only, with `
-        + `every field in its type (${bad.join(', ')})` : task,
+      system: '', task: tries ? `${task}
+Answer the JSON object only, with `
+        + `every field in its type (${bad.join(', ')})`
+        : again ? `${task}
+
+${AGAIN}` : task,
       files: [], step: 'review' });
     const a = answerOf(r.text);
     bad = shapeFaults(a);

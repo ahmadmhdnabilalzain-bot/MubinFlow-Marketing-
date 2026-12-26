@@ -7,9 +7,12 @@ import { heldError } from './held-row.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { heldFor, tellHeld } from './people-takes.mjs';
 import { dueAfter } from './talk-due.mjs';
-import { ASKINGS } from './talk-ask.mjs';
 import { withFile } from './file-lock.mjs';
 import { keepJson, readKept } from './talks.mjs';
+
+/** Askings made at once, before the clock: the second says the object
+ * alone. */
+export const AT_ONCE = 2;
 
 /** A judge's answer that the strict reading refuses. */
 export class Unreadable extends Error {}
@@ -26,7 +29,8 @@ const comeBack = (root, matter, t, now) => !heldFor(root, matter)
   || (Date.parse(now) - Date.parse(t.told)) / 60_000 >= dueAfter(t.wakes);
 
 /** `ask()`'s answer as `read(answer)` takes it (strict-answer.mjs), or a
- * held run. `ask` may itself throw Unreadable. `root`: the job folder;
+ * held run. `ask(again)` may itself throw Unreadable; `again` is true where
+ * an answer was already unread. `root`: the job folder;
  * `order`: its job number; `matter`: what is judged; `seat`: who is asked;
  * `print`: what was put, where no other store keeps the answer: a good one
  * is saved as it arrives and never asked again. The count is kept for the
@@ -51,7 +55,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       if (woken || !comeBack(root, matter, t, now)) return false;
       woken = true;
       t.wakes += 1;
-    } else if (t.asks >= ASKINGS) return false;
+    } else if (t.asks >= AT_ONCE) return false;
     t.asks += 1;
     return true;
   });
@@ -60,11 +64,12 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     let answer;
     let got;
     try {
-      answer = await ask();
+      answer = await ask(state().why !== undefined || Boolean(state().told));
       got = readable(read(answer));
     } catch (e) {
       if (!(e instanceof Unreadable)) throw e;
       why = e.message;
+      change((t) => { t.why = why; });
       continue;
     }
     const told = change((t) => {

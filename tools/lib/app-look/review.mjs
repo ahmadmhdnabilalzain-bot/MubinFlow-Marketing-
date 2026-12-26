@@ -3,7 +3,7 @@
 // words of a fault are kept under private/, never in the pushed order.
 import { heldError } from '../held-row.mjs';
 import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
-import { readFaultsById } from '../strict-answer.mjs';
+import { AGAIN, HONEST, readFaultsById } from '../strict-answer.mjs';
 import { agentSeat, NoWords, readingOf, upSeats } from '../talk-seats.mjs';
 import { FORM } from '../talk-say.mjs';
 import { askRead, readable } from '../unread-ask.mjs';
@@ -60,17 +60,20 @@ export function lookSeats(ctx, pictures) {
  * that does not say so for every part is no verdict (unread-ask.mjs). */
 export async function directorReview(ctx, { step, what, ids, files, ask,
   describe }) {
-  const read = (answer) => readFaultsById(answer, ids);
+  const read = (answer) => readFaultsById(answer, ids,
+    { keys: describe ? ['shows'] : [] });
   const spec = { step, role: DIRECTOR, judging: true, system: SYSTEM, files,
     check: (answer) => { readable(read(answer)); },
     task: `${what}\n\n${ask}\n\nThe owner's bar, in his words:\n${
       OWNER_BAR}\n\nName only faults that must be fixed before the owner `
     + 'sees it: each one concrete, with its place. Answer '
     + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}${describe
-      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part.` };
+      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part. `
+    + HONEST };
   const { faults, value } = await askRead({ root: ctx.jobsRoot,
     order: ctx.order.job, matter: `${ctx.order.job}/unread-${step}`,
-    seat: DIRECTOR, ask: () => askSeat(ctx, spec), read });
+    seat: DIRECTOR, read, ask: (again) => askSeat(ctx, again
+      ? { ...spec, task: `${spec.task}\n\n${AGAIN}` } : spec) });
   return describe ? { faults, shows: value.shows ?? {} } : faults;
 }
 

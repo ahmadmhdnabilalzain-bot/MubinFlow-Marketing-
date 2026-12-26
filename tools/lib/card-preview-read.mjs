@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { LATER } from './live-only.mjs';
 import { AI_WORD, ARABIC } from './preview-prompt.mjs';
-import { readFaultLists, rowsOf } from './strict-answer.mjs';
+import { HONEST, judged, objectOf, rowsOf } from './strict-answer.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SYSTEM = 'You proof-read one website picture. Report only '
@@ -29,7 +29,8 @@ export const readerTask = (facts, ids = []) => 'The first file is the '
   + 'compare the screen drawn in the picture with that file and name '
   + 'every difference: a word, figure, label, row, control, chart or '
   + 'layout changed, added or missing (angle and light of the scene are '
-  + `no difference). Expected product names: ${facts.products.join(', ')}.`;
+  + `no difference). Expected product names: ${facts.products.join(', ')}. `
+  + HONEST;
 
 const flat = (s) => String(s).toLowerCase().replace(/[\u2019']/g, '\'')
   .replace(/[^a-z0-9\u00a9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -141,11 +142,13 @@ const compared = (v) => rowsOf(v?.differences, 'differences');
  * does not say all that was asked: the lines, the faults, the logo and
  * each screen of `ids` compared (where the caller names them). */
 export function parseRead(text, ids) {
-  const got = readFaultLists(text, ['lines', 'faults'],
-    { rows: { lines: drawn } });
-  if (got.kind === 'unreadable') return null;
-  const { value, lists } = got;
+  const got = objectOf(text);
+  if (!got.value) return null;
+  const { value } = got;
   try {
+    rowsOf(value.lines, 'lines', drawn);
+    const faults = rowsOf(value.faults, 'faults');
+    const logo = { ...value.logo, differences: compared(value.logo) };
     const screens = rowsOf(value.screens ?? [], 'screens', (s) => (
       s?.id === undefined ? undefined
         : { ...s, differences: compared(s) }));
@@ -153,8 +156,11 @@ export function parseRead(text, ids) {
     if (new Set(seen).size < seen.length
       || (ids && (seen.some((id) => !ids.includes(id))
         || ids.some((id) => !seen.includes(id))))) return null;
-    return { ...value, faults: lists.faults,
-      logo: { ...value.logo, differences: compared(value.logo) }, screens };
+    const found = [faults, logo.differences,
+      ...screens.map((s) => s.differences)].some((l) => l.length);
+    if (judged(got, found ? 'fault' : 'pass',
+      ['lines', 'faults', 'logo', 'screens'])) return null;
+    return { ...value, faults, logo, screens };
   } catch { return null; }
 }
 
