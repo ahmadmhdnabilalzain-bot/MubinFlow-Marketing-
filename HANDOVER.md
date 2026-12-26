@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T01:11Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T01:19Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -14,14 +14,14 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b1890f6b, FROZEN, only
-   repairs; check 51873625164 (1 red: dead Arabic records, 2ehDAU9eN2GumQaRnf
-   `w-step1-records`). NOT READY: work goes on once a manager rules "stands"
-   before both confirm: J 2h9orvwKfzN3Su1HbN `w-step1-ruled`, H
-   2eNy3j6D6s93EfmEuV `w-step1-app`; cards' strict hold: core; two payment
-   mends: 2ea827aggcuDG88VCF. Real roads driven: 2eyGofKkN6RMWLfFJC,
-   2dSUc8e1RYYRPeEGx3; app 2ejzLyJih7An4ezfrB. CI 2fJsWnxv1b2qqWE2mW 4724c477.
-   Home page seen. Then my proof, PR 70.
+   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` b1890f6b, FROZEN. Owner:
+   "Move them to step 2": waits ONLY for a green check (51873625164: 1 red,
+   dead Arabic records, 2ehDAU9eN2GumQaRnf `w-step1-records`), two payment
+   mends (2ea827aggcuDG88VCF, reader P 2gFGW8LK3XUjhKjAKr) and my proof, PR 70.
+   Two more pushes, both closed lists. Talk repairs ready by then go in: H
+   `w-step1-app` 7d8c4776, J `w-step1-ruled`; the rest and the cards' hold:
+   step 2. Two files in jobs/internal/guide-gaps: delete at my join (owner's
+   yes).
    STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: each talk comes back. web
    2cfYPrHtCimGnQSWG1 eab9071e: settle() asks, 4 of 56 still held (shelf real;
    rule-read, make-return, second-read), 5 redo; silent manager: Q

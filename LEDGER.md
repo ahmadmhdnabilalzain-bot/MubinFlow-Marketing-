@@ -5865,4 +5865,7 @@ The owner's words are in
   steps, the five services and the closed loops as they stand first, the
   repair that brings every silent talk back by itself second: "Merge in two
   steps".
+  The same night, asked whether step 1 may go to main with the talk faults
+  still open mended in step 2: "Move them to step 2". So step 1 waits for
+  GitHub's full check, the two payment mends and the lead's proof only.
   Rule: merge 2 lands in two steps; loops are not called done before both.

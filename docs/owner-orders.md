@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T01:17Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T01:19Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -42,7 +42,7 @@ is added here the moment it comes.
 - **2.6** Proof before the merge and again on main
   `----` Check of 01:09: 34 of 46 parts pass, 1 fails, 11 still running
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1: services and loops as they are; step 2: they come back
+  `----` Step 1 waits for the check, two payment mends and my proof
 
 ## 3 Why an order stops, and how it never does
 
