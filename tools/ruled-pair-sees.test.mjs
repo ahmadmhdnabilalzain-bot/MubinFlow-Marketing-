@@ -9,6 +9,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { mediaTalk } from './lib/media-talk.mjs';
+import { pairTalk } from './lib/pair-talk.mjs';
 import { fileBeat as interfaces } from './interface-beat.mjs';
 import { fileBeat as templates } from './templates-beat.mjs';
 
@@ -45,8 +46,14 @@ const ROADS = {
     round: (n, ours, more) => interfaces(file, { pair: 'p', date: `d${n}`,
       outcome: 'rival', rounds: [{ reason: 'no steps', outcome: 'rival' }],
       version: 'v1', ...more }, say, ours, RIVAL) }),
+  'pair judge': (file, say) => ({
+    round: (n, ours, more) => pairTalk(file, { round: n, outcome: 'lose',
+      reasons: { verdict: ['weak type'] }, version: 'v1', ...more }, {
+      maker: 'logo-designer', say, pictures: still(ours),
+      rival: { pictures: still(RIVAL) }, job: 'INT-logo-beat' }) }),
 };
 const WON = { 'template beat': { outcome: 'win', version: 'v2' },
+  'pair judge': { outcome: 'win', version: 'v2' },
   'interface beat': { outcome: 'ours', version: 'v2' } };
 
 async function run(t, name, fresh) {

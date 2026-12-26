@@ -9,7 +9,8 @@ import { factsOf, readBack, readBackHolds }
   from '../lib/read-back.mjs';
 import { pageOf } from '../lib/readback-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { step, makes, seesNew, walking }
+  from './plant.mjs';
 import './shelf.mjs';
 
 function order() {
@@ -24,11 +25,19 @@ const run = async (opener, hold, signed = order(), file) => {
   const facts = factsOf(signed);
   const page = { summary: pageOf(facts), facts };
   const ask = async (a) => {
+    // under the walk: only a page with the change is taken, and the page
+    // carries it only where its writer was told the ruling
+    if (walking() && a.system.includes('Confirm or not')) {
+      // the seat still runs: one that fails fails the run
+      opener();
+      return { text: verdict(seesNew(a))() };
+    }
     if (a.system.includes('Confirm or not')) return { text: opener() };
     if (a.system.includes('Rule on')) return { text: ruled('Use the page.') };
     if (a.system.includes('you have this ruling')) return { text:
       had('I have it.') };
-    return { text: JSON.stringify(page) };
+    return { text: JSON.stringify(walking()
+      ? { ...page, summary: `${page.summary}${makes(a)}` } : page) };
   };
   return readBack(signed, { ask: counted(ask), hold, file });
 };
