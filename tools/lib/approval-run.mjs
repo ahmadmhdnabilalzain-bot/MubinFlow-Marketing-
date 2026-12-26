@@ -67,7 +67,8 @@ async function atSeat(run, seat) {
       return { up: escalate(run, seat, why) };
     }
     if (r.verdict === 'approve') {
-      file(run, { kind: 'approval', verdict: 'approve', ...base });
+      file(run, { kind: 'approval', verdict: 'approve', ...base,
+        ...(r.handed && { handed: r.handed }) });
       await passed(run, seat, said(base.reasons));
       return { signed: seat };
     }

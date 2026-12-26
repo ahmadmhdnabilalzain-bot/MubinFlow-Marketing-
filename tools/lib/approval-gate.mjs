@@ -11,6 +11,7 @@ import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
 import { markOf } from './make-util.mjs';
 import { talkProblems } from './talks.mjs';
 import { rowsOff } from './held-file.mjs';
+import { movedUnderAsk, movedWhy } from './handed-print.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -88,12 +89,33 @@ export const trailOf = (artifact, seat, at, docMark) => ({ kind: 'approval',
   artifact, seat, decidedBy: seat, via: 'make', at,
   ...(docMark ? { docMark } : {}) });
 
+/** A stand-in seat reports no print: the filed one, before the ask. */
+const printed = (order, subject, ask) => async (i) => {
+  const before = documentMark(order, subject);
+  return { handed: before, ...await ask(i) };
+};
+
+/** The records as filed, and the run's end: where the seats are handed the
+ * filed document itself, an approval carries the print of what was read,
+ * and none stands for a file that has moved since. */
+function byPrint(order, subject, r, filed) {
+  const records = r.records.map(({ handed, ...x }) => (filed && handed
+    && x.kind === 'approval' ? { ...x, docMark: handed } : x));
+  const read = r.records.findLast((x) => x.kind === 'approval')?.handed;
+  if (!filed || r.status !== 'signed-off' || !documentOf(order, subject)
+    || !movedUnderAsk(order, subject, { seat: r.by, before: read,
+      after: documentMark(order, subject) })) return { ...r, records };
+  return { ...r, status: 'held', why: movedWhy(subject, r.by),
+    records: records.filter((x) => x.kind !== 'approval') };
+}
+
 /** Runs the approval of `subject` (an artefact id or a decision) and
  * files every decision on `order.approvals`. { status, by, records }. */
 export async function decideOnOrder(order, subject, opts) {
   const matrix = opts.matrix ?? loadApprovals(opts.root ?? ROOT);
   order.talks ??= [];
-  const r = await approve({ artifact: subject, matrix, ask: opts.ask,
+  const run = await approve({ artifact: subject, matrix,
+    ask: opts.filed ? printed(order, subject, opts.ask) : opts.ask,
     talks: order.talks, save: opts.save,
     rework: opts.rework, maker: opts.maker, now: opts.now,
     files: () => documentOf(order, subject)?.files ?? [],
@@ -102,17 +124,12 @@ export async function decideOnOrder(order, subject, opts) {
     prior: opts.prior, order: order.jobNumber ?? order.orderId,
     heldAt: { on: order },
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
-  // the version decided on, taken by the caller before the run
-  // a mark that the caller's own rework moves is read after the run
-  const mark = typeof opts.docMark === 'function' ? opts.docMark()
-    : opts.docMark;
-  const kept = r.records.map((x) => (x.kind === 'approval' && mark
-    ? { ...x, docMark: mark } : x));
+  const r = byPrint(order, subject, run, opts.filed);
   // the Account Manager is told of one held matter once
   const told = (x) => x.kind === 'held' && (order.approvals ?? []).some((o) =>
     o.kind === 'held' && o.matter === x.matter && o.seat === x.seat);
   order.approvals = [...(order.approvals ?? []),
-    ...kept.filter((x) => !told(x))];
+    ...r.records.filter((x) => !told(x))];
   if (r.status === 'signed-off') rowsOff(order, [subject]);
   // a ruling met takes its row with it
   rowsOff(order, order.talks.filter((t) => t.acted).map((t) => t.id));
