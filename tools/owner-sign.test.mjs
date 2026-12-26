@@ -64,3 +64,9 @@ test('the right word signs the brief in the copy, history logged', async () => {
     `${o.client}.jsonl`), 'utf8');
   assert.match(j, /approved client-brief/);
 });
+
+test('a waiting brief has no approval on disk either', async () => {
+  const made = await madeAwaitingBrief();
+  const doc = JSON.parse(fs.readFileSync(made.order.awaiting[0].doc, 'utf8'));
+  assert.equal(doc.envelope.clientApproval, undefined);
+});
