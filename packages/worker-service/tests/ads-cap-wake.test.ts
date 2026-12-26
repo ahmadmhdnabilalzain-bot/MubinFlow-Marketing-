@@ -111,7 +111,8 @@ describe("the click-cap seat that says nothing", () => {
 });
 
 const ODD = ["-", "...", "\u200b", "{}", "true", "False", "null",
-  "{\"error\":\"x\"}"];
+  "{\"error\":\"x\"}", "[null]", "\"false\"", "false.", "```json\n{}\n```",
+  "\u3164"];
 
 describe("an answer a talk cannot take", () => {
   it.each(ODD)("%j with a yes is silence: not bought at every pass",
@@ -140,6 +141,46 @@ describe("an answer a talk cannot take", () => {
     expect(w.asked.length).toBeLessThanOrEqual(16);
     expect((await w.talk()).state).not.toBe("confirmed");
   });
+});
+
+describe("a specialist whose reason says nothing", () => {
+  it.each(["...", "\u3164", "null"])("%j sets no cap", async (why) => {
+    const w = cap(() => AYE);
+    w.r.ports.bid = async () => ({ aed: 1, why });
+    await w.r.pay();
+    for (let m = 0; m < 5; m += 1) await w.r.tick(plus(START, m));
+    expect(w.asked).toEqual([]);
+    expect(w.r.st.shows).toBe(0);
+  });
+});
+
+describe("a budget change on a running campaign", () => {
+  it("raises one row for the account manager, closed when undone",
+    async () => {
+      const w = cap(() => AYE);
+      await w.r.pay();
+      await w.r.tick(START);
+      const key = `${C}/${ORDER}`;
+      const state = (await w.r.records.get<{ plan: AdsPlan }>("ads-order",
+        key))!;
+      await w.r.records.put("ads-order", key, { ...state,
+        launched: { youtube: { campaignId: "youtube-c1", at: START } } });
+      const rows = async () => {
+        const l = await w.r.e.host.ports.store.list(C, "alarm");
+        return l.ok ? l.records.map((x) => x.record)
+          .filter((a) => a.subject.startsWith("ads budget")) : [];
+      };
+      w.r.st.form!.adBudget.monthlyAed = 9000;
+      for (let m = 1; m < 5; m += 1) await w.r.tick(plus(START, m));
+      const [row] = await rows();
+      expect(await rows()).toHaveLength(1);
+      expect(row!.figures).toContain("the running campaign still has");
+      expect(row!.closedAt).toBeUndefined();
+      expect(row!.shelf).toBe("ads");
+      w.r.st.form!.adBudget.monthlyAed = 6000;
+      await w.r.tick(plus(START, 6));
+      expect((await rows())[0]!.closedAt).toBeDefined();
+    });
 });
 
 describe("a campaign already running", () => {

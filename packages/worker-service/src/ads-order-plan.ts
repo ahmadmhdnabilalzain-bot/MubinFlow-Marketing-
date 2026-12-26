@@ -1,6 +1,7 @@
 // The ads order, first steps: the client's own accounts are linked and
 // the plan is made from their own budget.
 import { heldBackWords } from "./ads-mend-words";
+import { budgetRows } from "./ads-budget-row";
 import { fileMatter } from "./team-matter";
 import {
   addDays, gulfDate, makePlan, replanned, tell, type AdsRun,
@@ -80,7 +81,10 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
     await confirmCaps(r, made);
     r.s.plan = made; r.s.planNo = no; return "next";
   }
-  if (shape(old) === shape(made)) return "next";
+  if (shape(old) === shape(made)) {
+    await budgetRows(r);
+    return "next";
+  }
   if (Object.keys(r.s.launched).length > 0) {
     await holdBack(r, old, made);
     return "next";
@@ -145,6 +149,7 @@ async function holdBack(r: AdsRun, old: AdsPlan, now: AdsPlan) {
       { client: r.client, order: r.order, kind: "ads-held", at: r.at,
         reasons: [words.en] });
   }
+  await budgetRows(r, old, now);
   r.s.plan = { ...old, platforms: old.platforms.filter((p) =>
     !off.includes(p)) };
 }
