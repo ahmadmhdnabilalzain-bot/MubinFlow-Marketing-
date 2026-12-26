@@ -120,18 +120,8 @@ export class ArabicTalks {
     if (t) await this.shelf.put(t);
   }
 
-  private readonly own = new Set<string>();
-
   private mark() {
     return `${ASKED} ${this.print}`;
-  }
-
-  /** One claim for good, on the shelf or, where it has none, here. */
-  private async claim(key: string): Promise<boolean> {
-    if (this.shelf.claim) return this.shelf.claim(key);
-    if (this.own.has(key)) return false;
-    this.own.add(key);
-    return true;
   }
 
   /** The asks this text may have: the ceiling, and it again for each
@@ -155,7 +145,7 @@ export class ArabicTalks {
     const most = await this.allowed();
     const key = `${this.subject.slice(0, 100)}:${this.print}`;
     let n = 0;
-    while (n < most && !await this.claim(`${key}:${n}`)) n += 1;
+    while (n < most && !await this.shelf.claim(`${key}:${n}`)) n += 1;
     if (n >= most) {
       this.capped = true;
       throw new Error(CAPPED);

@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -9,12 +10,26 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+/** One file a key, made only by the first who asks, over processes. */
+function claimed(dir, key) {
+  const name = createHash('sha256').update(key).digest('hex').slice(0, 32);
+  fs.mkdirSync(path.join(dir, 'claims'), { recursive: true });
+  try {
+    fs.writeFileSync(path.join(dir, 'claims', name), key, { flag: 'wx' });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+    return false;
+  }
+}
+
 export function talkShelf(dir) {
   const file = (id) => path.join(dir,
     `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
   return {
     get: (id) => readKept(file(id), undefined),
     put: (t) => keepJson(file(t.id), t),
+    claim: (key) => claimed(dir, key),
   };
 }
 
@@ -37,6 +52,7 @@ async function dropFreed(root, job, dir) {
   const { held } = await import('./talk-ruling.mjs');
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
+    if (!name.startsWith('talk-')) continue;
     const t = readKept(path.join(dir, name), undefined);
     if (!t?.turns || held(t)) continue;
     for (const r of openRows(file, job)) {

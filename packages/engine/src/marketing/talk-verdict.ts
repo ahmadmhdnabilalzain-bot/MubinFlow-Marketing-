@@ -37,7 +37,7 @@ export type MarketingTalkShelf = {
   put: (t: MarketingTalk) => void | Promise<void>;
   /** Takes `key` for good: true for the one caller that got it, over
    * every run that shares the shelf. */
-  claim?: (key: string) => boolean | Promise<boolean>;
+  claim: (key: string) => boolean | Promise<boolean>;
 };
 /** The whole signed brief, the client's own words (intake chat and every
  * later message) and the work with every version ruled on. */

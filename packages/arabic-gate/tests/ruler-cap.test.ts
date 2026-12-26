@@ -5,7 +5,12 @@ import {
   marketingTalkLine, marketingTalkMemory, marketingTalkRetry,
 } from "@payroll/engine/marketing";
 import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+// @ts-expect-error the tools' shelf has no types of its own
+import { talkShelf } from "../../../tools/lib/talk-shelf.mjs";
 import { marketingArabicApproved } from "../src/approve";
 import { marketingArabicTextHash } from "../src/record";
 import { CLEAN, failing, LINES, PASS, rewrite } from "./kit";
@@ -95,6 +100,18 @@ describe("the manager's paid questions on one text", () => {
     for (let i = 0; i < 6; i += 1) await s.run().catch(() => {});
     expect(s.count.ruler).toBeLessThanOrEqual(MARKETING_ARABIC_RULER_ASKS);
   });
+
+  it("hold on the tools' file shelf, over forty runs", async () => {
+    rounds.n = 3;
+    const dir = mkdtempSync(join(tmpdir(), "cap-"));
+    let asked = 0;
+    for (let i = 0; i < 40; i += 1) {
+      const s = stubborn(talkShelf(dir));
+      await s.run().catch(() => {});
+      asked += s.count.ruler;
+    }
+    expect(asked).toBeLessThanOrEqual(MARKETING_ARABIC_RULER_ASKS);
+  }, 60_000);
 
   it("are counted afresh for a text that came in changed", async () => {
     rounds.n = 3;

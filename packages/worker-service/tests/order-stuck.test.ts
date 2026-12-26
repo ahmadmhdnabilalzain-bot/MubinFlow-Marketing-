@@ -68,6 +68,27 @@ describe("a stuck order", () => {
     expect(await r.rows()).toHaveLength(1);
   });
 
+  it("shows the figures as they stand now, on its one row", async () => {
+    const r = rig();
+    await r.pass(0, "missing-money: AED 500 is not paid");
+    await r.pass(2, "missing-money: AED 500 is not paid");
+    await r.pass(3, "missing-money: AED 5000 is not paid");
+    await r.pass(30, "missing-money: AED 5000 is not paid");
+    expect(await r.rows()).toHaveLength(1);
+    expect((await r.rows())[0]!.figures).toContain("AED 5000");
+  });
+
+  it("keeps an answer for its day though the figure moves", async () => {
+    const r = rig();
+    await r.pass(0, "missing-money: AED 500 is not paid");
+    await r.pass(2, "missing-money: AED 500 is not paid");
+    await r.answer(3);
+    await r.pass(4, "missing-money: AED 5000 is not paid");
+    expect(await r.open()).toHaveLength(0);
+    await r.pass(28, "missing-money: AED 5000 is not paid");
+    expect((await r.open())[0]!.figures).toContain("AED 5000");
+  });
+
   it("closes its row when the order moves on", async () => {
     const r = rig();
     await r.pass(0, "missing-tool: no key");

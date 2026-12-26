@@ -30,7 +30,7 @@ const elsewhere = (s: Stuck) => {
 
 type Had = { step: string; since: string;
   /** The reason told, its numbers masked: the same matter. */
-  told?: string | undefined; said?: string | undefined;
+  told?: string | undefined;
   row?: string | undefined; n?: number | undefined };
 
 /** A count or an id that moves is not another reason. */
@@ -52,7 +52,7 @@ export async function unstuck(e: JobEnv, client: string, order: string,
   const had = await e.records.get<Had>("order-stuck", rk);
   if (!had?.row) return;
   if (await close(e, client, had.row, "the order moved on", at)) {
-    const { told: _t, said: _s, row: _r, ...rest } = had;
+    const { told: _t, row: _r, ...rest } = had;
     await e.records.put("order-stuck", rk, rest);
   }
 }
@@ -71,21 +71,44 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
     await e.records.put("order-stuck", rk, had);
     return;
   }
-  const same = had.row !== undefined && had.told === reason(s.why);
+  const said = `order ${s.order}, step ${s.st.step}: ${s.why}. ${
+    s.way ?? AGAIN}`.slice(0, 400);
+  if (had.row !== undefined && had.told === reason(s.why)) {
+    await standing(e, s, had.row, said);
+    return;
+  }
   const minutes = (Date.parse(s.at) - Date.parse(had.since)) / 60_000;
   if (had.row === undefined && minutes < LASTS_MINUTES) return;
-  const n = same ? had.n! : (had.n ?? 0) + 1;
-  const row = same ? had.row!
-    : `stuck ${s.order} ${s.st.step}${n > 1 ? ` #${n}` : ""}`;
-  const said = same ? had.said!
-    : `order ${s.order}, step ${s.st.step}: ${s.why}. ${s.way ?? AGAIN}`
-      .slice(0, 400);
-  if (!await marketingHeldAlarm(e.host.ports.store, s.client, row,
-    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck")) {
-    return; // not told: tried again on the next pass
-  }
-  if (same) return;
+  const n = (had.n ?? 0) + 1;
+  const row = `stuck ${s.order} ${s.st.step}${n > 1 ? ` #${n}` : ""}`;
+  if (!await raise(e, s, row, said)) return; // tried again next pass
   if (had.row) await close(e, s.client, had.row, "the reason changed", s.at);
   await e.records.put("order-stuck", rk,
-    { ...had, told: reason(s.why), said, row, n });
+    { ...had, told: reason(s.why), row, n });
+}
+
+const raise = (e: JobEnv, s: Stuck, row: string, said: string) =>
+  marketingHeldAlarm(e.host.ports.store, s.client, row,
+    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck");
+
+const DAY_MS = 86_400_000;
+
+/** The matter told still stands: an open row shows it as it is now, an
+ * answered one is left its day and then asked again. */
+async function standing(e: JobEnv, s: Stuck, row: string, said: string) {
+  const store = e.host.ports.store;
+  const got = await store.get(s.client, "alarm", `talk-held/${row}`);
+  if (got.ok) {
+    const { answer, closedAt, figures } = got.record;
+    if (answer && Date.parse(s.at) - Date.parse(answer.at) < DAY_MS) return;
+    if (!answer && !closedAt) {
+      // a lost write is made on the next pass
+      if (figures !== said) {
+        await store.replace(s.client, "alarm",
+          { ...got.record, figures: said }, got.version);
+      }
+      return;
+    }
+  }
+  await raise(e, s, row, said);
 }
