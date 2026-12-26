@@ -25,6 +25,8 @@ import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
+const DEFECT = 'a manager cannot lift this; ways out: release one more take, '
+  + 'or another person';
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
 const NOBODY = 'This picture was asked with nobody and no part of a person '
@@ -52,6 +54,9 @@ const stores = new Map();
  * made under it yet: the next paid take does what they say. */
 const ordered = (t) => (t && waits(t)
   ? ruledText(t) : undefined);
+/** As `ordered`, for the maker: a "stands" that could not lift says nothing
+ * to the next take, which follows the judge. */
+const toMaker = (t) => (t?.notLifted ? undefined : ordered(t));
 /** The take the ruling asks for is made outside the talk. */
 const later = async () => LATER;
 
@@ -141,6 +146,15 @@ export function peopleTalks({ job, dir, ask }) {
     return false;
   };
   const closed = (base) => rowGoneIn(path.join(dir, 'people'), base);
+  // a no that is not of taste (a person who does not look real) is a
+  // defect: the ruling is filed as said and the work does not stand
+  const unliftable = async (t) => {
+    if (t?.stands !== true || t.work?.refusal === 'taste') return t;
+    const i = store.talks.findIndex((x) => x.id === t.id);
+    store.talks[i] = { ...t, stands: false, notLifted: DEFECT };
+    await store.save();
+    return store.talks[i];
+  };
   return {
     /** Why takes under these keys still hold the work. */
     problems: (keys) => talkProblems(keys.flatMap((k) =>
@@ -183,13 +197,14 @@ export function peopleTalks({ job, dir, ask }) {
       const base = idOf(key);
       const rows = releasesOf(dir, base);
       const t = talksUnder(store.talks, base).at(-1);
-      return { order: ordered(t), releases: rows.length,
+      return { order: toMaker(t), releases: rows.length,
         spent: Boolean(ordered(t)) && usedUp(base),
         kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
     },
     /** Tells the Account Manager, once, why this work is held. */
-    told: ({ key, why }) => tellHeld(dir, idOf(key), why,
-      job),
+    told: ({ key, why }) => tellHeld(dir, idOf(key), `${why}${
+      talksUnder(store.talks, idOf(key)).at(-1)?.notLifted
+        ? `; ${DEFECT}` : ''}`, job),
     async heard({ key, verdict, bytes, carried }) {
       const version = hash(bytes);
       const base = idOf(key);
@@ -206,11 +221,11 @@ export function peopleTalks({ job, dir, ask }) {
           || ruledRefusals(dir, base).some((x) => x.version === version)
           || (carried !== undefined && carried !== ordered(due))) {
           holdSpent(base);
-          return ordered(due);
+          return toMaker(due);
         }
         if (!await judgeRuled(due, verdict, version, base)) {
           holdSpent(base);
-          return ordered(due);
+          return toMaker(due);
         }
         id = `${base}#${talksUnder(store.talks, base).length + 1}`;
         open = false;
@@ -223,15 +238,16 @@ export function peopleTalks({ job, dir, ask }) {
       event: 'opener', again: handed(version), act: later,
       read: (t) => reading(verdict, t) });
       if (goesOn(t)) closed(base);
-      return ordered(t);
+      return toMaker(t);
     },
     /** No take left: the manager rules, and both have the ruling. Gives
      * the ruling's words where the work does not stand. */
     async spent({ key }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);
-      if (!had || had.state === 'confirmed') return ordered(had);
-      return ordered(await settle(store.talks, { ...spec(had.id,
-        had.question), spent: true, act: later }));
+      if (!had || had.state === 'confirmed') return toMaker(had);
+      const t = await settle(store.talks, { ...spec(had.id,
+        had.question), spent: true, act: later });
+      return toMaker(await unliftable(t));
     },
     async replaced({ key, by }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);

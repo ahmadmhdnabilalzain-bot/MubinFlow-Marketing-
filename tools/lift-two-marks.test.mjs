@@ -177,3 +177,28 @@ for (const [name, verdict, faults, lifted] of [
     assert.equal(asked, verdict.taste ? 1 : 0);
   });
 }
+
+test('a person who does not look real is hard, whoever rules', async () => {
+  const dir = temp();
+  let second = 0;
+  const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => {
+    if (q.task.includes('"faults"')) second += 1;
+    return { text: q.task.includes('"stands"')
+      ? ruled('Stands: taste.', true) : had('I have it.') };
+  } });
+  await talk.heard({ key: 'view a front', bytes: '1',
+    verdict: { believed: false, change: 'hands' } });
+  await talk.spent({ key: 'view a front' });
+  talk.told({ key: 'view a front', why: 'not accepted' });
+  const [t] = JSON.parse(fs.readFileSync(
+    path.join(dir, 'people', 'talks.json'), 'utf8'));
+  assert.equal(t.turns.find((x) => x.kind === 'ruling').text,
+    'Stands: taste.', 'filed as said');
+  assert.equal(t.stands, false, 'not closed as standing');
+  const rows = JSON.parse(fs.readFileSync(
+    path.join(dir, 'people', 'held.json'), 'utf8'));
+  assert.equal(rows.length, 1);
+  assert.match(rows[0].why, /a manager cannot lift this/);
+  assert.match(rows[0].why, /release one more take, or another person/);
+  assert.equal(second, 0, 'no paid question');
+});
