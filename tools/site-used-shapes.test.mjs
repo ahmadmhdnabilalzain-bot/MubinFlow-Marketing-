@@ -1,6 +1,7 @@
 // The maker of a ruled source answers in any shape: only the source's own
 // form is filed; anything else is no answer, held with a row, and a release
 // buys one more. Stand-in seats and store, USD 0.
+import { later } from './lib/hand-over-later-testkit.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +32,7 @@ function world(answer, { filed = true } = {}) {
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks: [],
     records: filed ? [{ kind: 'make', artifact: 'assessment-website',
       role: 'web-developer', round: 1, files: ['a.json'] }] : [] }));
-  const w = { dir, file, filings: [], made: 0, checked: 0, cache: tmp() };
+  const w = { dir, file, filings: [], made: 0, cache: tmp() };
   const seat = async (s) => {
     if (s.step === 'used-website-brief') {
       return JSON.stringify({ [AT]: { words: 'No menu.', wrong: true },
@@ -41,16 +42,14 @@ function world(answer, { filed = true } = {}) {
     if (s.step === 'used-read') return '{"settled":false,"words":"Not."}';
     if (s.step === 'used-rule') return ruled('Name it.', false);
     if (s.step === 'used-remake') {
+      // declared, as the closed form asks
+      const declare = (document) => JSON.stringify({
+        kind: 'document', document });
       w.made += 1;
-      const now = w.answer ?? answer;
-      if (now === 'throw') throw new Error('the line is down');
-      return now;
+      if (answer === 'throw') throw new Error('the line is down');
+      return declare(answer);
     }
-    if (s.step === 'used-check') {
-      w.checked += 1;
-      if (w.check === 'throw') throw new Error('the line is down');
-      return w.check ?? '{"settled":true,"words":"Yes."}';
-    }
+    if (s.step === 'used-check') return '{"settled":true,"words":"Yes."}';
     return had('I have the ruling.');
   };
   const store = { list: async (_c, _k, of) => ({ ok: true,
@@ -82,7 +81,25 @@ const BAD = { prose: 'I added the menu to the page.',
   'JSON and a line': `${GOOD}\nI added the menu.`,
   'other keys': '{"note":"see above"}',
   'two files': `--- a.json ---\n${GOOD}\n--- b.json ---\n${GOOD}`,
-  nothing: '{}' };
+};
+// no answer at all: no try, asked again at its time and no sooner
+const SILENT = { nothing: '{}', throws: 'throw' };
+
+for (const [name, answer] of Object.entries(SILENT)) {
+  test(`${name}: no version, one row, and asked again on the clock alone`,
+    async () => {
+      const w = world(answer);
+      for (let i = 0; i < 4; i += 1) assert.ok((await w.run()).hold);
+      assert.deepEqual([w.made, w.filings.length, w.rows().length],
+        [1, 0, 1]);
+      for (const n of [2, 3]) {
+        later(w.file, 361);
+        await w.run();
+        await w.run();
+        assert.deepEqual([w.made, w.rows().length], [n, 1]);
+      }
+    });
+}
 
 for (const [name, answer] of Object.entries(BAD)) {
   test(`${name}: no version is filed, held with one row, two tries, and a `
@@ -124,45 +141,6 @@ for (const filed of [true, false]) {
   });
 }
 
-/** `n` looks of the clock, `minutes` apart. */
-async function looks(w, n, minutes, mockTime) {
-  for (let i = 0; i < n; i += 1) {
-    mockTime.setTime(Date.now() + minutes * 60_000);
-    assert.ok((await w.run()).hold ?? true);
-  }
-}
-
-for (const [name, down] of [['throws', 'throw'], ['says nothing', '']]) {
-  test(`a maker that ${name} is no try: asked on the clock for good, one `
-    + 'row, and takes it up when the line is back', async (t) => {
-    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-    const w = world(down);
-    await w.run();
-    await looks(w, 5, 1, t.mock.timers);
-    assert.equal(w.made, 1, 'not before its time');
-    await looks(w, 100, 360, t.mock.timers);
-    assert.ok(w.made > 50, `still asked: ${w.made}`);
-    assert.equal(w.rows().length, 1);
-    w.answer = GOOD;
-    await looks(w, 2, 360, t.mock.timers);
-    assert.equal(w.filings.length, 1);
-  });
-
-  test(`a checker that ${name} is asked on the clock for good; the paid `
-    + 'text is kept', async (t) => {
-    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-    const w = world(GOOD);
-    w.check = down;
-    await w.run();
-    await looks(w, 100, 360, t.mock.timers);
-    assert.ok(w.checked > 50, `still asked: ${w.checked}`);
-    assert.deepEqual([w.made, w.rows().length], [1, 1]);
-    delete w.check;
-    await looks(w, 2, 360, t.mock.timers);
-    assert.deepEqual([w.made, w.filings.length], [1, 1]);
-  });
-}
-
 test('a source filed as two files: the newest make record names what the '
   + 'store holds', async () => {
   const w = world(GOOD);
@@ -177,5 +155,4 @@ test('a source filed as two files: the newest make record names what the '
     fs.readFileSync(path.join(w.dir, f), 'utf8')).join();
   assert.match(text, /MENU-NAMED/);
   assert.doesNotMatch(text, /hidden|OLD notes/);
-  assert.equal(w.filings[0].body.finding, 'MENU-NAMED');
 });

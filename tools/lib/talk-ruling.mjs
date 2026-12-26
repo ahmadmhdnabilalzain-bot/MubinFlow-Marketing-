@@ -7,8 +7,8 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
-  silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
+  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -19,8 +19,8 @@ import { haveOf, LATER, ruleOf, takeBackOf, words }
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
-export { held, makerOwes, reasked, reopen, silent, silentHeld };
-export { NOTHING_NEW };
+export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
+  TRIED };
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether

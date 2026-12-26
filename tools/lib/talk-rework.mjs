@@ -6,7 +6,7 @@
 import { realWork } from './talk-maker.mjs';
 import { NOTHING_NEW } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { whole } from './talks.mjs';
+import { LATER, whole } from './talks.mjs';
 
 const REWORK = 'A manager ruled that what you wrote cannot stay as it is. '
   + 'Give the whole of it again, changed so that it does what the ruling '
@@ -37,11 +37,21 @@ function kept(t, record, taker) {
   if (turns[i].text.slice(FILED.length) === before) return undefined;
   // a no from whoever checks it: that seat is not always the one who asked
   const since = turns.slice(i + 1);
-  if (since.some((x) => x.kind === 'again' || x.refusal || x.released
-    || x.text.startsWith(NOTHING_NEW))) return undefined;
+  // a check nobody answered refuses nothing
+  if (since.some((x) => x.kind === 'again' || (x.refusal && !x.unchecked)
+    || x.released || x.text.startsWith(NOTHING_NEW))) return undefined;
   return { words: turns[i].text.slice(FILED.length),
     taken: since.some((x) => x.kind === 'confirm'
       && x.by === (taker ?? t.asker)) };
+}
+
+/** `made` filed on `t` as `author`'s new version of `record`, the one it
+ * replaces staying in the talk's history. */
+export function filed(t, author, record, made) {
+  const at = new Date().toISOString();
+  t.turns.push({ by: author, kind: 'event',
+    text: `The version before:\n${latest(t, record)}`, at });
+  t.turns.push({ by: author, kind: 'event', text: `${FILED}${made}`, at });
 }
 
 const isText = (text) => /[\p{L}\p{N}]/u.test(text);
@@ -49,8 +59,10 @@ const isText = (text) => /[\p{L}\p{N}]/u.test(text);
 /** The `act` of a talk about `record`. `write(task, t)`: its writer;
  * `check(task, t)`: the one who asked; `save` counts the asking; `by`:
  * the writer's seat, where it is not the one that answers the talk;
- * `taker`: who takes it, where the asker is the writer. */
-export function rework({ record, write, check, save, by, taker }) {
+ * `taker`: who takes it, where the asker is the writer; `unchecked(t,
+ * made)`: given where a silent check is no try, and keeps the text. */
+export function rework({ record, write, check, save, by, taker,
+  unchecked }) {
   let now = record;
   let made;
   const real = realWork(() => now, async (order, t) => {
@@ -62,18 +74,16 @@ export function rework({ record, write, check, save, by, taker }) {
     }
     const task = `${REWORK}\nThe ruling: ${order}\nThe one who asked: ${
       askedBy(t)}\n\nYour record:\n${latest(t, record)}`;
-    made = String(await write(task, t) ?? '').trim();
+    const written = await write(task, t);
+    // LATER: no answer came, so no try was made
+    if (written === LATER) return LATER;
+    made = String(written ?? '').trim();
     // "{}" or no letter or digit is no document
     if (!isText(made)) return undefined;
     // an event turn is held to the same length as a spoken one
     now = whole(made, 'the new version of the record');
     const author = by ?? t.to;
-    // the one it replaces stays in the talk's history
-    t.turns.push({ by: author, kind: 'event',
-      text: `The version before:\n${latest(t, record)}`,
-      at: new Date().toISOString() });
-    t.turns.push({ by: author, kind: 'event', text: `${FILED}${made}`,
-      at: new Date().toISOString() });
+    filed(t, author, record, made);
     // words returned are filed as the answerer's: only its own are
     return author === t.to ? made : '';
   }, check, save, taker, (t) => kept(t, record, taker)?.taken);
@@ -81,8 +91,10 @@ export function rework({ record, write, check, save, by, taker }) {
   return Object.assign(async (order, t) => {
     made = undefined;
     const got = await real(order, t);
-    return got?.nothing && t.turns.at(-1)?.silent && made
-      ? { ...got, made: { words: made } } : got;
+    if (!(got?.nothing && t.turns.at(-1)?.silent && made)) return got;
+    if (!unchecked) return { ...got, made: { words: made } };
+    unchecked(t, made);
+    return LATER;
   }, { counted: real.counted, free: real.free,
     check: (t, words) => askerCheck(t, (task) => check(task, t),
       { work: words }, save, taker) });

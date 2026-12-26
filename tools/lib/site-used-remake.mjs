@@ -6,11 +6,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { askerSigns, fileRound, nextRound } from './hand-over-round.mjs';
+import { rewriteDue, unanswered } from './hand-over-heard.mjs';
+import { askerSigns, closedSeats, fileRound, nextRound }
+  from './hand-over-round.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 import { latest, rework } from './talk-rework.mjs';
-import { dueAfter } from './talk-due.mjs';
-import { LATER } from './talks.mjs';
+import { TRIED } from './talk-ruling.mjs';
 
 /** The order's own files of `source`, where it was made here. */
 const filesOf = (order, source) => (order.records ?? []).findLast((r) =>
@@ -68,83 +69,58 @@ function filesInForm(ctx, files, got) {
     `--- ${f} ---\n${texts[i]}`).join('\n') : '';
 }
 
+/** True where a release has had the one try it buys. */
+function releaseSpent(t) {
+  const at = t?.turns.findLastIndex((x) => x.released) ?? -1;
+  return at >= 0 && t.turns.slice(at + 1)
+    .filter((x) => x.text?.startsWith(TRIED)).length > 1;
+}
+
 /** The talk's `act` for `source`: `say(role, step, task)` is a seat. A
  * stored source is remade from its stored body, else from the order's
- * files. A maker that throws gave no answer. */
+ * files. `wake` before the talk is taken and `told` after it keep a silent
+ * seat on the one clock (hand-over-heard.mjs). */
 export function sourceRemake(ctx, agent, source, say) {
   const files = !source.keep && ctx.file && filesOf(ctx.order, source);
   const old = source.body ? JSON.stringify(source.body) : source.text;
-  const form = files ? (got) => filesInForm(ctx, files, got)
-    : (got) => inForm(old, got);
-  // A throw, a silence, an outage is no try, ever: it waits on the one
-  // clock with no end. Only work handed back counts. The paid text waits
-  // on the order until it has been read.
-  let id;
-  let out;
-  const box = () => ((ctx.order.outages ??= {})[id] ??= { n: 0 });
-  // the clock's times are counted from the first failure
-  const down = () => {
-    const { n, first = new Date().toISOString() } = box();
-    Object.assign(box(), { n: n + 1, first });
-    out = true;
-  };
-  const early = () => {
-    const { first, n } = box();
-    return Boolean(first) && (Date.now() - Date.parse(first)) / 60_000
-      < dueAfter(n - 1);
-  };
-  const asks = async (call) => {
-    let got = '';
-    try {
-      got = String(await call() ?? '');
-    } catch { /* an outage, waited for below */ }
-    if (got.trim()) Object.assign(box(), { n: 0, first: undefined });
-    else down();
-    return got;
-  };
+  let talk;
+  let mute;
+  const silent = (id, who, text) => { mute = { who, text }; };
   const write = async (task) => {
-    if (box().made) return box().made;
-    if (early()) {
-      out = true;
-      return '';
+    if (releaseSpent(talk)) {
+      return '{"kind":"cannot","why":"the release bought one try"}';
     }
-    const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
-      + 'whole body with the same keys, and nothing else.' : task;
-    const made = form(await asks(() => say(source.maker, 'used-remake',
-      asked)));
-    if (made) {
-      box().made = made;
-      await ctx.save();
-    }
-    return made;
+    return String(await say(source.maker, 'used-remake', task) ?? '');
   };
-  const check = async (task) => {
-    let got = '';
-    if (early()) out = true;
-    else got = await asks(() => say(agent, 'used-check', task));
-    if (out) throw new Error('the checker is out of reach');
-    return got;
-  };
+  const check = (task) => say(agent, 'used-check', task);
+  const extra = source.body ? ' The document is the whole body as one JSON '
+    + 'object with the same keys.' : '';
   const made = () => {
     if (!files) {
-      return rework({ record: source.text, save: ctx.save, check, write });
+      return rework({ record: source.text, save: ctx.save,
+        ...closedSeats({ c: ctx, record: source.text, check, silent, write,
+          extra, reader: () => agent,
+          shape: (doc) => inForm(old, doc) }) });
     }
     const { c, h, record } = roundOf(ctx, source, files);
-    return nextRound(c, h, { record, write, check });
+    return nextRound(c, { ...h, reader: agent }, { record, write, check,
+      silent, shape: (doc) => filesInForm(ctx, files, doc) });
   };
   const act = made();
-  return Object.assign(async (order, t) => {
-    id = t.id;
-    out = false;
-    const got = await act(order, t);
-    // the try is not on file: the talk stands as it was
-    if (out) {
-      await ctx.save();
-      return LATER;
-    }
-    delete ctx.order.outages?.[id];
-    return got;
-  }, { counted: act.counted, free: act.free });
+  return Object.assign((order, t) => {
+    talk = t;
+    return act(order, t);
+  }, { counted: act.counted, free: act.free, check: act.check,
+    wake: (talks, id) => {
+      const i = talks.findIndex((t) => t.id === id);
+      const again = talks[i] && rewriteDue(talks[i], new Date().toISOString());
+      if (again) talks[i] = again;
+    },
+    told: async (talks, id) => {
+      const t = talks.find((x) => x.id === id);
+      if (mute && t) await unanswered(ctx, t, mute);
+      mute = undefined;
+    } });
 }
 
 /** A stored source the order also files: the next round of it is one file

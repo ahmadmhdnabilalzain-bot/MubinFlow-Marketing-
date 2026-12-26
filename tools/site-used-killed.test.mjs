@@ -36,8 +36,11 @@ function world(n = 1) {
     if (s.step === 'used-read') return '{"settled":false,"words":"Not."}';
     if (s.step === 'used-rule') return ruled('Name it.', false);
     if (s.step === 'used-remake') {
-      return files.map((f) => `--- ${f} ---\nNEW ${f}`).join('\n')
-        .slice(files.length > 1 ? 0 : `--- ${files[0]} ---\n`.length);
+      // declared, as the closed form asks
+      const declare = (document) => JSON.stringify({
+        kind: 'document', document });
+      return declare(files.map((f) => `--- ${f} ---\nNEW ${f}`).join('\n')
+        .slice(files.length > 1 ? 0 : `--- ${files[0]} ---\n`.length));
     }
     if (s.step === 'used-check') return '{"settled":true,"words":"Yes."}';
     return had('I have the ruling.');

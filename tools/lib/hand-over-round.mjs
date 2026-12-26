@@ -8,7 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JUDGED_STEPS } from './judged-steps.mjs';
 import { loadLifecycle } from './split.mjs';
+import { objectOf, readSaid, saidWords } from './strict-answer.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { LATER, worded } from './talks.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -26,6 +28,12 @@ export function askerSigns(artifact) {
 export const unsigned = (order, r) => !!r.reworked && !(order.records ?? [])
   .some((s) => s.kind === 'sign-off' && s.verdict === 'approved'
     && s.artifact === r.artifact && (s.round ?? s.version) >= r.round);
+
+/** True where talk `t` met its ruling and the round it made is not filed:
+ * the run died between the two. */
+export const unfiled = (order, t) => !!t?.acted && t.stands === false
+  && !(order.records ?? []).some((r) => r.kind === 'make'
+    && r.reworked === t.id);
 
 /** True where `artifact` is signed as it stands now: a round filed on a
  * ruling after the signature is signed afresh. */
@@ -59,6 +67,18 @@ const roundName = (f, round) => f.replace(/(\.[^./\\]*)?$/,
 const onDisk = (c, f) => path.resolve(fs.existsSync(path.resolve(f))
   ? '.' : c.dir, f);
 
+/** `name`, or the next beside it that holds nothing else: a file another
+ * wrote is never written over, one this round left behind is. */
+function freeName(c, name, text) {
+  const taken = (f) => fs.existsSync(onDisk(c, f))
+    && fs.readFileSync(onDisk(c, f), 'utf8') !== text;
+  let got = name;
+  for (let n = 2; taken(got); n += 1) {
+    got = name.replace(/(\.[^./\\]*)?$/, `-${n}$1`);
+  }
+  return got;
+}
+
 /** The record as the maker reads it; one file is read and answered bare. */
 const bare = (h, record) => (h.files.length === 1
   ? record.replace(new RegExp(HEAD, 'm'), '').trim() : record);
@@ -75,7 +95,7 @@ export async function fileRound(c, h, talk, { record, by }) {
   if (!texts) return false;
   const round = h.version + 1;
   const files = h.files.map((f, i) => {
-    const name = roundName(f, round);
+    const name = freeName(c, roundName(f, round), texts[i]);
     fs.writeFileSync(onDisk(c, name), texts[i]);
     return name;
   });
@@ -87,16 +107,94 @@ export async function fileRound(c, h, talk, { record, by }) {
   return true;
 }
 
+// a maker's no, in the first words of it
+const DECLARE = 'Answer one JSON object only, in one of two forms: '
+  + '{"kind":"document","document":"the whole new text"} or '
+  + '{"kind":"cannot","why":"your reason"}. Any other shape is no answer.';
+
+/** The maker's answer in its closed form: { document } or { why }; else
+ * undefined, which is no answer. Data beside the kind is taken only where
+ * the record it replaces is data. */
+function answerIn(got, record) {
+  const read = objectOf(got).value;
+  // closed: nothing beside what was asked
+  const value = read && Object.keys(read).every((k) => ['kind', 'document',
+    'why'].includes(k)) ? read : undefined;
+  if (value?.kind === 'cannot') {
+    const why = saidWords(value.why);
+    return why ? { why } : undefined;
+  }
+  if (value?.kind !== 'document') return undefined;
+  const doc = value.document;
+  if (typeof doc === 'string') {
+    return saidWords(doc) || worded(doc) && !/^\s*<[^>]*>\s*$/.test(doc)
+      ? { document: doc } : undefined;
+  }
+  const data = (v) => v !== null && typeof v === 'object';
+  return data(doc) && data(objectOf(record).value)
+    ? { document: JSON.stringify(doc, null, 2) } : undefined;
+}
+
+/** The two seats of a rework as the talk takes them. The writer declares
+ * its document or why it cannot; a silent or unreadable seat is no try:
+ * `silent(id, who, text)` files it, `text` what was already paid for.
+ * `shape(document)`: the document as it is kept, '' where it cannot be. */
+export function closedSeats({ c, record, reader, write, check, silent,
+  shape = (x) => x, extra = '' }) {
+  if (!silent) {
+    throw new Error('a rework names where a silent seat is filed (silent)');
+  }
+  const unread = (e) => {
+    c.broke ??= e;
+  };
+  return {
+    unchecked: (t, made) => silent(t.id, reader(t), { record, made }),
+    // one ask: a verdict that cannot be read is no answer
+    check: async (task) => {
+      let got;
+      try {
+        got = await check(task);
+      } catch (e) {
+        unread(e);
+      }
+      return got !== undefined && readSaid(got).kind !== 'unreadable'
+        && saidWords(readSaid(got).words) ? got : LATER;
+    },
+    write: async (task, t) => {
+      let got;
+      try {
+        got = answerIn(await write(`${task}${extra}\n${DECLARE}`), record);
+      } catch (e) {
+        unread(e);
+      }
+      if (got?.why) {
+        t.turns.push({ by: t.to, kind: 'event',
+          text: `Gave no new document: ${got.why}`,
+          at: new Date().toISOString() });
+        return '';
+      }
+      if (!got) {
+        silent(t.id, t.to);
+        return LATER;
+      }
+      return shape(got.document);
+    } };
+}
+
 /** The talk's `act`: the rework. `fileRound` files what it made. */
-export function nextRound(c, h, { record, write, check }) {
+export function nextRound(c, h, { record, write, check, silent, shape }) {
   // what is not text no seat can write again: the talk holds
   const text = !record.includes('\0');
   const one = h.files.length === 1;
   const keep = one ? '' : ' Keep every "--- file ---" heading line.';
-  return rework({ record: bare(h, record), save: c.save, check,
-    write: async (task) => {
-      const got = text ? String(await write(`${task}${keep}`) ?? '') : '';
+  const old = bare(h, record);
+  const seats = closedSeats({ c, record: old, check, silent, extra: keep,
+    reader: () => h.reader, write,
+    shape: (doc) => {
+      const got = shape ? shape(doc) : doc;
       if (!one && !split(h.files, got)) return '';
       return one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
     } });
+  return rework({ record: old, save: c.save, ...seats,
+    ...(!text && { write: async () => '' }) });
 }

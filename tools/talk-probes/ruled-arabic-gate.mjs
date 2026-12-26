@@ -1,4 +1,5 @@
 // A ruled Arabic gate talk (lib/arabic-talk.mjs writerGate).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,6 +14,9 @@ const LINE = 'hero.title';
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-arabic-'));
   const open = [{ id: LINE, why: 'it says less' }];
+  // the order the held row is filed on, as every live caller names it
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J1' }));
   const say = counted(async (role, move, task) => {
     if (move === 'mend') {
       return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
@@ -23,7 +27,8 @@ export default async function probe() {
   });
   const gate = writerGate(async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),
-  () => ({ writer: 'copywriter', dir, say, piece: 'p' }));
+  () => ({ writer: 'copywriter', dir, order, job: 'J1', say,
+    piece: 'p' }));
   await step(() => gate([{ id: LINE, en: 'Book a visit', ar: AR }]),
     undefined, SAME)
     .catch((e) => e);

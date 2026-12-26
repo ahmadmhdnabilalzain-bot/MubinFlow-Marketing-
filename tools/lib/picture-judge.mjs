@@ -30,7 +30,6 @@ import { afterChanges, makeLeft, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
-import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
@@ -116,7 +115,6 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
   FINDINGS_NOTE,
-  `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -209,7 +207,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   const ok = approvedFor(r.text, r.version);
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points: pointsOf(r.text), taste: tasteOf(r.text) });
+    { ...r, ok, points: pointsOf(r.text),
+      hard: cannotLift(readRecord(r.out)?.findings) !== '' });
   stampTalk(r.out, talk);
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
@@ -217,9 +216,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
-  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version)
+    // what a ruling cannot lift goes the way of any returned review
     && !(talk.stands !== false && cannotLift(readRecord(r.out)?.findings))) {
     return byRuling(ctx);
   }

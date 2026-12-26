@@ -19,7 +19,7 @@ function seats(again, seen = { makes: [] }, taken = true) {
   const ask = async ({ task }) => {
     if (task.includes('cannot stay as it is')) {
       seen.makes.push(task);
-      return { text: again };
+      return { text: JSON.stringify({ kind: 'document', document: again }) };
     }
     if (task.includes('Confirm or not')) {
       return { text: JSON.stringify({ settled: taken, words: 'My word.' }) };

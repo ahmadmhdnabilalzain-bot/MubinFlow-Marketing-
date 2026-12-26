@@ -6,6 +6,7 @@
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
+import 'tsx';
 import { writeSync } from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
@@ -18,7 +19,7 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [] };
+  open: [], asks: 0, opened: [], ruledMade: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -238,6 +239,7 @@ export function plant(fn) {
     if (rerun && !asked && !TALK.test(given)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
+      if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
       if (rerun && asksHave(v, given, asked)) seen.asks += 1;

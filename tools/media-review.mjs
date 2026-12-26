@@ -345,7 +345,7 @@ async function bought(a, bar, ask) {
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
   return { text: r.text, returned, premium: pv?.returned,
-    review: r, usd, sent, tail: wrapLong(tail),
+    review: r, sent, tail: wrapLong(tail),
     paid: `cost USD ${usd} (${r.inputTokens} in, `
       + `${r.outputTokens + r.thoughtTokens} out)` };
 }
@@ -370,8 +370,9 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     say: meteredSay({ job: a.job, step: a.step,
       door: ask }) });
   if (!kept) keepJudgement(a, judged);
-  writeReview(a.out, judged.review, judged.review.model, judged.usd,
-    judged.sent, judged.tail + line);
+  const { review: r } = judged;
+  writeReview(a.out, r, r.model, r.costUsd.toFixed(4), judged.sent,
+    judged.tail + line);
   console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
   if (unlifted) console.log(unlifted);
   if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {

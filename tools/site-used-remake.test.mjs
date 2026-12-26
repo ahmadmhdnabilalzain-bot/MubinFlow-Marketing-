@@ -42,7 +42,11 @@ function world({ takes = true, filed = false, same = false } = {}) {
     }
     if (s.step === 'used-rule') return ruled(RULING, false);
     if (s.step === 'used-remake') {
-      return same ? old : JSON.stringify({ finding: 'MENU-NAMED' });
+      // declared, as the closed form asks
+      const declare = (document) => JSON.stringify({
+        kind: 'document', document });
+      return declare(same ? old
+        : JSON.stringify({ finding: 'MENU-NAMED' }));
     }
     if (s.step === 'used-check') {
       return JSON.stringify({ settled: takes, words: 'Read it.' });

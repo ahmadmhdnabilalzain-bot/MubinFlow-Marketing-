@@ -2,7 +2,6 @@
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
 import { fileWork } from './ruling-case.mjs';
-import { cannotLift } from './may-lift.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
@@ -13,6 +12,8 @@ import { filePhoto, FREES, photoWaits, refusedMatter }
   from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
+import { readRecord } from '../media-review.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
   from './talk-seats.mjs';
@@ -20,7 +21,6 @@ import { talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { readRecord } from '../media-review.mjs';
 import { withUsage } from './usage.mjs';
 
 const SIGNER = 'creative-director';
@@ -30,11 +30,10 @@ const RULING = ' A refused picture is never used here, whatever you rule: '
 export const talkId = (step) => `${step}/picture`;
 export const talksOf = (order, step) => talksUnder(order.talks,
   talkId(step));
-import { atHome } from './talk-home.mjs';
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
-  const talks = atHome(readOrder(file).talks ?? [], { file });
+  const talks = readOrder(file).talks ?? [];
   return { talks, save: () => writeOrderFile(file,
     { ...readOrder(file), talks }) };
 }
@@ -66,7 +65,7 @@ const held = (step, why) => ({ ok: false, code: 'not-connected',
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
-export async function reviewTalk(ctx, { version, ok, points, taste }) {
+export async function reviewTalk(ctx, { version, ok, points, hard }) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   const { id, open } = talkFor(store.talks, talkId(step), version);
@@ -76,7 +75,7 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const ask = door(ctx, readOrder(file));
   // only a no of taste may be ruled through; the class stays on the talk
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
-    : taste ? 'taste' : 'hard';
+    : hard ? 'hard' : 'taste';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
     : RULING), act: ruledAct(ctx) };
   const spec = { id,
@@ -137,19 +136,17 @@ export async function holdPicture(ctx, talk, said) {
 }
 
 /** The managing director's ruling on a picture no make is left for: used
- * and signed where the no was of taste and the ruling says it stands; else
- * the step is held. */
+ * and signed where the ruling says it stands and the findings are all of a
+ * kind it may lift; else the step is held. */
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
-  // "stands" lifts a matter of taste alone, by either mark of the review
-  const hard = cannotLift(readRecord(r.out)?.findings);
-  if (talk.stands !== true || hard
-    || (talk.work && talk.work.refusal !== 'taste')) {
-    return holdPicture({ file, step, jobNumber, deps }, talk, hard
-      || `the picture is refused and no new one is left to buy: ${
-        ruling.text}`);
+  if (talk.stands !== true) {
+    return holdPicture({ file, step, jobNumber, deps }, talk,
+      `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }
+  const hard = cannotLift(readRecord(r.out)?.findings);
+  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);
