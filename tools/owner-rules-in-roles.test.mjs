@@ -47,7 +47,7 @@ const NEEDED = [
   ['4sx', /only Marketing is live \(4sx\)/],
   ['4re', /checklist and the client's yes come first, then the payment link/],
   ['4sv', /a client's names stay exactly as the client writes them/],
-  ['4zf', /one system in place of several, less paperwork and manual work/],
+  ['4zf', /Never name another company or brand in public work \(4yb, 4zf\)/],
   ['4ox', /except a cropped still of each on-screen Arabic caption/],
   ['4rh', /formal MSA unless asked for a dialect \(4rh\)/],
   ['4mn', /\(4mn\)/],

@@ -48,6 +48,12 @@ test('no agent is told the rules of our own site', () => {
   }
 });
 
+test('our own brand\'s positioning is told to no agent', () => {
+  for (const id of agents) {
+    assert.doesNotMatch(role(id), /brand site|Our own brand is all-in-one/, id);
+  }
+});
+
 test('every website door call is told every page gate', () => {
   for (const id of ['web-developer', 'creative-director']) {
     const text = door(id, 'draft', 'website');

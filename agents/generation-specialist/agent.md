@@ -968,11 +968,7 @@ send it to the lead; never pick.
 - Arabic is composed as Arabic, never mirrored from the English.
 - A library mark is never delivered twice.
 - Particles form only the brand's word or mark.
-- Our own brand is all-in-one for every company size in the UAE; the brand site
-  shows no prices (4yb). Each sector gets one complete system built from its
-  real needs, never modules: one system in place of several, less paperwork and
-  manual work, never said to vanish; other brands are never named in public work
-  (4zf).
+- Never name another company or brand in public work (4yb, 4zf).
 - Social packages: 12 pieces a month in the first, 24 in the second, in equal
   shares of statics, carousels, motion and cinematic reels (5dj); their prices
   are shown last on the order page, once set (4vf).

@@ -294,11 +294,7 @@ const WORK_RULES = [
     + ' biggest companies worldwide in the client\'s kind of service (4yj);'
     + ' they show the general outlook only, and our work is held higher (4yk).',
   ...SEAT_LINES,
-  'Our own brand is all-in-one for every company size in the UAE; the brand'
-    + ' site shows no prices (4yb). Each sector gets one complete system built'
-    + ' from its real needs, never modules: one system in place of several,'
-    + ' less paperwork and manual work, never said to vanish; other brands are'
-    + ' never named in public work (4zf).',
+  'Never name another company or brand in public work (4yb, 4zf).',
   'Social packages: 12 pieces a month in the first, 24 in the second, in equal'
     + ' shares of statics, carousels, motion and cinematic reels (5dj); their'
     + ' prices are shown last on the order page, once set (4vf).',
