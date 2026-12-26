@@ -29,7 +29,7 @@ export const hold = async (r: Rig) =>
 /** `creative-director` proposes, `account-manager` approves. */
 export async function lessonTalk() {
   const x = await lessonRig();
-  await approved(x);
+  await approved(x, {}, true);
   return { r: x.r, id: (await only(x.r, "lesson")).id };
 }
 

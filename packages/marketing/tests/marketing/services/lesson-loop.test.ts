@@ -7,6 +7,7 @@ import { marketingLessonTodo } from
   "../../../src/marketing/services/orchestrator-lesson";
 import {
   ART, ASK, CLIENT, PERIOD, RULE, approved, propose, rig,
+  confirmDecisions,
 } from "./lesson-kit";
 
 describe("proposing and deciding", () => {
@@ -213,6 +214,7 @@ describe("what reaches a task", () => {
       await (await x.as("operations-manager", "show", "client-update"))
         .call("lesson_decide", { client: CLIENT, id: ag.output.id,
           decision: "approve", reason: "ok" });
+      await confirmDecisions(x);
       const step = { kind: "start", artifact: ART, version: 1,
         period: PERIOD, by: "marketing-strategist" } as MarketingStep;
       const at = "2026-12-07T09:00:00.000Z";

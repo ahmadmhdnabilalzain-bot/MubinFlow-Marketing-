@@ -101,8 +101,14 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   if (!now.ok) return marketingToolNo("internal", "no clock");
   const status = i.decision === "approve" ? "approved" as const
     : "retired" as const;
-  const w = lessons.replace({ ...l, status, decidedBy: run.agent,
+  // an approval waits for each proposer's yes before it is in force
+  const waitsFor = status === "approved"
+    ? proposers(l, run.agent).map((who) => talkId(run.client, l.id,
+      status, who)) : [];
+  const { waitsFor: _w, ...was } = l;
+  const w = lessons.replace({ ...was, status, decidedBy: run.agent,
     decidedAt: now.instant, reason: i.reason,
+    ...(waitsFor.length > 0 ? { waitsFor } : {}),
     ...(i.rule === undefined ? {} : { rule: i.rule }) });
   if (!w.ok) return no(w.message);
   const a = await marketingAuditMove(ports, run.client, run.agent,
@@ -112,16 +118,38 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   return t ?? marketingOk({ output: { id: l.id, status, notice: NOTICE } });
 }
 
+const proposers = (l: MarketingLesson, decider: string) =>
+  [...new Set([l.proposedBy, ...(l.askedBy ?? [])])]
+    .filter((who) => who !== decider);
+const talkId = (client: string, lesson: string, status: string,
+  who: string) =>
+  marketingKeyedId("talk-lesson", client, lesson, status, who);
+
+/** A proposer's yes: the approval it waited for is one talk nearer. */
+export function marketingLessonConfirmed(env: MarketingToolEnv,
+  talk: string) {
+  const lessons = store(env);
+  if (!lessons) return;
+  for (const l of lessons.list(env.run.client)) {
+    if (!l.waitsFor?.includes(talk)) continue;
+    const { waitsFor, ...rest } = l;
+    const left = waitsFor.filter((x) => x !== talk);
+    const w = lessons.replace({ ...rest,
+      ...(left.length > 0 ? { waitsFor: left } : {}) });
+    if (!w.ok) throw new Error(`lesson ${l.id} not put in force: `
+      + w.message);
+  }
+}
+
 /** Each agent that proposed the lesson is told the decision and
  * confirms it (the closed loop). */
 async function toldProposers(env: MarketingToolEnv, l: MarketingLesson,
   i: MarketingLessonDecideInput, status: string, now: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
-  for (const who of new Set([l.proposedBy, ...(l.askedBy ?? [])])) {
-    if (who === run.agent) continue;
+  for (const who of proposers(l, run.agent)) {
     const r = await marketingTalkTell(ports.store, {
-      id: marketingKeyedId("talk-lesson", run.client, l.id, status, who),
+      id: talkId(run.client, l.id, status, who),
       client: run.client, channel: "lesson", opener: who, to: run.agent,
       jobNumber: run.task.jobNumber,
       // the decision is an event; the answer is the decider's own reason

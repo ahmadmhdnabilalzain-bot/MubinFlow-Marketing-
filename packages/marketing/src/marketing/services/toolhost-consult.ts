@@ -19,6 +19,7 @@ import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import {
   marketingActDue, marketingActHeld,
 } from "./talks-acted";
+import { marketingLessonConfirmed } from "./toolhost-lesson";
 import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
@@ -258,6 +259,11 @@ async function moved(env: MarketingToolEnv, id: string,
     (tx) => change(tx, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
   await logMove(env, id, run.agent);
+  const told = await ports.store.get(run.client, "consult", id);
+  if (told.ok && told.record.channel === "lesson"
+    && told.record.state === "confirmed" && told.record.stands !== false) {
+    marketingLessonConfirmed(env, id);
+  }
   await marketingTalkShowMany(env, id);
   const t = await ports.store.get(run.client, "task", run.task.id);
   if (t.ok) await marketingEffortBook(env, t.record);

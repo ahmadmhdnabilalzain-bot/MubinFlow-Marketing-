@@ -94,6 +94,9 @@ export const MarketingLesson = z.strictObject({
   /** Agents whose proposal was added to this open one: each is told
    * the decision, as the proposer is. */
   askedBy: z.array(MarketingAgentId).optional(),
+  /** Talks still to confirm an approval: until none is left the lesson
+   * is shown to nobody. */
+  waitsFor: z.array(text(1, 160)).optional(),
 });
 export type MarketingLesson = z.infer<typeof MarketingLesson>;
 
