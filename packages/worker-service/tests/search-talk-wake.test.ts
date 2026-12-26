@@ -69,6 +69,7 @@ describe("the search order's talk", () => {
       await w.tick(plus("2026-12-20T00:00:00Z", h * 60));
     }
     const due = marketingTalkWakeAt(await talk())!;
+    expect(due).toBe("2026-12-20T09:10:00.000Z");
     const told = async () => (await queuedMessages(w.records, "c1")).length;
     const before = await told();
     w.calls.length = 0;
@@ -81,5 +82,7 @@ describe("the search order's talk", () => {
     await w.tick(plus(marketingTalkWakeAt(await talk())!, 1));
     expect((await talk()).state).toBe("confirmed");
     expect((await w.order()).set?.approval?.verdict).toBe("approved");
+    // work goes on past the approval
+    expect((await w.order()).done).toContain("preview");
   });
 });

@@ -5,13 +5,20 @@
 // place of a model.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkRuler, marketingTalkWakeAt,
+  marketingTalkNeedsPerson, marketingTalkOpen, marketingTalkRuler,
+  marketingTalkWakeAt,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_TALK_TASK_CHANNELS, marketingTalkTaskAsker,
   marketingWakeClient,
 } from "../../../src/marketing/services/talks-ask";
+import {
+  marketingAnswerAlarm,
+} from "../../../src/marketing/services/figures-learning";
+import {
+  marketingTalkHeldSubject,
+} from "../../../src/marketing/services/talks-held";
 import { CLIENT, DATE, m2aRig, scriptOf } from "./m2a-kit";
 
 const SEAT = "creative-director", ASKER = "copywriter";
@@ -21,8 +28,8 @@ const CHANNELS = MARKETING_TALK_TASK_CHANNELS
   .filter((c) => !c.startsWith("meeting-"));
 
 async function world(channel: MarketingTalk["channel"],
-  side: typeof SIDES[number]) {
-  const boss = marketingTalkRuler(ASKER, SEAT);
+  side: typeof SIDES[number],
+  boss: string = marketingTalkRuler(ASKER, SEAT)) {
   const mute: string = side === "answerer" ? SEAT
     : side === "opener" ? ASKER : boss;
   const seats = { quiet: true, said: [] as string[] };
@@ -61,7 +68,7 @@ async function world(channel: MarketingTalk["channel"],
     if (!l.ok) throw new Error(l.message);
     return l.records.map((x) => x.record);
   };
-  return { seats, mute, list,
+  return { seats, mute, list, store: r.ports.store,
     talk: async () => (await list("consult"))[0] as MarketingTalk,
     /** A timer pass `min` later; how many seats it ran. */
     pass: async (min: number) => {
@@ -94,4 +101,50 @@ describe.each(CHANNELS)("%s, live", (channel) => {
       expect((await w.list("document")).length).toBe(before);
       expect(await w.list("alarm")).toHaveLength(1);
     });
+});
+
+// Each held talk has one row, under the talk's own name, and releasing
+// that row opens it.
+describe.each(CHANNELS)("%s, its row", (channel) => {
+  it.each(SIDES)("a silent %s: one row, and its release opens the talk",
+    async (side) => {
+      const w = await world(channel, side);
+      for (let n = 0; n < 8
+        && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+      await w.pass(15);
+      const held = await w.talk();
+      expect(marketingTalkNeedsPerson(held)).toBe(true);
+      const rows = await w.list("alarm");
+      expect(rows.map((a) => a.subject))
+        .toEqual([marketingTalkHeldSubject(held)]);
+      expect(await marketingAnswerAlarm(w.store, CLIENT, "talk-held",
+        rows[0]!.subject, `${DATE}T12:00:00.000Z`, "account-manager",
+        { kind: "action", words: "Ask again." })).toEqual({ ok: true });
+      expect(marketingTalkNeedsPerson(await w.talk())).toBe(false);
+    });
+});
+
+it("two long talk names never share one row", () => {
+  const long = `panel:${"x".repeat(80)}`;
+  const name = (id: string) => marketingTalkHeldSubject(marketingTalkOpen({
+    id, client: CLIENT, n: 1, channel: "support", opener: ASKER, to: SEAT,
+    question: "Which?" }, `${DATE}T08:00:00.000Z`));
+  expect(name(`${long}:editor`)).not.toBe(name(`${long}:gulf`));
+  expect(name(`${long}:editor`).length).toBeLessThanOrEqual(80);
+});
+
+describe.each(CHANNELS)("%s, gone up", (channel) => {
+  it("keeps one row, and notes on it that Operations was told", async () => {
+    // a manager with one above: the top has nowhere to go up to
+    const w = await world(channel, "manager", "account-manager");
+    for (let n = 0; n < 8
+      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+    for (const min of [10, 50, 300]) await w.pass(min);
+    expect((await w.list("alarm"))[0]!.toldUp).toBeUndefined();
+    await w.pass(360);
+    const rows = await w.list("alarm");
+    expect(rows.map((a) => [a.owner, a.toldUp?.map((x) =>
+      [x.to, x.handUp])])).toEqual([["account-manager",
+      [["operations-manager", 1]]]]);
+  });
 });

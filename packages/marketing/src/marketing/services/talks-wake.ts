@@ -5,8 +5,9 @@ import {
   marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
-import { marketingHeldAlarm } from "./talks-held";
-import { marketingToldCut } from "./told-cut";
+import {
+  marketingHeldAlarm, marketingTalkHeldSubject,
+} from "./talks-held";
 
 /** How one channel asks one seat, once. */
 export type MarketingTalkAsker =
@@ -28,20 +29,30 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
       && Date.parse(clientAt) > Date.parse(last));
 }
 
-const SILENT = "silent talk ";
-
-/** One alarm a talk to the Operations Manager, on its first re-asking.
- * The talk such an alarm later becomes raises none of its own. */
+/** The silent talk's one row, the account manager's, filed under the name
+ * its release opens. Where the matter went up past a silent manager the
+ * Operations Manager is told too, noted on that row, once a hand-up. The
+ * talk such a row later becomes files none of its own. */
 async function alarmed(store: MarketingStore, client: string,
-  t: MarketingTalk, who: string, at: string): Promise<void> {
-  if (t.question.startsWith(`talk-held/${SILENT}`)) return;
-  const subject = marketingToldCut(`${SILENT}${t.id}`, 80);
+  t: MarketingTalk, who: string, at: string, up: boolean): Promise<void> {
+  if (t.question.startsWith("talk-held/talk ")) return;
+  const subject = marketingTalkHeldSubject(t);
   if (!await marketingHeldAlarm(store, client, subject, subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
-    at, undefined, "operations-manager")) {
-    throw new Error(`talk ${t.id}: no alarm could be raised`);
-  }
+    at)) throw new Error(`talk ${t.id}: no alarm could be raised`);
+  if (!up) return;
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) throw new Error(got.message);
+  const told = got.record.toldUp ?? [];
+  const w = await store.replace(client, "alarm", { ...got.record,
+    toldUp: [...told, { to: "operations-manager",
+      handUp: told.length + 1, at }] }, got.version);
+  if (!w.ok) throw new Error(`talk ${t.id}: ${w.message}`);
 }
+
+/** Whether this wake took the matter to a manager higher than before. */
+const wentUp = (was: MarketingTalk, now: MarketingTalk) =>
+  was.ruler !== undefined && now.ruler !== was.ruler;
 
 /** For a channel whose own step asks its talks: the talk woken where it
  * is due, else as it is. The caller stores it before asking. */
@@ -50,7 +61,7 @@ export async function marketingTalkWoken(store: MarketingStore,
   if (!isDue(t, at)) return t;
   const { talk, who } = marketingTalkWake(t, at);
   if (who === undefined) return t;
-  await alarmed(store, client, talk, who, at);
+  await alarmed(store, client, talk, who, at, wentUp(t, talk));
   return talk;
 }
 
@@ -77,7 +88,7 @@ export async function marketingTalksWake(store: MarketingStore,
     // moved since it was read: the next pass reads it as it now is
     if (!w.ok) continue;
     try {
-      await alarmed(store, client, talk, who, at);
+      await alarmed(store, client, talk, who, at, wentUp(record, talk));
       await ask(client, talk, who);
       woken.push({ id: talk.id, who });
     } catch (e) {
