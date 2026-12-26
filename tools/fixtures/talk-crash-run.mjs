@@ -53,28 +53,6 @@ async function judge() {
     } });
 }
 
-const ORDER = { orderId: 'O-1', talks: [] };
-
-async function order() {
-  const { reviewTalk, composedTalk } = await import('../lib/picture-talk.mjs');
-  const file = at('order.json');
-  if (!fs.existsSync(file)) {
-    fs.writeFileSync(file, JSON.stringify(ORDER));
-    await reviewTalk({ file, step: 'hero', made: { role: 'graphic-designer' } },
-      { version: 'aaaa', ok: false, points: ['the hands are wrong'] });
-  }
-  const ask = async ({ task }) => {
-    const first = task.includes('You asked for changes');
-    paid(first ? 'confirm' : 'answer');
-    const settled = fs.readFileSync(at('calls.log'), 'utf8')
-      .includes('answer');
-    return { text: first ? JSON.stringify(verdict(settled))
-      : 'It is composed without it.' };
-  };
-  await composedTalk({ file, step: 'hero', made: { role: 'graphic-designer' },
-    jobNumber: 'INT-crash', deps: { ask, jobsRoot: DIR } });
-}
-
 const P = { buyer: { say: 'The owner of a UAE florist', source: 'test' },
   today: [{ say: 'Orders sit in a phone', source: 'test' }],
   cost: [{ say: 'A wedding date is missed', source: 'test' }],
@@ -156,5 +134,5 @@ async function open() {
   });
 }
 
-const KINDS = { record, judge, order, idea, loop, open };
+const KINDS = { record, judge, idea, loop, open };
 if (KIND) await KINDS[KIND]();

@@ -43,8 +43,6 @@ function world(t, verdict) {
     if (task.includes('"stands"')) {
       return JSON.stringify({ stands: w.stands !== false, words: 'Ruled.' });
     }
-    // the director takes the composition once it can be filed
-    if (w.composes) return '{"settled":true,"words":"The piece holds."}';
     return '{"settled":false,"words":"The light is flat."}';
   };
   w.deps = { jobsRoot: dir, loopCfg: { reviewHold: { held: false } },
@@ -106,23 +104,19 @@ test('held with one row; released and confirmed, it is signed', async (t) => {
   assert.equal(w.makes, 0);
 });
 
-/** Ruled against and confirmed by both, and the maker files nothing new. */
+/** Ruled against and confirmed by both, with no maker connected. */
 test('ruled against with nothing new: held with one row, back on release',
   async (t) => {
     const w = world(t, 'approved');
     w.stands = false;
     w.yes = true;
-    // the flow takes the record, but no composition comes of it
     w.flow = { main: async (args) => {
       const order = read(w.file);
       const rec = read(args[2]);
       if (rec.kind === 'sign-off') {
         w.signed.push(args);
         order.signed.push(rec.artifact);
-      } else {
-        order.records.push(w.composes ? rec
-          : { ...w.made, files: w.made.files });
-      }
+      } else order.records.push(rec);
       return fs.writeFileSync(w.file, JSON.stringify(order));
     } };
     await ruled(w, 'confirmed');
@@ -133,14 +127,19 @@ test('ruled against with nothing new: held with one row, back on release',
     for (let n = 0; n < 3; n += 1) assert.equal((await run()).ok, false);
     assert.equal(rows().length, 1, 'held with no row: nobody is told');
     assert.deepEqual(w.signed, []);
-    assert.equal(w.makes, 0);
-    // released, and the composition can now be filed: the step finishes
-    w.composes = true;
+    // the maker is connected and the row released: one new picture
+    w.deps.make = async () => {
+      w.makes += 1;
+      const png = path.join(path.dirname(w.file), 'b.png');
+      fs.writeFileSync(png, 'two');
+      return { records: [{ ...w.made, files: [png] }] };
+    };
     await releaseRow(w.file, 'J-1', { matter: rows()[0].matter,
-      words: 'Compose it now.', by: 'account-manager' },
+      words: 'Make it anew.', by: 'account-manager' },
     doorSeats(w.deps.ask));
+    await run();
     const done = await run();
     assert.equal(done.ok, true, JSON.stringify(done));
     assert.deepEqual(rows(), []);
-    assert.equal(w.makes, 0);
+    assert.equal(w.makes, 1);
   });

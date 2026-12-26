@@ -1,12 +1,7 @@
-// A ruling is never marked acted on without a trace of what happened, and
-// a ruling against a composed step stops it, run after run.
+// A ruling is never marked acted on without a trace of what happened.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { test } from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { composedTalk, reviewTalk } from './lib/picture-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
@@ -69,27 +64,3 @@ test('a run lost between the two asks has one ask left', async () => {
   await assert.rejects(settle(talks, spec({ rule })), /a person/);
   assert.equal(bought, 3);
 });
-
-test('a composed step ruled not to stand stops, and stops again',
-  async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
-    const file = path.join(dir, 'order.json');
-    fs.writeFileSync(file, '{"orderId":"O-1","talks":[]}');
-    const made = { role: 'graphic-designer' };
-    await reviewTalk({ file, step: 'hero', made },
-      { version: 'aaaa', ok: false, points: ['the hands are wrong'] });
-    const open = '{"settled":false,"words":"Still open."}';
-    const answer = (q) => {
-      if (q.task.startsWith('You asked for')) return open;
-      if (/"confirmed"/.test(`${q.system}${q.task}`)) {
-        return had('I have it.');
-      }
-      return /"stands"/.test(`${q.system}${q.task}`)
-        ? ruled('No composition.', false) : 'I hold to it.';
-    };
-    const ask = async (q) => ({ text: answer(q) });
-    const run = () => composedTalk({ file, step: 'hero', made,
-      jobNumber: 'INT-w', deps: { ask, jobsRoot: dir } });
-    await assert.rejects(run(), /ruled against the composition/);
-    await assert.rejects(run(), /ruled against the composition/);
-  });

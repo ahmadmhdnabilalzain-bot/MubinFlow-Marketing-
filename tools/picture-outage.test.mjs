@@ -39,7 +39,7 @@ const pass = (file, o, make) => afterChanges({ file, step: STEP,
   order: o, made: o.records.at(-1), review: REVIEW, flow,
   deps: { make }, sign: async () => { throw new Error('signed'); } });
 
-for (const rounds of [[1], [1, 2]]) {
+for (const rounds of [[1]]) {
   test(`round ${rounds.length}: an outage is neither a try nor a `
     + 'composition', async () => {
     for (const why of DOWN) {
@@ -50,24 +50,26 @@ for (const rounds of [[1], [1, 2]]) {
         assert.equal(r.code, 'not-connected', why);
         assert.match(r.message, /provider was out/);
         assert.deepEqual(read(file).remakeTried ?? [], []);
-        assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
       }
     }
   });
 }
 
-test('the third outage of one model counts it as tried', async () => {
-  const { file, o } = order([1, 2]);
-  const asked = [];
-  const make = async (a) => {
-    asked.push(a.model);
-    throw new Error(DOWN[0]);
-  };
+test('a free outage never spends the one new picture', async () => {
+  const { file, o } = order([1]);
+  const make = async () => { throw new Error(DOWN[0]); };
+  for (let n = 0; n < 5; n += 1) await pass(file, o, make);
+  assert.deepEqual(read(file).remakeTried ?? [], []);
+});
+
+test('the third try that may have been charged spends it', async () => {
+  const { file, o } = order([1]);
+  const make = async () => { throw new Error(DOWN[3]); };
   await pass(file, o, make);
   await pass(file, o, make);
-  assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
-  await pass(file, o, make).catch(() => {});
-  assert.deepEqual(read(file).modelsTried[STEP], [asked[0]]);
+  assert.deepEqual(read(file).remakeTried ?? [], []);
+  await pass(file, o, make);
+  assert.deepEqual(read(file).remakeTried, [STEP]);
 });
 
 test('a refused picture or a bad request is not an outage', () => {
@@ -79,7 +81,7 @@ test('a refused picture or a bad request is not an outage', () => {
 
 test('a paid picture not settled: no try counted, no other model asked',
   async () => {
-    for (const rounds of [[1], [1, 2]]) {
+    for (const rounds of [[1]]) {
       const { file, o } = order(rounds);
       let asked = 0;
       const r = await pass(file, o, async () => {
@@ -91,7 +93,6 @@ test('a paid picture not settled: no try counted, no other model asked',
       assert.match(r.message, /not settled/);
       assert.equal(asked, 1);
       assert.deepEqual(read(file).remakeTried ?? [], []);
-      assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
       assert.equal(read(file).outages, undefined);
     }
   });

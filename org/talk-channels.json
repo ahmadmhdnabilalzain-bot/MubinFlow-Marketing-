@@ -569,6 +569,8 @@
    "opener": "the creative director",
    "answerer": "the generation seat",
    "confirm": "the director confirms the remade version",
+   "rounds": 1,
+   "roundsWhy": "two paid pictures in all: the second no goes to the ruling",
    "sites": [
     "tools/lib/picture-judge.mjs",
     "tools/lib/make-preview.mjs",
@@ -1264,8 +1266,6 @@
     "tools/lib/order-consistency.mjs",
     "tools/lib/order-context.mjs",
     "tools/lib/past-seats.mjs",
-    "tools/lib/picture-again.mjs",
-    "tools/lib/picture-composed.mjs",
     "tools/lib/pool-ingest-audit.mjs",
     "tools/lib/pool-page.mjs",
     "tools/lib/pool-proof.mjs",

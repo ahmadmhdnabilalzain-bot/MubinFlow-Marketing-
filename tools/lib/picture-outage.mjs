@@ -13,6 +13,12 @@ const OUTAGE = new RegExp('HTTP (408|423|429|5\\d\\d)\\b|no answer came|'
 
 export const isOutage = (why) => OUTAGE.test(String(why?.message ?? why));
 
+/** True where the provider may have charged: only such an outage can count
+ * as the one new picture; a try that returned none and cost nothing never
+ * does, and is made again by the clock. */
+export const mayHaveBilled = (why) => /no answer came|charge not known/i
+  .test(String(why?.message ?? why));
+
 /** Notes one outage of `who` at `step` on the order; true while it is
  * still the provider's fault and no try is counted. */
 export function excused(file, step, who) {

@@ -18,6 +18,7 @@ import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
+import { TASTE_IS, TASTE_RULING } from './taste-class.mjs';
 import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -28,12 +29,7 @@ const NOBODY = 'This picture was asked with nobody and no part of a person '
   + 'in it.';
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
-// only a no of taste is the manager's to lift
-const TASTE = ' The judge refuses for a matter of taste only: you may let '
-  + 'the take stand.';
-const CLASS = 'In the same object give "taste": true only where your no is '
-  + 'a matter of taste; false where it is about anyone\'s age, consent, a '
-  + 'stock face, or a person or part of one in the picture.';
+const CLASS = `In the same object give "taste": ${TASTE_IS}`;
 const lookOf = (text) => {
   const v = verdictOf(text);
   return { believed: v.settled, words: v.words,
@@ -104,7 +100,7 @@ export function peopleTalks({ job, dir, ask }) {
     // the take as read in this run; after a restart its verdicts are all
     material: () => takes.get(id.split('#')[0]) ?? 'No take was read in '
       + 'this run: the talk holds the verdicts on it.',
-    ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
+    ...(refusal === 'taste' ? doorSeats(door, TASTE_RULING) : seats),
     // the class of the last no is kept on the talk's record
     ...(refusal && { work: () => ({ refusal }) }) });
   const how = (base) => 'no further take is bought; a person may release '
