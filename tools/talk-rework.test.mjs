@@ -138,3 +138,12 @@ test('opening note: the prompt writer, who uses it, is the one who takes it',
     assert.notEqual(WRITER, DIRECTOR);
     assert.match(s.asked[0], /wrote it again/);
   });
+
+test('a rework longer than a turn may hold is not filed and does not close',
+  async () => {
+    const long = `first screen ${'x'.repeat(100_001)}`;
+    const { got, asked } = await studies({ again: long });
+    assert.match(got.refusal?.message ?? '', /nothing is cut|not acted on/);
+    assert.equal(asked.length, 0);
+    assert.equal(got.record, undefined);
+  });
