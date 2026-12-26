@@ -49,8 +49,9 @@ async function rig(onTurn: (n: number, talk: string) => Move[]) {
     return t;
   };
   const told = async () => {
-    const l = await r.ports.notify.list(CLIENT, { kind: "operator" });
-    return l.ok ? l.items.filter((i) => i.refersTo.includes(talkId)) : [];
+    const l = await r.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject === `talk ${talkId}`);
+    return l.ok ? l.records.map((a) => a.record) : [];
   };
   return { r, walk, talk, task, told, turns: () => turns };
 }
@@ -79,9 +80,10 @@ describe("an opener whose run ends without closing its talk", () => {
       const told = await x.told();
       filed(`never closes: ${x.turns()} runs; talk ${t.state}; task `
         + `${(await x.task()).record.state}; told ${told.length} `
-        + `[${told[0]?.refersTo.slice(1).join(" ")}]`);
+        + `[${told[0]?.owner}]`);
       expect(told.length).toBe(1);
-      expect(told[0]!.refersTo).toContain(`${t.asker}-with-${t.to}`);
+      expect([told[0]!.owner, told[0]!.figures]).toEqual(["account-manager",
+        expect.stringContaining(`${t.asker} with ${t.to}`)]);
       expect(await marketingTalkHold(x.r.ports.store, CLIENT))
         .toContain(t.id);
     });
@@ -147,9 +149,9 @@ describe("a talk-task opener that ends without closing", () => {
     const l = await r.ports.store.list(CLIENT, "consult",
       (c) => c.asker === "copywriter" && c.to === "project-manager");
     const id = l.ok ? l.records[0]!.record.id : "";
-    const n = await r.ports.notify.list(CLIENT, { kind: "operator" });
-    const told = n.ok
-      ? n.items.filter((i) => i.refersTo.includes(id)) : [];
+    const n = await r.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject === `talk ${id}`);
+    const told = n.ok ? n.records : [];
     filed(`talk-task opener: ${turns} turns; told ${told.length}`);
     expect(turns).toBe(3);
     expect(told.length).toBe(1);

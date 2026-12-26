@@ -83,7 +83,10 @@ describe("open talk through the orchestrator", () => {
 describe("a run that ends without its answer", () => {
   it("shows the talk as stuck, by name, never lost", async () => {
     const r = await m2aRig({ script: (t) => {
-      if (t.artifact === "consult") return { calls: [] } as never;
+      // nor does the account manager consult from the alarm's own task
+      if (["consult", "escalation"].includes(t.artifact)) {
+        return { calls: [] } as never;
+      }
       return { calls: t.agent === "copywriter" ? [] : [run("consult",
         { to: "copywriter", question: "Warm?" })] } as never;
     } });

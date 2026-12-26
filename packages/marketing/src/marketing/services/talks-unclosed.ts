@@ -6,8 +6,14 @@
 import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
-import type { MarketingNotify, MarketingStoreOps } from "../ports";
+import type {
+  MarketingClock, MarketingStore, MarketingStoreOps,
+} from "../ports";
+import {
+  marketingTalkHeldAlarm, marketingTalkHeldSubject,
+} from "./talks-held";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
 export const MARKETING_TALK_UNCLOSED = "ended with a talk still open";
@@ -27,17 +33,21 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 
-/** A run's error text, marked with the talks it left owed. */
-export const marketingUnclosedMark = (ids: readonly string[],
-  why?: string) => `${MARKETING_TALK_UNCLOSED} `
-  + ids.join(" ") + (why ? `: ${why}` : "");
+/** One hold of a talk: once the account manager releases it, the
+ * seat's turns are counted anew. */
+const hold = (t: MarketingTalk) => `[${marketingTalkHeldSubject(t)}]`;
 
-/** The runs of the seat that left this talk owed. */
+/** A run's error text, marked with the talks it left owed. */
+export const marketingUnclosedMark = (talks: readonly MarketingTalk[],
+  why?: string) => `${MARKETING_TALK_UNCLOSED} `
+  + talks.map(hold).join(" ") + (why ? `: ${why}` : "");
+
+/** The runs of the seat that left this hold of the talk owed. */
 async function turnsUsed(ops: MarketingStoreOps, client: string,
-  agent: string, talk: string): Promise<number> {
+  agent: string, talk: MarketingTalk): Promise<number> {
   const l = await ops.list(client, "agent-run", (r) => r.agent === agent
     && r.errorData?.startsWith(MARKETING_TALK_UNCLOSED) === true
-    && r.errorData.includes(talk));
+    && r.errorData.includes(hold(talk)));
   return l.ok ? l.records.length : 0;
 }
 
@@ -48,26 +58,30 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
   const talks = await marketingTalksOwed(ops, task);
   const used: number[] = [];
   for (const c of talks) {
-    used.push(await turnsUsed(ops, task.client, task.agent, c.id));
+    used.push(await turnsUsed(ops, task.client, task.agent, c));
   }
   return { talks, begun: used.some((n) => n > 0),
     spent: used.length > 0
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
 
-/** Once the turns are used up, the team is told, once for each talk, by
- * the talk and the two who hold it. */
+/** Once the turns are used up the account manager is told, as of every
+ * held talk, by the talk and the two who hold it. */
 export async function marketingTellUnclosed(
-  p: { store: MarketingStoreOps; notify: MarketingNotify },
+  p: { store: MarketingStoreOps; clock: Pick<MarketingClock, "now"> },
   client: string, taskId: string): Promise<void> {
   const t = await p.store.get(client, "task", taskId);
   if (!t.ok) return;
   const owed = await marketingTalkTurns(p.store, t.record);
   if (!owed.spent) return;
+  const now = await p.clock.now();
+  if (!now.ok) throw new Error("no clock: a held talk was not told");
   for (const c of owed.talks) {
-    await p.notify.put(client, { to: { kind: "operator" },
-      kind: "operator-advice",
-      refersTo: [c.id, `${c.asker}-with-${c.to}`],
-      idempotencyKey: `talk-unclosed-${c.id}` });
+    const what = `${c.asker} with ${c.to}: ${t.record.agent} ended its `
+      + "turns with the talk still open";
+    if (!await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
+      what, now.instant)) {
+      throw new Error(`no alarm could be raised on talk ${c.id}`);
+    }
   }
 }

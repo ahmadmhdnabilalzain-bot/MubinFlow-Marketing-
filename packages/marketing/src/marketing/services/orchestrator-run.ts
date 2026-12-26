@@ -139,7 +139,7 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   }
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+    : await marketingTalksOwed(p.store, task);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0
