@@ -8,7 +8,6 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { keepJson, readKept } from './talks.mjs';
 import { barTalk } from './film-bar-talk.mjs';
-import { atHome } from './talk-home.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
   import.meta.url));
@@ -67,9 +66,8 @@ export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   const got = had ? was : await d.compareBar(out, lines);
   const record = { ledger: '5ar', film, asked,
     fromFilms: bar.fromFilms, aspects: got.aspects, talks: was.talks ?? [],
-    recut: was.recut ?? {} };
-  // the talk names its job, for the row a held one files
-  atHome(record.talks, { dir, job });
+    recut: was.recut ?? {},
+    ...(was.held && { held: true }), ...(was.fresh && { fresh: was.fresh }) };
   const save = () => keepJson(path.join(dir, name), record);
   save();
   const fault = () => barFault(record, out, bar);

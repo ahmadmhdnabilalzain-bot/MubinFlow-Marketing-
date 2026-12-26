@@ -55,3 +55,42 @@ test('film-bar: releasing the held row reopens its talk', async () => {
   await run(true).catch(() => {});
   assert.ok(asked > before, 'a released talk is taken up again');
 });
+
+test('film-bar: a release gives two fresh tries with the ruling whole',
+  async () => {
+    const at = order();
+    const given = [];
+    let n = 0;
+    const barSay = async (_role, step, task) => {
+      if (step === 'have') return had('I have it.');
+      if (step === 'rule') return ruled('Meet every line.', false);
+      given.push(String(task));
+      n += 1;
+      return JSON.stringify({ words: 'I change it.', captions: n % 2 === 0 });
+    };
+    let takes = 0;
+    const run = async () => {
+      fs.writeFileSync(at.out, `take ${takes += 1}`);
+      return comparedWithBar({ out: at.out, id: 'p1', job: 'J1', dir: at.dir,
+        d: { barSay, compareBar: async () => ({ aspects: lines(false) }) } });
+    };
+    /** Runs until the film is held again. */
+    const untilHeld = async () => {
+      for (let i = 0; i < 6; i += 1) {
+        try { await run(); } catch (e) { return e.message; }
+      }
+      return assert.fail('never held');
+    };
+    assert.match(await untilHeld(), /Film held/);
+    for (const release of [1, 2]) {
+      const [row] = openRows(at.file, 'J1');
+      await releaseRow(at.file, 'J1', { matter: row.matter,
+        words: 'Try again.', by: 'account-manager' });
+      given.length = 0;
+      assert.match(await untilHeld(), /Film held/);
+      const tries = given.filter((t) => t.includes('Meet every line.')
+        && t.includes('the manager ruled'));
+      assert.equal(tries.length, 2, `release ${release}: ${given.length}`);
+      assert.equal(openRows(at.file, 'J1').length, 1);
+    }
+  });
