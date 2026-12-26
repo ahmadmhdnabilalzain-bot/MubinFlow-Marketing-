@@ -11,7 +11,7 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { reviewFile, systemText } from '../media-review.mjs';
+import { modelOf, reviewFile, systemText } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -228,6 +228,5 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return holdPicture(ctx, talk, 'the picture is refused and no new one is '
       + 'left to buy');
   }
-  const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  return sign(made, { model, reviewFile: r.out });
+  return sign(made, { model: modelOf(r.text), reviewFile: r.out });
 }

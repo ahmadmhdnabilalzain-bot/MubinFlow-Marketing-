@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
+import { modelOf } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { makeLeft, makeSpent, remake } from './picture-remake.mjs';
 import { filePhoto, FREES, photoWaits, refusedMatter }
@@ -147,6 +148,5 @@ export async function byRuling({ file, step, made, r, talk, sign,
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);
   stampTalk(out, talk);
-  const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  return sign(made, { model, reviewFile: out });
+  return sign(made, { model: modelOf(r.text), reviewFile: out });
 }

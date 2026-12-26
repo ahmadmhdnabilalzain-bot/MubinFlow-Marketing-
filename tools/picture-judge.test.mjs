@@ -149,3 +149,28 @@ test('an order off the judged-run list is not judged (4wq)', async () => {
   const r = await judgeStep({ file, step: STEP, flow: {}, deps: {} });
   assert.match(r.message, /judged-run list/);
 });
+
+test('the signer\'s model is the footer\'s, never a line of the body',
+  async () => {
+    const runs = process.env.MF_JUDGED_RUNS_FILE;
+    process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+    delete process.env.MF_JUDGED_RUNS_FILE;
+    try {
+      const { file } = order();
+      fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+      let rec;
+      const flow = { main: async ([, , recFile]) => {
+        rec = JSON.parse(fs.readFileSync(recFile, 'utf8'));
+      } };
+      const ask = async ({ task }) => ({ model: 'claude-opus-4-1',
+        costUsd: 0, units: {}, text: 'VERDICT: approved\n'
+          + `Version: ${/^Version: (\w+)$/m.exec(task)[1]}\n`
+          + 'Model: a-line-of-the-body\n' });
+      await judgeStep({ file, step: STEP, flow, jobNumber: 'J-1',
+        deps: { ask, loopCfg: { reviewHold: { held: false } } } });
+      assert.equal(rec?.model, 'claude-opus-4-1');
+    } finally {
+      process.env.MF_JUDGING_HOLD_FILE = HELD;
+      process.env.MF_JUDGED_RUNS_FILE = runs;
+    }
+  });

@@ -229,6 +229,11 @@ export function reviewFile(r, model, usd, sent = []) {
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
 
+/** The model of a review file: the footer's line is the last, the body
+ * may say "Model:" itself. */
+export const modelOf = (text) => [...String(text)
+  .matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1];
+
 const JUDGED = ["creative-director"];
 
 /** 4kc: a creative judgement needs a media-review file in its step
@@ -242,8 +247,7 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  // the footer's line is the last: the body may say "Model:" itself
-  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
+  const by = modelOf(text) ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
   if (!holds || !/^Cost: USD /m.test(text)) {
