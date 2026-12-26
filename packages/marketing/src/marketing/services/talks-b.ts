@@ -19,12 +19,12 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingOneJob } from "./job-of";
-import { marketingKeyedId } from "./common";
 import {
   marketingFitTodo, marketingQuoted, marketingTaskId,
 } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingPointTalkId } from "./talk-ids";
+import { marketingFindDoc, marketingRunAt } from "./toolhost-moves";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
@@ -37,9 +37,8 @@ type Ctx = { tx: Tx; env: MarketingToolEnv; d: Doc; at: At;
   closes?: readonly MarketingPointClose[] };
 
 const failed = (why: string) => marketingRefuse("store-failed", why);
-const talkId = (c: Ctx, p: Point) => marketingKeyedId("talk",
-  c.env.run.client, c.d.envelope.artifact, c.d.key ?? "",
-  c.d.period ?? "", p.id, String(p.version));
+const talkId = (c: Ctx, p: Point) => marketingPointTalkId({
+  client: c.env.run.client, doc: c.d, point: p.id, version: p.version });
 const refOf = (d: Doc) => ({ artifact: d.envelope.artifact,
   version: d.envelope.version });
 
@@ -289,7 +288,8 @@ export async function marketingAnswerTalks(env: MarketingToolEnv,
   const answers = i.document.envelope.answers ?? [];
   if (answers.length === 0) return null;
   const before = await marketingFindDoc(tx, env.run.client, {
-    artifact: next.artifact, version: next.version - 1 }, env.run.step);
+    artifact: next.artifact, version: next.version - 1 },
+  marketingRunAt(env.run));
   const at = await atNow(env);
   if (!before || !at) return at ? null : failed("no clock");
   const c: Ctx = { tx: tx as Tx, env, d: before.record, at };

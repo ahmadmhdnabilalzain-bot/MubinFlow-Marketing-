@@ -63,19 +63,33 @@ export function marketingMajorOf(v: MarketingView, artifact: string):
 
 type Ref = { artifact: string; version: number };
 
+type At = { artifact: string; period?: string | undefined;
+  key?: string | undefined; jobNumber?: string | undefined };
+
+/** Where a run is: its step, and the order of its task. */
+export const marketingRunAt = (run: { step: At;
+  task: { jobNumber?: string | undefined } }): At =>
+  ({ ...run.step, jobNumber: run.task.jobNumber });
+
 /** The stored document a reference names. Where the same version is
- * held for more than one slot or period, the one this run's step is on. */
+ * held for more than one order, slot or period: the run's order's, then
+ * the one its step is on, then the one of its key and period. */
 export async function marketingFindDoc(ops: MarketingStoreOps,
-  client: string, ref: Ref, step: { artifact: string; period?: string;
-    key?: string }) {
+  client: string, ref: Ref, at: At) {
   const l = await ops.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && d.envelope.version === ref.version);
   if (!l.ok) return null;
-  const mine = l.records.filter((r) => step.artifact === ref.artifact
-    && r.record.key === step.key && r.record.period === step.period);
-  return (mine[0] ?? l.records.sort((a, b) => (b.record.period ?? "")
-    .localeCompare(a.record.period ?? ""))[0]) ?? null;
+  const ofOrder = (job: string | undefined) =>
+    l.records.filter((r) => r.record.jobNumber === job);
+  const near = [ofOrder(at.jobNumber), ofOrder(undefined)]
+    .find((g) => g.length > 0) ?? l.records;
+  const slot = (r: (typeof near)[number]) =>
+    r.record.key === at.key && r.record.period === at.period;
+  return near.find((r) => (at.artifact === ref.artifact
+    || at.key !== undefined) && slot(r))
+    ?? [...near].sort((a, b) => (b.record.period ?? "")
+      .localeCompare(a.record.period ?? ""))[0] ?? null;
 }
 
 // The host names the refusal of a sign-off the Arabic editor has not
@@ -100,7 +114,8 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
-    const got = await marketingFindDoc(tx, run.client, ref, run.step);
+    const got = await marketingFindDoc(tx, run.client, ref,
+      marketingRunAt(run));
     if (!got) return marketingRefuse("no-such-document",
       "no such document");
     const d = got.record;

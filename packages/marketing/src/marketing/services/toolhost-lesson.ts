@@ -17,7 +17,7 @@ import {
 } from "./lesson-match";
 import { marketingLessonKey } from "./lesson-store";
 import type { MarketingSignoffDecideInput } from "@payroll/contract";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingFindDoc, marketingRunAt } from "./toolhost-moves";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingToolEscalate } from "./toolhost-misc";
 import {
@@ -261,7 +261,7 @@ export async function marketingLessonOnSignoff(env: MarketingToolEnv,
   const row = marketingCatalogueEntry(i.ref.artifact as never);
   if (!lessons || !row || i.decision !== "pass") return;
   const got = await marketingFindDoc(env.ports.store, env.run.client,
-    i.ref, env.run.step);
+    i.ref, marketingRunAt(env.run));
   if (!got) return;
   const back = new Set((got.record.envelope.ledger ?? []).flatMap((p) =>
     p.ground === undefined ? [] : [p.ground]));
