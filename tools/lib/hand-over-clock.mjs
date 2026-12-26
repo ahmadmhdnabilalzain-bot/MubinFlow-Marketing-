@@ -38,7 +38,7 @@ export async function clockHandOvers(file, job, deps = {}) {
   }
   clearRows(file);
   for (const t of ruledOpen(file).filter(held)) {
-    fileHeld(file, { order: job, matter: t.id, seat: t.to,
+    fileHeld(file, { order: job, matter: t.id, talk: t.id, seat: t.to,
       why: `hand-over: ${t.to} has not met the ruling on talk ${t.id}: ${
         failedTries(t)}` });
   }

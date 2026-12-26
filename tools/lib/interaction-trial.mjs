@@ -13,7 +13,6 @@ import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn } from './talk-state.mjs';
@@ -25,7 +24,7 @@ import { raiseNow } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 import { keepJson, LATER, readKept, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
-import { rowGone } from './held-file.mjs';
+import { fileHeld, rowGone, rowOn } from './held-file.mjs';
 import { folderSha } from './build-folder.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
@@ -156,15 +155,9 @@ function holdFor(ctx, talk) {
     seat: 'web-developer', at: new Date().toISOString(),
     why: `${talk.id} is held: no further page is due and none met the `
       + 'ruling' });
-  const had = (o) => o.approvals?.some((r) => r.matter === row.matter
-    && r.why === row.why);
-  const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
-  if (!had(ctx.order)) add(ctx.order);
-  if (!ctx.file || !fs.existsSync(ctx.file)) return;
-  const filed = JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
-  if (had(filed)) return;
-  add(filed);
-  writeAtomic(ctx.file, `${JSON.stringify(filed, null, 2)}\n`);
+  // the trial's own reason: one row with the talk's, where one stands
+  rowOn(ctx.order, row);
+  if (ctx.file && fs.existsSync(ctx.file)) fileHeld(ctx.file, row);
 }
 
 /** The director's and the sides' calls of a ruling. */

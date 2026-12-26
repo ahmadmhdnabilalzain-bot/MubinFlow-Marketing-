@@ -7,13 +7,12 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { heldRow } from './held-row.mjs';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
-import { rowGone } from './held-file.mjs';
+import { rowGone, rowOn } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -60,11 +59,11 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
 function holdFor(a, talk) {
   if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
-    why: `${talk.id} is held until a new take meets the ruling` })];
+  const had = JSON.stringify(order.approvals);
+  rowOn(order, { order: a.job, matter: talk.id, talk: talk.id,
+    seat: a.maker,
+    why: `${talk.id} is held until a new take meets the ruling` });
+  if (JSON.stringify(order.approvals) === had) return;
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
