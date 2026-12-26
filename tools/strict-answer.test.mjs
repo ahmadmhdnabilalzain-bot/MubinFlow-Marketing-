@@ -122,3 +122,34 @@ test('a score is a number from 0 to 100', () => {
     assert.equal(scoreOf(no), undefined, String(no));
   }
 });
+
+test('a verdict nobody gave: beside, against, blind or blank', () => {
+  const yes = { settled: true, words: 'ok' };
+  const text = JSON.stringify(yes);
+  const said = [`I cannot see the post. Form: ${text}`,
+    `Example of the form: ${text} I cannot judge`, `${text} cannot judge`,
+    { ...yes, cannot_read: true }, { ...yes, unable: 'no file' },
+    { ...yes, status: 'unable' },
+    { ...yes, words: 'I cannot see any picture' },
+    { ...yes, words: 'what you accept, or what is still open' }];
+  assert.deepEqual(kinds(readSaid, said), all(said.length));
+  const none = [{ lost: [], wrong: [], passed: false },
+    { lost: [], wrong: [], verdict: 'changes-asked' },
+    { lost: ['a date'], wrong: [], passed: true }];
+  assert.deepEqual(kinds(lists, none), all(none.length));
+  assert.equal(lists({ lost: [], wrong: [], passed: true }).kind, 'passed');
+});
+
+test('nothing said is no words, as a row too', () => {
+  const none = ['N/A', 'none', 'Nothing was lost.', 'No issues found', '<br>',
+    '<br/>', '<p></p>', '<p> </p>', '&nbsp;', '&amp;nbsp;', '&lt;br&gt;',
+    '\u0640\u0640', '\u064e\u0651', 'لا يوجد'];
+  for (const no of none) {
+    assert.equal(saidWords(no), undefined, no);
+    assert.equal(lists({ lost: [no], wrong: [] }).kind, 'unreadable', no);
+  }
+  assert.equal(saidWords('<b>The price</b> is missing'),
+    '<b>The price</b> is missing');
+  assert.equal(saidWords('None of the prices show'),
+    'None of the prices show');
+});

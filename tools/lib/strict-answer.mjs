@@ -11,6 +11,19 @@ const LONE = /^[\W_]*(true|false|null|undefined|nan)[\W_]*$/i;
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;
 const ERROR = /^(errors?|error_?message|refusal|refused)$/i;
 const PIECE = ['piece', 'pieceId', 'piece_id'];
+const UNABLE = /^(cannot\w*|unable|unreadable|not_?judged|not_?read)$/i;
+/** Said where there is nothing to say: no words at all. */
+const NOTHING = new RegExp('^(n\\s*/?\\s*a|none|nil|nothing( (was )?(lost|'
+  + 'wrong|found|to report))?|no (faults?|issues?|problems?)( found)?|'
+  + '\u0644\u0627 \u0634\u064a\u0621|\u0644\u0627 \u064a\u0648\u062c\u062f)'
+  + '[\\s.!\u061f]*$', 'i');
+/** A prompt's own blank, sent back unfilled. */
+const BLANK_FORM = /^what you (accept|now do)\b.*\b(open|question)\W*$/i;
+/** Words that take a verdict back. */
+const BACK = /\b(no|not|cannot|can't|unable|never|failed|error|couldn't)\b/i;
+const BLIND = new RegExp('\\bI (cannot|can\'t|could not|couldn\'t|am unable'
+  + ' to|was unable to|was not able to) (see|open|read|view|access|judge|'
+  + 'load)\\b', 'i');
 /** The keys under which a row given as an object holds its words. */
 const WORDED = ['text', 'why', 'fault', 'reason'];
 
@@ -18,12 +31,23 @@ function parsed(text) {
   try { return JSON.parse(text); } catch { return undefined; }
 }
 
+/** What a reader would see of `s`: markup and Arabic marks alone say
+ * nothing. */
+const shown = (s) => s.replace(/&(amp;)+/gi, '&').replace(/&lt;/gi, '<')
+  .replace(/&gt;/gi, '>').replace(/<\/?[a-z!][^<>]*>/gi, ' ')
+  .replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, ' ')
+  .replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, '').trim();
+
 /** `v` trimmed where it is words: a letter or digit, and no bare JSON or
  * lone true, false or null. Else undefined. */
 export function saidWords(v) {
-  if (!worded(v)) return undefined;
+  if (typeof v !== 'string') return undefined;
   const bare = v.trim().replace(FENCE, '').trim();
   if (LONE.test(bare) || typeof parsed(bare) === 'object') return undefined;
+  const text = shown(bare);
+  if (!worded(text) || NOTHING.test(text) || BLANK_FORM.test(text)) {
+    return undefined;
+  }
   return v.trim();
 }
 
@@ -64,10 +88,11 @@ function twice(text) {
 /** What stands outside the object, without fences and one [tag]. */
 const outside = (s) => s.replace(/```[a-z]*/gi, ' ').trim()
   .replace(/^\[[^\]{}]*\]/, '').trim();
-const short = (s) => /^[\p{L}\p{N}'\u2019 .:!-]*$/u.test(s)
+const short = (s) => /^[\p{L}\p{N}'\u2019 .:!-]*$/u.test(s) && !BACK.test(s)
   && s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 3;
 /** One lead-in that ends with a colon right before the object. */
-const leadIn = (s) => /^[^.!?\n{}[\]]*:$/.test(s);
+const leadIn = (s) => /^[^.!?\n{}[\]]*:$/.test(s) && !BACK.test(s)
+  && !/\b(example|form|template)\b/i.test(s);
 
 /** The one object in an answer's text. Beside it only a fence, one [tag],
  * up to three words or a lead-in: any other sentence may take the verdict
@@ -94,8 +119,9 @@ const says = (v) => !(v === null || v === undefined || v === false
 /** The field by which an object declares that it failed. */
 const failure = (o) => Object.entries(o).find(([k, v]) =>
   (ERROR.test(k) && says(v))
-  || (/^failed$/i.test(k) && (v === true || v === 'true'))
-  || (/^status$/i.test(k) && /^(error|failed)$/i.test(String(v))))?.[0];
+  || ((/^failed$/i.test(k) || UNABLE.test(k)) && says(v))
+  || (/^status$/i.test(k)
+    && /^(error|failed|unable|cannot\w*|unreadable)$/i.test(String(v))))?.[0];
 
 /** A declared failure at the top or one level down. */
 const declared = (value) => failure(value) ?? Object.values(value)
@@ -153,6 +179,19 @@ function strictly(read) {
 const verdictBy = (lists) => (Object.values(lists)
   .some((l) => l.length) ? 'faults' : 'passed');
 
+/** Whether the answer says beside its lists the opposite of them. */
+function against(value, kind) {
+  const flags = ['passed', 'pass', 'ok', 'approved'].map((k) => value[k]);
+  const no = flags.includes(false) || flags.includes('false')
+    || /^(changes|fail|reject|no\b|differs|not\b)/i.test(value.verdict ?? '');
+  const yes = flags.includes(true);
+  return kind === 'passed' ? no : yes;
+}
+
+/** `got`, unless the answer contradicts it. */
+const agreed = (got) => (against(got.value, got.kind)
+  ? unreadable('it says both a pass and a fault') : got);
+
 /** `{"<key>": {"<id>": [faults]}}`, every id of `ids` answered once and no
  * other; an empty list passes it on purpose.
  * -> { kind, faults: { id: [words] }, value } or unreadable. */
@@ -169,7 +208,7 @@ export function readFaultsById(answer, ids, { key = 'faults', row,
       if (!Object.hasOwn(by, id)) throw new Error(`"${id}" is not answered`);
       return [id, rowsOf(by[id], id, row)];
     }));
-    return { kind: verdictBy(faults), faults, value: got.value };
+    return agreed({ kind: verdictBy(faults), faults, value: got.value });
   });
 }
 
@@ -182,7 +221,7 @@ export function readFaultLists(answer, names, { rows = {}, piece } = {}) {
   return strictly(() => {
     const lists = Object.fromEntries(names.map((n) => [n,
       rowsOf(got.value[n], `"${n}"`, rows[n])]));
-    return { kind: verdictBy(lists), lists, value: got.value };
+    return agreed({ kind: verdictBy(lists), lists, value: got.value });
   });
 }
 
@@ -197,5 +236,9 @@ export function readSaid(answer, { key = 'settled', piece } = {}) {
   }
   const words = saidWords(got.value.words);
   if (words === undefined) return unreadable('"words" says nothing');
+  // a yes from a seat that says it saw nothing is no verdict
+  if (flag && BLIND.test(words)) {
+    return unreadable('"words" says it could not judge');
+  }
   return { kind: flag ? 'passed' : 'no', words, value: got.value };
 }
