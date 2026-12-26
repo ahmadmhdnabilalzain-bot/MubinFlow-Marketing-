@@ -31,7 +31,8 @@ function tellDaily(file, talk) {
 export function keptRefused(talk, { file, dir, job } = {},
   said = talk?.stands === true) {
   // the one shared question (lift-ask.mjs) found two marks on the talk
-  if (!said || talk.state !== 'confirmed' || talk.lifted === true) {
+  if (!said || talk.state !== 'confirmed' || talk.lifted === true
+    || talk.lifted === 'own') {
     return false;
   }
   const row = { order: job, matter: talk.id, seat: talk.to,

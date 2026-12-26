@@ -27,7 +27,7 @@ import { changeRows, openRows } from './held-rows.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
-import { unlifted, unsettled } from './talk-state.mjs';
+import { unasked, unlifted, unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
 
 const later = async () => LATER;
@@ -88,7 +88,7 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-const stays = (t) => (held(t) || unlifted(t)
+const stays = (t) => (held(t) || unlifted(t) || unasked(t)
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);
 
@@ -197,7 +197,8 @@ export async function unfinished(o) {
   // the rows follow the talks: one for each that holds, none for the rest
   for (const t of mine()) {
     const why = taken.has(t.id) ? stays(t)
-      : (held(t) || unlifted(t) ? talkProblems([t])[0] : undefined);
+      : (held(t) || unlifted(t) || unasked(t)
+        ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
       rows.drop(key(t.id), t.id);
       continue;

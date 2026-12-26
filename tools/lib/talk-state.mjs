@@ -9,17 +9,23 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
  * whatever road asks. */
 export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
 
+/** Ruled "stands" and not yet looked at: filed before lifting was asked,
+ * or its seats not reached. Asked at its next run; it passes nothing
+ * meanwhile. */
+export const unasked = (t) => t.state === 'confirmed' && t.stands === true
+  && t.ruler !== undefined && t.lifted === undefined;
+
 /** May the work go on? Only on a talk both sides confirmed, whose ruling
  * does not say no; a "no" since met with new work says it no longer. */
 export const goesOn = (t) => t.state === 'confirmed' && !waits(t)
-  && !unlifted(t)
+  && !unlifted(t) && !unasked(t)
   && !(t.stands === false && t.stopped);
 
 
 /** Still this matter's talk: not confirmed, or ruled and not acted on.
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t)
-  || unlifted(t);
+  || unlifted(t) || unasked(t);
 
 /** True where a talk of `talks` went to a manager and is still unsettled:
  * nothing is filed or counted on the matter it was about. */

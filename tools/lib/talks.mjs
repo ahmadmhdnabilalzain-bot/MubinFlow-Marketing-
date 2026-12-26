@@ -35,7 +35,7 @@ import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { ruledText, unlifted, unsettled, waits }
+import { ruledText, unasked, unlifted, unsettled, waits }
   from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -71,9 +71,8 @@ export const FULL = 'Give everything the other needs to do the work: each '
 export { unsettled };
 
 const heldBy = (t) => {
-  if (unlifted(t)) {
-    return 'ruled "stands", not lifted';
-  }
+  if (unlifted(t)) return 'ruled "stands", not lifted';
+  if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
       .text})` : '';
@@ -366,6 +365,12 @@ function told(t, { nextRun }) {
  * `liftsOn` the ruling that lifts, where "does not stand" is the one. */
 async function liftOn(talks, i, spec, fresh) {
   const t = talks[i];
+  // where a "stands" is not what lifts, the talk says it was seen
+  if (unasked(t) && (spec.lift === 'own' || spec.liftsOn === false)) {
+    talks[i] = { ...t, lifted: 'own' };
+    await kept(talks, i, spec);
+    return;
+  }
   if (spec.lift === 'own' || t.state !== 'confirmed'
     || t.stands !== (spec.liftsOn ?? true)
     || (t.lifted !== undefined && !t.liftWaits)) return;
