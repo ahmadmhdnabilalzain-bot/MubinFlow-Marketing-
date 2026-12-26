@@ -27,7 +27,7 @@ const routes = (dir) => fs.readdirSync(dir, { withFileTypes: true })
     : e.name === 'route.ts' ? [path.join(dir, e.name)] : []));
 const SENDS = /new (Next)?Response\(|commerceDoor/;
 const GATED = new RegExp(
-  "\\b(release|conceptImage|copyOfRef|zipOf|mayGoClean)\\(");
+  "\\b(release|conceptImage|handOut|zipOf|mayGoClean)\\(");
 // read for a road that gates below its route file
 export const conceptsGated = () => /await release\(/.test(fs.readFileSync(
   path.join(ROOT, 'apps/web/src/server/data/mine-concepts.ts'), 'utf8'));

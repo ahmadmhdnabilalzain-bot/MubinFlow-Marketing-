@@ -14,6 +14,8 @@ import { Refusal } from "../../../../components/refusal";
 import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { kit } from "../../../../server/host";
+import { postHeld } from "../../../../server/made-work";
+import { handOut } from "../../../../server/release-ref";
 import { requireClientPerson } from "../../../../server/seat";
 
 const SIZES = [1080, 1440];
@@ -27,7 +29,12 @@ async function storeOf(): Promise<OrderStore> {
     hasJob: async (c, j) => (await k.ports.store.get(c, "job", j)).ok,
     postMedia: async (c) => {
       const l = await k.ports.store.list(c, "post");
-      return l.ok ? l.records.map((r) => r.record.media) : [];
+      if (!l.ok) return [];
+      // an unpaid order's pictures are not on the list at all (5dw)
+      const held = await Promise.all(l.records.map((r) =>
+        postHeld(k.ports.store, c, r.record)));
+      return l.records.filter((_, i) => !held[i])
+        .map((r) => r.record.media);
     } };
 }
 
@@ -40,12 +47,17 @@ async function scratch<T>(use: (dir: string) => Promise<T>): Promise<T> {
 }
 
 async function sourceOf(client: string, ref: string) {
+  // the client gets here what a download would give: marked until
+  // approved and paid
   const k = await kit();
-  const g = await k.ports.files.read(client, ref);
-  if (!g.ok) throw new Error("the picture could not be read");
+  const h = await handOut("client", client, ref);
+  const g = h === "clean" ? await k.ports.files.read(client, ref)
+    : h ? { ok: true as const, bytes: h.bytes } : undefined;
+  if (!g?.ok) throw new Error("the picture could not be read");
   return scratch(async (dir) => {
     const file = path.join(dir,
-      "source." + (ref.split(".").pop() ?? "png"));
+      "source." + (h && h !== "clean" ? h.type.split("/")[1]
+        : ref.split(".").pop() ?? "png"));
     fs.writeFileSync(file, g.bytes);
     return readPicture(file, 2048);
   });

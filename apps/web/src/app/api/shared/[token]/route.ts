@@ -3,8 +3,7 @@
 import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
 import { sizeOfFile, streamFile } from "../../../../server/files";
-import { releaseFacts, releaseTool }
-  from "../../../../server/release-load";
+import { handOut } from "../../../../server/release-ref";
 import { kit } from "../../../../server/host";
 
 const gone = () => new NextResponse("not found", { status: 404 });
@@ -19,10 +18,7 @@ export async function GET(_req: Request,
   // a shared link is how publishing fetches (4kv): an outside service
   // gets the original once cleared, and otherwise nothing, never a
   // marked copy that it would then post
-  const facts = await (await releaseFacts()).refFacts(
-    (await kit()).ports.store, at.client, at.ref);
-  if (facts !== "own"
-    && !(await releaseTool()).mayGoClean(facts)) return gone();
+  if (await handOut("client", at.client, at.ref) !== "clean") return gone();
   const f = await streamFile(at.client, at.ref);
   if (!f) return gone();
   return new NextResponse(Readable.toWeb(Readable.from(f.stream)) as
