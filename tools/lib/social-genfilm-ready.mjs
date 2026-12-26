@@ -40,7 +40,7 @@ export async function speakerOf({ film, id, dir, d, list }) {
   // where a sheet is on file the person is that picture: no portrait
   const made = castPicture(list, dir, 0);
   const p = made ?? await d.portrait({ look: film.speaker.look,
-    shape: shapeOfFilm(film) });
+    shape: shapeOfFilm(film), piece: `${id} speaker` });
   const file = at(dir, `${id}-speaker.png`);
   fs.writeFileSync(file, p.bytes);
   // before the voice is made or bound: a picture that is not one face

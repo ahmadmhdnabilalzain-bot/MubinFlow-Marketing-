@@ -12,10 +12,6 @@ import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
-import { fileHeldIn, rowGoneIn } from './held-file.mjs';
-import { superseded } from './talk-superseded.mjs';
-import { printOf, versionOf } from './talk-piece.mjs';
-import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
@@ -62,6 +58,17 @@ export const NO_OPEN_ASK = [
     why: 'a stranger who knows nothing of the work' },
 ];
 
+const print = (text) => crypto.createHash('sha256').update(text)
+  .digest('hex').slice(0, 10);
+
+/** What a call is about: the piece being made, else the request itself.
+ * Two pieces of one step never take up each other's talk. */
+function aboutOf(o) {
+  const piece = actionContext().pieceId;
+  return print(piece ? `piece:${piece}` : JSON.stringify([o.task,
+    (o.files ?? []).map((f) => [f.name, String(f.bytes ?? '')])]));
+}
+
 /** Who is calling and where its talks are kept; null: no open talk. */
 function seatOf(o) {
   const c = usageContext();
@@ -73,7 +80,7 @@ function seatOf(o) {
   let id;
   try { id = agentOf(c.role); } catch { return null; }
   const name = `${c.step}--${id}`.replace(/[^\w.-]+/g, '_');
-  return { id, job: c.job, step: c.step,
+  return { id, job: c.job, step: c.step, about: aboutOf(o),
     client: /^C-\d{4}/.exec(c.job)?.[0] ?? 'us',
     file: path.join(dir, 'talks', `${name}.json`) };
 }
@@ -81,11 +88,8 @@ function seatOf(o) {
 const load = (file) => readKept(file, []);
 
 function keep(t, talk) {
-  const was = load(t.seat.file);
-  // the run holding the talk does not know another found it unclear
-  const unclear = was.some((x) => x.id === talk.id && x.unclear);
-  keepJson(t.seat.file, [...was.filter((x) => x.id !== talk.id),
-    unclear && talk.unclear === undefined ? { ...talk, unclear } : talk]);
+  const all = load(t.seat.file).filter((x) => x.id !== talk.id);
+  keepJson(t.seat.file, [...all, talk]);
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -194,47 +198,38 @@ async function run(t, talk) {
   try {
     await settle(list, { ...spec(t, talk, list), save });
     cleared(list[0]);
-    // a "which piece" row on this talk goes when the talk ends
-    if (list[0].state === 'confirmed') rowGoneIn(jobOf(t), talk.id);
   } finally { running.delete(key); }
   return t.next;
 }
 
-/** A talk's piece is named from what every call carries: job, step and
- * channel; a caller with more than one piece under them adds its
- * pieceId. Never from the task's words. */
-const nameOf = (t) => printOf([t.seat.job, t.seat.step, t.o.channel,
-  actionContext().pieceId ?? ''].join('/'));
-
-/** Other work under one name, with no pieceId to tell them apart: nothing
- * is guessed, that talk is held with its row and the run goes on with its
- * own work. A test run throws, so that the walk finds the caller. */
-function whichPiece(t, talk) {
-  const why = `which piece is this? ${t.seat.step} on ${t.o.channel} came `
-    + `with other work while talk ${talk.id} is open: its caller names no `
-    + 'pieceId';
-  // the row's release ends the talk (talk-release)
-  keep(t, { ...talk, unclear: true });
-  fileHeldIn(path.dirname(path.dirname(t.seat.file)), heldRow({
-    order: t.seat.job, matter: talk.id, seat: 'operations-manager', why,
-    at: new Date().toISOString() }));
-  if (process.env.NODE_TEST_CONTEXT) throw new Error(`open talk: ${why}`);
+/** The talk's identity: order, step, seat, colleague, what it is about
+ * and the question, so a run that asks it again finds it. A closed one of
+ * that identity is history: the next takes the number after it. */
+function identity(t, ask, question) {
+  const base = `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}@${
+    t.seat.about}#${print(question)}`;
+  const all = load(t.seat.file);
+  for (let n = 1; ; n += 1) {
+    const id = n === 1 ? base : `${base}~${n}`;
+    const had = all.find((x) => x.id === id);
+    if (!had || unsettled(had)) return { id, had };
+  }
 }
 
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
+  const question = whole(ask.question.trim(), t.seat.id);
+  const { id, had } = identity(t, ask, question);
+  if (had) return run(t, had);
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${nameOf(t)
-    }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
-    to: ask.to, question: whole(ask.question.trim(), t.seat.id),
+    id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
-  const named = { ...talk, content: versionOf(t.o) };
-  keep(t, named);
+  keep(t, talk);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
       + `call, USD ${t.spent.toFixed(4)} spent in it so far`);
   }
-  return run(t, named);
+  return run(t, talk);
 }
 
 /** Why a question cannot be put; null when it can. */
@@ -245,36 +240,19 @@ function refusal(t, ask) {
     && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
-  // no new ask is paid while this version's talk with them is open
-  if (openOn(t).some((x) => x.to === ask.to
-    && x.content === versionOf(t.o))) {
-    return `your talk with ${ask.to} on this work is still open`;
-  }
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
-
-/** The talks on this piece not yet confirmed. */
-const openOn = (t) => load(t.seat.file).filter((x) => unsettled(x)
-  && x.id.includes(`#${nameOf(t)}-`));
-
-/** Talks on this piece that a run left open are taken up before anything
- * else. A later run with other work is a new version of the piece: the old
- * talk ends as replaced. Other work while the talk is still running is two
- * pieces under one name. */
+/** Talks this seat opened on this piece or request and never confirmed
+ * (a lost run) are taken up before anything else. */
 async function takeUp(t) {
   let r = null;
-  for (const x of openOn(t)) {
-    const other = x.content !== versionOf(t.o);
-    if (running.has(`${t.seat.file}#${x.id}`)) {
-      if (other && !actionContext().pieceId) whichPiece(t, x);
-      continue;
+  for (const x of load(t.seat.file)) {
+    if (x.id.includes(`@${t.seat.about}#`) && unsettled(x)
+      && !running.has(`${t.seat.file}#${x.id}`)) {
+      r = await run(t, x);
     }
-    if (other) keep(t, superseded(x, 'a new version of this piece'));
-    else r = await run(t, x);
-    if (other) rowGoneIn(jobOf(t), x.id);
   }
   return r;
 }

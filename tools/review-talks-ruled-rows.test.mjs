@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { FORM } from './lib/talk-say.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
 import { takeEdit } from './lib/concept-edit-talk.mjs';
 
@@ -19,7 +20,7 @@ function ruledOrder() {
   const picture = { artifact: 'hero', role: 'graphic-designer',
     kind: 'make', round: 1, files: [path.join(dir, 'p.png')] };
   fs.writeFileSync(picture.files[0], 'p');
-  fs.writeFileSync(file, JSON.stringify({ orderId: 'O-1', talks: [],
+  fs.writeFileSync(file, JSON.stringify({ orderId: 'O-1', talks: jobTalks(),
     records: [picture] }));
   const ask = async ({ task }) => {
     if (task.startsWith(TALK_FORM.rule)) return { text: ruled(ORDER, false) };
@@ -66,7 +67,7 @@ test('concept edit: a ruling buys one edit, told the ruling', async () => {
     return '{"settled":false,"words":"Put it back."}';
   };
   const got = await takeEdit('J', before, [{ id: 'a', headline: 'two' }],
-    { talks: [] }, { say, redo: async (list) => {
+    { talks: jobTalks() }, { say, redo: async (list) => {
       n += 1;
       if (isRuled) told.push(...list);
       return [{ id: 'a', headline: `try ${n}` }];
@@ -89,7 +90,7 @@ test('concept edit: a rework that changes nothing gives the five back',
       }
       return JSON.stringify({ settled: isRuled, words: 'As I read it.' });
     };
-    const file = { talks: [] };
+    const file = { talks: jobTalks() };
     const got = await takeEdit('J', before, after, file, { say,
       redo: async () => after });
     assert.deepEqual(got, before);

@@ -32,7 +32,6 @@ import { fileGone, makeLeft, remake, roundOf }
   from './picture-remake.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
-import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talkId,
   talksOf } from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
@@ -70,7 +69,7 @@ export function versionOf(made) {
 export async function signStep({ file, step, flow }, made,
   { model, reviewFile: review }) {
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
+  writeAtomic(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }) }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
@@ -120,7 +119,6 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
-  `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
   FINDINGS_NOTE,
 ].join('\n');
 
@@ -266,7 +264,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     : await recordOfReview(r, order, step, { file, jobNumber, deps });
   const points = record ? [record.answer] : [];
   let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points, taste: tasteOf(r.text) });
+    { ...r, ok, points,
+      hard: cannotLift(readRecord(r.out)?.findings) !== '' });
   stampTalk(r.out, talk);
   // gone while it was reviewed: held before anything is bought or signed
   const since = gone();
@@ -284,7 +283,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version) && !(talk.stands !== false
-      && cannotLift(readRecord(r.out)?.findings))) return byRuling(ctx);
+      && cannotLift(readRecord(r.out)?.findings))) {
+    return byRuling(ctx);
+  }
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

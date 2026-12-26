@@ -15,6 +15,7 @@ import { fileHeld } from './held-file.mjs';
 import { changedSince } from './work-print.mjs';
 import { openCall } from './paid-job.mjs';
 import { excused, isOutage, mayHaveBilled } from './picture-outage.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
   r.artifact === step && r.kind === 'make');
@@ -39,7 +40,7 @@ export async function fileRemade(file, step, rec, flow, round = 2) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
   try {
     const recFile = path.join(dir, 'record.json');
-    fs.writeFileSync(recFile, JSON.stringify({ ...rec, round,
+    writeAtomic(recFile, JSON.stringify({ ...rec, round,
       returns: round - 1 }));
     const why = await refusedBy(flow, ['step', file, recFile]);
     if (roundOf(readOrder(file), step) === round) return null;

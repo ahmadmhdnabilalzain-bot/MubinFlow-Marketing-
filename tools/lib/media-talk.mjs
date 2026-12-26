@@ -18,7 +18,9 @@ import { accepted, returnedPrint, WITHDRAW_NOTE }
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 
+export { keepJudgement, keptJudgement } from './media-judged.mjs';
 export { alreadyConfirmed, noNewTake } from './media-take.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
@@ -75,7 +77,7 @@ const owedWith = async (talk, a, say, file, review) => (owed(talk)
 export function stampTalk(file, talk) {
   const text = fs.readFileSync(file, 'utf8')
     .replace(/Talk: \S+ \S+\s*$/, '');
-  fs.writeFileSync(file, text + talkLine(talk));
+  writeAtomic(file, text + talkLine(talk));
 }
 
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
@@ -84,6 +86,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   let base;
   const file = talksFile(a);
   const { talks, save } = pieceStore(file, () => base);
+  // a held talk files its row on the order the command names, for its job
+  atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
   const own = ownOf(a);
   // the print of the bytes the judges are shown, taken before any ask
   const shown = a.shown ?? takeOf(a.media);

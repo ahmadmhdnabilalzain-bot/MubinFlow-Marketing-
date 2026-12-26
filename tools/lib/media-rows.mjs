@@ -4,8 +4,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { withFile } from './file-lock.mjs';
 import { byCommand, commandNow, handInWhy } from './hand-in.mjs';
-import { rowGone } from './held-file.mjs';
-import { heldRow } from './held-row.mjs';
+import { rowGone, rowOn } from './held-file.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { ruledText } from './talk-state.mjs';
 import { readKept } from './talks.mjs';
@@ -21,12 +20,11 @@ export function fileRow(a, matter, why, clock) {
   if (!a.order || !fs.existsSync(a.order)) return;
   withFile(a.order, () => {
     const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-    const rows = order.approvals ?? [];
-    const mine = (r) => r.kind === 'held' && r.matter === matter;
-    const row = heldRow({ order: a.job, matter, seat: a.maker,
-      at: new Date().toISOString(), why, clock });
-    if (rows.some((r) => mine(r) && r.why === row.why)) return;
-    order.approvals = [...rows.filter((r) => !mine(r)), row];
+    const had = JSON.stringify(order.approvals);
+    // one row for the talk, its words what is true now (held-join)
+    rowOn(order, { order: a.job, matter, talk: matter, seat: a.maker, why,
+      clock });
+    if (JSON.stringify(order.approvals) === had) return;
     writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
   });
 }

@@ -13,7 +13,6 @@ import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn, ruledText } from './talk-state.mjs';
@@ -23,9 +22,10 @@ import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 import { keepJson, LATER, readKept, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
-import { rowGone } from './held-file.mjs';
+import { fileHeld, rowGone, rowOn } from './held-file.mjs';
 import { folderSha } from './build-folder.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
@@ -148,26 +148,22 @@ const waits = (t, file) => `interaction: the ruling stops the trial until `
   t, fs.existsSync(file) ? { text: 'The page.', files: [file] }
     : undefined)}`;
 
-/** No further page is due and none met the ruling: the held row, on the
- * order and its file, for the Account Manager. */
+/** No further page is due and none met the ruling: the trial's own row, on
+ * the order and its file. An unconfirmed ruling's row is the door's. */
 function holdFor(ctx, talk) {
   if (goesOn(talk)) {
     rowGone(ctx.file, talk.id.split('#')[0], ctx.order);
     return;
   }
-  // still in its rounds: nothing to hold yet
-  if (!wasRuled(talk)) return;
-  if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
+  // still in its rounds, or not confirmed: nothing of the trial's own
+  if (!wasRuled(talk) || talk.state !== 'confirmed') return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
-    seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
-      + `held: ${talk.state === 'confirmed' ? 'no further page is due and none '
-        + 'met the ruling' : 'both sides have not confirmed the ruling'}` });
-  const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
-  add(ctx.order);
-  if (!ctx.file || !fs.existsSync(ctx.file)) return;
-  const filed = JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
-  add(filed);
-  writeAtomic(ctx.file, `${JSON.stringify(filed, null, 2)}\n`);
+    seat: 'web-developer', at: new Date().toISOString(),
+    why: `${talk.id} is held: no further page is due and none met the `
+      + 'ruling' });
+  // the trial's own reason: one row with the talk's, where one stands
+  rowOn(ctx.order, row);
+  if (ctx.file && fs.existsSync(ctx.file)) fileHeld(ctx.file, row);
 }
 
 /** The director's and the sides' calls of a ruling. */
@@ -195,6 +191,8 @@ export function trialOf(ctx, deps, plan) {
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     const { talks, save } = kept;
+    atHome(talks, ctx.file ? { file: ctx.file, job: ctx.jobNumber }
+      : { on: ctx.order, job: ctx.jobNumber });
     const before = latestTalk(talks, base);
     let faults = [];
     const look1 = async () => {
@@ -218,7 +216,8 @@ export function trialOf(ctx, deps, plan) {
         material: () => fileWork(`${HANDED} The plan: ${
           JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
-          act: newPage(dir, file, async () => JSON.stringify(await look1())) },
+          act: newPage(dir, file, async () => JSON.stringify(await look1())),
+          nextRun: true },
         save });
       if (ruledStop(talk) && talk.acted) {
         holdFor(ctx, talk);
@@ -230,9 +229,8 @@ export function trialOf(ctx, deps, plan) {
       return [e.message];
     }
     if (ruledStop(talk)) {
-      const no = held(talk);
-      if (no) holdFor(ctx, talk);
-      return (judged = [no ? TEAM : waits(talk, file)]);
+      // a held talk has the door's row
+      return (judged = [held(talk) ? TEAM : waits(talk, file)]);
     }
     holdFor(ctx, talk);
     judged = talk.state === 'confirmed' ? []

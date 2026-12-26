@@ -40,7 +40,9 @@ async function run(real, takes,
   for (take = from; take <= takes; take += 1) {
     // the next take is made from what the last reading handed back
     fs.writeFileSync(file, `take ${take}${makes(said)}`);
-    said.push(await shotsLookMade([{ id: 's1', file, seconds: 5 }], d));
+    // the film road names each shot's talk before the look
+    said.push(await shotsLookMade([{ id: 's1', file, seconds: 5,
+      talk: 'film s1' }], d));
   }
   return { talk: storeOf(dir).talks[0], said,
     open: d.talk.problems(['film s1']) };

@@ -33,12 +33,13 @@ export default async function probe() {
     words: passed ? 'Clear now.' : 'Still crowded.',
     // a new version comes with its maker's words, as the floor sends it
     mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
-  for (let n = 1; n <= 4; n += 1) third = await judge(n);
-  await step(() => third, (t) => talkProblems([t]).join('; '),
-    () => judge(4, true));
+  // the rounds run inside the step: a run stopped in one is run again
+  await step(async () => {
+    for (let n = 1; n <= 4; n += 1) third = await judge(n);
+    return third;
+  }, (t) => talkProblems([t]).join('; '), () => judge(4, true));
   // This road asks the maker to say what it changes (talk-take.mjs) and
   // never for the work: no new piece exists for the judge to pass
   if (walking()) return { third: await judge(6) };
-  await judge(5);
   return { third };
 }

@@ -123,6 +123,7 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
   const base = baselineFor(ctx, had, names);
   const got = await reviewPages(pages, had, {
     baseline: base,
+    home: { rows: orderFile, job: ctx.jobNumber },
     ask: director(ctx, f, order, base),
     // a rewrite is a run of one page: its knowledge is cached, so a
     // repair costs little

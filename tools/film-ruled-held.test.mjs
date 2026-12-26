@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 import { comparedWithBar, readBar } from './lib/film-bar.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { fakePorts } from './lib/genfilm-fakes.mjs';
@@ -15,8 +16,7 @@ import { peopleTalks } from './lib/people-talk.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-held-'));
-const rows = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'people',
-  'held.json'), 'utf8'));
+const rows = (dir) => openRows(path.join(dir, 'order.json'));
 
 const judge = async (c) => {
   if (c.task.startsWith(TALK_FORM.rule)) {

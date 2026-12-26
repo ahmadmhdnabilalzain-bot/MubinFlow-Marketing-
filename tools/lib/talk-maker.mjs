@@ -90,14 +90,14 @@ async function ruledMark(t, work) {
 /** An act met only by a real change the one who asked then takes.
  * `work()`: the file or record the talk is about; `make(order, t)`: the
  * maker's turn, giving its words or LATER; `check(task, t)`: the asker. */
-export function realWork(work, make, check, save, by) {
+export function realWork(work, make, check, save, by, taken) {
   let passed = 0;
   return onNewWork(() => passed, async (order, t) => {
     const ruled = await ruledMark(t, work);
     const words = await make(order, t);
     if (words === LATER) return LATER;
     if (await short(work) === ruled) return undefined;
-    const yes = await askerCheck(t, (task) => check(task, t),
+    const yes = taken?.(t) || await askerCheck(t, (task) => check(task, t),
       { work: await work() }, save, by);
     if (yes) passed += 1;
     return yes ? words : undefined;

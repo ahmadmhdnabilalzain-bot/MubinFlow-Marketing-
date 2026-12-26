@@ -28,6 +28,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // returned work holds its step until a new version is passed.
 import { findingsOf } from './lib/may-lift.mjs';
 import { worded } from './lib/talks.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -35,9 +36,10 @@ import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { alreadyConfirmed, mediaTalk, noNewTake,
-  returnedBy, reviewTalkFault, VERDICT_NOTE }
+import { alreadyConfirmed, keepJudgement, keptJudgement, mediaTalk,
+  noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
+import { takeOf } from "./lib/media-piece.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
@@ -241,7 +243,7 @@ export const declared = (findings) => (findings ?? []).filter((f) =>
 export const bodyOf = (text) => String(text).split('\n\n---\n\n')[0];
 
 /** Writes the record beside the review at `out`. */
-export const writeRecord = (out, record) => fs.writeFileSync(recordPath(out),
+export const writeRecord = (out, record) => writeAtomic(recordPath(out),
   `${JSON.stringify(record, null, 2)}\n`);
 
 /** Writes the review at `out` and, beside it, its raw answer whole and
@@ -311,26 +313,8 @@ export function sentNeeds(names, cwd = process.cwd()) {
     path.resolve(cwd, f)) };
 }
 
-export async function main() {
-  // the talk's rules are TypeScript: without the loader, stop before the
-  // judgement is paid for (this file is imported by the app, so no tsx here)
-  await talkRules().catch((e) => {
-    throw new Error(`run it with node --import tsx: ${e.message}`);
-  });
-  const a = parseArgs(process.argv.slice(2));
-  const met = alreadyConfirmed(a);
-  if (met) {
-    console.log(`already confirmed (${met}): nothing was asked`);
-    return;
-  }
-  const waits = noNewTake(a);
-  if (waits) {
-    console.error(`RETURNED: ${waits}; nothing was asked`);
-    process.exit(3);
-  }
-  const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
-    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+/** One paid judgement: its text, its verdict and its file's head. */
+async function bought(a, bar, ask) {
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
@@ -343,13 +327,17 @@ export async function main() {
     bytes: new Uint8Array(readHeld(ROOT,
       path.resolve(process.cwd(), f))) }));
   // the print of what the judge is shown: a later change is not it
+  const shown = files.slice(0, a.media.length).reduce((h, f) => h
+    .update(f.bytes), createHash('sha256')).digest('hex');
+  const take = takeOf([a.task, ...a.media]);
+  // the print of what the judge is shown: a later change is not it
   a.shown = files.slice(0, a.media.length).reduce((h, f) => h
     .update(f.bytes), createHash('sha256')).digest('hex');
   let c;
   try {
     c = await withUsage({ actions: ACTIONS,
       job: a.job, step: a.step, role: a.role },
-      () => orderAsk(claudeAsk, a.order)({ channel: 'media-review',
+      () => ask({ channel: 'media-review',
         model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {
@@ -367,18 +355,54 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line, unlifted } = await mediaTalk({ a, text: r.text, returned,
+  return { text: r.text, returned, premium: pv?.returned,
+    review: r, sent, tail: wrapLong(tail), shown, take,
+    paid: `cost USD ${usd} (${r.inputTokens} in, `
+      + `${r.outputTokens + r.thoughtTokens} out)` };
+}
+
+export async function main(argv = process.argv.slice(2), d = {}) {
+  // the talk's rules are TypeScript: without the loader, stop before the
+  // judgement is paid for (this file is imported by the app, so no tsx here)
+  await talkRules().catch((e) => {
+    throw new Error(`run it with node --import tsx: ${e.message}`);
+  });
+  const a = parseArgs(argv);
+  const met = alreadyConfirmed(a);
+  if (met) {
+    console.log(`already confirmed (${met}): nothing was asked`);
+    return;
+  }
+  const waits = noNewTake(a);
+  if (waits) {
+    console.error(`RETURNED: ${waits}; nothing was asked`);
+    process.exitCode = 3;
+    return;
+  }
+  const bar = checkPremium(a.kit, a.refs);
+  await ensureReferences({ pack: [a.role],
+    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+  // the order context goes with every call; `d.ask` stands in for tests
+  const ask = d.ask ? orderAsk(d.ask, a.order)
+    : orderAsk(claudeAsk, a.order);
+  const kept = keptJudgement(a);
+  const judged = kept ?? await bought(a, bar, ask);
+  a.shown = judged.shown;
+  const { talk, line, unlifted } = await mediaTalk({ a, text: judged.text,
+    returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
-      door: orderAsk(claudeAsk, a.order) }) });
-  writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line);
-  console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
-    + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
+      door: ask }) });
+  if (!kept) keepJudgement(a, judged);
+  const { review: r } = judged;
+  writeReview(a.out, r, r.model, r.costUsd.toFixed(4), judged.sent,
+    judged.tail + line);
+  console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
   if (unlifted) console.log(unlifted);
   if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
-    console.error(pv?.returned
+    console.error(judged.premium
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");
-    process.exit(3);
+    process.exitCode = 3;
   }
 }
 
