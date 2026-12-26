@@ -455,12 +455,23 @@ describe("the judge of distinctness", () => {
       expect(second!.picks).not.toContain(b);
       expect(r.picks.map((p) => p.draft.id)).not.toContain(b);
     });
-  it("refuses a five where the judge still names a pair", async () => {
-    resetJudge();
-    const r = await run(three({ same: () => [[1, 2]] }));
-    expect(r.status).toBe("refused");
-    expect(r.refusedWhy).toMatch(/still names a pair|totally different/);
-  });
+  it("calls the managing director in after three rounds, never fails",
+    async () => {
+      resetJudge();
+      const m = three({ same: () => [[1, 2]] });
+      const r = await run(m);
+      expect(r.refusedWhy).toBeUndefined();
+      expect(r.distinct?.rounds).toHaveLength(3);
+      const d = r.distinct?.decided!;
+      expect(d.by).toBe("managing-director");
+      expect(r.picks.map((p) => p.draft.id)).toEqual(d.picks);
+      const asked = m[0]!.calls.find((c) =>
+        c.system.includes("managing director"))!;
+      for (const x of r.distinct!.rounds) {
+        expect(asked.prompt).toContain(x.why);
+      }
+      expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
+    });
   it("refuses when the judge gives no verdict", async () => {
     const m = three();
     m[0] = member("alpha", { vendor: "anthropic", text: (p) =>

@@ -35,7 +35,7 @@ agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
     + "bakery in the Emirates, online and in every home." }],
   brandSource: { kind: "none" },
   sector: { words: "A home bakery", id: "food-drink" },
-  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  benchmarks: [],
   assets: { copy: true, photos: false, logo: false },
   deliverables: LIST })) as MarketingIntakeAgent };
 

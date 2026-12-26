@@ -2,7 +2,6 @@
 // "website" or a service id is the intake chat; "adjust:<job>",
 // "scene:<job>" and "concept:<job>:<order>" are the order's own chats.
 // The page checks who may write before a word is kept.
-import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
 import { runChat, viewChat } from "./chat";
 import type {
@@ -74,8 +73,6 @@ export function deskEngine(): DeskEngine {
     start: (client, talk, order, step, wanted) => runChat({ kind: "start",
       client, order, service: talk }, step, wanted),
     reply: async (client, talk, text, step, by, wanted) => {
-      if (tooLong(text)) return { ok: false, code: "too-long",
-        message: "shorten the words and send them again" };
       const n = talkName(talk);
       return n.kind === "intake"
         ? runChat({ kind: "reply", client, text, service: talk }, step,

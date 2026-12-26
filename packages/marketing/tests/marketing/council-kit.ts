@@ -147,6 +147,9 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
       comment: "scripted" });
   }
+  if (a.system.includes("managing director")) return JSON.stringify({
+    why: "scripted", picks: [...new Set([...a.prompt.matchAll(
+      /"id": "([^"]+)"/g)].map((m) => m[1]!))].slice(0, 5) });
   if (a.phase === "distinct") {
     const call = distinctCalls++;
     const off = s.outOfScope?.(call) ?? [];

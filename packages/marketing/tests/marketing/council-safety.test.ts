@@ -45,12 +45,12 @@ describe("the worst case of a run", () => {
     expect(w.seats[0]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
       bench: 1, confirm: 4 });
     expect(w.seats[1]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
-      distinct: 3, bench: 1, confirm: 8 });
+      distinct: 4, bench: 1, confirm: 8 });
     // brainstorm 1 + draft 3x2 + review 3x3 + bench 5 = 21 units, and
     // one repair of each phase (am-11): 1 + 2 + 3 + 5 = 11 units more
     // and every confirmation ask of the ruling at the review ceiling
     expect(w.seats[0]!.usd).toBeCloseTo(0.21 + 0.11 + 4 * 0.03, 9);
-    expect(w.seats[1]!.usd).toBeCloseTo(0.32 + 4 * 0.04 + 8 * 0.03, 9);
+    expect(w.seats[1]!.usd).toBeCloseTo(0.36 + 4 * 0.04 + 8 * 0.03, 9);
   });
   it("adds two slips for each seat at its largest ceiling", () => {
     const w = councilWorstCase(input, [priced("a", 0.01),
@@ -63,7 +63,7 @@ describe("the worst case of a run", () => {
   it("puts the judge's rounds on the creative director's seat", () => {
     const w = councilWorstCase(input, [priced("a", 1),
       priced("gemini-creative-director", 1), priced("c", 1)]);
-    expect(w.seats.map((s) => s.asks["distinct"])).toEqual([undefined, 3,
+    expect(w.seats.map((s) => s.asks["distinct"])).toEqual([undefined, 4,
       undefined]);
   });
   it("names a seat that says nothing of its cost", () => {

@@ -2,6 +2,8 @@
 // MARKETING_TURN_MAX characters, so a longer message is kept whole as
 // several turns. Nothing is ever cut away.
 
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
+
 /** What one turn of a chat holds (the contract's ceiling). */
 export const MARKETING_TURN_MAX = 4000;
 
@@ -49,10 +51,20 @@ export function marketingPackNotes(notes: readonly string[],
   return out;
 }
 
-/** One speaker's words as turns. */
+/** Room left in a turn for the number of its part. */
+const MARK_ROOM = 40;
+
+/** One speaker's words as turns. Past the runaway guard the parts are
+ * numbered, so whoever reads them knows they are one message and how
+ * much of it is still to come. */
 export function marketingWordTurns<F extends string>(from: F,
   text: string, at: string): { from: F; text: string; at: string }[] {
-  return marketingWordParts(text).map((t) => ({ from, text: t, at }));
+  if (marketingWords(text).length <= MARKETING_RUNAWAY_CHARS) {
+    return marketingWordParts(text).map((t) => ({ from, text: t, at }));
+  }
+  const parts = marketingWordParts(text, MARKETING_TURN_MAX - MARK_ROOM);
+  return parts.map((t, i) => ({ from, at,
+    text: `[part ${i + 1} of ${parts.length}] ${t}` }));
 }
 
 const MORE = " [the whole message is in the chat]";

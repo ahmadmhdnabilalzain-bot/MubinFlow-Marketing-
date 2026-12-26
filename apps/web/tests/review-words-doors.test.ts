@@ -32,9 +32,8 @@ describe("a client's words past the limit", () => {
     f.set("words", PAST);
     expect(await helpRaise(w.owner, CLIENT, f)).toMatchObject(TOO_LONG);
   });
-  it("are refused by the concept chat", async () => {
-    const r = await sayConcepts(w.owner, CLIENT, w.orderId,
-      PAST);
-    expect(r).toMatchObject(TOO_LONG);
+  it("are taken by the concept chat, never refused", async () => {
+    const r = await sayConcepts(w.owner, CLIENT, w.orderId, PAST);
+    expect(r).not.toMatchObject({ code: "too-long" });
   });
 });

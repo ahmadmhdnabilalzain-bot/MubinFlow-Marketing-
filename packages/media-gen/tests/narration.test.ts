@@ -27,9 +27,11 @@ describe("a line's status", () => {
     const s = lineStatus(line, [take(1, 1.2), take(2, 0.8)]);
     expect(s.state === "accepted" && s.soft).toBe(true);
   });
-  it("stops after three misses", () => {
-    const s = lineStatus(line, [take(1, 2), take(2, 2), take(3, 2)]);
-    expect(s.state).toBe("stop");
+  it("after two paid takes gives both to the manager to decide", () => {
+    const s = lineStatus(line, [take(1, 2), take(2, 1.6)]);
+    expect(s.state).toBe("decide");
+    expect(s.state === "decide" && s.takes.map((t) => t.attempt))
+      .toEqual([1, 2]);
   });
   it("refuses skipped attempt numbers and no takes", () => {
     expect(lineStatus(line, [take(2, 1)]).state).toBe("stop");
@@ -52,6 +54,18 @@ describe("the gate", () => {
     const r = gateNarration([line], [take(1, 1.2), take(2, 1.2)],
       shotFor(5.5));
     expect(r.receipt.lines[0]!.soft).toBe(true);
+  });
+  it("goes on with the take the manager chose, and names it", () => {
+    const two = [take(1, 2), take(2, 1.5)];
+    const open = gateNarration([line], two, shotFor(6.5));
+    expect(open.ok).toBe(false);
+    const r = gateNarration([line], two, shotFor(6.5),
+      { chosen: { l1: 2 } });
+    expect(r.ok).toBe(true);
+    expect(r.receipt.lines[0]).toMatchObject({ accepted: true,
+      soft: true, attempts: 2, chosenByManager: 2 });
+    expect(gateNarration([line], two, shotFor(6.5),
+      { chosen: { l1: 3 } }).ok).toBe(false);
   });
   it("refuses a shot shorter than its voice or with dead air", () => {
     expect(gateNarration([line], takes, shotFor(3)).ok).toBe(false);

@@ -1,6 +1,8 @@
 // A person's words have no ceiling but the one high guard of 100,000
 // characters (LEDGER 5dp): each door takes a long text and keeps every
 // word of it.
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CLIENT_WORDS_MAX, tooLong }
   from "@payroll/marketing-client-api/limits";
@@ -46,5 +48,34 @@ describe("a client's long words", () => {
     f.set("words", `The opening hours are wrong. ${LONG}`);
     const r = await jobAct(w.owner, CLIENT, w.job, "adjustSay", f);
     expect(r).not.toMatchObject({ code: "too-long" });
+  });
+});
+
+/** A chat takes words of any length, in parts: its box holds no send
+ * back (5dp). */
+const CHAT_BOXES = ["app/client/chat/page.tsx",
+  "components/client/talk-composer.tsx",
+  "components/client/talk-files.tsx"];
+
+describe("every box a client types in", () => {
+  it("of the main chat has no guard, so no send is held", () => {
+    for (const f of CHAT_BOXES) {
+      expect(readFileSync(resolve(import.meta.dirname, "../src", f),
+        "utf8")).not.toContain("WordGuard");
+    }
+  });
+  it("is under the guard that keeps the words and says what to do", () => {
+    const src = resolve(import.meta.dirname, "../src");
+    const dirs = ["components/client", "app/client", "app/support"];
+    const bare = dirs.flatMap((d) => (readdirSync(join(src, d),
+      { recursive: true }) as string[]).filter((f) => f.endsWith(".tsx"))
+      .map((f) => `${d}/${f}`)).filter((f) => {
+      const t = readFileSync(join(src, f), "utf8");
+      const count = (x: string) => t.split(x).length - 1;
+      return count("<Textarea") > count("<WordGuard>")
+        && !f.endsWith("components/client/form.tsx")
+        && !CHAT_BOXES.includes(f);
+    });
+    expect(bare).toEqual([]);
   });
 });

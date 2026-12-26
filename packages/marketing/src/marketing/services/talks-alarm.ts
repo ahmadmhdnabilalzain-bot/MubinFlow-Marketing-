@@ -3,7 +3,8 @@
 // the alarm's own figures; the operations manager answers in its own
 // words through `alarm_answer`; only the account manager ends it. It
 // holds the delivery and closing of the order its subject belongs to (every
-// order where it names none) until the account manager confirms. It stops
+// order where it names none) until the account manager confirms, unless
+// it is our own housekeeping (a stale price list), which holds none. It stops
 // no post, no ad and no work on the late thing.
 import {
   marketingAlarmKey, type MarketingAlarm, type MarketingPost,
@@ -51,7 +52,9 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
     question: marketingToldCut(
       `${marketingAlarmKey(a)}: ${a.figures}`, 400),
     jobNumber: a.jobNumber }, at);
-  const w = await tx.create(a.client, "consult", t);
+  // an old price list is ours to read again, and no client's wait
+  const w = await tx.create(a.client, "consult", a.kind === "price-stale"
+    ? { ...t, housekeeping: true as const } : t);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
 

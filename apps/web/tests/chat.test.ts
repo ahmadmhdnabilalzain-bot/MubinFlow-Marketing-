@@ -26,7 +26,7 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
 const GUARD = { positioning: POSITIONING, actions: ACTIONS,
   needs: NEEDS, sector: { words: "A home bakery",
   id: "food-drink" },
-  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  benchmarks: [],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
 const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 const BRAND = { kind: "none" };

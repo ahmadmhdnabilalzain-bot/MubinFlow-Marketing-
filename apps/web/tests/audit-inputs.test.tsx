@@ -72,13 +72,14 @@ describe("words for the team", () => {
       client: "c" } as never));
     expect(out).toContain('data-guard="words"');
   });
-  it("guards a scene request too", async () => {
+  it("holds no scene message back: a chat takes any length", async () => {
     const { JobScene } = await import(
       "../src/components/client/job-scene");
     const out = await html(<JobScene job="J" lang="en"
       card={{ open: true, canSay: true, left: 1,
         turns: [] } as never} />);
-    expect(out).toContain('data-guard="words"');
+    expect(out).toContain('id="scene-words"');
+    expect(out).not.toContain('data-guard="words"');
   });
 });
 

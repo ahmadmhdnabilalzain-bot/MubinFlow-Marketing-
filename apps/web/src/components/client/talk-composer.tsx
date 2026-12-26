@@ -10,7 +10,6 @@ import { sendTalk } from "../../app/client/talk/actions";
 import { flush, queue, queued, type Out } from "../../lib/talk-outbox";
 import type { TalkWords } from "../../lib/talk-words";
 import { Button, Textarea } from "../app";
-import { WordGuard } from "./word-guard";
 
 export type Sent = { id: string; text: string };
 type Draft = { id: string; text: string };
@@ -147,11 +146,9 @@ export function TalkComposer({ talk, words, button, initial = "",
     data-testid="talk-form">
     {label ? <label htmlFor={inputId} className="app-t-label">{label}
     </label> : null}
-    <WordGuard>
-      <Textarea id={inputId} name="text" dir="auto" required
-        value={draft.text} onChange={(e) => type(e.target.value)}
-        aria-label={label ?? words.say} placeholder={words.say} />
-    </WordGuard>
+    <Textarea id={inputId} name="text" dir="auto" required
+      value={draft.text} onChange={(e) => type(e.target.value)}
+      aria-label={label ?? words.say} placeholder={words.say} />
     {bad ? <p role="alert" className="app-t-small text-app-bad">
       {words.notSent}</p> : null}
     {outbox.waiting.length > 0 ? <div role="status" className="grid gap-1"

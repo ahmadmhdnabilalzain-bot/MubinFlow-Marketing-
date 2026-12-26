@@ -1,6 +1,5 @@
-// Cold review of the joined limit work (LEDGER 4za): a client's words
-// in the change chats pass one abuse guard. Past it the client is told,
-// and nothing is recorded or sent to a model.
+// A client's words past the one guard are not refused at the change
+// chats' doors; how they are kept is tested where each chat is open.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CLIENT_WORDS_MAX }
   from "@payroll/marketing-client-api/limits";
@@ -12,13 +11,14 @@ let w: W;
 beforeAll(async () => { w = await jobWorld(); }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
-describe("the guard on a client's words in the change chats", () => {
+const PAST = "warmer ".repeat(CLIENT_WORDS_MAX / 5).trim();
+
+describe("words past the guard in the change chats", () => {
   it.each(["adjustSay", "sceneSay"] as const)(
-    "refuses a message past it through %s, never cutting it",
-    async (act) => {
+    "are never refused for their length by %s", async (act) => {
       const f = new FormData();
-      f.set("words", "a".repeat(CLIENT_WORDS_MAX + 1));
+      f.set("words", PAST);
       const r = await jobAct(w.owner, CLIENT, w.job, act, f);
-      expect(r).toMatchObject({ ok: false, code: "too-long" });
+      expect(r).not.toMatchObject({ code: "too-long" });
     });
 });

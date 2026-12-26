@@ -195,3 +195,57 @@ describe("an escalation task that asked a colleague", () => {
       .toEqual(["Take the first."]);
   });
 });
+
+describe("a talk every seat above is silent on (lead's ruling)", () => {
+  const MIN = 60_000, HOUR = 60 * MIN;
+  async function silent() {
+    let answers = false;
+    const x = await rig((_n, talk) => (answers ? [settle(talk)] : []));
+    let now = Date.parse("2026-12-06T09:00:00.000Z");
+    x.r.ports.clock.now = async () =>
+      ({ ok: true, instant: new Date(now).toISOString() }) as never;
+    await x.walk();
+    await x.walk();
+    const t = await x.talk();
+    const turnsOf = async (agent: string) => {
+      const l = await x.r.ports.store.list(CLIENT, "agent-run", (r) =>
+        r.agent === agent && !!r.errorData?.includes(t.id));
+      return l.ok ? l.records.length : 0;
+    };
+    return { x, t, turnsOf, speak: () => { answers = true; },
+      after: async (ms: number) => {
+        now += ms;
+        await x.r.make().takeUp({ client: CLIENT, period: PERIOD });
+      } };
+  }
+
+  it("goes up seat by seat to the managing director, then alarms the "
+    + "operations manager", async () => {
+    const { x, t, turnsOf } = await silent();
+    expect(t.ruler).toBe("managing-director");
+    expect(t.state).not.toBe("confirmed");
+    expect(await turnsOf("managing-director")).toBe(3);
+    const l = await x.r.ports.store.list(CLIENT, "consult", (c) =>
+      c.channel === "escalation" && c.to === "operations-manager"
+      && c.question.includes(t.id));
+    expect(l.ok && l.records.length).toBe(1);
+    const his = await x.r.ports.store.get(CLIENT, "task", t.consultTask);
+    expect(his.ok && his.record.blockedNote).toContain("comes back at "
+      + "2026-12-06T09:10:00.000Z");
+    filed(`silent chain: ruler ${t.ruler}; alarm raised; ${
+      his.ok ? his.record.blockedNote : ""}`);
+  });
+
+  it("comes back after 10 minutes, 1 hour, then every 6 hours, one "
+    + "turn each", async () => {
+    const { turnsOf, after } = await silent();
+    const seen: number[] = [];
+    for (const ms of [10 * MIN - 1, 1, HOUR - 1, 1, 6 * HOUR - 1, 1,
+      6 * HOUR]) {
+      await after(ms);
+      seen.push(await turnsOf("managing-director"));
+    }
+    filed(`comes back: md turns ${seen.join(" ")}`);
+    expect(seen).toEqual([3, 4, 4, 5, 5, 6, 7]);
+  });
+});

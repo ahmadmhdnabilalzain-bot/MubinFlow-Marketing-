@@ -77,6 +77,17 @@ describe("the concept chat for the client", () => {
     expect(view.ok && view.value.turns.map((t) => t.from))
       .toEqual(["client", "agent"]);
   });
+  it("keeps words past the guard whole, in numbered parts", async () => {
+    const past = "softer ".repeat(20_000).trim();
+    const r = await say(past);
+    expect(r.ok, JSON.stringify(r).slice(0, 300)).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "concept-chat", w.job);
+    const mine = (g.ok ? g.record.turns : []).filter((t) =>
+      t.from === "client" && /^\[part \d+ of/.test(t.text));
+    expect(mine[0]!.text).toMatch(/^\[part 1 of \d+\] /);
+    expect(mine.map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join("")
+      .replace(/\s+/g, "")).toBe(past.replace(/\s+/g, ""));
+  });
   it("says one change back, and files it only after the yes", async () => {
     const a = await say("I want it warm");
     expect(a).toMatchObject({ ok: true });

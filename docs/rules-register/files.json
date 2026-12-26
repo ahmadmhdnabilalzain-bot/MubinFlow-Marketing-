@@ -21249,7 +21249,7 @@
   },
   {
    "id": "packages/contract/src/marketing-council.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "/** At least three members sit, on at least two different ",
@@ -28843,6 +28843,19 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/council-distinct.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* with everything said before them. The council never ",
+    "fails for the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/council.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-facts.ts",
    "rules": 2,
    "kinds": "all",
@@ -29393,8 +29406,8 @@
      "browse.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-reade",
-     "r-social.test.ts"
+     "packages/marketing/tests/marketing/services/intake-price",
+     "-stale.test.ts"
     ]
    ]
   },
@@ -31250,8 +31263,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// called into it and the team is told once by name. The ",
-    "count never"
+    "// comes back by itself. The count never ends, holds or ",
+    "closes a talk."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31273,8 +31286,8 @@
    "evidence": [
     "packages/marketing/tests/limits/talk-words-written.test.ts",
     [
-     "packages/marketing/tests/marketing/services/review-talk-",
-     "launch.test.ts"
+     "packages/marketing/tests/marketing/services/intake-price",
+     "-stale.test.ts"
     ]
    ]
   },
@@ -31741,7 +31754,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/intake-price",
+     "-stale.test.ts"
+    ]
    ]
   },
   {
@@ -33041,8 +33058,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* is accepted only when an earlier try exists; three tries ",
-    "then stop. */"
+    "* is accepted only when an earlier try exists; after the ",
+    "last paid take"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33057,8 +33074,8 @@
    "kinds": "all",
    "words": [
     "// one retry and named in the receipt, speed never ",
-    "changed, three tries ⏎ /** One voice take, measured from ",
-    "the audio file, never estimated. */"
+    "changed, a tail of ⏎ /** One voice take, measured from the ",
+    "audio file, never estimated. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -42197,19 +42214,6 @@
    "evidence": [
     "packages/worker-service/tests/ads-film-waits.test.ts",
     "packages/worker-service/tests/ads-signature.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/ads-bid.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// paid, so it is asked twice at most until somebody acts, ",
-    "and an answer"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/ads-bid.test.ts"
    ]
   },
   {

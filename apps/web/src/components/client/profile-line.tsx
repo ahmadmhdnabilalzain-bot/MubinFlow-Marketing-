@@ -4,6 +4,7 @@
 import type { MarketingDossierFact } from "@payroll/contract";
 import { MoreHorizontal } from "lucide-react";
 import { Badge, Button, Textarea } from "../app";
+import { WordGuard } from "./word-guard";
 import { appLine } from "../../lib/app-lines";
 import { day as dayLabel } from "../../lib/format";
 
@@ -48,9 +49,11 @@ function Edit({ f, l, acts }: { f: MarketingDossierFact; l: L;
   return <>
     <form action={acts.change} className="grid gap-2">
       <input type="hidden" name="id" value={f.id} />
-      <Textarea name="say" defaultValue={f.say} dir="auto" required
-        rows={3} aria-label={w(l, "change")}
-        className="min-h-20" />
+      <WordGuard>
+        <Textarea name="say" defaultValue={f.say} dir="auto" required
+          rows={3} aria-label={w(l, "change")}
+          className="min-h-20" />
+      </WordGuard>
       <Button type="submit" size="sm" className="justify-self-start">
         {w(l, "save")}</Button>
     </form>

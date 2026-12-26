@@ -11,19 +11,31 @@ export type GateOptions = {
   slack?: number;
   /** Seconds of room after the voice inside its shot; default 0.5. */
   padding?: number;
+  /** The take the manager chose, by line, after the last paid one. */
+  chosen?: Record<string, number>;
 };
+
+type Room = { slack: number; padding: number };
 
 export type GateOut = { ok: true; receipt: Receipt }
   | { ok: false; message: string; receipt: Receipt };
 
-function lineChecks(lines: Line[], takes: Take[]):
+function lineChecks(lines: Line[], takes: Take[],
+  chosen: Record<string, number>):
 { rows: LineReceipt[]; voice: Map<string, number>; bad: string[] } {
   const rows: LineReceipt[] = []; const bad: string[] = [];
   const voice = new Map<string, number>();
   for (const l of lines) {
     const s = lineStatus(l, takes);
     const attempts = takes.filter((t) => t.line === l.id).length;
-    if (s.state === "accepted") {
+    const pick = s.state === "decide"
+      ? s.takes.find((t) => t.attempt === chosen[l.id]) : undefined;
+    if (pick) {
+      voice.set(l.id, pick.measured);
+      rows.push({ id: l.id, accepted: true, attempts,
+        seconds: pick.measured, soft: true,
+        chosenByManager: pick.attempt });
+    } else if (s.state === "accepted") {
       voice.set(l.id, s.take.measured);
       rows.push({ id: l.id, accepted: true, attempts,
         seconds: s.take.measured, soft: s.soft });
@@ -37,7 +49,7 @@ function lineChecks(lines: Line[], takes: Take[]):
 }
 
 function lineShot(s: Shot, voice: Map<string, number>,
-  o: Required<GateOptions>): string[] {
+  o: Room): string[] {
   if (s.line === undefined) return [];
   const v = voice.get(s.line);
   if (v === undefined) {
@@ -56,7 +68,7 @@ function lineShot(s: Shot, voice: Map<string, number>,
 }
 
 function shotChecks(shots: Shot[], voice: Map<string, number>,
-  o: Required<GateOptions>): string[] {
+  o: Room): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const [i, s] of shots.entries()) {
@@ -89,7 +101,7 @@ export function gateNarration(linesIn: unknown, takesIn: unknown,
       refusals: [message] } };
   }
   const o = { slack: opts.slack ?? 2, padding: opts.padding ?? 0.5 };
-  const lc = lineChecks(l.data, t.data);
+  const lc = lineChecks(l.data, t.data, opts.chosen ?? {});
   const refusals = [...lc.bad, ...shotChecks(s.data, lc.voice, o)];
   const receipt = { ok: refusals.length === 0, lines: lc.rows, refusals };
   return receipt.ok ? { ok: true, receipt }

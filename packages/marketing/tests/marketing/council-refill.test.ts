@@ -98,15 +98,15 @@ describe("a refill instead of a refusal", () => {
     expect(r.dropped.some((d) => d.id.includes("-r1-")
       && /not the statement given|not a statement/.test(d.why))).toBe(true);
   });
-  it("refuses after two refills when the judge keeps banning",
+  it("asks the director after two refills when the judge keeps banning",
     async () => {
       resetJudge();
       const m = three({ same: BANS_TWO });
       const r = await go(input, m);
-      expect(r.status).toBe("refused");
+      expect(r.status).toBe("accepted");
+      expect(r.distinct?.decided?.picks).toHaveLength(5);
       expect(r.refills).toHaveLength(2);
       expect(r.refills!.map((f) => f.round)).toEqual([1, 2]);
-      expect(r.picks).toEqual([]);
     });
   it("never asks a third refill when the refills clash", async () => {
     resetJudge();
@@ -115,8 +115,8 @@ describe("a refill instead of a refusal", () => {
       [1, 5]] : [], headline: (n) => n > 10 ? "One refill headline"
       : undefined });
     const r = await go(input, m);
-    expect(r.status).toBe("refused");
-    expect(r.refusedWhy).toMatch(/cannot make five/);
+    expect(r.status).toBe("accepted");
+    expect(r.distinct?.decided?.picks).toHaveLength(5);
     expect(r.refills).toHaveLength(MARKETING_COUNCIL_REFILLS_MAX);
     const rounds = asks(m).length;
     expect(rounds).toBeGreaterThan(0);
@@ -167,15 +167,15 @@ describe("a refill instead of a refusal", () => {
       expect(r.picks.some((p) => p.draft.id === gone[0]!.id)).toBe(false);
       expect(r.picks.every((p) => p.backers.length > 0)).toBe(true);
     });
-  it("refuses after two refills when no seat ever backs one", async () => {
+  it("asks the director when no seat ever backs a refill", async () => {
     resetJudge();
     const m = three({ same: (n) => n === 0 ? BANS_TWO() : [],
       refillBacks: () => [], tick: runaway() });
     const r = await go(input, m);
-    expect(r.status).toBe("refused");
+    expect(r.status).toBe("accepted");
     expect(r.refills).toHaveLength(2);
     expect(r.refills!.every((f) => f.drafts.length === 0)).toBe(true);
-    expect(r.refusedWhy).toMatch(/cannot make five/);
+    expect(r.distinct?.decided?.picks).toHaveLength(5);
   });
   it("ranks backed refills by their backers, after the main five",
     async () => {
