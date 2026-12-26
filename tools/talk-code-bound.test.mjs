@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { loopConfig } from './lib/gen-loop-config.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
 import { makeDirections } from './lib/social-directions.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
@@ -26,6 +26,7 @@ function lamp() {
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => {
       const say = (text) => ({ costUsd: 0, text });
+      if (liftingText(q)) return liftingText(q);
       if (q.task.includes('this ruling')) {
         return say(at.yes ? had('I have it.')
           : JSON.stringify({ confirmed: false, words: 'Say it again.' }));

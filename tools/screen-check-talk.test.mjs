@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import 'tsx';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
@@ -29,6 +29,7 @@ function seats(from, stands = true) {
       return { text: JSON.stringify({ why: `Reason ${round}.`,
         verdict: round >= from ? 'right' : 'vague' }) };
     }
+    if (liftingText(q)) return liftingText(q);
     if (q.task.includes('--- the ruling ---')) {
       return { text: had('I have the ruling.') };
     }

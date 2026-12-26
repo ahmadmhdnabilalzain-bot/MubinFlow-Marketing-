@@ -8,7 +8,7 @@ import path from 'node:path';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { handedOver } from './lib/gap-handover.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
 import { factsOf } from './lib/read-back.mjs';
 import { pageOf } from './lib/readback-testkit.mjs';
@@ -114,6 +114,7 @@ test('a module held on its talk is not written again', async (t) => {
   const deps = { catalogueRoot: dir, jobsRoot: dir, interact: async () => [],
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => {
+      if (liftingText(q)) return liftingText(q);
       if (q.task.includes('this ruling')) {
         return { costUsd: 0, text: yes ? had('I have it.') : AGAIN };
       }

@@ -44,11 +44,19 @@ export const ruleFolder = () => {
  * undefined for any other ask. */
 export function lifting(task, kind = 'mood') {
   const own = task.includes('{"findings":');
-  if (!own && !task.includes('{"faults":')) return undefined;
+  if (!task.includes('--- the review ---')
+    || !own && !task.includes('{"faults":')) return undefined;
   const review = task.split('--- the review ---\n')[1]
     .split('\n--- the work ---')[0];
   const rows = review.split(/[.!?؟\n]+/).map((s) => s.trim())
     .filter((s) => /[\p{L}\p{N}]/u.test(s))
-    .map((s) => ({ [own ? 'finding' : 'fault']: s, kind, quote: s }));
+    .map((s, i) => ({ [own ? 'finding' : 'fault']: `point ${i + 1}`, kind,
+      quote: s }));
   return JSON.stringify({ [own ? 'findings' : 'faults']: rows });
 }
+
+/** The same answer in the shape a model door gives back, or undefined. */
+export const liftingText = (q) => {
+  const text = lifting(q.task);
+  return text && { text, costUsd: 0, model: q.model, units: {} };
+};

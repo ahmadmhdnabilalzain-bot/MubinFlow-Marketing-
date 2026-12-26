@@ -80,7 +80,7 @@ export function talkCard(card, k, paid, d, remake) {
       if (got?.faults.length) return { settled: false, words: got.said };
       return verdictOf((await wordOf(ask, READER, `${FORM.confirm}\n${
         dataOf({ answer, ...(got && { reading: got.said }) })}`)).text);
-    }, have: seats.have,
+    }, have: seats.have, lift: seats.lift,
     rule: async (t) => {
       const reply = await seats.rule(t);
       const ruled = ruleOf(reply);

@@ -2,6 +2,7 @@
 // refused is a talk with the maker of the site. The maker answers with
 // the next build; the reviewer's own verdict on that build confirms or
 // asks again. No build, no answer: the talk stays open.
+import { liftSeat } from './talk-seats.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
@@ -58,6 +59,7 @@ export async function pageUnended({ file, jobNumber }, ask) {
     await unfinished({ talks, file, order: jobNumber, matter: 'the page',
       of: (t) => ids.has(t.id),
       save: () => writeOrder(file, { ...readOrder(file), talks }),
+      lift: liftSeat((s, task) => said(s, 'rule', task)),
       rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
       have: (who, t) => said(who, 'have', `--- the ruling ---\n${
         t.answer}`) });
@@ -95,6 +97,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
       : { event: `New ${stamp}.` }),
+    lift: liftSeat((s, task) => said(s, 'rule', task)),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),

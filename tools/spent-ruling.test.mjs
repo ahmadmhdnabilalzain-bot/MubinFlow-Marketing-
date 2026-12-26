@@ -10,7 +10,7 @@ import 'tsx';
 import { upSeats } from './lib/judge-talk.mjs';
 import { options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, lifting } from './lib/had-testkit.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 
 const put = (file, text) => {
@@ -31,9 +31,10 @@ const whole = (t, proceed) => {
   assert.equal(t.stands, proceed);
 };
 const says = (proceed) => (q) => ({ model: 'm', costUsd: 0,
-  text: q.task.includes('"stands"') ? ruled('My ruling.', proceed)
+  text: lifting(q.task) ?? (q.task.includes('"stands"')
+    ? ruled('My ruling.', proceed)
     : q.task.includes('the ruling') ? had('I have it.')
-      : '{"verdict":"differs","note":"the headline differs"}' });
+      : '{"verdict":"differs","note":"the headline differs"}') });
 
 const manager = (proceed) => upSeats(async (_, c) =>
   says(proceed)(c).text);

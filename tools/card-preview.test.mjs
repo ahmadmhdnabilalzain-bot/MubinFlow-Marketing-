@@ -20,7 +20,7 @@ import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { FORM } from './lib/talk-say.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -127,6 +127,7 @@ async function run(reads, more = {}) {
         asked.push(q);
         return standInWriter(q);
       }
+      if (liftingText(q)) return liftingText(q);
       if (q.task.startsWith(TALK_FORM.rule)) {
         ruledOn = q.task;
         return { text: JSON.stringify({ stands: more.stands === true,

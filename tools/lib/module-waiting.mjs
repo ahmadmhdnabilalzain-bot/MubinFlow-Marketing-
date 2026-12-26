@@ -99,10 +99,10 @@ export async function bound({ talks, save }, base, judged, run) {
 
 /** The modules' talks on file: only a missing confirmation is asked, and
  * each one still held has its row; TalkHeld where one is. */
-export async function owedModules(talkFile, ctx, file, { rule, have }) {
+export async function owedModules(talkFile, ctx, file, { rule, have, lift }) {
   const kept = talksAt(talkFile);
   await unfinished({ talks: kept.talks, save: kept.save,
-    order: ctx.jobNumber, matter: 'interaction module', rule, have,
+    order: ctx.jobNumber, matter: 'interaction module', rule, have, lift,
     ...(ctx.file ? { file: ctx.file } : { dir: path.dirname(file) }),
     of: (t) => t.channel === 'module-review',
     material: () => fs.readFileSync(file, 'utf8') });

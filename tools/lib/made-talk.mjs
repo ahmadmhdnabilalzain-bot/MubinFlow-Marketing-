@@ -3,6 +3,7 @@
 // and alone confirms. No make is bought past the two allowed: then the
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
+import { liftSeat } from './talk-seats.mjs';
 import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import { markOf } from './really-changed.mjs';
@@ -103,6 +104,7 @@ export function earlierMade(ctx, seats, left) {
     // (one held for another reason is the make's own to refuse)
     of: (t) => t.id === id && (unheard(t)
       || (t.state === 'confirmed' && !held(t))),
+    lift: liftSeat((s, task) => ask(s, 'rule', task, (r) => r)),
     rule: madeRule(ask, left),
     have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`) });
@@ -138,6 +140,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     // a talk taken up keeps its question: a made thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again,
+    lift: liftSeat((s, task) => ask(s, 'rule', task, (r) => r)),
     rule: madeRule(ask, make.left),
     have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),

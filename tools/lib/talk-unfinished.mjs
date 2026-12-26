@@ -58,7 +58,7 @@ const filed = (t) => t.work
 
 const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
-  have: o.have, material: o.material ?? (() => filed(t)),
+  have: o.have, lift: o.lift, material: o.material ?? (() => filed(t)),
   read: reading(o.confirm, save, at),
   again: later, act: later, save });
 

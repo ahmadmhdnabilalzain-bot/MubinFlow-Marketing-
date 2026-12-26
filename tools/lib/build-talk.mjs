@@ -17,7 +17,7 @@ import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
 import { verdictOf } from './talk-seat.mjs';
-import { raiseNow } from './talk-seats.mjs';
+import { raiseNow, liftSeat } from './talk-seats.mjs';
 import { silentHeld, stopped } from './talk-ruling.mjs';
 import { RULE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -64,7 +64,8 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  return { say, rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
+  return { say, lift: liftSeat(say),
+    rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
     : RULE}${RULE_FORM}\n${shown(t)}`),
     have: (who, t) =>
       say(who, `${FORM.have}\n--- the ruling ---\n${t.answer}`) };

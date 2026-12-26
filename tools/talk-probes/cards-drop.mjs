@@ -1,5 +1,6 @@
 // Runs the real card run (cards-drop) on recorded stand-ins: every card a
 // dropper loses is answered by its writer and the dropper confirms.
+import { liftingText } from '../lib/had-testkit.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,6 +34,7 @@ export async function run({ silent = false, ...say } = {}) {
   const stand = standInAsk(order);
   const asked = [];
   const ask = async (q) => {
+    if (liftingText(q)) return liftingText(q);
     if (q.channel !== 'cards-drop') return stand(q);
     asked.push(q);
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,

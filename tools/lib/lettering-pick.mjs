@@ -138,7 +138,7 @@ async function stillHeld(base, { talks, save, up, job, dir, made }) {
   try {
     await unfinished({ talks, save, order: job, matter: base,
       ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
-      rule: up?.rule, have: up?.have,
+      rule: up?.rule, have: up?.have, lift: up?.lift,
       material: () => made?.get(base)?.made.svg
         ?? 'No drawing was made in this run.' });
   } catch (e) {

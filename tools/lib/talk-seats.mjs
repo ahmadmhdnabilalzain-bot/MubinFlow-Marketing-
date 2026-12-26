@@ -120,25 +120,39 @@ export function readingOf(task) {
   return (text) => covering(text, points);
 }
 
+/** A judge that answers in data says its faults in these fields; the rest
+ * is what it read off the work, not a finding. */
+const faultsIn = (text) => {
+  let o;
+  try { o = JSON.parse(text); } catch { return text; }
+  const rows = o?.faults ?? o?.adjustments;
+  if (!Array.isArray(rows)) return text;
+  return rows.map((x) => (typeof x === 'string' ? x
+    : Object.values(x ?? {}).join(', '))).join('\n');
+};
+
 /** The reviewer's own words on the talk, whole. */
 export const reviewOf = (t) => [t.question, ...t.turns
   .filter((x) => x.by === t.asker && x.kind === 'again').map((x) => x.text)]
+  .map(faultsIn)
   // the numbers of a numbered no are no sentence of it
   .join('\n').replace(/^\s*\d+[.)]\s*/gm, '');
 
 const workText = (work) => (typeof work === 'string' ? work
   : work?.text ?? JSON.stringify(work ?? ''));
 
+/** Whether a "stands" lifts, over `ask(seat, task, channel)`: the one
+ * place every road gets it from. */
+export const liftSeat = (ask) => (t, { work, save }) => liftAsk(t, { save,
+  reviewer: t.asker, taken: [t.asker, t.to, t.ruler], work: workText(work),
+  review: reviewOf(t), ask: (seat, task) => ask(seat, task, t.channel) });
+
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
  * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
   rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${caseText(t)}`,
     t.channel),
-  // whether a "stands" lifts: the one place every road gets it from
-  lift: (t, { work, save }) => liftAsk(t, { save, reviewer: t.asker,
-    taken: [t.asker, t.to, t.ruler], work: workText(work),
-    review: reviewOf(t),
-    ask: (seat, task) => ask(seat, task, t.channel) }),
+  lift: liftSeat(ask),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults

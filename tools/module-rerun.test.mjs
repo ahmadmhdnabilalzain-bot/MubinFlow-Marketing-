@@ -1,6 +1,7 @@
 // The module step run again over a talk on file: nothing is written or
 // reviewed again, a seat that owes its word is asked that alone, and a
 // talk already settled is not opened anew.
+import { lifting } from './lib/had-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,6 +26,7 @@ function order() {
   const c = loopConfig();
   const seen = [];
   const reply = (q, yes) => {
+    if (lifting(q.task)) return ['lift', lifting(q.task)];
     if (q.task.startsWith('Rule on')) {
       return ['ruling', '{"stands":true,"words":"go on with it"}'];
     }

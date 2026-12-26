@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { liftSeat } from './talk-seats.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,6 +47,7 @@ export const caseText = (t) => {
 
 /** `rule` and `have` of a talk, each asked of its own seat. */
 export const bossTalk = (say) => ({
+  lift: liftSeat((s, task, ch) => say(s, 'rule', task, ch)),
   rule: (t) => say(t.ruler, 'rule', `${RULE}\n\n${caseText(t)}`, t.channel),
   have: (who, t) => say(who, 'have', `${HAVE}\n\n${t.answer}`, t.channel),
 });

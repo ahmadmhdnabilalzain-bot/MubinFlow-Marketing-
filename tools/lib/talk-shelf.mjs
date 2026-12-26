@@ -93,6 +93,7 @@ const backOn = (job, seats) => async (t, at) => {
   try {
     await unfinished({ talks, order: job, matter: t.id,
       of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,
+      lift: seats.lift,
       on: { approvals: [] }, at: () => at });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;

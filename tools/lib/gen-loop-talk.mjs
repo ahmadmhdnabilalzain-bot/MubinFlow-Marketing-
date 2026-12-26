@@ -2,6 +2,7 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -102,6 +103,8 @@ export async function reviewTalk(ctx, review, first, tools) {
   const have = (who, t) => say(who, who === reviewer ? 'have' : 'ack',
     who === reviewer ? ctx.models.review : ctx.models.draft,
     `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`);
+  const lift = liftSeat((seat, task) => say(seat, 'rule', ctx.models.review,
+    task));
   const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker, material: shown,
@@ -116,10 +119,10 @@ export async function reviewTalk(ctx, review, first, tools) {
     },
     rule,
     act: ruledDraft(),
-    have,
+    have, lift,
     save: () => save?.(text),
   });
-  const now = await heldRowOf(ctx, done.id, { rule, have,
+  const now = await heldRowOf(ctx, done.id, { rule, have, lift,
     save: () => save?.(text) });
   if (unsettled(now)) {
     throw new LoopRefusal(talkProblems([now]).join('; '));
