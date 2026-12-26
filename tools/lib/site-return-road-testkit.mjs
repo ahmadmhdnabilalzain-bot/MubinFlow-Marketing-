@@ -22,6 +22,13 @@ const steps = [];
 const free = stand.standInSeat([]);
 const say = (o) => JSON.stringify(o);
 
+/** Told the manager's ruling, a writer with `ROAD_MEND` set changes the
+ * line: new work, for the reviewer to read. */
+const mended = { edits: [{ point: 'ruled',
+  at: 'pages/0/callsToAction/0/label/en',
+  from: 'Send the form', to: 'Send us the form' }], proposals: [], write: [],
+ask: [], keep: [] };
+
 /** The writer keeps each point as it stands: its answer is the talk. */
 const kept = (task) => ({ edits: [], proposals: [], write: [], ask: [],
   keep: [...task.split('[END POINTS]')[0].matchAll(/^- ([\w-]+):/gm)]
@@ -38,7 +45,16 @@ const SAID = {
 };
 const seat = async (s) => {
   steps.push(s.step);
-  if (s.step.startsWith('edits-')) return say(kept(s.task));
+  // what each seat was handed, for a test that reads it
+  if (process.env.ROAD_TASKS) fs.appendFileSync(process.env.ROAD_TASKS,
+    `${say({ step: s.step, role: s.role, task: s.task })}\n`);
+  if (s.step.startsWith('edits-')) {
+    const obeys = process.env.ROAD_MEND && s.task.includes('- ruled:');
+    return say(obeys ? mended : kept(s.task));
+  }
+  if (s.step === 'used-check' && process.env.ROAD_MEND) {
+    return say({ settled: true, words: 'The new line meets my point.' });
+  }
   const said = SAID[s.step.startsWith('talk-have') ? 'talk-have' : s.step];
   return said ? say(said(s)) : free(s);
 };
