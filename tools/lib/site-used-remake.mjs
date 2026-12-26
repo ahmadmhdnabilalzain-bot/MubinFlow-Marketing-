@@ -123,16 +123,16 @@ export function sourceRemake(ctx, agent, source, say) {
     } });
 }
 
-/** A stored source the order also files as one JSON file: the next round of
- * that file, in its own shape, once. */
+/** A stored source the order also files: the next round of it is one file
+ * holding what the store holds, once, so both name one current version. */
 async function fileCopy(ctx, agent, source, talk, file, body) {
   const was = whole(fs.readFileSync(onDisk(ctx, file), 'utf8'));
   const done = (ctx.order.records ?? []).some((r) => r.kind === 'make'
     && r.reworked === talk.id);
-  if (!was || done) return;
+  if (done) return;
   const round = source.version + 1;
-  const name = file.replace(/(\.[^./\\]*)?$/, `.r${round}$1`);
-  const next = was.body ? { ...was,
+  const name = file.replace(/(\.[^./\\]*)?$/, `.r${round}.json`);
+  const next = was?.body ? { ...was,
     envelope: { ...was.envelope, version: round }, body } : body;
   writeAtomic(path.resolve(path.dirname(onDisk(ctx, file)),
     path.basename(name)), `${JSON.stringify(next)}\n`);
@@ -160,7 +160,7 @@ export async function fileSource(ctx, agent, source, talk) {
   const body = whole(latest(talk, source.text));
   if (body) {
     await source.keep(body);
-    if (files?.length === 1) {
+    if (files) {
       await fileCopy(ctx, agent, source, talk, files[0], body);
     }
   }

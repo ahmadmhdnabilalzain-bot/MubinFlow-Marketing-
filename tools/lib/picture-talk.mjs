@@ -20,6 +20,7 @@ import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
 import { talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -30,8 +31,6 @@ const RULING = ' A refused picture is never used here, whatever you rule: '
 export const talkId = (step) => `${step}/picture`;
 export const talksOf = (order, step) => talksUnder(order.talks,
   talkId(step));
-import { atHome } from './talk-home.mjs';
-
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file, job) {
   const kept = talksOn(file);

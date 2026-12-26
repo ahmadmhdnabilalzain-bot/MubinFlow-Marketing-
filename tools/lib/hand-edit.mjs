@@ -166,6 +166,7 @@ export function writeOrderFile(file, order) {
     const kept = keepOrderFile(file, order);
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
     remember(order);
+    homed(order, file);
   });
   homed(order, file);
 }
