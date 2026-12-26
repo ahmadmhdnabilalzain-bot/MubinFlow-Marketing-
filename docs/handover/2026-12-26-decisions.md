@@ -215,3 +215,26 @@ manager with our app in place of a full team.
 8. Before a merge: each branch of the day is really in. After it: the same
    again on main. Tools tests: `node tools/tmp.mjs --tsx node --test <file>`
    with ANTHROPIC_BASE_URL=http://127.0.0.1:9 and NO_PROXY=127.0.0.1.
+
+## Rulings of the lead, 26 December, 14:20Z to 14:46Z
+
+- A pass is said, never assumed: an empty, wrong-shaped or "cannot judge"
+  answer is an unanswered ask on the clock, never a pass, never filed.
+- One key for talk, files, refused take, verdict and release: the order, the
+  piece itself, and all it is made from (size, language, model, references).
+  What is lifted is one named take with its own verdict.
+- An answer is kept only once its caller accepted it, and then no later
+  error deletes it. A talk's own question is marked, never guessed.
+- A manager's words are never cut; too long for a task = the task says so
+  and where the whole stands. The refused picture goes to the seat that
+  writes the prompt; to the image model only beside others and named.
+- 2+1+1 is the whole budget of a build step until a person's release; a pass
+  does not refill it. A late yes buys the one owed build, never more.
+- The end of a round is one write; what follows is derived at each run. A
+  held talk's row is made sure of at each run. Tests kill the run at every
+  write.
+- A confirmed ruling not acted on is woken by the one clock; two answers of
+  the maker in all, then held, told once, nothing more bought until a
+  release. A release while the ruling is unconfirmed waits unspent.
+- A take-back is a question of its own with its own field.
+- A talk that names no order holds every delivery of that one client.

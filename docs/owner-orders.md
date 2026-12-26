@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T14:19Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T14:46Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,9 +32,9 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 12 of 58 kinds whole at last count; the shared door is being mended
+  `----` 12 of 58 kinds whole at last count; new count on the last version
 - **2.3** The manager's approval after checking the work is the confirmation
-  `----` A manager says no, nothing changes, it goes on: 9 kinds; step 2
+  `----` In the tools a reader says yes; the same in the app is in work
 - **2.4** Talks are open, like in a real company
   `o---` The last limits are being removed, see below
 - **2.5** The old way is removed or replaced fully
@@ -42,7 +42,7 @@ is added here the moment it comes.
 - **2.6** Proof before the merge and again on main
   `----` Step 1: both proofs passed on main, GitHub's 48 of 48; step 2 open
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1 on main and proven there; step 2 in work since 14:06 UTC
+  `----` Step 1 on main and proven; step 2: 2 joins done, 7 parts sent back
 
 ## 3 Why an order stops, and how it never does
 
@@ -63,7 +63,7 @@ is added here the moment it comes.
 - **3.8** "Later": chat saved, on hold, told to come back
   `----` Being built
 - **3.9** A manager's change reaches the maker as a task
-  `o---` Proven for 3 of 8 kinds by a reader; the other 5 in work, step 2
+  `o---` 11 more kinds in the app by report, with their reader; step 2
 - **3.10** The maker does it, the manager checks it
   `o---` Same work as the line above
 - **3.11** Words arrive whole: not cut, summed up or limited

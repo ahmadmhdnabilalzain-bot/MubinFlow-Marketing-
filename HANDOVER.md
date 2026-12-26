@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T14:19Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T14:46Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -69,7 +69,7 @@ q1RDWnEncozMRkE3Vs (web); nothing paid twice pxJ74G49g3BBG5oWNh (gWq);
 app engine pwcamHRTbahcmdVNuC (H); app join pyJnWLfWFcMXLhv4Vx (fn); chat
 py89HnSupWLdiepgfE (p2); outward doors pwkFeNu3GSj8BKtpDN (K). L's part is
 closed at 20d9dc93. Readers: the 58 kinds q1oYhPWu9C1qiboFwj, tools
-pwdy7HJwcphbsJu9vH, app pxfiKhPNDG8N3UrjMz.
+pwdy7HJwcphbsJu9vH, app pxfiKhPNDG8N3UrjMz, builds wuU2RhjVrKV9SDcTM.
 Goal: every talk comes back by itself, ends confirmed, tells the Account
 Manager when held, buys nothing twice, and a manager's change reaches the
 maker. Scope is FROZEN: each worker closes its list and stops; unfinished
@@ -83,43 +83,37 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows below: the former workers, branches claude/w-, heads at 06:29Z.
-- core 2eP3Geud4dx9TuyazX: closed-loop c328280b (9 reds, named in it). LEFT:
-  join in this order: main, page-quiet a0e569c9 (4 clashes; its try at this
-  was not pushed), talks-l9 20d9dc93, talks-copy f0e14bda, talks-word
-  345f7f5d, the door through I, full-talks-c 562137de, then the rest.
-- I 2dcDznHVwUcBBfXqFQ: talks-i3 4a464159: the door on the core, its 10
-  reds mended. LEFT: the full tools run; the door's own reds; newest word, N.
-- word 2ghZ3bdpHXz6ykAPau: talks-one-row e61d45b9. LEFT: THE DOOR: 11 reds
-  of its own; the callers of a chat without a job; 527ede02 = without WIP.
-- N 2dfyTdusDqehizQ4Sg: one-row-n 01f006e2 (holds 527ede02). LEFT: which
-  sentence a held run ends on; the second ruling; people-judge.
-- Q 2fvRRW9QgeY1ubgwwe: full-talks-c e0a8be10; clean head 562137de. LEFT: a
-  side can confirm while the manager's take-back is open: three reds.
-- D 2ecpFHfEvD3gRVAPpR: talks-d f3392d9c, not re-read. LEFT: it counts ruled
-  builds inside the two repairs: must be 2+1+1; ruled-used; build-compare.
-- J 2h9orvwKfzN3Su1HbN: step1-ruled fbf8e1ff, talks-release 5d498ae6,
-  both NO. LEFT: hover and opened menus; a held preview buys one picture.
-- web 2cfYPrHtCimGnQSWG1: talks-copy cf864f6c (yes at f0e14bda). LEFT: 16
-  reds; floor-guide prompts swapped; ruled-brief-arabic; chat talks.
-- gWq 2gWqNddtE8CPqP3A4U: no-paid-repeat c58927e5, not re-read. LEFT: a
-  reader, the wide run; answers a caller refuses.
-- H 2eNy3j6D6s93EfmEuV: app-clock-engine 61df7ce8 not re-read,
-  wish-talk b49ab5ae NO. LEFT: an answer that throws; passes lost
-  when six run at once.
-- fn 2fnRiF7RtmfAjEJtiw: app-clock-b 483a92fa. LEFT: THE APP'S JOIN: H, p2, K,
-  newest core; the click-cap talk comes back; tools suite not run whole.
-- p2 2fb6Lf7Am818gLYsdC: chat-reply ffd5f25c. LEFT: a retry buys a
-  paid answer again; 28 reds not compared with the base; seven points.
-- K 2e6PQSRBPrWR6T2pZc: talks-k de2c3e8e. LEFT: three more suites, a reader; a
-  held charge is not tried again; held client messages tell nobody.
-- L 2cfnmfnfSwqDsyZ7KA: talks-l9 20d9dc93 ONLY; its later e6a5ca43 breaks
-  the late-photo ruling: fourth merge, its last words say how.
-Readers: 2eyGofKkN6RMWLfFJC (the 58; tests in review-loops-tools 0da75ce2),
-2ejzLyJih7An4ezfrB (app: H, K, fn), 2ehDAU9eN2GumQaRnf (D),
-2dSUc8e1RYYRPeEGx3 (J, word, web), 2eLuH5fiSqFcGyTiLC (gWq, ads and
-search), 2gFGW8LK3XUjhKjAKr (free). Reds of main: 2f4mwkwaPS2J9Z1aG4,
-2fJsWnxv1b2qqWE2mW. Never `w-talks-d` 8a7df82c.
+Rows, 14:46Z, branches claude/w-. YES / NO = a reader's word on that head;
+every NO is with its author. Rulings of today: decisions file, end.
+- core: closed-loop f11a0234 holds main and page-quiet a0e569c9. Next, in
+  this order and only these heads: chat-oneway 2c219f97, talks-l9 20d9dc93
+  ONLY, talks-copy f0e14bda, talks-word 345f7f5d, full-talks-c 51644af6
+  (YES), then what passes. The door is not ready and is not waited for.
+- door: talks-i3 4a464159 pushed; newer work unsaved, 3 reds by its log. It
+  hands a step's own `reason` into the row; 13 tests of people wait for it.
+- people: one-row-n ace0a7bd NO: one key for talk, files, take, verdict and
+  release; the same for film shots, places, casting.
+- take-back: full-talks-c 4b8cf3ea on top of the YES: a ruled talk not acted
+  on is taken up and woken; its own answer field; no hard rule lifted.
+- builds: talks-d a6fbe2eb NO (a death between two writes; the budget);
+  f19266e0 with its reader; then the refused page to the builder.
+- page: step1-ruled (contact check) NO, 7 points; talks-release dc8e2970
+  NO, 3 points; then page comparison, hover and opened menus.
+- website talks: talks-copy e3854396, no reader yet; media review by output.
+- nothing paid twice: no-paid-repeat NO at c58927e5: an answer is kept only
+  once its caller accepted it.
+- app engine: app-clock-engine b67ec94f with its reader; the take-back rule
+  in the engine; wish-talk b83d1ef8 NO: a pass is said, never assumed.
+- app join: app-clock-b 483a92fa: click-cap; then joins engine, chat, doors.
+- chat: chat-reply 3d5e8297, two lines to come, then its reader;
+  made-talk-silent 0c4d4443; then strict-verdicts: one strict reading of
+  every judge's answer and a test that walks all judges.
+- outward doors: talks-k cd81fabb: a held charge keeps its yes; suites left.
+- the 58 kinds: review-loops-tools 463427b4, whole table in 5 minutes by its
+  report; run once more on the last head.
+Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
+late-photo ruling: fourth merge, its last words say how).
+Fourth merge, new: the adjustment calls of build-review have no caller.
 
 ## THE FOURTH MERGE (stopped by 5ed; begin only on their word)
 
