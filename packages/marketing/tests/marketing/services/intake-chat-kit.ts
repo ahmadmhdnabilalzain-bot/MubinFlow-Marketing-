@@ -5,7 +5,8 @@ import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "@payroll/contract";
 import {
-  marketingIntakeChat, type MarketingIntakeAgent,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  type MarketingShownList, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
@@ -101,7 +102,14 @@ export async function chatRig(steps: Script[],
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
+  // a test with no page declares that it shows no list
   const chat = { ...base,
+    confirm: (c: string, typed: string, click = false,
+      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
+      base.confirm(c, typed, click, shown),
+    approve: (c: string,
+      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
+      base.approve(c, shown),
     reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }

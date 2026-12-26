@@ -148,25 +148,27 @@ async function keepShot(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
   if (!i.name || !i.shows) {
     return marketingToolNo("bad-input", "keep needs name and shows");
   }
-  // to cover names or figures takes the client's own yes about the page
-  const cover = i.names?.length ? await marketingConsentMay(env.ports.store,
-    env.run.client, { kind: "page", subject: l.from, id: i.consent },
-    { needsYes: true, standing: "" }) : undefined;
-  if (cover && !cover.ok) return refused(cover.why);
+  // names and figures are covered only on the client's own yes about
+  // the page; a page the client refused or doubted is not kept at all
+  const may = await marketingConsentMay(env.ports.store, env.run.client,
+    { kind: "page", subject: l.from, id: i.consent },
+    { needsYes: !!i.names?.length, standing: "gave this address at intake "
+      + "as their own site or app" });
+  if (!may.ok) return refused(may.why);
   const { keep } = await import("@payroll/marketing-web-capture");
   const r = await keep(l.walk, { name: i.name, shows: i.shows, why: i.why,
-    coverOk: cover !== undefined,
+    coverOk: may.yes,
     ...(i.names ? { names: i.names } : {}) });
   if (!r.ok) return refused(r.why);
   const door = await marketingPictureDoor(env, {
     bytes: new Uint8Array(readFileSync(r.kept.file)), extension: "png",
-    name: r.kept.name, rule: { needsYes: false, standing: cover?.words
-      ?? "gave this address at intake as their own site or app" } });
+    name: r.kept.name, rule: { needsYes: false,
+      standing: may.line.replace(/^client: /, "") } });
   if (!door.ok) return refused(door.why);
   return marketingFilePicture(env, { product: i.product,
     file: r.kept.file, name: r.kept.name,
     shows: r.kept.shows, source: r.kept.url, from: "walk",
-    permission: door.line, print: door.print, consent: cover?.id,
+    permission: door.line, print: door.print, consent: may.id,
     width: r.kept.width, height: r.kept.height, covered: r.kept.covered });
 }
 

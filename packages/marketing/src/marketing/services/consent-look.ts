@@ -53,9 +53,12 @@ export async function marketingLookGate(store: MarketingStore,
     return { ok: false, print, why: "it is held until we have looked "
       + "at it" };
   }
-  const why = [...(look.privateData ? ["private data"] : []),
-    ...(look.face ? ["a real face"] : []),
-    ...(look.child ? ["a child"] : [])].join(", ");
+  // the worse of what is on file and what this caller saw
+  const saw = (k: "privateData" | "face" | "child") =>
+    look[k] || i.seen?.[k] === true;
+  const why = [...(saw("privateData") ? ["private data"] : []),
+    ...(saw("face") ? ["a real face"] : []),
+    ...(saw("child") ? ["a child"] : [])].join(", ");
   if (!why) return { ok: true, print };
   await told(store, i, print, `our look found ${why}`);
   return { ok: false, print, why: `it may not be used: our look found ${

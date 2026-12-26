@@ -20,12 +20,15 @@ export function signedIntake(order) {
 }
 
 /** Why a looked-at file may not be used; [] when it may, or when
- * nobody looked (then it is judged by its name alone). */
+ * nobody looked (then it is judged by its name alone here; the door
+ * that files it holds it until it is looked at). */
 export function refusals(look) {
   if (!look) return [];
   return [...(look.own ? [] : ["not the client's own"]),
     ...(look.sharp ? [] : ['not sharp or large enough']),
-    ...(look.privateData ? ['shows private data'] : [])];
+    ...(look.privateData ? ['shows private data'] : []),
+    ...(look.face ? ['shows a real face'] : []),
+    ...(look.child ? ['shows a child'] : [])];
 }
 
 /** The uploads that may travel. */
@@ -59,7 +62,8 @@ export function intakePictures(order) {
         source: captured ? m.address : `the client's upload ${u.name}`,
         permission: captured && m.permission ? `client: ${m.permission}`
           : 'client: uploaded it for this order',
-        date: signed.signedAt ?? new Date().toISOString() };
+        date: signed.signedAt ?? new Date().toISOString(),
+        look: u.look };
     });
 }
 
@@ -68,6 +72,27 @@ async function bytesOf(host, client, ref) {
   const r = await host.ports.files.read(client, ref);
   if (!r.ok) throw new Error(`upload ${ref}: ${r.message}`);
   return Buffer.from(r.bytes);
+}
+
+const door = () => import(new URL(
+  '../../packages/marketing/src/marketing/index.ts', import.meta.url).href);
+
+/** The look at these very bytes, then the client's word on the thing:
+ * the permission line and the print, or null when it may not be used. */
+async function allowed(host, client, p, bytes, ext) {
+  const m = await door();
+  const look = await m.marketingLookGate(host.ports.store, { client,
+    bytes: new Uint8Array(bytes), extension: ext, name: p.name,
+    at: p.date, seen: p.look });
+  if (!look.ok) return null;
+  const page = p.from === 'walk';
+  const may = await m.marketingConsentMay(host.ports.store, client,
+    { kind: page ? 'page' : 'picture',
+      subject: page ? p.source : look.print },
+    { needsYes: false, since: p.date,
+      standing: p.permission.replace(/^client: /, '') });
+  return may.ok ? { line: may.line, print: look.print, consent: may.id }
+    : null;
 }
 
 /** Files each accepted picture in the order's store; one already held
@@ -79,14 +104,17 @@ export async function fileIntakePictures(host, order) {
     if (old.ok) continue;
     const bytes = await bytesOf(host, client, p.ref);
     const size = imageSize(bytes);
-    if (!size) throw new Error(`upload ${p.name}: not a readable picture`);
     const ext = path.extname(p.ref).slice(1).toLowerCase() || 'png';
+    const may = await allowed(host, client, p, bytes, ext);
+    if (!may) continue;
+    if (!size) throw new Error(`upload ${p.name}: not a readable picture`);
     const put = await host.ports.files.put(client,
       { purpose: 'evidence', bytes: new Uint8Array(bytes), extension: ext });
     if (!put.ok) throw new Error(`upload ${p.name}: ${put.message}`);
     const made = await host.ports.store.create(client, 'web-material', {
       client, name: p.name, ref: put.ref, from: p.from, source: p.source,
-      date: p.date, permission: p.permission, shows: p.shows,
+      date: p.date, permission: may.line, shows: p.shows,
+      print: may.print, ...(may.consent ? { consent: may.consent } : {}),
       product: null, width: size.w, height: size.h, covered: [] });
     if (!made.ok) throw new Error(`upload ${p.name}: ${made.message}`);
   }

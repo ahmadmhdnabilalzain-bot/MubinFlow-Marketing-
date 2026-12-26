@@ -21,12 +21,16 @@ import {
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
   + 'AAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 const look = (more = {}) => ({ shows: 'the copper roaster in their shop',
-  own: true, sharp: true, privateData: false, ...more });
+  own: true, sharp: true, privateData: false, face: false, child: false,
+  ...more });
 
 function standIn() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'client-pics-'));
+  let n = 0;
   const put = (name) => {
-    fs.writeFileSync(path.join(dir, name), PNG);
+    // each file its own bytes: a look is kept by their print
+    fs.writeFileSync(path.join(dir, name),
+      Buffer.concat([PNG, Buffer.from([n++])]));
     return path.join(dir, name);
   };
   const up = (name, l) => ({ name, ref: put(name), read: true, look: l });
@@ -36,7 +40,8 @@ function standIn() {
       up('roaster.png', look()),
       up('staff-list.png', look({ privateData: true,
         shows: 'names and pay of staff' })),
-      up('blurry.png', look({ sharp: false }))] }));
+      up('blurry.png', look({ sharp: false })),
+      up('owner-face.png', look({ face: true }))] }));
   const order = { client: 'marsa-roasters', jobNumber: 'J1', records: [],
     intake: { kind: 'chat', file: intake } };
   const file = path.join(dir, 'order.json');
@@ -76,3 +81,15 @@ test('every file is in the profile with whether it may be used', () => {
   assert.match(all, /staff-list\.png may not be used: shows private data/);
   assert.doesNotMatch(all, /pay of staff/);
 });
+
+test('a look that cannot say of a face or a child files nothing',
+  async () => {
+    const { dir, file, order } = standIn();
+    fs.writeFileSync(order.intake.file, JSON.stringify({
+      signedAt: '2026-12-24T10:00:00.000Z', uploads: [
+        { name: 'shop.png', ref: path.join(dir, 'roaster.png'),
+          read: true, look: { shows: 'their shop front', own: true,
+            sharp: true, privateData: false } }] }));
+    await syncFiledScreens(file, io);
+    assert.equal(io.read(file).screenAssets, undefined);
+  });

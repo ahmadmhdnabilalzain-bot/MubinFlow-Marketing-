@@ -5,7 +5,8 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { answer, CLIENT, picture, rig, YES } from "./order-pictures-rig";
+import { marketingPrint } from "../../../src/marketing";
+import { CLIENT, picture, rig, YES } from "./order-pictures-rig";
 
 const dir = mkdtempSync(join(tmpdir(), "op-cov-"));
 
@@ -25,10 +26,12 @@ async function red(t: Awaited<ReturnType<typeof rig>>, x: number,
 describe("covers", () => {
   it("scales a box on a picture shrunk to be shown", async () => {
     const t = await rig();
+    const bytes = picture("big.png", "testsrc", "3136x1000");
+    await t.asked("picture", marketingPrint(bytes));
     await t.said(YES);
-    const file = await t.upload(picture("big.png", "testsrc", "3136x1000"));
+    const file = await t.upload(bytes);
     const v = await t.call({ do: "upload", file, name: "big",
-      shows: "a wide screen", clientSaid: answer(file, "upload"),
+      shows: "a wide screen",
       names: [{ x: 100, y: 100, w: 100, h: 50 }] });
     expect(v.output.status, JSON.stringify(v)).toBe("filed");
     // grey (128) where shown-pixel 100..200 falls on the full picture
