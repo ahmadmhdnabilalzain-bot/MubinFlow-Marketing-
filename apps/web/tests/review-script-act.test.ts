@@ -6,7 +6,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const acts: Record<string, unknown>[] = [];
 vi.mock("../src/server/data/common", async (orig) => ({
   ...(await orig<typeof import("../src/server/data/common")>()),
-  seatFor: async () => ({ ok: true, value: {} }) }));
+  seatFor: async () => ({ ok: true, value: { ports: { store: {
+    get: async () => ({ ok: false }) } } } }) }));
 vi.mock("../src/server/load", () => ({
   loadServer: async () => ({
     piecesOf: async () => [{ id: "p9", kind: "reel",

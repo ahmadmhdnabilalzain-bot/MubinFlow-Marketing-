@@ -245,3 +245,18 @@ test('a run that died while asking again: the row is still releasable',
     assert.equal(await go(12, async () => YES), 'closed');
     assert.deepEqual(openRows(file, 'J1'), []);
   });
+
+test('a door that gives no material resumes with the work filed on the talk',
+  async () => {
+    const talks = await left({ have: silent });
+    const [t] = talks;
+    t.turns = t.turns.filter((x) => x.kind !== 'ruling');
+    delete t.answer;
+    t.state = 'open';
+    const seen = [];
+    await unfinished({ talks, channel: 'copy-review', order: 'J1',
+      matter: 'p1', of: () => true, on: {}, at: atMinute(11), have: silent,
+      rule: async (x) => { seen.push(x); return rule(true)(); } })
+      .catch((e) => { if (e.name !== 'TalkHeld') throw e; });
+    assert.equal(seen.length, 1, 'the manager was asked');
+  });

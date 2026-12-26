@@ -5,6 +5,7 @@
 import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import { judgedProblems } from "./judged-lines";
+import { Retired, retiredProblems } from "./retired";
 import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
 
@@ -32,6 +33,7 @@ export const MarketingToolsRecord = z.strictObject({
   lines: z.array(z.strictObject({ id: z.string(), ar: z.string(),
     en: z.string().optional() })).min(1).max(2000),
   date: z.string().min(10).max(40),
+  retired: Retired.optional(),
   tools: z.array(Tool).length(3),
   findings: z.array(Found).max(2000),
 });
@@ -51,6 +53,7 @@ export function marketingToolsRecordProblems(
   if (r.textHash !== marketingArabicTextHash(r.lines)) {
     out.push("the record is for another text");
   }
+  out.push(...retiredProblems(r));
   for (const t of MARKETING_TOOLS_TIER) {
     const x = r.tools.find((y) => y.tool === t);
     if (!x?.ran) out.push(`the ${t} checker did not run`);

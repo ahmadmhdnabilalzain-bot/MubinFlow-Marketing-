@@ -9,7 +9,8 @@ import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase } from './talk-say.mjs';
-import { HAVE_ASK, LATER, RULE_ASK, settle, talkProblems, talksAt, unsettled }
+import { HAVE_ASK, LATER, RULE_ASK, settle,
+  talkProblems, talksAt, unsettled, worded }
   from './talks.mjs';
 
 const RECEIPT = 'You were given the material below to work from. It is '
@@ -28,7 +29,7 @@ export function verdictOf(text) {
   let j = null;
   try { j = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
   catch { j = null; }
-  if (typeof j?.settled !== 'boolean' || !String(j.words ?? '').trim()) {
+  if (typeof j?.settled !== 'boolean' || !worded(String(j.words ?? ''))) {
     throw new Error('talk: the seat said neither settled nor open');
   }
   return { settled: j.settled, words: String(j.words) };
