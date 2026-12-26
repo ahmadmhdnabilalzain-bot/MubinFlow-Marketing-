@@ -6,10 +6,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { heldList } from './lib/held-list.mjs';
 import { sweepHeld } from './lib/held-sweep.mjs';
 import { unreadFaults } from './lib/needed-file.mjs';
 import { ownerSign } from './lib/owner-sign.mjs';
+import { signedBriefVersion } from './lib/read-brief.mjs';
 import { claim, openJobs } from './lib/paid-jobs.mjs';
 import { folderTalkProblems, orderTalkProblems } from './lib/talk-gate.mjs';
 
@@ -97,4 +99,32 @@ test('a cut paid record files its row before it throws', () => {
     const made = JSON.parse(fs.readFileSync(path.join(dir, 'held.json')));
     assert.equal(made[0].matter, 'k.json');
   }
+});
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+/** A signed chat intake of version 3, and an order that names it `name`. */
+function chat(name) {
+  const w = sound();
+  put(w.at.intake, { version: 3 });
+  const file = name(w.at.intake);
+  return { ...w, order: { ...w.order, intake: { kind: 'chat', file } } };
+}
+
+test('a paper the check passes is the one a real reader reads', () => {
+  const { order } = chat((f) => path.relative(ROOT, f));
+  assert.deepEqual(unreadFaults(order), []);
+  assert.equal(signedBriefVersion(order), 3);
+});
+
+test('a paper its reader would not find is held, beside the order or not',
+  () => {
+    const { order } = chat((f) => path.basename(f));
+    assert.equal(signedBriefVersion(order), undefined);
+    assert.match(unreadFaults(order)[0], /intake.*cannot be read/);
+  });
+
+test('a bare name at the root is nobody\'s paper: held', () => {
+  const { order } = chat(() => 'package.json');
+  assert.match(unreadFaults(order)[0], /names no folder/);
 });

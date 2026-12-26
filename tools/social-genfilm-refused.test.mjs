@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 
 const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
 const { peopleTalks } = await import('./lib/people-talk.mjs');
@@ -117,7 +118,8 @@ function release(dir) {
   const file = path.join(dir, 'people', 'releases.json');
   fs.writeFileSync(file, JSON.stringify([
     ...(fs.existsSync(file) ? read('releases.json') : []),
-    { talk: read('held.json').at(-1).matter, by: 'A. Person',
+    { talk: openRows(path.join(dir, 'order.json')).at(-1).matter,
+      by: 'A. Person',
       on: '2026-12-25' }]));
 }
 /** s3 has no other shot in its beat: two takes, then held. */
@@ -230,7 +232,11 @@ test('a replaced shot whose talk is not confirmed holds the film', async () => {
     assert.match(r.got.error ?? '', /not confirmed/, `run ${n}`);
   }
   assert.deepEqual((await film()).bought, []);
-  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'people',
-    'held.json'), 'utf8'));
+  const rows = openRows(path.join(dir, 'order.json'));
   assert.equal(rows.length, 1);
+  const { matter } = rows[0];
+  assert.equal(rows[0].why, `Talk ${matter} is held: talk ${matter}: `
+    + 'quality-reviewer with generation-specialist is answered, not '
+    + 'confirmed (quality-reviewer still asks: I do not have it.). shot s2 is '
+    + 'left out, but its talk is not confirmed.');
 });

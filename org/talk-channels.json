@@ -608,6 +608,7 @@
     "tools/lib/cast-of.mjs",
     "tools/lib/motion-people.mjs",
     "tools/lib/people-talk.mjs",
+    "tools/lib/people-answers.mjs",
     "tools/lib/people-casting.mjs",
     "tools/lib/people-door.mjs"
    ]

@@ -43,8 +43,10 @@ async function chat(after) {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-'));
-  const run = chatAsk(ask, { ask, config: config(false), usage: { dir },
+  // a chat with no job is told on the client's own record
+  const usage = { client: 'C-0001',
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')) };
+  const run = chatAsk(ask, { ask, config: config(false), usage,
     onRecord: (r) => seen.records.push(r) })({ task: 'a question' });
   return { run, seen };
 }

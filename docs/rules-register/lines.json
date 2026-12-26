@@ -31727,9 +31727,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3235",
+   "id": "org/knowledge-map.json:3239",
    "file": "org/knowledge-map.json",
-   "line": 3235,
+   "line": 3239,
    "words": [
     "\"why\": \"what each message between agents must hold: the ",
     "door reads it\""
@@ -31742,27 +31742,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3251",
+   "id": "org/knowledge-map.json:3255",
    "file": "org/knowledge-map.json",
-   "line": 3251,
+   "line": 3255,
    "words": [
     "\"why\": \"what each talk channel must hand over: data a gate ",
     "reads\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3431",
-   "file": "org/knowledge-map.json",
-   "line": 3431,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31805,6 +31790,21 @@
    "id": "org/knowledge-map.json:3443",
    "file": "org/knowledge-map.json",
    "line": 3443,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3447",
+   "file": "org/knowledge-map.json",
+   "line": 3447,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36847,9 +36847,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1062",
+   "id": "org/talk-channels.json:1063",
    "file": "org/talk-channels.json",
-   "line": 1062,
+   "line": 1063,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36865,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1169",
+   "id": "org/talk-channels.json:1170",
    "file": "org/talk-channels.json",
-   "line": 1169,
+   "line": 1170,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36883,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1179",
+   "id": "org/talk-channels.json:1180",
    "file": "org/talk-channels.json",
-   "line": 1179,
+   "line": 1180,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1187",
+   "id": "org/talk-channels.json:1188",
    "file": "org/talk-channels.json",
-   "line": 1187,
+   "line": 1188,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

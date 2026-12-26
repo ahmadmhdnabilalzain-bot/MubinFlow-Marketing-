@@ -14,14 +14,18 @@ const MATTER = 'unreadable-files';
 const root = () => path.resolve(
   path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Where a file the order names lies: from here, else from the
- * repository's root, as the flow that filed it wrote its name. */
-export const atRoot = (file) => (path.isAbsolute(file) || fs.existsSync(file)
-  ? path.resolve(file) : path.join(root(), file));
+/** Where a file the order names lies: the one place its readers open it,
+ * from the repository's root, where the flow runs and names it. Nowhere
+ * else is looked, so no other file of the same name ever stands in. */
+export const atRoot = (file) => path.resolve(root(), file);
 
 /** Why `file` cannot be read, or null. A `.json` must also parse. */
 export function unreadOf(what, file) {
   try {
+    // a flow files a paper under its folder: a bare name is nobody's
+    if (!path.isAbsolute(file) && path.dirname(file) === '.') {
+      throw new Error('it names no folder');
+    }
     const text = fs.readFileSync(atRoot(file), 'utf8');
     if (!text.trim()) throw new Error('it is empty');
     if (file.endsWith('.json')) parseJson(text);

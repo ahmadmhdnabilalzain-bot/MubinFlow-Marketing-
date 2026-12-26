@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
@@ -72,7 +73,7 @@ function seatsOf({ file, jobNumber, deps }) {
 }
 
 const held = (ctx, t, why) => fileHeld(ctx.file, { order: ctx.jobNumber,
-  matter: t.id, seat: t.to, why });
+  matter: t.id, talk: t.id, owner: 'talk', seat: t.to, why });
 
 /** A ruling that the build stands, not confirmed by both, holds the order:
  * the Account Manager is told. */
@@ -91,7 +92,7 @@ async function ruledBy(ctx, kind, talks, id, run) {
     const t = talks.find((x) => x.id === id);
     if (!t || !managerOwes(t)) throw e;
     fileHeld(ctx.file, { order: ctx.jobNumber, matter: id, seat: t.ruler,
-      why: `${kind} is held: ${e.message}` });
+      talk: id, owner: 'talk', why: `${kind} is held: ${e.message}` });
     return t;
   }
 }
@@ -156,7 +157,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     // over after it: another seat's ruling is not the builder's to act on
     act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
       ? { nothing: true } : { event: ready(kind, build) }),
-    ...up, save }));
+    ...up, save, nextRun: true }));
   unconfirmed(ctx, kind, done);
   refused(done);
 }
@@ -168,7 +169,8 @@ export async function buildTalks(ctx, kind, entry) {
   const order = readOrder(ctx.file);
   if (!entry || ownerJudges(order)) return;
   const build = buildRecordOf(order).stamp;
-  const talks = order.talks ?? [];
+  const talks = atHome(order.talks ?? [],
+    { file: ctx.file, job: ctx.jobNumber });
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
   const waiting = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && unsettled(t));
@@ -243,6 +245,7 @@ export async function buildAsked(ctx, kind) {
   const { say: _say, ...seats } = seatsOf(ctx);
   await unfinished({ talks, order: ctx.jobNumber, matter: kind,
     of: (t) => missing.has(t.id), file: ctx.file, ...seats,
+    nextRun: true,
     material: () => builtOf(ctx, `${kind}: the build as it stands.`),
     save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
 }
@@ -271,8 +274,8 @@ export async function buildRuled(ctx, kind, fact, left = false,
     // with a repair left the ruling stays open for the builder's next one
     const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
     const done = await ruledBy(ctx, kind, talks, t.id, () => raiseNow(talks,
-      t.id, { fact, save,
-        up: { ...up, act, material: () => builtOf(ctx, fact) } }));
+      t.id, { fact, save, up: { ...up, act, nextRun: true,
+        material: () => builtOf(ctx, fact) } }));
     unconfirmed(ctx, kind, done);
     refused(done);
   }

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
+import { NO_ANSWER } from './picture-identity.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { heldRecord } from './paid-record.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
@@ -64,6 +65,8 @@ function bought(dir, id) {
       return [...new Set([...Object.keys(now), ...Object.keys(last.parts)])]
         .filter((k) => now[k] !== last.parts[k]);
     },
+    /** Whether this film's own record says it bought `key`. */
+    has: (slot, key) => Boolean(was[slot]?.keys.includes(key)),
     add(slot, key, args) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
         parts: partsOf(args) };
@@ -85,11 +88,15 @@ export function paidOnce(d, dir, id = 'film') {
   const past = bought(dir, id);
   const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
     async (args) => {
-      const key = keyOf(name, args);
+      // a shot is judged, so it is this film's alone; one this film's own
+      // record bought under the bare ask is still its own
+      const bare = keyOf(name, args);
+      const key = name !== 'shot' || past.has(`shot ${args.shot ?? ''}`
+        .trim(), bare) ? bare : sha(`${id} ${bare}`);
       let had = taken(entry(key));
       if (name === 'shot') {
         const { start: _first, ...rest } = args;
-        const words = keyOf(name, rest);
+        const words = sha(`${id} ${keyOf(name, rest)}`);
         const held = !had && args.start && memo.heldFor(args.shot, words);
         // accepted last run: kept, though the frame it opens on is new
         had ??= held ? taken(entry(held)) : null;
@@ -99,7 +106,8 @@ export function paidOnce(d, dir, id = 'film') {
       if (had) return had;
       // the same shot, whatever its words: they are rewritten on a retry
       const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
-        [id, name, args.shot ?? '', args.model ?? ''])));
+        [id, name, args.shot ?? '', args.model ?? '',
+          ...(args.release ? [args.release] : [])])));
       if (ask.refused) throw Object.assign(new Error(`${name}${args.shot
         ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       const slot = `${name} ${args.shot ?? ''}`.trim();
@@ -119,10 +127,15 @@ export function paidOnce(d, dir, id = 'film') {
         keep(entry(key), got);
         past.add(slot, key, args);
         if (name === 'shot') memo.boughtNow(args.shot);
+        // the answer is kept: only now may the provider's job be let go
+        got.stored?.();
         return got;
       } catch (e) {
         // a lost answer is looked up, not bought again
         if (openCall(e)) ask.unsent(); else ask.failed(e);
+        const change = args.release && NO_ANSWER.test(e.message)
+          && memo.unmend(args.release);
+        if (change) d.talk.unanswered(change.talk, change.slot, e);
         throw e;
       }
     }]);
