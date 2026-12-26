@@ -4,7 +4,9 @@
 // old figure until the client's new yes.
 import { isDeepStrictEqual } from "node:util";
 import { marketingFormChanged } from "@payroll/marketing/marketing";
-import type { MarketingAdsForm } from "@payroll/contract";
+import {
+  parseMarketingAdsForm, type MarketingAdsForm,
+} from "@payroll/contract";
 import { adsFieldsOf } from "./ads-checkout";
 import { adsFormStore } from "./ads-form";
 import type { ProdHost } from "./build";
@@ -27,46 +29,58 @@ async function lowered(h: ProdHost, client: string, order: string,
   if (!w.ok) throw new Error(w.message);
 }
 
+/** A changed form: the brief shows it, and before payment the old yes
+ * is void and the open page closed. All of it is done before the form
+ * is written, so a failure leaves the form as it was and the next save
+ * does it all again. */
 async function changed(h: ProdHost, client: string, order: string,
-  form: MarketingAdsForm) {
+  next: MarketingAdsForm, close: ClosePage) {
   const r = await orderOf(h, client, order);
-  if (!r) return;
-  const paid = r.record.state === "paid";
-  const aed = form.adBudget.monthlyAed;
-  // after payment only a higher figure needs a new yes; a brief still
-  // waiting for one is brought up to date as well
-  if (paid && aed <= (r.record.adYes?.aed ?? 0)) {
-    await lowered(h, client, order, aed);
-    if (r.record.briefYes) return;
+  if (!r) return undefined;
+  const aed = next.adBudget.monthlyAed;
+  if (r.record.state === "paid") await lowered(h, client, order, aed);
+  else if (r.record.session !== undefined) {
+    const shut = await close(client, order);
+    if (!shut.ok) {
+      return { ok: false as const, code: shut.code, why: shut.message };
+    }
   }
   await marketingFormChanged(h.ports.store, { client, order,
-    fields: adsFieldsOf(form), at: h.time.iso() });
+    fields: adsFieldsOf(next), at: h.time.iso() });
+  return undefined;
 }
 
 /** The open payment page's closer, of the sign-up service. */
 export type ClosePage = (client: string, order: string) =>
   Promise<{ ok: true } | { ok: false; code: string; message: string }>;
 
-/** A changed form closes the unpaid order's page first; a page that
- * cannot be closed keeps the old form, and says so. */
+/** The form the fields would be saved as, for what differs. */
+function formOfFields(was: MarketingAdsForm, fields: unknown) {
+  const p = parseMarketingAdsForm(fields);
+  if (!p.ok) return undefined;
+  const { monthlyAdBudgetAed: monthlyAed, tier, ...i } = p.input;
+  const { destination: _d, accounts: _a, ...kept } = was;
+  return { ...kept, platforms: i.platforms, goal: i.goal,
+    emirates: i.emirates, languages: i.languages,
+    adBudget: { ...was.adBudget, monthlyAed },
+    package: { ...was.package, tier },
+    ...(i.destination ? { destination: i.destination } : {}),
+    ...(i.accounts ? { accounts: i.accounts } : {}) } as MarketingAdsForm;
+}
+
+/** With no earlier form nothing could be paid or agreed: a first save
+ * is only kept. */
 export async function adsFormSaved(h: ProdHost, client: string,
   order: string, fields: unknown, close: ClosePage) {
   const forms = adsFormStore(h.db, h.time.iso);
   const was = await forms.read(order);
-  const saved = await forms.save(client, order, fields);
-  if (!saved.ok || (was && isDeepStrictEqual(adsFieldsOf(was),
-    adsFieldsOf(saved.record)))) return saved;
-  const r = await orderOf(h, client, order);
-  // with no earlier form nothing could be paid: there is no page
-  if (was && r && r.record.state !== "paid") {
-    const shut = await close(client, order);
-    if (!shut.ok) {
-      await forms.save(client, order, adsFieldsOf(was));
-      return { ok: false as const, code: shut.code, why: shut.message };
-    }
+  const next = was?.client === client
+    ? formOfFields(was, fields) : undefined;
+  if (next && !isDeepStrictEqual(adsFieldsOf(was!), adsFieldsOf(next))) {
+    const refused = await changed(h, client, order, next, close);
+    if (refused) return refused;
   }
-  await changed(h, client, order, saved.record);
-  return saved;
+  return forms.save(client, order, fields);
 }
 
 /** What the page says of the budget, never a bare "saved". */

@@ -55,6 +55,29 @@ describe("a payment page that will not close", () => {
   }, 90_000);
 });
 
+describe("a save that fails half way", () => {
+  it("is redone by saving again: no old yes is left open", async () => {
+    const w = await ads();
+    await ownChat(w.h, w.order, 6000);
+    const store = w.h.ports.store;
+    const real = store.replace;
+    // the store fails once, on the write after the page was closed
+    let armed = false;
+    store.replace = (async (c: string, coll: never, r: never,
+      v: never) => armed && (coll as string) === "signup-order"
+      ? (armed = false, { ok: false, code: "store-failed",
+        message: "down" }) : real.call(store, c, coll, r, v)) as never;
+    await expect(adsFormSaved(w.h, CLIENT, w.order, formOf(9000),
+      async (c, o) => { const r = await w.s.closePage(c, o);
+        armed = true; return r; })).rejects.toThrow();
+    store.replace = real;
+    await page(w, 9000);
+    expect((await w.onFile()).briefYes).toBeUndefined();
+    expect(await askPay(w)).toMatchObject({ ok: false });
+    await w.h.close();
+  }, 90_000);
+});
+
 describe("a form saved after payment", () => {
   it("binds a lower figure at once, and keeps it", async () => {
     const w = await ads();
@@ -89,6 +112,19 @@ describe("a form saved after payment", () => {
       const yes = await chat.approve(REF);
       expect(yes.ok ? "" : yes.message).toBe("");
       expect((await w.onFile()).adYes?.aed).toBe(1000);
+      await w.h.close();
+    }, 90_000);
+
+  it("shows the lower figure in the brief, never the older one",
+    async () => {
+      const w = await ads();
+      await w.pay();
+      const chat = await ownChat(w.h, w.order, 6000);
+      await page(w, 1000);
+      const yes = await chat.approve(REF);
+      expect(yes.ok ? "" : yes.message).toBe("");
+      expect((await w.onFile()).adYes?.aed).toBe(1000);
+      expect(await w.agreed()).toBe(1000);
       await w.h.close();
     }, 90_000);
 });
