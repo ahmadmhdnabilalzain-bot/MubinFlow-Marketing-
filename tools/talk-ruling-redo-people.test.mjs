@@ -103,13 +103,21 @@ async function ruledTake(shot) {
   const renders = w.log.renders.slice(drew);
   assert.equal(renders.length, 1, 'one take is bought on a release');
   const task = writer[0]?.task ?? '';
-  const given = everything([writer[0]?.files, renders[0].plan,
-    w.log.uploads]);
   assert.match(refused.prompt, /PROMPT-/);
   const missing = [];
   if (!task.includes(RULING)) missing.push('the ruling whole');
   if (!task.includes(refused.prompt)) missing.push('the refused prompt');
-  if (!given.includes(refused.picture)) missing.push('the refused picture');
+  // the refused picture goes to the seat that writes the new prompt
+  if (!everything(writer[0]?.files).includes(refused.picture)) {
+    missing.push('the refused picture, to the writer');
+  }
+  // the image model may have it only beside other references and named
+  // as refused in its own prompt
+  const sent = w.log.uploads.map((u) => everything(u));
+  if (sent.some((u) => u.includes(refused.picture))
+    && (sent.length < 2 || !/refused/i.test(w.log.prompts.at(-1)))) {
+    missing.push('the image model got it alone or unnamed');
+  }
   if (!w.log.judged.includes(`RENDER-${renders[0].n}`)) {
     missing.push('a judgement of the new take');
   }

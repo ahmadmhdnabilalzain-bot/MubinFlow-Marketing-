@@ -142,7 +142,8 @@ test('brief-arabic: the Arabic seat gets the words and the refused line, '
     if (all.includes('you have this ruling') || all.includes('"confirmed"')) {
       return say(had('I have it.'));
     }
-    if (system === CONFIRM) read.push(task);
+    // the writer's first reading, or its check of what was done again
+    if (system === CONFIRM || task.includes(NEW_AR)) read.push(task);
     const good = task.includes(NEW_AR);
     return say(JSON.stringify({ settled: good, words: good ? 'Meant.'
       : NOTE, open: good ? [] : [{ id: 'line-1', why: NOTE }] }));
