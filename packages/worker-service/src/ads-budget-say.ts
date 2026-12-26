@@ -1,0 +1,59 @@
+// What the budget row of one running campaign says: the figure the
+// client asks beside the figure set, and the spend beside both. Words
+// only; nothing here reads or writes a store.
+import { gulfDate, type AdsRun } from "./ads-core";
+import type { AdsPlatform, AdsPlatformPlan } from "./ads-ports";
+import type { RunState } from "./ads-run";
+
+export type BudgetSays = {
+  /** The campaign spends, or is set, over what the client allows. */
+  over: boolean; figures: string };
+
+/** The daily figure the campaign is set to, as far as it is known. */
+const capOf = (r: AdsRun, was: AdsPlatformPlan) =>
+  r.s.setByHand?.[was.platform]?.aed
+  ?? r.s.built[was.platform]?.dailyAed ?? was.dailyAed;
+
+/** The first spend since any declared figure that is over `cap`: one day
+ * above twice it, or two full days above 1.25 times it together. */
+function overSpend(r: AdsRun, x: AdsPlatform, cap: number,
+  days: RunState["days"]): string | undefined {
+  const hand = r.s.setByHand?.[x], today = gulfDate(r.at);
+  const all = Object.entries(days[x] ?? {}).sort()
+    .filter(([d]) => !hand || d > gulfDate(hand.at));
+  for (const [i, [d, v]] of all.entries()) {
+    if (v > 2 * cap) return `AED ${v} on ${d}`;
+    const next = all[i + 1];
+    if (next && next[0] < today && v + next[1] > 2.5 * cap) {
+      return `AED ${v} on ${d} and AED ${next[1]} on ${next[0]}`;
+    }
+  }
+  return undefined;
+}
+
+/** What the row says of one campaign, or undefined where all agree. */
+export function budgetSays(r: AdsRun, was: AdsPlatformPlan,
+  asked: AdsPlatformPlan | undefined, days: RunState["days"]):
+  BudgetSays | undefined {
+  const x = was.platform, hand = r.s.setByHand?.[x];
+  const cap = capOf(r, was), want = asked?.dailyAed ?? 0;
+  const since = r.s.agreed?.[x]?.at.slice(0, 16).replace("T", " ");
+  const tail = `(order ${r.order}, ${x}; asked since ${since})`;
+  const spent = overSpend(r, x, cap, days);
+  if (spent) {
+    return { over: true, figures: `${hand ? "declared" : "set to"} AED ${
+      cap} a day, still spending ${spent}; the client asked for AED ${
+      want}: lower or pause it ${tail}` };
+  }
+  if (want < cap) {
+    return { over: true, figures: `the campaign still spends up to AED ${
+      cap} a day; the client asked for AED ${want}: lower or pause it ${
+      tail}` };
+  }
+  // the plan as it was, and nothing set by hand: nothing to say
+  if (want === cap || (!hand && asked && asked.dailyAed === was.dailyAed
+    && asked.totalAed === was.totalAed)) return undefined;
+  return { over: false, figures: `agreed higher sum, not set yet: AED ${
+    want} a day asked, the campaign is set to AED ${cap}: raise it on the `
+    + `platform yourself, then answer done with the daily figure ${tail}` };
+}

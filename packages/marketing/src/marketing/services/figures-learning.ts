@@ -1,7 +1,8 @@
 // The week's learning note and the answer to an alarm, as the store
 // keeps them. The tools and the worker service both come here.
 import {
-  marketingAlarmKey, type MarketingAlarmKind, type MarketingAlarmReply,
+  marketingAlarmKey, MarketingAlarmReply, type MarketingAlarm,
+  type MarketingAlarmKind,
 } from "@payroll/contract";
 import {
   marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
@@ -61,6 +62,27 @@ export const marketingMayAnswer = (agent: string,
   escalated: boolean) => agent === "operations-manager"
   ? escalated : agent === "account-manager" && !escalated;
 
+/** Why a row on an ad budget takes no such answer: it is another's, or
+ * the "done" does not name the figure agreed now. Words end nothing
+ * that a done would. */
+function budgetRefusal(a: MarketingAlarm, by: string,
+  reply: MarketingAlarmReply | undefined): string | undefined {
+  if (a.agreedAed === undefined) return undefined;
+  if (!marketingMayAnswer(by, a.escalatedAt !== undefined)) {
+    return a.escalatedAt === undefined
+      ? "this row is with the account manager"
+      : "this row was sent up to the operations manager";
+  }
+  if (reply?.do !== "done") return undefined;
+  if (!MarketingAlarmReply.safeParse(reply).success) {
+    return "a done needs dailyAed: the daily figure now set, as a number";
+  }
+  const paused = reply.dailyAed === 0 && a.waitsOn === "ads-over-budget";
+  return paused || reply.dailyAed === a.agreedAed ? undefined
+    : `the daily figure agreed now is AED ${a.agreedAed}: answer done `
+      + "with that figure once it is set, or say in words why not";
+}
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
@@ -86,6 +108,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  const refused = budgetRefusal(got.record, by, a.reply);
+  if (refused !== undefined) return { ok: false, why: refused };
   // the way out of a held talk; a refusal records nothing
   if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
     client, got.record, by, a.words, at)) {

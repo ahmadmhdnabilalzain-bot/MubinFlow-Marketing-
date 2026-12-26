@@ -1,54 +1,78 @@
 // A campaign already running keeps its cap when the client changes the
 // budget. The account manager is told on one row a campaign, whose words
-// follow the state as it now is; it closes when the two agree again. A
-// raised budget may be declined with words. A lowered one is the client's
-// money: it is told again by the clock until the campaign is at or under.
+// follow the state as it now is; it closes when the two agree again, or
+// when the campaign's pause is confirmed. A raised budget may be declined
+// with words. Money over the budget is told again by the clock, and a
+// declared figure is checked against what the campaign then spends.
 import { createHash } from "node:crypto";
 import {
   marketingHeldAlarm, marketingHeldOver,
 } from "@payroll/marketing/marketing";
-import { addDays, gulfDate, makePlan, type AdsRun } from "./ads-core";
-import type {
-  AdsPlan, AdsPlatform, AdsPlatformPlan,
-} from "./ads-ports";
+import {
+  addDays, gulfDate, makePlan, type AdsRun,
+} from "./ads-core";
+import { budgetSays } from "./ads-budget-say";
+import type { AdsPlan, AdsPlatform } from "./ads-ports";
+import { RUN, type RunState } from "./ads-run";
+import {
+  countsLive, settle, switchKey, SWITCH, wanted, want, type Switch,
+} from "./ads-switch";
+import type { JobEnv } from "./jobs";
 
-const hash = (s: string) =>
-  createHash("sha256").update(s).digest("hex").slice(0, 16);
+const WHAT = "your ad budget";
+const subjectOf = (order: string, x: AdsPlatform) => "ads budget "
+  + createHash("sha256").update(`${order}/${x}`).digest("hex")
+    .slice(0, 16);
 
-/** What the row says of one campaign, or undefined where all agree. */
-function state(r: AdsRun, was: AdsPlatformPlan,
-  asked: AdsPlatformPlan | undefined) {
-  const hand = r.s.setByHand?.[was.platform];
-  const cap = hand?.aed ?? r.s.built[was.platform]?.dailyAed ?? was.dailyAed;
-  const want = asked?.dailyAed ?? 0;
-  if (want < cap) {
-    return { lowered: true, figures: `the campaign still spends up to AED ${
-      cap} a day; the client asked for AED ${want}: lower or pause it `
-      + `(order ${r.order}, ${was.platform})` };
+const rowOf = (e: JobEnv, client: string, subject: string) =>
+  e.host.ports.store.get(client, "alarm", `talk-held/${subject}`);
+
+/** Raises or brings up the row, and keeps on it the figure a done must
+ * name. */
+async function tellRow(e: JobEnv, client: string, subject: string,
+  figures: string, at: string, agreedAed: number, over: boolean) {
+  const store = e.host.ports.store;
+  if (!await marketingHeldAlarm(store, client, subject, WHAT, figures, at,
+    "ads", "account-manager", over ? "ads-over-budget" : undefined)) {
+    throw new Error(`nobody was told of ${subject}`);
   }
-  // set by hand at or under what is still asked: nothing left to say
-  if (hand && hand.asked === want) return undefined;
-  if (asked && asked.dailyAed === was.dailyAed
-    && asked.totalAed === was.totalAed) return undefined;
-  return { lowered: false, figures: `agreed higher sum, not set yet: AED ${
-    want} a day asked, the campaign is set to AED ${cap}: raise it on the `
-    + `platform yourself, then answer done with the daily figure (order ${
-      r.order}, ${was.platform})` };
+  for (let go = 0; go < 3; go += 1) {
+    const got = await rowOf(e, client, subject);
+    if (!got.ok) break;
+    if (got.record.agreedAed === agreedAed) return;
+    if ((await store.replace(client, "alarm",
+      { ...got.record, agreedAed }, got.version)).ok) return;
+  }
+  throw new Error(`the figure of ${subject} could not be kept`);
 }
 
-/** A declared "done" on the row: the figure now set is the cap. */
-async function declared(r: AdsRun, subject: string, platform: AdsPlatform,
-  asked: number) {
-  const got = await r.e.host.ports.store.get(r.client, "alarm",
-    `talk-held/${subject}`);
-  const reply = got.ok ? got.record.answer?.reply : undefined;
-  if (reply?.do === "done") {
-    (r.s.setByHand ??= {})[platform] = { aed: reply.dailyAed, asked };
+async function endRow(e: JobEnv, client: string, subject: string,
+  why: string, at: string) {
+  if (!await marketingHeldOver(e.host.ports.store, client, subject, why,
+    at)) throw new Error(`${subject} could not be closed`);
+}
+
+const campaignOf = (r: AdsRun, x: AdsPlatform) => r.e.records.get<Switch>(
+  SWITCH, switchKey(r.client, r.order, r.s.built[x]?.campaignId ?? ""));
+
+/** A "done" on the row: the figure now set, or, at 0, the manager's pause,
+ * which is made here. */
+async function declared(r: AdsRun, subject: string, x: AdsPlatform) {
+  const got = await rowOf(r.e, r.client, subject);
+  const a = got.ok ? got.record.answer : undefined;
+  if (a?.reply?.do !== "done") return;
+  const id = r.s.built[x]!.campaignId;
+  if (a.reply.dailyAed === 0) {
+    await want(r.e, r.client, r.order, id, (s) => {
+      s.holds.manager ??= a.at; });
+    await settle(r.e, r.p, r.client, r.order, id, r.at);
+  } else if (a.at > (r.s.setByHand?.[x]?.at ?? "")) {
+    (r.s.setByHand ??= {})[x] = { aed: a.reply.dailyAed, at: a.at };
   }
 }
 
-/** Compares the budget the client now asks with what each launched
- * campaign has set, before anything else a pass does. */
+/** Compares the budget the client now asks, and what is spent, with what
+ * each launched campaign has set, before anything else a pass does. */
 export async function budgetCheck(r: AdsRun) {
   const old = r.s.plan;
   if (!old || !Object.keys(r.s.launched).length) return;
@@ -58,23 +82,49 @@ export async function budgetCheck(r: AdsRun) {
 
 /** Brings each running campaign's row up to the plan `now` asks for. */
 async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
-  const store = r.e.host.ports.store;
-  let lower = false;
+  const rs = await r.e.records.get<RunState>(RUN, `${r.client}/${r.order}`);
+  let over = false;
   for (const was of old.platforms) {
-    if (!r.s.launched[was.platform]) continue;
-    const subject = `ads budget ${hash(`${r.order}/${was.platform}`)}`;
-    const next = now.platforms.find((p) => p.platform === was.platform);
-    await declared(r, subject, was.platform, next?.dailyAed ?? 0);
-    const s = state(r, was, next);
-    lower ||= s?.lowered === true;
-    const told = s
-      ? await marketingHeldAlarm(store, r.client, subject, "your ad budget",
-        s.figures, r.at, "ads", "account-manager",
-        s.lowered ? "ads-over-budget" : undefined)
-      : await marketingHeldOver(store, r.client, subject,
+    const x = was.platform;
+    if (!r.s.launched[x]) continue;
+    const subject = subjectOf(r.order, x);
+    const next = now.platforms.find((p) => p.platform === x);
+    const aed = next?.dailyAed ?? 0;
+    if ((r.s.agreed ??= {})[x]?.aed !== aed) {
+      r.s.agreed[x] = { aed, at: r.at };
+    }
+    await declared(r, subject, x);
+    const c = await campaignOf(r, x);
+    if (c && wanted(c) === "ended" && !countsLive(c)) {
+      await endRow(r.e, r.client, subject,
+        "the campaign's pause is confirmed", r.at);
+      continue;
+    }
+    const says = budgetSays(r, was, next, rs?.days ?? {});
+    over ||= says?.over === true;
+    if (says) {
+      await tellRow(r.e, r.client, subject, says.figures, r.at, aed,
+        says.over);
+    } else {
+      await endRow(r.e, r.client, subject,
         "the campaign and the budget agree again", r.at);
-    if (!told) throw new Error(`nobody was told of ${subject}`);
+    }
   }
-  if (lower) r.s.overBudget = true;
+  if (over) r.s.overBudget = true;
   else delete r.s.overBudget;
+}
+
+/** A closed order's row ends with its campaign's confirmed pause; until
+ * then it says the pause is not confirmed. */
+export async function budgetClosed(e: JobEnv, client: string,
+  order: string, x: AdsPlatform, stopped: boolean, at: string) {
+  const subject = subjectOf(order, x);
+  if (!(await rowOf(e, client, subject)).ok) return;
+  if (stopped) {
+    return endRow(e, client, subject,
+      "the campaign is paused: the order is closed", at);
+  }
+  await tellRow(e, client, subject, "the order is closed and the pause is "
+    + `not confirmed: the campaign may still spend (order ${order}, ${x})`,
+  at, 0, true);
 }

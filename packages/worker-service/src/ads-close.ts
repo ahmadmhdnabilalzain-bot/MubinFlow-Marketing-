@@ -11,6 +11,7 @@ import { readLast } from "./ads-run";
 import {
   countsLive, settleOrder, syncLaunched, want,
 } from "./ads-switch";
+import { budgetClosed } from "./ads-budget-row";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -51,6 +52,9 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
   const todo = all.filter((x) => !done.paused.includes(x));
   const unread = all.filter((x) => !(done.read ?? []).includes(x));
   if (todo.length === 0 && unread.length === 0) return null;
+  for (const x of all) {
+    await budgetClosed(e, client, order, x, stopped.includes(x), at);
+  }
   done.paused = [...new Set([...done.paused, ...stopped])];
   await e.records.put(CLOSED, key, done);
   // the switch has told the client and the team of what still runs

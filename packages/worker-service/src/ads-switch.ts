@@ -23,7 +23,7 @@ import type { ServiceRecords } from "./records";
 export const SWITCH = "ads-switch";
 /** Holds that end a campaign for good; `crisis` only pauses it. */
 export type Hold = "total" | "days" | "next-day" | "cost" | "unreadable"
-  | "closed" | "retired" | "crisis";
+  | "closed" | "retired" | "crisis" | "manager";
 export type Want = "paused" | "live" | "ended";
 export type Switch = { client: string; order: string;
   platform: AdsPlatform; built: AdsBuilt;

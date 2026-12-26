@@ -2,42 +2,11 @@
 // campaign the flow's own ticks launched: a lower one is told at once on
 // one row, nothing of ours raises or relaunches, and only a declared done
 // or an agreeing budget ends it.
-import type { MarketingAlarmReply } from "@payroll/contract";
-import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { adsCloseJobs } from "../src/ads-close";
+import { live } from "./ads-budget-kit";
 import { running } from "./ads-decisions-kit";
 import { at, C, FORM, ORDER, own, rig, START } from "./ads-kit";
-
-/** A meta campaign of AED 400 a day, running since hour 4. */
-async function live() {
-  const r = await running(["meta"]);
-  let h = 4;
-  const tick = async (hours = 1) => r.tick(at(h += hours));
-  // the kit's form is shared: each change is a copy of its own
-  const budget = (share: number) => {
-    r.st.form = { ...r.st.form!, adBudget: { ...r.st.form!.adBudget,
-      monthlyAed: Math.round(12001 * share) } };
-  };
-  const store = r.e.host.ports.store;
-  const rows = async () => {
-    const l = await store.list(C, "alarm");
-    return (l.ok ? l.records.map((x) => x.record) : [])
-      .filter((a) => a.subject.startsWith("ads budget"));
-  };
-  const open = async () => (await rows()).filter((a) =>
-    !a.closedAt && !a.answer);
-  const answer = async (reply?: MarketingAlarmReply) => {
-    const [a] = await open();
-    expect(await marketingAnswerAlarm(store, C, a!.kind, a!.subject, at(h),
-      "account-manager", { kind: "action", words: "I have seen to it.",
-        ...reply && { reply } })).toEqual({ ok: true });
-  };
-  const state = async () => (await r.records.get<{ step: string }>(
-    "ads-order", `${C}/${ORDER}`))!;
-  const starts = () => r.log.filter((x) => x.startsWith("start:")).length;
-  return { ...r, tick, budget, rows, open, answer, state, starts };
-}
 
 describe("a lower budget on a running campaign", () => {
   it("is told at the next pass, with both sums and what to do",
