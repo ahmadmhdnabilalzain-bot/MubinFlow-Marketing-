@@ -20,6 +20,7 @@ import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
+import { markOf } from './lib/really-changed.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
 
@@ -102,26 +103,30 @@ async function confirmed(file, ask, ctx) {
   const stuck = (t) => {
     const [why] = talkProblems([t]);
     if (!why) return;
-    fileHeld(file, { order: ctx.jobNumber, matter: base,
-      seat: 'copywriter', why: `${base} is held: ${why}` });
+    fileHeld(file, { order: ctx.jobNumber, matter: t.id,
+      seat: 'copywriter', why: `${t.id} is held: ${why}` });
     throw new Error(`nothing is filed: ${why}`);
   };
+  // a talk is on one passage: a name alone is shared between pages
+  const piece = markOf(ask.from.en);
+  const all = () => talks.filter((t) => t.id === base
+    || t.id.startsWith(`${base}#`));
+  const mine = all().filter((t) => t.work?.piece === piece);
   // the same ask on a talk ruled and not acted on buys nothing
-  const over = talks.findLast((t) => t.question === ask.why
-    && (t.id === base || t.id.startsWith(`${base}#`)));
+  const over = mine.findLast((t) => t.question === ask.why);
   if (over?.stands === false && !over.acted) stuck(over);
   const first = await spoken(ctx, ask, `field-${ask.name}`, taskOf(ask));
   // a later repair of one passage has its own talk, `<id>#2` onwards
-  const mine = talks.filter((t) => t.id === base
-    || t.id.startsWith(`${base}#`));
   const last = mine.at(-1);
   const same = last?.work?.first === said(first);
-  const id = !last || same || last.state !== 'confirmed' ? base
-    : `${base}#${mine.length + 1}`;
+  const fresh = all().length ? `${base}#${all().length + 1}` : base;
+  const taken = last && (last.state !== 'confirmed'
+    || (same && last.question === ask.why.trim()));
+  const id = taken ? last.id : fresh;
   let passage = same ? last.work.passage : said(first);
   const read = readerOf(ctx, facts, { system: CHECK, step: 'talk-field' },
-    () => talks.filter((t) => t.state === 'answered'
-      && (t.id === base || t.id.startsWith(`${base}#`))));
+    () => all().filter((t) => t.state === 'answered'
+      && t.work?.piece === piece));
   const rewrite = async (open, now) => {
     const next = await spoken(ctx, ask, `talk-field-${ask.name}`,
       `${taskOf(ask)}\nStill open: ${open}\nTurn ${now.turns.length}`);
@@ -134,10 +139,10 @@ async function confirmed(file, ask, ctx) {
     again: rewrite,
     // on a ruling only a changed passage is new work, not new words
     act: onNewWork(() => passage, rewrite),
-    work: () => ({ first: said(first), passage }),
+    work: () => ({ piece, first: said(first), passage }),
     ...managerOf(ctx, facts), save });
   stuck(talk);
-  rowGone(file, base);
+  rowGone(file, talk.id);
   return parted(passage);
 }
 

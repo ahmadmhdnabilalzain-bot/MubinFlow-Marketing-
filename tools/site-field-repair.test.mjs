@@ -69,3 +69,39 @@ test('an agent that asked confirms the passage before it is filed',
     assert.equal(order.talks[0].asker, 'gulf-reader');
     assert.equal(order.wording[0].to.ar, good.ar);
   });
+
+test('another passage of the same name takes up no talk of the first',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'repair-two-'));
+    const file = path.join(dir, 'order.json');
+    const other = { en: '## Other\n\nThe screens show a list.',
+      ar: '## آخر\n\nتعرض الشاشات قائمة.' };
+    fs.mkdirSync(path.join(dir, 'docs'));
+    const copy = path.join(dir, 'docs', 'website-copy.json');
+    fs.writeFileSync(copy, JSON.stringify({ envelope: {}, body: { pages: [
+      { english: from.en, arabic: from.ar },
+      { english: other.en, arabic: other.ar }] } }));
+    fs.writeFileSync(file, JSON.stringify({ records: [{
+      artifact: 'website-copy', files: [copy] }] }));
+    let down = true;
+    const seat = async ({ step, task }) => {
+      if (step !== 'talk-field') {
+        return JSON.stringify({ ...good, words: 'I wrote the passage.' });
+      }
+      if (down) throw new Error('the reader is away');
+      return settledSaid(task);
+    };
+    const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+    const run = (passage) => repairField(file,
+      { ...ask, from: passage, by: 'gulf-reader' }, {
+        ctx: { order: read(), jobNumber: 'J1', seat,
+          cacheDir: path.join(dir, 'cache') },
+        gate: async () => ({ approved: true, models: ['claude-x'] }) });
+    await assert.rejects(run(from));
+    down = false;
+    await run(other);
+    const [a, b] = read().talks;
+    assert.equal(b?.id, 'website-copy:field:x#2');
+    assert.equal(b.state, 'confirmed');
+    assert.notEqual(a.state, 'confirmed', 'A took B\'s yes');
+  });
