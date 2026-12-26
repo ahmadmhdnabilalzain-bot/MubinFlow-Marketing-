@@ -5,8 +5,9 @@ import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
+import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
-import { marketingPathWords } from "./service-order";
+import { marketingOrderAsk } from "./service-order";
 
 const RECORD: Record<string, string> = {
   references: "any examples you like (saying none is an answer)",
@@ -29,11 +30,16 @@ export async function marketingListMissing(
     const what = RECORD[f] ?? q?.what ?? f;
     // a line that waits for a logo says the way there, told at once
     return q?.waitsFor === undefined ? what
-      : `${[what].flat().join(" ")} (with no logo yet: ${
-        marketingPathWords([service], { logo: false, site: false })})`;
+      : `${[what].flat().join(" ")} (${
+        marketingOrderAsk(service, { logo: false, site: false })})`;
   });
+  // the one yes: to the whole brief as it is now, and for this order
+  const yes = r.record.briefYes;
   if (!r.record.confirmedAt) {
     out.push(`your confirmation of the ${name} answers`);
+  } else if (out.length === 0 && (yes?.order !== r.record.order
+    || yes.hash !== marketingBriefHash(r.record))) {
+    out.push(`your yes to the whole ${name} brief as it is now`);
   }
   return out;
 }

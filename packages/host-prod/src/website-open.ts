@@ -7,10 +7,12 @@
 // with no signed intake is named, not faked.
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { marketingChatKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import {
-  applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
+  applyPayments, filesIn, recordVerifiedPayment, writeAtomic,
+  type OrderDeps,
 } from "./runner-orders";
 import {
   brandOnOrder, briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
@@ -24,7 +26,8 @@ export type Opened = { ok: true; file: string; opened: boolean }
     message: string };
 
 type Flow = { main(argv: string[]): Promise<void> };
-type Chat = { signedRef?: string };
+type Chat = { signedRef?: string;
+  briefYes?: { order: string; at: string; by: string; hash: string } };
 
 /** The chat's record of a client's website order: its signed intake's
  * file reference, when the chat was handed over. */
@@ -34,6 +37,21 @@ Promise<string | undefined> {
     marketingChatKey(client, "website"));
   const st = r.ok ? (r.record as Chat & { order?: string }) : undefined;
   return st?.order === order ? st.signedRef : undefined;
+}
+
+/** The client's yes to the whole brief, recorded on the new order file
+ * as its read-back; an order with no such yes stays held. */
+async function keepYes(h: ProdHost, client: string, order: string,
+  file: string) {
+  const r = await h.ports.store.get(client, "intake-chat" as never,
+    marketingChatKey(client, "website"));
+  const yes = r.ok ? (r.record as Chat).briefYes : undefined;
+  if (yes?.order !== order) return;
+  const lib = await import(pathToFileURL(path.join(
+    import.meta.dirname, "../../..", "tools/lib/read-back.mjs")).href) as {
+    briefYesReadBack(o: object, y: object): object };
+  const o = JSON.parse(fs.readFileSync(file, "utf8")) as object;
+  writeAtomic(file, JSON.stringify(lib.briefYesReadBack(o, yes), null, 2));
 }
 
 /** The job number the sign-up opened for the order: the client's
@@ -156,6 +174,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
   await alone(async () => {
     await keepRecords(h, p, file);
     await readyForDocs(h, d, p.client, file);
+    await keepYes(h, p.client, p.order, file);
   });
   await recordVerifiedPayment(h.db, p);
   await applyPayments(h.db, filesIn(dir));

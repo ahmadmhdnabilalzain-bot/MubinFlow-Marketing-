@@ -19,7 +19,7 @@ const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
 /** The door's reasons that have a sentence of their own. */
 const WHY: Record<string, string> = { changing: "changing",
-  changed: "changed", "already made": "made" };
+  changed: "changed", "already made": "made", unsigned: "changing" };
 
 async function act(f: FormData, said: string,
   a: (plan: string) => AdsAct | null) {

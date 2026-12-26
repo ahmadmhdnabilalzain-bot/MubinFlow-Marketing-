@@ -6,7 +6,7 @@ import { marketingIntakeSet }
   from "../../../src/marketing/services/intake-chat-sets";
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingClientHas, marketingOrderNote, marketingPathWords,
+  marketingClientHas, marketingOrderAsk, marketingOrderNote,
 } from "../../../src/marketing";
 import { rig } from "./kit.js";
 import { giveList } from "./list-kit";
@@ -86,10 +86,10 @@ describe("clients with nothing to read", () => {
 const NO_LOGO = ["tailor", "maths tutor", "carpenter", "salon", "cleaning"];
 
 describe("a client with no logo is told what comes first", () => {
-  it("asking for a website: logo, then website, then search", () => {
+  it("asking for a website: the logo is designed first", () => {
     const none = { logo: false, site: false };
-    expect(marketingPathWords(["website", "search-optimisation"], none))
-      .toMatch(/logo and business pieces, then the website, then search/);
+    expect(marketingOrderAsk("website", none))
+      .toMatch(/needs your logo.*If not, we design it first/);
   });
 
   it.each(NO_LOGO)("%s: the chat is told from the answers", async (who) => {
@@ -107,7 +107,7 @@ describe("a client with no logo is told what comes first", () => {
     expect((await marketingClientHas(store, client)).logo).toBe(false);
     expect(await marketingOrderNote(store,
       { client, service: "website", floor }))
-      .toMatch(/do you have a logo\?.*start with the logo/s);
+      .toMatch(/do you have a logo\?.*we design it first/s);
   });
 
   it("every list that waits for a logo asks whether there is one", () => {

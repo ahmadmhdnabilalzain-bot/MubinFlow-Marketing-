@@ -34,11 +34,6 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
-/** What the chat record holds of one field (the contract's ceilings):
- * a longer one is sent back to the agent, never cut. */
-const HEADING_HELD = 60;
-const SECTION_HELD = 2000;
-const SECTOR_HELD = 300;
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -123,11 +118,7 @@ function briefOf(st: MarketingIntakeChatState,
     const h = marketingWords(b.heading);
     const x = marketingChatKeep(b.text);
     if (h === "" || x === "") continue;
-    if (h.length > HEADING_HELD) {
-      problems.push(tooLong("a heading of the brief", HEADING_HELD));
-    } else if (x.length > SECTION_HELD) {
-      problems.push(tooLong(`the brief's "${h}"`, SECTION_HELD));
-    } else if (brief[h] !== x) { brief[h] = x; changed = true; }
+    if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
   return { brief, changed, problems };
 }
@@ -154,9 +145,6 @@ function sectorOf(st: MarketingIntakeChatState,
     + "speaks");
   if (words === "") problems.push("sector: the client's own words are "
     + "kept with it");
-  if (words.length > SECTOR_HELD) {
-    problems.push(tooLong("sector words", SECTOR_HELD));
-  }
   if (!id.success) problems.push("sector: a kebab-case id that is not "
     + "`general`; a business outside our list gets a new id");
   if (problems.length > 0 || !id.success) return { ...none, problems };

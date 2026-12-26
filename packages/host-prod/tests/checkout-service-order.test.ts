@@ -18,10 +18,10 @@ const ask = (value: string | undefined, service: string) =>
   checkoutHolds(store(value), undefined).readyToPay("c", order(service));
 
 describe("the payment door and the order of services", () => {
-  it("holds a website with no logo and says the order", async () => {
+  it("holds a website with no logo and says what it needs", async () => {
     const wait = await ask("none", "website");
     expect(wait).toMatchObject({ code: "order-waits" });
-    expect(JSON.stringify(wait)).toMatch(/logo.*then.*website/);
+    expect(JSON.stringify(wait)).toMatch(/website needs your logo/);
   });
   it("lets the logo order through", async () => {
     expect(await ask(undefined, "logo-identity")).toBeUndefined();

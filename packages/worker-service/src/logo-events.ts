@@ -25,6 +25,8 @@ export function logoEventsOver(records: ServiceRecords): LogoEvents {
 
 /** Puts a verified payment on a logo order: the intake and the brief
  * the client confirmed stand before it, then `paid`, once per event.
+ * Their yes to the whole brief is its approval (LEDGER 5dw): the link
+ * opens on nothing less, so no second yes is asked after it.
  * Answers whether this call paid the order. */
 export async function recordLogoPayment(records: ServiceRecords,
   client: string, order: string, eventId: string,
@@ -37,6 +39,8 @@ export async function recordLogoPayment(records: ServiceRecords,
   if (!have.has("brief-confirmed")) {
     await ev.add(client, order, { kind: "brief-confirmed" });
   }
+  if (!have.has("brief-approved")) await ev.add(client, order,
+    { kind: "brief-approved", said: "yes", at: at ?? "" });
   // no confirmation time is held here: those two stay undated
   if (!have.has("paid")) await ev.add(client, order,
     { kind: "paid", ...(at ? { at } : {}) });

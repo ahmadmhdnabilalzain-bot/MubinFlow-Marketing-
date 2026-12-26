@@ -23,7 +23,6 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
-import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
@@ -183,7 +182,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
-    profile: (c) => profileDoors(h).block(c) }),
+    profile: profileDoors(h).services["search-optimisation"] }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
@@ -195,9 +194,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     seams.logoMakers);
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
-  const readBack = await hostReadBack(env);
   const teamSeat = await hostTeamSeat(env);
-  const wired: RunnerWiring = { env, mail, readBack, teamSeat,
+  const wired: RunnerWiring = { env, mail, teamSeat,
     ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,

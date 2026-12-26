@@ -24,6 +24,12 @@ export function clientAssets(h: ProdHost) {
   };
   return {
     files,
+    /** The bytes of one of the client's files. */
+    async bytes(client: string, ref: string) {
+      const got = await h.ports.files.read(client, ref);
+      if (!got.ok) throw new Error(`file ${ref}: ${got.message}`);
+      return got.bytes;
+    },
     async business(client: string) {
       const p = await h.ports.store.get(client, "profile", client);
       const site = (await intake(client))?.website;
@@ -31,6 +37,11 @@ export function clientAssets(h: ProdHost) {
         ...(site ? { site } : {}) };
     },
     /** The newest ad file the platform takes. */
+    /** The newest file added as the film behind the client's link. */
+    async film(client: string) {
+      return [...(await intake(client))?.files ?? []].reverse()
+        .find((f) => f.purpose === "ad-film")?.ref;
+    },
     async media(client: string, platform: string) {
       if (!ADS_MEDIA[platform]) return undefined;
       const f = (await files(client))

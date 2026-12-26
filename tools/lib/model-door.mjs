@@ -8,6 +8,8 @@
 // `check` also judges the agent's output (`checkOutput`) before it is
 // stored or shown. "The agent did not have or use the rule" is a
 // wiring fault, fixed here and proved by tools/model-door.test.mjs.
+import { marketingExamplesBlock }
+  from "../../packages/contract/src/marketing-examples.ts";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -193,6 +195,12 @@ function briefFor(opts, root) {
   }
 }
 
+/** The order record's examples as words; none when the signed brief
+ * already holds them or the order keeps no list. */
+const examplesOf = (ord, raw) => Array.isArray(ord.benchmarks)
+  && !raw.includes("\"clientExamples\"")
+  ? marketingExamplesBlock(ord.benchmarks) : "";
+
 /** The signed brief of an order with its amendments, in full, or a
  * refusal: missing, unsigned, or older than its latest amendment. */
 export function briefOf(order, jobsRoot, root = REPO) {
@@ -222,7 +230,8 @@ export function briefOf(order, jobsRoot, root = REPO) {
   }
   const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null,
-    amendments: amendments.length, text: [`## The signed brief of order `
+    amendments: amendments.length, examples: examplesOf(ord, raw),
+    text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     JSON.stringify(JSON.parse(raw)), "", "### Amendments",
     JSON.stringify(amendments),
@@ -299,7 +308,9 @@ export function assemble(role, root = REPO, opts = {}) {
       notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
-  const order = brief?.text ?? "";
+  // the client's examples ride with the brief (5dv); a blind read has none
+  const order = [brief?.text, opts.blind === true ? "" : brief?.examples]
+    .filter(Boolean).join("\n\n");
   // the passages of this task come after the stable prefix, so the
   // prefix stays one cacheable block (4tz); their ids go on the record
   // the guides of the call's actions (4zn); retrieval by words is only

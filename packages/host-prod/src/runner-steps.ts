@@ -4,7 +4,6 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
-import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
@@ -59,8 +58,6 @@ export type RunnerWiring = {
   watches?: OrderWatch[];
   /** The senior seats that decide the team's waiting matters. */
   teamSeat?: TeamSeat;
-  /** Writes each paid order's read-back page. */
-  readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
@@ -274,7 +271,6 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
-    ...(w.readBack ? [readBackStep(h, w.readBack)] : []),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
       w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),

@@ -10,6 +10,9 @@ import {
   adsDoorsOf, hostServices, machinesOf, orderStarter, scheduleWiringOf,
   wiringOf, type AdsSeams, type WiringSeams,
 } from "../../packages/host-prod/src";
+import { briefOfBook } from "../../packages/host-prod/src/social-ports";
+import { profileRecords }
+  from "../../packages/host-prod/src/client-profile";
 import { socialFiles } from "../../packages/host-prod/src/schedule-doors";
 import type { Http } from "../../packages/connect-zernio/src";
 import {
@@ -26,7 +29,6 @@ import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
 import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
 import { socialStandIns } from "./social-writer";
-import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
 
@@ -212,7 +214,6 @@ export async function payAndStart(w: World, t: {
   }
   t.did("payment-verified-event");
   await w.round();
-  if (await confirmPage(w, client, order.id)) t.did("page-confirmed");
   const u = await w.db.query("select state, result from queue_units "
     + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
     order.id]);
@@ -230,18 +231,7 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   // no picture or film model in a journey: stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
+    briefOf: briefOfBook(h), profile: profileRecords(h),
     model: "claude-sonnet-5-6", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), ...await socialStandIns() })).ports;
-}
-
-/** The client reads their logo brief and types yes: only then is any
- * design made. */
-export async function confirmLogoBrief(w: World, client: string,
-  order: string) {
-  const env = jobsEnv(w.h, w.wiring, "live") as unknown as JobEnv;
-  const ev = logoEvents(pgRecords(w.h.db, w.h.time.iso));
-  const r = await logoAct(env, ev, client, order,
-    { kind: "confirm-brief", text: "yes" }, w.h.time.iso());
-  if (!r.ok) throw new Error(`brief not confirmed: ${r.message}`);
-  await runJobs(env, client, w.h.time.iso());
 }

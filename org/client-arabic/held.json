@@ -66,6 +66,9 @@
    ]
   },
   "app-start-ads": {
+   "filmAdd": [
+    "Add the film file your YouTube link plays"
+   ],
    "platform.google": [
     "Google Search"
    ],
@@ -1276,6 +1279,24 @@
    ]
   },
   "ads-order": {
+   "lateReady": [
+    "We have now checked your {name} ad and it is ready for ",
+    "you to see. Nothing is spent on it before you see it."
+   ],
+   "lateReadySilence": [
+    "We have now checked your {name} ad and it is ready ",
+    "for you to see. If we hear nothing within {hours} hours, ",
+    "the wording goes ahead as shown."
+   ],
+   "launchedLate": [
+    "Your {name} ad has now started, within the AED {total} ",
+    "you approved."
+   ],
+   "launchedRest": [
+    "Your campaigns have started within the AED {total} you ",
+    "approved, except your {names} ad, which we are still ",
+    "checking. We will write to you about it."
+   ],
    "belowMinimum": [
     "Your {name} ads were not set up: the share of your budget ",
     "for {name} is AED {daily} a day, and {name} needs at least ",

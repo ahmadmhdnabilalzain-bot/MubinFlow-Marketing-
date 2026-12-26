@@ -10,7 +10,7 @@ import { pgRecords } from "../../packages/host-prod/src/kv";
 import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import { appHasRoute, LANGS, Trail, type Lang } from "./kit";
-import { confirmLogoBrief, payAndStart, signUp, world, type World }
+import { payAndStart, signUp, world, type World }
   from "./world";
 import { sendMail } from "./mail";
 import {
@@ -81,7 +81,6 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
         : await paid(w, t, s.service);
       // the logo designs follow the client's yes to their brief
       if (s.name === "logo") {
-        await confirmLogoBrief(w, p.up.client, p.up.order.id);
       }
       const records = pgRecords(w.db, w.h.time.iso);
       const msgs = await queuedMessages(records, p.up.client);
@@ -179,7 +178,6 @@ async function toReview(regulated: boolean) {
   await pgRecords(w.h.db, w.h.time.iso).put("client-regulated", up.client,
     { regulated });
   await payAndStart(w, t, up as Required<typeof up>);
-  await confirmLogoBrief(w, up.client, up.order.id);
   const env = jobsEnv(w.h, w.wiring, "journey") as unknown as JobEnv;
   const ev = logoEvents(pgRecords(w.h.db, w.h.time.iso));
   const t0 = w.clock();

@@ -16,7 +16,7 @@ import {
 import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import { Trail } from "./kit";
-import { confirmLogoBrief, payAndStart, signUp, world }
+import { payAndStart, signUp, world }
   from "./world";
 
 it("runs one logo order from sign-up to the zip", async () => {
@@ -32,7 +32,6 @@ it("runs one logo order from sign-up to the zip", async () => {
   say(`signed up: service logo-identity, order ${order}`);
   say(`unit after the verified payment: ${await payAndStart(w, t,
     up as Required<typeof up>)}`);
-  await confirmLogoBrief(w, client, order);
   say("the client confirmed the logo brief");
   const records = pgRecords(w.h.db, w.h.time.iso);
   const ev = logoEvents(records);

@@ -129,9 +129,6 @@ describe("a logo order's records", () => {
     const tick = async (h: number) => { now = at(h);
       await logoJobs(env, row("logo-order"), C, now, "Asia/Dubai"); };
     await tick(3);
-    // no design before the client says yes to the written brief
-    await logoAct(env, ev, C, "L1", { kind: "confirm-brief", text: "yes" },
-      at(3));
     await tick(3);
     await logoAct(env, ev, C, "L1", { kind: "pick", concept: "c1-1" },
       at(4));
