@@ -7,7 +7,8 @@ import type {
 } from "@payroll/contract";
 import {
   marketingMarkOf, marketingTalkFile, marketingTalkFiled, marketingTalkRetries,
-  marketingTalkSilent, marketingTalkUnheard, marketingTalkUnmet,
+  marketingTalkBookkeeping, marketingTalkUnheard, marketingTalkUnmet,
+  marketingTalkWakeSlot,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
@@ -27,6 +28,18 @@ import { marketingTalkPeriod } from "./talks-s";
 
 type Env = { store: MarketingStore; now: () => string };
 
+/** The askings of the writer that brought nothing, since a seat spoke. */
+function failedSince(t: MarketingTalk): string[] {
+  const spoke = t.turns.map((x) => marketingTalkBookkeeping(x))
+    .lastIndexOf(false);
+  return t.turns.slice(spoke + 1)
+    .filter((x) => x.by === t.to && x.kind === "event").map((x) => x.at);
+}
+
+const due = (failed: readonly string[], now: string) => failed.length === 0
+  || now >= marketingTalkWakeSlot(failed[0]!,
+    failed.length > 1 ? failed.at(-1) : undefined);
+
 /** Whether these are words ruled against: they answer nothing. */
 export function marketingSupportBanned(t: MarketingTalk,
   w: MarketingSupportWords): boolean {
@@ -42,9 +55,10 @@ export async function marketingSupportRuled(env: Env,
   draft: MarketingSupportDrafter, e: MarketingSupportEntry,
   prior: readonly MarketingSupportReply[], t: MarketingTalk,
   version: number): Promise<boolean> {
-  const spent = marketingTalkSilent(t, t.to) || marketingTalkUnmet(t)
+  const spent = marketingTalkUnmet(t)
     >= MARKETING_TALK_ROUNDS * (1 + marketingTalkRetries(t));
-  if (!marketingTalkFiled(t) && !spent
+  // a failed or empty asking is counted, and the clock holds the next
+  if (!marketingTalkFiled(t) && !spent && due(failedSince(t), env.now())
     && !await drafted(env, draft, e, prior, t, version)) return false;
   return marketingSupportHeld(env.store, e, t.to, env.now(),
     "ruled against, and no new reply is sent yet");
@@ -57,10 +71,10 @@ async function drafted(env: Env, draft: MarketingSupportDrafter,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, from: t.asker, final: true,
     note: noted(t) });
-  // refused before it was asked: the next pass asks
-  if (!d.ok) return true;
+  // refused before the call, for its spend cap: nothing was asked
+  if (!d.ok && d.code === "over-cap") return true;
   const now = env.now();
-  if (!marketingSupportSaid(d)) {
+  if (!d.ok || !marketingSupportSaid(d)) {
     const w = await env.store.replace(e.client, "consult",
       marketingTalkUnheard(t, t.to, now), version);
     return w.ok;
