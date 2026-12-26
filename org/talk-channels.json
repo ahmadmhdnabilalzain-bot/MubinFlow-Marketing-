@@ -251,6 +251,7 @@
    "confirm": "the judge reads each new version: settled or open",
    "sites": [
     "tools/lib/made-talk.mjs",
+    "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
     "tools/lib/gen-loop.mjs"
    ]

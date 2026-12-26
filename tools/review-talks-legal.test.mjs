@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { legalChanges } from './lib/site-legal-offer.mjs';
 
@@ -71,7 +71,10 @@ const ends = ({ rows, talks }) => [rows[0].to,
   talks.map((t) => [t.state, t.stands, Boolean(t.acted)])];
 
 test('a crash at any seat call is taken up again to the same end',
-  async () => {
+  async (t) => {
+    // a ruled edit that broke comes back on the clock, ten minutes on
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
     const whole = quarrel();
     const want = ends(await whole.run());
     assert.deepEqual(want, [MENDED, [['confirmed', false, true]]]);
@@ -79,6 +82,7 @@ test('a crash at any seat call is taken up again to the same end',
     for (let n = 1; n <= whole.calls(); n += 1) {
       const w = quarrel();
       await assert.rejects(w.run(n), undefined, `call ${n}`);
+      mock.timers.setTime(Date.now() + 11 * 60_000);
       try {
         assert.deepEqual(ends(await w.run()), want);
       } catch (e) {

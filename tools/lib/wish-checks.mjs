@@ -7,7 +7,7 @@
 import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
-import { silentHeld } from './talk-ruling.mjs';
+import { silentHeld, Refused } from './talk-ruling.mjs';
 import { ruledText } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -157,7 +157,7 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     await set(await mend(cur, [...why, ...ruledBefore(held.talks)]));
     why = await check(cur);
   }
-  if (why.length) throw new Error(`the piece breaks a standing wish: ${
+  if (why.length) throw new Refused(`the piece breaks a standing wish: ${
     why.join('; ')}`);
   return cur;
 }

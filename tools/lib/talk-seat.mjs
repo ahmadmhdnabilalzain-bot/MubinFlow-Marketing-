@@ -10,6 +10,7 @@ import { waitingAt } from './waiting-work.mjs';
 import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isOutcome, later, sameWork } from './talk-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase, verdictOf as said }
@@ -136,9 +137,15 @@ const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
 /** `act`, met only where the one who asked then says the work is settled. */
 export const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
-  if (did === LATER || did?.nothing) return did;
-  return await check(t, did?.words) ? did
-    : { nothing: true, made: madeOf(did) };
+  // only new work is put to the one who asked
+  if (did === LATER || did?.nothing
+    || (isOutcome(did) && did.outcome !== 'acted')) return did;
+  const had = t.turns.length;
+  if (await check(t, did?.words)) return did;
+  // the asker's no is a counted try; its silence is none
+  const silent = t.turns.slice(had).some((x) => x.silent);
+  return { ...(silent ? later('') : sameWork('')),
+    made: madeOf(did) };
 }, { counted: act?.counted, free: act?.free, check });
 
 /** `who`'s own verdict on `material`, from its own call. */

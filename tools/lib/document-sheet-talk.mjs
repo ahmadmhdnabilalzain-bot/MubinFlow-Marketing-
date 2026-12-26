@@ -3,6 +3,7 @@
 // and the reader reads the mended sheet again. The sheet is not filed
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
+import { Refused } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
@@ -86,6 +87,6 @@ export async function sheetTalk(held, id, name, io) {
       return { event: `The mended sheet, ${held.sheet.length} lines.` };
     } });
   const open = talkProblems(held.talks);
-  if (open.length) throw new Error(open.join('; '));
+  if (open.length) throw new Refused(open.join('; '));
   return held.sheet;
 }
