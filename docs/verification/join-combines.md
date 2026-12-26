@@ -221,3 +221,29 @@ release it (lead: after three returns a hold has its row like every talk).
 Every other record is still an agent's decision.
 - N bf49f89582 and reader 30f692185d answer one red two ways: kept the
   reader (no service: the client chat asks), N's throw test left out.
+## Old-pool cut onto the 23-loops join (5dt)
+Hand-settled; agent files, flow map, rules register, line counts rebuilt.
+- contract marketing-tools.ts: cut's starter list, join's `part` sentence.
+- floor-judge.ts: cut's removal of guideline ask and marks.
+- reader-panel ruler.ts: join's ruling imports; cut drops the file reads.
+- runner door-session.ts: cut drops the wrappers; join passes `model`.
+- talk-share-d.test.ts: cut removes the floor-guide cases.
+- action-steps.test.mjs: `ruled-` kept; `floor-guidelines` gone.
+- action-steps.mjs: `ruled-` answers and the cut's null for no document.
+- claude-ask.mjs: join's `asDecided`; cut drops passages.
+- open-talk.mjs: cut's `roleWords`, join's `asDecided`.
+- order-call-sites.mjs: join's site-used, cut side's opening moments.
+- social-order-judge.mjs: join's talk imports; rule-step imports gone.
+- social-order-senior.mjs: open talk still holds; guide receipt gone.
+- visual-flow-make.mjs: join's split to visual-flow-filing.mjs kept.
+- visual-flow-filing.mjs: cut's removal of the guide receipt applied.
+- usage.mjs: cut removes guide gap filling.
+- talk-maker.test.mjs: cases for the deleted gap handover removed.
+- talk-guard-allowed.json: join's removal of both rows.
+- website-interaction.test.mjs: join's cases, cut's deps, one call fewer.
+- sector-bar-step.test.mjs: talk calls set aside; no points call.
+- Deleted by the cut, only small join edits lost: pack-script-gates.json,
+  floor-guide-guard/-prompts/-talks.ts, floor-seats.ts, packs.ts,
+  gap-handover.mjs, rule-step-flows and social-receipt tests.
+- After: endless-loops.json drops two stops whose loops the cut removed;
+  old-pool-roads runs concept-judge and make-return (no exception left).

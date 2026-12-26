@@ -22545,36 +22545,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-tools.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "/** The host stores a document as a draft or puts it in ",
-    "review, never more. */ ⏎ * follows from them; one given ",
-    "must agree with them. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-product-c10.test.ts",
-    "packages/contract/tests/marketing-tools.test.ts"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-tools.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "/** The host stores a document as a draft or puts it in ",
-    "review, never more. */ ⏎ * follows from them; one given ",
-    "must agree with them. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-product-c10.test.ts",
-    "packages/contract/tests/marketing-tools.test.ts"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-verdict-void.ts",
    "rules": 1,
    "kinds": "all",
@@ -29289,34 +29259,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/floor-judge.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// capture's own measures, never from the model. Code ",
-    "compares (the ⏎ /** The points ours must be judged on: a ",
-    "picture's, or all ten. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/floor-judge.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// capture's own measures, never from the model. Code ",
-    "compares (the ⏎ /** The points ours must be judged on: a ",
-    "picture's, or all ten. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/floor-live-judge.ts",
    "rules": 1,
    "kinds": "all",
@@ -35625,36 +35567,6 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/council-metering-timing.test.ts"
-   ]
-  },
-  {
-   "id": "packages/runner/src/door-session.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// role's knowledge packs and rules and refuses the call ",
-    "when any is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/runner/src/door-session.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// role's knowledge packs and rules and refuses the call ",
-    "when any is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

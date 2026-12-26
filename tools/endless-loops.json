@@ -37,9 +37,7 @@
  "packages/host-prod/src/queue-runner.ts":
   ["if (now() > until)", "if (!found) break", "if (++lost === 5)"],
  "packages/ig-study/src/list.ts": ["if (seenCursors.has(page.next))"],
- "packages/marketing/src/marketing/services/floor-guide.ts":
-  ["q.budget.take(", "slips > MARKETING_FLOOR_GATE_FIXES_MAX"],
- "packages/marketing/src/marketing/services/job.ts":
+  "packages/marketing/src/marketing/services/job.ts":
   ["r.records.length < 1000"],
  "packages/marketing/src/marketing/services/orchestrator-walk.ts":
   ["!== \"went\""],
@@ -99,8 +97,7 @@
  "tools/lib/social-order-terms.mjs": ["if (tries === TRIES) throw"],
  "tools/lib/social-order-vet.mjs":
   ["if (tries === 2) throw", "tries === 2) return"],
- "tools/lib/usage.mjs": ["asks > 0) break"],
- "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
+  "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
  "tools/lib/visual-flow-make.mjs": ["runs.length >= limit"],
  "tools/social-briefing-ask.mjs":
   ["if (i >= tries) throw", "if (i >= 4) throw"]
