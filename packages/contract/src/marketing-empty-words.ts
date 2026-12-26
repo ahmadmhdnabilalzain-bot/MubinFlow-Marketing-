@@ -10,7 +10,7 @@ export const MARKETING_VAGUE = [
 ];
 
 // layout that shows as nothing is dropped, never read as a gap
-const INVISIBLE = /[\u00AD\u061C\u200B-\u200F\u2060\u2066-\u2069\uFEFF]/g;
+const INVISIBLE = /\p{Cf}/gu;
 
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
