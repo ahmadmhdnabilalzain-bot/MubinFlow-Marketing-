@@ -98,7 +98,7 @@ export async function judge(slug, o) {
   const { meteredSay } = await import('../../../tools/lib/judge-talk.mjs');
   const { pairTalk } = await import('../../../tools/lib/pair-talk.mjs');
   await pairTalk(file, rec, { job: JOB, maker: 'web-developer',
-    pictures: bytes(mine),
+    pictures: bytes(mine), rival: { pictures: bytes(theirs) },
     say: meteredSay({ job: JOB, step: 'image-fx-beat' }) });
   return rec;
 }

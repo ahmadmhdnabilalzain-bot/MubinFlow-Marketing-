@@ -107,6 +107,7 @@ async function judgeOne(env, row, logo, a) {
     ours: f.ours, theirs: f.theirs });
   const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
     job: JOB, maker: 'logo-designer', pictures: f.ours,
+    rival: { pictures: f.theirs },
     say: meteredSay({ job: JOB, step: 'logo-beat',
       service: 'logo-and-identity' }) }));
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `

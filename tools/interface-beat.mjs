@@ -106,13 +106,14 @@ async function round(d, p, rival, ours, n, oursIsA) {
 
 /** Files the pair's verdict, keeping its talk, and runs the talk with the
  * maker: the judge's reasons are answered, not only filed. */
-export async function fileBeat(file, v, say, ours) {
+export async function fileBeat(file, v, say, ours, theirs = '') {
   const { talks, ruledOn } = readKept(file, {});
   keepJson(file, { ...v, ...(talks ? { talks } : {}),
     ...(ruledOn ? { ruledOn } : {}) });
   const passed = v.outcome === 'ours';
   return stopIfRuled(await pairTalk(file, v, { job: JOB,
     maker: 'web-developer', say, passed, text: ours,
+    rival: { text: theirs },
     channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
       : `the blind judge found: ${v.rounds.map((r) => r.reason)
@@ -136,7 +137,7 @@ async function judgePair(d, p, claims, base) {
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
   await fileBeat(J(verdictPath(p.id)), v,
-    meteredSay({ job: JOB, step: 'interface-beat' }), ours);
+    meteredSay({ job: JOB, step: 'interface-beat' }), ours, rival);
   return v;
 }
 
