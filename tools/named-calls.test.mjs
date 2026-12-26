@@ -30,7 +30,7 @@ const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'named-'));
 function door(answer) {
   const calls = [];
   const ask = async (q) => {
-    calls.push({ channel: q.channel, why: unnamedProblem(q) });
+    calls.push({ channel: q.channel, work: q.work, why: unnamedProblem(q) });
     return answer(q);
   };
   return { ask, calls };
@@ -77,7 +77,11 @@ test('the fact sheet seats and their talk are named', async () => {
       lost: [], wrong: [] }));
   await sheetOf({ ask: d.ask, name: 'a.pdf', doc: 'd1',
     text: '[Page 1, text layer]\nIt sorts post.' });
-  named(d, 'document-sheet');
+  // the writer's calls are work; the reader is asked by the channel
+  assert.deepEqual(d.calls.filter((c) => c.why
+    || (c.work ? c.work !== 'client-brief'
+      : c.channel !== 'document-sheet')), []);
+  assert.ok(d.calls.some((c) => c.work) && d.calls.some((c) => c.channel));
 });
 
 test('the sheet seat on the real door is not refused', async () => {
