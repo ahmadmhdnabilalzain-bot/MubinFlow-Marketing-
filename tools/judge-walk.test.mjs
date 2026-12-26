@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { GOOD, READ, WAITS } from './judge-walk-testkit.mjs';
+import { GOOD, READ, WAITS, WAITS_UNFED } from './judge-walk-testkit.mjs';
 
 const LIB = new URL('./lib/', import.meta.url).pathname;
 const DOOR = new RegExp(['step: [\'"](review|judge|read)[\'"]',
@@ -19,12 +19,19 @@ const NOT = /testkit|standin|cases|fixture/;
 const UNFED = JSON.parse(fs.readFileSync(new URL('./judge-walk-unfed.json',
   import.meta.url), 'utf8'));
 
-const found = () => fs.readdirSync(LIB, { recursive: true }).map(String)
-  .filter((f) => f.endsWith('.mjs') && !NOT.test(f))
-  .filter((f) => {
-    const s = fs.readFileSync(path.join(LIB, f), 'utf8');
-    return DOOR.test(s) && ANSWER.test(s);
-  }).map((f) => f.slice(0, -4));
+const asks = (file) => {
+  const s = fs.readFileSync(file, 'utf8');
+  return DOOR.test(s) && ANSWER.test(s);
+};
+const modules = (dir, names) => names.map(String)
+  .filter((f) => f.endsWith('.mjs') && !NOT.test(f)
+    && !f.includes('.test.') && asks(path.join(dir, f)))
+  .map((f) => f.slice(0, -4));
+const TOOLS = path.dirname(LIB.replace(/\/$/, ''));
+/** Judges in tools/lib by name; those beside it as "../name". */
+const found = () => [...modules(LIB, fs.readdirSync(LIB,
+  { recursive: true })), ...modules(TOOLS, fs.readdirSync(TOOLS))
+  .map((n) => `../${n}`)];
 
 const LISTS = ['faults', 'lost', 'wrong', 'broken', 'puzzling', 'standIns',
   'adjustments', 'findings', 'weakestFirst'];
@@ -42,7 +49,7 @@ const taken = async (read) => {
 
 test('every judge found by its door is in the walk', () => {
   const known = [...Object.keys(READ), ...Object.keys(WAITS),
-    ...Object.keys(UNFED)];
+    ...Object.keys(WAITS_UNFED), ...Object.keys(UNFED)];
   assert.deepEqual(found().filter((m) => !known.includes(m)), []);
 });
 
@@ -73,3 +80,14 @@ for (const [name, read] of Object.entries(WAITS)) {
       + 'and into READ');
   });
 }
+
+test('who the walk still waits for, printed for the merge', (t) => {
+  const waiting = [...Object.keys(WAITS), ...Object.keys(WAITS_UNFED)];
+  t.diagnostic(`WAITING: ${waiting.join(', ') || 'none'}`);
+  t.diagnostic(`NOT FED: ${Object.keys(UNFED).length}`);
+  for (const [name, branch] of Object.entries(WAITS_UNFED)) {
+    const file = fs.readFileSync(path.join(LIB, `${name}.mjs`), 'utf8');
+    assert.ok(!file.includes('strict-answer.mjs'),
+      `${name} is mended (${branch}): feed it and drop the name`);
+  }
+});

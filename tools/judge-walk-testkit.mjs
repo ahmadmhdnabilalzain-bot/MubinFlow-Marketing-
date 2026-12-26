@@ -55,11 +55,27 @@ export const READ = {
     return freshFaults(freshAnswers(t), [{ id: 'c' }],
       { sector: ['bakery'], offer: ['bread'] }).length === 0;
   }),
+  'people-judge': thrown(async (t) => {
+    const { judgePeople, lookAge } = await lib('people-judge');
+    const ask = async () => ({ text: t });
+    const bytes = Buffer.from('x');
+    const seen = await thrown(async () => (await judgePeople({ bytes, ask,
+      models: { find: 'm', judge: 'm' }, cut: () => [{}], question: 'q' })
+    ).believed)('');
+    return (await lookAge({ bytes, ask, model: 'm' })).ok || seen === true;
+  }),
+  'build-match-compare': thrown(async (t) => !!(await (await lib(
+    'build-match-compare')).seatVerdict([], async () => ({ text: t }),
+    'm')).verdict),
   'rule-answer': returns('rule-answer', 'parseRead', [],
     [{ id: 1, text: 'a', notes: [] }]),
   'concept-select': thrown(async (t) => Object.keys((await lib(
     'concept-select')).parseScores(t)).length > 0),
 };
+
+/** Readers the walk cannot call that other work mends, each by its branch;
+ * the name leaves once the module reads through strict-answer.mjs. */
+export const WAITS_UNFED = { 'contact-check': 'claude/w-contact-check' };
 
 export const WAITS = {
   // the chat work's
@@ -78,6 +94,8 @@ const words = { visual: 'v', copy: 'c', critique: 'k' };
 
 /** One answer each reading must take: the probe is alive. */
 export const GOOD = {
+  'people-judge': say({ believed: true, youngest: 30, words: 'ok' }),
+  'build-match-compare': say({ verdict: 'match' }),
   'talk-say': yes,
   'talk-seat': yes,
   talks: say({ stands: true, words: 'It stands.' }),
