@@ -1,96 +1,171 @@
-// LEDGER 5dq, 5dw: accounts are connected after payment. Before it, no
-// sign-in page asks a platform or the connector for anything.
+// LEDGER 5dq, 5dw: accounts are connected after payment. Every file of
+// the connect folder is found on disk and walked: before payment no
+// platform or connector is asked and nothing is stored; after payment
+// each goes on. A new one without the check fails here.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { NextRequest } from "next/server";
 import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { POSTING, SIGNED } from "../src/lib/platforms";
 
-const w = vi.hoisted(() => ({ orders: [] as { id: string;
-  state: string }[], address: 0, buttons: 0 }));
+const w = vi.hoisted(() => ({ orders: [] as { id: string; state: string;
+  service?: string }[], asked: [] as string[] }));
+const SAYS = "You connect this account after you pay.";
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async () => (k: string) => `[${k}]` }));
-vi.mock("../src/server/seat", () => ({ CONNECT_COOKIE: "c",
+vi.mock("next/navigation", () => ({
+  redirect: (to: string) => { throw new Error(`to ${to}`); },
+  notFound: () => { throw new Error("not found"); } }));
+vi.mock("../src/server/seat", () => ({ CONNECT_COOKIE: "mf_connect",
   requireClientPerson: async () => ({ client: "demo-bakery",
     session: "s", signer: { name: "Noor" } }) }));
 vi.mock("../src/server/data/mine-money", () => ({ moneyOf: async () =>
   ({ ok: true, value: { orders: w.orders, invoices: [] } }) }));
 vi.mock("../src/server/data/mine-setup", () => ({ setupOf: async () =>
-  ({ ok: true, value: { links: [{ platform: "instagram",
+  ({ ok: true, value: { connections: [], links: [{
+    platform: "instagram",
     url: "https://www.instagram.com/demobakery/" }] } }) }));
-vi.mock("../src/server/host", () => ({
-  config: () => ({ origin: "https://app.test" }),
-  kit: async () => ({ prod: {}, connect: { why: () => "off",
-    returnId: () => "meta", address: async () => { w.address += 1;
-      return { ok: true, url: "https://platform.example/auth" }; } } }) }));
+vi.mock("../src/server/sign-in-off", () => ({
+  signInOff: async () => new Set() }));
+vi.mock("../src/server/host", () => {
+  const asked = (what: string, answer: unknown) => async () => {
+    w.asked.push(what); return answer; };
+  return { config: () => ({ origin: "https://app.test" }),
+    kit: async () => ({ prod: {}, connect: { why: () => "off",
+      returnId: (p: string) => p, unlink: asked("unlink", { ok: true }),
+      address: asked("address",
+        { ok: true, url: "https://platform.example/auth" }),
+      complete: asked("complete", { ok: true }),
+      gads: { view: asked("view", { ok: true, accounts: [{ id: "1",
+        name: "Demo", currency: "AED" }], customer: "1" }),
+      choose: asked("choose", { ok: true }) } } }) };
+});
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
   ADS_WIRED_DOORS: {}, adsAccountsOver: async () => ({
-    buttons: async () => { w.buttons += 1; return [{ platform: "google",
-      url: "https://connector.example/auth" }]; } }) }) }));
+    buttons: async () => { w.asked.push("buttons"); return [{
+      platform: "google", url: "https://connector.example/auth" }]; },
+    returned: async (_c: string, _r: unknown,
+      may: (order: string) => Promise<boolean>) => {
+      const yes = await may("o1");
+      if (yes) w.asked.push("returned");
+      return yes;
+    } }) }) }));
 
-const req = (p: string) => new NextRequest(`https://app.test${p}`);
-async function posting() {
-  const { GET } = await import("../src/app/client/connect/[id]/go/route");
-  return GET(req("/client/connect/instagram/go"),
-    { params: Promise.resolve({ id: "instagram" }) });
-}
-async function tiktokAds() {
-  const { GET } = await import(
-    "../src/app/client/connect/tiktok-ads-account/go/route");
-  return GET(req("/client/connect/tiktok-ads-account/go?advertiser=1"));
-}
-async function adsPage() {
-  const { default: P } = await import(
-    "../src/app/client/connect/[id]/page");
-  const el = await P({ params: Promise.resolve({ id: "google" }),
-    searchParams: Promise.resolve({ order: "o1" }) });
-  const { prelude } = await prerender(el as never);
-  return new Response(prelude).text();
-}
+const APP = join(import.meta.dirname, "../src/app");
+const files = (dir: string): string[] => readdirSync(dir,
+  { withFileTypes: true }).flatMap((e) => e.isDirectory()
+  ? files(join(dir, e.name)) : [join(dir, e.name)]);
+const WALKED = files(join(APP, "client/connect"))
+  .map((f) => f.slice(APP.length + 1)).sort();
 
-beforeEach(() => { w.address = 0; w.buttons = 0;
-  w.orders = [{ id: "o1", state: "pending" }]; });
+const IDS = ["instagram", "google", "zernio"];
+const QUERY = "?order=o1&state=st&code=cd&auth_code=cd&advertiser=1"
+  + "&profileId=p1&accountId=a1";
 
-describe("an unpaid client", () => {
-  it("is sent to no platform sign-in", async () => {
-    for (const r of [await posting(), await tiktokAds()]) {
-      expect(r.headers.get("location")).not.toContain("platform.example");
+/** One file called as the server would call it; what it sent back. */
+async function call(file: string, id: string): Promise<string> {
+  const mod = await import(/* @vite-ignore */ join(APP, file));
+  const path = `/${file.replace(/\/(route|page|actions)\.tsx?$/, "")
+    .replace("[id]", id)}`;
+  const q = Object.fromEntries(new URLSearchParams(QUERY));
+  try {
+    if (file.endsWith("route.ts")) {
+      const req = new NextRequest(`https://app.test${path}${QUERY}`,
+        { headers: { cookie: `mf_connect=${id === "zernio"
+          ? "instagram" : id}; mf_ads_account=1` } });
+      const r: Response = await mod.GET(req,
+        { params: Promise.resolve({ id }) });
+      return r.headers.get("location") ?? await r.text();
     }
-    expect(w.address).toBe(0);
+    if (file.endsWith("actions.ts")) {
+      const f = new FormData();
+      f.set("customer", "1");
+      for (const act of Object.values(mod)) {
+        await (act as (f: FormData) => Promise<void>)(f);
+      }
+      return "";
+    }
+    const el = await mod.default({ params: Promise.resolve({ id }),
+      searchParams: Promise.resolve(q) });
+    const { prelude } = await prerender(el as never);
+    return new Response(prelude).text();
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+
+async function walk(file: string) {
+  const out: string[] = [];
+  for (const id of file.includes("[id]") ? IDS : ["-"]) {
+    out.push(await call(file, id));
+  }
+  return out.join("\n");
+}
+
+beforeEach(() => { w.asked = [];
+  w.orders = [{ id: "o1", state: "pending", service: "paid-social" }]; });
+
+it("walks every file that talks to a connector", () => {
+  expect(WALKED.length).toBeGreaterThan(6);
+  const talks = new RegExp("connect\\??\\.(address|complete)\\(|connect"
+    + "\\.gads\\b|\\.(buttons|returned)\\(");
+  const outside = files(APP).filter((f) =>
+    talks.test(readFileSync(f, "utf8")))
+    .map((f) => f.slice(APP.length + 1))
+    .filter((f) => !WALKED.includes(f));
+  expect(outside).toEqual([]);
+});
+
+describe.each(WALKED)("%s", (file) => {
+  it("before payment asks nothing and stores nothing", async () => {
+    const out = await walk(file);
+    expect(w.asked).toEqual([]);
+    expect(out).not.toMatch(/platform\.example|connector\.example|r=ok/);
   });
-  it("gets no ads button, and the connector is not asked", async () => {
-    const html = await adsPage();
-    expect(html).toContain("[afterPayment]");
-    expect(html).not.toContain("connector.example");
-    expect(w.buttons).toBe(0);
+  it("after payment goes on", async () => {
+    w.orders = [{ id: "o1", state: "paid", service: "paid-social" }];
+    const out = await walk(file);
+    // a page may only show its button; a route or act asks the platform
+    if (file.endsWith("page.tsx")) expect(out).not.toContain(SAYS);
+    else expect(w.asked.length).toBeGreaterThan(0);
+  });
+});
+
+describe("what an unpaid client reads", () => {
+  it.each(["client/connect/[id]/page.tsx",
+    "client/connect/google-ads-account/page.tsx",
+    "client/connect/tiktok-ads-account/page.tsx"])("%s says why", async (f) => {
+    expect(await walk(f)).toContain(SAYS);
   });
   it("is not let in by another order's payment", async () => {
     w.orders.push({ id: "o2", state: "paid" });
-    expect(await adsPage()).toContain("[afterPayment]");
-    expect(w.buttons).toBe(0);
+    expect(await call("client/connect/[id]/page.tsx", "google"))
+      .toContain(SAYS);
+    expect(w.asked).toEqual([]);
+  });
+  it("opens no ads return on a paid order of another service", async () => {
+    w.orders.push({ id: "o2", state: "paid", service: "website" });
+    await call("client/connect/zernio/return/route.ts", "-");
+    expect(w.asked).toEqual([]);
   });
 });
 
-// one case a connector: a platform added to the table is tried too
-describe("each platform's sign-in, unpaid", () => {
-  it.each([...POSTING, ...SIGNED])("%s: nothing is asked", async (id) => {
-    const { GET } = await import("../src/app/client/connect/[id]/go/route");
-    const r = await GET(req(`/client/connect/${id}/go`),
-      { params: Promise.resolve({ id }) });
-    expect(r.headers.get("location"))
-      .toMatch(new RegExp(`^https://app.test.*/client/connect/${id}$`));
-    expect(w.address).toBe(0);
+describe("the set-up page's buttons", () => {
+  const platforms = async () => {
+    const { Platforms } = await import("../src/components/client/steps-a");
+    const el = await Platforms({ v: { connections: [], links: [] } as never });
+    const { prelude } = await prerender(el as never);
+    return new Response(prelude).text();
+  };
+  it("are not there before payment, and it says why", async () => {
+    const html = await platforms();
+    expect(html).not.toContain("/client/connect/");
+    expect(html).toContain(SAYS);
   });
-});
-
-describe("a paid client", () => {
-  beforeEach(() => { w.orders = [{ id: "o1", state: "paid" }]; });
-  it("goes to the platform", async () => {
-    expect((await posting()).headers.get("location"))
-      .toContain("platform.example");
-    expect((await tiktokAds()).headers.get("location"))
-      .toContain("platform.example");
-  });
-  it("gets the ads button", async () => {
-    expect(await adsPage()).toContain("connector.example");
+  it("are there after payment", async () => {
+    w.orders = [{ id: "o1", state: "paid" }];
+    const html = await platforms();
+    expect(html).toContain('href="/client/connect/instagram"');
+    expect(html).toContain('href="/client/connect/tiktok-ads-account"');
   });
 });

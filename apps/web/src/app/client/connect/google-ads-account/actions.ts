@@ -3,12 +3,15 @@
 // reaches is taken.
 import { redirect } from "next/navigation";
 import { kit } from "../../../../server/host";
+import { mayConnect } from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 
 const PAGE = "/client/connect/google-ads-account";
 
 export async function saveGoogleAds(f: FormData) {
   const seat = await requireClientPerson();
+  // not paid: nothing is saved, the page says why
+  if (!await mayConnect(seat)) redirect(PAGE);
   const { connect } = await kit();
   const r = await connect.gads?.choose(seat.client,
     String(f.get("customer") ?? ""));

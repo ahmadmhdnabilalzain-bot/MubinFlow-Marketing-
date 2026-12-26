@@ -2578,6 +2578,9 @@
    ]
   },
   "app-setup": {
+   "afterPayment": [
+    "You connect this account after you pay."
+   ],
    "start-label": [
     "Start of the period"
    ],

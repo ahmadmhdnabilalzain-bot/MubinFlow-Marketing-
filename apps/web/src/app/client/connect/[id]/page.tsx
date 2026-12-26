@@ -7,7 +7,9 @@ import { Badge } from "../../../../components/ui/badge";
 import { Card } from "../../../../components/ui/card";
 import { platformParam, signsAlone } from "../../../../lib/platforms";
 import { kit } from "../../../../server/host";
-import { mayConnect } from "../../../../server/paid-connect";
+import {
+  afterPayment, mayConnect,
+} from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
@@ -61,7 +63,7 @@ async function adsPage(id: string, order: string | undefined) {
       <h1 className="text-3xl font-semibold tracking-tight">
         {t("title", { p: ADS_PLATFORM_NAMES[id]! })}</h1>
       <p role="status" data-testid="after-payment"
-        className={WAITS}>{t("afterPayment")}</p>
+        className={WAITS}>{afterPayment(await getLocale())}</p>
     </div>;
   }
   const button = await adsButton(id, order, seat.client);
@@ -160,7 +162,7 @@ export default async function Connect({ params, searchParams }:
         <Button type="submit" variant="outline" size="sm">
           {t("disconnect")}</Button></form>
     </Card> : !paid ? <p role="status" data-testid="after-payment"
-      className={WAITS}>{t("afterPayment")}</p>
+      className={WAITS}>{afterPayment(await getLocale())}</p>
       : why ? <p role="status" data-testid="not-available"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("notAvailable")}</p>

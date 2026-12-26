@@ -1,7 +1,7 @@
 // TikTok advertising, linked for reading from its own page: the client
 // gives the account's number, reads what is asked, and goes to TikTok's
 // sign-in by a plain link. The ads order's own door is another page.
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Badge } from "../../../../components/ui/badge";
@@ -12,7 +12,9 @@ import { withBase } from "../../../../lib/base-path";
 import { pageTitle } from "../../../../lib/page-title";
 import { advertiserNumber } from "../../../../server/connect-names";
 import { kit } from "../../../../server/host";
-import { mayConnect } from "../../../../server/paid-connect";
+import {
+  afterPayment, mayConnect,
+} from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
@@ -55,7 +57,7 @@ export default async function AdsAccount({ searchParams }: {
         <Button type="submit" variant="outline" size="sm">
           {c("disconnect")}</Button></form>
     </Card> : !paid ? <p role="status" data-testid="after-payment"
-      className={WARN}>{c("afterPayment")}</p>
+      className={WARN}>{afterPayment(await getLocale())}</p>
       : off ? <p role="status" data-testid="not-available"
       className={WARN}>{c("notAvailable")}</p> : <>
       <form method="get" className="mt-4 grid gap-2">

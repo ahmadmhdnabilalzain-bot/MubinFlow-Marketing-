@@ -167,6 +167,7 @@
   "app-pages.maintenanceBody",
   "app-pages.problemBody",
   "app-pages.problemTitle",
+  "app-setup.afterPayment",
   "app-setup.days-hint",
   "app-setup.days-label",
   "app-setup.period-fixed",

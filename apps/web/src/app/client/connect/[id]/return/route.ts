@@ -7,6 +7,7 @@ import { kit } from "../../../../../server/host";
 import {
   CONNECT_COOKIE, requireClientPerson,
 } from "../../../../../server/seat";
+import { mayConnect } from "../../../../../server/paid-connect";
 import { setupOf } from "../../../../../server/data/mine-setup";
 
 const SETUP = "/client/setup?step=platforms";
@@ -16,10 +17,17 @@ const ADS_RETURN = "zernio";
 export async function GET(req: NextRequest,
   { params }: { params: Promise<{ id: string }> }) {
   const id = (await params).id;
+  // not paid: nothing is exchanged or kept, and the set-up says why
+  if (!await mayConnect(await requireClientPerson())) {
+    const no = NextResponse.redirect(new URL(withBase(`${SETUP}&w=pay`),
+      req.url), 303);
+    no.cookies.delete({ name: CONNECT_COOKIE,
+      path: cookiePath("/client/connect") });
+    return no;
+  }
   // an ads account is linked on Zernio's own page; the client comes back
   // here only to be sent on (the order's next tick reads the account)
   if (id === ADS_RETURN) {
-    await requireClientPerson();
     return NextResponse.redirect(new URL(withBase(`${SETUP}&r=ok`),
       req.url), 303);
   }

@@ -661,7 +661,6 @@
       "failed": "The sign-in did not finish. Check the number and try again."
     },
     "connect": {
-      "afterPayment": "You connect this account after you pay.",
       "back": "Platforms",
       "title": "Connect {p}",
       "what": "What this does",
