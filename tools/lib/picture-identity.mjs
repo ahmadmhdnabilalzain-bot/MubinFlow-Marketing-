@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { withFile } from './file-lock.mjs';
 
 export const print = (x) => createHash('sha256').update(x).digest('hex')
   .slice(0, 16);
@@ -55,6 +56,10 @@ const idAt = (rows, talk, row) => `${talk}#${rows.filter((s) =>
  * is still to be sent or only to be collected. Gives the release's id,
  * or false: never past the rows. */
 export function claimRelease(dir, talk, slot) {
+  return withFile(slots(dir), () => claimReleaseHeld(dir, talk, slot));
+}
+
+function claimReleaseHeld(dir, talk, slot) {
   const rows = read(slots(dir), []);
   const last = lastOf(rows, talk, slot);
   if (last && !last.lost) return idAt(rows, talk, last);
@@ -75,6 +80,10 @@ export const claimed = (dir, talk, slot) => {
 /** The make was sent and nothing came back: that release is used. True
  * where the slot held one. */
 export function loseRelease(dir, talk, slot) {
+  return withFile(slots(dir), () => loseReleaseHeld(dir, talk, slot));
+}
+
+function loseReleaseHeld(dir, talk, slot) {
   const rows = read(slots(dir), []);
   const last = lastOf(rows, talk, slot);
   if (!last || last.lost) return false;
@@ -112,10 +121,12 @@ export function refusedTake(dir, talk) {
 /** A take refused for what no ruling lifts, by the print of its bytes. */
 export function bar(dir, bytes) {
   const file = at(dir, 'barred.json');
-  const rows = read(file, []);
-  if (!rows.includes(print(bytes))) {
-    keep(file, JSON.stringify([...rows, print(bytes)]));
-  }
+  withFile(file, () => {
+    const rows = read(file, []);
+    if (!rows.includes(print(bytes))) {
+      keep(file, JSON.stringify([...rows, print(bytes)]));
+    }
+  });
 }
 
 export const barred = (dir, bytes) => read(at(dir, 'barred.json'), [])

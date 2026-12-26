@@ -4,7 +4,7 @@
 // that moved since it was read is not written over: the save is refused and
 // the work reads again.
 import path from 'node:path';
-import { locked } from './gen-loop-lock.mjs';
+import { withFile } from './file-lock.mjs';
 import { keepJson, readKept, talksAt } from './talks.mjs';
 
 /** `{ talks, save }`: the talks as filed now. */
@@ -30,7 +30,7 @@ export function storeOf(dir) {
     }
     keepJson(file, filed);
   };
-  return { talks, save: () => locked(`${file}.lock`, merge, { every: 10 }) };
+  return { talks, save: async () => withFile(file, merge) };
 }
 
 const TRIES = 8;

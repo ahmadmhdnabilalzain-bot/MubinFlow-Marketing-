@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
@@ -48,6 +49,10 @@ export const rowsOff = (order, matters) => offRows(order, onAny(matters));
 
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
+  withFile(file, () => addHeld(file, row));
+}
+
+function addHeld(file, row) {
   const order = readOrderFile(file);
   const named = { ...row, order: row.order ?? order.jobNumber
     ?? order.orderId };
@@ -60,18 +65,21 @@ export function fileHeldIn(dir, row) {
   const order = path.join(dir, 'order.json');
   if (fs.existsSync(order)) return fileHeld(order, row);
   const file = path.join(dir, 'held.json');
-  const rows = added(fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [], row);
-  if (!rows) return;
-  const next = JSON.stringify(rows, null, 1);
-  fs.mkdirSync(dir, { recursive: true });
-  writeAtomic(file, `${next}\n`);
+  withFile(file, () => {
+    const rows = added(fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, 'utf8')) : [], row);
+    if (!rows) return;
+    fs.mkdirSync(dir, { recursive: true });
+    writeAtomic(file, `${JSON.stringify(rows, null, 1)}\n`);
+  });
 }
 
 function dropFrom(file, over) {
   if (!file || !fs.existsSync(file)) return;
-  const order = readOrderFile(file);
-  if (offRows(order, over)) writeOrderFile(file, order);
+  withFile(file, () => {
+    const order = readOrderFile(file);
+    if (offRows(order, over)) writeOrderFile(file, order);
+  });
 }
 
 /** `where`: an order file, or a job folder (its order and held.json). */
@@ -81,10 +89,12 @@ function drop(where, over) {
   dropFrom(path.join(where, 'order.json'), over);
   const file = path.join(where, 'held.json');
   if (!fs.existsSync(file)) return;
-  const kept = { approvals: JSON.parse(fs.readFileSync(file, 'utf8')) };
-  if (offRows(kept, over)) {
-    writeAtomic(file, `${JSON.stringify(kept.approvals, null, 1)}\n`);
-  }
+  withFile(file, () => {
+    const kept = { approvals: JSON.parse(fs.readFileSync(file, 'utf8')) };
+    if (offRows(kept, over)) {
+      writeAtomic(file, `${JSON.stringify(kept.approvals, null, 1)}\n`);
+    }
+  });
 }
 
 /** `matter` closed well: its rows leave the order file, and the copy

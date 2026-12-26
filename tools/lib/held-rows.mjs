@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { withFile } from './file-lock.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 
 /** The order's own folder and, where there is one, its job's. */
@@ -48,15 +49,19 @@ export function changeRows(orderFile, job, matter, to) {
   });
   const changed = (rows) => JSON.stringify(rows)
     !== JSON.stringify(change(rows));
-  const order = read(orderFile);
-  if (order?.approvals && changed(order.approvals)) {
-    writeOrderFile(orderFile,
-      { ...order, approvals: change(order.approvals) });
-  }
-  for (const file of lists(orderFile, job)) {
-    const rows = rowsIn(file);
-    if (changed(rows)) {
-      writeAtomic(file, `${JSON.stringify(change(rows), null, 1)}\n`);
+  withFile(orderFile, () => {
+    const order = read(orderFile);
+    if (order?.approvals && changed(order.approvals)) {
+      writeOrderFile(orderFile,
+        { ...order, approvals: change(order.approvals) });
     }
+  });
+  for (const file of lists(orderFile, job)) {
+    withFile(file, () => {
+      const rows = rowsIn(file);
+      if (changed(rows)) {
+        writeAtomic(file, `${JSON.stringify(change(rows), null, 1)}\n`);
+      }
+    });
   }
 }
