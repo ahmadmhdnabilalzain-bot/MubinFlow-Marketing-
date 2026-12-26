@@ -5,7 +5,8 @@
 // task.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
+  marketingTalkDue, marketingTalkFiled, marketingTalkRetries,
+  marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
@@ -60,7 +61,9 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
   for (const c of talks) {
     used.push(await turnsUsed(ops, task.client, task.agent, c));
   }
-  return { talks, begun: used.some((n) => n > 0),
+  // a released talk has begun too: its turns are counted anew
+  return { talks, begun: used.some((n) => n > 0)
+    || talks.some((t) => marketingTalkRetries(t) > 0),
     spent: used.length > 0
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }

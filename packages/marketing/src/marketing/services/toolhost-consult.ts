@@ -20,6 +20,7 @@ import {
   marketingActDue, marketingActHeld,
 } from "./talks-acted";
 import { marketingLessonConfirmed } from "./lesson-talks";
+import { marketingHeldTalkJoined } from "./talks-join";
 import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
@@ -175,6 +176,13 @@ export async function marketingToolConsult(env: MarketingToolEnv,
   const to = [...new Set(Array.isArray(i.to) ? i.to : [i.to])];
   const early = refusedAtOnce(env, to);
   if (early !== null) return no(early);
+  const held = to.length === 1
+    ? await marketingHeldTalkJoined(ports.store, run.task, to[0]!) : null;
+  if (held !== null) {
+    return marketingOk({ output: { consult: held, consults: [held],
+      to: i.to, joined: true, notice: "This matter is already open with "
+        + "them; answer its alarm and they are asked again." } });
+  }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
   const r = await ports.store.transaction(run.client,
