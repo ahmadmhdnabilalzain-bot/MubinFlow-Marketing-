@@ -139,9 +139,11 @@ test('by source: every talk kind of the tools road has a told place', () => {
 const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];
 
 test('by source: who files a row with no job known is named', () => {
+  const taken = /from '\.\/job-name\.mjs'/;
+  assert.match("import { NO_JOB } from './job-name.mjs';", taken);
   const got = fs.readdirSync(LIB, { recursive: true }).map(String)
     .filter((f) => f.endsWith('.mjs') && !SKIP.test(f))
-    .filter((f) => /from '\.\/job-name\.mjs'/.test(read(f))
+    .filter((f) => taken.test(read(f))
       && /jobName\(|\?\? NO_JOB/.test(read(f))).sort();
   assert.deepEqual(got, NO_ORDER);
 });

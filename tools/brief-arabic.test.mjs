@@ -17,6 +17,7 @@ import { briefTalkProblems, briefWriter, confirmBrief }
   from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { had, ruled, toTalk } from './lib/had-testkit.mjs';
+import { atHome } from './lib/talk-home.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
   import.meta.url)
@@ -176,7 +177,9 @@ test('after a no: the maker gets the refused text; writer checks', async () => {
   const notes = [];
   const checks = [];
   const run = (takes) => {
-    const kept = { talks: [], open: [] };
+    // filed in a job, as the order's road does: a held talk tells there
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-job-'));
+    const kept = { talks: atHome([], { dir, job: 'INT-brief' }), open: [] };
     const ar = [bad];
     let last = bad;
     const ask = async ({ system = '', task }) => {

@@ -78,8 +78,10 @@ test('every call of the door names its piece', () => {
 });
 
 test('the scenarios ask the picture road for no people', () => {
-  for (const f of Object.keys(KNOWN).filter((k) =>
-    k.endsWith('-scenario.mjs'))) {
+  const scenarios = Object.keys(KNOWN).filter((k) =>
+    k.endsWith('-scenario.mjs'));
+  assert.ok(scenarios.length, 'no scenario is listed');
+  for (const f of scenarios) {
     assert.doesNotMatch(code(f), /people:/, f);
   }
 });

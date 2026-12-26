@@ -12,7 +12,11 @@
     "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning.",
     "tools/lib/hard-words.mjs: a hit holds a finding from a ruling.",
     "It drops no work: the net may hold too much (the lead, LEDGER 5dp).",
-    "tools/lib/media-talk.mjs: reads the shape of the verdict line."
+    "tools/lib/media-talk.mjs: reads the shape of the verdict line.",
+    "tools/lib/build-release.mjs: picks files by their extension.",
+    "tools/lib/card-preview.mjs: the words only name which screen a card",
+    "promises; the refusal rests on whether that screen file is there:",
+    "a missing file is refused, never passed."
   ],
   "files": [
     "tools/lib/strict-answer.mjs",
@@ -117,6 +121,7 @@
     "tools/lib/asset-3d/props/classify.mjs",
     "tools/lib/bar-judge.mjs",
     "tools/lib/brand-rules.mjs",
+    "tools/lib/build-release.mjs",
     "tools/lib/business-read.mjs",
     "tools/lib/cache-check-static.mjs",
     "tools/lib/captions-spec.mjs",
@@ -124,6 +129,7 @@
     "tools/lib/card-effects.mjs",
     "tools/lib/card-fidelity.mjs",
     "tools/lib/card-preview-read.mjs",
+    "tools/lib/card-preview.mjs",
     "tools/lib/case-study.mjs",
     "tools/lib/citations.mjs",
     "tools/lib/client-memory-hooks.mjs",
