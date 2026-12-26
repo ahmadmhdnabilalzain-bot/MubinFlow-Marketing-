@@ -82,21 +82,52 @@ test('a bar block no reader takes off: with it, nothing is taken', () => {
   }
 });
 
-test('the door takes off a block of its own point lines only', () => {
-  const taken = (text, ids) => {
-    const at = { text };
-    takeBar(at, ids);
-    return at.text;
-  };
-  const ours = `${RULING}\n<bar>\nany-1: yes - seen plainly\n</bar>`;
-  assert.equal(taken(ours, ['any-1']), RULING);
-  assert.equal(taken(ours), RULING);
-  for (const bar of BLOCKS) {
-    const text = `${RULING}\n${bar}`;
-    assert.equal(taken(text, ['any-1']), text);
+const door = (block, ids = ['any-1', 'any-2']) => {
+  const at = { text: `${RULING}\n<bar>\n${block}\n</bar>` };
+  const said = takeBar(at, ids);
+  return { said, left: at.text };
+};
+
+test('an honest block is taken: wrapped, headed, or with one id more', () => {
+  const honest = [
+    'any-1: yes - the price is shown\non the first screen\n'
+      + 'any-2: no - the button is cut',
+    'Points:\nany-1: yes - seen plainly\nany-2: yes - seen plainly',
+    'any-1: yes - seen plainly\nold-9: yes - seen plainly\n'
+      + 'any-2: yes - seen plainly',
+    'any-1: yes - السعر ظاهر في\nالشاشة الأولى\nany-2: no - الزر مقطوع',
+    'النقاط:\nany-1: yes - ظاهر بوضوح\nany-2: yes - ظاهر بوضوح',
+    'any-1: yes - ظاهر بوضوح\nany-2: yes - ظاهر\nold-9: yes - قديم جدا'];
+  for (const block of honest) {
+    const { said, left } = door(block);
+    assert.equal(left, RULING, block);
+    assert.deepEqual(Object.keys(said), ['any-1', 'any-2'], block);
   }
-  const unknown = `${RULING}\n<bar>\nother-9: yes - seen plainly\n</bar>`;
-  assert.equal(taken(unknown, ['any-1']), unknown);
+  assert.match(door(honest[0]).said['any-1'], /price is shown on the first/);
+  assert.deepEqual(door(honest[2]).said.unknown, ['old-9']);
+});
+
+test('a block that is not the door\'s stays with the answer', () => {
+  for (const block of ['I judged nothing', 'لم أحكم على شيء',
+    'I could not see the piece.\nany-1: yes - seen plainly',
+    'Points:\nMore:\nany-1: yes - seen plainly',
+    'other-9: yes - seen plainly']) {
+    const { said, left } = door(block);
+    assert.match(left, /<bar>/, block);
+    assert.deepEqual(Object.keys(said), [], block);
+  }
+});
+
+test('a point that says it was not judged is unsaid', () => {
+  for (const words of ['I judged nothing', 'yes - seen\nI judged nothing',
+    'not judged, the picture did not load', 'لم أحكم على شيء',
+    'لم أتمكن من رؤية الصورة']) {
+    const { said } = door(`any-1: ${words}\nany-2: yes - seen plainly`);
+    assert.deepEqual(Object.keys(said), ['any-2'], words);
+  }
+  const no = door('any-1: no - I could not see a price on the page\n'
+    + 'any-2: yes - seen plainly');
+  assert.deepEqual(Object.keys(no.said), ['any-1', 'any-2']);
 });
 
 /** A blind seat quoting the form it was asked for, "verdict" and all. */

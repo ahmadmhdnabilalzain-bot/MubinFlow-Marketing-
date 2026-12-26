@@ -124,27 +124,52 @@ const textHolder = (a) => (typeof a?.text === 'string' ? a
   : typeof a?.answer?.text === 'string' ? a.answer : null);
 
 const POINT = /^\W*([a-z0-9-]+-\d+)\s*:\s*(.*)$/i;
-const lines = (block) => block.split('\n').map((l) => l.trim())
-  .filter(Boolean);
+/** A point's words that say the point was never judged. */
+const UNJUDGED = new RegExp('\\b(judged nothing|(not|never) judged|(did not|'
+  + 'didn\'t|could not|couldn\'t|cannot|can\'t|unable to) (judge|(see|open|'
+  + 'read|view) (the|this|any) (piece|work|pages?|picture|file|site)))\\b|'
+  + 'لم أحكم|لم يتم الحكم|لم أتمكن من (رؤية|فتح|الحكم)|لا أستطيع (رؤية|الحكم)',
+'i');
+const heading = (l) => /^[^:]*:$/.test(l) && l.split(/\s+/).length <= 3;
 
-/** Takes the block off the answer: { id: how }. Only a block of point
- * lines (of `ids`, where the caller knows them) is taken: anything else in
- * it stays with the answer, for its reader to see. */
+/** A block's points, or null where it is not the door's: it holds a line
+ * with an id that was asked for (of `ids`, where the caller knows them),
+ * and before its first id line nothing but one short heading. A line with
+ * no id is the rest of the point before it. */
+function points(block, ids) {
+  const all = block.split('\n').map((l) => l.trim()).filter(Boolean);
+  const first = all.findIndex((l) => POINT.test(l));
+  if (first < 0 || first > 1 || (first === 1 && !heading(all[0]))) return null;
+  const got = [];
+  for (const line of all.slice(first)) {
+    const [, id, words] = POINT.exec(line) ?? [];
+    if (id) got.push({ id, words: words.trim() });
+    else got.at(-1).words += ` ${line}`;
+  }
+  const asked = (p) => !ids || ids.includes(p.id);
+  return got.some(asked) ? { said: got.filter(asked),
+    unknown: got.filter((p) => !asked(p)).map((p) => p.id) } : null;
+}
+
+/** Takes the door's block off the answer: { id: how }, with the ids
+ * nobody asked for in `unknown`. Anything that is not the door's stays
+ * with the answer, for its reader to see. */
 export function takeBar(a, ids) {
   const at = textHolder(a);
   if (!at) return {};
-  const ours = (block) => lines(block).every((l) => {
-    const id = POINT.exec(l)?.[1];
-    return Boolean(id) && (!ids || ids.includes(id));
-  });
-  const said = [...at.text.matchAll(TAG)].map((m) => m[1]).filter(ours)
-    .join('\n');
-  if (said) {
-    at.text = at.text.replace(TAG, (all, block) => (ours(block) ? '\n' : all))
-      .trim();
-  }
-  return Object.fromEntries(lines(said).map((l) => POINT.exec(l))
-    .filter((m) => m[2].length >= 8).map((m) => [m[1], m[2].trim()]));
+  const said = [];
+  const unknown = [];
+  at.text = at.text.replace(TAG, (all, block) => {
+    const got = points(block, ids);
+    if (!got) return all;
+    said.push(...got.said);
+    unknown.push(...got.unknown);
+    return '\n';
+  }).trim();
+  const met = Object.fromEntries(said.filter((p) => p.words.length >= 8
+    && !UNJUDGED.test(p.words)).map((p) => [p.id, p.words]));
+  return unknown.length
+    ? Object.defineProperty(met, 'unknown', { value: unknown }) : met;
 }
 
 /** An agent's session with the block taken off its messages and kept in
@@ -174,18 +199,20 @@ export function judged(said) {
       aspect: m[2]?.toLowerCase(), saw: m[3].trim() }]));
 }
 
-function file(dir, step, row, said) {
+function file(dir, step, row, said, unknown) {
   if (!dir) return;
   const f = path.join(dir, 'sector-bar.jsonl');
   fs.mkdirSync(dir, { recursive: true });
   fs.appendFileSync(f, `${JSON.stringify({ at: new Date().toISOString(),
-    step, row: row.id, how: row.how, points: said })}\n`);
+    step, row: row.id, how: row.how, points: said,
+    ...(unknown && { unknown }) })}\n`);
 }
 
 function agentTake({ a, bar, c, dir, judging }) {
-  const said = answered(takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` }),
-    judging);
-  file(dir, c.step, bar.row, said);
+  const got = takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` },
+    bar.points.map((p) => p.id));
+  const said = answered(got, judging);
+  file(dir, c.step, bar.row, said, got.unknown);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) a.barAnswers = said;
   return { answer: a, met: { row: bar.row.id, how: bar.row.how,
@@ -226,18 +253,20 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
   }
   let got = a;
   const ids = bar.points.map((p) => p.id);
-  let said = answered(takeBar(got, ids), judging);
+  let raw = takeBar(got, ids);
+  let said = answered(raw, judging);
   if (unsaid(bar, said).length > 0) {
     const b = await again();
     const costs = [got.costUsd, b.costUsd];
     got = { ...b, costUsd: costs.every(Number.isFinite)
       ? costs[0] + costs[1] : null };
-    said = answered(takeBar(got, ids), judging);
+    raw = takeBar(got, ids);
+    said = answered(raw, judging);
   }
   const left = unsaid(bar, said);
   if (left.length > 0) throw new BarRefusal('the answer does not say '
     + `how it meets: ${left.join(', ')}`);
-  file(dir, c.step, bar.row, said);
+  file(dir, c.step, bar.row, said, raw.unknown);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) got.barAnswers = said;
   return { answer: got, met: { row: bar.row.id, how: bar.row.how,
