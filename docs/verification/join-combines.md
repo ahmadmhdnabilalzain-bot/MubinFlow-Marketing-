@@ -76,3 +76,16 @@ it threw before. Red first: tools/arabic-gate-clock.test.mjs.
 tools/talk-clock-kinds.test.mjs places each kind on one clock. Named as
 on neither: floor-guide (no order), read-back (goes in merge 3) and
 floor-judge (app judges and tool shelf talks: two homes).
+
+## Arabic gate: the most calls for one text, with a writer that obeys
+
+talk-limits.test.ts takes the join's version (41b8f691a5) and its writer
+now changes the ruled line each time: its old one handed it back, is held
+sooner, and proved a smaller number than can happen. Most calls of one
+text over 4,000 seeded runs: 37 in one run with a new line every time,
+38 where the writer repeats itself now and then (the one extra ask).
+Most per seat, each over its own run: editor 6, second 5, writer 5,
+ruler 9, receipts 18 (they add to 43; no one run holds all of them).
+
+The "did the line change" check now uses the engine's one mark
+(marketingMarkOf, lead's ruling; talk-mark.ts brought as in 98418bbc12).
