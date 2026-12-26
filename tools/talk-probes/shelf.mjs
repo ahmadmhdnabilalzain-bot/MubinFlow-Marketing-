@@ -68,12 +68,22 @@ export function heldRows() {
     }));
 }
 
+/** The ids of every talk on file that is not confirmed. */
+export function unconfirmed() {
+  return talksOnFile().filter((t) => t.state !== 'confirmed')
+    .map((t) => t.id);
+}
+
 /** The ids of every ruled talk filed under the probe's folders. */
 export function ruledTalks() {
-  const ids = new Set();
+  return talksOnFile().filter((t) => t.ruler).map((t) => t.id);
+}
+
+function talksOnFile() {
+  const found = new Map();
   const walk = (v) => {
     if (!v || typeof v !== 'object') return;
-    if (v.ruler && Array.isArray(v.turns) && v.id) ids.add(v.id);
+    if (Array.isArray(v.turns) && v.id && v.state) found.set(v.id, v);
     Object.values(v).forEach(walk);
   };
   for (const dir of folders()) {
@@ -81,7 +91,7 @@ export function ruledTalks() {
       if (n.endsWith('.json')) walk(parsed(path.join(dir, n)));
     }
   }
-  return [...ids];
+  return [...found.values()];
 }
 
 /** The most times the account manager was told of one matter. */

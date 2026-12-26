@@ -8,7 +8,7 @@
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, ruledTalks, told }
+import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
@@ -17,7 +17,8 @@ export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
-  at: new Set(), after: 0, ruledOn: 0, lost: [] };
+  at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
+  open: [], asks: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -26,11 +27,13 @@ const mode = () => process.env.TALK_PLANT;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
 // the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at
 // all, the clock moves on past the first come-back, and nobody releases.
-const unhad = () => Number(/^(?:unhad|stop|late|quiet)(\d)$/
+// `twice1`, `twice2`: held, released, held again, released, then the yes
+const unhad = () => Number(/^(?:unhad|stop|late|quiet|twice)(\d)$/
   .exec(mode())?.[1] ?? 0);
 const quiet = () => mode()?.startsWith('quiet');
 const stops = () => mode()?.startsWith('stop');
-const comes = () => rerun && /^(stop|late|quiet)/.test(mode());
+const comes = () => rerun && (/^(stop|late|quiet)/.test(mode())
+  || (mode()?.startsWith('twice') && seen.second !== undefined));
 let agreed = 0;
 let rerun = false;
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
@@ -142,6 +145,14 @@ export const reading = (fn) => (...a) => {
 
 export const SAME = true;
 
+/** `twice`: released, held again, released again. */
+async function once(fn, read) {
+  agreed = 0;
+  await released();
+  seen.second = await worded(fn, read);
+  await released();
+}
+
 /** One more run of the same command; `after` counts what it made, apart
  * from what the second run did. */
 async function later(fn, read) {
@@ -192,10 +203,13 @@ export async function step(fn, read = () => '', again) {
     if (back && process.env.TALK_CLOCK) await released(true);
     const ruled = ruledTalks();
     rerun = true;
+    if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
+      read);
     seen.again = await worded(again === SAME ? fn : again, read);
     // a third run, once it went on: what a ruling ordered is done once
     if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;
+    seen.open = unconfirmed();
     seen.ruledOn = ruled.length;
     const now = new Set(ruledTalks());
     seen.lost = ruled.filter((id) => !now.has(id));
@@ -226,6 +240,7 @@ export function plant(fn) {
       seen.made.push(given.slice(0, 160));
     }
     const out = (v) => {
+      if (rerun && asksHave(v, given, asked)) seen.asks += 1;
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
       if (have && unhad() && seen.ruled > 0 && !comes()) {
