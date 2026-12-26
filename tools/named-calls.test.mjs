@@ -72,9 +72,10 @@ test('a copy review seat is named', async () => {
 });
 
 test('the fact sheet seats and their talk are named', async () => {
-  const d = door((q) => json(q.task.includes('found the points')
-    ? {} : { facts: [{ area: 'product', say: 'It sorts post', page: '1' }],
-      lost: [], wrong: [] }));
+  const facts = [{ area: 'product', say: 'It sorts post', page: '1' }];
+  // the checker's task carries the sheet; the writer's first does not
+  const d = door((q) => json(q.task.includes('[THE SHEET]')
+    ? { lost: [], wrong: [], leftOut: [] } : { facts, leftOut: [] }));
   await sheetOf({ ask: d.ask, name: 'a.pdf', doc: 'd1',
     text: '[Page 1, text layer]\nIt sorts post.' });
   named(d, 'document-sheet');

@@ -29,8 +29,8 @@ const seats = (content, fail) => async ({ role, task, system }) => {
       ? JSON.stringify({ facts: [LINE, LOST] }) : had('I have the ruling.') };
   }
   if (task.includes('"ruling"')) return { text: had('I have the ruling.') };
-  return { text: content(task) ? '{"lost":[],"wrong":[]}'
-    : JSON.stringify({ lost: [LOST], wrong: [] }) };
+  return { text: content(task) ? '{"lost":[],"wrong":[],"leftOut":[]}'
+    : JSON.stringify({ lost: [LOST], wrong: [], leftOut: [] }) };
 };
 
 const run = async (ask) => {

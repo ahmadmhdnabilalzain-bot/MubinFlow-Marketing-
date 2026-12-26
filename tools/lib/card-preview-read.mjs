@@ -8,6 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { LATER } from './live-only.mjs';
 import { AI_WORD, ARABIC } from './preview-prompt.mjs';
+import { list as listOf, readStrict, row, str, Unreadable }
+  from './strict-answer.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SYSTEM = 'You proof-read one website picture. Report only '
@@ -131,13 +133,24 @@ export function readFaults(read, card, facts, ids = []) {
     ...list(read.faults).map(String)];
 }
 
-/** The reader's JSON, or null when the answer holds none. */
-export function parseRead(text) {
-  const m = /\{[\s\S]*\}/.exec(String(text));
+// a drawn line is transcribed as it is: a dash or an arrow among them
+const line = (v, at) => (typeof v === 'string' ? v : str(v, at));
+const seen = row({ differences: listOf(str) });
+const READ = row({ lines: listOf(line), faults: listOf(str), logo: seen,
+  screens: listOf(row({ id: str, differences: listOf(str) })) });
+
+/** The reader's JSON, or null where it does not judge all it was asked:
+ * every list there, and each screen in `ids` answered. */
+export function parseRead(text, ids) {
   try {
-    const got = JSON.parse(m[0]);
-    return Array.isArray(got.lines) ? got : null;
-  } catch { return null; }
+    const got = readStrict(READ, String(text), 'the reader');
+    const rows = got.screens.map((s) => s.id);
+    return !ids || (rows.length === ids.length
+      && ids.every((id) => rows.includes(id))) ? got : null;
+  } catch (e) {
+    if (e instanceof Unreadable) return null;
+    throw e;
+  }
 }
 
 /** The picture small enough to send (JPEG, 1920 wide); the PNG itself

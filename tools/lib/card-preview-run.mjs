@@ -39,7 +39,7 @@ async function readPicture(card, k, d, small) {
       card: card.id });
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
-    const read = parseRead(r.text);
+    const read = parseRead(r.text, k.ids);
     if (read) return read;
     fs.appendFileSync(path.join(k.dir, 'unread.txt'), `${r.text}\n`);
   }

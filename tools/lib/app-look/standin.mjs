@@ -74,7 +74,13 @@ export function standinAnswer({ task, step }) {
   const group = /screens only: ([\w-]+)/.exec(task)?.[1];
   if (group) return standinCss(group);
   if (step === 'review') {
-    return JSON.stringify({ faults: {}, shows: {} });
+    // every part asked is passed by name: an unnamed one is no answer
+    const asked = task.split('Answer {"faults": {')[1]?.split('}')[0] ?? '';
+    const ids = [...asked.matchAll(/"([\w-]+)":/g)].map((m) => m[1]);
+    return JSON.stringify({ faults: Object.fromEntries(ids.map((id) =>
+      [id, []])), ...(task.includes('"shows"')
+      ? { shows: Object.fromEntries(ids.map((id) => [id, 'a ring'])) }
+      : {}) });
   }
   throw new Error(`no stand-in answer for ${step}`);
 }

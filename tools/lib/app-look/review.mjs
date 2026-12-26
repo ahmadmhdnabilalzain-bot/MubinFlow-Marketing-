@@ -3,10 +3,13 @@
 // words of a fault are kept under private/, never in the pushed order.
 import { heldError } from '../held-row.mjs';
 import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
-import { agentSeat, NoWords, readingOf, upSeats } from '../talk-seats.mjs';
+import { byId, list, map, readStrict, row, str, Unreadable }
+  from '../strict-answer.mjs';
+import { agentSeat, askedTwice, NoWords, readingOf, upSeats }
+  from '../talk-seats.mjs';
 import { FORM } from '../talk-say.mjs';
 import { sha } from './order.mjs';
-import { askJson, askSeat, DIRECTOR } from './seat.mjs';
+import { askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
 export const ROUNDS = 2;
@@ -54,18 +57,27 @@ export function lookSeats(ctx, pictures) {
       () => up.mended(who, t, points)) };
 }
 
-/** { id: [fault] } for the parts named; an empty list passes. */
+/** { id: [fault] } for the parts named; an empty list passes. An answer
+ * that judges nothing is unanswered: asked once more, then held. */
 export async function directorReview(ctx, { step, what, ids, files, ask,
   describe }) {
-  const out = await askJson(ctx, { step, role: DIRECTOR, judging: true,
-    system: SYSTEM, files, task: `${what}\n\n${ask}\n\nThe owner's bar, in `
-    + `his words:\n${OWNER_BAR}\n\nName only faults that must be fixed `
-    + 'before the owner sees it: each one concrete, with its place. Answer '
+  const shape = row({ faults: byId(ids, list(str)),
+    ...(describe ? { shows: map(str) } : {}) });
+  const read = (text) => readStrict(shape, text, `the answer of ${step}`);
+  const spec = { step, role: DIRECTOR, judging: true, system: SYSTEM, files,
+    check: read, task: `${what}\n\n${ask}\n\nThe owner's bar, in his `
+    + `words:\n${OWNER_BAR}\n\nName only faults that must be fixed before `
+    + 'the owner sees it: each one concrete, with its place. Answer '
     + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}${describe
-      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part.` });
-  const faults = Object.fromEntries(ids.map((id) => [id,
-    (out.faults?.[id] ?? []).map(String)]));
-  return describe ? { faults, shows: out.shows ?? {} } : faults;
+      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part.` };
+  const out = await orHeld(ctx, { id: step }, DIRECTOR, () => askedTwice(
+    async () => {
+      try { return read(await askSeat(ctx, spec)); } catch (e) {
+        if (e instanceof Unreadable) throw new NoWords(e.message);
+        throw e;
+      }
+    }, (got) => got));
+  return describe ? { faults: out.faults, shows: out.shows } : out.faults;
 }
 
 /** The words the opener of `talk` confirmed with. */

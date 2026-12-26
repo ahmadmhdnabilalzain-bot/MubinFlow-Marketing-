@@ -12,6 +12,7 @@ import {
 } from '../../packages/contract/src/marketing-dossier-ops.ts';
 import { changeDossier, readDossier } from './client-dossier.mjs';
 import { SEATS, sheetTalk } from './document-sheet-talk.mjs';
+import { list, num, readStrict, row, str } from './strict-answer.mjs';
 
 const CHUNK = 30_000;
 
@@ -50,6 +51,12 @@ const CHECKER = 'You check a fact sheet against the document it was made '
   + `number of that sheet line in \`wrong\`. ${COMMON} Answer with JSON `
   + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."]}, with empty `
   + 'lists when nothing is lost or wrong.';
+
+// the checker's answer, whole: a page may be a number or words
+const page = (v, at) => (Number.isFinite(v) ? v : str(v, at));
+const LOST = row({ area: str, say: str }, { page, product: str });
+const CHECKED = row({ lost: list(LOST), wrong: list(num),
+  leftOut: list(str) });
 
 /** The pages of a read document, in groups a seat reads whole. */
 export function chunksOf(text, size = CHUNK) {
@@ -139,8 +146,8 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
   const sheet = await sheetTalk(held, id, name, { ask, keep,
     check: async (now) => {
       const said = await reply(SEATS.checker, CHECKER, shown(now));
-      const got = jsonOf(said);
-      leftOut.push(...got.leftOut ?? []);
+      const got = readStrict(CHECKED, said, 'the checker');
+      leftOut.push(...got.leftOut);
       return { ...got, said };
     },
     mend: (now, asked) => call(SEATS.writer, WRITER,

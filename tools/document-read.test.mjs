@@ -17,8 +17,10 @@ test('a document is read and each seat asks on its own model', async () => {
     const read = await readFileText(file);
     assert.match(read.text, /date bread/);
     const asked = [];
+    // the writer, then the checker, each in its own shape
     const call = async (q) => { asked.push(q.model);
-      return { text: '{"facts":[],"lost":[],"wrong":[],"leftOut":[]}' }; };
+      return { text: asked.length === 1 ? '{"facts":[],"leftOut":[]}'
+        : '{"lost":[],"wrong":[],"leftOut":[]}' }; };
     await sheetOf({ ask: (q) => sheetAsk(q, call), name: read.name,
       text: read.text, doc: 'd1', kind: 'file' });
     assert.deepEqual(asked, ['claude-opus-5-6', 'claude-sonnet-5-6']);

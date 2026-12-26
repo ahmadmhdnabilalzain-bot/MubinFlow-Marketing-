@@ -3,9 +3,12 @@
 // and the reader reads the mended sheet again. The sheet is not filed
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
+import { Unreadable } from './strict-answer.mjs';
+import { askUntil } from './talk-ask.mjs';
+import { silentHeld } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
-import { talkProblems } from './talks.mjs';
+import { LATER, talkProblems } from './talks.mjs';
 
 export const SEATS = { writer: 'client-onboarding',
   checker: 'account-manager' };
@@ -27,8 +30,25 @@ const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
 export async function sheetTalk(held, id, name, io) {
   let points;
-  const read = async () => {
-    const got = await io.check(held.sheet);
+  // an answer that cannot be read is unanswered: filed, never a yes
+  const answer = async () => {
+    try { return await io.check(held.sheet); } catch (e) {
+      if (e instanceof Unreadable) return '';
+      throw e;
+    }
+  };
+  const read = async (t) => {
+    if (silentHeld(t)) return LATER;
+    const got = await askUntil(t, t.asker, answer, (g) => g || undefined,
+      held.save);
+    if (got === LATER) return LATER;
+    if (got === undefined) {
+      t.turns.push({ by: t.asker, kind: 'event',
+        text: `${t.asker} gave no confirmation.`,
+        at: new Date().toISOString(), refusal: true, silent: true });
+      await held.save?.();
+      return LATER;
+    }
     points = pointsOf(got);
     return { settled: clean(points), words: got.said };
   };
