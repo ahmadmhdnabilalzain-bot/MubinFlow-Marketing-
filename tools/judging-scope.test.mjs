@@ -17,6 +17,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const REAL = path.join(here, '..', 'org', 'judging-hold.json');
 const ENTRY = { scope: 'arabic-gate', lifted_by: 'owner',
   date: '2026-12-20', ledger: '4vr' };
+const UNLISTED = /not on the judged-run list .4wq.: scope pool-exam/;
 const HELD = (scopes) => ({ held: true, needs: ['4og'], scopes });
 
 function file(obj) {
@@ -46,7 +47,7 @@ test('4va: a pool exam run is held like any other', () => {
   delete process.env.MF_JUDGING_HOLD_FILE;
   return withScope('pool-exam', () => {
     assert.equal(scopeOpen(), false);
-    assert.throws(() => assertJudgingOpen('a judge'), /not on the judged-run list .4wq.: scope pool-exam/);
+    assert.throws(() => assertJudgingOpen('a judge'), UNLISTED);
   });
 });
 
