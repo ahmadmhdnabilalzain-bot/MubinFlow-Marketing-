@@ -32,8 +32,7 @@ export function line(id, runs) {
   const { unhad1, unhad2, quiet1, quiet2, late1 } = runs;
   const unproven = Object.values(runs).find((r) => r.again === undefined);
   if (unproven) {
-    return `${id} | not proven (no second run) ${unproven.error ?? ''}`
-      .slice(0, 160);
+    return `${id} | not proven (no second run) ${unproven.error ?? ''}`;
   }
   const told = unhad1.told > 0 && !late1.unrowed?.length
     && !late1.misnamed?.length && !late1.left?.length;
