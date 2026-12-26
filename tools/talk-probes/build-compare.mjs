@@ -11,6 +11,7 @@ import { buildMatchStep } from '../lib/build-match-step.mjs';
 import { fileSha } from '../lib/build-folder.mjs';
 import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step as told } from './plant.mjs';
 
@@ -42,7 +43,8 @@ const said = (q, verdict) => {
   return q.task.includes('this ruling') ? had('I have the ruling.')
     : 'Understood: the page stays held.';
 };
-const seat = (verdict) => async (q) => ({ model: 'claude-opus-5-6',
+const seat = (verdict) => async (q) => ({
+  model: modelOfAgent('creative-director'),
   costUsd: 0, text: said(q, verdict) });
 
 function step(w, verdict, maker) {

@@ -10,8 +10,11 @@ export const NEVER_GOES_ON = {
   'film-bar': 'a ruled film is held, whatever the next compare says',
 };
 
-// Nothing is kept between runs, so there is no same command to run again: a
-// second question is a new reply.
-export const NO_SECOND_RUN = {
-  'chat-reply': 'a chat keeps no talk between questions',
+// Nothing is kept between runs, so there is no same command to run again.
+export const NO_SECOND_RUN = {};
+
+// The ruled work is first made only once both have the ruling, so that one
+// make on the late yes is not a second purchase.
+export const MADE_ON_LATE_YES = {
+  'wish-check': 'the piece is mended to the ruling once, after both have it',
 };

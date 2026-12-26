@@ -2,8 +2,7 @@
 // writer, the ranker scores the adjusted cards again. Stand-in seats.
 import 'tsx';
 import { counted } from './calls.mjs';
-import { folder, stepCards, stepRun }
-  from './cards-drop.mjs';
+import { folder, stepCards, stepRun } from './cards-drop.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { finish, runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
@@ -32,14 +31,15 @@ function marking(real, low) {
 
 export default async function probe() {
   const order = ownOrder();
-  const run = (low) => runCards(order, { ...folder(), models: MODELS, job: 'J1',
-    ask: counted(marking(standInAsk(order), low)) });
-  const good = await run();
-  const victim = good.kept[0];
+  const run = (low) => runCards(order, { ...folder(), models: MODELS,
+    job: 'J1', ask: counted(marking(standInAsk(order), low)) });
   // the planted part goes through the real card step; its victim is a
   // card the step's own order drafts
   const low = (await stepCards())[0].filled.headline;
+  // the planted part goes first: under a plant the plain run after it
+  // meets the same silent side and may stop
   const never = await stepRun((base) => marking(base, low));
+  const good = await run();
   const open = { rounds: 1, seats: [], gateDropped: [], readerDropped: [],
     judgeDropped: [], costUsd: 0, talks: good.talks.map((t) =>
       ({ ...t, state: 'answered' })) };

@@ -18,7 +18,7 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [] };
+  open: [], asks: 0, opened: [], ruledMade: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -238,6 +238,7 @@ export function plant(fn) {
     if (rerun && !asked && !TALK.test(given)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
+      if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
       if (rerun && asksHave(v, given, asked)) seen.asks += 1;
