@@ -1,8 +1,9 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
+import { marketingTalkHeldAlarm } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
+  marketingTalkAct, marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -145,11 +146,26 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
-      if (!t.ok || t.record.agent !== who || t.record.artifact === "consult"
+      // a channel that acts in its own code has no task to look for, and
+      // the receiver of a hand-over gets its task only when its turn runs
+      if (!t.ok && (marketingTalkAct(c.channel) === "own"
+        || (t.code === "not-found" && c.channel === "hand-over"
+          && who === c.asker && !c.turns.some((x) => x.by === who)))) {
+        continue;
+      }
+      // a failed read is never "nothing to do": told, and asked again
+      if (!t.ok && !await marketingTalkHeldAlarm(ops, client, c,
+        `talk ${c.id}: the task of ${who} ${t.code === "not-found"
+          ? "is gone" : "cannot be read"}; it is asked again`, now)) {
+        throw new Error(`talk ${c.id}: nobody was told`);
+      }
+      if (t.ok ? t.record.agent !== who || t.record.artifact === "consult"
         || !(["done", "cancelled"].includes(t.record.state)
-          || t.record.blockedNote === MARKETING_TALK_WAIT)) continue;
+          || t.record.blockedNote === MARKETING_TALK_WAIT)
+        : t.code !== "not-found") continue;
       const r = await again(ops, client, c.id,
-        { now, period: t.record.period! });
+        { now, period: t.ok ? t.record.period!
+          : (await whereAsked(ops as Tx, c, now)).period! });
       if (r === true) taken += 1;
     }
   }

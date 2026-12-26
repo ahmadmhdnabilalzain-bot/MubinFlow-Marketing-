@@ -1,6 +1,7 @@
 // The release gate's talks that a stopped run or a failed ruling left
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
+import { marketingRuling } from "@payroll/contract/ruling";
 import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
@@ -30,7 +31,8 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
     called = true;
     return call();
   };
-  return { ...seats, rule: (t) => only(() => seats.rule(t)),
+  return { ...seats,
+    rule: marketingRuling((t: MarketingTalk) => only(() => seats.rule(t))),
     have: (who, t) => only(() => seats.have(who, t)) };
 }
 

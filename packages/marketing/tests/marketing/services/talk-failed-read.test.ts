@@ -1,0 +1,102 @@
+// A failed store read is never an answer: a ruling is not acted on over
+// it, and a talk whose task cannot be read or is gone is told and asked
+// again, never left to lie.
+import { describe, expect, it } from "vitest";
+import { marketingTalkHold } from "../../../src/marketing";
+import { marketingTalksTakeUp } from
+  "../../../src/marketing/services/talks-take-up";
+import {
+  CLIENT, m2aRig, runFor, submission, walkAll,
+} from "./m2a-kit";
+import { rule } from "./refused-kit";
+import { answer, asked, close, talkOf, type Rig } from "./talk-kit";
+
+const TO = "marketing-strategist";
+const NOW = "2026-12-20T09:00:00.000Z";
+const rows = async (r: Rig) => {
+  const l = await r.ports.store.list(CLIENT, "alarm");
+  return l.ok ? l.records.map((x) => x.record.subject) : [];
+};
+
+/** A document talk ruled not to stand, one side yet to confirm. */
+async function ruled() {
+  const r = await m2aRig();
+  const h = await runFor(r, TO, "start", "research-dossier");
+  await h.host.call("artifact_submit",
+    submission("research-dossier", 1, "draft"));
+  const { id } = await asked(r, { artifact: "research-dossier",
+    version: 1 });
+  await answer(r, id, TO, "It reads well.");
+  for (let n = 1; n <= 3 && !(await talkOf(r, id)).ruler; n += 1) {
+    await close(r, id, "copywriter", false, `Not yet ${n}.`);
+    if (!(await talkOf(r, id)).ruler) await answer(r, id, TO, `A${n}.`);
+  }
+  await rule(r, id, (await talkOf(r, id)).ruler!, { stands: false });
+  await close(r, id, "copywriter", true);
+  return { r, id };
+}
+
+/** The documents cannot be listed, `times` times. */
+function failing(r: Rig, times: number) {
+  let left = times;
+  const real = r.ports.store.transaction.bind(r.ports.store);
+  r.ports.store.transaction = ((c: string, fn: (tx: unknown) => never) =>
+    real(c, (tx) => fn(new Proxy(tx, { get: (o, k) => k !== "list"
+      ? Reflect.get(o, k)
+      : (cl: string, what: string, f: never) => what === "document"
+        && left > 0 ? (left -= 1, Promise.resolve({ ok: false,
+          code: "store-failed", message: "down" }))
+        : o.list(cl, what as never, f) })))) as never;
+}
+
+describe("the documents cannot be listed", () => {
+  it.each([1, 3])("%i times: not acted, then placed", async (times) => {
+    const { r, id } = await ruled();
+    failing(r, times);
+    for (let n = 0; n < times; n += 1) {
+      expect((await close(r, id, TO, true)).ok).toBe(false);
+      expect((await talkOf(r, id)).acted).toBeUndefined();
+    }
+    expect((await close(r, id, TO, true)).ok).toBe(true);
+    expect((await talkOf(r, id)).acted).toBeUndefined();
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
+  });
+  it("for ever: held, and the account manager is told", async () => {
+    const { r, id } = await ruled();
+    failing(r, 1000);
+    for (let n = 0; n < 3; n += 1) await close(r, id, TO, true);
+    await walkAll(r, {}, false);
+    expect((await talkOf(r, id)).acted).toBeUndefined();
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
+    expect(await rows(r)).toEqual([`talk ${id}`]);
+  });
+});
+
+describe("a waiting talk whose task", () => {
+  it("cannot be read is told once", async () => {
+    const r = await m2aRig();
+    const { id } = await asked(r);
+    const was = (await talkOf(r, id)).consultTask;
+    const get = r.ports.store.get.bind(r.ports.store);
+    r.ports.store.get = ((c: string, what: never, key: string) =>
+      key === was ? Promise.resolve({ ok: false, code: "store-failed",
+        message: "down" }) : get(c, what, key)) as never;
+    for (let n = 0; n < 3; n += 1) {
+      await marketingTalksTakeUp(r.ports.store, CLIENT, NOW);
+    }
+    expect(await rows(r)).toEqual([`talk ${id}`]);
+  });
+  it("is gone is told and asked again on a new task", async () => {
+    const r = await m2aRig();
+    const { id } = await asked(r);
+    const got = await r.ports.store.get(CLIENT, "consult", id);
+    if (!got.ok) throw new Error(got.message);
+    await r.ports.store.replace(CLIENT, "consult",
+      { ...got.record, consultTask: "gone-task" }, got.version);
+    await marketingTalksTakeUp(r.ports.store, CLIENT, NOW);
+    expect(await rows(r)).toEqual([`talk ${id}`]);
+    const now = (await talkOf(r, id)).consultTask;
+    const task = await r.ports.store.get(CLIENT, "task", now);
+    expect(task.ok && task.record.state).toBe("queued");
+  });
+});
