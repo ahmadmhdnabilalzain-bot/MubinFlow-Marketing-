@@ -157,13 +157,21 @@ test('changed work: the manager is shown the ruling, old and new whole',
   async () => {
     const { asked, t } = await toManager((w) => (w.made
       ? 'Book now. AED 50.' : 'Book now.'),
-    { stands: true, words: 'The price is there: AED 50.' });
+    { takeBack: true, words: 'The price is there: AED 50.' });
     const q = asked.at(-1);
     for (const part of ['Name the price.', 'Book now.', 'Book now. AED 50.',
       'What changed', 'is what was asked there']) {
       assert.ok(q.includes(part), part);
     }
     assert.ok(!unsettled(t), 'passed on the manager\'s own words');
+  });
+
+test('asked anew, "stands" alone lifts nothing, changed work too',
+  async () => {
+    const { t } = await toManager((w) => `page ${w.made}`,
+      { stands: true, words: 'It will do.' });
+    assert.equal(t.stands, false);
+    assert.ok(!t.acted);
   });
 
 test('changed work only in marks: the manager is told which', async () => {

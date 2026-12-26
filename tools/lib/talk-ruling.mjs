@@ -6,8 +6,8 @@ import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
-  tookBack, unchanged } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, LOST, makerOwes, NOTHING_NEW, reasked, reopen,
+  tookBack } from './talk-second.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
   silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
@@ -156,6 +156,7 @@ export async function confirmHad(r, t, spec, at, file) {
 
 const APPLIED = 'New work came on the ruling.';
 const DIED = 'the run stopped during it';
+const LOST = 'nothing came back: ';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** What the maker must do: the ruling, then what the one who asked said
@@ -212,26 +213,22 @@ const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
  * ruling as it now is, which both sides then confirm. */
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
-  const work = await workNow(spec);
-  const same = unchanged(now, work);
-  const q = secondAsk(now, work);
-  const got = await answered(now, spec, q.shown, file,
-    same ? takeBackOf : undefined, q.ask);
+  const q = secondAsk(now, await workNow(spec));
+  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  const stands = same ? got.takeBack : got.stands;
-  return r.marketingTalkRuledAgain(same && stands ? tookBack(now, at()) : now,
-    now.ruler, got.words, at(), stands);
+  return r.marketingTalkRuledAgain(got.takeBack ? tookBack(now, at()) : now,
+    now.ruler, got.words, at(), got.takeBack);
 }
 
 /** What stopped each counted try of the ruled work, from the talk's own
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
-  for (const x of sinceRelease(t)) {
+  for (const x of t.turns ?? []) {
     if (isTry(x)) out.push(DIED);
     else if (!out.length) continue;
     else if (x.refusal) out[out.length - 1] = x.text;
@@ -241,9 +238,10 @@ export function failedTries(t) {
       else if (out.at(-1) === DIED) out[out.length - 1] = 'nothing new came';
     }
   }
-  const none = out.length === 2
+  const none = out.length >= 2
     && out.every((why) => why === DIED || why.startsWith(LOST));
-  return [...(none ? ['tried twice, nothing came back'] : []),
+  const often = out.length === 2 ? 'twice' : `${out.length} times`;
+  return [...(none ? [`tried ${often}, nothing came back`] : []),
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 

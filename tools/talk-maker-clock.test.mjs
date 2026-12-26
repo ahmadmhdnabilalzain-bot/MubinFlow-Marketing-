@@ -105,10 +105,16 @@ test('the order clock wakes the row of a maker with a try left', async () => {
   assert.equal(w.made, 1);
 });
 
-test('a release after two real refusals buys nothing more', async () => {
+test('a release after two refusals buys one take; refused, held at once;'
+  + ' another release, one more', async () => {
   const w = world(() => 'no');
   await w.pass(60);
-  w.talks[0] = reopen(w.talks[0], 'Try once more.');
-  await w.pass(48 * 60);
-  assert.equal(w.calls.length, 2);
+  for (const calls of [3, 4]) {
+    w.talks[0] = reopen(w.talks[0], 'Try once more.');
+    await w.pass(w.minute + 24 * 60);
+    assert.equal(w.calls.length, calls);
+    assert.equal(w.rows().length, 1);
+    assert.ok(!w.mark(w.rows())[0].clock, 'no further wake');
+    assert.match(talkProblems(w.talks)[0], /try 1: .*try 3: /);
+  }
 });

@@ -49,13 +49,6 @@ const TAKE_BACK_SHAPE = 'This replaces the reply shape asked above. Reply '
   + '"words": "why"}. takeBack is true only where you take your earlier '
   + 'decision back; "stands" is not read.';
 
-/** True where the work is still what the ruling was given on: only a
- * take-back then lifts it. */
-export const unchanged = (t, work) => {
-  const ruled = first(t);
-  return !!ruled && !changed(ruled.on, kept(work));
-};
-
 /** True where `work` is known and is not what the ruling was given on. */
 export const otherWork = (t, work) => {
   const ruled = work === null || work === undefined ? undefined : first(t);
@@ -67,18 +60,21 @@ export const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
   { by: talk.ruler, kind: 'event', text: TOOK_BACK, at }] });
 
 /** What the manager is asked about `work`: { shown, ask }, the talk with
- * the question and the question alone; no ask where no work was kept. */
+ * the question and the question alone. Only a take-back lifts the ruling,
+ * also where the work has changed. */
 export function secondAsk(t, work) {
   const ruled = first(t);
-  if (!ruled) return { shown: t };
+  if (!ruled) {
+    return put(t, `Do you take your ruling back? ${TAKE_BACK_SHAPE}`);
+  }
   const head = `Your ruling: ${ruled.text}`;
   const now = kept(work);
   const ask = changed(ruled.on, now)
     ? [head, `The work you ruled on:\n${text(ruled.on)}`,
       `The work now:\n${text(now)}`,
       `What changed:\n${difference(ruled.on, now)}`,
-      'By your ruling, is what was asked there? stands is true only where '
-      + 'it is, and your words say where.']
+      'By your ruling, is what was asked there? Take the ruling back only '
+      + 'where it is, and your words say where.', TAKE_BACK_SHAPE]
     : [head, 'You are asked because the work has not changed since: do you '
       + 'take that ruling back, and why, point by point?', TAKE_BACK_SHAPE];
   return put(t, ask.join('\n\n'));

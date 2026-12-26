@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf } from './model-door.mjs';
 import { contextParts } from './order-context.mjs';
-import { askDecided, deciding, modelNow, workDecided }
+import { deciding, modelNow, questionDecided, workDecided }
   from './ruling-model.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
@@ -73,9 +73,9 @@ export function ruledTask(task, at) {
   if (!deciding()) return task;
   // last, so it is what the manager answers: the one place every road's
   // prompt gets it
-  const ask = askDecided();
+  const put = questionDecided();
   return [task, ...workOf(workDecided()).said, rulingCase(at),
-    ...(ask ? ['--- the question now put to you ---', ask] : [])]
+    ...(put ? ['--- the question now put to you ---', put] : [])]
     .join('\n\n');
 }
 

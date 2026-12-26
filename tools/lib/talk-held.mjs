@@ -11,8 +11,6 @@ export const FREE_TRIED = 'A try at the ruled work, which costs no make, '
 
 /** Heads the event of a try that left the ruled work as it was. */
 export const NOTHING_NEW = 'No new work came on the ruling.';
-/** Why a try brought nothing back: it threw, or could not be read. */
-export const LOST = 'nothing came back: ';
 const MAKER_AGAIN = 'The maker is asked again.';
 
 const refusals = (t) => {
@@ -34,36 +32,19 @@ export function reasked(t, at) {
 /** A counted try's mark, either kind. */
 export const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
 
-/** A turn that records no real answer to a try: somebody's silence, or a
- * make that brought nothing back. */
-const empty = (y) => y.silent === true
-  || y.text.startsWith(`${NOTHING_NEW} ${LOST}`);
-
-/** The try marks that count, over the whole talk. A release takes away the
- * silences alone: an earlier try that ended in one is forgotten, and so is
- * one a run died in; a real refusal stays counted. */
-function tries(t) {
-  const freed = t.turns.length - sinceRelease(t).length;
-  return t.turns.filter((x, i) => {
-    if (!isTry(x)) return false;
-    if (i >= freed) return true;
-    const after = t.turns.slice(i + 1, freed);
-    const end = after.findIndex(isTry);
-    const own = after.slice(0, end < 0 ? after.length : end);
-    // a real answer is filed after its try; a run that died filed none
-    return own.some((y) => y.refusal === true
-      || y.text.startsWith(NOTHING_NEW)) && !own.some(empty);
-  });
-}
-
 /** True where nothing more is bought on the ruled work: a side gave no
  * answer, or its makes are used. Two in all; free work the asker has
- * refused twice has one more, on the manager's answer. */
+ * refused twice has one more, on the manager's answer. A person's release
+ * wipes the silences, never the tries: it buys exactly one more, and a
+ * refusal of that one holds at once. */
 export function spent(t) {
-  const starts = tries(t);
-  const more = starts.at(-1)?.text === FREE_TRIED
+  const freed = t.turns.length - sinceRelease(t).length;
+  const starts = t.turns.filter(isTry);
+  const before = t.turns.slice(0, freed).filter(isTry).length;
+  const more = !freed && starts.at(-1)?.text === FREE_TRIED
     && t.turns.filter((x) => askerNo(t, x)).length >= 2;
-  return refusals(t).length > 0 || starts.length >= (more ? 3 : 2);
+  return refusals(t).length > 0
+    || starts.length >= Math.max(more ? 3 : 2, freed ? before + 1 : 0);
 }
 
 /** The turn of the last try that came to nothing, where the clock may

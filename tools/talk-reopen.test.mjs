@@ -41,11 +41,13 @@ function world({ asker, dead = false }) {
 const YES = { settled: true, words: 'That is it.' };
 const NO = { settled: false, words: 'The hour is missing.' };
 
+// a release after both tries are used buys exactly one more; this maker's
+// try is a make, so an outage uses one
 for (const [name, how, tries, asks, why, after] of [
-  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [4, 0]],
-  ['a no', { asker: NO }, 2, 2, /hour is missing/, [2, 2]],
+  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [3, 0]],
+  ['a no', { asker: NO }, 2, 2, /hour is missing/, [3, 3]],
   ['silence', { asker: {} }, 1, 3, /no answer/, [2, 6]]]) {
-  test(`held after ${name}: a release takes away silences alone`,
+  test(`held after ${name}: reopens, and holds at the same limits`,
     async () => {
       const w = world(how);
       await w.spend();
@@ -56,28 +58,27 @@ for (const [name, how, tries, asks, why, after] of [
       assert.deepEqual([w.orders.length, w.asks], after);
       assert.equal(talkProblems(w.talks).length, 1);
       assert.match(w.orders.at(-1), /Say the hour\./);
-      // only a make bought after the release is told the releaser's words
-      assert.equal(w.orders.at(-1).includes(WORDS), after[0] > tries);
+      assert.ok(w.orders.at(-1).includes(WORDS));
       assert.ok(w.talks[0].turns.some((x) => x.text === WORDS
         && x.by === 'person'));
     });
 }
 
-test('a talk held by silence reopens and closes on new work', async () => {
-  const w = world({ asker: {} });
+test('a reopened talk closes on new work the asker takes', async () => {
+  const w = world({ asker: NO });
   await w.spend();
   w.release();
   w.asker = YES;
   await w.run();
   assert.deepEqual(talkProblems(w.talks), []);
-  assert.equal(w.page, 'try 2');
+  assert.equal(w.page, 'try 3');
 });
 
 test('only a held talk is reopened, and only with words', async () => {
   const w = world({ asker: YES });
   await w.run();
   assert.throws(() => w.release(), /is not held/);
-  const held = world({ asker: {} });
+  const held = world({ asker: NO });
   await held.spend();
   assert.throws(() => reopen(held.talks[0], '  '), /words/);
   held.release();

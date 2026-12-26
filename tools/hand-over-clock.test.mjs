@@ -75,26 +75,38 @@ test('a maker who never delivers: counted tries, then held with a row',
     assert.equal(rows[0].to, 'account-manager');
   });
 
-// a release takes away silences alone: two real tries in all
-test('a release after two real tries buys no third; the row stands',
-  async () => {
-    const { file, order } = await ruledOpen();
-    await clock(file, false, []);
-    const was = order();
-    assert.ok(held(was.talks[0]), 'set-up: not held');
-    fs.writeFileSync(file, JSON.stringify({ ...was,
-      talks: [reopen(was.talks[0], 'Try again.')] }));
-    const seen = [];
-    await clock(file, true, seen);
-    assert.deepEqual(seen, []);
-    assert.equal(order().approvals.filter((r) => r.kind === 'held').length,
-      1);
-  });
-
-test('delivered on the second try: no row', async () => {
+test('the line drops after the one released try: held, one row', async () => {
   const { file, order } = await ruledOpen();
+  // held once, then released by the account manager: one try more
+  await clock(file, false, []);
+  const was = order();
+  assert.ok(held(was.talks[0]), 'set-up: not held');
+  fs.writeFileSync(file, JSON.stringify({ ...was, approvals: [],
+    talks: [reopen(was.talks[0], 'Try again.')] }));
+  const seen = [];
+  const answer = seats(true, seen);
+  const drops = async (q) => {
+    if (q.task.includes('Confirm or not')) throw new Error('line dropped');
+    return answer(q);
+  };
+  await websiteOrderPort('c', { o: file }, { main: async () => {} }, false,
+    { 'hand-overs': { ask: drops } }).state('c', 'o');
+  assert.deepEqual(seen, ['maker']);
+  // the maker answered, so the try is used, whatever became of the check
+  assert.ok(held(order().talks[0]));
+  assert.equal((order().approvals ?? []).filter((r) => r.kind === 'held')
+    .length, 1);
+});
+
+test('released and then delivered: the clock takes the row off', async () => {
+  const { file, order } = await ruledOpen();
+  await clock(file, false, []);
+  const was = order();
+  assert.equal(was.approvals.filter((r) => r.kind === 'held').length, 1,
+    'set-up: no row');
+  fs.writeFileSync(file, JSON.stringify({ ...was,
+    talks: [reopen(was.talks[0], 'Try again.')] }));
   await clock(file, true, []);
   assert.ok(order().talks[0].acted, 'set-up: not delivered');
-  assert.deepEqual((order().approvals ?? []).filter((r) => r.kind === 'held'),
-    []);
+  assert.deepEqual(order().approvals.filter((r) => r.kind === 'held'), []);
 });
