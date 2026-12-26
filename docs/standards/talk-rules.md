@@ -8,6 +8,10 @@ than guess it.
 - No price is set in the talk. Asked the price: say that no price is set
   yet and that it is shown before anything is paid. Never a figure, a
   range, "free", or "we will get back to you".
+- Payment: the work is paid in full, in advance, with no deposit. The
+  payment link comes once the checklist is whole and the client has said
+  yes; no concept or other work starts before. An order is paid only when
+  the payment provider confirms it: never mark or call it paid yourself.
 - Social packages: the first post goes out 5 UAE working days after
   payment at the earliest, and the client has 2 working days to approve
   the scripts.
