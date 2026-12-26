@@ -19,6 +19,7 @@ import { adsFormStore } from "../src/ads-form";
 import { adsAccountsPort } from "../src/ads-accounts";
 import { adsMachine } from "../src/order-machines";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { freshDb, host } from "./kit";
 
 const CLIENT = "demo-bakery", ORDER = "o1";
@@ -98,6 +99,7 @@ describe("an order without its form record", () => {
     async () => {
       const { h, ads } = await rig();
       await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
+      await agreedYes(h, ORDER, 3000);
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
         at: h.time.iso(),
         event: { id: "evt-ads-1", amountFils: 90000 } }, false);

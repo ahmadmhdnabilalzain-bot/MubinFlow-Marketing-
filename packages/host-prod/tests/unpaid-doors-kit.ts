@@ -17,6 +17,7 @@ import { serviceHost } from "../src/service-host";
 import { socialFormRecords, writeSocialForm } from "../src/social-form";
 import { putPasses } from "../src/worker";
 import { giveAdFiles } from "./ads-files-kit";
+import { agreedYes } from "./ads-agreed";
 import { CLIENT } from "./kit";
 import { listStandIn } from "./list-stand";
 import { world } from "./order-world";
@@ -66,6 +67,7 @@ async function fileForm(service: string, h: H, order: string) {
   const r = await adsFormStore(h.db, h.time.iso).save(CLIENT, order,
     marketingAdsFormFields(f));
   if (!r.ok) throw new Error("the ads form was refused");
+  await agreedYes(h, order, 5000);
 }
 
 async function wire(service: string, dir: string, h: H) {

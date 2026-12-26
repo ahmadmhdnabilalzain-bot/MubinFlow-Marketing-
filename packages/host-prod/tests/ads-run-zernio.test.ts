@@ -15,6 +15,7 @@ import { actOver, viewOver } from "../src/ads-doors";
 import { adsFormStore } from "../src/ads-form";
 import { zernioRunDoor } from "../src/ads-run-door";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { freshDb, host } from "./kit";
 
 const C = "demo-bakery", O = "o1", KEYED = { client: C, name: "Noor" };
@@ -59,6 +60,7 @@ async function world(maySpend = true) {
       : { ok: false, reason: "unpaid" } });
   const rec = pgRecords(h.db, h.time.iso);
   await adsFormStore(h.db, h.time.iso).save(C, O, FIELDS);
+  await agreedYes(h, O, FIELDS.monthlyAdBudgetAed, C);
   await openAdsOrder(ads.env(), { client: C, order: O, at: at(0),
     event: { id: "evt-1", amountFils: 1 } }, false);
   const act = (a: object, when: number) => actOver(rec, at(when), KEYED,
@@ -217,6 +219,7 @@ describe("a re-plan retires the old paused campaign, never deletes it",
         // the client raises the budget: a new plan, a new campaign
         await adsFormStore(w.h.db, w.h.time.iso).save(C, O,
           { ...FIELDS, monthlyAdBudgetAed: 6000 });
+        await agreedYes(w.h, O, 6000, C); // a higher figure needs a new yes
         await w.tick(3); await w.tick(4);
         const s = (await w.state())!;
         expect(s.plan!.id).toBe("o1-plan2");
