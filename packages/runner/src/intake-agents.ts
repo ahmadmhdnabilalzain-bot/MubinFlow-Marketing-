@@ -105,6 +105,7 @@ const Turn = z.object({
   secretSeen: z.boolean().optional(),
   social: z.record(z.string(), z.unknown()).optional(),
   orderForm: z.record(z.string(), z.unknown()).optional(),
+  actions: z.unknown().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
@@ -112,12 +113,19 @@ const Verdict = z.object({ enough: z.boolean(),
   lines: z.array(z.object({ field: z.string(), whole: z.boolean(),
     missing: z.string().optional() })).optional() });
 
+const PAIR = { type: "object", required: ["action", "target"],
+  properties: { action: { type: "string" }, target: { type: "string" } } };
+
 /** The order's own parts of the reply, only where it has them. */
 const extraProps = (i: MarketingIntakeAgentInput) => ({
   ...(i.social ? { social: { type: "object", description: "What the "
     + "client just said of the topics in the `social` data: material "
     + "(list), music (none, no-lyrics, calm or {other}), voiceover "
     + "(none or {voice, language, dialect}), notes, nothingElse." } } : {}),
+  ...(i.state.service === "website" ? { actions: { type: "array",
+    items: PAIR, description: "The whole list, whenever the client names "
+    + "or changes what a visitor should do: short action in their words "
+    + "and its number, address or page, most important first." } } : {}),
   ...(i.orderForm ? { orderForm: { type: "object", description: "Fields "
     + "of the order's form the client has now answered, in the shape "
     + "`orderForm.asks` in the data: their choice from the offered ones, "
@@ -310,7 +318,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
       research: i.research, positioning: i.positioning,
-      social: i.social, orderForm: i.orderForm,
+      social: i.social, orderForm: i.orderForm, actions: s.actions,
       laterSteps: laterSteps(cfg.root, s.service),
       needs: s.needs, materials: s.materials,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({

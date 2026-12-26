@@ -109,6 +109,14 @@ export const MarketingIntakeReview = z.strictObject({
   whole: z.array(z.string().max(130)).optional() });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 
+/** What a website visitor is to do, in the client's order, each with
+ * where it leads: the site's buttons are made from these alone. */
+// bound: guard: a page leads with a few actions, never a menu of them
+export const MarketingVisitorActions = z.array(z.strictObject({
+  action: marketingData(80), target: marketingData(300) })).min(1).max(8);
+export type MarketingVisitorActions =
+  z.infer<typeof MarketingVisitorActions>;
+
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
   client: MarketingClientId,
@@ -184,6 +192,7 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The order's form as the chat holds it, filed at the yes. */
   // bound: id: a form field's name
   orderForm: z.record(z.string().max(40), z.unknown()).optional(),
+  actions: MarketingVisitorActions.optional(),
   confirmedAt: Timestamp.optional(),
   /** The file of the signed intake, once handed over. */
   signedRef: boundedData(200, "id").optional(),
@@ -244,6 +253,7 @@ export const MarketingSignedIntake = z.strictObject({
   /** An upgrade's change list against the current site (LEDGER 4py b). */
   changeList: z.array(MarketingChangeItem).optional(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
+  actions: MarketingVisitorActions.optional(),
   transcript: z.strictObject({
     turns: z.number().int().min(1),
     sha256: z.string().regex(/^[0-9a-f]{64}$/) }),

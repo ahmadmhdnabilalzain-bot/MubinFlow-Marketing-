@@ -70,6 +70,8 @@ function turnsOf(s: MarketingIntakeService) {
         like: "warm close photos" }],
       assets: { copy: false, photos: true, logo: true },
       ...(FORMS[s] ? { orderForm: FORMS[s] } : {}),
+      ...(s === "website" ? { actions: [{ action: "Order a cake",
+        target: "WhatsApp 0501234567" }] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
       ...(MARKETING_INTAKE_FIELDS[s].brandSource

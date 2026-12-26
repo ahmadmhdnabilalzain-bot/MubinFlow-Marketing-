@@ -11,7 +11,7 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
-import { allOf, opening, verdicts, STORY } from
+import { ACTIONS, allOf, opening, verdicts, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -23,7 +23,7 @@ const LIST = ["1 landing page", "WhatsApp link"];
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known", status: "met" }];
-const GUARD = { positioning: POSITIONING,
+const GUARD = { positioning: POSITIONING, actions: ACTIONS,
   needs: NEEDS, sector: { words: "A home bakery",
   id: "food-drink" },
   benchmarks: [{ url: "https://example.com/", like: "calm" }],

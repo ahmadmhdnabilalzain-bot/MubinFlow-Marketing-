@@ -78,6 +78,8 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service),
       needs: NEEDS, positioning: POSITIONING,
+      ...(service === "website" ? { actions: [{ action: "Order a cake",
+        target: "WhatsApp 0501234567" }] } : {}),
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },
