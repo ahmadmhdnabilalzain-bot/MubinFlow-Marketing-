@@ -60,10 +60,10 @@ export const stoppedSays = (r: AdsRun, x: AdsPlatform, want: number,
   + `run it again, open a new ads order for the client: it asks them for `
   + `the money (order ${r.order}, ${x}; asked since ${since(r, x)})`;
 
-/** A pause the manager asked that the platform does not confirm. */
+/** A stop asked that the platform does not confirm. */
 export const unpausedSays = (r: AdsRun, x: AdsPlatform) =>
-  `${PLATFORM_NAMES[x].en} has not confirmed the pause you asked: pause `
-  + `it on ${PLATFORM_NAMES[x].en} by hand now (order ${r.order})`;
+  `${PLATFORM_NAMES[x].en} has not confirmed the pause asked: pause it on `
+  + `${PLATFORM_NAMES[x].en} by hand now (order ${r.order})`;
 
 /** The last day the plan runs a campaign, as the daily run counts it. */
 export function plannedEnd(r: AdsRun, was: AdsPlatformPlan) {
@@ -72,11 +72,10 @@ export function plannedEnd(r: AdsRun, was: AdsPlatformPlan) {
   return addDays(began < start ? began : start, was.days - 1);
 }
 
-/** A campaign that should have stopped and is not known to have. */
-export const endedSays = (r: AdsRun, x: AdsPlatform, end: string,
-  byUs: string | undefined) => `${byUs === undefined ? "planned end "
-  + end : `we asked a stop on ${gulfDate(byUs)}`}, the platform does not `
-  + `confirm it stopped: look there (order ${r.order}, ${x})`;
+/** A campaign past its end and not known to have stopped. */
+export const endedSays = (r: AdsRun, x: AdsPlatform, end: string) =>
+  `planned end ${end}, the platform does not confirm it stopped: look `
+  + `there (order ${r.order}, ${x})`;
 
 /** What the row says of one campaign, or undefined where all agree. */
 export function budgetSays(r: AdsRun, was: AdsPlatformPlan,

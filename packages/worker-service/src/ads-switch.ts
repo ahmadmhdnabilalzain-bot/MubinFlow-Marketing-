@@ -9,7 +9,7 @@
 import { randomUUID } from "node:crypto";
 import { queueClientMessage } from "./client-messages";
 import {
-  daysOverWords, mendWords, notPausedWords, notRestartedWords, notStartedWords,
+  daysOverWords, mendWords, notRestartedWords, notStartedWords,
 } from "./ads-mend-words";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
@@ -231,8 +231,7 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   const words = outside ? notRestartedWords(s.platform)
     : s.ran && s.refused?.mend === "ended" ? daysOverWords(s.platform)
     : s.refused ? mendWords(s.platform, s.refused.mend)
-      : goal === "live" ? notStartedWords(s.platform)
-        : notPausedWords(s.platform);
+      : notStartedWords(s.platform);
   const why = outside ? "The campaign is paused in the client's own ad "
     + "account and was not started again. Start it only if the client "
     + "asks." : `A campaign should be ${goal} and is ${s.observed}. ${
@@ -242,8 +241,8 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   // days that passed before anything ran: the machine says it itself,
   // as it plans new ones
   if (s.refused?.mend === "ended" && !s.ran) return;
-  // a pause the account manager asked: the team's matter alone
-  if (goal !== "live" && Object.keys(s.holds).join() === "manager") return;
+  // a pause that failed is the team's matter, never the client's
+  if (goal !== "live") return;
   const what = outside ? "outside" : goal;
   await queueClientMessage(e, { client: s.client, kind: "stage", at,
     key: `ads/${s.order}/switch/${s.built.campaignId}/${what}/${since}`,

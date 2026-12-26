@@ -36,7 +36,7 @@ const rowOf = (e: JobEnv, client: string, subject: string) =>
  * `dueBy`: an urgent row is due no later than this. */
 async function tellRow(e: JobEnv, client: string, subject: string,
   figures: string, at: string, agreedAed: number, repeats: boolean,
-  dueBy?: string) {
+  dueBy?: string, stopped = false) {
   const store = e.host.ports.store;
   if (!await marketingHeldAlarm(store, client, subject, WHAT, figures, at,
     "ads", "account-manager", repeats ? "ads-over-budget" : undefined)) {
@@ -47,9 +47,10 @@ async function tellRow(e: JobEnv, client: string, subject: string,
     if (!got.ok) break;
     const was = got.record;
     const answerBy = dueBy && dueBy < was.answerBy ? dueBy : was.answerBy;
-    if (was.agreedAed === agreedAed && was.answerBy === answerBy) return;
+    if (was.agreedAed === agreedAed && was.answerBy === answerBy
+      && (was.stopped ?? false) === stopped) return;
     if ((await store.replace(client, "alarm",
-      { ...was, agreedAed, answerBy }, got.version)).ok) return;
+      { ...was, agreedAed, answerBy, stopped }, got.version)).ok) return;
   }
   throw new Error(`the figure of ${subject} could not be kept`);
 }
@@ -122,55 +123,41 @@ function stoppedAt(c: Switch) {
     .map(([, at]) => at).sort()[0];
 }
 
-/** A campaign the platform confirms stopped: its row ends, unless we
- * stopped it and the client's figure changed since. */
+/** A campaign that was stopped, or is past its end: its row follows
+ * whether the platform says it stopped and whether the client's figure
+ * was raised since, whoever stopped it. True while it may still spend. */
 async function stoppedRow(r: AdsRun, c: Switch, subject: string,
-  aed: number) {
+  aed: number, end: string) {
   const x = c.platform, held = stoppedAt(c);
-  if (held && aed > 0 && r.s.agreed![x]!.at > held
-    && !await runsAnew(r, x, held)) {
-    return tellRow(r.e, r.client, subject, stoppedSays(r, x, aed, held),
-      r.at, aed, true);
+  const done = held ? await confirmed(r.p, c) : await seenEnded(r.p, c);
+  const raised = aed > (r.s.atStop?.[x] ?? aed)
+    && !await runsAnew(r, x, held ?? end);
+  if (done && !raised) {
+    await endRow(r.e, r.client, subject,
+      "the campaign's stop is confirmed", r.at);
+    return false;
   }
-  await endRow(r.e, r.client, subject,
-    "the campaign's pause is confirmed", r.at);
-}
-
-/** A campaign past its planned end, or one the daily run stopped: its
- * days are not read any more, only whether it still runs. */
-async function ranOut(r: AdsRun, was: AdsPlatformPlan, c: Switch,
-  subject: string, aed: number, stopped: string | undefined) {
-  if (await seenEnded(r.p, c)) {
-    return endRow(r.e, r.client, subject,
-      "the platform says the campaign stopped", r.at);
-  }
-  const end = plannedEnd(r, was);
-  await tellRow(r.e, r.client, subject, endedSays(r, was.platform, end,
-    gulfDate(r.at) > end ? undefined : stopped), r.at, aed, true);
+  const unsure = !held || c.holds.days ? endedSays(r, x, end)
+    : unpausedSays(r, x);
+  const figures = done ? stoppedSays(r, x, aed, held ?? end)
+    : unsure + (raised ? `; the budget is now AED ${aed} a day` : "");
+  await tellRow(r.e, r.client, subject, figures, r.at, aed, true,
+    done ? undefined : held, true);
+  return !done;
 }
 
 /** One campaign's row; true where it spends over what is allowed. */
 async function oneRow(r: AdsRun, was: AdsPlatformPlan,
   next: AdsPlatformPlan | undefined, rs: RunState | null | undefined) {
   const x = was.platform, subject = subjectOf(r.order, x);
-  const aed = next?.dailyAed ?? 0;
-  if ((r.s.agreed ??= {})[x]?.aed !== aed) r.s.agreed[x] = { aed, at: r.at };
+  const aed = next?.dailyAed ?? 0, before = r.s.agreed?.[x]?.aed;
+  if (before !== aed) (r.s.agreed ??= {})[x] = { aed, at: r.at };
   await declared(r, subject, x);
-  const c = await campaignOf(r, x);
-  if (c && await confirmed(r.p, c)) {
-    await stoppedRow(r, c, subject, aed);
-    return false;
-  }
-  if (c?.holds.manager) {
-    await tellRow(r.e, r.client, subject, unpausedSays(r, x), r.at, aed,
-      true, c.holds.manager);
-    return true;
-  }
-  const stopped = rs?.paused[x]?.at;
+  const c = await campaignOf(r, x), end = plannedEnd(r, was);
   // a day's grace: the run that stops it comes after this pass
-  if (c && (stopped || gulfDate(r.at) > addDays(plannedEnd(r, was), 1))) {
-    await ranOut(r, was, c, subject, aed, stopped);
-    return false;
+  if (c && (stoppedAt(c) || gulfDate(r.at) > addDays(end, 1))) {
+    if (before !== undefined) (r.s.atStop ??= {})[x] ??= before;
+    return stoppedRow(r, c, subject, aed, end);
   }
   const says = budgetSays(r, was, next, rs?.days ?? {}, rs?.part);
   if (says) {

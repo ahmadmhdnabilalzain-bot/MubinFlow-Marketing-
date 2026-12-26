@@ -60,6 +60,8 @@ export type AdsState = { step: AdsStep; since: string;
   overBudget?: true;
   /** Daily figures declared set on a platform by hand, and when. */
   setByHand?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The figure agreed when the campaign stopped: more is a raise. */
+  atStop?: Partial<Record<AdsPlatform, number>>;
   /** The daily figure now agreed with the client, and since when. */
   agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** When the money was asked; only an act after it counts. */

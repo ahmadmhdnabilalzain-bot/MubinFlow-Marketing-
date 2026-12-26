@@ -238,6 +238,8 @@ export const MarketingAlarm = z.strictObject({
   task: MarketingId.optional(),
   /** A row on an ad budget: the daily figure a "done" must name. */
   agreedAed: z.number().min(0).optional(),
+  /** The campaign was stopped: no "done" can name a running figure. */
+  stopped: z.boolean().optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),
     reply: MarketingAlarmReply.optional() }).optional(),

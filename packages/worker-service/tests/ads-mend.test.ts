@@ -149,7 +149,7 @@ describe("a regulated business", () => {
 });
 
 describe("a pause that does not go through", () => {
-  it("is said to the client and the team, never silent", async () => {
+  it("is the team's matter, not the client's, never silent", async () => {
     const r = rig();
     await toBuild(r);
     await approve(r);
@@ -159,7 +159,7 @@ describe("a pause that does not go through", () => {
     await adsRunJobs(r.e as never, r.ports, C, at(72), true);
     await adsRunJobs(r.e as never, r.ports, C, at(96), true);
     expect((await r.msgs()).map((m) => m.en).join(" "))
-      .toContain("could not pause");
+      .not.toContain("could not pause");
     expect((await r.records.list("senior-queue")).length).toBeGreaterThan(0);
   });
 });

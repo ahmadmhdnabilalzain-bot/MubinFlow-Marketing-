@@ -1,0 +1,106 @@
+// Who stopped the campaign, whether the stop is confirmed, and whether
+// the client raises the budget after: who is told, and how often.
+import { describe, expect, it } from "vitest";
+import { adsCloseJobs } from "../src/ads-close";
+import { settle, switches, want } from "../src/ads-switch";
+import { live } from "./ads-budget-kit";
+import { day } from "./ads-decisions-kit";
+import { C, ORDER } from "./ads-kit";
+
+type T = Awaited<ReturnType<typeof live>>;
+type Who = "manager" | "total" | "unreadable" | "closed" | "end"
+  | "crisis";
+type Pause = "confirmed" | "failed" | "unknown";
+
+/** The platform as the case has it: after our pause it reads paused,
+ * stays live, or says nothing. */
+function platform(t: T, how: Pause) {
+  if (how === "confirmed") return t.reads();
+  if (how === "failed") {
+    t.ports.run.status = async () => "live";
+    t.ports.run.pause = async () => { throw new Error("down"); };
+  }
+}
+
+async function stop(t: T, who: Who) {
+  const days = async (n: number) => {
+    for (let d = 0; d < n; d += 1) await t.tick(24);
+  };
+  if (who === "manager") {
+    t.budget(0.5);
+    await t.tick();
+    await t.say({ do: "done", dailyAed: 0 });
+    return days(2);
+  }
+  if (who === "total") t.t.spend = () => 100000;
+  if (who === "unreadable") t.t.fail.add("meta");
+  if (who === "total" || who === "unreadable") return days(4);
+  if (who === "end") return days(34);
+  const id = (await switches(t.records, C, ORDER))[0]!.built.campaignId;
+  if (who === "closed") {
+    await t.close();
+    await adsCloseJobs(t.e, t.ports, C, day(2));
+    return;
+  }
+  await want(t.e, C, ORDER, id, (s) => { s.holds.crisis = t.now(); });
+  await settle(t.e, t.ports, C, ORDER, id, t.now());
+  return days(2);
+}
+
+const WHO: Who[] = ["manager", "total", "unreadable", "closed", "end",
+  "crisis"];
+const PAUSE: Pause[] = ["confirmed", "failed", "unknown"];
+const CASES = WHO.flatMap((who) => PAUSE.flatMap((how) =>
+  [false, true].map((raise) => [who, how, raise] as const)));
+
+/** Open rows the account manager has after the case. */
+function rows(who: Who, how: Pause, raise: boolean) {
+  // a closed order takes no more budget, and had no row before
+  if (who === "closed") return 0;
+  if (raise) return 1;
+  // unraised: only a stop nobody confirms is left to tell of
+  return how !== "confirmed" && (who === "manager" || who === "end"
+    || who === "unreadable" || who === "total") ? 1 : 0;
+}
+
+describe("who stopped, was it confirmed, was it raised", () => {
+  it.each(CASES)("%s, pause %s, raise %s", async (who, how, raise) => {
+    const t = await live();
+    platform(t, how);
+    await stop(t, who);
+    if (raise) t.budget(2);
+    for (let d = 0; d < 3; d += 1) await t.tick(24);
+    const said = (await t.msgs()).map((m) => m.en).join(" ");
+    expect(said).not.toContain("could not pause");
+    const open = await t.open();
+    expect(open.map((a) => a.figures).length, open[0]?.figures)
+      .toBe(rows(who, how, raise));
+    expect((await t.rows()).length).toBeLessThanOrEqual(1);
+    if (how === "failed") {
+      expect((await t.records.list("senior-queue")).length)
+        .toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("a stopped campaign's row", () => {
+  it("takes no running figure, and says the way", async () => {
+    const t = await live();
+    t.reads();
+    await stop(t, "total");
+    t.budget(2);
+    await t.tick(24);
+    const said = await t.say({ do: "done", dailyAed: 800 });
+    expect(said.ok === false && said.why).toContain("nothing can run");
+    expect(said.ok === false && said.why).toContain("a new ads order");
+  });
+  it("two passes at once after a stop raise one row", async () => {
+    const t = await live();
+    t.reads();
+    await stop(t, "total");
+    t.budget(2);
+    await Promise.all([t.tick(24), t.tick(24)]);
+    expect(await t.rows()).toHaveLength(1);
+    expect(await t.open()).toHaveLength(1);
+  });
+});

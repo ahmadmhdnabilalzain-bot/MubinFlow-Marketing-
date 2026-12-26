@@ -77,6 +77,10 @@ function budgetRefusal(a: MarketingAlarm, by: string,
   if (!MarketingAlarmReply.safeParse(reply).success) {
     return "a done needs dailyAed: the daily figure now set, as a number";
   }
+  if (a.stopped && reply.dailyAed > 0) {
+    return "nothing can run: this campaign was stopped; to run it again, "
+      + "open a new ads order for the client";
+  }
   const paused = reply.dailyAed === 0 && a.waitsOn === "ads-over-budget";
   return paused || reply.dailyAed === a.agreedAed ? undefined
     : `the daily figure agreed now is AED ${a.agreedAed}: answer done `
