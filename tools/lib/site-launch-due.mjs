@@ -27,13 +27,13 @@ export const ownLaunch = (order) => order?.ownSite === true
   && order.orderId === 'mubinflow-ae-site' && order.approved?.at
   ? { order: order.orderId, ownerYes: order.approved.at } : undefined;
 
-export function launchDue(order, env = process.env) {
+export function launchDue(order, orderFile, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;
   if (order.siteLaunch?.rollbackAsked) return BACK;
   // a switch stopped part way is settled whatever else has changed since
   if (unsettled(order)) return LIVE;
   const build = buildRecordOf(order);
-  if (!build || (!order.approved && matchDue(order))) return null;
+  if (!build || (!order.approved && matchDue(order, orderFile))) return null;
   const at = order.siteLaunch ?? {};
   if (at.staging?.stamp !== build.stamp) return STAGING;
   // the host the client gave access to; without one, their Cloudflare

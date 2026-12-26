@@ -26,6 +26,8 @@ const said = (q) => {
   if (q.step !== 'talk') {
     return JSON.stringify({ verdict: 'differs', note: 'the headline' });
   }
+  // the ruler says nothing of a ruled build: silence buys no second
+  if (q.task.includes('Having seen the changed build')) return '';
   if (q.task.includes('"stands"')) return ruled(RULING, false);
   return q.task.includes('this ruling') ? had('I have the ruling.')
     : 'Understood.';
@@ -92,7 +94,8 @@ test('a refused repair: the next run gives the builder the ruling',
 test('no builder yet: once one is connected it gets the ruling', async () => {
   const w = world(['new', 'new']);
   await w.step(false);
-  assert.deepEqual(w.rows(), []);
+  // said at once: a ruling nobody can build on
+  assert.match(w.rows()[0]?.why, /no builder is connected/);
   await w.step();
   assert.ok(w.asked[0]?.includes(RULING));
 });

@@ -11,7 +11,7 @@ import { ruledText } from './talk-state.mjs';
 const SETTINGS = ['MF_ORDER_FILE', 'MF_JOBS_ROOT', 'MF_SPEND_ROOT',
   'MF_USAGE_SERVICE', 'MF_RUN_BUDGET_USD'];
 
-const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
+export const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
   : `'${String(s).replaceAll("'", "'\\''")}'`);
 
 /** One line that runs `words` under this Node from `cwd`, with the
@@ -22,9 +22,9 @@ const line = (cwd, words, known = {}) => ['cd', quoted(cwd), '&&',
   ...[process.execPath, ...words].map(quoted)].join(' ');
 
 /** The command this process was started with, to be run again. */
-export const commandNow = (known = {}) => line(process.cwd(), [...process
-  .execArgv.filter((a) => !a.startsWith('--test')),
-...process.argv.slice(1)], known);
+export const commandNow = (known = {}, argv = process.argv.slice(1),
+  from = process.cwd()) => line(from, [...process.execArgv
+  .filter((a) => !a.startsWith('--test')), ...argv], known);
 
 /** A tool of the repository, run from its root, wherever one stands. */
 export const toolCommand = (args) => line(repoRoot(),

@@ -128,12 +128,11 @@ export async function openingTalk(ctx, deps, note) {
   const told = {};
   const say = seatCall({ ctx, deps, id, told,
     silence: silenceOn(kept, id) });
-  const answer = (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
-    words === note ? '' : `The director said: ${words}`}`);
   const run = () => settle(kept.talks, { id, channel: CHANNEL,
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
     material: () => note,
-    again: answer,
+    again: (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
+      words === note ? '' : `The director said: ${words}`}`),
     // the director wrote the note and writes it again; the writer, who
     // has to use it, takes it: nobody passes their own work
     act: untried(told, rework({ record: note, save: kept.save, by: DIRECTOR,

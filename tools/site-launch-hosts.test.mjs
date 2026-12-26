@@ -116,7 +116,8 @@ test('cPanel: stuck, live by one switch, and back', async () => {
     siteLaunch: { ...o.siteLaunch, rolledBack: undefined,
       place: 'cpanel|elsewhere', switch: { pending: 'mf-gone' } } }));
   const { launchDue } = await import('./lib/site-launch-due.mjs');
-  assert.equal(launchDue(read(), { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' }),
+  assert.equal(launchDue(read(), file,
+    { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' }),
     'site-live');
   const half = await live();
   assert.match(half.message, /another host or folder/);

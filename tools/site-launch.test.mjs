@@ -18,29 +18,32 @@ const record = { artifact: 'website-build', buildDir: 'build',
 const order = (more = {}) => ({ signed: ['website-build'],
   records: [record], ...more });
 const STAMP = '1|build|t1';
+// the orders here are not on disk: their build folder is nowhere
+const FILE = 'no-such-folder/order.json';
 
 test('no launch step without the staging account set', () => {
-  assert.strictEqual(launchDue(order(), {}), null);
+  assert.strictEqual(launchDue(order(), FILE, {}), null);
 });
 
 test('staging comes first, live only after that build is approved', () => {
-  assert.strictEqual(launchDue(order(), env), 'site-staging');
+  assert.strictEqual(launchDue(order(), FILE, env), 'site-staging');
   const staged = { siteLaunch: { staging: { stamp: STAMP } },
     hosting: { host: 'cloudflare' } };
-  assert.strictEqual(launchDue(order(staged), env), null);
+  assert.strictEqual(launchDue(order(staged), FILE, env), null);
   assert.strictEqual(launchDue(order({ ...staged,
-    approved: { stamp: '0|old|t0' } }), env), null);
+    approved: { stamp: '0|old|t0' } }), FILE, env), null);
   const yes = { approved: { stamp: STAMP, at: 't2' } };
-  assert.strictEqual(launchDue(order({ ...staged, ...yes }), env), null);
+  assert.strictEqual(launchDue(order({ ...staged, ...yes }), FILE, env),
+    null);
   assert.strictEqual(launchDue(order({ ...staged, ...yes, ownSite: true,
-    orderId: 'mubinflow-ae-site' }), env), 'site-live');
+    orderId: 'mubinflow-ae-site' }), FILE, env), 'site-live');
 });
 
 test('a build taken down by hand is not put up again', () => {
   const back = order({ approved: { stamp: STAMP },
     hosting: { host: 'cloudflare' },
     siteLaunch: { staging: { stamp: STAMP }, rolledBack: STAMP } });
-  assert.strictEqual(launchDue(back, env), null);
+  assert.strictEqual(launchDue(back, FILE, env), null);
 });
 
 test('each build and each request back is a step of its own', () => {
