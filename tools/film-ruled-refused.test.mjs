@@ -20,7 +20,8 @@ const FILM = { ...SPOKEN, shots: SPOKEN.shots.map((x) => ({ ...x,
   seconds: 4 })) };
 
 /** `refuses(n)` says whether place take `n` is refused. */
-function world({ stands = false, refuses = () => true } = {}) {
+function world({ stands = false, refuses = () => true,
+  taste = true } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'film-refused-'));
   const record = path.join(dir, 'record.json');
   keptRecord(record);
@@ -42,7 +43,7 @@ function world({ stands = false, refuses = () => true } = {}) {
       return { bytes, costUsd: 0.1 };
     },
     judge: async ({ kind }) => (kind === 'place' && refuses(looked += 1)
-      ? { believed: false, change: 'the hand is wrong', taste: true,
+      ? { believed: false, change: 'the hand is wrong', ...(taste !== null && { taste }),
         words: 'The hand is wrong.' }
       : { believed: true, words: 'Real.' }) };
   const run = () => makeGenFilm({ w: { film: FILM }, id: 'p1', dir,
@@ -59,7 +60,7 @@ function world({ stands = false, refuses = () => true } = {}) {
   };
   const places = () => pictures.filter((p) => p.kind === 'place');
   const rows = () => openRows(path.join(dir, 'order.json'));
-  return { run, release, places, rows, pictures,
+  return { run, release, places, rows, pictures, dir,
     rulings: () => rulings };
 }
 
@@ -112,4 +113,28 @@ test('two refused takes, ruled: stands, so it goes on with no new make',
     assert.equal(w.pictures.length, paid, 'no more paid makes');
     assert.equal(w.rulings(), 1);
     assert.deepEqual(w.rows(), []);
+  });
+
+for (const [name, taste] of [['missing', null], ['unreadable', 'yes']]) {
+  test(`ruled "stands" with a ${name} taste is not of taste: held`,
+    async () => {
+      const w = world({ stands: true, taste });
+      for (let n = 0; n < 3; n += 1) await w.run().catch(() => {});
+      assert.equal(w.places().length, 2);
+      assert.equal(w.rulings(), 1);
+      assert.equal(w.rows().length, 1);
+    });
+}
+
+test('a crash between the saved talk and its row: the rerun files the row',
+  async () => {
+    const w = world();
+    await w.run().catch(() => {});
+    assert.equal(w.rows().length, 1);
+    const [row] = w.rows();
+    fs.rmSync(path.join(w.dir, 'held.json'));
+    assert.deepEqual(w.rows(), [], 'saved talk, no row');
+    await w.run().catch(() => {});
+    assert.deepEqual(w.rows().map((r) => r.matter), [row.matter]);
+    assert.equal(w.places().length, 2, 'no more paid makes');
   });

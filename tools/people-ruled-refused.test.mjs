@@ -13,6 +13,7 @@ import { had, ruled } from './lib/had-testkit.mjs';
 import { characterOf } from './lib/social-people.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { openGate } from './lib/pre-make.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const ORDER = 'Turn the face to the window.';
 const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
@@ -118,3 +119,23 @@ test('a place made under a ruling has the refused picture', async () => {
   assert.equal(w.renders.length, before + 1, 'one release, one take');
   assert.deepEqual(refusedUpload(w.renders.at(-1)), [String(last.bytes)]);
 });
+
+for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {
+  test(`a crash between a ${kind}'s saved talk and its row: the rerun `
+    + 'files the row', async () => {
+    const w = world();
+    const person = await w.door.person(who, 'a woman at a desk');
+    w.refuse();
+    const make = () => w.door.make({ prompt: 'a desk', ratio: '4:5',
+      character: person.id, ...more });
+    const rows = () => openRows(path.join(w.dir, 'order.json'));
+    await assert.rejects(make());
+    const had = rows().map((r) => r.matter);
+    assert.equal(had.length, 1);
+    fs.rmSync(path.join(w.dir, 'held.json'));
+    const paid = w.renders.length;
+    await assert.rejects(make());
+    assert.deepEqual(rows().map((r) => r.matter), had);
+    assert.equal(w.renders.length, paid, 'no more paid makes');
+  });
+}
