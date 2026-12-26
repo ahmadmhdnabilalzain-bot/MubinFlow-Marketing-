@@ -81,19 +81,27 @@ export function releaseHeld(dir, words, by, matter, clock) {
 const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
   .get(readKept(verdict, {}).talk?.id ?? '');
 
+/** What a floor talk still waits for: a hold the maker can be asked
+ * about ('ask'), or an asking cut off before a word came ('cut'). */
+const waiting = (t) => {
+  const last = t?.turns.at(-1);
+  if (t && (held(t) || last?.reasked)) return 'ask';
+  return last?.released ? 'cut' : undefined;
+};
+
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   const verdicts = openRows(orderFile, job)
     .filter((r) => r.matter === matter && r.verdict).map((r) => r.verdict);
-  // the floor's own way asks its maker (talk-reopen.mjs): no clock there
-  if (said.clock && verdicts.length) return;
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
-    if (!held(floorTalk(file) ?? { turns: [] })) continue;
-    await reopenAny({ file, words }, seats);
-    stillHeld ||= held(floorTalk(file));
+    if (waiting(floorTalk(file)) === 'ask') {
+      await reopenAny({ file, words, by, clock: said.clock }, seats);
+    }
+    // its row stays until a word has come
+    stillHeld ||= !!waiting(floorTalk(file));
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
