@@ -27,9 +27,9 @@ test('the row follows the job and who owes; closing leaves none', () => {
   assert.deepEqual(order.approvals, []);
 });
 
-test('a held chat reply files where its job is; a jobless chat none', () => {
+test('a held chat reply files where its job is; a jobless one fails aloud', () => {
   const chat = { ...talkOf(), id: 'J2/reply', channel: 'chat-reply' };
-  assert.doesNotThrow(() => talkRow({ ...chat }));
+  assert.throws(() => talkRow({ ...chat }), /tells nobody/);
   const order = {};
   filedAs(chat, order, 'J2');
   assert.deepEqual(order.approvals.map((r) => [r.order, r.matter]),

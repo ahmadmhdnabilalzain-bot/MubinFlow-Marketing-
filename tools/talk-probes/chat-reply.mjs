@@ -1,5 +1,8 @@
 // Runs the real chat ask and its reply talk for the chat-reply channel.
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { counted } from './calls.mjs';
 import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
@@ -27,7 +30,9 @@ async function run(settled) {
     }
     return { text, costUsd: 0, model: a.model };
   });
-  await chatAsk(ask, { ask, config: config(false),
+  const usage = { client: 'C-0001',
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-probe-')) };
+  await chatAsk(ask, { ask, config: config(false), usage,
     onRecord: (r) => rec.push(r) })({ task: 'a question' });
   return rec[0].talks[0];
 }

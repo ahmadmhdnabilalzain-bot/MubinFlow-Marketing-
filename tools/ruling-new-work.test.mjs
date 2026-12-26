@@ -49,7 +49,9 @@ test('chat reply: the same reply after a ruling is not sent', async () => {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  await assert.rejects(chatAsk(ask, { services: ['support'], ask,
+  const usage = { client: 'C-0001',
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')) };
+  await assert.rejects(chatAsk(ask, { services: ['support'], ask, usage,
     config: config(false), onRecord: (r) => records.push(r),
   })({ task: 'a question' }), HOLDS);
 });

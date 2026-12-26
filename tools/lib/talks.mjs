@@ -289,7 +289,7 @@ export async function settle(talks, spec,
     // line): a talk left ruled or silent has told, a closed one is off
     fromList(talks, talks[i]);
     // a row on the order in memory is saved with it
-    if (told(talks[i])) await spec.save?.();
+    if (told(talks[i], spec)) await spec.save?.();
   }
   return talks[i];
 
@@ -312,9 +312,9 @@ export async function settle(talks, spec,
   }
 }
 
-function told(t) {
+function told(t, { nextRun }) {
   if (!unsettled(t)) return rowClosed(t);
   if (t.ruler === undefined && !silentHeld(t)) return false;
-  talkRow(t);
-  return Boolean(homeOf(t).on);
+  talkRow(t, { nextRun });
+  return Boolean(homeOf(t)?.on);
 }

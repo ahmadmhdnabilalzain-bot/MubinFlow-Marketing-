@@ -140,7 +140,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     // over after it: another seat's ruling is not the builder's to act on
     act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
       ? { nothing: true } : { event: ready(kind, build) }),
-    ...up, save });
+    ...up, save, nextRun: true });
   unconfirmed(ctx, kind, done);
   refused(done);
 }
@@ -204,6 +204,7 @@ export async function buildAsked(ctx, kind) {
   const { say: _say, ...seats } = seatsOf(ctx);
   await unfinished({ talks, order: ctx.jobNumber, matter: kind,
     of: (t) => missing.has(t.id), file: ctx.file, ...seats,
+    nextRun: true,
     material: () => builtOf(ctx, `${kind}: the build as it stands.`),
     save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
 }
@@ -221,7 +222,7 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     // with a repair left the ruling stays open for the builder's next one
     const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
     const done = await raiseNow(talks, t.id, { fact, save,
-      up: { ...up, act, material: () => builtOf(ctx, fact) } });
+      up: { ...up, act, nextRun: true, material: () => builtOf(ctx, fact) } });
     unconfirmed(ctx, kind, done);
     refused(done);
   }

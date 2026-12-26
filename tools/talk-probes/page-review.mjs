@@ -115,7 +115,8 @@ export default async function probe() {
   // a repair is left: the builder is given the ruling, nothing is held
   await never.back();
   assert.match(never.builds.at(-1), /^ruling: /);
-  assert.equal(never.read().approvals, undefined);
+  // a row of the failed ruling run is gone again: nothing is held
+  assert.deepEqual(never.read().approvals ?? [], []);
   await never.run(3);
   return { block, confirmed: talk(good), third: talk(never),
     spent: await noRepairLeft() };

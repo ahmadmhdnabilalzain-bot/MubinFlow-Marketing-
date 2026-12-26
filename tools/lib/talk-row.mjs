@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { changeRows, openRows } from './held-rows.mjs';
 import { homeOf } from './talk-home.mjs';
+import { held } from './talk-ruling.mjs';
+import { waits } from './talk-state.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
@@ -59,11 +61,16 @@ function drop(at, matter, mine) {
   }
 }
 
-export function talkRow(talk) {
+/** `nextRun`: the road's maker makes again in its normal next run, so a
+ * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
+ * the run has not answered (tries used) it is held and has its row. */
+export function talkRow(talk, { nextRun = false } = {}) {
+  if (nextRun && waits(talk) && !held(talk)) {
+    rowClosed(talk);
+    return;
+  }
   const home = homeOf(talk);
   if (!home || home.nowhere) {
-    // a client chat with no job folder has no order to tell
-    if (talk.channel === 'chat-reply') return;
     throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
       + 'in no job, so its road must name one (talk-home atHome)');
   }

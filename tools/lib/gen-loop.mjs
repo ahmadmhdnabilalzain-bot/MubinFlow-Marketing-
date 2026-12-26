@@ -26,7 +26,7 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
-import { partOf } from "./gen-loop-part.mjs";
+import { partOf, rowsFor } from "./gen-loop-part.mjs";
 import { unsettled } from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
@@ -252,13 +252,12 @@ export async function generate(job, ports) {
   // what the part's file name does not carry of the work
   ctx.of = sha(JSON.stringify([job.kind, job.inputs ?? null, record.pool,
     models]));
-  if (part) {
-    atHome(record.talks,
-      { file: path.join(part.rows, 'held.json'), job: part.job ?? job.id });
-  } else {
-    // only a test's unfiled config gets here: its rows are let go
-    atHome(record.talks, { on: {}, job: job.id });
-  }
+  // the door files where the loop's other rows lie, under the same job;
+  // with no folder (a test's unfiled config) that is the record itself
+  const rows = rowsFor(ctx);
+  atHome(record.talks, rows.dir
+    ? { file: path.join(rows.dir, 'held.json'), job: rows.order }
+    : { on: record, job: rows.order });
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   // the same work, finished before, is taken up: nothing is paid again
   const was = part?.finished?.(ctx.of);

@@ -55,7 +55,7 @@ const reading = (confirm, save, at) => !confirm ? later : async (t) => {
 const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
   have: o.have, material: o.material,
-  read: reading(o.confirm, save, at),
+  read: reading(o.confirm, save, at), nextRun: o.nextRun,
   again: later, act: later, save });
 
 /** One pending talk taken as far as its confirmations; the talk after. */
