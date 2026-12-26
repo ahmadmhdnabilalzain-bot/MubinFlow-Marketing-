@@ -11,14 +11,15 @@ import { judgeTalk, latestTalk, ruledStop, upSeats }
 import { baseOf, nameless, ownOf, pieceStore, takeOf, talksFile }
   from './media-piece.mjs';
 import { dropRows, fileRow, holdFor, owed } from './media-rows.mjs';
-import { fileOf, newTake, noteTake, rulingsOf } from './media-take.mjs';
+import { fileOf, newTake, noteTake, rulingsOf, noteMet }
+  from './media-take.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 
-export { noNewTake } from './media-take.mjs';
+export { alreadyConfirmed, noNewTake } from './media-take.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`
@@ -135,6 +136,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     accepted(back, takeOf(a.media));
   }
   if (!unlifted) dropRows(a, file, own);
+  noteMet(a, talk);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk, unlifted,
     line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };

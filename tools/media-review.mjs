@@ -34,7 +34,8 @@ import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { mediaTalk, noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE }
+import { alreadyConfirmed, mediaTalk, noNewTake,
+  returnedBy, reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
@@ -316,6 +317,11 @@ export async function main() {
     throw new Error(`run it with node --import tsx: ${e.message}`);
   });
   const a = parseArgs(process.argv.slice(2));
+  const met = alreadyConfirmed(a);
+  if (met) {
+    console.log(`already confirmed (${met}): nothing was asked`);
+    return;
+  }
   const waits = noNewTake(a);
   if (waits) {
     console.error(`RETURNED: ${waits}; nothing was asked`);

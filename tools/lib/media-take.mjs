@@ -73,6 +73,28 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
+/** The take a ruling was met by, filed so that no later run judges it. */
+const metFile = (a, talk) => path.join(path.dirname(path.resolve(a.out)),
+  `${a.job}-${a.step}.met-${fileOf(talk.id)}`);
+
+export function noteMet(a, talk) {
+  if (talk?.acted) fs.writeFileSync(metFile(a, talk), takeOf(a.media));
+}
+
+/** The talk already confirmed on these very files and filed in the review;
+ * '' where there is something to judge. */
+export function alreadyConfirmed(a) {
+  const file = talksFile(a);
+  const talk = latestTalk(talksAt(file).talks,
+    baseOf(talksAt(file).talks, a));
+  const met = talksAt(file).talks.findLast((t) => t.acted
+    && fs.existsSync(metFile(a, t))
+    && fs.readFileSync(metFile(a, t), 'utf8') === takeOf(a.media));
+  if (!met || (talk && talk !== met && !talk.acted)) return '';
+  const out = fs.existsSync(a.out) ? fs.readFileSync(a.out, 'utf8') : '';
+  return out.includes(`Talk: ${met.id} confirmed`) ? met.id : '';
+}
+
 /** Before anything is asked or paid: where a ruled piece still waits and
  * the files handed in are no new take, why; else ''. A file that is empty,
  * cut or gone holds the talk, and its row names it. */
