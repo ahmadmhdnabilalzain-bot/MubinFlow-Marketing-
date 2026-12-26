@@ -2,6 +2,7 @@
 // the talk-held alarm, the answer in words, the talk, and the piece's step
 // running by itself (real job runner, alarm store and senior seat; the
 // models are stood in).
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -194,7 +195,7 @@ test('a silent talk holds the month: the clock asks again on the order\'s '
   + 'own run, one alarm, and a yes lets the month be made', async () => {
   const x = making();
   const file = path.join(x.dir, 'talks', 'wish-check.json');
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'wish-check:p1', channel: 'wish-check',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', spent: true, read: async () => LATER,

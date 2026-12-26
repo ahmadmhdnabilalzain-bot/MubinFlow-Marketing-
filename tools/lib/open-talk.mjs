@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
+import { actionContext } from './actions.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
@@ -57,6 +58,17 @@ export const NO_OPEN_ASK = [
     why: 'a stranger who knows nothing of the work' },
 ];
 
+const print = (text) => crypto.createHash('sha256').update(text)
+  .digest('hex').slice(0, 10);
+
+/** What a call is about: the piece being made, else the request itself.
+ * Two pieces of one step never take up each other's talk. */
+function aboutOf(o) {
+  const piece = actionContext().pieceId;
+  return print(piece ? `piece:${piece}` : JSON.stringify([o.task,
+    (o.files ?? []).map((f) => [f.name, String(f.bytes ?? '')])]));
+}
+
 /** Who is calling and where its talks are kept; null: no open talk. */
 function seatOf(o) {
   const c = usageContext();
@@ -68,7 +80,7 @@ function seatOf(o) {
   let id;
   try { id = agentOf(c.role); } catch { return null; }
   const name = `${c.step}--${id}`.replace(/[^\w.-]+/g, '_');
-  return { id, job: c.job, step: c.step,
+  return { id, job: c.job, step: c.step, about: aboutOf(o),
     client: /^C-\d{4}/.exec(c.job)?.[0] ?? 'us',
     file: path.join(dir, 'talks', `${name}.json`) };
 }
@@ -190,12 +202,27 @@ async function run(t, talk) {
   return t.next;
 }
 
+/** The talk's identity: order, step, seat, colleague, what it is about
+ * and the question, so a run that asks it again finds it. A closed one of
+ * that identity is history: the next takes the number after it. */
+function identity(t, ask, question) {
+  const base = `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}@${
+    t.seat.about}#${print(question)}`;
+  const all = load(t.seat.file);
+  for (let n = 1; ; n += 1) {
+    const id = n === 1 ? base : `${base}~${n}`;
+    const had = all.find((x) => x.id === id);
+    if (!had || unsettled(had)) return { id, had };
+  }
+}
+
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
+  const question = whole(ask.question.trim(), t.seat.id);
+  const { id, had } = identity(t, ask, question);
+  if (had) return run(t, had);
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${
-      crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
-    to: ask.to, question: whole(ask.question.trim(), t.seat.id),
+    id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
   keep(t, talk);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
@@ -217,12 +244,13 @@ function refusal(t, ask) {
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-/** Talks this seat opened on this step and never confirmed (a lost
- * run) are taken up before anything else. */
+/** Talks this seat opened on this piece or request and never confirmed
+ * (a lost run) are taken up before anything else. */
 async function takeUp(t) {
   let r = null;
   for (const x of load(t.seat.file)) {
-    if (unsettled(x) && !running.has(`${t.seat.file}#${x.id}`)) {
+    if (x.id.includes(`@${t.seat.about}#`) && unsettled(x)
+      && !running.has(`${t.seat.file}#${x.id}`)) {
       r = await run(t, x);
     }
   }
