@@ -253,7 +253,8 @@
     "tools/lib/made-talk.mjs",
     "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs"
+    "tools/lib/gen-loop.mjs",
+    "tools/talk-probes/make-judge-take.mjs"
    ]
   },
   {
