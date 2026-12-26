@@ -16,7 +16,7 @@ import { holdFor, unreadFaults } from './lib/needed-file.mjs';
 import { wholeOfferGate } from './lib/gate-rules-concept.mjs';
 import { CARD_GATES } from './lib/gate-rules-card.mjs';
 import { ownerSign, ownerView } from './lib/owner-sign.mjs';
-import { LONGEST_BUILD_MS, lockRun, unlockRun } from './lib/run-lock.mjs';
+import { lockRun, unlockRun } from './lib/run-lock.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'failed-'));
 const put = (file, text) => {
@@ -152,19 +152,45 @@ test('a talk file a held row names, then removed, holds', () => {
   assert.match(orderTalkProblems(w.order, w.root)[0], /talks\.json.*gone/);
 });
 
-for (const [how, breakIt] of Object.entries({ absent: () => {},
-  ...BROKEN })) {
+for (const [how, breakIt] of Object.entries(BROKEN)) {
   test(`a folder whose order id is ${how} holds its open talk`, () => {
     const w = jobs();
     const lost = path.join(w.base, 'C-0001-J2');
     const id = path.join(lost, 'order-file', 'order-id.json');
     put(path.join(lost, 'talks.json'), [open]);
+    fs.mkdirSync(path.dirname(id), { recursive: true });
     breakIt(id, { orderId: 'o1' });
     assert.match(orderTalkProblems(w.order, w.root)[0], /names no order/);
     const made = rows(path.join(lost, 'held.json'));
     assert.ok(made.every((r) => r.order === 'C-0001-J1'), 'the order\'s row');
+    fs.rmSync(id, { force: true });
+    put(id, { orderId: 'o9' });
+    assert.deepEqual(orderTalkProblems(w.order, w.root), []);
   });
 }
+
+test('a folder that never had an order holds only itself', () => {
+  const w = jobs();
+  const own = path.join(w.base, 'C-0001-J2');
+  put(path.join(own, 'talks.json'), [open]);
+  assert.deepEqual(orderTalkProblems(w.order, w.root), []);
+  const [row] = rows(path.join(own, 'held.json'));
+  assert.deepEqual([row.order, row.matter],
+    ['C-0001-J2', 'unnamed-folder/C-0001-J2']);
+});
+
+test('the row of a folder named again is gone', () => {
+  const w = jobs();
+  const lost = path.join(w.base, 'C-0001-J2');
+  const id = put(path.join(lost, 'order-file', 'order-id.json'), '{"or');
+  put(path.join(lost, 'talks.json'), [done, open]);
+  assert.match(orderTalkProblems(w.order, w.root)[0], /names no order/);
+  put(id, { orderId: 'o1' });
+  put(path.join(lost, 'talks.json'), [done]);
+  orderTalkProblems(w.order, w.root);
+  assert.deepEqual(rows(path.join(lost, 'held.json'))
+    .filter((r) => r.matter.startsWith('unnamed-folder')), []);
+});
 
 test('an unnamed folder of another client, or a quiet one, holds nothing',
   () => {
@@ -207,6 +233,10 @@ for (const [how, breakIt] of Object.entries(NEEDED)) {
     const held = rows(file).approvals;
     assert.equal(held.length, 1);
     assert.equal(held[0].to, 'account-manager');
+    holdFor(file, 'J', unreadFaults(order).slice(1));
+    const [renewed, ...more] = rows(file).approvals;
+    assert.equal(more.length, 0);
+    assert.ok(!renewed.why.includes('website sheet'), renewed.why);
     holdFor(file, 'J', []);
     assert.deepEqual(rows(file).approvals, []);
   });
@@ -241,20 +271,21 @@ for (const [how, breakIt] of Object.entries(NEEDED)) {
   });
 }
 
-const aged = (file) => {
-  const past = new Date(Date.now() - LONGEST_BUILD_MS - 60_000);
-  fs.utimesSync(file, past, past);
-};
-
-test('a build lock that names nobody is freed once older than a build', () => {
+test('a lock no living holder is named by is free at once', () => {
   for (const text of ['', 'abc']) {
     const file = put(path.join(temp(), 'build.lock'), text);
-    assert.equal(lockRun(file), false);
-    aged(file);
     assert.equal(lockRun(file), true);
-    assert.equal(fs.readFileSync(file, 'utf8'), `${process.pid}`);
     unlockRun(file);
   }
+});
+
+test('a living holder is never robbed by age', () => {
+  const file = path.join(temp(), 'build.lock');
+  assert.equal(lockRun(file), true);
+  const past = new Date(Date.now() - 30 * 24 * 3600_000);
+  fs.utimesSync(file, past, past);
+  assert.equal(lockRun(file), false);
+  unlockRun(file);
 });
 
 test('a lock is written whole: nothing is left beside it', () => {

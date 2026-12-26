@@ -31,6 +31,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { leaseTalk } from './talk-lease.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -89,7 +90,7 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 export function readKept(file, empty) {
   if (!fs.existsSync(file)) return empty;
   try {
-    return homed(JSON.parse(fs.readFileSync(file, 'utf8')), file);
+    return homed(parseJson(fs.readFileSync(file, 'utf8')), file);
   } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });

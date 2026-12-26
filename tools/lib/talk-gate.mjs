@@ -7,6 +7,8 @@ import path from 'node:path';
 import { handOverProblems } from './hand-over.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldList } from './held-list.mjs';
+import { holdFor, unreadFaults } from './needed-file.mjs';
+import { liftMended } from './paid-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { talkProblems } from './talks.mjs';
 import { readOrderId } from './usage.mjs';
@@ -36,7 +38,7 @@ function tellUnread(dir, { file, why }, order) {
     if (path.basename(file) === 'held.json') heldList(file);
     else {
       fileHeldIn(dir, { order: order ?? jobOf(dir), matter: name,
-        seat: 'operations-manager', why: said });
+        seat: 'operations-manager', why: said, unread: path.resolve(file) });
     }
   } catch (e) {
     return `${said} (and no row could be filed: ${e.message})`;
@@ -57,6 +59,7 @@ export function liftRead(dir, files) {
     .map((f) => path.relative(dir, f.file)));
   const rows = files.filter((f) => /(^|\/)(held|order)\.json$/.test(f.file))
     .flatMap((f) => rowsIn(f.value));
+  liftMended(dir);
   for (const { matter, why = '' } of rows) {
     if (NAMED_FILE.test(why) && read.has(matter)) rowGoneIn(dir, matter);
   }
@@ -79,9 +82,14 @@ export function folderTalkProblems(...dirs) {
   return problemsOf(filesOf(dirs));
 }
 
-/** The order an unreadable or absent id file leaves unnamed: null. */
+/** The order a job folder names; null where its id cannot be read, so it
+ * may be anyone's; undefined where it has none: it never had an order. */
 function idOf(dir) {
-  try { return readOrderId(dir); } catch { return null; }
+  let id;
+  try { id = readOrderId(dir); } catch { return null; }
+  if (id !== null) return id;
+  return fs.lstatSync(path.join(dir, 'order-file', 'order-id.json'),
+    { throwIfNoEntry: false }) ? null : undefined;
 }
 
 /** Every job folder under a jobs root, with its client's jobs folder. */
@@ -97,8 +105,9 @@ function jobFolders(root) {
     .map((f) => ({ ...f, id: idOf(f.dir) }));
 }
 
-/** The order's job folders, and the folders naming no order that may be
- * its own: those of its client, all of them where its client is unknown. */
+/** The order's job folders, and the folders naming no order that may
+ * concern it: those of its client, all of them where its client is
+ * unknown. */
 function orderFolders(root, order) {
   const all = jobFolders(root);
   const own = all.filter((f) => f.id === order.orderId);
@@ -106,23 +115,32 @@ function orderFolders(root, order) {
   const client = path.join(root, 'clients', String(order.client), 'jobs');
   if (fs.existsSync(client)) bases.add(client);
   return { own: own.map((f) => f.dir), unnamed: all.filter((f) => !f.id
-    && (bases.size === 0 || bases.has(f.base))).map((f) => f.dir) };
+    && (bases.size === 0 || bases.has(f.base))) };
 }
 
-/** An open talk in a folder that names no order may be this order's. */
-function unnamedProblems(dirs, order) {
+/** One row in folder `d` for its own open talk, gone once there is none. */
+function folderRow(d, job, why) {
+  const matter = `unnamed-folder/${path.basename(d)}`;
+  if (!why) return rowGoneIn(d, matter);
+  return fileHeldIn(d, { order: job, matter, seat: 'account-manager', why });
+}
+
+/** An open talk in a folder whose order cannot be read may be this
+ * order's, and holds it. A folder that never had an order holds only
+ * itself: its row names it. */
+function unnamedProblems(folders, order) {
   const number = order.jobNumber ?? order.orderId;
-  return dirs.flatMap((d) => {
-    const open = problemsOf(filesOf([d]), number);
-    if (open.length === 0) return [];
-    const why = `the job folder ${d} names no order and holds an open `
-      + `talk: ${open[0]}`;
+  return folders.flatMap(({ dir: d, id }) => {
+    const open = problemsOf(filesOf([d]), id === null ? number : undefined);
+    const unknown = id === null || open.some((p) => p.includes('cannot be '));
+    const why = open.length === 0 ? null : `the job folder ${d} names no `
+      + `order and holds an open talk: ${open[0]}`;
     try {
-      fileHeldIn(d, { order: number,
-        matter: `unnamed-folder/${path.basename(d)}`,
-        seat: 'account-manager', why });
-    } catch (e) { return [`${why} (no row could be filed: ${e.message})`]; }
-    return [why];
+      folderRow(d, unknown ? number : path.basename(d), why);
+    } catch (e) {
+      return [`${why} (no row could be filed: ${e.message})`];
+    }
+    return why && unknown ? [why] : [];
   });
 }
 
@@ -155,14 +173,30 @@ function goneProblems(order, files, dirs) {
   return [...new Set(lost)];
 }
 
-/** The order file's own records and hand-overs, and every job folder of
- * the order. */
-export function orderTalkProblems(order,
-  root = process.env.MF_JOBS_ROOT) {
+/** The order file's own records and hand-overs, its papers, and every job
+ * folder of the order. `file`: where the order is filed, for its rows. */
+export function orderTalkProblems(order, root = process.env.MF_JOBS_ROOT,
+  file) {
   const own = [...valueTalkProblems(order), ...handOverProblems(order)];
-  if (!root || !order?.orderId) return own;
+  const unread = unreadFaults(order);
+  const job = order?.jobNumber ?? order?.orderId;
+  if (!root || !order?.orderId) {
+    if (file) holdFor(file, job, unread);
+    return [...own, ...unread];
+  }
   const { own: dirs, unnamed } = orderFolders(root, order);
+  // the files are read first: a row operation would set a bad list aside
+  // unread by the gate
   const files = filesOf(dirs);
-  return [...own, ...problemsOf(files), ...unnamedProblems(unnamed, order),
+  // a folder that names its order again is no longer an unnamed one
+  for (const d of dirs) folderRow(d, job, null);
+  const home = file ?? (dirs[0] && path.join(dirs[0], 'order.json'));
+  if (home) holdFor(home, job, unread);
+  // a list that was set aside holds until a person has seen to it
+  const aside = files.filter((f) => path.basename(f.file) === 'held.json')
+    .flatMap((f) => rowsIn(f.value)).filter((r) => r.matter === 'held.json')
+    .map((r) => r.why);
+  return [...own, ...unread, ...aside, ...problemsOf(files),
+    ...unnamedProblems(unnamed, order),
     ...goneProblems(order, files, dirs)];
 }

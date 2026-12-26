@@ -5,6 +5,7 @@
 // cannot be read is given back with why, never left out.
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseJson } from './own-record.mjs';
 
 export const canHoldTalk = (file) => String(file).endsWith('.json');
 
@@ -22,7 +23,7 @@ function once(file) {
   let text = '';
   try {
     text = fs.readFileSync(file, 'utf8');
-    return { file, value: JSON.parse(text) };
+    return { file, value: parseJson(text) };
   } catch (e) {
     if (e.code === 'EISDIR' || neverJson(file, text)) return null;
     return { file, why: e.message };
