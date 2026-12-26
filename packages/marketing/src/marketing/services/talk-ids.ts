@@ -29,12 +29,13 @@ export const marketingHandOverTalkId = (i: { client: string;
     order: i.order ?? MARKETING_NO_ORDER,
     document: marketingDocumentStorageKey(i.doc), reader: i.reader });
 
-/** A point: the document it is on (every version of it) and the point
- * with the version of the point's own words. */
-export const marketingPointTalkId = (i: { client: string; doc: Doc;
-  point: string; version: number }) =>
+/** A point: the order at work, the document it is on (every version of
+ * it) and the point with the version of the point's own words. The
+ * order is the task's: a version handed in does not name it. */
+export const marketingPointTalkId = (i: { client: string;
+  order: string | undefined; doc: Doc; point: string; version: number }) =>
   parts("talk", { client: i.client,
-    order: i.doc.jobNumber ?? MARKETING_NO_ORDER,
+    order: i.order ?? MARKETING_NO_ORDER,
     artifact: i.doc.envelope.artifact, key: i.doc.key ?? "-",
     period: i.doc.period ?? "-", point: i.point,
     version: String(i.version) });

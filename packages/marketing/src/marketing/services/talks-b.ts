@@ -38,7 +38,8 @@ type Ctx = { tx: Tx; env: MarketingToolEnv; d: Doc; at: At;
 
 const failed = (why: string) => marketingRefuse("store-failed", why);
 const talkId = (c: Ctx, p: Point) => marketingPointTalkId({
-  client: c.env.run.client, doc: c.d, point: p.id, version: p.version });
+  client: c.env.run.client, doc: c.d, point: p.id, version: p.version,
+  order: c.env.run.task.jobNumber ?? c.d.jobNumber });
 const refOf = (d: Doc) => ({ artifact: d.envelope.artifact,
   version: d.envelope.version });
 
