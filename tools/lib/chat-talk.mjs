@@ -7,7 +7,9 @@ import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { settle, talkProblems, talksAt, unsettled } from './talks.mjs';
+import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
+import { LATER, settle, talkProblems, talksAt, unsettled }
+  from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { jobDir } from './usage.mjs';
@@ -17,12 +19,29 @@ export const CHAT_ROUNDS = 2;
 /** The talks of a reply: what the job's folder keeps, where there is
  * one. The reply's record holds this same list. */
 export function replyBook(ctx, key) {
+  // with no job yet, the client's own record takes the talk and its row
+  const own = ctx.client && ctx.root
+    ? path.join(ctx.root, 'clients', ctx.client) : null;
   const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : null);
+    ? jobDir(ctx.root, ctx.job) : own);
   const talks = [];
   if (!dir) return { talks, save: undefined };
   const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
   return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
+}
+
+/** The checker's yes or no on the reply as it now is. Silent in every
+ * asking: the talk is held for the clock, which asks it once a wake. */
+async function checkerRead(t, ask, save) {
+  if (silentHeld(t)) return LATER;
+  const v = await askUntil(t, t.asker, ask, (reply) => {
+    try { return verdict(reply); } catch { return undefined; }
+  }, save);
+  if (v) return v;
+  t.turns.push({ by: t.asker, kind: 'event', text: SILENT,
+    at: new Date().toISOString(), refusal: true, silent: true });
+  await save?.();
+  return LATER;
 }
 
 /** `o`: { ctx, cfg, book, points, reply, words (the maker's answer),
@@ -55,7 +74,8 @@ export async function replyTalk(o) {
       .map((p) => p.what).join('; '),
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
     material: () => text,
-    read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
+    read: (t) => checkerRead(t, () => o.say(reviewer, cfg.models.review,
+      TALK_FORM.confirm, shown(t)), save),
     again: async (what) => (await adjust(what)).words,
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
     // the reviewer reads the ruled reply; on a no the earlier one stands

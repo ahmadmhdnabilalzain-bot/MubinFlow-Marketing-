@@ -7,8 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { fileHeld, fileHeldIn } from './held-file.mjs';
+import { fileHeld, fileHeldIn, placeGone } from './held-file.mjs';
+import { openRows } from './held-rows.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
+import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -112,6 +114,8 @@ async function talked(run, file) {
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
+  // a held or silent talk has the door's own row, under this home
+  atHome(kept.talks, run.home);
   // a side that does not confirm leaves the talk open: nothing goes on,
   // and the Account Manager is told
   const stop = (why, cause) => {
@@ -124,15 +128,37 @@ async function talked(run, file) {
   }
   const open = talkProblems([t]);
   if (open.length) throw stop(open.join('; '));
+  run.passed();
   return kept.r;
 }
 
-/** Files the held row on the order where the caller has one, else in the
- * gate's own folder; once a talk. */
-const teller = ({ dir, order, job = null }) => (matter, why) => {
-  const row = { order: job, matter, seat: ARABIC_SEAT, why };
-  return order ? fileHeld(order, row) : fileHeldIn(dir, row);
-};
+/** Where the gate's row lies, and what its lines are of: the words may
+ * change before the hold is over, the place in the piece does not. */
+function placed({ dir, order, job = null, piece, places, whole }, sent) {
+  if (!piece) throw new Error('the Arabic gate is not told what its lines '
+    + 'are of: a hold on them could never be taken off');
+  const at = places ?? sent.map((l) => l.id);
+  const where = order ?? dir;
+  const lines = sent.map((l) => `${l.id} "${l.ar}"`).join(', ');
+  const same = (p) => at.includes(p);
+  const rows = order ? { rows: order } : { dir };
+  const file = order ?? path.join(dir, 'order.json');
+  return {
+    home: { ...rows, job, piece, data: { places: at },
+      reason: `Lines: ${lines}` },
+    /** Files the row, in the place of one for the same lines' place. */
+    tell(matter, why) {
+      placeGone(where, piece, same, matter);
+      // the door has filed this talk's row already
+      if (openRows(file).some((r) => r.talk === matter)) return undefined;
+      const row = { order: job, matter, seat: ARABIC_SEAT, piece,
+        places: at, why: `${why}. Lines: ${lines}` };
+      return order ? fileHeld(order, row) : fileHeldIn(dir, row);
+    },
+    /** The gate closed well here: a piece read whole holds nothing. */
+    passed: () => placeGone(where, piece, whole ? () => true : same),
+  };
+}
 
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
  * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes?,
@@ -143,20 +169,24 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   const where = opts(...rest);
   const { writer = 'copywriter', dir, say = gate.say?.(...rest),
     changes = true } = where;
+  const held = placed(where, sent);
   const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
     + '.json');
   let kept = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
   if (!kept) {
     const r = await gate(sent, ...rest);
-    if (r.approved && (!changes || changed(sent, r).length === 0)) return r;
+    if (r.approved && (!changes || changed(sent, r).length === 0)) {
+      held.passed();
+      return r;
+    }
     kept = { first: r, r, open: [] };
   }
   kept.talks ??= [];
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
   const out = await talked({ gate, rest, sent, writer, say, kept,
-    tell: teller(where) }, file);
+    tell: held.tell, passed: held.passed, home: held.home }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));

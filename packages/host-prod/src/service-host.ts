@@ -65,7 +65,10 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
-      const w = await o.runClient({ client: r.client, period: r.period });
+      const { command } = await import(
+        "../../../tools/lib/paid-answers.mjs");
+      const w = await command(() =>
+        o.runClient({ client: r.client, period: r.period }));
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },

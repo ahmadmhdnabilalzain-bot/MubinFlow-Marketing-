@@ -18,9 +18,10 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
-import { marketingKeyedId } from "./common";
 import { marketingFitTodo } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
+import { marketingHandOverTalkId } from "./talk-ids";
+import { marketingFindDoc } from "./toolhost-moves";
 
 type Agent = MarketingTask["agent"];
 type Rows = NonNullable<MarketingUsedRows>;
@@ -35,10 +36,9 @@ const makerOf = (d: MarketingStoredDocument): Agent => {
  * holds another. The order is the task's, or else the document's. */
 const orderOf = (task: MarketingTask, doc: MarketingStoredDocument) =>
   task.jobNumber ?? doc.jobNumber;
-const talkId = (task: MarketingTask, ref: MarketingRef,
-  doc: MarketingStoredDocument) =>
-  marketingKeyedId("handover", task.client, ref.artifact,
-    String(ref.version), task.agent, orderOf(task, doc) ?? "");
+const talkId = (task: MarketingTask, doc: MarketingStoredDocument) =>
+  marketingHandOverTalkId({ client: task.client, doc,
+    order: orderOf(task, doc), reader: task.agent });
 const name = (r: MarketingRef) => `${r.artifact}@${r.version}`;
 const same = (a: MarketingRef, b: MarketingRef) =>
   a.artifact === b.artifact && a.version === b.version;
@@ -58,8 +58,8 @@ async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
     // a document listed twice is used once
     if (ref.artifact === task.artifact
       || out.some((u) => same(u.ref, ref))) continue;
-    const doc = (await docsOf(ops, task.client, ref.artifact)).find((d) =>
-      d.envelope.version === ref.version);
+    const doc = (await marketingFindDoc(ops, task.client, ref, task))
+      ?.record;
     if (doc && makerOf(doc) !== task.agent) out.push({ ref, doc });
   }
   return out;
@@ -71,7 +71,7 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
   for (const { ref, doc } of await usedBy(ops, task)) {
     const maker = makerOf(doc);
     const talk = { ...marketingTalkOpen({
-      id: talkId(task, ref, doc), client: task.client,
+      id: talkId(task, doc), client: task.client,
       channel: "hand-over", opener: task.agent, to: maker,
       jobNumber: orderOf(task, doc),
       // what happened, not anyone's words: the receiver speaks next
@@ -88,8 +88,8 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
 export async function marketingHandOverLeft(ops: MarketingStoreOps,
   task: MarketingTask): Promise<string[] | null> {
   const ids: string[] = [];
-  for (const { ref, doc } of await usedBy(ops, task)) {
-    const id = talkId(task, ref, doc);
+  for (const { doc } of await usedBy(ops, task)) {
+    const id = talkId(task, doc);
     const t = await ops.get(task.client, "consult", id);
     if (!t.ok && t.code !== "not-found") return null;
     if (t.ok && marketingTalkWaits(t.record).includes(task.agent)) {
@@ -105,7 +105,7 @@ export async function marketingHandOverTodo(ops: MarketingStoreOps,
   const used = await usedBy(ops, task);
   if (used.length === 0) return task.todo;
   const list = used.map((u) => `${name(u.ref)} (talk "${
-    talkId(task, u.ref, u.doc)}")`).join(", ");
+    talkId(task, u.doc)}")`).join(", ");
   return marketingFitTodo("Your hand-in carries `used`: your own sentence "
     + `for each of ${list}, on what you took from it, or \`wrong\` true `
     + "and what is wrong, which goes to its maker. ", task.todo);
@@ -171,7 +171,7 @@ async function unsaid(ops: MarketingStoreOps, task: MarketingTask,
   now: string) {
   const out: { ref: MarketingRef; t: MarketingTalk; version: number }[] = [];
   for (const { ref, doc } of await usedBy(ops, task)) {
-    const id = talkId(task, ref, doc);
+    const id = talkId(task, doc);
     const got = await ops.get(task.client, "consult", id);
     if (!got.ok) return `the hand-over of ${name(ref)} could not be read`;
     if (got.record.state === "confirmed") continue;
@@ -284,7 +284,7 @@ export async function marketingHandOverConfirm(ops: MarketingStore,
   return async (tx) => {
     for (const { ref, doc } of used) {
       const bad = await confirmOne(tx, got.record,
-        talkId(got.record, ref, doc),
+        talkId(got.record, doc),
         rows.find((r) => same(r.ref, ref))?.words, now);
       if (bad !== null) return bad;
     }

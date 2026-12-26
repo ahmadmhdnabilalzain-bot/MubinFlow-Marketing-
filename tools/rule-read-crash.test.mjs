@@ -29,6 +29,7 @@ test('a reading already paid for is not bought again', async () => {
       notes: [], setAside: null }) };
   };
   const run = (write) => mendRound({ sections: SECTIONS, ask, write, kept,
+    rows: kept, job: 'INT-test',
     drafts: [{ id: 'c1', text: 'Ours, marked live.', by: 'copywriter' }] });
   await assert.rejects(run(async () => {
     throw new Error('the writer run failed');

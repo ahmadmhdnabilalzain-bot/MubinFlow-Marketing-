@@ -11,7 +11,8 @@ import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
-import { had, ruled } from "./lib/had-testkit.mjs";
+import { had, ruled, ruleFolder }
+  from "./lib/had-testkit.mjs";
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
@@ -39,7 +40,9 @@ async function make(confirm, rule = () => STOP, log = []) {
   log);
   const run = generate(job({ kind: "picture", madeBy: "gateway",
     premakeConfig: openGate() }), { config: config(false), model,
-    part: { save: (p) => { part = structuredClone(p); }, done: () => {} },
+    part: { save: (p) => { part = structuredClone(p); },
+      done: () => {}, job: 'J-test',
+      rows: fs.mkdtempSync(path.join(os.tmpdir(), 'oneway-')) },
     render: async () => { renders.push(1); return { content: "made",
       model: "m", files: [{ name: "x.png", bytes: Buffer.from("x") }] }; } });
   return { run, renders, log, saved: () => part };
@@ -287,9 +290,12 @@ test("a rerun of a chat keeps the open talk on its record", async (t) => {
   const lost = () => { throw new Error("run died"); };
   await assert.rejects(filedAsk(dir, { adj: ADJ, verdict: lost,
     answers: ["one", "two"] }), /run died/);
-  const again = await filedAsk(dir, { adj: [], verdict: lost,
-    answers: ["three"] });
-  assert.deepEqual(again.rec.talks.map((x) => x.state), ["answered"]);
+  // no new review points, and still nothing goes out past the open talk
+  await assert.rejects(filedAsk(dir, { adj: [], verdict: lost,
+    answers: ["three"] }), /run died/);
+  const sent = await filedAsk(dir, { adj: [], verdict: () => yes,
+    answers: ["four"] });
+  assert.deepEqual(sent.rec.talks.map((x) => x.state), ["confirmed"]);
 });
 
 test("a changed reply is read though an earlier one was confirmed",
@@ -312,7 +318,7 @@ test("a new rule round keeps an open talk and lets the reader end it",
       askedAt: "2026-12-20T08:00:00.000Z", turns: [{ by:
         "quality-reviewer", kind: "ask", text: "a mark",
       at: "2026-12-20T08:00:00.000Z" }] };
-    const out = await mendRound({ role: "copywriter",
+    const out = await mendRound({ ...ruleFolder(), role: "copywriter",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
       ask: async (q) => ({ model: "claude-opus-5-6", text:

@@ -9,12 +9,16 @@ import { marketingArabicApproved, type MarketingApprovalDeps }
 import {
   MarketingArabicRecord, marketingArabicRecordProblems,
 } from "../src/record";
-import { CLEAN, failing, LINES, PASS, rewrite, seat } from "./kit";
+import { ArabicTalks } from "../src/talks";
+import {
+  CLEAN, failing, LINES, obeys, PASS, rewrite, seat,
+} from "./kit";
 
 // a record keeps its times in UTC
 const NOW = () => "2026-12-25T09:00:00.000Z";
 
 const FIXED = "سجّل الدخول إلى حسابك.";
+const AS_RULED = "ادخل إلى حسابك.";
 const ruled = (stands: boolean) =>
   JSON.stringify({ stands, words: stands ? "It reads well enough."
     : "Say it in plain words." });
@@ -23,7 +27,7 @@ function deps(stands: boolean,
   more: Pick<Partial<MarketingApprovalDeps>, "runTools"> = {}) {
   return { editor: seat("arabic-editor", "sonnet", fails),
     second: seat("second", "opus", [PASS]),
-    writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
+    writer: obeys(rewrite("a", FIXED), rewrite("a", AS_RULED)),
     ruler: seat("ruler", "opus", [ruled(stands)]),
     talks: marketingTalkMemory(), runTools: async () => CLEAN, now: NOW,
     ...more };
@@ -142,4 +146,28 @@ describe("a ruling that the text does not stand", () => {
       expect(marketingTalkDue(t)).toBe(true);
       expect(t.turns!.map((x) => x.text).join()).not.toContain("stays out");
     });
+});
+
+describe("a \"stands\" given to the writer's question", () => {
+  it("lifts nothing: the ruler is asked to take it back", async () => {
+    const talks = new ArabicTalks("t", NOW, marketingTalkMemory());
+    for (let n = 0; n < 4; n += 1) {
+      await talks.verdict("editor", "line a is wrong", `Still wrong ${n}.`);
+      await talks.answer(`I changed it ${n}.`);
+    }
+    const writer = seat("writer", "sonnet", []);
+    let receipts = 0;
+    writer.ask = async () => (receipts += 1) === 1
+      ? "CONFIRMED: no\nSAID: Which line?"
+      : "CONFIRMED: yes\nSAID: I have it.";
+    const ruler = seat("ruler", "opus", [ruled(false), ruled(true),
+      '{"takeBack": false, "words": "Change it."}']);
+    const editor = seat("arabic-editor", "sonnet",
+      ["CONFIRMED: yes\nSAID: I have it."]);
+    editor.ask = async () => "CONFIRMED: yes\nSAID: I have it.";
+    expect(await talks.finish({ editor, second: editor, writer, ruler }))
+      .toEqual([]);
+    expect(ruler.asked).toHaveLength(3);
+    expect(ruler.asked[2]).toContain("take your earlier decision back");
+  });
 });

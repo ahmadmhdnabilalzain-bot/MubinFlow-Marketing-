@@ -12,17 +12,20 @@ import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
-import { writeAtomic } from './atomic-write.mjs';
+import { wasRuled } from './talk-ruled.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
-import { askerNo } from './talk-state.mjs';
+import { askerNo, goesOn } from './talk-state.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { LATER, talkProblems } from './talks.mjs';
+import { atHome } from './talk-home.mjs';
+import { keepJson, LATER, readKept, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { fileHeld, rowGone, rowOn } from './held-file.mjs';
+import { folderSha } from './build-folder.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
 export const AFTER = [100, 400, 900, 1800];
@@ -139,20 +142,22 @@ const waits = (t) => `interaction: the ruling stops the trial until a new `
   + `page meets it: ${[t.turns.findLast((x) => x.kind === 'ruling'),
     ...t.turns.filter((x) => askerNo(t, x))].map((x) => x.text).join('\n')}`;
 
-/** No further page is due and none met the ruling: the held row, on the
- * order and its file, for the Account Manager. */
+/** No further page is due and none met the ruling: the trial's own row, on
+ * the order and its file. An unconfirmed ruling's row is the door's. */
 function holdFor(ctx, talk) {
-  if (!ruledStop(talk) || talk.acted) return;
-  if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
+  if (goesOn(talk)) {
+    rowGone(ctx.file, talk.id.split('#')[0], ctx.order);
+    return;
+  }
+  // still in its rounds, or not confirmed: nothing of the trial's own
+  if (!wasRuled(talk) || talk.state !== 'confirmed') return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
-    seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
-      + 'held: no further page is due and none met the ruling' });
-  const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
-  add(ctx.order);
-  if (!ctx.file || !fs.existsSync(ctx.file)) return;
-  const filed = JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
-  add(filed);
-  writeAtomic(ctx.file, `${JSON.stringify(filed, null, 2)}\n`);
+    seat: 'web-developer', at: new Date().toISOString(),
+    why: `${talk.id} is held: no further page is due and none met the `
+      + 'ruling' });
+  // the trial's own reason: one row with the talk's, where one stands
+  rowOn(ctx.order, row);
+  if (ctx.file && fs.existsSync(ctx.file)) fileHeld(ctx.file, row);
 }
 
 /** The director's and the sides' calls of a ruling. */
@@ -174,11 +179,14 @@ export function trialOf(ctx, deps, plan) {
   let seats = null;
   const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial');
+  let looked = false;
   const check = async (file) => {
     const dir = folder(file);
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     const { talks, save } = kept;
+    atHome(talks, ctx.file ? { file: ctx.file, job: ctx.jobNumber }
+      : { on: ctx.order, job: ctx.jobNumber });
     const before = latestTalk(talks, base);
     let faults = [];
     const look1 = async () => {
@@ -187,6 +195,7 @@ export function trialOf(ctx, deps, plan) {
       const got = await look(ctx, deps, plan, file, n + 1);
       if (got.unread) throw new Error(got.unread);
       faults = got;
+      looked = !got.length;
       return { settled: !got.length, words: got.reply };
     };
     // the ruled work was made again: one look says whether it passes
@@ -201,24 +210,43 @@ export function trialOf(ctx, deps, plan) {
         material: () => fileWork(`${HANDED} The plan: ${
           JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
-          act: newPage(dir, file, async () => JSON.stringify(await look1())) },
+          act: newPage(dir, file, async () => JSON.stringify(await look1())),
+          nextRun: true },
         save });
-      if (ruledStop(talk) && talk.acted) return (judged = []);
+      if (ruledStop(talk) && talk.acted) {
+        holdFor(ctx, talk);
+        return (judged = []);
+      }
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
       if (!e.message.startsWith('interaction:')) throw e;
       return [e.message];
     }
     if (ruledStop(talk)) {
-      const no = held(talk);
-      if (no) holdFor(ctx, talk);
-      return (judged = [no ? TEAM : waits(talk)]);
+      // a held talk has the door's row
+      return (judged = [held(talk) ? TEAM : waits(talk)]);
     }
+    holdFor(ctx, talk);
     judged = talk.state === 'confirmed' ? []
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
-  return Object.assign(check, {
+  // a build and plan that passed a look are not looked at again
+  const once = async (file) => {
+    const dir = folder(file);
+    const passed = path.join(dir, 'passed.json');
+    const of = createHash('sha256').update(folderSha(path.dirname(
+      path.resolve(file)))).update(JSON.stringify(plan)).digest('hex');
+    const had = readKept(passed, []);
+    kept = talksAt(path.join(dir, 'talks.json'));
+    judged = [];
+    if (had.includes(of)) return judged;
+    looked = false;
+    const out = await check(file);
+    if (looked && !out.length) keepJson(passed, [...had, of]);
+    return out;
+  };
+  return Object.assign(once, {
     /** Before the build beside `file` asks for a page: `note`, the whole
      * ruling still to be met; `stop`, the fault of a held talk. */
     told(file) {
@@ -242,7 +270,7 @@ export function trialOf(ctx, deps, plan) {
         material: () => `The page: ${why}` }, save: kept.save,
       fact: `No further page will be generated: ${why}` });
       holdFor(ctx, talk);
-      return talk.stands === true;
+      return talk.stands === true && goesOn(talk);
     },
   });
 }

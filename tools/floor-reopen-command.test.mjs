@@ -101,7 +101,8 @@ test('talk-reopen releases a floor piece the judge ruled', async (t) => {
   assert.ok(contract.MarketingFloorVerdict.safeParse(filed).success);
   fs.writeFileSync(path.join(tmp, 'takes'), '');
   const release = (file) => promisify(execFile)('node', [path.join(root,
-    'tools/talk-reopen.mjs'), file, '--words', 'Show it once more.'],
+    'tools/talk-reopen.mjs'), file, '--words', 'Show it once more.',
+    '--by', 'account-manager'],
   { cwd: root });
   // a verdict that names no order is refused aloud, and nothing is filed
   const bare = path.join(tmp, 'bare.json');

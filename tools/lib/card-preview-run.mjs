@@ -17,6 +17,7 @@ import { talkCard } from './card-preview-talk.mjs';
 import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export { TRIES };
 
@@ -71,7 +72,7 @@ async function attempt(card, k, d, paid, fix) {
   const w = await written(card, k, d, fix);
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
   if (faults.length) throw stop(faults);
-  fs.writeFileSync(recordPath(k.dir), `${JSON.stringify(w.record,
+  writeAtomic(recordPath(k.dir), `${JSON.stringify(w.record,
     null, 2)}\n`);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);
@@ -171,9 +172,12 @@ async function decided(card, k, d) {
   const png = path.join(k.dir, 'preview.png');
   fs.copyFileSync(path.join(k.out, shown.file), png);
   recordMade(png, shown);
-  // a ruling that stands lifts judgement, never what code holds
-  return fileRow(card, k, paid.verdict?.stands ? heldOf(shown) : shown.faults
-    .concat(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []));
+  // a ruling that stands lifts judgement, never what code holds, and only
+  // once both sides have confirmed it
+  const open = openTalk(card, k);
+  return fileRow(card, k, paid.verdict?.stands && !open.length
+    ? heldOf(shown) : [...open, ...shown.faults,
+      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
 }
 
 const openTalk = (card, k) => {

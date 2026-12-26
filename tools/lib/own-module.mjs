@@ -35,6 +35,13 @@ export const sourceFaults = (code) => FORBIDDEN
 const allowed = (p) => p === 'three' || p.startsWith('three/')
   || p.startsWith('./src/') || p.startsWith('../') || p.startsWith('./');
 
+/** The filed source of module `id` as it now is on disk, or undefined. */
+export function filedCode(id, root = ROOT) {
+  const file = path.join(root, 'org', 'own-modules', `${id}.ts`);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim()
+    : undefined;
+}
+
 /** The module as one script, or a list of faults. */
 export async function bundle(code, d = {}) {
   const bad = sourceFaults(code);

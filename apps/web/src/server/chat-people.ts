@@ -49,12 +49,13 @@ const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
 
 /** The two seats of a document's fact sheet (4zq). */
 export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
-  service: from }) => {
+  service: from, work }) => {
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
+  // a question is named as one, so that a no is never kept as work
+  const named = work ? { work } : { channel: "document-sheet" };
   return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
-    work: 'client-brief',
-    model: modelOfAgent(role), system, task }));
+    ...named, model: modelOfAgent(role), system, task }));
 };
 
 /** The account manager as the adjustment chat's agent. */

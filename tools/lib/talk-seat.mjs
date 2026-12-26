@@ -3,12 +3,17 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { talkRow } from './talk-row.mjs';
+import { atHome } from './talk-home.mjs';
+import { waitingAt } from './waiting-work.mjs';
+import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase } from './talk-say.mjs';
-import { HAVE_ASK, LATER, RULE_ASK, settle, talkProblems, talksAt, unsettled }
+import { HAVE_ASK, LATER, RULE_ASK, settle,
+  talkProblems, talksAt, unsettled, worded }
   from './talks.mjs';
 
 const RECEIPT = 'You were given the material below to work from. It is '
@@ -27,7 +32,7 @@ export function verdictOf(text) {
   let j = null;
   try { j = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
   catch { j = null; }
-  if (typeof j?.settled !== 'boolean' || !String(j.words ?? '').trim()) {
+  if (typeof j?.settled !== 'boolean' || !worded(String(j.words ?? ''))) {
     throw new Error('talk: the seat said neither settled nor open');
   }
   return { settled: j.settled, words: String(j.words) };
@@ -64,12 +69,15 @@ const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
 
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
- * every asking is a no. */
-export async function askerCheck(t, ask, work, save) {
+ * every asking is a no. `by`: who takes it in the asker's place, where the
+ * asker wrote the work: nobody passes their own. */
+export async function askerCheck(t, ask, work, save, by = t.asker) {
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
-    v?.words ?? SILENT, v?.settled ? {} : { refusal: true }));
+    v?.words ?? SILENT, { ...(v?.settled ? {}
+      : { refusal: true, ...(v ? {} : { silent: true }) }),
+    ...(by === t.asker ? {} : { by, takes: true }) }));
   return v?.settled === true;
 }
 
@@ -77,6 +85,7 @@ export async function askerCheck(t, ask, work, save) {
 export class TalkHeld extends Error {
   constructor(talk, why, cause) {
     super(why, { cause });
+    talkRow(talk); // the one door: every held throw tells someone
     this.name = 'TalkHeld';
     this.talk = talk;
   }
@@ -101,23 +110,32 @@ async function run(talks, id, settled) {
   }
 }
 
-/** The maker's read of the material, or LATER where it gave none in every
- * asking: the talk is held with that reason, and nothing more is bought. */
-async function receipt(t, ask, save) {
+/** `who`'s answer as `read` takes it (the maker's verdict on the material
+ * where neither is named), or LATER where it gave none in every asking:
+ * the talk is held with that reason, and nothing more is bought. */
+export async function receipt(t, ask, save, who = t.asker,
+  read = verdict) {
   if (silentHeld(t)) return LATER;
-  const v = await askUntil(t, t.asker, ask, verdict, save);
-  if (v) return v;
-  t.turns.push(turn(t, 'event', SILENT, { refusal: true }));
+  const v = await askUntil(t, who, ask, read, save);
+  if (v !== undefined) return v;
+  // the maker's own silence on the material keeps its standing note
+  const why = read === verdict ? SILENT : `${who} gave no answer.`;
+  t.turns.push(turn(t, 'event', why, { by: who, refusal: true,
+    silent: true }));
   await save?.();
   return LATER;
 }
+
+const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
+  : { event: did?.event, words: did?.words });
 
 /** `act`, met only where the one who asked then says the work is settled. */
 export const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
   if (did === LATER || did?.nothing) return did;
-  return await check(t, did?.words) ? did : { nothing: true };
-}, { counted: act?.counted, free: act?.free });
+  return await check(t, did?.words) ? did
+    : { nothing: true, made: madeOf(did) };
+}, { counted: act?.counted, free: act?.free, check });
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(
@@ -147,6 +165,8 @@ export async function received(talks, { prefix, channel, maker, director,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
     ...bossTalk(say) }));
+  // a caller that handles it keeps the row, not the throw
+  if (handlesHeld && unsettled(talk)) talkRow(talk);
   return handlesHeld ? talk : unheld(talk);
 }
 
@@ -160,14 +180,40 @@ export function fileTalks(file) {
   if (!files.has(at) || !fs.existsSync(at)) {
     const kept = talksAt(at);
     const filed = () => (fs.existsSync(at) ? kept.talks : undefined);
-    files.set(at, { ...kept, filed });
+    // work made waits beside the talks, one file a kind
+    const beside = (kind) => waitingAt(at.replace(/(\.json)?$/,
+      `-${kind}-waiting.json`));
+    files.set(at, { ...kept, filed, beside });
   }
   return files.get(at);
 }
 
-/** The talks of one client order, beside its pieces. */
-export const orderTalks = (base, c, o) => fileTalks(path.join(base,
-  'pieces', c, o, 'talks.json'));
+/** What the held talk under `prefix` was given, as its maker last gave it:
+ * a later run goes on from it and buys nothing again. */
+export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
+  t.id.startsWith(`${prefix}#`) && unsettled(t))
+  ?.turns.findLast((x) => x.kind === 'answer')?.text;
+
+/** A release wrote `file`: the list in memory takes it up, so the next
+ * save does not write the hold back over it. */
+export function refreshTalks(file) {
+  const kept = files.get(path.resolve(file));
+  if (kept) {
+    const filed = fs.readFileSync(file, 'utf8');
+    kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+    // the list is now what the file holds: the next save is measured so
+    readAs(kept.talks, filed);
+  }
+}
+
+/** The talks of one client order, beside its pieces; `job` is the id the
+ * host asks the order's held rows by (never the folder's name). */
+export function orderTalks(base, c, o, job) {
+  const at = path.join(base, 'pieces', c, o, 'talks.json');
+  const kept = fileTalks(at);
+  atHome(kept.talks, { file: at, job });
+  return kept;
+}
 
 /** A seat of a talk over the metered call `ask`, on `model`. */
 export const channelSeat = (ask, model) => async (task, channel) =>

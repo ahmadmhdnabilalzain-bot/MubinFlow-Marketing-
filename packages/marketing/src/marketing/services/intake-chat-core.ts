@@ -4,13 +4,14 @@
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
 import {
-  marketingIntakeAsked, marketingIntakeJudged,
+  marketingIntakeAsked, marketingIntakeRuled, marketingIntakeJudged,
 } from "./talks-n";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
   type MarketingIntakeReview, adsMediaNote, adsNeedsNote,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
+import { marketingAnswerLost } from "./intake-lines";
 import { marketingChatApply } from "./intake-chat-apply";
 import { marketingLogoUnsaid } from "./intake-logo";
 import {
@@ -92,8 +93,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   };
   /** Writes the record only over the one this call read (`base`;
    * null: there was none), so a slow call never undoes a newer one. */
-  const save = (st: State, base: State | null) =>
-    d.ports.store.transaction(st.client, async (tx) => {
+  const save = async (st: State, base: State | null) => {
+    // an answer going missing closes the payment page first
+    const why = base && marketingAnswerLost(base, st)
+      ? await d.beforeChange?.() : undefined;
+    if (why) return marketingRefuse("payment-page-open", why);
+    return d.ports.store.transaction(st.client, async (tx) => {
       const key = marketingChatKey(st.client, st.service);
       const now = await tx.get(st.client, "intake-chat", key);
       const same = now.ok
@@ -103,8 +108,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
+  };
   const failed = (w: { code: string; message: string }) => marketingRefuse(
-    w.code === "changed" ? "changed" : "store-failed", w.message);
+    w.code === "changed" || w.code === "payment-page-open" ? w.code
+      : "store-failed", w.message);
   async function keep(st: State, base: State | null) {
     const w = await save(st, base);
     return w.ok ? marketingOk({ state: st, say: lastSaid(st) }) : failed(w);
@@ -225,16 +232,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
     const v = await review(r.cur, at, t.words);
+    const ruled = () => marketingIntakeRuled(d.ports.store, r.cur.client,
+      r.cur.order);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`: all "
-        + "you changed for them";
+        + `you changed for them.${await ruled()}`;
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}.${await ruled()}`;
+      return "again"; }
     return "on";
   }
 

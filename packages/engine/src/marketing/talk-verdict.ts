@@ -5,7 +5,7 @@
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
 import {
-  MARKETING_RUNAWAY_CHARS, marketingEmptyWords, type MarketingTalkChannel,
+  MARKETING_RUNAWAY_CHARS, marketingSpoken, type MarketingTalkChannel,
 } from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
@@ -14,11 +14,16 @@ import {
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
+  marketingTalkTakeBackOwed,
   marketingTalkSilenced, marketingTalkSilent,
   marketingTalkUnclear, marketingTalkUnheard,
   marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
+import {
+  marketingTakeBackRead, marketingTalkTakeBack,
+  marketingTalkTakeBackQuestion,
+} from "./talk-take-back";
 import {
   marketingTalkAsked, marketingTalkHold as hold,
   marketingTalkNote as note, marketingTalkSince as sinceRelease,
@@ -30,6 +35,9 @@ export type MarketingTalkShelf = {
   get: (id: string) => MarketingTalk | undefined
     | Promise<MarketingTalk | undefined>;
   put: (t: MarketingTalk) => void | Promise<void>;
+  /** Takes `key` for good: true for the one caller that got it, over
+   * every run that shares the shelf. */
+  claim: (key: string) => boolean | Promise<boolean>;
 };
 /** The whole signed brief, the client's own words (intake chat and every
  * later message) and the work with every version ruled on. */
@@ -59,6 +67,10 @@ export type MarketingTalkSeats = {
   /** What the ruler is shown besides the talk. */
   seen?: () => MarketingSeen | Promise<MarketingSeen>;
   have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** The manager's raw reply to the take-back `question`. With no such
+   * seat a "stands" after "does not stand" holds the talk. */
+  takeBack?: ((t: MarketingTalk, question: string,
+    seen: MarketingSeen | undefined) => Promise<unknown>) | undefined;
   /** The maker takes a ruling against its piece on as work, or does not.
    * Without this the ruled talk stays as it is. */
   take?: (t: MarketingTalk) => Promise<MarketingTalkTake>;
@@ -66,6 +78,9 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A held talk asked again where its time has come (10 minutes, an
+   * hour, then every six); the talk as it now is. */
+  back?: (t: MarketingTalk, at: string) => Promise<MarketingTalk>;
   /** A side that was silent before any ruling, asked for its word. */
   word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
@@ -77,7 +92,9 @@ export type MarketingTalkHave = { confirmed: boolean; words: string };
 
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
+  const taken = new Set<string>();
   return { get: (id) => kept.get(id),
+    claim: (key) => !taken.has(key) && Boolean(taken.add(key)),
     put: (t) => {
       marketingTalkKeeps(kept.get(t.id), t);
       kept.set(t.id, t);
@@ -115,7 +132,7 @@ export function marketingSaid(s: string, who = "a seat"): string {
   return t;
 }
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && !marketingEmptyWords(s);
+  s !== undefined && marketingSpoken(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
@@ -252,7 +269,16 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
   while (!marketingTalkSilent(talk, who)) {
-    const got = await call();
+    let got: T;
+    try {
+      got = await call();
+    } catch (e) {
+      // a broken answer is an unanswered ask: counted, not bought again
+      // in this pass
+      const counted = marketingTalkUnheard(talk, who, now());
+      if (counted !== talk) await keep(counted);
+      throw e;
+    }
     if (spoken(got)) return { talk, got };
     const next = marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
@@ -295,6 +321,22 @@ async function rule(was: MarketingTalk, by: string,
     + "stands or not; it waits for a person");
 }
 
+/** The manager asked whether the earlier decision is taken back; no
+ * answer is counted and asked again on the clock, as a silent ruling. */
+async function takeBack(was: MarketingTalk, by: string,
+  seats: MarketingTalkSeats, now: () => string,
+  keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
+  const ask = seats.takeBack, seen = await shownTo(seats);
+  const { talk, got } = await marketingTalkAsk(was, by, async () => ask
+    ? marketingTakeBackRead(await ask(was,
+      marketingTalkTakeBackQuestion(was), seen)) : null,
+  (x) => x !== null, now, keep);
+  if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+  const next = took(marketingTalkTakeBack(talk, by, got, now()));
+  await keep(next);
+  return next;
+}
+
 /** A talk the channel gives up on before its third round goes up. */
 export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
   t.state === "confirmed" || t.ruler !== undefined ? t
@@ -314,7 +356,12 @@ export async function marketingTalkUp(was: MarketingTalk,
   if (by === undefined) return t;
   if (t.state === "confirmed") return marketingTalkTake(t, seats, now(), keep);
   for (let due = !marketingTalkRuled(t); ; due = true) {
-    if (due) t = await rule(t, by, seats, now, keep);
+    if (due && !marketingTalkTakeBackOwed(t)) {
+      t = await rule(t, by, seats, now, keep);
+    }
+    if (marketingTalkTakeBackOwed(t)) {
+      t = await takeBack(t, by, seats, now, keep);
+    }
     const noes = marketingTalkNoes(t);
     for (const who of marketingTalkWaits(t)) {
       if (noes.includes(who)) continue;
@@ -369,11 +416,34 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       + "the matter is closed", v.at, { silent: !heard });
 }
 
+/** A ruled talk no call can move any more, a side silent or still not
+ * confirming, is held: its row is filed and a release opens it. */
+export function marketingTalkEnded(t: MarketingTalk,
+  at: string): MarketingTalk {
+  if (t.ruler === undefined || t.state === "confirmed" || stuck(t)
+    || !marketingTalkNeedsPerson(t)) return t;
+  const who = marketingTalkSilenced(t)[0] ?? marketingTalkNoes(t)[0];
+  return who === undefined ? t
+    : hold(t, who, `${who} did not confirm the ruling`, at,
+      { silent: marketingTalkNoes(t).length === 0 });
+}
+
 /** A manager that said nothing in every asking: held by silence, so the
  * clock asks it again. Nobody is above the managing director. */
 export const marketingTalkMute = (t: MarketingTalk, by: string,
   at: string): MarketingTalk =>
   hold(t, by, `${by} gave no ruling`, at, { silent: true });
+
+/** A new matter takes a confirmed talk's id: where a manager ruled on the
+ * old one, it stays on the shelf under a name of its own. */
+async function keepRuled(shelf: MarketingTalkShelf,
+  was: MarketingTalk | undefined, now: MarketingTalk): Promise<void> {
+  if (was?.ruler === undefined || was.state !== "confirmed"
+    || marketingTalkDue(was) || now === was) return;
+  let n = 1;
+  while (await shelf.get(`${was.id}~${n}`) !== undefined) n += 1;
+  await shelf.put({ ...was, id: `${was.id}~${n}` });
+}
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,
@@ -381,6 +451,10 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   Promise<MarketingTalk | undefined> {
   let was = await shelf.get(v.id);
   let read: MarketingTalkVerdict | null = v;
+  if (was !== undefined && seats?.back && stuck(was)) {
+    was = await seats.back(was, v.at);
+    await shelf.put(was);
+  }
   if (was !== undefined && seats !== undefined) {
     const mended = await makersWord(was, v, seats, shelf.put);
     was = mended.t;
@@ -388,10 +462,12 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   }
   let t = read === null ? was : marketingTalkVerdict(was, read);
   if (t === undefined) return undefined;
+  await keepRuled(shelf, was, t);
   if (seats !== undefined) {
     await shelf.put(t);
     t = await openersWord(t, v, seats, shelf.put);
     t = await marketingTalkUp(t, seats, () => v.at, shelf.put);
+    t = marketingTalkEnded(t, v.at);
   }
   await shelf.put(t);
   return t;

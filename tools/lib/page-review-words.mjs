@@ -24,6 +24,6 @@ export function pageWords(dir, order) {
   brief: { business: order.client ?? 'the client',
     // one fact a line, as the rubric takes them
     facts: orderContext(order).split(/[\u0000-\u001f\u007f-\u009f]+/)
-      .map((l) => l.trim().slice(0, 300)).filter(Boolean),
+      .map((l) => l.trim()).filter(Boolean),
     results: [] } };
 }

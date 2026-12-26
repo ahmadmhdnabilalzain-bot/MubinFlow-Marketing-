@@ -14,7 +14,7 @@ import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
 import { PAIR }
   from './claude-pair.mjs';
-import { gateShelf } from './talk-shelf.mjs';
+import { onGateShelf } from './talk-shelf.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -93,7 +93,7 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
   const writer = seatsOf({}).find((s) => s.lens === concept.lens)?.role
     ?? 'creative-director';
   const r = await writerGate(gate, () => ({ writer, order: file,
-    job: ctx.jobNumber,
+    job: ctx.jobNumber, piece: 'headlines', whole: true,
     dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(lines,
     concept, ctx);
   const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);
@@ -126,14 +126,15 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
     const o = { repo: root, role: 'arabic-editor', job,
       jobsRoot, step: 'arabic-headlines', service: 'website' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
-    const r = await g.marketingArabicApproved({ subject: 'headlines',
+    const r = await onGateShelf(jobsRoot, job, (talks) =>
+      g.marketingArabicApproved({ subject: 'headlines',
       lines, known: [], keptBrand: { name: 'MubinFlow' } }, {
       editor: seat('arabic-editor', 'arabic-editor', rt.editor),
       second: seat('arabic-second', 'arabic-editor', rt.second),
       writer: seat('writer', 'copywriter', rt.editor),
       ruler: seat('ruler', 'creative-director',
         g.marketingRulerModel(runtime)),
-      talks: gateShelf(jobsRoot, job) });
+      talks }));
     const models = [...new Set(r.record.rounds.flatMap((x) => x.reviews
       .map((v) => v.model)))];
     return { approved: r.approved, models, lines: r.lines, heldBecause:

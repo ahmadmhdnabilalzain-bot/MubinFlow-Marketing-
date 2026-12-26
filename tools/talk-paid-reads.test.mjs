@@ -1,0 +1,55 @@
+// Work a seat or a judge has already decided on is not bought again: the
+// same approval, the same film, run once more.
+import 'tsx';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { approveCommand } from './lib/approve-command.mjs';
+import { comparedWithBar } from './lib/film-bar.mjs';
+
+const temp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
+
+test('a signed-off piece, approved again unchanged, is not re-read',
+  async () => {
+    const dir = temp('paid-approve-');
+    const doc = path.join(dir, 'sop.md');
+    fs.writeFileSync(doc, 'Step one: answer the call.\n');
+    const file = path.join(dir, 'order.json');
+    fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', records: [
+      { kind: 'make', artifact: 'sop', role: 'copywriter',
+        files: [doc] }] }));
+    let asked = 0;
+    const deps = { needsOf: () => ({ needs: [] }),
+      read: (f) => JSON.parse(fs.readFileSync(f, 'utf8')),
+      write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)),
+      ask: async (i) => {
+        assert.equal(i.kind, 'review');
+        asked += 1;
+        return { verdict: 'approve', reasons: ['reads well'] };
+      } };
+    await approveCommand(file, 'sop', {}, deps);
+    const first = asked;
+    assert.ok(first > 0, 'the first run reads it');
+    await approveCommand(file, 'sop', {}, deps);
+    process.exitCode = 0;
+    assert.equal(asked - first, 0,
+      `the same signed text was read ${asked - first} time(s) again`);
+  });
+
+test('the same film, compared again, is not watched again', async () => {
+  const dir = temp('paid-film-');
+  const out = path.join(dir, 'film.mp4');
+  fs.writeFileSync(out, 'take 1');
+  let watched = 0;
+  const d = { compareBar: async (_f, aspects) => {
+    watched += 1;
+    return { aspects: Object.fromEntries(aspects.map((a) => [a.id,
+      { pass: true, seen: `${a.id} is met` }])) };
+  }, barSay: async () => assert.fail('nothing to talk about') };
+  const run = () => comparedWithBar({ out, id: 'p1', dir, job: 'J1', d });
+  await run();
+  await run();
+  assert.equal(watched, 1, `the same film was watched ${watched} times`);
+});

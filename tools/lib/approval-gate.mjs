@@ -10,6 +10,7 @@ import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
 import { talkProblems } from './talks.mjs';
+import { rowsOff } from './held-file.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -69,6 +70,19 @@ export function trailProblems(order, rec, matrix = loadApprovals(ROOT)) {
     + 'not written by hand'];
 }
 
+/** The seat whose approval already stands for the text now filed, where
+ * `artifact` is signed off and nothing waits on it; else undefined. A
+ * changed text has another mark, so it is asked again. */
+export function signedAlready(order, artifact, matrix) {
+  if (!(order.signed ?? []).includes(artifact)
+    || !matterOf(matrix, artifact)) return undefined;
+  if (talkProblems((order.talks ?? [])
+    .filter((t) => t.id.split(':')[1] === artifact)).length) return undefined;
+  const now = documentMark(order, artifact);
+  return now && chainOf(matrix, seatFor(matrix, artifact)).find((seat) =>
+    standing(order, artifact, seat).some((a) => a.docMark === now));
+}
+
 /** The trail entry of an approval a make loop filed. */
 export const trailOf = (artifact, seat, at, docMark) => ({ kind: 'approval',
   artifact, seat, decidedBy: seat, via: 'make', at,
@@ -98,6 +112,7 @@ export async function decideOnOrder(order, subject, opts) {
     o.kind === 'held' && o.matter === x.matter && o.seat === x.seat);
   order.approvals = [...(order.approvals ?? []),
     ...kept.filter((x) => !told(x))];
+  if (r.status === 'signed-off') rowsOff(order, [subject]);
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }

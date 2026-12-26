@@ -9,13 +9,22 @@ const sentence = (why) => {
 
 /** `order` is the job number, `matter` what is held, `seat` who was asked.
  * The row holds the order it names (held-rows.mjs), so it must name one. */
-export const heldRow = ({ order, matter, seat, why, at }) => {
+export const heldRow = ({ order, matter, seat, why, at, piece, places,
+  handUp, clock, open, unread, settled, reason, talk, ...more }) => {
   if (!order) {
     throw new Error(`the held row for ${matter} names no order, so it `
       + `would hold nothing: ${why}`);
   }
+  // a reason that is a talk's names its talk, or nothing would end it
+  if (more.owner && !talk) {
+    throw new Error(`the held row for ${matter} is a talk's and names none`);
+  }
   return { kind: 'held', order, matter, seat, to: 'account-manager',
-    why: sentence(why), at };
+    why: sentence(why), at, ...(handUp && { handUp }),
+    ...(piece && { piece, places }), ...(clock && { clock }),
+    ...(open && { open }), ...(unread && { unread }),
+    ...(settled && { settled }), ...(reason && { reason }),
+    ...(talk && { talk }), ...more };
 };
 
 /** The error that ends a held run: no caller may take it for a result. */

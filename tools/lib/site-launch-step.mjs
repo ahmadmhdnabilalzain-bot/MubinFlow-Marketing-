@@ -154,6 +154,8 @@ async function heldByTalk(ctx, step) {
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
+  const open = orderTalkProblems(order, ctx.jobsRoot, file);
+  if (open.length) return open.join('; ');
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');

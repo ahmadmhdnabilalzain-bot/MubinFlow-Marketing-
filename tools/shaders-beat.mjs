@@ -11,6 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--round n] [--seed n] [--url <catalogue url>]
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,6 +147,8 @@ export async function main(argv) {
     if (out.skipped) { console.log(`${row.id}: skipped, ${out.skipped}`);
       continue; }
     const v = out.v;
+    holdJudged({ dir: path.join(LAB, 'verdicts'), job: JOB, kind: 'look',
+      subject: row.id }, v.talk);
     console.log(`${row.id} r${a.round}: ${v.outcome}; ours `
       + `${v.oursOverall} originality ${v.oursOriginality} vs `
       + `${v.rivalOriginality}; falls ${v.falls.map((f) =>

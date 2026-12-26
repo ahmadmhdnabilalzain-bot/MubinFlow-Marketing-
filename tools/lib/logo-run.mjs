@@ -28,6 +28,7 @@ import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
 import { folderTalkProblems } from './talk-gate.mjs';
 import { talkProblems } from './talks.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -46,9 +47,9 @@ export function writeSignedBrief(root, order, brief, name, date,
     signOff: { by, date },
     clientApproval: { name, role: 'client', date,
       proof: `typed ${said}` } };
-  fs.writeFileSync(path.join(dir, 'docs', 'client-brief.json'),
+  writeAtomic(path.join(dir, 'docs', 'client-brief.json'),
     JSON.stringify({ envelope: env, body: brief }));
-  fs.writeFileSync(path.join(dir, 'order.json'),
+  writeAtomic(path.join(dir, 'order.json'),
     JSON.stringify({ orderId: order, amendments: [] }));
 }
 

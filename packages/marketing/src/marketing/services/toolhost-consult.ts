@@ -12,6 +12,7 @@ import {
   marketingTalkFiled, marketingTalkOpen,
   marketingTalkRead,
   marketingTalkRefused, marketingTalkRule,
+  marketingTalkTakeBack, marketingTalkTakeBackOwed,
   marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -299,7 +300,16 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       return marketingRefuse("bad-input", "choice is not one of the options");
     }
     const due = marketingActDue(got.record, run.agent);
-    const rules = !due && got.record.ruler === run.agent;
+    const back = got.record.ruler === run.agent
+      && marketingTalkTakeBackOwed(got.record);
+    const rules = !due && got.record.ruler === run.agent && !back;
+    // the take-back has its own field: a "stands" is never read as one
+    if (back ? i.takeBack === undefined || i.stands !== undefined
+      : i.takeBack !== undefined) {
+      return marketingRefuse("bad-input", back
+        ? 'answer the take-back: {"consult", "answer", "takeBack": true '
+          + "or false}" : "no take-back is asked of you here");
+    }
     if (rules && i.stands === undefined) {
       return marketingRefuse("bad-input", "a ruling says whether the work "
         + 'stands: {"consult", "answer", "stands": true or false}');
@@ -322,12 +332,15 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       return marketingRefuse("already-decided", "the work does not stand: "
         + `${act}; words change nothing and the order stays held`);
     }
-    const said = rules ? i.answer : marketingSupportDoor(got.record,
-      i.answer);
+    const said = rules || back ? i.answer
+      : marketingSupportDoor(got.record, i.answer);
     if (said === null) {
       return marketingRefuse("bad-input", MARKETING_SUPPORT_FORM);
     }
-    return apply(tx, env, i.consult, now, [i.consult], (t) => rules
+    return apply(tx, env, i.consult, now, [i.consult], (t) => back
+        ? marketingTalkTakeBack(t, run.agent,
+          { takeBack: i.takeBack!, words: i.answer }, now)
+        : rules
         ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
         : marketingTalkAnswer(t, run.agent, said, now),
     i.choice === undefined ? {} : { choice: i.choice });

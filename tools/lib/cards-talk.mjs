@@ -2,6 +2,8 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -22,6 +24,9 @@ const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
 const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
   step: 'concept-talk', role: agent, service: 'website',
   root: d.jobsRoot }, () => d.ask({ ...q, step: 'review' }));
+
+/** The seats of a card talk, for who takes one up again. */
+export const cardSeats = (d) => doorSeats(door(d), RULING);
 
 /** The cards as they stand, mended and scored together each round. */
 function table(state, { adjust, score }) {
@@ -99,6 +104,10 @@ function talkOn({ state, mend, d, talks }, id, note) {
     }, { free: true }) });
 }
 
+/** The talks' rows go to the job's folder, where the run has one. */
+export const atJob = (talks, d) => (d.jobsRoot && d.job ? atHome(talks,
+  { file: path.join(d.jobsRoot, d.job, 'held.json'), job: d.job }) : talks);
+
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
  * score(cards, prior) -> { kept, below }. `first`: the cards and score
  * after the first adjustment. Resolves with { kept, dropped }. */
@@ -110,6 +119,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     if (now) state.card.set(c.id, now);
     else state.gone.add(c.id);
   }
+  atJob(talks, d);
   const at = { state, mend: table(state, tools), d, talks };
   await Promise.all([...notes].map(([id, note]) => talkOn(at, id, note)));
   const kept = [];

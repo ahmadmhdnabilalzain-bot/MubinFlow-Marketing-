@@ -121,7 +121,8 @@ test('floor-all names its order, and its talk is released', async (t) => {
   const before = kept();
   const release = (file, ...more) => promisify(execFile)('node',
     [path.join(root, 'tools/talk-reopen.mjs'), file, '--words',
-      'Show it once more.', ...more], { cwd: root });
+      'Show it once more.', '--by', 'account-manager', ...more],
+    { cwd: root });
   const bad = [[{ jobNumber: undefined }, /names no order number/],
     [{ jobNumber: 'INT-none x' }, /names no order number/],
     [{ orderFile: undefined }, /names no order file/],

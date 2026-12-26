@@ -47,6 +47,13 @@ async function save(store: MarketingStore, t: MarketingTalk) {
 export function marketingStoreTalks(store: MarketingStore, client: string,
   of: { jobNumber?: string; order?: string } = {}): MarketingTalkShelf {
   return { get: (id) => kept(store, client, id),
+    claim: async (id) => {
+      const w = await store.create(client, "arabic-ask", { client, id });
+      if (!w.ok && w.code !== "exists") {
+        throw new Error(`the claim was not stored: ${w.message}`);
+      }
+      return w.ok;
+    },
     put: async (t) => {
       const w = await save(store, { ...of, ...t, client });
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
@@ -88,10 +95,22 @@ const INTAKE_ANSWERS = "client-onboarding";
 export type MarketingIntakeRuler = {
   rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
   have: MarketingTalkSeats["have"];
+  takeBack?: MarketingTalkSeats["takeBack"];
 };
 
 const intakeIds = (client: string, order: string) => (n: number) =>
   marketingKeyedId("talk", client, "intake-review", order, ...nth(n));
+
+/** The manager's words on a brief ruled not to stand and still to be
+ * changed, as the onboarding agent's next turn gets them. */
+export async function marketingIntakeRuled(store: MarketingStore,
+  client: string, order: string): Promise<string> {
+  const { t } = await latest(store, client, intakeIds(client, order));
+  if (!t || !marketingTalkDue(t)) return "";
+  const ruled = t.turns!.filter((x) => x.kind === "ruling").at(-1)!.text;
+  return ` The manager ruled that the brief does not stand: "${ruled}". `
+    + "Change it as ruled.";
+}
 
 const RULED_ON = "The brief as ruled on: ";
 
@@ -161,6 +180,8 @@ export async function marketingIntakeJudged(store: MarketingStore,
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
     const seats: MarketingTalkSeats = { have: ruler.have,
+      ...(ruler.takeBack
+        ? { takeBack: marketingRuling(ruler.takeBack) } : {}),
       rule: marketingRuling(async (x) => {
         const r = await ruler.rule(x);
         return { words: r.words, stands: r.enough };

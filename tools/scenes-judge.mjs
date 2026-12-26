@@ -11,6 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--seed n]
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -95,6 +96,7 @@ export async function main(argv) {
     theirs: rivalClip(a.id, cardClip(a.id, held)) });
   fs.writeFileSync(path.join(dir, `${a.id}--r${a.round}.json`),
     `${JSON.stringify(v, null, 1)}\n`);
+  holdJudged({ dir, job: JOB, kind: 'scene', subject: a.id }, v.talk);
   console.log(`${a.id} r${a.round}: ${v.outcome}; ours ${v.oursOverall}; `
     + `falls ${v.falls.map((x) => `${x.criterion} ${x.ours}<${x.floor}`)
       .join(', ') || 'none'}; USD ${v.costUsd}`);

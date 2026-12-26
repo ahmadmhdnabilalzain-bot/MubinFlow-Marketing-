@@ -179,7 +179,7 @@ export class OutputCut extends Error {}
 
 /** Why a relay status is not an answer, in plain words. */
 export function relayProblem(status, text) {
-  const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 200);
+  const said = String(text).replace(/\s+/g, ' ').trim();
   if (status === 401 || status === 403) {
     return `the Gemini relay refused the call (HTTP ${status}, "${said}"): `
       + 'no Google key reaches it from here. The key is added by the '
@@ -197,7 +197,7 @@ export async function answered(res) {
   if (!res.ok) throw new Error(relayProblem(res.status, raw));
   let j;
   try { j = JSON.parse(raw); } catch {
-    throw new Error(`gemini answered, but not JSON: ${raw.slice(0, 120)}`);
+    throw new Error(`gemini answered, but not JSON: ${raw}`);
   }
   const cand = j.candidates?.[0];
   const text = cand?.content?.parts?.map((p) => p.text).join('') ?? '';

@@ -172,7 +172,8 @@ export default async function ClientHome() {
       ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
         {...one} locale={locale} offer={truth.get(id ?? "")?.step
           ?? undefined} payWord={tOrders("pay")}
-        owes={truth.get(id ?? "")?.answers} />)
+        owes={truth.get(id ?? "")?.answers}
+        held={!!truth.get(id ?? "")?.held} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

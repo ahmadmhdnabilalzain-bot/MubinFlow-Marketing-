@@ -29,6 +29,7 @@ test('loop review: the same text after a ruling holds', async () => {
       status: 'applied' }], text: 'draft v1' }) });
   await assert.rejects(generate(job(), { config: config(false),
     render: fakeRender(), model, part: { had: null, done: () => {},
+      job: 'J-test', rows: fs.mkdtempSync(path.join(os.tmpdir(), 'rn-')),
       save: (p) => saved.push(structuredClone(p.record.talks)) } }), HOLDS);
   assert.ok(clean(saved.at(-1)));
 });
@@ -48,7 +49,9 @@ test('chat reply: the same reply after a ruling is not sent', async () => {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  await assert.rejects(chatAsk(ask, { services: ['support'], ask,
+  const usage = { client: 'C-0001',
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')) };
+  await assert.rejects(chatAsk(ask, { services: ['support'], ask, usage,
     config: config(false), onRecord: (r) => records.push(r),
   })({ task: 'a question' }), HOLDS);
 });
@@ -65,7 +68,7 @@ test('arabic gate: a writer whose rewrite changes nothing holds',
       rule: ruled('Say it warmly.', false),
       have: had('I have it.'),
     })[move];
-    const run = writerGate(gate, () => ({ dir: dir(), say }));
+    const run = writerGate(gate, () => ({ dir: dir(), say, piece: 'p' }));
     await assert.rejects(run(sent), HOLDS);
   });
 

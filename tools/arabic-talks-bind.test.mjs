@@ -1,5 +1,6 @@
 // Closed loops in the Arabic talks (LEDGER 5df, 5dg): an unconfirmed
 // talk stops the work, and a ruling never lifts what the gate refused.
+import { atHome } from './lib/talk-home.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,7 +29,8 @@ const gateRun = (o) => {
     heldBecause: o.approved ? undefined : 'licence line',
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} .` })) });
   const dir = tmp();
-  return writerGate(gate, () => ({ writer: 'copywriter', dir, say }))(
+  return writerGate(gate, () => ({ writer: 'copywriter', dir, say,
+    piece: 'p' }))(
     [{ id: 'h1', en: 'Offer', ar: 'عرض' }]);
 };
 
@@ -48,6 +50,7 @@ const briefRun = (confirmed) => {
   const ask = async ({ system }) => ({ text: system.includes('Rule on')
     ? ruled(true) : system.includes('you have this ruling') ? had(confirmed)
       : no('line-1') });
+  atHome(kept.talks, { on: {}, job: 'J1' });
   return confirmBrief({ id: 'x', lines: ['Offer'], ar: ['عرض'], kept, ask,
     translate: async () => ({ ar: ['نص'] }), save: () => {},
     seat: 'arabic-editor' });

@@ -6,7 +6,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { seatCall } from "./support-draft";
 
-const WRITER = "You are the account manager of a marketing agency for "
+const WRITER = "You are the onboarding agent of a marketing agency for "
   + "businesses in the UAE. A manager ruled on a reply in the chat "
   + "below, which a person of our team now holds. Write what the "
   + "client is sent next: it does what was ruled, plain and warm, "
@@ -42,7 +42,8 @@ export function claudeWatchAfter(root: string, jobs: string,
         reason: String(j["reason"] ?? ""), words: String(j["words"] ?? "") };
     },
     write: async (i) => {
-      const r = await call({ ...base, role: "account-manager",
+      // the chat's own agent writes; its manager, above, passes
+      const r = await call({ ...base, role: "client-onboarding",
         step: "intake-watch-rewrite", system: WRITER,
         task: { chat: i.input.turns, ruled: i.ruled, lang: i.lang,
           refused: i.refused } });

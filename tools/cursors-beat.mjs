@@ -11,6 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // MF_JOBS_ROOT defaults to lab/w-gap-cursors/jobs (job INT-cursors-beat).
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -95,6 +96,8 @@ export async function main(argv) {
       ours: bytesOf(dir, mine), theirs: bytesOf(rdir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
+    holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'cursor',
+      subject: p.cursor }, v.talk);
     console.log(`${p.cursor} r${a.round}: ${v.outcome}; ours `
       + `${v.oursOverall} originality ${v.oursOriginality} vs `
       + `${v.rivalOriginality}; falls ${v.falls.map((f) =>

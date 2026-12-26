@@ -2,6 +2,8 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -9,21 +11,74 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+/** One file a key, made only by the first who asks, over processes. They
+ * lie beside the talks' folder: whoever reads talks never meets one. */
+function claimed(dir, key) {
+  const name = createHash('sha256').update(key).digest('hex').slice(0, 32);
+  fs.mkdirSync(`${dir}.claims`, { recursive: true });
+  try {
+    fs.writeFileSync(path.join(`${dir}.claims`, name), key, { flag: 'wx' });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+    return false;
+  }
+}
+
+const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+
+/** The files a talk may be in, the one it takes first. A kept talk
+ * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
+ * name holds another id, this one adds a short print of its own; the last
+ * is the name files had before, found by the id inside. */
+function filesOf(dir, id) {
+  const kept = /^(.*)~(\d+)$/s.exec(id);
+  const plain = kept ? `${safe(kept[1])}~${kept[2]}` : safe(id);
+  const print = createHash('sha256').update(id).digest('hex').slice(0, 8);
+  return [...new Set([plain, `${plain}-${print}`, safe(id)])]
+    .map((name) => path.join(dir, `talk-${name}.json`));
+}
+
 export function talkShelf(dir) {
-  const file = (id) => path.join(dir,
-    `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
+  const held = (id) => filesOf(dir, id)
+    .find((f) => readKept(f, undefined)?.id === id);
   return {
-    get: (id) => readKept(file(id), undefined),
-    put: (t) => keepJson(file(t.id), t),
+    get: (id) => readKept(held(id) ?? '', undefined),
+    put: (t) => {
+      const [plain, printed] = filesOf(dir, t.id);
+      keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+    },
+    claim: (key) => claimed(dir, key),
   };
 }
 
-/** Where the live Arabic gate files its talks for a job, so a stopped run
- * takes them up. No job or no jobs folder: nowhere to file them. */
-export function gateShelf(jobsRoot, job) {
+/** One run of the live Arabic gate on a job: `run(talks)` gets the shelf
+ * its talks are filed on, so a stopped run takes them up (none where there
+ * is no job or jobs folder). After it, the rows of talks that hold no
+ * longer are dropped; the sweep files and clocks the ones that still do
+ * (held-sweep). */
+export async function onGateShelf(jobsRoot, job, run) {
   const root = jobsRoot ?? process.env.MF_JOBS_ROOT;
-  return root && job
-    ? talkShelf(path.join(root, job, 'talks', 'arabic-gate')) : undefined;
+  if (!root || !job) return run(undefined);
+  const dir = path.join(root, job, 'talks', 'arabic-gate');
+  const result = await run(talkShelf(dir));
+  if (fs.existsSync(dir)) await dropFreed(root, job, dir);
+  return result;
+}
+
+async function dropFreed(root, job, dir) {
+  const { openRows, changeRows } = await import('./held-rows.mjs');
+  const { held } = await import('./talk-ruling.mjs');
+  const file = path.join(root, job, 'order.json');
+  for (const name of fs.readdirSync(dir)) {
+    const t = readKept(path.join(dir, name), undefined);
+    if (!t?.turns || held(t)) continue;
+    for (const r of openRows(file, job)) {
+      if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
+        changeRows(file, job, r.matter, () => null);
+      }
+    }
+  }
 }
 
 const said = (t) => (t.turns ?? [])
@@ -59,7 +114,7 @@ export function judgeSeats({ job, ask, models, service }) {
       model: rt[role], system: buildSystem(role).text, task }));
     return r.text;
   });
-  return {
+  const seats = {
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
     rule: async (t) => {
@@ -81,4 +136,60 @@ export function judgeSeats({ job, ask, models, service }) {
       `${TAKE_ASK}\n\nThe ruling and what followed it, as data:\n${
         orderOf(t)}`, t.channel)),
   };
+  // a talk with no order has no row, and nobody to come back for
+  return job ? { ...seats, back: back(job, seats) } : seats;
 }
+
+/** The manager not yet heard, or a confirmed ruling not acted on: the
+ * engine wakes that one seat and takes the talk on from there. */
+async function askRuled(t, at, seats) {
+  const engine = await import('../../packages/engine/src/marketing/index.ts');
+  const { talk, who } = engine.marketingTalkWake(t, at);
+  if (who === undefined) return t;
+  let last = talk;
+  try {
+    return plain(await engine.marketingTalkUp(talk, seats, () => at,
+      (x) => { last = x; }));
+  } catch (e) {
+    const { marketingTalkMute, marketingTalkSilenced } = engine;
+    const mute = marketingTalkSilenced(last)[0];
+    if (mute === undefined || mute !== last.ruler) throw e;
+    return plain(marketingTalkMute(last, mute, at));
+  }
+}
+
+const forSeat = (t) => t.ruler !== undefined && (t.state === 'confirmed'
+  || !t.turns.some((x) => x.kind === 'ruling'));
+
+/** The held talk asked again now, through the helper every unfinished talk
+ * goes through. The floor files its own row (floor-hold.mjs), with its
+ * verdict file. */
+export const askAgain = (job, seats) => async (t, at) => {
+  if (forSeat(t)) return askRuled(t, at, seats);
+  const { unfinished } = await import('./talk-unfinished.mjs');
+  // the floor's own row is the one kept; this list's is let go
+  const talks = atHome([t], { on: { approvals: [] }, job });
+  try {
+    await unfinished({ talks, order: job, matter: t.id,
+      of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,
+      on: { approvals: [] }, at: () => at });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
+  return plain(talks[0]);
+};
+
+/** `askAgain` where the engine's clock is not asked by someone else: a
+ * seat the engine wakes is asked only at its own time. */
+export const back = (job, seats) => async (t, at) => {
+  const { marketingTalkWakeAt } = await import(
+    '../../packages/engine/src/marketing/index.ts');
+  const due = marketingTalkWakeAt(t);
+  if (forSeat(t)
+    && (due === undefined || Date.parse(at) < Date.parse(due))) return t;
+  return askAgain(job, seats)(t, at);
+};
+
+/** A judge's talk goes into its verdict, which the strict contract reads:
+ * the tools' own count of askings stays off it. */
+export const plain = ({ asks: _counted, ...t }) => t;

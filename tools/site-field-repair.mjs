@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { fileWording } from './client-wording.mjs';
 import { liveGate } from './lib/arabic-headlines.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
-import { fileHeld } from './lib/held-file.mjs';
+import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
@@ -137,6 +137,7 @@ async function confirmed(file, ask, ctx) {
     work: () => ({ first: said(first), passage }),
     ...managerOf(ctx, facts), save });
   stuck(talk);
+  rowGone(file, base);
   return parted(passage);
 }
 

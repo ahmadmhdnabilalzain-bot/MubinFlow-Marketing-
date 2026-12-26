@@ -16,6 +16,7 @@ import {
   approveDoc, confirmWordOf, docOf, json, logEvent, openMakeHost, refuse,
   uae,
 } from './make-util.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 /** The exact words the client signed, in a file named by their print,
  * written once: they stay readable while a later version waits. */
@@ -35,13 +36,14 @@ function keepApproved(fileName, order, artifact, version, words) {
 function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
   const words = json({ envelope: doc.envelope, body: doc.body });
-  fs.writeFileSync(waitFile(fileName, order, mark.doc), words);
+  writeAtomic(waitFile(fileName, order, mark.doc), words);
   keepApproved(fileName, order, artifact, mark.version ?? 1, words);
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
     // the whole sentence the word was in, with the question and date
     ...(said ? { said } : {}),
-    round: 1, done: true, talks: [],
+    // the round is the version shown: a yes counts for no other
+    round: mark.version ?? 1, done: true, talks: [],
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
     orderFileVersion: order.orderVersion ?? 1 });

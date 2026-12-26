@@ -66,3 +66,54 @@ describe("the ad reader that says nothing", () => {
     expect((await talk()).state).toBe("confirmed");
   });
 });
+
+describe("the ad reader or writer whose answer throws", () => {
+  it.each(["reader", "writer"] as const)(
+    "%s: counted, told once, nothing bought in between", async (who) => {
+      const r = rig();
+      let at = START, broken = true, asked = 0, made = 0;
+      const read: PanelRead = async (q) => {
+        asked += 1;
+        const bad = q.question === GATE.question
+          && q.material.includes("best");
+        if (broken && who === "reader" && made > 1) {
+          throw new Error("the reader broke");
+        }
+        return { verdict: bad ? "stop" : "clear",
+          why: bad ? "not passed" : "plain", costMicros: 1 };
+      };
+      const preview = adsPreviewOver(r.e as never, preflightMaker(
+        r.e as never, async (_c, _o, _p, change) => { made += 1;
+          if (broken && who === "writer" && change) {
+            throw new Error("the writer broke");
+          }
+          return [ad(change ? "Fresh bread." : "The best bread.")]; },
+        read, async () => undefined, () => at), () => at);
+      const run = (minutes: number) => {
+        at = plus(START, minutes);
+        return preview.show(C, ORDER, PLAN)
+          .then(() => "shown", () => "held");
+      };
+      const bought = () => who === "reader" ? asked : made;
+      const rows = async () => {
+        const l = await r.e.host.ports.store.list(C, "alarm",
+          (a) => a.kind === "talk-held");
+        return l.ok ? l.records.length : -1;
+      };
+      for (const m of [0, 1]) expect(await run(m)).toBe("held");
+      expect(await rows()).toBe(0);
+      expect(await run(2)).toBe("held");
+      expect(await rows()).toBe(1);
+      const after = bought();
+      for (const m of [3, 5, 9]) expect(await run(m)).toBe("held");
+      expect(bought()).toBe(after);
+      expect(await run(13)).toBe("held");
+      expect(bought()).toBeGreaterThan(after);
+      const next = bought();
+      expect(await run(14)).toBe("held");
+      expect(bought()).toBe(next);
+      expect(await rows()).toBe(1);
+      broken = false;
+      expect(await run(75)).toBe("shown");
+    });
+});

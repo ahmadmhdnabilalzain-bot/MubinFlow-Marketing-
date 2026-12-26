@@ -186,3 +186,20 @@ test('a director who passes it leaves no fault', async (t) => {
   assert.equal(talk.state, 'confirmed');
   assert.equal(talk.turns.at(-1).by, 'creative-director');
 });
+
+test('ruled "stands" and unconfirmed: the trial does not go on, one row',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const deps = seats(true, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files || c.task.startsWith('Rule on')
+      ? ask(c) : { costUsd: 0, text:
+        '{"confirmed":false,"words":"I do not have it."}' });
+    const trial = trialOf({ jobNumber: 'INT-t', order }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    assert.equal(await trial.close('3 pages were generated'), false);
+    assert.notEqual(talksOf(dir)[0].state, 'confirmed');
+    assert.deepEqual(order.approvals.map((a) => [a.kind, a.matter]),
+      [['held', talksOf(dir)[0].id]]);
+  });

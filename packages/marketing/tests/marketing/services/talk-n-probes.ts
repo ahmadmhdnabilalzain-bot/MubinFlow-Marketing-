@@ -193,7 +193,8 @@ export const panelRun = (editorFails: number,
   const s: Script = (w, n) => w === "back-translation" ? back()
     : w === "compare" ? same
       : w === "editor" && n <= editorFails ? NO : pass;
-  return readPanel(PIECE, { session: recorded(s), model: "m-test",
+  return readPanel(PIECE, { client: "demo", session: recorded(s),
+    model: "m-test",
     now: () => new Date(AT),
     rewrite: async () => ({ lines: [...PIECE.lines],
       words: "I changed it." }), ...more });

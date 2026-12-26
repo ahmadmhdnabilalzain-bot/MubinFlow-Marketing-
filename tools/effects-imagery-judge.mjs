@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--piece key] [--runs 3] [--first-round 6]
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -139,13 +140,15 @@ export async function main(argv) {
         + `; USD ${v.costUsd}`);
     }
     // the runs are one verdict of the talk: the piece held, or not
-    await m.marketingFloorTalk({ talks: talkShelf(OUT),
+    const talk = await m.marketingFloorTalk({ talks: talkShelf(OUT),
       seats: judgeSeats({ job: JOB }) }, {
       id: `pair:${p.effect}:${rival.id}`, maker: 'web-developer',
       open: holds(run) ? null : 'the piece does not hold against theirs',
       version: `round ${a.firstRound + a.runs - 1}`,
       words: run.at(-1)?.reasons.verdict.join(' '), made: a.words,
       at: new Date().toISOString() });
+    holdJudged({ dir: OUT, job: JOB, kind: 'imagery', subject: p.effect },
+      talk);
     rec.runs = rec.runs.filter((x) => x.pair !== name);
     rec.runs.push({ pair: name, runs: run, medians: medians(run),
       ahead: ahead(run), holds: holds(run) });

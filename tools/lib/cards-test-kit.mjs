@@ -64,3 +64,7 @@ export function beforeConcept(order) {
     records: keep(order.records), approvals: keep(order.approvals),
     awaiting: keep(order.awaiting) };
 }
+
+/** A new jobs root: where a test's card read files its talks. */
+export const jobsRoot = () => fs.mkdtempSync(path.join(os.tmpdir(),
+  'card-jobs-'));

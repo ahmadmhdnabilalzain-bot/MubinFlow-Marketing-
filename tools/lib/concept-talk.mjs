@@ -1,9 +1,10 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
-import { ruledText } from './talk-state.mjs';
+import { ruledText, unsettled } from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
+import { fileHeld } from './held-file.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
@@ -68,6 +69,19 @@ export async function heldBefore(c, base, deps) {
   return undefined;
 }
 
+/** Held is never silent: a run the ruling refuses files the talk's row
+ * itself, at once. It goes by the talk's id, which is what a release
+ * reopens and what the helper keeps or takes away on the next run. */
+export function fileRuledOut(c, base) {
+  const t = c.talks.talks.findLast((x) => x.stands === false
+    && x.id.startsWith(`${base.job}/concept-`));
+  if (!t) return;
+  fileHeld(c.orderFile, { order: c.order.jobNumber ?? base.job,
+    matter: t.id, talk: t.id, owner: 'talk', seat: t.to,
+    why: `${t.id} is held: the ruling refuses this document` });
+  sameRows(c, `${base.job}/concept-`);
+}
+
 /** The order in memory takes these matters' held rows as the file now has
  * them, so that writing it later brings back none that was taken away. */
 function sameRows(c, prefix) {
@@ -125,7 +139,7 @@ export async function hearConcept(c, j, base, deps) {
     && path.relative(c.dir, path.resolve(review)).startsWith('..');
   if (review && !elsewhere) {
     stampTalk(review,
-      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+      talks.find(unsettled) ?? talks.at(-1));
   }
   return up;
 }

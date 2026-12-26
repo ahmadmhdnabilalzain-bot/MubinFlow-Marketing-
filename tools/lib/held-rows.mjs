@@ -3,8 +3,10 @@
 // row stays until the answer to its alarm has released it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { withFile } from './file-lock.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
+import { NO_JOB } from './job-name.mjs';
+import { heldList, writeList } from './held-list.mjs';
 
 /** The order's own folder and, where there is one, its job's. */
 export function heldDirs(orderFile, job) {
@@ -26,17 +28,21 @@ const lists = (orderFile, job) => [...new Set(heldDirs(orderFile, job)
     .map((n) => path.join(d, String(n))))
   .filter((f) => path.basename(f) === 'held.json'))];
 /** Another file may share the name and hold no rows. */
-const rowsIn = (file) => {
-  const v = read(file);
+const rowsIn = (file, job) => {
+  const v = heldList(file, job);
   return Array.isArray(v) ? v : [];
 };
 /** A row holds the order it names, whichever folder it lies in. */
+// only the order's own folders are read, so a row with no known job there
+// is this order's: the folder holds, number or none
+const unknown = (r) => !r.order || r.order === NO_JOB;
 const isOf = (job) => (r) => r.kind === 'held'
-  && (!job || r.order === job);
+  && (!job || r.order === job || unknown(r));
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),
-    ...lists(orderFile, job).flatMap(rowsIn)].filter(isOf(job));
+    ...lists(orderFile, job).flatMap((f) => rowsIn(f, job))]
+    .filter(isOf(job));
 }
 
 /** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
@@ -48,15 +54,17 @@ export function changeRows(orderFile, job, matter, to) {
   });
   const changed = (rows) => JSON.stringify(rows)
     !== JSON.stringify(change(rows));
-  const order = read(orderFile);
-  if (order?.approvals && changed(order.approvals)) {
-    writeOrderFile(orderFile,
-      { ...order, approvals: change(order.approvals) });
-  }
-  for (const file of lists(orderFile, job)) {
-    const rows = rowsIn(file);
-    if (changed(rows)) {
-      writeAtomic(file, `${JSON.stringify(change(rows), null, 1)}\n`);
+  withFile(orderFile, () => {
+    const order = read(orderFile);
+    if (order?.approvals && changed(order.approvals)) {
+      writeOrderFile(orderFile,
+        { ...order, approvals: change(order.approvals) });
     }
+  });
+  for (const file of lists(orderFile, job)) {
+    withFile(file, () => {
+      const rows = rowsIn(file, job);
+      if (changed(rows)) writeList(file, change(rows));
+    });
   }
 }

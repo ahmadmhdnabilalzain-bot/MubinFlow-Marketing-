@@ -60,9 +60,9 @@ export function readDraft(text: string): MarketingSupportDraft | null {
   if (!m) return null;
   try {
     const j = JSON.parse(m[0]) as Record<string, unknown>;
+    // empty words are an answer with nothing in it: counted as that
     if (typeof j["en"] === "string" && typeof j["ar"] === "string"
-      && typeof j["settled"] === "boolean" && j["en"].trim()
-      && j["ar"].trim()) {
+      && typeof j["settled"] === "boolean") {
       return { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] };
     }
   } catch { /* not JSON */ }

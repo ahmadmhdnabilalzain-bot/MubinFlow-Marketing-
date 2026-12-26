@@ -25,12 +25,17 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
+import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { readAs, writeRead } from './file-lock.mjs';
+import { leaseTalk } from './talk-lease.mjs';
+import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
-import { unsettled, waits } from './talk-state.mjs';
+import { due, woken } from './talk-due.mjs';
+import { ruledText, unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -71,7 +76,8 @@ const heldBy = (t) => {
     return `${t.state}, not confirmed${why}`;
   }
   const tries = failedTries(t);
-  return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
+  return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
+    t.turns ? ruledText(t) : ''}"`;
 };
 
 /** Why talks still hold the work; [] when every one is confirmed. */
@@ -83,8 +89,11 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
-  if (!fs.existsSync(file)) return empty;
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+  if (!fs.existsSync(file)) return readAs(empty, '');
+  try {
+    const filedBytes = fs.readFileSync(file, 'utf8');
+    return readAs(homed(parseJson(filedBytes, file), file), filedBytes);
+  } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
   }
@@ -93,12 +102,13 @@ export function readKept(file, empty) {
 /** Files `value` whole: a reader meets the old file or the new one. */
 export function keepJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+  writeRead(file, value, `${JSON.stringify(value, null, 1)}\n`);
+  homed(value, file);
 }
 
 /** The talks filed at `file` (a list), and how they are saved. */
 export function talksAt(file) {
-  const talks = readKept(file, []);
+  const talks = atHome(readKept(file, []), { file });
   return { talks, save: () => keepJson(file, talks) };
 }
 
@@ -114,6 +124,12 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
+/** Words hold a letter or a figure in some script: marks, dashes and
+ * invisible characters alone say nothing (LEDGER 5dp). */
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
+export const worded = (s) => typeof s === 'string'
+  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
+
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
   let o = reply;
@@ -122,9 +138,23 @@ export function ruleOf(reply) {
       return null;
     }
   }
-  const said = typeof o?.words === 'string' ? o.words.trim() : '';
+  const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
+}
+
+/** The manager's answer to a take-back question, in a field of its own:
+ * "stands" is never read as one, and anything but a true `takeBack` keeps
+ * the decision. null where the manager said nothing. */
+export function takeBackOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  return worded(o?.words)
+    ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }
 
 /** A side's reply to a ruling, as its seat gave it: text or the object
@@ -138,19 +168,19 @@ export function haveOf(reply) {
   }
   return { confirmed: o?.confirmed === true,
     // marks alone are no words
-    words: typeof o?.words === 'string' && /[\p{L}\p{N}]/u.test(o.words)
-      ? o.words.trim() : '',
+    words: worded(o?.words) ? o.words.trim() : '',
     ...(typeof o?.confirmed !== 'boolean' || o.unread
       ? { unread: true } : {}) };
 }
 
-/** May a door keep `answer` to `asked`? A ruling or confirmation that
- * cannot be read is not kept: asking again must reach the seat. */
+/** May a door keep `answer` to `asked`? Only a ruling that can be read
+ * and a side's yes are kept: after anything else, asking again must reach
+ * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
-  return !h.unread && h.words !== '';
+  return h.confirmed && !h.unread && h.words !== '';
 }
 
 export const words = (v, what) => {
@@ -258,8 +288,24 @@ async function move(r, t, spec, at, file) {
  * it stopped. */
 export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
+  // the host's sweep leaves a talk alone for as long as a run works on it
+  const at0 = homeOf(talks);
+  const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
+    ?? (at0?.dir && path.join(at0.dir, 'order.json')));
+  try {
+    return await settled(talks, spec, at);
+  } finally { free(); }
+}
+
+async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // a talk held by silence whose time has come is asked before anything;
+  // a call that only opens a talk has no one to ask
+  if ((spec.have || spec.read) && due(talks[i], at())) {
+    talks[i] = woken(talks[i], at());
+    await kept(talks, i, spec);
+  }
   // the caller has no try left: the manager rules now
   if (spec.spent && !talks[i].ruler && talks[i].state !== 'confirmed') {
     talks[i] = r.marketingTalkForced(talks[i]);
@@ -269,20 +315,39 @@ export async function settle(talks, spec,
     talks[i] = t;
     await kept(talks, i, spec);
   };
-  while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-    const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
-      talks[i], spec, at, file);
-    if (m === LATER) break;
-    if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
-    talks[i] = m.talk;
-    // where a client waits, the matter goes up before the third round
-    const again = m.talk.turns.filter((x) => x.kind === 'again').length;
-    if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
-      talks[i] = r.marketingTalkRaise(m.talk).talk;
-    }
-    await kept(talks, i, spec);
-    if (m.stop) throw new Error(m.stop);
-    if (m.held) break;
+  try {
+    await moves();
+  } finally {
+    // however the road then stops (a throw, an exit code, a printed
+    // line): a talk left ruled or silent has told, a closed one is off
+    fromList(talks, talks[i]);
+    // a row on the order in memory is saved with it
+    if (told(talks[i], spec)) await spec.save?.();
   }
   return talks[i];
+
+  async function moves() {
+    while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
+      const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+        talks[i], spec, at, file);
+      if (m === LATER) break;
+      if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      talks[i] = m.talk;
+      // where a client waits, the matter goes up before the third round
+      const again = m.talk.turns.filter((x) => x.kind === 'again').length;
+      if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
+        talks[i] = r.marketingTalkRaise(m.talk).talk;
+      }
+      await kept(talks, i, spec);
+      if (m.stop) throw new Error(m.stop);
+      if (m.held) break;
+    }
+  }
+}
+
+function told(t, { nextRun }) {
+  if (!unsettled(t)) return rowClosed(t);
+  if (t.ruler === undefined && !silentHeld(t)) return false;
+  talkRow(t, { nextRun });
+  return Boolean(homeOf(t)?.on);
 }

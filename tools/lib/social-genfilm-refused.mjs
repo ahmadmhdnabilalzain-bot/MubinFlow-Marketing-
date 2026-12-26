@@ -6,23 +6,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { heldRecord } from './paid-record.mjs';
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
-const read = (file) => {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
-    return {};
-  }
-};
-
 /** The memory of one film (`id`) in its folder. `entry(key)` is the
  * path of a paid answer, without its ending. */
 export function refusals({ dir, id, entry }) {
   const file = path.join(dir, 'paid', `refused-${id}.json`);
-  const was = read(file);
+  const was = heldRecord(file, dir) ?? {};
   const memo = { notes: was.notes ?? {}, held: was.held ?? {},
     passed: was.passed ?? [], refused: was.refused ?? [],
     takes: was.takes ?? {}, mends: was.mends ?? {},
-    replaced: was.replaced ?? {}, why: was.why ?? {} };
+    replaced: was.replaced ?? {}, why: was.why ?? {},
+    seen: was.seen ?? {} };
   const asked = new Map();
   const save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -32,6 +28,7 @@ export function refusals({ dir, id, entry }) {
     fs.rmSync(`${entry(key)}.${x}`, { force: true }));
   const fresh = new Set();
   return {
+    film: id,
     /** A shot was asked: `words` name the ask but for its first frame. */
     asked(shot, key, words) {
       asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);
@@ -49,6 +46,19 @@ export function refusals({ dir, id, entry }) {
       save();
     },
     mended: (key) => memo.mends[key] ?? [],
+    /** Takes back the change a released shot was to be made with: its ask
+     * got no answer. Gives that change, or undefined. */
+    unmend(release) {
+      for (const [key, list] of Object.entries(memo.mends)) {
+        const at = list.findIndex((m) => m.release === release);
+        if (at < 0) continue;
+        const [gone] = list.splice(at, 1);
+        memo.mends[key] = list;
+        save();
+        return gone;
+      }
+      return undefined;
+    },
     mend(key, shot, change) {
       (memo.mends[key] ??= []).push(change);
       memo.why[shot] = change.why;
@@ -73,6 +83,12 @@ export function refusals({ dir, id, entry }) {
       return n?.scene === scene ? ` ${n.why}` : '';
     },
     passed: (video) => memo.passed.includes(sha(fs.readFileSync(video))),
+    /** The no already on file for these very bytes, or undefined. */
+    verdictOf: (video) => memo.seen[sha(fs.readFileSync(video))],
+    saw(video, v) {
+      memo.seen[sha(fs.readFileSync(video))] = v;
+      save();
+    },
     /** After the look: `ok` shots {id, file}, `no` {id, scene, why}. */
     judged({ ok, no }) {
       memo.passed.push(...ok.map((s) => sha(fs.readFileSync(s.file))));

@@ -139,7 +139,7 @@ export async function marketingBuildTalk(store: MarketingStore,
     if (!m.ok) {
       return !("unproven" in m) || await marketingTalkHeldAlarm(
         tx as unknown as MarketingStore, i.client, got.record,
-        `${m.why}; the order is held`, i.now)
+        `${m.why}; the order is held`, i.now, undefined, "talk-open")
         ? marketingOk({ held: m.why }) : marketingRefuse("store-failed",
           "nobody was told");
     }
@@ -147,7 +147,7 @@ export async function marketingBuildTalk(store: MarketingStore,
     if (move === "unclear" && marketingTalkUnclear(m.talk, by)
       && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
         i.client, m.talk, `${by} did not say whether the change `
-        + "stands; the order is held", i.now)) {
+        + "stands; the order is held", i.now, undefined, "talk-open")) {
       return marketingRefuse("store-failed", "nobody was told");
     }
     if (m.talk.ruler === undefined || move === "unclear") {

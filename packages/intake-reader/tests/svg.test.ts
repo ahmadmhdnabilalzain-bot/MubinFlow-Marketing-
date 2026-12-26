@@ -18,7 +18,7 @@ describe("an SVG is read as text and as a picture", () => {
       { cost: 1200 });
     const { got, sink } = sinkOf();
     const { reader } = createIntakeReader({ see: m.see, sink });
-    const r = await reader({ bytes: enc(MARK), extension: "svg",
+    const r = await reader({ client: "demo", bytes: enc(MARK), extension: "svg",
       purpose: "other" });
     expect(r.ok && r.text).toContain("viewBox=\"0 0 200 60\"");
     expect(r.ok && r.text).toContain("#f4f6f8");
@@ -31,7 +31,7 @@ describe("an SVG is read as text and as a picture", () => {
   });
   it("still gives the XML when there is no model to see", async () => {
     const { reader } = createIntakeReader();
-    const r = await reader({ bytes: enc(MARK), extension: "svg",
+    const r = await reader({ client: "demo", bytes: enc(MARK), extension: "svg",
       purpose: "other" });
     expect(r.ok && r.text).toContain("<title>Dune Cafe</title>");
     expect(r.ok && r.text).toContain("no model to see it");
@@ -52,7 +52,8 @@ describe("an SVG is read as text and as a picture", () => {
         ["<rect style=\"fill:url(https://evil.example/f)\"/>",
           "links outside the file"]];
       for (const [inner, why] of cases) {
-        expect(await reader({ bytes: bad(inner), extension: "svg",
+        expect(await reader({ client: "demo", bytes: bad(inner),
+            extension: "svg",
           purpose: "other" })).toEqual({ ok: false, reason: "unreadable" });
         expect(got.at(-1)?.leftOut.join()).toContain(why);
       }
@@ -60,13 +61,15 @@ describe("an SVG is read as text and as a picture", () => {
     });
   it("allows links inside the file", async () => {
     const { reader } = createIntakeReader();
-    const r = await reader({ bytes: bad("<defs><path id=\"p\" d=\"M0 0\"/>"
+    const r = await reader({ client: "demo",
+        bytes: bad("<defs><path id=\"p\" d=\"M0 0\"/>"
       + "</defs><use href=\"#p\"/>"), extension: "svg", purpose: "other" });
     expect(r.ok).toBe(true);
   });
   it("calls bytes that are not an SVG unreadable", async () => {
     const { reader } = createIntakeReader();
-    expect(await reader({ bytes: enc("not a drawing"), extension: "svg",
+    expect(await reader({ client: "demo", bytes: enc("not a drawing"),
+        extension: "svg",
       purpose: "other" })).toEqual({ ok: false, reason: "unreadable" });
   });
 });
@@ -78,14 +81,15 @@ describe("code and data files are read as text", () => {
       ["js", "const colour = \"#10151c\";"],
       ["ts", "export const a: number = 1;"],
       ["css", ":root{--ink:#10151c}"]] as const) {
-      expect(await reader({ bytes: enc(src), extension: ext,
+      expect(await reader({ client: "demo", bytes: enc(src), extension: ext,
         purpose: "other" })).toEqual({ ok: true, text: src,
         fields: [] });
     }
   });
   it("keeps the size cap on text", async () => {
     const { reader } = createIntakeReader({ limits: { maxBytes: 10 } });
-    expect(await reader({ bytes: enc("x".repeat(50)), extension: "js",
+    expect(await reader({ client: "demo", bytes: enc("x".repeat(50)),
+        extension: "js",
       purpose: "other" })).toEqual({ ok: false, reason: "too-large" });
   });
 });
@@ -95,7 +99,8 @@ describe("a picture with no writing on it", () => {
     const m = scripted((r) => answerFor(r, {}));
     const { got, sink } = sinkOf();
     const { reader } = createIntakeReader({ see: m.see, sink });
-    const r = await reader({ bytes: pngOf(180, 180), extension: "png",
+    const r = await reader({ client: "demo", bytes: pngOf(180, 180),
+        extension: "png",
       purpose: "other" });
     expect(r).toMatchObject({ ok: true,
       text: "[A picture with no writing on it]" });

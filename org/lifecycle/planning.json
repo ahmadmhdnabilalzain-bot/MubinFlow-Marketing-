@@ -28,6 +28,7 @@
     "task-log": {
       "needs": [],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },
@@ -37,6 +38,7 @@
         { "artifact": "task-log", "status": "draft" }
       ],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },

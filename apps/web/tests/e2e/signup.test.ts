@@ -126,7 +126,7 @@ describe("sign-up, tier, payment, invoice", () => {
       const b = await browser.newContext();
       const pb = await b.newPage();
       const cb = await signUp(pb, "b@example.test", "Beta Foods");
-      // two services together: both ordered, answered and paid
+      // two orders of one client: each ordered, answered and paid
       await orderService(pb, app.url, cb, "website");
       await orderService(pb, app.url, cb, "logo-identity", "31");
       await answer(pb, cb, "b@example.test");

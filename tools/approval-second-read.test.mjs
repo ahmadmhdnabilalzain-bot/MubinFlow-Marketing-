@@ -85,3 +85,17 @@ test('a run after the second stop makes no call; the answer to the hold '
   assert.equal((await w.run()).status, 'signed-off');
   assert.deepEqual(reading(), ['review']);
 });
+
+test('a released stop that then signs off is forgotten: a later bad piece '
+  + 'is reviewed, reworked and read again like any other', async () => {
+  const w = world();
+  await w.run();
+  releaseFile(w.file, 'Read it once more.', 'person', A);
+  w.good = true;
+  assert.equal((await w.run()).status, 'signed-off');
+  await w.run();
+  w.good = false;
+  await w.run();
+  assert.ok(w.calls.includes('rework'), w.calls.join());
+  assert.ok(w.calls.filter((c) => c === 'review').length > 1, w.calls.join());
+});

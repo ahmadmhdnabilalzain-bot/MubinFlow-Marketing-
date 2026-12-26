@@ -117,7 +117,7 @@ export function finish(a, v) {
     + r.reason);
   if (v.talk && unsettled(v.talk)) console.log(
     `  talk ${v.talk.id} is not settled: it holds the work`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (v.talk) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 

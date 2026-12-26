@@ -4,7 +4,8 @@
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  marketingTalkRetries, marketingTalkDue, marketingTalkFiled,
+  marketingTalkDropped, marketingTalkDue, marketingTalkFiled,
+  marketingTalkRetries,
   marketingTalkRetry, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -12,32 +13,153 @@ import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
 
+/** A talk's own row: the talk takes the answer, no shelf is named. */
+export type MarketingTalkRow = { talk: MarketingTalk; subject: string };
+
 /** The alarm of this hold of `t`: a later hold has its own. */
-export function marketingTalkHeldSubject(t: MarketingTalk): string {
+export function marketingTalkHeldSubject(t: MarketingTalk):
+string {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  return `talk ${t.id}` + again;
+  return `talk ${t.id}${again}`;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
 export const marketingTalkActSubject = (t: MarketingTalk) =>
-  // the task it waits on: the asker's read once a version is filed
-  `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
+  // cancelled work waits on no task: one name for its one row. Else the
+  // task it waits on: the asker's read once a version is filed
+  marketingTalkDropped(t) ? `cancelled ${t.id}`
+    : `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];
+type WaitsOn = MarketingAlarm["waitsOn"];
 
-/** A held matter's alarm. True when it stands. */
+const talkOver = (t: MarketingTalk) =>
+  t.state === "confirmed" && !marketingTalkDue(t);
+
+/** A reason with no line in ENDS (a thing not sent, not there, not begun,
+ * or told once) is closed only by the code that sees it done. */
+const DAY_MS = 86_400_000;
+/** `over`: the talk's state in which the sweep closes the row; without
+ * it only the raiser does. `repeats`: answered and still so, it is asked
+ * again a day later, for money waits on it. */
+type Rule = { over?: (t: MarketingTalk) => boolean; repeats: boolean };
+const ENDS: Record<NonNullable<WaitsOn>, Rule> = {
+  "talk-open": { over: talkOver, repeats: false },
+  "act-owed": { over: talkOver, repeats: true },
+  // a lowered budget the campaign does not yet keep to
+  "ads-over-budget": { repeats: true },
+  // an order standing on our side: its closer is the order loop
+  "step-stuck": { repeats: true },
+};
+
+/** Whether a row a person answered opens again: it now says another
+ * thing, or its kind repeats and a day has passed. A talk's hold does
+ * not: the answer releases it, and a shelf may tell of it before reading
+ * that answer. */
+function opensAgain(was: MarketingAlarm, now: MarketingAlarm) {
+  if (now.subject.startsWith("talk ")) return false;
+  if (was.figures !== now.figures || was.clientWords !== now.clientWords) {
+    return true;
+  }
+  return now.waitsOn !== undefined && ENDS[now.waitsOn].repeats
+    && Date.parse(now.raisedAt) - Date.parse(was.answer!.at) >= DAY_MS;
+}
+
+/** `was` brought up to what `now` says. The same matter keeps its first
+ * day and its deadline, or it would never fall overdue. */
+function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
+  const open = was.closedAt === undefined && was.answer === undefined;
+  const old = was.history ?? [];
+  // two reasons taking turns add each once, not a line a pass
+  const known = open && (was.figures === now.figures || old.some((h) =>
+    h.figures === was.figures && !h.closedAt && !h.answer));
+  const history = known ? old : [...old, { figures: was.figures,
+    raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }
+      : {}, ...was.answer ? { answer: was.answer } : {} }];
+  const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
+    ...kept } = was;
+  // reopened, it has not been sent up: the sweep sends it up again
+  if (!open) {
+    delete kept.escalatedAt;
+    delete kept.escalatedTo;
+  }
+  // asked again after an answer: a deadline from now, not one long past
+  if (was.answer && now.waitsOn && ENDS[now.waitsOn].repeats) {
+    kept.answerBy = now.answerBy;
+  }
+  return { ...kept, figures: now.figures, clientWords: now.clientWords,
+    ...history.length ? { history } : {},
+    ...now.waitsOn ? { waitsOn: now.waitsOn } : {},
+    ...now.cause ? { cause: now.cause } : {} };
+}
+
+/** The row of a talk's first hold, where `subject` names a later one: the
+ * same matter, whose first day and deadline the later row keeps. */
+async function firstHold(store: MarketingStore, client: string,
+  subject: string): Promise<MarketingAlarm | undefined> {
+  const name = subject.replace(/ #\d+$/, "");
+  if (name === subject) return undefined;
+  const got = await store.get(client, "alarm", `talk-held/${name}`);
+  return got.ok ? got.record : undefined;
+}
+
+type Held = [what: string, figures: string, at: string];
+type Rest = [owner?: MarketingAlarm["owner"] | undefined,
+  waitsOn?: WaitsOn | undefined, cause?: string | undefined];
+
+/** Who takes the answer is part of the call: a shelf, or the talk whose
+ * own row it is. A call with neither does not typecheck. */
 export async function marketingHeldAlarm(store: MarketingStore,
-  client: string, subject: string, what: string, figures: string,
-  at: string, shelf?: Shelf,
-  owner: MarketingAlarm["owner"] = "account-manager"): Promise<boolean> {
+  client: string, ...row:
+  | [own: MarketingTalkRow, ...held: Held, shelf?: Shelf | undefined,
+    ...rest: Rest]
+  | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
+Promise<boolean> {
+  const [named, what, figures, at, shelf,
+    owner = "account-manager", waitsOn, cause] = row;
+  const subject = typeof named === "string" ? named : named.subject;
+  const ofTalk = typeof named === "string" ? undefined : named.talk.id;
+  const first = await firstHold(store, client, subject);
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
-    raisedAt: at, answerBy: marketingAnswerBy(at),
+    raisedAt: first?.raisedAt ?? at,
+    answerBy: first?.answerBy ?? marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
-    owner, ...shelf ? { shelf } : {} });
+    owner, ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
+    ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {} });
   const w = await store.create(client, "alarm", alarm);
-  return w.ok || w.code === "exists";
+  if (w.ok) return true;
+  if (w.code !== "exists") return false;
+  // a row that moved under us is read again: two at once give one
+  for (let go = 0; go < 3; go += 1) {
+    const got = await store.get(client, "alarm", `talk-held/${subject}`);
+    if (!got.ok) return false;
+    const was = got.record;
+    const open = was.closedAt === undefined && was.answer === undefined;
+    if (was.answer !== undefined && !opensAgain(was, alarm)) return true;
+    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
+      && was.cause === alarm.cause) {
+      return true;
+    }
+    if ((await store.replace(client, "alarm", broughtUp(was, alarm),
+      got.version)).ok) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The matter is over: its row closes by itself, answered or not. True
+ * where no open row is left. */
+export async function marketingHeldOver(store: MarketingStoreOps,
+  client: string, subject: string, why: string, at: string):
+  Promise<boolean> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) return got.code === "not-found";
+  if (got.record.closedAt !== undefined) return true;
+  return (await store.replace(client, "alarm",
+    { ...got.record, closedAt: at, closedWhy: why }, got.version)).ok;
 }
 
 /** The operations manager is told of a held matter's hand-up `handUp`,
@@ -69,9 +191,11 @@ export async function marketingAboutHeld(ops: MarketingStoreOps,
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
-  shelf?: Shelf): Promise<boolean> {
+  shelf?: Shelf, waitsOn?: WaitsOn): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
-  return marketingHeldAlarm(store, client, name, name, figures, at, shelf);
+  return marketingHeldAlarm(store, client, { talk: t, subject: name }, name,
+    figures, at, shelf,
+    "account-manager", waitsOn);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
@@ -80,7 +204,8 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   at: string, shelf?: Shelf): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf)) {
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
+      "talk-open")) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }
@@ -133,4 +258,26 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
   }
   return l.records.length + owed.records.length > 0
     || alarm.shelf !== undefined;
+}
+
+/** Every open row that waited for a talk now confirmed, nothing owed. */
+export async function marketingTalkRowsOver(store: MarketingStoreOps,
+  client: string, at: string): Promise<void> {
+  const rows = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.closedAt === undefined
+    && a.waitsOn !== undefined);
+  const talks = await store.list(client, "consult");
+  // a failed read says nothing is over
+  if (!rows.ok || !talks.ok) return;
+  for (const { record: row } of rows.records) {
+    const t = talks.records.map((x) => x.record).find((c) =>
+      row.subject.split(" #")[0] === `talk ${c.id}`
+      || row.subject === marketingTalkActSubject(c)
+      || row.subject === `act ${c.consultTask}`);
+    if (!t || !ENDS[row.waitsOn!].over?.(t)) continue;
+    if (!await marketingHeldOver(store, client, row.subject,
+      `talk ${t.id} is confirmed`, at)) {
+      throw new Error(`talk-held/${row.subject} could not be closed`);
+    }
+  }
 }

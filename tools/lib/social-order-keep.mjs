@@ -11,6 +11,7 @@ import { writerGate } from './arabic-talk.mjs';
 import { formOfWritten } from './social-order-form.mjs';
 import { refusedOf } from './social-order-kept.mjs';
 import { kindsOf, withPiece } from './action-steps.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export function keepingDoors(k) {
   const {
@@ -20,7 +21,7 @@ export function keepingDoors(k) {
   // the writer of the piece confirms what the gate changes or refuses
   const arabic = arabicPass(writerGate(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf }), (x) => ({ dir: x.dir,
-    job: jobOf(x.o) })));
+    job: jobOf(x.o), piece: `social:${x.id}`, whole: true })));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
   // thing the client refused (4zd)
   const held = async (c, o, id, w) => {
@@ -45,7 +46,7 @@ export function keepingDoors(k) {
         dialect: (await briefOf(c, o))?.dialect });
     }
     fs.mkdirSync(dir(c, o), { recursive: true });
-    fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
+    writeAtomic(sidecar(c, o, id), JSON.stringify(w));
   };
   const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
     platform: w.platform, day: w.day, caption: w.caption,

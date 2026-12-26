@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { settleScript } from './lib/social-film-talk.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
@@ -36,7 +36,8 @@ test('the ruling reaches the writer of the ideas', async () => {
     const tag = c.task.includes(WORDS) ? 'Ruled' : 'Line';
     return { text: JSON.stringify({ ideas: [1, 2, 3, 4]
       .map((n) => idea(n, tag)) }) };
-  })({ talks: [], brief: { positioning: P }, door: (_s, _r, fn) => fn() });
+  })({ talks: jobTalks(), brief: { positioning: P },
+      door: (_s, _r, fn) => fn() });
   assert.ok(tasks.some((t) => t.includes(WORDS)), 'the writer never saw it');
 });
 
@@ -56,7 +57,8 @@ const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
     say: 'Loaves are delivered by 6. Order a tasting box' }] } };
 
 async function film(write) {
-  const got = { script: SCRIPT, base: '', reading };
+  const got = { script: SCRIPT, base: '', reading,
+    talks: jobTalks() };
   await settleScript({ got, brief: BRIEF, write,
     // the director's own reading is a verdict; the buyer's is the reading
     ask: async (c) => ({ text: boss(c.task)
@@ -88,7 +90,10 @@ test('the wish writer hears the ruling and the breach', async () => {
   const wish = { say: 'Never use see.', ban: ['see'] };
   await settleWishes({ caption: 'Come and see it' }, { id: 'o1/w', held: {},
     check: (w) => wishFaults([wish], w),
-    say: async (seat, system, task) => boss(`${system}${task}`)
+    // the director takes the piece once it is mended
+    say: async (seat, system, task) => (asked.length > 3
+      && system.includes('Confirm or not')
+      ? '{"settled":true,"words":"I take it."}' : boss(`${system}${task}`))
       ?? (system.includes('Rule on') ? ruled(WORDS, false)
         : JSON.stringify({ settled: false, words: 'Not yet.' })),
     mend: async (was, why) => {

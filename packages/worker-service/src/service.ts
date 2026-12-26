@@ -9,6 +9,7 @@ import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
+import { tellUnstarted } from "./order-begun";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import { marketingMakePosts, marketingPublishingLog, marketingSilenceSweep }
@@ -197,6 +198,8 @@ export function createService(o: ServiceOptions) {
     const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
+    // after the machines had their turn: what none of them began
+    await tellUnstarted(host.ports.store, records, client, now.at);
     await o.timed?.(client, now.at).catch((x) => {
       logError(x, { correlationId: idFrom(client, "timed", now.at),
         client, job: "timed", ts: now.at });

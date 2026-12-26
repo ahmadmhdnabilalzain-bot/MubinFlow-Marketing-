@@ -260,4 +260,4 @@ export interface AdsPorts {
 
 /** One asking about a click cap; `flag` is the word the answer takes. */
 export type CapAsk = { role: string; question: string; material: string;
-  flag: "confirmed" | "stands" };
+  flag: "confirmed" | "stands" | "takeBack" };

@@ -8,6 +8,7 @@ import { oneProductOnly } from './one-product.mjs';
 import { gateDesign } from './social-order-design.mjs';
 import { lostCaptions, namesOf, onlyAsked }
   from './social-languages.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const DAY = 86_400_000;
 
@@ -53,7 +54,7 @@ export function writeBrief(jobsRoot, order, brief, date) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (was) fs.copyFileSync(file, file.replace(/\.json$/,
     `.v${was.envelope?.version ?? 1}.json`));
-  fs.writeFileSync(file, JSON.stringify({ envelope: { status: 'signed-off',
+  writeAtomic(file, JSON.stringify({ envelope: { status: 'signed-off',
     version, date, signOff: { by: 'account-manager', date },
     clientApproval: { name: brief.business, role: 'client-owner', date,
       proof: 'read-back confirmed' } }, body: brief }, null, 1));

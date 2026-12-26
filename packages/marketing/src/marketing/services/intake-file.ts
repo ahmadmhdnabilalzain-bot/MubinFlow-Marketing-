@@ -91,11 +91,12 @@ const UNREADABLE: Said = { ok: false, reason: "unreadable" };
 
 /** What the reader said, checked: text must be a string. */
 async function ask(
-  s: MarketingIntakeSettings, bytes: Uint8Array, extension: string,
+  s: MarketingIntakeSettings, client: string, bytes: Uint8Array,
+      extension: string,
   purpose: MarketingIntakePurpose,
 ): Promise<Said> {
   const a: unknown = await marketingIntakeWithin(s.readerTimeoutMs,
-    () => s.reader({ bytes, extension, purpose }), null);
+    () => s.reader({ client, bytes, extension, purpose }), null);
   const r = a as { ok?: unknown; text?: unknown; truncated?: unknown;
     reason?: unknown } | null;
   if (r && r.ok === true && typeof r.text === "string") {
@@ -130,7 +131,7 @@ export async function marketingIntakeRead(
     return { ok: true, ref, purpose, text: "", leftOut: 0, cut: false,
       full: "", fullCut: false, fields: [], whole: null };
   }
-  const said = await ask(s, got.bytes, extension, purpose);
+  const said = await ask(s, client, got.bytes, extension, purpose);
   if (!said.ok) {
     return fail(ref, said.reason === "unsupported" ? "kind-not-allowed"
       : said.reason === "too-large" ? "too-large" : "unreadable");

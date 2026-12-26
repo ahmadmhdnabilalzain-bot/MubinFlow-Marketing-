@@ -10,6 +10,7 @@ import { MARKETING_TALK_ROUNDS, type MarketingTask }
   from "@payroll/contract";
 import {
   marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
@@ -23,10 +24,12 @@ import {
 import {
   marketingActAsk, marketingActHeld,
   marketingActTask,
+  marketingDroppedTold,
 } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
+import { MARKETING_TALK_WAIT } from "./talks-confirm-wait";
 import { marketingTalkOldPast } from "./talks-before";
 import {
   MARKETING_ORDER_UNKNOWN, marketingTalkDeliveryRule,
@@ -188,8 +191,10 @@ async function moreOut(tx: Tx, t: MarketingTalk): Promise<boolean> {
 async function resumeOpener(tx: Tx, t: MarketingTalk):
   Promise<boolean> {
   const got = await tx.get(t.client, "task", t.askerTask);
+  // a task whose run already ended is not run again to confirm
   if (!got.ok || got.record.state !== "blocked"
-    || got.record.blockedReason !== "consult") return false;
+    || got.record.blockedReason !== "consult"
+    || got.record.blockedNote === MARKETING_TALK_WAIT) return false;
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = got.record;
   const pick = t.choice === undefined ? undefined : t.options?.[t.choice];
@@ -291,7 +296,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (noes.length > 0 && !marketingTalkNoDue(t)
     && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
       t.client, t, `${noes.join(" and ")} did not confirm the last `
-      + "ruling; the order is held", at.now)) {
+      + "ruling; the order is held", at.now, undefined, "talk-open")) {
     return marketingRefuse("store-failed", "nobody was told");
   }
   for (const who of next) {
@@ -305,7 +310,12 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
+  if (marketingTalkDue(t) && marketingTalkDropped(t)) {
+    // nothing is bought for cancelled work: one row, with both ways out
+    if (!await marketingDroppedTold(tx, t, at.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  } else if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
     // after as many noes as there are rounds, a person is told instead
     const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
       ? await marketingActAsk(tx, t, at, built)

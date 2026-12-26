@@ -219,7 +219,7 @@ export async function main(argv) {
       seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
-    input: { kind: a.kind, subject: a.subject,
+    input: { job: a.job, kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
@@ -241,7 +241,7 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (v.talk) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 

@@ -174,10 +174,33 @@ describe("the click cap before the plan", () => {
     await w.r.pay();
     await w.run();
     expect(w.notes.at(-1)).toBe("Set it lower.");
+    // beside the cap that was ruled on, not the first one
+    const bid = vi.mocked(w.r.ports.bid!).mock.calls;
+    expect(bid.at(-1)![2].bid).toEqual({ aed: 3, why: "reason 3" });
     expect(w.notes).toHaveLength(4);
     expect((await w.talks())[0]!.state).toBe("confirmed");
     expect((await w.state()).plan.platforms[0].bid.why).toBe("reason 4");
   });
+
+  it("a \"stands\" after that is put to the manager as a take-back",
+    async () => {
+      let rulings = 0, noes = 0;
+      const w = world((a) => {
+        if (a.flag === "stands") {
+          return (rulings += 1) > 1 ? { yes: true, words: "It stands." }
+            : { yes: false, words: "Set it lower." };
+        }
+        if (a.flag === "takeBack") return { yes: false, words: "Lower." };
+        if (!a.material.includes("ruling")) {
+          return a.role === "performance-lead" ? NO : YES;
+        }
+        return (noes += 1) === 1 ? { yes: false, words: "How low?" } : YES;
+      });
+      await w.r.pay();
+      await w.run();
+      expect(w.asks.filter((a) => a.flag === "takeBack")).toHaveLength(1);
+      expect((await w.talks())[0]).toMatchObject({ stands: false });
+    });
 
   it("a ruling refused holds the plan and calls no seat again",
     async () => {

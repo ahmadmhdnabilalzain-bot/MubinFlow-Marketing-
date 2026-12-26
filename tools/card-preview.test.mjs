@@ -104,6 +104,8 @@ test('the reader holds the lettering to the card and records', () => {
   assert.equal(parseRead('no json'), null);
 });
 
+const CLEAN = 'The remade picture is right.';
+
 /** A run whose reader gives `reads` in turn (the last repeats). */
 async function run(reads, more = {}) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'card-test-'));
@@ -130,9 +132,16 @@ async function run(reads, more = {}) {
         return { text: JSON.stringify({ stands: more.stands === true,
           words: 'decided by the manager' }) };
       }
-      if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
+      if (q.task.startsWith(TALK_FORM.have)) {
+        return { text: more.unhad
+          ? '{"confirmed":false,"words":"I do not have it."}'
+          : had('I have it.') };
+      }
       if (q.task.startsWith(FORM.confirm)) {
-        return { text: '{"settled":false,"words":"it is still wrong"}' };
+        // asked over a clean remake, the reader says yes in its own words
+        return { text: more.yes || q.task.includes('"reading"')
+          ? JSON.stringify({ settled: true, words: more.yes ?? CLEAN })
+          : '{"settled":false,"words":"it is still wrong"}' };
       }
       if (q.task.startsWith('The manager ruled')) {
         return { text: 'The lettering has to change.' };
@@ -184,7 +193,7 @@ test('a refusal is a talk the reader confirms in its words', async () => {
     ['quality-reviewer', 'generation-specialist']);
   assert.match(t.turns[0].text, /"lines"/);
   assert.equal(t.turns.at(-1).by, 'quality-reviewer');
-  assert.match(t.turns.at(-1).text, /"lines"/);
+  assert.equal(t.turns.at(-1).text, CLEAN);
 });
 
 test('a picture that passes first opens no talk', async () => {
@@ -339,3 +348,23 @@ test('the picture code does not hold is the one shown', async () => {
     read: [{}, { faults: ['the hand is soft', 'the light is flat'] }] });
   assert.equal(r.row.outcome, 'passed');
 });
+
+test('ruled "stands" and unconfirmed: the card is held on every run',
+  async () => {
+    const r = await run([good], { stands: true, unhad: true, read: [
+      { faults: ['the hand is soft'] },
+      { faults: ['the hand is soft', 'the light is flat'] }] });
+    for (const row of [r.row, await r.again()]) {
+      assert.equal(row.outcome, 'held');
+      assert.match(row.reasons.join(), /not confirmed|refus|did not/i);
+    }
+    assert.equal(r.sent.length, 2);
+  });
+
+test('the reader\'s yes on a remade picture is the reader\'s own words',
+  async () => {
+    const r = await run([good.slice(1), good], { yes: 'Now it is right.' });
+    const [t] = r.talks;
+    assert.equal(t.turns.at(-1).by, 'quality-reviewer');
+    assert.equal(t.turns.at(-1).text, 'Now it is right.');
+  });

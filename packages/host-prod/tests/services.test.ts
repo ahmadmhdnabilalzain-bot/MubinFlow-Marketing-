@@ -65,6 +65,7 @@ describe("the product's services over the built host", () => {
       // the order's questions are answered, else the money is held
       await giveList(h.ports.store, CLIENT, ORDER, "website");
       await w.book.saveOrder(awaiting(h.time.iso()));
+      await giveList(h.ports.store, CLIENT, ORDER, "website");
       // a signature that is not the provider's pays for nothing
       const forged = `t=${call.signature.slice(2).split(",")[0]},v1=`
         + "0".repeat(64);

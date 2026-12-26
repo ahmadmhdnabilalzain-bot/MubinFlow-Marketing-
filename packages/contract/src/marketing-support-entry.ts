@@ -3,7 +3,7 @@
 // a visitor with an e-mail address. It is filed once, with the seat the
 // matter is routed to (LEDGER 4rd); no person sits in the loop.
 import { z } from "zod";
-import { Lang, Timestamp, text } from "./primitives";
+import { Lang, Timestamp, said, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 
 const Seat = z.string().regex(/^[a-z][a-z0-9-]{1,40}$/);
@@ -46,7 +46,7 @@ export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
  * passed, their sha-256, who passed them, and the client's language.
  * What is sent is read from here and checked against the hash. */
 export const MarketingPassedWords = z.strictObject({ lang: Lang,
-  en: text(1, 1200), ar: text(1, 1200),
+  en: said(1, 1200), ar: said(1, 1200),
   hash: z.string().regex(/^[0-9a-f]{64}$/), by: Seat,
   /** The owner's decision whose draft these words replace. */
   decision: text(1, 80).optional() });
@@ -60,14 +60,16 @@ export const MarketingPassedWords = z.strictObject({ lang: Lang,
  * the line about management; the matter is in the owner's queue.
  * `deferred`: the reply was refused over its spend cap (try later). */
 export const MarketingSupportReply = z.strictObject({
-  id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/[rc][1-9]$/),
+  id: z.string().regex(
+    /^sp-[a-z0-9][a-z0-9-]{0,60}\/([rc][1-9]|s[1-9]-\d{1,4})$/),
   entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
   client: MarketingClientId,
   round: z.number().int().min(1).max(9),
   seat: Seat,
   outcome: z.enum(["answered", "escalated", "held", "deferred", "owner"]),
-  /** `deferred`: the reply was refused over its spend cap; not tried
-   * again before this instant. Its id ends in `/c<n>`, not `/r<n>`. */
+  /** `deferred`: not tried again before this instant: refused over its
+   * spend cap (id ends in `/c<n>`), or the seat gave nothing usable
+   * (`/s<round>-<n>`). */
   until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),

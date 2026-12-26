@@ -7,7 +7,8 @@ import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { say } from './site-used.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { laid, onNewWork } from './talk-ruling.mjs';
+import { laid } from './really-changed.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 
@@ -49,8 +50,9 @@ export const unjudged = (due, version) => due.length > 0
 
 const keysOf = (o) => Object.keys(o ?? {}).sort().join();
 
-/** Changed Arabic passes the Arabic gate like any other line. */
-async function gated(ctx, was, body) {
+/** Changed Arabic passes the Arabic gate like any other line. A step per
+ * document: a held line of one is never cleared by another's pass. */
+export async function gated(ctx, artifact, was, body) {
   const before = JSON.stringify(was);
   const fresh = [];
   JSON.stringify(body, (_k, v) => {
@@ -59,7 +61,8 @@ async function gated(ctx, was, body) {
     return v;
   });
   if (fresh.length === 0) return body;
-  const out = await gateOnce({ ...ctx, confirmChanges: true }, 'ruled',
+  const out = await gateOnce({ ...ctx, confirmChanges: true },
+    `arabic-ruled-${artifact}`,
     fresh.map((ar, i) => ({ id: `r${i}`, ar })));
   const by = new Map(out.map((l) => [fresh[Number(l.id.slice(1))], l.ar]));
   return JSON.parse(JSON.stringify(body), (_k, v) => by.get(v) ?? v);
@@ -82,7 +85,7 @@ export async function rewritten({ ctx, facts, order, record, words }) {
       JSON.stringify(record.body)}\n[END DOCUMENT]` },
   (a) => (keysOf(a.body) === keysOf(record.body) ? []
     : [{ field: 'body', fault: 'the body must keep the same keys' }]));
-  return gated(ctx, record.body, said.body);
+  return gated(ctx, artifact, record.body, said.body);
 }
 
 /** Runs `make(words)` for the rulings `due` on a document. Each talk
@@ -101,6 +104,8 @@ export async function remade({ ctx, due, read, make }) {
     let accepted;
     // a try that fails leaves the talk held, never a loose error
     const talk = await settle(ctx.order.talks, { id, save: ctx.save,
+      // waiting for the next make files no row
+      nextRun: true,
       act: onNewWork(() => accepted ?? before, async (_order, t) => {
         made ??= await make(words);
         now = (await read()).body;

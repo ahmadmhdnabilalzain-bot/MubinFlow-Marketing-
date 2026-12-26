@@ -61,8 +61,7 @@ export function parseDifference(answer) {
   if (!Number.isFinite(v) || v < 0 || v > 10) {
     throw new Error('the rating is missing or not 0 to 10');
   }
-  return { difference: v, reason: String(JSON.parse(m[0]).reason ?? '')
-    .slice(0, 200) };
+  return { difference: v, reason: String(JSON.parse(m[0]).reason ?? '') };
 }
 
 const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)
@@ -111,9 +110,11 @@ export function judgeProblems(file, read, approved, fingerprint,
   try { r = JSON.parse(text); } catch { r = null; }
   if (!r || typeof r !== 'object') return [`${at}: ${file} is not JSON`];
   const out = [];
+  // ratings of other concepts say nothing of these: they are not listed,
+  // or the run that replaces them would never be paid for
   if (fingerprint !== undefined && r.fingerprint !== fingerprint) {
-    out.push(`${at} rated other concepts than these five; it is run `
-      + 'again on the five as they stand');
+    return [`${at} rated other concepts than these five; it is run `
+      + 'again on the five as they stand'];
   }
   if (!seatRecordHolds(r.model, 'marketing-strategist', JUDGE_MODEL)) {
     out.push(`${at} was not made by ${JUDGE_MODEL}`);

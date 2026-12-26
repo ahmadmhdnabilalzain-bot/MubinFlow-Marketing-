@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 
@@ -28,10 +29,7 @@ async function ruledWork() {
   for (let i = 0; i < 3; i += 1) await hear(no);
   assert.equal(talk.gate('w').order, ORDER);
   const first = () => storeOf(dir).talks[0];
-  const held = () => {
-    const file = path.join(dir, 'people', 'held.json');
-    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : [];
-  };
+  const held = () => openRows(path.join(dir, 'order.json'));
   return { dir, talk, hear, first, held };
 }
 
@@ -39,7 +37,11 @@ test('a take the judge still refuses does not act the ruling', async () => {
   const { hear, first, held } = await ruledWork();
   assert.equal(await hear(no), ORDER);
   assert.equal(first().acted, undefined);
-  assert.deepEqual(held(), []);
+  // the talk is ruled and not acted on: the door's one row says so
+  const { id } = first();
+  assert.deepEqual(held().map((r) => r.why), [`Talk ${id} is held: talk ${
+    id}: quality-reviewer with generation-specialist is ruled and not acted `
+    + 'on: the ruling is "Show hands only.".']);
 });
 
 test('the judge\'s yes on a new take acts it, in the judge\'s words',
@@ -69,4 +71,20 @@ test('a person\'s release buys one more judging', async () => {
     JSON.stringify([{ talk: base, by: 'owner', on: '2026-12-25' }]));
   await hear(yes, 'c');
   assert.ok(first().acted);
+});
+
+test('ruled "stands" and unconfirmed lifts nothing', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-unhad-'));
+  const talk = peopleTalks({ job: 'J-r', dir, ask: async (c) => ({ text:
+    c.task.startsWith(TALK_FORM.rule) ? ruled(ORDER, true)
+      : c.task.startsWith(TALK_FORM.have)
+        ? '{"confirmed":false,"words":"I do not have it."}' : 'No.' }) });
+  for (let i = 0; i < 3; i += 1) {
+    await talk.heard({ key: 'w', verdict: no, bytes: Buffer.from(`t${i}`),
+      carried: null }).catch(() => {});
+  }
+  const [kept] = storeOf(dir).talks;
+  assert.equal(kept.stands, true);
+  assert.notEqual(kept.state, 'confirmed');
+  assert.equal(talk.ruledOn('w').stands, false);
 });
