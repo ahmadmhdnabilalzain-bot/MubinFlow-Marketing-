@@ -7,6 +7,8 @@ import type {
 } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import type { MarketingStore } from "../ports/store";
+import type { MarketingSupportDrafter } from "./support-answer";
+import { marketingSupportPassed } from "./support-passed";
 import { marketingSupportHeld } from "./support-reask";
 
 export const marketingSupportQueue = async (env: { store: MarketingStore;
@@ -20,9 +22,11 @@ text: { en: string; ar: string }) => {
 
 /** Queues what waits, where its talk is confirmed. */
 export async function marketingSupportRelease(env: { store: MarketingStore;
-  now: () => string }, e: MarketingSupportEntry,
-prior: readonly MarketingSupportReply[]): Promise<boolean> {
-  const held = prior.find((r) => r.waits && r.message);
+  now: () => string }, draft: MarketingSupportDrafter,
+e: MarketingSupportEntry, prior: readonly MarketingSupportReply[]):
+Promise<boolean> {
+  const held = prior.filter((r) => r.waits && r.message)
+    .sort((a, b) => a.round - b.round).at(-1);
   if (!held) return true;
   const t = await env.store.get(e.client, "consult",
     marketingKeyedId("talk-support", e.client, e.id));
@@ -30,5 +34,7 @@ prior: readonly MarketingSupportReply[]): Promise<boolean> {
   if (t.record.stands === false) {
     return marketingSupportHeld(env.store, e, t.record.to, env.now());
   }
-  return marketingSupportQueue(env, e, held.message!, held.waits!);
+  const last = await marketingSupportPassed(env, draft, e, held, t.record);
+  return last !== null
+    && marketingSupportQueue(env, e, last.message!, last.waits!);
 }
