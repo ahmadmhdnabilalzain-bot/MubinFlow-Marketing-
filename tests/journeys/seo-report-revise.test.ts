@@ -33,8 +33,9 @@ import { startSearchFromChat }
 import { Trail } from "./kit";
 import { signedPaid } from "./kit";
 import {
-  confirmBrief, payAndStart, SECRET, signUp, world, type World,
+  payAndStart, SECRET, signUp, world, type World,
 } from "./world";
+import { saidYes } from "./signed-intake";
 
 const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const REPORT = "Month report. تقرير الشهر.";
@@ -87,7 +88,7 @@ async function orderAgain(w: World, client: string, start: string) {
 async function payAgain(w: World, up: { client: string;
   order: { id: string }; job: string }) {
   const { client, order, job } = up;
-  await confirmBrief(w, client, job);
+  await saidYes(w, client, order);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);

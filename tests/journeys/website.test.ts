@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-import { confirmBrief, SECRET, signUp, world } from "./world";
+import { SECRET, signUp, world } from "./world";
 
 describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
   it("runs from sign-up to the concepts, or names the missing step",
@@ -22,15 +22,13 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       const { client, order, job } = up as Required<typeof up>;
       expect(order.service).toBe("website");
       t.did("sign-up");
-      // the service chat and the brief are held by the intake agent
-      // (its recorded answers are the stand-in); the read-back and the
-      // client's confirmation gate the payment
+      // the whole list and the client's yes gate the payment
       const early = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       expect(early).toMatchObject({ ok: false,
-        code: "brief-not-confirmed" });
-      await confirmBrief(w, client, job);
-      t.did("readback-confirm");
+        code: "order-waits" });
+      await saidYes(w, client, order);
+      t.did("brief-yes");
       const asked = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       if (!asked.ok) throw new Error(asked.message);
@@ -85,6 +83,7 @@ import { SERVICE_DEFAULTS }
 import { websiteOrderPort } from "../../tools/lib/website-order-port.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { takeLockedPick } from "../../tools/lib/pick-lock.mjs";
+import { saidYes } from "./signed-intake";
 
 const paidOrder = (extra: object = {}) => ({ client: "c",
   brand: { kind: "existing" }, orderVersion: 1, orderId: "o-1",

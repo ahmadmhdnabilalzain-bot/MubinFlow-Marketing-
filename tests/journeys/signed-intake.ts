@@ -49,15 +49,16 @@ const wordsOf = (s: MarketingIntakeService, site: string) => [
     .map((f) => f.value).join(". ")}`, "Nothing else."];
 
 /** The order's form as the client answers it in the chat. */
-const FORMS: Partial<Record<MarketingIntakeService,
-  Record<string, unknown>>> = {
+// read when asked: ads-drive and this file import each other
+const formsOf = (): Partial<Record<MarketingIntakeService,
+  Record<string, unknown>>> => ({
   "organic-social": { platforms: [{ platform: "instagram",
     handle: "flourandfig" }], goal: "enquiries", package: 1,
     languages: ["en"] },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
   "paid-social": { ...FORM, tier: "start" },
-};
+});
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
@@ -78,7 +79,7 @@ function turnsOf(s: MarketingIntakeService, site: string) {
       benchmarks: [{ handle: "@flourandfig", platform: "instagram",
         like: "warm close photos" }],
       assets: { copy: false, photos: true, logo: true },
-      ...(FORMS[s] ? { orderForm: FORMS[s] } : {}),
+      ...(formsOf()[s] ? { orderForm: formsOf()[s] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
       // they have a logo (no website is paid without one)
@@ -104,7 +105,8 @@ export async function signedChat(w: World, client: string, order: string,
     forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;
   // a journey that has already talked in the chat goes on from there
-  if (!(await chat.state(ref)).ok) {
+  const held = await chat.state(ref);
+  if (!held.ok || held.record.order !== order) {
     const st = await chat.start({ client, order, service });
     if (!st.ok) throw new Error(st.message);
     for (const words of wordsOf(service, site)) {
@@ -115,9 +117,9 @@ export async function signedChat(w: World, client: string, order: string,
   }
   const yes = await chat.approve(ref);
   if (!yes.ok) {
-    const held = await chat.state(ref);
-    throw new Error(`${yes.message} ${held.ok
-      ? held.record.notice ?? "" : ""}`);
+    const after = await chat.state(ref);
+    throw new Error(`${yes.message} ${after.ok
+      ? after.record.notice ?? "" : ""}`);
   }
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(hand.message);

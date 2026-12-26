@@ -19,7 +19,6 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
@@ -178,18 +177,6 @@ export async function openAsApp(w: World, client: string) {
   const open = await w.h.openClient(client, {
     ...terms.records[0]!.record.by, role: "client-owner" });
   if (!open.ok) throw new Error(open.message);
-}
-
-/** The client's confirmation of the read-back brief. */
-export async function confirmBrief(w: World, client: string, job: string) {
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await w.h.ports.store.create(client, "document", { client,
-    jobNumber: job, envelope: { ...base, client, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
 }
 
 /** The walk every service shares after sign-up: the brief read back and
