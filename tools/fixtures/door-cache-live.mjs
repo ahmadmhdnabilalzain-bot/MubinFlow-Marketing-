@@ -4,6 +4,7 @@
 // turn from the usage lines, and cost against the estimate. Real model
 // calls: about USD 1.2 in all (one cold turn, five warm).
 //   MF_JOBS_ROOT=<scratch> node tools/fixtures/door-cache-live.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
@@ -13,7 +14,7 @@ import { readUsageRaw, withUsage, writeCap, jobDir } from "../lib/usage.mjs";
 
 const root = process.env.MF_JOBS_ROOT;
 const JOB = "INT-door-cache-live";
-const dir = path.join(root, "internal", JOB);
+const dir = jobHome(root, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 20);
 const service = "logo-and-identity", role = "account-manager";

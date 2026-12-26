@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { jobHome } from './job-home.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -41,8 +42,8 @@ export function jobNumberOf(file, id) {
   if (o.jobNumber) return o.jobNumber;
   const jobs = path.resolve(path.dirname(file), '..', '..');
   const inner = `INT-${id}`;
-  return fs.existsSync(path.join(path.dirname(file), 'internal', inner))
-    || fs.existsSync(path.join(jobs, 'internal', inner)) ? inner : id;
+  return fs.existsSync(jobHome(path.dirname(file), inner))
+    || fs.existsSync(jobHome(jobs, inner)) ? inner : id;
 }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 

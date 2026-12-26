@@ -1,6 +1,7 @@
 // The case of tools/social-receipt.test.mjs, run under tsx: the real
 // social seams make a piece with stub seats; the senior read passes it,
 // and holds it once its making call is on record with no guide.
+import { jobHome } from './job-home.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -27,7 +28,7 @@ const seams = socialSeams({ arabicGate: standInArabic, base, jobsRoot,
 const AT = '2026-12-21T08:00:00Z';
 const set = await seams.makeSet('c1', 'o-receipt', 1, AT);
 const [p] = set.pieces;
-const dir = path.join(jobsRoot, 'internal', 'INT-social-receipt');
+const dir = jobHome(jobsRoot, 'INT-social-receipt');
 fs.mkdirSync(dir, { recursive: true });
 const guided = await seams.senior('c1', 'o-receipt', p);
 fs.appendFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({

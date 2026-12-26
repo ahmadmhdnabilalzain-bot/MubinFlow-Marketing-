@@ -6,6 +6,7 @@
 // `--service` (the pool it opens first) and files its usage under
 // `--job` (default INT-strategy-statements). With no service it is
 // refused, never defaulted.
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,7 +48,7 @@ async function main(argv) {
     + 'opens the pool of its service first (4tz)');
   if (o.job) process.env.MF_USAGE_JOB = o.job;
   process.env.MF_JOBS_ROOT ??= root;
-  fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', jobOf()),
+  fs.mkdirSync(jobHome(process.env.MF_JOBS_ROOT, jobOf()),
     { recursive: true });
   const gates = await import('../packages/marketing/src/marketing/index.ts');
   fs.mkdirSync(o.out, { recursive: true });

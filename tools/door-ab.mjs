@@ -9,6 +9,7 @@
 // The briefs, the answers and the judge's notes stay in lab/private/
 // door-ab/ (git-ignored); anything pushed calls the businesses site A to D.
 // The judge runs only inside withScope("door-ab") (LEDGER 4vh).
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from "node:fs";
 import os from "node:os";
@@ -75,7 +76,7 @@ export function prepOrders(briefs, jobs) {
 }
 
 const jobsOf = (priv) => path.join(priv, "jobs");
-const dirOf = (priv, b) => path.join(jobsOf(priv), "internal", JOB, b.id);
+const dirOf = (priv, b) => path.join(jobHome(jobsOf(priv), JOB), b.id);
 
 /** One brief: both makers, then the blind judge. */
 export async function runBrief(b, o) {

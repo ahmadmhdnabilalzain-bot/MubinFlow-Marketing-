@@ -8,6 +8,7 @@
 // none (no picture or film model is called).
 //   MF_JOBS_ROOT=<scratch> node --import tsx \
 //     tools/fixtures/w-reach-pool-live.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
@@ -15,8 +16,7 @@ import { assemble } from "../lib/model-door.mjs";
 import { readUsageRaw, withUsage, writeCap } from "../lib/usage.mjs";
 
 const MODEL = "claude-sonnet-5-6";
-const dir = path.join(process.env.MF_JOBS_ROOT, "internal",
-  "INT-w-reach-pool");
+const dir = jobHome(process.env.MF_JOBS_ROOT, "INT-w-reach-pool");
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 30);
 const WEB = "Answer in at most 90 words, from your system text only: "

@@ -4,6 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // (job INT-app-art, a runaway guard only). Files go to
 // lab/w-app-visual-2/art/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/app-art.mjs [--redo]
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,8 +53,7 @@ export async function main(argv) {
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-app-visual-2/jobs');
   fs.mkdirSync(OUT, { recursive: true });
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
-    'INT-app-art');
+  const dir = jobHome(process.env.MF_JOBS_ROOT, 'INT-app-art');
   const { writeCap, withUsage } = await import(
     './lib/usage.mjs');
   writeCap(dir, 100);

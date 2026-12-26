@@ -6,6 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // packages/site-shaders/demo/art-<set>/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/effects-imagery.mjs [--set cobalt|iris]
 //     [--only n] [--redo]
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -130,8 +131,7 @@ export async function main(argv) {
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-effects-imagery/jobs');
   const usage = await import('./lib/usage.mjs');
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
-    'INT-effects-imagery');
+  const dir = jobHome(process.env.MF_JOBS_ROOT, 'INT-effects-imagery');
   usage.writeCap(dir, CAP_USD);
   const { nb3Body } = await import(
     '../packages/media-gen/src/google-current-image.ts');

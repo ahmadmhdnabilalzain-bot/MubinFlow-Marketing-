@@ -7,6 +7,7 @@
 // stop at "review held (4ts)"; (B) with the hold flipped in a test
 // config only, all five steps run and the record is whole.
 //   node tools/fixtures/gen-loop-scenario.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import { unpausedGate } from "../lib/gen-loop-gate-testkit.mjs";
 import os from "node:os";
@@ -39,7 +40,7 @@ const render = async ({ prompt, stage }) => {
 function textJob(name, config) {
   const dir = path.join(tmp, name);
   fs.mkdirSync(dir, { recursive: true });
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal", `INT-${name}`),
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, `INT-${name}`),
     100);
   const t = path.join(dir, "t.md");
   fs.writeFileSync(t, '{"message":"where is my logo zip?"}');

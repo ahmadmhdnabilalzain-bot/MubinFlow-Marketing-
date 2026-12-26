@@ -12,6 +12,7 @@
 // `--pictures` runs only the picture step again (when the key exists).
 // The pictures are real (Nano Banana 3 on fal, metered, cap USD 3);
 // the writer and seats here are scripted seams.
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -139,7 +140,7 @@ async function picturesOnly() {
 }
 
 function spent() {
-  const f = path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
+  const f = path.join(jobHome(process.env.MF_JOBS_ROOT, JOB),
     'usage.jsonl');
   if (!fs.existsSync(f)) return 0;
   return fs.readFileSync(f, 'utf8').trim().split('\n').map((l) =>

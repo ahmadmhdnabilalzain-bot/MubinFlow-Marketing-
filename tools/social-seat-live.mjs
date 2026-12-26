@@ -4,6 +4,7 @@
 // as a draft, the loop runs the draft on Sonnet and holds the review
 // (4ts). Cap USD 0.30; no picture. Prints the loop record and usage.
 //   NODE_USE_ENV_PROXY=1 node tools/social-seat-live.mjs
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,7 +15,7 @@ import { writeCap } from './lib/usage.mjs';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'soc-seat-'));
 const jobs = path.join(tmp, 'jobs');
 const JOB = 'INT-social-seat-live';
-writeCap(path.join(jobs, 'internal', JOB), 0.3);
+writeCap(jobHome(jobs, JOB), 0.3);
 const task = path.join(tmp, 'task.md');
 const out = path.join(tmp, 'draft.md');
 fs.writeFileSync(task, 'Write 1 Instagram post for Dune Bakery (a '
@@ -37,7 +38,7 @@ if (fs.existsSync(rec)) {
   console.log(`calls: ${j.calls.map((c) => `${c.step}@${c.model}`)
     .join(' ')}`);
 }
-const u = path.join(jobs, 'internal', JOB, 'usage.jsonl');
+const u = path.join(jobHome(jobs, JOB), 'usage.jsonl');
 if (fs.existsSync(u)) {
   const rows = fs.readFileSync(u, 'utf8').trim().split('\n')
     .map((l) => JSON.parse(l)).filter((x) => x.outcome === 'ok');

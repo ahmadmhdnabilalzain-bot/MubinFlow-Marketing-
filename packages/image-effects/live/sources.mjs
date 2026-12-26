@@ -3,6 +3,7 @@
 // Written to lab/w-gap-image-fx/src/*.jpg. Needs ffmpeg. No money cap
 // stops a run (LEDGER 4ys): each call is logged and the total printed.
 //   node --import tsx packages/image-effects/live/sources.mjs [--redo]
+import { jobHome } from '../../../tools/lib/job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -96,8 +97,7 @@ export async function main(argv, out = OUT) {
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-gap-image-fx/jobs');
   fs.mkdirSync(out, { recursive: true });
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
-    'INT-image-fx');
+  const dir = jobHome(process.env.MF_JOBS_ROOT, 'INT-image-fx');
   const { setCap, withUsage, gatedFetch, readUsage, spentUsd } =
     await import('../../../tools/lib/usage.mjs');
   setCap(dir, null); // a cap file left behind would still refuse

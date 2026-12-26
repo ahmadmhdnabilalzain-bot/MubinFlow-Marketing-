@@ -45,7 +45,8 @@ async function metered(env: Env, o: Metered) {
   const u = await load<Usage>("tools/lib/usage.mjs");
   const c = await load<Claude>("tools/lib/claude-ask.mjs");
   const job = o.job ?? env.MARKETING_SEARCH_JOB ?? "INT-search-orders";
-  const dir = path.join(root, "internal", job);
+  const dir = u.jobDir(root, job);
+  if (!dir) throw new Error(`${job}: no job folder under ${root}`);
   if (u.readCap(dir) === null) {
     u.writeCap(dir, Number(env[o.capEnv ?? "MARKETING_SEARCH_CAP_USD"]
       ?? "1"));

@@ -7,6 +7,7 @@
 // longer refuses it; the frames end as labelled stand-ins while the
 // review is held (4ts), and the draft renders are the spend.
 //   NODE_USE_ENV_PROXY=1 node --import tsx tools/social-people-live.mjs
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,7 +19,7 @@ import { writeBrief } from './lib/social-order-seams.mjs';
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'people-live-'));
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
 const JOB = 'INT-social-people-live', ORDER = 'o-people';
-const dir = path.join(process.env.MF_JOBS_ROOT, 'internal', JOB);
+const dir = jobHome(process.env.MF_JOBS_ROOT, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1);
 const brief = { business: 'Souq Keepsakes', sector: 'gift shop, Dubai',

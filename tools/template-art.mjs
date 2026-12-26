@@ -5,6 +5,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // with the sample business its template shows. Files go to
 // packages/page-templates/art/<id>.jpg (960 wide). Needs ffmpeg.
 //   node --import tsx tools/template-art.mjs [--id x] [--redo]
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,8 +44,7 @@ export async function main(argv) {
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-gap-templates/jobs');
   fs.mkdirSync(OUT, { recursive: true });
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
-    'INT-template-art');
+  const dir = jobHome(process.env.MF_JOBS_ROOT, 'INT-template-art');
   const u = await import('./lib/usage.mjs');
   u.writeCap(dir, 100);
   const { nb3Body } = await import(

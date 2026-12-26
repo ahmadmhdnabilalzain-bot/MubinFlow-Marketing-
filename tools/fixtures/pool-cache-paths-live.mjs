@@ -8,6 +8,7 @@
 //     <service> [--judge-from lab/private/door-ab/results.jsonl]
 // Real calls: one cold Sonnet prefix, one cold Opus prefix, four warm.
 // Writes the warm figures to org/pool-cache-live.json.
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
@@ -26,7 +27,7 @@ const MAKER = { website: "copywriter", "logo-and-identity": "logo-designer",
 const models = JSON.parse(fs.readFileSync(path.join(REPO, "org",
   "runtime.json"), "utf8")).models;
 const JOB = `INT-pool-cache-${service}`;
-const dir = path.join(root, "internal", JOB);
+const dir = jobHome(root, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 20);
 const PATHS = [

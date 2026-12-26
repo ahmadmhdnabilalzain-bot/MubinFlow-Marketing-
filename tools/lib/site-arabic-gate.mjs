@@ -1,6 +1,7 @@
 // The website copy's Arabic through the existing Arabic gate (LEDGER
 // 4qg, 4mn): the Arabic editor and a second reviewer, both Claude, with
 // the writer seat repairing. Never Gemini. The corrected lines come back.
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -9,7 +10,7 @@ import { gateShelf } from './talk-shelf.mjs';
 
 /** A held gate is kept whole, so the reason is read and not guessed. */
 function keepHeld({ jobsRoot, jobNumber }, step, record) {
-  const dir = path.join(jobsRoot, 'internal', jobNumber, 'arabic-held');
+  const dir = path.join(jobHome(jobsRoot, jobNumber), 'arabic-held');
   fs.mkdirSync(dir, { recursive: true });
   const at = String(record.date).replace(/[^0-9T]/g, '');
   writeAtomic(path.join(dir, `${step}-${at}.json`),

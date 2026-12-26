@@ -4,6 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // (job INT-card-art, a runaway guard only, no budget). Files go to
 // packages/site-shaders/demo/art/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/card-art.mjs [--only n] [--redo]
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,8 +69,7 @@ export async function main(argv) {
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-effects-beat/jobs');
   fs.mkdirSync(OUT, { recursive: true });
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
-    'INT-card-art');
+  const dir = jobHome(process.env.MF_JOBS_ROOT, 'INT-card-art');
   const { writeCap, withUsage } = await import(
     './lib/usage.mjs');
   writeCap(dir, 100);

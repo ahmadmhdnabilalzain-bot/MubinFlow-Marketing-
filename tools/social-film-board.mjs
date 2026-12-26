@@ -3,6 +3,7 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ const home = path.join(root, 'jobs', order);
 const dir = path.join(home, 'work', piece);
 const job = `INT-social-${order}`;
 process.env.MF_JOBS_ROOT ??= path.join(home, 'work', 'jobs');
-fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', job),
+fs.mkdirSync(jobHome(process.env.MF_JOBS_ROOT, job),
   { recursive: true });
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const facts = () => { const d = path.join(home, 'records', 'social-facts');

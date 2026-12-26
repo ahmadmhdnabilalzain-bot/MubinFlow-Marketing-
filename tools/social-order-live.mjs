@@ -5,6 +5,7 @@
 // Capped (USD 0.50); no picture (4tr). With the review held it stops at
 // the draft and says "review held (4ts)"; the loop record is printed.
 //   NODE_USE_ENV_PROXY=1 node --import tsx tools/social-order-live.mjs
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,7 +27,7 @@ const brief = { business: 'Dune Bakery', sector: 'bakery, Dubai',
 const say = (s = '') => console.log(s);
 const repo = path.resolve(import.meta.dirname, '..');
 
-writeCap(path.join(jobsRoot, 'internal', JOB), CAP);
+writeCap(jobHome(jobsRoot, JOB), CAP);
 writeBrief(jobsRoot, ORDER, brief, new Date().toISOString().slice(0, 10));
 const records = [];
 // the order's shared context goes first (4px): the signed brief and
@@ -59,7 +60,7 @@ if (rec) {
   say(`models: draft ${rec.draftModel}, review ${rec.reviewModel}`);
   say(`calls: ${rec.calls.map((c) => `${c.step}@${c.model}`).join(' ')}`);
 }
-const usage = path.join(jobsRoot, 'internal', JOB, 'usage.jsonl');
+const usage = path.join(jobHome(jobsRoot, JOB), 'usage.jsonl');
 const rows = fs.readFileSync(usage, 'utf8').trim().split('\n')
   .map((l) => JSON.parse(l));
 const done = rows.filter((x) => x.outcome === 'ok');

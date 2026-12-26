@@ -84,3 +84,15 @@ test('the social gate files its talk', async () => {
   assert.equal((await gate(LINES, { o: 'ord-1', id: 'p1' })).approved, false);
   ruled(filed(jobs, 'INT-3'));
 });
+
+test('a client job\'s held Arabic lies in the client\'s folder', async () => {
+  const { livePageGate } = await import('./lib/site-arabic-gate.mjs');
+  const jobs = tmp();
+  const home = path.join(jobs, 'clients', 'C-0001', 'jobs', 'C-0001-J001-x');
+  fs.mkdirSync(home, { recursive: true });
+  const gate = livePageGate({ root: standInRepo(),
+    jobNumber: 'C-0001-J001', jobsRoot: jobs, brand: 'Demo' });
+  assert.equal((await gate(LINES, 'website-copy-home')).approved, false);
+  assert.ok(fs.readdirSync(path.join(home, 'arabic-held')).length > 0);
+  assert.equal(fs.existsSync(path.join(jobs, 'internal')), false);
+});

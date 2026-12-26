@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // verdicts.json; pictures: lab/w-effects-imagery/pairs/<pair>/.
 //   node --import tsx tools/effects-imagery-judge.mjs [--effect e]
 //     [--piece key] [--runs 3] [--first-round 6]
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
@@ -89,7 +90,7 @@ export async function main(argv) {
   const { shootPiece } = await import('./lib/effects-shoot.mjs');
   const { seatModel, checkedSeat, shuffler } = await import(
     './lib/floor-run.mjs');
-  usage.writeCap(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB),
+  usage.writeCap(jobHome(process.env.MF_JOBS_ROOT, JOB),
     JUDGE_CAP_USD);
   const { text: system } = buildSystem('creative-director');
   const seat = seatModel();

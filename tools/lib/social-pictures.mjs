@@ -7,6 +7,7 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
+import { jobHome } from './job-home.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import fs from 'node:fs';
@@ -238,7 +239,7 @@ export async function pictureOrStandIn(o) {
 
 /** Where the order's job folder is, under MF_JOBS_ROOT. */
 export function jobDir(root, job) {
-  const dir = path.join(root, 'internal', job);
+  const dir = jobHome(root, job);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }

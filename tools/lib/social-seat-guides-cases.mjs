@@ -2,6 +2,7 @@
 // seat of the social order is driven through the real door with the
 // model stubbed at its boundary (the claude command line and the
 // runner's session). What is printed is what the model received.
+import { jobHome } from './job-home.mjs';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -76,7 +77,7 @@ const brief = { business: 'Qamar Test Bakery', sector: 'bakery',
     today: [{ say: 'They queue' }], cost: [{ say: 'Lost time' }],
     difference: [{ say: 'Ready by 3 pm' }] } };
 writeBrief(root, ORDER, brief, '2026-12-21');
-const jobDir = path.join(root, 'internal', JOB);
+const jobDir = jobHome(root, JOB);
 fs.mkdirSync(jobDir, { recursive: true });
 const door = (step, role, fn) => withUsage({ job: JOB, step, role,
   order: ORDER, service: 'social-content', root }, fn);

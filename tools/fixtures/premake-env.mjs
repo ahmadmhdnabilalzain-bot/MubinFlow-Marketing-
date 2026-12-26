@@ -1,12 +1,13 @@
 // A child process of tools/pre-make.test.mjs: asks the real gateway for a
 // picture with no injected gate config, and says what happened.
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gatedFetch, withUsage, writeCap } from "../lib/usage.mjs";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "penv-"));
-const dir = path.join(root, "internal", "INT-env");
+const dir = jobHome(root, "INT-env");
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1);
 let network = 0;
