@@ -26953,19 +26953,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/read-back-order.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// one client's fault never stops the next client's order"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/read-back-order.test.ts",
-    "packages/host-prod/tests/review-today-page-once.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/registry.ts",
    "rules": 1,
    "kinds": "all",
@@ -43091,19 +43078,6 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/round2-locks.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/order-read-back.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* no number that says which, they are asked: never ",
-    "guessed. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/review-today-which-page.test.ts"
    ]
   },
   {

@@ -36933,9 +36933,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1025",
+   "id": "org/talk-channels.json:1008",
    "file": "org/talk-channels.json",
-   "line": 1025,
+   "line": 1008,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36951,9 +36951,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1131",
+   "id": "org/talk-channels.json:1114",
    "file": "org/talk-channels.json",
-   "line": 1131,
+   "line": 1114,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36969,9 +36969,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1141",
+   "id": "org/talk-channels.json:1124",
    "file": "org/talk-channels.json",
-   "line": 1141,
+   "line": 1124,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
