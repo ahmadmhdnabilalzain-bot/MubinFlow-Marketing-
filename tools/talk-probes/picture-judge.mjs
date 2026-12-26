@@ -88,13 +88,14 @@ async function run(passes, t = setUp()) {
   }
 }
 
-/** The client's own photo, sent in the chat: it joins the signed intake. */
+/** The client's photo, sent by the upload road: on the signed intake. */
 function sendPhoto({ dir, file }) {
-  const ref = path.join(dir, 'shop.png');
-  fs.writeFileSync(ref, 'the client\'s own photo');
+  const photo = path.join(dir, 'shop.png');
+  fs.writeFileSync(photo, 'the shop');
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref, look: { own: true, sharp: true, shows: 'the shop' } }] }));
+    ref: photo, look: { own: true, sharp: true, privateData: false,
+      shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
     intake: { kind: 'chat', file: intake } }));
 }

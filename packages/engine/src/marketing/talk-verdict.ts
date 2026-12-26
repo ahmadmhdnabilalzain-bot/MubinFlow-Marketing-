@@ -388,7 +388,11 @@ async function keepRuled(shelf: MarketingTalkShelf,
   if (was?.ruler === undefined || was.state !== "confirmed"
     || marketingTalkDue(was) || now === was) return;
   let n = 1;
-  while (await shelf.get(`${was.id}~${n}`) !== undefined) n += 1;
+  for (let kept; (kept = await shelf.get(`${was.id}~${n}`)); n += 1) {
+    // kept by a run that stopped before the new talk was filed
+    if (kept.turns?.[0]?.at === was.turns?.[0]?.at
+      && kept.turns?.[0]?.text === was.turns?.[0]?.text) return;
+  }
   await shelf.put({ ...was, id: `${was.id}~${n}` });
 }
 
