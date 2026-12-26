@@ -124,6 +124,12 @@ const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
   ctx.models.review, t, files), task, (text) =>
   parseReview(text, ctx.pool.segments));
 
+/** The first judging of a made thing: one ask, then the clock's
+ * (first-judging.mjs). No repair is asked in the same run. */
+const judgedOnce = async (ctx, task, files) => parseReview(
+  await ask(ctx, "review", ctx.models.review, task, files),
+  ctx.pool.segments);
+
 async function reviewStep(ctx, draft, media) {
   const task = handed(ctx, "judge", `${jobWords(ctx)}\n\n--- draft ---\n${
     draft.text}`);
@@ -201,7 +207,8 @@ const makeSteps = (ctx, save) => ({
     noteRender(ctx.record, r);
     return r;
   },
-  judge: (task, files) => judged(ctx, handed(ctx, "judge", task), files),
+  judge: (task, files) => judgedOnce(ctx, handed(ctx, "judge", task),
+    files),
   mend: (plan, faults) => applied(ctx, plan, faults),
   sheet: (plan, made) => handed(ctx, "judge", sheetTask(ctx, plan, made)),
   seats: { say: (seat, step, task, files) => withUsage({ role: seat,
