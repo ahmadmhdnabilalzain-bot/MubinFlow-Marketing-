@@ -293,7 +293,8 @@ async function judge(w, order, base, deps, c) {
   }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
-  const paid = paidReview(c.dir, ART, c.doc.record);
+  const paid = paidReview(c.dir, ART, c.doc.record, [suiteRecordOf(order),
+    brandHeader(order), reviewContext(order, c.directions)]);
   const held = deps.ask || paid.had ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
   // a review already on file is never written over

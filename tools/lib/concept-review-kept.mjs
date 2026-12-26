@@ -1,6 +1,6 @@
 // The managing director's review of one version of the concept, filed by a
-// hash of what it judged: the same document is never reviewed, and paid
-// for, twice.
+// hash of what it judged and what it was told of it: the same question is
+// never paid for twice.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,12 +10,12 @@ import { keepJson, readKept } from './talks.mjs';
 const sorted = (_, v) => (v && typeof v === 'object' && !Array.isArray(v)
   ? Object.fromEntries(Object.entries(v).sort()) : v);
 
-/** `had`: the review on file for this very document, or undefined;
- * `keep(review)` files one that gave a score. */
-export function paidReview(dir, art, record) {
+/** `had`: the review on file for this very document and `told`, or
+ * undefined; `keep(review)` files one that gave a score. */
+export function paidReview(dir, art, record, told) {
   const file = path.join(dir, `${art}-reviewed.json`);
   const key = createHash('sha256').update(JSON.stringify(
-    [record.envelope.version, record.body], sorted)).digest('hex');
+    [record.envelope.version, record.body, told], sorted)).digest('hex');
   const kept = readKept(file, {});
   const had = kept.key === key && fs.existsSync(kept.review.abs)
     ? kept.review : undefined;

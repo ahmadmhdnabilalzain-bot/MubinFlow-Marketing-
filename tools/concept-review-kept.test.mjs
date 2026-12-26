@@ -4,6 +4,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { paidReview } from './lib/concept-review-kept.mjs';
 import { inOrder, session } from './lib/make-testkit.mjs';
 import { scriptedAsk } from './lib/concept-testkit.mjs';
 import { good, keptOf, make, prepare, versioned }
@@ -56,4 +59,18 @@ test('a stopped run of any order takes up its approved review: nothing '
   const again = await make(w, {}, inOrder(submit(one)), ask);
   assert.equal(again.code, 0, again.out);
   assert.deepEqual([read.length, asks.seen.length], paid);
+});
+
+test('the same document under changed direction is reviewed anew', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reviewed-'));
+  const abs = path.join(dir, 'review.md');
+  fs.writeFileSync(abs, 'Approved.');
+  const record = { envelope: { version: 1 }, body: { a: 1, b: 2 } };
+  const told = ['warm and plain', { sector: 'food' }];
+  const ask = (t, r = record) => paidReview(dir, 'concept', r, t);
+  ask(told).keep({ abs });
+  assert.equal(ask(told).had?.abs, abs);
+  const reordered = { ...record, body: { b: 2, a: 1 } };
+  assert.equal(ask(told, reordered).had?.abs, abs);
+  assert.equal(ask(['cold and formal', told[1]]).had, undefined);
 });
