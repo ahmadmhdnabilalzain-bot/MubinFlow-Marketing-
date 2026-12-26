@@ -20,6 +20,7 @@ import {
 } from "../../../packages/host-prod/src/social-form";
 import list from "../../../org/client-arabic/held-list.json";
 import { SOCIAL } from "../src/lib/platforms";
+import { signupWorld } from "../src/server/signup";
 import { CLIENT, jobWorld } from "./job-world";
 
 const FOLDER = fs.mkdtempSync(path.join(os.tmpdir(), "sform-"));
@@ -145,6 +146,21 @@ describe("the record is written once per order", () => {
 });
 
 describe("the data path, for the seat's own order", () => {
+  it("files nothing when the package cannot be put on the order",
+    async () => {
+      const world = await signupWorld();
+      const down = vi.spyOn(world, "stampPackage")
+        .mockRejectedValue(new Error("store down"));
+      const logged = vi.spyOn(console, "error")
+        .mockImplementation(() => {});
+      const r = await fileSocialForm(w.owner, social, ok);
+      expect(r).toMatchObject({ ok: false, code: "unavailable" });
+      expect(logged).toHaveBeenCalled();
+      const f = await filedForm(w.owner, social);
+      expect(f.ok && f.value).toBeUndefined();
+      down.mockRestore();
+      logged.mockRestore();
+    });
   it("files in the service's records, once, for an order of the client",
     async () => {
       const a = await fileSocialForm(w.owner, social, ok);

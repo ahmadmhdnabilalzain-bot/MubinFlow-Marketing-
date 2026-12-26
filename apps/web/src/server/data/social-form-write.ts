@@ -78,13 +78,18 @@ export async function ordersOf(seat: Seat): Promise<string[]> {
     .map((o) => o.id) : [];
 }
 
-/** Keeps the package on the order, or says why it may not. A fault
- * never undoes the form: a later submit stamps it again. */
+/** Keeps the package on the order, or says why it may not. A fault is
+ * logged and refused: no form is filed beside an unstamped order. */
 async function stamp(client: string, order: string, pkg: 1 | 2) {
   try {
     const r = await (await signupWorld()).stampPackage(client, order, pkg);
     return r.ok ? undefined : r;
-  } catch { return undefined; }
+  } catch (e) {
+    console.error("package not put on the order", client, order,
+      (e as Error).message);
+    return { code: "unavailable", message: "Your package could not be "
+      + "recorded, so your form was not saved. Please send it again." };
+  }
 }
 
 /** Files the form of one of the seat's own orders, once. Refusals
