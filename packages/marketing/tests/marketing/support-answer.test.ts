@@ -124,9 +124,14 @@ describe("seats answer entries", () => {
       const w = await world();
       const bad = await marketingAnswerSupport(w.env, async () =>
         ({ ok: false, message: "down" }));
-      expect(bad.failed).toBe(1);
+      expect(bad.deferred).toBe(1);
       expect((await out(w)).some((m) => m.reason === "support-reply"))
         .toBe(false);
+      // not at every pass: at the clock's next time, ten minutes on
+      expect((await marketingAnswerSupport(w.env, settles)).answered)
+        .toBe(0);
+      const at = Date.parse(w.env.now()) + 11 * 60_000;
+      w.env.now = () => new Date(at).toISOString();
       const good = await marketingAnswerSupport(w.env, settles);
       expect(good.answered).toBe(1);
     });

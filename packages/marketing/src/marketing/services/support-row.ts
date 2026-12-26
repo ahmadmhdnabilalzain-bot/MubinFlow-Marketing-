@@ -8,9 +8,6 @@ import { marketingTalkWakeSlot } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSupportRead } from "./support-words";
 
-/** Askings of a row, in all: then it rests with its one row. */
-const ASKS = 3;
-
 /** A row only a declared answer moves. */
 export const marketingReplyRow = (a: MarketingAlarm) =>
   a.draft !== undefined || a.waits === true;
@@ -58,9 +55,10 @@ export const marketingAskKey = (base: string, n: number) =>
 
 /** Whether `key` is a step of the alarm whose step key is `base`. */
 export const marketingKeyOf = (base: string, key: string | undefined) =>
-  key?.replace(/-ask\d$/, "") === base;
+  key?.replace(/-ask\d+$/, "") === base;
 
-/** Which asking of the row is due at `now`: 1 to 3, or none. */
+/** Which asking of the row is due at `now`, or none: 0, 10 and 60
+ * minutes, six hours, then every six, without end. */
 export async function marketingAskDue(ops: MarketingStoreOps,
   client: string, base: string, now: string): Promise<number | null> {
   const tasks = await ops.list(client, "task",
@@ -71,7 +69,6 @@ export async function marketingAskDue(ops: MarketingStoreOps,
   if (!runs.ok) return null;
   const asked = new Set(runs.records.map((x) => x.record.task)).size;
   if (asked === 0) return 1;
-  if (asked >= ASKS) return null;
   const at = runs.records.map((x) => x.record.startedAt).sort();
   const slot = marketingTalkWakeSlot(at[0]!,
     asked > 1 ? at.at(-1) : undefined);

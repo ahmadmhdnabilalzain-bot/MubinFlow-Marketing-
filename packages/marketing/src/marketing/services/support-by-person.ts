@@ -79,6 +79,9 @@ export async function marketingSupportByPerson(env: Env,
   const told = await env.store.get(e.client, "owner-answer", `oa-${e.id}`);
   if (told.ok) return how.closed(env, e.client, t.id);
   if (told.code !== "not-found") return false;
+  // the writer's turn: the clock asks it, unless a person answers himself
+  if (t.state === "open" && said.reply?.do !== "own-reply"
+    && !asksChange(t, said)) return true;
   if (asksChange(t, said)) {
     // open again: the next pass puts the words to the writer
     const open = await env.store.replace(e.client, "consult",

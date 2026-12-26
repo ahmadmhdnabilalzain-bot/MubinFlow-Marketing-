@@ -100,6 +100,30 @@ async function held(en = DRAFT, ar = "تمت الموافقة على الاست�
     at: (m: number) => { minute = m; } };
 }
 
+/** An entry whose seat is still to draft. */
+async function silentSeat() {
+  const r = await m2aRig(), store = r.ports.store;
+  let minute = 0;
+  const now = () => new Date(T0 + minute * 60_000).toISOString();
+  const env = { limit: tryCounter(), store, now, fallbackClient: CLIENT };
+  const f = await marketingFileSupport(env, { client: CLIENT,
+    topic: "delivery", visitor: "v-1", lang: "en",
+    email: "v@placeholder.example", message: "Where is my refund?" });
+  if (!f.ok) throw new Error(f.message);
+  const open = async () => {
+    const a = await store.list(CLIENT, "alarm",
+      (y) => y.kind === "talk-held" && y.closedAt === undefined);
+    return a.ok ? a.records : [];
+  };
+  const sent = async () => {
+    const channel = marketingMemoryChannel();
+    await marketingSendQueued(env as never, CLIENT, channel,
+      async () => null);
+    return channel.sent.filter((m) => m.reason === "support-reply");
+  };
+  return { r, env, open, sent, at: (m: number) => { minute = m; } };
+}
+
 describe("the task of a held reply's row", () => {
   it("shows the draft whole, its print and the four answers", async () => {
     const x = await held();
@@ -123,16 +147,16 @@ describe("the task of a held reply's row", () => {
     expect(await x.sent()).toEqual([]);
   });
 
-  it("is asked three times in ten hours at most, on one row", async () => {
+  it("is asked at its slots without end, on one row", async () => {
     const x = await held();
     const [row] = await x.open();
-    let runs = 0;
-    for (let m = 0; m <= 600; m += 5) {
+    const runs: number[] = [];
+    for (let m = 0; m <= 30 * 60; m += 5) {
       x.at(m);
       await x.tick();
-      if ((await x.due()).length && await x.ran()) runs += 1;
+      if ((await x.due()).length && await x.ran()) runs.push(m);
     }
-    expect(runs).toBe(3);
+    expect(runs).toEqual([0, 10, 60, 360, 720, 1080, 1440, 1800]);
     expect(await x.open()).toEqual([row]);
   });
 
@@ -181,4 +205,30 @@ describe("the task of a held reply's row", () => {
     expect(got.ok, got.message).toBe(true);
     expect(await x.sent()).toEqual([`It is in your account. ${m.en}`]);
   });
+});
+
+describe("a support seat that gives nothing usable", () => {
+  it.each([["a failed call", { ok: false as const, message: "down" }],
+    ["no words", { ok: true as const, settled: true, en: "", ar: "" }],
+    ["marks alone", { ok: true as const, settled: true, en: "...",
+      ar: "..." }]])("%s: asked on the clock, one row, no reply",
+    async (_n, got) => {
+      const { r, env, open, sent, at } = await silentSeat();
+      let asks = 0;
+      const minutes: number[] = [];
+      for (let m = 0; m <= 30 * 60; m += 5) {
+        at(m);
+        const from = asks;
+        await marketingAnswerSupport(env, async () => {
+          asks += 1;
+          return got;
+        });
+        if (asks > from) minutes.push(m);
+      }
+      expect(minutes).toEqual([0, 10, 60, 360, 720, 1080, 1440, 1800]);
+      expect(asks).toBe(8);
+      expect(await open()).toHaveLength(1);
+      expect(await sent()).toEqual([]);
+      expect(r).toBeDefined();
+    });
 });

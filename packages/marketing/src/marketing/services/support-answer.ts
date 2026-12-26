@@ -28,6 +28,10 @@ import {
   marketingSupportHeld, marketingSupportReask,
 } from "./support-reask";
 import {
+  marketingSupportHeard as heard, marketingSupportSilent as silent,
+  marketingSupportTold as told,
+} from "./support-silent";
+import {
   marketingSupportQueue as queue, marketingSupportRelease as release,
 } from "./support-release";
 import { marketingSupportRewrite } from "./support-old";
@@ -95,9 +99,12 @@ export async function marketingAnswerSupport(env: Env,
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
         .map((r) => r.until ?? "").sort().at(-1);
-      if (waits && waits > env.now()) continue;
+      // the account manager's words on its row do not wait for the clock
+      const note = await told(env.store, e, prior,
+        Math.max(1, ...prior.map((r) => r.round)));
+      if (note === undefined && waits && waits > env.now()) continue;
       left -= 1;
-      await settle(env, draft, e, prior, out);
+      await settle(env, draft, e, prior, out, note);
     }
   }
   return out;
@@ -108,23 +115,32 @@ export async function marketingAnswerSupport(env: Env,
  * passed it, which confirms. */
 async function settle(env: Env, draft: MarketingSupportDrafter,
   e: MarketingSupportEntry, prior: MarketingSupportReply[],
-  out: MarketingSupportPass) {
-  const deferrals = prior.filter((r) => r.outcome === "deferred").length;
-  let round = prior.length - deferrals + 1;
+  out: MarketingSupportPass, note?: string) {
+  const waited = prior.filter((r) => r.outcome === "deferred");
+  const deferrals = waited.filter((r) => r.id.includes("/c")).length;
+  let round = prior.length - waited.length + 1;
   let seat: string | null = round === 1 ? e.seat : e.escalatesTo;
   while (seat !== null && round <= 2) {
     const last = round === 2 || e.escalatesTo === null;
     const d = await asked(draft, { seat, round, matter: e.matter,
       topic: e.topic, lang: e.lang, email: e.email, order: e.order,
       message: e.message, ...(round > 1 ? { from: e.seat } : {}),
-      ...(last ? { final: true } : {}) });
+      ...(last ? { final: true } : {}),
+      ...(note === undefined ? {} : { note }) });
     if (!d.ok && d.code === "over-cap" && deferrals < MAX_DEFERRALS) {
       return defer(env, e, seat, round, deferrals, out);
     }
-    if (!d.ok && d.code !== "over-cap") { out.failed += 1; return; }
-    const settled = d.ok && said(d) && d.settled;
+    // failed or empty: one counted ask, and the clock holds the next
+    if (d.ok ? !said(d) : d.code !== "over-cap") {
+      const why = d.ok ? "no words" : d.message;
+      if (!await silent(env, e, seat, round, prior, why)) out.failed += 1;
+      else out.deferred += 1;
+      return;
+    }
+    if (!await heard(env, e)) { out.failed += 1; return; }
+    const settled = d.ok && d.settled;
     if (!settled && last) {
-      return toOwner(env, e, seat, round, d.ok && said(d) ? d : null, out);
+      return toOwner(env, e, seat, round, d.ok ? d : null, out);
     }
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }

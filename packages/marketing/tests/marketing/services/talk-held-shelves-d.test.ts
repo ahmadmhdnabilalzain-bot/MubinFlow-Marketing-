@@ -13,6 +13,7 @@ import { tryCounter } from "../try-counter-kit";
 
 const AT = "2026-12-20T09:00:00.000Z", C = "operator-own";
 const WORDS = "The agent is back on; ask it again.";
+const LATER = "2026-12-20T10:01:00.000Z";
 type Store = ReturnType<typeof marketingMemoryStore>;
 const alarms = async (s: Store) => {
   const l = await s.list(C, "alarm", () => true);
@@ -22,8 +23,8 @@ const talks = async (s: Store) => {
   const l = await s.list(C, "consult", () => true);
   return l.ok ? l.records.map((x) => x.record) : [];
 };
-const answer = (s: Store, subject: string) => marketingAnswerAlarm(s, C,
-  "talk-held", subject, AT, "account-manager",
+const answer = (s: Store, subject: string, at = AT) =>
+  marketingAnswerAlarm(s, C, "talk-held", subject, at, "account-manager",
   { kind: "action", words: WORDS });
 
 describe("an id no shelf knows", () => {
@@ -67,6 +68,8 @@ async function support() {
   const env = { limit: tryCounter(), store: s, fallbackClient: C,
     now: () => AT };
   await s.create(C, "client-number", { client: C, n: 1, owner: C, at: AT });
+  let minute = 0;
+  env.now = () => new Date(Date.parse(AT) + minute * 60_000).toISOString();
   await marketingFileSupport(env, { client: null, topic: "delivery",
     visitor: "v-1", email: "visitor@placeholder.example",
     message: "Where is my file?", lang: "en" });
@@ -79,7 +82,9 @@ async function support() {
       settled: false };
   };
   const pass = () => marketingAnswerSupport(env, draft);
-  await pass();
+  // the three asks on the clock, after which the account manager is told
+  for (minute of [0, 10, 60]) await pass();
+  minute = 61;
   const before = asked.length;
   return { s, pass, asked: () => asked.slice(before),
     speak: () => { speaks = true; } };
@@ -91,8 +96,8 @@ describe("a held support talk", () => {
     const w = await support();
     await w.pass();
     expect(w.asked()).toEqual([]);
-    expect((await answer(w.s, (await alarms(w.s))[0]!.subject)).ok)
-      .toBe(true);
+    expect((await answer(w.s, (await alarms(w.s))[0]!.subject,
+      LATER)).ok).toBe(true);
     w.speak();
     await w.pass();
     await w.pass();
@@ -108,10 +113,11 @@ describe("a held support talk", () => {
   it("is held with a new alarm when the seat again drafts nothing",
     async () => {
       const w = await support();
-      await answer(w.s, (await alarms(w.s))[0]!.subject);
+      await answer(w.s, (await alarms(w.s))[0]!.subject, LATER);
       await w.pass();
       await w.pass();
-      expect(w.asked()).toHaveLength(3);
+      // the words ask it once; the silence is told again on a new row
+      expect(w.asked()).toHaveLength(1);
       expect(await alarms(w.s)).toHaveLength(2);
     });
 });
