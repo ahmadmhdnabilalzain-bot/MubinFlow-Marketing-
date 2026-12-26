@@ -2,6 +2,9 @@
 // nothing is woken by the clock like on every checked() channel, and the
 // wake remakes nothing (LEDGER 5dp).
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
 import { actOn } from './lib/approval-talks.mjs';
@@ -88,7 +91,11 @@ test('review loop: the reviewer silent on the ruled draft', async (t) => {
   const seat = { say: '', ruled: false, mends: 0, asks: 0 };
   const record = { talks: [], adjustments: [] };
   let saved = 'draft';
+  // the job's folder, where the loop's held rows lie
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'silent-loop-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const ctx = { job: { id: 'j1', kind: 'website' }, record,
+    ports: { folder: { dir: root } },
     models: { review: 'r', draft: 'd' },
     cfg: { talk: { reviewers: ['creative-director'],
       makers: { website: 'web-developer' } } } };
