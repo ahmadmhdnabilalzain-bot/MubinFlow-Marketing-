@@ -6,7 +6,7 @@ import type {
   MarketingEscalateInput, MarketingPlatformReadInput,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
-import { marketingTalkOpen } from "@payroll/engine/marketing";
+import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
 import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -225,6 +225,19 @@ export async function marketingBriefFieldIn(env: MarketingToolEnv,
   return hit?.field ?? null;
 }
 
+/** The id the matter is under now: the first of its line whose talk has
+ * not ended. An ended talk is kept, never taken for a new escalation. */
+async function matterKey(env: MarketingToolEnv, matter: string[]) {
+  const { run, ports } = env;
+  for (let n = 1; ; n += 1) {
+    const key = marketingKeyedId("escalation", run.client, ...matter,
+      ...(n === 1 ? [] : [String(n)]));
+    const t = await ports.store.get(run.client, "consult", key);
+    if (!t.ok || t.record.state !== "confirmed"
+      || marketingTalkDue(t.record)) return key;
+  }
+}
+
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
@@ -249,9 +262,8 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
       + '"figures not read: no source connected", add the open item, and '
       + "go on with the document");
   }
-  const key = marketingKeyedId("escalation", env.run.client,
-    env.run.task.id, String(i.to), i.reason,
-    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
+  const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
+    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
   return i.to === "person" ? toPerson(env, i, key)
     : toAgent(env, i, key);
 }
