@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { conceptImage, conceptsOf, moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
@@ -18,7 +18,8 @@ beforeAll(async () => {
 afterAll(async () => { await w?.kit.close(); });
 
 const AT = "2026-12-05T09:00:00Z";
-const say = { concept: "idea-3", comments: "The light" };
+const say = { concept: "idea-3", comments: "The light",
+  print: shownPrint("idea-3") };
 
 async function talk(id: string, more: object) {
   const t = { ...marketingTalkOpen({ id, client: CLIENT, n: 1,

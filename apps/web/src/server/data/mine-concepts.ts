@@ -5,6 +5,8 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
+import { fileMatter } from "@payroll/marketing-worker-service";
+import { serviceRecords } from "../social-view-node";
 import { releaseTool } from "../release-load";
 import { conceptsWait } from "../talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
@@ -120,9 +122,10 @@ export async function conceptsOf(seat: Seat, client: string,
   // the concept the client picked stays theirs to see, as that file
   const moved = paid && p !== null && !await pickedStands(k.value, client,
     p, shown.rows, finishing);
-  const show = !paid || waiting ? [] : (!finishing ? shown.rows
+  const may = !paid || waiting ? [] : (!finishing ? shown.rows
     : shown.rows.filter((r) => r.concept === p?.pick))
     .filter((r) => !moved || r.concept !== p?.pick);
+  const show = await readable(k.value, client, job, may);
   return yes({ order, job, finishing,
     ...(moved ? { checking: true as const } : {}), cards: shown.cards === true,
     pick: paid && p ? { concept: p.pick,
@@ -132,10 +135,9 @@ export async function conceptsOf(seat: Seat, client: string,
   more: !paid || p || finishing ? "unavailable"
     : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
-  concepts: await Promise.all(show.map(async (r) => ({ id: r.concept,
-    ...await printed(k.value, client, r.image),
+  concepts: show.map((r) => ({ id: r.concept, print: r.print,
     headline: splitHeadline(r.headline),
-    image: `/client/job/${job}/concepts/image/${r.concept}` }))) });
+    image: `/client/job/${job}/concepts/image/${r.concept}` })) });
 }
 
 /** The bytes of one passed preview, for the signed-in client only. */
@@ -172,11 +174,29 @@ async function printOf(kit: import("../kit").HostKit, client: string,
     : undefined;
 }
 
-const printed = async (kit: import("../kit").HostKit, client: string,
-  ref: string | undefined) => {
-  const print = await printOf(kit, client, ref);
-  return print ? { print } : {};
-};
+/** The previews that can be read, each with its print. One that cannot
+ * is not offered, and a person is told. */
+async function readable(kit: import("../kit").HostKit, client: string,
+  job: string, rows: Preview[]) {
+  const out: (Preview & { print: string })[] = [];
+  for (const r of rows) {
+    const print = await printOf(kit, client, r.image);
+    if (print) out.push({ ...r, print });
+    else await unprinted(client, job, r.concept, `the preview of `
+      + `${r.concept} cannot be read, so it is not offered`);
+  }
+  return out;
+}
+
+async function unprinted(client: string, job: string, concept: string,
+  why: string) {
+  const records = serviceRecords();
+  if (!records) return;
+  await fileMatter({ records } as never,
+    `${client}/concept-print/${job}/${concept}`, { client, order: "-",
+      kind: "concept-print", at: new Date().toISOString(),
+      reasons: [why] });
+}
 
 /** Whether the picked concept's picture is the file that was picked. A
  * pick with no print cannot be told, so it waits while a talk is open. */
@@ -231,11 +251,15 @@ export async function pickConcept(seat: Seat, client: string,
   const print = await printOf(g.value.kit, client,
     set.rows.find((r) => r.concept === i.concept)?.image);
   // the yes covers the picture the page showed, and no other
-  if (i.print !== undefined && i.print !== (print ?? "")) {
+  if (!print || !i.print) {
+    await unprinted(client, job, i.concept, `a pick of ${i.concept} came `
+      + "without the print of its picture: it is held");
+  }
+  if (!print || i.print !== print) {
     return no("changed", "a new version is being checked");
   }
   const rec = { ...pickRecord(held?.record ?? null, { client, job, at,
-    seat, shown, i }), ...(print ? { print } : {}) };
+    seat, shown, i }), print };
   if (held) {
     const bad2 = changeProblem(held.record, i.concept, at);
     if (bad2) return bad2.code === "same" ? yes(true as const)

@@ -28,6 +28,8 @@ import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
 import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
@@ -122,8 +124,15 @@ export async function runBound(step, ctx) {
     return fillCardPictures(file);
   }
   // the build takes the picture the client picked, never a newer one
-  const lost = step === 'website-build' ? pickedFaults(order) : [];
-  if (lost.length > 0) return fail('not-connected', lost.join('; '));
+  if (step === 'website-build') {
+    const unnoted = !order.picks?.at(-1)?.print;
+    const lost = pickedFaults(order, file);
+    if (lost.length > 0) return fail('not-connected', lost.join('; '));
+    if (unnoted && order.picks?.at(-1)?.print) {
+      writeAtomic(file, `${JSON.stringify(keepOrderFile(file, order),
+        null, 2)}\n`);
+    }
+  }
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);
   if (held) return held;

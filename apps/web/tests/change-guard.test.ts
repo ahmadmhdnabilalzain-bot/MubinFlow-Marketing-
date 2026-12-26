@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { jobAct } from "../src/server/data/mine-job";
 import { classifyChange } from "../src/lib/change-rules";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 import { pickConcept } from "../src/server/data/mine-concepts";
 
 // LEDGER 4rk, 4rl: what a request for a change is, before it costs a
@@ -45,7 +45,8 @@ describe("the guard on a change request", () => {
   it("refuses a change of concept as locked the moment it is picked",
     async () => {
       const p = await pickConcept(w.owner, CLIENT, w.orderId,
-        { concept: "idea-2", comments: "" });
+        { concept: "idea-2", comments: "",
+  print: shownPrint("idea-2") });
       expect(p.ok).toBe(true);
       for (const act of ["askChange", "adjustSay"] as const) {
         const r = await ask(act, "Change the concept please");

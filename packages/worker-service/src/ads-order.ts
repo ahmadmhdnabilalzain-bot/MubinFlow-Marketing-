@@ -32,7 +32,7 @@ import {
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 import { acts, rewrite } from "./ads-order-acts";
-import { build, renew } from "./ads-order-build";
+import { build, renew, staleStill } from "./ads-order-build";
 import { link, plan, StrangerAccount, type AdsGo }
   from "./ads-order-plan";
 
@@ -236,6 +236,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   }
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
+  await staleStill(r);
   const began = s.step;
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
   let waiting: AdsStep | "" = "", shut = false;

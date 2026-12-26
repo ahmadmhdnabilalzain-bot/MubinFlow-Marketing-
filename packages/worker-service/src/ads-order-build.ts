@@ -4,12 +4,13 @@ import { createHash } from "node:crypto";
 import { mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import {
-  addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRun,
+  addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRetired,
+  type AdsRun,
 } from "./ads-core";
 import { printOf } from "./ads-mark";
 import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
-import { switchBuilt, want } from "./ads-switch";
+import { settle, switchBuilt, want } from "./ads-switch";
 import type { AdsGo } from "./ads-order-plan";
 
 /** Every platform's campaign is built paused; a platform with no writer
@@ -106,20 +107,45 @@ async function clearBuild(r: AdsRun, x: AdsPlatform) {
  * person to remove (nothing on a platform is deleted here), and the next
  * one is made as a new campaign. No id: the run died before it had one. */
 async function stale(r: AdsRun, x: AdsPlatform, id?: string) {
-  if (id !== undefined) {
-    (r.s.retired ??= []).push({ platform: x, campaignId: id,
-      plan: r.s.plan!.id, replacedBy: r.s.plan!.id, at: r.at });
-    await retire(r, id);
-  }
   const n = (r.s.remakes ??= {})[x] = (r.s.remakes[x] ?? 0) + 1;
   delete r.s.built[x];
   delete r.s.building?.[x];
-  await fileMatter(r.e, `${r.client}/${r.order}/ads-stale/${x}/${n}`, {
+  if (id === undefined) {
+    return staleRow(r, x, n, `A paused ${x} campaign of order ${r.order} `
+      + "may have been made that holds an earlier picture or film. It is "
+      + "never started. Remove it in the ad account.");
+  }
+  const old = { platform: x, campaignId: id, plan: r.s.plan!.id,
+    replacedBy: r.s.plan!.id, at: r.at, stale: n };
+  (r.s.retired ??= []).push(old);
+  await retire(r, id);
+  await seenStale(r, old);
+}
+
+const staleRow = (r: AdsRun, x: AdsPlatform, n: number, why: string) =>
+  fileMatter(r.e, `${r.client}/${r.order}/ads-stale/${x}/${n}`, {
     client: r.client, order: r.order, kind: "ads-held", at: r.at,
-    reasons: [(id !== undefined ? `The paused ${x} campaign ${id} `
-      : `A paused ${x} campaign of order ${r.order} may have been made `
-        + "that ") + "holds an earlier picture or film. It is never "
-      + "started. Remove it in the ad account."] });
+    reasons: [why] });
+
+/** Asks for the pause and reads the platform's own state into the row. */
+async function seenStale(r: AdsRun, old: AdsRetired) {
+  await settle(r.e, r.p, r.client, r.order, old.campaignId, r.at);
+  const seen = await r.p.run.status?.(r.client, r.order, old.platform,
+    old.campaignId).catch(() => "unknown" as const) ?? "unknown";
+  if (seen === "paused" || seen === "ended") old.off = true;
+  await staleRow(r, old.platform, old.stale!, `The ${old.platform} `
+    + `campaign ${old.campaignId} holds an earlier picture or film. It is `
+    + `never started. ${old.off ? "It is paused at the platform."
+      : seen === "live" ? "It is still RUNNING: its pause is asked for."
+        : "Its state cannot be read: check that it is paused."} Remove it `
+    + "in the ad account.");
+}
+
+/** Each such campaign not yet seen off is asked about again. */
+export async function staleStill(r: AdsRun) {
+  for (const old of r.s.retired ?? []) {
+    if (old.stale !== undefined && !old.off) await seenStale(r, old);
+  }
 }
 
 export const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,

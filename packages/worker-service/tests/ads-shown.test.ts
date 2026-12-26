@@ -124,3 +124,24 @@ describe("a campaign built with other bytes", () => {
     expect(starts(r)).toEqual([]);
   });
 });
+
+describe("the row of a retired campaign", () => {
+  it.each([["paused", false, "It is paused at the platform"],
+    ["running", true, "It is still RUNNING: its pause is asked for"]])(
+    "says it is %s", async (_n, stuck, said) => {
+      const r = await shown({ writes: ["meta"] });
+      await approved(r, 1);
+      let seen: "live" | "paused" = "live";
+      r.ports.run.status = async () => seen;
+      r.ports.run.pause = async () => { if (!stuck) seen = "paused"; };
+      r.st.bytes = "b";
+      await r.tick(at(2));
+      await r.yes("cr-meta");
+      await r.tick(at(3));
+      expect((await stale(r))[0]).toContain(said);
+      if (!stuck) return;
+      seen = "paused";
+      await r.tick(at(4));
+      expect((await stale(r))[0]).toContain("It is paused at the platform");
+    });
+});

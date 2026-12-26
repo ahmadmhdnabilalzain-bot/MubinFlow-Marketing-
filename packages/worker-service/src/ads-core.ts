@@ -47,7 +47,10 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   told?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
-  plan: string; replacedBy: string; at: string };
+  plan: string; replacedBy: string; at: string;
+  /** Made with other bytes: its row's number, and whether the platform
+   * has said it is off. */
+  stale?: number; off?: true };
 
 export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
