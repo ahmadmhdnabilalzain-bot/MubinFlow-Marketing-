@@ -17,14 +17,17 @@ export const approvedStill = (c: AdsState["creatives"][string]): boolean =>
   || c.approvedMark === adMark(c.creative, c.rounds);
 
 /** An ad no longer what was approved waits for the client again. */
-export function dropMoved(s: AdsState, at: string) {
+export function dropMoved(s: AdsState, at: string): string[] {
+  const moved: string[] = [];
   for (const c of Object.values(s.creatives)) {
     if (approvedStill(c)) continue;
+    moved.push(c.creative.id);
     Object.assign(c, { status: "shown", shownAt: at });
     delete c.how;
     delete c.told;
     delete c.approvedMark;
   }
+  return moved;
 }
 
 /** A change is asked for and not yet taken up, or is being written. */

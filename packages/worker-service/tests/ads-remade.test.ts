@@ -24,5 +24,26 @@ describe("an ad remade after its approval", () => {
     expect(after.creatives["cr-meta"].status).toBe("shown");
     expect(r.log.filter((l) => l.startsWith("build:")
       || l.startsWith("start:"))).toEqual([]);
+    expect((await r.records.list<{ kind: string }>("senior-queue"))
+      .map((x) => x.value.kind)).toContain("ads-held");
+  });
+
+  it("starts no paid campaign once everything was approved", async () => {
+    const r = rig();
+    await r.pay();
+    r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(START);
+    r.act({ kind: "approve-creative", creative: "cr-meta" });
+    r.act({ kind: "approve-creative", creative: "cr-tiktok" });
+    await r.tick(at(1));
+    const key = `${C}/${ORDER}`;
+    const s: any = await r.records.get("ads-order", key);
+    r.act({ kind: "approve-money", plan: s.plan.id,
+      totalAed: s.plan.totalAed, at: at(2) });
+    s.creatives["cr-meta"].creative.text = { en: "New unseen words",
+      ar: "" };
+    await r.records.put("ads-order", key, s);
+    await r.tick(at(3));
+    expect(r.log.filter((l) => l.startsWith("start:"))).toEqual([]);
   });
 });

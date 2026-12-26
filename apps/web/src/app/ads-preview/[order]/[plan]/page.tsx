@@ -49,6 +49,8 @@ export default async function AdsPreview({ params, searchParams }: {
     && !c.changing);
   return <div className="rise mx-auto grid max-w-2xl gap-4">
     {v.finishing ? <Finishing /> : null}
+    {v.creatives.some((c) => c.moved)
+      ? <Finishing line="checkingNew" /> : null}
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
