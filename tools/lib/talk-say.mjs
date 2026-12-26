@@ -88,9 +88,9 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
 
 /** What one piece of work's talk keeps in a file, written after every
  * move, so a run that fails is taken up where it stopped. */
-export function heldFile(file) {
+export function heldFile(file, job) {
   const held = readKept(file, {});
   held.save = () => keepJson(file, held);
-  atHome(held.talks ??= [], { file });
+  atHome(held.talks ??= [], { file, job });
   return held;
 }

@@ -56,8 +56,9 @@ function withReason(dir, matter, order, row, talks, reason) {
 }
 
 /** The row a held work ends on. A held talk has the door's row and no
- * second one, told why; a hold for another reason files its own, once a
- * matter. */
+ * second one, told why; a hold for another reason files its own, one a
+ * matter. Where what is true has changed, the row says it now, keeps what
+ * it said before in `history` and takes a new time: news to the alarm. */
 export function tellHeld(dir, matter, why, order,
   seat = 'quality-reviewer', talks) {
   const door = doorRow(dir, matter, order);
@@ -65,10 +66,13 @@ export function tellHeld(dir, matter, why, order,
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);
-  if (had) return had;
-  const row = heldRow({ order, matter, seat, why,
+  const now = heldRow({ order, matter, seat, why,
     at: new Date().toISOString() });
+  if (had && had.why === now.why && had.seat === seat) return had;
+  const row = had ? { ...had, ...now, history: [...had.history ?? [],
+    { why: had.why, at: had.at }] } : now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rows, row], null, 1)}\n`);
+  const all = had ? rows.map((r) => (r === had ? row : r)) : [...rows, row];
+  fs.writeFileSync(file, `${JSON.stringify(all, null, 1)}\n`);
   return row;
 }
