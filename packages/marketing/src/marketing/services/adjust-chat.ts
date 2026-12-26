@@ -5,6 +5,8 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingDeclaredFile } from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -49,7 +51,8 @@ export type MarketingAdjustAgentTurn = { say: string;
   points?: { target: string; change: string; kind?: string | undefined }[]
   | undefined; confirmed?: boolean | undefined;
   /** The client dropped the pending request. */
-  withdrawn?: boolean | undefined };
+  withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type MarketingAdjustAgent =
   (i: MarketingAdjustAgentInput) => Promise<MarketingAdjustAgentTurn>;
 
@@ -190,6 +193,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       const j = judge(t, st.pending?.request,
         d.delivered ?? MARKETING_WEBSITE_PARTS, left);
       if (typeof j === "string") { notice = j; continue; }
+      await marketingDeclaredFile({ store }, st.client,
+        `adjust-chat/${st.jobNumber}`, at, t.consent);
       return conclude(st, version, t, j, by, at);
     }
     const held: MarketingAdjustChat = { ...st,

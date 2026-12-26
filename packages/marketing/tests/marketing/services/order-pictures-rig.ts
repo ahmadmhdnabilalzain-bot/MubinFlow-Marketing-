@@ -4,7 +4,8 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  marketingConsentAsk, marketingFlagger, marketingScriptedClassifier,
+  marketingConsentAsk, marketingDeclaredFile, marketingFlagger,
+  marketingScriptedClassifier,
   marketingTaskId,
   marketingTodoOf, marketingToolHost,
 } from "../../../src/marketing";
@@ -69,8 +70,16 @@ export async function rig(agent = "client-onboarding", more: object = {}) {
         startedAt: turns[0]!.at } as never);
     if (!c.ok) throw new Error(c.message);
   };
-  /** The client writes, unasked. */
-  const said = (text: string) => lines({ from: "client", text });
+  /** The client writes; `says` is what the answering agent declares of
+   * it, nothing when left out. */
+  const said = async (text: string, says?: "yes" | "no" | "unclear",
+    picture = "*", chat = "intake-chat/website") => {
+    await lines({ from: "client", text });
+    if (says) {
+      await marketingDeclaredFile(r.ports, CLIENT, chat,
+        new Date(clock).toISOString(), [{ picture, says }]);
+    }
+  };
   /** We write; nothing is asked. */
   const wrote = (text: string) => lines({ from: "agent", text });
   /** Our question about one thing goes out and is filed. */
@@ -78,10 +87,13 @@ export async function rig(agent = "client-onboarding", more: object = {}) {
     subject: string, words = ASK) => {
     await wrote(words);
     const id = await marketingConsentAsk(r.ports.store, { client: CLIENT,
-      kind, subject, words, at: new Date(clock).toISOString() });
+      kind, subject, words, at: new Date(clock).toISOString(),
+      chat: "intake-chat/website" });
     if (!id) throw new Error("not filed");
     return id;
   };
+  /** The next moment after all that was written. */
+  const stamp = () => new Date(clock += 1000).toISOString();
   const filed = async () => {
     const l = await r.ports.store.list(CLIENT, "web-material");
     return l.ok ? l.records.map((x) => x.record) : [];
@@ -92,5 +104,5 @@ export async function rig(agent = "client-onboarding", more: object = {}) {
     if (!p.ok) throw new Error(p.message);
     return p.ref;
   };
-  return { r, call, said, wrote, asked, filed, upload };
+  return { r, call, said, wrote, asked, filed, upload, lines, stamp };
 }

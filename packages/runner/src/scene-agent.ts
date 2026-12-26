@@ -3,6 +3,8 @@
 // back, and records nothing itself. The host's gates are in
 // `marketingSceneChat`: a key outside the levers, a value outside its
 // range and an unconfirmed request are refused in the code.
+import { MarketingDeclared } from "@payroll/contract";
+import { consentProp } from "./consent-prop";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {
@@ -26,10 +28,12 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
   + "true only when the client's last message clearly agrees to the "
   + "pending request, `withdrawn` when they drop it. Call it once.",
 inputSchema: { type: "object", required: ["say"], properties: { say: str,
+  consent: consentProp,
   kind: { enum: ["scene", "fact", "outside"] },
   changes: { type: "object" }, fact: str,
   confirmed: { type: "boolean" }, withdrawn: { type: "boolean" } } } };
 const Turn = z.object({ say: z.string().min(1),
+  consent: MarketingDeclared.optional(),
   kind: z.enum(["scene", "fact", "outside"]).optional(),
   changes: z.record(z.string(), z.unknown()).optional(),
   fact: z.string().optional(), confirmed: z.boolean().optional(),

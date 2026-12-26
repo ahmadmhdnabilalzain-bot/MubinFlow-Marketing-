@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingDeclaredFile } from "./consent-said";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
 } from "./talks-n";
@@ -209,6 +210,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The turn applied to the record, the social topics, the survey. */
   async function taken(r: Run, t: Turn, at: string):
     Promise<Go | "review"> {
+    // what the client's message said counts before anything is claimed
+    await marketingDeclaredFile(d.ports, r.cur.client,
+      `intake-chat/${r.cur.service}`,
+      r.cur.turns.filter((x) => x.from === "client").at(-1)?.at ?? at,
+      t.consent);
     const a = marketingChatApply(r.cur, t, at,
       await marketingClaimsChecked(d, r.cur, t.materials ?? [], at));
     if (!a.ok) { r.notice = a.problems.join("; ");

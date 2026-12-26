@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -86,6 +87,8 @@ export type MarketingIntakeAgentTurn = {
   /** What this message asks the client's consent for, if anything: a
    * page by its address, a picture by its file name, the list. */
   asks?: { kind: MarketingAskKind; of: string } | undefined;
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
   /** The agent saw a password or other secret in the client's words. */
   secretSeen?: boolean | undefined;
   /** The agent holds that the brief is enough to be reviewed. */

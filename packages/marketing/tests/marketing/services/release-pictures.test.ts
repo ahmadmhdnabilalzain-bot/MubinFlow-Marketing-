@@ -22,7 +22,11 @@ async function made(said: string) {
   await r.ports.store.create(CLIENT, "picture-look", { client: CLIENT,
     print, privateData: false, face: false, child: false, at: at(0) });
   const id = await marketingConsentAsk(r.ports.store, { client: CLIENT,
-    kind: "picture", subject: print, words: "May we use it?", at: at(1) });
+    kind: "picture", subject: print, words: "May we use it?", at: at(1),
+    chat: "intake-chat/website" });
+  await r.ports.store.create(CLIENT, "consent-said", { client: CLIENT,
+    id: "s1", chat: "intake-chat/website", at: at(2), subject: print,
+    says: said.startsWith("yes") ? "yes" : "no" });
   await r.ports.store.create(CLIENT, "web-material", { client: CLIENT,
     name: "shop-front", ref: put.ref, from: "upload", source: "upload",
     date: at(1), permission: "client: yes", shows: "their shop front",

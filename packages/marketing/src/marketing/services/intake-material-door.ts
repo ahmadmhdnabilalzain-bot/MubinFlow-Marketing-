@@ -4,7 +4,7 @@ import type { MarketingIntakeChatState } from "@payroll/contract";
 import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom, type MarketingMay } from "./consent-door";
 import { marketingLookGate } from "./consent-look";
-import { marketingConsentNow } from "./consent-record";
+import { marketingConsentNow } from "./consent-state";
 import { marketingChatAddress } from "./intake-chat-fields";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 import type { MarketingMaterialClaim } from "./intake-needs";
@@ -17,10 +17,13 @@ async function asNow(d: MarketingIntakeChatDeps,
   st: MarketingIntakeChatState) {
   const l = await d.ports.store.list(st.client, "client-consent");
   if (!l.ok) return undefined;
+  const said = await d.ports.store.list(st.client, "consent-said");
+  if (!said.ok) return undefined;
+  const heard = said.records.map((r) => r.record);
   const chats = await marketingClientChats(d.ports.store, st.client);
   chats[`intake-chat/${st.service}`] = st.turns;
-  return { chats, all: l.records.map((r) => ({ ...r.record,
-    ...marketingConsentNow(r.record, chats) }))
+  return { chats, heard, all: l.records.map((r) => ({ ...r.record,
+    ...marketingConsentNow(r.record, chats, heard) }))
     .sort((a, b) => a.askedAt.localeCompare(b.askedAt)) };
 }
 
@@ -40,7 +43,8 @@ async function checked(d: MarketingIntakeChatDeps,
     why: "what the client said cannot be read" };
   const address = c.address === undefined ? undefined
     : marketingChatAddress(c.address) ?? c.address;
-  return marketingMayFrom(now.all, now.chats, address === undefined
+  return marketingMayFrom(now.all, now.chats, now.heard,
+    address === undefined
     ? { kind: "picture", subject: look.print, id: c.consent }
     : { kind: "page", subject: address, id: c.consent },
   { needsYes: address !== undefined, standing: "uploaded it for this order",

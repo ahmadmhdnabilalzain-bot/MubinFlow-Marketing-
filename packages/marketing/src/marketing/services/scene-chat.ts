@@ -7,6 +7,8 @@
 // client confirms what was said back, and it counts as one round
 // (4rl). A fact of the client's own is put right at once and uses no
 // round. The schema is read, never imported: the host hands it in.
+import { marketingDeclaredFile } from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import {
@@ -78,7 +80,8 @@ export type SceneAgentTurn = { say: string;
   kind?: "scene" | "fact" | "outside" | undefined;
   changes?: Record<string, unknown> | undefined;
   fact?: string | undefined; confirmed?: boolean | undefined;
-  withdrawn?: boolean | undefined };
+  withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type SceneAgent = (i: SceneAgentInput) => Promise<SceneAgentTurn>;
 
 export type SceneChatRecord = {
@@ -197,6 +200,8 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);
       if (t instanceof Error) return refuse(client, job, st, t.message);
+      await marketingDeclaredFile({ store }, client, `scene-chat/${job}`,
+        n.instant, t.consent);
       const out = await conclude(client, job, st, t, by, n.instant);
       if (typeof out !== "string") return out;
       notice = out;

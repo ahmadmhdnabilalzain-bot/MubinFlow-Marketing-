@@ -7,7 +7,8 @@ import {
   marketingClientChats, type MarketingChats,
 } from "./consent-chats";
 import { marketingConsentSettle } from "./consent-record";
-import { marketingTakesBack } from "./consent-words";
+import { marketingAgainst, type MarketingSaidSoFar }
+  from "./consent-state";
 import type { MarketingStore } from "../ports";
 
 export type MarketingThingAsked = { kind: MarketingAskKind;
@@ -24,13 +25,9 @@ const ASK_AGAIN = "ask the client, plainly, about this very thing";
 const no = (why: string, refused = false): MarketingMay =>
   ({ ok: false, why: `${why}: ${ASK_AGAIN}`, no: refused });
 
-const tookBack = (chats: MarketingChats, since: string) =>
-  Object.values(chats).flat().some((l) => l.from === "client"
-    && l.at > since && marketingTakesBack(l.text) !== null);
-
 /** The verdict from records already settled. */
 export function marketingMayFrom(all: readonly MarketingConsent[],
-  chats: MarketingChats, thing: MarketingThingAsked,
+  chats: MarketingChats, said: MarketingSaidSoFar, thing: MarketingThingAsked,
   rule: MarketingRule): MarketingMay {
   const same = (r: MarketingConsent) => r.kind === thing.kind
     && r.subject === thing.subject;
@@ -50,8 +47,10 @@ export function marketingMayFrom(all: readonly MarketingConsent[],
       id: latest.id, words };
   }
   if (rule.needsYes) return no("the client has not said yes to it");
-  if (tookBack(chats, rule.since ?? "")) {
-    return no("the client has taken a permission back since");
+  const against = marketingAgainst(chats, said, thing.subject,
+    rule.since ?? "");
+  if (against) {
+    return no(`the client's answer is ${against}`, against === "no");
   }
   return { ok: true, line: `client: ${rule.standing}`, yes: false };
 }
@@ -63,6 +62,8 @@ export async function marketingConsentMay(store: MarketingStore,
   Promise<MarketingMay> {
   const all = await marketingConsentSettle(store, client);
   if (!all) return no("what the client said cannot be read");
+  const said = await store.list(client, "consent-said");
+  if (!said.ok) return no("what the client said cannot be read");
   return marketingMayFrom(all, await marketingClientChats(store, client),
-    thing, rule);
+    said.records.map((r) => r.record), thing, rule);
 }

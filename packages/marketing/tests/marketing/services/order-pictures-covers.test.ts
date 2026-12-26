@@ -28,7 +28,7 @@ describe("covers", () => {
     const t = await rig();
     const bytes = picture("big.png", "testsrc", "3136x1000");
     await t.asked("picture", marketingPrint(bytes));
-    await t.said(YES);
+    await t.said(YES, "yes");
     const file = await t.upload(bytes);
     const v = await t.call({ do: "upload", file, name: "big",
       shows: "a wide screen",

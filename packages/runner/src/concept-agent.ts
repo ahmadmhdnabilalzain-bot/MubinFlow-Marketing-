@@ -4,6 +4,8 @@
 // the host's gates are in `marketingConceptChat`. Nothing here is a
 // scripted reply: these are the agent's instructions, and the one tool
 // that hands its turn back.
+import { MarketingDeclared } from "@payroll/contract";
+import { consentProp } from "./consent-prop";
 import { z } from "zod";
 import type {
   MarketingConceptAgent, MarketingConceptAgentInput,
@@ -25,10 +27,12 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
   + "pending adjustment (no new `request` then). Set `withdrawn` true "
   + "when the client drops it. Call it once.", inputSchema: {
   type: "object", required: ["say"], properties: { say: str,
+    consent: consentProp,
     request: { type: "object", required: ["concept", "change"],
       properties: { concept: str, change: str } },
     confirmed: { type: "boolean" }, withdrawn: { type: "boolean" } } } };
 const Turn = z.object({ say: z.string().min(1),
+  consent: MarketingDeclared.optional(),
   request: z.object({ concept: z.string(), change: z.string() })
     .optional(),
   confirmed: z.boolean().optional(),

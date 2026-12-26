@@ -102,11 +102,13 @@ describe("real material", () => {
   const PAGE = "https://demo.example.ae/";
   const address = { need: "screens", name: claim.name, address: PAGE };
   /** We ask about `page`, the client answers, the agent claims it. */
-  async function captured(answer: string, page = PAGE) {
+  async function captured(answer: string, page = PAGE,
+    says: "yes" | "no" | "unclear" = "yes") {
     const { chat } = await withLook([() => ({ say: "Hello." }),
       () => ({ say: "May we take screens from that page?",
         ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
-      ready({ needs: [met], materials: [address] })]);
+      ready({ needs: [met], materials: [address],
+        consent: [{ picture: PAGE, says }] })]);
     await chat.upload(CLIENT, file, `here they are ${LIKES}`);
     const r = await chat.reply(CLIENT, answer);
     const held = await chat.state(CLIENT);
@@ -122,7 +124,7 @@ describe("real material", () => {
 
   it.each(["no", "لا", "yes, except the prices page", "who sees it?"])(
     "captures nothing on: %s", async (w) => {
-      expect((await captured(w)).materials).toEqual([]);
+      expect((await captured(w, PAGE, "unclear")).materials).toEqual([]);
     });
 
   it("a yes with no question about that page captures nothing",

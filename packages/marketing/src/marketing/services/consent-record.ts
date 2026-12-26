@@ -3,14 +3,11 @@
 // its record; only a new question with its own yes opens the use again.
 import { createHash } from "node:crypto";
 import {
-  MarketingConsent, type MarketingConsentAnswer,
-  type MarketingAskKind,
+  MarketingConsent, type MarketingAskKind,
 } from "@payroll/contract";
-import { marketingPlain, marketingSaid, marketingTakesBack }
-  from "./consent-words";
-import {
-  marketingAnswerParts, marketingClientChats, type MarketingChats,
-} from "./consent-chats";
+import { marketingPlain } from "./consent-words";
+import { marketingClientChats } from "./consent-chats";
+import { marketingConsentNow } from "./consent-state";
 import { marketingWithdrawn } from "./consent-withdraw";
 import type { MarketingStore } from "../ports";
 
@@ -18,7 +15,9 @@ export const marketingPrint = (bytes: Uint8Array): string =>
   createHash("sha256").update(bytes).digest("hex");
 
 export type MarketingAsk = { client: string; kind: MarketingAskKind;
-  subject: string; words: string; at: string };
+  subject: string; words: string; at: string;
+  /** The chat it goes out in. */
+  chat: string };
 
 /** Files our question as it goes out; the record's id, or null when it
  * could not be filed. */
@@ -32,33 +31,11 @@ export async function marketingConsentAsk(store: MarketingStore,
     .digest("base64url")}`;
   const record = MarketingConsent.safeParse({ client: q.client, id,
     kind: q.kind, subject: q.subject, words: q.words, askedAt: q.at,
-    after, answer: "open" });
+    chat: q.chat, after, answer: "open" });
   // words too long to keep whole are not filed: no question, no yes
   if (!record.success) return null;
   const w = await store.create(q.client, "client-consent", record.data);
   return w.ok || w.code === "exists" ? id : null;
-}
-
-/** The answer as the chats now stand. A no never changes. */
-export function marketingConsentNow(q: MarketingConsent,
-  chats: MarketingChats): { answer: MarketingConsentAnswer;
-    reply: string } {
-  if (q.answer === "no") return { answer: "no", reply: q.reply ?? "" };
-  const p = marketingAnswerParts(q, chats);
-  // a plain no that answers no question of ours is heard too
-  const back = p.later.map((l) => l.unasked
-    && marketingSaid([l.text]) === "no" ? "no" as const
-    : marketingTakesBack(l.text));
-  const whole = p.answer.join("\n");
-  // an answer too long to keep whole is no plain yes
-  const reply = whole.length > 4000 ? "" : whole;
-  const first = p.answer.length > 0 ? marketingSaid(p.answer)
-    : p.closed ? "closed" : "open";
-  if (first === "no" || back.includes("no")) {
-    return { answer: "no", reply };
-  }
-  const doubt = back.includes("unclear") || whole.length > 4000;
-  return { answer: doubt ? "unclear" : first, reply };
 }
 
 /** Every record of the client, settled and kept; newest last. Null when
@@ -67,10 +44,13 @@ export async function marketingConsentSettle(store: MarketingStore,
   client: string): Promise<MarketingConsent[] | null> {
   const all = await store.list(client, "client-consent");
   if (!all.ok) return null;
+  const said = await store.list(client, "consent-said");
+  if (!said.ok) return null;
   const chats = await marketingClientChats(store, client);
   const out: MarketingConsent[] = [];
   for (const { record, version } of all.records) {
-    const now = marketingConsentNow(record, chats);
+    const now = marketingConsentNow(record, chats,
+      said.records.map((r) => r.record));
     let next: MarketingConsent = { ...record, answer: now.answer,
       ...(now.reply ? { reply: now.reply } : {}) };
     if (now.answer !== record.answer) {

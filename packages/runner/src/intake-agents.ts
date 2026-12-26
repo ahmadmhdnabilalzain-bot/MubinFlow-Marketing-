@@ -6,7 +6,10 @@
 // Nothing is scripted here beyond how the answer is handed back.
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
-import type { MarketingIntakeChatState } from "@payroll/contract";
+import {
+  MarketingDeclared, type MarketingIntakeChatState,
+} from "@payroll/contract";
+import { consentProp } from "./consent-prop";
 import type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
@@ -97,6 +100,7 @@ const Turn = z.object({
   materials: z.array(z.object({ need: z.string(), name: z.string(),
     address: z.string().optional(), consent: z.string().optional() }))
     .optional(),
+  consent: MarketingDeclared.optional(),
   asks: z.object({ kind: z.enum(["page", "picture", "list"]),
     of: z.string() }).optional(),
   secretSeen: z.boolean().optional(),
@@ -137,7 +141,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
     noLogo: { type: "boolean", description: "True when the client has "
       + "said, in the chat, that it has no logo." },
     ready: { type: "boolean" }, positioning: positioningProp,
-    ...needsProps } } });
+    ...needsProps, consent: consentProp } } });
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "

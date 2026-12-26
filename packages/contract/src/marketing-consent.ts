@@ -28,6 +28,8 @@ export const MarketingConsent = z.strictObject({
   /** The words of our message, as sent. */
   words: marketingData(4000),
   askedAt: Timestamp,
+  /** The chat it was asked in: only an answer there is a yes. */
+  chat: boundedData(120, "id"),
   /** How many messages each chat of the client held when it went out. */
   after: z.record(boundedData(120, "id"), z.number().int().min(0)),
   answer: z.enum(MARKETING_CONSENT_ANSWERS),
@@ -37,6 +39,25 @@ export const MarketingConsent = z.strictObject({
   reply: marketingData(4000).optional(),
 });
 export type MarketingConsent = z.infer<typeof MarketingConsent>;
+
+/** What the agent that answered a message declared the client said of a
+ * picture or page. `subject`: its print or address; `*`: any of them. */
+export const MarketingConsentSaid = z.strictObject({
+  client: MarketingClientId,
+  id: boundedData(120, "id"),
+  chat: boundedData(120, "id"),
+  at: Timestamp,
+  // bound: url: the longest address the tools open
+  subject: z.string().min(1).max(MARKETING_URL_CHARS),
+  says: z.enum(["yes", "no", "unclear"]),
+});
+export type MarketingConsentSaid = z.infer<typeof MarketingConsentSaid>;
+
+/** The field an answering agent adds beside its reply. */
+export const MarketingDeclared = z.array(z.strictObject({
+  picture: z.string().min(1).max(MARKETING_URL_CHARS),
+  says: z.enum(["yes", "no", "unclear"]) })).max(40);
+export type MarketingDeclared = z.infer<typeof MarketingDeclared>;
 
 /** The door's marks of an intake as it was last filed: what every way
  * out reads, without opening a file. Key: the order and service. */

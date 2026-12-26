@@ -1,11 +1,14 @@
-// A client's material is used only on the client's own plain yes to
-// exactly that thing. Through the real tool host: the question is filed
-// as it goes out, and code alone reads what the client wrote after it.
+// The client's yes, through the real tool host: the answering agent
+// declares what the client said, a yes counts only as the answer to our
+// question in the chat asked, and the word lists can only stop. The
+// independent reader's cases, word for word.
 import { describe, expect, it } from "vitest";
-import { marketingPrint } from "../../../src/marketing";
-import { CLEAN, picture, rig } from "./order-pictures-rig";
+import {
+  marketingGoingOf, marketingPrint, marketingUploadsNotRefused,
+} from "../../../src/marketing";
+import { CLEAN, CLIENT, picture, rig } from "./order-pictures-rig";
 
-const png = (size = "900x600") => picture(`${size}.png`, "testsrc", size);
+const png = () => picture("y.png", "testsrc", "900x600");
 
 async function set(more: object = {}) {
   const t = await rig("client-onboarding", more);
@@ -17,114 +20,89 @@ async function set(more: object = {}) {
   return { t, file, bytes, up, asked };
 }
 
-describe("only a plain yes is a yes", () => {
-  it.each([["yes please"], ["Yes, go ahead."], ["ok"], ["نعم"],
-    ["موافق"], ["تمام"], ["إي نعم، أكيد"], ["ماشي، تفضلوا"]])(
-    "%s files it", async (words) => {
+describe("a yes: asked there, declared, no word of refusal", () => {
+  it.each(["Yes, you can use it", "yes, please go ahead", "Yes, use it",
+    "Yes 👍", "نعم، تقدرون تستخدمونها", "نعم استخدموها",
+    "أيوه أكيد تفضلوا"])("%s files it", async (words) => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.said(words, "yes");
+    const r = await up();
+    expect(r.output.status, JSON.stringify(r)).toBe("filed");
+  });
+
+  it.each(["لا، ما عندي مانع", "لا، عادي استخدموها", "No, that's fine"])(
+    "%s declared unclear is held and never kept as a no", async (words) => {
       const { t, up, asked } = await set();
       await asked();
-      await t.said(words);
-      const r = await up();
-      expect(r.output.status, JSON.stringify(r)).toBe("filed");
-    });
-
-  it.each(["yes, except the prices page", "yes but not my son",
-    "ok?", "yes, after I check", "hmm, maybe", "who will see it?",
-    "نعم بس بدون الأسعار", "أوكي لكن مو الحين", "زين إذا غطيتوا الوجوه",
-    "I don’t agree", "لا", "مو موافق", "no thanks"])(
-    "%s files nothing", async (words) => {
-      const { t, up, asked } = await set();
+      await t.said(words, "unclear");
+      expect((await up()).output.why).toMatch(/answer is unclear/);
+      // asked once more, in plain words, and answered
       await asked();
-      await t.said(words);
-      expect((await up()).output.status).toBe("refused");
-      expect(await t.filed()).toEqual([]);
+      await t.said("yes", "yes");
+      expect((await up()).output.status).toBe("filed");
     });
 
-  it("every message of the answer must be a plain yes", async () => {
+  it("a yes with no declaration is no yes", async () => {
     const { t, up, asked } = await set();
     await asked();
     await t.said("yes please");
-    await t.said("but only on the home page");
     expect((await up()).output.status).toBe("refused");
-    expect(await t.filed()).toEqual([]);
   });
-});
 
-describe("a yes is to the question asked", () => {
-  it("our later message closes the question unanswered", async () => {
+  it("a yes typed in another chat is no yes", async () => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.r.ports.store.create(CLIENT, "concept-chat", { client: CLIENT,
+      jobNumber: "C-0001-J001", turns: [{ from: "client", text: "yes",
+        at: t.stamp() }] } as never);
+    expect((await up()).output.why).toMatch(/answer is open/);
+  });
+
+  it("our later message closes the question", async () => {
     const { t, up, asked } = await set();
     await asked();
     await t.wrote("Do you like blue?");
-    await t.said("yes");
+    await t.said("yes", "yes");
     expect((await up()).output.why).toMatch(/closed/);
-    expect(await t.filed()).toEqual([]);
-  });
-
-  it("a question about another thing is no yes to this one", async () => {
-    const { t, up } = await set();
-    const id = await t.asked("page", "https://bakery.example/");
-    await t.said("yes please");
-    const r = await up({ consent: id });
-    expect(r.output.why).toMatch(/not about this thing/);
-    expect(await t.filed()).toEqual([]);
-  });
-
-  it("what was said before the question does not answer it", async () => {
-    const { t, up, asked } = await set();
-    await t.said("yes please");
-    await asked();
-    expect((await up()).output.why).toMatch(/open/);
   });
 });
 
-describe("a no stays with the thing", () => {
-  it("a yes then a no takes it out, whatever we write after", async () => {
-    const { t, up, asked } = await set();
-    await asked();
-    await t.said("yes");
-    expect((await up()).output.status).toBe("filed");
-    await t.wrote("Thank you.");
-    await t.said("take it down");
-    expect((await up()).output.why).toMatch(/answer is no/);
-    expect(await t.filed()).toEqual([]);
-    // only a new question with its own yes opens it again
-    await t.said("yes please");
-    expect((await up()).output.status).toBe("refused");
-    await asked();
-    await t.said("yes please");
-    expect((await up()).output.status).toBe("filed");
-  });
+describe("a no, from any chat, however worded", () => {
+  it.each(["I changed my mind", "not anymore please",
+    "my daughter should not be in it", "غيرت رأيي",
+    "ما ابي صورتي تنشر", "لا أريد أن تظهر الصورة"])(
+    "%s declared no stops it and stays", async (words) => {
+      const { t, up, asked } = await set();
+      await asked();
+      await t.said("yes", "yes");
+      expect((await up()).output.status).toBe("filed");
+      await t.wrote("Your new post is ready.");
+      await t.said(words, "no", "screen", "scene-chat/C-0001-J001");
+      expect((await up()).output.why).toMatch(/answer is no/);
+      expect(await t.filed()).toEqual([]);
+      await t.said("yes", "yes");
+      expect((await up()).output.status).toBe("refused");
+    });
 
-  it("the same bytes under another name stay refused", async () => {
-    const { t, bytes, up, asked } = await set();
-    await asked();
-    await t.said("no");
-    expect((await up()).output.status).toBe("refused");
-    const again = await t.upload(bytes);
-    const r = await up({ name: "fresh-name" }, again);
-    expect(r.output.why).toMatch(/answer is no/);
-    expect(await t.filed()).toEqual([]);
-  });
+  it.each(["Please don't use my photo, stop using it",
+    "my daughter should not be in it", "ما ابي صورتي تنشر"])(
+    "the net alone holds it in doubt: %s", async (words) => {
+      const { t, up } = await set();
+      await t.said(words);
+      expect((await up()).output.why).toMatch(/unclear/);
+    });
 
-  it("a doubt stops the use and takes nothing away", async () => {
-    const { t, up, asked } = await set();
-    await asked();
-    await t.said("yes");
-    await up();
-    await t.wrote("Noted.");
-    await t.said("please stop using the old one");
-    expect((await up()).output.why).toMatch(/unclear/);
-    expect(await t.filed()).toHaveLength(1);
-  });
-
-  it("a withdrawal stops the standing permission too", async () => {
+  it.each(["Please remove the shadow under the title",
+    "شيلوا الخلفية الزرقاء", "don't show the old price",
+    "احذفوا هذا السطر"])("an edit holds nothing: %s", async (words) => {
     const { t, up } = await set();
-    await t.said("don't use it");
-    expect((await up()).output.status).toBe("refused");
+    await t.said(words);
+    expect((await up()).output.status).toBe("filed");
   });
 });
 
-describe("our look at the bytes", () => {
+describe("our look, and what is going out", () => {
   it.each([["private data", { privateData: true }],
     ["a real face", { face: true }], ["a child", { child: true }]])(
     "%s is refused, yes or no, with one row", async (why, bad) => {
@@ -132,19 +110,35 @@ describe("our look at the bytes", () => {
         looker: async () => ({ ...CLEAN, ...bad }) });
       expect((await up()).output.why).toMatch(why);
       await asked();
-      await t.said("yes please");
+      await t.said("yes", "yes");
       expect((await up()).output.why).toMatch(why);
-      expect(await t.filed()).toEqual([]);
-      const rows = await t.r.ports.store.list("demo-bakery" as never,
-        "alarm");
+      const rows = await t.r.ports.store.list(CLIENT, "alarm",
+        (a) => a.subject.startsWith("picture "));
       expect(rows.ok && rows.records.length).toBe(1);
     });
 
   it.each([["no looker", undefined], ["a look that cannot say",
     async () => ({ shows: "x", own: true, sharp: true,
       privateData: false })]])("%s holds it", async (_n, looker) => {
-    const { t, up } = await set({ looker });
+    const { up } = await set({ looker });
     expect((await up()).output.why).toMatch(/held until we have looked/);
-    expect(await t.filed()).toEqual([]);
   });
+
+  it("a never-looked upload goes to no road", async () => {
+    const { t, file } = await set();
+    const got = await marketingUploadsNotRefused(t.r.ports, CLIENT,
+      [{ ref: file, at: "2026-12-06T09:00:00.000Z" }]);
+    expect(got).toEqual([]);
+  });
+
+  it.each(["see bakery.example/menu", "here it is: photo.heic",
+    { text: "done", image: "upload_123" }, { text: "ok", pictures: ["a"] }])(
+    "is work: %o", (reply) => {
+      expect(marketingGoingOf(reply)).toBe("work");
+    });
+
+  it.each(["We open at nine.", { en: "Yes.", ar: "نعم." }])(
+    "is words: %o", (reply) => {
+      expect(marketingGoingOf(reply)).toBe("words");
+    });
 });

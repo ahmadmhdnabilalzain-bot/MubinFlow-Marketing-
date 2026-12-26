@@ -8,8 +8,9 @@ import type { MarketingPictureMarks } from "@payroll/contract";
 import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom } from "./consent-door";
 import { marketingMaterialHeld } from "./consent-material";
-import { marketingConsentNow, marketingPrint } from "./consent-record";
-import { marketingPlain } from "./consent-words";
+import { marketingPrint } from "./consent-record";
+import { marketingConsentNow } from "./consent-state";
+import { marketingNet, marketingPlain } from "./consent-words";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 
@@ -26,21 +27,23 @@ type OrderMeant = { jobs?: Ids; orders?: Ids; periods?: Ids }
  * the order's pictures. */
 export type MarketingGoing = "charge" | "words" | "work";
 
-/** A link, a filed file or a file's name anywhere in the text. */
-const CARRIES = new RegExp("https?://|www\\.|[\\w-]+/[a-z]+/[0-9a-f]{8,}|"
-  + "[\\w-]\\.(png|jpe?g|webp|gif|pdf|zip|mp4|mov|svg)\\b", "i");
-const ATTACHED = ["file", "files", "attachments", "media", "assets"];
+/** A link, a bare address, a filed file, a file's name or an upload's
+ * id anywhere in the text. */
+const CARRIES = new RegExp("https?://|www\\.|[\\w-]+\\.[a-z]{2,}/\\S|"
+  + "[\\w-]+/[a-z]+/[0-9a-f]{8,}|upload[_-]?\\w*\\d|[\\w-]\\."
+  + "(png|jpe?g|webp|gif|heic|heif|avif|tiff?|bmp|pdf|zip|mp4|mov|svg|"
+  + "docx?|xlsx?|pptx?)\\b", "i");
+const TEXT = ["text", "en", "ar"];
 
-/** Whether a reply is only words, or carries or links a file: then it
- * is work going out. */
+/** Whether a reply is only plain words. A link, a file, or any field but
+ * text makes it work going out. */
 export function marketingGoingOf(reply: unknown): MarketingGoing {
   if (typeof reply === "string") {
     return CARRIES.test(reply) ? "work" : "words";
   }
-  if (!reply || typeof reply !== "object") return "words";
-  return Object.entries(reply).some(([k, v]) => (ATTACHED.includes(k)
-    && (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null))
-    || marketingGoingOf(v) === "work") ? "work" : "words";
+  if (!reply || typeof reply !== "object") return "work";
+  return Object.entries(reply).every(([k, v]) => TEXT.includes(k)
+    && marketingGoingOf(v) === "words") ? "words" : "work";
 }
 
 /** The manager's declared answer that ends a row. */
@@ -49,52 +52,94 @@ const UNREAD = "the order's pictures cannot be read, so nothing goes";
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 
 async function read(ops: MarketingPictureOps, client: string) {
-  const [chats, jobs, marks, asked, files, looks] = await Promise.all([
-    ops.list(client, "intake-chat"), ops.list(client, "job"),
-    ops.list(client, "picture-marks"), ops.list(client, "client-consent"),
-    ops.list(client, "web-material"), ops.list(client, "picture-look")]);
+  const [chats, jobs, marks, asked, files, looks, heard, docs] =
+    await Promise.all([
+      ops.list(client, "intake-chat"), ops.list(client, "job"),
+      ops.list(client, "picture-marks"),
+      ops.list(client, "client-consent"),
+      ops.list(client, "web-material"), ops.list(client, "picture-look"),
+      ops.list(client, "consent-said"), ops.list(client, "document")]);
   if (!chats.ok || !jobs.ok || !marks.ok || !asked.ok || !files.ok
-    || !looks.ok) return null;
-  const said = await marketingClientChats(ops as MarketingStore, client);
-  return { said, chats: chats.records.map((r) => r.record),
+    || !looks.ok || !heard.ok || !docs.ok) return null;
+  const words = await marketingClientChats(ops as MarketingStore, client);
+  const said = heard.records.map((r) => r.record);
+  return { words, said, chats: chats.records.map((r) => r.record),
     jobs: jobs.records.map((r) => r.record),
     marks: marks.records.map((r) => r.record),
     records: asked.records.map((r) => ({ ...r.record,
-      ...marketingConsentNow(r.record, said) }))
+      ...marketingConsentNow(r.record, words, said) }))
       .sort((a, b) => a.askedAt.localeCompare(b.askedAt)),
     material: files.records.map((r) => r.record),
+    docs: docs.records.map((r) => r.record),
     looks: new Map(looks.records.map((r) => [r.record.print, r.record])) };
 }
 type Read = NonNullable<Awaited<ReturnType<typeof read>>>;
+/** A picture that holds: its name and its bytes' print. */
+type Held = { name: string; print: string; order?: string };
 
 /** Whether a marked upload is one that made work may hold. */
 function gone(r: Read, u: MarketingPictureMarks["uploads"][number]) {
   if (!u.allowed) return u.was === true;
-  return !marketingMayFrom(r.records, r.said, u.page
+  return !marketingMayFrom(r.records, r.words, r.said, u.page
     ? { kind: "page", subject: u.page }
     : { kind: "picture", subject: u.print },
   { needsYes: !!u.page, standing: "uploaded it", since: u.at }).ok;
 }
 
-/** The names of the pictures that hold the order. */
-function holding(r: Read, order: OrderMeant): string[] {
-  const meant = new Set(order === "order-unknown" ? []
+/** The orders meant; empty when the door does not know which. */
+function meantBy(r: Read, order: OrderMeant): Set<string> {
+  return new Set(order === "order-unknown" ? []
     : [...order.orders ?? [], ...r.jobs
       .filter((j) => order.jobs?.includes(j.number)).map((j) => j.order)
-      .filter(Boolean)]);
+      .filter((o) => o !== undefined)] as string[]);
+}
+
+/** The pictures that hold the order. */
+function holding(r: Read, meant: Set<string>): Held[] {
   const of = (o: string) => meant.size === 0 || meant.has(o);
   const marked = r.marks.filter((m) => of(m.order)).flatMap((m) =>
-    m.uploads.filter((u) => gone(r, u)).map((u) => u.name));
+    m.uploads.filter((u) => gone(r, u))
+      .map((u) => ({ ...u, order: m.order })));
   // filed before there were marks: unmarked, so made work may hold it
   const older = r.chats.filter((c) => c.signedRef && of(c.order)
     && !r.marks.some((m) => m.order === c.order
       && m.service === c.service)).flatMap((c) => c.uploads
-    .filter((u) => PICTURE.test(u.name)).map((u) => u.name));
-  const filed = marketingMaterialHeld(r.records, r.said, r.material,
-    r.looks).held.map((h) => h.record.name);
-  const taken = r.records.filter((x) => x.answer === "no")
-    .flatMap((x) => x.took?.slice(0, 1) ?? []);
-  return [...new Set([...marked, ...older, ...filed, ...taken])].sort();
+    .filter((u) => PICTURE.test(u.name))
+    .map((u) => ({ name: u.name, print: u.ref, order: c.order })));
+  const filed = marketingMaterialHeld(r.records, r.words, r.said,
+    r.material, r.looks).held.map((h) => ({ name: h.record.name,
+    print: h.record.print ?? h.record.ref }));
+  const taken = r.records.filter((x) => x.answer === "no" && x.took)
+    .map((x) => ({ name: x.took![0]!, print: x.subject }));
+  const all: Held[] = [...marked, ...older, ...filed, ...taken];
+  return all
+    .sort((a, b) => a.print.localeCompare(b.print))
+    .filter((x, n, all) => all[n - 1]?.print !== x.print);
+}
+
+/** The last time the client said no or was caught saying it. */
+const lastNo = (r: Read) => [
+  ...r.said.filter((x) => x.says !== "yes").map((x) => x.at),
+  ...Object.values(r.words).flat().filter((l) => l.from === "client"
+    && marketingNet(l.text)).map((l) => l.at)].sort().at(-1) ?? "";
+
+/** The print of the work a declaration is said of: the order's
+ * documents as they now stand. */
+function workOf(r: Read, meant: Set<string>) {
+  const jobs = new Set(r.jobs.filter((j) => meant.size === 0
+    || meant.has(j.order ?? "")).map((j) => j.number));
+  return r.docs.filter((d) => jobs.has(d.jobNumber ?? ""))
+    .map((d) => `${d.envelope.artifact}@${d.envelope.version}`).sort();
+}
+
+/** What one declared answer covers: the orders that hold these very
+ * pictures, this last no and this work. Anything new asks again, and
+ * every door comes to the same key. */
+function rowKey(r: Read, held: Held[]) {
+  const orders = new Set(held.flatMap((h) => h.order ?? []));
+  return `order pictures ${marketingPrint(Buffer.from(JSON.stringify([
+    [...orders].sort(), held.map((h) => h.print), lastNo(r),
+    workOf(r, orders)])))}`;
 }
 
 /** The row's words: the names, or past what a row holds, their number.
@@ -108,16 +153,14 @@ function figuresOf(names: string[]) {
 }
 
 /** The latest moment on record: when what holds it was last said. */
-const lastAt = (r: Read) => [...Object.values(r.said).flat(), ...r.marks,
+const lastAt = (r: Read) => [...Object.values(r.words).flat(), ...r.marks,
   ...r.material.map((m) => ({ at: m.date }))].map((x) => x.at).sort()
   .at(-1) ?? "2026-01-01T00:00:00.000Z";
 
-/** The row for these names, filed once; true when a manager has
+/** The row for these pictures, filed once; true when a manager has
  * declared that none of them is in it. */
 async function declared(ops: MarketingPictureOps, client: string,
-  names: string[], at: string) {
-  const subject = `order pictures ${marketingPrint(Buffer.from(
-    names.join("\n")))}`;
+  subject: string, names: string[], at: string) {
   const rows = await ops.list(client, "alarm",
     (a) => a.subject === subject);
   const said = rows.ok ? rows.records[0]?.record.answer?.words ?? "" : "";
@@ -140,9 +183,12 @@ export async function marketingOrderPicturesShut(ops: MarketingPictureOps,
   if (going !== "work") return null;
   const r = await read(ops, client).catch(() => null);
   if (!r) return UNREAD;
-  const names = holding(r, order);
-  if (names.length === 0) return null;
-  if (await declared(ops, client, names, lastAt(r))) return null;
+  const meant = meantBy(r, order);
+  const held = holding(r, meant);
+  if (held.length === 0) return null;
+  const names = [...new Set(held.map((h) => h.name))].sort();
+  if (await declared(ops, client, rowKey(r, held), names,
+    lastAt(r))) return null;
   return `pictures that may no longer be used may be in it: ${
     names.join(", ")}`;
 }

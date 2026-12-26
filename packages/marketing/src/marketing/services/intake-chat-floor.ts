@@ -4,7 +4,7 @@
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
-import { marketingPlain, marketingSaid } from "./consent-words";
+import { marketingPlain, marketingRefusalWord } from "./consent-words";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import { marketingChatAddress } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
@@ -47,8 +47,8 @@ function latestExchange(st: MarketingIntakeChatState) {
   return { said, asked: squash(asked.join(" ")) };
 }
 
-/** A consent line: read by the one reading of a yes, over all the client
- * wrote after our question. What the agent declares can only hold it. */
+/** A consent line: what the agent declares of the client's answer to
+ * our question, a yes only with no word of refusal in it. */
 function consentOf(st: MarketingIntakeChatState, f: Given) {
   const why = (x: string) => ({ ok: false as const,
     problem: `"${f.field}": ${x}` });
@@ -61,8 +61,9 @@ function consentOf(st: MarketingIntakeChatState, f: Given) {
     return why("the client's latest message does not answer that "
       + "question: ask, and read the reply");
   }
-  const read = marketingSaid(x.said);
-  const answer = read === "yes" ? f.answer : read;
+  // the agent decides; a word of refusal in the text stops a yes
+  const answer = f.answer === "yes" && x.said.some(marketingRefusalWord)
+    ? "unclear" as const : f.answer;
   return { ok: true as const, answer, words: x.said.join(" ") };
 }
 

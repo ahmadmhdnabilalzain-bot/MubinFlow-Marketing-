@@ -45,7 +45,7 @@ describe("the whole-order hold", () => {
     await x.mark();
     await x.sign();
     expect(await x.shut()).toBeNull();
-    await x.t.said("please remove it");
+    await x.t.said("please remove it", "no");
     expect(await x.shut()).toMatch(/shop\.png/);
     expect(await x.shut()).toMatch(/shop\.png/);
     const [row, ...more] = await x.rows();
@@ -74,7 +74,7 @@ describe("the whole-order hold", () => {
     const x = await filed();
     await x.mark();
     await x.sign();
-    await x.t.said("please remove it");
+    await x.t.said("please remove it", "no");
     const again = await x.mark();
     expect(again[0]!.use).toMatchObject({ allowed: false, was: true });
     expect(await x.shut()).toMatch(/shop\.png/);
@@ -87,7 +87,7 @@ describe("the row", () => {
     await x.mark();
     await x.sign();
     expect(await x.rows()).toEqual([]);
-    await x.t.said("please remove it");
+    await x.t.said("please remove it", "no");
     await marketingOrderPicturesRows(x.ports.store, CLIENT);
     const [row, ...more] = await x.rows();
     expect(more).toEqual([]);
@@ -107,7 +107,7 @@ describe("what is going out decides", () => {
 
   it.each(["Yes, we open at nine.", "نعم، نفتح الساعة ٩"])(
     "a plain reply is words: %s", (text) => {
-      expect(marketingGoingOf({ op: "reply", words: text })).toBe("words");
+      expect(marketingGoingOf(text)).toBe("words");
     });
 
   it.each([{ words: "Here it is: https://example.ae/p" },

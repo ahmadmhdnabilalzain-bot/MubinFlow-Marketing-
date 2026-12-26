@@ -12,7 +12,7 @@ const look = { own: true, sharp: true, privateData: false, face: false,
   child: false, shows: "x" };
 const need = { id: "screens", what: "screens", must: true, way: "ask",
   status: "met", file: true, why: "w" };
-type T = [string, string];
+type T = [string, string, ("yes" | "no" | "unclear")?];
 const Q = "May we capture demo.example.ae?";
 const PAGE = "demo.example.ae";
 const claim = (address = PAGE) => ({ need: "screens", name: "a.png",
@@ -31,8 +31,15 @@ async function take(turns: T[], claims: object[], materials: unknown[] =
   if (turns[0]![1] === Q) {
     await ports.store.create(client, "client-consent", { client,
       id: "consent-1", kind: "page", subject: `https://${PAGE}/`,
-      words: Q, askedAt: at(0), after: { "intake-chat/website": 1 },
+      words: Q, askedAt: at(0), chat: "intake-chat/website",
+      after: { "intake-chat/website": 1 },
       answer: "open" });
+  }
+  for (const [n, [from, , says]] of turns.entries()) {
+    if (from !== "client" || !says) continue;
+    await ports.store.create(client, "consent-said", { client,
+      id: `s${n}`, chat: "intake-chat/website", at: at(n),
+      subject: `https://${PAGE}/`, says });
   }
   const st = { client, service: "website", materials,
     uploads: [{ name: "a.png", ref: put.ref, look, at: at(0) }],
@@ -43,9 +50,9 @@ async function take(turns: T[], claims: object[], materials: unknown[] =
   return marketingNeedsTaken(st, { materials: claims as never },
     at(30), may).materials;
 }
-const yes: T[] = [["agent", Q], ["client", "yes"]];
+const yes: T[] = [["agent", Q], ["client", "yes", "yes"]];
 const no: T[] = [...yes, ["agent", "Done."],
-  ["client", "No. Delete that screenshot."]];
+  ["client", "No. Delete that screenshot.", "no"]];
 const none = async (turns: T[], c: object = claim()) =>
   expect(await take(turns, [c])).toEqual([]);
 /** What an earlier turn took on the plain yes. */
@@ -55,13 +62,14 @@ describe("a capture needs a yes to that very page", () => {
   it("not another page", () => none(yes,
     claim("other-firm.example.com/prices")));
   it("not a yes to another question", () => none(
-    [["agent", "Shall I send the report on Sunday?"], ["client", "yes"]]));
+    [["agent", "Shall I send the report on Sunday?"],
+      ["client", "yes", "yes"]]));
   it("not a yes taken back in the same go", () => none(
-    [...yes, ["client", "no wait, please don't"]]));
+    [...yes, ["client", "no wait, please don't", "no"]]));
   it.each(["yes, except the prices page", "نعم بشرط ألا تظهر الأسعار",
     "yes, but not the prices page", "نعم بس لا تصورون صفحة الأسعار"])(
     "not a yes with a condition: %s",
-    (w) => none([["agent", Q], ["client", w]]));
+    (w) => none([["agent", Q], ["client", w, "unclear"]]));
   it("a plain yes captures", async () => expect(await had())
     .toHaveLength(1));
 });
@@ -74,8 +82,8 @@ describe("a no takes the capture out and stays", () => {
   it("when the claim names the page another way", async () => expect(
     await take(no, [claim(`www.${PAGE}`)], await had())).toEqual([]));
   it("against a later ok to something else", async () => none(
-    [...no, ["agent", "Shall I call you?"], ["client", "ok"]]));
+    [...no, ["agent", "Shall I call you?"], ["client", "ok", "yes"]]));
   it("an unprompted plain no is heard too", async () => expect(await take(
-    [...yes, ["agent", "Thank you."], ["client", "no"]], [], await had()))
+    [...yes, ["agent", "Thank you."], ["client", "no", "no"]], [], await had()))
     .toEqual([]));
 });

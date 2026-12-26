@@ -9,6 +9,8 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingDeclaredFile } from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -46,7 +48,8 @@ export type MarketingConceptAgentInput = {
 };
 export type MarketingConceptAgentTurn = { say: string;
   request?: { concept: string; change: string } | undefined;
-  confirmed?: boolean | undefined; withdrawn?: boolean | undefined };
+  confirmed?: boolean | undefined; withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type MarketingConceptAgent =
   (i: MarketingConceptAgentInput) => Promise<MarketingConceptAgentTurn>;
 
@@ -178,6 +181,8 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       }
       const j = judge(t, st.pending, ctx.concepts, ctx.lockedTo);
       if (j !== null) { notice = j; continue; }
+      await marketingDeclaredFile({ store }, st.client,
+        `concept-chat/${st.jobNumber}`, at, t.consent);
       return conclude(st, version, t, by, at, marketingSaidFor(words));
     }
     const held: MarketingConceptChat = { ...st,

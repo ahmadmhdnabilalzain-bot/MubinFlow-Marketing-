@@ -36,7 +36,7 @@ describe("walking through the host", () => {
       expect(open.output.why).toMatch(/answer is open/);
       expect(await t.filed()).toEqual([]);
       const words = YES;
-      await t.said(words);
+      await t.said(words, "yes");
       const yes = await t.call({ ...keep, consent });
       expect(yes.output.status, JSON.stringify(yes)).toBe("filed");
       const [m] = await t.filed();
@@ -122,7 +122,7 @@ describe("uploads", () => {
     expect((await t.call({ ...up, file: ref, names })).output.why)
       .toMatch(/not said yes/);
     await t.asked("picture", marketingPrint(bytes));
-    await t.said(YES);
+    await t.said(YES, "yes");
     const r = await t.call({ ...up, file: ref, names });
     expect(r.output.covered).toEqual(["names or figures"]);
   });
@@ -144,7 +144,7 @@ describe("store page", () => {
     await t.said(`Our app is ${listing}`);
     expect((await t.call(ask1)).output.why).toMatch(/not said yes/);
     await t.asked("page", listing);
-    await t.said(YES);
+    await t.said(YES, "yes");
     const y = "https://apps.apple.com/ae/app/y/id999";
     const other = await t.call({ ...ask1, address: y });
     expect(other.output.status).toBe("refused");

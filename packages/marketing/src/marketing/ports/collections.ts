@@ -28,7 +28,7 @@ import {
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse, MarketingWebMaterial,
   MarketingWalkStep, MarketingConsent, MarketingPictureLook,
-  MarketingPictureMarks,
+  MarketingPictureMarks, MarketingConsentSaid,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
@@ -172,6 +172,7 @@ export const MARKETING_COLLECTIONS = {
   // The pictures filed as the order's material.
   "web-material": def(MarketingWebMaterial, (r) => r.name),
   "client-consent": def(MarketingConsent, (r) => r.id),
+  "consent-said": def(MarketingConsentSaid, (r) => r.id),
   "picture-look": def(MarketingPictureLook, (r) => r.print),
   "picture-marks": def(MarketingPictureMarks,
     (r) => `${r.order}/${r.service}`),

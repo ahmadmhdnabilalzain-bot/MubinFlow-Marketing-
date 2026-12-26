@@ -42,7 +42,8 @@ test('the bytes of a refused picture are held under any name', async () => {
   const made = await r.host.ports.store.create(o.order.client,
     'client-consent', { client: o.order.client, id: 'c-1',
       kind: 'picture', subject: print, words: 'May we use it?',
-      askedAt: '2026-12-24T10:00:00Z', after: {}, answer: 'no' });
+      askedAt: '2026-12-24T10:00:00Z', chat: 'intake-chat/website',
+      after: {}, answer: 'no' });
   assert.ok(made.ok, made.message);
   await r.host.close();
   assert.deepEqual(await heldInBuild(o.file, o.order,

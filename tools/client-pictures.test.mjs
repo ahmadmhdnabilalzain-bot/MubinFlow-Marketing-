@@ -148,7 +148,7 @@ test('filing again reads the app\'s own store, and what was said there',
         status: 'open', scenario: 'upgrade', floor: {}, benchmarks: [],
         brief: {}, briefVersion: 0, uploads: [], study: null, ready: false,
         startedAt: '2026-12-24T09:00:00Z', turns: [{ from: 'client',
-          text: 'please remove it', at: '2026-12-25T09:00:00Z' }] })).ok);
+          text: 'please remove my photo', at: '2026-12-25T09:00:00Z' }] })).ok);
     await s.host.close();
     assert.equal((await use()).allowed, false);
   });
