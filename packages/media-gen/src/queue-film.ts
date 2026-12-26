@@ -8,10 +8,9 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, inProgress, jobKey, letGo, mayHaveBeenTaken, savedPaid, savePaid,
-  scope, type Claim,
+  claim, inProgress, jobKey, letGo, mayHaveBeenTaken, paidState, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
-import { LOST } from "../../../tools/lib/paid-asks.mjs";
+import { LOST_SAID } from "../../../tools/lib/paid-asks.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
@@ -61,9 +60,6 @@ export type Queued = { bytes: Uint8Array; units?: string; id: string;
    * record let go, so a run killed before that collects it again. */
   stored?: () => void };
 
-/** How long fal keeps a job's result. */
-const KEPT_MS = 7 * 24 * 3_600_000;
-
 const json = (r: HttpResponse): Record<string, any> | null => {
   try { return JSON.parse(new TextDecoder().decode(r.body)); } catch {
     return null;
@@ -75,6 +71,7 @@ const onHost = (u: string, hosts: string[]) => {
 };
 
 type Done = { ok: true; got: Queued } | Failure;
+type State = ReturnType<typeof paidState>;
 
 /** Runs one queued call to its file. A job already accepted for the
  * same work is collected, from the saved bytes first, and nothing is sent.
@@ -88,40 +85,31 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   if (open.busy) return providerWords(inProgress(`${name}: this work`));
   try {
     const record = c.jobs ? `${c.jobs}/${key}` : "";
-    const rec: Record<string, any> = open.rec ?? {};
+    const state = paidState(open, record);
     const done = (got: Queued): Done => ({ ok: true, got: { ...got,
       ...(record ? { record, stored: () => letGo([record]) } : {}) } });
-    const had = rec.job as PaidJob | undefined;
-    const kept = rec.saved ? savedPaid(record, rec.saved as number) : null;
+    const had = state.job as PaidJob | undefined;
+    const kept = state.kept;
     if (had && kept) {
       return done({ bytes: kept[0]!, id: had.id, more: kept.slice(1),
-        ...(rec.units ? { units: rec.units as string } : {}) });
+        ...(state.units ? { units: state.units } : {}) });
     }
-    const lost = !had && rec.unknown ? Number(rec.tries ?? 1) : 0;
-    if (lost >= 2) {
-      return { ...unknownCharge(`${name}: ${LOST}`), lost: true };
+    if (state.held) {
+      return { ...unknownCharge(`${name}: ${LOST_SAID}`), lost: true };
     }
-    const tries = had ? Number(rec.tries ?? 1) : lost + 1;
-    // nothing went, or nothing was charged: the lost try is remembered
-    const forget = () => (lost
-      ? open.put({ unknown: true, tries: lost }) : open.drop());
     const auth = { authorization: `Key ${c.key}` };
     const got = had ? await resumeQueued(c, s, name, had, join)
-      : await submit(c, s, name, join, auth, { ...open, drop: forget },
-        tries);
+      : await submit(c, s, name, join, auth, state);
     if (!got.ok) {
       // ended at the provider: nothing is left to look up
-      if (!got.chargeUnknown) forget();
+      if (!got.chargeUnknown) state.forget();
       return got;
     }
     const made = got.got;
-    if (record) {
-      const files = [made.bytes, ...(made.more ?? [])];
-      savePaid(record, files);
-      open.put({ job: made.job!, tries, saved: files.length,
-        ...(made.units ? { units: made.units } : {}), keepMs: KEPT_MS });
-    }
-    return done({ ...made, ...(lost && !had ? { after: lost } : {}) });
+    state.arrived(made.job!, [made.bytes, ...(made.more ?? [])],
+      made.units ? { units: made.units } : {});
+    return done({ ...made,
+      ...(state.lost && !had ? { after: state.lost } : {}) });
   } finally {
     open.done();
   }
@@ -129,26 +117,26 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim, tries: number): Promise<Done> {
+  state: State): Promise<Done> {
   const no = makeRefusal(c, s.noun, s.body);
   if (no) {
-    open.drop();
+    state.forget();
     return { ok: false, code: "render-refused", message: no };
   }
   // twice at most for one ask of an order, then held (ask-limit.ts)
   return limited({ jobs: c.jobs, client: c.client, work: c.work,
     url: s.submitUrl, body: s.body },
-  () => sent(c, s, name, join, auth, open, tries), (why): Failure => {
-    open.drop();
+  () => sent(c, s, name, join, auth, state), (why): Failure => {
+    state.forget();
     return { ok: false, code: "render-refused", message: `${name}: ${why}` };
   });
 }
 
 async function sent(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim, tries: number): Promise<Done> {
+  state: State): Promise<Done> {
   // noted before it is sent: a run killed now counts it as a try
-  open.put({ unknown: true, tries });
+  state.intend();
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
   const http: typeof c.http = async (r) => {
@@ -161,16 +149,16 @@ async function sent(c: CallContext, s: QueueSpec, name: string,
   join);
   if (!put.ok) {
     if (thrown !== undefined && !mayHaveBeenTaken(thrown)) {
-      open.drop();
+      state.forget();
       return providerWords(`${name}: nothing was sent (${
         scrub(String((thrown as Error).message ?? thrown), c.key)})`);
     }
     const f = submitFailed(name, c.key, put.fault);
-    if (!f.chargeUnknown) open.drop();
+    if (!f.chargeUnknown) state.forget();
     return f;
   }
   const sub = put.response;
-  if (sub.status < 500 && sub.status >= 300) open.drop();
+  if (sub.status < 500 && sub.status >= 300) state.forget();
   if (sub.status === 401 || sub.status === 403) {
     return keyRefused(name, "");
   }
@@ -179,7 +167,7 @@ async function sent(c: CallContext, s: QueueSpec, name: string,
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
-  open.put({ job: a, tries, keepMs: KEPT_MS });
+  state.sent(a);
   return waitFor(c, s, name, auth, a, join);
 }
 

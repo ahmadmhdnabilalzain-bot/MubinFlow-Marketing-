@@ -173,6 +173,8 @@ export type MadeImage = { bytes: Uint8Array; mime: string;
 export type Made = {
   /** Called once the files are stored (see queue-film.ts). */
   stored?: () => void;
+  /** The paid record behind it, for a caller that files it later. */
+  record?: string;
   bytes: Uint8Array; extension: string; model: string;
   /** Every picture, in the provider's order, when a call made more
    * than one (layer 0 first for a layer split). `bytes` is the first. */

@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { paidJobsDir } from './paid-jobs.mjs';
+import { queuedOnce } from './paid-queue-door.mjs';
 import { gatedFetch } from './usage.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -97,26 +99,37 @@ async function json(res, what) {
 }
 
 /** Runs Scribe v2 on sound bytes; returns fal's output. `send` and
- * `sleep` are seams for tests; one paid POST, the rest are reads. */
+ * `sleep` are seams for tests; one paid POST, the rest are reads. The job
+ * and its answer are kept in `jobs` (none with a stand-in `send`) until
+ * the caller lets go of what `onRecord` names. */
 export async function scribeRun(bytes, opts = {}) {
   const { send = gatedFetch, sleep = (ms) => new Promise(
-    (r) => setTimeout(r, ms)), waitMs = WAIT_MS } = opts;
-  const input = scribeInput(bytes, opts);
-  const q = await json(await send(BASE, { method: 'POST', headers: AUTH,
-    body: JSON.stringify(input) }), 'submit');
-  if (!q.status_url || !q.response_url) {
-    throw new Error('fal scribe submit: no status or response address');
-  }
-  for (let t = 0; ; t += POLL_MS) {
-    const s = await json(await send(q.status_url, { headers: AUTH }),
-      'status');
-    if (s.status === 'COMPLETED') break;
-    if (t >= waitMs) throw new Error(`fal scribe: not done in ${waitMs} ms`
-      + ` (request ${q.request_id})`);
-    await sleep(POLL_MS);
-  }
-  return scribeOutput(await json(await send(q.response_url,
-    { headers: AUTH }), 'response'));
+    (r) => setTimeout(r, ms)), waitMs = WAIT_MS,
+  jobs = opts.send ? undefined : paidJobsDir(), onRecord } = opts;
+  const body = JSON.stringify(scribeInput(bytes, opts));
+  const wait = async (q) => {
+    for (let t = 0; ; t += POLL_MS) {
+      const s = await json(await send(q.status_url, { headers: AUTH }),
+        'status');
+      if (s.status === 'COMPLETED') break;
+      if (t >= waitMs) throw new Error(`fal scribe: not done in ${waitMs} `
+        + `ms (request ${q.request_id})`);
+      await sleep(POLL_MS);
+    }
+    return json(await send(q.response_url, { headers: AUTH }), 'response');
+  };
+  const got = await queuedOnce({ jobs, url: BASE, body, wait,
+    send: () => send(BASE, { method: 'POST', headers: AUTH, body }),
+    read: (res) => json(res, 'submit'),
+    job: (q) => {
+      if (!q.status_url || !q.response_url) {
+        throw new Error('fal scribe submit: no status or response address');
+      }
+      const { request_id, status_url, response_url } = q;
+      return { request_id, status_url, response_url };
+    } });
+  if (got.record) onRecord?.(got.record);
+  return scribeOutput(got.answer);
 }
 
 /** A read answer (readScribe's) as the take-check's transcript: no

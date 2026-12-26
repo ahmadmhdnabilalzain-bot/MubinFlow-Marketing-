@@ -8,6 +8,8 @@ import { UsageRefusal } from './usage.mjs';
 export const ASKS = 2;
 /** What a paid make that never answered is called: lost, never refused. */
 export const LOST = 'tried twice, nothing came back';
+/** The same, as a refusal says it: callers read "no answer came". */
+export const LOST_SAID = `no answer came; ${LOST}`;
 
 /** A count kept in the one-file form (`<at>.json`), read once and moved
  * into the folder; the old file goes only when the new ones stand. */

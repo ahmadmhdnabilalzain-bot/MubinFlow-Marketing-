@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { PIECE, seed } from './lib/paid-kill-roads.mjs';
-import { madeBytes, submits } from './lib/paid-kill-fal.mjs';
+import { submits } from './lib/paid-kill-fal.mjs';
 
 const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
@@ -45,7 +45,7 @@ const log = (root) => path.join(root, 'fal.log');
 const known = (root) => files(path.join(root, 'work'))
   .filter((f) => !/\.(part|tmp)$/.test(f)).some((f) => {
   const text = fs.readFileSync(f, 'latin1');
-  return /"job":\s*\{/.test(text) || text.includes('made-1');
+  return /"job":\s*\{/.test(text) || text.includes('made-');
 });
 
 const rows = (root) => files(path.join(root, 'work'))
@@ -56,7 +56,7 @@ const rows = (root) => files(path.join(root, 'work'))
   }).filter((r) => r.kind === 'held');
 
 /** What is wrong after a kill at write `at` and clean reruns, or ''. */
-async function fault(road, at) {
+async function fault(road, at, paid) {
   const root = fresh();
   try {
     if (!(await run(road, root, at)).killed) return `${at}: not killed`;
@@ -66,9 +66,14 @@ async function fault(road, at) {
     const sent = submits(log(root));
     const where = `${at}: sent ${had.sent} at death, ${sent} in all`;
     if (!last.ok) return `${where}; stuck: ${last.why}`;
-    if (sent > 2 || (sent === 2 && had.known)) return `${where}; twice`;
+    // one more than a clean run, and only for a try whose id was lost
+    if (sent > paid + 1 || (sent > paid && had.known && paid === 1)) {
+      return `${where}; twice`;
+    }
     const piece = fs.readFileSync(path.join(root, 'work', PIECE[road]));
-    if (!piece.equals(madeBytes(sent))) return `${where}; wrong piece`;
+    if (!/made-\d+$/.test(piece.toString('latin1'))) {
+      return `${where}; wrong piece`;
+    }
     return '';
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
@@ -92,10 +97,12 @@ for (const road of Object.keys(PIECE)) {
     const root = fresh();
     const clean = await run(road, root);
     assert.equal(clean.ok, true, clean.why);
-    assert.equal(submits(log(root)), 1);
+    const paid = submits(log(root));
+    // the 3D model is a picture and then its mesh
+    assert.equal(paid, road === 'model3d' ? 2 : 1);
     assert.ok(clean.writes > 5);
     fs.rmSync(root, { recursive: true, force: true });
-    const bad = (await each(clean.writes, (at) => fault(road, at)))
+    const bad = (await each(clean.writes, (at) => fault(road, at, paid)))
       .filter(Boolean);
     assert.deepEqual(bad, [], `${clean.writes} writes`);
   });

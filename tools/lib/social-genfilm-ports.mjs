@@ -268,13 +268,16 @@ export async function genFilmPorts(o) {
       const { scribeRun, scribeTranscript } = await import(
         './fal-scribe.mjs');
       const { readScribe } = await import('./motion-voice.mjs');
+      const paidRecords = [];
       const transcribe = async (a) => scribeTranscript(readScribe(
-        await metered('social-film-takecheck', () => scribeRun(a.bytes))));
+        await metered('social-film-takecheck', () => scribeRun(a.bytes,
+          { onRecord: (r) => paidRecords.push(r) }))));
       const words = text.split(/\s+/).length;
       const rep = await m.checkTake(bytes, { kind: 'voice',
         wantedSeconds: Math.max(1, words / 2.5), script: text,
         transcribe, language });
-      return { verdict: rep.pass ? 'pass' : 'fail', seconds: secs,
+      return { paidRecords, verdict: rep.pass ? 'pass' : 'fail',
+        seconds: secs,
         heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
@@ -330,14 +333,16 @@ export async function genFilmPorts(o) {
         if (got.ok === false) throw new Error(got.message);
         spent += got.made.cost / 1e6;
         const bytes = Buffer.from(got.made.bytes);
-        return { content: bytes, bytes, files: [], note: 'the music bed' };
+        return { content: bytes, bytes, files: [], note: 'the music bed',
+          paidRecords: got.made.record ? [got.made.record] : [] };
       };
       // the music producer's seat writes the prompt, the maker's guide
       // before it and before its judge (5aw)
       const bed = await loop('sound', prompt, made, {
         model: MUSIC_MODELS[0], actions: ['music-sound'],
         fixed: ['Instrumental only, no voice.'] });
-      return { bytes: bed.bytes, costUsd: spent };
+      return { bytes: bed.bytes, costUsd: spent,
+        paidRecords: bed.paidRecords };
     } })),
     /** The completed scene read through the media-gen film lint (free,
      * local): a refusal stops the film before any call is paid for;

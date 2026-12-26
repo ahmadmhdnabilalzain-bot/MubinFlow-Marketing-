@@ -79,6 +79,9 @@ function bought(dir, id) {
 const partsOf = (args) => Object.fromEntries(Object.entries(args ?? {})
   .map(([k, v]) => [k, keyOf(k, v)]));
 
+// the jobs behind an answer are the store's own matter, not the film's
+const answerOf = ({ paidRecords: _jobs, ...got }) => got;
+
 /** `d` with each paid door answering from `dir` when the same was asked
  * before. A door that throws keeps nothing. `id` names the film whose
  * refused shots are remembered (`d.refusals`). */
@@ -101,7 +104,7 @@ export function paidOnce(d, dir, id = 'film') {
       }
       if (had) {
         letGo(had.paidRecords);
-        return had;
+        return answerOf(had);
       }
       // the same shot, whatever its words: they are rewritten on a retry
       const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
@@ -132,7 +135,7 @@ export function paidOnce(d, dir, id = 'film') {
         past.add(slot, key, args);
         ask.done();
         if (name === 'shot') memo.boughtNow(args.shot);
-        return got;
+        return answerOf(got);
       } catch (e) {
         // a lost answer is looked up, not bought again
         if (openCall(e)) ask.unsent(); else ask.failed(e);
