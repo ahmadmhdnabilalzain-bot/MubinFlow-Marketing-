@@ -15,7 +15,7 @@ import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { followRows, heard, quietly } from './hand-over-heard.mjs';
 import { newWords } from './talk-maker.mjs';
-import { awaitsSign, fileRound, nextRound, unsigned }
+import { awaitsSign, fileRound, nextRound, unfiled, unsigned }
   from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
@@ -225,8 +225,10 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     order,
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
-  const waiting = handOvers(order).filter((h) => !had(h, h.reader)
-    && (!deps.only || deps.only.has(idOf(h, h.reader))));
+  const lost = (h) => !PRODUCER[h.artifact] && unfiled(order, order.talks
+    .find((t) => t.id === idOf(h, h.reader)));
+  const waiting = handOvers(order).filter((h) => (!had(h, h.reader)
+    || lost(h)) && (!deps.only || deps.only.has(idOf(h, h.reader))));
   try {
     for (const reader of new Set(waiting.map((h) => h.reader))) {
       await handTo(c, reader, waiting.filter((h) => h.reader === reader));

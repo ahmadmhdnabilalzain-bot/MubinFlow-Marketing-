@@ -27,6 +27,12 @@ export const unsigned = (order, r) => !!r.reworked && !(order.records ?? [])
   .some((s) => s.kind === 'sign-off' && s.verdict === 'approved'
     && s.artifact === r.artifact && (s.round ?? s.version) >= r.round);
 
+/** True where talk `t` met its ruling and the round it made is not filed:
+ * the run died between the two. */
+export const unfiled = (order, t) => !!t?.acted && t.stands === false
+  && !(order.records ?? []).some((r) => r.kind === 'make'
+    && r.reworked === t.id);
+
 /** True where `artifact` is signed as it stands now: a round filed on a
  * ruling after the signature is signed afresh. */
 export const signedNow = (order, artifact) => {

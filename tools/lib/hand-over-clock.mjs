@@ -5,9 +5,11 @@
 // (lib/site-stale.mjs).
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { followRows } from './hand-over-heard.mjs';
+import { unfiled } from './hand-over-round.mjs';
 import { handOvers, runHandOvers } from './hand-over.mjs';
 import { SITE_DOCS } from './site-stale.mjs';
 import { due } from './talk-due.mjs';
+import { PRODUCER } from './site-doc-frame.mjs';
 import { held } from './talk-ruling.mjs';
 import { wasRuled } from './talk-seats.mjs';
 import { unsettled } from './talks.mjs';
@@ -28,10 +30,15 @@ function dueNow(file, at) {
   const ids = open.filter((t) => due(t, at)
     || (wasRuled(t) && t.stands === false && !t.acted && !held(t)))
     .map((t) => t.id);
+  const lost = (order.talks ?? []).filter((t) => {
+    const artifact = /^hand-over\/(.+)@\d+>/.exec(t.id)?.[1];
+    return artifact && !PRODUCER[artifact] && !SITE_DOCS.includes(artifact)
+      && unfiled(order, t);
+  }).map((t) => t.id);
   const redone = new Set((order.records ?? [])
     .filter((r) => r.kind === 'make' && r.reworked).map((r) => r.artifact));
   const had = new Set((order.talks ?? []).map((t) => t.id));
-  return [...ids, ...handOvers(order)
+  return [...ids, ...lost, ...handOvers(order)
     .filter((h) => redone.has(h.artifact) && !SITE_DOCS.includes(h.artifact))
     .map((h) => `hand-over/${h.artifact}@${h.version}>${h.reader}`)
     .filter((id) => !had.has(id))];
