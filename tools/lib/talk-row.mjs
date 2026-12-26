@@ -46,6 +46,7 @@ function rowsAt(home) {
   if (home.dir) {
     return { dir: home.dir, order: home.job ?? path.basename(home.dir) };
   }
+  if (home.rows) return { file: home.rows, order: home.job };
   return jobOf(home);
 }
 
@@ -67,7 +68,7 @@ export function rowClosed(talk) {
     return i >= 0;
   }
   const at = rowsAt(home);
-  changeRows(path.join(at.dir, 'order.json'), at.order, matter,
+  changeRows(at.file ?? path.join(at.dir, 'order.json'), at.order, matter,
     (r) => (mine(r) ? null : r));
   return false;
 }
