@@ -34,15 +34,31 @@ const onFile = (dir, f) => typeof f === 'string'
 /** Whether one more take of a picture may be bought: two in all runs
  * (4k), and one for each release a person wrote for its talk. */
 function mayTake(k, row) {
-  if (k.d.parts.talk?.gate(row.talk).spent) return false;
+  const gate = k.d.parts.talk?.gate(row.talk);
+  if (gate?.spent) return false;
+  const rows = () => Object.values(k.made.takes)
+    .filter((r) => r.talk === row.talk);
+  // ruled that it does not stand: each make is one a person released,
+  // whichever picture of the talk takes it
+  if (gate?.order) {
+    return rows().reduce((n, r) => n + (r.released ?? 0), 0) < gate.releases;
+  }
   if (row.n < PICTURE_TAKES) return true;
-  const over = Object.values(k.made.takes).filter((r) => r.talk === row.talk)
+  const over = rows()
     .reduce((sum, r) => sum + Math.max(0, r.n - PICTURE_TAKES), 0);
-  return over < (k.d.parts.talk?.gate(row.talk).releases ?? 0);
+  return over < (gate?.releases ?? 0);
 }
 
-/** Why no take of it is left; a talk on file holds it as the one record. */
-function spentOn(k, what, row) {
+/** No take is left: the manager rules on the talk. A picture ruled to
+ * stand is given back; else why the film is held, the talk on file as the
+ * one record. */
+async function spentOn(k, what, row) {
+  const talk = k.d.parts.talk;
+  await talk?.spent({ key: row.talk });
+  // only a no of taste is lifted, as for a place picture
+  if (row.taste && talk?.ruledOn(row.talk)?.stands) {
+    return talk.gate(row.talk).refused.bytes;
+  }
   const gate = k.d.parts.talk?.gate(row.talk);
   const ruled = gate?.order && gate.order !== row.why
     ? `; the manager ruled: ${gate.order}` : '';
@@ -75,6 +91,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   while (mayTake(k, row)) {
     const ask = nextAsk(k, row, prompt, refs, had);
     row.n += 1;
+    if (had) row.released = (row.released ?? 0) + 1;
     k.keep();
     k.pay(k.d.parts.price, `${kind} picture`);
     const got = await k.d.parts.picture({ kind, entry, ...ask,
@@ -85,6 +102,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
       prompt: got.prompt ?? ask.prompt }) ?? null;
     if (v.believed) return got.bytes;
     row.why = had ?? v.change;
+    row.taste = v.taste === true;
     k.keep();
   }
   return spentOn(k, what, row);

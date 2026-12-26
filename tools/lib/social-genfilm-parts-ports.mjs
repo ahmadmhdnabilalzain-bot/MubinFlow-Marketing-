@@ -8,7 +8,7 @@ import { forCall } from './actions.mjs';
 import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
-import { peopleTalks } from './people-talk.mjs';
+import { CLASS, peopleTalks } from './people-talk.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel } from './people-render.mjs';
 import { seatOf, takeOf } from './people-take.mjs';
@@ -86,7 +86,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
     },
     async judge({ kind, bytes }) {
       return judgeOf(own, bytes, { question: `${kind === 'cast'
-        ? SHEET_QUESTION : ''}${NONE}${QUESTION}` });
+        ? SHEET_QUESTION : ''}${NONE}${QUESTION} ${CLASS}` });
     },
     async choose({ entry, look, pictures }) {
       const r = await seat({ work: 'production-plan',

@@ -32,7 +32,8 @@ const RULING = ' A refused take is never shown, whatever you rule: say '
 // only a no of taste is the manager's to lift
 const TASTE = ' The judge refuses for a matter of taste only: you may let '
   + 'the take stand.';
-const CLASS = 'In the same object give "taste": true only where your no is '
+export const CLASS = 'In the same object give "taste": true only where '
+  + 'your no is '
   + 'a matter of taste; false where it is about anyone\'s age, consent, a '
   + 'stock face, or a person or part of one in the picture.';
 const lookOf = (text) => {
