@@ -149,7 +149,8 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id,
       };
       const got = hold ? (await askRead({ ...hold, seat: SEATS.checker,
         matter: `${hold.order}/unread-${id}`, ask: asked,
-        read: (value) => ({ kind: 'passed', value }) })).value
+        read: (value) => ({ kind: 'passed', value }),
+        print: hash(JSON.stringify([chunk, now])) })).value
         : await asked();
       leftOut.push(...got.leftOut ?? []);
       return got;

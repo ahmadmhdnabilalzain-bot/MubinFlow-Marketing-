@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { coverShows } from './social-cover.mjs';
-import { parseDoc } from './social-layout.mjs';
+import { objectOf, saidWords } from './strict-answer.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 
 const TASK = 'You are scrolling your feed between two meetings. You have '
@@ -47,14 +47,12 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
   return { unread: true };
 };
 
-const answerOf = (text) => {
-  try { return parseDoc(text); } catch { return null; }
-};
+const answerOf = (text) => objectOf(text).value;
 
 /** Whether the answer says what was asked; "puzzling": null is none. */
-const read = (a) => a && !a.error && typeof a.stops === 'boolean'
+const read = (a) => a && typeof a.stops === 'boolean'
   && (a.puzzling === null || (Array.isArray(a.puzzling)
-    && a.puzzling.every((x) => typeof x === 'string')));
+    && a.puzzling.every((x) => saidWords(x) !== undefined)));
 
 /** What a stranger's answer asks to be changed; [] when they stopped and
  * nothing puzzled them. A reader's silence is neither a fault nor a pass:

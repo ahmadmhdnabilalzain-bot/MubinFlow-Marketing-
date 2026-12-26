@@ -5,7 +5,8 @@
 import path from 'node:path';
 import { heldError } from './held-row.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { tellHeld } from './people-takes.mjs';
+import { heldFor, tellHeld } from './people-takes.mjs';
+import { dueAfter } from './talk-due.mjs';
 import { ASKINGS } from './talk-ask.mjs';
 import { withFile } from './file-lock.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -19,13 +20,21 @@ export function readable(got) {
   return got;
 }
 
+/** Whether a matter already told may be asked now: its row was released,
+ * or the clock has come to it (10 minutes, 1, 6 hours ...). */
+const comeBack = (root, matter, t, now) => !heldFor(root, matter)
+  || (Date.parse(now) - Date.parse(t.told)) / 60_000 >= dueAfter(t.wakes);
+
 /** `ask()`'s answer as `read(answer)` takes it (strict-answer.mjs), or a
  * held run. `ask` may itself throw Unreadable. `root`: the job folder;
- * `order`: its job number; `matter`: what is judged; `seat`: who is asked.
- * The count is kept for the matter over runs and processes; a matter
- * answered at once leaves nothing on disk. */
-export async function askRead({ root, order, matter, seat, ask, read }) {
+ * `order`: its job number; `matter`: what is judged; `seat`: who is asked;
+ * `print`: what was put, where no other store keeps the answer: a good one
+ * is saved as it arrives and never asked again. The count is kept for the
+ * matter over runs and processes; before the row's time nobody is asked. */
+export async function askRead({ root, order, matter, seat, ask, read, print,
+  now = new Date().toISOString() }) {
   const file = path.join(root, 'people', 'unread.json');
+  const state = () => readKept(file, {})[matter];
   // read and written under the one lock, never held round an asking
   const change = (fn) => withFile(file, () => {
     const all = readKept(file, {});
@@ -34,35 +43,34 @@ export async function askRead({ root, order, matter, seat, ask, read }) {
     keepJson(file, { ...all, [matter]: t });
     return got;
   });
-  let first = true;
-  // one asking is claimed before it is made; once the row is told, a run
-  // (the clock's wake, or the command again) has one
+  const kept = print && state()?.kept;
+  if (kept && kept.print === print) return readable(read(kept.answer));
+  let woken = false;
   const claim = () => change((t) => {
-    const woken = first && t.told;
-    first = false;
-    if (t.asks >= ASKINGS && !woken) return false;
+    if (t.told) {
+      if (woken || !comeBack(root, matter, t, now)) return false;
+      woken = true;
+      t.wakes += 1;
+    } else if (t.asks >= ASKINGS) return false;
     t.asks += 1;
     return true;
   });
-  let why = 'no readable answer';
-  // the first asking of a matter nobody has missed yet is counted only
-  // once it has failed
-  let fresh = readKept(file, {})[matter] === undefined;
-  while (fresh || claim()) {
+  let why = state()?.why ?? 'no readable answer';
+  while (claim()) {
+    let answer;
     let got;
-    try { got = readable(read(await ask())); } catch (e) {
+    try {
+      answer = await ask();
+      got = readable(read(answer));
+    } catch (e) {
       if (!(e instanceof Unreadable)) throw e;
       why = e.message;
-      if (fresh) {
-        change((t) => { t.asks += 1; });
-        fresh = first = false;
-      }
       continue;
     }
-    if (fresh) return got;
     const told = change((t) => {
       const was = t.told;
-      Object.assign(t, { asks: 0, told: false });
+      Object.assign(t, { asks: 0, told: undefined, why: undefined },
+        print && { kept: { print, answer } });
       return was;
     });
     if (told) {
@@ -72,7 +80,8 @@ export async function askRead({ root, order, matter, seat, ask, read }) {
     }
     return got;
   }
-  change((t) => { t.told = true; });
+  change((t) => Object.assign(t, { why, told: t.told ?? now,
+    wakes: t.wakes ?? 0 }));
   const row = tellHeld(root, matter, `${matter} has no verdict: ${seat} `
     + `gave no readable answer (${why})`, order, seat, { clock: true });
   throw heldError(row);

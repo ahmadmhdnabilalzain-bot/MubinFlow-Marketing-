@@ -13,7 +13,7 @@ import { judgingDoors } from './lib/social-order-judge.mjs';
 import { resumer } from './lib/social-order-sorted.mjs';
 import { askRead } from './lib/unread-ask.mjs';
 import { sheetOf } from './lib/document-sheet.mjs';
-import { openRows } from './lib/held-rows.mjs';
+import { changeRows, openRows } from './lib/held-rows.mjs';
 
 const JUDGED_NOTHING = ['{}', '{"error":"cannot see the pictures"}',
   '{"faults":"cut off at the top"}', '{"faults":{"x":"cut off"}}',
@@ -42,7 +42,11 @@ test('app-look: three unread answers hold the step on the clock', async () => {
     assert.equal(asked, 3, text);
     assert.equal(rows(dir).length, 1, text);
     assert.equal(rows(dir)[0].clock, true);
-    // woken, it asks once, stays one row, and files nothing
+    // run again before the row's time: nothing is bought
+    await assert.rejects(run, /no readable answer/, text);
+    assert.equal(asked, 3, text);
+    // released (by a person or the clock), it asks once
+    changeRows(file, 'APP-1', rows(dir)[0].matter, () => null);
     await assert.rejects(run, /no readable answer/, text);
     assert.equal(asked, 4, text);
     assert.equal(rows(dir).length, 1, text);
@@ -58,6 +62,7 @@ test('app-look: a readable answer after the hold lifts the row', async () => {
     what: 'w', files: [], ask: 'fit?' });
   await assert.rejects(run);
   text = '{"faults":{"a":[]}}';
+  changeRows(file, 'APP-1', rows(dir)[0].matter, () => null);
   assert.deepEqual(await run(), { a: [] });
   assert.deepEqual(rows(dir), []);
 });
@@ -152,3 +157,27 @@ test('app-look: the held row is found by the sweep', async () => {
     what: 'w', files: [], ask: 'fit?' }));
   assert.equal(openRows(file, 'APP-1').length, 1);
 });
+
+test('the clock asks at its time, and a saved answer is never bought',
+  async () => {
+    const { dir } = order();
+    let asked = 0;
+    let said = 'no';
+    const run = (now) => askRead({ root: dir, order: 'J', matter: 'J/x',
+      seat: 's', now, print: 'p1', ask: async () => { asked += 1;
+        return said; },
+      read: (a) => (a === 'yes' ? { kind: 'passed', a }
+        : { kind: 'unreadable', why: 'no' }) });
+    await assert.rejects(run('2026-01-01T00:00:00Z'));
+    await assert.rejects(run('2026-01-01T00:09:00Z'));
+    assert.equal(asked, 3);
+    await assert.rejects(run('2026-01-01T00:10:00Z'));
+    assert.equal(asked, 4);
+    await assert.rejects(run('2026-01-01T00:30:00Z'));
+    assert.equal(asked, 4);
+    said = 'yes';
+    assert.equal((await run('2026-01-01T01:00:00Z')).a, 'yes');
+    assert.equal((await run('2026-01-01T02:00:00Z')).a, 'yes');
+    assert.equal(asked, 5);
+    assert.deepEqual(rows(dir), []);
+  });

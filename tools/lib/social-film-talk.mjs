@@ -25,7 +25,7 @@ const ANSWER = 'Answer the director in a line or two, in your own words: '
 
 /** The writer's mend on `asks`, taken only where it keeps the rules;
  * [] when taken, else what it broke. */
-async function mendOnce({ ask, write, brief, got, door }, asks) {
+async function mendOnce({ ask, write, brief, got, door, hold }, asks) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
@@ -35,7 +35,7 @@ async function mendOnce({ ask, write, brief, got, door }, asks) {
   const why = scriptChecks(script, f);
   if (why.length) return why;
   // read before it is taken: a reading that fails changes nothing
-  const reading = await readScript({ ask, brief, script, door });
+  const reading = await readScript({ ask, brief, script, door, hold });
   delete got.mendRefused;
   got.first ??= got.script;
   got.firstReading ??= got.reading;
