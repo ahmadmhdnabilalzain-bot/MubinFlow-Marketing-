@@ -26958,11 +26958,12 @@
   },
   {
    "id": "packages/host-prod/src/runner-payments.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// our orders, so a call-back that never came loses no ",
-    "payment; a paid"
+    "payment; a paid ⏎ // held money that will never start by ",
+    "itself also reaches our team"
    ],
    "check": "code",
    "evidence": [
