@@ -1,8 +1,10 @@
 // How the launch steps read and write the order file.
 import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
+import { homedOrder } from './paper.mjs';
 
-export const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+export const readJson = (f) => homedOrder(
+  JSON.parse(fs.readFileSync(f, 'utf8')), f);
 export const wait = (message, more = {}) => ({ ok: false,
   code: 'not-connected', message: `site launch: ${message}`, ...more });
 

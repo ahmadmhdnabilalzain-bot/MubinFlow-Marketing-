@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { signedFactsOf } from './concept-signed.mjs';
+import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -13,8 +14,8 @@ const readBody = (order, artifact) => {
   const rec = list(order?.records).findLast((r) => r.artifact === artifact
     && r.files?.[0]);
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(rec.files[0]),
-      'utf8')).body ?? {};
+    return JSON.parse(fs.readFileSync(
+      paperPath(order, rec.files[0]), 'utf8')).body ?? {};
   } catch { return {}; }
 };
 

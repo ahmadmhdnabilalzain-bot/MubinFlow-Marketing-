@@ -8,8 +8,10 @@ import path from 'node:path';
 import {
   intakeIdentityProblems, openedOrder, orderBegan, refuse,
 } from './visual-flow-init.mjs';
+import { paperPath } from './paper.mjs';
 
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const read = (p) => homedOrder(
+  JSON.parse(fs.readFileSync(p, 'utf8')), p);
 const KEYS = ['brand', 'guidelinesOrdered', 'logoOrder', 'sector',
   'sectorWords', 'sectorNew', 'scenario', 'intake', 'benchmarks',
   'assetsMissing', 'directionPicked'];
@@ -43,7 +45,7 @@ export function reintake(file, opts) {
       e.message}`]);
   }
   const bad = reintakeProblems(order, signed);
-  if (!bad.length && !fs.existsSync(order.intake.file)) {
+  if (!bad.length && !fs.existsSync(paperPath(order, order.intake.file))) {
     bad.push('the order\'s current intake file is gone: nothing to keep');
   }
   if (bad.length > 0) return refuse(bad);

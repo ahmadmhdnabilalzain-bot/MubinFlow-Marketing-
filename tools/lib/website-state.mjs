@@ -14,6 +14,7 @@ import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
 import { readText } from './read-text.mjs';
+import { homedOrder } from './paper.mjs';
 
 // Every step of the order, the client's moves among them, in the order
 // the flow takes them. `ahead` is what follows the step in this list,
@@ -25,7 +26,8 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
   'build-match', 'bar-compare', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
-const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const readJson = (f) => homedOrder(
+  JSON.parse(fs.readFileSync(f, 'utf8')), f);
 
 /** A build made again is a step of its own on the clock, which never
  * runs a done step twice. */

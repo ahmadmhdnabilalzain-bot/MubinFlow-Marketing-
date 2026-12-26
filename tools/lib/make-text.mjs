@@ -9,6 +9,7 @@ import { carriedText } from './read-carry.mjs';
 import { amendmentsText } from './visual-flow-amend.mjs';
 import { ownProductBlock } from './site-product-sources.mjs';
 import { AMBITION_NOTE } from './ambition-gate.mjs';
+import { paperPath } from './paper.mjs';
 
 
 /** The material every agent of the order shares: the signed intake (or
@@ -37,7 +38,7 @@ export function sharedOf(order, read, reviewing = false,
   contextFollows = false) {
   const kind = order.intake?.kind === 'chat'
     ? 'The signed intake of the client' : 'The recorded stand-in brief';
-  const intake = fs.readFileSync(path.resolve(order.intake.file), 'utf8');
+  const intake = fs.readFileSync(paperPath(order, order.intake.file), 'utf8');
   const held = (order.records ?? []).map((r) => `${r.artifact} `
     + `${r.kind} by ${r.role}`);
   return [`Order ${order.orderId}: a ${order.scenario ?? 'new'} website `
@@ -120,7 +121,7 @@ const clean = (t) => t.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ');
  * each answer, each section of the signed brief, the references and
  * the confirmed deliverable list. A stand-in brief is its own text. */
 export function notesOf(order) {
-  const f = path.resolve(order.intake.file);
+  const f = paperPath(order, order.intake.file);
   if (order.intake.kind !== 'chat') return fs.readFileSync(f, 'utf8');
   const s = JSON.parse(fs.readFileSync(f, 'utf8'));
   const rows = [...Object.entries(s.floor ?? {}).map(([k, a]) =>
@@ -135,7 +136,7 @@ export function notesOf(order) {
 
 /** The store's intake record of the client, from the order's intake. */
 export function intakeRecordOf(order, at) {
-  const f = path.resolve(order.intake.file);
+  const f = paperPath(order, order.intake.file);
   const s = order.intake.kind === 'chat'
     ? JSON.parse(fs.readFileSync(f, 'utf8')) : undefined;
   const site = flat(s?.floor?.site?.value);

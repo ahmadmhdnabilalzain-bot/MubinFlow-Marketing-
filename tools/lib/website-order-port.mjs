@@ -32,6 +32,7 @@ import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
 import { launchView } from './site-launch-view.mjs';
 import { clockHandOvers } from './hand-over-clock.mjs';
+import { homedOrder } from './paper.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -44,7 +45,8 @@ export function jobNumberOf(file, id) {
   return fs.existsSync(path.join(path.dirname(file), 'internal', inner))
     || fs.existsSync(path.join(jobs, 'internal', inner)) ? inner : id;
 }
-const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const readJson = (f) => homedOrder(
+  JSON.parse(fs.readFileSync(f, 'utf8')), f);
 
 /** The products a step needs that nothing else makes, in order: those
  * the order does not hold yet. The copy comes after the brand sheet it

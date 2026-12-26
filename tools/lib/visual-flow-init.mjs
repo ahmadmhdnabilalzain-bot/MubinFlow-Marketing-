@@ -17,8 +17,10 @@ import { rowFor } from './sector-bar.mjs';
 import { CARD_MARK } from './card-path.mjs';
 import { languageFlagProblems } from './scope-languages.mjs';
 import { keepOrderFile } from './order-profile.mjs';
+import { homedOrder } from './paper.mjs';
 
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const read = (p) => homedOrder(
+  JSON.parse(fs.readFileSync(p, 'utf8')), p);
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
 
 /** The brand the options name (`--brand`, `--brand-file`), or null. */

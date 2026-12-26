@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { scanFits, serviceWords } from './concept-rivals.mjs';
 import { intakeOf } from './order-context.mjs';
+import { paperPath } from './paper.mjs';
 
 export const SCAN_RULE = '4yj: the biggest companies worldwide doing the '
   + 'same kind of service; weak or basic sites dropped; at most six kept';
@@ -97,7 +98,7 @@ export async function scanRivals(order, { search, sites }, now) {
 
 /** Where the scan of an order is filed; '' without a signed intake. */
 export const rivalsFile = (order) => order?.rivals?.file ?? (order?.intake
-  ?.file ? path.join(path.dirname(path.resolve(order.intake.file)),
+  ?.file ? path.join(path.dirname(paperPath(order, order.intake.file)),
     'rivals.json') : '');
 
 /** A list made for another client or an earlier service is kept beside

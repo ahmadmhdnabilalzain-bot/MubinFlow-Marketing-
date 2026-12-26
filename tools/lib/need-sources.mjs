@@ -7,6 +7,7 @@
 // forecast is made up to meet anything.
 import fs from 'node:fs';
 import path from 'node:path';
+import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const said = (v) => typeof v === 'string' && v.trim() !== '';
@@ -15,9 +16,10 @@ const signed = (o, a) => list(o.signed).includes(a);
 /** The order's signed intake; null when the file is another order's,
  * or one the client has not confirmed. */
 export function intakeFile(order) {
-  const f = order.intake?.file;
-  if (!f || !fs.existsSync(path.resolve(f))) return null;
-  const i = JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
+  const named = order.intake?.file;
+  const f = named && paperPath(order, named);
+  if (!f || !fs.existsSync(f)) return null;
+  const i = JSON.parse(fs.readFileSync(f, 'utf8'));
   const own = i.order === (order.orderId ?? order.client)
     && said(i.signedBy) && said(i.clientConfirmedAt);
   return own ? i : null;

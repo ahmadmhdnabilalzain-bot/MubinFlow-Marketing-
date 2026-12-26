@@ -20,6 +20,7 @@ import { screensItem } from './site-proof.mjs';
 import { formFaults } from './site-contact-form.mjs';
 import { legalChangeFaults } from './site-legal-offer.mjs';
 import { slug } from './site-build/pages/slug.mjs';
+import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
@@ -28,8 +29,10 @@ const words = (t) => new Set(flat(t).match(/[a-z]{4,}/g) ?? []);
 /** What the signed documents name. */
 export function expectedOf(order) {
   const rec = list(order.records).findLast((r) => r.artifact
-    === 'client-brief' && r.files?.[0] && fs.existsSync(r.files[0]));
-  const brief = rec ? JSON.parse(fs.readFileSync(rec.files[0], 'utf8')).body
+    === 'client-brief' && r.files?.[0]
+    && fs.existsSync(paperPath(order, r.files[0])));
+  const brief = rec ? JSON.parse(fs.readFileSync(
+    paperPath(order, rec.files[0]), 'utf8')).body
     : {};
   const footer = list(intakeFile(order)?.deliverables?.list)
     .find((d) => /^Footer:/i.test(d)) ?? '';

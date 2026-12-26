@@ -7,14 +7,15 @@
 // Pure but for the intake file and the order's store it reads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { paperPath } from './paper.mjs';
 
 /** The version of the order's signed client brief (its signed intake);
  * undefined for an order with no signed intake (a stand-in brief). */
 export function signedBriefVersion(order) {
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return undefined;
   try {
-    const v = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
-      'utf8')).version;
+    const v = JSON.parse(fs.readFileSync(
+      paperPath(order, order.intake.file), 'utf8')).version;
     return Number.isInteger(v) ? v : undefined;
   } catch { return undefined; }
 }
@@ -23,7 +24,7 @@ export function signedBriefVersion(order) {
 function intakeSignedAt(order) {
   try {
     const t = Date.parse(JSON.parse(fs.readFileSync(
-      path.resolve(order.intake.file), 'utf8')).signedAt);
+      paperPath(order, order.intake.file), 'utf8')).signedAt);
     return Number.isNaN(t) ? undefined : t;
   } catch { return undefined; }
 }

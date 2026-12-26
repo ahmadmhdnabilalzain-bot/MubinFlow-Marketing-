@@ -5,10 +5,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { uae } from './make-util.mjs';
+import { homedOrder } from './paper.mjs';
 
 export const docsDir = (file) => path.join(path.dirname(
   path.resolve(file)), 'docs');
-export const readOrder = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+export const readOrder = (file) => homedOrder(
+  JSON.parse(fs.readFileSync(file, 'utf8')), file);
 
 /** One document of the order, written whole; its path from here. */
 export function fileDoc(file, name, value) {

@@ -24,6 +24,7 @@ import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
 import { answeredLanguages, wants } from './scope-languages.mjs';
+import { paperPath } from './paper.mjs';
 
 const PROFILE_ROOM = 12_000;
 
@@ -106,7 +107,8 @@ export function headlineOf(concept) {
 
 /** Each product's own features, as its brief section lists them. */
 function featuresOf(order) {
-  const file = order.productFeatures?.file;
+  const named = order.productFeatures?.file;
+  const file = named && paperPath(order, named);
   if (!file || !fs.existsSync(file)) return {};
   return JSON.parse(fs.readFileSync(file, 'utf8')).features ?? {};
 }

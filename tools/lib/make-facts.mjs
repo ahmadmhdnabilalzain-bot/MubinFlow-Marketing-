@@ -8,6 +8,7 @@ import path from 'node:path';
 import { metaFaults, textOf } from './make-meta.mjs';
 import { countedGroupProblems } from './counted-group.mjs';
 import { brandKeptFaults } from './brand-kept-text.mjs';
+import { paperPath } from './paper.mjs';
 
 /** A sentence that says files were sent: only there is a stated count
  * of screens or images the count of uploads (not "3 hero images"). */
@@ -18,7 +19,7 @@ export const SENT = new RegExp('\\b(?:upload(?:ed|s)?|sent|received|handed'
  * empty for a stand-in brief or an intake with none. */
 export function uploadsOf(order) {
   if (order.intake?.kind !== 'chat') return [];
-  const s = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
+  const s = JSON.parse(fs.readFileSync(paperPath(order, order.intake.file),
     'utf8'));
   return (s.uploads ?? []).map((u) => ({ name: u.name,
     read: u.read === true }));

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { cardPickOf } from './card-pick.mjs';
 import { briefPages, productsOf } from './site-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const MENU = 'Menu leads:';
@@ -68,12 +69,14 @@ const readJson = (f) => {
 const briefOf = (order) => {
   const record = list(order.records).findLast((r) => r.artifact
     === 'client-brief' && r.files?.[0]);
-  return (record ? readJson(record.files[0]).body : null) ?? {};
+  const file = record && paperPath(order, record.files[0]);
+  return (file ? readJson(file).body : null) ?? {};
 };
 
 /** The lines of an order's card concept, from what it holds on file. */
 export function orderCardLines(order) {
-  const intake = order.intake?.file ? readJson(order.intake.file) : {};
+  const signed = order.intake?.file;
+  const intake = signed ? readJson(paperPath(order, signed)) : {};
   return cardLines({ order, brief: briefOf(order),
     deliverables: list(intake.deliverables?.list),
     products: list(suiteRecordOf(order)?.live),

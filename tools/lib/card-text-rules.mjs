@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { paperPath } from './paper.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -31,8 +32,8 @@ function studyText() {
 /** Whether the client's site has Arabic, as the signed intake says. */
 export function hasArabic(order) {
   try {
-    const i = JSON.parse(fs.readFileSync(path.resolve(ROOT,
-      order.intake.file), 'utf8'));
+    const i = JSON.parse(fs.readFileSync(
+      paperPath(order, order.intake.file), 'utf8'));
     return /arabic/i.test(JSON.stringify([i.floor, i.deliverables,
       i.brief]));
   } catch { return false; }

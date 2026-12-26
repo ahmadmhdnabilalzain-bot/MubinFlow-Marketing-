@@ -6,7 +6,8 @@
 import { against } from './talk-ruling.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
-import { atRoot, filedFile, unreadOf } from './needed-file.mjs';
+import { filedFile, unreadOf } from './needed-file.mjs';
+import { paperPath } from './paper.mjs';
 import { parseJson } from './own-record.mjs';
 import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
@@ -112,10 +113,11 @@ export function filedVersion(order, artifact) {
 function briefEnvelope(order) {
   const f = filedFile(order, 'client-brief');
   if (!f) return {};
-  const why = unreadOf('client brief', f);
+  const why = unreadOf('client brief', f, order);
   if (why) throw Object.assign(new Error(why), { unprepared: true });
   return f.endsWith('.json')
-    ? parseJson(fs.readFileSync(atRoot(f), 'utf8')).envelope ?? {} : {};
+    ? parseJson(fs.readFileSync(paperPath(order, f), 'utf8'))
+      .envelope ?? {} : {};
 }
 
 /** True when an amendment is dated after the filed client brief. */

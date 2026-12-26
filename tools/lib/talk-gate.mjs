@@ -12,6 +12,7 @@ import { liftMended } from './paid-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { talkProblems } from './talks.mjs';
 import { readOrderId } from './usage.mjs';
+import { homedOrder } from './paper.mjs';
 
 const isTalk = (v) => typeof v?.asker === 'string'
   && typeof v.to === 'string' && typeof v.state === 'string'
@@ -178,6 +179,7 @@ function goneProblems(order, files, dirs) {
 export function orderTalkProblems(order, root = process.env.MF_JOBS_ROOT,
   file) {
   const own = [...valueTalkProblems(order), ...handOverProblems(order)];
+  if (file) homedOrder(order, file);
   const unread = unreadFaults(order);
   const job = order?.jobNumber ?? order?.orderId;
   if (!root || !order?.orderId) {

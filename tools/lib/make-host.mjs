@@ -25,6 +25,7 @@ import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
+import { paperPath } from './paper.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -313,7 +314,7 @@ export function logEvent(w, by, kind, step, ref, what) {
 export async function confirmWordOf(order) {
   const m = await import(pkg('marketing/src/marketing/index.ts'));
   const signed = order.intake?.kind === 'chat'
-    ? JSON.parse(fs.readFileSync(path.resolve(order.intake.file), 'utf8'))
+    ? JSON.parse(fs.readFileSync(paperPath(order, order.intake.file), 'utf8'))
     : undefined;
   const set = m.marketingIntakeSet(signed?.service ?? 'website');
   return (typed) => m.marketingIsConfirmWord(set, typed);

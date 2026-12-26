@@ -5,13 +5,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
-import { atRoot, holdFor, neededFiles, unreadFaults }
+import { holdFor, neededFiles, unreadFaults }
   from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { liftRead, talksIn } from './talk-gate.mjs';
 import { held, silent } from './talk-ruling.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
+import { homedOrder, paperAt } from './paper.mjs';
 
 /** The order as filed; nothing where its own file cannot be read, which
  * is its readers' to say. */
@@ -25,8 +26,11 @@ const readOr = (file) => {
  * itself once they all read. Returns where they lie. */
 function renew(orderFile, order) {
   const filed = fs.existsSync(orderFile) ? readOr(orderFile) : undefined;
-  if (filed) holdFor(orderFile, order, unreadFaults(filed));
-  return new Set(neededFiles(filed).map(([, f]) => atRoot(f)));
+  if (filed) {
+    holdFor(orderFile, order, unreadFaults(homedOrder(filed, orderFile)));
+  }
+  return new Set(neededFiles(filed).map(([, f]) => paperAt(f,
+    path.dirname(path.resolve(orderFile))).path));
 }
 
 /** Before an outcome that needs no new talk row: every row of a file that
