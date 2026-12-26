@@ -14,8 +14,7 @@ try {
   error = `${e.name}: ${e.message}`.slice(0, 300);
 }
 process.stdout.write(`PLANT ${JSON.stringify({ ruled: seen.ruled,
-  reached: seen.reached, calls: seen.calls, bought: seen.bought,
-  refused: seen.refused,
+  reached: seen.reached, calls: seen.calls, refused: seen.refused,
   step: seen.step?.slice(0, 20000),
   again: seen.again?.slice(0, 20000), remade: seen.remade,
   second: seen.second, open: seen.open, asks: seen.asks,

@@ -14,7 +14,7 @@ import { folders, heldRows, released, ruledTalks, told, unconfirmed }
 import { TALK } from './talk-asks.mjs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
-export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0, bought: 0,
+export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
@@ -234,10 +234,9 @@ export function plant(fn) {
     const given = args(a);
     const asked = having();
     const { exact, loose } = keys(a);
-    const make = !asked && !TALK.test(given);
-    if (make) seen.bought += 1;
+
     // on the second run only a talk may be asked: nothing is made
-    if (rerun && make) {
+    if (rerun && !asked && !TALK.test(given)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
     }
