@@ -13,7 +13,10 @@
   "node tools/door-split.mjs switch.",
   "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
-  "long entry that one card cannot hold."
+  "long entry that one card cannot hold.",
+  "The chat and the Account Manager (packages/runner) read no card:",
+  "their rules stand in prompt lines and code, listed with each place",
+  "in org/chat-rules.json and held by tools/chat-rules.test.mjs."
  ],
  "active": true,
  "scope": {
