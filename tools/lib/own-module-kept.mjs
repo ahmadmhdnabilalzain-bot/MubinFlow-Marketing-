@@ -1,25 +1,33 @@
 // What a module's talk needs to go on in a later run: the modules as
-// written, filed beside the talks while one of them is unfinished, so no
-// module is written or paid for again; and the held row of a talk a seat
+// written, filed beside the talks, so no module is written or paid for
+// again; and the held row of a talk a seat
 // left unfinished, which the order's clock reads.
-import fs from 'node:fs';
 import path from 'node:path';
 import { openRows } from './held-rows.mjs';
+import { inject } from './own-module.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { keepJson, readKept, unsettled } from './talks.mjs';
 
-/** The kept modules of exactly these needs, or null; `keep` files them,
- * `done(talks)` drops the file once no talk is unfinished. */
-export function keptModules(talkFile, ids) {
+/** The modules as last written for exactly these needs, or null; `keep`
+ * files them. They stay: the same needs are never written twice. */
+export function keptModules(talkFile, needs) {
   const file = talkFile.replace(/-talks\.json$/, '-held.json');
+  const key = JSON.stringify(needs);
   const had = readKept(file, null);
-  const made = had?.length === ids.length
-    && ids.every((id) => had.some((m) => m.id === id)) ? had : null;
-  return { made, keep: (all) => keepJson(file, all),
-    done: (talks) => {
-      if (!talks.some(unsettled)) fs.rmSync(file, { force: true });
-    } };
+  return { made: had?.key === key ? had.made : null,
+    keep: (made) => keepJson(file, { key, made }) };
+}
+
+/** The kept modules, back in the page: null to write them anew, which is
+ * only where the page no longer takes them and no talk waits on them. */
+export async function onPage(deps, plan, file, root, made, talks) {
+  if (!made) return null;
+  for (const m of made) inject(file, m.id, m.js);
+  if (talks.some(unsettled)) return made;
+  const faults = await deps.interact(file, { ...plan, needsModule: [] },
+    { root });
+  return faults.length ? null : made;
 }
 
 /** The order in memory takes these talks' held rows as the file has them,

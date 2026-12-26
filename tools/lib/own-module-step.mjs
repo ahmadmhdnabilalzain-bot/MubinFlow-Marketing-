@@ -12,7 +12,7 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
-import { askedHeld, keptModules } from './own-module-kept.mjs';
+import { askedHeld, keptModules, onPage } from './own-module-kept.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
@@ -271,12 +271,11 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
-  const held = keptModules(talkFileOf(ctx, file),
-    plan.needsModule.map((n) => slug(n.what)));
-  let made = held.made;
-  if (made) {
-    for (const m of made) inject(file, m.id, m.js);
-  } else {
+  const held = keptModules(talkFileOf(ctx, file), plan.needsModule);
+  let made = await onPage(deps, plan, file, root, held.made,
+    talksAt(talkFileOf(ctx, file)).talks);
+  const resumed = !!made;
+  if (!made) {
     const got = await tried(ctx, deps, plan, file, root, models);
     if (got.faults.length) return got.faults;
     made = got.made;
@@ -287,10 +286,8 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
     held.keep(made);
   };
   try {
-    const faults = await reviewedAll({ ctx, deps, plan, file, root, models,
-      keep, resumed: !!held.made }, made);
-    held.done(talksAt(talkFileOf(ctx, file)).talks);
-    return faults;
+    return await reviewedAll({ ctx, deps, plan, file, root, models, keep,
+      resumed }, made);
   } catch (e) {
     if (e.held) return [`interaction: ${e.message}`];
     if (!e.faults) throw e;

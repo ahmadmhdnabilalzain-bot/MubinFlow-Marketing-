@@ -69,7 +69,9 @@ test('released, only the missing word is asked, and the module goes on',
     assert.deepEqual(await o.run(true), []);
     assert.deepEqual(kinds(o.seen), ['have']);
     assert.equal(o.rows().length, 0);
-    assert.ok(!fs.existsSync(path.join(o.dir, 'module-held.json')));
+    // the third run over the same need buys nothing
+    assert.deepEqual(await o.run(true), []);
+    assert.deepEqual(o.seen, []);
   });
 
 test('a run stopped at the yes goes on without a second talk', async () => {
