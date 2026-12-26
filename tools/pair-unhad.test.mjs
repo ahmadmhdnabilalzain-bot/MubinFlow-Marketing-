@@ -48,7 +48,7 @@ async function ruled(t, quiet) {
   const code = process.exitCode;
   process.exitCode = 0;
   const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const order = path.join(dir, 'INT-logo-beat', 'order.json');
+  const order = path.join(dir, 'internal', 'INT-logo-beat', 'order.json');
   // read back by the reader every road's rows are read by
   const heldNow = () => openRows(order, 'INT-logo-beat');
   // a person releases it, and the silent side answers

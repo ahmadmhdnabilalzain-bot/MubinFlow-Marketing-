@@ -6,11 +6,11 @@
 // and the judge confirms that version; else the piece stays held.
 import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
-import path from 'node:path';
-import { atHome } from './talk-home.mjs';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { atHome } from './talk-home.mjs';
+import { jobDir } from './usage.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
@@ -82,12 +82,12 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   words = sentence(v), handed = `round ${v.round}`, job }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
+  // the beat's own job takes the row; with none, a held talk refuses aloud
+  const root = process.env.MF_JOBS_ROOT;
+  atHome(rec.talks, root && job ? { dir: jobDir(root, job), job }
+    : { nowhere: true });
   const base = `${piece
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
-  // a held talk's row lies in the beat's own job folder
-  const root = process.env.MF_JOBS_ROOT;
-  atHome(rec.talks, root && job ? { dir: path.join(root, job), job }
-    : { file, job });
   const save = () => keepJson(file, rec);
   const had = latestTalk(rec.talks, base);
   // a ruling covers the points it was given: a win or the same points

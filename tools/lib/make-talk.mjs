@@ -206,7 +206,10 @@ async function finishing(c, had) {
   const before = rows();
   // only what still lacks a yes, or holds a row: a ruled talk both sides
   // have is the flow's own to act on
-  const rowed = new Set((base.order.approvals ?? []).map((r) => r.matter));
+  // a row the talk door filed is the door's to lift, not a sign of ours
+  const rowed = new Set((base.order.approvals ?? [])
+    .filter((r) => !r.why?.startsWith(`Talk ${r.matter} is held: `))
+    .map((r) => r.matter));
   const open = new Set(file.talks.filter((t) => t.id
     .startsWith(`${artifact}/sign-off/`)
     && (t.state !== 'confirmed' || rowed.has(t.id))).map((t) => t.id));

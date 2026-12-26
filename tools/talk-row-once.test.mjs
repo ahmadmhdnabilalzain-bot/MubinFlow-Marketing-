@@ -26,3 +26,12 @@ test('the row follows the job and who owes; closing leaves none', () => {
   assert.equal(rowClosed(talk), true);
   assert.deepEqual(order.approvals, []);
 });
+
+test('a held chat reply files where its job is; a jobless chat none', () => {
+  const chat = { ...talkOf(), id: 'J2/reply', channel: 'chat-reply' };
+  assert.doesNotThrow(() => talkRow({ ...chat }));
+  const order = {};
+  filedAs(chat, order, 'J2');
+  assert.deepEqual(order.approvals.map((r) => [r.order, r.matter]),
+    [['J2', 'J2/reply']]);
+});

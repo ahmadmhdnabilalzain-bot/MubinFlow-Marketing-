@@ -1,6 +1,7 @@
 // The film board's `script` and `mend` over a talk that lacks its
 // confirmation say so and end as a held step does, run as the real command.
 // No model is called: the talk is silent-held, so nothing is asked.
+import { jobTalks } from './lib/had-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -19,7 +20,7 @@ const SCRIPT = { caption: 'Bread by 6.', shots: [] };
 
 /** A script.json whose talk the writer never confirms. */
 async function heldScript() {
-  const got = { script: SCRIPT, base: '' };
+  const got = { talks: jobTalks(), script: SCRIPT, base: '' };
   const ask = async ({ task }) => {
     if (task.includes('Confirm or not')) {
       return { text: '{"settled":false,"words":"Say the hour."}' };

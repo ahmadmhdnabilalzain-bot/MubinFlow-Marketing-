@@ -3199,6 +3199,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/talk-roads.json",
+   "why": "which service each code road of a talk is: a table a test reads"
+  },
+  {
    "match": "org/talk-content.json",
    "why": "what each message between agents must hold: the door reads it"
   },
