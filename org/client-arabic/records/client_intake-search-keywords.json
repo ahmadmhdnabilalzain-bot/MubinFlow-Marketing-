@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-search-keywords",
  "textHash": [
-  "0d432a7cc14ea7fccdc46114850e8a7ceb8de60d754ff7369411",
-  "c7d669256f38"
+  "c0f1b0b7967f7b5f10d02d12ee2b3552c5e487e70e232ed08b48",
+  "95582b31013e"
  ],
  "lines": [
   {
@@ -124,17 +124,6 @@
    ]
   },
   {
-   "id": "client.intake-search-keywords.q.areas",
-   "ar": [
-    "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا ",
-    "واحدًا أم عدة أماكن؟"
-   ],
-   "en": [
-    "Which emirates or areas matter, and do you serve ",
-    "one place or several?"
-   ]
-  },
-  {
    "id": "client.intake-search-keywords.q.language",
    "ar": [
     "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
@@ -161,17 +150,6 @@
    "id": "client.intake-search-keywords.stage.technical-launch",
    "ar": "الجوانب التقنية والإطلاق",
    "en": "Technical and launch"
-  },
-  {
-   "id": "client.intake-search-keywords.q.site",
-   "ar": [
-    "ما عنوان موقعك، وهل لديك أداة Search Console ",
-    "والتحليلات مفعّلة؟"
-   ],
-   "en": [
-    "What is your website address, and do you have ",
-    "Search Console and analytics set up?"
-   ]
   },
   {
    "id": "client.intake-search-keywords.q.tools",
@@ -707,5 +685,19 @@
    ],
    "reviews": []
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "0d432a7cc14ea7fccdc46114850e8a7ceb8de60d754ff7369411",
+   "c7d669256f38"
+  ],
+  "rows": [
+   {
+    "mark": "a67707f3b1fae8a9"
+   },
+   {
+    "mark": "2b3fbc6cc2f42a3a"
+   }
+  ]
+ }
 }

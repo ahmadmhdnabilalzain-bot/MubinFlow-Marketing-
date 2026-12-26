@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:search",
  "textHash": [
-  "9c450d89a0dfcdd19b32be7f3d4e3eb75e0f5b6055df51e34fe7",
-  "fd12cbb426d8"
+  "f3b3ba90e48bde73b7c58a5c5f58386e520557aba797aa3ae59c",
+  "4a9afa517252"
  ],
  "lines": [
   {
@@ -1016,11 +1016,6 @@
    "id": "client.search.owner.web-developer",
    "ar": "مطوّر الويب",
    "en": "Web developer"
-  },
-  {
-   "id": "client.search.owner.cro-specialist",
-   "ar": "أخصائي التحويل",
-   "en": "Conversion specialist"
   },
   {
    "id": "client.search.owner.arabic-editor",
@@ -2489,5 +2484,16 @@
    ],
    "clearedBecause": "misread: the adjective belongs to another word"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "9c450d89a0dfcdd19b32be7f3d4e3eb75e0f5b6055df51e34fe7",
+   "fd12cbb426d8"
+  ],
+  "rows": [
+   {
+    "mark": "ad03352df918b7e4"
+   }
+  ]
+ }
 }

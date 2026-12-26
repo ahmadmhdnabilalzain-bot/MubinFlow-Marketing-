@@ -22,6 +22,7 @@ export { marketingArabicRecordJson, marketingArabicRecordPasses,
   marketingArabicRecordCovers,
   MarketingArabicRecord, MARKETING_ARABIC_REQUIRED_TOOLS }
   from "./record";
+export { marketingArabicRecordRetire } from "./retired";
 export type { MarketingArabicLine, MarketingArabicFinding,
   MarketingToolRun, MarketingArabicTool } from "./types";
 export { marketingToolsRecordProblems, MarketingToolsRecord,

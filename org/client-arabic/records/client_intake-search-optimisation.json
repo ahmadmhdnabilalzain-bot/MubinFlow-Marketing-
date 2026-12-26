@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-search-optimisation",
  "textHash": [
-  "104c196797fee05e52b20cee0abc994a12185eb15d7ab2f2f655",
-  "75e2d268c3ff"
+  "8e7ff853f421cbdcd14af111b205687f690fcca67cc0a3a56870",
+  "5020a6ab6a4a"
  ],
  "lines": [
   {
@@ -187,17 +187,6 @@
    "en": "Technical and launch"
   },
   {
-   "id": "client.intake-search-optimisation.q.access",
-   "ar": [
-    "من يستطيع منحنا صلاحية Search Console والتحليلات ",
-    "ومحرر الموقع؟"
-   ],
-   "en": [
-    "Who can give us Search Console, analytics and ",
-    "website editor access?"
-   ]
-  },
-  {
    "id": "client.intake-search-optimisation.q.developer",
    "ar": [
     "من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك ",
@@ -220,20 +209,6 @@
    ],
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": "client.intake-search-optimisation.q.licence",
-   "ar": [
-    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
-    "على صفحاتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
-    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
-   ],
-   "en": [
-    "Does your sector need a licence, permit or approval ",
-    "number shown on your pages (for example a trade ",
-    "licence or a sector permit)? We only show what you ",
-    "give us and never claim compliance."
-   ]
   },
   {
    "id": [
@@ -894,5 +869,19 @@
    ],
    "reviews": []
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "104c196797fee05e52b20cee0abc994a12185eb15d7ab2f2f655",
+   "75e2d268c3ff"
+  ],
+  "rows": [
+   {
+    "mark": "d3275b7c55e36c6b"
+   },
+   {
+    "mark": "3124af628d24b20a"
+   }
+  ]
+ }
 }

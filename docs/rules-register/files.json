@@ -15057,7 +15057,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-logo-identity.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, \", ⏎ ",
@@ -15075,7 +15075,7 @@
     "org/client-arabic/records/client_intake-logo-identity.to",
     "ols.json"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, \", ⏎ ",
@@ -15089,39 +15089,8 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-organic-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-organic-social.t",
-    "ools.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid-search.json",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"page that is ready, or must we write and build them?\" ⏎ ",
@@ -15136,7 +15105,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-paid-search.tools.json",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"page that is ready, or must we write and build them?\" ⏎ ",
@@ -15150,40 +15119,11 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-paid-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-paid-social.tools.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"What result must paid media deliver: leads, sales, \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15194,11 +15134,10 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-paid.tools.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"What result must paid media deliver: leads, sales, \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15244,11 +15183,11 @@
     "org/client-arabic/records/client_intake-search-optimisat",
     "ion.json"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"reviews, photos and a logo we can use, or must they \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"screen is \\\"Approve\\\", so it must be written in Latin \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15262,11 +15201,10 @@
     "org/client-arabic/records/client_intake-search-optimisat",
     "ion.tools.json"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"reviews, photos and a logo we can use, or must they \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"reviews, photos and a logo we can use, or must they \","
    ],
    "check": "review",
    "reasonKey": "guidance",
