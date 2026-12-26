@@ -17,18 +17,27 @@ const PHONES = ["+971 (0)50 123 4567", "+971(0)501234567",
   "050&nbsp;123&nbsp;4567", "050 <b>123</b> 4567", "05<i>0</i>1234567",
   "800 1234", "600 512345", "%2B971501234567", "٠٥٠ ١٢٣ ٤٥٦٧",
   "050‏123 4567", "04 111 2222 / 050 123 4567", "(050) 123-4567",
-  "00971 50 123 4567", "+44 20 7946 0958"];
+  "00971 50 123 4567", "+44 20 7946 0958",
+  // written against a word or a stop, and parted in other ways
+  "Tel.050 123 4567", "Mob.0501234567", "Ph.050-123-4567",
+  "call.04 123 4567", "Call050 123 4567", "WA0501234567",
+  "Tel:0501234567x", "050_123_4567", "050,123,4567", "50 123 4567",
+  '050<span style="a>b">123</span>4567'];
 const MAILS = ["sara&#64;nakhla.example", "sara&#x40;nakhla.example",
   "sara%40nakhla.example", "sara [at] nakhla.example",
   "sara(at)nakhla(dot)example", "sara at nakhla dot example",
   "سارة@nakhla.example", "sara@نخلة.امارات", "sara&commat;nakhla.example",
-  '{"e":"sara\\u0040nakhla.example"}', "ｓａｒａ＠nakhla.example"];
+  '{"e":"sara\\u0040nakhla.example"}', "ｓａｒａ＠nakhla.example",
+  "sara @ nakhla.example",
+  "sara@nakhla . example", "sara AT nakhla.example"];
 const PLACES = ["Office No: 5", "Office No. 5", "Bldg 7, Al Wasl Road",
   "Building 12, Sheikh Zayed Road", "12 Al Wasl Road, Dubai",
-  "Makani 30245 95832", "مبنى رقم ٧"];
+  "Makani 30245 95832", "مبنى رقم ٧", "١٢ شارع الوصل", "22 al wasl road"];
 const CLEAN = ["Open 9.00 - 18.00, 26/12/2026", "AED 800,000 in 2026",
   "font-weight: 400 500 600 700 800 900", "opacity 0.41234567",
-  "Office 365", "Order ref a0501234567b", "4 reasons to take the Road"];
+  "Office 365", "sha 9f0501234567ab12cd34ef567890aa",
+  "[0,2,3,4,5,6,7,8,9]", "Meet us at the souk. Shop now.",
+  "4 reasons to take the Road"];
 
 const refused = (s: string, allowed: string[] = []) =>
   marketingContactRefusal([`Reach us: ${s}`], allowed);
@@ -67,6 +76,12 @@ describe("every file and reply", () => {
     expect(site({ "index.html": "<h1>Hi</h1>",
       [name]: '{"email":"sara@nakhla.example"}' }))
       .toThrow("e-mail address");
+  });
+  it("reads a file's name, and a file saved as UTF-16", () => {
+    expect(site({ "index.html": "<h1>Hi</h1>",
+      "sara@nakhla.example.txt": "hi" })).toThrow("e-mail address");
+    expect(site({ "index.html": "<h1>Hi</h1>", "c.vcf": Buffer.from(
+      "\ufeffTEL:050 123 4567", "utf16le") })).toThrow("phone number");
   });
   it("leaves binary files unread", () => {
     expect(site({ "index.html": "<h1>Hi</h1>",

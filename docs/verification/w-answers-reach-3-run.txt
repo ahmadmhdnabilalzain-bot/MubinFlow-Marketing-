@@ -8,3 +8,14 @@ page holding a private mobile split by a tag -> not published: it holds a phone 
 ruling "." -> a ruling says something: not punctuation, not the question
 ruling "The text is cut off." -> a ruling says something: not punctuation, not the question
 ruling "Widen the box to 320px." -> taken
+
+After the reader's probes (run of the real door):
+"Tel.050 123 4567" refused
+"Mob.0501234567" refused
+"call.04 123 4567" refused
+"WA0501234567" refused
+"sara AT nakhla.example" refused
+"١٢ شارع الوصل" refused
+"05O 123 4567" passes
+"order 0012345678" refused
+"Read more at our shop 24" refused

@@ -8,14 +8,19 @@ import { marketingTextReadings } from "./marketing-public-text";
 const EMAIL = new RegExp("[\\p{L}\\p{M}\\p{N}._%+-]+@[\\p{L}\\p{M}\\p{N}-]+"
   + "(\\.[\\p{L}\\p{M}\\p{N}-]+)+", "gu");
 // a UAE number, or any written with its country code; the digits may be
-// parted by spaces, dots, brackets, hyphens or slashes
-const D = "[ ().\\/-]*\\d";
-const PHONE = new RegExp("(?<![A-Za-z0-9.])(?:"
+// parted by spaces, dots, brackets, hyphens or slashes, and by commas or
+// underscores between groups. It may be stuck to a word ("Tel.050...").
+const D = "(?:[ ().\\/-]*|[_,](?=\\d{3}))\\d";
+const PHONE = new RegExp("(?<!\\d|\\d\\.)(?:"
   + `(?:\\+|00)[ (]*[1-9](?:${D}){7,14}`
   + `|971(?:${D}){8,9}`
   + `|0[ ().-]*(?:5(?:${D}){8}|[234679](?:${D}){7})`
   + "|800[ -]?\\d{4,7}|600[ -]?(?:\\d{6}|\\d{2}[ -]\\d{4})"
-  + ")(?![A-Za-z0-9])", "g");
+  // a mobile written without its 0, in its three groups
+  + "|5[024568][ -]\\d{3}[ -]\\d{4}"
+  + ")(?!\\d)", "g");
+// a digest is digits and letters that are no phone
+const DIGEST = /\b[0-9a-f]{24,}\b/gi;
 // picture and style names such as logo@2x.png are no address
 const FILE = /\.(png|jpe?g|webp|svg|avif|gif|css|js)$/i;
 // drawing data is digits that are no phone
@@ -26,7 +31,8 @@ function phone(run: string): string | null {
   if (/^\d+\.\d+$/.test(run.trim())) return null;
   const d = run.replace(/\D/g, "").replace(/^00/, "");
   // the 0 of "+971 (0)50" is not dialled
-  return d.replace(/^9710/, "971").replace(/^0/, "971");
+  return d.replace(/^9710/, "971").replace(/^0/, "971")
+    .replace(/^(5\d{8})$/, "971$1");
 }
 
 // A UAE postal address has no one shape: these are its numbered
@@ -49,6 +55,10 @@ const PLACES: [string, RegExp][] = [
   // "12 Al Wasl Road": a number, then a named road
   ["street", new RegExp("\\b(\\d+),?\\s+(?:[A-Z][\\p{L}'-]*\\s+){1,4}"
     + "(?:Road|Rd|Street|St)\\b", "gu")],
+  ["street", new RegExp("\\b(\\d+),?\\s+(?:al|sheikh)\\s+"
+    + "(?:[\\p{L}'-]+\\s+){0,3}?(?:road|rd|street)\\b", "giu")],
+  // "١٢ شارع الوصل": the number first
+  ["street", /(\d+)\s*[،,]?\s*شارع\s+\p{L}/gu],
   ["building", numbered("\\b(?:building|bldg)|مبنى|بناية")],
   ["makani", /(?:\bmakani|مكاني)\D{0,8}(\d{5}\s?\d{5})/gi],
 ];
@@ -58,7 +68,8 @@ type Contact = { way: string;
 
 /** Every phone, e-mail and numbered address part, one spelling each. */
 export function marketingContactsIn(text: string): Contact[] {
-  return marketingTextReadings(text.replace(DRAWN, " ")).flatMap(read);
+  return marketingTextReadings(text.replace(DRAWN, " ")
+    .replace(DIGEST, " ")).flatMap(read);
 }
 
 function read(t: string): Contact[] {

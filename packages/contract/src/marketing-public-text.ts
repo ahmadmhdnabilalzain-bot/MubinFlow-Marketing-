@@ -20,7 +20,19 @@ const wrapped = (word: string) =>
   new RegExp(`\\s*[\\[({<]\\s*(?:${word})\\s*[\\])}>]\\s*`, "gi");
 const SPELT = /([\p{L}\p{N}._+-]+)\s+at\s+([\p{L}\p{M}\p{N}-]+)\s+dot\s+/giu;
 
-const plain = (s: string) => s
+// "sara @ host . ae", "sara AT host.ae": one address, spaced out
+const LONE_AT = new RegExp("([\\p{L}\\p{N}._+-])(?:\\s*@\\s+|\\s+@\\s*)"
+  + "(?=[\\p{L}\\p{N}-]+\\s*\\.)", "gu");
+
+const SHOUTED_AT = new RegExp("([\\p{L}\\p{N}._+-]+)\\s+AT\\s+(?!www\\.)"
+  + "(?=[\\p{Ll}\\p{N}-]+\\.\\p{Ll}{2})", "gu");
+const spaced = (s: string) => s.replace(LONE_AT, "$1@")
+  .replace(/(@[\p{L}\p{M}\p{N}-]+)(?:\s+\.\s*|\s*\.\s+)(?=\p{Ll}{2,}\b)/gu,
+    "$1.")
+  .replace(SHOUTED_AT,
+    "$1@");
+
+const plain = (s: string) => spaced(s
   // compatibility forms: wide letters, non-breaking spaces
   .normalize("NFKC")
   // marks that take no room: joiners, direction marks, soft hyphen
@@ -29,9 +41,10 @@ const plain = (s: string) => s
     (d) => String(d.charCodeAt(0) & 0xf))
   .replace(wrapped("at|@|آت"), "@").replace(wrapped("dot|\\."), ".")
   .replace(SPELT, "$1@$2.")
-  .replace(/[\p{Pd}\u2212]/gu, "-");
+  .replace(/[\p{Pd}\u2212]/gu, "-"));
 
-const TAG = /<\/?[a-z!][^>]*>/gi;
+// a quoted value may hold ">"
+const TAG = /<!--[\s\S]*?-->|<\/?[a-z!](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 
 /** The readings of one text: as written, and with its tags gone (a tag
  * can sit between two words or in the middle of one). */

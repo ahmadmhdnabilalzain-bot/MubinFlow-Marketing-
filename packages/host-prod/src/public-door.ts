@@ -28,13 +28,23 @@ export function wordsOf(x: unknown): string[] {
     .flatMap(([, v]) => wordsOf(v));
 }
 
-/** Every file that is text, whatever its name: one with a zero byte is a
- * picture, a font or an archive. */
+/** A file's words: UTF-8, or UTF-16 where it says so. */
+function textOf(raw: Buffer): string {
+  if (raw[0] === 0xff && raw[1] === 0xfe) return raw.toString("utf16le");
+  if (raw[0] === 0xfe && raw[1] === 0xff) {
+    return Buffer.from(raw).swap16().toString("utf16le");
+  }
+  return raw.toString("utf8");
+}
+
+/** Every file's name, and the words of every file that is text whatever
+ * its name: one with a zero byte is a picture, a font or an archive. */
 export function folderWords(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true, recursive: true })
-    .filter((f) => f.isFile())
-    .map((f) => fs.readFileSync(path.join(f.parentPath, f.name), "utf8"))
-    .filter((t) => !t.includes("\0"));
+  const files = fs.readdirSync(dir, { withFileTypes: true, recursive: true })
+    .filter((f) => f.isFile());
+  return [...files.map((f) => f.name), ...files
+    .map((f) => textOf(fs.readFileSync(path.join(f.parentPath, f.name))))
+    .filter((t) => !t.includes("\0"))];
 }
 
 /** Throws when the words may not go out. */
