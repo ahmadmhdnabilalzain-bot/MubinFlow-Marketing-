@@ -3,6 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
@@ -10,7 +11,10 @@ import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
+  const order = path.join(dir, 'order.json');
+  if (!fs.existsSync(order)) fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
+    order,
     step: 'pictures', media: ['a.png'], out: path.join(dir, 'review.md') };
   let got;
   for (const v of verdicts) {

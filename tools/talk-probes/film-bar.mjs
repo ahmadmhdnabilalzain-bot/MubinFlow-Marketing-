@@ -19,6 +19,7 @@ const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
 function bench() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-talk-'));
   const out = path.join(dir, 'film.mp4');
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let takes = 0;
   let captions = false;
   const say = async (_role, step) => {
@@ -30,7 +31,7 @@ function bench() {
   // `same`: the command once more on the film as it is
   const run = (pass, same = false) => {
     if (!same) fs.writeFileSync(out, `take ${takes += 1}`);
-    return comparedWithBar({ out, id: 'p1', dir, d: {
+    return comparedWithBar({ out, id: 'p1', dir, job: 'J1', d: {
       compareBar: reading(counted(async () => ({ aspects: lines(pass) }))),
       barSay: counted(say) } });
   };

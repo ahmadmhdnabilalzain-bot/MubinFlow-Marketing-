@@ -2,6 +2,9 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import '../lib/logo-tsx.mjs';
 import { options } from '../lib/lettering-draw.mjs';
 import { upSeats } from '../lib/judge-talk.mjs';
@@ -19,11 +22,19 @@ const drawings = (talks) => {
   return { get: (k) => kept.get(k), put: (k, v) => kept.set(k, v) };
 };
 
-async function run(judge, talks = []) {
+/** An order folder, where the flow files the held row. */
+function orderDir() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'letter-'));
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
+  return dir;
+}
+
+async function run(judge, talks = [], dir = orderDir()) {
   const pick = options('inter', 'Zaytoon')[0];
   let got;
   try {
     got = await letterName({ name: 'Zaytoon', face: 'inter', talks,
+      job: 'J1', dir,
       made: drawings(talks),
       judge: counted(judge),
       up: upSeats(counted(async (who, c) => upWords(c.task))),
@@ -45,7 +56,8 @@ export default async function probe() {
   const good = await run(async () => ({ ok: true, reasons: ['clear'] }));
   assert.equal(good.got.ok, true, good.got.faults?.join());
   const kept = onDisk([]);
-  const never = await step(() => run(no, kept),
+  const folder = orderDir();
+  const never = await step(() => run(no, kept, folder),
     (n) => (n.got.ok ? '' : n.got.faults?.join('; ') || n.got.message), SAME);
   assert.equal(never.got.ok, false);
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],

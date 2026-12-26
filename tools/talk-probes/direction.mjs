@@ -22,6 +22,7 @@ const THREE = JSON.stringify({ pick: 1, options: [
 function run({ takes, lost },
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'))) {
   const file = path.join(dir, 'talks.json');
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let reads = 0;
   const say = async (_role, step) => {
     if (step === 'have') return had('I have the ruling.');
@@ -34,7 +35,7 @@ function run({ takes, lost },
   };
   const done = makeDirections({
     ask: counted(async () => ({ text: THREE })),
-    brief: {}, say: counted(say), order: 'o-1', ...fileTalks(file) });
+    brief: {}, say: counted(say), order: 'J1', dir, ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
     again: () => run({ takes, lost }, dir).done };
 }
