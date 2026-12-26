@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { nextRound } from './lib/hand-over-round.mjs';
-import { doc, NEW, world } from './lib/hand-over-silent-testkit.mjs';
+import { doc, GOOD, NEW, world } from './lib/hand-over-silent-testkit.mjs';
 
 const filed = (w) => w.order().records.filter((r) => r.reworked)
   .map((r) => fs.readFileSync(path.join(w.dir, r.files[0]), 'utf8'));
@@ -94,6 +94,32 @@ test('an answer that reports an error is no ruling', async () => {
 test('a rework that names no place for silence is refused', () => {
   assert.throws(() => nextRound({}, { files: ['a'] },
     { record: 'x' }), /silent/);
+});
+
+test('while a run holds the order, no one else asks', async () => {
+  let release;
+  const gate = new Promise((done) => { release = done; });
+  const w = world({ read: () => gate.then(() => GOOD.read()) });
+  const first = w.run();
+  while (!w.calls.length) await new Promise((r) => setImmediate(r));
+  const asked = w.calls.length;
+  w.later(61);
+  await w.clock();
+  await w.run();
+  assert.equal(w.calls.length, asked, w.calls.join(','));
+  release();
+  await first;
+  assert.ok(w.calls.length > asked);
+});
+
+test('a write over a file another writer moved is refused', async () => {
+  const w = world({ read: () => {
+    const o = w.order();
+    fs.writeFileSync(w.file, JSON.stringify({ ...o, note: 'theirs' }));
+    return GOOD.read();
+  } });
+  await w.run();
+  assert.equal(w.order().note, 'theirs');
 });
 
 test('F5 a run killed early leaves a talk the clock takes up', async () => {

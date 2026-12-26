@@ -4,7 +4,8 @@
 // An order with a signed document not confirmed is not delivered.
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { readAs, writeRead } from './file-lock.mjs';
+import { lockRun, unlockRun } from './run-lock.mjs';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
@@ -232,14 +233,30 @@ async function talkOf(c, talks, h, first, hold) {
  * `deps.ask` stands in for the model in a test; `deps.only`, a set of talk
  * ids, runs those talks and no other. */
 export async function runHandOvers(file, opts = {}, deps = {}) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const lock = `${path.resolve(file)}.run.lock`;
+  // another run holds this order: it asks, nobody else does meanwhile
+  if (!lockRun(lock)) {
+    return handOverProblems(JSON.parse(fs.readFileSync(file, 'utf8')));
+  }
+  try {
+    return await run(file, opts, deps);
+  } finally {
+    unlockRun(lock);
+  }
+}
+
+async function run(file, opts, deps) {
+  const text = fs.readFileSync(file, 'utf8');
+  const order = readAs(JSON.parse(text), text);
   order.talks ??= [];
   const c = { file, dir: path.dirname(path.resolve(file)),
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     order,
-    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
+    // refused where another writer moved the file since it was read
+    save: () => writeRead(file, order,
+      `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
   const waiting = handOvers(order).filter((h) => !had(h, h.reader)
     && (!deps.only || deps.only.has(idOf(h, h.reader))));
