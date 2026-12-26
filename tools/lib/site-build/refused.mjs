@@ -71,8 +71,10 @@ async function pictures(dir, wanted, shots) {
     for (const [i, f] of wanted.entries()) {
       try {
         const url = `${site.origin}/${f.replace(/(^|\/)index\.html$/, '$1')}`;
-        got.set(f, (await shots(url, path.join(out, `${i}`))).map((x) => ({
-          ...x, name: `refused-${i}-${x.name}` })));
+        const page = { text: fs.readFileSync(path.join(dir, f), 'utf8') };
+        const taken = await shots(url, path.join(out, `${i}`), page);
+        got.set(f, taken.map((x) => ({ ...x,
+          name: `refused-${i}-${x.name}` })));
       } catch (e) {
         lack = e.message;
       }

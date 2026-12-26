@@ -59,7 +59,8 @@ export default async function probe() {
   const hold = (state) => write({ ...read(), readBackTalk: state });
   const once = async () => {
     const r = await run(verdict(false), hold, read(), file);
-    if (r.order) write(r.order);
+    // as the command writes it: the held rows are those on file
+    if (r.order) write({ ...r.order, approvals: read().approvals });
     return r;
   };
   const never = await step(once,

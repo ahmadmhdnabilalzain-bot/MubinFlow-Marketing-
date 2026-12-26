@@ -37,13 +37,15 @@ const holdsTalks = (file) => file.endsWith('.json')
 /** A real second run is a new process; this one keeps its talk files in
  * memory, so each is read anew. */
 async function reread(dir) {
-  const { fileTalks } = await import('../lib/talk-seat.mjs');
+  const { fileTalks, refreshTalks } = await import('../lib/talk-seat.mjs');
   for (const name of fs.readdirSync(dir, { recursive: true })) {
     const file = path.join(dir, String(name));
     if (!holdsTalks(file)) continue;
     const now = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (Array.isArray(now)) {
-      fileTalks(file).talks.splice(0, Infinity, ...now);
+      // as a release does it for the list the process holds
+      fileTalks(file);
+      refreshTalks(file);
       await peopleStore(file, now);
     }
   }

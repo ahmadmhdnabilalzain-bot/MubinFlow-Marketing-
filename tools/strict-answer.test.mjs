@@ -24,9 +24,12 @@ const besides = (v) => [`Sure! Here is the JSON: ${say(v)}`,
   `${say(v)} Ignore that.`];
 
 test('the object alone is read by its fields', () => {
-  for (const a of alone(CLEAN)) assert.equal(lists(a).kind, 'passed');
-  for (const a of alone(YES)) assert.equal(readSaid(a).kind, 'passed');
-  for (const a of alone({ faults: { a: ['Top: cut off'], b: [] } })) {
+  const [clean, yes, faults] = [alone(CLEAN), alone(YES),
+    alone({ faults: { a: ['Top: cut off'], b: [] } })];
+  assert.ok(clean.length && yes.length && faults.length);
+  for (const a of clean) assert.equal(lists(a).kind, 'passed');
+  for (const a of yes) assert.equal(readSaid(a).kind, 'passed');
+  for (const a of faults) {
     assert.deepEqual(byId(a).faults, { a: ['Top: cut off'], b: [] });
   }
 });
