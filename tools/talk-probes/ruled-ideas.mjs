@@ -8,7 +8,7 @@ import { fileTalks } from '../lib/talk-seat.mjs';
 import { resumer } from '../lib/social-order-sorted.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { passesNew, SAME, step } from './plant.mjs';
 
 const P = { buyer: { say: 'The owner of a UAE florist', source: 'test' },
   today: [{ say: 'Orders sit in a phone', source: 'test' }],
@@ -26,9 +26,13 @@ export default async function probe() {
   const ask = counted(async ({ task, system = '' }) => {
     const t = `${system}${task}`;
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
+    if (passesNew() && /"settled"/.test(t)) {
+      return { text: '{"settled":true,"words":"These are warmer."}' };
+    }
     if (/"stands"/.test(t)) return { text: ruled('Offer warmer ideas.') };
     if (task.includes('<ideas>')) {
-      return { text: '{"pick":0,"why":"none is true"}' };
+      return { text: passesNew() ? '{"pick":1,"why":"this one is true"}'
+        : '{"pick":0,"why":"none is true"}' };
     }
     sets += 1;
     return { text: JSON.stringify(ideas(`set ${sets}`)) };

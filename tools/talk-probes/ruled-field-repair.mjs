@@ -7,7 +7,7 @@ import { repairField } from '../site-field-repair.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { AR } from '../lib/site-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { passesNew, SAME, step } from './plant.mjs';
 
 const from = { en: '## Old\n\nThe screens show a calendar.',
   ar: `## ${AR}\n\n${AR}.` };
@@ -18,7 +18,8 @@ const PAGES = { envelope: {}, body: { pages: [{ english: from.en,
 
 const notSettled = (task) => JSON.stringify({ verdicts: JSON
   .parse(task.slice(task.indexOf('['), task.lastIndexOf(']') + 1))
-  .map(({ id }) => ({ id, settled: false, words: 'Nothing new.' })) });
+  .map(({ id }) => ({ id, settled: passesNew(),
+    words: passesNew() ? 'It says it.' : 'Nothing new.' })) });
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-repair-'));
@@ -32,7 +33,8 @@ export default async function probe() {
     if (/"confirmed"/.test(t)) return had('I have it.');
     if (/"stands"/.test(t)) return ruled('Say what the buyer gets.');
     return /"verdicts"/.test(t) ? notSettled(task)
-      : JSON.stringify({ ...good, words: 'I wrote the passage.' });
+      : JSON.stringify({ ...good, words: 'I wrote the passage.',
+        ...(passesNew() && { en: `${good.en} now` }) });
   });
   await step(() => repairField(file, { name: 'x',
     why: 'say what the buyer gets', from,

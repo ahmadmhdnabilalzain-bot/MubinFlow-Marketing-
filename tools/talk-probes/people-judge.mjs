@@ -11,7 +11,7 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, step } from './plant.mjs';
+import { passesNew, reading, step } from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes,
@@ -25,7 +25,7 @@ async function run(real, takes,
     if (c.task.startsWith(FORM.confirm)) {
       return { text: '{"settled":true,"words":"This take is real."}' };
     }
-    return { text: JSON.stringify({ believed: real(take),
+    return { text: JSON.stringify({ believed: real(take) || passesNew(),
       change: 'the skin is waxy' }) };
   });
   const watch = reading(counted(async () => ({ youngest: 40,

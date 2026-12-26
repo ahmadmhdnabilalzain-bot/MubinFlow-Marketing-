@@ -7,7 +7,7 @@ import { writerGate } from '../lib/arabic-talk.mjs';
 import { AR } from '../lib/site-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { passesNew, SAME, step } from './plant.mjs';
 
 const LINE = 'hero.title';
 
@@ -19,11 +19,14 @@ export default async function probe() {
   fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J1' }));
   const say = counted(async (role, move, task) => {
     if (move === 'mend') {
-      return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
+      return JSON.stringify({ lines: [{ id: LINE,
+        ar: passesNew() ? `${AR} ${AR}` : AR }] });
     }
     if (move === 'rule') return ruled('Say all of it.');
     if (move === 'have' || /ruling/.test(task)) return had('I have it.');
-    return JSON.stringify({ settled: false, words: 'It says less.', open });
+    return JSON.stringify(passesNew()
+      ? { settled: true, words: 'It says all of it.', open: [] }
+      : { settled: false, words: 'It says less.', open });
   });
   const gate = writerGate(async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),

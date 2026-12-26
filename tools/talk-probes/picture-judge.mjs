@@ -11,7 +11,7 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, reading, step } from './plant.mjs';
+import { passesNew, SAME, reading, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -52,7 +52,8 @@ async function run(passes, t = setUp()) {
     if (task.startsWith('Judge the ')) {
       readings += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
-      text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
+      text = `VERDICT: ${passes(readings) || passesNew()
+        ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled that the picture')) {
       text = 'I will compose the step from the brand.';

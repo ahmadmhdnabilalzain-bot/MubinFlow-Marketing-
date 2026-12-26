@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, SAME, step } from './plant.mjs';
+import { PASSED, passesNew, reading, SAME, step }
+  from './plant.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the hero line be on a phone?' } });
@@ -20,11 +21,14 @@ const seats = (settled) => (c) => {
     return ruled('Keep it to forty characters.');
   }
   if (c.agent !== 'copywriter') return 'Keep it to forty characters.';
+  if (passesNew() && c.task.includes('"settled"')) {
+    return PASSED;
+  }
   if (c.task.includes('was ruled on')) return had('I have it: forty at most.');
   if (!c.task.includes('## Your talks')) return ASK;
   if (c.task.includes('has answered') && !c.task.includes('(confirmed)')) {
-    return settled ? 'SETTLED: I keep it under forty.\nBuilt for Ajman.'
-      : ASK;
+    return settled || passesNew()
+      ? 'SETTLED: I keep it under forty.\nBuilt for Ajman.' : ASK;
   }
   return 'Built for Ajman.';
 };

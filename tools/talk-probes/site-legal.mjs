@@ -11,7 +11,7 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { passesNew, step } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
@@ -29,7 +29,8 @@ const seat = (read) => async ({ step, task }) => {
   return JSON.stringify({ to: CUT });
 };
 const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
-  ({ id, settled, words: settled ? 'It does what I asked.'
+  ({ id, settled: settled || passesNew(),
+    words: settled || passesNew() ? 'It does what I asked.'
     : 'The sentence does not read well yet.' })) });
 
 async function run(read) {

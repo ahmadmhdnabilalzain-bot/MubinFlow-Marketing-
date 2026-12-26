@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { passesNew, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 
@@ -25,7 +25,7 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
-    if (r.system.includes('"settled"')) {
+    if (`${r.system}${r.task}`.includes('"settled"')) {
       return opus({ settled: true, words: 'The mark is gone.' });
     }
     return opus(r.system.includes('"confirmed"')
@@ -54,11 +54,12 @@ export default async function probe() {
   // and handed nothing back, so the draft then carries none
   const at = folder();
   let kept;
+  const stays = async (d) => (passesNew() ? d.replace(BAD, 'ready') : d);
   const never = await step(
-    async () => (kept = await got(run(async (d) => d, at))),
+    async () => (kept = await got(run(stays, at))),
     (r) => r.status === 'blocked'
       && `blocked: ${talkProblems(r.talks).join('; ')}` || '',
-    () => got(run(async (d) => d, { ...at, drafts: [{ id: 'c1',
+    () => got(run(stays, { ...at, drafts: [{ id: 'c1',
       text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));

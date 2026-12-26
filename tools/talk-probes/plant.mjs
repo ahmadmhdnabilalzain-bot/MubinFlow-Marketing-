@@ -34,6 +34,12 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
+/** True once the ruling is given and the maker's new work is on the table:
+ * the same judge then passes it. */
+export const passesNew = () => mode() === 'fresh' && seen.ruled > 0;
+/** That judge's yes, point by point, as the shared check asks it. */
+export const PASSED = JSON.stringify({ points: [{ point: 'the thing',
+  says: 'it is moved' }], settled: true, words: 'It is right now.' });
 // `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
 // the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at

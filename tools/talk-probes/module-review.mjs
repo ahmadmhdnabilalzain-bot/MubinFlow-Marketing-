@@ -8,7 +8,7 @@ import { loopConfig } from '../lib/gen-loop-config.mjs';
 import { checkWithModules } from '../lib/own-module-step.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
-import { step } from './plant.mjs';
+import { PASSED, passesNew, step } from './plant.mjs';
 
 const CODE = "export default function mount() { document.title = 'x'; }";
 const PLAN = { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] };
@@ -23,7 +23,8 @@ async function run(review) {
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => ({ costUsd: 0, text: q.step !== 'review'
       ? JSON.stringify({ code: CODE, words: 'I changed what was asked.' })
-      : q.actions ? review() : upWords(q.task) }) };
+      : passesNew() && `${q.system}${q.task}`.includes('"settled"')
+        ? PASSED : q.actions ? review() : upWords(q.task) }) };
   deps.ask = counted(deps.ask);
   const again = async () => {
     try {
@@ -51,7 +52,8 @@ export default async function probe() {
   const good = await run(score(95));
   assert.deepEqual(good.faults, []);
   let kept;
-  const never = await step(async () => (kept = await run(score(60))),
+  const never = await step(async () => (kept = await run(
+    () => score(passesNew() ? 95 : 60)())),
     (n) => n.faults.join('; '), () => kept.again());
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
