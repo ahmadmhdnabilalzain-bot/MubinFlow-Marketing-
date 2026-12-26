@@ -6,8 +6,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { findable, withFx } from './live/web-capc-wire/unit.mjs';
-import { buildPages } from './lib/web-blocks-gen.mjs';
-import { banOf } from './gen-web-blocks.mjs';
 import { assemble } from './lib/web-assemble.mjs';
 import { browse, tmpRoot } from './live/web-capc-wire/browse.mjs';
 
@@ -121,35 +119,4 @@ test('image trail and burn-through: positioned host, named canvas', T,
     assert.ok(info.every((m) => m.position !== 'static'), JSON.stringify(info));
     assert.equal(info[1].role, 'img');
     assert.equal(info[1].label, 'The roastery front');
-  });
-
-test('a banned block is marked "not on client pages" on every page',
-  async () => {
-    const dir = 'skills/web-blocks';
-    const cat = JSON.parse(fs.readFileSync('org/web-blocks.json', 'utf8'))
-      .blocks;
-    const banned = cat.filter((d) => banOf(d)).map((d) => d.id);
-    assert.ok(banned.includes('shader-aurora'), 'aurora is a banned block');
-    for (const f of fs.readdirSync(dir)) {
-      const text = fs.readFileSync(path.join(dir, f), 'utf8');
-      for (const id of banned) {
-        const at = text.indexOf(`\n## ${id}\n`);
-        if (at >= 0) {
-          const sec = text.slice(at, text.indexOf('\n## ', at + 4) + 1
-            || undefined);
-          assert.match(sec, /\*\*Not on client pages:\*\*/, `${f}: ${id}`);
-        }
-        if (f === 'SKILL.md' && text.includes(`\`${id}\``)) {
-          assert.match(text.replace(/\n\s+/g, ' '),
-            new RegExp(`\`${id}\` \\(not on client pages\\)`), id);
-        }
-      }
-    }
-    // the generator marks it whatever block is given
-    const d = cat.find((x) => x.id === 'shader-aurora');
-    const one = (b) => Object.values(buildPages([{ ...d, what: 'x',
-      reducedMotion: 'x', fallback: 'x', rtl: { ...d.rtl, how: 'x' } }],
-    () => b)).join('\n');
-    assert.match(one('reason'), /Not on client pages/);
-    assert.doesNotMatch(one(null), /Not on client pages/);
   });

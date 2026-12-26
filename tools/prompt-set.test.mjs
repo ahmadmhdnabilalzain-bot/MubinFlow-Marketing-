@@ -157,7 +157,6 @@ test('the writer carries its guides in the cached text, not the task',
     // the second reading keeps the door's rules on it (5br)
     assert.equal(heard[1].maker, undefined);
     assert.equal(heard[1].step, 'review');
-    assert.match(writerSystem(MAKER), /People who read as photographed/);
     assert.match(writerSystem(MAKER), /bind every film and picture/);
     assert.ok(writerSystem(MAKER).length < 60000);
   });

@@ -39,7 +39,7 @@ const rules = (langs) => 'You write social posts for a business '
   + 'one JSON array, one object per post: {"kind":"post","platform",'
   + '"day","picture","hashtags":[...],"caption":{'
   + `${langs.map((l) => `"${l}"`).join(',')}}}. `
-  + '`hashtags` are from the hashtag method in your pack: one for the '
+  + '`hashtags`: one for the '
   + 'UAE, one or two for the sector, one for the brand, within the '
   + 'platform limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn '
   + 'and X 3), never a banned or unrelated tag. A reel or a story '

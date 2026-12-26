@@ -77043,7 +77043,6 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/sector-bar-studies.test.mjs",
     "tools/site-study-pass.test.mjs"
    ]
   },

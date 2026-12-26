@@ -64,7 +64,7 @@ export type FilmAsk = { speaker?: { look: string;
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en?: string; ar?: string };
-  /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
+  /** Hashtags: UAE, sector and brand (LEDGER 4wm). */
   hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
   campaign?: Record<string, unknown> | undefined;
@@ -355,7 +355,7 @@ const writerFor = (langs: Lang[]) => [
   + "slide's own `picture` unless the reasons ask for a change. "
   + MONITORS
   + "Each post "
-  + "carries `hashtags` from the hashtag method in your pack: one for "
+  + "carries `hashtags`: one for "
   + "the UAE, one or two for the sector, one for the brand, within the "
   + "platform's limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn "
   + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
