@@ -174,19 +174,41 @@ async function take({ browser, site, dir, shots }, name, size) {
 }
 
 /** One take of every page at every width: { "page@width": … }. */
-async function takeAll(at, pages, lanes) {
+const differs = (a, b) => ['words', 'picture']
+  .find((x) => a[x] !== b[x]);
+const keyOf = (name, size) => `${name}@${size.name ?? size.width}`;
+
+async function takeAll(at, pages, lanes, taking) {
   const jobs = pages.flatMap((name) => SIZES.map((size) => ({ name, size })));
   const got = [];
   let next = 0;
   const lane = async () => {
     while (next < jobs.length) {
       const i = next++;
-      got[i] = await take(at, jobs[i].name, jobs[i].size);
+      got[i] = await taking(take, at, jobs[i].name, jobs[i].size);
     }
   };
   await Promise.all(Array.from({ length: lanes }, lane));
   return Object.fromEntries(jobs.map((j, i) =>
-    [`${j.name}@${j.size.name ?? j.size.width}`, got[i]]));
+    [keyOf(j.name, j.size), got[i]]));
+}
+
+/** A view whose two takes differ may only have moved under the load of the
+ * others: it is looked at again alone, with nothing else running, and that
+ * look must give two equal takes of its own. Why it still cannot be told,
+ * else undefined, with its takes put in `one` and `two`. */
+async function settledAlone(at, pages, { one, two }, taking) {
+  for (const name of pages) {
+    for (const size of SIZES) {
+      const k = keyOf(name, size);
+      if (!differs(one[k], two[k])) continue;
+      one[k] = await taking(take, at(), name, size);
+      two[k] = await taking(take, at(), name, size);
+      const what = differs(one[k], two[k]);
+      if (what) return `two takes of the same build differ: ${k} (${what})`;
+    }
+  }
+  return undefined;
 }
 
 /** One view from its two takes: a state counts only where both found it
@@ -204,8 +226,10 @@ const marks = (all) => Object.entries(all)
 /** { mark, files, views, unshown } of the folder: the mark of what shows,
  * the print of what is served, and each view's pictures on disk. `unshown`
  * names what no picture holds, for the judge. { cannot: why } where no
- * honest answer can be given. `keep`: a folder where looks are kept. */
-export async function seenOf(dir, { keep, lanes = LANES } = {}) {
+ * honest answer can be given. `keep`: a folder where looks are kept;
+ * `taking`: a test's hand on each take. */
+export async function seenOf(dir, { keep, lanes = LANES,
+  taking = (take, ...a) => take(...a) } = {}) {
   if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
   const root = path.resolve(dir);
   const pages = pagesIn(root);
@@ -220,15 +244,10 @@ export async function seenOf(dir, { keep, lanes = LANES } = {}) {
     browser = await chromium.launch();
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
-    const one = await takeAll(at(), pages, lanes);
-    const two = await takeAll(at(), pages, lanes);
-    const moved = Object.keys(one).find((k) => ['words', 'picture']
-      .some((x) => one[k][x] !== two[k][x]));
-    if (moved) {
-      const what = one[moved].words === two[moved].words ? 'picture' : 'words';
-      return { cannot: `two takes of the same build differ: ${moved} (${
-        what})` };
-    }
+    const one = await takeAll(at(), pages, lanes, taking);
+    const two = await takeAll(at(), pages, lanes, taking);
+    const why = await settledAlone(at, pages, { one, two }, taking);
+    if (why) return { cannot: why };
     const views = Object.fromEntries(Object.keys(one)
       .map((k) => [k, agreed(one[k], two[k])]));
     const unshown = [...new Set(Object.values(views)
