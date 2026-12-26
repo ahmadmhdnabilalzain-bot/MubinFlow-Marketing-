@@ -34,9 +34,8 @@ const ANGLES = ['three-quarter front', 'side', 'in use'];
 const onFile = (dir, f) => typeof f === 'string'
   && fs.existsSync(path.join(dir, f));
 
-/** Whether one more take of a picture may be bought: two in all runs
- * (4k), and one for each release spent on it. Under a ruling that does not
- * stand, only a released one. */
+/** May one more take be bought: two in all runs (4k), else a released
+ * one; under a ruling that does not stand, only a released one. */
 function mayTake(k, name, row) {
   const talk = k.d.parts.talk;
   const gate = talk?.gate(row.talk);
@@ -67,8 +66,7 @@ async function spentOn(k, what, row, lost) {
   throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
 }
 
-/** The next make's words and references: under a ruling, the manager's
- * words with the refused picture and its prompt. */
+/** The next make: under a ruling, its words and the refused picture. */
 function nextAsk(k, row, prompt, refs, ruled) {
   if (ruled) {
     const { task, uploads, files, lines } = ruledTake(prompt,
@@ -81,8 +79,7 @@ function nextAsk(k, row, prompt, refs, ruled) {
     : prompt };
 }
 
-/** One judged picture, else the film is held. Each take is counted in the
- * film's own record before it is paid: no crash or rerun gives it back. */
+/** One judged picture, else the film is held. Takes are counted first. */
 async function judgedPicture(k, what, name, { kind, prompt, entry,
   refs = [] }) {
   k.made.takes ??= {};
@@ -94,6 +91,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     who: name.replace(/-try-\d+(?=\.png$)/, ''), words: `${kind} ${prompt}`,
     uploads: refs.map((bytes) => ({ bytes })) });
   const row = k.made.takes[name] ??= { talk, n: 0 };
+  k.d.parts.talk?.formerly?.(talk, `${kind} ${prompt}`);
   // other inputs are another talk; what this picture was paid stays counted
   if (row.talk !== talk) {
     Object.assign(row, { talk, from: row.n, why: undefined });
@@ -121,8 +119,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
       return { ...got, prompt: got.prompt ?? ask.prompt };
     };
   };
-  // what is on file is read before anything is bought; a released take
-  // that never arrived is taken up in its own slot
+  // files are read first; a released take never filed keeps its slot
   let lost = 0;
   for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
     const there = files.filed(`${n}`);

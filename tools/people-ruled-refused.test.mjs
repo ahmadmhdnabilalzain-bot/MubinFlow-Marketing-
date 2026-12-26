@@ -242,3 +242,11 @@ test('a people picture that names no piece is refused', async () => {
   }
   assert.equal(w.renders.length, before, 'nothing was rendered');
 });
+
+test('a call with no piece buys nothing, not even the casting', async () => {
+  const w = world();
+  await assert.rejects(w.door.make({ prompt: 'a desk', ratio: '4:5',
+    character: who }), /names its piece/);
+  assert.equal(w.renders.length, 0);
+  assert.equal(w.writes.length, 0);
+});

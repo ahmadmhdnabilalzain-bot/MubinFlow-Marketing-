@@ -31,6 +31,7 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     model: own.model, ratio: own.ratio, words: bibleText(bible),
     uploads: before });
   const files = takeFiles(o.dir, key);
+  talk.formerly(key, `view ${id} ${view.id}`);
   // two paid takes a view over all runs; past them a person releases one
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.(`cast-${view.id}-0`)) {

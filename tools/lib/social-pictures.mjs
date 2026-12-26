@@ -197,6 +197,8 @@ async function adultPicture({ job, dir, d, bytes }) {
 async function peoplePicture({ prompt, ratio, job, dir, model, character,
   order, refs = [], scene, piece, ...d }) {
   try {
+    // asked before the person is cast, which is paid
+    if (!piece) throw new Error('a picture\'s key names its piece');
     const { falDoor, needOf: use } = await import('./people-door.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
     let ask = d.ask;

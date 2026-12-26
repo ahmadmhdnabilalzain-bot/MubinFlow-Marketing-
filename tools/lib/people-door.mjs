@@ -62,6 +62,8 @@ export function peopleShot(o, { prompt, uploads = [], character, scene,
   const what = pictureKey({ piece, who: person.id, model: o.model,
     ratio: o.ratio, words: task, uploads: refs });
   const key = `shot ${what}`;
+  talk.formerly(key, `shot ${o.model} ${o.ratio} ${person.id} ${task} ${
+    refs.map((u) => u.bytes?.length).join()}`);
   const ruledOne = (words) => take(ruledTake(task, refs, words,
     talk.gate(key).refused));
   return shootJudged({
@@ -101,6 +103,7 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
   const files = takeFiles(o.dir, what);
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   const key = `place ${what}`;
+  talk.formerly(key, `place ${task}`);
   let cost = 0;
   let t;
   const takes = [];
@@ -197,6 +200,8 @@ export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
   const cast = (who, more) => castFor({ character: who, job, dir,
     ask: d.small, ...more });
   const shot = async (a) => {
+    // asked before anything is bought, the casting included
+    if (!a.piece) throw new Error('a picture\'s key names its piece');
     const own = { ...o, ratio: a.ratio };
     const uploads = a.refs ?? [];
     if (a.people === false) return placeShot(own, { ...a, uploads });

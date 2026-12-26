@@ -107,7 +107,8 @@ test('4k: the stand-in picture never takes a held run for finished',
   async () => {
     process.env.MF_JOBS_ROOT = tmp();
     await assert.rejects(pictureOrStandIn({ prompt: 'a baker', ratio: '4:5',
-      job: 'INT-held', dir: tmp(), people: true, ...stands(),
+      job: 'INT-held', dir: tmp(), people: true, piece: 'p1 cover',
+      ...stands(),
       small: async () => ({ text: JSON.stringify({ who: 'a baker',
         sex: 'woman', age: 34, dress: 'casual-modest', people: true,
         under21: false }) }),

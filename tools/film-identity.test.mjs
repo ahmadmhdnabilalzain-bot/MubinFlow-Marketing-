@@ -3,6 +3,7 @@
 // stand-in seats.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -117,19 +118,31 @@ test('a release under an unconfirmed ruling waits, unspent', async () => {
   assert.ok(!fs.existsSync(path.join(w.dir, 'people', 'spent.json')));
 });
 
-test('a talk filed under an old key holds, and is never matched by guess',
+/** The same order as it stood with one talk filed under an old key. */
+async function oldOrder(keyOf) {
+  const before = order();
+  await before.run('p1');
+  const w = order();
+  fs.mkdirSync(path.join(w.dir, 'people'));
+  const id = `J-9/people-${createHash('sha256').update(keyOf(before))
+    .digest('hex').slice(0, 12)}`;
+  fs.writeFileSync(path.join(w.dir, 'people', 'talks.json'),
+    JSON.stringify([{ ...before.talks()[0], id }]));
+  return w;
+}
+
+test('a talk under the old key of this very picture holds it', async () => {
+  const w = await oldOrder((b) => `place ${b.places('p1')[0].prompt}`);
+  const got = await w.run('p1');
+  assert.equal(w.places('p1').length, 0, 'nothing is bought');
+  assert.match(got.error, /old key/);
+});
+
+test('a talk under another work\'s old key speaks for that work alone',
   async () => {
-    const before = order();
-    await before.run('p1');
-    // the same order as it stood before each thing had its own key
-    const w = order();
-    fs.mkdirSync(path.join(w.dir, 'people'));
-    fs.writeFileSync(path.join(w.dir, 'people', 'talks.json'),
-      JSON.stringify(before.talks().map((t) => ({ ...t,
-        id: 'J-9/people-0123456789ab' }))));
-    const got = await w.run('p2');
-    assert.equal(w.places('p2').length, 0, 'nothing is bought');
-    assert.match(got.error, /old key/);
+    const w = await oldOrder(() => 'place another piece\'s words');
+    await w.run('p1');
+    assert.equal(w.places('p1').length, 2, 'its own two takes');
   });
 
 const SHOT = { ...SPOKEN, shots: [{ scene: 'a baker lifts a tray',

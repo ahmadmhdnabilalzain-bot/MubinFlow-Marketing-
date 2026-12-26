@@ -76,7 +76,8 @@ const piecesOf = new Map();
 
 async function makePiece(spec) {
   const pic = await pictureOrStandIn({ prompt: spec.subject, ratio: '4:5',
-    job: JOB, dir: jobDir(process.env.MF_JOBS_ROOT, JOB) });
+    piece: `${spec.id} cover`, job: JOB,
+    dir: jobDir(process.env.MF_JOBS_ROOT, JOB) });
   pictureLog.push({ piece: spec.id, standIn: pic.standIn, why: pic.why });
   const name = `${spec.id}.png`;
   bytes.set(spec.id, [{ name, bytes: pic.bytes, standIn: pic.standIn }]);
@@ -130,7 +131,7 @@ async function picturesOnly() {
   const dir = jobDir(process.env.MF_JOBS_ROOT, JOB);
   for (const s of POSTS) {
     const r = await pictureOrStandIn({ prompt: s.subject, ratio: '4:5',
-      job: JOB, dir });
+      job: JOB, dir, piece: `${s.id} cover` });
     say(`${s.id}: ${r.standIn ? `stand-in (${r.why})` : 'made'}`);
     if (!r.standIn) fs.writeFileSync(path.join(work, `${s.id}.png`),
       r.bytes);

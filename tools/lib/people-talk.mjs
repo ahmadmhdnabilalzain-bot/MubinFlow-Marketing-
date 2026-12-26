@@ -80,10 +80,11 @@ export function peopleTalks({ job, dir, ask }) {
     step: 'talk', files: [], ...q });
   const seats = doorSeats(door, RULING);
   const idOf = (key) => `${job}/made-${hash(String(key))}`;
-  // talks of an order already running, filed before each thing had its own
-  // key: whose they are is not guessed, so nothing is bought beside one
-  const oldKeyed = () => store.talks.some((t) =>
-    t.id.startsWith(`${job}/people-`) && !goesOn(t));
+  // a talk of an order already running, filed under a work's old key,
+  // holds that work alone: nothing is matched by guess
+  const before = new Map();
+  const oldKeyed = (key) => before.has(key) && talksUnder(store.talks,
+    `${job}/people-${hash(before.get(key))}`).some((t) => !goesOn(t));
   // a refusal the look gave no words for (code's age finding among them)
   const judgeLine = async ({ believed, youngest }) => {
     const s = await agentSeat(JUDGE);
@@ -171,9 +172,9 @@ export function peopleTalks({ job, dir, ask }) {
       // a release under a ruling nobody confirmed waits, unspent
       const waiting = Boolean(t && t.state !== 'confirmed'
         && t.turns.some((x) => x.kind === 'ruling'));
-      const old = oldKeyed();
+      const old = oldKeyed(key);
       const rows = waiting || old ? [] : releasesOf(dir, base);
-      const order = old ? 'a talk of this order is filed under an old key'
+      const order = old ? 'a talk of this work is filed under an old key'
         : ordered(t) ?? (waiting ? ruledText(t) : undefined);
       return { order, releases: rows.length,
         refused: refusedTake(dir, base),
@@ -182,6 +183,8 @@ export function peopleTalks({ job, dir, ask }) {
         how: waiting ? 'the release waits, unspent, until the ruling is '
           + `confirmed; ${how(base)}` : how(base) };
     },
+    /** The key this work was talked under before each had its own. */
+    formerly: (key, was) => before.set(key, was),
     /** True where the make named `slot` has a release to run on. */
     spend: (key, slot) => claimRelease(dir, idOf(key), slot),
     /** Whether `slot` holds a release whose take has not arrived. */

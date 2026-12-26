@@ -141,6 +141,7 @@ export async function lookedShots({ plan, film, dir, d, make }) {
       m.talk = `film shot ${pictureKey({ piece: memo.film, who: m.id,
         model: model ?? MODELS[0], ratio: shapeOfFilm(film).made,
         words: keys.get(m.id) })}`;
+      d.talk?.formerly?.(m.talk, `film ${m.id}`);
       // the take made after a release was written under its ruling
       m.carried = memo.mended(keys.get(m.id)).at(-1)?.carried ?? null;
     }
