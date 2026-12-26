@@ -7,7 +7,8 @@
     "the checks still to move.",
     "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
     "intake-chat-guard.ts: guards what leaves in a search and the shape",
-    "of an address or file name, never what an answer means."
+    "of an address or file name, never what an answer means.",
+    "tools/lib/old-ways.mjs: finds replaced orders in our own files."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
@@ -155,6 +156,7 @@
     "tools/lib/no-aceternity.mjs",
     "tools/lib/no-email-marketing.mjs",
     "tools/lib/no-person-waits.mjs",
+    "tools/lib/old-ways.mjs",
     "tools/lib/opening-guides.mjs",
     "tools/lib/option-sites.mjs",
     "tools/lib/own-module.mjs",

@@ -168,6 +168,10 @@
    ["guard",
     "S9: [/giveaway|competition|influencer|paid partnership/],"]
   ],
+  "tools/old-ways.test.mjs": [
+   ["guard","assert.equal(fileHits('a.md', 'we do email ",
+    "marketing').length, 1);"]
+  ],
   "tools/visual-evidence.test.mjs": [
    ["guard",
     "const looks = (a, id = 'digital-card-page') => a.matrices.brandM.r",
@@ -1277,6 +1281,9 @@
    ["third",
     "\"technical graphics (#38BDF8), burnt ora",
     "nge livery accents\","]
+  ],
+  "org/old-ways.json": [
+   ["guard","\"tools/no-email-marketing.test.mjs\""]
   ],
   "org/owner-noes/client.json": [
    ["owner","\"We dont have that service: email market","ing campaigns\""],
