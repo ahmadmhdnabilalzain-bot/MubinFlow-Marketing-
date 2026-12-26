@@ -34,7 +34,7 @@ export function seniorSeam(k) {
   const bounded = (c, o, p, fn) => inRuleStep(
     isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
   const seams = {
-    async senior(c, o, p) {
+    async senior(c, o, p, stopped) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
       let now = await asWritten(c, o, cur, p);
@@ -60,7 +60,13 @@ export function seniorSeam(k) {
       }
       // held at the wish check, it was not made yet: now it is
       if (cur.unmade) {
-        p = await late(c, o, p);
+        const made = await late(c, o, p, stopped);
+        // stopped before anything was paid: handed back as it is, and
+        // held by the look right before it passes
+        if (!made) return { ok: true, piece: p };
+        // only its script is new: the client reads it first
+        if (made.script) return { ok: true, piece: made };
+        p = made;
         now = await asWritten(c, o, cur, p);
         film = p.film;
       }
@@ -150,6 +156,8 @@ export function seniorSeam(k) {
         return stop(reasons.length ? reasons : [`${r.by} did not pass it`]);
       }
       dropRows(dir(c, o), jobOf(o), p.id);
+      // passed: what was made late is made, and no longer marked unmade
+      if (cur.unmade) await keep(c, o, p.id, { ...cur, unmade: undefined });
       return { ok: true, piece: { ...now, caption: cur.caption,
         ...(cur.left ? { left: cur.left } : {}),
         files: film ? filesOf(p.id, film) : now.files,
@@ -157,7 +165,7 @@ export function seniorSeam(k) {
           : film } : {}) } };
     },
   };
-  return { senior: (c, o, p) => bounded(c, o, p,
-    () => seams.senior(c, o, p)),
+  return { senior: (c, o, p, stopped) => bounded(c, o, p,
+    () => seams.senior(c, o, p, stopped)),
   release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said) };
 }

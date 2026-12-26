@@ -149,6 +149,16 @@ export async function carried(e: JobEnv, client: string,
   return true;
 }
 
+/** Has a person declared a stop on any of these rows? */
+export async function stopAsked(e: JobEnv, client: string,
+  held: readonly Noted[]): Promise<boolean> {
+  for (const h of held.filter((x) => declaredRow(x.matter))) {
+    const answer = (await alarmOf(e, client, h.alarm))?.answer;
+    if (answer?.reply?.do === "stop") return true;
+  }
+  return false;
+}
+
 /** True where a person stopped the work while it was being made: looked
  * at right before it passes on. */
 export async function stoppedSince(e: JobEnv, client: string,

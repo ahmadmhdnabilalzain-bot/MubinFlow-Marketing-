@@ -9,12 +9,12 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
-import { closeRows, stoppedSince } from "./order-held";
+import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import { heldAnswered, raiseHeld } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import {
-  announceScripts, planned, scripted, scriptWindow,
+  announceScripts, isVideo, planned, scripted, scriptWindow,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
 import type { MadeSet, PieceState, SeniorAnswer, SocialFacts, SocialPiece }
@@ -46,7 +46,9 @@ async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
   const rules = await c.p.captionRules?.(c.client, c.order);
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
-  const a = await c.p.senior(c.client, c.order, p);
+  const rows = c.rec.pieces.find((x) => x.id === p.id)?.talkHeld ?? [];
+  const a = await c.p.senior(c.client, c.order, p,
+    () => stopAsked(c.e, c.client, rows));
   if (!a.ok || !a.piece) return a;
   const after = await captionFaults(a.piece, rules);
   return after.length ? { ok: false, reasons: after } : a;
@@ -112,6 +114,15 @@ export async function carry(c: Ctx, p: PieceState) {
     const v = await vetted(c, plain(p));
     if ("piece" in v && await stoppedBeforePass(c, p, v.piece)) {
       return save(c);
+    }
+    // a video held until now comes with its script: the client reads it
+    // and approves it before anything is made
+    if ("piece" in v && !p.scripting && isVideo(v.piece) && v.piece.script) {
+      c.rec.scripts ??= { ...scriptWindow(c.at, c.hours) };
+      Object.assign(p, v.piece, planned(v.piece, c.at,
+        c.rec.scripts.deadline));
+      await save(c);
+      return announceScripts(c);
     }
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: v.unprepared ? "unprepared"

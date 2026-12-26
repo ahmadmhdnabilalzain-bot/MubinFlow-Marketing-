@@ -36,8 +36,8 @@ const SORT = { prefix: 'comment-sort', channel: 'comment-reading',
   question: 'A client\'s comment waits to be read before the piece is '
     + 'changed.',
   unread: 'a client\'s comment gave no reading that can be used',
-  held: 'the change is held and the comment is read again; reply stop or '
-    + 'go-on' };
+  held: 'the change is held and the comment is read again; answer this '
+    + 'row with reply stop or go-on' };
 
 /** The names that may never reach a lesson of another client. */
 const termsOf = (b) => [b.business, ...(b.productNames ?? [])];

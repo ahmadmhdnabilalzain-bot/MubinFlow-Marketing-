@@ -265,7 +265,10 @@ export interface SocialOrderPorts {
   captionRules?(client: string, order: string):
   Promise<CaptionRules | undefined>;
   /** The senior seat's decision on a piece before the client sees it. */
-  senior(client: string, order: string, p: SocialPiece):
+  senior(client: string, order: string, p: SocialPiece,
+    /** True where a person has stopped the piece: asked right before
+     * anything is paid for it. */
+    stopped?: () => Promise<boolean>):
   Promise<SeniorAnswer>;
   /** The words that answered a held row's alarm, taken to its talk. */
   release?(client: string, order: string,

@@ -63,7 +63,10 @@ async function world(answer, road, life = {}) {
     ask: async (r) => {
       const id = r.task.includes('p1') ? 'p1' : 'p2';
       calls[id] += 1;
-      return id === 'p2' ? { text: KEPT } : answer(calls.p1);
+      if (id === 'p2') return { text: KEPT };
+      const said = answer(calls.p1);
+      await life.judged?.();
+      return said;
     } });
   const wishFaults = (...a) => ports().wishFaults(...a);
   /** What the piece says now, and what was paid to picture each. */
@@ -76,7 +79,7 @@ async function world(answer, road, life = {}) {
     names: org.agents.map((a) => a.id), matrix: loadApprovals(`${root}/`),
     door: (_s, _r, _c, _o, fn) => fn(), dir: () => dir,
     talkAsk: async (i) => standInTalk(i), written: (_c, _o, id) => said[id],
-    late: (c, o, p) => doors.late(c, o, p),
+    late: (...a) => doors.late(...a),
     briefOf: async () => ({ languages: ['en', 'ar'] }),
     langsOf: async () => ['en', 'ar'], gated: async (_c, _o, x) => x,
     asWritten: async (_c, _o, _w, p) => p, seenBy: async (_c, _o, x) => x,
@@ -415,3 +418,25 @@ test('a held change stays open, is asked again by the clock under one '
   assert.deepEqual(x.rows(), []);
   assert.equal((await x.alarms()).filter((a) => !a.closedAt).length, 0);
 });
+
+test('a stop between the judge\'s pass and the make: nothing is paid',
+  async () => {
+    let ready = false;
+    let said;
+    let x;
+    x = await world(() => ({ text: ready ? KEPT : '{}' }), 'make', {
+      judged: async () => {
+        if (ready && said === undefined) {
+          const [alarm] = await x.alarms();
+          said = await x.answer(alarm.subject, '', { do: 'stop' });
+        }
+      } });
+    await x.day(0, 60);
+    ready = true;
+    await x.day(75, 30 * 60);
+    assert.equal(said, true);
+    assert.equal(x.paid.p1, 0);
+    assert.notEqual((await x.piece('p1'))?.check, 'passed');
+    assert.equal(x.rows().length, 1);
+    assert.match(x.rows()[0].why, /go-on/);
+  });

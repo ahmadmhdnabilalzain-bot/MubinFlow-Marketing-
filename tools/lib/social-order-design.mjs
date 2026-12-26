@@ -74,27 +74,34 @@ export async function designReasons(w, { proof, brand, business, trial,
  * invented character across the set (first frame text to image, later
  * frames edited from it), each through the generation loop, so every
  * render names the plan call that wrote its prompt. `door` replaces
- * the loop's fal door (a test). Returns { index: { bytes, standIn } }. */
+ * the loop's fal door (a test). `skip(i)`: no frame for that post yet.
+ * `first` is the set's first frame where it was made before: the others
+ * are edited from it. Returns { index: { bytes, standIn } }. */
 export async function peopleFrames({ ws, business, order, job, dir, door,
-  ratio = '4:5' }) {
+  ratio = '4:5', skip = () => false, first }) {
   // a video is its script until approved: no frame is made for it
   const idx = ws.map((w, i) => w.design?.people && w.kind !== 'reel'
     && w.kind !== 'story' ? i : -1)
     .filter((i) => i >= 0);
-  if (!idx.length) return {};
+  const want = idx.filter((i) => !skip(i));
+  if (!want.length) return {};
   const c = characterOf({ business, order,
     dress: ws[idx[0]].design.people.dress });
   if (!c.ok) throw new Error(c.why);
   // the written fields of the post's own person go to the casting
   const written = ws[idx[0]].design.people;
+  const doors = door ?? falDoor({ job, dir });
   const set = await makePeopleSet({ character: { ...c.character,
-    ...(written.sex ? written : {}) },
-    scenes: idx.map((i) => ws[i].picture), ratio,
-    ...(door ?? falDoor({ job, dir })) });
+    ...(written.sex ? written : {}) }, ratio,
+    // a first frame already in hand is not bought again
+    scenes: [...(first ? [ws[idx[0]].picture] : []),
+      ...want.map((i) => ws[i].picture)],
+    ...doors, ...(first && { make: async () => first }) });
   if (!set.ok) throw new Error(set.why);
-  return Object.fromEntries(idx.map((i, k) => [i, { bytes:
-    set.frames[k].bytes, standIn: set.frames[k].standIn,
-    character: set.character.id, why: set.frames[k].why }]));
+  const frames = set.frames.slice(first ? 1 : 0);
+  return Object.fromEntries(want.map((i, k) => [i, { bytes:
+    frames[k].bytes, standIn: frames[k].standIn,
+    character: set.character.id, why: frames[k].why }]));
 }
 
 /** A post's finished files: designed (through `draw`), or the plain

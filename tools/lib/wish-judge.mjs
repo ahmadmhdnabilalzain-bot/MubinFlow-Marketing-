@@ -46,7 +46,8 @@ const WISH = { prefix: 'wish-judge', channel: 'wish-check',
     + 'wishes.',
   unread: 'the check against the client\'s wishes gave no answer that can '
     + 'be read',
-  held: 'the piece is held and asked again; reply stop or go-on' };
+  held: 'the piece is held and asked again; answer this row with reply '
+    + 'stop or go-on' };
 
 const matterOf = (of) => `${WISH.prefix}/${of}`;
 const talkOf = (of, mark) => `${matterOf(of)}#${mark.slice(-40)}`;

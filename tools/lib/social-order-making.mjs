@@ -1,8 +1,10 @@
 // Making a written piece whole: kept, pictured and filmed.
+import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir } from './social-pictures.mjs';
 import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
+import { peopleFrames } from './social-order-design.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
@@ -12,7 +14,8 @@ export function makingDoors(k) {
     platform, jobsRoot, catalogue, motion, performanceOf, peopleDoor, metric,
     agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture, dir,
     pictured, keep, asPiece, resume, sortOf, saidBefore, chooseIdea,
-    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles
+    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles,
+    artOf
   } = k;
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
     mem, door, chooseIdea, sortOf, resume,
@@ -38,8 +41,34 @@ export function makingDoors(k) {
   };
   // that piece, made when the judge has passed it (made again from the
   // kept pictures, which are never paid twice)
-  const late = async (c, o, p) => ({ ...p,
-    ...await make(c, o, written(c, o, p.id), p.id, undefined, picture) });
+  // the person the set's other posts show: edited from their first frame
+  const latePerson = async (c, o, id) => {
+    const ids = fs.readdirSync(dir(c, o))
+      .filter((f) => /^p\d+\.json$/.test(f)).map((f) => f.slice(0, -5))
+      .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    const ws = ids.map((x) => written(c, o, x));
+    const at = ids.indexOf(id);
+    if (!ws[at]?.design?.people) return undefined;
+    const made = ids.find((x, i) => i !== at && ws[i].design?.people
+      && !ws[i].unmade && fs.existsSync(path.join(dir(c, o),
+        `${x}-art.png`)));
+    return (await peopleFrames({ ws, skip: (i) => i !== at,
+      first: made && artOf(c, o, made, {}), order: o, job: jobOf(o),
+      business: (await briefOf(c, o)).business,
+      dir: jobDir(jobsRoot, jobOf(o)), door: peopleDoor }))[at];
+  };
+  const late = async (c, o, p, stopped) => {
+    // the last look before anything is sent to be paid for
+    if (await stopped?.()) return null;
+    const w = written(c, o, p.id);
+    // a video is its script until the client approves it: nothing made
+    if (isFilm(w)) {
+      return { ...p, ...await scriptPiece(c, o, p.id,
+        { ...w, unmade: undefined }, keep) };
+    }
+    return { ...p, ...await make(c, o, w, p.id,
+      await latePerson(c, o, p.id), picture) };
+  };
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
