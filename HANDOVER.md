@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T16:38Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T16:58Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -78,7 +78,8 @@ ydMxX3DVqLqfbA13n; nothing paid twice, second half yUZPGs7Rn2GnWC2gx
 xJD1TG1kRBP1z8AN4; held answers in the app xaUYtDnfZP9Y6AZtE; refused work
 to its maker q185t7R8LXCVE2VpCT; reader tools 2 wgTvoc3SbQBmd8m93; a
 made piece's talk wutKasFYTS6u1i7j3; failed reads zUMksFH11TcTqRxEr, in
-the app z4peK1CvR1RmQMocY; created, not started (limit): q14RcUaoABu9h4PXcr.
+the app z4peK1CvR1RmQMocY; nobody left untold
+q14RcUaoABu9h4PXcr; what may be lifted yoZPCkBxmTyqu6T1v.
 Goal: every talk comes back by itself, ends confirmed, tells the Account
 Manager when held, buys nothing twice, and a manager's change reaches the
 maker. Scope is FROZEN: each worker closes its list and stops; unfinished
@@ -90,31 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 16:36Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 16:57Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md.
-- core: closed-loop f11265df; GitHub's check 51974090288 on it, 16:36Z: 26
-  green, 9 red, 13 to go. talks-copy d4e9ab04 is joined locally, pushed to
-  closed-loop-next. Then: i3, people, full-talks-c, talks-d, the rest.
-- door: talks-i3 30e6627f: tools reader 2. people: one-row-n 834a9cc3: one
-  row's words left; then w-one-lock (one lock for all), w-talk-ends.
-- take-back: full-talks-c 973a3e7d: what a ruling may lift, two of four.
-- outcomes of an act (w-outcomes), made piece: made-talk-silent 5742313c:
-  NO on one point. Refused work: work-returned 59e1eb67: tools reader.
-- failed reads: w-failed-reads 164c1b8f, then w-open-sweep; in the app
-  w-failed-reads-app e5ae9cdb: in work.
-- builds: talks-d 0f00501b: builds reader on c55b1c3a. hand-over dc7e98ce
-  NO, F1 to F5; step1-ruled 2496b304: P1, P3 (page worker).
-- contact check: e2620f1a: NO on two; previews: talks-release a1b6b417.
-- website talks: talks-copy 7de6fd11: NO on the brief's Arabic, five.
-- nothing paid twice: no-paid-repeat 59eac3a7: four kinds left.
-- paid collected: w-paid-collected 94698f08: lost answers, one code path.
-- strict reading: strict-verdicts eb63dda9: in work.
-- app engine: app-clock-engine d77dd78f; app join: app-clock-b 92b06f98,
-  support-person 67467e03: app reader 2. App with core: app-core-join
-  b2c1dbaf, takes these three next. VOID: w-held-answers b2b7f4e3.
-- chat: chat-reply a561f48b: NO on three. Names: talk-ids 991cf35a;
-  wish-talk 4d28cd6e, newer to come, then the second order (one row).
-- outward doors: talks-k 3a7fac27: launch and one table test left.
+- core: closed-loop 3f8c3792; GitHub's check 51974090288 on f11265df: 35
+  green, 12 red, 1 out of time; core owes one table; the next whole run on
+  the lead's word. Joins: i3, people, full-talks-c, talks-d, the rest.
+- door: talks-i3 ec9f4b08: YES but one regression, mended, wide run goes.
+  people: one-row-n 834a9cc3: file YES; w-one-lock (one lock for all).
+- take-back: full-talks-c e029dc6d: nothing liftable as a stop-gap; the two
+  seats: w-may-lift, new. Untold: w-told-walk b9996c49.
+- outcomes of an act, made piece: w-outcomes 98ea97ee (made-talk-silent
+  c4fdcee7 YES for five). Refused work: work-returned 1cc4815e: in work.
+- failed reads: w-failed-reads ded3952e, then w-open-sweep; in the app
+  w-failed-reads-app 77c3ef6f: NO, four and three places.
+- builds: talks-d 10762c6f: the reader's three. hand-over 0a9548ae and
+  step1-ruled 9e972700: in work (page worker).
+- contact check: ca753438: hash to come; previews: talks-release 73f7d7c6.
+- website talks: talks-copy b368bf86: NO, app and media part.
+- nothing paid twice: no-paid-repeat ef4b9c34; w-paid-collected 94698f08.
+- strict reading: strict-verdicts 71a5e7a3: not final.
+- app engine: app-clock-engine 5f8ea88a: rows that reopen and close first;
+  app join: app-clock-b 92b06f98 and support-person 6d357348: NO. App with
+  core: app-core-join ea3c5d46; then w-app-paid-once. VOID: w-held-answers.
+- chat: chat-reply bc7162cc: app reader. Names: talk-ids 5669dfa2; the wish
+  wish-talk d5a74d44: NO, a stop is declared.
+- outward doors: talks-k 3a7fac27: one test left.
 - a client's yes: w-client-yes e29567e1: rulings not begun; its session may
   not push until the owner allows it there. The 58 kinds: b07e19ac pushed,
   nine test files unsaved in q1oYhPWu9C1qiboFwj for the same reason.
