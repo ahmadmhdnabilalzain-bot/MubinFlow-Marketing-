@@ -71,6 +71,16 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
 }
 
+/** The row of a talk's first hold, where `subject` names a later one: the
+ * same matter, whose first day and deadline the later row keeps. */
+async function firstHold(store: MarketingStore, client: string,
+  subject: string): Promise<MarketingAlarm | undefined> {
+  const name = subject.replace(/ #\d+$/, "");
+  if (name === subject) return undefined;
+  const got = await store.get(client, "alarm", `talk-held/${name}`);
+  return got.ok ? got.record : undefined;
+}
+
 /** A held matter's one row. True when a row of that subject stands: an
  * open one is brought up to now, a closed one whose matter stands again
  * is reopened, and an answered one only as its reason says. */
@@ -79,8 +89,10 @@ export async function marketingHeldAlarm(store: MarketingStore,
   at: string, shelf?: Shelf,
   owner: MarketingAlarm["owner"] = "account-manager",
   waitsOn?: WaitsOn): Promise<boolean> {
+  const first = await firstHold(store, client, subject);
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
-    raisedAt: at, answerBy: marketingAnswerBy(at),
+    raisedAt: first?.raisedAt ?? at,
+    answerBy: first?.answerBy ?? marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {},
