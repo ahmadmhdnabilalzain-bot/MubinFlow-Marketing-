@@ -1,0 +1,60 @@
+// Which piece and which version of its work an open talk is on. A later
+// run with other work is a new version: the old talk ends as replaced and
+// its row goes. Two works at once under one name, with no pieceId to tell
+// them apart, are held with a row.
+import path from 'node:path';
+import { actionContext } from './actions.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
+import { printOf, versionOf } from './talk-piece.mjs';
+import { superseded } from './talk-superseded.mjs';
+import { unsettled } from './talks.mjs';
+
+/** A talk's piece is named from what every call carries: job, step and
+ * channel; a caller with more than one piece under them adds its
+ * pieceId. Never from the task's words. */
+export const pieceName = (t) => printOf([t.seat.job, t.seat.step,
+  t.o.channel, actionContext().pieceId ?? ''].join('/'));
+
+/** What a new talk records of the work it is on. */
+export const workMarks = (t) => ({ piece: pieceName(t),
+  content: versionOf(t.o) });
+
+const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
+
+/** Nothing is guessed: that talk is held with its row and the run goes on
+ * with its own work. A test run throws, so that the walk finds the
+ * caller. */
+function whichPiece(t, talk, keep) {
+  const why = `which piece is this? ${t.seat.step} on ${t.o.channel} came `
+    + `with other work while talk ${talk.id} is open: its caller names no `
+    + 'pieceId';
+  // the row's release ends the talk (talk-release)
+  keep(t, { ...talk, unclear: true });
+  fileHeldIn(jobOf(t), heldRow({ order: t.seat.job, matter: talk.id,
+    seat: 'operations-manager', why, at: new Date().toISOString() }));
+  if (process.env.NODE_TEST_CONTEXT) throw new Error(`open talk: ${why}`);
+}
+
+/** Takes up what a run left open on this piece. `list`: the talks on file;
+ * `going(talk)`: true where this process still runs it; `keep`, `run`:
+ * the road's own. Gives back the reply that came with a confirmation. */
+export async function takeUp(t, { list, going, keep, run }) {
+  let r = null;
+  const name = pieceName(t);
+  const version = versionOf(t.o);
+  for (const x of list.filter((y) => unsettled(y) && y.piece === name)) {
+    const other = x.content !== version;
+    if (going(x)) {
+      if (other && !actionContext().pieceId) whichPiece(t, x, keep);
+      continue;
+    }
+    if (!other) {
+      r = await run(t, x);
+      continue;
+    }
+    keep(t, superseded(x, 'a new version of this piece'));
+    rowGoneIn(jobOf(t), x.id);
+  }
+  return r;
+}

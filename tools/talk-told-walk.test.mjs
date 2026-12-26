@@ -41,6 +41,7 @@ const TOLD = {
   'lettering-pick.mjs': ['lettering-pick.mjs', 'atHome'],
   'made-talk.mjs': ['gen-loop.mjs', 'atHome'],
   'make-talk.mjs': ['make-talk.mjs', 'talksAt'],
+  'media-take.mjs': ['media-talk.mjs', 'atHome'],
   'media-talk.mjs': ['media-talk.mjs', 'atHome'],
   'open-talk.mjs': ['open-talk.mjs', 'readKept'],
   'opening-receipt.mjs': ['opening-receipt.mjs', 'atHome'],
