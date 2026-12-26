@@ -127,10 +127,10 @@ export function handOverProblems(order) {
 const found = (dir, f) => (fs.existsSync(path.resolve(f))
   ? path.resolve(f) : path.resolve(dir, f));
 
-function textOf(dir, doc) {
+function textOf(dir, doc, most = TALK_CHARS) {
   return doc.files.map((f) =>
     `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
-      .slice(0, TALK_CHARS)}`).join('\n');
+      .slice(0, most)}`).join('\n');
 }
 
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
@@ -181,9 +181,9 @@ function talkOf(c, talks, h, first, hold) {
       `${about(x)}\n\nAnswer the open question.`)),
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
       RULE_ASK}`),
-    act: newWords(talks, idOf(h, h.reader), undefined,
-      (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
-      (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`), c.save),
+    act: newWords({ save: c.save, work: () => textOf(c.dir, h, Infinity),
+      ask: (task, x) => seatCall(c, h.maker, `${about(x)}\n\n${task}`),
+      check: (task, x) => seatCall(c, h.reader, `${about(x)}\n\n${task}`) }),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
 }

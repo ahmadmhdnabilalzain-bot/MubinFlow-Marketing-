@@ -67,7 +67,7 @@ async function reader({ mends, takes }) {
 
 test('stranger-buyer: spaces alone are no work on a ruling', async () => {
   const got = await reader({ mends: () => ' ', takes: true });
-  assert.match(String(got.error?.message), /changed nothing/);
+  assert.match(String(got.error?.message), /not acted on/);
   assert.equal(got.asked.length, 0);
 });
 

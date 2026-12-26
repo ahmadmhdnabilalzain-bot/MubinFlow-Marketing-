@@ -84,7 +84,7 @@ test('a ruling that does not stand reaches the writer', async () => {
 
 test('a writer who changes nothing on the ruling holds', async () => {
   const r = await run({ takes: 99, stands: false, changes: false });
-  await assert.rejects(r.done, /changed nothing of what was ruled on/);
+  await assert.rejects(r.done, /ruled and not acted on/);
   // held: no buyer is paid to read the same words again
   assert.equal(r.paid.at(-1), 'ruled');
 });

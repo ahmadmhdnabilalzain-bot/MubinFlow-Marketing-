@@ -33,10 +33,10 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
-    act: newWords(talks, id, undefined,
-      (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
+    act: newWords({ save, work: () => blockOf(x),
+      ask: (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
         'guide-dropped'),
-      (task) => say(maker, 'confirm', task, 'guide-dropped'), save),
+      check: (task) => say(maker, 'confirm', task, 'guide-dropped') }),
     ...bossTalk(say) });
   return `\n\n### the research seat on its dropped guide\n${
     lastSaid(cleared(talk)) ?? talk.answer}`;
@@ -47,7 +47,9 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
 export async function handedOver(done, { talks, save, say, maker: named }) {
   // a seat name that is no agent's is the generation seat's work
   const maker = onRoster(named) ? named : 'generation-specialist';
-  let block = done.map(blockOf).join('\n\n');
+  // the record the talk is about; what is said of it gathers in `block`
+  const notes = done.map(blockOf).join('\n\n');
+  let block = notes;
   const researcher = maker === 'generation-specialist' ? 'quality-reviewer'
     : 'generation-specialist';
   // a dropped guide's talk still unconfirmed is owed, whatever today's note
@@ -57,9 +59,10 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
     block += await dropped(x, { talks, save, say, maker, researcher });
   }
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
-  const act = newWords(talks, nextTalkId(talks, prefix), block,
-    (task) => say(researcher, 'answer', `From these notes only, answer. ${
-      holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'));
+  const act = newWords({ save, work: () => notes,
+    ask: (task) => say(researcher, 'answer', `From these notes only, answer. ${
+      holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'),
+    check: (task) => say(maker, 'confirm', task, 'guide-research') });
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,
     maker, director: researcher, material: () => block, say, save,

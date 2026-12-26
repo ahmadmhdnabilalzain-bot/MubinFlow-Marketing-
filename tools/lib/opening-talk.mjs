@@ -52,9 +52,9 @@ export async function openingTalk(ctx, deps, note) {
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
     material: () => note,
     again: answer,
-    act: newWords(kept.talks, id, undefined,
-      (task) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${task}`),
-      (task) => say(DIRECTOR, 'confirm', task), kept.save),
+    act: newWords({ save: kept.save, work: () => note,
+      ask: (task) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${task}`),
+      check: (task) => say(DIRECTOR, 'confirm', task) }),
     read: async (_t, answer) => verdictOf(await say(DIRECTOR, 'read',
       `${CHECK}\n\nYour opening:\n${note}\n\nThe writer:\n${answer}`)),
     ...bossTalk(say) });

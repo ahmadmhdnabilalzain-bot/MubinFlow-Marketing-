@@ -1,5 +1,6 @@
-// A ruling against a maker whose work is its words: held while it says
-// what it said before; taken on once it says something new.
+// A ruling against a maker who answers in words: the talk ends only on a
+// changed record, or for a pure question a new answer, that the one who
+// asked takes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -21,13 +22,15 @@ const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'talk-maker-'));
 
 /** One seat by what it is asked. `maker`: its answer to the ruling, as
  * {confirmed, words}; `taken`: the asker takes the new work. */
-const seats = ({ changes, refuses, doubts, taken = true }, seen = []) => {
+const seats = ({ changes, refuses, doubts, taken = true, same = 'As before.',
+  edit }, seen = []) => {
   let doubted = false;
   return (task) => {
   if (task.includes('Do what the manager ruled')) {
     seen.push('maker');
+    edit?.();
     return JSON.stringify({ confirmed: !refuses,
-      words: changes ? 'Moved as ruled.' : 'As before.' });
+      words: changes ? 'Moved as ruled.' : same });
   }
   if (task.includes('Confirm or not')) {
     seen.push('asker');
@@ -73,23 +76,17 @@ const SITES = {
     }),
 };
 
+// the record each of these talks is about cannot be rewritten by the words
+// of its maker: a new sentence is not the work (LEDGER 5dp)
 for (const [name, run] of Object.entries(SITES)) {
-  test(`${name}: held unless new and taken`, async () => {
+  test(`${name}: a new sentence alone holds`, async () => {
     await assert.rejects(run(seats({})), HELD);
     await assert.rejects(run(seats({ changes: true, refuses: true })),
       /does not confirm|not acted on/);
-    await assert.rejects(run(seats({ changes: true, taken: false })),
-      /did not take|not acted on/);
     const seen = [];
-    const got = await run(seats({ changes: true }, seen));
-    assert.deepEqual(seen, ['maker', 'asker']);
-    // a no to the ruling, taken back when asked again, is not the asker's
-    // no to the new work
-    const again = [];
-    await run(seats({ changes: true, doubts: true }, again));
-    assert.deepEqual(again, ['maker', 'asker']);
-    // what goes on from a writer is what it said under the ruling
-    if (name === 'opening note') assert.match(got, /Moved as ruled\./);
+    await assert.rejects(run(seats({ changes: true }, seen)),
+      /not acted on/);
+    assert.ok(!seen.includes('asker'), 'asked to pass unchanged work');
   });
 }
 
@@ -114,9 +111,9 @@ test('study sheets: the same sheets hold, new ones are reported', async () => {
 test('open talk: the same answer holds; a new one ends it', async () => {
   const ask = JSON.stringify({ ask: { to: 'web-developer',
     question: 'How long may the hero line be?' } });
-  const run = (changes, doubts) => {
+  const run = (changes, doubts, same) => {
     const w = openTalkWorld();
-    const seat = seats({ changes, doubts });
+    const seat = seats({ changes, doubts, same });
     return w.run((c) => {
       if (c.agent === 'copywriter') {
         if (c.task.includes('Confirm or not')) return seat(c.task);
@@ -127,6 +124,8 @@ test('open talk: the same answer holds; a new one ends it', async () => {
     });
   };
   await assert.rejects(run(false), HELD);
+  // spacing and invisible marks make no new answer
+  await assert.rejects(run(false, false, '  As\u200B  before. '), HELD);
   assert.equal((await run(true)).text, 'Built.');
   assert.equal((await run(true, true)).text, 'Built.');
 });
@@ -146,18 +145,30 @@ function signed() {
   return file;
 }
 
-test('hand-over: the same answer holds the order; a new one ends it',
+test('hand-over: only a changed document the reader takes ends it',
   async () => {
     const unread = { 'website-copy': { usable: false, words: 'Which?' } };
-    const go = async (changes, doubts) => {
-      const seat = seats({ changes, doubts });
+    const go = async (text, taken) => {
+      const file = signed();
+      const doc = path.join(path.dirname(file), 'copy.md');
+      const edit = text && (() => fs.writeFileSync(doc, text));
+      const seen = [];
+      const seat = seats({ changes: true, taken, edit }, seen);
       const ask = async ({ task }) => ({ text: task.includes('"usable"')
         ? JSON.stringify(unread) : seat(task) });
-      return runHandOvers(signed(), {}, { ask });
+      const left = await runHandOvers(file, {}, { ask });
+      return { left: left.join(' '), seen };
     };
-    assert.match((await go(false)).join(' '), /has not confirmed/);
-    assert.deepEqual(await go(true), []);
-    assert.deepEqual(await go(true, true), []);
+    // words alone, then spacing alone: held, and the reader is not asked
+    for (const text of [null, ' The  hero\u200B line. ']) {
+      const got = await go(text);
+      assert.match(got.left, /has not confirmed/);
+      assert.ok(!got.seen.includes('asker'));
+    }
+    assert.match((await go('A new line.', false)).left, /has not confirmed/);
+    const yes = await go('A new line.');
+    assert.equal(yes.left, '');
+    assert.deepEqual(yes.seen, ['maker', 'asker']);
   });
 
 test('handed over: the same answer on a rerun is still no act', async () => {
@@ -185,14 +196,13 @@ test('a dropped guide still unconfirmed holds a second run', async () => {
   // the next run's note differs; the talk on file is still owed
   await assert.rejects(run('research failed lately', seats({})), HELD);
   assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
-  // where only the confirmation is missing, it alone is asked and it goes on
+  // the seat away: asked again later, and words still are not the work
   talks.length = 0;
   const good = seats({ changes: true });
   await assert.rejects(run('web guide refused: no source', (t) => {
     if (t.includes('"confirmed"')) throw new Error('the seat is away');
     return good(t);
   }), /the seat is away/);
-  await run('research failed lately', good);
+  await assert.rejects(run('research failed lately', good), HELD);
   assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
-  assert.equal(talks[0].state, 'confirmed');
 });

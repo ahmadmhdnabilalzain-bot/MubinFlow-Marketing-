@@ -76,9 +76,10 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
         again: answer,
-        act: newWords(talks, id, material, (task) => say(DIRECTOR, 'answer',
-          `${ANSWER}\n\n${data('the material', material)}\n\n${task}`),
-        (task) => say(BUILDER, 'confirm', task), save),
+        act: newWords({ save, work: () => material,
+          ask: (task) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
+            data('the material', material)}\n\n${task}`),
+          check: (task) => say(BUILDER, 'confirm', task) }),
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
     cleared(talk);
