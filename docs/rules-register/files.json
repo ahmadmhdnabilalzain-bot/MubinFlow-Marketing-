@@ -21388,9 +21388,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// Words that show our own workings are never sent to a ",
-    "client: a fenced ⏎ /** A path of a file of ours, or of the ",
-    "machine: never a web address. */"
+    "// What is ours is never sent to a client: a fenced block, ",
+    "raw data, a ⏎ /** A path or file name of ours, or of the ",
+    "machine: never a web one. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
