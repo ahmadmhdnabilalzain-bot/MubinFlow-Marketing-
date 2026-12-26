@@ -3,6 +3,7 @@
 // asked is there, and unchanged work only where the manager expressly
 // takes the ruling back. The question carries the ruling and the work.
 import { changed, markOf, marksTold } from './really-changed.mjs';
+import { LATER } from './talks.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
 
@@ -58,4 +59,36 @@ export function secondAsk(t, work) {
       + 'take that ruling back, and why, point by point? stands is true '
       + 'only where you take it back.'];
   return { ...t, answer: `${t.answer}\n\n${ask.join('\n\n')}` };
+}
+
+const TAKE_BACK = 'You answered "stands": do you take your earlier decision '
+  + 'back? stands is true only where you take it back, and your words say '
+  + 'so and why; false keeps your earlier decision in force.';
+
+/** The take-back question, after the decision, the question and the
+ * answer given to it. */
+const takeBackAsk = (t, question, answer) => ({ ...t,
+  answer: `${t.answer}\n\n${question}\n\nYou answered: ${answer}\n\n${
+    TAKE_BACK}` });
+
+/** `talk` with the event that its manager took the decision back. */
+const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
+  { by: talk.ruler, kind: 'event',
+    text: 'The manager took the earlier decision back.', at }] });
+
+/** The ruling as it is after the manager's answer `got` to a side's
+ * question. "stands" there lifts no "does not stand" by itself: the manager
+ * is asked once, by `ask(shown)`, whether it takes its decision back (LEDGER
+ * 5dp). null where it says nothing to that. */
+export async function ruledOnQuestion(r, now, question, got, at, ask) {
+  const rule = (t, words, stands) => r.marketingTalkRuleAnswer(t, t.ruler,
+    words, at(), stands);
+  if (now.stands !== false || !got.stands) {
+    return rule(now, got.words, got.stands);
+  }
+  const back = await ask(takeBackAsk(now, question, got.words));
+  if (back === LATER) return LATER;
+  if (!back) return null;
+  return rule(back.stands ? tookBack(now, at()) : now,
+    `${got.words}\n${back.words}`, back.stands);
 }

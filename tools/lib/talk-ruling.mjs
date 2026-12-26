@@ -5,7 +5,8 @@ import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
-import { ruledOnWork, secondAsk } from './talk-second.mjs';
+import { ruledOnQuestion, ruledOnWork, secondAsk }
+  from './talk-second.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -91,8 +92,10 @@ export async function confirmHad(r, t, spec, at, file) {
       answer: `${now.answer}\n\n${open}` }, file);
     if (got === LATER) return LATER;
     if (!got) return holding(now, at, who, open);
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+    const again = await ruledOnQuestion(r, now, open, got, at,
+      (shown) => answered(now, spec, shown, file));
+    if (again === LATER) return LATER;
+    if (!again) return holding(now, at, who, open);
     if (!again.ok) return again;
     now = again.talk;
     shown = now;
@@ -120,8 +123,13 @@ export async function confirmHad(r, t, spec, at, file) {
       return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
         { silent: true });
     }
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
+      got, at, (shown) => answered(now, spec, shown, file));
+    if (again === LATER) return LATER;
+    if (!again) {
+      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
+        { silent: true });
+    }
     if (!again.ok) return again;
     now = again.talk;
     shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
