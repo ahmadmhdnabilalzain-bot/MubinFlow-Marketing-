@@ -19,6 +19,11 @@ export function workOf(work) {
   for (const f of files) {
     const at = typeof f === 'string' ? f : f.name;
     const bytes = () => f.bytes ?? fs.readFileSync(f);
+    // gone since the work was named: said, never a bare throw
+    if (!f.bytes && !fs.existsSync(at)) {
+      said.push(`${at}: the file is missing`);
+      continue;
+    }
     // another kind (a sound, a binary) is named, never read in as words
     if (!SHOWN.test(at) && !READ.test(at)) {
       said.push(`${at}: not attached`);
@@ -31,3 +36,8 @@ export function workOf(work) {
   }
   return { said, files: shown };
 }
+
+/** The files the work names that are not there. */
+export const missingFiles = (work) => (work?.files ?? [])
+  .filter((f) => !f?.bytes && !fs.existsSync(typeof f === 'string' ? f
+    : f.name));

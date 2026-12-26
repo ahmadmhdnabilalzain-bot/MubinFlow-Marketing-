@@ -305,3 +305,46 @@ test('faults listed, none declared, the reviewer silent for 40 hours: one '
   const alarms = await store.list('demo-bakery', 'alarm');
   assert.equal(alarms.records.length, 1, 'told once');
 });
+
+test('a picture file gone before or during the review: one row naming it, '
+  + 'no make, over when it is back', async () => {
+  const runs = process.env.MF_JUDGED_RUNS_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  delete process.env.MF_JUDGED_RUNS_FILE;
+  try {
+    for (const when of ['before', 'during']) {
+      const { file, png } = order();
+      fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+      let makes = 0;
+      const ask = async ({ task }) => {
+        if (when === 'during') fs.rmSync(png, { force: true });
+        return { model: 'claude-opus-4-1', costUsd: 0, units: {},
+          text: 'VERDICT: changes-asked\nVersion: '
+            + `${/^Version: (\w+)$/m.exec(task)?.[1]}\n- flat\n${FOUND}` };
+      };
+      const run = () => judgeStep({ file, step: STEP, flow: {},
+        jobNumber: 'J-1', deps: { ask,
+          make: async () => { makes += 1; return { ok: false }; },
+          loopCfg: { reviewHold: { held: false } } } });
+      const rows = () => (JSON.parse(fs.readFileSync(file)).approvals ?? [])
+        .filter((r) => r.kind === 'held');
+      if (when === 'before') fs.rmSync(png);
+      for (let n = 0; n < 2; n += 1) {
+        const got = await run();
+        assert.equal(got.ok, false);
+      }
+      assert.equal(makes, 0, when);
+      assert.equal(rows().length, 1, when);
+      assert.match(rows()[0].why, /a\.png is missing/);
+      assert.ok(rows()[0].clock, 'the host asks again');
+      fs.writeFileSync(png, 'one');
+      if (when === 'before') await run();
+      if (when === 'before') {
+        assert.ok(!rows().some((r) => /is missing/.test(r.why)));
+      }
+    }
+  } finally {
+    process.env.MF_JUDGING_HOLD_FILE = HELD;
+    process.env.MF_JUDGED_RUNS_FILE = runs;
+  }
+});

@@ -38,3 +38,9 @@ test('a page goes as its whole code, not as its name', () => {
 test('what the maker said of the work goes whole', () => {
   holds(orderText(talk(WORK), 'The piece as filed.'));
 });
+
+test('a file of the work that is gone is said, never thrown', () => {
+  const file = path.join(os.tmpdir(), 'gone-ruled-page.html');
+  const sent = orderOf(talk('Done.'), { text: 'The page.', files: [file] });
+  assert.match(sent, /gone-ruled-page\.html: the file is missing/);
+});

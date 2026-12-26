@@ -89,6 +89,10 @@ export async function remake({ file, step, order, made, flow, jobNumber,
     return { ok: false, code: 'failed',
       message: `${step}: no new picture is left to buy` };
   }
+  if (made.files.some((f) => !fs.existsSync(path.resolve(f)))) {
+    return { ok: false, code: 'not-connected', message: `${step}: held: the `
+      + 'picture to correct is missing, so no new one is made' };
+  }
   writeOrderFile(file, { ...now,
     remakeTried: [...(now.remakeTried ?? []), step] });
   const out = await makeOne(deps, { step, order, file, jobNumber,

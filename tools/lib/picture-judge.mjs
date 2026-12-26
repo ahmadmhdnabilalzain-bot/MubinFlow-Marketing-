@@ -220,6 +220,23 @@ async function recordOfReview(r, order, step, ctx) {
   return readRecord(r.out);
 }
 
+/** A step whose picture file is gone holds with one row naming it, which
+ * the order's clock asks again: nothing is made from a name alone. Null
+ * where every file is there, and the row is then taken away. */
+function fileGone(file, step, made, order) {
+  const gone = made.files.filter((f) => !fs.existsSync(path.resolve(f)));
+  const matter = `${step}/file`;
+  if (!gone.length) {
+    rowGone(file, matter);
+    return null;
+  }
+  const why = `${step}: held: ${gone.map((f) => path.basename(f))
+    .join(', ')} is missing; it goes on when the file is back or a new `
+    + 'version is filed';
+  fileHeld(file, { order, matter, seat: SIGNER, why, clock: true });
+  return wait(step, why);
+}
+
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
@@ -238,6 +255,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
+  const gone = () => fileGone(file, step, made,
+    jobNumber ?? order.jobNumber ?? order.orderId);
+  const missing = gone();
+  if (missing) return missing;
   const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
     signStep({ file, step, flow }, m, by);
   const photo = await freeByPhoto({ file, step, flow, jobNumber, made,
@@ -258,6 +279,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
+  // gone while it was reviewed: held before anything is bought or signed
+  const since = gone();
+  if (since) return since;
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
   if (roundOf(readOrder(file), step) > roundOf(order, step)) {

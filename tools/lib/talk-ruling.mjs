@@ -9,6 +9,7 @@ import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed }
   from './talk-second.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { orderOf } from './ruled-order.mjs';
+import { missingFiles } from './work-read.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
@@ -57,6 +58,16 @@ async function workNow(spec) {
  * says it where what the manager is shown is not the work itself. */
 const inHand = async (spec) => (spec.refused ? spec.refused()
   : (await workNow(spec).catch(() => undefined)));
+
+/** `t` held because a file of its work is gone, said once on the talk;
+ * a later run goes on when the file is back. */
+function fileMissing(t, file, at) {
+  const text = `The file ${file.name ?? file} is missing: nothing is made `
+    + 'until it is back or a new version is filed.';
+  const said = t.turns.some((x) => x.text === text);
+  return { ok: true, held: true, talk: said ? t : { ...t, turns: [...t.turns,
+    { by: t.to, kind: 'event', text, at }] } };
+}
 
 const haveRead = (reply) => {
   const h = haveOf(reply);
@@ -367,7 +378,11 @@ export async function carryOut(r, t, spec, at, file) {
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
-  const order = orderOf(t, await inHand(spec));
+  const work = await inHand(spec);
+  // nothing is made from a name alone: it waits for the file to be back
+  const [gone] = missingFiles(work);
+  if (gone) return fileMissing(t, gone, at());
+  const order = orderOf(t, work);
   const now = act?.counted
     ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
   if (now !== t) await file(now);
