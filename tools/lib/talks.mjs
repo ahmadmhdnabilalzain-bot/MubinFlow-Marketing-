@@ -142,13 +142,14 @@ export function haveOf(reply) {
       ? { unread: true } : {}) };
 }
 
-/** May a door keep `answer` to `asked`? A ruling or confirmation that
- * cannot be read is not kept: asking again must reach the seat. */
+/** May a door keep `answer` to `asked`? Only a ruling that can be read
+ * and a side's yes are kept: after anything else, asking again must reach
+ * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
-  return !h.unread && h.words !== '';
+  return h.confirmed && !h.unread && h.words !== '';
 }
 
 export const words = (v, what) => {
