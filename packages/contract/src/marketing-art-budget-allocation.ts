@@ -47,7 +47,7 @@ const UnitEconomics = marketingSection({
   averageOrder: marketingKnownAsked(Money),
   vatAdjustment: MarketingPercent.optional(),
   contributionPerOrder: z.strictObject({
-    amount: Amount,
+    amount: marketingKnownAsked(Money),
     arithmetic: marketingProse(1200),
   }),
   breakEvenRoas: Ratio,

@@ -1,9 +1,10 @@
 // The one step from a record's old stored shape to today's: orders that
-// sold one round (two now, 4ry ruling) and request routings that still
-// waited on a quote (no quotes now). The store runs it on every read.
-// A record that is not of an old shape comes back untouched.
+// sold one round (two now, 4ry ruling), request routings that still waited
+// on a quote (no quotes now) and documents holding a guess. The store
+// runs it on every read. A record not of an old shape is untouched.
 import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
+import { marketingReadGuesses } from "./stored-guess";
 
 const Order = z.looseObject({
   estimate: z.looseObject({ roundsSold: z.literal(1) }) });
@@ -44,29 +45,10 @@ const RETIRED: Record<string, Record<string, unknown>> = {
 const held = (r: unknown) => (r !== null && typeof r === "object"
   ? r as Record<string, unknown> : {});
 
-/** A client's fact is stated by the client or not given: a brief
- * stored with one filled in by guess is refused by the field's name,
- * and the order is asked again. */
-const G = "goalTargetCeilingLeadDefinition";
-const FACTS: [string, string][] = [[G, "baselineValue"],
-  [G, "targetValue"], [G, "targetDate"], [G, "costCeiling"],
-  ["budget", "mediaMonthly"], ["budget", "agencyFee"]];
-
-function guessed(r: Record<string, unknown>): string | null {
-  if (held(r["envelope"])["artifact"] !== "client-brief") return null;
-  const at = FACTS.filter(([a, b]) =>
-    Object.hasOwn(held(held(held(r["body"])[a])[b]), "assumed"))
-    .map(([a, b]) => `${a}.${b}`);
-  return at.length === 0 ? null : `the stored client-brief holds a guess `
-    + `at ${at.join(", ")}, which is not read: ask the order again`;
-}
-
 /** Why a stored record cannot be read, or null. */
 export function marketingStoredRefusal(collection: string,
   record: unknown): string | null {
   const r = held(record);
-  const why = collection === "document" ? guessed(r) : null;
-  if (why) return why;
   for (const [key, ok] of Object.entries(RETIRED[collection] ?? {})) {
     if (Object.hasOwn(r, key) && r[key] !== ok) {
       return `the stored ${collection} holds the retired key "${key}" as `
@@ -112,7 +94,7 @@ function consult(r: unknown): unknown {
 
 const STEPS: Record<string, (r: unknown) => unknown> = {
   "service-order": order, "job-request-routing": routing,
-  profile, consult,
+  profile, consult, document: marketingReadGuesses,
 };
 
 export const marketingUpgradeStored = (collection: string,
