@@ -72,7 +72,9 @@ describe("a held search talk", () => {
   it("is asked again after the answer and confirmed", async () => {
     const w = await world();
     const before = w.asked();
-    expect(await w.alarms()).toHaveLength(1);
+    // one row, under the talk's own name
+    expect((await w.alarms()).map((a) => a.subject))
+      .toEqual([`talk ${(await w.talk()).id}`]);
     expect(await w.answer()).toBe(true);
     w.speak();
     await w.tick(NEXT);

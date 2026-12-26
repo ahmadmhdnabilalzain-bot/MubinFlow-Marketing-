@@ -11,6 +11,7 @@ import { marketingGateTalksTakeUp } from
 import { marketingTeamTalkRun } from
   "../../../src/marketing/services/talks-d";
 import { CLIENT, m2aRig } from "./m2a-kit";
+import { rowOpens } from "./talk-row-kit";
 
 const AT = "2026-12-06T09:00:00.000Z";
 const LATER = "2026-12-06T09:11:00.000Z";
@@ -147,4 +148,23 @@ describe("team-queue", () => {
       await run("2026-12-06T09:20:00.000Z");
       expect((await talk()).state).toBe("confirmed");
     });
+});
+
+describe.each(["team-queue", "reader-panel"] as const)("%s", (channel) => {
+  it("files one row that opens it", async () => {
+    const store = await world(channel);
+    if (channel === "team-queue") {
+      await marketingTeamTalkRun(store, CLIENT, {
+        decide: async () => null, confirm: async () => null }, LATER);
+    } else {
+      await marketingGateTalksTakeUp(store, CLIENT, {
+        rule: async () => ({ stands: true, words: "" }),
+        have: async () => ({ confirmed: false, words: "" }),
+        word: async () => ({ confirmed: false, words: "" }) }, LATER);
+    }
+    await rowOpens(store, async () => {
+      const l = await store.list(CLIENT, "consult");
+      return (l.ok ? l.records[0]!.record : undefined) as MarketingTalk;
+    }, "2026-12-06T12:00:00.000Z");
+  });
 });

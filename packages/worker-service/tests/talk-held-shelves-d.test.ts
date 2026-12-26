@@ -40,6 +40,9 @@ describe("a held ads talk", () => {
       await expect(d.preview.show(C, ORDER, PLAN)).rejects.toThrow("held");
       const l = await d.store.list(C, "alarm");
       const { subject } = l.records[0]!.record;
+      // one row, under the talk's own name
+      expect(l.records.map((x) => x.record.subject))
+        .toEqual([`talk ${(await d.talk()).id}`]);
       const deps = { store: d.store, now: async () => START } as never;
       expect(await answerAlarm(deps, C, "talk-held", subject,
         { kind: "action", words: "The reader is back; read it again." }))
