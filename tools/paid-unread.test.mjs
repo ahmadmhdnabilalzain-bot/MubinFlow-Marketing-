@@ -1,6 +1,7 @@
 // A caller with no reading function: its answer is filed unread at once,
 // given back once to a later run, and kept for good only when that run
 // went on. A bad one costs one free repeat at most and never sticks.
+import 'tsx';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,6 +11,8 @@ import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { answeredMedia, command, hasFile } from './lib/paid-answers.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const dir = tempDir('paid-unread-');
 const calls = path.join(dir, 'calls');
@@ -221,5 +224,49 @@ test('a broken answer is held, then bought anew by the clock until one can '
     ahead += 7 * hour;
     assert.deepEqual(await times(one, ['well', 'well', 'well']).then((c) =>
       c.reduce((a, b) => a + b, 0)), 1);
+  } finally { Date.now = Real; }
+});
+
+test('a second broken answer files one held row; the ask is then later '
+  + 'until the row is released', async () => {
+  const folder = path.join(dir, 'jobs', 'internal', 'INT-unread');
+  const orderFile = path.join(folder, 'order.json');
+  const rows = () => openRows(orderFile, 'INT-unread')
+    .filter((r) => r.matter.startsWith('answer row '));
+  const caught = [];
+  const one = () => ask('row').catch((e) => { caught.push(e); throw e; });
+  const throwing = () => times(one, ['throw']).then((c) => c[0]);
+  // bought, given, bought anew, given, and that one is proved broken too
+  const seen = [];
+  for (let i = 0; i < 6; i += 1) seen.push(await throwing());
+  assert.equal(seen.reduce((a, b) => a + b, 0), 2);
+  assert.equal(rows().length, 1);
+  assert.match(rows()[0].why, /two runs.*asked again/i);
+  // later, not the end: nothing bought, and the error says held
+  assert.equal(await throwing(), 0);
+  assert.ok(caught.at(-1).held, caught.at(-1).message);
+  assert.equal(rows().length, 1);
+  await releaseRow(orderFile, 'INT-unread', { matter: rows()[0].matter,
+    words: 'Ask it now.', by: 'account-manager' });
+  assert.equal(rows().length, 0);
+  assert.deepEqual(await times(one, ['well']), [1]);
+  assert.equal(rows().length, 0);
+});
+
+test('the first read answer takes the row off', async () => {
+  const folder = path.join(dir, 'jobs', 'internal', 'INT-unread');
+  const orderFile = path.join(folder, 'order.json');
+  const rows = () => openRows(orderFile, 'INT-unread')
+    .filter((r) => r.matter.startsWith('answer off '));
+  const Real = Date.now;
+  let ahead = 0;
+  Date.now = () => Real() + ahead;
+  try {
+    const one = () => ask('off');
+    for (let i = 0; i < 6; i += 1) await times(one, ['throw']);
+    assert.equal(rows().length, 1);
+    ahead = 11 * 60_000;
+    assert.deepEqual(await times(one, ['well']), [1]);
+    assert.equal(rows().length, 0);
   } finally { Date.now = Real; }
 });
