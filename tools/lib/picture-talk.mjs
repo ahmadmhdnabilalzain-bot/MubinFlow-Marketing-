@@ -11,6 +11,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { composeStep, fileComposed, isComposed }
   from './picture-composed.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
@@ -171,6 +172,8 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
     return composeStep({ file, step, sign,
       fileRemade: await filing(file, step, flow) }, [ruling.text]);
   }
+  const hard = cannotLift(r.text);
+  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);

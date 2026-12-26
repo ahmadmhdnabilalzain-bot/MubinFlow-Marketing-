@@ -25,6 +25,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
+import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
 import { afterChanges, heard, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { byRuling, composedTalk, reviewTalk, talksOf, unended }
@@ -111,6 +112,7 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
+  FINDINGS_NOTE,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -212,8 +214,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points: pointsOf(r.text) });
   stampTalk(r.out, talk);
+  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) {
+    && spokeOf(talk, r.version)
+    && !(talk.stands !== false && cannotLift(r.text))) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
       deps });
   }
