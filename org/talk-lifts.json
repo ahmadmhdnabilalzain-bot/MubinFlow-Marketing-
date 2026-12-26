@@ -3,7 +3,7 @@
   "a take-back or a release, and what that lets through.",
   "unmarked: the findings carry no kind, so no hard one is told apart."],
  "lifts": {
-  "tools/lib/people-door.mjs": ["taste",
+  "tools/lib/people-talk.mjs": ["taste",
     "the judge's no of taste on a take; code refusals never reach",
     "it"],
   "tools/lib/cards-talk.mjs": ["quality",
@@ -72,7 +72,7 @@
   "tools/lib/made-talk.mjs",
   "tools/lib/make-talk.mjs",
   "tools/lib/people-shoot.mjs",
-  "tools/lib/people-talk.mjs",
+  "tools/lib/people-store.mjs",
   "tools/lib/rule-talks.mjs",
   "tools/lib/site-ruled.mjs",
   "tools/lib/social-genfilm-mend.mjs",

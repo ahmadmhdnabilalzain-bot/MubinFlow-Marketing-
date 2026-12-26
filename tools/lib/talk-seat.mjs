@@ -6,6 +6,7 @@
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
+import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
@@ -198,7 +199,10 @@ export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
 export function refreshTalks(file) {
   const kept = files.get(path.resolve(file));
   if (kept) {
+    const filed = fs.readFileSync(file, 'utf8');
     kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+    // the list is now what the file holds: the next save is measured so
+    readAs(kept.talks, filed);
   }
 }
 
