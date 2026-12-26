@@ -58,10 +58,6 @@ function due(o: Run, who: string) {
   }
 }
 
-/** Words, not marks alone, a bare object or a lone JSON value. */
-const spoken = (w: string) => !marketingEmptyWords(w)
-  && !/^\s*(\{[\s\S]*\}|true|false|null)\s*$/i.test(w);
-
 /** One seat's words and yes or no. The asking goes on the talk as
  * unanswered before the call; it comes off only as the talk takes the
  * answer, the move being made on the talk as it stood before. */
@@ -78,7 +74,7 @@ async function seat(o: Run, ask: CapAsk) {
   o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
-  if (typeof got.yes !== "boolean" || !spoken(got.words)) {
+  if (typeof got.yes !== "boolean" || marketingEmptyWords(got.words)) {
     throw held(`${ask.role} gave no answer`);
   }
   delete asked[ask.role];

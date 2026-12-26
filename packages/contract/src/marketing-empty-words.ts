@@ -10,15 +10,22 @@ export const MARKETING_VAGUE = [
 ];
 
 // layout that shows as nothing is dropped, never read as a gap
-const INVISIBLE = /[\u00AD\u061C\u200B-\u200F\u2060\u2066-\u2069\uFEFF]/g;
+const INVISIBLE = /\p{Default_Ignorable_Code_Point}/gu;
+/** A code fence round an answer. */
+const FENCE = /```[a-z]*/gi;
+/** A value of the answer's form standing where words should. */
+const VALUE = /^[^\p{L}\p{N}{]*(true|false|null)[^\p{L}\p{N}}]*$/iu;
 
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-/** Whether there are no words at all: empty or punctuation. What words
- * mean is judged by the one who must act on them, never by a list. */
+/** Whether there are no words at all: empty, punctuation, marks that
+ * show as nothing, a bare object or a lone true, false or null. The one
+ * check of the app. What words mean is judged by the one who must act on
+ * them, never by a list. */
 export function marketingEmptyWords(value: string): boolean {
-  return bare(value) === "";
+  const w = value.replace(INVISIBLE, "").replace(FENCE, "").trim();
+  return bare(w) === "" || /^\{[\s\S]*\}$/.test(w) || VALUE.test(w);
 }
 
 /** Whether the two say the same words, marks and case aside. */
