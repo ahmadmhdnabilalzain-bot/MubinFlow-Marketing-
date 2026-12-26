@@ -13,7 +13,8 @@ const CASE = { 'ruled-approval-seats': 'approval-consult',
   'ruled-talk-shelf': 'floor-judge', 'ruled-carried': 'app-look',
   'ruled-brief-arabic': 'arabic-pass', 'ruled-preview': 'picture-judge',
   'ruled-field-repair': 'site-return', 'ruled-ideas': 'stranger-buyer',
-  'ruled-used': 'hand-over' };
+  'ruled-used': 'hand-over', 'ruled-app-judging': 'app-look',
+  'ruled-copy-command': 'copy-review' };
 
 /** Nothing is open also where the row's own talk was never filed. */
 const unproved = (run) => (run.channels
