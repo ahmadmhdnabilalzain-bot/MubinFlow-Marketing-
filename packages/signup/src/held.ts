@@ -15,11 +15,11 @@ export const pageDiffers = (o: Order, session: string) => {
   return made !== undefined && made !== pageKey(o);
 };
 
-/** The order names another service than the page was made for. */
-export const serviceDiffers = (o: Order, session: string) => {
-  const made = o.pages?.[session]?.split("|")[0];
-  return made !== undefined && made !== pageKey(o).split("|")[0];
-};
+/** The page that may open the order: its newest, still open, and on
+ * record as made for what the order says now. */
+export const isCurrent = (o: Order, session: string) =>
+  o.session === session && !o.closedPages?.includes(session)
+  && o.pages?.[session] === pageKey(o);
 
 /** Money taken for an order, paid or held: what it bought (service,
  * tier, package, sum) never changes again. A package not yet named may
@@ -47,7 +47,7 @@ export const keyed = (o: Order): Order => !o.session
 export type Owed = { code: string; message: string; missing?: string[] };
 
 const PAID = "We have your payment.";
-const NO_SERVICE = "no-service";
+export const NO_SERVICE = "no-service";
 
 /** One plain sentence for the client: what stands between the payment
  * and the work. */
@@ -72,39 +72,20 @@ const note = (why: string) => why.length <= 300 ? why
   : `${PAID} Work starts by itself once your order has what it still `
     + "needs: see your order.";
 
-/** An older page's sum is what the client saw and paid: the order takes
- * it, and the difference stays on record for our team. */
-export function atPageSum(o: Order, e: PayEvent): Order {
-  const due = o.grossFils - o.creditFils;
-  const on = { ...o, session: e.session };
-  if (e.amount === due) return on;
-  const fils = e.amount + o.creditFils;
-  return { ...on, netFils: fils, grossFils: fils,
-    lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
-      description: `Your ${o.service ?? o.tier}, at the price paid` }],
-    differs: [...(o.differs ?? []), { session: e.session, dueFils: due,
-      paidFils: e.amount }] };
-}
-
 /** The order with this payment kept on it and no work open. */
 export function holding(o: Order, e: PayEvent, at: string,
   owed: Owed | undefined): Order {
-  if (o.held) {
-    return o.held.session === e.session ? o : twice(o, e, at);
-  }
   const why = heldWhy(owed);
-  // held for the same order, it waits at the sum of the page paid
-  const on = pageDiffers(o, e.session) ? o : atPageSum(o, e);
-  return { ...on, session: e.session, held: { session: e.session,
+  return { ...o, session: e.session, held: { session: e.session,
     amountFils: e.amount, at, why,
     // only what the client can still bring starts the work by itself
     missing: owed !== undefined && owed.code !== NO_SERVICE },
-  notices: [...on.notices, { kind: "held", at, text: note(why) }] };
+  notices: [...o.notices, { kind: "held", at, text: note(why) }] };
 }
 
 const aed = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
 
-type Money = Pick<Order, "held" | "pages" | "service"
+type Money = Pick<Order, "held" | "pages" | "service" | "tier"
   | "orderedServices" | "grossFils" | "creditFils" | "differs">;
 
 /** Payments taken on top of the one the order stands on. */
@@ -112,14 +93,14 @@ export const secondsOf = (o: Pick<Order, "differs">) =>
   (o.differs ?? []).filter((x) => x.dueFils === 0);
 
 /** What the Account Manager's matter says of held money: the client's
- * sentence, and both services and sums when the order moved on. */
+ * sentence, then what was paid and what the order asks now. */
 export function heldReasons(o: Money): string[] {
   if (!o.held) return secondsOf(o).map((x) => secondReason(o, x));
   const was = o.pages?.[o.held.session]?.split("|")[0];
   const now = o.service ?? (o.orderedServices ?? []).join("+");
-  return !was || was === now ? [o.held.why] : [o.held.why,
-    `${aed(o.held.amountFils)} was paid on the page for ${was}; the `
-    + `order now names ${now} at ${aed(o.grossFils - o.creditFils)}.`];
+  return [o.held.why, `${aed(o.held.amountFils)} was paid; the order now `
+    + `stands at ${aed(o.grossFils - o.creditFils)} for ${o.tier} ${now}.`
+    + (was && was !== now ? ` The page was made for ${was}.` : "")];
 }
 
 export const secondReason = (o: Money, x: { paidFils: number }) =>

@@ -128,7 +128,7 @@ describe("money that arrives with something owed", () => {
     await p.w.flow.closePage(p.client, "website");
     p.w.brief.confirmed = false;
     await p.event();
-    expect((await p.read()).held).toMatchObject({ missing: true });
+    expect((await p.read()).held).toMatchObject({ missing: false });
     expect(p.started).toEqual([]);
   });
 });

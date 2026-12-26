@@ -42,7 +42,7 @@ describe("an older page is closed by every change", () => {
     await t.choose("logo-identity");
     expect((await t.read()).closedPages).toContain(session);
   });
-  it("is held at its own sum and starts once the answer is in",
+  it("an older page never starts the work, even once all is in",
     async () => {
       const { t, old } = await twoPages();
       t.w.brief.confirmed = false;
@@ -50,8 +50,8 @@ describe("an older page is closed by every change", () => {
       t.w.brief.confirmed = true;
       await finishPaid(t.deps, t.client, t.id);
       const o = await t.read();
-      expect([o.state, o.grossFils, t.started.length])
-        .toEqual(["paid", 250_000, 1]);
+      expect([o.state, o.grossFils, o.held?.amountFils, t.started.length])
+        .toEqual(["awaiting-payment", 300_000, 250_000, 0]);
     });
 });
 
