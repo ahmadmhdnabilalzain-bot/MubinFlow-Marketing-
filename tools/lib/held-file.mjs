@@ -17,15 +17,25 @@ export function rowOn(order, row) {
   if (!has(rows, row)) order.approvals = [...rows, rowOf(row)];
 }
 
-/** Takes away the rows on `matters`; true where there was one. */
-export function rowsOff(order, matters) {
+/** A row is of `matter`: the matter itself, a later talk on it
+ * (`<matter>#2`), or anything under a matter that ends in ':' or '/'. */
+const isOn = (r, matter) => r.matter === matter
+  || String(r.matter).startsWith(/[:/]$/.test(matter) ? matter
+    : `${matter}#`);
+
+/** Takes away the held rows `over` names; true where there was one. */
+function offRows(order, over) {
   const rows = order.approvals ?? [];
-  const left = rows.filter((r) => r.kind !== 'held'
-    || !matters.includes(r.matter));
+  const left = rows.filter((r) => r.kind !== 'held' || !over(r));
   if (left.length === rows.length) return false;
   order.approvals = left;
   return true;
 }
+
+const onAny = (matters) => (r) => matters.some((m) => isOn(r, m));
+
+/** Takes away the rows on `matters`; true where there was one. */
+export const rowsOff = (order, matters) => offRows(order, onAny(matters));
 
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
@@ -48,4 +58,41 @@ export function fileHeldIn(dir, row) {
   const next = JSON.stringify([...rows, rowOf(row)], null, 1);
   fs.mkdirSync(dir, { recursive: true });
   writeAtomic(file, `${next}\n`);
+}
+
+function dropFrom(file, over) {
+  if (!file || !fs.existsSync(file)) return;
+  const order = readOrderFile(file);
+  if (offRows(order, over)) writeOrderFile(file, order);
+}
+
+/** `where`: an order file, or a job folder (its order and held.json). */
+function drop(where, over) {
+  if (!where) return;
+  if (where.endsWith('.json')) return dropFrom(where, over);
+  dropFrom(path.join(where, 'order.json'), over);
+  const file = path.join(where, 'held.json');
+  if (!fs.existsSync(file)) return;
+  const kept = { approvals: JSON.parse(fs.readFileSync(file, 'utf8')) };
+  if (offRows(kept, over)) {
+    writeAtomic(file, `${JSON.stringify(kept.approvals, null, 1)}\n`);
+  }
+}
+
+/** `matter` closed well: its rows leave the order file, and the copy
+ * `held` a caller keeps in memory and writes later. */
+export function rowGone(file, matter, held) {
+  if (held) rowsOff(held, [matter]);
+  drop(file, onAny([matter]));
+}
+
+/** The same for the job folder `dir`. */
+export const rowGoneIn = (dir, matter) => drop(dir, onAny([matter]));
+
+/** Rows that name what they are of, not only the words held: `piece` the
+ * document or piece, `places` where in it. Those `over` picks by place
+ * leave, but never the row on the matter `keep`. */
+export function placeGone(where, piece, over, keep) {
+  drop(where, (r) => r.piece === piece && r.matter !== keep
+    && r.places.some(over));
 }

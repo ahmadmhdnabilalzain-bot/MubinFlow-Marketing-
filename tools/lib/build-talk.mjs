@@ -5,7 +5,8 @@
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
-import { fileHeld } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
+import { endedWell } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -162,6 +163,19 @@ export async function buildTalks(ctx, kind, entry) {
       && !waiting.some((t) => t.to === to)) continue;
     await one(ctx, talks, save, { kind, to, build, entry });
   }
+  closedWell(ctx, talks, kind);
+}
+
+/** Each seat's latest talk on this comparison: an older one is over. */
+const latest = (talks, kind) => new Map(talks.filter((x) => x.channel
+  === CHANNEL && x.id.startsWith(`${kind}/`)).map((x) => [x.to, x]));
+
+/** A seat whose latest talk on this comparison closed well holds nothing,
+ * whichever build its row was filed on. */
+function closedWell(ctx, talks, kind) {
+  for (const [to, t] of latest(talks, kind)) {
+    if (endedWell(t)) rowGone(ctx.file, `${kind}/${to}/`);
+  }
 }
 
 /** The ruling the builder has not yet built on, or undefined. */
@@ -209,10 +223,10 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     unconfirmed(ctx, kind, done);
     refused(done);
   }
+  closedWell(ctx, talks, kind);
   // no build is left: what was ruled not to stand is held
-  for (const t of left ? [] : talks.filter((x2) => x2.channel === CHANNEL
-    && x2.id.startsWith(`${kind}/`)
-    && x2.stands === false && (!x2.acted || stopped(x2)))) {
+  for (const t of left ? [] : [...latest(talks, kind).values()].filter(
+    (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {
     held(ctx, t, `${kind} is held: ${t.ruler} ruled the build does not stand `
       + 'and no further build is made');
   }

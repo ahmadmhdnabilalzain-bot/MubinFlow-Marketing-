@@ -1425,6 +1425,7 @@
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
