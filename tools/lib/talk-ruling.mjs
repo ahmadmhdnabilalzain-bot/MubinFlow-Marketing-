@@ -189,7 +189,7 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
     if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
     return { ...later(e.message), failed: true };
   }
-  if (words === LATER) return later('the maker has not acted yet');
+  if (words === LATER) return later();
   if (laid(await work()) === was) return sameWork('');
   return acted({ event: APPLIED, words });
   }, { counted: true, free });
