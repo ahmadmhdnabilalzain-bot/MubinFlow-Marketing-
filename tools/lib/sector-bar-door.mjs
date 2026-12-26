@@ -123,15 +123,28 @@ const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
 const textHolder = (a) => (typeof a?.text === 'string' ? a
   : typeof a?.answer?.text === 'string' ? a.answer : null);
 
-/** Takes the block off the answer: { id: how }. */
-export function takeBar(a) {
+const POINT = /^\W*([a-z0-9-]+-\d+)\s*:\s*(.*)$/i;
+const lines = (block) => block.split('\n').map((l) => l.trim())
+  .filter(Boolean);
+
+/** Takes the block off the answer: { id: how }. Only a block of point
+ * lines (of `ids`, where the caller knows them) is taken: anything else in
+ * it stays with the answer, for its reader to see. */
+export function takeBar(a, ids) {
   const at = textHolder(a);
   if (!at) return {};
-  const said = [...at.text.matchAll(TAG)].map((m) => m[1]).join('\n');
-  if (said) at.text = at.text.replace(TAG, '\n').trim();
-  return Object.fromEntries(said.split('\n').map((l) =>
-    /^\W*([a-z0-9-]+-\d+)\s*:\s*(.{8,})$/i.exec(l.trim()))
-    .filter(Boolean).map((m) => [m[1], m[2].trim()]));
+  const ours = (block) => lines(block).every((l) => {
+    const id = POINT.exec(l)?.[1];
+    return Boolean(id) && (!ids || ids.includes(id));
+  });
+  const said = [...at.text.matchAll(TAG)].map((m) => m[1]).filter(ours)
+    .join('\n');
+  if (said) {
+    at.text = at.text.replace(TAG, (all, block) => (ours(block) ? '\n' : all))
+      .trim();
+  }
+  return Object.fromEntries(lines(said).map((l) => POINT.exec(l))
+    .filter((m) => m[2].length >= 8).map((m) => [m[1], m[2].trim()]));
 }
 
 /** An agent's session with the block taken off its messages and kept in
@@ -212,13 +225,14 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
     return agentTake({ a, bar, c, dir, judging });
   }
   let got = a;
-  let said = answered(takeBar(got), judging);
+  const ids = bar.points.map((p) => p.id);
+  let said = answered(takeBar(got, ids), judging);
   if (unsaid(bar, said).length > 0) {
     const b = await again();
     const costs = [got.costUsd, b.costUsd];
     got = { ...b, costUsd: costs.every(Number.isFinite)
       ? costs[0] + costs[1] : null };
-    said = answered(takeBar(got), judging);
+    said = answered(takeBar(got, ids), judging);
   }
   const left = unsaid(bar, said);
   if (left.length > 0) throw new BarRefusal('the answer does not say '

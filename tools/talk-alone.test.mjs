@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { judged, objectOf, readFaultLists, readSaid }
   from './lib/strict-answer.mjs';
 import { haveOf, ruleOf } from './lib/talks.mjs';
+import { judgingObject } from './lib/judging-object.mjs';
+import { takeBar } from './lib/sector-bar-door.mjs';
 
 const RULING = '{"stands":true,"words":"your ruling"}';
 const HAVE = '{"confirmed":true,"words":"I have it."}';
@@ -57,11 +59,44 @@ test('a fault with words beside it and a verdict still counts', () => {
   assert.equal(readSaid(no).kind, 'no');
 });
 
-test('the block a door requires is not words beside', () => {
-  const bar = '\n<bar>\nany-1: yes - seen\n</bar>';
-  assert.equal(readSaid(`${YES}${bar}`).kind, 'passed');
-  assert.ok(ruleOf(`${RULING}${bar}`));
-  assert.equal(readSaid(`I saw nothing. ${YES}${bar}`).kind, 'unreadable');
+const BLOCKS = ['<bar>\nI judged nothing\n</bar>',
+  '<bar>\nلم أحكم على شيء\n</bar>',
+  '<bar>\nany-1: yes - seen plainly\nI judged nothing\n</bar>'];
+
+test('a bar block no reader takes off: with it, nothing is taken', () => {
+  const block = '<bar>\nany-1: yes - seen plainly\n</bar>';
+  for (const bar of [...BLOCKS, block]) {
+    for (const said of ['I could not see the piece. The form is:',
+      'لم أتمكن من رؤية العمل. الشكل:', '']) {
+      for (const [form, read] of [
+        [RULING, (a) => ruleOf(a) !== null],
+        [HAVE, (a) => haveOf(a).confirmed && !haveOf(a).unread],
+        [YES, (a) => readSaid(a).kind === 'passed'],
+        ['{"lost":[],"wrong":[]}',
+          (a) => readFaultLists(a, ['lost', 'wrong']).kind === 'passed'],
+        [RULING, (a) => judgingObject(a) !== null]]) {
+        for (const a of [`${bar}\n${said} ${form}`,
+          `${said} ${form}\n${bar}`]) assert.equal(read(a), false, a);
+      }
+    }
+  }
+});
+
+test('the door takes off a block of its own point lines only', () => {
+  const taken = (text, ids) => {
+    const at = { text };
+    takeBar(at, ids);
+    return at.text;
+  };
+  const ours = `${RULING}\n<bar>\nany-1: yes - seen plainly\n</bar>`;
+  assert.equal(taken(ours, ['any-1']), RULING);
+  assert.equal(taken(ours), RULING);
+  for (const bar of BLOCKS) {
+    const text = `${RULING}\n${bar}`;
+    assert.equal(taken(text, ['any-1']), text);
+  }
+  const unknown = `${RULING}\n<bar>\nother-9: yes - seen plainly\n</bar>`;
+  assert.equal(taken(unknown, ['any-1']), unknown);
 });
 
 /** A blind seat quoting the form it was asked for, "verdict" and all. */

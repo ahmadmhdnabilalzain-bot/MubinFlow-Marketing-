@@ -118,14 +118,11 @@ function twice(text) {
   return false;
 }
 
-// the block some doors require a seat to add beside its answer
-const BAR = /<bar>[\s\S]*?<\/bar>/g;
-
 /** The tag pairs an answer may stand in; any other is something beside. */
 const TAGS = /^<(answer|verdict|result|output|json)>\s*([\s\S]*?)\s*<\/\1>$/i;
 
 /** `s` without the fence and the one pair of tags it may stand in. */
-const unwrapped = (s) => s.replace(BAR, '').trim().replace(FENCE, '').trim()
+const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
   .replace(TAGS, '$2')
   .replace(FENCE, '').trim();
 
