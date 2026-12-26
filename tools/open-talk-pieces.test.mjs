@@ -15,11 +15,12 @@ const LOOPS = /^(For(Of|In)?|While)Statement$/;
 const ONE_PIECE = ['adjust-check', 'app-look/build', 'approval-asks',
   'approval-talks', 'cast-of', 'cd-judge', 'contact-talk',
   'gen-loop-answer', 'lettering-pick', 'live-run-exec', 'logo-adjust',
-  'logo-correct', 'logo-routes', 'people-judge', 'people-read',
+  'logo-correct', 'logo-routes', 'opening-talk', 'people-judge', 'people-read',
   'pool-steps', 'preview-run', 'site-return-talk', 'site-ruled',
   'site-seat', 'site-used', 'social-buyer', 'social-buyer-profile',
   'social-directions', 'social-ideas-first', 'social-rehearsal',
   'strategy-statements', 'studies-choice', 'talk-ask', 'talk-content',
+  'unread-ask',
   'visit/agent/push'].map((n) => `tools/lib/${n}.mjs`);
 
 const kids = (n) => Object.values(n).flat()

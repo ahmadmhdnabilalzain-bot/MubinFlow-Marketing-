@@ -26,7 +26,8 @@ test('a late yes buys no review and no take', async () => {
   const ask = async (q) => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
-    if (q.files) {
+    // the review asked of the judge: talk turns show the work's files too
+    if (q.task.startsWith('Judge the pictures.')) {
       state.reviews += 1;
       return say('The cut drags.\nVerdict: returned');
     }
@@ -40,7 +41,8 @@ test('a late yes buys no review and no take', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--media',
+    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'cut',
+    '--media',
     at('a.png', 'take one')];
   const run = async () => {
     await main(argv, { ask });
@@ -58,8 +60,10 @@ test('a late yes buys no review and no take', async () => {
   await run();
   assert.deepEqual([state.reviews, state.asks], [bought, 0]);
   // the clock comes back to it
-  releaseFile(at('J1-pictures.talks.json'), '', 'clock',
-    'J1/pictures/media-review', [], true);
+  // the matter the held row names: the piece's own talk
+  const [{ id }] = JSON.parse(fs.readFileSync(at('J1-pictures.talks.json'),
+    'utf8'));
+  releaseFile(at('J1-pictures.talks.json'), '', 'clock', id, [], true);
   await run();
   assert.equal(state.reviews, bought, 'a review was bought again');
   assert.ok(state.asks, 'the yes was not asked for');

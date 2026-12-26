@@ -6,6 +6,8 @@ import { withFile } from './file-lock.mjs';
 import { byCommand, commandNow, handInWhy } from './hand-in.mjs';
 import { rowGone, rowOn } from './held-file.mjs';
 import { ruledStop } from './judge-talk.mjs';
+import { atHome } from './talk-home.mjs';
+import { rowClosed } from './talk-row.mjs';
 import { ruledText } from './talk-state.mjs';
 import { readKept } from './talks.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
@@ -51,11 +53,14 @@ export function holdFor(a, talk, unlifted) {
 }
 
 /** A closed talk keeps no row, whichever run closed it: asked of the
- * talks as filed. */
+ * talks as filed. A run killed between the save and the door's closing
+ * leaves the door's row, so it is closed here too. */
 export function dropRows(a, file, own) {
   const last = new Map(readKept(file, []).filter((t) => t.id.startsWith(own))
     .map((t) => [t.id, t]));
   for (const t of last.values()) {
-    if (t.state === 'confirmed' && !owed(t)) rowGone(a.order, t.id);
+    if (t.state !== 'confirmed' || owed(t)) continue;
+    rowClosed(atHome(t, { file: a.order ?? path.resolve(a.out), job: a.job }));
+    rowGone(a.order, t.id);
   }
 }
