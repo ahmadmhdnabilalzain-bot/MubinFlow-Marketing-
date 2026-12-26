@@ -3,10 +3,15 @@
  "tier": "tools",
  "subject": "client:print-labels",
  "textHash": [
-  "89eeff932caebedc0cedd8322d1608b66f25d90ae9ae62945c2c",
-  "a22cf93dd320"
+  "caa2f9920cf19e4a3f84dd0ec7c12a20281a71d87f9b58e62cbd",
+  "920f6268f22d"
  ],
  "lines": [
+  {
+   "id": "client.print-labels.profile",
+   "ar": "ملف الشركة",
+   "en": "Company profile"
+  },
   {
    "id": "client.print-labels.about",
    "ar": "من نحن",
@@ -71,6 +76,86 @@
    "id": "client.print-labels.hours",
    "ar": "ساعات العمل",
    "en": "Opening hours"
+  },
+  {
+   "id": "client.print-labels.saveContact",
+   "ar": "حفظ جهة الاتصال",
+   "en": "Save contact"
+  },
+  {
+   "id": "client.print-labels.scanToSave",
+   "ar": "امسح للحفظ",
+   "en": "Scan to save"
+  },
+  {
+   "id": "client.print-labels.share",
+   "ar": "مشاركة",
+   "en": "Share"
+  },
+  {
+   "id": "client.print-labels.map",
+   "ar": "الخريطة",
+   "en": "Map"
+  },
+  {
+   "id": "client.print-labels.quote",
+   "ar": "اطلب عرض سعر",
+   "en": "Request a quote"
+  },
+  {
+   "id": "client.print-labels.book",
+   "ar": "احجز موعدًا",
+   "en": "Book an appointment"
+  },
+  {
+   "id": "client.print-labels.menu",
+   "ar": "تصفّح القائمة",
+   "en": "See the menu"
+  },
+  {
+   "id": "client.print-labels.consult",
+   "ar": "احجز استشارة",
+   "en": "Book a consultation"
+  },
+  {
+   "id": "client.print-labels.ourServices",
+   "ar": "ما نقدمه",
+   "en": "What we do"
+  },
+  {
+   "id": "client.print-labels.ourWork",
+   "ar": "أعمالنا",
+   "en": "Our work"
+  },
+  {
+   "id": "client.print-labels.viaMail",
+   "ar": "عبر البريد",
+   "en": "By email"
+  },
+  {
+   "id": "client.print-labels.viaWeb",
+   "ar": "عبر الموقع",
+   "en": "Online"
+  },
+  {
+   "id": "client.print-labels.viaWhatsApp",
+   "ar": "عبر WhatsApp",
+   "en": "On WhatsApp"
+  },
+  {
+   "id": "client.print-labels.viaPhone",
+   "ar": "عبر الهاتف",
+   "en": "By phone"
+  },
+  {
+   "id": "client.print-labels.mailAct",
+   "ar": "البريد",
+   "en": "Email"
+  },
+  {
+   "id": "client.print-labels.webAct",
+   "ar": "الموقع",
+   "en": "Website"
   },
   {
    "id": "client.print-labels.quotation",
@@ -286,64 +371,5 @@
    ],
    "clearedBecause": "Modern Standard Arabic; a short label misread"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "caa2f9920cf19e4a3f84dd0ec7c12a20281a71d87f9b58e62cbd",
-   "920f6268f22d"
-  ],
-  "rows": [
-   {
-    "mark": "d32b00d9b515e6c0"
-   },
-   {
-    "mark": "847e183f357ef13f"
-   },
-   {
-    "mark": "d85695e7ac5f5085"
-   },
-   {
-    "mark": "6e414d317f07b577"
-   },
-   {
-    "mark": "12171b58d6f63817"
-   },
-   {
-    "mark": "7357d03136bf932d"
-   },
-   {
-    "mark": "987b693460a5327b"
-   },
-   {
-    "mark": "a8ad7325dbabe68c"
-   },
-   {
-    "mark": "b607d86019496fef"
-   },
-   {
-    "mark": "9dfb2f7d612cd6e4"
-   },
-   {
-    "mark": "9ddf16e40c554f82"
-   },
-   {
-    "mark": "0e24948d1256b8d1"
-   },
-   {
-    "mark": "f9000d653e423875"
-   },
-   {
-    "mark": "9258e2af6df03890"
-   },
-   {
-    "mark": "b90e0acaae5c7921"
-   },
-   {
-    "mark": "98d21f4c1e4a7a59"
-   },
-   {
-    "mark": "8adc81026175b76c"
-   }
-  ]
- }
+ ]
 }

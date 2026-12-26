@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-paid",
  "textHash": [
-  "6073b0fdc61f25d2a6e075defff382a3e2a44bff1d9549c7e7a6",
-  "95f071763b69"
+  "cb058695c2039aadaa8b9e86c3ed0b94bcbbcfeafde489226994",
+  "a55352a8f365"
  ],
  "lines": [
   {
@@ -212,6 +212,20 @@
    "en": "Local details"
   },
   {
+   "id": "client.intake-paid.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
    "id": "client.intake-paid.dir.search-led",
    "ar": "يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.",
    "en": [
@@ -347,16 +361,5 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct word or loan; not in the lexicon"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "cb058695c2039aadaa8b9e86c3ed0b94bcbbcfeafde489226994",
-   "a55352a8f365"
-  ],
-  "rows": [
-   {
-    "mark": "7a31a21c5af3db57"
-   }
-  ]
- }
+ ]
 }

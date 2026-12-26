@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:logo-guide",
  "textHash": [
-  "5ae88319f7109c0f663737c994b97208bfc4fe11397373229a8b",
-  "ca5508d8a44a"
+  "f149a8042d4889b735fcbf45a4b70cbb6dcfa563d9e10cdcc2e2",
+  "511709bbc613"
  ],
  "lines": [
   {
@@ -68,6 +68,11 @@
     "stamp/: your company stamp as vector files, round ",
     "and rectangular, in blue and in black"
    ]
+  },
+  {
+   "id": "client.logo-guide.inside_5",
+   "ar": "‏card/ و vcard/: بطاقتك الرقمية",
+   "en": "card/ and vcard/: your digital card"
   },
   {
    "id": "client.logo-guide.inside_6",
@@ -465,16 +470,5 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct dual of الوضع (the mode); not in the lexicon"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "f149a8042d4889b735fcbf45a4b70cbb6dcfa563d9e10cdcc2e2",
-   "511709bbc613"
-  ],
-  "rows": [
-   {
-    "mark": "0ade6d3faf460bf0"
-   }
-  ]
- }
+ ]
 }

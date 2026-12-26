@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:brand-guide",
  "textHash": [
-  "f99958fd9d5891d1772426fff6113d378d10ca630e9370ff0a78",
-  "1f8a6058c39e"
+  "98e9653a20e6f235833d3a120236430d019fe45ace295746832c",
+  "adff24b035e4"
  ],
  "lines": [
   {
@@ -262,6 +262,11 @@
    "id": "client.brand-guide.t050",
    "ar": "الصورة الشخصية وأيقونة التطبيق",
    "en": "Avatar and app icon"
+  },
+  {
+   "id": "client.brand-guide.t051",
+   "ar": "صورة الغلاف",
+   "en": "Cover banner"
   },
   {
    "id": "client.brand-guide.t052",
@@ -834,16 +839,5 @@
    "message": "agreement: number does not agree",
    "clearedBecause": "correct: a non-human plural takes هذه"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "98e9653a20e6f235833d3a120236430d019fe45ace295746832c",
-   "adff24b035e4"
-  ],
-  "rows": [
-   {
-    "mark": "cbc468a586952d2e"
-   }
-  ]
- }
+ ]
 }

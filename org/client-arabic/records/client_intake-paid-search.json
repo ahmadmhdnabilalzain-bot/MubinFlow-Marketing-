@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-paid-search",
  "textHash": [
-  "d73c5ffe92a3d1c61ae7d7f69c623498e5fd11429dcafde0fcb8",
-  "612c2ec2dbb5"
+  "4aede682cd2122525ed014357d6e24f589583c4159ac69ebf792",
+  "b822499cf300"
  ],
  "lines": [
   {
@@ -145,6 +145,17 @@
    "en": "What is your monthly ad budget in AED?"
   },
   {
+   "id": "client.intake-paid-search.q.areas",
+   "ar": [
+    "ما الإمارات أو المناطق التي يجب أن تغطيها ",
+    "الإعلانات، وبأي لغات يبحث مشتروك؟"
+   ],
+   "en": [
+    "Which emirates or areas should the ads cover, and ",
+    "in which languages do your buyers search?"
+   ]
+  },
+  {
    "id": "client.intake-paid-search.q.deliverables",
    "ar": [
     "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
@@ -191,6 +202,20 @@
    "id": "client.intake-paid-search.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
+  },
+  {
+   "id": "client.intake-paid-search.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
   },
   {
    "id": "client.intake-paid-search.dir.offer-first-copy",
@@ -548,19 +573,5 @@
    ],
    "reviews": []
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "4aede682cd2122525ed014357d6e24f589583c4159ac69ebf792",
-   "b822499cf300"
-  ],
-  "rows": [
-   {
-    "mark": "95779bc46862cc11"
-   },
-   {
-    "mark": "d19ed538d6a397ca"
-   }
-  ]
- }
+ ]
 }

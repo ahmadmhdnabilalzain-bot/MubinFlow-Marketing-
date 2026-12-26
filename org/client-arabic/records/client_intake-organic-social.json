@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-organic-social",
  "textHash": [
-  "8ad8ddc743222aae5920dba15b3c5f86347390291560366d3caf",
-  "cd58fa87f00a"
+  "3f59f1228dd45838ad68c87b3b0cd91a871c212ad635eab04842",
+  "fa845573139b"
  ],
  "lines": [
   {
@@ -221,6 +221,20 @@
    "id": "client.intake-organic-social.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
+  },
+  {
+   "id": "client.intake-organic-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your posts (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
   },
   {
    "id": [
@@ -646,16 +660,5 @@
     }
    ]
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "3f59f1228dd45838ad68c87b3b0cd91a871c212ad635eab04842",
-   "fa845573139b"
-  ],
-  "rows": [
-   {
-    "mark": "4aa0ab259c68da4d"
-   }
-  ]
- }
+ ]
 }

@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-paid-social",
  "textHash": [
-  "80c6dc6fd7affbb0a6205c940f0b54ad1a2e5387e5de0123410a",
-  "070fdc7e9b2e"
+  "ba48e03a68dc7d9a36386aca5c04971ff8a3419fe1e608c26635",
+  "78768c4f19e5"
  ],
  "lines": [
   {
@@ -205,6 +205,20 @@
    "en": "Local details"
   },
   {
+   "id": "client.intake-paid-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
    "id": "client.intake-paid-social.dir.offer-led-creative",
    "ar": [
     "إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر ",
@@ -298,16 +312,5 @@
    "message": "agreement: gender does not agree",
    "clearedBecause": "misfire: أولًا is an adverb; the phrase agrees"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "ba48e03a68dc7d9a36386aca5c04971ff8a3419fe1e608c26635",
-   "78768c4f19e5"
-  ],
-  "rows": [
-   {
-    "mark": "8f86bd83f5a54d91"
-   }
-  ]
- }
+ ]
 }

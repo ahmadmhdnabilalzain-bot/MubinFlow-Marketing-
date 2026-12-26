@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:social-report-roi",
  "textHash": [
-  "514774879be1887824f78073982bdae6ee5b2405480965b116ec",
-  "30f6a5484466"
+  "c962d85ee1366946b99ab7488acc3cea945ba289191920238d38",
+  "564e1979b145"
  ],
  "lines": [
   {
@@ -71,6 +71,16 @@
     "enquiries you tell us about; send us the number you ",
     "counted and we will add it."
    ]
+  },
+  {
+   "id": "client.social-report-roi.enquiriesOne",
+   "ar": "ما أخبرتمونا به: عدد الاستفسارات 1.",
+   "en": "What you told us: 1 enquiry."
+  },
+  {
+   "id": "client.social-report-roi.enquiriesMany",
+   "ar": "ما أخبرتمونا به: عدد الاستفسارات {n}.",
+   "en": "What you told us: {n} enquiries."
   },
   {
    "id": "client.social-report-roi.report",
@@ -308,19 +318,5 @@
     }
    ]
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "c962d85ee1366946b99ab7488acc3cea945ba289191920238d38",
-   "564e1979b145"
-  ],
-  "rows": [
-   {
-    "mark": "2c3d6d54f8370239"
-   },
-   {
-    "mark": "1d7d99129e1506c1"
-   }
-  ]
- }
+ ]
 }

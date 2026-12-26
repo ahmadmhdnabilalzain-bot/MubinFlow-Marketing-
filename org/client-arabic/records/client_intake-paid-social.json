@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-paid-social",
  "textHash": [
-  "7d8187f092a9a76ef9fa76f019e329058ec85c0f400f23ce590a",
-  "0e4e3e7dc52e"
+  "d1e143cc3f9b58b3541988e239f5c6c2657418e8d9f2423fb01b",
+  "e5638bad7bae"
  ],
  "lines": [
   {
@@ -202,6 +202,20 @@
    "id": "client.intake-paid-social.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
+  },
+  {
+   "id": "client.intake-paid-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
   },
   {
    "id": "client.intake-paid-social.dir.offer-led-creative",
@@ -556,16 +570,5 @@
     }
    ]
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "d1e143cc3f9b58b3541988e239f5c6c2657418e8d9f2423fb01b",
-   "e5638bad7bae"
-  ],
-  "rows": [
-   {
-    "mark": "8f86bd83f5a54d91"
-   }
-  ]
- }
+ ]
 }

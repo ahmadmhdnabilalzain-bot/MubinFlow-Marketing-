@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-website",
  "textHash": [
-  "54fbc1e1e85e9a9213103e70ec7794d68102e8fa97a06878088f",
-  "393138ba84ab"
+  "75e69241a6fe2c039f6ab3bd9160109c97f6a564bef4f8e70120",
+  "6f85b28590ab"
  ],
  "lines": [
   {
@@ -234,6 +234,21 @@
    "en": "Local details"
   },
   {
+   "id": "client.intake-website.q.licence",
+   "ar": [
+    "هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في ",
+    "الإمارات أو الرقم الضريبي (TRN) أو رقم تصريح قطاعي ",
+    "(مثل تصريح RERA للعقار أو رخصة هيئة الصحة بدبي ",
+    "للعيادة)؟ نعرض فقط ما تزوّدنا به."
+   ],
+   "en": [
+    "Does the footer need to show a UAE trade licence ",
+    "number, a TRN, or a sector permit number (for ",
+    "example a RERA permit for property, a DHA licence ",
+    "for a clinic)? We only display what you give us."
+   ]
+  },
+  {
    "id": "client.intake-website.dir.dark-editorial-luxury",
    "ar": [
     "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة ",
@@ -384,16 +399,5 @@
    "message": "agreement: gender does not agree",
    "clearedBecause": "misfire: the phrase agrees"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "75e69241a6fe2c039f6ab3bd9160109c97f6a564bef4f8e70120",
-   "6f85b28590ab"
-  ],
-  "rows": [
-   {
-    "mark": "9a37bf0777fcef7d"
-   }
-  ]
- }
+ ]
 }

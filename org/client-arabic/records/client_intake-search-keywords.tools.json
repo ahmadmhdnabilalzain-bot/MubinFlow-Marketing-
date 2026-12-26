@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-search-keywords",
  "textHash": [
-  "6782024ef98065ee7dda2b512034819be63224fd7251b5d50e03",
-  "dd2c43e5621d"
+  "392d9b67028d7ceed65a77ad8e79d9b3f6f4bf9f941743c77bde",
+  "43c48e76d075"
  ],
  "lines": [
   {
@@ -125,6 +125,17 @@
    ]
   },
   {
+   "id": "client.intake-search-keywords.q.areas",
+   "ar": [
+    "ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا ",
+    "واحدًا أم عدة أماكن؟"
+   ],
+   "en": [
+    "Which emirates or areas matter, and do you serve ",
+    "one place or several?"
+   ]
+  },
+  {
    "id": "client.intake-search-keywords.q.language",
    "ar": [
     "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
@@ -151,6 +162,17 @@
    "id": "client.intake-search-keywords.stage.technical-launch",
    "ar": "الجوانب التقنية والإطلاق",
    "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-search-keywords.q.site",
+   "ar": [
+    "ما عنوان موقعك، وهل لديك أداة Search Console ",
+    "والتحليلات مفعّلة؟"
+   ],
+   "en": [
+    "What is your website address, and do you have ",
+    "Search Console and analytics set up?"
+   ]
   },
   {
    "id": "client.intake-search-keywords.q.tools",
@@ -298,19 +320,5 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct MSA word; not in the CAMeL lexicon"
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "392d9b67028d7ceed65a77ad8e79d9b3f6f4bf9f941743c77bde",
-   "43c48e76d075"
-  ],
-  "rows": [
-   {
-    "mark": "a67707f3b1fae8a9"
-   },
-   {
-    "mark": "2b3fbc6cc2f42a3a"
-   }
-  ]
- }
+ ]
 }

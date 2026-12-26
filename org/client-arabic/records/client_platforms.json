@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:platforms",
  "textHash": [
-  "157eaf5daa0c9af56db14434b269bfa190a274b9dbbfb4dc6fa5",
-  "be56a8796700"
+  "94fbb5d0b8b385929b4a437f19621b2043b98774225112741f45",
+  "04c660c92f70"
  ],
  "lines": [
   {
@@ -35,6 +35,11 @@
    "id": "client.platforms.x",
    "ar": "X",
    "en": "X"
+  },
+  {
+   "id": "client.platforms.pinterest",
+   "ar": "Pinterest",
+   "en": "Pinterest"
   },
   {
    "id": "client.platforms.ads",
@@ -122,16 +127,5 @@
     }
    ]
   }
- ],
- "retired": {
-  "judgedTextHash": [
-   "94fbb5d0b8b385929b4a437f19621b2043b98774225112741f45",
-   "04c660c92f70"
-  ],
-  "rows": [
-   {
-    "mark": "06490954f9b8622b"
-   }
-  ]
- }
+ ]
 }
