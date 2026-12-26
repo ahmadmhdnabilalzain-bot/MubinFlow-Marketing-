@@ -6,7 +6,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
-import { jobName } from './job-name.mjs';
 import { parseJson } from './own-record.mjs';
 
 const MATTER = 'unreadable-files';
@@ -161,13 +160,29 @@ export function keptPaid(file, what, at, read = (bytes) => bytes) {
 export const keptJson = (file, what, at) => keptPaid(file, what, at,
   (bytes) => parseJson(bytes.toString('utf8')));
 
+/** The order a kept file belongs to: the one named, else the nearest
+ * above its folder; null where none says its number, so no row is filed
+ * that nobody could tie to an order. */
+function orderOf({ order, dir }) {
+  let from = order ? path.dirname(order) : path.resolve(dir);
+  for (let n = 0; n < 6; n += 1, from = path.dirname(from)) {
+    const file = order ?? path.join(from, 'order.json');
+    try {
+      const o = parseJson(fs.readFileSync(file, 'utf8'));
+      const job = o.jobNumber ?? o.orderId;
+      if (job) return { file, job };
+    } catch { /* none here that reads */ }
+    if (order) return null;
+  }
+  return null;
+}
+
 function keptRow(at, file, faults) {
   if (!at) return;
-  const dir = at.dir ?? path.dirname(at.order);
-  const matter = `kept:${path.basename(file)}`;
+  const found = orderOf(at);
+  if (!found) return;
   try {
-    if (at.order) holdFor(at.order, jobName(dir), faults, matter);
-    else holdIn(dir, jobName(dir), faults, matter);
+    holdFor(found.file, found.job, faults, `kept:${path.basename(file)}`);
   } catch {
     // a folder nobody may write in takes no row: the fault is still thrown
   }
