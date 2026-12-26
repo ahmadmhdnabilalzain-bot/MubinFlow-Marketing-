@@ -52,12 +52,13 @@ test('a window opens on a capture even when the sections take all', () => {
 test('the brand rule reads a held title as one name', () => {
   for (const name of [NAME, 'MubinFlow - Marketing']) {
     const page = `<p class="st-name">${nameLines(name)}</p>`;
-    assert.deepEqual(termFaults(page, []), [], name);
-    assert.deepEqual(clientTextFaults(page, 'page-text'), [], name);
+    assert.deepEqual(termFaults(page, [], true), [], name);
+    assert.deepEqual(clientTextFaults(page, 'page-text', [], true), [], name);
   }
-  assert.notDeepEqual(termFaults('<p>MubinFlow&nbsp;-<br></p>', []), []);
+  assert.notDeepEqual(termFaults('<p>MubinFlow&nbsp;-<br></p>', [], true),
+    []);
   assert.notDeepEqual(termFaults('<p>MubinFlow -<br>Marketing</p><p>'
-    + 'Mubin Flow</p>', []), []);
+    + 'Mubin Flow</p>', [], true), []);
 });
 
 // a product page's closing already is the place the button lands on

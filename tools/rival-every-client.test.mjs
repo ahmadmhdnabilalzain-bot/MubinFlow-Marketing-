@@ -26,7 +26,8 @@ function orderFor(client, sectorWords, o = {}) {
   fs.writeFileSync(intake, JSON.stringify({ floor: o.site
     ? { site: { value: o.site } } : {} }));
   return { dir, order: { client, sector: 'retail', sectorWords,
-    intake: { file: intake }, records: [] } };
+    intake: { file: intake }, records: [],
+    actions: [{ action: 'Book a visit', target: '/book' }] } };
 }
 const names = (order) => rivalsOf(order).rivals.map((r) => r.name);
 

@@ -28,7 +28,9 @@ test('the client approving the work is no claim', () => {
 const AR = 'وهو منتج من QuotesDone Technologies في دبي';
 const page = (path, text) => ({ path, url: path, p: { text, meta: {},
   ldAll: [], flow: [{ tag: 'p', text }] } });
-const site = (...pages) => ({ config: {}, pages });
+// the client's product names, as the order's gate settings give them
+const site = (...pages) => ({ config: { brand: ['Nakhla',
+  'Nakhla - Stock'], products: ['Nakhla - Stock'] }, pages });
 
 test('the maker the footer credits may be named in Arabic copy', () => {
   const credit = page('/en/', 'MubinFlow is made by QuotesDone '
@@ -49,20 +51,21 @@ const withAlt = (alt) => site({ path: '/ar/', url: '/ar/', p: { lang: 'ar',
   alternates: [], robots: [], canonicals: [] } });
 
 test('a product name in Latin beside Arabic words is Arabic text', () => {
-  assert.deepEqual(arabicMetadata(withAlt(
-    'MubinFlow - Insurance Brokers, عرض توضيحي')), []);
-  for (const bad of ['MubinFlow - Insurance Brokers',
-    'Insurance Brokers dashboard, عرض',
-    'MubinFlow - Insurance Brokers shows every policy, عرض']) {
+  assert.deepEqual(arabicMetadata(withAlt('Nakhla - Stock, عرض توضيحي')),
+    []);
+  // the brand alone is a logo's alt; a product alone is not Arabic text
+  assert.deepEqual(arabicMetadata(withAlt('Nakhla')), []);
+  for (const bad of ['Nakhla - Stock', 'Stock dashboard, عرض',
+    'Nakhla - Stock shows every shelf, عرض']) {
     assert.equal(arabicMetadata(withAlt(bad)).length, 1, bad);
   }
 });
 
 test('the same holds for a paragraph on an Arabic page', () => {
   const said = (t) => mixedCopy(site(page('/ar/', t))).length;
-  assert.equal(said('MubinFlow - Insurance Brokers متاح'), 0);
-  assert.equal(said('MubinFlow - Insurance Brokers Live'), 1);
-  assert.equal(said('MubinFlow - Marketing covers everything متاح'), 1);
+  assert.equal(said('Nakhla - Stock متاح'), 0);
+  assert.equal(said('Nakhla - Stock Live'), 1);
+  assert.equal(said('Nakhla - Bookings covers everything متاح'), 1);
 });
 
 test('the credited maker may stand in an Arabic title', () => {

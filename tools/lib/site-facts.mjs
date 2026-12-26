@@ -5,7 +5,6 @@
 import { overLong } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { OWN_POSITIONING } from './positioning-own.mjs';
 import { withWording } from './client-wording.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -115,10 +114,10 @@ function featuresOf(order) {
 const quotesListed = (features, live) => live.some((p) =>
   list(features[p]).some((x) => /quot/i.test(x)));
 
-// who the site is written for (4zd): the signed brief's, else, for our
-// own site, the lines filed from the owner's rules
+// who the site is written for (4zd): the signed brief's, else what is
+// filed on the order (`positioning`: brand, and products by name)
 const positioningOf = (order, brief) => brief?.positioning
-  ?? (order.ownSite ? OWN_POSITIONING.brand : undefined);
+  ?? order.positioning?.brand;
 
 /** What the client's profile holds for this website (4zq): every writer
  * of the site's documents is given it with the signed facts. */
@@ -168,11 +167,11 @@ function signedFacts(order) {
     'action'),
     whyUs: val(intake, 'whyUs'), feel: val(intake, 'feel'),
     ...(positioning ? { positioning } : {}),
-    // our own brand: its words are checked, its products told (4zf, 4zg)
-    ...(order.ownSite ? { ownBrand: true, productPositioning: {
-      'Insurance Brokers': OWN_POSITIONING['Insurance Brokers'],
-      Marketing: OWN_POSITIONING.Marketing,
-      Projects: OWN_POSITIONING.Projects } } : {}),
+    // each product's own buyer and difference, as filed (4zf, 4zg)
+    ...(order.positioning?.products
+      ? { productPositioning: order.positioning.products } : {}),
+    // our own brand's words are checked (4zf)
+    ...(order.ownSite ? { ownBrand: true } : {}),
     tools: val(intake, 'tools'), language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),

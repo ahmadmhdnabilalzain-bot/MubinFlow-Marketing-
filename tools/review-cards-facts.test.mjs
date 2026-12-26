@@ -39,7 +39,8 @@ const rivalOrder = () => {
   const list = path.join(dir, 'other-rivals.json');
   fs.writeFileSync(list, JSON.stringify({ rivals: [{
     name: 'Microsoft Dynamics 365' }], craft: [{ name: 'horizonx.so' }] }));
-  return { intake: { file }, rivals: { file: list }, records: [] };
+  return { intake: { file }, rivals: { file: list }, records: [],
+    actions: [{ action: 'Book a visit', target: '/book' }] };
 };
 
 test('the benchmark and short rival names are refused in a card', () => {

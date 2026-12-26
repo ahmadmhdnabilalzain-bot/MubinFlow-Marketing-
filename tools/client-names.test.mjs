@@ -83,6 +83,8 @@ test('the page gates know the order\'s own names', () => {
     fs.writeFileSync(file, JSON.stringify(order));
     const got = gateSettings({ seoGeo: { brand: ['Given'] } }, file);
     assert.deepEqual(got.brand, ['Given', ...namesOf(order)]);
+    assert.ok(got.products.length > 0);
+    assert.ok(!got.products.includes(order.names.en));
     clean(got);
   }
 });

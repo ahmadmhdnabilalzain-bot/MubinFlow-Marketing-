@@ -111,7 +111,8 @@ export async function madeAwaitingBrief(top) {
     awaiting: [{ artifact: 'client-brief', version: 1,
       since: '2026-12-20T11:00:00.000+04:00',
       doc: path.join(made.dir, 'docs/client-brief.json') }],
-    amendments: ASKED.map((said) => ({ date: '2026-12-19', by: 'Nakhla',
+    // dated as the brief: a brief older than a change is refused
+    amendments: ASKED.map((said) => ({ date: '2026-12-01', by: 'Nakhla',
       said, changes: [] })),
     // the read-back page was made before the brief was signed
     readBack: { status: 'awaiting-client', seat: 'quality-reviewer',

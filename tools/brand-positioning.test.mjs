@@ -3,6 +3,7 @@
 // reads, and public words that break it are refused.
 import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -48,11 +49,23 @@ test('4zf 4zg: every service finds each line in our profile', () => {
   }
 });
 
-test('4zf 4zg: our website is told the brand and each product', () => {
-  const f = factsOf(site());
-  assert.ok(f.ownBrand);
-  assert.deepEqual(f.productPositioning.Marketing, filed.Marketing);
-  assert.match(f.positioning.buyer.who, /sector we build for/);
+test('a site is told the brand and each product filed on its order', () => {
+  const { order } = madeOrder();
+  const lines = (who) => ({ buyer: { who, decides: 'The owner',
+    wants: 'Counts that match', source: 'brief' },
+  today: [{ say: 'Paper', source: 'brief' }],
+  cost: [{ say: 'Lost hours', source: 'brief' }],
+  difference: [{ say: 'One count', source: 'brief' }], proof: [],
+  notYet: [] });
+  const positioning = { brand: lines('A shop owner'),
+    products: { 'Nakhla - Stock': lines('A storekeeper') } };
+  const f = factsOf({ ...order, positioning });
+  assert.deepEqual(f.positioning, positioning.brand);
+  assert.deepEqual(f.productPositioning, positioning.products);
+  assert.equal(f.ownBrand, undefined);
+  const bare = factsOf(order);
+  assert.equal(bare.positioning, undefined);
+  assert.equal(bare.productPositioning, undefined);
 });
 
 const BAD = {
