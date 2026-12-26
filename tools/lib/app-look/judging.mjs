@@ -14,6 +14,7 @@ import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
   from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
+import { asked, owedOn, passed } from './held-talk.mjs';
 import { confirmedBy, directorReview, lookSeats, pointsOf }
   from './review.mjs';
 import { DIRECTOR, forget, MAKER } from './seat.mjs';
@@ -30,7 +31,7 @@ function picturesOf(ctx, rows, ids) {
 
 /** The talk on one part's faults: its maker makes it again, the director
  * reads the screens again and alone confirms. */
-async function approved(ctx, rows) {
+export async function approved(ctx, rows, make = remade) {
   const d = directionsOf(ctx.file).find((x) => x.id
     === lastOf(load(ctx.file), 'app-pick').pick);
   const store = talksAt(path.join(dirOf(ctx.file), 'docs',
@@ -49,17 +50,24 @@ async function approved(ctx, rows) {
         ask: `The approved direction: ${d.name}. ${d.idea} Are these true `
           + 'to it and fit for release?' })).flat();
     };
+    const up = lookSeats(ctx, () => picturesOf(ctx, now, ids));
+    const o = { matter: `${ctx.order.job}/screens-${part}`, up,
+      talks: store.talks, save: store.save,
+      row: { file: ctx.file, order: ctx.order.job } };
+    await asked(o);
     const first = await look();
-    if (!first.length) continue;
-    const talk = await mendTalk(store.talks, { id: `${ctx.order.job}/screens-${
-      part}/${sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
-    opener: DIRECTOR, answerer: MAKER, points: first, look,
+    const owed = owedOn(store.talks, o.matter);
+    if (!first.length && !owed) continue;
+    const mended = await mendTalk(store.talks, { id: owed?.id ?? `${o.matter}/${
+      sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
+    opener: DIRECTOR, answerer: MAKER, look, up, save: store.save,
+    points: first.length ? first : [owed.question],
     material: () => JSON.stringify(now),
     remake: async (list) => {
-      now = await remade(ctx, part, ids, list);
+      now = await make(ctx, part, ids, list);
       return { version: markOf(now), file: `screens ${part}` };
-    },
-    up: lookSeats(ctx, () => picturesOf(ctx, now, ids)), save: store.save });
+    } });
+    const talk = await passed(o, mended);
     returned.push(part);
     words[part] = confirmedBy(talk);
     if (wasRuled(talk)) left.push(part);
@@ -109,6 +117,7 @@ async function mended(ctx) {
     const points = await clearCarried(held, { look, talks: store.talks,
       id: `${ctx.order.job}/held/${sha(JSON.stringify(held)).slice(0, 8)}`,
       save: store.save, up: lookSeats(ctx, () => nowShots(ctx)),
+      row: { file: ctx.file, order: ctx.order.job },
       remake: async (list) => {
         await makePart(ctx, 'system', list);
         return { version: lookShas(ctx.file).join() };

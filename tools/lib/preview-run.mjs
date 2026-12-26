@@ -13,6 +13,8 @@
 // cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import { held as talkHeld } from './talk-ruling.mjs';
+import { passes } from './talk-state.mjs';
 import { recordMade } from './picture-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -126,7 +128,9 @@ async function writePrompt(c, i, d, k) {
 
 /** The judge's verdict on the PNG, filed with each round's. */
 async function judge(c, i, d, k, png) {
-  const out = path.join(i.tmp, `verdict-${c.id}-${k.round}.json`);
+  // kept with the concept: the floor talk and a held verdict live here
+  const out = path.join(k.dir, `floor-${k.round}.json`);
+  fs.rmSync(`${out}.answers.txt`, { force: true });
   const verdict = await d.floor({ job: i.job, subject: c.id,
     round: k.round, sector: i.sector, ours: [png], concept:
       conceptText(c), out });
@@ -256,7 +260,14 @@ async function oneRound(c, i, d, k) {
   }
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
-  const passed = j.verdict.outcome === 'pass';
+  const passed = passes(j.verdict);
+  // a held floor talk has its row: no further picture, and no pass
+  const t = j.verdict.talk;
+  if (t && (talkHeld(t) || (j.verdict.outcome === 'pass' && !passed))) {
+    keepBest(k, m.png, j.verdict);
+    return { kind: 'stuck', plain: [...plainOf(j.verdict),
+      'held: the talk with the maker is not settled'] };
+  }
   const ruling = await k.talk.heard({ bytes: fs.readFileSync(m.png),
     round: k.round,
     passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
@@ -290,6 +301,7 @@ async function rounds(c, i, d, k) {
     if (r.kind === 'pass') return rowOf(c, i, k, { passed: true });
     if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
     k.reasons = r.plain;
+    if (r.kind === 'stuck') return rowOf(c, i, k, { reasons: r.plain });
     if (r.kind !== 'floor') break;
     k.fix = r.fix;
   }

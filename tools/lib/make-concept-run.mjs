@@ -41,7 +41,8 @@ import {
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
-import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
+import { keepReviews, reviewBlock, reviewsOf, spendLift }
+  from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
 import { currentOf, runOne } from './visual-flow-make.mjs';
 import { logRuns, supersede } from './visual-flow-filing.mjs';
@@ -305,10 +306,13 @@ async function judge(w, order, base, deps, c) {
   c.reviews.push({ ...r });
   c.before = body;
   // the card path: the owner's lift covers this review and no other
+  const version = c.doc.record.envelope.version;
+  const files = c.reviews.map((x) => rel(x.abs));
   if (cardPickOf(order) && !paid.had) {
-    spendLift(order, base.runsDir, c.doc.record.envelope.version,
-      deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
+    spendLift(order, base.runsDir, version, deps.loopCfg, files);
   }
+  // no score is no verdict: it is asked again, never taken up
+  if (!r.unscored && !paid.had) keepReviews(base.runsDir, version, files);
   if (r.verdict === 'approved') return bySeat(c, deps, body);
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
@@ -330,9 +334,9 @@ const revision = (start, c, fix) => ({ agent: 'creative-director',
 /** Takes up the reviews a stopped run already paid for: the maker
  * answers the last one first, or, when it already has, the next review
  * is a later one. */
-async function carryOn(w, order, base, c) {
+async function carryOn(w, base, c) {
   const none = { reviews: [], sentBack: false };
-  if (!c.doc || !cardPickOf(order)) return none;
+  if (!c.doc) return none;
   const had = reviewsOf(base.runsDir, c.doc.record.envelope.version,
     reviewPath(c.dir, ART, 1));
   if (had.reviews.length === 0) return none;
@@ -354,7 +358,7 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
-  const had = await carryOn(w, order, base, c);
+  const had = await carryOn(w, base, c);
   if (had.sentBack) {
     next = revision(start, c, [pointerOf(c.reviews.length)]);
   }

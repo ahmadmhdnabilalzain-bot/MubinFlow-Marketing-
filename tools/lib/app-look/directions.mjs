@@ -12,6 +12,7 @@ import { markOf } from '../really-changed.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
+import { asked, owedOn, passed } from './held-talk.mjs';
 import { confirmedBy, directorReview, lookSeats, pointsOf, ROUNDS }
   from './review.mjs';
 import { askJson, askSeat, DIRECTOR, MAKER, unfence } from './seat.mjs';
@@ -135,20 +136,46 @@ function reader(ctx, briefs, work) {
 }
 
 /** The talk on one direction's faults (app-look): its maker mends, the
- * director reads it again and alone confirms. */
-function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
+ * director reads it again and alone confirms. TalkHeld where it may not
+ * go on. */
+async function mendOne(ctx, { store, briefs, work, look, make },
+  { id, points, spent }) {
   const d = briefs.find((b) => b.id === id);
-  return mendTalk(store.talks, { id: `${ctx.order.job}/direction-${id}/${
-    sha(JSON.stringify(points)).slice(0, 8)}`, channel: 'app-look',
-  opener: DIRECTOR, answerer: MAKER, points,
+  const o = talkOn(ctx, store, work, id);
+  const talk = await mendTalk(store.talks,
+    { id: owedOn(store.talks, o.matter)?.id
+    ?? `${o.matter}/${sha(JSON.stringify(points)).slice(0, 8)}`,
+  channel: 'app-look', opener: DIRECTOR, answerer: MAKER, points,
   material: () => work[id].html,
   look: async () => (await look()).faults[id],
   remake: async (list) => {
-    work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
+    work[id] = await make(ctx, d, othersOf(briefs, id), list, work[id].html);
     return { version: markOf(work[id].html), file: `direction-${id}` };
-  }, spent, save: store.save, up: lookSeats(ctx,
-    () => pictures(work).filter((p) => p.name.startsWith(
-      `direction-${id}-`))) });
+  }, spent, save: store.save, up: o.up });
+  return passed(o, talk);
+}
+
+/** What holds or closes the talk of one direction. */
+const talkOn = (ctx, store, work, id) => ({
+  matter: `${ctx.order.job}/direction-${id}`, talks: store.talks,
+  save: store.save, row: { file: ctx.file, order: ctx.order.job },
+  up: lookSeats(ctx, () => pictures(work).filter((p) => p.name.startsWith(
+    `direction-${id}-`))) });
+
+/** The talks an earlier run left owing: asked, then taken up again, even
+ * where the reading no longer faults the direction. */
+async function owing(ctx, run) {
+  const talks = new Map();
+  for (const id of IDS) {
+    await asked(talkOn(ctx, run.store, run.work, id));
+    const owed = owedOn(run.store.talks,
+      `${ctx.order.job}/direction-${id}`);
+    if (!owed) continue;
+    const { faults } = await run.look();
+    talks.set(id, await mendOne(ctx, run, { id,
+      points: faults[id].length ? faults[id] : [owed.question] }));
+  }
+  return talks;
 }
 
 const TALKS = 3;
@@ -156,8 +183,7 @@ const TALKS = 3;
 /** A talk for each direction the reading faults, and a further one for a
  * new fault on it; the last allowed is ruled at once. `mend(id, faults,
  * spent)` gives the talk back. */
-export async function talkFaults(look, mend) {
-  const talks = new Map();
+export async function talkFaults(look, mend, talks = new Map()) {
   const count = new Map();
   for (;;) {
     const { faults } = await look();
@@ -169,12 +195,13 @@ export async function talkFaults(look, mend) {
 }
 
 /** The creative director's talks over the three. */
-export async function judged(ctx, briefs, work) {
+export async function judged(ctx, briefs, work, make = made) {
   const store = talksAt(path.join(dirOf(ctx.file), 'docs',
     'app-directions-talks.json'));
   const look = reader(ctx, briefs, work);
+  const run = { store, briefs, work, look, make };
   const talks = await talkFaults(look, (id, points, spent) => mendOne(ctx,
-    store, briefs, work, { id, points, spent }, look));
+    run, { id, points, spent }), await owing(ctx, run));
   const said = await look();
   const returned = [...talks.keys()];
   // a ruled fault stays advisory: the owner judges by picking

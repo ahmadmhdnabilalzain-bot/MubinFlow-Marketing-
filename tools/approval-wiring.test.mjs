@@ -48,6 +48,27 @@ test('4rd: approve files the seat\'s decision on the order', async () => {
   assert.equal(d.order.approvals.at(-1).decidedBy, 'account-manager');
 });
 
+test('a decision signed off on the same words is not asked again',
+  async () => {
+  const d = mem({ signed: [], records: [] });
+  let asked = 0;
+  const ask = async () => {
+    asked += 1;
+    return { verdict: 'approve', reasons: ['clear'] };
+  };
+  const run = (about) => quiet(() => approveCommand('o.json',
+    'issue-reply', { about }, { ...d, ask }));
+  await run('The logo is off.');
+  const again = await run('The logo is off.');
+  assert.match(again.out, /SIGNED-OFF issue-reply by account-manager \(on/);
+  assert.equal(asked, 1);
+  await run('The logo is still off.');
+  assert.equal(asked, 2, 'other words are another matter');
+  d.order.amendments = [{}];
+  await run('The logo is still off.');
+  assert.equal(asked, 3, 'a new round is read again');
+});
+
 test('4rd: a send-back stops the run; three returns send it up', async () => {
   const d = mem({ signed: [], records: [], approvals: [] });
   const back = async () => ({ verdict: 'return', reasons: ['too long'] });

@@ -194,6 +194,12 @@ export async function readBack(order, deps) {
     return { problems: ['only an order on a signed intake has a read-back'] };
   }
   const { system, task } = taskOf(order);
+  // the same brief already read, with no talk open: nothing is asked
+  const of = hashOf([system, task]);
+  if (order.readBack?.of === of && !order.readBackTalk
+    && !talkProblems(order.readBack.talks).length) {
+    return { order, readBack: order.readBack };
+  }
   const faults = (got) => [...factDiff(factsOf(order), got.facts)
     .map((d) => `${d.fact} differs`),
   ...summaryProblems(got.summary, got.facts, signedOf(order))];
@@ -209,7 +215,7 @@ export async function readBack(order, deps) {
       + 'asked'] };
   }
   const { readBackTalk: _, ...done } = order;
-  return recordReadBack(done, got, { ...deps, talks });
+  return recordReadBack(done, got, { ...deps, talks, of });
 }
 
 /** The signed facts the page must keep, and the amendments' count. */
@@ -234,6 +240,7 @@ export function recordReadBack(order, got, deps = {}) {
   const held = diff.length > 0 || faults.length > 0;
   const rec = { status: held ? 'held' : 'awaiting-client', seat:
     READ_BACK_SEAT, at, factsHash: hashOf(facts), facts, diff, faults,
+    of: deps.of,
     summary: got.summary, lang, talks: deps.talks,
     history: [...(order.readBack?.history ?? []),
       ...(order.readBack ? [{ at: order.readBack.at, status:

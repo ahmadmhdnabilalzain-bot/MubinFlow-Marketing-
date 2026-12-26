@@ -7,6 +7,8 @@ import { jsonOf } from '../gen-loop-record.mjs';
 import { dirOf, lastOf, load } from './order.mjs';
 import { DIRECTOR, MAKER } from './seat.mjs';
 import { mendTalk, talksUnder } from '../talk-seats.mjs';
+import { goesOn } from '../talk-state.mjs';
+import { asked, passed } from './held-talk.mjs';
 import { confirmedBy } from './review.mjs';
 
 const privately = (file, ...p) => path.join(dirOf(file), 'private', ...p);
@@ -55,11 +57,12 @@ const askDirector = (up, held) => up.reread({ asker: DIRECTOR,
  * none stands; else, after the manager's ruling, the order stops. A point
  * closes with the director's own words. */
 export async function clearCarried(held, { id, look, remake, talks, save,
-  up }) {
+  up, row }) {
   if (!held.length) return [];
+  await asked({ matter: id, talks, save, up, row });
   let left = await look(held);
   const had = talksUnder(talks, id).at(-1);
-  const open = Boolean(had) && had.state !== 'confirmed';
+  const open = Boolean(had) && !goesOn(had);
   let words = confirmedBy(had);
   if (!left.length && !open && words === undefined) {
     const said = await askDirector(up, held);
@@ -75,7 +78,8 @@ export async function clearCarried(held, { id, look, remake, talks, save,
         left = await look(held);
         return left;
       } });
-    words = confirmedBy(talk);
+    const o = { matter: id, talks, save, up, row };
+    words = confirmedBy(await passed(o, talk));
   }
   if (left.length) {
     throw new Error(`a fault held on the picked direction still stands: ${
