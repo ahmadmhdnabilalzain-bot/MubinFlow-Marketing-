@@ -10,6 +10,7 @@ import { home as homeOf, orderNow, type Home }
 import { FigureLine, figureRow } from
   "../../components/client/figure-line";
 import { isPayStep } from "../../lib/step-action";
+import { Received } from "../../components/signup/received";
 import { StepWords } from "../../components/client/step-words";
 import { moreWaiting } from "../../components/client/owed-cards";
 import { OrdersUnread } from "../../components/client/orders-unread";
@@ -20,7 +21,9 @@ import { OrderTimeline } from "../../components/client/order-timeline";
 import { timelineOfClient } from "../../server/data/mine-timeline";
 import { range } from "../../lib/format";
 import { answerable } from "../../server/answerable";
-import { orderName } from "../../server/data/order-truth";
+import { AppHome, ServiceNames }
+  from "../../components/client/app-home-line";
+import { orderServices } from "../../server/data/order-truth";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
 import { paymentsOn } from "../../server/flags";
@@ -28,7 +31,6 @@ import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
 import { docLine } from "../../components/client/doc-words";
-import { appLine } from "../../lib/app-lines";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
   behind: "warn", "not-read": "neutral" };
@@ -80,8 +82,8 @@ export default async function ClientHome() {
     payable: payable(latest.id),
     answersDue: !!mine?.answers }) : null;
   const ao = await getTranslations("app.orders");
-  const name = latest
-    ? await orderName(seat.client, latest.id, lang) : "";
+  const services = latest
+    ? await orderServices(seat.client, latest.id) : [];
   // 5: no dates before payment, the start is not known
   const paid = latest?.state === "paid";
   const unpaid = rows.length > 0 && rows.every((o) => o.state !== "paid");
@@ -89,17 +91,20 @@ export default async function ClientHome() {
   const toAsk = unpaid ? answers[0]?.count ?? 0 : open;
   const closed = shut ? { title: ao("closedNew"),
     go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
-  const stages = Object.fromEntries(["received", "in-progress",
-    "delivered", "closed"].map((k) => [k, ao(`stage.${k}` as never)]));
+  const stages: Record<string, React.ReactNode> = Object.fromEntries(
+    ["received", "in-progress", "delivered", "closed"]
+      .map((k) => [k, ao(`stage.${k}` as never)]));
   if (now?.next === "pay") {
     stages[now.stage] = ps(now.code === "payment-failed"
       ? "payment-failed" : "awaiting-payment");
   }
   const due = now?.code === "answers-due" ? mine?.answers : undefined;
-  if (due) stages["received"] = appLine("app-home", "answers-title", lang);
-  const order = latest && now ? { name, stage: now.stage,
+  if (due) stages["received"] = <AppHome id="answers-title" lang={lang} />;
+  const order = latest && now ? { stage: now.stage,
+  name: services.length
+    ? <ServiceNames of={services} lang={lang} /> : null,
   job: latest.job, action: due ? { href: due.href,
-    label: appLine("app-home", "answers-go", lang) }
+    label: <AppHome id="answers-go" lang={lang} /> }
     : now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: paid
@@ -112,6 +117,8 @@ export default async function ClientHome() {
         orderTitle: a("orderTitle"), stages, open: ao("openJob"),
         emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
         emptyAction: tOrders("seePlan") }} />}
+    {rows.map((r) => truth.get(r.id)?.held).map((why, i) => why
+      ? <Received key={i} why={why} /> : null)}
     {unread && waiting === 0 && !docs ? null
       : <HomeStatus waiting={waiting} openQuestions={toAsk} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}
@@ -130,9 +137,11 @@ export default async function ClientHome() {
         badge={<Badge tone={toAsk > 0 ? "warn" : "neutral"}
           data-testid="questions-count" className="figure">{n(toAsk)}</Badge>}
       />
-      <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "ok" : "warn"}
-          className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />
+      {/* accounts are connected after payment: nothing to do before */}
+      {pay && unpaid ? null
+        : <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
+          badge={<Badge tone={done === 6 ? "ok" : "warn"}
+            className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />}
       <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
         {targets.length > 0
           ? <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 pt-3
@@ -163,7 +172,8 @@ export default async function ClientHome() {
       ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
         {...one} locale={locale} offer={truth.get(id ?? "")?.step
           ?? undefined} payWord={tOrders("pay")}
-        owes={truth.get(id ?? "")?.answers} />)
+        owes={truth.get(id ?? "")?.answers}
+        held={!!truth.get(id ?? "")?.held} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

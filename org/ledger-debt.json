@@ -1660,6 +1660,84 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dy",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The mends of the audit are made when the guides move."
+  ],
+  "files": [
+   "docs/verification/tool-guides-audit.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5ed",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The lead runs workers for steps 1 and 2 only."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5ee",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "When the clean-up runs: no unused file, export or line; a check for it."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5eb",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The lead holds no worker back for the weekly allowance."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5ea",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Step 1 on main and proven, then step 2 on main and proven."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5dz",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The study and the pool stay as they are until the five tasks end."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dx",
   "grade": "partial",
   "unit": "lead",

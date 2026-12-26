@@ -3,9 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Bell, CheckCircle2, CircleHelp } from "lucide-react";
 import { Button, Card } from "../app";
 import { bannerOf, type OwedOrder } from "../../lib/home-waits";
-import { appLine } from "../../lib/app-lines";
-import { shownDir, shownLang }
-  from "../../../../../org/client-arabic/lines";
+import { AppHome } from "./app-home-line";
 
 /** The one thing waiting, as its own row names it. */
 export type OneThing = { title: string; lead?: string | undefined;
@@ -38,10 +36,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
   const o = await getTranslations("me.orders");
   const w = await getTranslations("me.waiting");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const held = (id: string, vars = {}) => <span
-    lang={shownLang(lang, `app-home.${id}`)}
-    dir={shownDir(lang, `app-home.${id}`)}>
-    {appLine("app-home", id, lang, vars)}</span>;
+  const held = (id: string, vars = {}) =>
+    <AppHome id={id} lang={lang} vars={vars} />;
   const { kind, things } = bannerOf({ pay: owed.length, asks: waiting,
     docs: Boolean(docs), questions: openQuestions,
     step: Boolean(step), ...(steps ? { steps } : {}),

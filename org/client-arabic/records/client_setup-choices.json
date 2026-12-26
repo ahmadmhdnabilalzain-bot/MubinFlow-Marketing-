@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:setup-choices",
  "textHash": [
-  "bd8cfd217f19007a9fed414eab758ed3bc52bc2fa58f230dc76c",
-  "3b5b0212d8f0"
+  "778fc0324c9874627f2c4afbb8ea20800e5ae410669b636c3fa4",
+  "f74c8900a408"
  ],
  "lines": [
   {
@@ -115,11 +115,6 @@
    "id": "client.setup-choices.item.store-and-product-feed",
    "ar": "المتجر وقائمة المنتجات",
    "en": "Store and product feed"
-  },
-  {
-   "id": "client.setup-choices.item.customer-list-and-email",
-   "ar": "قائمة العملاء والبريد الإلكتروني",
-   "en": "Customer list and email"
   },
   {
    "id": "client.setup-choices.item.crm-and-messaging",
@@ -265,5 +260,16 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "bd8cfd217f19007a9fed414eab758ed3bc52bc2fa58f230dc76c",
+   "3b5b0212d8f0"
+  ],
+  "rows": [
+   {
+    "mark": "a5b44d47afcb1657"
+   }
+  ]
+ }
 }

@@ -1,28 +1,15 @@
-// The two open fonts the type tests use, shared with packages/vector-kit:
-// fetched once into its git-ignored cache (same names, same sources).
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+// The two open fonts the type tests use. packages/vector-kit fetches
+// them: one source, its retry and its pinned sha-256. No font, no test:
+// the error names the address.
 import path from "node:path";
+import { ensureFont, fontPath } from "../../../vector-kit/src/fonts";
 
-const NOTO = "https://raw.githubusercontent.com/notofonts/notofonts"
-  + ".github.io/main/fonts";
-const FONTS: Record<string, string> = {
-  "noto-sans-bold.ttf": `${NOTO}/NotoSans/hinted/ttf/NotoSans-Bold.ttf`,
-  "noto-naskh-arabic-bold.ttf": `${NOTO}/NotoNaskhArabic/hinted/ttf/`
-    + "NotoNaskhArabic-Bold.ttf",
-};
+const IDS = ["noto-sans-bold", "noto-naskh-arabic-bold"];
 
-export const FONT_DIR = path.resolve(__dirname,
-  "../../../vector-kit/.cache/fonts");
+export const FONT_DIR = path.dirname(fontPath(IDS[0]!));
 
 /** The folder holding both fonts, fetching what is missing. */
 export async function ensureFonts(): Promise<string> {
-  mkdirSync(FONT_DIR, { recursive: true });
-  for (const [file, url] of Object.entries(FONTS)) {
-    const at = path.join(FONT_DIR, file);
-    if (existsSync(at)) continue;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`fetch ${url}: ${res.status}`);
-    writeFileSync(at, Buffer.from(await res.arrayBuffer()));
-  }
+  for (const id of IDS) await ensureFont(id);
   return FONT_DIR;
 }

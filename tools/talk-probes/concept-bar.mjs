@@ -11,6 +11,8 @@ import { JUDGE_SYSTEM } from '../lib/bar-judge.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -30,8 +32,9 @@ function ranking(task) {
       s.ours ? 'the five look alike' : 'sharper'])) });
 }
 
-export async function run({ lifts, stands = true, over = () => null }) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-'));
+export async function run({ lifts, stands = true, over = () => null,
+  held = { talks: [] },
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-')) }) {
   const ask = async ({ system, task, model }) => {
     let text = had('I have it.');
     if (task.startsWith('Confirm or not.')) {
@@ -64,6 +67,7 @@ export async function run({ lifts, stands = true, over = () => null }) {
   const ctx = { job: 'INT-talk-bar', ownerJudged: false,
     directorLed: false, vision: 'bread', leaders: '', study: '',
     brief: 'a bakery', council: '[]', rules: [], facts: {},
+    keep: path.join(root, 'bar-kept'),
     siteUrl: 'https://example.test', siteText: 'We bake.' };
   // the owner's judging hold, lifted for this stand-in run only
   const was = process.env.MF_JUDGING_HOLD_FILE;
@@ -73,17 +77,19 @@ export async function run({ lifts, stands = true, over = () => null }) {
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root,
       ensure: async () => {} }, ctx,
-    { directorLed: false, barRetries: 0 }, { talks: [] });
+    { directorLed: false, barRetries: 0 }, held);
   } finally {
     if (was === undefined) delete process.env.MF_JUDGING_HOLD_FILE;
     else process.env.MF_JUDGING_HOLD_FILE = was;
-    fs.rmSync(root, { recursive: true, force: true });
   }
 }
 
 export default async function probe() {
   const good = await run({ lifts: true });
-  const never = await run({ lifts: false });
+  const kept = { lifts: false, held: { talks: onDisk([]) },
+    root: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-bar-')) };
+  const never = await step(() => run(kept),
+    (n) => (n.ok ? '' : 'the wire is refused'), SAME);
   const block = doneProblems({ done: true, talks: good.talks.map((t) =>
     ({ ...t, state: 'answered' })) });
   return { block, confirmed: good.talks[0], third: never.talks[0] };

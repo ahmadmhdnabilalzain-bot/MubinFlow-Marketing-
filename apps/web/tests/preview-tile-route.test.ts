@@ -29,6 +29,12 @@ async function get(headers: Record<string, string>) {
   return GET(req as never, { params: Promise.resolve({ job: JOB }) });
 }
 
+// no sign-up order stands behind this job: nothing waits for payment
+vi.mock("../src/server/host", () => ({ kit: async () => ({ ports: {
+  store: { get: async () => ({ ok: false }) } } }) }));
+vi.mock("../src/server/data/mine-concepts", () => ({
+  orderOfJob: async () => null }));
+
 describe("the preview tile route", () => {
   it("answers 401 without a token and 200 with a good one", async () => {
     folder();

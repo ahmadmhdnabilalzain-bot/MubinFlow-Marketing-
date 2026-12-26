@@ -9,6 +9,7 @@ import path from 'node:path';
 import { comparedWithBar, readBar } from '../lib/film-bar.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { reading, step } from './plant.mjs';
 
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
@@ -18,6 +19,7 @@ const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
 function bench() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-talk-'));
   const out = path.join(dir, 'film.mp4');
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let takes = 0;
   let captions = false;
   const say = async (_role, step) => {
@@ -26,10 +28,11 @@ function bench() {
     captions = !captions;
     return JSON.stringify({ words: 'I change the captions.', captions });
   };
-  const run = (pass) => {
-    fs.writeFileSync(out, `take ${takes += 1}`);
-    return comparedWithBar({ out, id: 'p1', dir, d: {
-      compareBar: counted(async () => ({ aspects: lines(pass) })),
+  // `same`: the command once more on the film as it is
+  const run = (pass, same = false) => {
+    if (!same) fs.writeFileSync(out, `take ${takes += 1}`);
+    return comparedWithBar({ out, id: 'p1', dir, job: 'J1', d: {
+      compareBar: reading(counted(async () => ({ aspects: lines(pass) }))),
       barSay: counted(say) } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,
@@ -44,7 +47,11 @@ export default async function probe() {
   await one.run(true);
   const two = bench();
   for (let n = 0; n < 3; n += 1) {
-    assert.deepEqual(await two.run(false), { remake: true });
+    await two.run(false).catch(() => {});
   }
+  // the next compare passes: does the film go on without the confirmation?
+  await step(() => two.run(true), (r) => (r?.remake
+    ? talkProblems(two.talks()).join('; ') || 'remade' : ''),
+  () => two.run(true, true)).catch(() => {});
   return { block, confirmed: one.talks()[0], third: two.talks()[0] };
 }

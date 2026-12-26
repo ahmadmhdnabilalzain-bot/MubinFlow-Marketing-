@@ -8,12 +8,21 @@ import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
   where: 'all', rule: 'account-manager/bar' }], checked: [] });
 
-async function run(settled) {
-  const rec = [];
+const talksIn = (dir) => {
+  const at = path.join(dir, 'talks');
+  return fs.readdirSync(at).flatMap((f) => JSON.parse(
+    fs.readFileSync(path.join(at, f), 'utf8')));
+};
+
+// the folder keeps the reply's talk, so the question asked again takes
+// it up, as the job's folder does in a real chat
+async function run(settled,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-chat-'))) {
   const ask = counted(async (a) => {
     // told the ruling, the maker comes back with a new reply: new work
     let text = JSON.stringify(a).includes('Say it shorter.')
@@ -30,15 +39,15 @@ async function run(settled) {
     }
     return { text, costUsd: 0, model: a.model };
   });
-  const usage = { client: 'C-0001',
-    root: fs.mkdtempSync(path.join(os.tmpdir(), 'chat-probe-')) };
-  await chatAsk(ask, { ask, config: config(false), usage,
-    onRecord: (r) => rec.push(r) })({ task: 'a question' });
-  return rec[0].talks[0];
+  await chatAsk(ask, { ask, config: config(false), usage: { dir } })(
+    { task: 'a question' });
+  return talksIn(dir)[0];
 }
 
 export default async function probe() {
   const confirmed = await run(true);
+  const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-chat-'));
   return { block: talkProblems([{ ...confirmed, state: 'answered' }]),
-    confirmed, third: await run(false) };
+    confirmed,
+    third: await step(() => run(false, kept), undefined, SAME) };
 }

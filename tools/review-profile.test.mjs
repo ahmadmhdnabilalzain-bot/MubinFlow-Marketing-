@@ -31,7 +31,8 @@ const says = (d) => d.facts.filter((f) => !f.removedAt && !f.replacedBy)
 const add = (d, ...f) => marketingDossierAdd(d, f, AT).dossier;
 const empty = () => marketingEmptyDossier('a');
 const sheetAsk = (facts) => async ({ role }) => ({ text: role
-  === 'client-onboarding' ? JSON.stringify({ facts }) : '{}' });
+  === 'client-onboarding' ? JSON.stringify({ facts })
+  : '{"lost":[],"wrong":[]}' });
 const file = (records, more, facts) => fileDocument(records, 'a',
   { name: 'brochure.pdf', service: 'website',
     text: '[Page 1, text layer]\nwords', ...more },
