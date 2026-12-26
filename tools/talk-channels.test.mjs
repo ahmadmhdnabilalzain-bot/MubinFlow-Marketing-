@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { listFaults, MARKERS, probeFile, talkSites, unbuilt }
+import { listFaults, probeFile, reaches, talkSites, unbuilt }
   from './lib/talk-channels.mjs';
 import { probeFaults } from './talk-probes/shape.mjs';
 
@@ -107,20 +107,27 @@ test('a probe that shows nothing is refused', () => {
   assert.equal(probeFaults('x', {}).length, 5);
 });
 
-// the list names a file whole, so a stand-in's file on it is held to
-// having no door of its own to a real model
-const DOOR = [MARKERS[0], MARKERS[1], /\b(claudeAsk|modelAsk)\b/];
-const opensDoor = (text) => text.split('\n')
-  .some((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && DOOR.some((m) => m.test(l)));
+// the list names a file whole, so a stand-in on it is allowed only the
+// lines named here that reach an agent
+const STAND_INS = {
+  'tools/lib/told-testkit.mjs': ['deps: { ask, jobsRoot: dir }, '
+    + 'made: { role: \'graphic-designer\' } };'],
+  'tools/talk-probes/forever.mjs': ['await ask({ step: \'rule\' });',
+    'await ask({ step: \'have\', task: \'Say whether you have this '
+    + 'ruling\' });'],
+};
+const reaching = (text) => text.split('\n')
+  .filter((l) => reaches(l)).map((l) => l.trim());
 
-test('a stand-in on the list that opens a real door is still caught', () => {
-  for (const f of ['tools/lib/told-testkit.mjs',
-    'tools/talk-probes/forever.mjs']) {
+test('a stand-in on the list reaches only by its named lines', () => {
+  for (const [f, lines] of Object.entries(STAND_INS)) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    assert.equal(opensDoor(text), false, f);
+    assert.deepEqual(reaching(text), lines, f);
     for (const road of ["import { x } from './claude-ask.mjs';",
-      "await import('./model-door.mjs');", 'await claudeAsk({ model });']) {
-      assert.equal(opensDoor(`${text}\n${road}\n`), true, road);
+      "await import('./model-door.mjs');", 'await claudeAsk({ model });',
+      'await deps.ask({ model });', 'await generateWith(seat, task);']) {
+      assert.deepEqual(reaching(`${text}\n${road}\n`), [...lines, road],
+        road);
     }
   }
 });
