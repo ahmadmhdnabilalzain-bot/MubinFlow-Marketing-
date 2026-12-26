@@ -6,7 +6,8 @@
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
-import { heldOf, mineOf } from './paid-pictures.mjs';
+import { fitting, heldOf, mayBuy, refusedWork }
+  from './paid-pictures.mjs';
 import { askOrSilent } from './talk-ask.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { ruleOf } from './talks.mjs';
@@ -42,16 +43,18 @@ const overruled = (order) => 'The manager ruled that the picture cannot '
  * check's faults go beside each task. */
 export const door = (card, k, d) => async (q) => {
   const task = `${q.task}\n\nEvent: held to the records: ${facts(
-    mineOf(k.paid, k.identity))}`;
+    fitting(k.paid, k.drawn))}`;
   const ask = () => k.talker({ ...q, task, step: 'review', card: card.id });
   const first = await ask();
   return first.text?.trim() ? first : ask();
 };
 
 /** One seat's own answer to `task`. */
-async function wordOf(ask, agent, task) {
+async function wordOf(ask, agent, task, no) {
   const { model, system } = await agentSeat(agent);
-  return ask({ channel: 'card-preview', agent, model, system, task });
+  return ask({ channel: 'card-preview', agent, model, system,
+    task: no ? `${task}\n\n${no.text}` : task,
+    ...(no ? { files: no.files } : {}) });
 }
 
 /** `first`: the picture the talk is about, one that arrived and was read.
@@ -59,8 +62,8 @@ async function wordOf(ask, agent, task) {
  * may be bought. Ends with `paid.verdict` where a manager ruled. */
 export function talkCard(card, k, paid, first, ask, remake) {
   const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
-  const mine = () => mineOf(paid, k.identity);
-  const room = () => mine().length < k.limit();
+  const mine = () => fitting(paid, k.drawn);
+  const room = () => mayBuy(paid, k.drawn, [k.talks]);
   // a picture bought before a stop, which the talk has not yet heard
   const unheard = (t) => mine().slice(mine().indexOf(first) + 1)
     .find((p) => p.faults && !t.turns.some((x) => x.text === p.prompt));
@@ -75,7 +78,9 @@ export function talkCard(card, k, paid, first, ask, remake) {
     act: onNewWork(() => mine().length, async (order) => {
       const task = room() ? overruled(order)
         : `${overruled(order)} No take is left and none is bought.`;
-      const { text } = await wordOf(ask, MAKER, task);
+      const last = mine().filter((p) => p.file).at(-1);
+      const { text } = await wordOf(ask, MAKER, task,
+        refusedWork(paid, last));
       if (await remake([`Ruling to follow: ${order}`, text])) {
         delete paid.verdict;
         paid.save();

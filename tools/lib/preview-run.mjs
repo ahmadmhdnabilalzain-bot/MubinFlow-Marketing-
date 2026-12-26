@@ -36,7 +36,8 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
   from './preview-row.mjs';
 
 export { DETAIL, fixOf, plainOf, scoreOf };
-import { allowed, bought, keptSeat, noSpentRow, paidOf, releases,
+import { bought, declare, keptSeat, mayBuy, noSpentRow, owed, paidOf,
+  refusedToo, refusedWork, releases,
   takable, TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { keptBefore, mine, printsOf, shown, spentAt, told }
@@ -85,9 +86,11 @@ async function writePrompt(c, i, d, k) {
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
+    const no = k.refused && refusedWork(k.paid, k.refused);
     const r = await k.writer({ work: 'concept-preview',
       model: i.model, system: i.system,
-      task: `${guidesText(ENDPOINT)}\n\n${task}` });
+      task: `${guidesText(ENDPOINT)}\n\n${task}${no ? `\n\n${no.text}`
+        : ''}`, ...(no ? { files: no.files } : {}) });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
     k.calls.writer += 1;
@@ -189,9 +192,9 @@ async function make(c, i, d, k) {
     k.writer.drop();
     return { kind: 'gate', plain: w.faults };
   }
-  const img = await bought(k.paid, { identity: k.identity, prompt: w.prompt,
-    limit: k.limit(), name: (n) => `make-${n}.png` }, () => d.image({
-    prompt: w.prompt, refs: k.refs, planId: k.planId }));
+  const img = await bought(k.paid, { drawn: k.drawn, prompt: w.prompt,
+    forced: k.forced, talks: k.talks(), name: (n) => `make-${n}.png` },
+  () => d.image({ prompt: w.prompt, refs: k.refs, planId: k.planId }));
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   return shown(k, img.entry);
@@ -249,17 +252,12 @@ export async function refsOf(i, d, found) {
   return [{ label: 'wordmark', bytes: wm }, ...shots];
 }
 
-/** A replayed picture that was ruled against, where a person's release
- * has given one more make. */
-const released = (r, k) => r.had && k.limit() > TRIES
-  && mine(k).length < k.limit();
-
 /** The rounds of one concept: until a pass, a gate hold or the last
  * paid make. Returns the row. */
 async function rounds(c, i, d, k) {
   for (;;) {
     const had = mine(k).filter((p) => p.file)[k.round];
-    if (!had && mine(k).length >= k.limit()) break;
+    if (!had && !mayBuy(k.paid, k.drawn, k.talks())) break;
     k.round += 1;
     const r = await oneRound(c, i, d, k);
     if (r.kind === 'pass') return keptRow(c, i, k, { passed: true });
@@ -271,9 +269,14 @@ async function rounds(c, i, d, k) {
     }
     if (r.kind === 'gate') break;
     k.fix = r.fix;
-    if (r.kind === 'ruled' && !released(r, k)) {
-      k.ruled = true;
-      break;
+    if (r.kind === 'ruled') {
+      // a ruled concept buys no further picture but a release's one
+      if (!owed(k.paid, k.talks())) {
+        k.ruled = true;
+        break;
+      }
+      k.forced = true;
+      k.refused = mine(k).filter((p) => p.file)[k.round - 1];
     }
   }
   const ruled = await k.talk.giveUp();
@@ -291,6 +294,8 @@ function keptRow(c, i, k, how) {
   const row = rowOf(c, i, k, how);
   const last = mine(k).filter((p) => p.file)[k.round - 1];
   k.paid.kept = { print: k.print, file: last.file, row };
+  // a release still open ends with the pass
+  if (owed(k.paid, k.talks())) k.paid.taken = (k.paid.taken ?? 0) + 1;
   k.paid.save();
   return row;
 }
@@ -310,13 +315,17 @@ export async function previewOne(c, i0, d) {
   const talkFiles = () => fs.readdirSync(dir)
     .filter((f) => /^talks?\b.*\.json$|^talk-.*\.json$/.test(f))
     .map((f) => path.join(dir, f));
-  k.limit = () => allowed(k.paid, talkFiles());
+  k.talks = talkFiles;
   k.writer = keptSeat(() => path.join(dir, 'answers',
     `make-${k.paid.pictures.length + 1}`), d.ask);
   const said = keptSeat(() => path.join(dir, 'answers',
     `talk-${releases(talkFiles())}`), d.talkAsk ?? d.ask, takable);
   k.talk = previewTalk({ dir, job: i.job, concept: c.id,
-    orderFile: i.orderFile, root: i.jobsRoot, ask: async (q) => {
+    refused: () => {
+      const last = k.drawn && mine(k).filter((p) => p.file).at(-1);
+      return last && refusedWork(k.paid, last);
+    }, note: () => refusedToo(k.paid), orderFile: i.orderFile,
+    root: i.jobsRoot, ask: async (q) => {
       const r = await said(q);
       spend(i, k, r.costUsd ?? 0);
       return r;
@@ -338,7 +347,9 @@ export async function previewOne(c, i0, d) {
     + `${s.id} (place it as supplied)`)];
   try {
     k.refs = await refsOf({ ...i, wmFile }, d, sc.found);
-    Object.assign(k, printsOf(c, i, k, guidesText(ENDPOINT)));
+    Object.assign(k, printsOf(c, i, k, conceptText(c),
+      guidesText(ENDPOINT)));
+    declare(k.paid, k.change, talkFiles());
     const before = keptBefore(k, DETAIL);
     if (before) return before;
     for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
@@ -349,7 +360,7 @@ export async function previewOne(c, i0, d) {
     return await rounds(c, i, d, k);
   } catch (e) {
     const reasons = [`the call failed: ${String(e.message)}`];
-    if (k.identity) told(c, i, k, reasons);
+    if (k.drawn) told(c, i, k, reasons);
     return stop(reasons);
   }
 }

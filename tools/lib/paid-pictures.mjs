@@ -1,6 +1,8 @@
 // The pictures paid for one preview piece (a card or a concept), filed
-// beside the run (LEDGER 4k): two paid makes ever, and one more only per
-// express release of a person, over every pass and restart. A call that
+// beside the run (LEDGER 4k): two paid makes a piece ever, whatever its
+// words, and exactly one more per express release of a person. Only a
+// change the client declared on the order, one that changes what is drawn,
+// is new work. A call that
 // may have been sent is counted before it is made; one that was never
 // sent is taken off. Accepted seat answers are kept beside it, so a run
 // that dies buys nothing twice.
@@ -24,20 +26,16 @@ export const print = (...parts) => crypto.createHash('sha256')
 
 const fileOf = (dir, piece) => path.join(dir, `pictures-${piece}.json`);
 
-/** { pictures: [{ identity, file?, prompt, ... }], grants, verdict?,
- * ready?, kept? } */
+/** { pictures: [{ drawn, era, file?, prompt, ... }], grants, declared,
+ * base?, taken?, verdict?, kept? } */
 export function paidOf(dir, piece) {
-  const file = fileOf(dir, piece);
+  const file = path.join(dir, `pictures-${piece}.json`);
   const kept = readKept(file, { pictures: [] });
-  return { grants: [], ...kept, file, save() {
+  return { grants: [], declared: [], ...kept, file, save() {
     const { save, file: at, ...rest } = this;
     keepJson(at, rest);
   } };
 }
-
-/** The pictures paid for the piece as it is now (`identity`). */
-export const mineOf = (paid, identity) => paid.pictures
-  .filter((p) => (p.identity ?? identity) === identity);
 
 /** Every express release filed on a talk under `values`. */
 function releasesIn(values, found = new Set()) {
@@ -53,9 +51,33 @@ function releasesIn(values, found = new Set()) {
 export const releases = (files) => releasesIn(files.filter((f) =>
   fs.existsSync(f)).map((f) => readKept(f, null))).size;
 
-/** How many makes the piece may have. */
-export const allowed = (paid, talkFiles) => TRIES + paid.grants.length
+const granted = (paid, talkFiles) => paid.grants.length
   + releases(talkFiles);
+
+/** A change the client declared that was not on file starts new work: the
+ * releases given before it were spent on the old. */
+export function declare(paid, change, talkFiles) {
+  if (!change || paid.declared.includes(change)) return;
+  paid.declared.push(change);
+  paid.base = granted(paid, talkFiles);
+  delete paid.taken;
+  paid.save();
+}
+
+/** The pictures on file that still fit what is drawn now. */
+export const fitting = (paid, drawn) => paid.pictures
+  .filter((p) => (p.drawn ?? drawn) === drawn);
+
+/** The makes that count against the two. */
+const counted = (paid, drawn) => paid.pictures.filter((p) =>
+  (p.era ?? 0) === paid.declared.length || (p.drawn ?? drawn) === drawn);
+
+/** A release whose one take is not yet bought. */
+export const owed = (paid, talkFiles) => granted(paid, talkFiles)
+  - (paid.base ?? 0) > (paid.taken ?? 0);
+
+export const mayBuy = (paid, drawn, talkFiles) => counted(paid, drawn)
+  .length < TRIES || owed(paid, talkFiles);
 
 /** A person's release of a spent piece: one more make. */
 export function grant(file, words, by) {
@@ -67,20 +89,24 @@ export function grant(file, words, by) {
 const neverSent = (e) => /usage refused/.test(String(e?.message))
   || openCall(e);
 
-/** Buys one more picture by `buy()` and files it; null once `limit` are
- * bought. Every call that may have been sent counts, so a stop can only
- * leave fewer pictures, never more. `name(n)` is the picture's file. */
+/** Buys one more picture by `buy()` and files it; null where none may
+ * be. `a.forced`: it is the take of a release. Every call that may have
+ * been sent counts, so a stop can only leave fewer pictures, never more.
+ * `a.name(n)` is the picture's file. */
 export async function bought(paid, a, buy) {
-  const mine = mineOf(paid, a.identity);
-  if (mine.length >= a.limit) return null;
-  const entry = { identity: a.identity, prompt: a.prompt };
+  if (!mayBuy(paid, a.drawn, a.talks)) return null;
+  const released = owed(paid, a.talks)
+    && (a.forced || counted(paid, a.drawn).length >= TRIES);
+  const entry = { drawn: a.drawn, era: paid.declared.length,
+    prompt: a.prompt, ...(released ? { released } : {}) };
   paid.pictures.push(entry);
-  delete paid.ready;
+  if (released) paid.taken = (paid.taken ?? 0) + 1;
   paid.save();
   let img;
   try { img = await buy(); } catch (e) {
     if (neverSent(e)) {
       paid.pictures.splice(paid.pictures.indexOf(entry), 1);
+      if (released) paid.taken -= 1;
       paid.save();
     }
     throw e;
@@ -93,6 +119,23 @@ export async function bought(paid, a, buy) {
   entry.file = file;
   paid.save();
   return { ...img, entry };
+}
+
+export const REFUSED_TOO = 'the take a person released was refused too';
+
+/** What a held talk's row adds where a released take was judged and did
+ * not pass. */
+export const refusedToo = (paid) => (paid?.pictures.some((p) => p.released
+  && (p.faults?.length || (p.judged
+    && p.judged.verdict.outcome !== 'pass')))
+  ? ` (${REFUSED_TOO})` : '');
+
+/** The refused picture and the prompt it was made from, for the maker. */
+export function refusedWork(paid, entry) {
+  return { files: [{ name: 'refused.png',
+    bytes: fs.readFileSync(path.join(path.dirname(paid.file), entry.file)) }],
+  text: 'The refused picture is attached (refused.png). It was made from '
+    + `this prompt:\n<<<\n${entry.prompt}\n>>>` };
 }
 
 /** A filed picture's faults that no ruling lifts (none noted: all). */

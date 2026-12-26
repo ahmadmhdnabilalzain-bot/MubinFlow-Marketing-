@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMade } from './picture-record.mjs';
-import { mineOf, print, spentRow } from './paid-pictures.mjs';
+import { fitting, mayBuy, print, REFUSED_TOO, spentRow }
+  from './paid-pictures.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 
-/** The pictures of this concept as it is now, lost ones among them. */
-export const mine = (k) => mineOf(k.paid, k.identity);
+/** The pictures on file that fit the concept as it is drawn now. */
+export const mine = (k) => fitting(k.paid, k.drawn);
 
 /** A filed picture as the round's own, with the record of who made it. */
 export function shown(k, entry) {
@@ -24,7 +25,9 @@ export const spentAt = (c, i, k) => ({ job: i.job, dir: k.dir,
 
 /** Held with no make left to buy: the Account Manager's one row. */
 export function told(c, i, k, reasons) {
-  if (!k.ruled && mine(k).length < k.limit()) return;
+  if (!k.ruled && mayBuy(k.paid, k.drawn, k.talks())) return;
+  if (k.paid.pictures.some((p) => p.released)
+    && !reasons.includes(REFUSED_TOO)) reasons.push(REFUSED_TOO);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,
     why: `the preview of concept ${c.id} is held, no paid picture is left: ${
       reasons.join('; ')}` });
@@ -42,14 +45,23 @@ export function keptBefore(k, detail) {
   return row;
 }
 
-/** What a picture is made from (`identity`: its paid makes count under
- * it) and, with that, all it is judged on (`print`). */
-export function printsOf(c, i, k, guides) {
-  const identity = print(i.order.orderId, c, ENDPOINT, i.model, k.fix,
-    k.labels, k.refs);
+/** What is drawn (`drawn`: a picture on file fits only this), the
+ * client's declared changes, and with them all it is judged on (`print`).
+ * The owner's words asking for a change stay until he says others. */
+export function printsOf(c, i, k, said, guides) {
+  if (k.fix.length && JSON.stringify(k.fix) !== JSON.stringify(k.paid.said)) {
+    k.paid.said = k.fix;
+    k.paid.save();
+  }
+  const words = k.paid.said ?? [];
+  const amended = i.order.amendments ?? [];
+  const drawn = print(said, k.labels, k.refs, words);
   // each run's own record is listed there, and is nothing it judges
   const shared = i.shared.replace(/^Held by the order so far: .*$/m, '');
-  return { identity, print: print(identity, i.system, shared, i.context,
-    i.pf, i.suite, i.limit, i.sector, i.judge, i.order.judgeBy,
-    guides) };
+  return { drawn, fix: words,
+    change: words.length || amended.length
+      ? print(amended, words) : undefined,
+    print: print(drawn, i.order.orderId, c, ENDPOINT, i.model, i.system,
+      shared, i.context, i.pf, i.suite, i.limit, i.sector, i.judge,
+      i.order.judgeBy, guides) };
 }

@@ -45,16 +45,18 @@ function floorRow({ dir, job, concept, orderFile, root }, talk) {
 }
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
-export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
+export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
+  refused: work, note: added }) {
   const store = talksAt(path.join(dir, 'talks.json'));
   const root = `${job}/preview-${concept}`;
   const door = (q) => ask({ ...q, step: 'review' });
   const seats = doorSeats(door, RULING);
   // the writer's own words on being told no further picture is made
-  const lastWords = async (refused) => {
+  const lastWords = async (refused, no) => {
     const { model, system } = await agentSeat(MAKER);
     return door({ channel: 'picture-judge', agent: MAKER, model, system,
-      task: spentAsk(refused) });
+      task: `${spentAsk(refused)}${no ? `\n\n${no.text}` : ''}`,
+      ...(no ? { files: no.files } : {}) });
   };
   const judges = async (task) => {
     const { model, system } = await agentSeat(JUDGE);
@@ -64,7 +66,8 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
   // no picture follows a ruling: the writer says what is made in its
   // place, and the director's own yes on those words meets the ruling
   const act = Object.assign(async (order, t) => {
-    const said = await lastWords(`The ruling, which you follow: ${order}`);
+    const said = await lastWords(`The ruling, which you follow: ${order}`,
+      work?.());
     const words = said.text.trim();
     if (!words || t.turns.some((x) => x.text === words)) {
       return { nothing: true };
@@ -97,7 +100,8 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
     async unended() {
       try {
         await unfinished({ talks: store.talks, save: store.save, dir,
-          order: job, matter: `the preview of concept ${concept}`,
+          order: job,
+          matter: `the preview of concept ${concept}${added?.() ?? ''}`,
           of: (x) => x.id.split('#')[0] === root, rule: seats.rule,
           have: seats.have });
       } catch (e) {
@@ -116,11 +120,12 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
         files: [{ name: 'preview.png', bytes }] };
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
-      // a picture read again after a later one was filed says nothing new
+      // a picture the talk has spoken of, read again, says nothing new
+      // once a later one is filed or the manager has ruled
       const had = store.talks.find((t) => t.id === id);
       const newest = had?.turns.findLast((x) => x.text.startsWith('[v '));
-      if (newest && spokeOf(had, version)
-        && !newest.text.startsWith(versionTag(version))) {
+      if (newest && spokeOf(had, version) && (wasRuled(had)
+        || !newest.text.startsWith(versionTag(version)))) {
         return rulingOf(had);
       }
       const fact = passed ? filedAs(version)
