@@ -15,6 +15,7 @@
 // It alone files and removes a talk's held row: one a talk, its matter the
 // talk's id (what a release reopens). 'none' or 'closed': go on. Held:
 // TalkHeld is thrown, the row in `.held`.
+import { failing } from './talk-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
@@ -86,10 +87,6 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-/** A make that failed waits for the clock, so it has its row. The spend
- * gate's refusal counts none here: its row is its own (make-gate). */
-const failing = (t) => !t.acted && t.broke?.n > 0;
-
 const stays = (t) => (held(t) || failing(t)
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);

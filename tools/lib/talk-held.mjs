@@ -29,6 +29,10 @@ export function reasked(t, at) {
     text, at, reasked: true }] };
 }
 
+/** A make that failed waits for the clock, so it has its row. The spend
+ * gate's refusal counts none here: its row is its own (make-gate). */
+export const failing = (t) => !t.acted && t.broke?.n > 0;
+
 /** A counted try's mark, either kind. */
 export const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
 
