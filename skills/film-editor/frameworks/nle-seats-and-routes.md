@@ -75,11 +75,11 @@ an application you cannot open. Control names per application are in the
   scripting is a Studio feature [S12], so no server route exists.
 - How you get the same result:
   - Cut, trim, retime: the suite.
-  - Grade: the `colourist` (its own pack and the Blender engine's limits).
-  - Fairlight sound: the `sound-designer`.
+  - Grade: your grade pass (the colour-grading pack; Blender's limits).
+  - Fairlight sound: your sound pass (the sound-design pack).
   - Magic mask, object removal, smart reframe, noise reduction: refused by
-    the suite as `not-connected` where they need a model [S19]; the
-    `compositor` takes cut-outs and clean-up; reframing is in
+    the suite as `not-connected` where they need a model [S19]; cut-outs
+    and clean-up go to your composite pass; reframing is in
     [reframing](reframing.md).
   - Scene cut detection on a long source: `edit_look` reports shot
     changes, with the dissolve caveat in [tools](../tools.md).
@@ -108,7 +108,7 @@ an application you cannot open. Control names per application are in the
   reads connected clips, not lanes; roles do not survive unless the
   package says which clip is which role.
 - How you get the same: a role list in the hand-over note (voice, music,
-  effects by clip), because the sound-designer's stems are the audio
+  effects by clip), because the sound pass's stems are the audio
   hand-off, not Final Cut's roles export.
 - Failure: FCPXML round-trips that rename clips; compare clip names and
   source ranges on return.

@@ -13,6 +13,8 @@ import {
 import { questionsFromRead } from './client-questions-read.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message', 'client-question', 'arabic-wording'];
@@ -38,11 +40,11 @@ export function liveAsk(job, service, send) {
       a.step ?? 'ask'}`, role: seat, service }, () => (send ?? claudeAsk)(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });
-    // a manager who rules on a talk is asked at its own model
+    // a manager who rules on a talk is asked at its own model, and
     // the caller's own name of the call goes with it
     return talk({ ...(channel ? { channel } : {}),
       ...(work ? { work } : {}),
-      model: model ?? 'claude-sonnet-5-6', system, task });
+      model: model ?? modelOfAgent(seat), system, task });
   };
 }
 
@@ -171,14 +173,23 @@ async function readBackCmd(file, order, opts, deps) {
   const bad = needJob(opts, deps);
   if (bad.length > 0) return refuse(bad);
   // the talk is on the order file as it goes: a failed run takes it up
-  const r = await readBack(order, { ...withAsk(opts, deps),
-    hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
+  let r;
+  try {
+    // the talk's held rows are on the file: a later write keeps them
+    const now = () => ({ ...order, approvals: deps.read(file).approvals });
+    r = await readBack(order, { ...withAsk(opts, deps), file,
+      hold: (readBackTalk) => deps.write(file, { ...now(), readBackTalk }) });
+  } catch (e) {
+    if (!e.held) throw e;
+    return refuse([e.message]);
+  }
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.readBack.seat }, 'read-back', `read-back-${r.readBack.status}`,
   `${r.readBack.seat} restated the signed brief: ${r.readBack.status}`
   + ` (${r.readBack.diff.length} fact(s) differ)`);
-  deps.write(file, r.order);
+  deps.write(file, { ...r.order,
+    approvals: deps.read(file).approvals });
   say(`READ-BACK ${r.readBack.status}: ${r.readBack.diff.length} fact(s) `
     + `differ, ${r.readBack.faults.length} fault(s)`);
   if (r.readBack.status === 'held') process.exitCode = 1;

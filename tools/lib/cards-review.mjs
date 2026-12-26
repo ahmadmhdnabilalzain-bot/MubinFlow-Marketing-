@@ -93,9 +93,17 @@ export async function lastRead(order, ranked, d, rec) {
   return [...passed, ...rest];
 }
 
+/** How many ranked cards are out while their talk still waits. */
+const waitingOut = (before, now, talks, job) => before.filter((x) =>
+  !now.some((n) => n.card.id === x.card.id) && talks?.some((t) =>
+    t.id === `${job}/card-${x.card.id}` && t.state !== 'confirmed')).length;
+
 /** The ranked cards as they may be pictured, best first. */
 export async function reviewRanked(order, ranked, sheet, d, rec) {
   const scoredAgain = await rescored(order, ranked, sheet, d, rec);
+  // a card out on a talk that waits: no card is read in its place
+  const held = waitingOut(ranked, scoredAgain, rec.talks, d.job);
+  if (held) return lastRead(order, scoredAgain.slice(0, SHOW - held), d, rec);
   const final = await lastRead(order, scoredAgain, d, rec);
   const now = new Set(final.slice(0, SHOW).map((x) => x.card.id));
   const before = ranked.slice(0, SHOW).map((x) => x.card.id);

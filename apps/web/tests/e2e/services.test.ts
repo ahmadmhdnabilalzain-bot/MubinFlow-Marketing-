@@ -1,4 +1,4 @@
-// The five services in the app (LEDGER 4rw, 4rk): the chat page for
+// The five services in the app (LEDGER 5di, 4rk): the chat page for
 // each, the links between them, a start for the order of that service,
 // and a service that is not launched says so plainly.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -42,13 +42,16 @@ describe("the chat page for each service", () => {
       expect(p.url()).toContain("e=");
       await ctx.close();
     }, 150_000);
-  it("says a service that is not launched is not open yet", async () => {
+  it("opens no chat for a service we do not sell", async () => {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await signInAs(p, app.url, "owner");
     await p.goto(`${app.url}/client/chat?service=photography`);
-    await p.waitForSelector('[data-testid="service-soon"]',
+    // the page falls back to the website chat; nothing files the asked one
+    await p.waitForSelector('[data-testid="service-links"]',
       { timeout: 90_000 });
+    expect(await p.locator('input[value="photography"]').count()).toBe(0);
+    expect(await p.locator('a[href*="photography"]').count()).toBe(0);
     await ctx.close();
   }, 120_000);
   it("offers the five at the checkout, the chosen one checked",

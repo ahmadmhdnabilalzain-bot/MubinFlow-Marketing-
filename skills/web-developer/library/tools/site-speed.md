@@ -4,7 +4,7 @@ Verified: 2026-12-15 against the contract and the tool host.
 
 Use it for the lab and, where the service has them, the field figures
 of one page of the client's own live site, for one view. The web
-developer and the SEO and CRO specialists may call it.
+developer and the SEO and Conversion Specialists may call it.
 
 ## The ask
 

@@ -59,8 +59,10 @@ names Resolve 21.
 
 What I do: the agency holds no Studio seat (owner ruling), and I never write
 that I used it. The suite does not run a magic mask; it refuses it as
-`not-connected`. So I split the job. The grade goes to the Colourist, within the
-limits of the house engine; the skin cut-out and any mask go to the Compositor.
+`not-connected`. So I split the job. The grade goes to the grade pass, within
+the
+limits of the house engine; the skin cut-out and any mask go to the compositing
+pass.
 If the Director still wants a Studio mask, a person with a Studio seat outside
 the agency does it; I check the edition first, write the brief and the lock
 list, and take the return against the lock. Paying for a seat or a freelancer is
@@ -85,7 +87,7 @@ What travels:
 - a reference render with burned timecode (draft, never delivered) and stills at
   every join;
 - the Arabic and English caption files and the fonts, with licences;
-- the Sound Designer's stems (voice, music, effects) at 360 frames, plus a role
+- the sound pass's stems (voice, music, effects) at 360 frames, plus a role
   list by clip, because Final Cut roles do not survive the file;
 - the brief: one goal, numbered changes, what stays locked, deadline in Gulf
   time, return as a new file and a render, never an overwrite, and one owner for
@@ -127,7 +129,8 @@ film's rate plus the project folder.
 
 Who does what: I do the probe, the spec and the take-in. A person with an After
 Effects seat builds the reveal; engaging them is the Creative Director's and the
-account side's (terms). The Compositor takes cut-outs and clean-up. The Arabic
+account side's (terms). The compositing pass takes cut-outs and clean-up. The
+Arabic
 Editor confirms any Arabic.
 
 Taking it back: frame count equals the slot, the alpha edge is clean on a light

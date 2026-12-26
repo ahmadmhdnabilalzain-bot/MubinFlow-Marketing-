@@ -4,7 +4,8 @@
 // the exact list of what will be delivered. Each returns the new value
 // and why the turn is refused, if it is.
 import {
-  MARKETING_HANDLE_PLATFORMS, type MarketingBenchmark,
+  MARKETING_HANDLE_PLATFORMS, marketingLogoOwnList,
+  marketingLogoStampWaits, marketingLogoUnstamped, type MarketingBenchmark,
   type MarketingDeliverables, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -53,10 +54,10 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
     if (like === "") problems.push("say what the client likes about "
       + "each reference");
     else if (b.handle !== undefined) {
-      const h = marketingChatClean(b.handle, 80).toLowerCase();
+      const h = marketingChatClean(b.handle).toLowerCase();
       const plat = MARKETING_HANDLE_PLATFORMS.find((p) => p === b.platform);
       if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
-        `"${h.slice(0, 60)}" is not a handle the client typed`);
+        `"${h}" is not a handle the client typed`);
       else if (!plat) problems.push(`${h}: the platform is one of ${
         MARKETING_HANDLE_PLATFORMS.join(", ")}`);
       else if (!seen.has(h)) {
@@ -64,7 +65,7 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       }
     } else {
       const url = marketingChatAddress(b.url ?? "");
-      if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
+      if (!url) problems.push(`"${String(b.url)}" is not a `
         + "web address; an account handle goes in `handle` with its "
         + "platform and is never made into a web address");
       else if (!typedAsAddress(typed, bare(url))) problems.push(`${url} is not `
@@ -73,7 +74,6 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       else if (!seen.has(url)) { seen.add(url); value.push({ url, like }); }
     }
   }
-  if (value.length > 5) problems.push("at most 5 references");
   const same = JSON.stringify(value) === JSON.stringify(st.benchmarks);
   return { value, changed: !same, problems };
 }
@@ -87,7 +87,7 @@ Result<string | undefined> {
   }
   const ids = marketingIntakeSet(st.service).guardrails.directions
     .map((d) => d.id);
-  const pick = marketingChatClean(t.directionPick, 40);
+  const pick = marketingChatClean(t.directionPick);
   const problems = !spoke ? ["no direction is recorded before the "
     + "client speaks"] : ids.includes(pick) ? []
     : [`directionPick is one of: ${ids.join(", ")}`];
@@ -133,7 +133,12 @@ Result<MarketingDeliverables | undefined> {
     return { value: st.deliverables, changed: false, problems };
   }
   const sha256 = marketingDeliverablesHash(list);
-  if (st.deliverables?.sha256 === sha256) {
+  const was = st.deliverables && marketingLogoOwnList(st.deliverables.list);
+  // a stamp that waits was taken out of the stored list
+  const now = marketingLogoStampWaits(st.deliverables?.list ?? [])
+    ? marketingLogoUnstamped(list) : list;
+  if (was && marketingDeliverablesHash(was)
+    === marketingDeliverablesHash(now)) {
     return { value: st.deliverables, changed: false, problems: [] };
   }
   return { value: { list, sha256 }, changed: true, problems: [] };
@@ -148,7 +153,9 @@ export function marketingScopeMissing(say: string,
   d: MarketingDeliverables | undefined): string[] {
   if (d === undefined) return ["(no list set)"];
   const flat = ` ${squash(say)} `;
-  return d.list.filter((l) => !flat.includes(` ${squash(l)} `));
+  // the lines code wrote are shown by code, not asked of the agent
+  return marketingLogoOwnList(d.list)
+    .filter((l) => !flat.includes(` ${squash(l)} `));
 }
 
 /** Whether what the agent says shows every line of the list. */

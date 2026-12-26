@@ -2,7 +2,7 @@
 // accents fall, what the bed is (tempo, bars, length), how voice and
 // bed are balanced, the loudness, and the craft lines the plan used.
 // Every cue, number and fault names the line of the sound craft files
-// it comes from (skills/sound-designer: SFX, KIT, MUS, MIX, LUD, PRM),
+// it comes from (skills/sound-design: SFX, KIT, MUS, MIX, LUD, PRM),
 // so a reviewer can open the rule. Free: no call, no spend; the only
 // file read is the craft files, to prove every cited id is a real line.
 import { FPS } from './social-genfilm-rules.mjs';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
-const PACK = 'skills/sound-designer/';
+const PACK = 'skills/sound-design/';
 export const CRAFT_FILES = ['sfx-whooshes-risers-impacts',
   'foley-and-spot-kits-uae', 'music-bed-and-cut-to-beat',
   'ad-mix-recipes-and-ducking', 'platform-loudness-and-sound-off',

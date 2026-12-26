@@ -22,7 +22,7 @@ flags.
 - Piece code, kind (symbol, letter, wordmark, emblem, abstract),
   sector, languages (Latin, Arabic or both), scorer role, date.
 - The scorer did not make it and read the maker's notes after scoring.
-- Seen: the sizes and views of the logo designer's
+- Seen: the sizes and views of the Brand Identity Designer's
   [size test sheet][sts], and large.
 
 ## The sheet

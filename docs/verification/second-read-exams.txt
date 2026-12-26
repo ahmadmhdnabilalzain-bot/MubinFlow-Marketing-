@@ -9,7 +9,7 @@ no files drawn.
 Read whole (173 of 173 found):
 - evals/film-editor: 27
 - evals/ffmpeg: 7
-- evals/sound-designer: 13
+- evals/sound-design: 13
 - evals/video-editing: 7 (no old line found)
 - evals/creative-director 5, evals/uae-market 1
 - evals/design-foundations: 9 (no old line found)
@@ -34,7 +34,7 @@ Old answers found, by kind, worst first:
 5. Price or terms end card timed without the longer reading sum.
 6. End card under 2 s (1.5 s, and one of 18 frames).
 7. People recruited or paid to test a page (CRO keys).
-8. Speech planned at 2.6 words a second (sound-designer ad-fit.mjs,
+8. Speech planned at 2.6 words a second (sound-design ad-fit.mjs,
    default now 2.5; its test passes 2 of 2).
 9. Music less than 12 dB under voice.
 10. A price quoted or adjusted by an agent in a film-editor answer.
@@ -58,7 +58,7 @@ Not reached or not mended:
 - Exam files of lanes whose record says nothing about exams were not in
   scope and were not read.
 - Left for the lead to judge: DAW hand-offs to "a person" in
-  sound-designer frameworks; native-listener-test.md says no model
+  sound-design frameworks; native-listener-test.md says no model
   listens to Arabic speech; film-editor caption and title reading times
   can be read two ways; qf-questions cites an old file name
   (playbooks/prompts-before-quote.md); creative-director meeting and

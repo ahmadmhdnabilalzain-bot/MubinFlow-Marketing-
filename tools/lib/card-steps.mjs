@@ -9,6 +9,9 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { carryTalks, fileCardRows, heldAsFiled, reworkAgain,
+  talkReply, talkWaits }
+  from './card-talk-step.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
@@ -36,9 +39,9 @@ export const isCardStep = (order, step) => onCardPath(order)
 
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
-  // a dropped card's answer is prose, kept like any read one
-  if (q.channel === 'cards-drop') return Boolean(text?.trim());
   try {
+    const talk = talkReply(q, text);
+    if (talk !== undefined) return talk;
     if (isRuleSystem(q.system)) {
       const got = jsonOf(text, 'the rule read');
       return Boolean(got.findings ?? got.drafts);
@@ -71,14 +74,19 @@ function filed(file) {
 async function cardsStep({ file, deps, jobNumber }) {
   const order = readOrder(file);
   const dir = path.join(docsDir(file), 'journal', 'cards');
-  const asked = askedAfresh(filed(file));
-  const rec = await runCards(order, { models: deps.models,
-    job: jobNumber, jobsRoot: deps.jobsRoot,
+  const before = filed(file);
+  const waits = heldAsFiled(file, before, jobNumber);
+  if (waits) return fail('failed', waits);
+  const asked = reworkAgain(askedAfresh(before), before, file, jobNumber);
+  const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
-      call), deps.models, asked) });
+      call), deps.models, asked) };
+  const rec = await carryTalks(await runCards(order, d), before, file, d);
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
+    ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
+  await fileCardRows(file, rec, d);
   if (rec.status !== 'ready') {
     return fail('failed', `concept-cards held: ${rec.reasons
       .join(' | ')}`);

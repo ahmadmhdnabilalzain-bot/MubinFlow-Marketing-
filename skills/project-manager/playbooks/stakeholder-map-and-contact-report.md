@@ -36,7 +36,7 @@ Columns, with how to fill each:
 - **Influence and attitude:** champion, neutral, sceptic; high,
   medium, low [judgment]. Keep it factual: observed behaviour, not
   opinion. This sheet is internal and never shown to the client.
-- **Shadow influencers:** the spouse, adviser or partner who sees the
+- **Hidden advisers:** the spouse, adviser or partner who sees the
   work before it is final: ask the Account Manager to ask the daily contact.
 
 Refresh at every contact change, before each steering meeting, and at

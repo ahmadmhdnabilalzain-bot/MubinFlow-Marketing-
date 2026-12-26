@@ -1,12 +1,12 @@
 # Line audit unit 53: faults
 
-- `evals/crm-email-specialist/rubric.md` head, S11: scored planning client
+- `evals/crm-email/rubric.md` head, S11: scored planning client
   sends with no 4uf note, and "a person's release"; noted, client sends.
-- `evals/crm-email-specialist/rubric.md` S13, S15: WhatsApp service price
+- `evals/crm-email/rubric.md` S13, S15: WhatsApp service price
   "unresolved"; now AED 0.0576 after 1,000 free a month (settled).
-- `evals/crm-email-specialist/rubric.md` S22: "no AED rate in the answer";
+- `evals/crm-email/rubric.md` S22: "no AED rate in the answer";
   now no remembered rate (a dated rate is given).
-- `evals/crm-email-specialist/scenarios-bar.md` head: "numbering continues"
+- `evals/crm-email/scenarios-bar.md` head: "numbering continues"
   but 19 to 26 repeat numbers in `scenarios.md`; now said so.
 - `evals/cro-specialist/m14-questions.md` M14-Q5: `wait_for_update` keyed as
   confirmed; the pack marks it unverified on the re-read page.
@@ -76,7 +76,7 @@
 - `evals/graphic-designer/questions.md` Q2 and Q20: tests on a person
   ("someone outside the project", "five people"); the agency runs model
   viewers and recruits no real people.
-- evals/crm-email-specialist/rubric.md
+- evals/crm-email/rubric.md
   Line: pass mark. Said: mean of at least 2.5.
   Now: 2.7. Why: 4uc, 90 of 100 everywhere.
 - evals/cro-specialist/rubric-cu.md

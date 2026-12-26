@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"cf6e4fab5d",
+   "hash":"h4a52feaeca",
    "tags":[
    "reading","testing","queries","arabic","sentiment","posts","tool",
    "listening"
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "arabic-news-monitoring.md",
-   "hash":"9dc1637fbc",
+   "hash":"h9dc1637fbc",
    "tags":[
    "arabic","outlets","news","alert","feed","names","language","check"
   ],"sections":[
@@ -32,7 +32,7 @@
   ]},
   {"file":
    "arabic-query-variants.md",
-   "hash":"2b71d24096",
+   "hash":"h2b71d24096",
    "tags":[
    "word","arabic","name","posts","سحاب","form","letters","tool"
   ],"sections":[
@@ -49,7 +49,7 @@
   ]},
   {"file":
    "arabic-sentiment-research.md",
-   "hash":"423df4bcf4",
+   "hash":"h423df4bcf4",
    "tags":[
    "arabic","model","labels","test","datasets","dialect","sarcasm","task"
   ],"sections":[
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "crisis-thresholds.md",
-   "hash":"18d6939329",
+   "hash":"hcb81136cc4",
    "tags":[
    "alerts","hour","posts","level","read","client","signals","account"
   ],"sections":[
@@ -77,7 +77,7 @@
   ]},
   {"file":
    "labelling-guide.md",
-   "hash":"fc497f2cfd",
+   "hash":"hfc497f2cfd",
    "tags":[
    "posts","label","neutral","readers","rules","الله","class","flags"
   ],"sections":[
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "platform-access.md",
-   "hash":"cc7c524914",
+   "hash":"hcc7c524914",
    "tags":[
    "read","search","vendor","page","arabic","list","sentiment","tool"
   ],"sections":[
@@ -105,7 +105,7 @@
   ]},
   {"file":
    "privacy-and-terms.md",
-   "hash":"a7080496c3",
+   "hash":"hc14185fb69",
    "tags":[
    "data","post","collecting","private","account","client","public",
    "name"
@@ -118,7 +118,7 @@
   ]},
   {"file":
    "query-basics.md",
-   "hash":"75a5caf8a1",
+   "hash":"h75a5caf8a1",
    "tags":[
    "query","names","words","read","arabic","post","rimal","test"
   ],"sections":[
@@ -132,7 +132,7 @@
   ]},
   {"file":
    "query-testing.md",
-   "hash":"6b1e1b001c",
+   "hash":"h6b1e1b001c",
    "tags":[
    "hits","query","posts","precision","recall","percent","testing",
    "returns"
@@ -150,7 +150,7 @@
   ]},
   {"file":
    "reading-results.md",
-   "hash":"f4e0beafe2",
+   "hash":"h6713a6c880",
    "tags":[
    "share","clusters","posts","reading","test","tool","topic","voice"
   ],"sections":[
@@ -164,7 +164,7 @@
   ]},
   {"file":
    "record-sheet.md",
-   "hash":"aee7b67c64",
+   "hash":"haee7b67c64",
    "tags":[
    "test","post","reader","sheet","weekly","class","client","version"
   ],"sections":[
@@ -179,7 +179,7 @@
   ]},
   {"file":
    "sentiment-pass-line.md",
-   "hash":"27a8330978",
+   "hash":"h27a8330978",
    "tags":[
    "posts","accuracy","negative","tool","read","class","recall","fail"
   ],"sections":[
@@ -194,7 +194,7 @@
   ]},
   {"file":
    "sentiment-test-design.md",
-   "hash":"ec3e24e7bc",
+   "hash":"hec3e24e7bc",
    "tags":[
    "posts","test","tool","gulf","model","arabic","percent","sentiment"
   ],"sections":[
@@ -209,7 +209,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"f0ad94962a",
+   "hash":"hf0ad94962a",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "arabic"
@@ -260,7 +260,7 @@
   ]},
   {"file":
    "tool-limits.md",
-   "hash":"e430b12343",
+   "hash":"he430b12343",
    "tags":[
    "tool","read","failed","test","posts","platform","sentiment","client"
   ],"sections":[
@@ -276,7 +276,7 @@
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
-   "hash":"c7cbdacb41",
+   "hash":"h3d8267e289",
    "tags":[
    "reviews","read","items","arabic","counting","client","line","report"
   ],"sections":[
@@ -285,14 +285,14 @@
    [23,2,"Step 1: set the sample"],
    [44,2,"Step 2: extract from each item"],
    [63,2,"Step 3: cluster and rate"],
-   [83,2,"Bias to name in every report"],
-   [95,2,"Use the words, not the phrasing"],
-   [109,2,"Report format"],
-   [117,2,"Failure modes"]
+   [82,2,"Bias to name in every report"],
+   [94,2,"Use the words, not the phrasing"],
+   [108,2,"Report format"],
+   [116,2,"Failure modes"]
   ]},
   {"file":
    "worked-example.md",
-   "hash":"a4f524e95e",
+   "hash":"h2f75da6c72",
    "tags":[
    "read","posts","clinic","share","سحاب","first","english","query"
   ],"sections":[

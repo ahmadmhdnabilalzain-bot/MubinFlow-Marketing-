@@ -17,7 +17,7 @@ technology sites in the teardown (`docs/benchmarks/web-award-sites/tech.md`).
 or home page that explains and converts.
 **Inputs**: the one-line promise, a real product screen or recording,
 three proofs, pricing or the demo action, copy in the chosen languages.
-**Output**: the page in the `landing-page-build`, the QA report, the
+**Output**: the page in the `website-build`, the QA report, the
 tracking plan.
 
 ## Steps

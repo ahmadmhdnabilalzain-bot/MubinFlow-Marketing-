@@ -40,7 +40,7 @@ globalThis.fetch = async () => {
 const pay = async (road, planId, prompt) => {
   const before = sent;
   const ctx = { job: set.job, step: road.split(' ')[0],
-    role: 'media-generation', service: 'social-content', root, planId,
+    role: 'generation-specialist', service: 'social-content', root, planId,
     actions: ['picture-product'], checklist: guidelinesOf().files };
   try {
     await withUsage(ctx, () => gatedFetch(
@@ -58,6 +58,7 @@ for (const [id, made] of Object.entries(filed.prompts)) {
   await pay(`${id} as filed`, made.record.writerCallId, made.prompt);
 }
 const got = await rereadSet({ maker: set.maker, jobs, records: filed,
+  kept: path.join(dir, 'rule-reads'), rows: dir, job: set.job,
   brand: text(set.brand), services: set.services,
   ask: standInAsk({ job: set.job, root }, () => ({})) });
 console.log(`reread: ${Object.keys(got.prompts).length} passed, ${

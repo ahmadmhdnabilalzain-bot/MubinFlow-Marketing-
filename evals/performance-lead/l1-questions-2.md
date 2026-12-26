@@ -10,15 +10,6 @@ target CPA from the sold rate times margin per sale times the share of margin
 accepted, not from the form rate.
 File: `library/l1/bidding.md`
 
-### L1-Q18 (expert)
-Why can an automated programmatic bid miss a preferred deal at AED 15 when the
-calculated bid is AED 11?
-
-Expected answer: The strategy will not bid above its calculated price; turning
-on prioritise deals over open auction lets it bid up to the fixed price. Use it
-only for a planned reach buy.
-File: `library/l1/programmatic.md`
-
 ### L1-Q19 (expert)
 What is the risk of using viewability bidding and a viewability target
 together?
@@ -54,12 +45,12 @@ share and lift where budget justifies.
 File: `library/l1/pmax.md`
 
 ### L1-Q23 (expert)
-The Microsoft and Apple pages did not load. What do you teach instead and what
-do you not do?
+The Snapchat help page did not load. What do you teach instead and what do
+you not do?
 
-Expected answer: The method [judgment]: import and re-check settings; Apple for
-app installs by keyword intent and brand split; get volumes and UAE
-availability on the day and never quote them.
+Expected answer: The method [judgment]: verify the pixel and conversions
+API, start automatic, get budgets and objectives from the account on the day
+and never quote them.
 File: `library/l1/short-video-and-b2b-platforms.md`
 
 ### L1-Q24 (expert)
@@ -121,13 +112,6 @@ Expected answer: Vendor verification plus tight exclusion lists; platform
 filters are not enough for a regulated brand; the vendor needs the owner.
 File: `library/l1/verification.md`
 
-### L1-Q31 (selection)
-Small shop, AED 3,000 a month, asks for programmatic. Answer and why not a DSP?
-
-Expected answer: No programmatic; deal floors are not met and fees eat the
-budget; use Meta and Search.
-File: `library/l1/programmatic.md`
-
 ### L1-Q32 (selection)
 A suspension notice names an unpaid balance. Appeal or pay, and why not the
 policy route?
@@ -135,3 +119,11 @@ policy route?
 Expected answer: Pay or verify first; a billing class is not answered by a
 policy explanation; the appeal comes after.
 File: `library/l1/account-recovery.md`
+
+### L1-Q33 (selection)
+A new client has no payment history with the platform. Prepay, a credit
+line or a card, and why?
+
+Expected answer: Prepay in two-week tranches; a credit line does not fit,
+and a card works only if its limit is high enough (heading: Choosing).
+File: `library/l1/billing.md`

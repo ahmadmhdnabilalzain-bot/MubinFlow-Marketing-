@@ -22,7 +22,7 @@ describe("the intake watcher", () => {
   it("is given the talk, the reply and what we sell", async () => {
     const seen: string[] = [];
     const stats = newStats();
-    const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
+    const read = runnerIntakeWatch({ root: ".", limits: LIMITS,
       session: session({ ok: false, lost: false, reason: "asked again",
   words: "I have read it and this is my finding." },
         seen) }, stats);
@@ -36,7 +36,7 @@ describe("the intake watcher", () => {
 
   it("stops a rewritten reply only for harm", async () => {
     const seen: string[] = [];
-    const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
+    const read = runnerIntakeWatch({ root: ".", limits: LIMITS,
       session: session({ ok: true, lost: false, reason: "",
   words: "I have read it and this is my finding." }, seen) },
     newStats());
@@ -46,7 +46,7 @@ describe("the intake watcher", () => {
   });
 
   it("fails loudly when the watcher gives no answer", async () => {
-    const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
+    const read = runnerIntakeWatch({ root: ".", limits: LIMITS,
       session: session(undefined, []) }, newStats());
     await expect(read(INPUT)).rejects.toThrow("no reading");
   });

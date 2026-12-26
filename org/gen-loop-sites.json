@@ -72,13 +72,6 @@
   },
   {
    "files": [
-    "tools/profile-pictures.mjs"
-   ],
-   "kind": "picture",
-   "why": "profile pictures"
-  },
-  {
-   "files": [
     "tools/lib/logo-ports-order.mjs"
    ],
    "kind": "logo",

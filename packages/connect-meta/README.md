@@ -234,10 +234,9 @@ Meta's default holds, as the page says. The shape of `results` and
 `cost_per_result` is not on the pages read, so they pass on as data.
 
 **Refused.** `createAudience`: the `saved_audiences` page says creating
-is not possible there and its node page was not found; a customer list
-needs the client's consent record, which this unit does not hold, so
-what it would take is that record checked, then the hashed upload and
-Meta's terms (not read). `raiseTotal`, `readInvoices`: not offered.
+is not possible there and its node page was not found; we build no
+audience from a customer list. `raiseTotal`, `readInvoices`: not
+offered.
 
 **Permissions for the owner's steps.** `ads_management` (and `ads_read`)
 on the user token; standard access for the owner's own ad account,

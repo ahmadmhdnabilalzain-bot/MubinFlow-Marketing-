@@ -13,11 +13,11 @@ const OWN =
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
 const MD = ['skills', 'managing-director'];
-const CA = ['skills', 'costing-analyst'];
+const CA = ['skills', 'costing'];
 
 const MD_METHODS = ['contract-terms', 'ip-and-ai-output-rights',
   'data-and-confidentiality', 'liability-and-insurance',
-  'collections-and-disputes', 'negotiation', 'procurement-and-spec-work',
+  'collections-and-disputes', 'procurement-and-spec-work',
   'value-pricing-and-rises'].map((f) => [...MD, 'frameworks', `${f}.md`]);
 const CA_METHODS = ['price-research', 'discount-ladder', 'cost-to-serve',
   'vendor-benchmarking', 'price-rises']
@@ -26,7 +26,6 @@ const MD_ALL = [...MD_METHODS,
   [...MD, 'frameworks', 'client-ai-policy-template.md'],
   [...MD, 'checklists', 'msa-review.md'],
   [...MD, 'playbooks', 'contract-negotiation.md'],
-  [...MD, 'examples', 'msa-negotiation-case.md'],
   [...MD, 'g3-index.md']];
 const CA_ALL = [...CA_METHODS,
   [...CA, 'playbooks', 'run-a-price-study.md'],
@@ -40,7 +39,7 @@ test('1 method files: rule, depart, trap and a Choosing part', () => {
     assert.ok(/Misfit/.test(t), `${f.at(-1)} lacks a misfit`);
     assert.ok(/[Tt]rap/.test(t), `${f.at(-1)} lacks a trap`);
   }
-  for (const f of [...MD_METHODS.slice(0, 7), ...CA_METHODS.slice(0, 3)]) {
+  for (const f of [...MD_METHODS.slice(0, 6), ...CA_METHODS.slice(0, 3)]) {
     const t = rd(...f);
     assert.ok(/Rule/.test(t), `${f.at(-1)} lacks a rule`);
     assert.ok(/depart/i.test(t), `${f.at(-1)} lacks when to depart`);
@@ -84,8 +83,7 @@ test('5 playbooks have a quality gate and fictional UAE examples', () => {
       assert.ok(t.includes(w), `${f.at(-1)} lacks ${w}`);
     }
   }
-  for (const f of [[...MD, 'examples', 'msa-negotiation-case.md'],
-    [...CA, 'examples', 'price-study-gulf-clinic.md']]) {
+  for (const f of [[...CA, 'examples', 'price-study-gulf-clinic.md']]) {
     assert.ok(rd(...f).includes('fictional'), f.at(-1));
   }
 });
@@ -94,7 +92,7 @@ test('6 the script and its test run and pass', () => {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;
   const out = execFileSync('node', ['--test',
-    'skills/costing-analyst/scripts/price-research.test.mjs'],
+    'skills/costing/scripts/price-research.test.mjs'],
   { cwd: ROOT, encoding: 'utf8', env });
   assert.ok(/# fail 0/.test(out));
   const n = [...rd(...CA, 'scripts', 'price-research.test.mjs')
@@ -104,7 +102,7 @@ test('6 the script and its test run and pass', () => {
 
 test('7 at least 30 questions, a third expert, six selection', () => {
   const files = [['evals', 'managing-director', 'g3-questions.md'],
-    ['evals', 'costing-analyst', 'g3-questions.md']];
+    ['evals', 'costing', 'g3-questions.md']];
   let total = 0, expert = 0, selection = 0;
   for (const f of files) {
     const t = rd(...f);
@@ -147,13 +145,13 @@ test('9 index files link every file of the unit', () => {
 
 test('10 craft maps mark the filled topics held with their file', () => {
   const md = rd('docs', 'assessment', 'craft-map', 'managing-director.md');
-  for (const w of ['HELD: Negotiation craft',
-    'HELD: Master services agreement structure',
+  // cut (5di): 'HELD: Negotiation craft'
+  for (const w of ['HELD: Master services agreement structure',
     'HELD: Liability caps, indemnity and insurance',
     'HELD: Dispute resolution, arbitration and mediation']) {
     assert.ok(md.includes(w), w);
   }
-  const ca = rd('docs', 'assessment', 'craft-map', 'costing-analyst.md');
+  const ca = rd('docs', 'assessment', 'craft-map', 'costing.md');
   for (const w of ['HELD: Price research', 'HELD: Discount design',
     'HELD: Customer profitability']) assert.ok(ca.includes(w), w);
 });

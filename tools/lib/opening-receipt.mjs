@@ -9,7 +9,8 @@ import { dirOf } from './make-util.mjs';
 import { orderContext } from './order-context.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
-import { cleared, newWords } from './talk-maker.mjs';
+import { cleared } from './talk-maker.mjs';
+import { rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
@@ -73,12 +74,13 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
         event: 'opener', answer: material, save,
+        material: () => material,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
         again: answer,
-        act: newWords(talks, id, material, (task) => say(DIRECTOR, 'answer',
-          `${ANSWER}\n\n${data('the material', material)}\n\n${task}`),
-        (task) => say(BUILDER, 'confirm', task), save),
+        act: rework({ record: material, save,
+          write: (task) => say(DIRECTOR, 'rework', task),
+          check: (task) => say(BUILDER, 'confirm', task) }),
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
     cleared(talk);

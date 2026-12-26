@@ -9,6 +9,6 @@ payment, covers it; other services keep the win plan. File:
 
 ### Q2
 Who reviews `agency-recommendation`? The strategist, as its only
-reviewer, after `cost-model` is signed; the operations-manager is
+reviewer, after the cost sheet is signed; the operations-manager is
 consulted. File:
 `checklists/review-recommendation.md`.

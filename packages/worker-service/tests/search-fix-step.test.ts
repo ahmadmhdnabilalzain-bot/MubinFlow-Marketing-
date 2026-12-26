@@ -32,6 +32,8 @@ async function lane(connected = true) {
     return x.ok ? { ...x, left: [] } : x;
   } };
   const p: SearchPorts = {
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => s === "audit-onpage" ? FOUND : [],
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),

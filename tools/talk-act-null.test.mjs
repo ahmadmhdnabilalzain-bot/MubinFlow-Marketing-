@@ -26,6 +26,9 @@ const SETS = {
     /await giveUp\(records, row, ask\);\s*return null;/],
   // no run is left: the ruled document is held
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(done\)\) why/],
+  // a fault goes only on a ruling that stands: against it, it stays open
+  'lib/contact-talk.mjs': ['lib/contact-talk.mjs',
+    /!unsettled\(t\) && t\.stands === true/],
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework
  * has its ruled talk held, never filed as acted, and stops on the line:

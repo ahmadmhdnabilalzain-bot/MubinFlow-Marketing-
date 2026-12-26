@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Use it when the client will put words next to the mark and nobody owns
 them: a strapline, a sign-off, button text, a caption style, a name
-used in a sentence. This file holds the part a logo designer must hand
+used in a sentence. This file holds the part a Brand Identity Designer must hand
 over, a one-page voice card. A full voice and messaging system belongs
 to the creative director (brand voice playbook) and the copywriter
 packs; this file says where our card stops and theirs begins.

@@ -63,9 +63,8 @@ holiday week falls inside.
 Depart from points when work is repetitive and uniform (30 posts of
 the same shape): count items, no points.
 
-Trap: converting points to hours for a client quote. Points
-describe relative size; a quote needs the fee model
-([tender costing](../../playbooks/tender-costing.md)).
+Trap: converting points to hours for a client quote. Points describe relative
+size; a quote needs the fee model.
 
 ## The sprint goal
 

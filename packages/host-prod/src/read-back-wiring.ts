@@ -16,9 +16,29 @@ type Bar = { withSectorBar: <T>(read: () => Intake | null,
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 /** Each client's asking is metered and capped on its own. */
 export const readBackJob = (client: string) => ({
-  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD",
-  // writer and account manager open the same pool: the door asks for it
-  service: "website" });
+  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD" });
+
+const WRITE = "Restate this client's order on one short page, in plain "
+  + "words, in English and Modern Standard Arabic. Use only what is "
+  + 'given. Answer with JSON only: {"en":"","ar":""}';
+const CHECK = "Check the page against the order it restates. Answer OK "
+  + "when nothing is added, missing or wrong, else say what is.";
+
+type Door = { servicesOf: (raw: unknown) => string[] };
+/** The service the paid order is for, as the pool names it: it books the
+ * cost and picks what the reader is shown, so it is never guessed. An
+ * order with none, or one the pool does not know, is refused. */
+async function serviceOf(facts: unknown): Promise<string> {
+  const d = await import(pathToFileURL(path.join(REPO,
+    "tools/lib/model-door.mjs")).href) as Door;
+  const order = (facts as { order?: { service?: string } } | null)?.order;
+  return d.servicesOf(order?.service)[0]!;
+}
+
+const json = (t: string) => {
+  const m = /\{[\s\S]*\}/.exec(t);
+  return m ? JSON.parse(m[0]) as { en?: unknown; ar?: unknown } : {};
+};
 
 export async function hostReadBack(env: Env): Promise<ReadBack> {
   const c = await import(pathToFileURL(path.join(REPO,
@@ -29,8 +49,9 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   const held = () => c.loopConfig().reviewHold?.held !== false;
   const dir = env["MARKETING_ORDERS_DIR"];
   const seatOf = (client: string): Seat => async (a) => {
-    const read = await readerOf(env,
-      { ...readBackJob(client), channel: "read-back" });
+    // order files are website orders
+    const read = await readerOf(env, { ...readBackJob(client),
+      channel: "read-back", service: "website" });
     if (!read) throw new Error("no read-back seat: MF_JOBS_ROOT");
     // asked of an order file only: the door has that order in hand
     const file = path.join(dir!, client, "order.json");
@@ -41,12 +62,8 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     seat: (c) => held() ? null : seatOf(c) } } : {}),
   page: async (o) => {
     if (held()) return null;
-    const service = (o.facts as { order?: { service?: string } } | null)
-      ?.order?.service;
-    if (!service) {
-      throw new Error("read-back page: the order names no service");
-    }
-    const job = { ...readBackJob(o.client), service };
+    const job = { ...readBackJob(o.client),
+      service: await serviceOf(o.facts) };
     const write = await askOf(env, job);
     const check = await readerOf(env, { ...job, channel: "read-back" });
     if (!write || !check) return null;

@@ -7,7 +7,7 @@ export const UPLOAD_LIMIT = 100 * MB;
 export const FORM_LIMIT = MB;
 
 /** The pages whose forms send files. */
-const FILES = /^\/(client\/setup|client\/chat|join\/[^/]+)\/?$/;
+const FILES = /^\/(client\/setup|client\/chat)\/?$/;
 
 /** Why a request's body is refused, or null. */
 export function bodyRefused(method: string, pathname: string,

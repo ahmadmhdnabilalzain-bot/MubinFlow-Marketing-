@@ -59,10 +59,7 @@ each file by form: `logo-primary.svg`, `logo-compact.svg`.
 
 ## Icon boxes
 
-Android adaptive layers are 108 x 108 dp; a logo is at least 48 dp
-and at most 66 dp, as only the inner 66 dp shows in the mask [S8203];
-the favicon set and a 180 x 180 px touch icon are in
-[S8204]. Check with `logo-checks.mjs safezone <dp>`.
+The favicon set and a 180 x 180 px touch icon are in [S8204].
 
 ## When to depart
 
@@ -95,5 +92,4 @@ it is known; wait until the primary has been seen.
 Mirsaal. Primary at 300 px: symbol plus م wordmark and Latin
 name. Stacked at 160 px. Compact at 100 px: symbol and Arabic name.
 Symbol at 48 px. Optical small at 24 px: tail thickened, notch
-opened. Android: 60 dp inside the 66 dp zone. Run here: ladder 24 gave
-optical-small; safezone 60 fitted. Sources S8203, S8205, S8206.
+opened. Run here: ladder 24 gave optical-small. Sources S8205, S8206.

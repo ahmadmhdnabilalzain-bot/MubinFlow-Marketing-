@@ -93,14 +93,6 @@ describe("other names", () => {
     expect(faults("creative", "rim_c0142_mov_9x16_ar_v2")).toEqual([
       "format:bad-field"]);
   });
-  it("reads the email examples", () => {
-    expect(marketingCheckName("email", "rim_flow_welcome_e2_ar").ok)
-      .toBe(true);
-    expect(marketingCheckName("email", "rim_camp_eid-gift_20270305_en").ok)
-      .toBe(true);
-    expect(faults("email", "rim_blast_welcome_e2_ar")).toEqual([
-      "type:bad-field"]);
-  });
 });
 
 describe("clashes", () => {

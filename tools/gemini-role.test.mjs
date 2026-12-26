@@ -22,8 +22,10 @@ let root, dir, sent;
 const body = (t) => JSON.stringify({ contents: [{ parts: [{ text: t }] }] });
 const text = (t = "hello") => gatedFetch(TEXT, { method: "POST",
   body: body(t) });
-const as = (role, fn) => withUsage({ job: "INT-test", step: "s", role,
-  root }, fn);
+const as = (role, fn, use) => withUsage({ job: "INT-test", step: "s", role,
+  use, root }, fn);
+const measure = (fn) => as("marketing-analyst", fn, "engine-measure");
+const notes = (fn) => as("film-editor", fn, "video-notes");
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "gr-"));
@@ -42,21 +44,22 @@ afterEach(() => { globalThis.fetch = real; });
 
 test("the ai-visibility measurement may call a Google text model",
   async () => {
-    assert.equal((await as("ai-visibility", text)).status, 200);
+    assert.equal((await measure(text)).status, 200);
     assert.equal(sent, 1);
   });
 
 test("4or: the motion notes role may call a Google text model, "
   + "and no Arabic goes", async () => {
-  assert.equal((await as("motion-notes", text)).status, 200);
-  await assert.rejects(as("motion-notes", () => text("مخبز")),
+  assert.equal((await notes(text)).status, 200);
+  await assert.rejects(notes(() => text("مخبز")),
     /Arabic script/);
 });
 
 test("every other role, or none, is refused and nothing is sent",
   async () => {
     for (const role of ["creative-director", "seo-specialist", "copywriter",
-      "quality-reviewer", "arabic-editor", "unknown", undefined]) {
+      "quality-reviewer", "arabic-editor", "marketing-analyst",
+      "film-editor", "unknown", undefined]) {
       await assert.rejects(as(role, text), UsageRefusal);
     }
     assert.equal(sent, 0);
@@ -64,7 +67,7 @@ test("every other role, or none, is refused and nothing is sent",
   });
 
 test("no Arabic script goes to Google, even to measure", async () => {
-  await assert.rejects(as("ai-visibility", () => text("مخبز")),
+  await assert.rejects(measure(() => text("مخبز")),
     /Arabic script/);
   const pic = () => gatedFetch(PIC, { method: "POST", body: JSON.stringify(
     { model: "gemini-nano-banana-2.1", input: [{ type: "text",

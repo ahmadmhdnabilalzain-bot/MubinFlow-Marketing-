@@ -67,7 +67,7 @@ A run more than double the source's says the encode made banding
     x0=0:y0=0:x1=1280:y1=0:d=1:r=25,format=yuv420p" -frames:v 25 t.mp4
 
 Fixes: a 10-bit encode, light noise or grain added before the encode
-(dither), or a gentler grade. Owner: colourist, then editor.
+(dither), or a gentler grade. Owner: film editor: grade, then cut.
 
 ### Ringing and halos
 
@@ -81,7 +81,7 @@ beside the edge is ringing. `signalstats` YMAX above the card's own white
 on a limited-range clip proves it [S6800].
 
 Fixes: a softer scaler (bicubic, not lanczos with a large window), less
-sharpening. Owner: editor or compositor.
+sharpening. Owner: film editor (cut or composite).
 
 ### Moire and aliasing
 
@@ -135,7 +135,7 @@ blocking.
 
 Crushed blacks, clipped whites, wrong matrix: measured in
 [measured QC](measured-qc.md) section 4 with `signalstats` and the colour
-tags; judged by the colourist.
+tags; judged by the film editor in the grade.
 
 ## Test patterns that exist in FFmpeg [run here]
 
@@ -166,8 +166,8 @@ own `ffmpeg -h filter=zoneplate` before using an option from a page
 - A social film seen on a phone: blocking in dark scenes and banding in a
   gradient background are the two that show; check those two on the
   platform's own re-encode, not on the master.
-- A cinema or LED wall: banding and ringing show at size; judge frames at
-  200 per cent ([cinema frames](../../playbooks/review-cinema-frames.md)).
+- A cinema or LED wall: banding and ringing show at size; judge frames at 200
+  per cent.
 - A brand film with cloth or architecture: moire first.
 - A film made from generated clips: look for blocking only after the
   generation tool's own encode; the faults in the catalogue come first.

@@ -31,6 +31,21 @@
       "from": [
         "skills/logo-designer/SKILL.md"
       ]
+    },
+    {
+      "id": "re-export-signed-off-kit-item",
+      "what": "Re-export a signed-off kit item in a new size or language",
+      "owner": "logo-designer",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "template-reexport-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/business-kit/SKILL.md"
+      ]
     }
   ]
 }

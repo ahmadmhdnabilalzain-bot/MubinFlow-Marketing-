@@ -64,7 +64,7 @@ analytics it returns, pricing per account, and what it cannot do
 against each platform's own interface. Read `docs/plan/
 app-connect.md` and `skills/social-media-manager/playbooks/
 scheduling-service.md` and keep them consistent. Holders:
-social-media-manager, community-manager, account-manager.
+social-media-manager, account-manager.
 
 ## T2. Google Tag Manager and GA4 administration
 

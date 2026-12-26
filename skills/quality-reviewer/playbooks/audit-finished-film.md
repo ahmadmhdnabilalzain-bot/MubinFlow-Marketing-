@@ -116,8 +116,8 @@ three. The re-encode, not the master, is judged.
   cut.
 - **Per-destination audit**: a re-export for one platform; does not fit
   a changed cut, which restarts the full audit.
-- **Cinema frames** ([review cinema frames](review-cinema-frames.md)):
-  only when an exhibitor line exists; broadcast figures never stand in.
+- **Cinema frames**: only when an exhibitor line exists; broadcast figures never
+  stand in.
 - **Rule:** the destination's dated page and the client's delivery line
   win over this file's figures [judgment].
 - **Trap:** passing loudness from the -23 LUFS broadcast habit for a
@@ -127,8 +127,8 @@ three. The re-encode, not the master, is judged.
 
 ## Decision points
 - Any critical fault, or any "below": `return` with the fix list by
-  timecode and by owner (film editor, colourist, sound designer,
-  compositor).
+  timecode and by owner (film editor), naming the cut or the pass
+  (grade, sound, composite).
 - An item you cannot answer: `hold`, with the person or input named.
 - A film that passes every item and is below on one axis is returned.
   A film that is at the level and has one minor note is passed with the

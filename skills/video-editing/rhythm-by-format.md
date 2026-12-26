@@ -59,6 +59,9 @@ length named, aim at 45.
 
 ## Long YouTube video (3 to 20 minutes)
 
+These figures are a floor for change, not a call for interruptions: add
+no cut or zoom only to reach them where the content holds the viewer.
+
 - Hook in 15 seconds that states what the viewer gets; then a 5 to 10
   s context line; then the first payoff within 60 s.
 - ASL 4 to 8 s for talk and demonstration; 2 to 4 s for montage.

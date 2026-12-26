@@ -22,7 +22,7 @@ households and offices.
 ## Where the mark is used
 
 - Signage: smallest 30 cm wide, largest 4 m wide.
-- App icon: smallest 48 pixels, largest 1024 pixels.
+- Home-screen icon: smallest 48 pixels, largest 1024 pixels.
 - Favicon: smallest 16 pixels, largest 32 pixels.
 
 ## Reference marks

@@ -26,15 +26,10 @@ written in Open items.
       licence, owner, date and status;
    b. exclusion rows, each with its cost and the action;
    c. the risk themes every log covers: late vendor, rating, music, an
-      AI fault found late, Ramadan timing. Three rows are always there:
-      (i) a generation fault found late: the 1 / 0.9 line funds one
+      AI fault found late, Ramadan timing. One row is always there:
+      a generation fault found late: the 1 / 0.9 line funds one
       retry, the second failure is the agency's loss, and the row names
-      the fallback route; (ii) the outdoor midday work ban, dated in
-      `uae-market` (`calendar-fixed.md`, 15 Jun to 15 Sep, 12:30 to
-      15:00), tied to the authority the source names (the file names
-      none: write "authority not named"), with the indoor or shade
-      plan; (iii) summer heat and dust, as a row even for an indoor
-      shoot (load-in, transport, equipment);
+      the fallback route;
    d. CSV rule: quote every field that holds a comma, keep the same
       field count in every row, then parse the file back before
       handing it in;
@@ -44,15 +39,9 @@ written in Open items.
    Who does what table.
 
 ## Camera, light and delivery
-11. Every camera line names format, codec, drive, fps and the installed
-    licence; an Xtreme row above 120 fps names the ambient against
-    +40 C. Evidence: the camera rows (`camera-specs-and-flicker.md`).
-12. Every artificial-light shot has P, F, n, angle and E in periods, or
-    "unknown, test"; every fixture has a TLCI Qa or a chart frame.
-    Evidence: the light rows (`flicker-and-tlci.md`).
-13. Rates are ratios with a slow factor; conforms name the runtime
+11. Rates are ratios with a slow factor; conforms name the runtime
     change. Evidence: the rate rows (`frame-rate-arithmetic.md`).
-14. A social film carries -14 LUFS, true peak -1 dBTP, within 2 LU;
+12. A social film carries -14 LUFS, true peak -1 dBTP, within 2 LU;
     broadcast takes the buyer's sheet, else -23 LUFS, short-term max
     -18.0 and the QC tolerances; cinema takes the exhibitor's sheet, else
     stop and ask (`studio-standards.md`); offload copies carry an

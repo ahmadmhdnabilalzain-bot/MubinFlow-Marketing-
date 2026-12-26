@@ -107,6 +107,6 @@ export function costFlags(plan) {
   return [flag('cost', sev,
     `Marginal cost is $${usd}, AED ${aed}: above half the fixed `
     + 'package price.',
-    'Report to the costing analyst; the managing director settles it. '
+    'Report to the project manager; the managing director settles it. '
     + 'The price does not change.')];
 }

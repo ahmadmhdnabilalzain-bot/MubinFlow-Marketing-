@@ -23,7 +23,7 @@ face without losing the family [judgment].
   contemporary Arabic restaurant that honours Bedouin hospitality
   inside a luxury parent brand, built from terracotta, brass, rugs
   and mosaic, lit at 2700K with lanterns and soft strips [S85].
-  Lesson for the designer: the menu, the signage and the photographs
+  Lesson for the designer: the website and the photographs
   inherit the room's materials and warm light.
 - Grand Hyatt Dubai, Panini packaging (Lewis Moberly): venue
   identities for each dining outlet; a spontaneous logotype and
@@ -62,16 +62,12 @@ Imagery and photography (see `frameworks/photo.md`)
 - Family and adult venues: keep separate image libraries; an
   adult-venue image never lands in a family campaign.
 
-Formats (see `frameworks/print.md`, `frameworks/packaging-and-finishing.md`)
+Formats (see `frameworks/print.md`, `frameworks/print-finishing.md`)
 - Menus: printed on a stock that survives handling; wipe-clean
   laminate and a QR menu both need a plain-text fallback.
 - Room-imagery sets: hero, bed, bath, view, a detail, a plan;
   portal and OTA crops differ, so keep each key point inside the
   centre of the frame.
-- Takeaway bags, tent cards, table talkers, in-room directories and
-  wayfinding: one grid, a tokens file, outlet colours.
-- Event and iftar posters: dates and prices at a glance, with the
-  booking route as a QR code tested from print.
 
 Accessibility
 - Menus and websites need readable sizes: body type 11 pt or

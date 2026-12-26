@@ -15,6 +15,8 @@ import { enqueue } from "../units";
 import { QUEUE_DEFAULTS, type NewUnit, type QueueSettings } from
   "../types";
 import { ASSUME, workload, type Item, type Script } from "./model";
+import { SONNET }
+  from "../../../../tools/lib/claude-pair.mjs";
 
 export type SimOptions = {
   db: SqlRunner; seed: number; existing: number; fresh: number;
@@ -67,7 +69,7 @@ class Day {
     this.T = this.t0;
     this.sampleAt = this.t0;
     this.s = o.settings ?? QUEUE_DEFAULTS;
-    this.model = o.model ?? "claude-sonnet-5-6";
+    this.model = o.model ?? SONNET;
     this.items = workload(this.t0, o.existing, o.fresh, o.seed);
     this.run = { starts: [], samples: [], tally: {}, endMs: 0, t0: this.t0,
       limits: { requests: 0, input: 0, output: 0 }, states: {},

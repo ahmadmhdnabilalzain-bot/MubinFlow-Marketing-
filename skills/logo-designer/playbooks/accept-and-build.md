@@ -67,12 +67,9 @@ One day, mostly checks.
 - Build from signed decision data with the kit: fits any signed route.
   Near alternative, hand-edit the SVGs: why not, the hashes no longer
   match the data and the next change breaks the set.
-- Full file matrix: fits a client with print, web and an app. Short
+- Full file matrix: fits a client with print, web and social. Short
   matrix (vector master, PNG set, favicon set): fits a site-only
   client; say what is left out.
-- Layered app icon files: fits a client who ships an app; Apple takes
-  a layered file or a bitmap and sizes 1024 by 1024 px for iOS, with
-  1088 for watchOS [S15206]. Not for a client with no app.
 - Pantone, RAL or CMYK builds: fits when a maker needs a named ink;
   the licence for a colour library may change [S8], so record what was
   used and when.

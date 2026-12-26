@@ -132,7 +132,7 @@ export function marketingExpertCover(i: MarketingExpertInput):
     const by = i.choice!.chosenBy;
     return { ok: true, chain: got.chain, approval: { name: by.name,
       role: `${by.role}, by their choice to let the expert decide`
-        .slice(0, 120),
+,
       date: i.today, proof: `expert-decides ${i.choice!.id}` },
     why: ["It was within the budget the client stated.",
       "Every reviewer agreed and the signer signed it off.",

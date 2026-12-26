@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
@@ -19,7 +20,7 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
       returned: returnedBy(text), say: counted(async (who,
     c) => makerWords(c.task)) });
     const file = reviewFile({ text, inputTokens: 1, outputTokens: 1,
-      thoughtTokens: 0 }, 'claude-opus-5-6', '0.0000') + line;
+      thoughtTokens: 0 }, modelOfAgent('creative-director'), '0.0000') + line;
     got = { talk, gate: judgementProblems({ artifact: 'pictures',
       judgement: true, reviewFile: 'r' }, () => file) };
   }

@@ -1,5 +1,7 @@
 # Craft map: client-onboarding
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: everything from first enquiry to a signed-off client
 brief and a working set-up: qualification, discovery, access, assets,
 baseline, scope, kickoff, expectations and hand-off to delivery.
@@ -52,8 +54,6 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 
 - HELD: Discovery interview (~playbooks/discovery-interview.md)
 - HELD: Stakeholder map and decision makers (~frameworks/stakeholder-map.md)
-- HELD: Workshop facilitation (brand, goals, personas):
-  held (~library/l4/workshop-method.md, ~library/l4/discovery-workshop.md)
 - HELD: Customer and market discovery inputs (voice of customer)
   (~library/l4/customer-discovery-inputs.md)
 - HELD: Brand asset inventory (~frameworks/brand-asset-inventory.md)
@@ -90,9 +90,9 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: TikTok, Snap, LinkedIn and X business set-up
   (platform-specs/organic/linkedin.md). Lacks: admin consoles and role models
   Filled by G1: `frameworks/setup-other-platforms.md`.
-- HELD: App store developer accounts (app-marketing/store-review-privacy.md).
-  Lacks: developer-account types, identification numbers, transfers
-  Filled by G1: `frameworks/setup-other-platforms.md`.
+- HELD: App store developer accounts. Lacks: developer-account types,
+  identification numbers, transfers Filled by G1:
+  `frameworks/setup-other-platforms.md`.
 - HELD: Domain, DNS, hosting and email authentication
   (~frameworks/platform-access-models.md). Lacks: DNS record steps, SPF, DKIM
   and DMARC for senders

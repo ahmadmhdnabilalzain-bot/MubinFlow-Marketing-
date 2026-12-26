@@ -1,0 +1,61 @@
+Logo order, stamp and Arabic lines: a run of 2026-12-25.
+Intake chat, approval, sheet builder, kit maker; a made-up café.
+The agent's turns are scripted; no model and no paid call.
+
+== English and Arabic, stamp yes
+approved before payment: true
+approved list:
+  Logo in English and Arabic
+  Business cards
+  Stamp, reading exactly: Zaytoon Cafe LLC | مقهى زيتون ذ.م.م |
+No. 1184357 | Dubai Department of Economy and Tourism
+kit files: 278
+  letterhead/letterhead-en.docx
+  deck/deck-en.pptx
+  letterhead/letterhead-ar.docx
+  deck/deck-ar.pptx
+  print/letterhead-en.pdf
+  print/letterhead-ar.pdf
+  data-sheet.json
+  stamp/stamp-round-blue.svg
+  stamp/stamp-round-black.svg
+  stamp/stamp-rect-blue.svg
+  stamp/stamp-rect-black.svg
+  social/avatar.svg
+  social/avatar-round.svg
+  logo/: 265
+== English and Arabic, stamp not answered
+approved before payment: true
+approved list:
+  Logo in English and Arabic
+  Business cards
+  Stamp: not in this delivery. It waits for your licence number and authority
+and your yes to the exact words it will carry.
+kit files: 275
+  letterhead/letterhead-en.docx
+  deck/deck-en.pptx
+  letterhead/letterhead-ar.docx
+  deck/deck-ar.pptx
+  print/letterhead-en.pdf
+  print/letterhead-ar.pdf
+  data-sheet.json
+  stamp-waits.txt
+  social/avatar.svg
+  social/avatar-round.svg
+  logo/: 265
+== Arabic about text missing
+approved before payment: false
+told the client: Almost there: we are finishing a few last details and will
+ask you to approve in a moment. Before you pay: your files print the
+description of your business in Arabic. Please write it in your own words; we
+do not translate it.
+== Arabic only
+approved before payment: false
+told the client: Almost there: we are finishing a few last details and will
+ask you to approve in a moment. We also need your business name in English: a
+logo in Arabic only is not made yet.
+== health, wording not stated
+approved before payment: false
+told the client: Almost there: we are finishing a few last details and will
+ask you to approve in a moment. Before you pay: a health business needs to
+state that the public wording for its cards and documents is approved for use.

@@ -68,8 +68,8 @@ image first, then read the numbers. If the evidence supports it we test
 the button above the photo as one change, and read the result by the
 rules of the testing owner."
 
-I supply variants that differ in one thing and their record; the CRO
-specialist owns the test design and the verdict.
+I supply variants that differ in one thing and their record; the Conversion
+Specialist owns the test design and the verdict.
 
 Files read: gd/frameworks/cro-aware-layout.md,
 gd/frameworks/responsive-layout.md.

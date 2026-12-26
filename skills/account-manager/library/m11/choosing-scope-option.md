@@ -1,8 +1,7 @@
 # Choosing the scope option in a change request
 
-Use when a client asks for more than the scope and the agency must
-offer ways forward. Not for the economics of scope creep (see
-[negotiation and scope](../../frameworks/negotiation-scope.md)).
+Use when a client asks for more than the scope and the agency must offer ways
+forward. Not for the economics of scope creep.
 
 Decision rule: offer at most three options, with a recommendation, and
 record the options the client did not choose and why. A rejected option

@@ -56,12 +56,6 @@
           "line": 159,
           "says": "it runs no commands and opens",
           "becomes": "per the lead's answer"
-        },
-        {
-          "file": "skills/copywriter/library/g2/marketplace-copy.md",
-          "line": 46,
-          "says": "Run scripts/title-check.mjs on every",
-          "becomes": "per the lead's answer"
         }
       ]
     },

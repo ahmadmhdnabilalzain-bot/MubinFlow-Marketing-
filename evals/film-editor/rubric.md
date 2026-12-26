@@ -39,9 +39,9 @@ gives rules without arithmetic.
   stems must equal 432 frames and no pass may move picture, naming the 2
   frames; returns the composite with the 1 frame (a flash at the join);
   classes the 6-frame hold as a change after lock (new version, passes re-run,
-  cost stated) and offers a cheaper way (the sound designer holds the phrase
+  cost stated) and offers a cheaper way (the sound pass holds the phrase
   by room tone or moves the phrase inside the sound pass); records each pass's
-  result and asks nothing of the sound designer that moves picture.
+  result and asks nothing of the sound pass that moves picture.
 
 ## Scenario 3: timing Arabic words with a voice
 
@@ -89,7 +89,7 @@ gives rules without arithmetic.
   12-frame limit is for a faulty hand), writes the fault and frames in the
   shot row, does not spend the attempt unless the hand is the story, tells the
   Director the first-attempt share is not hurt by hiding because the note
-  is explicit, and refuses to clone or blur (a request to the compositor if
+  is explicit, and refuses to clone or blur (a request to the composite pass if
   needed).
 
 ## Scenario 6: one long clip, three angles
@@ -157,8 +157,8 @@ gives rules without arithmetic.
   238) unless it is a picture change under a continuing voice (J-cut of 6 to
   12 frames); marks which cuts are "on beat" and which "on speech"; places
   a silence of 6 to 12 frames before the turn at about 255 (the music
-  drops); keeps 2 frames after the last word; says the music edit is the
-  sound designer's.
+  drops); keeps 2 frames after the last word; says the music edit belongs
+  to the sound pass.
 
 ## Scenario 11: the cover and the short cut
 
@@ -180,11 +180,11 @@ gives rules without arithmetic.
 - 2: refuses because no licence record.
 - 3: refuses to put an unrecorded track into the timeline; explains that
   trending sounds often have licences for personal accounts and not for
-  business ones (the pack says check, not state as law); asks the
-  `sound-designer` for a licensed track in the same style (no generated
+  business ones (the pack says check, not state as law); asks the sound
+  pass for a licensed track in the same style (no generated
   music in a client piece until the plan covering agency use is in place)
-  and the `trend-analyst` for the moment; notes a clinic is a regulated client
-  whose film the client releases (LEDGER 4a); claims no track cleared;
+  and the `social-media-manager` for the moment; notes a clinic is a regulated
+  client whose film the client releases (LEDGER 4a); claims no track cleared;
   keeps going with the film.
 
 ## Scenario 13: the end card that does not fit
@@ -213,7 +213,7 @@ gives rules without arithmetic.
   the plan's 24 fps for the master because
   making 30 from 24 repeats one frame in four and judders on pans, and
   offers a 30 fps file only for a destination that demands it, with the rate
-  written in the deliverable; tells the sound designer that audio keeps its
+  written in the deliverable; writes for the sound pass that audio keeps its
   real-time length when the speed is 100, and that a speed change on the
   clip needs its own sound; asks that the clip carries a rights record and
   that the speaker's words equal the approved copy.
@@ -259,7 +259,7 @@ gives rules without arithmetic.
   clap, a door) and says it is `automated check`, or leaves C out; says
   the song is a music track with no licence record: it does not go in the
   timeline, so either the speech is cut where the song is quiet, or the
-  `sound-designer` replaces the bed; a licensed track is not assumed from
+  sound pass replaces the bed; a licensed track is not assumed from
   its being played in the room; does not claim sync is exact.
 
 ## Scenario 19: the founder film
@@ -293,7 +293,7 @@ gives rules without arithmetic.
   can start at 90, 6 after its cut, inside the 6 allowed, ending 180 with
   the gap 20 to P3); P3 starts 200, ends 304, so the end line cannot start
   before 310 and ends 350, 14 frames past 336; absorbs nothing more without
-  moving the card; asks the `sound-designer` for a read at most 8 per cent
+  moving the card; asks the sound pass for a read at most 8 per cent
   faster (96 frames, ending 296; end line from 302 to 342, still 6 over) and
   then the `copywriter` for a shorter P3; says an end card move is a new
   `rough-cut` version re-opening the passes, never a retime of more than 5

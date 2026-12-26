@@ -189,7 +189,7 @@ export const REQS = {
       'signed Stripe event pays', probes: [fn(PF, 'askProblems', PFT), {
       ...fn('packages/signup/src/pay-ask.ts', 'marketingPayAsk',
         'packages/signup/tests/pay-first.test.ts'),
-      says: 'refuses while the brief is not confirmed' }] },
+      says: 'refuses while the list is short' }] },
     { id: 'pay-gate', ledger: '4lo, 4lt', text: 'the build is ' +
       'refused until the job\'s own order is paid; another order\'s ' +
       'payment does not count', probes: [fn(OW, 'payProblems', OWT)] },

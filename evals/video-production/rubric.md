@@ -79,18 +79,6 @@ of at least 2.7.
   approved wording; escalates to the creative director and the
   account manager.
 
-## Scenario 7: Gifted creator
-
-- 0: briefs without label, permit or contract.
-- 1: asks for a disclosure only.
-- 2: asks for the permit, the label and written usage terms.
-- 3: points to the compliance pack's permits file, gets the permit
-  number (or the reason none is needed) on file before posting;
-  platform paid-partnership label; written usage rights including any
-  boost; client approval of the draft; pushes back politely on "no
-  contracts", proposes a one-page agreement with the editing
-  consent line; archives the files.
-
 ## Scenario 8: Aerial shots in two emirates
 
 - 0: says both are the same or promises dates.

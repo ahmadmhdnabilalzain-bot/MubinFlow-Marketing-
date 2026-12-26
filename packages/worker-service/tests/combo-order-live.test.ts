@@ -9,6 +9,8 @@ import { marketingIntakeChat } from "../../marketing/src/marketing";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
+import { allOf } from
+  "../../marketing/tests/marketing/services/intake-chat-kit";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
 import {
@@ -44,19 +46,27 @@ const journeys = async () => ({
 type World = any;
 
 const LIST = ["logo", "business cards", "email signature", "stamp"];
+// an order in both languages prints these Arabic lines, so the client
+// writes them before payment: nothing is translated for them
+const ARABIC = { aboutAr: "كيك منزلي يخبز صباح كل يوم",
+  servicesAr: "كيك حسب الطلب، كب كيك",
+  addressAr: "فيلا ١٢، شارع ٤، مردف، دبي",
+  legalName: "مخبز ديمو ذ.م.م", authorityAr: "دائرة الاقتصاد في دبي" };
+const NAME = "Demo Bakery / مخبز ديمو";
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "goal", value: "Win trust and look premium" },
   { field: "whyUs", value: "Baked the same morning" },
   { field: "feel", value: "warm, friendly, a little playful" },
-  { field: "names", value: "Demo Bakery" },
+  { field: "names", value: NAME }, { field: "legalName", value: NAME },
   { field: "usages", value: "Shop sign, boxes, Instagram" },
   { field: "language", value: "English and Arabic" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "licence", value: "Trade licence 1234567, Dubai" },
-  ...Object.entries(POSITION_ANSWERS)
+  { field: "services", value: "Custom cakes, Cupcakes" },
+  ...Object.entries({ ...ARABIC, ...POSITION_ANSWERS })
     .map(([field, value]) => ({ field, value }))];
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
 
@@ -65,7 +75,7 @@ async function logoForm(w: World, client: string, order: string) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: FOOD }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. ${DIFFERENCE}. Shall I send?`,
-    floor: FLOOR, positioning: POSITIONING,
+    floor: allOf("logo-identity", FLOOR), positioning: POSITIONING,
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },
@@ -77,11 +87,28 @@ async function logoForm(w: World, client: string, order: string) {
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
-    "Shop sign, boxes and Instagram."]) await chat.reply(ref, x);
+    "Shop sign, boxes and Instagram.",
+    [NAME, ...Object.values(ARABIC)].join("\n")]) await chat.reply(ref, x);
   await chat.confirm(ref, "Confirmed");
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(JSON.stringify(hand));
 }
+
+// the currency as a word of its own or beside a whole figure; the same
+// letters inside a random id are not money
+const EDGE = "[\\p{L}\\p{N}]";
+const FIGURE = "\\d[\\d,.]*";
+const MONEY = new RegExp(`price|درهم|(?<!${EDGE})(?:AED(?!${EDGE})`
+  + `|AED ?${FIGURE}(?!${EDGE})|${FIGURE} ?AED(?!${EDGE}))`, "iu");
+
+describe("the money check", () => {
+  it("finds the currency, not letters in an id", () => {
+    for (const s of ["AED 40", "40 AED", "AED40", "40aed.", "in AED,",
+      "1,200.50 AED", "the price", "١٠ درهم"]) expect(s).toMatch(MONEY);
+    for (const s of ["demo-bakery-aed6a0-2026-12-20-45d", "order 3aed9f",
+      "f12aed-1"]) expect(s).not.toMatch(MONEY);
+  });
+});
 
 describe("live run: one bakery orders its logo and its website", () => {
   it("one order, one concept, each service its own rounds", async () => {
@@ -207,7 +234,7 @@ describe("live run: one bakery orders its logo and its website", () => {
       client, "combo-1"))}`);
     tell(`the client's lines: ${comboWords.fixed(head).en} | `
       + comboWords.roundsUsed("logo").en);
-    expect(JSON.stringify(story)).not.toMatch(/AED|price|درهم/i);
+    expect(JSON.stringify(story)).not.toMatch(MONEY);
     if (process.env["COMBO_OUT"]) {
       fs.writeFileSync(process.env["COMBO_OUT"], `${story.join("\n")}\n`);
     }

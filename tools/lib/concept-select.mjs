@@ -198,5 +198,6 @@ export async function rankCards(order, cards, sheetText, d,
   const got = sift(ranked.filter((x) => scored(x.scores)), blind,
     samePairs(r.text, blind.length), prior);
   return { kept: got.kept.slice(0, KEEP), spare: got.kept.slice(KEEP),
-    below: got.below, costUsd: r.costUsd ?? 0 };
+    below: got.below, costUsd: r.costUsd ?? 0,
+    unscored: ranked.filter((x) => !scored(x.scores)).map((x) => x.card.id) };
 }

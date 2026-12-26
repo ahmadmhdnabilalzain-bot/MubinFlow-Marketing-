@@ -7,16 +7,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { preflight, runCards } from './cards-run.mjs';
 
 const RUNTIME = JSON.parse(fs.readFileSync(new URL(
   '../../org/runtime.json', import.meta.url), 'utf8')).models;
 
-/** The two models of the card path, from org/runtime.json: the creative
- * director's seat and the strategist's (Sonnet). */
+/** The two models of the card path: the creative director's seat, from
+ * org/runtime.json, and the loop's Sonnet draft model (4ty, 5dh). */
 export const modelsOf = () => ({ cd: RUNTIME['creative-director'],
-  sonnet: RUNTIME['marketing-strategist'] });
+  sonnet: loopModels(loopConfig()).draft });
 
 /** Whether `out` holds a paid record, or one that cannot be read. */
 const holdsPaid = (out) => {
@@ -65,7 +66,9 @@ export async function cardsCommand(orderFile, opts, io) {
     return;
   }
   const d = { models, job: opts['job-number'] ?? 'rehearsal',
-    jobsRoot: process.env.MF_JOBS_ROOT,
+    // the rule read files its talks: without a jobs root, by the order
+    jobsRoot: process.env.MF_JOBS_ROOT
+      ?? path.join(path.dirname(orderFile), 'jobs'),
     ask: paid ? claudeAsk : standInAsk(order) };
   const rec = await runCards(order, d);
   file(opts.out, { mode: paid ? 'paid' : 'rehearsal', ...rec });

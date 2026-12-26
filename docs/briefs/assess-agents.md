@@ -78,15 +78,15 @@ of a sample is the real check.
 - **A, leadership and client:** managing-director, account-manager,
   client-onboarding, operations-manager, project-manager.
 - **B, strategy and insight:** marketing-strategist,
-  marketing-analyst, trend-analyst, quality-reviewer.
+  marketing-analyst, social-media-manager, quality-reviewer.
 - **C, performance:** performance-lead, ppc-specialist,
   seo-specialist, cro-specialist.
-- **D, customer and web:** crm-email-specialist,
-  social-media-manager, community-manager, web-developer.
+- **D, customer and web:** cro-specialist,
+  social-media-manager, web-developer.
 - **E, creative:** creative-director, copywriter, arabic-editor,
   graphic-designer.
-- **F, production:** film-editor, colourist, compositor,
-  sound-designer, generation-specialist.
+- **F, production:** film-editor,
+  generation-specialist.
 
 ## Report
 

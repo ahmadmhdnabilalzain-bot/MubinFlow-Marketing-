@@ -6,7 +6,8 @@ import { servedAs } from './claude-ask.mjs';
 
 export const PAST_SEATS = Object.freeze({
   'creative-director': ['claude-opus-5-5'],
-  'marketing-strategist': ['claude-sonnet-5-5'],
+  // 5dh moved the strategist to Opus
+  'marketing-strategist': ['claude-sonnet-5-5', 'claude-sonnet-5-6'],
 });
 
 /** Whether `model` may have made a filed record of `seat`: the seat's

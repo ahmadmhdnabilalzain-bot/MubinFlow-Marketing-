@@ -47,7 +47,7 @@ test('the door records the checked claims, never the words', async () => {
   writeCap(dir, 1);
   const got = { text: 'An answer.\n<guides>G1: x\nworked: '
     + 'skills/nope/x.md :: a rule of four words</guides>', costUsd: 0.01 };
-  await withUsage({ job: 'INT-test', step: 'gate-1', role: 'arabic-seat',
+  await withUsage({ job: 'INT-test', step: 'gate-1', role: 'arabic-editor',
     service: 'social-content', root },
   () => gatedCommand(spec, async () => got));
   assert.equal(got.text, 'An answer.');

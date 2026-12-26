@@ -10,10 +10,9 @@ deciding whether to cut brand or retargeting spend.
 - **Capture** reaches people already looking: search, shopping, maps,
   marketplace listings, brand search, retargeting. It converts well
   and is capped by how many people search.
-- **Creation** makes people want the category or the brand before
-  they search: short video and social (creators, outdoor and PR are
-  advice only, not sold). It converts poorly in-platform and is where
-  growth comes from.
+- **Creation** makes people want the category or the brand before they search:
+  short video and social . It converts poorly in-platform and is where growth
+  comes from.
 
 Capture harvests what creation planted. Cut creation and capture
 shrinks with a lag of weeks; cut capture and nothing is harvested at

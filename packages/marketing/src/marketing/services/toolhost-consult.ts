@@ -9,7 +9,9 @@ import {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkFiled, marketingTalkOpen, marketingTalkRead,
+  marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
@@ -339,11 +341,18 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
-    const rule: Rule = (t) => i.settled
+    // where the work does not stand, a no is a question back to the
+    // manager who ruled
+    const rule: Rule = (t) => marketingTalkFiled(t)
+      ? marketingTalkRead(t, run.agent, i.settled, i.words, now)
+      : i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now);
+      : marketingTalkRuled(t) && t.stands === false
+        ? marketingTalkRefused(t, run.agent, i.words, now)
+        : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
-    if (parts.length > 1 && got.record.asker === run.agent) {
+    if (parts.length > 1 && got.record.asker === run.agent
+      && !marketingTalkFiled(got.record)) {
       return closeAll(tx, env, parts, now, rule);
     }
     if (!here(env, got.record)) return notYours();

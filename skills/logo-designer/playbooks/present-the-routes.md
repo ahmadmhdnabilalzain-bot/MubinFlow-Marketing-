@@ -34,7 +34,7 @@ a judgement, and an unranked row hands the work back to them.
    the small sizes from the test sheet at true size. Done when the
    mark has been seen without colour or scene.
 4. Then in colour and in the client's own hardest placements from
-   the usage list (the van door, the app icon, the bag), on light
+   the usage list (the van door, the home-screen icon, the bag), on light
    and on dark. Two to four scenes a route. Done when each route
    is seen where it will live.
 5. Give each route one short paragraph: the idea in a line, where
@@ -85,7 +85,7 @@ The presentation pages and `logo-routes`, released to the client.
 
 - Leading with options: the client chooses by taste alone.
 - Scenes before the plain mark: a good photograph sells a weak
-  drawing, and the weakness returns on the invoice head.
+  drawing, and the weakness returns on the letterhead.
 - Showing on white only: dark use fails later.
 - A rationale longer than the idea.
 - Hiding the weaker route's faults to steer the choice.
@@ -100,7 +100,7 @@ Routes go to the client as soon as they are made.
   Near alternative, a short list: why not, the order is five.
 - Sent pages with the single question: fits every client. We hold no
   meeting and no call; updates go in writing in the app and email.
-- Scenes in place (card, sign, app icon, avatar): fits a client who
+- Scenes in place (card, sign, home-screen icon, avatar): fits a client who
   cannot judge a mark on white. A plain-only sheet: fits a client who
   will be misled by a pretty scene.
 - The single question: ask which route and nothing else; a list of

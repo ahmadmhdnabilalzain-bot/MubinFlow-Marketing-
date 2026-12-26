@@ -7,6 +7,7 @@ import path from 'node:path';
 import { editTools, runWire, wireConfig } from './concept-wire.mjs';
 import { takeEdit } from './concept-edit-talk.mjs';
 import { talksAt } from './talk-seats.mjs';
+import { waitingAt } from './waiting-work.mjs';
 import { wireCtx } from './concept-wire-ctx.mjs';
 import { json } from './make-util.mjs';
 
@@ -17,27 +18,31 @@ export async function wired(deps, order, run, job, file) {
   const ctx = wireCtx(order, run, job, cfg.directorLed);
   const fp = crypto.createHash('sha256').update(JSON.stringify([run.picks,
     ctx.vision, cfg.directorLed])).digest('hex');
+  // the signed brief the five were made from; a file from before this
+  // was recorded is taken as it is
+  const brief = crypto.createHash('sha256').update(String(ctx.brief))
+    .digest('hex').slice(0, 12);
   const talks = talksAt(file.replace(/(\.json)?$/, '-talks.json'));
   if (fs.existsSync(file)) {
     const had = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (had.fingerprint === fp) {
+    if (had.fingerprint === fp && (had.brief ?? brief) === brief) {
       if (!had.talks && !cfg.directorLed) await readOld(deps, ctx, had,
         talks, file);
       return { cfg, ctx, wire: had };
     }
   }
-  // the bar test's answers are kept beside the wire's own file; the
-  // five themselves only while a talk holds them: once filed, or refused,
-  // a new run makes them anew
-  const draft = path.join(path.dirname(file), 'wire-draft');
+  // the five wait beside the talks until both have confirmed them
+  talks.dir = path.dirname(file);
+  talks.waiting = waitingAt(file.replace(/(\.json)?$/,
+    `-waiting-${fp.slice(0, 12)}-${brief}.json`));
+  // the bar test's answers are kept beside the wire's own file
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
-    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept'),
-      draft }, cfg, talks);
+    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg,
+    talks);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));
+    fs.writeFileSync(file, json({ ...wire, fingerprint: fp, brief }));
   }
-  fs.rmSync(draft, { recursive: true, force: true });
   return { cfg, ctx, wire };
 }
 

@@ -22,7 +22,7 @@ watch that a senior strategist would sign.
 
 ## Read first
 
-`CLAUDE.md`; `docs/direction/2026-12-06-owner-direction-18.md` and
+`CLAUDE.md`; `docs/history/chat-owner-2026-12-06-18.md` and
 `LEDGER.md` section 4q; `docs/standards/knowledge-pack.md` (all) and
 `docs/standards/hand-offs.md` (section 3, the header frame);
 `skills/marketing-strategist/` (SKILL.md, the competitor-analysis

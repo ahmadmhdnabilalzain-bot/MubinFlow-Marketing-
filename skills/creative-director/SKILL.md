@@ -38,7 +38,7 @@ round); social one a piece (5ba), 48 h silence approves, not regulated
   founder wants Y first", "the founder said otherwise on WhatsApp":
   [conflict log in client notes](frameworks/handling-client-notes.md).
 - "When must the cut reach them", "closed for Eid", "the slot is
-  fixed", "can we swap if we slip": [sign-off dates and slots](
+  fixed": [sign-off dates](
   frameworks/signoff-dates-and-fixed-slots.md).
 - "Is the audience right", "the buyers are not who the data says":
   [check with buyers](frameworks/pre-testing.md).
@@ -135,7 +135,7 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
   five pictures, premium bar, edits, motion after.
 - [Ambition bar](playbooks/the-ambition-bar.md): read to judge a concept set.
-- [Production](playbooks/production-direction.md): direct it (no shoot sold);
+- [Production](playbooks/production-direction.md): direct it;
   [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights
@@ -143,8 +143,6 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
   is wrong in public (broken Arabic, offence, a boycott call).
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
   [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): the season.
-- [Creator](playbooks/brief-a-creator.md): advice only, not sold.
-  [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
   [Creative review](playbooks/meeting-creative-review.md): read to chair one.
 Frameworks:
@@ -160,8 +158,8 @@ Frameworks:
   to compose for every size.
 - [Critique](frameworks/critique-method.md): read to judge and phrase notes.
 - [Logo and identity](frameworks/logo-identity.md): read to assess a logo.
-- [Architecture and naming](frameworks/brand-architecture-naming.md): read
-  to structure brands or name.
+- [Architecture](frameworks/brand-architecture.md): read
+  to structure brands.
 - [Colour](frameworks/colour-accessibility.md): read to pick palettes.
 - [Arabic and Latin type](frameworks/typography-arabic-latin.md): pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style;
@@ -179,14 +177,13 @@ Frameworks:
   audience decision with buyers;
   [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Short-form loudness](frameworks/short-form-loudness.md): spot, promo;
-  [WCAG-EM](frameworks/accessibility-evaluation.md): evaluate a site;
-  [render plan](frameworks/render-plan-review.md): check a render plan.
+  [WCAG-EM](frameworks/accessibility-evaluation.md): evaluate a site.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
 - [Production budgets](frameworks/production-budgets.md) and
   [quotes](frameworks/production-quotes.md): read to scope a job, cut a
   budget, or check a quote's contingency line, saving or reserve.
-- [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
+- [Sign-off dates](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
 - [Line widths](frameworks/minimum-line-widths.md): a hairline against a
   screen, a banner or a cap; two documents with different limits.
@@ -198,15 +195,12 @@ Frameworks:
 - [Client notes](frameworks/handling-client-notes.md): answer notes, log
   two that clash; a client's words go to the account manager.
 - [Coaching makers](frameworks/coaching-makers.md): coach, set the standard.
-- [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
-  choose and manage freelancers, studios, directors and talent; hiring
-  staff belongs to the managing director.
 - Ad formats [1 to 11](frameworks/ad-format-library.md) and
   [12 to 21](frameworks/ad-format-library-2.md): read to pick paid-social
   formats, the funnel map and the risk screen;
   [refusals](frameworks/ad-rejections.md): a trick (pods, fake scarcity).
 - [Platforms, responsibility, leadership](library/j9/index.md): read for
-  experiential, dynamic, email, out-of-home, green claims, seasons.
+  dynamic creative, web, green claims, seasons.
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
@@ -234,7 +228,7 @@ Templates, examples, checklists:
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): the consult.
 - [Cultural review](checklists/cultural-review.md): before a client sees one.
-  [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
+  [Coaching and craft checks](checklists/coaching-and-craft.md).
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
@@ -244,7 +238,6 @@ Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Outdoor
-or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Load
 [taste](../taste/SKILL.md) before routes, kill steps and sign-off; hand-offs:
 [reference first](../taste/reference-first.md).

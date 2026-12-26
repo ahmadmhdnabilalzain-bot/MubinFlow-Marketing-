@@ -50,7 +50,7 @@ File: library/l7/playbook-ecommerce-report.md Decision rules 1
 Marketplace seller or own-store shop: which report?
 
 Expected: own-store fits this report; a marketplace seller needs the
-  platform's retail-media reports because the platform owns the orders.
+  platform's marketplace reports because the platform owns the orders.
 
 File: library/l7/playbook-ecommerce-report.md Choosing
 

@@ -29,11 +29,17 @@ import { boundedText } from "./marketing-bounds";
 import { MarketingConsult } from "./marketing-consult";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
-  "card-page", "post", "story", "ad", "report", "deck", "guide",
-  "email", "ui-component"] as const;
+  "post", "story", "ad", "report", "deck", "guide", "email",
+  "ui-component"] as const;
 export type MarketingFloorPieceKind =
   typeof MARKETING_FLOOR_PIECE_KINDS[number];
 export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);
+/** Kinds no one makes or judges any more (4wy). A verdict filed for one
+ * still reads, as it was filed; its figures are not worked out again. */
+export const MARKETING_FLOOR_RETIRED_KINDS = ["card-page"] as const;
+type RetiredKind = typeof MARKETING_FLOOR_RETIRED_KINDS[number];
+const retired = (kind: string): kind is RetiredKind =>
+  (MARKETING_FLOOR_RETIRED_KINDS as readonly string[]).includes(kind);
 
 export type MarketingReference = { id: string; url: string; group: string;
   kinds: readonly MarketingFloorPieceKind[];
@@ -119,7 +125,8 @@ const Score = z.number().min(0).max(10).nullable();
 const Summary = z.strictObject({ aesthetics: Score, usability: Score,
   originality: Score });
 const shape = {
-  kind: MarketingFloorPieceKind,
+  kind: z.enum([...MARKETING_FLOOR_PIECE_KINDS,
+    ...MARKETING_FLOOR_RETIRED_KINDS]),
   /** The piece: a document's key (or artifact), or a site's job. */
   subject: text(1, 120),
   /** The piece's version, as the gate asks for it; a pass of another
@@ -250,6 +257,7 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
 
 /** Why the references named are not of this kind, or are named twice. */
 export function marketingVisualListProblems(v: Shape): string[] {
+  if (retired(v.kind)) return [];
   const own = marketingReferencesOf(v.kind).map((r) => r.id);
   const ids = [...v.references.map((r) => r.id), ...v.notSeen];
   const out: string[] = [];
@@ -264,6 +272,7 @@ export function marketingVisualListProblems(v: Shape): string[] {
 }
 
 const check = (v: Shape, ctx: z.RefinementCtx) => {
+  if (retired(v.kind)) return;
   for (const message of [...marketingVisualListProblems(v),
     ...marketingVisualFigureProblems(v)]) {
     ctx.addIssue({ code: "custom", path: [], message });
@@ -291,6 +300,7 @@ export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
 evidence: MarketingVisualEvidence,
 unreachable?: readonly string[],
 scope?: { sector?: string | undefined; raw?: unknown }): string[] {
+  if (retired(v.kind)) return [`${v.kind} is judged no more`];
   // the sector's references are not the filed list: their count decides
   if (v.basis === "bar") return barProblems(v);
   const now = marketingVisualState(v.kind, evidence, unreachable, scope);

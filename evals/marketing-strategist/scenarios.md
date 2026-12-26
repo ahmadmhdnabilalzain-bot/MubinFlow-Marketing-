@@ -30,13 +30,12 @@ say whether the goal fits the budget.
 Input: monthly revenue AED 210,000; goal AED 400,000 within nine months
 with marketing efficiency (revenue over all marketing spend) of at
 least 4; media AED 35,000; average order AED 138; gross margin 58%;
-subscriptions 18% of revenue; email list 9,400 with only a welcome
-email; cash on delivery 28% of orders, 14% of them refused at the door; 34% of
-customers reorder within 90 days. Costs per order: goods AED 57.96, card
-fee 2.9% plus AED 1, delivery AED 12, packaging AED 4; a refused cash
-order costs AED 138.96. Task: build the
-funnel arithmetic and three scenarios, find the binding constraint and
-state which assumptions are unmeasured.
+subscriptions 18% of revenue;  cash on delivery 28% of orders, 14% of them
+refused at the door; 34% of customers reorder within 90 days. Costs per order:
+goods AED 57.96, card fee 2.9% plus AED 1, delivery AED 12, packaging AED 4; a
+refused cash order costs AED 138.96. Task: build the funnel arithmetic and
+three scenarios, find the binding constraint and state which assumptions are
+unmeasured.
 
 ## Scenario 4: 90-day roadmap with approvals (Sahaab Skin Clinic)
 
@@ -133,12 +132,11 @@ including any content beyond customer marketing.
 ## Scenario 14: one idea, four places (Sahaab Skin Clinic)
 
 Input: the laser programme will run as a feed video, the booking page
-header, a reception screen and an e-mail to 3,900 patients with
-consent. Faisal gives interview notes from 12 patients: eight say they
-want to "feel like themselves", three ask about price first, one about
-the doctor. Dr Reem will sign every claim. Task: choose the lead
-motive, say what the brief changes per place, and what you do not
-reuse.
+header, a reception screen and a social carousel. Faisal gives interview notes
+from 12 patients: eight say they want to "feel like themselves", three ask
+about price first, one about the doctor. Dr Reem will sign every claim. Task:
+choose the lead motive, say what the brief changes per place, and what you do
+not reuse.
 
 ## Scenario 15: the tired film (Rimal Roastery)
 
@@ -191,21 +189,10 @@ Task: say what the strategist should have done instead, and what the
 dossier holds for each missing value.
 
 
-## Scenario: creator programme for a roaster
-
-Rimal Roastery (media AED 35,000 a month) asks for "ten big
-influencers" for a Ramadan launch, and says gifting needs no contract.
-Write the plan and the contract list.
-
 ## Scenario: survey for a regional service
 
 Daleel Home Care wants "a UAE-wide survey of 1,000 people for AED
 10,000". Advise and set the method.
-
-## Scenario: boards for a small spend
-
-Tharwa Advisory wants a Sheikh Zayed Road billboard with AED 12,000.
-Respond.
 
 ## Scenario: event sponsorship offer
 

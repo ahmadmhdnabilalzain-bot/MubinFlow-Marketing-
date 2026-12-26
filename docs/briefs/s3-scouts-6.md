@@ -11,7 +11,7 @@ the work yourself.
 The product makes videos and voice-overs. Its agents judge them from
 measurements and still frames, and cannot watch moving picture or
 hear sound. The owner wants a tool or a model that can
-(`docs/direction/2026-12-06-owner-direction-22.md`), and named
+(`docs/history/chat-owner-2026-12-06-22.md`), and named
 "Gemini Argon". The lead needs facts, read today on the makers' own
 pages, before choosing. You are a scout: you find and report; you
 recommend nothing. Do not rely on what you remember of any model:

@@ -134,32 +134,34 @@ Expected: No spend; keep the pilot running quarterly; nothing measurable would
 File: ai-search/geo-decision-test.md
 
 ### Q17 (expert)
-How does a ChatGPT daily budget behave, and what is the AED minimum?
+Ads above or below AI Overviews against ads inside them: where do they run?
 
-Expected: AED 65; it averages over a Sunday to Saturday week, so a day can
-  vary and the week can run out early.
+Expected: Above or below wherever AI Overviews are available; within AI
+  Overviews and AI Mode only in listed markets, in English.
 
 File: ai-search/paid-in-answers.md
 
 ### Q18 (expert)
-What does the 9 December policy say about finance, legal and health ads?
+How are results from ads in AI Mode reported?
 
-Expected: Allowed on a limited basis only when pre-approved by OpenAI; plan on
-  none until written approval.
+Expected: Inside the normal campaign and search-terms reports, not as a
+  separate line.
 
 File: ai-search/paid-in-answers.md
 
 ### Q19 (selection)
-A UAE clinic asks for ChatGPT ads next week. Answer?
+A UAE clinic asks to advertise only inside AI Mode next week. Answer?
 
-Expected: No until written pre-approval; spend on organic and search.
+Expected: It cannot be targeted alone and the UAE is not listed; keep Search
+  healthy.
 
 File: ai-search/paid-in-answers.md
 
 ### Q20 (selection)
-A client wants a hard spend cap on ChatGPT ads. Which budget type?
+What must pass before any spend on paid answers?
 
-Expected: Campaign-total budget; a daily budget is a weekly average.
+Expected: The organic basics in the audit, including a fast, unblocked
+  landing page.
 
 File: ai-search/paid-in-answers.md
 

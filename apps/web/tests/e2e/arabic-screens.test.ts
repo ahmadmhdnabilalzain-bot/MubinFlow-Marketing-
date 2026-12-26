@@ -6,6 +6,7 @@ import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createCanvas } from "@napi-rs/canvas";
+import { heldEnglish } from "./held-screens";
 import { fileRecords } from
   "../../../../packages/worker-service/src/records";
 import { CLIENT, jobWorld } from "../job-world";
@@ -185,7 +186,9 @@ async function check(route: string, at: string) {
       `${route.replace(/\W+/g, "-").replace(/^-|-$/g, "")}.png`) });
   }
   const found = await page.evaluate(read, DATA);
-  const english = [...new Set(found.english as string[])].sort();
+  const held = heldEnglish(route);
+  const english = [...new Set(found.english as string[])]
+    .filter((line) => !held.has(line)).sort();
   if (english.length) seen[route] = english;
   expect({ cut: found.cut, wide: found.wide })
     .toEqual({ cut: [], wide: false });

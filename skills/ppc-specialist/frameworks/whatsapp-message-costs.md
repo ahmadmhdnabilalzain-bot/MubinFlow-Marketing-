@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Click-to-WhatsApp ads cost media money; the chat that follows can cost
+Click-to-WhatsApp promotions cost media money; the chat that follows can cost
 messaging money. Price both before approving a chat funnel. Rates
 change only on 1 January, 1 April, 1 July and 1 October, with at least
 a month's notice for a rate change [S16900].
@@ -24,7 +24,7 @@ a month's notice for a rate change [S16900].
 Per delivered message in AED, +971 row, effective 1 October 2026
 [S16901]: marketing 0.2115; utility 0.0576; authentication 0.0576;
 service 0.0576. The 1 January 2027 card repeats them [S16902]. The
-costing analyst's rate card holds the same line, dated, for estimates. An
+costing pack's rate card holds the same line, dated, for estimates. An
 estimate still carries the date read and the rate as symbols (r_marketing and so
 on), because the next change is on a quarter day [S16900].
 

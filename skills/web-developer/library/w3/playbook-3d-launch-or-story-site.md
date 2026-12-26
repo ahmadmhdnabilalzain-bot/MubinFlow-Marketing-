@@ -17,7 +17,7 @@ world-style scroll site; or a reference like the award sites is named.
 **Inputs**: the object or place, the one-sentence idea, a Blender
 model or the client's photographs or footage, copy in the chosen languages, the
 single action (pre-order, enquiry), the date, the budget.
-**Output**: the site in the `landing-page-build`, the staged ledger,
+**Output**: the site in the `website-build`, the staged ledger,
 the fallback set, the QA report.
 
 ## Steps

@@ -56,7 +56,7 @@ function plant(fn) {
 }
 
 test("every roster agent assembles its packs and rules", () => {
-  assert.equal(roster.length, 31);
+  assert.equal(roster.length, 23);
   for (const a of roster) {
     const k = assemble(a);
     assert.equal(k.agent, a);

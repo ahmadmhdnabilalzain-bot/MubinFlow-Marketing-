@@ -3,6 +3,7 @@
 // is the engine's (talks.ts); here the talk is written with the store.
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkUnclear,
@@ -17,7 +18,6 @@ import { marketingKeyedId } from "./common";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
 import { marketingTalkHeldAlarm } from "./talks-held";
-import { marketingToldCut } from "./told-cut";
 
 type At = { now: string; period: string };
 
@@ -35,9 +35,9 @@ export async function marketingTalkTell(store: MarketingStore,
     & { answered?: string | undefined }, at: At) {
   const { answered, ...start } = i;
   const talk = marketingTalkOpen({ ...start,
-    question: marketingToldCut(i.question, 400),
+    question: marketingSaid(i.question),
     ...answered === undefined ? {}
-      : { answered: marketingToldCut(answered, 600) } }, at.now);
+      : { answered: marketingSaid(answered) } }, at.now);
   return store.transaction(talk.client, async (tx) => {
     const made = await tx.create(talk.client, "consult", talk);
     if (!made.ok) {
@@ -108,7 +108,7 @@ export async function marketingBuildTalk(store: MarketingStore,
       "a ruling says whether the work stands: true or false");
   }
   const id = marketingBuildTalkId(i.client, i.job, i.round);
-  const words = marketingToldCut(said, move === "asked" ? 400 : 600);
+  const words = marketingSaid(said);
   const period = await marketingTalkPeriod(store, i.client, i.now);
   return store.transaction(i.client, async (tx) => {
     const got = await tx.get(i.client, "consult", id);

@@ -12,7 +12,7 @@ voice and the exact words agree [judgment].
 ## Inputs
 
 The script from `copy-deliverable` (final, per language), the
-`arabic-brand-sheet` for Arabic, the voice decision of `sound-designer`
+`arabic-brand-sheet` for Arabic, the voice decision of `film-editor`
 where one exists, consent on file for any real face or voice, the
 `production-plan` row. Voice craft for Arabic and English:
 `voice-arabic` in [media-generation](../../media-generation/SKILL.md).

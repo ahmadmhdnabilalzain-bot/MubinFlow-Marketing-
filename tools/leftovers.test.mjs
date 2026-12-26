@@ -1,4 +1,4 @@
-// Leftovers of the rules units (LEDGER 4gj, 4gk, 4ma, 3g): each
+// Leftovers of the rules units (LEDGER 4ma, 3g): each
 // test fails when its rule breaks.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,20 +6,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateLifecycle } from './gen-policy.mjs';
-import { ROUTE_IDS, routeOf } from './lib/routes.mjs';
 import { loadPacks } from './lib/config.mjs';
 import { validatePack } from './lib/pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-
-test('4gj, 4gk: UGC content is a service on its own', () => {
-  assert.ok(ROUTE_IDS.includes('ugc'));
-  const ugc = routeOf(json('org/services.json').routes, 'ugc');
-  assert.ok(ugc, 'org/services.json has no ugc route');
-  assert.ok(ugc.services.includes('standalone'));
-  assert.equal(ugc.available, false);
-});
 
 test('4ma: notLive is carried to the lifecycle, and only as true', () => {
   const life = json('org/lifecycle/execution.json').artifacts;

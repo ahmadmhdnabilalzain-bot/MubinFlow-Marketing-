@@ -20,7 +20,7 @@ and all rights are reserved.
 - `HANDOVER.md`: the current state, what is merged, what is in
   hand, and how to run things.
 - `LEDGER.md`: every decision of the owner and of the lead, in
-  order, with the owner's words kept under `docs/direction/`.
+  order, with the owner's words kept under `docs/history/`.
 - `docs/plan/stronger-than-any-agency.md`: the plan and what it is
   measured by.
 - `CLAUDE.md`: how work is done in this repository.

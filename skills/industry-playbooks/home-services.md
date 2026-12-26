@@ -1,9 +1,5 @@
 # Home services: maintenance, cleaning and moving
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-06. Worked case: Daleel Home Care (fictional), 60
 technicians in Abu Dhabi and Al Ain.
 
@@ -35,9 +31,8 @@ technicians in Abu Dhabi and Al Ain.
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: Google Search with call extensions and call tracking; Google
-  Business Profile per city; WhatsApp click-to-chat; referral and
-  contract renewals by SMS or WhatsApp.
+- Carry: Google Search with call extensions and call tracking; Google Business
+  Profile per city; WhatsApp click-to-chat;
 - Local Services Ads: Google limits them by category and location, so
   check eligibility before planning on them [S13].
 - Waste: broad keywords with no negatives (jobs, courses, DIY, parts);
@@ -118,9 +113,7 @@ technicians in Abu Dhabi and Al Ain.
 - Trade licences and technician competence must match the services
   advertised; price and guarantee claims need accuracy. See
   [compliance](../compliance/SKILL.md), file `consumer-protection.md`.
-- Creators and influencers in a campaign need the advertiser permit:
-  [compliance](../compliance/SKILL.md), file
-  `advertiser-and-creator-permits.md`.
+- We book no influencers; a client's own booking is the client's.
 - Cleaning, Dubai: a mainland licence from DET with a cleaning
   activity. Building cleaning (8121 codes) covers homes and offices
   with no outside approval; the 8129 family, such as facade work,
@@ -181,9 +174,8 @@ card fees, travel and callbacks when the client's ledger shows them.
   review drive, contract campaign to past customers, dayparting. At
   AED 45, 400 booked jobs; at AED 90, 200: the call-tracking data
   decides which, and the goal of 380 to 600 needs the first.
-- Larger, AED 40,000 and above: more cities, landlord outreach, CRM and
-  dispatch integration. At AED 45, 889 jobs, above capacity in peak,
-  so the spend belongs in March and October, not July.
+- Larger, AED 40,000 and above: more cities. At AED 45, 889 jobs, above capacity
+  in peak, so the spend belongs in March and October, not July.
 
 ## The first 90 days
 

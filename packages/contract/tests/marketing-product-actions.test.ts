@@ -16,7 +16,7 @@ const ACT = "00000000-0000-4000-8000-000000000010";
 
 describe("post", () => {
   checkRecord("post", MarketingPost, [
-    ["a kind outside the twelve", "kind", "podcast"],
+    ["a kind outside the list", "kind", "podcast"],
     ["no documents it comes from", "builtFrom", []],
     ["a public post with no platform id", "state", "public",
       "platformPostId"],
@@ -87,7 +87,7 @@ describe("action (rule 4)", () => {
     expect(issuePath(MarketingAction, a)).toBe("allowedBy.by");
   });
   it("accepts protective for a protective class only", () => {
-    const ok = as({ classId: "pause-own-sends",
+    const ok = as({ classId: "stop-own-automation",
       allowedBy: { by: "protective" } });
     expect(issuePath(MarketingAction, ok)).toBe(null);
     const bad = as({ allowedBy: { by: "protective" } });

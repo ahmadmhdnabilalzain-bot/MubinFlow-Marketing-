@@ -135,7 +135,7 @@ YouTube and Google
 - Google Ads (July 2026): text or visual AI labels inside image and
   video creatives are allowed and do not breach the text overlay or
   watermark policies; an AI label setting rolls out in Google Ads,
-  DV360, CM360, Merchant Center and Ads Editor [S109].
+   CM360, Merchant Center and Ads Editor [S109].
 - Google says the setting "doesn't guarantee compliance" [S109].
 - Election advertisers tick "Altered or synthetic content" in campaign
   settings [S109]. UAE clients are rarely election advertisers.
@@ -185,7 +185,7 @@ correction, background clean-up [S101][S108].
 When to hold the item and ask the client in writing
 - The face or voice belongs to a real, identifiable person who has no
   signed consent covering AI and paid advertising.
-- A public figure, politician, clergy, athlete or influencer is shown,
+- A public figure, politician, clergy or athlete is shown,
   even flattering.
 - A UAE leader, national symbol or government body is involved.
 - The ad depicts a minor, even as a synthetic child.

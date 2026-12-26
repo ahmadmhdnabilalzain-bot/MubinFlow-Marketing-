@@ -60,7 +60,7 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
     if (!p.success) {
       const why = p.error.issues.slice(0, 3)
         .map((i) => `${i.path.join(".")} ${i.message}`).join("; ");
-      return done(`not the asked shape: ${why.slice(0, 200)}`,
+      return done(`not the asked shape: ${why}`,
         end.costMicros);
     }
     return { value: p.data, seconds: secs, costMicros: end.costMicros };

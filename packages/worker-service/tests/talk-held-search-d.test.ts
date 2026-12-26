@@ -29,6 +29,8 @@ async function world() {
   const records = sending(memoryRecords()), store = marketingMemoryStore();
   let speaks = false, asked = 0;
   const ports: SearchJobPorts = { rules, store: async () => undefined,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
       level: "high", owner: "seo-specialist", count: 1,
       evidence: [{ url: "https://client.example/" }] }] : []),

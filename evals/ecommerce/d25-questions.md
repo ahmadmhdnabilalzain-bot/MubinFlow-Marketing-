@@ -161,29 +161,6 @@ Expected: Treated as net of VAT, not measured.
 
 File: unit-economics.md
 
-### Q22 (expert)
-When should a replenishment reminder fire?
-
-Expected: At about 70 per cent of the product life, from the median days
-  between orders.
-
-File: retention.md
-
-### Q23 (selection)
-Fashion store: reminders or win-back by season?
-
-Expected: Win-back by season and wishlist triggers; reminders suit
-  consumables.
-
-File: retention.md
-
-### Q24 (expert)
-Churn arithmetic: 10 per cent monthly churn on 274 subscribers.
-
-Expected: About 27 leave a month, AED 3,780 revenue, AED 1,468 contribution.
-
-File: retention.md
-
 ### Q25 (expert)
 What fee-step trap exists on Amazon.ae Grocery?
 
@@ -206,69 +183,3 @@ Expected: Professional accounts without monthly fee for a limited time and FBA
   New Selection free storage and returns.
 
 File: marketplace-listings.md
-
-### Q28 (expert)
-Daily budget behaviour on noon?
-
-Expected: A campaign never spends more than twice the daily budget on one day;
-  the month averages it.
-
-File: marketplace-advertising.md
-
-### Q29 (selection)
-Launching a new listing: campaign structure?
-
-Expected: Automatic plus 10 to 20 exact keywords, modest budgets.
-
-File: marketplace-advertising.md
-
-### Q30 (expert)
-Break-even ad cost of sale on a AED 62 bag?
-
-Expected: At most 34.9 per cent.
-
-File: marketplace-advertising.md
-
-### Q31 (expert)
-What changed for Sponsored Display?
-
-Expected: Now called display ads, a single platform across Amazon properties
-  and off-Amazon.
-
-File: amazon-ads.md
-
-### Q32 (selection)
-Seller with no trademark: which ads?
-
-Expected: Sponsored Products only; Sponsored Brands needs Brand Registry.
-
-File: amazon-ads.md
-
-### Q33 (expert)
-Attribution window and the bonus?
-
-Expected: 14-day last touch; Brand Referral Bonus is US seller only, not for
-  UAE forecasts.
-
-File: amazon-ads.md
-
-### Q34 (expert)
-Ad rank formula and example.
-
-Expected: Bid times relevance: 0.8 x 0.9 = 0.72 beats 1.0 x 0.6 = 0.60.
-
-File: noon-ads.md
-
-### Q35 (selection)
-Cheap item: bid ceiling?
-
-Expected: About 5 per cent of price; for AED 62, AED 3.10.
-
-File: noon-ads.md
-
-### Q36 (expert)
-Weekly billing statements run which days?
-
-Expected: Wednesday to Tuesday.
-
-File: noon-ads.md

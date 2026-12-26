@@ -74,7 +74,7 @@ Expected: When an element truly persists across routes; otherwise plain links.
 File: library/w2/playbook-case-study.md
 
 ### Q106 [Selection]
-A three-page brochure wants transitions.
+A three-page site wants transitions.
 
 Expected: Plain links with a view transition where supported.
 File: library/w2/playbook-case-study.md

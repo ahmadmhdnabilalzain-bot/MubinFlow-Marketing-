@@ -9,8 +9,7 @@ they send; no watch on a delivered site (4qt, 4rz).
 read, `site_speed` readings, session tools if installed, the previous
 `qa-report`.
 **Output**: a ranked list of findings, each with evidence, cause,
-fix, owner and expected effect; handed to the operations-manager and
-the cro-specialist.
+fix, owner and expected effect; handed to the operations-manager.
 
 The rule: behaviour data says where people leave; only research says
 why. Do not change a design on a heatmap alone. [judgment]
@@ -38,9 +37,7 @@ why. Do not change a design on a heatmap alone. [judgment]
    phone field because the keyboard type is wrong") and the cheapest
    test: a fix you can verify, or a test.
 6. **Choose: fix or test.** Fix at once what is plainly broken (error,
-   overlap, wrong keyboard). Test a preference or a change with
-   unclear direction; hand to the cro-specialist; see
-   [A/B hooks](../frameworks/ab-test-hooks.md).
+   overlap, wrong keyboard). A preference waits for data.
 7. **Prove the change:** same measures, same segment, a full
    business cycle (at least two weeks) before calling a win.
    [judgment]
@@ -104,8 +101,7 @@ spaces, test again in Arabic; follow with two weeks of data.
 ## Choosing
 
 - **Fix, or test**: fix at once what is plainly broken (an error, an
-  overlap, a wrong keyboard); test a preference or a change with
-  unclear direction, and hand it to the cro-specialist.
+  overlap, a wrong keyboard); leave a mere preference as it is.
 - **Fix the data first, or iterate on it**: if events fire twice or
   consent is not respected, repair tracking before reading any trend.
 - **Segment, or the average**: segment by device, language and source

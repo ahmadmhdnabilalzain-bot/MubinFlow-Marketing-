@@ -9,7 +9,8 @@ import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { logoScreen } from "../../../../server/logo-view";
 import { requireClientPerson } from "../../../../server/seat";
-import { Brief, Change, Feedback, Files, Ideas, Send } from "./parts";
+import { Brief, Change, Feedback, Files, Gets, Ideas, Send }
+  from "./parts";
 import { heldWords } from "./words";
 
 export async function generateMetadata() {
@@ -36,6 +37,7 @@ export default async function Logo({ params, searchParams }: {
       + "bg-app-sunken px-4 py-3"}>{w(w.has(said) ? said : "r-other")}
     </p> : null}
     {early ? <Card>{w("not-open")}</Card> : null}
+    <Gets w={w} />
     {v.brief ? <Brief order={order} text={v.brief} lang={lang} /> : null}
     {!early && !v.brief && v.ideas.length === 0
       ? <Card>{w("waiting")}</Card> : null}

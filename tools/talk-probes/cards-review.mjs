@@ -1,6 +1,9 @@
 // Runs the real card road (cards-review): the ranking's notes go to each
 // writer, the ranker scores the adjusted cards again. Stand-in seats.
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { counted } from './calls.mjs';
 import { folder, stepCards, stepRun }
   from './cards-drop.mjs';

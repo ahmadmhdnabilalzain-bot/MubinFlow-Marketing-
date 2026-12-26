@@ -1,0 +1,50 @@
+# node --test tools/landed-cro-kept.test.mjs
+# run 2026-12-25T09:43Z on d567b7f305 plus this comment line
+# a test run only: no model or agent was run, cost USD 0
+TAP version 13
+# Subtest: d16-questions: 2 questions, each naming a page
+ok 1 - d16-questions: 2 questions, each naming a page
+  ---
+  duration_ms: 0.998529
+  type: 'test'
+  ...
+# Subtest: d38-questions-2: 13 questions, each naming a page
+ok 2 - d38-questions-2: 13 questions, each naming a page
+  ---
+  duration_ms: 0.30308
+  type: 'test'
+  ...
+# Subtest: d38-questions: 10 questions, each naming a page
+ok 3 - d38-questions: 10 questions, each naming a page
+  ---
+  duration_ms: 0.269578
+  type: 'test'
+  ...
+# Subtest: d62-questions-2: 1 questions, each naming a page
+ok 4 - d62-questions-2: 1 questions, each naming a page
+  ---
+  duration_ms: 0.112706
+  type: 'test'
+  ...
+# Subtest: d62-questions: 2 questions, each naming a page
+ok 5 - d62-questions: 2 questions, each naming a page
+  ---
+  duration_ms: 0.140233
+  type: 'test'
+  ...
+# Subtest: questions-bar: 7 questions, each naming a page
+ok 6 - questions-bar: 7 questions, each naming a page
+  ---
+  duration_ms: 0.229498
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.260571
+# exit 0

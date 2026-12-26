@@ -1,6 +1,6 @@
 // The blind pairwise judge of distinctness (LEDGER 4rf). Word and field
 // checks (concept-distinct.mjs) miss two concepts that differ in their
-// fields yet are one design; so a Sonnet seat reads each pair of the
+// fields yet are one design; so the strategist seat reads each pair of the
 // five with no ids and no names, in an order that is shuffled, and
 // rates 0 to 10 how different they are as whole designs. A pair under
 // the bar is sent back to be remade. The call is metered (the usage
@@ -14,7 +14,7 @@ import { readOrRepair } from './concept-repair.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** The judge's model: org/runtime.json, the marketing strategist seat
- * (Sonnet); the call is metered. */
+ * (its model is the seat's own, LEDGER 5dh); the call is metered. */
 export const JUDGE_MODEL = JSON.parse(readFileSync(
   new URL('../../org/runtime.json', import.meta.url), 'utf8'))
   .models['marketing-strategist'];
@@ -111,9 +111,11 @@ export function judgeProblems(file, read, approved, fingerprint,
   try { r = JSON.parse(text); } catch { r = null; }
   if (!r || typeof r !== 'object') return [`${at}: ${file} is not JSON`];
   const out = [];
+  // ratings of other concepts say nothing of these: they are not listed,
+  // or the run that replaces them would never be paid for
   if (fingerprint !== undefined && r.fingerprint !== fingerprint) {
-    out.push(`${at} rated other concepts than these five; it is run `
-      + 'again on the five as they stand');
+    return [`${at} rated other concepts than these five; it is run `
+      + 'again on the five as they stand'];
   }
   if (!seatRecordHolds(r.model, 'marketing-strategist', JUDGE_MODEL)) {
     out.push(`${at} was not made by ${JUDGE_MODEL}`);

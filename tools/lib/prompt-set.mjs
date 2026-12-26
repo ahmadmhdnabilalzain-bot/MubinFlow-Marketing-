@@ -7,7 +7,10 @@
 import { quoted, writerSystem } from './maker-write.mjs';
 import { buildRecord, fileRecord, recordFaults }
   from './prompt-record.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 import { isRuleSystem, mendRound } from './rule-reader.mjs';
+import { keepJson, readKept, unsettled } from './talks.mjs';
 import { passedOf, textSha } from './set-marks.mjs';
 import { readingSections, rulesHeld } from './set-rules.mjs';
 import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
@@ -92,7 +95,8 @@ async function readSet(o, system, drafts) {
     for (const sha of passedOf(q.task, r.text)) passedBy.set(sha, r.callId);
     return r;
   };
-  const round = await mendRound({ sections, ask,
+  const round = await mendRound({ sections, ask, kept: o.kept,
+    rows: o.rows, job: o.job,
     write: mender(o, system), drafts: o.jobs.filter((j) => drafts
       .has(j.id)).map((j) => ({ id: j.id,
       text: draftOf(j, o.brand, drafts.get(j.id).prompt) })) });
@@ -103,27 +107,46 @@ async function readSet(o, system, drafts) {
  * faults: { id: [why] }, costUsd, rulesHeld }. `jobs`: [{ id, brief }];
  * `ask` answers { text, costUsd, callId, model }. */
 export async function writeSet({ ask, maker, jobs, brand = '',
-  services = ['social'], hold = () => [] }) {
+  services = ['social'], hold = () => [], kept, rows: folder, job }) {
   if (!jobs.length || jobs.length > SET_LIMIT
     || new Set(jobs.map((j) => j.id)).size !== jobs.length) {
     throw new Error(`a set holds 1 to at most ${SET_LIMIT} pictures, `
       + 'each with its own id');
   }
   const system = writerSystem(maker);
-  const first = await ask({ work: 'generation-plan', system, maker,
-    task: writeTask(jobs, brand),
-    set: jobs.map((j) => j.id) });
-  const drafts = rows(json(first.text), 'prompts');
-  const o = { ask, maker, jobs, brand, services, hold,
-    costs: [first.costUsd ?? 0], ids: { writerCallId: first.callId } };
-  return finish(o, system, drafts);
+  const written = writtenSet(kept, { maker, jobs, brand });
+  let had = written.read();
+  if (!had) {
+    const first = await ask({ work: 'generation-plan', system, maker,
+      task: writeTask(jobs, brand),
+      set: jobs.map((j) => j.id) });
+    had = { drafts: [...rows(json(first.text), 'prompts')],
+      writerCallId: first.callId, costUsd: first.costUsd ?? 0 };
+    written.keep({ ...had, costUsd: 0 });
+  }
+  const o = { ask, maker, jobs, brand, services, hold, costs: [had.costUsd],
+    ids: { writerCallId: had.writerCallId }, kept, rows: folder, job };
+  const got = await finish(o, system, new Map(had.drafts));
+  if (!o.held) written.drop();
+  return got;
+}
+
+/** The written drafts, filed while a talk on their reading is held: the
+ * same set run again is not written again. */
+function writtenSet(kept, set) {
+  const file = kept && path.join(kept,
+    `written-${textSha(JSON.stringify(set)).slice(0, 12)}.json`);
+  return { read: () => (file ? readKept(file, null) : null),
+    keep: (v) => { if (file) keepJson(file, v); },
+    drop: () => { if (file) fs.rmSync(file, { force: true }); } };
 }
 
 /** Reads prompts already written again (their reading left no mark of
  * the texts, or the rules have changed): the writer is not paid anew.
  * `records`: what writeSet returned for these jobs. */
 export async function rereadSet({ ask, maker, jobs, brand = '',
-  services = ['social'], hold = () => [], records }) {
+  services = ['social'], hold = () => [], records, kept, rows: folder,
+  job }) {
   const had = jobs.filter((j) => records.prompts[j.id]);
   const writers = new Set(had.map((j) => records.prompts[j.id].record
     .writerCallId));
@@ -134,7 +157,7 @@ export async function rereadSet({ ask, maker, jobs, brand = '',
     .record && { prompt: records.prompts[j.id].prompt,
     followed: records.prompts[j.id].record.followed }]));
   const o = { ask, maker, jobs: had, brand, services, hold, costs: [],
-    ids: { writerCallId: [...writers][0] } };
+    ids: { writerCallId: [...writers][0] }, kept, rows: folder, job };
   return finish(o, writerSystem(maker), drafts);
 }
 
@@ -142,6 +165,8 @@ export async function rereadSet({ ask, maker, jobs, brand = '',
 async function finish(o, system, drafts) {
   const { maker, jobs } = o;
   const { round, passedBy, held } = await readSet(o, system, drafts);
+  o.held = [...round.values()].some((r) => (r.record.talks ?? [])
+    .some(unsettled));
   const made = jobs.map((j) => {
     const got = round.get(j.id);
     const found = got?.record.history.flatMap((h) => h.findings) ?? [];

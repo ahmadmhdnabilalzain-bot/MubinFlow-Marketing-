@@ -30,6 +30,8 @@ function rig() {
   const zips: { name: string; bytes: Uint8Array }[] = [];
   const revised: string[][] = [];
   const p: SearchPorts = {
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => F[s] ?? [],
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),

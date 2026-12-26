@@ -23,7 +23,7 @@ carry the new protocol and eight tools.
 
 `CLAUDE.md`; both stage 3 design files in `docs/superpowers/specs/`
 (the core design's section 1 is this unit's content); `LEDGER.md`
-sections 4 to 4o; `docs/direction/` files 2 to 16;
+sections 4 to 4o; `docs/history/chat-owner-*` records 2 to 16;
 `docs/standards/hand-offs.md` (version 7); the four parts of
 `docs/standards/product-policy.md`; `org/product.json`,
 `org/services.json`; `protocol/operating-protocol.md`;

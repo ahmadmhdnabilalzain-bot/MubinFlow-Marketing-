@@ -8,6 +8,7 @@ import path from 'node:path';
 import { cardFacts } from './card-preview.mjs';
 import { standInWriter } from './card-prompt-write.mjs';
 import { modelsOf } from './cards-command.mjs';
+import { readerModel } from './card-preview-command.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { otherOrder } from './cards-test-kit.mjs';
 import { PNG } from './preview-testkit.mjs';
@@ -57,8 +58,8 @@ export function standInDeps(file, o = {}) {
     lines: [card.headline, card.lead,
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
-  const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
-    brandDir: path.dirname(file),
+  const deps = { models: modelsOf(), readerModel: readerModel(),
+    brandDir: path.dirname(file), jobsRoot: path.dirname(file),
     ask: async (q) => {
       if (q.prompting) return standInWriter(q);
       calls.push('ask');

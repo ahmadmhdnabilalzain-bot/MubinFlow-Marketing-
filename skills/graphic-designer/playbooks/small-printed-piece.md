@@ -9,11 +9,11 @@ over and kept: a voucher, a loyalty
 card, a swing tag, an invitation, a menu card, a thank-you slip.
 
 A business card, and any kit item, is not this playbook: it goes to
-the `business-kit-designer`, who owns business cards and lays them out
+the `logo-designer`, who owns business cards and lays them out
 from the signed data sheet (see its
 [business card playbook][bk-card]).
 
-[bk-card]: ../../business-kit-designer/playbooks/make-the-business-card.md
+[bk-card]: ../../business-kit/playbooks/make-the-business-card.md
 
 ## Inputs
 

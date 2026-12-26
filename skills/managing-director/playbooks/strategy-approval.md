@@ -59,8 +59,8 @@ Also read: [strategy approval checks](
 
 ## Other sign-offs
 
-For `budget-allocation`, `sop` and `ops-review` use the [sign-off
-checks](../checklists/sign-off-checks.md); for `account-plan` and
+For `budget-allocation`, `sop` and monthly operations figures use the [sign-off
+checks](../checklists/sign-off-checks.md); for account record and
 `request-routing` use the gates in [quality governance](
 ../frameworks/quality-governance.md) and the
 [pricing playbook](pricing-and-packaging.md): 20 minutes each, three

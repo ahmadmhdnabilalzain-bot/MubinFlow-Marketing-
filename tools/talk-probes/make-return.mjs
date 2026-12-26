@@ -16,6 +16,7 @@ import {
   workdir, write, writesRead,
 } from '../lib/make-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
@@ -36,6 +37,17 @@ const round = (order, v) => [
     v > 1 ? [`s${v - 1}-1`] : [])];
 const open = () => says('{"settled":false,"words":"the aim is not there"}');
 
+/** A talk's own questions are answered by what they ask, never by the
+ * next scripted line: a side that questions the ruling adds askings which
+ * no script of makes and signatures foresees. */
+const asks = (r, form) => JSON.stringify(r)
+  .includes(JSON.stringify(form).slice(1, 60));
+const talking = (session) => ({ run: (r) => {
+  if (asks(r, TALK_FORM.rule)) return says(ruled('it stands.')).run(r);
+  if (asks(r, TALK_FORM.have)) return says(had('I have it.')).run(r);
+  return session.run(r);
+} });
+
 /** An order with its read signed, then the brief made on `steps`. */
 async function run(name, steps, w = workdir(name), opened) {
   const before = process.env.MF_JOBS_ROOT;
@@ -49,7 +61,8 @@ async function run(name, steps, w = workdir(name), opened) {
       await make(file, 'business-read', opts, inOrder(writesRead(readText()),
         says('VERDICT: approved\nSCORE: 95/100\nOk.')));
     }
-    await make(file, 'client-brief', opts, inOrder(...steps(read(file))));
+    await make(file, 'client-brief', opts,
+      talking(inOrder(...steps(read(file)))));
     const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
     const exit = process.exitCode ?? 0;
     // the sign-off command once more on the same order
@@ -79,8 +92,7 @@ export default async function probe() {
     ...round(o, 2), ...round(o, 3),
     submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
-    open(), says(ruled('it stands.')), says(had('I have it.')),
-    says(had('I have it.')),
+    open(),
     // a mended maker is run again on the ruling
     submits(briefInput(o, 'for-review', 5)),
     says('{"settled":true,"words":"Seen."}'),

@@ -1,5 +1,5 @@
 // The sensitivity screen's word lists, from the seven questions in
-// skills/trend-analyst/frameworks/sensitivity-screen.md (read
+// skills/trends/frameworks/sensitivity-screen.md (read
 // 2026-12-10). A first net, not a judgement: a hit is a stop until the
 // blind reader clears it, and a miss is never a clearance. Terms are
 // written plain; the screen compares them after the Arabic

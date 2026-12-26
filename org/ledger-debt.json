@@ -984,7 +984,8 @@
   "files": [
    "docs/briefs/lead-notes.md"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -998,7 +999,8 @@
   "files": [
    "tools/lib/social-genfilm-people.mjs"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1012,7 +1014,8 @@
   "files": [
    "tools/lib/social-genfilm.mjs"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1026,7 +1029,8 @@
   "files": [
    "org/knowledge-map.json"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1054,7 +1058,8 @@
   "files": [
    "tools/lib/site-vitals.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1097,7 +1102,8 @@
   "files": [
    "packages/vectorise"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1125,7 +1131,8 @@
   "files": [
    "org/knowledge-pool.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1139,7 +1146,8 @@
   "files": [
    "org/settled/README.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1153,7 +1161,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1167,7 +1176,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1181,7 +1191,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1211,7 +1222,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1225,7 +1237,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1239,7 +1252,8 @@
   "files": [
    "tools/lib/card-preview.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1253,7 +1267,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1267,7 +1282,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1281,7 +1297,8 @@
   "files": [
    "docs/briefs/w-site-3d.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1295,7 +1312,8 @@
   "files": [
    "tools/lib/card-path.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1337,7 +1355,8 @@
   "files": [
    "packages/runner/src/intake-agents.ts"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1393,7 +1412,8 @@
   "files": [
    "tools/lib/site-build/pages/opening.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1407,7 +1427,8 @@
   "files": [
    "tools/lib/build-match.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1421,7 +1442,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1435,7 +1457,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1449,7 +1472,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1463,7 +1487,8 @@
   "files": [
    "docs/standards/app-look.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1477,7 +1502,8 @@
   "files": [
    "docs/standards/app-look-2.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1491,7 +1517,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1505,7 +1532,8 @@
   "files": [
    "docs/briefs/w-own-site-3.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1519,7 +1547,8 @@
   "files": [
    "docs/briefs/w-clean-pool-cases.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1534,7 +1563,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1584,7 +1614,250 @@
    "The 23 agents everywhere, and the test over every file."
   ],
   "files": [
-   "org/org.json"
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5di",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "Only the five services left in the code, and the test for it."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dj",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The two packages at 12 and 24, everywhere they are read."
+  ],
+  "files": [
+   "org/packages.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dk",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The name, the platforms, a writer for each; no Pinterest."
+  ],
+  "files": [
+   "org/service-chats.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dx",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Every cost job stopped; costing waits for the owner's word."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dw",
+  "grade": "partial",
+  "unit": "w-payment-door",
+  "plan": [
+   "The unpaid study road is deleted.",
+   "One test: every door, five services, unpaid, zero calls."
+  ],
+  "files": [
+   "tools/pay-first.test.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dv",
+  "grade": "partial",
+  "unit": "w-client-references",
+  "plan": [
+   "Asked in all five, read, and handed to the makers.",
+   "Every line a must: early answers count, partial ones go deeper."
+  ],
+  "files": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5du",
+  "grade": "partial",
+  "unit": "w-role-duties",
+  "plan": [
+   "Each line compared; a decision per line, nothing built."
+  ],
+  "files": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dt",
+  "grade": "partial",
+  "unit": "w-old-pool-cut",
+  "plan": [
+   "Every road from an agent to the old pool goes, with a test."
+  ],
+  "files": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5ds",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "Every point of the owner confirmed by the lead, with its proof."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dr",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "One row an order: the old thing, its search, its test."
+  ],
+  "files": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dq",
+  "grade": "partial",
+  "unit": "w-intake-study",
+  "plan": [
+   "One full checklist a service, proved from the later steps.",
+   "The first chat studies with its own browser, then asks the rest.",
+   "Payment only when every line is closed."
+  ],
+  "files": [
+   "docs/briefs/w-intake-study.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dp",
+  "grade": "partial",
+  "unit": "w-full-talks",
+  "plan": [
+   "Full words, the manager shown everything, no refusal of a ruling.",
+   "No payment while a must from the client is missing."
+  ],
+  "files": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5do",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "The test that holds the kept things, then the deletions beside.",
+   "Joined after the three tasks are on main."
+  ],
+  "files": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dn",
+  "grade": "partial",
+  "unit": "w-directed-tests",
+  "plan": [
+   "The clean-up takes the old runs out as references.",
+   "Then one test at a time, run twice, by the owner's direction."
+  ],
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dm",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "A test that holds the kept screenshots and the study by name.",
+   "Then the old reports, studies and unused tools are deleted."
+  ],
+  "files": [
+   "org/sector-bar.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dl",
+  "grade": "partial",
+  "unit": "w-task-owners",
+  "plan": [
+   "Every task with one agent, and the test over the whole list."
+  ],
+  "files": [
+   "org/lifecycle/production.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dh",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The two agents on Opus, and a test that holds the eight by name."
+  ],
+  "files": [
+   "org/runtime.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dg",
+  "grade": "partial",
+  "unit": "w-open-talks",
+  "plan": [
+   "Open talk in the app and the tools; the one-way call refused."
+  ],
+  "files": [
+   "org/agent-talks.json"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"
@@ -1597,7 +1870,7 @@
    "One talk record, its gate and the list of channels."
   ],
   "files": [
-   "org/talk-channels.json"
+   "org/agent-talks.json"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"
@@ -1613,7 +1886,8 @@
   "files": [
    "tools/visual-flow.mjs"
   ],
-  "due": "2026-12-27",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-25"
  },
  {
@@ -1626,7 +1900,8 @@
   "files": [
    "org/ledger-scope.json"
   ],
-  "due": "2026-12-27",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-25"
  },
  {
@@ -1640,19 +1915,20 @@
   "files": [
    "docs/briefs/w-ban-attack.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
   "id": "5cx",
   "grade": "partial",
-  "unit": "w-clear-out",
+  "unit": "w-clean-up",
   "plan": [
    "List what was replaced and still stands, delete it area by area, and",
    "a check that refuses a replacement whose old part is still there."
   ],
   "files": [
-   "docs/briefs/w-clear-out.md"
+   "docs/briefs/w-clean-up.md"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
@@ -1682,7 +1958,8 @@
   "files": [
    "docs/briefs/w-site-one-picture-maker.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1696,7 +1973,8 @@
   "files": [
    "docs/briefs/w-site-font-choice.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1711,7 +1989,8 @@
    "docs/briefs/w-clean-pool-shape.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1726,7 +2005,8 @@
    "docs/briefs/w-clean-pool-entry.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1741,7 +2021,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1756,7 +2037,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1771,7 +2053,8 @@
    "docs/briefs/w-clean-pool-cheap.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1785,7 +2068,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1799,7 +2083,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1813,7 +2098,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  }
 ]

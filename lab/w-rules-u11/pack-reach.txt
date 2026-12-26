@@ -1,16 +1,17 @@
-OK  account-manager (claude-opus-5-5) packs 11; read 3: account-manager/checklists/brief-standard.md, account-manager/checklists/creative-review.md, account-manager/checklists/onboarding-review.md
-OK  arabic-editor (claude-sonnet-5-5) packs 10; read 3: arabic-editor/frameworks/punctuation-and-marks.md, arabic-editor/playbooks/review-titles-and-graphics.md, taste/great-visual.md
-OK  client-onboarding (claude-opus-5-5) packs 11; read 3: client-onboarding/library/discovery/index.md, client-onboarding/library/discovery/new-site.md, client-onboarding/library/l4/sector-onboarding-variants.md
-OK  copywriter (claude-sonnet-5-5) packs 15; read 3: copywriter/library/l8/writer-designer-pair.md, taste/great-visual.md, website-guide/anti-patterns.md
-OK  creative-director (claude-opus-5-5) packs 27; read 4: creative-director/playbooks/website-concept-pictures.md, creative-director/templates/council-record.md, creative-director/templates/website-concept.md
-OK  cro-specialist (claude-sonnet-5-5) packs 12; read 4: cro-specialist/templates/landing-page-spec.md, industry-playbooks/website-order.md, website-guide/anti-patterns-2.md
-OK  generation-specialist (claude-opus-5-5) packs 26; read 4: generation-specialist/frameworks/picture-lessons.md, generation-specialist/library/open-generation/lora-training.md, generation-specialist/playbooks/website-pictures-from-concept.md
-OK  graphic-designer (claude-opus-5-5) packs 26; read 3: graphic-designer/frameworks/text-in-images.md, graphic-designer/library/j10/stand-design.md, graphic-designer/playbooks/web-visuals.md
-OK  gulf-reader (claude-sonnet-5-5) packs 11; read 4: taste/SKILL.md, taste/great-visual.md, taste/library/profiles/formulate-mashreq.md
-OK  marketing-strategist (claude-sonnet-5-5) packs 16; read 4: industry-playbooks/website-order.md, marketing-strategist/library/m14/ai-use-in-strategy-outputs.md, website-guide/SKILL.md
-OK  operations-manager (claude-sonnet-5-5) packs 10; read 4: operations-manager/frameworks/resource-models.md, operations-manager/playbooks/confirm-resources.md, operations-manager/playbooks/website-launch-signoff.md
-OK  project-manager (claude-sonnet-5-5) packs 10; read 3: project-manager/checklists/go-live.md, project-manager/examples/maktab-website-launch.md, project-manager/templates/website-launch.md
-OK  quality-reviewer (claude-sonnet-5-5) packs 18; read 3: industry-playbooks/website-order.md, quality-reviewer/frameworks/website-standard.md, website-guide/SKILL.md
-OK  seo-specialist (claude-sonnet-5-5) packs 13; read 4: measurement/gtm-web-container.md, seo-specialist/frameworks/b2b-software-site-seo.md, seo-specialist/library/s3/scaled-content-policy.md
-OK  web-developer (claude-sonnet-5-5) packs 14; read 4: industry-playbooks/website-order.md, my-role/role.md, web-developer/playbooks/brief-to-build.md
-roles: 15, bad: 0
+OK  account-manager (claude-sonnet-5-6) packs 13; read 4: account-manager/checklists/brief-standard.md, account-manager/checklists/creative-review.md, account-manager/checklists/onboarding-review.md
+OK  arabic-editor (claude-sonnet-5-6) packs 11; read 5: arabic-editor/frameworks/punctuation-and-marks.md, arabic-editor/library/m1/ui-strings-and-print-proof.md, arabic-editor/playbooks/review-timed-text.md
+OK  client-onboarding (claude-opus-5-6) packs 11; read 5: client-onboarding/SKILL.md, client-onboarding/library/discovery/index.md, client-onboarding/library/l4/sector-onboarding-variants.md
+OK  copywriter (claude-sonnet-5-6) packs 17; read 4: compliance/cookies-and-tracking.md, compliance/ip-and-likeness-more.md, taste/great-visual.md
+OK  creative-director (claude-opus-5-6) packs 56; read 5: creative-director/playbooks/website-concept-pictures.md, creative-director/templates/website-concept.md, generation-specialist/playbooks/website-pictures-from-concept.md
+OK  cro-specialist (claude-sonnet-5-6) packs 17; read 4: cro-specialist/examples/landing-page-spec-rawda-open-day.md, cro-specialist/templates/landing-page-spec.md, industry-playbooks/website-order.md
+OK  generation-specialist (claude-opus-5-6) packs 39; read 4: generation-specialist/playbooks/website-pictures-from-concept.md, generation-specialist/templates/concept-preview.md, industry-playbooks/website-order.md
+OK  graphic-designer (claude-opus-5-6) packs 27; read 4: graphic-designer/frameworks/visual-language.md, graphic-designer/library/m7/choosing-image-source.md, graphic-designer/playbooks/assess-new-client.md
+OK  gulf-reader (claude-sonnet-5-6) packs 12; read 4: gulf-reader/frameworks/register-by-audience-and-channel.md, gulf-reader/playbooks/read-a-business-website.md, taste/SKILL.md
+OK  managing-director (claude-opus-5-6) packs 12; read 5: industry-playbooks/website-order.md, managing-director/checklists/monthly-review-checks.md, managing-director/playbooks/client-report-review.md
+OK  marketing-strategist (claude-opus-5-6) packs 18; read 4: industry-playbooks/website-order.md, marketing-strategist/checklists/review-checks.md, website-guide/concept-lessons.md
+OK  operations-manager (claude-sonnet-5-6) packs 13; read 5: industry-playbooks/website-order.md, operations-manager/checklists/signoff-website-launch.md, operations-manager/playbooks/confirm-resources.md
+OK  project-manager (claude-sonnet-5-6) packs 19; read 3: project-manager/checklists/go-live.md, project-manager/examples/maktab-website-launch.md, project-manager/templates/website-launch.md
+OK  quality-reviewer (claude-opus-5-6) packs 44; read 4: generation-specialist/templates/website-visuals.md, industry-playbooks/website-order.md, website-guide/SKILL.md
+OK  seo-specialist (claude-sonnet-5-6) packs 14; read 4: measurement/gtm-web-container.md, seo-specialist/frameworks/programmatic-seo-guardrails.md, seo-specialist/library/s3/scaled-content-policy.md
+OK  web-developer (claude-sonnet-5-6) packs 29; read 5: industry-playbooks/website-order.md, my-role/role.md, web-developer/library/f4/engineering-build-to-handoff.md
+roles: 16, bad: 0

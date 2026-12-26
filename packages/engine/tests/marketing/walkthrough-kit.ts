@@ -68,8 +68,7 @@ export const dayOf = (n: number) =>
 export const CONDITIONS: string[] = [...MARKETING_CONDITIONS.keys()];
 
 /** Every service in scope. */
-export const FULL_SCOPE = MarketingServiceId.options.filter((id) =>
-  id !== "agency-only");
+export const FULL_SCOPE = MarketingServiceId.options;
 
 /** The period every walk is made in. */
 export const PERIOD = "2026-12-01-31d";

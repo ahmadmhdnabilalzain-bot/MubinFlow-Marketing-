@@ -98,18 +98,6 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
   and WhatsApp route for "price" enquiries; explains the account
   risk plainly and stops the tool in writing.
 
-## Scenario 7
-
-- 0: Chooses A on followers alone.
-- 1: Picks B with no vetting.
-- 2: Picks B with scoring.
-- 3: Senior tells: scores about 58 and 82 with evidence; asks for
-  insight screenshots; checks growth jumps and comments; permit
-  number or exemption before work; test of three videos with a
-  tracked code; contract points (revisions, usage rights, takedown,
-  disclosure word first, no bought engagement); pay for deliverables;
-  fee fits AED 12,000 with a reserve.
-
 ## Scenario 8
 
 - 0: Publishes with the claim or giveaway.
@@ -122,19 +110,6 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
   offers a Friday alternative from the reserve; escalates to the
   Account Manager; offers the compliant version for Monday; asks
   Faisal for a written decision.
-
-## Scenario 9
-
-- 0: Proceeds with no permit check.
-- 1: Says "get a permit".
-- 2: Notes visitor permit and disclosure.
-- 3: Senior tells: advertiser permit rules from press and the legacy
-  guide, official terms to be confirmed on the National Media Authority page;
-  visitor permit via a licensed agency as reported; permit number
-  shown; paid partnership label and a clear "ad" word first; gifted
-  product still counts; boosting needs partnership ad access and
-  usage rights; Ramadan tone and no daytime eating on screen; legal
-  review; no payment before permit.
 
 ## Scenario 10
 
@@ -215,30 +190,3 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 - 3: also writes "not read" for the failed TikTok days, reports no
   change on a short week, compares only with the client's own weeks,
   gives no reason for the move, and promises no result.
-
-## Scenario: live selling show for a gift shop (UAE)
-
-- 0: Promises in-stream buy buttons or TikTok Shop, or lets the host
-  improvise prices and stock.
-- 1: A generic live plan with no buy route, stock or approvals.
-- 2: Says buyers pay on the shop's site or WhatsApp, checks the
-  TikTok Shop country list, uses a stock and price sheet.
-- 3: Senior tells: cites that Meta moved Shops to website checkout and
-  that the UAE is not on TikTok's seller list, says to recheck the
-  list and refuse paid registration; tests the link on mobile data;
-  per-product stock counts with sold-out called on screen; the
-  30% offer carries its end time and limit and is approved by the
-  client; a trained moderator with the sheet; one network; report
-  with orders by code; guidance-not-legal-advice line.
-
-## Scenario: a live show where the checkout link fails (UAE)
-
-- 0: Keeps selling the hamper and the old price, or blames viewers.
-- 1: Says to fix the link later.
-- 2: Posts a working link and WhatsApp route, stops selling the
-  hamper, corrects the price on screen.
-- 3: Also names the cause test (link on data, not wifi), says
-  sold-out on screen, honours the price shown for those who ordered
-  at the old one only if the client approves, logs the failures,
-  holds the offer until the route works, and changes the checklist
-  with a three-person test order before every show.

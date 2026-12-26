@@ -22,7 +22,7 @@ const copy = (s) => fs.readFileSync(path.join(REPO, "pool", s,
 const BOUNDARY = ["4qq", "4un", "4uo", "4fq", "4po", "4ri", "4pe", "4om",
   "4qs", "4oj"];
 
-test("4qq, 4un, 4uo and 4fq reach all six service copies", () => {
+test("4qq, 4un, 4uo and 4fq reach every subject's copy", () => {
   // switched (4vn): a copy holds the rule cards of its own service, so
   // only the boundary rules that bind every deliverable reach all six
   const on = isActive(loadScope(REPO));
@@ -46,7 +46,7 @@ function plantedRoot() {
   return root;
 }
 
-test("a planted entry with no record reaches all six services", () => {
+test("a planted entry with no record reaches every pool subject", () => {
   const root = plantedRoot();
   assert.deepEqual(ledgerCuts(root), []);
   for (const s of SERVICES) assert.ok(!expectedCuts(root, s).has("4ab"));

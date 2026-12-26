@@ -1,239 +1,216 @@
-# M14 questions: research choice, test tools, consent (CRO)
-
-Technical questions with keys (4gs: no hands-on task). Core, then expert,
-then selection (4gx).
-
-### M14-Q1 (core)
-What is the difference between a Statsig experiment and a feature gate?
-
-Expected answer: An experiment measures whether a change moved a metric; a
-feature gate rolls out a change without measuring lift.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q2 (core)
-Which statistics options does PostHog's experiment tool offer?
-
-Expected answer: Bayesian or frequentist statistics, CUPED variance reduction
-and a running-time and sample-size tool, built on events already in the
-product.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q3 (core)
-In which GrowthBook engine does sequential testing work?
-
-Expected answer: Only the frequentist engine; it allows peeking at the cost of
-wider intervals.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q4 (core)
-Name the four consent types in Google's consent mode.
-
-Expected answer: ad_storage, analytics_storage, ad_user_data and
-ad_personalization.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q5 (core)
-What does wait_for_update do?
-
-Expected answer: It gives an asynchronous consent banner a set number of
-milliseconds to answer before tags send data (unverified on the
-re-read page; say so).
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q6 (core)
-What does consent mode provide for the banner itself?
-
-Expected answer: Nothing: it adjusts tags to consent state and provides no
-banner; Analytics fills gaps with modelled data.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q7 (core)
-Which UAE law does the UAE portal give for personal data and when did it come
-into force?
-
-Expected answer: Federal Decree Law 45 of 2021, in force since 2 January 2022;
-the agent claims no compliance and the client's adviser confirms.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q8 (core)
-Why does a task in a prototype test read as a scenario?
-
-Expected answer: A story with a goal gives the context to act naturally;
-pointing at a button leads the participant.
-File: `library/m14/prototype-tests.md`
-
-### M14-Q9 (core)
-How many participants per round for finding task problems in a prototype test?
-
-Expected answer: 5 blind task-visitor runs a round, each a lead; report counts,
-not percentages.
-File: `library/m14/prototype-tests.md`
-
-### M14-Q10 (core)
-What must a UAE sector benchmark cell carry besides its median?
-
-Expected answer: The definition, source, device, language, period, quartiles
-and the number of accounts and sessions behind it.
-File: `library/m14/uae-benchmarks-refresh.md`
-
-### M14-Q11 (expert)
-Why must a test under a banner be described as a test of consenting visitors?
-
-Expected answer: Only consenting visitors are assigned and measured, and they
-differ from decliners; applying the result to all traffic needs a server-side
-check.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q12 (expert)
-Why not use modelled conversions as a test's primary metric?
-
-Expected answer: They are inferred by Google to fill consent gaps, not
-observed; use the shop's server orders.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q13 (expert)
-What are the four consent branches a test plan must define?
-
-Expected answer: Granted (assign and measure), denied before the banner
-answers (control, no storage), denied after assignment (stop storing, exclude
-from then), and no banner (adviser states the position).
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q14 (expert)
-Consent is 35 per cent. What do you do?
-
-Expected answer: Treat the test population as too small and selective; use
-the client's notes, replays of consented sessions and server-side
-before-after reads.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q15 (expert)
-Why is an AI-allocated variant tool weak for a clean read?
-
-Expected answer: It moves traffic during the test, so allocation is not fixed
-and the stats read is less clean; use a fixed split for a decision.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q16 (expert)
-Name five settings a client-side test tool must expose.
-
-Expected answer: Anti-flicker, targeting by URL, device and language,
-allocation, goals tied to the client's own event, statistics engine, consent
-handling, SPA and caching behaviour, raw exports.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q17 (expert)
-Which tool pages could not be read and what does the file do about it?
-
-Expected answer: Optimizely, VWO, AB Tasty, Convert and Unbounce pages were
-not-found, bot-checked or blocked; the file states only what was read and
-tells the agent to read the vendor page on the day.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q18 (expert)
-A prototype test with 8 people shows 5 completed. How do you report it?
-
-Expected answer: As 5 of 8 runs, labelled model runs; not as 62.5 per cent.
-File: `library/m14/prototype-tests.md`
-
-### M14-Q19 (expert)
-Why build the Arabic prototype as its own right-to-left file?
-
-Expected answer: Flipping a left-to-right design breaks icons, numerals, order
-and alignment; a native build tests the real reading experience.
-File: `library/m14/prototype-tests.md`
-
-### M14-Q20 (expert)
-When does a pooled sector benchmark cell not get published?
-
-Expected answer: When fewer than about 10 accounts or too few sessions sit
-behind it, or its interval is wider than the decision it informs.
-File: `library/m14/uae-benchmarks-refresh.md`
-
-### M14-Q21 (expert)
-How often is a benchmark rebuilt and what else triggers it?
-
-Expected answer: Each quarter, and after any tracking, platform or banner
-change that moves the base.
-File: `library/m14/uae-benchmarks-refresh.md`
-
-### M14-Q22 (expert)
-Why is a survey not the first method for 'why do they leave'?
-
-Expected answer: A survey reports stated preference; replays show what people
-did and the client's records show why; ask about past behaviour, not
-future intent.
-File: `library/m14/choosing-research-method.md`
-
-### M14-Q23 (selection)
-A clinic has 900 visits a month and bookings by WhatsApp. Which research and
-why not an A/B test?
-
-Expected answer: The client's buyer notes, chat log mining and a first-
-click test; an A/B test cannot reach a sample.
-File: `library/m14/choosing-research-method.md`
-
-### M14-Q24 (selection)
-A logistics firm rebuilds its menu. Which method and why not heatmaps?
-
-Expected answer: Card sort then tree test; heatmaps show clicks on existing
-labels, not whether people can find items in a new structure.
-File: `library/m14/choosing-research-method.md`
-
-### M14-Q25 (selection)
-A shop has 40,000 visits and a checkout drop. Method and why not card sorting?
-
-Expected answer: Funnel by device, replays of the drop step, then a test; the
-menu is not the problem.
-File: `library/m14/choosing-research-method.md`
-
-### M14-Q26 (selection)
-A marketing site has no developer and 20,000 visits a month. Which tool class?
-
-Expected answer: A visual client-side tool or the site builder's own testing;
-a flag platform needs code.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q27 (selection)
-A shop tests delivery thresholds and prices. Which tool class and why not a
-visual editor?
-
-Expected answer: A flag platform or server-side route; a visual editor can
-show a price that is not charged.
-File: `library/m14/test-platform-reference.md`
-
-### M14-Q28 (selection)
-A shop has 70 per cent consent and a 3 per cent purchase rate. How do you
-measure a test?
-
-Expected answer: Assign on consent, read orders from server records, run whole
-weeks, check sample ratio by consent state; tag-only data reads a subset.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q29 (selection)
-A client wants to test banner colours for the highest accept rate. Reply?
-
-Expected answer: Refuse that goal; test only with the adviser's approval and a
-guardrail on choice quality; do not make declining harder.
-File: `library/m14/consent-and-test-branches.md`
-
-### M14-Q30 (selection)
-A new booking flow has no traffic. Which test and why not a live A/B?
-
-Expected answer: A Figma prototype test with 5 blind task-visitor runs; there
-is no live traffic to test and a prototype finds task problems early.
-File: `library/m14/prototype-tests.md`
-
-### M14-Q31 (selection)
-An agency with 14 retail accounts wants a retail benchmark. What do you build?
-
-Expected answer: A pooled anonymised retail cell by source and device, with
-floor and definition, dated and refreshed each quarter.
-File: `library/m14/uae-benchmarks-refresh.md`
-
-### M14-Q32 (selection)
-A property client has 6 leads a month and asks 'is that good'. Answer?
-
-Expected answer: No rate benchmark applies; use the lead quality loop and the
-client's own trend.
-File: `library/m14/uae-benchmarks-refresh.md`
+# Questions: conversion, unit M14 (the one check before approval)
+
+Answer from the pack alone. Each names the page that holds its key.
+"Page seen" cases ask for the verdict and, on a fail, who gets it back.
+
+### M14-Q1 (core) What is never done to the site or the client's claims?
+Expected answer: The site is never edited, claims never changed and nothing
+approved on the client's behalf.
+File: `SKILL.md`
+
+### M14-Q2 (core) What is done with each call to action before hand-in?
+Expected answer: It is followed to where it lands.
+File: `checklists/pre-handoff.md`
+
+### M14-Q3 (core) When is the verdict written as fail?
+Expected answer: Exactly when a finding is listed.
+File: `templates/cro-audit.md`
+
+### M14-Q4 (expert) A client asks the check to judge look, speed and search
+too. What do you answer?
+Expected answer: Nothing else is judged: only whether every page, in every
+language, leads to contact or buy.
+File: `templates/cro-audit.md`
+
+### M14-Q5 (selection) The site is not live yet. Analytics and heatmaps, or
+walking it, and why?
+Expected answer: Walk it in a browser at phone and laptop widths and follow
+each call; there is no analytics before launch.
+File: `tools.md`
+
+### M14-Q6 (core) At 320 CSS px wide, what must a page do to pass?
+Expected answer: Scroll one way only and lose nothing.
+File: `frameworks/accessibility-for-conversion.md`
+
+### M14-Q7 (core) At what size is the phone layout walked?
+Expected answer: 360 by 640.
+File: `tools.md`
+
+### M14-Q8 (expert) A field in error is marked by a red border and nothing
+else. What is the fault?
+Expected answer: Colour is the only signal: the error names the field and the
+fix in text.
+File: `frameworks/accessibility-for-conversion.md`
+
+### M14-Q9 (core) Which line about the business goes in every footer and beside
+the form, and what may not be claimed about it?
+Expected answer: The trade licence number and authority; do not claim the law
+requires it on a site, that is not confirmed.
+File: `uae.md`
+
+### M14-Q10 (core) A tapped link sits inside a running sentence. Does it need
+44 by 44 pixels?
+Expected answer: No: that is the only exemption.
+File: `frameworks/accessibility-for-conversion.md`
+
+### M14-Q11 (expert) A client wants the page called accessible after the five
+blockers pass, with no full audit. What may be written?
+Expected answer: Only "We design towards WCAG 2.2 AA; an audit has not been
+done." Never "accessible", "checked" or "compliant".
+File: `frameworks/accessibility-for-conversion.md`
+
+### M14-Q12 (selection) An Arabic-conversion claim is wanted in the audit.
+Report it as a fault, or note it, and why?
+Expected answer: Note it: it is practice with no study found; only real defects
+are findings.
+File: `frameworks/arabic-rtl-evidence.md`
+
+### M14-Q13 (core) What must a prefilled WhatsApp message on a service page
+name?
+Expected answer: The page or service, so the team knows the source and the
+customer need not type.
+File: `frameworks/calls-to-action.md`
+
+### M14-Q14 (selection) A booking page shows a "Submit" button. What should it
+read, and why?
+Expected answer: The outcome, such as "Book a time": the label names the
+outcome and the cost of the click.
+File: `frameworks/calls-to-action.md`
+
+### M14-Q15 (expert) A page says "4.9 from 2,000 reviews" and the live profile
+shows 4.4 from 212. What is it and who hears first?
+Expected answer: A contradiction with the record; a claim change goes to the
+client's signer through the account manager.
+File: `frameworks/claims-cross-check.md`
+
+### M14-Q16 (core) When nothing backs a claim, what words go in the finding?
+Expected answer: No record seen, asked for; never call it false.
+File: `frameworks/claims-cross-check.md`
+
+### M14-Q17 (core) Where does the label of a form field go?
+Expected answer: Visibly above the field, not as a placeholder.
+File: `frameworks/form-design-evidence.md`
+
+### M14-Q18 (selection) A lead form asks 14 things and the first call uses
+five. Multi-step, or cut, and why?
+Expected answer: Cut to what the first call uses and move the rest into the
+reply; the length is the fault.
+File: `frameworks/form-design-evidence.md`
+
+### M14-Q19 (expert) Visitors hesitate over an unexplained phone field.
+Friction or anxiety, and the fix?
+Expected answer: Anxiety: say why the number is asked and how it is used, at
+the field.
+File: `frameworks/friction-and-anxiety.md`
+
+### M14-Q20 (core) What on a phone first screen must a visitor be able to read
+without scrolling?
+Expected answer: Who and what it is, the offer, one main action and one proof.
+File: `frameworks/message-match-and-first-screen.md`
+
+### M14-Q21 (core) What three things does an error on a form field say?
+Expected answer: Where, what and how to fix it, without blaming the person.
+File: `frameworks/microcopy-and-ux-writing.md`
+
+### M14-Q22 (selection) A client asks for a "24 others are viewing" line.
+Honest scarcity or decline, and why?
+Expected answer: Decline: false activity is a dark pattern; offer a real count
+or a real closing date.
+File: `frameworks/offers-and-dark-patterns.md`
+
+### M14-Q23 (expert) Where does proof go on a page with a payment step?
+Expected answer: One element on the first screen, reassurance beside each call,
+and the policies at the payment step.
+File: `frameworks/trust-and-social-proof.md`
+
+### M14-Q24 (core) What fails an Arabic page with no opinion needed?
+Expected answer: Reversed phone or price, currency on the wrong side, broken
+wrapping, untranslated button or Latin-only validation.
+File: `playbooks/arabic-reader-review.md`
+
+### M14-Q25 (expert) Why is a prescribed redesign a failure of the check?
+Expected answer: A fault fix would do; the check judges whether a visitor can
+act.
+File: `playbooks/cro-audit.md`
+
+### M14-Q26 (selection) A form is complete but nobody answers for three hours.
+A form fault or a response fault, and why?
+Expected answer: A response fault: a perfect form with a slow reply loses the
+lead; say who answers and when.
+File: `playbooks/forms-and-lead-flows.md`
+
+### M14-Q27 (core) Why is the task walked twice in a heuristic review?
+Expected answer: Once to learn the system without judging, once to log.
+File: `playbooks/heuristic-evaluation.md`
+
+### M14-Q28 (expert) Page seen: An English repair page shows the price and
+text, with no phone link, chat link, form or contact button.
+Expected answer: Fail: no way to call or ask. Return to web-developer: add a
+call button and WhatsApp link.
+File: `examples/cro-audit-daleel-home-care.md`
+
+### M14-Q29 (core) Page seen: The home page's only button reads "Start" and
+leads to the quote form.
+Expected answer: Fail: it does not say what it does. Return to copywriter, such
+as "Get a quote".
+File: `examples/cro-audit-daleel-home-care.md`
+
+### M14-Q30 (expert) Page seen: Every page in both languages has a labelled
+call button and WhatsApp link under the price, each landing where it says.
+Expected answer: Pass: each page leads to its action with no open fault.
+File: `playbooks/cro-audit.md`
+
+### M14-Q31 (expert) Page seen: A "Book now" button on the services page leads
+to a missing page.
+Expected answer: Fail: a call that points nowhere. Return to web-developer.
+File: `playbooks/cro-audit.md`
+
+### M14-Q32 (core) Page seen: An about page ends with team photos and no link
+to contact or buy.
+Expected answer: Fail: a page with no call fails. Return to web-developer.
+File: `playbooks/cro-audit.md`
+
+### M14-Q33 (expert) Page seen: A shop's product page has one "Add to basket"
+button, the price with VAT and delivery terms beside it, and it works on phone
+and laptop.
+Expected answer: Pass: a visitor can act; do not return it for its look.
+File: `playbooks/cro-audit.md`
+
+### M14-Q34 (expert) Page seen: A clinic page in Arabic shows the English
+"Submit" on its booking button.
+Expected answer: Fail: untranslated button. Words go to the copywriter; the
+Arabic label is checked.
+File: `playbooks/arabic-reader-review.md`
+
+### M14-Q35 (expert) Page seen: On the Arabic contact page the phone number
+prints back to front.
+Expected answer: Fail: broken direction is a defect. Return to web-developer.
+File: `playbooks/arabic-reader-review.md`
+
+### M14-Q36 (selection) Page seen: A sticky bar covers the form's send button
+on a phone only. Pass because the laptop works?
+Expected answer: Fail: every page is walked on a phone too; return to
+web-developer.
+File: `frameworks/calls-to-action.md`
+
+### M14-Q37 (selection) Page seen: Two equal filled buttons, Book and Download,
+compete on a first screen. Pass or send back, and to whom?
+Expected answer: Send back to web-developer: rank them, one primary action.
+File: `frameworks/calls-to-action.md`
+
+### M14-Q38 (core) Page seen: A quote form rejects +971 numbers with the
+message "invalid".
+Expected answer: Fail: the form turns visitors away (web-developer); the
+message words go to the copywriter.
+File: `playbooks/forms-and-lead-flows.md`
+
+### M14-Q39 (expert) Page seen: An Arabic page reads right to left, its buttons
+are in Arabic, the phone number prints correctly and every call lands.
+Expected answer: Pass: no defect and the page leads to its action.
+File: `playbooks/arabic-reader-review.md`
+
+### M14-Q40 (selection) Page seen: A page going live now states last year's
+Ramadan opening hours. Pass, or send back and to whom?
+Expected answer: Send back to copywriter: dates and hours must be right for the
+day it goes live.
+File: `uae.md`

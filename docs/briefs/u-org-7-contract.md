@@ -66,7 +66,7 @@ beyond what a new optional field needs to pass through.
    `playbooks/ai-package-pricing.md`;
    `skills/account-manager/playbooks/standalone-service-orders.md`,
    `frameworks/account-financials.md`;
-   `skills/costing-analyst/uae.md`, `library/g5/ad-spend-rules.md`.
+   `skills/costing/uae.md`, `library/g5/ad-spend-rules.md`.
    Ad spend is paid by the client to the platform, never on our
    invoice and never marked up; use the wording U-org-6 used in the
    costing pack. Then grep `skills/`, `protocol/`, `org/` and

@@ -84,7 +84,7 @@ export function fillFacts(concept: unknown, i: MarketingCouncilInput,
     const ids = c["cites"].filter((x) => typeof x === "string"
       && i.core.ruleIds.includes(x));
     // none left: the gate drops the concept, as for any wrong fact
-    c["cites"] = (ids.length > 0 ? ids : c["cites"]).slice(0, max);
+    c["cites"] = (ids.length > 0 ? ids : c["cites"]);
   }
   const rec = suiteRecord(i);
   if (rec) {

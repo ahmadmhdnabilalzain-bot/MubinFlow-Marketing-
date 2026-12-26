@@ -24,7 +24,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
      `skills/higgsfield/references-and-consistency.md`.
   2. Generation-specialist makes the scene around the product by
      reference-to-video, small camera moves only.
-  3. Compositor pastes the real packshot or logo over the generated
+  3. Film Editor pastes the real packshot or logo over the generated
      frames where the product is large or the label is read.
   4. Quality-reviewer compares frame by frame to the plate: shape,
      logo, stones, badge. Any redrawn detail fails the clip.

@@ -12,7 +12,8 @@ import { recordFaults } from './lib/prompt-record.mjs';
 import { guideLines, isMakerWrite, writerSystem }
   from './lib/maker-write.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
-import { ruleSeat } from './lib/had-testkit.mjs';
+import { ruleSeat, ruleFolder }
+  from './lib/had-testkit.mjs';
 
 const MAKER = 'google/nano-banana-3';
 const JOBS = [{ id: 'sofa', brief: 'An oak sofa by a window.' },
@@ -63,7 +64,8 @@ const standInRead = (q, breaks) => {
 
 test('one write and one reading make a set, a record each', async () => {
   const seen = [];
-  const got = await writeSet({ ask: model(seen), maker: MAKER, jobs: JOBS,
+  const got = await writeSet({ ...ruleFolder(),
+    ask: model(seen), maker: MAKER, jobs: JOBS,
     brand: BRAND });
   assert.equal(seen.length, 2);
   assert.deepEqual(got.faults, {});
@@ -82,7 +84,8 @@ test('one write and one reading make a set, a record each', async () => {
 
 test('a prompt that breaks a rule is stopped by the reading', async () => {
   const seen = [];
-  const got = await writeSet({ ask: model(seen, { breaks: { desk: BREAK },
+  const got = await writeSet({ ...ruleFolder(),
+    ask: model(seen, { breaks: { desk: BREAK },
     keeps: true }), maker: MAKER, jobs: JOBS, brand: BRAND });
   assert.deepEqual(Object.keys(got.faults), ['desk']);
   assert.match(got.faults.desk[0], /invented mark/);
@@ -93,7 +96,8 @@ test('a prompt that breaks a rule is stopped by the reading', async () => {
 
 test('only the faulty one goes back, and is read again mended', async () => {
   const seen = [];
-  const got = await writeSet({ ask: model(seen, { breaks: { desk: BREAK } }),
+  const got = await writeSet({ ...ruleFolder(),
+    ask: model(seen, { breaks: { desk: BREAK } }),
     maker: MAKER, jobs: JOBS, brand: BRAND });
   assert.deepEqual(seen.filter((q) => q.mend).map((q) => q.mend), ['desk']);
   assert.equal(got.prompts.desk.prompt, `${words('desk')} Mended.`);
@@ -104,7 +108,8 @@ test('only the faulty one goes back, and is read again mended', async () => {
 
 test('a refused record is asked for again alone', async () => {
   const seen = [];
-  const got = await writeSet({ ask: model(seen, { bad: ['lamp'] }),
+  const got = await writeSet({ ...ruleFolder(),
+    ask: model(seen, { bad: ['lamp'] }),
     maker: MAKER, jobs: JOBS, brand: BRAND });
   assert.equal(seen.length, 3);
   assert.deepEqual(seen[2].record, ['lamp']);
@@ -118,7 +123,8 @@ test('a set over twenty is refused before any call', async () => {
   const many = Array.from({ length: 21 }, (_, i) => ({ id: `p${i}`,
     brief: 'x' }));
   const seen = [];
-  await assert.rejects(writeSet({ ask: model(seen), maker: MAKER,
+  await assert.rejects(writeSet({ ...ruleFolder(),
+    ask: model(seen), maker: MAKER,
     jobs: many }), /at most 20/);
   assert.equal(seen.length, 0);
 });

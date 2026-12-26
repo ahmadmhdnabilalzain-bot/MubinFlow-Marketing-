@@ -32,17 +32,18 @@ Prevalence and uniqueness. `distinctive-assets.md` [S40].
 
 ### Q166 (expert)
 
-Who decides on a hire or freelancer?
+A quote carries its reserve as a flat share of the total. Accept it?
 
-Your craft view; the decision is the managing director agent's. `freelancers-
-studios-talent.md`.
+No; a reserve sits on the open parts and attempts, shown beside them, never on
+committed parts. `production-quotes.md`.
 
 ### Q167 (selection)
 
-One skill, short job. Freelancer or studio?
+Four routes must be cut to two before anything is finished. Concept test or a
+finished-film test?
 
-Freelancer; a studio fits crew, talent and insurance. `freelancers-studios-
-talent.md`.
+A concept test on roughs or an animatic; a finished-film test comes late and is
+dear to change. `pre-testing.md`.
 
 ### Q168
 

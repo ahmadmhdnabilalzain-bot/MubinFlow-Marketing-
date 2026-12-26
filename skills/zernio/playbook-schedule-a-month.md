@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A client on the content creation and scheduling service (16 or 30
+A client on the content creation and scheduling service (12 or 24
 pieces a month, LEDGER 4wn) has signed-off pieces and has connected
 its accounts. The social media manager owns the plan and the grid;
 this playbook is the Zernio side of it. Everything the agency posts
@@ -33,7 +33,7 @@ analytics; the workspace's account count (for cost).
    [scopes](scopes-and-access.md)).
 3. **Cost check.** Run the plan through the checker with the
    workspace count. Done when the cost is under half the smaller
-   package price, or the costing analyst has the note and
+   package price, or the project manager has the note and
    the managing director has settled it
    ([pricing](pricing-and-cost.md)).
 4. **Build the plan JSON.** One row per platform entry: time,

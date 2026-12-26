@@ -171,7 +171,7 @@ not edited. Faults to mend at source:
   `registers.md` to check.
 - Same file AE08: "MQM (ISO 5060)" joined two different things; the pack's
   MQM page cites no ISO 5060. Now "the MQM translation-quality framework".
-- docs/standards/skill-matrix-business-kit-designer.md: "(46 cards)" is out
+- docs/standards/skill-matrix-business-kit.md: "(46 cards)" is out
   of date (57 card files now). Count removed.
 - Same file: linked `docs/assessment/audit-49/brand.md`, not there.
   Removed.
@@ -189,21 +189,21 @@ not edited. Faults to mend at source:
 - Same file CO01: "before a call" -> before work starts. Same reason.
 - Same file CO09: Arabic intake "when the client writes in Arabic". Now:
   when the client chose Arabic. Why: 5bf, language is asked, never guessed.
-- docs/standards/skill-matrix-colourist.md C19: refused moves go to "the
+- docs/standards/skill-matrix-colour-grading.md C19: refused moves go to "the
   person". Now: never a person of ours. Why: 4er. Pack:
-  `skills/colourist/playbooks/secondary-grading.md` line 39 says "person
+  `skills/colour-grading/playbooks/secondary-grading.md` line 39 says "person
   who holds it".
 - Same file C20: "the shooter was briefed", with no limit. Now: footage the
   client films; we book no shoot (4so).
 - Same file C07 (code): finish `DENOISE_BOUNDS` 25 per cent, edit test 30,
   pass line 30. Stated in the row; code to settle one figure.
-- docs/standards/skill-matrix-community-manager.md CM08: WhatsApp funnel,
+- docs/standards/skill-matrix-community.md CM08: WhatsApp funnel,
   template send to a list, state built. Now: private Meta replies only, no
   WhatsApp chat or send; partly built; counts moved. Why: 4uf, settled
   "never WhatsApp chats". Code: `packages/connect-whatsapp` send tools.
   Packs: `frameworks/whatsapp-economics-and-policy.md`,
   `whatsapp-message-count-design.md`, `run-dm-funnels-and-shop-questions.md`
-  in `skills/community-manager/` to check.
+  in `skills/community/` to check.
 - Same file intro: said nothing on which service holds replies. Added: ads
   management.
 - Same file CM09: advocate and UGC creator work with no limit. Added: advice
@@ -211,11 +211,11 @@ not edited. Faults to mend at source:
   `playbooks/source-and-brief-ugc-creators.md` to check.
 - Same file CM10: cover "until morning", window unstated. Now: 15 minutes at
   any hour. Why: settled comments and DMs.
-- docs/standards/skill-matrix-compositor.md K01, K03: a "senior" and "two
-  compositors" judge, and "a person does it". Now: model readers, and no
+- docs/standards/skill-matrix-compositing.md K01, K03: a "senior" and "two
+  compositing artists" judge, and "a person does it". Now: model readers, and no
   tool of ours does it. Why: 4er, no person in the loop. Packs:
   `playbooks/brief-the-desk.md`, `frameworks/who-does-the-work.md` in
-  `skills/compositor/` still hand work to a person: to check.
+  `skills/compositing/` still hand work to a person: to check.
 - docs/standards/skill-matrix-copywriter.md C03: reference named the ASA CAP
   Code (UK). Now UAE rules only. Why: 4fq.
 - Same file C05: WhatsApp campaign text as proof; no default register said.
@@ -228,7 +228,7 @@ not edited. Faults to mend at source:
   `packages/engine/src/marketing/gulf-calendar-table.ts` forecasts from the
   Saudi Umm al-Qura table.
 - Same file C14: meanings checked in "any Gulf country". Now the UAE (4fq).
-- docs/standards/skill-matrix-costing-analyst.md K01: "quote a salon". Now
+- docs/standards/skill-matrix-costing.md K01: "quote a salon". Now
   "price". Why: we send no quote.
 - Same file K10: client price as a week times 30 over 7, no word on the told
   prices. Added: only the two monthly package prices are told. Code:
@@ -243,7 +243,7 @@ not edited. Faults to mend at source:
   settled, and part 2 CD16.
 - Same file CD08: "a second person" makes the seventh piece. Now a second
   automated maker. Why: 4er.
-- docs/standards/skill-matrix-crm-email-specialist.md: linked
+- docs/standards/skill-matrix-crm-email.md: linked
   `docs/assessment/audit-49/growth.md`, not there. Removed.
 - Same file: rows E05, E06, E08, E10 measure email and WhatsApp campaign
   work with no word that we sell none. Added a "not sold" note; rows held.

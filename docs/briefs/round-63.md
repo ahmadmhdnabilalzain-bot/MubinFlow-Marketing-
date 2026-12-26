@@ -181,7 +181,7 @@ Files: new packages/beat-gate only.
 
 Files: new packages/package-plan only.
 - Three packages: twice a week (9 a month), four a week (17), daily
-  (30), as in skills/costing-analyst/examples/package-*.md.
+  (30), as in skills/costing/examples/package-*.md.
 - The mix per package across the four `PieceKind`s, starting from
   those examples, then moved by the study: kinds where rivals are
   weak or the client has a gap get more (take the findings as a

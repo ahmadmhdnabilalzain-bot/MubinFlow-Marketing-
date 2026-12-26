@@ -22,7 +22,7 @@ file.
 - N is computed, never hard-coded, and is right for every agent.
 - `tools/build-agents.test.mjs` has a test that the comment exists on
   line 3 and that line N of the generated text is `## Pack router`.
-- `npm run gen` has rewritten all 31 agent files; nothing else in
+- `npm run gen` has rewritten all agent files; nothing else in
   them changed.
 - `npm run check` passes (line length, org, packs, tests, gen up to
   date, sources).

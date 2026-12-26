@@ -157,10 +157,10 @@ Expected: The interface; the export fits custom paths, CRM joins and long
 File: library/l7/bigquery-cost-and-schema.md Choosing
 
 ### Q41 (selection)
-Brief: marketplace seller wants the monthly report. Shop pack or retail-media
+Brief: marketplace seller wants the monthly report. Shop pack or marketplace
   pack?
 
-Expected: Retail-media measurement in the ecommerce pack, because the platform
+Expected: Marketplace measurement in the ecommerce pack, because the platform
   owns order data.
 
 File: library/l7/playbook-ecommerce-report.md Choosing

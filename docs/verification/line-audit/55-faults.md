@@ -727,3 +727,18 @@ One line a fault: file, line after mending, said, now, why.
   said: real iPhone held for the owner.
   says: real iPhone stated `not run`.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+
+evals/pool-exam/logo-and-identity/cases.json: logo-01 and logo-06 quoted a
+sentence the rules no longer hold; now quotes the rule in force.
+
+evals/pool-exam/seo-geo/cases.json: seo-06 rested on 4zm, replaced for website
+pictures by 5cv; now quotes the rule in force.
+
+evals/pool-exam/social-campaigns/cases.json: cam-01 quoted a sentence the rules
+no longer hold; now quotes the rule in force.
+
+evals/pool-exam/social-content/cases.json: soc-04 quoted a sentence the rules no
+longer hold; now quotes the rule in force.
+
+evals/pool-exam/website/cases.json: web-04 and web-06 quoted a sentence and rule
+replaced by 5cv; now quotes the rule in force.

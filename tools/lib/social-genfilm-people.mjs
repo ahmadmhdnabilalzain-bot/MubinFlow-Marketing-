@@ -64,7 +64,7 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
 export function filmJudges({ job, dir }) {
   const seat = meteredAsk(job);
   return { watch: (file, prompt) => watchPeople(file, { job, dir,
-    step: 'social-film-people', role: 'motion-notes',
+    step: 'social-film-people', role: 'film-editor', use: 'video-notes',
     service: 'social-content' }, prompt),
   async ask(call) {
     const { loopConfig, loopModels } = await import(
@@ -95,7 +95,8 @@ export async function shotsLookMade(made, d, keep) {
   const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;
   d.refusals?.judged({ ok, no: kept });
   // a shot with an open talk holds the film, whatever else passed
-  if (!why.length) return (d.talk?.problems(made.filter((s) => !s.absorbed)
+  // a shot left out still holds the film while its own talk is open
+  if (!why.length) return (d.talk?.problems(made
     .map((s) => `film ${s.id}`)) ?? []).join('; ');
   const text = why.join('; ');
   return keep ? { text, no } : `${text} (LEDGER 4zj), so the film is not `

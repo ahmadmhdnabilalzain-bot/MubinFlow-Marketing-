@@ -30,6 +30,8 @@ const TAKEN_BACK = 'The drop is taken back: the cards go back among the '
 const answerAsk = (held, drops) => 'Your cards below were dropped. The '
   + `one who dropped them holds: ${held}\nSay whether you agree with the `
   + `drop. ${AGREE_ASK}\n\n${dataOf({ drops })}`;
+/** How the dropper's read of the writer's answer begins. */
+export const DROP_READ = 'The writer ';
 const readAsk = (answer, agrees) => `${agrees
   ? 'The writer agrees with your drop. confirmed true: you have that '
     + 'answer and the drop stands.'
@@ -49,8 +51,6 @@ export function agreeOf(text) {
 const metered = (d) => (role, q) => withUsage({ job: d.job,
   step: 'concept-talk', role, service: 'website', root: d.jobsRoot },
 () => d.ask({ channel: 'cards-drop', ...q, step: 'review' }));
-
-const noAnswer = (who) => `${who} gave no answer.`;
 
 const textOf = (d) => async (role, seat, task) => (await metered(d)(role,
   { ...seat, task })).text;
@@ -77,18 +77,17 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
     answerer: writer.role, about: JSON.stringify(drops.map((x) => x.said)),
     material: () => JSON.stringify(drops),
     fact: mine.flatMap((x) => x.faults).join('; '),
-    again: (held, t) => receipt(t, () => say(writer.role, own,
-      answerAsk(held, drops)), undefined, writer.role, answered,
-    noAnswer(writer.role)),
+    again: (held, kept) => receipt(kept, () => say(writer.role, own,
+      answerAsk(held, drops)), undefined, writer.role, answered),
     read: (t, answer) => receipt(t, () => say(dropper,
       SEATS[dropper](d.models), readAsk(answer, agreeOf(answer))),
-    undefined, dropper, confirmed, noAnswer(dropper)),
+    undefined, dropper, confirmed),
     rule: seats.rule, have: seats.have,
     // the drop does not stand: the writer is told, and the cards come back
     act: checked(Object.assign(async (order, t) => {
       const words = await receipt(t, () => say(writer.role, own, answerAsk(
         `The manager ruled that the drop does not stand: ${order}`, drops)),
-      undefined, writer.role, answered, noAnswer(writer.role));
+      undefined, writer.role, answered);
       return words === LATER ? LATER : { event: TAKEN_BACK, words };
     }, { counted: true, free: true }), (t, said) => askerCheck(t,
       (task) => say(dropper, SEATS[dropper](d.models), task),
