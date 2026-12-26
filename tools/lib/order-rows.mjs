@@ -2,6 +2,7 @@
 // it (LEDGER 4ut: nothing filed is lost, nothing ended comes back). Rows,
 // approvals and talks are laid on the file as it is now; every other field
 // is the writer's own. Called only under the order's lock (hand-edit.mjs).
+import { joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
 
 /** What was read, kept on the order: a key a spread copy carries with it
@@ -21,31 +22,42 @@ export function readEarlier(order, key, list) {
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-// two talks on one matter keep a row each (held-join.mjs)
-const keyOf = (r) => (r.kind === 'held' ? `held ${r.matter} ${r.talk ?? ''}`
-  : r.id ?? JSON.stringify(r));
-const byKey = (rows, key) => new Map(rows.map((r) => [key(r), r]));
+const isHeld = (r) => r.kind === 'held';
+/** The same entry in two readings: a held row by its hold (held-join.mjs),
+ * any other by its id, else by all it says. */
+const sameEntry = (a, b) => (isHeld(a) || isHeld(b) ? sameHold(a, b)
+  : same(a.id ?? a, b.id ?? b));
+const match = (list, r) => list.find((x) => same(x, r))
+  ?? list.find((x) => sameEntry(x, r));
+/** Words written since `was`: news, which no ending of the old throws away. */
+const newWords = (r, was) => (isHeld(r) ? r.why !== was.why : !same(r, was));
+const both = (there, mine) => (isHeld(mine) ? joinRows(there, mine) : mine);
 
-/** A row somebody ended since the read stays ended; one that appeared
- * since is kept; one this writer ended goes. */
-function rowsNow(base, mine, disk) {
-  const was = byKey(base, keyOf);
-  const there = byKey(disk, keyOf);
-  const kept = mine.flatMap((r) => {
-    const k = keyOf(r);
-    if (!was.has(k)) return [r];
-    if (!there.has(k)) return [];
-    return [same(r, was.get(k)) ? there.get(k) : r];
-  });
-  const held = new Set(kept.map(keyOf));
-  return [...kept, ...disk.filter((r) => !was.has(keyOf(r))
-    && !held.has(keyOf(r)))];
+/** What becomes of this writer's row `r`. */
+function rowNow(r, base, disk) {
+  const was = match(base, r);
+  const there = match(disk, r);
+  if (!there) return was && !newWords(r, was) ? [] : [r];
+  if (was && same(r, was)) return [there];
+  if (same(there, r) || (was && same(there, was))) return [r];
+  return [both(there, r)];
 }
 
-/** A writer whose read is not known only adds: no row on disk is dropped. */
+/** A row somebody ended since the read stays ended, one this writer ended
+ * goes, and words either wrote meanwhile are kept. */
+function rowsNow(base, mine, disk) {
+  const kept = mine.flatMap((r) => rowNow(r, base, disk));
+  const others = disk.filter((r) => {
+    if (mine.some((x) => sameEntry(x, r))) return false;
+    const was = match(base, r);
+    return !was || newWords(r, was);
+  });
+  return [...kept, ...others];
+}
+
+/** A writer whose read is not known only adds: what is filed stands. */
 function rowsAdded(mine, disk) {
-  const held = new Set(mine.map(keyOf));
-  return [...disk.filter((r) => !held.has(keyOf(r))), ...mine];
+  return [...disk, ...mine.filter((r) => !match(disk, r))];
 }
 
 /** The notes another hand added that change nothing of a talk's course;
@@ -66,6 +78,8 @@ const refusedWords = (mine, was) => (mine.turns ?? [])
   .slice(was?.turns?.length ?? 0).map((t) => t.text).join(' / ')
   || 'no words';
 
+const byId = (talks) => new Map(talks.map((t) => [t.id, t]));
+
 /** One talk both may have changed. Where this writer's change no longer
  * fits what is filed, the filed talk stands and `lost(talk, words)`. */
 function talkNow(was, mine, there, lost) {
@@ -78,8 +92,8 @@ function talkNow(was, mine, there, lost) {
 }
 
 function talksNow(base, mine, disk, lost) {
-  const was = byKey(base, (t) => t.id);
-  const there = byKey(disk, (t) => t.id);
+  const was = byId(base);
+  const there = byId(disk);
   const held = new Set(mine.map((t) => t.id));
   return [...mine.map((t) => talkNow(was.get(t.id), t, there.get(t.id),
     lost)), ...disk.filter((t) => !held.has(t.id))];
@@ -93,13 +107,15 @@ function taken(old, next) {
 }
 
 function put(order, key, next) {
-  if (!order[key]) {
+  const list = order[key];
+  if (!list) {
     if (next.length) order[key] = next;
     return;
   }
-  const old = byKey(order[key], key === 'approvals' ? keyOf : (t) => t.id);
-  order[key].splice(0, order[key].length, ...next.map((x) => taken(
-    old.get(key === 'approvals' ? keyOf(x) : x.id), x)));
+  const pairs = key === 'approvals' ? (x) => match(list, x)
+    : (x) => list.find((t) => t.id === x.id);
+  list.splice(0, list.length, ...next.map((x) => [pairs(x), x])
+    .map(([old, x]) => taken(old, x)));
 }
 
 /** One row for a talk this writer could not write, keeping its words. */
@@ -125,15 +141,14 @@ export function reconcile(order, disk) {
     : rowsAdded(order.approvals ?? [], disk.approvals ?? []);
   put(order, 'approvals', rows);
   const losses = [];
+  const lost = (t, words) => losses.push([t, words]);
   for (const key of ['talks', 'contactTalks']) {
-    if (!base && !order[key]) {
-      if (disk[key]) order[key] = disk[key];
-      continue;
-    }
-    put(order, key, talksNow(base?.[key] ?? [], order[key] ?? [],
-      base ? disk[key] ?? [] : (disk[key] ?? []).filter((t) => !(order[key]
-        ?? []).some((m) => m.id === t.id)),
-      (t, words) => losses.push([t, words])));
+    if (!order[key] && !disk[key]) continue;
+    const mine = order[key] ?? [];
+    const filed = disk[key] ?? [];
+    if (!order[key]) order[key] = [];
+    put(order, key, base ? talksNow(base[key], mine, filed, lost)
+      : [...filed, ...mine.filter((m) => !filed.some((t) => t.id === m.id))]);
   }
   for (const [talk, words] of losses) holdLost(order, talk, words);
 }

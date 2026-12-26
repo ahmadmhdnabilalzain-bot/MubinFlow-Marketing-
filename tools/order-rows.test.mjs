@@ -115,3 +115,63 @@ test('a talk save keeps what was signed since the talks were read', () => {
   assert.deepEqual(onDisk(file).signed, ['copy']);
   assert.equal(onDisk(file).talks[0].turns.length, 2);
 });
+
+test('two seats hold one matter: a later write keeps both as they are', () => {
+  const two = [held('m'), { ...held('m'), seat: 'web-developer', why: 'w' }];
+  const file = order({ approvals: two });
+  const mine = readOrderFile(file);
+  mine.note = 'x';
+  writeOrderFile(file, mine);
+  writeOrderFile(file, mine);
+  assert.deepEqual(onDisk(file).approvals, two);
+});
+
+test('both file on one hold: neither\'s words are lost', () => {
+  const file = order({ approvals: [] });
+  const mine = readOrderFile(file);
+  const theirs = readOrderFile(file);
+  theirs.approvals = [{ ...held('m'), why: 'theirs' }];
+  writeOrderFile(file, theirs);
+  mine.approvals = [{ ...held('m'), why: 'mine' }];
+  writeOrderFile(file, mine);
+  const [row, ...more] = onDisk(file).approvals;
+  assert.deepEqual(more, []);
+  assert.match(row.why, /mine/);
+});
+
+for (const who of ['the writer', 'the other']) {
+  test(`${who} words a row the other side ends: the words are kept`, () => {
+    const file = order({ approvals: [held('m')] });
+    const first = readOrderFile(file);
+    const second = readOrderFile(file);
+    const [ends, words] = who === 'the writer' ? [first, second]
+      : [second, first];
+    const write = (o) => writeOrderFile(file, o);
+    ends.approvals = [];
+    words.approvals[0].why = 'new words';
+    for (const o of who === 'the writer' ? [ends, words] : [words, ends]) {
+      write(o);
+    }
+    assert.deepEqual(onDisk(file).approvals.map((r) => r.why), ['new words']);
+  });
+}
+
+test('an unknown read reopens no closed talk and reverts no row', () => {
+  const closed = { ...talk('start'), state: 'confirmed' };
+  const file = order({ talks: [closed], approvals: [held('m')] });
+  writeOrderFile(file, { jobNumber: 'j', talks: [talk('start')],
+    approvals: [{ ...held('m'), why: 'old' }] });
+  assert.equal(onDisk(file).talks[0].state, 'confirmed');
+  assert.deepEqual(onDisk(file).approvals.map((r) => r.why), ['m']);
+});
+
+/** An order read afresh with a talk list laid over it, which replaces what
+ * another changed on a talk. */
+const WHOLE = /\.\.\.\s*read\w*\([^()]*\),\s*\w*[tT]alks\b/;
+
+test('no road lays a whole talk list on a fresh read', () => {
+  const lib = new URL('./lib/', import.meta.url);
+  assert.deepEqual(fs.readdirSync(lib).filter((f) => f.endsWith('.mjs')
+    && WHOLE.test(fs.readFileSync(new URL(f, lib), 'utf8'))), []);
+  assert.match('write(file, { ...readOrder(file), talks })', WHOLE);
+});

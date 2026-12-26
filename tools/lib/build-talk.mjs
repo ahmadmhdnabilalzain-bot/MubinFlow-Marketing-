@@ -87,13 +87,11 @@ function unconfirmed(ctx, kind, t) {
 
 /** `run()` asks a ruler. One that gave no ruling in its asks, by silence or
  * a call that failed, holds the order with a row; the clock asks again. */
-async function ruledBy(ctx, kind, talks, id, run) {
+async function ruledBy(ctx, kind, { talks, save }, id, run) {
   const shown = buildOf(readOrder(ctx.file), ctx.file)?.sha256;
   try {
     const done = await run();
-    if (markRuled(done, shown)) {
-      writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
-    }
+    if (markRuled(done, shown)) save();
     return done;
   } catch (e) {
     const t = talks.find((x) => x.id === id);
@@ -179,9 +177,8 @@ export async function buildTalks(ctx, kind, entry) {
   const order = readOrder(ctx.file);
   if (!entry || ownerJudges(order)) return;
   const build = buildRecordOf(order).stamp;
-  const talks = atHome(order.talks ?? [],
-    { file: ctx.file, job: ctx.jobNumber });
-  const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+  const { talks, save } = talksOn(ctx.file);
+  atHome(talks, { file: ctx.file, job: ctx.jobNumber });
   const waiting = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && unsettled(t));
   const seats = new Set([MAKER, ...Object.keys(entry.blame),
@@ -289,9 +286,9 @@ export async function buildRuled(ctx, kind, fact, left = false,
     const { say, ...up } = seatsOf(ctx);
     // with a repair left the ruling stays open for the builder's next one
     const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
-    const done = await ruledBy(ctx, kind, talks, t.id, () => raiseNow(talks,
-      t.id, { fact, save, up: { ...up, act, nextRun: true,
-        material: () => builtOf(ctx, fact) } }));
+    const raise = () => raiseNow(talks, t.id, { fact, save, up: { ...up,
+      act, nextRun: true, material: () => builtOf(ctx, fact) } });
+    const done = await ruledBy(ctx, kind, { talks, save }, t.id, raise);
     unconfirmed(ctx, kind, done);
     refused(done);
   }
