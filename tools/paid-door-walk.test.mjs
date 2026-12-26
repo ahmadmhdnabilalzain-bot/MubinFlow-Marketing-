@@ -32,7 +32,7 @@ const NAMED = {
   'lib/fal-scribe.mjs': 'the speech-to-text sender',
   'lib/asset-3d/photo-model.mjs': 'the 3D sender',
   'lib/door-ab-run.mjs': 'an experiment tool',
-  'claude-seat.mjs': 'a seat run by hand',
+  'claude-seat.mjs': 'a seat run as its own process',
   'social-briefing-ask.mjs': 'an experiment tool',
   'social-study-read.mjs': 'the study files its own sheet',
 };
