@@ -323,9 +323,6 @@ export async function previewOne(c, i0, d) {
   const i = { ...i0, pf: i0.pf ?? previewFactsOf(i0.order, i0.suite) };
   const dir = path.join(i.docs, 'concept-preview', c.id);
   fs.mkdirSync(dir, { recursive: true });
-  for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
-    'loop.json',
-    'verdict.json.answers.txt']) fs.rmSync(path.join(dir, f), { force: true });
   const k = { dir, concept: c.id, round: 0, cost: 0,
     fix: ownerFixOf(i.before, c.id),
     log: [], verdicts: [],
@@ -335,8 +332,16 @@ export async function previewOne(c, i0, d) {
     spend(i, k, r.costUsd ?? 0);
     return r;
   } });
-  const sc = screensOf(c, i.order, i.opts);
   const stop = (reasons) => rowOf(c, i, k, { reasons });
+  // asked before anything is cleared or bought: a held concept keeps the
+  // work its talk is about
+  const why = await k.talk.holds();
+  if (why) return stop([why]);
+  for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
+    'loop.json', 'verdict.json.answers.txt']) {
+    fs.rmSync(path.join(dir, f), { force: true });
+  }
+  const sc = screensOf(c, i.order, i.opts);
   if (sc.missing.length > 0) return stop([`no file for the screen ${
     sc.missing.join(', ')} in the uploads`]);
   const wmFile = wordmarkFor(c, i);

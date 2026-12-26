@@ -52,7 +52,8 @@ async function make(name, outcome) {
     return { ...v, outcome, talk: await heldTalk(a) };
   };
   let n = 0;
-  const pv = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
+  let images = 0;
+  const again = () => run('make', f.w.file, 'concept-preview', { ...f.w.o,
     model: 'claude-sonnet-5-5', 'screens-dir': f.shots }, {
     ask: async (q) => {
       if (q.review) return (await import('./lib/prompt-write.mjs'))
@@ -63,15 +64,20 @@ async function make(name, outcome) {
         : '{"stands":false,"words":"Cut."}', costUsd: 0,
       callId: `writer-${n += 1}` };
     },
-    image: async () => ({ png: PNG, costUsd: 0 }),
+    image: async () => {
+      images += 1;
+      return { png: PNG, costUsd: 0 };
+    },
     floorGate, wordmark: f.wordmark });
-  return { f, pv, bought };
+  const pv = await again();
+  return { f, pv, bought, again, images: () => images };
 }
 
 for (const outcome of ['back', 'pass']) {
   test(`a held floor talk in a preview (${outcome}) files its row, `
     + 'is kept and comes back', async () => {
-    const { f, pv, bought } = await make(`held-${outcome}`, outcome);
+    const { f, pv, bought, again, images } = await make(`held-${outcome}`,
+      outcome);
     const job = f.w.o['job-number'];
     const rows = openRows(f.w.file, job)
       .filter((r) => r.matter === `floor:${f.ids[0]}`);
@@ -81,6 +87,12 @@ for (const outcome of ['back', 'pass']) {
       === 'concept-preview');
     const [first] = read(rec.files[0]).body.previews;
     assert.equal(first.outcome, 'held');
+    const made = images();
+    for (let n = 1; n <= 2; n += 1) {
+      await again();
+      assert.equal(images(), made + (f.ids.length - 1) * n);
+      assert.deepEqual(bought, [1], 'no judging while held');
+    }
     await releaseRow(f.w.file, job, { matter: rows[0].matter,
       words: 'Read it again.', by: 'account-manager' },
     judgeSeats({ job, ask: yes }));

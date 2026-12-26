@@ -5,14 +5,15 @@
 // and after three rounds the manager above both rules.
 import { ruledText } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
   talksAt,
   talksUnder, wasRuled } from './talk-seats.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { settle } from './talks.mjs';
+import { readKept, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
-import { unfinished } from './talk-unfinished.mjs';
+import { stays, unfinished } from './talk-unfinished.mjs';
 
 const JUDGE = 'creative-director';
 const MAKER = 'generation-specialist';
@@ -26,6 +27,13 @@ const spentAsk = (refused) => `The creative director holds: ${refused}\n`
 /** The manager's words where the talk was ruled; the run acts on it. */
 const rulingOf = (t) => (wasRuled(t)
   ? ruledText(t) : undefined);
+
+/** Why a floor-judge talk kept in the concept's folder still holds it. Its
+ * row is the floor's own (floor-hold.mjs). */
+const floorHeld = (dir) => fs.readdirSync(dir)
+  .filter((f) => /^talk-.*\.json$/.test(f))
+  .map((f) => stays(readKept(path.join(dir, f), undefined)))
+  .find(Boolean);
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
 export function previewTalk({ dir, job, concept, ask }) {
@@ -63,6 +71,13 @@ export function previewTalk({ dir, job, concept, ask }) {
     opener: JUDGE, answerer: MAKER, about, save: store.save, act,
     ...seats, handedOver: true });
   return {
+    /** Why nothing is bought or judged for the concept: a talk on it, this
+     * one or the floor judge's, is held. Else undefined. */
+    async holds() {
+      const floor = floorHeld(dir);
+      if (floor) return `the floor talk is held: ${floor}`;
+      return this.unended();
+    },
     /** A talk ruled and not settled by both holds the concept: the owed
      * yes is asked and its row filed beside the talk (the run rewrites
      * the order file, never this folder). Why it is held, else undefined. */

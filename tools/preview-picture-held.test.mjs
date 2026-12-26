@@ -41,7 +41,8 @@ test('a ruled, unconfirmed picture talk holds the concept with a row',
       return { ...v, outcome: 'back' };
     };
     let n = 0;
-    await run('make', f.w.file, 'concept-preview', { ...f.w.o,
+    let images = 0;
+    const make = () => run('make', f.w.file, 'concept-preview', { ...f.w.o,
       model: 'claude-sonnet-5-5', 'screens-dir': f.shots }, {
       ask: async (q) => {
         if (q.review) {
@@ -53,8 +54,13 @@ test('a ruled, unconfirmed picture talk holds the concept with a row',
         costUsd: 0, callId: `writer-${n}` };
       },
       talkAsk: async (q) => seat(q),
-      image: async () => ({ png: PNG, costUsd: 0 }),
+      image: async () => {
+        images += 1;
+        return { png: PNG, costUsd: 0 };
+      },
       floorGate, wordmark: f.wordmark });
+    await make();
+    const [first_, asked] = [images, bought.length];
     const job = f.w.o['job-number'];
     const rows = openRows(f.w.file, job)
       .filter((r) => r.matter.includes(`preview-${f.ids[0]}`));
@@ -64,6 +70,16 @@ test('a ruled, unconfirmed picture talk holds the concept with a row',
     const [first] = read(rec.files[0]).body.previews;
     assert.equal(first.outcome, 'held');
     assert.match(first.reasons.join(' '), /is held/);
+    // run again twice while it is held: the other concepts are made, the
+    // held one buys no picture and no judging
+    const others = f.ids.length - 1;
+    for (let again = 1; again <= 2; again += 1) {
+      const out = await make();
+      assert.equal(images, first_ + others * again, out.out);
+      assert.equal(bought.length, asked, 'no further judging');
+      assert.equal(openRows(f.w.file, job)
+        .filter((r) => r.matter === rows[0].matter).length, 1);
+    }
     await releaseRow(f.w.file, job, { matter: rows[0].matter,
       words: 'Read it again.', by: 'account-manager' },
     judgeSeats({ job, ask: yes }));
