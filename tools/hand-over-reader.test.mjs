@@ -3,8 +3,11 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { tryLock } from './lib/file-lock.mjs';
+import { writeOrderFile } from './lib/hand-edit.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
 import { nextRound } from './lib/hand-over-round.mjs';
 import { doc, GOOD, NEW, world } from './lib/hand-over-silent-testkit.mjs';
@@ -163,6 +166,20 @@ test('an answer paid while the order moved is not bought again', async () => {
   assert.equal(count(w, 'make'), 1, w.calls.join(','));
   assert.deepEqual(filed(w), [NEW]);
   assert.equal(w.order().note, 'theirs');
+});
+
+test('every writer of the order waits for its lock', () => {
+  const w = world({});
+  const release = tryLock(`${path.resolve(w.file)}.lock`);
+  assert.ok(release);
+  // held by a live process: this one, under another name
+  fs.writeFileSync(`${path.resolve(w.file)}.lock`, JSON.stringify({
+    pid: process.ppid, host: os.hostname(), token: 'theirs' }));
+  const before = fs.readFileSync(w.file, 'utf8');
+  assert.throws(() => writeOrderFile(w.file, { ...w.order(), note: 'x' }),
+    /held by process/);
+  assert.equal(fs.readFileSync(w.file, 'utf8'), before);
+  fs.rmSync(`${path.resolve(w.file)}.lock`);
 });
 
 test('F5 a run killed early leaves a talk the clock takes up', async () => {
