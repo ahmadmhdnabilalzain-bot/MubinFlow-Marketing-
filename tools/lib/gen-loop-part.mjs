@@ -5,8 +5,10 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
+import { waitingAt } from './waiting-work.mjs';
 
-const tag = (s) => crypto.createHash('sha256').update(String(s))
+const tag = (s) => crypto.createHash('sha256')
+  .update(Buffer.isBuffer(s) ? s : String(s))
   .digest('hex').slice(0, 12);
 
 const dirFor = (folder = {}) => {
@@ -17,6 +19,19 @@ const dirFor = (folder = {}) => {
   return root && job ? jobDir(root, job) : null;
 };
 
+/** Where a held row of this loop lies, for the shared helper: the job's
+ * folder, however it was named; with none, the record itself. */
+export function rowsFor(ctx) {
+  const { folder } = ctx.ports;
+  const dir = dirFor(folder);
+  return { order: folder?.job ?? usageContext().job ?? ctx.job.id,
+    ...(dir ? { dir } : { on: ctx.record }) };
+}
+
+/** What the job is made from: its task, and its reference files' bytes. */
+const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
+  job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
+
 /** { had, save(part), done(talks), kept, rows, job } of one job: `kept`
  * files its rule read, `rows` (its folder) its held rows, in `folder`
  * ({ dir } or { job, root }) or the usage context's; null where neither. */
@@ -24,12 +39,16 @@ export function partOf(job, folder) {
   const dir = dirFor(folder);
   if (!dir) return null;
   const name = job.id.replace(/[^\w.-]+/g, '_');
-  const file = path.join(dir, 'talks', `loop-${name}-${tag(job.task)}.json`);
+  const file = path.join(dir, 'talks', `loop-${name}-${madeFrom(job)}.json`);
   const kept = readKept(file, null);
+  const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
     kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
     // a job's folder is named by its number
     rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
-    save: (part) => keepJson(file, part),
-    done: (talks) => keepJson(file, { done: true, talks }) };
+    save: (part) => keepJson(file, part), waiting,
+    done: (talks) => {
+      keepJson(file, { done: true, talks });
+      waiting.drop();
+    } };
 }
