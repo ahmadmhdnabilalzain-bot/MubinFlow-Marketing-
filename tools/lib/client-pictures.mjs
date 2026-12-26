@@ -86,7 +86,7 @@ export async function fileIntakePictures(host, order) {
     if (!put.ok) throw new Error(`upload ${p.name}: ${put.message}`);
     const made = await host.ports.store.create(client, 'web-material', {
       client, name: p.name, ref: put.ref, from: p.from, source: p.source,
-      date: p.date, permission: p.permission, shows: p.shows.slice(0, 300),
+      date: p.date, permission: p.permission, shows: p.shows,
       product: null, width: size.w, height: size.h, covered: [] });
     if (!made.ok) throw new Error(`upload ${p.name}: ${made.message}`);
   }

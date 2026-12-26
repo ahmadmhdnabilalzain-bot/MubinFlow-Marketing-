@@ -6,6 +6,9 @@
 // it ends when the judge reads the mended piece and finds no breach.
 import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
+import { woken } from './talk-due.mjs';
+import { silentHeld } from './talk-ruling.mjs';
+import { ruledText } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const WISH_SEATS = { judge: 'creative-director',
@@ -82,6 +85,12 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
   });
 }
 
+/** What the manager last ruled on these talks, for the writer. */
+const ruledBefore = (talks) => {
+  const t = talks.findLast((x) => x.turns.some((y) => y.kind === 'ruling'));
+  return t ? [ruledText(t)] : [];
+};
+
 /** Code first; the judge only for a piece code passes. */
 export async function refuseByWishes({ ask, model, wishes, piece }) {
   const found = wishFaults(wishes, piece);
@@ -89,21 +98,34 @@ export async function refuseByWishes({ ask, model, wishes, piece }) {
     : judgeWishes({ ask, model, wishes, piece });
 }
 
+/** A later run asks a missing confirmation afresh, one asking. */
+async function askAgain(held, id) {
+  const i = held.talks.findLastIndex((t) => t.id === id
+    || t.id.startsWith(`${id}#`));
+  if (i < 0 || !silentHeld(held.talks[i])) return;
+  held.talks[i] = woken(held.talks[i], new Date().toISOString(), true);
+  await held.save?.();
+}
+
 /** The piece as it may be shown. `check(piece)` -> why it is refused;
  * `mend(piece, why)` -> the writer's new one; `say` the seats' calls;
- * `held` { talks, piece, save }. */
+ * `held` { talks, piece, save }. The talk is settled first; then the
+ * wish decides, and no ruling lifts it: the writer is told all of it. */
 export async function settleWishes(piece, { check, mend, say, held = {},
   id }) {
   held.talks ??= [];
   let cur = held.piece ?? piece;
   let why = await check(cur);
-  if (!why.length && !talkProblems(held.talks).length) return cur;
+  const open = talkProblems(held.talks).length > 0;
+  if (!why.length && !open) return cur;
   const set = async (next) => {
     cur = held.piece = next;
     await held.save?.();
     return JSON.stringify(clientWords(cur));
   };
-  if (!held.talks.length) await set(await mend(cur, why));
+  // a closed talk does not end it: the writer mends again, the breach told
+  if (!open) await set(await mend(cur, [...why, ...ruledBefore(held.talks)]));
+  await askAgain(held, id);
   const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
     event: 'answerer',
@@ -127,12 +149,15 @@ export async function settleWishes(piece, { check, mend, say, held = {},
       async (order) => set(await mend(cur, [...why, order])),
       (task) => say(WISH_SEATS.judge, FORM.confirm, task),
       () => held.save?.()) });
-  // a ruling cannot set a client's wish aside: the mended piece is
-  // judged once more before anyone sees it
-  why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];
+  // a talk still open shows nothing, and is held before anything else
+  cleared(talk);
+  why = await check(cur);
+  if (why.length) {
+    // the breach is never ruled away: the writer gets all of it, now
+    await set(await mend(cur, [...why, ...ruledBefore(held.talks)]));
+    why = await check(cur);
+  }
   if (why.length) throw new Error(`the piece breaks a standing wish: ${
     why.join('; ')}`);
-  // a talk still open shows nothing
-  cleared(talk);
   return cur;
 }

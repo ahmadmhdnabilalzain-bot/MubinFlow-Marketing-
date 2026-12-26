@@ -150,15 +150,22 @@ async function keepOpen(w, artifact, before, signed) {
 async function confirmed(order, artifact, doc, base, deps) {
   // a ruled talk this very version answers closes after it
   const answering = ruledOn(order, artifact).map((t) => `talk ${t.id}:`);
+  const ctx = seatContext(order, base, deps);
   try {
-    await closeReturns(seatContext(order, base, deps), factsOf(order),
-      artifact, doc.record.envelope);
+    await closeReturns(ctx, factsOf(order), artifact, doc.record.envelope);
   } catch (e) {
     return [`make-run-failed: ${artifact}: ${e.message}`];
   }
-  return siteTalkProblems(order, artifact)
-    .filter((p) => !answering.some((a) => p.startsWith(a)))
-    .map((p) => `make-talk: ${p}`);
+  const problems = siteTalkProblems(order, artifact)
+    .filter((p) => !answering.some((a) => p.startsWith(a)));
+  // each held talk files its row, under its own name, for its release
+  for (const t of (order.talks ?? []).filter((x) =>
+    x.id.startsWith(`${artifact}:`) && held(x))) {
+    rowOn(order, { matter: t.id, order: base.job, seat: t.to,
+      why: `${artifact} is held: talk ${t.id} is not confirmed` });
+    ctx.save();
+  }
+  return problems.map((p) => `make-talk: ${p}`);
 }
 
 /** Corrected before the client's approval: the waiting version is kept

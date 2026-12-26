@@ -247,7 +247,17 @@ export async function generate(job, ports) {
   }
   const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
     part };
+  // what the part's file name does not carry of the work
+  ctx.of = sha(JSON.stringify([job.kind, job.inputs ?? null, record.pool,
+    models]));
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
+  // the same work, finished before, is taken up: nothing is paid again
+  const was = part?.finished?.(ctx.of);
+  if (was) {
+    ports.restore?.(was.extra);
+    return assertDeliverable({ content: was.content,
+      record: was.record });
+  }
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)
@@ -296,7 +306,10 @@ const heldMake = (ctx, text) => earlierMade(ctx,
 async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
   // a part with a talk still open is kept: done, it would be made anew
-  if (!ctx.record.talks.some(unsettled)) ctx.part?.done(ctx.record.talks);
+  if (!ctx.record.talks.some(unsettled)) {
+    ctx.part?.done(ctx.record.talks, { of: ctx.of, content,
+      record: ctx.record, extra: ctx.ports.keep?.() });
+  }
   // the make's own talk, ending held, has its row filed at once
   else await heldMake(ctx, adjusted);
   return assertDeliverable({ content, record: ctx.record });

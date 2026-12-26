@@ -13,6 +13,7 @@ const world = (rewrite) => {
   w.run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    material: () => 'the draft',
     spent: true, rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => w.page, async (order) => {
@@ -60,6 +61,7 @@ test('the try is on file before the maker is asked, two over all runs',
       channel: 'copy-review', opener: 'creative-director',
       answerer: 'copywriter', about: 'the heading', answer: 'the page',
       spent: true, save: () => { filed = structuredClone(talks); },
+      material: () => 'the draft',
       rule: async () => ruled('Say the hour.', false),
       have: async () => had('I have it.'),
       act: onNewWork(() => 'the same', async () => {
@@ -95,6 +97,7 @@ test('a try whose run stopped is named too', async () => {
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
     spent: true, save: () => { filed = structuredClone(talks); },
+    material: () => 'the draft',
     rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'the same', async () => {
@@ -109,6 +112,7 @@ test('a ruler not ready is not an unread ruling', async () => {
   const run = () => settle(talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    material: () => 'the draft',
     spent: true, rule: async () => LATER,
     have: async () => had('I have it.') });
   for (let n = 0; n < 4; n += 1) await run();

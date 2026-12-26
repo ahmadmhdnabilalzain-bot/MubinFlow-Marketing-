@@ -13,6 +13,7 @@ const run = (talks, replies, seen = []) => settle(talks, { id: 'J/x',
   answer: 'It fits.', save: () => {},
   read: async () => ({ settled: false, words: 'It is still cut.' }),
   again: async () => 'It still fits.',
+  material: () => 'the draft',
   rule: async () => ruled('Widen the box.'),
   have: async (who, t) => {
     seen.push({ who, t });

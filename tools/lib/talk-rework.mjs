@@ -4,6 +4,7 @@
 // the old ones stay in its history. It goes on only changed and taken
 // (talk-maker realWork), within the talk's own count of tries.
 import { realWork } from './talk-maker.mjs';
+import { whole } from './talks.mjs';
 
 const REWORK = 'A manager ruled that what you wrote cannot stay as it is. '
   + 'Give the whole of it again, changed so that it does what the ruling '
@@ -28,8 +29,13 @@ export function rework({ record, write, check, save, by, taker }) {
       askedBy(t)}\n\nYour record:\n${latest(t, record)}`;
     const made = String(await write(task, t) ?? '').trim();
     if (!made) return undefined;
-    now = made;
+    // an event turn is held to the same length as a spoken one
+    now = whole(made, 'the new version of the record');
     const author = by ?? t.to;
+    // the one it replaces stays in the talk's history
+    t.turns.push({ by: author, kind: 'event',
+      text: `The version before:\n${latest(t, record)}`,
+      at: new Date().toISOString() });
     t.turns.push({ by: author, kind: 'event', text: `${FILED}${made}`,
       at: new Date().toISOString() });
     // words returned are filed as the answerer's: only its own are

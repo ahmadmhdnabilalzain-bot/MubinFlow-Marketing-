@@ -13,6 +13,7 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
+import { newWords } from './talk-maker.mjs';
 import { awaitsSign, nextRound, unsigned } from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
@@ -31,8 +32,13 @@ export function signedDocs(order) {
   const docs = new Map();
   for (const r of order.records ?? []) {
     if (r.kind !== 'sign-off' || r.verdict !== 'approved') continue;
+    // a round filed on a ruling goes by its round: its sign-off may carry
+    // the order file's version, which did not move
+    const redone = (order.records ?? []).some((m) => m.kind === 'make'
+      && m.reworked && m.artifact === r.artifact && m.round === r.round);
     docs.set(r.artifact, { artifact: r.artifact,
-      version: r.version ?? r.round, files: r.files ?? [] });
+      version: redone ? r.round : r.version ?? r.round,
+      files: r.files ?? [] });
   }
   return [...docs.values()];
 }
@@ -134,8 +140,7 @@ const found = (dir, f) => (fs.existsSync(path.resolve(f))
 
 function textOf(dir, doc, most = TALK_CHARS) {
   return doc.files.map((f) =>
-    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
-      .slice(0, most)}`).join('\n');
+    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')}`).join('\n');
 }
 
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');

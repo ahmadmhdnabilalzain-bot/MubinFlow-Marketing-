@@ -18,7 +18,7 @@ const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The held row of the job, filed once a talk. */
 function tell(a, t) {
-  const root = process.env.MF_JOBS_ROOT;
+  const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (!root || !a.job) {
     console.log('  no jobs folder: the held row is not filed');
     return;
@@ -48,7 +48,7 @@ export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
-  const root = process.env.MF_JOBS_ROOT;
+  const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }

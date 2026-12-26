@@ -20,8 +20,10 @@ function talk(say) {
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'x', answer: 'y', spent: true,
     read: async () => LATER, again: async () => LATER, rule,
+    material: () => 'the page',
     act: async () => LATER,
-    have: async () => { s.asked += 1; return s.say; } }, at(m))
+    have: async (seat) => { s.asked += 1;
+      return s.have ? s.have(seat) : s.say; } }, at(m))
     .catch(() => {});
   return s;
 }
@@ -80,3 +82,27 @@ test('two takes made and refused: used-up work is never woken',
       refusal: true, text: 'No further take is bought.', at: at(1)() });
     assert.deepEqual(await asksAt(s, [11, 61, 361]), []);
   });
+
+test('a seat that answered and goes silent again is counted from the new '
+  + 'silence', async () => {
+  const s = talk({ words: '' });
+  await s.run(0);
+  await asksAt(s, [10, 60]);
+  const who = [];
+  // at 360 the first side answers; the other says nothing from then on
+  s.have = async (seat) => {
+    who.push(seat);
+    return who[0] === seat ? { confirmed: true, words: 'I have it.' }
+      : { words: '' };
+  };
+  await s.run(360);
+  assert.equal(s.talks[0].turns.filter((x) => x.kind === 'confirm').length, 1);
+  who.length = 1;
+  const got = [];
+  for (const m of [365, 370, 371, 420, 720]) {
+    const before = who.length;
+    await s.run(m);
+    if (who.length > before) got.push(m);
+  }
+  assert.deepEqual(got, [370, 420, 720]);
+});

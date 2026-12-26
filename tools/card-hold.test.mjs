@@ -11,6 +11,7 @@ import { rankSystem } from './lib/concept-select.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { releaseAll } from './lib/card-release-testkit.mjs';
+import { talksOf } from './lib/card-talk-step.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 
 /** One order. `seat.yes`: what a side asked to have a ruling replies;
@@ -68,7 +69,11 @@ async function victim() {
 /** Ten runs after the first: nothing asked, nothing written, one row. */
 async function stays(run, first) {
   assert.equal(first.ok, false);
-  assert.ok(first.rows.length > 0, first.message);
+  // one row for each talk the record still waits on, and no other
+  const waiting = talksOf(JSON.parse(first.text))
+    .filter((t) => t.state !== 'confirmed');
+  assert.ok(waiting.length > 0, first.message);
+  assert.equal(first.rows.length, waiting.length, first.message);
   for (let n = 2; n <= 11; n++) {
     const again = await run();
     assert.equal(again.ok, false, `run ${n}`);

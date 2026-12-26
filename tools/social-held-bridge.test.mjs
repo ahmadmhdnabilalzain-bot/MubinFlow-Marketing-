@@ -200,7 +200,7 @@ test('a silent talk holds the month: the clock asks again on the order\'s '
     answer: 'y', spent: true, read: async () => LATER,
     again: async () => LATER, rule: async () => ({ stands: true,
       words: 'Cut it.' }), have: async () => ({ words: '' }),
-    act: async () => LATER });
+    material: () => 'the page', act: async () => LATER });
   keepJson(file, { talks });
   let says = { words: '' };
   let asked = 0;
@@ -209,6 +209,7 @@ test('a silent talk holds the month: the clock asks again on the order\'s '
     const kept = readKept(file);
     await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
       order: 'INT-social-o1', matter: 'p1', dir: x.dir,
+      material: () => 'the page',
       rule: async () => ({ stands: true, words: 'Cut it.' }),
       have: async () => { asked += 1; return says; } });
     made += 1;

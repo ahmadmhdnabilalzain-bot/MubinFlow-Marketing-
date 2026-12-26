@@ -66,7 +66,7 @@ test('studies choice: the director reworks, the developer takes it',
     assert.match(reworks[0], /Name the screen\./);
     assert.match(reworks[0], /Which screen is first\?/);
     assert.match(asked[0], /first screen named/);
-    assert.match(got.note, /first screen named/);
+    assert.match(got.record, /first screen named/);
   });
 
 test('studies choice: the same record again holds, no one asked',
@@ -112,7 +112,8 @@ for (const [name, run] of Object.entries(SITES)) {
       assert.ok(reworks[0]?.includes(OLD), 'not given its own record');
       assert.match(reworks[0], /Name the screen\./);
       assert.match(asked[0], /first screen named/);
-      assert.match(got, /first screen named/);
+      assert.match(typeof got === 'string' ? got : got.note,
+        /first screen named/);
     });
 
   test(`${name}: the same record, or a no, holds`, async () => {
@@ -136,4 +137,13 @@ test('opening note: the prompt writer, who uses it, is the one who takes it',
       [['confirm', WRITER]]);
     assert.notEqual(WRITER, DIRECTOR);
     assert.match(s.asked[0], /wrote it again/);
+  });
+
+test('a rework longer than a turn may hold is not filed and does not close',
+  async () => {
+    const long = `first screen ${'x'.repeat(100_001)}`;
+    const { got, asked } = await studies({ again: long });
+    assert.match(got.refusal?.message ?? '', /nothing is cut|not acted on/);
+    assert.equal(asked.length, 0);
+    assert.equal(got.record, undefined);
   });

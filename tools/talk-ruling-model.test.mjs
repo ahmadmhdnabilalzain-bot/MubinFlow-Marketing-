@@ -54,6 +54,7 @@ for (const seat of ['account-manager', 'operations-manager',
           await call(seat, 'Read it.');
           return { settled: false, words: 'No hour.' };
         },
+        material: () => 'the draft',
         rule: async () => {
           await call(seat, 'Rule on it.');
           return ruled('Say the hour.');

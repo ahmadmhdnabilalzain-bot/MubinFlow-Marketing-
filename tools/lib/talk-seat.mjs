@@ -121,12 +121,16 @@ export async function receipt(t, ask, save, who = t.asker,
   return LATER;
 }
 
+const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
+  : { event: did?.event, words: did?.words });
+
 /** `act`, met only where the one who asked then says the work is settled. */
 export const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
   if (did === LATER || did?.nothing) return did;
-  return await check(t, did?.words) ? did : { nothing: true };
-}, { counted: act?.counted, free: act?.free });
+  return await check(t, did?.words) ? did
+    : { nothing: true, made: madeOf(did) };
+}, { counted: act?.counted, free: act?.free, check });
 
 /** `who`'s own verdict on `material`, from its own call. */
 export const readBy = async (say, who, material, channel) => verdictOf(
