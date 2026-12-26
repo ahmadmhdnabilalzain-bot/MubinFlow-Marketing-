@@ -69,9 +69,9 @@ const holding = (now, at, who, text, more) => ({ ok: true, held: true,
     at: at(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file, read = ruleOf) => askUntil(now,
-  now.ruler,
-  async () => asRuling(() => spec.rule(shown), await workNow(spec)),
+const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
+  now, now.ruler,
+  async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
   (x) => read(x) ?? undefined,
   () => file(now));
 
@@ -93,7 +93,8 @@ export async function confirmHad(r, t, spec, at, file) {
   const who = r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
-  const ask = (seen, read) => answered(now, spec, seen, file, read);
+  const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
+    asked);
   const owed = takeBackOwed(now);
   const open = owed ? undefined : openQuestion(now);
   if (owed || open) {
@@ -171,9 +172,7 @@ export class Refused extends Error {}
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
- * try that failed) is no act: the talk holds. Its tries are counted; where
- * a try costs no make, a throw but `Refused` is no try: the maker did not
- * answer. */
+ * try that failed) is no act: the talk holds. Its tries are counted. */
 export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   async (order, t) => {
   const was = laid(await work());
@@ -181,18 +180,18 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await make(order, t);
   } catch (e) {
-    if (e instanceof Refused) return { nothing: true, why: e.message };
-    // a make may have been paid: it counts, and is said to have sent none
-    return free ? { nothing: true, why: e.message, mute: true }
-      : { nothing: true, why: `${LOST}${e.message}` };
+    // a throw or an unreadable make is a try on every road, said to have
+    // brought nothing back
+    return { nothing: true, why: e instanceof Refused ? e.message
+      : `${LOST}${e.message}` };
   }
   if (words === LATER) return LATER;
   if (laid(await work()) === was) return { nothing: true };
   return { event: APPLIED, words };
   }, { counted: true, free });
 
-const noted = (t, text, at, more) => ({ ...t,
-  turns: [...t.turns, { by: t.to, kind: 'event', text, at, ...more }] });
+const noted = (t, text, at) => ({ ...t,
+  turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
 /** True where free work was refused twice and the manager has not yet
  * been asked about it. */
@@ -206,9 +205,8 @@ function askManager(t) {
 
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-const unmet = (t, why, at, stays, mute) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at,
-    mute ? { silent: true } : {}),
+const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
+  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
   ...(why ? { stop: why } : {}) });
 
 /** The manager is asked about work still refused: its answer is the
@@ -217,8 +215,9 @@ async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
   const work = await workNow(spec);
   const same = unchanged(now, work);
-  const got = await answered(now, spec, secondAsk(now, work), file,
-    same ? takeBackOf : undefined);
+  const q = secondAsk(now, work);
+  const got = await answered(now, spec, q.shown, file,
+    same ? takeBackOf : undefined, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
@@ -279,8 +278,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
   }
-  // a maker that did not answer is asked again by the clock alone
-  if (spent(t) || makerOwes(t)?.silent) return LATER;
+  if (spent(t)) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
@@ -301,7 +299,7 @@ export async function carryOut(r, t, spec, at, file) {
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now), said.mute);
+      return unmet(now, said.why, at(), !sent || spent(now));
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };

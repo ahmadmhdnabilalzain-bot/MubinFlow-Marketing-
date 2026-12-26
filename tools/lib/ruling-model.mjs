@@ -7,8 +7,12 @@ import fs from 'node:fs';
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
 const store = new AsyncLocalStorage();
 
-/** `run()`, every model call in it a manager's decision. */
-export const asRuling = (run, work) => store.run({ work }, run);
+/** `run()`, every model call in it a manager's decision on `work`. `ask`
+ * is what the manager is asked now, where it is not the plain ruling. */
+export const asRuling = (run, work, ask) => store.run({ work, ask }, run);
+
+/** What is asked now, in the decision now running. */
+export const askDecided = () => store.getStore()?.ask;
 
 /** True inside a manager's decision. */
 export const deciding = () => store.getStore() !== undefined;

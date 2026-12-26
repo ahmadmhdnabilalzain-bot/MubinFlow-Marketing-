@@ -53,24 +53,13 @@ function world(maker, free = true) {
   return w;
 }
 
-test('a silent maker is asked on the clock, then acts: one make',
-  async () => {
-    const w = world((m) => (m < 100 ? 'silent' : 'do'));
-    await w.pass();
-    assert.deepEqual(w.calls, [0, 10, 60, 360]);
-    assert.equal(w.made, 1);
-    assert.ok(w.talks[0].acted);
-  });
-
-test('a maker silent for 48 hours: only the clock asks, one row',
-  async () => {
-    const w = world(() => 'silent');
-    await w.pass();
-    assert.deepEqual(w.calls, [0, 10, 60, 360, 720, 1080, 1440, 1800,
-      2160, 2520, 2880]);
-    assert.equal(w.rows().length, 1);
-    assert.ok(w.mark(w.rows())[0].clock, 'the clock wakes its row');
-  });
+test('a make that throws once, then acts: two calls, one make', async () => {
+  const w = world((m) => (m ? 'do' : 'silent'));
+  await w.pass(60);
+  assert.equal(w.calls.length, 2);
+  assert.equal(w.made, 1);
+  assert.ok(w.talks[0].acted);
+});
 
 for (const [name, how] of [['refuses', 'no'],
   ['returns the same work', 'same']]) {
@@ -85,14 +74,16 @@ for (const [name, how] of [['refuses', 'no'],
     });
 }
 
-test('a paid make that throws twice: two calls, one row that says so',
-  async () => {
-    const w = world(() => 'silent', false);
-    await w.pass();
-    assert.equal(w.calls.length, 2);
-    assert.equal(w.rows().length, 1);
-    assert.match(talkProblems(w.talks)[0], /tried twice, nothing came back/);
-  });
+for (const free of [false, true]) {
+  test(`a make that throws twice (free: ${free}): two calls, it says so`,
+    async () => {
+      const w = world(() => 'silent', free);
+      await w.pass();
+      assert.equal(w.calls.length, 2);
+      assert.equal(w.rows().length, 1);
+      assert.match(talkProblems(w.talks)[0], /tried twice, nothing came back/);
+    });
+}
 
 test('a maker that refuses is not said to have sent nothing', async () => {
   const w = world(() => 'no', false);
@@ -100,7 +91,7 @@ test('a maker that refuses is not said to have sent nothing', async () => {
   assert.doesNotMatch(talkProblems(w.talks)[0], /nothing came back/);
 });
 
-test('the order clock wakes a silent maker\'s row', async () => {
+test('the order clock wakes the row of a maker with a try left', async () => {
   const w = world((m) => (m ? 'do' : 'silent'));
   await w.run(0);
   const [row] = w.mark(w.rows());
@@ -114,10 +105,10 @@ test('the order clock wakes a silent maker\'s row', async () => {
   assert.equal(w.made, 1);
 });
 
-test('a release after both tries buys exactly one more', async () => {
+test('a release after two real refusals buys nothing more', async () => {
   const w = world(() => 'no');
   await w.pass(60);
   w.talks[0] = reopen(w.talks[0], 'Try once more.');
   await w.pass(48 * 60);
-  assert.equal(w.calls.length, 3);
+  assert.equal(w.calls.length, 2);
 });

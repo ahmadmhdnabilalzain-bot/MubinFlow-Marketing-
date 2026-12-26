@@ -9,8 +9,7 @@ export const TRIED = 'A try at the ruled work begins.';
 export const FREE_TRIED = 'A try at the ruled work, which costs no make, '
   + 'begins.';
 
-/** Heads the event of a try that left the ruled work as it was. Marked
- * `silent`, the maker did not answer: an unanswered ask, not a try. */
+/** Heads the event of a try that left the ruled work as it was. */
 export const NOTHING_NEW = 'No new work came on the ruling.';
 const MAKER_AGAIN = 'The maker is asked again.';
 
@@ -33,28 +32,29 @@ export function reasked(t, at) {
 /** A counted try's mark, either kind. */
 export const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
 
-/** The try marks of `turns` that count: one with no answer to it is none.
- * A run that died during a try has used it. */
-const tries = (turns) => turns.filter((x, i) => {
-  if (!isTry(x)) return false;
-  const after = turns.slice(i + 1);
-  const end = after.findIndex(isTry);
-  return !after.slice(0, end < 0 ? after.length : end)
-    .some((y) => y.silent && y.text.startsWith(NOTHING_NEW));
-});
+/** The try marks that count, over the whole talk: a release takes away
+ * the silences alone, so only a try before one that ended in somebody's
+ * silence is forgotten. */
+function tries(t) {
+  const freed = t.turns.length - sinceRelease(t).length;
+  return t.turns.filter((x, i) => {
+    if (!isTry(x)) return false;
+    if (i >= freed) return true;
+    const after = t.turns.slice(i + 1, freed);
+    const end = after.findIndex(isTry);
+    return !after.slice(0, end < 0 ? after.length : end)
+      .some((y) => y.silent);
+  });
+}
 
 /** True where nothing more is bought on the ruled work: a side gave no
- * answer, or its makes are used. Two over all runs; free work the asker
- * has refused twice has one more, on the manager's answer. A release
- * after both were used buys one. */
+ * answer, or its makes are used. Two in all; free work the asker has
+ * refused twice has one more, on the manager's answer. */
 export function spent(t) {
-  const now = sinceRelease(t);
-  const starts = tries(now);
-  const used = tries(t.turns.slice(0, t.turns.length - now.length)).length;
+  const starts = tries(t);
   const more = starts.at(-1)?.text === FREE_TRIED
-    && now.filter((x) => askerNo(t, x)).length >= 2;
-  return refusals(t).length > 0
-    || starts.length >= (used >= 2 ? 1 : 2) + (more ? 1 : 0);
+    && t.turns.filter((x) => askerNo(t, x)).length >= 2;
+  return refusals(t).length > 0 || starts.length >= (more ? 3 : 2);
 }
 
 /** The turn of the last try that came to nothing, where the clock may
@@ -79,7 +79,7 @@ export const silent = (t) => (silentHeld(t)
 
 /** True where nothing more is asked or bought on the talk by itself. */
 export const held = (t) => silentHeld(t) || managerOwes(t)
-  || (waits(t) && spent(t)) || makerOwes(t)?.silent === true;
+  || (waits(t) && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held

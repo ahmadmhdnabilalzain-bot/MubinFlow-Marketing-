@@ -136,7 +136,8 @@ export function ruleOf(reply) {
 }
 
 /** The manager's answer to a take-back question, in a field of its own:
- * "stands" is never read as one. null without it. */
+ * "stands" is never read as one, and anything but a true `takeBack` keeps
+ * the decision. null where the manager said nothing. */
 export function takeBackOf(reply) {
   let o = reply;
   if (typeof reply === 'string') {
@@ -144,8 +145,8 @@ export function takeBackOf(reply) {
       return null;
     }
   }
-  return typeof o?.takeBack === 'boolean' && worded(o.words)
-    ? { takeBack: o.takeBack, words: o.words.trim() } : null;
+  return worded(o?.words)
+    ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }
 
 /** A side's reply to a ruling, as its seat gave it: text or the object
