@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { answered, command, doorIn } from '../lib/paid-answers.mjs';
+import { inTalk } from '../lib/paid-held.mjs';
 import { withUsage } from '../lib/usage.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'under-door-'));
@@ -19,14 +20,28 @@ export const asRun = (step) => command(step);
 const plain = (args) => JSON.parse(JSON.stringify(args, (k, v) =>
   (typeof v === 'function' ? undefined : v)) ?? 'null');
 
+/** The words the seat is asked, and the work the call declares. */
+const askedIn = (args) => {
+  const given = args.flatMap((a) => (typeof a === 'string' ? [a]
+    : [a?.task].filter((t) => typeof t === 'string')));
+  return { task: given.join('\n'), work: args.find((a) => a?.work)?.work };
+};
+/** What the seat said, as the door reads it. */
+const textOf = (v) => (typeof v === 'string' ? v
+  : typeof v?.text === 'string' ? v.text : JSON.stringify(v ?? null));
+
 export const underDoor = (seat, name) => (...args) => withUsage({ dir,
   job: 'INT-probe', step: name, role: 'probe' }, async () => {
+  // a talk's question goes to the seat: the probes' worlds share talk ids
+  // and turns, and one scratch folder would answer one from another
+  if (inTalk() && !askedIn(args).work) return seat(...args);
   doorIn();
   let out;
-  const door = await answered({ asked: plain(args) }, async () => {
+  const request = { ...askedIn(args), asked: plain(args) };
+  const door = await answered(request, async () => {
     out = await seat(...args);
-    return { result: JSON.stringify({ value: out ?? null }) };
+    return { result: textOf(out), value: plain([out])[0] };
   }, () => true, { unread: true });
   door.returned();
-  return out ?? JSON.parse(door.got.result).value;
+  return out ?? door.got.value;
 });
