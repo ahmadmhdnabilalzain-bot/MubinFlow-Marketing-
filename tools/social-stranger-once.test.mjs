@@ -29,4 +29,6 @@ test('the same post and picture get one stranger look', async (t) => {
   fs.writeFileSync(pic.path, 'another picture');
   await seenBy('c', 'o', post, [pic]);
   assert.equal(looks, 2, 'a changed picture is looked at');
+  await seenBy('c', 'o', { ...post, caption: 'Hot at eight' }, [pic]);
+  assert.equal(looks, 3, 'changed words are looked at');
 });

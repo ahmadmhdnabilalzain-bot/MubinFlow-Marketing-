@@ -3,6 +3,7 @@
 // and its next ask carries the judge's reason; the shots it accepted are
 // held for that next run, though the frame they open on will be new.
 // An accepted shot is not judged again while its bytes are the same.
+import { printOf } from './ask-print.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -75,9 +76,10 @@ export function refusals({ dir, id, entry }) {
     },
     passed: (video) => memo.passed.includes(sha(fs.readFileSync(video))),
     /** The no already on file for these very bytes, or undefined. */
-    verdictOf: (video) => memo.seen[sha(fs.readFileSync(video))],
-    saw(video, v) {
-      memo.seen[sha(fs.readFileSync(video))] = v;
+    verdictOf: (video, seconds) =>
+      memo.seen[printOf(fs.readFileSync(video), seconds)],
+    saw(video, seconds, v) {
+      memo.seen[printOf(fs.readFileSync(video), seconds)] = v;
       save();
     },
     /** After the look: `ok` shots {id, file}, `no` {id, scene, why}. */
