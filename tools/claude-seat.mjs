@@ -20,6 +20,8 @@ import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
+import { accepts, answered, doorIn } from "./lib/paid-answers.mjs";
+import { choiceOf } from "./lib/second-read.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
@@ -72,6 +74,9 @@ function claude(model, system, task) {
   });
 }
 
+/** Who reads an answer before it is kept (`--read`). */
+const READERS = { "second-read": choiceOf };
+
 /** The door's prefix and whether the API's cache holds it now. */
 const warmth = (k, model) => ({ prefix: k.prefix,
   warm: isWarm(k.prefix, Date.now(), model) });
@@ -79,10 +84,13 @@ const warmth = (k, model) => ({ prefix: k.prefix,
 /** One metered call through the usage gateway. No cap holds it
  * (LEDGER 4ui): its expected and actual cost are logged, and a call
  * over its expectation is flagged. */
-async function oneCall(a, { model, system, task, step }) {
+async function oneCall(a, { model, system, task, step, read }) {
   // `--answers lines`: the gate's writer returns LINE records
   const answers = a.answers;
   const alias = aliasOf(model);
+  const reading = read ?? READERS[a.read];
+  let door;
+  doorIn();
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
@@ -94,14 +102,15 @@ async function oneCall(a, { model, system, task, step }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    const j = JSON.parse(await claude(model, full,
-      withPassages(task, k)));
+    door = await asked({ model, full, sent: withPassages(task, k),
+      step: step ?? a.step, read: reading });
+    const j = door.got;
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
     return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
-      units: { tokensIn: j.usage?.input_tokens
+      units: { tokensIn: (j.usage?.input_tokens ?? 0)
         + (j.usage?.cache_creation_input_tokens ?? 0)
         + (j.usage?.cache_read_input_tokens ?? 0),
       tokensOut: j.usage?.output_tokens,
@@ -109,7 +118,19 @@ async function oneCall(a, { model, system, task, step }) {
       cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
     text: j.result, model: at };
   }));
+  // kept as proved only once its reader took it
+  if (await accepts(reading, r.text)) door.accept();
+  door.returned();
   return r;
+}
+
+/** The command's answer, from the store where this request was paid: the
+ * result as the command reports it, and `accept`, `returned`. */
+function asked({ model, full, sent, step, read }) {
+  return answered({ model, task: sent, system: full, step }, async () =>
+    JSON.parse(await claude(model, full, sent)),
+  (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))),
+  { unread: !read });
 }
 
 /** A seat's own drafting (`--work`) is a generation: it runs the
