@@ -34,3 +34,18 @@ export async function showsInternals(words, tools) {
     '../../packages/contract/src/marketing-internals.ts');
   return marketingShowsInternals(words, tools?.map((t) => t.name));
 }
+
+/** What a reader of `answer` reads: where it is data a caller parses,
+ * its strings, else the text as it stands. */
+export function clientWords(answer) {
+  const data = /[[{][\s\S]*[\]}]/.exec(answer)?.[0];
+  if (data !== answer.trim()) return answer;
+  try {
+    const strings = [];
+    JSON.parse(data, (_, v) => (typeof v === 'string'
+      ? strings.push(v) && v : v));
+    return strings.join('\n');
+  } catch {
+    return answer;
+  }
+}

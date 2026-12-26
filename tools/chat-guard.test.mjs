@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { chatSession } from './lib/gen-loop-chat.mjs';
+import { chatAsk, chatSession } from './lib/gen-loop-chat.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { withUsage } from './lib/usage.mjs';
 
@@ -65,4 +65,26 @@ test('a review call that fails files a row at once', async () => {
     review: async () => ({ costUsd: 0, text: '' }) });
   await assert.rejects(w.run());
   assert.equal(w.rows().length, 1);
+});
+
+/** The road a command takes: `chatAsk` with no option of its own. */
+async function live(answers) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-ask-'));
+  let n = 0;
+  const ask = async () => ({ costUsd: 0,
+    text: answers[Math.min(n++, answers.length - 1)] });
+  const got = await chatAsk(ask, { config: config(true),
+    services: ['support'], usage: { job: 'INT-intake-demo', dir } })(
+    { system: 'Ask the client.', task: 'hours?' });
+  return { text: got.text, asked: n, dir };
+}
+
+test('the live ask road: a leak is asked again, then held', async () => {
+  const ok = await live(['See tools/lib/chat.mjs.', 'We open at nine.']);
+  assert.equal(ok.text, 'We open at nine.');
+  assert.equal(ok.asked, 2);
+  await assert.rejects(live(['["x", "in tools/lib/chat.mjs"]']),
+    /our own workings/);
+  const data = await live(['["مرحبا", "We open at nine."]']);
+  assert.equal(data.asked, 1, 'data a caller parses is not a leak');
 });

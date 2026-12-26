@@ -117,7 +117,11 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const sent = past.read();
   stillHeld(book);
   const message = name ?? "";
-  const kept = keptFor(book, message);
+  // the very request again: its answer on file is never bought twice
+  const print = tagOf(JSON.stringify([r.first, r.system]));
+  const on = keptFor(book, message);
+  const filed = on?.raw ? on.print === print && on : on;
+  const kept = filed?.raw ? null : filed;
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
@@ -145,9 +149,15 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   first += askAll(ids, turnTexts());
   if (turnRetry()) first += `\n\n${turnRetry()}`;
   const gate = o.gate ?? ownerTerms([].concat(services));
-  const calls = kept?.calls ?? [];
-  let t = kept ? await replay(r, kept)
+  const calls = filed?.calls ?? [];
+  let t = filed ? await replay(r, filed)
     : await held(inner, r, first, cfg.models.draft, calls);
+  if (filed?.raw) Object.assign(t, { spoke: filed.spoke, prose: t.said });
+  // filed before anything else is done with it: a death buys it once
+  if (!filed && book.dir && t.said) {
+    book.draft.write({ raw: true, print, message, calls, end: t.end,
+      messages: t.messages, said: t.said, spoke: t.spoke, ctx });
+  }
   cost.micros += t.end.costMicros;
   let adj = kept ? kept.points : gate(t.said).map((f) => ({ what: f,
     where: "reply", rule: "owner-terms gate" }));

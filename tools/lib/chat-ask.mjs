@@ -21,7 +21,7 @@ import { turnMessage }
 import { carried, ownerTerms }
   from "./chat-seat.mjs";
 import { review, talkSay } from "./gen-loop-chat.mjs";
-import { rowed, showsInternals, stuck, unstuck }
+import { clientWords, rowed, showsInternals, stuck, unstuck }
   from "./chat-stuck.mjs";
 import { usageContext }
   from "./usage.mjs";
@@ -54,25 +54,31 @@ export function chatAsk(ask, o = {}) {
     const { cfg, ctx, name, book, base, pool, gate, services, cost } = k;
     const past = deliveredReply(!reviewHeld(cfg) && book.dir,
       [name, { ...a, task: base }]);
-    // stored for the client first, under the message's id, then marked
-    const send = async (text) => {
-      if (turnMessage() !== undefined) return;
-      await o.store?.(name, text);
-      await delivered(book, ctx);
+    // a desk marks sent once it has stored the reply; a direct caller's
+    // answer is the sending
+    const send = async () => {
+      if (turnMessage() === undefined) await delivered(book, ctx);
     };
     const sent = past.read();
     if (sent) {
-      await send(sent.answer.text);
+      await send();
       o.onRecord?.(sent.record);
       return { ...sent.answer, costUsd: 0 };
     }
     stillHeld(book);
     const message = name ?? tagOf(base);
-    const kept = keptFor(book, message);
+    const print = tagOf(JSON.stringify([a.system, base]));
+    const on = keptFor(book, message);
+    const filed = on?.raw ? on.print === print && on : on;
+    const kept = filed?.raw ? null : filed;
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
-    let r = kept ? { ...kept.answer, costUsd: 0 } : await ask({
+    let r = filed ? { ...filed.answer, costUsd: 0 } : await ask({
       ...own("draft"), ...a, model: cfg.models.draft, task: base });
+    // filed before anything else is done with it: a death buys it once
+    if (!filed && book.dir && r.text) {
+      book.draft.write({ raw: true, print, message, answer: r, ctx });
+    }
     let paid = r.costUsd ?? 0;
     let adj = kept ? kept.points : gate(r.text).map((f) => ({ what: f,
       where: "answer", rule: "owner-terms gate" }));
@@ -107,11 +113,14 @@ export function chatAsk(ask, o = {}) {
       if (reviewed) await replyTalk({ ...talk(), points: adj });
       else await owedTalk(talk());
     }
-    // words this chat stores for the client show none of our workings
-    if (o.store && await showsInternals(r.text)) {
+    // words for a client show none of our workings; a call that names its
+    // channel is a talk among ourselves
+    const shows = async () => !a.channel
+      && showsInternals(clientWords(r.text));
+    if (await shows()) {
       await mend([{ what: "Say it again in plain words.", where: "answer",
         rule: "our workings are never shown" }]);
-      if (await showsInternals(r.text)) {
+      if (await shows()) {
         const why = "a reply kept showing our own workings";
         stuck(book, ctx, cfg, why);
         throw new Error(why);
@@ -139,7 +148,7 @@ export function chatAsk(ask, o = {}) {
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
     unstuck(book);
     past.write({ answer: r, record });
-    await send(r.text);
+    await send();
     o.onRecord?.(record);
     return { ...r, costUsd: paid + cost.usd };
   };

@@ -187,8 +187,9 @@ export function noteStuck(t, o, why) {
   const rows = rowsOf(o);
   const now = new Date().toISOString();
   const said = `talk ${t.id} ${why}.`;
+  // the row is this talk's: it goes when the talk lets go
   const row = heldRow({ order: o.order, matter: t.id, seat: t.to,
-    why: said, at: now });
+    why: said, at: now, talk: t.id, owner: 'door' });
   if (!rows.has(row)) rows.put(row);
   rows.say(t.id, (r) => (r.why.endsWith(`${why}.`) && r.since ? {}
     : { why: said, since: now }));

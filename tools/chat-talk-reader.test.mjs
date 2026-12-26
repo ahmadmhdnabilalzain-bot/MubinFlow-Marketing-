@@ -231,26 +231,6 @@ clocked('a reply that leaves a message out is not sent', async (t) => {
   assert.deepEqual(w.sent, []);
 });
 
-test('a direct caller: stored first, then marked, a death between loses '
-  + 'nothing', async () => {
-  const w = world();
-  const stored = new Map();
-  let dies = true;
-  const run = () => withUsage({ job: JOB, dir: w.dir, message: 'm1' }, () =>
-    chatAsk(w.chat.ask, { ...w.chat, services: ['support'],
-      store: async (id, text) => {
-        if (dies) throw new Error('the process died here');
-        stored.set(id, text);
-      } })({ task: 'ASKED hours?' }));
-  await assert.rejects(run(), /the process died/);
-  assert.ok(w.talks().length && w.talks().every((x) => !x.sent),
-    'nothing stored, not marked sent');
-  dies = false;
-  await run();
-  assert.equal(stored.size, 1);
-  assert.ok(w.talks().every((x) => x.sent));
-});
-
 clocked('a switch held by a person: the row says so', async (t) => {
   const w = world();
   w.pass = false;
@@ -313,7 +293,8 @@ test('two asks at once of one message lose no talk', async () => {
   assert.equal(w.rows().length, 1);
 });
 
-/** Dies at write `n` of the run: a throw from the file system. */
+/** Dies at write `n` of the run: that write and every later one throws
+ * from the file system, until the run is over. */
 function dieAt(n) {
   let writes = 0;
   const real = {};
@@ -323,20 +304,34 @@ function dieAt(n) {
     real[name] = fs[name];
     fs[name] = (...a) => {
       writes += 1;
-      if (writes === n) throw new Error('the process died here');
+      // a dead process writes nothing more
+      if (writes >= n) throw new Error('the process died here');
       return real[name](...a);
     };
   }
-  return () => { for (const k of names) fs[k] = real[k];
-    return writes >= n; };
+  const back = () => {
+    for (const k of names) fs[k] = real[k];
+    return writes >= n;
+  };
+  back.dead = () => writes >= n;
+  return back;
 }
 
-/** The shared order file's lock, left by a process that died, goes: a
- * real next run breaks it by the dead pid, and this pid lives. */
-const unlockOrder = (w) => {
-  for (const f of fs.readdirSync(w.dir)) {
-    if (f.startsWith('order.json.lock')) {
-      fs.rmSync(path.join(w.dir, f), { recursive: true, force: true });
+const rmNow = fs.rmSync;
+
+/** The locks a dead process left go: a real next run breaks each by the
+ * dead pid, and this pid lives. */
+const unlock = (w) => {
+  for (const f of fs.readdirSync(w.dir, { recursive: true })) {
+    if (/\.lock(\.|$)|^locks$/.test(f)) {
+      rmNow(path.join(w.dir, f), { recursive: true, force: true });
+    }
+  }
+  // and the talks it leased, which this living pid would seem to hold
+  const leases = path.join(os.tmpdir(), '.talk-leases');
+  for (const f of fs.existsSync(leases) ? fs.readdirSync(leases) : []) {
+    if (f.includes(`.${process.pid}.`)) {
+      rmNow(path.join(leases, f), { force: true });
     }
   }
 };
@@ -350,13 +345,14 @@ for (const both of [false, true]) {
       const back = dieAt(n);
       w.pass = false;
       await w.send('m1', 'hours?');
-      unlockOrder(w);
+      // what ran after the death is another process: it writes again
+      if (back.dead()) back();
+      unlock(w);
       const second = both ? { messages: ['m1', 'm2'] } : {};
       await w.send('m2', 'price?', second);
       const died = back();
       // a dead process's lock is broken by the next run; this one lives
-      unlockOrder(w);
-      fs.rmSync(path.join(w.dir, 'locks'), { recursive: true, force: true });
+      unlock(w);
       // an asking cut off by the death is used: the clock asks at its next
       w.pass = true;
       const ids = both ? [['m2', 'price?']]
@@ -379,7 +375,8 @@ for (const both of [false, true]) {
       }
       assert.equal(w.calls, bought, `write ${n}: delivered, not drafted`);
       if (!died) break;
-      assert.ok(n < 90, 'the writes end');
+      // a locked write is several file writes
+      assert.ok(n < 300, 'the writes end');
     }
   });
 }

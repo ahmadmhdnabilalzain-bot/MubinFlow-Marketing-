@@ -21385,11 +21385,12 @@
   },
   {
    "id": "packages/contract/src/marketing-internals.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// Words that show our own workings are never sent to a ",
-    "client: a fenced"
+    "client: a fenced ⏎ /** A path of a file of ours, or of the ",
+    "machine: never a web address. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
