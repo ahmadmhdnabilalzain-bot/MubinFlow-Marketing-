@@ -11,6 +11,7 @@ import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { cleared } from './talk-maker.mjs';
 import { openingRow, openingRowsOff } from './opening-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -69,8 +70,10 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   const hash = crypto.createHash('sha256').update(material).digest('hex');
   const prefix = `${ctx.jobNumber}/website-build/opening/${
     hash.slice(0, 12)}`;
-  const { talks, save } = fileTalks(path.join(dirOf(ctx.file), 'docs',
-    'website-build-talks.json'));
+  const filed = path.join(dirOf(ctx.file), 'docs',
+    'website-build-talks.json');
+  const { talks, save } = fileTalks(filed);
+  atHome(talks, { file: filed, job: ctx.jobNumber });
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
   const answer = (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
     data('the question', question)}\n\n${data('the material', material)}`);

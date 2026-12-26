@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 import { talkProblems } from './lib/talks.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, jobTalks, ruled } from './lib/had-testkit.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const BAD = { caption: 'Come and see it' };
@@ -57,11 +57,12 @@ const pass = (o, held, mend) => settleWishes(BAD, { id: 'o1/wish', held,
 
 test('held, then asked again by the run after a crash', async () => {
   const o = { willing: false, asked: 0, stands: true };
-  const held = {};
+  const held = { talks: jobTalks() };
   const first = await pass(o, held, async () => BAD);
   assert.equal(first.error?.name, 'TalkHeld');
   // only what was filed comes back after the crash
   const filed = JSON.parse(JSON.stringify(held));
+  jobTalks(filed.talks);
   o.willing = true;
   o.asked = 0;
   const told = [];

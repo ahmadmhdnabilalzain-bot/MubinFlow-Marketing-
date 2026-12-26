@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { settle } from './lib/talks.mjs';
+import { jobTalks } from './lib/had-testkit.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
@@ -112,12 +113,12 @@ test('a ruling with no work is refused aloud before anyone is asked',
       return '{"stands":true,"words":"It stands."}';
     };
     for (const material of [undefined, () => '', () => undefined]) {
-      await assert.rejects(settle([], spec({ rule, material })),
+      await assert.rejects(settle(jobTalks(), spec({ rule, material })),
         /x\/1: a ruling was asked with no work/);
     }
     assert.equal(asked, 0);
     // where no work can be, the caller says why: that is what goes
-    await settle([], spec({ rule,
+    await settle(jobTalks(), spec({ rule,
       material: () => 'No draft exists: the maker never filed one.' }));
     assert.equal(asked, 1);
   });

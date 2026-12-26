@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { ruleSeats } from './rule-talks.mjs';
+import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -31,6 +32,8 @@ export async function opening(o, s) {
   // a ruling already had on a draft that is not the filed one is old news
   s.old = new Set(takeUp(o.kept, s) ? [] : s.talks
     .filter((t) => t.state === 'confirmed').map((t) => t.id));
+  // a held one files its row on the round's job, where the round looks
+  atHome(s.talks, { rows: path.join(o.rows, 'order.json'), job: o.job });
   const waited = s.talks.filter((t) => t.ruler && t.state !== 'confirmed');
   if (!waited.length) return;
   await finishTalk(o, s);
