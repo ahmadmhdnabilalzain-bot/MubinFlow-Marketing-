@@ -15698,12 +15698,12 @@
   },
   {
    "id": "org/intake/website.json",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
-    "it\", ⏎ \"Is anything not ready yet that we must not talk ",
-    "about?\","
+    "it\", ⏎ \"inHand\": \"At least one action, and a target for ",
+    "each one named\","
    ],
    "check": "code",
    "evidence": [
@@ -21388,7 +21388,7 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* logo is never read as the client's material. */ ⏎ /** ",
@@ -21403,7 +21403,7 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-lines.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** How a line closes: `fact` never by a bare yes or no, ",
@@ -29416,6 +29416,25 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/intake-chat-ac",
+    "tions.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The visitor's actions as the chat agent files them, ",
+    "never cut out of a"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-visit",
+     "or-actions.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
    "rules": 2,
    "kinds": "all",
@@ -29833,10 +29852,13 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/intake-actio",
+     "ns.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/intake-chat-",
      "found.test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/intake-chat-kit.ts"
+    ]
    ]
   },
   {
@@ -30497,21 +30519,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/pay-period.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* the payment event, never for an order that is not paid, ",
-    "with the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/period-at.ts",
    "rules": 1,
    "kinds": "all",
@@ -30563,20 +30570,6 @@
    "kinds": "all",
    "words": [
     "* (4ml). A price is never worked out from cost. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/plan.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* must name the same content if it is asked again. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34562,7 +34555,7 @@
   },
   {
    "id": "packages/pay-stripe/src/index.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// authentication page allows it) and never in an address. ",
@@ -34893,8 +34886,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/pilot/tests/page-numbers.test.ts",
-    "packages/pilot/tests/pw-early.test.ts"
+    "packages/pilot/tests/page-fields.test.ts",
+    "packages/pilot/tests/page-numbers.test.ts"
    ]
   },
   {
@@ -36290,7 +36283,7 @@
   },
   {
    "id": "packages/signup/src/callback.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* no `startedAt` (the first call threw), so it must keep ",
@@ -43729,7 +43722,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
     "packages/worker-service/tests/social-month-kit.ts"
    ]
   },

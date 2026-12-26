@@ -1,17 +1,16 @@
 // Whether a client's period is paid (LEDGER 4ez, step 11; 4nr: there
-// is no month): the plan for
-// the period is approved and its charge has succeeded, or there was
-// nothing to charge. The orchestrator and the queue ask this before
-// anything that spends; the client's preview page asks it too.
+// is no month): a paid order's, or one whose approved plan has a
+// charge that succeeded, or nothing to charge. The orchestrator and
+// the queue ask this before anything that spends; the client's preview
+// page asks it too.
 import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import {
-  MarketingCharge, MarketingPlanApproval, marketingOrderPlanKey,
+  MarketingPeriodBudget, marketingOrderPlanKey,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
  * period with no approved plan is unpaid; an unreadable fact is unpaid,
@@ -91,15 +90,15 @@ export async function marketingResumePaid(store: MarketingStore,
   return w.ok;
 }
 
-/** A verified payment of a social package order (LEDGER 4ez, 4vf): what
- * the client chose and paid is the plan they approved. Written once for
- * the payment event, never for an order that is not paid, with the
- * charge the event settled and the order's owner as the signer. The
- * run budget's gate reads it. */
-export async function marketingRecordPlanPayment(store: MarketingStore,
+/** A verified payment of a social package order (LEDGER 4ez, 4vf)
+ * makes the period's budget for that order: no person enters it and
+ * nobody approves a plan. The content budget is the sum paid; the
+ * advertising money the client stated stays. One budget for a period:
+ * the same payment again writes nothing. */
+export async function marketingRecordPaidBudget(store: MarketingStore,
   p: { client: string; order: string; event: { id: string;
     amountFils: number }; at: string }):
-  Promise<{ ok: true; id: string } | { ok: false; why: string }> {
+  Promise<{ ok: true; period: string } | { ok: false; why: string }> {
   const o = await store.get(p.client, "signup-order", p.order);
   if (!o.ok) return { ok: false, why: "no such order" };
   const pays = await store.list(p.client, "signup-payment",
@@ -107,31 +106,23 @@ export async function marketingRecordPlanPayment(store: MarketingStore,
   if (!pays.ok || pays.records.length === 0 || o.record.state !== "paid") {
     return { ok: false, why: "the order is not paid by a verified event" };
   }
-  const t = await store.list(p.client, "terms");
-  const by = t.ok ? t.records[0]?.record.by : undefined;
-  if (!by) return { ok: false, why: "the client has no owner on record" };
-  const id = marketingKeyedId("social-plan", p.client, p.order, p.event.id);
-  const had = await store.get(p.client, "plan-approval", id);
-  if (had.ok) return { ok: true, id };
+  const period = marketingOrderPlanKey(o.record);
   const aed = `${Math.floor(p.event.amountFils / 100)}.${String(
     p.event.amountFils % 100).padStart(2, "0")}`;
-  const charge = MarketingCharge.safeParse({ id, client: p.client,
-    providerRef: p.event.id, amount: aed, state: "succeeded",
-    for: { kind: "plan", planApproval: id, contentCreatingBudget: aed },
-    chargedAt: p.at });
-  const plan = MarketingPlanApproval.safeParse({ id, client: p.client,
-    period: marketingOrderPlanKey(o.record), approvedBy: by,
-    approvedAt: p.at, budgets: { contentCreating: aed,
-      boostingAndOthers: "0.00" },
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [], charge: id,
-    });
-  if (!charge.success || !plan.success) {
-    return { ok: false, why: "the approval is not whole" };
+  const had = await store.get(p.client, "period-budget", period);
+  // a store that fails is thrown, so the start is tried again
+  if (!had.ok && had.code !== "not-found") throw new Error(had.message);
+  if (had.ok && had.record.budgets.contentCreating === aed) {
+    return { ok: true, period };
   }
-  const c = await store.create(p.client, "charge", charge.data);
-  if (!c.ok && c.code !== "exists") return { ok: false, why: c.message };
-  const w = await store.create(p.client, "plan-approval", plan.data);
-  return w.ok || w.code === "exists" ? { ok: true, id }
-    : { ok: false, why: w.message };
+  const rec = MarketingPeriodBudget.safeParse({ client: p.client, period,
+    enteredAt: p.at, budgets: { contentCreating: aed, boostingAndOthers:
+      had.ok ? had.record.budgets.boostingAndOthers : "0.00" },
+    ...(had.ok && had.record.days ? { days: had.record.days } : {}) });
+  if (!rec.success) return { ok: false, why: "the budget is not whole" };
+  const w = had.ok
+    ? await store.replace(p.client, "period-budget", rec.data, had.version)
+    : await store.create(p.client, "period-budget", rec.data);
+  if (!w.ok) throw new Error(w.message);
+  return { ok: true, period };
 }

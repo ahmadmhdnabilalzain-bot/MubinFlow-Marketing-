@@ -39,8 +39,8 @@ export async function syncToday(p: Pick<MarketingPorts, "clock">):
   return r.ok ? r.date : null;
 }
 
-/** The client owner to tell: the one named, or whoever approved the
- * last plan; null when neither is known. */
+/** The client owner to tell: the one named, whoever approved the last
+ * plan, or whoever signed the terms; null when none is known. */
 export async function syncOwner(
   p: Pick<MarketingSyncPorts, "store">, client: string, named?: string,
 ): Promise<string | null> {
@@ -48,7 +48,9 @@ export async function syncOwner(
   const l = await p.store.list(client, "plan-approval");
   const last = l.ok ? l.records.map((r) => r.record)
     .sort((a, b) => a.approvedAt.localeCompare(b.approvedAt)).pop() : null;
-  return last ? last.approvedBy.userId : null;
+  if (last) return last.approvedBy.userId;
+  const t = await p.store.list(client, "terms");
+  return t.ok ? t.records[0]?.record.by.userId ?? null : null;
 }
 
 /** Tells the operator once. */

@@ -322,6 +322,7 @@ describe("a signed paid event reaches each order machine", () => {
       expect(file?.intake).toEqual({ name: "Demo Bakery",
         sector: "food-drink", feelings: "warm, friendly",
         uses: "Shop sign, boxes",
+        clientExamples: expect.stringContaining("named no example"),
         // 4zq: the client's one profile travels with the intake
         facts: ["brand: warm, friendly", "business: Demo Bakery",
           "answer: Shop sign, boxes"] });
@@ -343,10 +344,11 @@ describe("a signed paid event reaches each order machine", () => {
     const records = pgRecords(h.db, h.time.iso);
     expect(await records.get("logo-order-events", `${CLIENT}/${OID}`))
       .toEqual([{ kind: "intake" }, { kind: "brief-confirmed" },
+        { kind: "brief-approved", said: "yes", at: expect.any(String) },
         { kind: "paid", at: expect.any(String) }]);
     await m.paid(p);
     expect((await records.get<unknown[]>("logo-order-events",
-      `${CLIENT}/${OID}`))!.length).toBe(3);
+      `${CLIENT}/${OID}`))!.length).toBe(4);
     await h.close();
   }, 60_000);
 });

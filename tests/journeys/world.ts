@@ -19,7 +19,6 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
@@ -30,6 +29,9 @@ import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
 import { socialStandIns } from "./social-writer";
 import { signedPaid } from "./kit";
+import { saidYes } from "./signed-intake";
+import { signingMaker }
+  from "../../packages/worker-service/tests/ads-sign-kit";
 import { uaeDay } from "../../packages/signup/src";
 
 export const SECRET = "whsec_0001";
@@ -90,7 +92,12 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const s = await hostServices(h).signup();
   // the ads order's doors are made once for the host: the recorded
   // platform doors of a journey are joined here, before the wiring
-  if (o.ads) await adsDoorsOf(h, o.ads);
+  // the stand-in director signs what the stand-in maker makes: an
+  // unsigned ad cannot be approved by anyone
+  if (o.ads) {
+    await adsDoorsOf(h, { ...o.ads, creatives: signingMaker(
+      pgRecords(h.db, h.time.iso), o.ads.creatives!) });
+  }
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
@@ -162,24 +169,14 @@ export async function signUp(w: World, service = "website") {
 export async function openAsApp(w: World, client: string) {
   const profile = await w.h.ports.store.create(client, "profile",
     { ...marketingFixture("client-profile"), client } as never);
-  if (!profile.ok) throw new Error(profile.message);
+  if (!profile.ok && profile.code !== "exists") {
+    throw new Error(profile.message);
+  }
   const terms = await w.h.ports.store.list(client, "terms");
   if (!terms.ok) throw new Error("no terms");
   const open = await w.h.openClient(client, {
     ...terms.records[0]!.record.by, role: "client-owner" });
   if (!open.ok) throw new Error(open.message);
-}
-
-/** The client's confirmation of the read-back brief. */
-export async function confirmBrief(w: World, client: string, job: string) {
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await w.h.ports.store.create(client, "document", { client,
-    jobNumber: job, envelope: { ...base, client, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
 }
 
 /** The walk every service shares after sign-up: the brief read back and
@@ -189,11 +186,14 @@ export async function confirmBrief(w: World, client: string, job: string) {
 export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
   job: string; atTill?: () => Promise<void> }, secret = SECRET) {
-  const { client, order, job } = up;
-  const early = await w.s.flow.pay(client, order.id,
-    { success: "/ok", cancel: "/no" });
-  if (early.ok) throw new Error("payment was asked before the brief");
-  await confirmBrief(w, client, job);
+  const { client, order } = up;
+  // with no yes on the order yet, the door must be shut
+  if (!(await w.s.book.order(client, order.id))?.briefYes) {
+    const early = await w.s.flow.pay(client, order.id,
+      { success: "/ok", cancel: "/no" });
+    if (early.ok) throw new Error("payment was asked before the yes");
+  }
+  await saidYes(w, client, order);
   t.did("readback-confirm");
   await up.atTill?.();
   const asked = await w.s.flow.pay(client, order.id,
@@ -201,7 +201,7 @@ export async function payAndStart(w: World, t: {
   if (!asked.ok) throw new Error(asked.message);
   const kept = (await w.s.book.order(client, order.id))!;
   const ev = signedPaid({ session: kept.session!, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret,
+    amount: kept.grossFils, secret,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if ((await w.s.callback(ev.body, "t=1,v1=00")).ok) {
     throw new Error("a forged event was accepted");

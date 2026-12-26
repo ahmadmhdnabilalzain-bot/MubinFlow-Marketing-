@@ -11,6 +11,7 @@ import {
 import { Progress, Questions } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
+import { noticeLines } from "../../../lib/notice-lines";
 import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
@@ -76,8 +77,8 @@ export default async function Checkout({ params, searchParams }: {
       ? <Problem code="order-replaced" /> : null}
     {w.provider === "stripe" ? <p className="text-xs text-ink-3"
       data-testid="provider">{t("provider.stripe")}</p> : null}
-    {order?.notices.map((n, i) => <p key={i} role="status"
-      className="rounded-xl bg-wash px-4 py-3 text-sm">{n.text}</p>)}
+    {noticeLines(order?.notices ?? []).map((n) => <p key={n} role="status"
+      className="rounded-xl bg-wash px-4 py-3 text-sm">{n}</p>)}
     <Progress p={progress} />
     {asks.ok ? <Questions rows={asks.value.filter(
       (x) => x.for === "client").map((x) => askLabel(x))} /> : null}

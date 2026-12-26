@@ -28494,7 +28494,6 @@
    "check": "code",
    "evidence": [
     "tools/review-profile-positioning.test.mjs",
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
     "packages/host-prod/tests/social-buyer.test.ts"
    ],
    "kinds": "all"

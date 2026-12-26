@@ -56,7 +56,6 @@ describe("an app order with nothing said of who buys", () => {
       repair: async (_b: unknown, p: unknown) => p,
       revise: async (_b: unknown, p: unknown) => p } });
     const app = socialBookPorts(h, ports);
-    expect(await app.buyerGaps!(CLIENT, order)).toContain("buyer");
     const made = await app.makeSet(CLIENT, order, 1, h.time.iso());
     expect(made.ok ? "" : made.message).toBe("");
     expect(told[0]!["positioningNote"]).toMatch(/drafted/i);

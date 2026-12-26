@@ -322,8 +322,9 @@ Per part, only when switched on:
   (`packages/pay-stripe`). Do not put a body-parsing proxy in front.
 - Events to send: `checkout.session.completed`,
   `checkout.session.async_payment_succeeded`,
-  `checkout.session.async_payment_failed` and
-  `checkout.session.expired` (the four the code reads,
+  `checkout.session.async_payment_failed`,
+  `checkout.session.expired` and `payment_intent.payment_failed` (a
+  declined card; the five the code reads,
   `packages/pay-stripe/src/index.ts`). A completed session that is not
   yet paid is answered 200 and ignored until the success event.
 - Steps (owner): in the Stripe dashboard add the endpoint, copy its

@@ -281,7 +281,7 @@ export function seats(w: World, c: Ctx) {
     paidEvent: async (): Promise<PaidEvent> => {
       const k = (await w.s.book.order(c.client, c.order.id))!;
       return { client: c.client, order: c.order.id, event: {
-        id: `evt_j-${c.order.id}`, amountFils: k.grossFils - k.creditFils },
+        id: `evt_j-${c.order.id}`, amountFils: k.grossFils },
       at: w.h.time.iso() };
     },
     /** The order file in use; the flow's seats are stood in. */

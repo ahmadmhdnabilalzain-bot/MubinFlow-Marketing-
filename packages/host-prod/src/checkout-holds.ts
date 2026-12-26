@@ -115,6 +115,23 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
+/** A third card failure on one order: the Account Manager has the
+ * matter, once, however often it fails after. */
+export const cardFailedOf = (prod: ProdHost | undefined) =>
+  async (client: string, o: Order) => {
+    if (!prod) {
+      console.error("card failed thrice, no host to tell", client, o.id);
+      return;
+    }
+    const records = pgRecords(prod.db, prod.time.iso);
+    const key = `${client}/card-failed/${o.id}`;
+    if (await records.get("senior-queue", key)) return;
+    await records.put("senior-queue", key, { client,
+      order: o.id, seat: "account-manager", kind: "card-failed-thrice",
+      status: "open", at: prod.time.iso(), reasons: ["the card has "
+        + "failed three times on this order: the client may need help"] });
+  };
+
 /** The hooks. The ads form lives in the production host's database, so
  * without a host there is no ads form to ask for. */
 export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
