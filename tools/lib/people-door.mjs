@@ -18,7 +18,7 @@ import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
 import { keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
-import { NO_PIECE, pictureKey, print } from './picture-identity.mjs';
+import { pictureKey, print } from './picture-identity.mjs';
 import { takeOf } from './people-take.mjs';
 
 export { MODELS, pictureModel, renderPeople, SIZES, VIEW_SIZES, needOf }
@@ -50,7 +50,7 @@ export function facelessTask(prompt, person, model) {
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
 export function peopleShot(o, { prompt, uploads = [], character, scene,
-  piece = NO_PIECE }) {
+  piece }) {
   adultsOnly(prompt);
   const person = requirePerson(o.dir, character ?? o.character);
   const refs = [...person.refs, ...uploads.filter((u) =>
@@ -88,8 +88,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene,
 const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
 
 /** A scene with nobody: the place or product way, looked at for age. */
-export async function placeShot(o, { prompt, uploads = [],
-  piece = NO_PIECE }) {
+export async function placeShot(o, { prompt, uploads = [], piece }) {
   adultsOnly(prompt);
   const at = pictureFor('place', o.need);
   const own = { ...o, piece, model: at.model, finalSize: at.size,
@@ -182,9 +181,10 @@ async function idFor(o, cast, { character, scene, prompt }) {
     .id;
 }
 
-/** `{ make, edit, person, cast, read, rewrite }`. `d` replaces the
- * network (`media`, `run`, `http`), the seats (`ask`, `small` for the
- * age, cast and rewrite seat) and the judge. */
+/** `{ make, edit, person, cast, read, rewrite }`. Every `make` and
+ * `edit` names its `piece`: the post, film or page, and the place. `d`
+ * replaces the network (`media`, `run`, `http`), the seats (`ask`,
+ * `small` for the age, cast and rewrite seat) and the judge. */
 export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
   character, ...d }) {
   const read = d.read ?? makeReader({ job, dir, ask: d.small });

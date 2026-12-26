@@ -66,7 +66,9 @@ test('a slide with nobody takes the place way', async () => {
   const dir = tmp();
   const log = [];
   const got = await door(dir, log).edit({ prompt: 'a shop shelf',
-    ratio: '4:5', people: false, refs: [{ label: 'cover', bytes: PNG }] });
+    ratio: '4:5',
+    piece: 'p1 cover', people: false,
+    refs: [{ label: 'cover', bytes: PNG }] });
   assert.ok(got.bytes);
   assert.match(log[0].endpoint, /nano-banana-3/);
   assert.ok(!fs.existsSync(path.join(dir, 'cast')));
@@ -133,6 +135,7 @@ test('4k: a released faceless picture is written and judged as such',
       || !!more.question, change: 'x' }; } });
   await d.person(HIM);
   const ask = () => d.edit({ prompt: 'He weighs dates', ratio: '4:5',
+      piece: 'p1 cover',
     character: HIM });
   await assert.rejects(ask(), /releases\.json/);
   const [held] = openRows(path.join(dir, 'order.json'));

@@ -67,6 +67,7 @@ test('4k: a held picture leaves the same record and throws its sentence',
   async () => {
     const dir = tmp();
     const e = await door(dir).make({ prompt: 'a desk', ratio: '4:5',
+        piece: 'p1 cover',
       people: false }).catch((x) => x);
     const rows = JSON.parse(fs.readFileSync(
       path.join(dir, 'people', 'held.json'), 'utf8'));
@@ -132,6 +133,7 @@ test('4k: a scene held under a ruling says so again as a held run',
     // code passes the take and the judge says no, so the manager rules
     const empty = { look: async () => ({ ok: true, youngest: 'nobody' }) };
     const run = () => door(dir, empty).make({ prompt: 'a desk', ratio: '4:5',
+        piece: 'p1 cover',
       people: false }).catch((e) => e);
     const first = await run();
     // the filed takes are of other inputs now: nothing is replayed

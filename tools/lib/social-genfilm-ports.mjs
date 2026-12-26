@@ -233,9 +233,9 @@ export async function genFilmPorts(o) {
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
-    portrait: ({ look, shape }) => metered('social-film-speaker', () =>
-      judgedPortrait({ look, shape, brief: o.brief, job: o.job, dir: o.dir,
-        tail: ONE_FACE })),
+    portrait: ({ look, shape, piece }) => metered('social-film-speaker',
+      () => judgedPortrait({ look, shape, piece, brief: o.brief, job: o.job,
+        dir: o.dir, tail: ONE_FACE })),
     /** The voice seat casts one voice from the live list (free reads),
      * for the character in the prepared list, and says why. */
     async castVoice({ film, list }) {

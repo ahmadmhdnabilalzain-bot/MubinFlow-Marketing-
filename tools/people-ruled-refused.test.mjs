@@ -93,7 +93,7 @@ async function held(w, more) {
   const person = await w.door.person(who, 'a woman at a desk');
   w.refuse();
   const make = (ratio = '4:5') => w.door.make({ prompt: 'a desk', ratio,
-    character: person.id, ...more });
+    character: person.id, piece: 'p1 cover', ...more });
   await assert.rejects(make());
   return { make, last: w.renders.at(-1) };
 }
@@ -151,7 +151,7 @@ for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {
         const person = await w.door.person(who, 'a woman at a desk');
         w.refuse();
         const make = (ratio) => w.door.make({ prompt: 'a desk', ratio,
-          character: person.id, ...more });
+          character: person.id, piece: 'p1 cover', ...more });
         await assert.rejects(make(from));
         w.release();
         const before = w.renders.length;
@@ -202,6 +202,7 @@ for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {
     const person = await w.door.person(who, 'a woman at a desk');
     w.refuse();
     const make = () => w.door.make({ prompt: 'a desk', ratio: '4:5',
+        piece: 'p1 cover',
       character: person.id, ...more });
     const rows = () => openRows(path.join(w.dir, 'order.json'));
     await assert.rejects(make());
@@ -229,4 +230,15 @@ test('two posts with the same person and words: a release of one buys the '
   const made = w.renders.slice(before);
   assert.equal(made.length, 2, 'its own two takes, none released');
   for (const r of made) assert.deepEqual(refusedUpload(r), []);
+});
+
+test('a people picture that names no piece is refused', async () => {
+  const w = world();
+  const person = await w.door.person(who, 'a woman at a desk');
+  const before = w.renders.length;
+  for (const more of [{}, { people: false }]) {
+    await assert.rejects(w.door.make({ prompt: 'a desk', ratio: '4:5',
+      character: person.id, ...more }), /names its piece/);
+  }
+  assert.equal(w.renders.length, before, 'nothing was rendered');
 });

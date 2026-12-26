@@ -25,8 +25,6 @@ export function pictureKey({ piece, who = '', model, ratio = '', words,
 
 /** The piece of a cast member: the person is the whole order's. */
 export const ORDER_CAST = 'the cast of the order';
-/** The piece of a people picture whose caller names none. */
-export const NO_PIECE = 'no piece named';
 
 const at = (dir, name) => path.join(dir, 'people', name);
 const read = (file, empty) => (fs.existsSync(file)

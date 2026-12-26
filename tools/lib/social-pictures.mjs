@@ -195,7 +195,7 @@ async function adultPicture({ job, dir, d, bytes }) {
  * accepted and kept, then the scene from their views; shown only when
  * the judge believes it was shot, else without faces, else stand-in. */
 async function peoplePicture({ prompt, ratio, job, dir, model, character,
-  order, refs = [], scene, ...d }) {
+  order, refs = [], scene, piece, ...d }) {
   try {
     const { falDoor, needOf: use } = await import('./people-door.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
@@ -218,7 +218,7 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
       sheet: 'Their own everyday clothes, modest cut.' };
     const person = await door.person(who, scene ?? prompt);
     const t = await door.edit({ prompt, ratio, refs, scene,
-      character: person.id });
+      character: person.id, piece });
     return { ok: true, bytes: t.bytes, costUsd: t.costUsd,
       record: t.loop, faceless: t.faceless, kept: t.record,
       asset: (where) => assetRecordOf({ content: t.bytes,

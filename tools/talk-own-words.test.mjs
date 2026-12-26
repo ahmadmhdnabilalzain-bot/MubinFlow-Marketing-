@@ -129,6 +129,7 @@ async function place(people, judge,
       files: [Buffer.concat([PNG, Buffer.from([take])])] }) });
   let error = null;
   const shot = await door.edit({ prompt: 'a shop shelf', ratio: '4:5',
+      piece: 'p1 cover',
     people: false, refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
   return { talks, asked, error, dir, shot, bought: take };
