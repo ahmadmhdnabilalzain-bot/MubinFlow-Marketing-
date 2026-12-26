@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
-import { holdFor, unreadFaults } from './needed-file.mjs';
+import { atRoot, holdFor, neededFiles, unreadFaults }
+  from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { liftRead, talksIn } from './talk-gate.mjs';
@@ -20,23 +21,36 @@ const readOr = (file) => {
   }
 };
 
+/** The papers looked at again: their one row is renewed, and goes by
+ * itself once they all read. Returns where they lie. */
+function renew(orderFile, order) {
+  const filed = fs.existsSync(orderFile) ? readOr(orderFile) : undefined;
+  if (filed) holdFor(orderFile, order, unreadFaults(filed));
+  return new Set(neededFiles(filed).map(([, f]) => atRoot(f)));
+}
+
+/** Before an outcome that needs no new talk row: every row of a file that
+ * is back goes, so an ok run is not told as held. */
+export function liftRows(orderFile, order) {
+  renew(orderFile, order);
+  for (const dir of heldDirs(orderFile, order)) {
+    liftRead(dir, talkFiles(dir));
+  }
+}
+
 /** `key(file, id)` names a row's matter where talk ids repeat. Returns
  * the marker of its rows: `clock` on those whose talk is silent. */
 export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
   const at = { file: orderFile, order };
   const asleep = new Set();
-  // the papers are looked at again on every pass: their one row is
-  // renewed, and goes by itself once they all read
-  const filed = fs.existsSync(orderFile)
-    ? readOr(orderFile) : undefined;
-  if (filed) holdFor(orderFile, order, unreadFaults(filed));
+  const papers = renew(orderFile, order);
   for (const dir of heldDirs(orderFile, order)) {
     const files = talkFiles(dir);
     liftRead(dir, files);
     for (const { file, value, why } of files) {
       // a held list that cannot be read is its one reader's to set aside
       if (why !== undefined) {
-        if (path.basename(file) !== 'held.json') {
+        if (path.basename(file) !== 'held.json' && !papers.has(file)) {
           noteUnreadable(path.relative(dir, file), why, at);
         }
         continue;

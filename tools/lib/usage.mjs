@@ -21,6 +21,8 @@ import { noteLine } from "./usage-watch.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { papersUnread } from "./needed-file.mjs";
+import { orderFileInHand } from "./sector-bar-door.mjs";
 import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
   from "./claude-pair.mjs";
@@ -246,6 +248,10 @@ function folder(c) {
   const f = folderOf(c);
   if (f.why) fail(f.why);
   if (c.job.startsWith("INT-")) fs.mkdirSync(f.dir, { recursive: true });
+  // no paid make, by any door, on papers that cannot all be read
+  const unread = papersUnread(orderFileInHand()
+    ?? path.join(f.dir, "order.json"), c.job);
+  if (unread.length) fail(`job ${c.job}: ${unread.join("; ")}`);
   return f.dir;
 }
 

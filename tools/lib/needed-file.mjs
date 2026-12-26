@@ -79,3 +79,16 @@ export function holdFor(orderFile, job, faults) {
     seat: 'account-manager', why: faults.join('; ') });
   return faults;
 }
+
+/** Why the order filed at `orderFile` may not be paid for: a paper of it
+ * cannot be read, said on its one row. */
+export function papersUnread(orderFile, job) {
+  let order;
+  try {
+    order = parseJson(fs.readFileSync(orderFile, 'utf8'));
+  } catch {
+    // no order here, or one its own readers refuse
+    return [];
+  }
+  return holdFor(orderFile, job, unreadFaults(order));
+}

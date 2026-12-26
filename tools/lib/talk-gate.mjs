@@ -8,6 +8,7 @@ import { handOverProblems } from './hand-over.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldList } from './held-list.mjs';
 import { holdFor, unreadFaults } from './needed-file.mjs';
+import { liftMended } from './paid-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { talkProblems } from './talks.mjs';
 import { readOrderId } from './usage.mjs';
@@ -37,7 +38,7 @@ function tellUnread(dir, { file, why }, order) {
     if (path.basename(file) === 'held.json') heldList(file);
     else {
       fileHeldIn(dir, { order: order ?? jobOf(dir), matter: name,
-        seat: 'operations-manager', why: said });
+        seat: 'operations-manager', why: said, unread: path.resolve(file) });
     }
   } catch (e) {
     return `${said} (and no row could be filed: ${e.message})`;
@@ -58,6 +59,7 @@ export function liftRead(dir, files) {
     .map((f) => path.relative(dir, f.file)));
   const rows = files.filter((f) => /(^|\/)(held|order)\.json$/.test(f.file))
     .flatMap((f) => rowsIn(f.value));
+  liftMended(dir);
   for (const { matter, why = '' } of rows) {
     if (NAMED_FILE.test(why) && read.has(matter)) rowGoneIn(dir, matter);
   }
@@ -183,12 +185,18 @@ export function orderTalkProblems(order, root = process.env.MF_JOBS_ROOT,
     return [...own, ...unread];
   }
   const { own: dirs, unnamed } = orderFolders(root, order);
+  // the files are read first: a row operation would set a bad list aside
+  // unread by the gate
+  const files = filesOf(dirs);
   // a folder that names its order again is no longer an unnamed one
   for (const d of dirs) folderRow(d, job, null);
   const home = file ?? (dirs[0] && path.join(dirs[0], 'order.json'));
   if (home) holdFor(home, job, unread);
-  const files = filesOf(dirs);
-  return [...own, ...unread, ...problemsOf(files),
+  // a list that was set aside holds until a person has seen to it
+  const aside = files.filter((f) => path.basename(f.file) === 'held.json')
+    .flatMap((f) => rowsIn(f.value)).filter((r) => r.matter === 'held.json')
+    .map((r) => r.why);
+  return [...own, ...unread, ...aside, ...problemsOf(files),
     ...unnamedProblems(unnamed, order),
     ...goneProblems(order, files, dirs)];
 }
