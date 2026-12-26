@@ -3,7 +3,7 @@
 // the Account Manager while it is held, closed once it is not.
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
-  marketingAboutDelivery, marketingAboutDocument, marketingAboutNote,
+  marketingAboutDocument, marketingAboutMessage, marketingAboutNote,
   MARKETING_LIVE_CHAT, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
@@ -58,8 +58,7 @@ async function deliveries(ports: ServicePorts, client: string):
       || MARKETING_LIVE_CHAT.includes(m.reason)
       || have.has(`${m.id}/sent`)) continue;
     const why = await marketingTalkShut(ports.store, client,
-      marketingAboutDelivery(m.jobNumber ? { jobs: [m.jobNumber] }
-        : "order-unknown"));
+      marketingAboutMessage(m));
     if (why) held.set(m.id, why);
   }
   return held;

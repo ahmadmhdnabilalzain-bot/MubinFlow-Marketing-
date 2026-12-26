@@ -69,13 +69,11 @@ describe("the messages a talk holds, and those it does not", () => {
   it("(c) a delay notice about the very matter goes at once",
     async () => expect(await goes({ order: "o1" },
       { key: "delay/J1/s1", kind: "delay" })).toBe(true));
-  it("(d) another order's talk: it goes", async () => {
-    expect(await goes({ order: "o2" }, ready)).toBe(true);
-    expect(await goes({ order: "o2", ...other }, ready)).toBe(true);
-  });
-  it("(e) a talk that names no order holds every delivery", async () => {
-    expect(await goes(other, piece)).toBe(false);
-    expect(await goes({}, piece)).toBe(false);
-    expect(await goes({}, ready)).toBe(false);
-  });
+  it("(d) another document, another order or naming none: it goes",
+    async () => {
+      expect(await goes(other, piece)).toBe(true);
+      expect(await goes({ order: "o2" }, ready)).toBe(true);
+      expect(await goes({}, piece)).toBe(true);
+      expect(await goes({}, ready)).toBe(true);
+    });
 });

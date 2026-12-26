@@ -194,6 +194,15 @@ export const marketingAboutDocument = (d: Pick<MarketingStoredDocument,
 export const marketingAboutDelivery = (order: MarketingOrderRef):
   MarketingAbout => ({ order, piece: null, delivery: true });
 
+/** What a filed message to the client is about. */
+export const marketingAboutMessage = (m: { jobNumber?: string | undefined;
+  reason: string }): MarketingAbout => {
+  const order = m.jobNumber ? { jobs: [m.jobNumber] }
+    : MARKETING_ORDER_UNKNOWN;
+  return m.reason === "delivery" ? marketingAboutDelivery(order)
+    : { order, piece: null };
+};
+
 /** An order road's messages, by the head of their key. */
 const BY_ORDER = ["order", "ads", "ads-preview", "logo", "schedule",
   "social", "search", "comment"];
@@ -205,14 +214,14 @@ export async function marketingAboutNote(ops: Reads, client: string,
   if (m.kind === "delay") return null;
   const [head, second, version, key] = m.key.split("/");
   if (head !== "piece") {
-    return marketingAboutDelivery(BY_ORDER.includes(head!)
-      ? { orders: [second] } : MARKETING_ORDER_UNKNOWN);
+    return { piece: null, order: BY_ORDER.includes(head!)
+      ? { orders: [second] } : MARKETING_ORDER_UNKNOWN };
   }
   const l = await ops.list(client, "document", (d) =>
     d.envelope.artifact === second
     && d.envelope.version === Number(version)
     && (d.key ?? "-") === key);
   const d = l.ok ? l.records[0]?.record : undefined;
-  return { piece: [second!], delivery: true, order: d
+  return { piece: [second!], order: d
     ? marketingAboutDocument(d).order : MARKETING_ORDER_UNKNOWN };
 }
