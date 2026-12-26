@@ -135,3 +135,26 @@ test('open-talk: the release of a "which piece" row ends the hold',
     assert.deepEqual(got.w.talks().filter((t) => t.state !== 'confirmed'),
       []);
   });
+
+test('media-review: a bare pass on the returned bytes is refused', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bare-'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"J1"}');
+  const file = path.join(dir, 'a.png');
+  fs.writeFileSync(file, 'take 1');
+  const run = (text) => mediaTalk({ a: { role: 'creative-director',
+    maker: 'film-editor', job: 'J1', order, step: 'pictures',
+    piece: 'item-1', media: [file], out: path.join(dir, 'review.md') },
+  text, returned: returnedBy(text),
+  say: async (who, c) => makerWords(c.task) });
+  const rows = () => JSON.parse(fs.readFileSync(order, 'utf8')).approvals
+    ?? [];
+  await run('The sign is cut off.\nVerdict: returned');
+  const bare = await run('Looks fine.\nVerdict: pass');
+  assert.notEqual(bare.talk.state, 'confirmed', 'unchanged work passed');
+  assert.equal(rows().length, 1);
+  const said = await run('Withdrawn: the sign is whole at full size; I '
+    + 'read the thumbnail.\nVerdict: pass');
+  assert.equal(said.talk.state, 'confirmed');
+  assert.deepEqual(rows(), []);
+});

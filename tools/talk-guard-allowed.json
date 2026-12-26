@@ -65,7 +65,7 @@
     "reason": "The asker's own words on each finding, none added." },
   {
     "file": "tools/lib/make-signoff.mjs",
-    "line": "round: 1, done: true, talks: [],",
+    "line": "round: mark.version ?? 1, done: true, talks: [],",
     "reason":
       "a new record of the client's typed word; no talk is held on it" },
   {

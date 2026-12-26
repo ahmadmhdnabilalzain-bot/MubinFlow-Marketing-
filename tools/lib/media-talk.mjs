@@ -16,7 +16,26 @@ import { keepJson, LATER, readKept } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
-  + 'exactly: Verdict: pass  or  Verdict: returned\n';
+  + 'exactly: Verdict: pass  or  Verdict: returned\nTo pass the very '
+  + 'files you returned, first withdraw the finding on purpose, on its own '
+  + 'line: Withdrawn: <why it no longer stands>\n';
+
+/** True where the review takes its finding back, in words. */
+const withdrawn = (text) => /^\W*Withdrawn:\W*[\p{L}\p{N}]/imu.test(text);
+
+/** The open talk a pass may not close: it passes the very files returned
+ * and withdraws nothing, so unchanged work would pass as changed. */
+function barePass(file, talks, base, a, returned, text) {
+  const take = takeOf(a.media);
+  const before = readKept(file, []);
+  if (returned) {
+    if (!before.includes(take)) keepJson(file, [...before, take]);
+    return undefined;
+  }
+  if (!before.includes(take) || withdrawn(text)) return undefined;
+  return talks.findLast((t) => t.id.split('#')[0] === base
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+}
 
 /** True unless the answer's last verdict line says pass. */
 export const returnedBy = (text) => ([...text.matchAll(
@@ -213,6 +232,13 @@ export async function mediaTalk({ a, text, returned, say }) {
     : baseOf(talks, `${stem}:${piece}@`, a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
+  const bare = barePass(`${mark}-returned.json`, talks, base, a, returned,
+    text);
+  if (bare) {
+    fileRow(a, bare.id, `${bare.id} is held: its returned take was passed `
+      + 'with the finding not withdrawn');
+    return { talk: bare, line: talkLine(bare) };
+  }
   noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
     t.id.split('#')[0] === base)));
   const talk = await judgeTalk(talks, {
