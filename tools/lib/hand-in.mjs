@@ -14,9 +14,9 @@ const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
   : `'${String(s).replaceAll("'", "'\\''")}'`);
 
 /** The command this process was started with, to be run again. */
-export const commandNow = () => ['cd', quoted(process.cwd()), '&&',
-  ...SETTINGS.filter((k) => process.env[k])
-    .map((k) => `${k}=${quoted(process.env[k])}`),
+export const commandNow = (known = {}) => ['cd', quoted(process.cwd()), '&&',
+  ...SETTINGS.map((k) => [k, process.env[k] || known[k]])
+    .filter(([, v]) => v).map(([k, v]) => `${k}=${quoted(v)}`),
   quoted(process.execPath), ...[...process.execArgv
     .filter((a) => !a.startsWith('--test')),
   ...process.argv.slice(1)].map(quoted)].join(' ');

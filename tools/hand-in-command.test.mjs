@@ -22,9 +22,10 @@ async function world(t) {
   const [media, order, task] = ['a.png', 'order.json', 'task.md']
     .map((n) => path.join(dir, n));
   fs.writeFileSync(media, png('take one'));
-  fs.writeFileSync(order, '{"jobNumber":"J1"}');
+  fs.writeFileSync(order, JSON.stringify({
+    jobNumber: 'INT-hand-in', sector: 'software' }));
   fs.writeFileSync(task, 'Judge it.');
-  const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
+  const a = { out: path.join(dir, 'r.md'), job: 'INT-hand-in', step: 's', order,
     role: 'creative-director', maker: 'film-editor', piece: 'p1',
     media: [media] };
   const argv = ['tools/media-review.mjs', ...['role', 'maker', 'job', 'step',
@@ -77,3 +78,48 @@ for (const [name, spoil, said] of [
     if (name !== 'the unchanged file') assert.match(w.rows()[0].why, said);
   });
 }
+
+/** A stand-in for the model command, found first on the path. */
+const STAND_IN = `#!${process.execPath}
+${String.raw`let got = '';
+process.stdin.on('data', (d) => { got += d; });
+process.stdin.on('end', () => {
+  const model = process.argv[process.argv.indexOf('--model') + 1];
+  // a long system prompt is in a file the command names
+  const fs = require('node:fs');
+  const asked = got + process.argv.map((a, i) => (/-prompt-file$/
+    .test(process.argv[i - 1]) ? fs.readFileSync(a, 'utf8') : a)).join(' ');
+  const word = got.includes('\\"settled\\"')
+    ? '{"settled":true,"words":"The new take meets it."}'
+    : 'Judged.\nVerdict: pass';
+  // the sector bar: one line for every point it was asked about
+  const ids = [...new Set(asked.match(/(any|tech-ai-saas)-[0-9]+/g) ?? [])];
+  const result = ids.length ? word + '\n<bar>\n' + ids
+    .map((i) => i + ': yes - seen on the file').join('\n') + '\n</bar>' : word;
+  console.log(JSON.stringify({ type: 'result', subtype: 'success',
+    is_error: false, result, total_cost_usd: 0, modelUsage: {
+      [model]: { inputTokens: 1, outputTokens: 1 } },
+    usage: { input_tokens: 1, output_tokens: 1 } }));
+});`}
+`;
+
+test('as printed, a new take: judged once, confirmed, the row gone',
+  async (t) => {
+    const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'stand-in-'));
+    t.after(() => fs.rmSync(bin, { recursive: true, force: true }));
+    fs.writeFileSync(path.join(bin, 'claude'), STAND_IN, { mode: 0o755 });
+    process.env.MF_JOBS_ROOT = path.join(bin, 'jobs');
+    process.env.MF_SPEND_ROOT = path.join(bin, 'spend');
+    const w = await world(t);
+    fs.writeFileSync(w.media, png('take two, the named thing moved'));
+    const why = w.rows()[0].why;
+    const run = spawnSync('/usr/bin/env', ['-i',
+      `PATH=${bin}:/usr/bin:/bin`,
+      // the owner's judging hold, lifted for this stand-in run only
+      `MF_JUDGING_HOLD_FILE=${ROOT}tools/fixtures/judging-open.json`,
+      '/bin/sh', '-c',
+      why.slice(why.indexOf('Hand it in with: ') + 17)],
+    { cwd: ROOT, encoding: 'utf8', timeout: 90000 });
+    assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
+    assert.deepEqual(w.rows(), []);
+  });

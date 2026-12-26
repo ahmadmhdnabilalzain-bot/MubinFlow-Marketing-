@@ -1,8 +1,9 @@
 // The rows a media review puts on the order's file for the account manager.
 import fs from 'node:fs';
+import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { withFile } from './file-lock.mjs';
-import { byCommand, handInWhy } from './hand-in.mjs';
+import { byCommand, commandNow, handInWhy } from './hand-in.mjs';
 import { rowGone } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { ruledStop } from './judge-talk.mjs';
@@ -30,6 +31,11 @@ export function fileRow(a, matter, why, clock) {
   });
 }
 
+/** The command of this review, run again: its order is named for the
+ * model's door too. */
+const command = (a) => commandNow(a.order
+  ? { MF_ORDER_FILE: path.resolve(a.order) } : {});
+
 /** A talk that holds delivery always has its row, which names it: while
  * it is not confirmed, while no take has met the ruling (the take itself
  * is made by the step's worker), or while the ruling could not lift what
@@ -39,8 +45,8 @@ export function holdFor(a, talk, unlifted) {
     fileRow(a, talk.id, `${talk.id} is held: ${unlifted}`, false);
   } else if (owed(talk)) {
     fileRow(a, talk.id, onFile(talk)
-      ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand()}`
-      : handInWhy(talk, a.maker), true);
+      ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand(command(a))}`
+      : handInWhy(talk, a.maker, command(a)), true);
   } else if (talk && talk.state !== 'confirmed') {
     fileRow(a, talk.id, `${talk.id} holds delivery: not yet confirmed`);
   }
