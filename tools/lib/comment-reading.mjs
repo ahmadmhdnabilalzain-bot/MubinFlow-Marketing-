@@ -170,9 +170,16 @@ export async function readComment({ ask, model, comment, piece, told,
     earlierWishes: wishes.map((w) => ({ id: w.id, say: w.say })),
     openLessons: lessons.map((l) => ({ id: l.id, rule: l.rule })) };
   const named = (q) => ask({ channel: 'comment-reading', ...q });
-  const reader = async (asked) => sanitise(jsonIn((await named({ model,
-    role: READER, system: TASK, step: 'review',
-    task: `${dataOf(data)}${asked}` })).text), { wishes, lessons });
+  const reader = async (asked) => {
+    const raw = jsonIn((await named({ model, role: READER, system: TASK,
+      step: 'review', task: `${dataOf(data)}${asked}` })).text);
+    // an answer that does not say what it was asked is no reading: it is
+    // tried again, and nothing of the comment is filed as read
+    if (typeof raw?.changes_piece !== 'boolean') {
+      throw new Error('the reader gave no answer');
+    }
+    return sanitise(raw, { wishes, lessons });
+  };
   let reading = keep.reading ?? await reader('');
   await keep.hold?.(reading);
   if (!handsOn(reading)) return reading;
