@@ -7,6 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { conceptFingerprint } from '../../lib/step-loop.mjs';
 import { createRequire } from 'node:module';
 
 export const STAND_IN = { client: 'stand-in-marsa', name: 'Marsa Roasters',
@@ -69,6 +70,11 @@ export function seedOrder(out, given = {}) {
     + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
     + `Audience: ${b.audience}\n`);
   const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
+  // the one preview made of the concept picked: the build takes its print
+  const picture = w('c1-preview.txt', 'the stand-in picture of c1');
+  const preview = w('preview.json', { body: {
+    fingerprint: conceptFingerprint([CONCEPT_]), previews: [
+      { concept: 'c1', image: picture, outcome: 'passed' }] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
   // the council's record the concept stands on, then the steps already
@@ -90,7 +96,8 @@ export function seedOrder(out, given = {}) {
       signedBy: 'creative-director' },
     motion: { motion: 'live-3d' }, picks: [{ pick: 'c1' }], signed,
     records: [rec('council-record'),
-      { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
+      { ...rec('website-concept'), files: [doc] },
+      { ...rec('concept-preview'), files: [preview] },
       ...signed.slice(2).map((s) => rec(s))] };
   const file = w('order.json', order);
   makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber);
