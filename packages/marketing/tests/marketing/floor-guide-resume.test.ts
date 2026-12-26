@@ -53,8 +53,8 @@ describe("a re-run resumes the floor's talks", () => {
     await run(w.root, w.parts, { quiet: 1 }).go();
     const again = run(w.root, w.parts, { quiet: 0 });
     expect((await again.go()).status).toBe("held");
-    // one asking and its repair turn; nothing else is bought
-    expect(again.calls()).toEqual([0, 2, 0]);
+    // one asking, no repair turn; nothing else is bought
+    expect(again.calls()).toEqual([0, 1, 0]);
   });
   it("asks the silent manager again, who rules, and it closes",
     async () => {
