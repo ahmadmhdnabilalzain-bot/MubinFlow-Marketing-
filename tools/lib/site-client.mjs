@@ -69,11 +69,23 @@ function waitingDoc(file, order, artifact, mark) {
       byLanguage(artifact, JSON.parse(raw).body)) };
 }
 
+/** The version the client last approved, or nothing: it stays theirs to
+ * read while a newer one waits. */
+function approvedDoc(file, order, artifact) {
+  const last = order.records?.findLast((r) => r.kind === 'sign-off'
+    && r.artifact === artifact && r.verdict === 'approved' && r.files?.[0]);
+  if (!last) return {};
+  const raw = fs.readFileSync(waitFile(file, order, last.files[0]), 'utf8');
+  return { approved: { version: last.version ?? 1, ...contentOf(artifact,
+    byLanguage(artifact, JSON.parse(raw).body)) } };
+}
+
 function docState(file, order, step, artifact) {
   const due = step.due.find((d) => d.artifact === artifact);
   if (due) {
-    return waitingDoc(file, order, artifact,
-      order.awaiting.find((a) => a.artifact === artifact));
+    return { ...waitingDoc(file, order, artifact,
+      order.awaiting.find((a) => a.artifact === artifact)),
+    ...approvedDoc(file, order, artifact) };
   }
   if (step.approved.includes(artifact)) {
     return { artifact, state: 'approved' };

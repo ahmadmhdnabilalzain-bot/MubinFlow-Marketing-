@@ -33,4 +33,12 @@ describe("a notice lost to a death", () => {
     await tellMissed(w.e, C);
     expect(w.put).toHaveLength(1);
   });
+
+  it("is put when the same message is queued again, once", async () => {
+    const w = world();
+    await expect(queueClientMessage(w.e, mail)).rejects.toThrow("died");
+    expect(await queueClientMessage(w.e, mail)).toBe(false);
+    await queueClientMessage(w.e, mail);
+    expect(w.put).toHaveLength(1);
+  });
 });

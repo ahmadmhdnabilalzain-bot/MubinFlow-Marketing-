@@ -8,7 +8,8 @@
 // Node loads it (never bundled): the service reaches queue and database
 // folders the bundler cannot follow, and a page that imported it would
 // fail to build. The seat checks stay here, in the bundle's own host.
-import { orderWaits } from "./talk-shut";
+import { orderHeld } from "./made-work";
+import { jobTalkShut, orderWaits } from "./talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -93,7 +94,9 @@ export type Month = { pieces: PieceState[]; firstDay?: string;
   making?: Making; scripts?: SocialRecord["scripts"];
   direction?: SocialRecord["direction"];
   /** Hours a shown post waits; null: nothing without an answer. */
-  answerHours?: number | null };
+  answerHours?: number | null;
+  /** A talk holds the posts. */
+  finishing?: true };
 
 /** The month of an order of the seat's own client (4wm). */
 export async function monthOf(seat: Seat, client: string, order: string):
@@ -102,9 +105,11 @@ Promise<Result<Month>> {
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
   const r = await (await node()).recordOf(client, order);
-  if (r && await orderWaits(s.value.ports.store, client, order)) {
-    return yes({ pieces: [], ...(r.firstDay
-      ? { firstDay: r.firstDay } : {}) });
+  const talk = r !== undefined && r !== null
+    && await jobTalkShut(s.value.ports.store, client, order);
+  if (r && (talk || await orderHeld(s.value.ports.store, client, order))) {
+    return yes({ pieces: [], ...(talk ? { finishing: true as const } : {}),
+      ...(r.firstDay ? { firstDay: r.firstDay } : {}) });
   }
   return r ? yes({ pieces: r.pieces, ...(r.firstDay
     ? { firstDay: r.firstDay } : {}), ...(r.making
@@ -160,7 +165,7 @@ export async function chooseDirection(seat: Seat, client: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
-  if (await orderWaits(s.value.ports.store, client, order)) {
+  if (await jobTalkShut(s.value.ports.store, client, order)) {
     return no("finishing", FINISHING);
   }
   const card = marketingCardRefusal(text);
@@ -185,7 +190,7 @@ export async function actOn(seat: Seat, client: string, order: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   if ((a.kind === "approve" || a.kind === "script-approve")
-    && await orderWaits(s.value.ports.store, client, order)) {
+    && await jobTalkShut(s.value.ports.store, client, order)) {
     return no("finishing", FINISHING);
   }
   const p = await pieceOf(seat, client, order, piece);
@@ -222,7 +227,7 @@ export async function chooseSplit(seat: Seat, client: string,
   order: string, motion: number, cinematic: number) {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok || !FILE.test(order)
-    || await orderWaits(s.value.ports.store, client, order)) {
+    || await jobTalkShut(s.value.ports.store, client, order)) {
     return undefined;
   }
   return (await node()).chooseSplit(client, order, motion, cinematic);

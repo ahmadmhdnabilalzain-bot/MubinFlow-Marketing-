@@ -1,6 +1,7 @@
 // Website documents and the ads preview under an open talk: another
 // job's or another piece's talk holds nothing; approved work stays.
 import { describe, expect, it } from "vitest";
+import { heldDocs } from "../src/server/client-docs";
 import { adsShown, websiteDocsShut } from "../src/server/talk-shut";
 
 /** A store of one website order, its job, another job and one talk. */
@@ -48,5 +49,17 @@ describe("the ads preview", () => {
       creatives: [{ id: "a" }] } });
     expect((await adsShown(store({ order: "o-social" }), "c1", "o-web",
       view)).held).toBe(false);
+  });
+});
+
+describe("a held document", () => {
+  it("keeps the approved version readable, drops one never seen", () => {
+    const docs = heldDocs([
+      { artifact: "website-brief", state: "waiting", text: "new",
+        approved: { version: 1, text: "old" } },
+      { artifact: "website-copy", state: "waiting", text: "draft" }],
+    new Set(["website-brief", "website-copy"]));
+    expect(docs).toEqual([{ artifact: "website-brief",
+      state: "approved", newer: true, text: "old" }]);
   });
 });

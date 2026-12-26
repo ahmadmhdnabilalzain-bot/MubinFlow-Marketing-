@@ -4,6 +4,7 @@
 import { Button, Card, CardHeader, Field, Textarea } from "../app";
 import type { SiteDoc } from "../../server/client-docs";
 import { docLine, DocWords } from "./doc-words";
+import { Finishing } from "./finishing";
 import { WordGuard }
   from "./word-guard";
 
@@ -62,6 +63,7 @@ export function SiteDocument({ doc, locale, action }: { doc: SiteDoc;
     <CardHeader title={title} level={2} />
     {doc.state !== "waiting" ? <p className="app-t-body">
       <DocWords id={`state-${doc.state}`} locale={locale} /></p> : null}
+    {doc.newer ? <Finishing newer /> : null}
     {doc.text ? <div lang="en" dir="ltr"
       className="app-t-small whitespace-pre-wrap">{doc.text}</div> : null}
     {doc.pages ? <Pages pages={doc.pages} locale={locale} /> : null}

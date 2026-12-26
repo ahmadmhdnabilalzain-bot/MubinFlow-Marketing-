@@ -3,8 +3,6 @@
 // platform, date and time, and the two things the client may do. The
 // 48-hour review clock of each post started when the month was shown.
 import { Finishing } from "../../../../components/client/finishing";
-import { kit } from "../../../../server/host";
-import { orderWaits } from "../../../../server/talk-shut";
 import { getLocale } from "next-intl/server";
 import { Refusal } from "../../../../components/refusal";
 import { MonthView } from "../../../../components/client/month-view";
@@ -28,9 +26,7 @@ export default async function Month({ params, searchParams }: {
   if (!m.ok) return <Refusal code={m.code} message={m.message} />;
   const said = q["e"] || q["r"]
     ? { piece: q["piece"], node: <Notice q={q} /> } : undefined;
-  const held = await orderWaits((await kit()).ports.store, seat.client,
-    order);
-  return <>{held ? <Finishing /> : null}
+  return <>{m.value.finishing ? <Finishing /> : null}
     <MonthView order={order} month={m.value} lang={lang}
     {...(said ? { said } : {})} at={new Date().toISOString()}
     approve={approveMonthPiece} comment={commentMonthPiece}

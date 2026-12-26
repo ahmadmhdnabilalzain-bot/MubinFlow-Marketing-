@@ -3,6 +3,7 @@
   "shows the English. A line leaves when a record covers it."],
  "keys": [
   "appConcepts.finishing",
+  "appConcepts.finishingNew",
   "refusal.not-offered",
   "me.figures.compare.season.ramadan",
   "me.figures.compare.season.eid",

@@ -116,7 +116,12 @@ export async function queueClientMessage(
   e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
     ClientMessage, "queued">): Promise<boolean> {
   const key = `${m.client}/${m.key}`;
-  if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  const had = await e.records.get<ClientMessage>(COLLECTION, key);
+  if (had !== undefined) {
+    // a death between the two lost the notice: put by the same key
+    if (!had.told) await tell(e, key, had);
+    return false;
+  }
   await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
   await tell(e, key, { ...m, queued: true });

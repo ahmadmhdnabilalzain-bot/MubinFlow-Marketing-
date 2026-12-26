@@ -15,7 +15,14 @@ import type { Seat } from "./seat";
 
 export type DocState = "waiting" | "approved" | "change-asked"
   | "preparing";
-export type SiteDoc = { artifact: "website-brief"
+type Content = { text?: string; pages?: { path: string; heading: string;
+  english: string; arabic: string }[] };
+export type SiteDoc = {
+  /** The version approved before, where a newer one waits. */
+  approved?: Content & { version: number };
+  /** A newer version than the one shown is being finished. */
+  newer?: true;
+  artifact: "website-brief"
   | "arabic-brand-sheet" | "website-copy"; state: DocState;
   token?: string; text?: string;
   pages?: { path: string; heading: string; english: string;
@@ -50,6 +57,17 @@ function fileOf(client: string): string | null {
   return fs.existsSync(f) ? f : null;
 }
 
+/** What stays readable: a held document gives way to the version the
+ * client approved; one never approved waits. */
+export const heldDocs = (docs: SiteDoc[], shut: ReadonlySet<string>):
+  SiteDoc[] => docs.flatMap((d): SiteDoc[] => {
+  if (!shut.has(d.artifact)) return [d];
+  if (!d.approved) return [];
+  const { version: _v, ...content } = d.approved;
+  return [{ artifact: d.artifact, state: "approved", newer: true,
+    ...content }];
+});
+
 /** The three documents, or null when the order has none to speak of. */
 export async function siteDocsOf(seat: Seat, client: string):
 Promise<SiteDocs | null> {
@@ -71,7 +89,7 @@ Promise<SiteDocs | null> {
     open.map((d) => d.artifact));
   if (shut.size > 0) {
     return { ...v, canApprove: false, finishing: true,
-      docs: v.docs.filter((d) => !shut.has(d.artifact)) };
+      docs: heldDocs(v.docs, shut) };
   }
   const some = v.facts.length > 0
     || v.docs.some((d) => d.state === "waiting");
