@@ -11,7 +11,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import 'tsx';
 import { meteredSay } from './lib/judge-talk.mjs';
 import { ruledStop } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
+import { noNewPiece, pairTalk, stopIfRuled, versionOf }
+  from './lib/pair-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +70,13 @@ async function judgeOne(env, brand, row, a) {
   const d = { shuffle: env.shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
   compare: env.compare, judge: env.judge(answers) };
+  const waits = noNewPiece(VERDICTS, { pictures: ours,
+    version: versionOf(...ours.map((x) => x.bytes)) });
+  if (waits) {
+    console.log(`${row}: ${waits}`);
+    process.exitCode = 1;
+    return null;
+  }
   const v = await env.logoPairJudge(d, { kind: 'pack', logo: brand.id, row,
     round: a.round, rival: { id: 'horizonx', url: `https://horizonx.so/`
       + `explore/${row}` }, ours, theirs });

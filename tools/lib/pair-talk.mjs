@@ -71,6 +71,23 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
 /** The judge's own sentence on the pair, as it was filed. */
 const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
+/** Before the judge is asked or paid: why a ruled piece is not handed to
+ * them, else ''. It waits while it is the version ruled on, or empty. */
+export function noNewPiece(file, { piece, version, pictures = [] }) {
+  const rec = readKept(file, {});
+  const base = `${piece
+    ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
+  const talk = latestTalk(rec.talks ?? [], base);
+  if (!talk || talk.state !== 'confirmed' || !ruledStop(talk)
+    || talk.acted) return '';
+  if (pictures.some((p) => !p.bytes?.length)) {
+    return 'a piece handed in is empty: nothing was asked';
+  }
+  return version === rec.ruledOn?.[base]?.version
+    ? 'no new piece was handed in, the ruled one waits: nothing was asked'
+    : '';
+}
+
 /** A ruling against the piece fails the command that judged it. */
 export function stopIfRuled(talk) {
   if (ruledStop(talk) || (talk?.ruler && unsettled(talk))) {

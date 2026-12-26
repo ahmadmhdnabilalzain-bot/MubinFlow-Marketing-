@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { noNewPiece } from './lib/pair-talk.mjs';
 import { fileBeat } from './templates-beat.mjs';
 
 const RULING = 'Do not let it stand: move the named thing. THE-LAST-WORDS.';
@@ -47,4 +48,22 @@ test('a ruled template waits on one row until a new one is handed in',
       STILLS);
     process.exitCode = 0;
     assert.deepEqual(rows(), [], flat(rows()));
+  });
+
+test('a ruled piece that is unchanged or empty never reaches the judge',
+  async (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'no-new-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+    const file = path.join(dir, 'v.json');
+    for (let n = 1; n <= 4; n += 1) {
+      await fileBeat(file, round(n), say, STILLS);
+    }
+    process.exitCode = 0;
+    const of = (version, pictures) => noNewPiece(file, { version, pictures,
+      piece: 't--r' });
+    assert.match(of('v1', STILLS), /no new piece/);
+    assert.match(of('v2', [{ name: 'a.png', bytes: new Uint8Array() }]),
+      /empty/);
+    assert.equal(of('v2', STILLS), '');
   });

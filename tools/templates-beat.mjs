@@ -13,7 +13,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled, versionOf } from './lib/pair-talk.mjs';
+import { noNewPiece, pairTalk, stopIfRuled, versionOf }
+  from './lib/pair-talk.mjs';
 import { readHeld } from './lib/references.mjs';
 import { beatParse, beatTask, beatVerdict, fileVerdict, readVerdicts }
   from './lib/templates-beat.mjs';
@@ -115,6 +116,13 @@ export async function main(argv) {
       p.rival.slug}--r${a.round}`;
     fs.mkdirSync(J(dir), { recursive: true });
     const by = { ours: await shootOurs(p, dir), rival: rivalFiles(p) };
+    const waits = noNewPiece(VERDICTS, { version: by.ours.version,
+      piece: `${p.template}--${p.rival.slug}`, pictures: by.ours });
+    if (waits) {
+      console.log(`${p.template}: ${waits}`);
+      process.exitCode = 1;
+      continue;
+    }
     const order = shuffle(['ours', 'rival']);
     const blind = (L, who) => by[who].map((f, n) => ({
       name: `${L}-${n + 1}.png`, bytes: f.bytes }));
