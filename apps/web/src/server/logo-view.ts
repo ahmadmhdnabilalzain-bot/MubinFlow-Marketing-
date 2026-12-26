@@ -1,6 +1,7 @@
 // The client's logo screen (LEDGER 4rf, 4rn): only an order of the
 // signed-in client's own, which is a logo order, is ever read or acted
 // on. Refusals are the client's words, held by their code.
+import { orderHeld } from "./made-work";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import type { LogoAct } from "@payroll/marketing-worker-service";
@@ -27,15 +28,19 @@ export async function logoScreen(seat: Seat, client: string,
     ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const v = await (await node()).screenOf(client, order);
-  return v ? yes(v) : no("not-found", "there is no such logo order");
+  if (!v) return no("not-found", "there is no such logo order");
+  return yes(await orderHeld(s.value.ports.store, client, order)
+    ? { ...v, ideas: [], files: [], zip: false, picked: null,
+      canPick: false, canMore: false, canFeedback: false,
+      canChange: false, canAccept: false } : v);
 }
 
 export async function ideaPicture(seat: Seat, client: string,
   order: string, id: string) {
   const s = await own(seat, client, order,
     ["client-owner", "client-member"]);
-  return s.ok ? (await node()).pictureOfIdea(client, order, id)
-    : undefined;
+  return s.ok && !await orderHeld(s.value.ports.store, client, order)
+    ? (await node()).pictureOfIdea(client, order, id) : undefined;
 }
 
 /** The client's logo order that waits for a fact of theirs, if any. */

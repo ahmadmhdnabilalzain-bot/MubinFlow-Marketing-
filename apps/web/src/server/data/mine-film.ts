@@ -3,6 +3,7 @@
 // change in their own words. Both go through the flow's own module
 // (tools/lib/website-film-script.mjs), whose approval record is the one
 // the social films use; nothing is paid for a film before it.
+import { jobHeld } from "../made-work";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Seat } from "../seat";
@@ -38,6 +39,9 @@ export async function scriptCard(seat: Seat, client: string, job: string,
   if (!held) return yes(null);
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
+  if (await jobHeld(seat, s.value.ports.store, client, job)) {
+    return yes(null);
+  }
   return yes({ n: held.n, text: held.text, status: statusOf(held),
     canAct: (await seatFor(seat, client, ["client-owner"])).ok });
 }

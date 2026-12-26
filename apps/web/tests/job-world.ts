@@ -144,3 +144,18 @@ export async function jobWorld(o: { brief?: boolean;
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };
 }
+
+/** Puts the payment on an order, or takes it off again: made work is
+ * shown only for a paid order (LEDGER 5dw). */
+type JobKit = Awaited<ReturnType<typeof jobWorld>>["kit"];
+export async function markPaid(kit: JobKit, order: string, paid = true) {
+  const s = kit.ports.store;
+  const had = await s.get(CLIENT, "signup-order", order);
+  if (!had.ok) throw new Error(had.message);
+  const { paidAt: _was, ...rest } = had.record;
+  const r = await s.replace(CLIENT, "signup-order", { ...rest,
+    ...(paid ? { state: "paid" as const,
+      paidAt: new Date().toISOString() }
+      : { state: "awaiting-payment" as const }) }, had.version);
+  if (!r.ok) throw new Error(r.message);
+}

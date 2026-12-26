@@ -1,6 +1,8 @@
 // One tile of a watermarked preview (LEDGER 4kv). It answers only with a
 // valid signed link in the header, only to a signed-in client's person,
 // only for that client's own job, and never with the whole file.
+import { jobHeld } from "../../../../../server/made-work";
+import { kit } from "../../../../../server/host";
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyPreviewLink } from "../../../../../lib/preview-link";
 import {
@@ -26,6 +28,9 @@ export async function GET(req: NextRequest,
   if (!token) return none(401);
   if (!key || !folder || !verifyPreviewLink(key, job, token, Date.now())) {
     return none(403);
+  }
+  if (await jobHeld(seat, (await kit()).ports.store, seat.client, job)) {
+    return none(404);
   }
   const kept = await readPreview(folder, seat.client, job);
   if (!kept) return none(404);

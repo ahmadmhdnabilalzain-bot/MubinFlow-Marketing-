@@ -1,6 +1,7 @@
 // The client's message centre on the host: one thread read from the
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
+import { jobHeld } from "../made-work";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
@@ -230,6 +231,9 @@ export async function zipOf(seat: Seat, client: string, job: string,
   version: number): Promise<Result<{ name: string; bytes: Uint8Array }>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
+  if (await jobHeld(seat, s.value.ports.store, client, job)) {
+    return no("not-found", "there is no such download");
+  }
   const d = await s.value.ports.store.get(client, "job-delivery",
     `${job}/v${version}`);
   const mine = d.ok ? { name: d.record.name, ref: d.record.stored,

@@ -4,6 +4,7 @@
 // by file address as Node loads it, never bundled; this file holds the
 // seat checks and the order check. The form record holds no price: the
 // order's package names it (4vf).
+import { orderHeld } from "../made-work";
 import { closeOpenPage } from "../pay-page";
 import { loadServer } from "../load";
 import type { HostKit } from "../kit";
@@ -156,5 +157,8 @@ Promise<Result<StudyView | undefined>> {
   const r = f.socialFormRecords(o.value.kit.prod);
   const s = await loadServer<Study>(
     "../../../../packages/host-prod/src/study-record.ts");
-  return yes(r ? await s.readStudy(r, o.value.client, order) : undefined);
+  const held = await orderHeld(o.value.kit.ports.store, o.value.client,
+    order);
+  return yes(r && !held
+    ? await s.readStudy(r, o.value.client, order) : undefined);
 }

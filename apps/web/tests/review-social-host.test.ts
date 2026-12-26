@@ -11,6 +11,10 @@ const state = vi.hoisted(() => ({ prod: undefined as unknown,
 vi.mock("../src/server/host", () => ({ kit: async () => ({
   prod: state.prod,
   ports: { identity: { require: async () => ({ ok: true }) } } }) }));
+// an unpaid order's open payment page is closed before its form is kept
+vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({
+  flow: { closePage: async () => ({ ok: true }) },
+  stampPackage: async () => undefined }) }));
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ({ ok: true, value: { orders: [
     { id: "o1", service: "organic-social",

@@ -7,7 +7,8 @@ import { approvalOrder, orderOf, WORD }
   from "../../../tools/fixtures/site-approval-order.mjs";
 
 vi.mock("../src/server/host", () => ({
-  kit: async () => ({ ports: { identity: {
+  kit: async () => ({ ports: {
+    store: { list: async () => ({ ok: true, records: [] }) }, identity: {
     require: async (s: string, client: string, roles: string[]) => {
       const [of, role] = s.split(":");
       return of === client && roles.includes(role ?? "") ? { ok: true }

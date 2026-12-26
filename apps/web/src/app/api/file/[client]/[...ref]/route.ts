@@ -1,3 +1,5 @@
+import { kit } from "../../../../../server/host";
+import { fileHeld } from "../../../../../server/made-work";
 import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
 import {
@@ -26,6 +28,9 @@ export async function GET(req: Request, ctx: { params: Promise<
   // a client gets our work clean only once approved and paid (4kv); the
   // agency's own people are not a delivery
   if (seat.reader !== "operator") {
+    if (await fileHeld((await kit()).ports.store, client, key)) {
+      return new NextResponse("not found", { status: 404 });
+    }
     const type = typeOf(key);
     const copy = await copyOfRef(client, key, type);
     if (copy === null) return new NextResponse("not found",

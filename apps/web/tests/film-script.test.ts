@@ -7,14 +7,17 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { JobFilmScript } from "../src/components/client/job-film-script";
 import { approveScript, changeScript, scriptCard }
   from "../src/server/data/mine-film";
-import { CLIENT, jobWorld } from "./job-world";
+import { CLIENT, jobWorld, markPaid } from "./job-world";
 
 // 4xa: the website film's script on the job page: read, approved or
 // changed in the client's words, on the social script's own screen and
 // filed by its own record.
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
-beforeAll(async () => { w = await jobWorld(); }, 120_000);
+beforeAll(async () => {
+  w = await jobWorld();
+  await markPaid(w.kit, w.orderId);
+}, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
 const film = { size: "720p", shots: [{ scene: "a baker lifts a loaf",

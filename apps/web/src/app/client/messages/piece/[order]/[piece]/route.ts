@@ -1,3 +1,4 @@
+import { orderHeld } from "../../../../../../server/made-work";
 import { NextResponse } from "next/server";
 import { seatOfRequest } from "../../../../../../server/api-v1";
 import { fileOf } from "../../../../../../server/social-view";
@@ -20,12 +21,15 @@ export async function GET(req: Request, ctx: { params: Promise<
   if (!ID.test(order) || !ID.test(piece)) {
     return new NextResponse("not found", { status: 404 });
   }
+  const store = (await kit()).ports.store;
+  if (await orderHeld(store, seat.client, order)) {
+    return new NextResponse("not found", { status: 404 });
+  }
   const n = Number(new URL(req.url).searchParams.get("n") ?? 0);
   const r = await fileOf(seat, seat.client, order, piece,
     Number.isInteger(n) && n >= 0 && n < 20 ? n : 0);
   if (!r.ok) return new NextResponse("not found", { status: 404 });
   // marked until this post is approved and the order paid (4kv)
-  const store = (await kit()).ports.store;
   const { piecesFacts } = await releaseFacts();
   const out = await (await releaseTool()).release({ bytes: r.value.bytes,
     type: r.value.type, id: order },
