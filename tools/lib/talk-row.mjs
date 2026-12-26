@@ -36,18 +36,23 @@ export function talkRow(talk) {
 const rowsAt = (home) => (home.on ? { on: home.on,
   order: home.job ?? home.on.jobNumber ?? home.on.orderId } : jobOf(home));
 
+/** The door's own row of `talk`: a road may hold on a closed talk and say
+ * so under the same matter, and that row is the road's to lift. */
+const ours = (talk) => (r) => r.kind === 'held' && r.matter === talk.id
+  && r.why.startsWith(`Talk ${talk.id} is held: `);
+
 /** A closed talk's row goes: that one, no later talk's. */
 export function rowClosed(talk) {
   const home = homeOf(talk);
   if (!home) return false;
   if (home.on) {
     const rows = home.on.approvals;
-    const i = rows?.findIndex((r) => r.kind === 'held'
-      && r.matter === talk.id) ?? -1;
+    const i = rows?.findIndex(ours(talk)) ?? -1;
     if (i >= 0) rows.splice(i, 1);
     return i >= 0;
   }
   const at = jobOf(home);
-  changeRows(path.join(at.dir, 'order.json'), at.order, talk.id, () => null);
+  changeRows(path.join(at.dir, 'order.json'), at.order, talk.id,
+    (r) => (ours(talk)(r) ? null : r));
   return false;
 }

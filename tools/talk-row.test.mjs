@@ -104,3 +104,18 @@ for (const channel of TOOLS) {
       assert.equal(rows(dir).length, 1);
     });
 }
+
+test('a closed talk takes off its own row only, not a road\'s', async () => {
+  const dir = job();
+  const theirs = { kind: 'held', order: 'J-7', matter: 'direction/1',
+    seat: 'web-developer', to: 'account-manager',
+    why: 'Direction/1 is held: no page met the ruling.',
+    at: '2026-01-01T00:00:00.000Z' };
+  fs.writeFileSync(path.join(dir, 'order.json'),
+    JSON.stringify({ jobNumber: 'J-7', approvals: [theirs] }));
+  const { talks, save } = talksAt(path.join(dir, 'docs', 'talks.json'));
+  const done = await settle(talks, spec('direction', save,
+    async () => ({ settled: true, words: 'I can use it.' })));
+  assert.equal(done.state, 'confirmed');
+  assert.equal(rows(dir).length, 1);
+});
