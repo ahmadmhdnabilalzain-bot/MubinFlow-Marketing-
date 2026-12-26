@@ -1,5 +1,6 @@
 // A paid order's documents cite the one client-brief the client said
 // yes to: its approval proof holds the hash of the order's briefYes.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "../../contract/tests/marketing-fixture";
 import {
@@ -7,6 +8,9 @@ import {
 } from "../../marketing/src/marketing";
 import { freshHost } from "./kit";
 
+const marketingFixtureOrder = JSON.parse(readFileSync(new URL(
+  "../../contract/tests/fixtures/marketing-product/signup-order.json",
+  import.meta.url), "utf8")) as object;
 const OWN = "operator-own";
 const C = "demo-bakery", JOB = "C-0001-J001", ORDER = "order-1";
 const AT = "2026-12-06T09:00:00Z";
@@ -22,11 +26,12 @@ const brief = (hash?: string) => doc("client-brief", { builtFrom: [],
 const citing = () => ({ period: "2026-12-01-31d", ...doc("competitor-watch",
   { builtFrom: [{ artifact: "client-brief", version: 1 }] }) as object }) as
   never;
-const chat = (hash: string, order: string) => ({ client: C, order,
-  service: "website", status: "confirmed", scenario: null, turns: [],
-  floor: {}, brief: {}, briefVersion: 1, uploads: [], study: null,
-  ready: true, startedAt: AT,
-  briefYes: { order, at: AT, by: "Sam Owner", hash } }) as never;
+/** The signup order that keeps the yes (one per order, so a later
+ * order takes nothing from this one). */
+const signup = (id: string, client: string, hash?: string) => ({
+  ...marketingFixtureOrder, id, client,
+  ...(hash ? { briefYes: { at: "2026-12-06T09:00:00Z", by: "Sam",
+    hash } } : {}) }) as never;
 
 const STORES: [string, () => Promise<MarketingStore>][] = [
   ["memory", async () => marketingMemoryStore()],
@@ -53,7 +58,7 @@ async function world(make: () => Promise<MarketingStore>,
   await put("job", { client, number: JOB, n: 1, kind,
     title: "Website", openedBy: { kind: "client", id: "sam" },
     openedAt: AT, ...(order ? { order } : {}) } as never);
-  if (yes) await put("intake-chat", chat(yes, forOrder));
+  if (yes) await put("signup-order", signup(forOrder, client, yes));
   return { s, put, cite: async () =>
     said(await s.create(client, "document", as(citing(), client))) };
 }
@@ -95,6 +100,12 @@ describe.each(STORES)("the cited brief in the %s store", (_n, make) => {
   it("passes our own internal job (client operator-own)", async () => {
     const w = await world(make, undefined, undefined, ORDER, OWN);
     await w.put("document", as(brief(), OWN));
+    expect(await w.cite()).toBe("kept");
+  });
+  it("keeps the first order's yes after a second order's", async () => {
+    const w = await world(make, ORDER, HASH);
+    await w.put("signup-order", signup("order-2", C, "b".repeat(64)));
+    await w.put("document", brief(HASH));
     expect(await w.cite()).toBe("kept");
   });
 });

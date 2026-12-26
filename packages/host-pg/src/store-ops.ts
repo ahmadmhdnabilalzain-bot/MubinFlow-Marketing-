@@ -99,7 +99,7 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
     const refs = marketingBuiltFromNew(c, k.record,
       before ? asRecord(before.record) : undefined);
     if (refs.length > 0) {
-      const rows = async (coll: "document" | "intake-chat") =>
+      const rows = async (coll: "document" | "signup-order") =>
         (await db.run(S.recList, coll)).rows.map((r) => asRecord(r.record));
       const held = await rows("document");
       const named = marketingJobNamed(k.record);
@@ -107,7 +107,7 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
         : (await db.run(S.recGet, "job", named)).rows[0];
       const unheld = marketingBuiltFromRule(refs, k.record, held)
         ?? (job ? marketingBriefYesRule(refs, held,
-          asRecord(job.record) as never, await rows("intake-chat")) : null);
+          asRecord(job.record) as never, await rows("signup-order")) : null);
       if (unheld) return no("invalid-record", unheld);
     }
     // read first: the write below is pinned to the version read here

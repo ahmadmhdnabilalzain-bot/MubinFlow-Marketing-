@@ -28,7 +28,7 @@ const THEN = ": find the filed document with artifact_read and cite that "
 
 type Job = { number?: string; order?: string; kind?: string;
   client?: string } | null | undefined;
-type Chat = { briefYes?: { order: string; hash: string } };
+type Order = { id: string; briefYes?: { hash: string } };
 type Cited = { envelope?: { artifact?: string; version?: number;
   clientApproval?: { proof: string } }; jobNumber?: string };
 
@@ -42,7 +42,7 @@ const SOLD: readonly string[] = MARKETING_SIGNUP_SERVICES;
  * and is refused; our own jobs and other kinds of job ask nothing. */
 export function marketingBriefYesRule(refs: readonly Ref[],
   held: readonly unknown[], job: Job,
-  chats: readonly unknown[]): string | null {
+  orders: readonly unknown[]): string | null {
   const brief = refs.find((r) => r.artifact === "client-brief");
   if (!brief || !job) return null;
   if (job.order === undefined) {
@@ -51,8 +51,8 @@ export function marketingBriefYesRule(refs: readonly Ref[],
       job.number} is a ${job.kind} job with no order, so no yes to its `
       + `brief is on file${THEN}`;
   }
-  const yes = (chats as Chat[]).map((c) => c.briefYes)
-    .find((y) => y?.order === job.order)?.hash;
+  const yes = (orders as Order[]).find((o) => o.id === job.order)
+    ?.briefYes?.hash;
   const wrong = refs.filter((r) => r.artifact === "client-brief"
     && !(held as Cited[]).some((d) => d.envelope?.artifact === r.artifact
       && d.envelope.version === r.version && yes !== undefined

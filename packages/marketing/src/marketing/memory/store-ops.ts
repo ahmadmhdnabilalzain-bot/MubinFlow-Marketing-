@@ -120,7 +120,7 @@ export function marketingStoreOps(
       const unheld = marketingBuiltFromRule(refs, k.record, held)
         ?? (named === undefined ? null : marketingBriefYesRule(refs, held,
           d.get("job")?.get(named)?.record as never,
-          [...table(d, "intake-chat").values()].map((x) => x.record)));
+          [...table(d, "signup-order").values()].map((x) => x.record)));
       if (unheld) return no("invalid-record", unheld);
     }
     if (version === null && at) return no("exists", "the key is taken");
