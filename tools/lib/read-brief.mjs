@@ -7,6 +7,7 @@
 // Pure but for the intake file and the order's store it reads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { mustRead } from './named-intake.mjs';
 
 /** The version of the order's signed client brief (its signed intake);
  * undefined for an order with no signed intake (a stand-in brief). */
@@ -16,7 +17,10 @@ export function signedBriefVersion(order) {
     const v = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8')).version;
     return Number.isInteger(v) ? v : undefined;
-  } catch { return undefined; }
+  } catch (e) {
+    mustRead(order, e);
+    return undefined;
+  }
 }
 
 /** When the signed intake was signed (ms), or undefined. */
@@ -25,7 +29,10 @@ function intakeSignedAt(order) {
     const t = Date.parse(JSON.parse(fs.readFileSync(
       path.resolve(order.intake.file), 'utf8')).signedAt);
     return Number.isNaN(t) ? undefined : t;
-  } catch { return undefined; }
+  } catch (e) {
+    mustRead(order, e);
+    return undefined;
+  }
 }
 
 /** The lines of the order's store journal for its client (the job's

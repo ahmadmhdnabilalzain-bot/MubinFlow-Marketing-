@@ -7,6 +7,7 @@
 // forecast is made up to meet anything.
 import fs from 'node:fs';
 import path from 'node:path';
+import { mustRead } from './named-intake.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const said = (v) => typeof v === 'string' && v.trim() !== '';
@@ -16,8 +17,18 @@ const signed = (o, a) => list(o.signed).includes(a);
  * or one the client has not confirmed. */
 export function intakeFile(order) {
   const f = order.intake?.file;
-  if (!f || !fs.existsSync(path.resolve(f))) return null;
-  const i = JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
+  if (!f) return null;
+  if (!fs.existsSync(path.resolve(f))) {
+    mustRead(order, 'ENOENT');
+    return null;
+  }
+  let i;
+  try {
+    i = JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
+  } catch (e) {
+    mustRead(order, e);
+    throw e;
+  }
   const own = i.order === (order.orderId ?? order.client)
     && said(i.signedBy) && said(i.clientConfirmedAt);
   return own ? i : null;

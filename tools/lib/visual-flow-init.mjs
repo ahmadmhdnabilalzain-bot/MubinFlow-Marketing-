@@ -8,7 +8,7 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
-import { filedName, intakeProblems, intakeRecord }
+import { intakeProblems, intakeRecord, typedProblems }
   from './intake-gate.mjs';
 import { withClientRecord } from './client-memory-hooks.mjs';
 import {
@@ -80,7 +80,9 @@ export function openedOrder(opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
     job: opts.job ?? 'client' };
-  const bad = intakeProblems(intake);
+  const bad = [...typedProblems('intake', opts.intake),
+    ...typedProblems('stand-in-brief', intake.standIn)];
+  if (bad.length === 0) bad.push(...intakeProblems(intake));
   if (bad.length > 0) return { problems: bad };
   const signed = opts.intake ? read(opts.intake) : undefined;
   const lbad = languageFlagProblems(opts.languages, signed);
@@ -125,7 +127,7 @@ export function openedOrder(opts) {
     payments: [], job: opts.job ?? 'client',
     scenario: signed?.scenario ?? opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',
-    standIn: opts['stand-in'] ? { file: filedName(opts['stand-in']),
+    standIn: opts['stand-in'] ? { file: opts['stand-in'],
       by: opts['stand-in-by'] } : undefined, orderVersion: Number(
       opts['order-version'] ?? 1), businessRead: opts.read ? {
       file: opts.read, version: 1,

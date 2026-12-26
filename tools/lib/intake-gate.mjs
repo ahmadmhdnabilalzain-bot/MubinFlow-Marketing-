@@ -159,19 +159,21 @@ export function intakeProblems(opts) {
     `signed intake: ${p}`);
 }
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
+  .replace(/\/$/, '');
 
-/** The name an order files for `typed`, the same wherever a later command
- * is started: from the repository root, whole where it lies outside it or
- * directly in it. Never a bare name. */
-export function filedName(typed) {
-  const whole = path.resolve(typed);
-  const from = path.relative(ROOT, whole);
-  return from.startsWith('..') || path.dirname(from) === '.' ? whole : from;
+/** Why a typed intake name is not taken: an order files it as typed, so a
+ * relative one says one thing only, from the repository root. */
+export function typedProblems(option, typed) {
+  if (!typed || path.isAbsolute(typed)) return [];
+  if (process.cwd() === ROOT && path.dirname(typed) !== '.') return [];
+  return [`${typed} is a relative name, taken only for a folder under `
+    + `${ROOT} and typed there: run it from ${ROOT}, or give the whole `
+    + `path: --${option} ${path.resolve(typed)}`];
 }
 
 /** What the order records of its intake. */
 export function intakeRecord(opts) {
-  return opts.intake ? { kind: 'chat', file: filedName(opts.intake) }
-    : { kind: 'stand-in', file: filedName(opts.standIn) };
+  return opts.intake ? { kind: 'chat', file: opts.intake }
+    : { kind: 'stand-in', file: opts.standIn };
 }

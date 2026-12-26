@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { imageSize } from './rules-assets.mjs';
+import { mustRead } from './named-intake.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const PICTURE = /\.(png|jpe?g|webp)$/i;
@@ -16,7 +17,10 @@ export function signedIntake(order) {
   try {
     return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8'));
-  } catch { return {}; }
+  } catch (e) {
+    mustRead(order, e);
+    return {};
+  }
 }
 
 /** Why a looked-at file may not be used; [] when it may, or when

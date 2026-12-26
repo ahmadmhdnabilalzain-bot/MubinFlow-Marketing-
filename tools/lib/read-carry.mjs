@@ -5,6 +5,7 @@
 // is sent back with the answer. Pure but for the intake file it reads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { mustRead } from './named-intake.mjs';
 
 /** Answers the read must carry, with the words a read line about it
  * would use (a line that says `Not known` and uses one is a fault). */
@@ -25,7 +26,10 @@ export function answersOf(order) {
     return Object.fromEntries(Object.entries(s.floor ?? {})
       .map(([k, a]) => [k, String(a?.value ?? '').trim()])
       .filter(([, v]) => v !== ''));
-  } catch { return {}; }
+  } catch (e) {
+    mustRead(order, e);
+    return {};
+  }
 }
 
 /** One line for the agent: what the client answered, to be used. */
