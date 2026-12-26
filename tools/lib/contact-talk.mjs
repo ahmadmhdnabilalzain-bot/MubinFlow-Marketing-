@@ -67,7 +67,7 @@ const SIGN = `${CHANNEL}:sign:`;
 export function openSign(file) {
   const talk = talksIn(file).findLast((t) => t.id.startsWith(SIGN)
     && unsettled(t));
-  return talk && { question: talk.question,
+  return talk && { question: talk.question, signed: talk.signed,
     stamp: talk.id.slice(SIGN.length).replace(/#\d+$/, '') };
 }
 

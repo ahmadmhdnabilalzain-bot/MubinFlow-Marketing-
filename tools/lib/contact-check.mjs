@@ -145,9 +145,13 @@ async function signed(ctx, pages, stamp, dead) {
     return { audit: done.signed.audit, by: done.ruler ?? SIGNER,
       judged: new Set(done.signed.judged) };
   }
-  let { audit, judged } = await readBy(ctx, pages, stamp, dead);
-  // a talk once opened ends by the talk, never by a fresh yes beside it
+  // a talk once opened is taken up first and ends by the talk, never by a
+  // fresh yes beside it; the reading it is about is not bought again
   const open = openSign(ctx.file);
+  const onFile = open?.stamp === stamp ? open.signed : undefined;
+  let { audit, judged } = onFile ? { audit: onFile.audit,
+    judged: new Set(onFile.judged) }
+    : await readBy(ctx, pages, stamp, dead);
   const first = open ? { why: open.question }
     : await asked(ctx, audit, pages, dead);
   if (first.yes) return { audit, judged, by: SIGNER };
