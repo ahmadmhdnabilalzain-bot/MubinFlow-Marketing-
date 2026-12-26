@@ -11,7 +11,7 @@ const SHOWN = [/```|~~~/, /\{\s*"[^"\n]*"\s*:/, /^\s*\[\s*[{"]/];
 const SESSION = ["knowledge_search", "web_search", "web_fetch",
   "read_page", "artifact_submit", "artifact_read", "task_update",
   "mf_locale", "mf_session", "page_view", "submit_guide", "web_open",
-  "web_look", "web_find", "google_listing"];
+  "web_look", "web_find", "google_listing", "take_back"];
 
 /** Seat ids and tool names no client writes: those of more than a word. */
 const NAMES = [...SESSION, ...Object.keys(MARKETING_TOOLS),
