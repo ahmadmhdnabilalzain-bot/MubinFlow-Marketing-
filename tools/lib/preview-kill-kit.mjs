@@ -23,7 +23,15 @@ export const run = (kind, dir, story, nth = 0) => new Promise((done) => {
   p.on('close', (status) => done({ status, err }));
 });
 export const out = (dir) => JSON.parse(fs.readFileSync(`${dir}.out`, 'utf8'));
-export const count = (dir) =>
+/** What the door's provider was sent, in a `door-` story. */
+const sent = (dir) => {
+  const log = path.join(dir, 'fal.log');
+  return fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n')
+    .filter(Boolean).length : undefined;
+};
+export const count = (dir) => ({ ...counted(dir),
+  ...(sent(dir) !== undefined && { image: sent(dir) }) });
+const counted = (dir) =>
   fs.readFileSync(path.join(dir, 'calls.log'), 'utf8')
   .trim().split('\n').reduce((a, k) => ({ ...a, [k]: (a[k] ?? 0) + 1 }), {});
 export const rows = (dir) => fs.readdirSync(dir, { recursive: true })
@@ -56,6 +64,10 @@ async function killedAt(kind, story, nth, whole) {
   const at = `write ${nth}: ${JSON.stringify(calls)} against ${
     JSON.stringify(whole.calls)}; ${JSON.stringify(out(dir))}`;
   assert.ok((calls.image ?? 0) <= 2, at);
+  // through the door nothing is ever sent twice
+  if (story.startsWith('door-')) {
+    assert.ok((calls.image ?? 0) <= whole.calls.image, at);
+  }
   // settled, or held with its row: never stopped on the same failure
   assert.doesNotMatch(out(dir).reasons.join(' '),
     /is not a function|Cannot |undefined|half written/, at);
@@ -75,9 +87,10 @@ export function killTests(kind, stories) {
     test(`${kind}, ${story}: nothing bought twice, held is told`, async (t) => {
       const whole = await clean(kind, story);
       assert.ok((whole.calls.image ?? 0) <= 2, JSON.stringify(whole));
-      assert.equal(whole.outcome, story === 'pass' ? 'passed' : 'held',
+      const good = story.endsWith('pass');
+      assert.equal(whole.outcome, good ? 'passed' : 'held',
         JSON.stringify(whole));
-      assert.equal(rows(whole.dir).length, story === 'pass' ? 0 : 1,
+      assert.equal(rows(whole.dir).length, good ? 0 : 1,
         JSON.stringify([whole, rows(whole.dir)]));
       let nth = 1;
       let points = 0;

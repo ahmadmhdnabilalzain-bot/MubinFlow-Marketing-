@@ -6,6 +6,7 @@
 // no paid picture ever arrives.
 import fs from 'node:fs';
 import path from 'node:path';
+import { doorOf } from './preview-kill-door.mjs';
 import { previewCard } from '../lib/card-preview-run.mjs';
 import { standInWriter } from '../lib/card-prompt-write.mjs';
 import { FORM } from '../lib/talk-say.mjs';
@@ -21,7 +22,9 @@ const facts = { products: ['A - One'], marks: ['Live'],
   actions: ['Book a demo'], rivals: [], footer: [] };
 const good = [card.headline, card.lead, 'A - One', 'Book a demo', 'Live'];
 
-export default async function run(dir, story, called) {
+export default async function run(dir, asked, called) {
+  const real = asked.startsWith('door-') && doorOf(dir);
+  const story = asked.replace('door-', '');
   const out = path.join(dir, 'out');
   const files = path.join(dir, 'files');
   fs.mkdirSync(files, { recursive: true });
@@ -39,7 +42,8 @@ export default async function run(dir, story, called) {
   const seen = () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8')
     .split('\n').filter((l) => l === 'image').length : 0);
   const d = { model: 'm',
-    image: async () => {
+    image: async (a) => {
+      if (real) return real(a);
       called('image');
       await new Promise((r) => setTimeout(r,
         Number(process.env.SLOW_MS ?? 0)));

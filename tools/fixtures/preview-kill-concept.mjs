@@ -6,10 +6,13 @@
 // not what was asked; `no-picture`, the picture door fails after sending.
 import fs from 'node:fs';
 import path from 'node:path';
+import { doorOf } from './preview-kill-door.mjs';
 import { previewOne } from '../lib/preview-run.mjs';
 import { concept, facts, seams, verdict } from '../lib/preview-testkit.mjs';
 
-export default async function run(dir, story, called) {
+export default async function run(dir, asked, called) {
+  const real = asked.startsWith('door-') && doorOf(dir);
+  const story = asked.replace('door-', '');
   const m = await import(
     '../../packages/marketing/src/marketing/index.ts');
   const wordmark = path.join(dir, 'wordmark.png');
@@ -34,6 +37,7 @@ export default async function run(dir, story, called) {
         : s.d.ask({ task: q.task, system: q.system });
     },
     image: async (a) => {
+      if (real) return real(a);
       called('image');
       await new Promise((r) => setTimeout(r,
         Number(process.env.SLOW_MS ?? 0)));
