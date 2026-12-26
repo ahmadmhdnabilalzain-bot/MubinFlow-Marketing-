@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T03:03Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T03:41Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -13,40 +13,41 @@ NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 58d79214. Waits ONLY for:
-   the payment mend, a green check, my proof, PR 70. NOW: check.yml run
-   51886931420 on 58d79214 (all but payments): read every failure. Then ONE
-   LAST push: CI 7987327d; payment `w-step1-payment-tests`
-   (2ea827aggcuDG88VCF, K's design: a held order stays unpaid; 7f23834e + one
-   save: a held order starts nothing, its client never reads "pay", stamp()
-   hides nothing, money on an old page holds the order; needs the yes of
-   reader P 2gFGW8LK3XUjhKjAKr; `w-step1-payment` f7a9e263 is DROPPED) and CI
-   2fJsWnxv1b2qqWE2mW's one-at-a-time browser group 0202d961 once proven.
-   Support answers (H) went to step 2. Known talk faults: step 2, named in the
-   proof. Two files in jobs/internal/guide-gaps: I delete them at my join
-   (owner's yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` f8104bc0. To join in this
-   order: L 2cfnmfnfSwqDsyZ7KA 14630896; Q 2fvRRW9QgeY1ubgwwe a4bee849 +
-   019668a7; web 2cfYPrHtCimGnQSWG1 `w-talks-copy` 6db80d1e; D
-   2ecpFHfEvD3gRVAPpR d98049f5; `w-talks-word` 3e139762 (2ghZ3bdpHXz6ykAPau);
-   J 2h9orvwKfzN3Su1HbN `w-step1-ruled` 2a6d2961; app clock p2
-   2fb6Lf7Am818gLYsdC b6f56599, 2fnRiF7RtmfAjEJtiw 890ec9f2; engine H
-   2eNy3j6D6s93EfmEuV 2670741c (support record, build hash owed). Judges:
-   2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw `w-tiers-out` 935fb4ba (plan approval out);
-   payment 2eRR9MBAvVreW15gMw 8d33bc9c (13 journeys red, 13x5 table); connect
-   gates 2gAiQEg8oUhH1EZipz 05910a45; signing N 2dfyTdusDqehizQ4Sg cf052fb9; C
-   2fg5y8GQYiGh914xG7 `w-answers-reach-3` 4b571f40; agent lines
-   2g3XogYceJ7Gevey7p b804a83d (I read 37baf3c9 before merge 3); browser
-   2cubj9sbXTYXePY6LW 9ad2b1e9; pool cut 0f71d648 done, its maker
-   2gWqNddtE8CPqP3A4U `w-paid-budget` b9ad9a8a (NO, remade: budget = client's
-   agreed ad money); join helper 2hLXYKhrvyYV7NYHEW 7c35b5a7;
-   `w-client-references`, no limits 820ca445, H bb695614, `w-job-dir`, chat
-   join 862ea6bf, K `w-talks-k` 41f764b9; `w-old-ways` joins last; file map
-   93c360af (9,249 files, 551 MB) made anew at the end.
+   the payment mend, a green check, my proof, PR 70. Run 51886931420: 39 of 47
+   green, 6 red all explained, tools-tests 3 (stuck in checkout) and 5 open.
+   LAST push, a CLOSED list: 7987327d, c5a9c667, f5c4a775, 0202d961 +
+   eecb7b89, comment signup.test.ts:129, arabic-retire.mjs:26, payments
+   7f23834e + K 2e6PQSRBPrWR6T2pZc `w-talks-k` 61c3acbb, 761c9977, 7832f116
+   (picked, never merged). K owes: home and invoice words of a held order;
+   only the CURRENT page opens an order; side door; form save; invoice number;
+   7 host reds. Reader P 2gFGW8LK3XUjhKjAKr says yes first; keeper
+   2ehDAU9eN2GumQaRnf lists the new sentences; CI 2fJsWnxv1b2qqWE2mW runs leg
+   3. Known talk faults: step 2, named in the proof. Two files in
+   jobs/internal/guide-gaps: I delete them at my join (owner's yes).
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` f8104bc0, joining Q
+   2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1 `w-talks-copy`
+   0a6856c2, D 2ecpFHfEvD3gRVAPpR 02764400, `w-talks-word` d19d8fa2
+   (2ghZ3bdpHXz6ykAPau), L 2cfnmfnfSwqDsyZ7KA 14630896, J 2h9orvwKfzN3Su1HbN
+   `w-talks-release` a0b6d342, judge probe b551f496. App: 2fnRiF7RtmfAjEJtiw
+   `w-app-clock-b` 83ad290f joins p2 2fb6Lf7Am818gLYsdC 899358df and engine H
+   2eNy3j6D6s93EfmEuV 6fcb5f7f (build review refused). Judges:
+   2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Then check.yml
+   on it.
+MERGE 3. Joined version: `w-old-pool-join` 7c35b5a7 (2hLXYKhrvyYV7NYHEW) takes
+   list 2ezDMnL8xJ6wTHvFRw `w-tiers-out` bac380fc (month fault open), gates
+   2gAiQEg8oUhH1EZipz 05910a45, signing 2dfyTdusDqehizQ4Sg b4c0cab7. Payment
+   2eRR9MBAvVreW15gMw aa6ad1b4 (13 journeys red, 13x5 table); C
+   2fg5y8GQYiGh914xG7 `w-answers-reach-3` 4b571f40 (client logo to posts);
+   agent lines 2g3XogYceJ7Gevey7p b804a83d (I read 37baf3c9 before merge 3);
+   browser 2cubj9sbXTYXePY6LW 97baded8; 2gWqNddtE8CPqP3A4U `w-paid-budget`
+   92d0e1aa (refused, 3 faults); `w-client-references`, no limits 820ca445, H
+   bb695614, `w-job-dir`, chat join 862ea6bf, one door for made files (K);
+   `w-old-ways` joins last; file map 69e57f3c (9,249 files, 551 MB) made anew
+   at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
-   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order`, `-b` N;
+   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 7315ebe6;
    `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
    study. His website order, old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
@@ -145,7 +146,6 @@ TO ASK HIM with prices: a post after its free round; working days.
 - Never join `claude/w-measured-costs`.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
-
 "confirm once all fixes that came from audit report are done, tested,
 green and merged". Tell him only when every line is on `main`:
 
@@ -226,7 +226,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5dz. A push of notes alone: [skip ci].
+- next ledger number: 5ec. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
