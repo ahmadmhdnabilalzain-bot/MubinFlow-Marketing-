@@ -8,6 +8,7 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { SAME, step } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
+import { writerSays, writerStep } from './writer.mjs';
 
 const AT = 'assessment-website@1';
 const DOUBT = JSON.stringify({ [AT]: { words: 'It names no menu.',
@@ -18,6 +19,10 @@ const store = { list: async () => ({ ok: true, records: [{ record: {
 
 export default async function probe() {
   const seat = counted(async (s) => {
+    if (s.step.startsWith('ruled-')) return writerSays();
+    if (s.step === 'used-check') {
+      return '{"settled":true,"words":"The menu is named now."}';
+    }
     if (s.step === 'used-website-brief') return DOUBT;
     if (s.step === 'used-answer') {
       return '{"wrong":false,"words":"The menu is on the page."}';
@@ -28,13 +33,17 @@ export default async function probe() {
     return s.step === 'used-rule' ? ruled('Name the menu.')
       : had('I have the ruling.');
   });
-  const ctx = { order: { talks: onDisk([]) }, save: () => {}, seat,
-    cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-')) };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-'));
+  const order = { jobNumber: 'J1', talks: onDisk([]) };
+  const save = () => fs.writeFileSync(path.join(dir, 'order.json'),
+    JSON.stringify(order));
+  const ctx = { order, save, seat, cacheDir: dir };
   const ask = `add to \`used\` your own sentence for ${AT}: `
     + 'what you took from it';
   await step(() => usedRows(ctx, { client: 'c1', store }, 'website-brief',
     'account-manager', [ask],
     { envelope: { builtFrom: [] }, body: { aim: 'show the menu first' } }),
   (got) => got?.hold, SAME).catch((e) => e);
+  await writerStep(ctx, 'assessment-website');
   return { third: ctx.order.talks[0] };
 }

@@ -18,7 +18,7 @@ import { printOf, versionOf } from './talk-piece.mjs';
 import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, whole }
+import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -257,8 +257,8 @@ function refusal(t, ask) {
 const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
 
 /** The talks on this piece not yet confirmed. */
-const openOn = (t) => load(t.seat.file).filter((x) => x.state
-  !== 'confirmed' && x.id.includes(`#${nameOf(t)}-`));
+const openOn = (t) => load(t.seat.file).filter((x) => unsettled(x)
+  && x.id.includes(`#${nameOf(t)}-`));
 
 /** Talks on this piece that a run left open are taken up before anything
  * else. A later run with other work is a new version of the piece: the old

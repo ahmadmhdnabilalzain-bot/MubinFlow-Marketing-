@@ -1,5 +1,6 @@
 // A picture talk ruled and not yet confirmed by both neither signs the step
 // nor remakes it, whatever the next review says.
+import { FOUND } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -33,7 +34,7 @@ function world(t, verdict) {
   const w = { file, made, signed: [], makes: 0 };
   const answer = (task) => {
     if (/^Version: \w+$/m.test(task)) {
-      return `VERDICT: ${verdict}\n- The light is flat.\n${
+      return `VERDICT: ${verdict}\n- The light is flat.\n${FOUND}\n${
         /^Version: \w+$/m.exec(task)[0]}`;
     }
     if (task.includes('"confirmed"')) {

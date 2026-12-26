@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf } from './model-door.mjs';
 import { contextParts } from './order-context.mjs';
-import { deciding, modelNow, workDecided } from './ruling-model.mjs';
+import { deciding, modelNow, questionDecided, workDecided }
+  from './ruling-model.mjs';
+import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
 const briefSaid = (job, dir) => {
@@ -28,34 +30,6 @@ function wordsSaid(dir) {
     + 'the order records no conversation and no later change.';
 }
 
-const SHOWN = /\.(png|jpe?g|webp|gif|mp4|mov|webm)$/i;
-const READ = /\.(json|md|txt|html|svg|m?js|css|csv)$/i;
-
-/** The work a ruling is on: its words, and its files by name. A picture
- * or film is attached; any other file is read in whole. */
-function workOf(work) {
-  if (work === undefined || work === null) return { said: [], files: [] };
-  const { text, files = [] } = typeof work === 'object' && work.files
-    ? work : { text: work };
-  const said = ['--- the work as it stands ---',
-    typeof text === 'string' ? text : JSON.stringify(text ?? '')];
-  const shown = [];
-  for (const f of files) {
-    const at = typeof f === 'string' ? f : f.name;
-    const bytes = () => f.bytes ?? fs.readFileSync(f);
-    // another kind (a sound, a binary) is named, never read in as words
-    if (!SHOWN.test(at) && !READ.test(at)) {
-      said.push(`${at}: not attached`);
-      continue;
-    }
-    if (SHOWN.test(at)) shown.push({ name: path.basename(at),
-      bytes: bytes() });
-    said.push(SHOWN.test(at) ? `attached: ${at}`
-      : `${at}:\n${bytes().toString()}`);
-  }
-  return { said, files: shown };
-}
-
 /** The brief and the words of the order `at` = { job, root } works on. */
 export function rulingCase(at = usageContext()) {
   const dir = at.job && at.root ? jobDir(at.root, at.job) : null;
@@ -70,7 +44,12 @@ export function rulingCase(at = usageContext()) {
  * the model door, and for a seat that has a door of its own. */
 export function ruledTask(task, at) {
   if (!deciding()) return task;
-  return [task, ...workOf(workDecided()).said, rulingCase(at)].join('\n\n');
+  // last, so it is what the manager answers: the one place every road's
+  // prompt gets it
+  const put = questionDecided();
+  return [task, ...workOf(workDecided()).said, rulingCase(at),
+    ...(put ? ['--- the question now put to you ---', put] : [])]
+    .join('\n\n');
 }
 
 /** The call `o` as it goes out: a manager's decision goes on the ruling

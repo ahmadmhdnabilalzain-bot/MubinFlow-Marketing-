@@ -44,7 +44,7 @@ import { cardConcept, pickedCard, sealCardLines }
 import { keepReviews, reviewBlock, reviewsOf, spendLift }
   from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
-import { currentOf, runOne } from './visual-flow-make.mjs';
+import { currentOf, ruledShared, runOne } from './visual-flow-make.mjs';
 import { logRuns, supersede } from './visual-flow-filing.mjs';
 import { recordProblems } from './visual-flow-records.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -370,7 +370,9 @@ async function loop(w, order, life, base, deps, c) {
     return r;
   };
   const remake = async (ruling) => {
-    const r = await made(revision(start, c, [ruling]));
+    const next = revision(start, c, [ruling]);
+    const r = await made({ ...next,
+      shared: ruledShared(next.shared, ruling) });
     if (!r.ok) throw new Error(`${r.role}: ${r.why}`);
   };
   let ruled;

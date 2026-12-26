@@ -21,6 +21,10 @@ const RULING = 'Rule on this talk: the writer and the second reader of a '
 const pointsOf = (c) => ({ lost: c.lost ?? [], wrong: c.wrong ?? [] });
 const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 
+/** The sheet as a reader has it: one line a fact, each whole. */
+const linesOf = (sheet) => sheet.map((x) => (typeof x === 'string' ? x
+  : JSON.stringify(x))).join('\n');
+
 /** `io`: { check(sheet) -> the reader's answer and its own `said`,
  * mend(sheet, asked) ->
  * the writer's lines, keep(raw) -> the facts code keeps, ask }. `held`:
@@ -45,7 +49,7 @@ export async function sheetTalk(held, id, name, io) {
     opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
-    say, rule, save: held.save, material: () => held.sheet.join('\n'),
+    say, rule, save: held.save, material: () => linesOf(held.sheet),
     // held.ruledOn: the sheet each ruling was made on, kept with the talk
     act: ruledWork({ before: () => held.ruledOn?.[id] ?? held.sheet,
       now: () => held.sheet, make: async (order) => {

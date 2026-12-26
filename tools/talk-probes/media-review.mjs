@@ -3,6 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
@@ -10,10 +11,15 @@ import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
-async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
+async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
+  take = 'a take') {
+  const order = path.join(dir, 'order.json');
+  if (!fs.existsSync(order)) fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
-    step: 'pictures', piece: 'item-1',
-    media: ['a.png'], out: path.join(dir, 'review.md') };
+    order,
+    step: 'pictures', piece: 'item-1', media: [path.join(dir, 'a.png')],
+    out: path.join(dir, 'review.md') };
+  fs.writeFileSync(a.media[0], take);
   let got;
   for (const v of verdicts) {
     // the same bytes pass after a return only by a declared withdrawal
@@ -41,8 +47,14 @@ export default async function probe() {
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
-      return run(['returned'], t, kept);
+      // `fresh`: the maker's new take is handed in by the same command
+      return process.env.TALK_PLANT === 'fresh'
+        ? run(['returned'], t, kept, 'another take')
+        : run(['returned'], t, kept);
     });
   assert.match(never.gate.join(), /ruling of talk .* stops/);
-  return { block: open.gate, confirmed: good.talk, third: never.talk };
+  // the talk as the last command left it
+  const filed = JSON.parse(fs.readFileSync(path.join(kept,
+    'J1-pictures.talks.json'), 'utf8'));
+  return { block: open.gate, confirmed: good.talk, third: filed[0] };
 }

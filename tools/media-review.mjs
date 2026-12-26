@@ -26,13 +26,15 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { findingsOf } from './lib/may-lift.mjs';
+import { worded } from './lib/talks.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
+import { mediaTalk, noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
@@ -219,6 +221,41 @@ export function wrapLong(text) {
   }).join("\n");
 }
 
+/** Where the record of the review at `out` lies, beside it. */
+export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
+
+/** The record of the review at `out`, or undefined where there is none. */
+export const readRecord = (out) => (fs.existsSync(recordPath(out))
+  ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
+
+// what `findingsOf` gives where a review declares none
+const UNDECLARED = findingsOf('')[0].finding;
+
+/** The findings the reviewer itself declared, each with words. */
+export const declared = (findings) => (findings ?? []).filter((f) =>
+  worded(f?.finding) && f.finding !== UNDECLARED);
+
+/** A filed review's text without the footer the code writes. */
+export const bodyOf = (text) => String(text).split('\n\n---\n\n')[0];
+
+/** Writes the record beside the review at `out`. */
+export const writeRecord = (out, record) => fs.writeFileSync(recordPath(out),
+  `${JSON.stringify(record, null, 2)}\n`);
+
+/** Writes the review at `out` and, beside it, its raw answer whole and
+ * what it declares, as data: never read back out of the wrapped text.
+ * `tail` follows the
+ * review; gives back the review's text. */
+export function writeReview(out, r, model, usd, sent = [], tail = '') {
+  const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
+    ?.toLowerCase() ?? null, answer: r.text,
+    findings: findingsOf(r.text) };
+  writeRecord(out, record);
+  const text = reviewFile(r, model, usd, sent) + tail;
+  fs.writeFileSync(out, text);
+  return text;
+}
+
 export function reviewFile(r, model, usd, sent = []) {
   const files = sent.length
     ? `Files sent (${sent.length}):\n${sent.map((f) => `- ${f}`)
@@ -228,6 +265,11 @@ export function reviewFile(r, model, usd, sent = []) {
     + `Tokens: ${r.inputTokens} in, ${r.outputTokens} out, `
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
+
+/** The model of a review file: the footer's line is the last, the body
+ * may say "Model:" itself. */
+export const modelOf = (text) => [...String(text)
+  .matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1];
 
 const JUDGED = ["creative-director"];
 
@@ -242,15 +284,18 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  // the footer's line is the last: the body may say "Model:" itself
-  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
+  const by = modelOf(text) ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
   if (!holds || !/^Cost: USD /m.test(text)) {
     return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
   }
-  const open = reviewTalkFault(text);
+  let record;
+  try { record = JSON.parse(read(recordPath(rec.reviewFile))); } catch {
+    record = undefined;
+  }
+  const open = reviewTalkFault(text, record);
   return open ? [`${at}: ${open}`] : [];
 }
 
@@ -271,6 +316,11 @@ export async function main() {
     throw new Error(`run it with node --import tsx: ${e.message}`);
   });
   const a = parseArgs(process.argv.slice(2));
+  const waits = noNewTake(a);
+  if (waits) {
+    console.error(`RETURNED: ${waits}; nothing was asked`);
+    process.exit(3);
+  }
   const bar = checkPremium(a.kit, a.refs);
   await ensureReferences({ pack: [a.role],
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
@@ -307,14 +357,14 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
+  const { talk, line, unlifted } = await mediaTalk({ a, text: r.text, returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: orderAsk(claudeAsk, a.order) }) });
-  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
-    + wrapLong(tail) + line);
+  writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
-  if (talk.state !== "confirmed" || line.includes(" stopped")) {
+  if (unlifted) console.log(unlifted);
+  if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
     console.error(pv?.returned
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");

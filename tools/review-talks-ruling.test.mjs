@@ -44,7 +44,8 @@ test('a changed take meets the ruling once the asker says so', async () => {
     return had('I have it.');
   };
   const run = () => mediaTalk({ a, returned: true, say,
-    text: 'Judged.\nVerdict: returned' });
+    text: 'Judged.\nFindings: {"findings":[{"finding":"Tight.",'
+      + '"kind":"crop"}]}\nVerdict: returned' });
   let got;
   for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
     got = await run();

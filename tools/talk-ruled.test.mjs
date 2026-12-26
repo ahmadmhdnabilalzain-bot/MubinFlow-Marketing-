@@ -10,9 +10,9 @@ import { planted as run, ROOT, rows } from './lib/talk-rows.mjs';
 import { ruledSites } from './lib/talk-ruled-sites.mjs';
 import { waitFaults } from './lib/talk-waits.mjs';
 
-async function all(mode) {
+async function all(mode, ids = rows()) {
   const out = [];
-  const queue = rows();
+  const queue = [...ids];
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) out.push(await run(queue.shift(), mode));
   }));
@@ -48,7 +48,14 @@ test('every ruled channel shows its maker the ruling', async () => {
 
 test('no ruling asks a change that nothing starts', async () => {
   const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  assert.deepEqual(waitFaults(await changed, JSON.parse(read(
+  // a road that waits is run again with a maker that gives new work
+  const first = await changed;
+  const fresh = await all('fresh', first.filter((r) => r.ruled
+    && !r.talk?.acted).map((r) => r.id));
+  const started = new Map(fresh.filter((r) => r.talk?.acted)
+    .map((r) => [r.id, r]));
+  const got = first.map((r) => started.get(r.id) ?? r);
+  assert.deepEqual(waitFaults(got, JSON.parse(read(
     'tools/talk-waits.json')), read), []);
 });
 

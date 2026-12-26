@@ -73,7 +73,7 @@ async function judgeOne(env, brand, row, a) {
     round: a.round, rival: { id: 'horizonx', url: `https://horizonx.so/`
       + `explore/${row}` }, ours, theirs });
   const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
-    maker: 'logo-designer',
+    job: JOB, maker: 'logo-designer', pictures: ours,
     say: meteredSay({ job: JOB, step: 'pack-beat',
       service: 'logo-and-identity' }) }));
   console.log(`${row} <- ${brand.id} (${brand.kind}) r${a.round}: `

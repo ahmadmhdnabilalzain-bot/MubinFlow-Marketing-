@@ -1,6 +1,7 @@
 // The spend rule of a refused picture: one new picture and never a third;
 // nothing is delivered without the picture; the manager's yes counts only
 // where the director's no was a matter of taste (the real judge step).
+import { FOUND } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,10 +36,12 @@ function world(t, seat) {
   delete process.env.MF_JUDGED_RUNS_FILE;
   const w = { file, makes: 0 };
   const answer = (task) => {
-    const version = /^Version: \w+$/m.exec(task)?.[0];
+    // the judging task itself: a talk's task may quote the review whole
+    const version = task.startsWith('Judge ')
+      ? /^Version: \w+$/m.exec(task)[0] : undefined;
     if (version) {
       return `VERDICT: ${seat.verdict()}\n- The light is flat.\n{"taste":${
-        seat.taste}}\n${version}`;
+        seat.taste}}\n${FOUND}\n${version}`;
     }
     if (task.includes('"confirmed"')) {
       return '{"confirmed":true,"words":"I have it."}';

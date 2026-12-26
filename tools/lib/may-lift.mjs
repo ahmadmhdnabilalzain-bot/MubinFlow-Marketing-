@@ -1,6 +1,6 @@
-// What a manager's "stands" may lift of a review: findings of a taste kind,
-// so named by the reviewer alone, with no word of a hard matter. Everything
-// else is hard, an odd shape and a review that lists nothing among it.
+// What a manager's "stands" may lift of a review: for now nothing. A kind of
+// taste named by the reviewer alone, with a word net under it, let hard
+// findings through; it takes a second seat that agrees, which is not built.
 import { hardSaid, HARD_WORDS } from './hard-words.mjs';
 import { objectOf, saidWords } from './strict-answer.mjs';
 
@@ -10,14 +10,14 @@ export const TASTE_KINDS = Object.freeze(['composition', 'light', 'colour',
 export const HARD_KINDS = Object.freeze(Object.keys(HARD_WORDS));
 
 /** What a reviewer's task says of its findings. */
-export const FINDINGS_NOTE = 'When you return it, list what you found in one '
-  + 'line before the verdict line, exactly: Findings: {"findings": '
+export const FINDINGS_NOTE = 'When you return it, list every finding on a '
+  + 'line of its own before the verdict line, exactly: Findings: {"findings": '
   + '[{"finding": "…", "kind": "…"}]}, one reason a finding, and nothing '
-  + 'after it on that line. kind is one of: '
+  + 'after it there. kind is one of: '
   + `${[...TASTE_KINDS, ...HARD_KINDS].join(', ')}.`;
 
 /** The one question every lifting place asks. */
-export const mayLift = (finding) => TASTE_KINDS.includes(finding?.kind);
+export const mayLift = () => false;
 
 const UNLISTED = [{ finding: 'the review lists no finding that may be '
   + 'lifted' }];

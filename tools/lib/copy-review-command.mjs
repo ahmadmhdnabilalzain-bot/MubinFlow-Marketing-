@@ -5,7 +5,7 @@
 // Pages sent back are read again by the director (copy-review-talk).
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
+import { buildSystem, FORMAT_NOTE, writeReview } from '../media-review.mjs';
 import { askAgain } from './ask-again.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { MODEL } from './concept-bench.mjs';
@@ -71,10 +71,10 @@ function director(ctx, f, order, base, { name = 'page-review',
       read1(t).map((s) => s.score)));
     const dir = jobDir(ctx.jobsRoot, ctx.jobNumber);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, `${name}.md`), reviewFile({
+    writeReview(path.join(dir, `${name}.md`), {
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
-    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']);
     put(kept, { of, text: r.text });
     return r.text;
   };

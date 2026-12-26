@@ -2,24 +2,34 @@
 // ruling a stand-in gives says the work does not stand, in words no code
 // holds. What the stand-ins are asked after it shows whether the maker was
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
-// gave before: a maker that changes nothing. A run that asks more than
+// gave before: a maker that changes nothing.
+// TALK_PLANT=fresh makes each then give new work. A run that asks more than
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import 'tsx';
-import { writeSync } from 'node:fs';
+import { appendFileSync, writeSync } from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
+import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
-export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
+export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
+/** A ruling of 2,500 characters and more, its last sentence its own. */
+export const LONG = `${SHORT}. ${Array.from({ length: 66 }, (_, n) =>
+  `Point ${n + 1} of the ruling stands as said.`).join(' ')} `
+  + 'THE-LAST-SENTENCE-9K stands too.';
+/** `two`: a side asks on the ruling, and the manager adds to it. */
+export const SECOND = 'SECOND-RULING 5M: the other thing changes too.';
+export const MARK = ['whole', 'two'].includes(process.env.TALK_PLANT)
+  ? LONG : SHORT;
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [] };
+  open: [], asks: 0, opened: [], ruledMade: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -50,7 +60,7 @@ const callers = () => [...new Error().stack.matchAll(
 const having = () => /\bconfirmHad\b/.test(new Error().stack);
 // `proceed` is how a ruling says the same where it has no `stands`
 /** The stand-in's reply, with a ruling turned against the work. */
-function turned(out, files) {
+function turned(out, files, given) {
   const said = json(textOf(out)) ?? (typeof out === 'object' ? out : null);
   const flag = ['stands', 'proceed'].find((k) => typeof said?.[k]
     === 'boolean');
@@ -61,7 +71,9 @@ function turned(out, files) {
     seen.at.add(f.at);
   });
   return inShape(out, { ...said, [flag]: unhad() > 0 || mode() === 'unhad0',
-    words: MARK });
+    // the manager asked again with the side's question before them
+    words: mode() === 'two' && given.includes('Which thing?') ? SECOND
+      : MARK });
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -235,27 +247,40 @@ export function plant(fn) {
     const given = args(a);
     const asked = having();
     const { exact, loose } = keys(a);
-
     // on the second run only a talk may be asked: nothing is made
     if (rerun && !asked && !TALK.test(given)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
+      if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
       if (rerun && asksHave(v, given, asked)) seen.asks += 1;
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
+      if (mode() === 'two' && !seen.refused && seen.ruled > 0
+        && asksHave(v, given, asked)) {
+        seen.refused += 1;
+        return inShape(v, { confirmed: false, words: 'Which thing?' });
+      }
       if (have && unhad() && seen.ruled > 0 && !comes()) {
         return refusing(v);
       }
       // unhad0: the same standing ruling, confirmed by both
-      const made = turned(v, files);
+      const made = turned(v, files, given);
       if (made !== v || have) return made;
       if (!after) {
         work.set(exact, v).set(loose, v);
         return v;
       }
       if (given.includes(MARK)) seen.reached += 1;
+      // what a seat other than one saying it has the ruling is sent
+      if (process.env.TALK_PROMPTS && !asked) {
+        appendFileSync(process.env.TALK_PROMPTS,
+          `${JSON.stringify(given)}\n`);
+      }
+      if (mode() === 'fresh' && !asked && !TALK.test(given)) {
+        return renewed(v, seen.calls, inShape);
+      }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
       if (!work.has(had)) seen.fresh += 1;
