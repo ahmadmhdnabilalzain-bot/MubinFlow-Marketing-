@@ -3,6 +3,7 @@
 // talk filed in no job tells nobody, which is refused aloud.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
@@ -93,7 +94,12 @@ function homeless(talk) {
     throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
       + 'in no job, so its road must name one (talk-home atHome)');
   }
+  fs.mkdirSync(root, { recursive: true });
   const file = path.join(root, 'held.json');
+  withFile(file, () => keepRow(file, talk));
+}
+
+function keepRow(file, talk) {
   const rows = heldList(file) ?? [];
   if (rows.some(ours(talk, talk.id))) return;
   // no order to name: the sweep reads this list and raises the alarm
@@ -101,7 +107,6 @@ function homeless(talk) {
     seat: waitsFor(talk), at: new Date().toISOString(),
     why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}` }),
   order: null };
-  fs.mkdirSync(root, { recursive: true });
   writeList(file, [...rows, row]);
 }
 
@@ -109,9 +114,12 @@ function homelessClosed(talk) {
   const root = allJobs();
   if (!root) return false;
   const file = path.join(root, 'held.json');
-  const rows = heldList(file) ?? [];
-  const left = rows.filter((r) => !ours(talk, talk.id)(r));
-  if (left.length < rows.length) writeList(file, left);
+  if (!fs.existsSync(file)) return false;
+  withFile(file, () => {
+    const rows = heldList(file) ?? [];
+    const left = rows.filter((r) => !ours(talk, talk.id)(r));
+    if (left.length < rows.length) writeList(file, left);
+  });
   return false;
 }
 
