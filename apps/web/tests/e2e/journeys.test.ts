@@ -7,14 +7,12 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { orderService, testPrices } from "./order-kit";
 import { answerAndReturn, signBack } from "./answer-kit";
-import { chromium, mainText, makeRun, pickTierForOrder, signInAs,
+import { chromium, mainText, makeRun, signInAs,
   startApp, type Server } from "./kit";
 
 type Page = import("playwright").Page;
-// frozen test prices (5ca: the real table holds none yet)
-const PRICES = path.resolve(import.meta.dirname, "..", "..", "..", "..",
-  "packages", "engine", "tests", "marketing", "frozen-prices.json");
 const WEB = path.resolve(import.meta.dirname, "../..");
 const PORT = 3140;
 const RETURNED = "00000000-0000-4000-8000-000000b00003";
@@ -25,7 +23,8 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
   MARKETING_CONNECT: "scripted", MARKETING_SIGNUP: "scripted",
-  MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: PRICES,
+  MARKETING_SIGNUP_DEMO_TIERS: "1",
+  MARKETING_PRICES_FILE: testPrices(folder),
   MARKETING_OPERATOR_EMAILS: "ops@example.test",
   APP_ORIGIN: `http://localhost:${PORT}` });
 
@@ -81,10 +80,9 @@ async function signUp(p: Page, email: string, business: string) {
   return p.url().split("/checkout/")[1]!;
 }
 
-async function payStandard(p: Page, client: string, email: string) {
-  await pickTierForOrder(p, "standard");
-  await p.waitForSelector("[data-testid=order]");
-  // the client answers the order's whole list before paying (5dp)
+/** Orders a website, answers its whole list (5dp) and pays. */
+async function payWebsite(p: Page, client: string, email: string) {
+  await orderService(p, app.url, client, "website");
   app = await answerAndReturn(p, { folder, client, email, app, up });
   await p.click("form:has(input[name=order]) button");
   await p.waitForURL(/\/checkout\/hosted\//);
@@ -279,12 +277,11 @@ describe("orders and invoices are the client's own", () => {
     async () => {
       const a = await phone();
       const ca = await signUp(a.p, "cafe@example.test", "Dune Cafe");
-      await payStandard(a.p, ca, "cafe@example.test");
+      await payWebsite(a.p, ca, "cafe@example.test");
       await a.p.waitForURL(/\/invoices\//);
       const b = await phone();
       const cb = await signUp(b.p, "florist@example.test", "Oud Florist");
-      await pickTierForOrder(b.p, "lean");
-      await b.p.waitForSelector("[data-testid=order]");
+      await orderService(b.p, app.url, cb, "logo-identity");
       app = await answerAndReturn(b.p, { folder, client: cb,
         email: "florist@example.test", app, up });
       // the first client's session ended with the app

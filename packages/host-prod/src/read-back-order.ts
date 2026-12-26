@@ -146,6 +146,10 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
 async function one(h: ProdHost, make: ReadBack, client: string,
   order: string): Promise<string | null> {
   const records = pgRecords(h.db, h.time.iso), key = `${client}/${order}`;
+  // held or unpaid money makes no page and starts nothing
+  const o = await h.ports.store.get(client, "signup-order", order);
+  if (!o.ok && o.code !== "not-found") return null;
+  if (o.ok && o.record.state !== "paid") return null;
   const r = await records.get<OrderReadBack>(ORDER_READ_BACK, key);
   if (r?.status === "awaiting-client") return null;
   if (r?.status !== "confirmed") {

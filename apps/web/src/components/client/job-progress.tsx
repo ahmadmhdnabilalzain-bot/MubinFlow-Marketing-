@@ -1,3 +1,4 @@
+import { AppHome } from "./app-home-line";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -24,8 +25,8 @@ export async function JobProgress({ rows, progress, paid, payHref,
     answers?: { count: number; href: string } | undefined }) {
   const t = await getTranslations("me.jobProgress");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const held = (k: string) => appLine(
-    k.startsWith("answers-") ? "app-home" : "app-client-job", k, lang);
+  const held = (k: string) => appLine("app-client-job", k, lang);
+  const home = (id: string) => <AppHome id={id} lang={lang} />;
   // payments off, or nothing to pay: we have the order, no more
   const idle = !paid && !ended && (!paymentsOn || noOrder || !!answers);
   const owed = !paid && paymentsOn && !idle;
@@ -35,16 +36,17 @@ export async function JobProgress({ rows, progress, paid, payHref,
   const running = !ended && progress.current !== "ready"
     && progress.current !== "live" && paid;
   const label = (s: Stage) => s === "paid" && answers
-    ? held("answers-title") : s === "paid" && idle
+    ? home("answers-title") : s === "paid" && idle
     ? ao("stage.received") : s === "paid" && owed
     ? os("awaiting-payment") : t(`stage.${s}` as never);
   const over = ended === "closed" ? ao("closedNew")
     : ended ? ao("stage.delivered") : null;
   const note = (s: Stage) => over ? over : s === "paid" && answers
-    ? <>{appLine("app-home", "answers-lead", lang, { n: answers.count })}
+    ? <><AppHome id="answers-lead" lang={lang}
+      vars={{ n: answers.count }} />
       {" "}<Link data-testid="stage-action" href={answers.href}
         className="inline-flex min-h-11 items-center underline">
-        {held("answers-go")}</Link></>
+        {home("answers-go")}</Link></>
     : s === "paid" && idle
     ? appLine("app-home", "not-started", lang)
     : s === "paid" && owed ? <>{pt("ask")}

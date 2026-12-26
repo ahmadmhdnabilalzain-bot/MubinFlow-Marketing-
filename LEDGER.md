@@ -5706,9 +5706,9 @@ The owner's words are in
   Rule: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when
   the lead has seen it in the code, run its test, searched for anything
-  against it and found it on main with green checks. The owner is given the
-  list with what is confirmed and what is not. No test the owner directs
-  is run before all these points pass again. No limit ends a conversation.
+  against it and found it on main with green checks. The owner gets the
+  list, confirmed or not. No test the owner directs is run before all these
+  points pass again. No limit ends a conversation.
 - **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
   confirmation that there isn't a single agent or anywhere in the code where
   those agents are linked to the old pool. So the old pool is gone totally.
@@ -5761,4 +5761,52 @@ The owner's words are in
 - **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
   we're not done. We'll do the costing later, so I don't want you to spend
   time or sub-sessions just to check the costing."
-  Rule: no work on cost figures, tables or estimates until the owner asks.
+  Rule: no work on cost figures until the owner asks.
+- **5dy** (2026-12-25) Owner, on the guides for the picture, film and voice
+  tools: "No need to cut them. You can keep them in the new pool"; "You got
+  them from official sources, and we actually need them". On the lines that
+  came from the owner: "you have to audit it and check. I don't remember
+  honestly what I gave and why I gave it at that moment"; on those reported
+  by others: "You have to audit that".
+  Rule: the tool guides (docs/benchmarks/makers) stay and move to the new
+  pool after the five tasks. Every line in them that
+  is not the maker's own is checked first: its source, reason and truth
+  today; the owner sees the list.
+- **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
+  the 53 and the pool are later."
+  Rule: no work on, or question about, the study and the pool before the
+  five tasks end.
+- **5ea** (2026-12-26) Owner, asked whether merge 2 may go to main in two
+  steps, the five services and the closed loops as they stand first, the
+  repair that brings every silent talk back by itself second: "Merge in two
+  steps".
+  The same night, asked whether step 1 may go to main with the talk faults
+  still open mended in step 2: "Move them to step 2". So step 1 waits for
+  GitHub's full check, the two payment mends and the lead's proof only.
+  Rule: merge 2 lands in two steps; loops are done only after both.
+- **5eb** (2026-12-26) Owner, told that 86% of the week's AI allowance was
+  used and that the workers of later steps were paused for it: "dont worry
+  about weekly balance". The workers went back to work the same minute.
+  Told at 04:22 UTC that it stood at 94%, that all work stops at 100% until
+  30 December, and asked whether to hold the later steps for step 1:
+  "Dont hold".
+  Rule: no worker waits for the weekly allowance.
+- **5ec** (2026-12-26) Owner, told that the older sessions from before the
+  five tasks are paused: "the old ones should never merge or continue their
+  work. keep them for later cause their work might be totally against my
+  plan. even if another claude account took over, they shouldnt be touched";
+  then: "keep that in the handover". The list stands in HANDOVER.md. It ends
+  every earlier plan to join one of them after main.
+  Then: "by old i mean anything prior starting our current 5 tasks", that is
+  before 25 December, 00:45 UTC. And of the audit report whose fixes were to
+  be confirmed: "audit report is useless now cause the whole code changed":
+  that confirmation is no longer owed.
+  Rule: old paused work stays shut.
+- **5ed** (2026-12-26) Owner: "Start wrapping up the sub sessions that are
+  not related to step 1 and 2." At 04:51 UTC the workers of merge 3 and of
+  the clean-up were told to save, hand over and stop; nothing is deleted.
+  Rule: only steps 1 and 2 have workers until the owner says otherwise.
+- **5ee** (2026-12-26) Owner, on the clean-up: "Yea the clean up should
+  cover everything. I dont a single useless line of code or file in repo".
+  Told: 2,402 branches wholly on main have no use, the 233 old ones stay.
+  Rule: the clean-up covers all files, code lines and spent branches.

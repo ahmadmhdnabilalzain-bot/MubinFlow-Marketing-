@@ -11,6 +11,7 @@ import { marketingTalkRuled } from "@payroll/engine/marketing";
 import {
   carryOut, choiceOf, type DecideDeps,
 } from "./team-decide";
+import { waitingMessage } from "./team-tell";
 import type { QueueSource } from "./team-queue";
 
 type Matter = { key: string; value: QueueSource };
@@ -47,6 +48,7 @@ const AGAIN = "A colleague's matter is not settled: decide it, or rule it. "
   + '"words":"","en":"","ar":"","about":""}';
 const STANDS = ' Say too "stands": true where the decision already made '
   + "stands as it is, false where your ruling changes it.";
+const RETRY = ' "retry" may be chosen too: the launch is tried again.';
 const ACTS = ["tell-client", "hold", "owner"];
 
 const turns = (t: Talk) => JSON.stringify({ matter: t.question,
@@ -79,17 +81,24 @@ function seats(d: DecideDeps, client: string, ask: Ask,
     async decide(t, seat) {
       const found = byTalk.get(t.id);
       const rules = t.ruler !== undefined;
-      const c = choiceOf(await say(seat,
-        rules ? AGAIN + STANDS : AGAIN, t), ACTS);
+      // a retry that waits may be decided again
+      const waits = found && await waitingMessage(d, found.key, found.value);
+      const retry = waits?.choice.act === "retry";
+      const system = AGAIN + (retry ? RETRY : "")
+        + (rules ? STANDS : "");
+      const c = choiceOf(await say(seat, system, t),
+        retry ? [...ACTS, "retry"] : ACTS);
       if (c === null) return null;
       const { stands } = c as { stands?: unknown };
       // a ruling that does not say is not carried out; it is counted
       if (rules && typeof stands !== "boolean") return { words: c.words };
-      // a matter filed again since is left to its own decision
-      const did = found ? await carryOut(d, found.key, found.value, c, seat)
-        .catch((x: unknown) => {
-          throw new MarketingTeamActFailed(String(x));
-        }) : "noted";
+      // a matter filed again since is left to its own decision, and a
+      // ruling that the decision stands leaves what waits as it is
+      const did = found && !(rules && stands)
+        ? await carryOut(d, found.key, found.value, c, seat)
+          .catch((x: unknown) => {
+            throw new MarketingTeamActFailed(String(x));
+          }) : "noted";
       return { words: c.words, fact: did,
         ...rules ? { stands: stands as boolean } : {} };
     },

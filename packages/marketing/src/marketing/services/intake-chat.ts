@@ -57,6 +57,10 @@ export {
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, socialOf, surveyed, open } =
     marketingChatCore(d);
+  const notTaken = async () => {
+    const why = await d.beforeChange?.();
+    return why ? marketingRefuse("payment-page-open", why) : null;
+  };
 
   return {
     /** Opens the chat of an order; the agent speaks first. */
@@ -100,6 +104,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
+      const refused = await notTaken();
+      if (refused) return refused;
       await marketingProfileLinks(d.profile, held.record, safe.words);
       return advance({ ...held.record,
         turns: [...held.record.turns, ...said] }, held.record, safe.seen);
@@ -122,6 +128,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
           + "files; nothing was taken");
       }
+      const refused = await notTaken();
+      if (refused) return refused;
       const ups: MarketingIntakeUpload[] = [];
       d.step?.("reading-files");
       for (const f of files) {
@@ -181,6 +189,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      const refused = await notTaken();
+      if (refused) return refused;
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,
@@ -211,6 +221,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "characters or less; nothing was changed");
       }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
+      const refused = await notTaken();
+      if (refused) return refused;
       const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
       const list = st.deliverables;
       return advance({ ...rest, status: "open", ready: false,
