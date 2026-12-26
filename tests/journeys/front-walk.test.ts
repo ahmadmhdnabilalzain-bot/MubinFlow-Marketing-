@@ -55,14 +55,14 @@ const arabic = async (p: Page) => {
 const loaded = (p: Page) => p.locator("main img").evaluateAll((l) =>
   l.map((i) => (i as HTMLImageElement).naturalWidth > 0));
 /** Looks at each picture, as a client scrolling does, and waits until
- * all have loaded: a lazy one does not hold back the page's load. A
- * picture that never loads times out here. */
+ * every one has finished or failed: a lazy one does not hold back the
+ * page's load. A failed one has no width and fails the test. */
 const allLoaded = async (p: Page) => {
   for (const i of await p.locator("main img").all()) {
     await i.scrollIntoViewIfNeeded();
   }
   await p.waitForFunction(() => [...document.querySelectorAll("main img")]
-    .every((i) => (i as HTMLImageElement).naturalWidth > 0));
+    .every((i) => (i as HTMLImageElement).complete));
 };
 const opened = async (p: Page, route: string) => {
   await p.goto(`${app!.url}${route}`);
