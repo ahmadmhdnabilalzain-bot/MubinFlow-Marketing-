@@ -12,7 +12,8 @@
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
 import { needsFolder, replyBook } from "./chat-book.mjs";
-import { tagOf } from "./chat-kept.mjs";
+import { deliveredReply, keptFor, passed, replay, sayAgain, tagOf }
+  from "./chat-kept.mjs";
 import { replyTalk } from "./chat-talk.mjs";
 import { LoopRefusal, loopConfig, reviewHeld } from
   "./gen-loop-config.mjs";
@@ -72,23 +73,6 @@ const outcomesOf = (block) => {
   catch { return []; }
 };
 
-/** The kept draft of this client message, if its talk left one. */
-const keptFor = (book, message) => {
-  const kept = book.draft.read();
-  return kept?.message === message ? kept : null;
-};
-
-/** True where the kept words were read and confirmed already. */
-const passed = (book, kept) => !!kept?.talk && book.talks.some((t) =>
-  t.id === kept.talk && !unsettled(t));
-
-/** A kept run again, its tool calls repeated and nothing bought. */
-async function replay(r, kept) {
-  for (const c of kept.calls) await r.dispatch(c.name, c.input);
-  return { end: { ...kept.end, costMicros: 0 }, messages: kept.messages,
-    said: kept.said };
-}
-
 /** One run with its messages held back; tools run as they are, and the
  * calls are noted in `calls`. */
 async function held(inner, r, first, model, calls) {
@@ -142,8 +126,14 @@ async function chat(inner, r, o) {
   const cost = { micros: 0, usd: 0 };
   const book = replyBook(ctx, r.tools?.at(-1)?.name);
   if (!reviewHeld(cfg)) needsFolder(book);
+  const name = turnMessage() ?? ctx.message;
+  // a reviewed reply already delivered for this very request
+  const past = deliveredReply(!reviewHeld(cfg) && book.dir, [name, first,
+    r.system, r.tools?.map((x) => x.name), r.firstImages]);
+  const sent = past.read();
+  if (sent) return sayAgain(r, sent, rec, o);
   stillHeld(book);
-  const message = turnMessage() ?? tagOf(first);
+  const message = name ?? tagOf(first);
   const kept = keptFor(book, message);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
@@ -205,6 +195,7 @@ async function chat(inner, r, o) {
   if (reviewHeld(cfg)) rec.note = "review off while the owner's hold "
     + "stands (4ua)";
   rec.finalHash = sha(t.said);
+  past.write({ calls, end: t.end, messages: t.messages, record: rec });
   for (const m of t.messages) r.emit({ kind: "message", text: m });
   o.onRecord?.(rec);
   return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),
@@ -236,8 +227,16 @@ export function chatAsk(ask, o = {}) {
     const cost = { usd: 0 };
     const book = replyBook(ctx, tagOf(`${a.system ?? ""}|${a.work ?? ""}`));
     if (!reviewHeld(cfg)) needsFolder(book);
+    const name = turnMessage() ?? ctx.message;
+    const past = deliveredReply(!reviewHeld(cfg) && book.dir,
+      [name, { ...a, task: base }]);
+    const sent = past.read();
+    if (sent) {
+      o.onRecord?.(sent.record);
+      return { ...sent.answer, costUsd: 0 };
+    }
     stillHeld(book);
-    const message = turnMessage() ?? tagOf(base);
+    const message = name ?? tagOf(base);
     const kept = keptFor(book, message);
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
@@ -278,11 +277,13 @@ export function chatAsk(ask, o = {}) {
     book.draft.drop();
     if (gate(r.text).length) throw new Error("the owner-terms gate "
       + "refused the answer again");
-    o.onRecord?.({ version: 1, kind: "chat-ask", service:
+    const record = { version: 1, kind: "chat-ask", service:
       services.join(","), pool: { segments: pool.segments.map((s) => ({
         id: s.id, sha: s.sha })) }, adjustments: adj,
-      talks: book.talks, finalHash:
-        sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" });
+    talks: book.talks, finalHash:
+        sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
+    past.write({ answer: r, record });
+    o.onRecord?.(record);
     return { ...r, costUsd: paid + cost.usd };
   };
 }

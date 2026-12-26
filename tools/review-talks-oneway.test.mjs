@@ -267,7 +267,8 @@ test("G: once the judge confirms the change, a new fault is heard",
   });
 
 /** One chat ask on a job folder; `verdict` reads the changed answer. */
-async function filedAsk(dir, { adj, verdict, answers }) {
+async function filedAsk(dir, { adj, verdict, answers,
+  task = "same question" }) {
   const rec = [];
   const seen = [];
   let n = 0;
@@ -283,7 +284,7 @@ async function filedAsk(dir, { adj, verdict, answers }) {
   };
   await withUsage({ job: "INT-t", dir }, () => chatAsk(ask, { ask,
     services: ["support"], config: config(false),
-    onRecord: (x) => rec.push(x) })({ task: "same question" }));
+    onRecord: (x) => rec.push(x) })({ task }));
   return { rec: rec[0], seen };
 }
 
@@ -305,8 +306,9 @@ test("a changed reply is read though an earlier one was confirmed",
     const dir = path.dirname(tmp(t));
     await filedAsk(dir, { adj: ADJ, verdict: () => yes,
       answers: ["one", "two"] });
+    // the same request again is the delivered reply, so: new material
     const next = await filedAsk(dir, { adj: ADJ, verdict: () => yes,
-      answers: ["one", "another"] });
+      answers: ["one", "another"], task: "the question, with a new fact" });
     assert.equal(next.seen.length, 1);
     assert.deepEqual(next.rec.talks.map((x) => x.state),
       ["confirmed", "confirmed"]);

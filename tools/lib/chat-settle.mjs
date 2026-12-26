@@ -38,7 +38,8 @@ async function one(dir, tag, o, cfg) {
     return { words: text, text };
   };
   try {
-    const done = await replyTalk({ ctx, cfg, book: { ...book, dir },
+    const done = await replyTalk({ ctx, cfg, book: { ...book, dir, tag,
+      order: ctx.job ?? ctx.client ?? path.basename(dir) },
       points: kept.points, reply: text, words: text, say, adjust });
     const reply = kept.answer ? { answer: { ...kept.answer,
       text: done.text } } : { said: done.text,

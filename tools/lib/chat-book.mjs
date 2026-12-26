@@ -9,15 +9,20 @@ import { jobDir } from './usage.mjs';
 /** The talks and kept draft of the chat of `ctx`; `seat` tells apart the
  * seats that answer in one chat. The reply's record holds `talks`. */
 export function replyBook(ctx, seat) {
+  // with no job yet, the client's own folder takes the talk and its row
+  const own = ctx.root && ctx.client
+    ? path.join(ctx.root, 'clients', ctx.client) : null;
   const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : null);
-  const tag = tagOf(JSON.stringify([ctx.job, ctx.service, ctx.role,
-    ctx.step, seat]));
+    ? jobDir(ctx.root, ctx.job) : own);
+  const tag = tagOf(JSON.stringify([ctx.job, ctx.client, ctx.service,
+    ctx.role, ctx.step, ctx.piece, seat]));
   const none = [];
   const held = dir
     ? talksAt(path.join(dir, 'talks', `chat-${tag}.json`))
     : { talks: none, save: undefined };
-  return { ...held, dir, draft: keptDraft(dir, tag) };
+  // what a held row is filed under: never none
+  const order = ctx.job ?? ctx.client ?? (dir && path.basename(dir));
+  return { ...held, tag, dir, order, draft: keptDraft(dir, tag) };
 }
 
 /** A review that may open a talk needs a folder to keep it in: without

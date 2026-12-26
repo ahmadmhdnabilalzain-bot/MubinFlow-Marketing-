@@ -54,8 +54,9 @@ export async function replyTalk(o) {
   };
   // an open talk is taken up; after a settled one, other words are
   // another talk, never the yes given to the earlier ones
+  // the chat's own tag: two chats of one order never share a row
   const id = open ? talks.at(-1).id : `${ctx.job ?? 'chat'}/reply-${
-    tagOf(o.reply).slice(0, 8)}`;
+    o.book.tag.slice(0, 8)}-${tagOf(o.reply).slice(0, 8)}`;
   const spec = {
     id, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
@@ -95,11 +96,11 @@ export async function replyTalk(o) {
  * the one door (talk-unfinished), and by the run that found it held. */
 async function rows(o, talks) {
   const { book, ctx } = o;
-  if (!book.dir || !ctx.job || !talks.length) return;
+  if (!book.dir || !talks.length) return;
   const last = talks.at(-1).id;
   try {
-    await unfinished({ talks, save: book.save, order: ctx.job,
-      matter: ctx.job, dir: book.dir, of: (t) => t.id === last });
+    await unfinished({ talks, save: book.save, order: book.order,
+      matter: book.order, dir: book.dir, of: (t) => t.id === last });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }

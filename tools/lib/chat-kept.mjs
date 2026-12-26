@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { unsettled } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 export const tagOf = (text) => createHash('sha256').update(String(text))
@@ -17,4 +18,42 @@ export function keptDraft(dir, tag) {
     write: (value) => file && keepJson(file, value),
     drop: () => file && fs.rmSync(file, { force: true }),
   };
+}
+
+/** A delivered reply by the print of the whole request (`parts`: all the
+ * draft saw, and the message's name where the caller gives one): the same
+ * request again drafts nothing; anything else is a new request. */
+export function deliveredReply(dir, parts) {
+  const file = dir && path.join(dir, 'chat-done',
+    `${tagOf(JSON.stringify(parts))}.json`);
+  return {
+    read: () => (file ? readKept(file, null) : null),
+    write: (value) => file && keepJson(file, value),
+  };
+}
+
+/** The kept draft of this client message, if its talk left one. */
+export const keptFor = (book, message) => {
+  const kept = book.draft.read();
+  return kept?.message === message ? kept : null;
+};
+
+/** True where the kept words were read and confirmed already. */
+export const passed = (book, kept) => !!kept?.talk && book.talks.some((t) =>
+  t.id === kept.talk && !unsettled(t));
+
+/** A kept run again, its tool calls repeated and nothing bought. */
+export async function replay(r, kept) {
+  for (const c of kept.calls) await r.dispatch(c.name, c.input);
+  return { end: { ...kept.end, costMicros: 0 }, messages: kept.messages,
+    said: kept.said };
+}
+
+/** A delivered reply said again: its calls and words, nothing bought. */
+export async function sayAgain(r, sent, rec, o) {
+  await replay(r, sent);
+  for (const m of sent.messages) r.emit({ kind: 'message', text: m });
+  const record = { ...rec, ...sent.record };
+  o.onRecord?.(record);
+  return { ...sent.end, costMicros: 0, loop: record };
 }
