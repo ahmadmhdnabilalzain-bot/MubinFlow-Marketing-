@@ -22,11 +22,15 @@ const say = async (seat, system) => (system.includes('did not agree')
 const check = (w) => wishFaults([SEE], w);
 
 /** `takes(n)`: whether the writer's n-th mend keeps the wish. */
+// one writer for one piece: its turns are counted across the step's runs
+const writers = new WeakMap();
 const run = (takes, held) => {
-  let n = 0;
+  if (!writers.has(held)) {
+    let n = 0;
+    writers.set(held, counted(async () => (takes(++n) ? GOOD : BAD)));
+  }
   return settleWishes(BAD, { id: 'o1/wish', check, held,
-    say: counted(say),
-    mend: counted(async () => (takes(++n) ? GOOD : BAD)) });
+    say: counted(say), mend: writers.get(held) });
 };
 
 export default async function probe() {
