@@ -36,8 +36,12 @@ function silent(t: MarketingTalk): Agent[] {
   const waits = marketingTalkNoDue(t) ? [t.ruler!]
     : marketingTalkDue(t) ? [t.to] : marketingTalkWaits(t);
   return waits.filter((who) => marketingTalkSilent(t, who)
-    || (who === t.ruler && marketingTalkUnclear(t, who)));
+    || (who === t.ruler && marketingTalkUnclear(t, who)) || lost(t, who));
 }
+
+/** Woken, and nothing of the asking was ever filed: the run stopped. */
+const lost = (t: MarketingTalk, who: string) =>
+  t.turns.filter((x) => x.by === who).at(-1)?.reasked === true;
 
 /** The wakes of `who` since it last spoke. */
 function wakes(t: MarketingTalk, who: string): MarketingTalkTurn[] {

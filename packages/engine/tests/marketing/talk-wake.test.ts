@@ -53,7 +53,6 @@ describe("a talk held by silence", () => {
       expect(marketingTalkWakeAt(t)).toBe(at(due));
       t = marketingTalkWake(t, at(due));
       expect(marketingTalkSilent(t, to)).toBe(false);
-      expect(marketingTalkWakeAt(t)).toBeUndefined();
       // one asking per wake: the next silence holds it again
       t = marketingTalkUnheard(t, to, at(due + 1));
       expect(marketingTalkSilent(t, to)).toBe(true);
@@ -103,6 +102,14 @@ describe("a talk held by silence", () => {
     expect(marketingTalkDue(t)).toBe(true);
     t = hushed(t, to, 0);
     expect(wake(t, at(10)).who).toBe(to);
+  });
+  it("asks again at the next slot where the asking was lost", () => {
+    const lost = marketingTalkWake(hushed(open(), to, 0), at(10));
+    // the run stopped before anything of the asking was filed
+    expect(marketingTalkWakeAt(lost)).toBe(at(60));
+    expect(wake(lost, at(60)).who).toBe(to);
+    const heard = ok(marketingTalkAnswer(lost, to, "warm", at(11)));
+    expect(marketingTalkWakeAt(heard)).toBeUndefined();
   });
   it("counts afresh once the seat has spoken", () => {
     let t = marketingTalkWake(hushed(open(), to, 0), at(10));
