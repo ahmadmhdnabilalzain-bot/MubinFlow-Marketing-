@@ -6,6 +6,8 @@
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
 import type { AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
+import { clearMatter, freed } from "./team-matter";
+import { triageKey, triageMatter } from "./triage";
 
 /** The platforms whose writer takes a click cap. */
 export const BIDS_BY_CLICK: readonly string[] = ["youtube"];
@@ -34,10 +36,11 @@ export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
   if (was?.said) return was.said;
   // a new build of ours, or a word from the client, opens it again
   const mark = await changeMark(r.e, r.client);
-  const tries = was?.mark === mark ? was.tries : 0;
-  if (tries >= ASKS) throw new Error("the ads specialist was asked "
-    + `${ASKS} times and gave no click cap that can be used`);
-  const asked = bids[slot] = { key, mark, tries: tries + 1 };
+  const job = `ads-order:${r.order}`, step = `bid:${slot}`;
+  const had = bids[slot];
+  const tries = await triesLeft(r, job, step,
+    was?.mark === mark ? was : undefined);
+  const asked = bids[slot] = { key, mark, at: r.at, tries: tries + 1 };
   const said = await r.p.bid(r.client, r.order, line, note);
   if (!(said.aed > 0) || said.aed > line.dailyAed || !said.why.trim()) {
     throw new Error("the click cap the ads specialist gave cannot be "
@@ -45,5 +48,22 @@ export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
   }
   const kept = { aed: said.aed, why: said.why.trim() };
   bids[slot] = { ...asked, said: kept };
+  if (had) await clearMatter(r.e, triageKey(r.client, job, step));
   return kept;
+}
+
+/** The asks already made of this cap. All made: the team has one row, and
+ * marking it done buys one more ask (LEDGER 5ef). */
+async function triesLeft(r: AdsRun, job: string, step: string,
+  was: { tries: number; at?: string } | undefined) {
+  if (!was || was.tries < ASKS) return was?.tries ?? 0;
+  const since = was.at ?? r.at;
+  if (await freed(r.e, triageKey(r.client, job, step), since)) {
+    return ASKS - 1;
+  }
+  const why = `the ads specialist was asked ${ASKS} times and gave no `
+    + "click cap that can be used";
+  await triageMatter(r.e, r.client, { job, slot: step, lastError: why },
+    since);
+  throw new Error(why);
 }
