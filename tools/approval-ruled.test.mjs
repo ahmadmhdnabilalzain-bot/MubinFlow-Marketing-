@@ -15,7 +15,7 @@ const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
 const A = 'website-design';
 const base = { artifact: A, matrix, agents: agentsOf(root),
-  order: 'J1' };
+  order: 'J1', heldAt: { on: {} } };
 const ORDER = 'Cut the second act.';
 /** What the maker is sent: the ruling, then the work it refused. */
 const ruled = (x) => !!x?.startsWith(`${ORDER}\n\n${REFUSED}\n`);

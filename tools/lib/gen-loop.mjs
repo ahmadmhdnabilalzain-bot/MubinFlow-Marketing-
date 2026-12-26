@@ -10,6 +10,8 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { withUsage } from "./usage.mjs";
 import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
@@ -24,7 +26,7 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
-import { partOf } from "./gen-loop-part.mjs";
+import { partOf, rowsFor } from "./gen-loop-part.mjs";
 import { unsettled } from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
@@ -251,6 +253,12 @@ export async function generate(job, ports) {
   // what the part's file name does not carry of the work
   ctx.of = sha(JSON.stringify([job.kind, job.inputs ?? null, record.pool,
     models]));
+  // the door files where the loop's other rows lie, under the same job;
+  // with no folder (a test's unfiled config) that is the record itself
+  const rows = rowsFor(ctx);
+  atHome(record.talks, rows.dir
+    ? { file: path.join(rows.dir, 'held.json'), job: rows.order }
+    : { on: record, job: rows.order });
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   // the same work, finished before, is taken up: nothing is paid again
   const was = part?.finished?.(ctx.of);

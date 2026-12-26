@@ -103,9 +103,7 @@ export function loopAsk(ctx, deps) {
         step: `website-build-${unit}-${c.step}`, role: ROLE,
         service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
       () => (deps.ask ?? claudeAsk)({ ...c, unit,
-        // a ruled repair's seats are shown what was refused
-        files: c.step === 'draft'
-          ? [...(c.files ?? []), ...files, ...deps.refused ?? []]
+        files: c.step === 'draft' ? [...(c.files ?? []), ...files]
           : c.files, system: `${SYSTEM}\n\n${c.system}` }));
       if (c.step === 'draft' && said.text) onDraft?.(said.text);
       return said;
@@ -172,7 +170,8 @@ async function buildInto(out, ctx, concept, deps, gates, brand) {
     cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
-    board: boardOf(ctx.order), brandDir: deps.brandDir, qa: deps.qa,
+    board: boardOf(ctx.order), refused: gates.refused,
+    brandDir: deps.brandDir, qa: deps.qa,
     layout: deps.layout,
     harden: deps.harden, look: deps.look ?? shoot });
 }

@@ -170,7 +170,7 @@ async function confirmed(order, artifact, doc, base, deps) {
   // each held talk files its row, under its own name, for its release
   for (const t of (order.talks ?? []).filter((x) =>
     x.id.startsWith(`${artifact}:`) && held(x))) {
-    rowOn(order, { matter: t.id, order: base.job, seat: t.to,
+    rowOn(order, { matter: t.id, talk: t.id, order: base.job, seat: t.to,
       why: `${artifact} is held: talk ${t.id} is not confirmed` });
     ctx.save();
   }
@@ -244,7 +244,8 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     + `the ruling on talk ${first.id}${failed ? ` (${failed})` : ''}`;
   // a try still left: the next run takes it, nobody is told yet
   if (held(first)) {
-    rowOn(order, { matter: first.id, order: base.job, seat: first.to, why });
+    rowOn(order, { matter: first.id, talk: first.id, order: base.job,
+      seat: first.to, why });
   }
   waits(order, fileName, deps, artifact, why);
   return refuse([why]);

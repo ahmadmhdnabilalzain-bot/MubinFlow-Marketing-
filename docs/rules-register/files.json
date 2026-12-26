@@ -43081,6 +43081,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/order-held-changed.test.ts",
     "packages/worker-service/tests/order-held-handup.test.ts"
    ]
   },
@@ -43107,8 +43108,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-held-handup.test.ts",
-    "packages/worker-service/tests/review-missing-tool.test.ts"
+    "packages/worker-service/tests/order-held-changed.test.ts",
+    "packages/worker-service/tests/order-held-handup.test.ts"
    ]
   },
   {

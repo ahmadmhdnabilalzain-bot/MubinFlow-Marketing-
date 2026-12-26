@@ -1,5 +1,6 @@
 // A talk the maker does not confirm, even after the manager's ruling,
 // holds the work at every door that opens one: nothing is taken on.
+import { jobTalks } from './lib/had-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,12 +41,12 @@ test('rich media are not taken on', async () => {
   const text = JSON.stringify({ routes: [{ kind: 'film', why: 'a process' }],
     references: ['https://example.com/'] });
   await assert.rejects(askRich('c', async () => ({ text, costUsd: 0 }),
-    undefined, undefined, { say }),
+    undefined, undefined, { say, talks: jobTalks() }),
     /talk direction\/rich-media#1: .*not confirmed/);
 });
 
 test('the screens found are not taken on', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const seats = await monitorsOf({ brandFor: async () => ({}),
     seeScreens: async () => [], door: async (_s, _r, _c, _o, run) => run(),
     talksOf: () => ({ talks }), talkSay: () => say })('c', 'o');
@@ -72,6 +73,7 @@ test('the scenes directed again are not taken on', async () => {
   await assert.rejects(withUsage(inJob, () => directStep({ w, id: 'p1',
     review: 'Warmer light.', brief: {}, c: 'c', o: 'o', ask,
     // the owner's review hold (4ts) lifted: the talk is reached only then
+    talks: jobTalks(),
     config: { ...loopConfig(), reviewHold: { held: false } },
     door: async (_s, _r, _c, _o, run) => run() })),
   /talk direction\/scenes\/p1#1: .*not confirmed/);
@@ -81,13 +83,15 @@ test('the campaign directions are not taken on', async () => {
   const options = ['Bread baked before sunrise', 'Cakes for office days',
     'A tasting box at your door'].map((s) => ({ say: s, why: 'fresh' }));
   const ask = async () => ({ text: JSON.stringify({ options, pick: 1 }) });
-  await assert.rejects(makeDirections({ ask, model: 'm', brief: {}, say }),
+  await assert.rejects(makeDirections({ ask, model: 'm', brief: {}, say,
+    talks: jobTalks() }),
     /talk direction\/campaign#1: .*not confirmed/);
 });
 
 test('the drafted profile is not taken on', async () => {
   const draft = drafter({ ask: async () => ({ text: '{}' }),
-    research: async () => [], model: 'm', brief: {}, say });
+    research: async () => [], model: 'm', brief: {}, say,
+    talks: jobTalks() });
   await assert.rejects(draft({ missing: [] }),
     /talk stranger-buyer\/positioning#1: .*not confirmed/);
 });
@@ -129,7 +133,8 @@ test('a film that passes the bar is held while its talk is open',
 
 test('a film script is not settled while its talk is open', async () => {
   const got = { script: { scenes: [] }, reading: { offered: 'bread' },
-    talks: [gone('film-script', 'creative-director', 'copywriter')] };
+    talks: jobTalks([gone('film-script', 'creative-director',
+      'copywriter')]) };
   await settleScript({ got, save: () => {},
     ask: async (a) => ({ text: no(a.task) }), write: async () => '{}',
     brief: {} });

@@ -213,7 +213,7 @@ export async function pageUnended({ file, jobNumber }, ask) {
   const said = saying(ask);
   try {
     await unfinished({ talks, file, order: jobNumber, matter: 'the page',
-      of: (t) => ids.has(t.id),
+      of: (t) => ids.has(t.id), nextRun: true,
       save: () => writeOrder(file, { ...readOrder(file), talks }),
       rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
       have: (who, t) => said(who, 'have', `--- the ruling ---\n${
@@ -258,6 +258,8 @@ export async function pageTalk(ctx, seen, ask) {
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
+    // with no repair left, pageHeld files the row
+    nextRun: true,
   });
   const stands = talk.stands !== false || talk.acted;
   if (talk.state === 'confirmed' && stands) passed();

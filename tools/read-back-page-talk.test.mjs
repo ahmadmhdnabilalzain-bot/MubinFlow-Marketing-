@@ -9,7 +9,8 @@ import { pageTalk } from './lib/read-back-talk.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const SEAT = 'quality-reviewer';
-const io = (key) => ({ seat: SEAT, system: '', task: `brief ${key}`,
+const io = (key) => ({ seat: SEAT, order: 'J-test', system: '',
+  task: `brief ${key}`,
   actions: ['client-message'], faults: () => [], key });
 const page = (n) => ({ summary: `page ${n}`, facts: { n } });
 

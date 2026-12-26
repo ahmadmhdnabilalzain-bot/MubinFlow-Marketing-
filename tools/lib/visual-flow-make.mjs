@@ -11,6 +11,7 @@ import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
 import { draftSay } from './draft-say.mjs';
 import { premake } from './pre-make.mjs';
+import { holdFor, unreadFaults } from './needed-file.mjs';
 import { against } from './talk-ruling.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
@@ -277,6 +278,9 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   { config: deps.premake });
   if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
+  // nothing is judged, or paid for, on a file that cannot be read
+  const unread = holdFor(fileName, opts['job-number'], unreadFaults(order));
+  if (unread.length) return refuse(unread);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
   const folder = jobsRoot && opts['job-number']

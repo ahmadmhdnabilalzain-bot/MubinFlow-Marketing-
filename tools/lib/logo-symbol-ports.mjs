@@ -19,6 +19,7 @@ import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
 import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
+import { atHome } from './talk-home.mjs';
 import { talksAt, upSeats } from './judge-talk.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -160,8 +161,10 @@ export const letterPort = (ctx) => async (
   const files = symbol
     ? [await pictured('symbol.png', null, symbol)] : [];
   // the talk is kept in the order's folder, so a stopped run goes on
-  const kept = ctx.dir
-    ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+  const at = ctx.dir
+    && path.join(ctx.dir, 'order-file', 'lettering-talks.json');
+  const kept = at ? talksAt(at) : {};
+  if (at) atHome(kept.talks, { file: at, job: ctx.order });
   const up = upSeats(async (agent, c) => (await seat(ctx,
     'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
   return letterName({ name, face, about, symbol, ...kept, up,
@@ -269,8 +272,8 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
-  rivals = [], orderFile, d = {} }) {
-  const ctx = { job, orderFile, d, dir };
+  rivals = [], orderFile, order = job, d = {} }) {
+  const ctx = { job, orderFile, d, dir, order };
   return { model, maxUsd, rivals, judge: judgePort(ctx),
     read: readPort(ctx), letter: letterPort(ctx),
     picture: picturePort({ job, dir, maxUsd, model, d }) };

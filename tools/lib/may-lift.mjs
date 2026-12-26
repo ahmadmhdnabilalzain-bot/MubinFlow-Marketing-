@@ -35,10 +35,10 @@ function listed(line) {
   const at = /^Findings: (\{.*\})\s*$/.exec(line)?.[1];
   let whole = false;
   try { whole = JSON.parse(at) !== null; } catch { whole = false; }
-  const got0 = whole ? objectOf(at).value : undefined;
-  // the line holds the findings and nothing else
-  const list = got0 && Object.keys(got0).every((k) => k === 'findings')
-    ? got0.findings : null;
+  const value = whole ? objectOf(at).value : undefined;
+  // a list with anything unasked beside it is not the list asked for
+  const list = Object.keys(value ?? {}).every((k) => k === 'findings')
+    ? value?.findings : null;
   const got = Array.isArray(list) ? list.map(row) : [];
   return got.length && got.every(Boolean) ? got : null;
 }

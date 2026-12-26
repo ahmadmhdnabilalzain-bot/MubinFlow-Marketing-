@@ -4,6 +4,7 @@
 // decides, and every decision is filed with its reasons. A seat is always
 // an agent (4qp); the model call is injected (`ask`).
 import { handInWhy } from './hand-in.mjs';
+import { atHome } from './talk-home.mjs';
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { nextSeat, seatFor } from './approvals.mjs';
@@ -201,6 +202,7 @@ export async function approve(opts) {
     // where the talks' held rows are kept, where the caller has a place
     rows: opts.heldAt ?? { on: {} },
     open: (id) => run.talks.find((t) => t.id === id) };
+  if (opts.heldAt) atHome(run.talks, { ...opts.heldAt, job: opts.order });
   try {
     return await finished(run, opts, await climb(run, opts));
   } catch (e) {

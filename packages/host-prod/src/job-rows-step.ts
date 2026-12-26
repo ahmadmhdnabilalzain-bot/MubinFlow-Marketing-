@@ -1,0 +1,106 @@
+// A talk held in a job folder that holds no order has no order's run to
+// tell anyone: the runner reads those folders' rows and raises the Account
+// Manager's alarm, once a row. A list it cannot read is an alarm of its
+// own, closed once the list reads again (LEDGER 5ef).
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import type { ProdHost } from "./build";
+import type { RunnerStep } from "./runner-steps";
+
+type Row = { kind?: string; order?: string | null; matter?: string;
+  why?: string; at?: string };
+type Env = Record<string, string | undefined>;
+
+/** Our own work is filed under this client. */
+const OWN = "us";
+
+const clientOf = (at: string): string => {
+  const parts = at.split(path.sep);
+  const i = parts.indexOf("clients");
+  return i < 0 ? OWN : parts[i + 1] ?? OWN;
+};
+
+/** True where the folder of the list, or the one a `people` folder lies
+ * in, holds an order: that order's run tells of it. */
+function ordered(file: string): boolean {
+  const dir = path.dirname(file);
+  const own = path.basename(dir) === "people" ? path.dirname(dir) : dir;
+  return fs.existsSync(path.join(own, "order.json"));
+}
+
+/** Every held list under `root` that no order's run reads. */
+const lists = (root: string): string[] => fs.existsSync(root)
+  ? fs.readdirSync(root, { recursive: true }).map(String)
+    .filter((f) => path.basename(f) === "held.json")
+    .filter((f) => !ordered(path.join(root, f)))
+  : [];
+
+function rowsIn(file: string): Row[] {
+  const rows = JSON.parse(fs.readFileSync(file, "utf8")) as unknown;
+  if (!Array.isArray(rows)) throw new Error("not a held list");
+  return rows as Row[];
+}
+
+const prefixOf = (file: string) => `unread ${createHash("sha256")
+  .update(file).digest("hex").slice(0, 12)} `;
+
+/** The open alarms of a list that could not be read. */
+async function unreadOf(h: ProdHost, client: string, file: string) {
+  const got = await h.ports.store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(prefixOf(file))
+    && !a.closedAt);
+  if (!got.ok) throw new Error(got.message);
+  return got.records;
+}
+
+async function raise(h: ProdHost, client: string, subject: string,
+  what: string, figures: string, at: string) {
+  if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
+    figures.slice(0, 400), at, "run")) {
+    throw new Error(`no alarm could be raised: ${figures}`);
+  }
+}
+
+async function tell(h: ProdHost, root: string, file: string) {
+  const client = clientOf(file), open = await unreadOf(h, client, file);
+  let rows: Row[];
+  try { rows = rowsIn(path.join(root, file)); } catch (e) {
+    if (open.length) return;
+    const at = h.time.iso();
+    await raise(h, client, `${prefixOf(file)}${at}`, "a held list",
+      `the held list ${file} cannot be read; this ends when it reads, or `
+      + `when answered: ${(e as Error).message}`, at);
+    return;
+  }
+  for (const { record, version } of open) {
+    const w = await h.ports.store.replace(client, "alarm",
+      { ...record, closedAt: h.time.iso() }, version);
+    if (!w.ok) throw new Error(w.message);
+  }
+  for (const r of rows) {
+    if (r.kind !== "held" || !r.at) continue;
+    const job = r.order ?? "job unknown";
+    await raise(h, client, `run ${job} ${r.matter} ${r.at}`, `job ${job}`,
+      `job ${job}: ${r.why}`, r.at);
+  }
+}
+
+export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
+  return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
+    const root = env["MF_JOBS_ROOT"];
+    if (!root) {
+      throw new Error("MF_JOBS_ROOT is not set: held rows of job folders "
+        + "with no order are not read");
+    }
+    const failed: string[] = [];
+    // one list that fails silences no other
+    for (const file of lists(root)) {
+      await tell(h, root, file).catch((e) => {
+        failed.push(`${file}: ${String((e as Error)?.message ?? e)}`);
+      });
+    }
+    if (failed.length) throw new Error(failed.join(" | "));
+  } };
+}

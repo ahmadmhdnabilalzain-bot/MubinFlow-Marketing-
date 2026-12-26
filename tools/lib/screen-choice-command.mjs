@@ -5,6 +5,7 @@
 // as docs/screen-choice.json; no paid picture of a suite goes without it.
 // The door adds the signed brief to every call of an order, the reader's
 // too: the reader is told to go by the picture alone.
+import { atHome } from './talk-home.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ import { choiceProblems, chooseViews, SEATS } from './screen-choice.mjs';
 import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const USAGE = 'usage: node tools/visual-flow.mjs screen-choice <order.json> '
   + '--screens-dir <d> --preflight | --paid --job-number <n>';
@@ -103,7 +105,7 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     && r.files.every((f) => fs.existsSync(f.file)
       && sha(f.file) === f.sha256));
   const out = { at: new Date().toISOString(), products: [] };
-  const save = (rows) => fs.writeFileSync(recordFile(orderFile),
+  const save = (rows) => writeAtomic(recordFile(orderFile),
     `${JSON.stringify({ ...out, products: rows }, null, 2)}\n`);
   // a product a failed run left, on the same screens, goes on
   const before = choiceOf(orderFile)?.products ?? [];
@@ -115,7 +117,8 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     if (kept) { out.products.push(kept); continue; }
     const on = hashOfScreens(p.screens);
     const left = before.find((r) => r.product === p.name && r.on === on);
-    const held = { rounds: left?.rounds, talks: left?.talks };
+    const held = { rounds: left?.rounds, talks: left?.talks ?? [] };
+    atHome(held.talks, { file: recordFile(orderFile) });
     held.save = () => save([...out.products, ...others(p.name),
       { product: p.name, on, views: [], rounds: held.rounds,
         talks: held.talks }]);
