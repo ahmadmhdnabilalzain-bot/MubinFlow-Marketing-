@@ -18,8 +18,10 @@ type Says = MarketingDeclared[number]["says"];
  * pictures' names, and never what the first seat said. */
 export type MarketingSecondSeat = (i: { question?: string | undefined;
   words: string; pictures: string[];
-  /** Whose money and which chat: the call is in the usage ledger. */
-  client: string; chat: string }) => Promise<{ picture: string;
+  /** Whose money and which chat: the call is in the usage ledger, under
+   * this job when there is one. */
+  client: string; chat: string; job?: string | undefined }) =>
+  Promise<{ picture: string;
     says: Says; condition: boolean }[]>;
 
 export type MarketingSaidPorts = { store: MarketingStore;
@@ -100,6 +102,17 @@ const needed = async (p: MarketingSaidPorts, m: MarketingMessage,
   || pictures.some((x) => entryOf(m.first, x)?.says !== "not_mentioned")
   || await atStake(p, m.client);
 
+/** The job the reading is paid under: the chat's own, else the
+ * client's latest. */
+async function jobOf(p: MarketingSaidPorts, m: MarketingMessage) {
+  const all = await p.store.list(m.client, "job");
+  const jobs = all.ok ? all.records.map((r) => r.record) : [];
+  const own = m.chat.split("/")[1];
+  return jobs.find((j) => j.number === own)?.number
+    ?? jobs.sort((a, b) => a.openedAt.localeCompare(b.openedAt)).at(-1)
+      ?.number;
+}
+
 /** The second seat's answer: the one kept for these very words, question
  * and pictures, else asked and kept. Undefined when it gives none. */
 async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
@@ -110,7 +123,8 @@ async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
   const had = await p.store.get(m.client, "consent-answer", key);
   if (had.ok) return had.record.pictures;
   const got = await p.second?.({ question: m.question, words: m.words,
-    pictures: names, client: m.client, chat: m.chat })
+    pictures: names, client: m.client, chat: m.chat,
+    job: await jobOf(p, m) })
     .catch(() => undefined);
   if (got) {
     await p.store.create(m.client, "consent-answer",

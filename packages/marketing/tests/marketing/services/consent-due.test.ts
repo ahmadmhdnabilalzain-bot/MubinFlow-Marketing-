@@ -130,6 +130,30 @@ describe("what is paid for", () => {
     expect(x.calls()).toBe(1);
   });
 
+  it("a run killed after the answer, before the record, buys no second",
+    async () => {
+      const { t } = await world();
+      let calls = 0;
+      const second = async () => {
+        calls += 1;
+        return [{ picture: "*", says: "no" as const, condition: false }];
+      };
+      const store = t.r.ports.store;
+      let dies = true;
+      const ports = { ...t.r.ports, second, store: { ...store,
+        create: (c: string, name: string, v: never) => {
+          if (dies && name === "consent-read") throw new Error("killed");
+          return store.create(c, name as never, v);
+        } } };
+      const read = () => marketingReadSaid(ports as never, { client: CLIENT,
+        at: AT, words: "no", chat: "intake-chat/website",
+        first: [{ picture: "*", says: "no" }] });
+      await expect(read()).rejects.toThrow("killed");
+      dies = false;
+      await read();
+      expect(calls).toBe(1);
+    });
+
   it("nothing at stake: not read", async () => {
     const x = await counted();
     const l = await x.t.r.ports.store.list(CLIENT, "client-consent");

@@ -1,6 +1,8 @@
 // The second seat of a client's consent: it reads the client's words
 // alone, with our question and the pictures, and never sees what the
 // answering agent made of them. It answers once, through a strict shape.
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { z } from "zod";
 import type { MarketingSecondSeat } from "@payroll/marketing/marketing";
 import {
@@ -8,7 +10,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
-import { withUsage } from "../../../tools/lib/usage.mjs";
+import { jobDir, withUsage } from "../../../tools/lib/usage.mjs";
 import type { SessionTool } from "./types";
 
 const SAYS = ["yes", "no", "unclear", "not_mentioned"] as const;
@@ -40,14 +42,18 @@ export function runnerConsentReader(cfg: IntakeAgentsConfig,
       question: i.question ?? null, message: i.words,
       pictures: i.pictures }, null, 1));
     // every paid call is in the usage ledger, under its own step
-    const job = i.chat.split("/")[1];
-    const real = job && /-J\d/.test(job) ? job : undefined;
-    // the ledger names the order: its job, else the client's own
-    const r = await withUsage({ role: "account-manager",
-      step: "consent-read", order: real ?? i.client, service: "website",
-      ...(real ? { job: real } : {}) }, () =>
-      marketingRunnerOne(cfg, stats, "account-manager", RULES, TOOL, Read,
-        first));
+    // the usage gateway pays nothing without a job and its folder: a
+    // client with none yet is read under the agency's own intake job
+    const root = process.env["MF_JOBS_ROOT"] ?? path.join(cfg.root, "jobs");
+    const dir = i.job ? jobDir(root, i.job) : null;
+    const job = i.job && dir && existsSync(dir) ? i.job : "INT-intake";
+    const r = await withUsage({ role: "account-manager", root,
+      step: "consent-read", order: i.job ?? i.client,
+      service: "social-content",
+      // it reads words only, and may come before any brief (4su)
+      preBrief: true,
+      job }, () => marketingRunnerOne(cfg, stats, "account-manager", RULES,
+      TOOL, Read, first));
     if (!r.value) throw new Error(r.error ?? "not read");
     return r.value.pictures;
   };

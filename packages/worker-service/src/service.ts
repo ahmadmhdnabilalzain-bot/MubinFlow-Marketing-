@@ -155,8 +155,20 @@ export function createService(o: ServiceOptions) {
     await Promise.all(slots.active);
   }
 
+  async function consentDue(client: string, at: string) {
+    try {
+      const win = (await rulesOf(records, client, host.ports)).silenceHours;
+      await marketingConsentDue({ ...host.ports, second: o.second },
+        client, at, typeof win === "number" ? win : 72);
+    } catch (x) {
+      log(`${client}: consent: ${String((x as Error)?.message ?? x)}`);
+    }
+  }
+
   async function perClient(client: string, period: string, now: {
     at: string; date: string }, report: TickReport, busy: Set<string>) {
+    // consent's clock runs first: nothing later may skip it
+    await consentDue(client, now.at);
     if (busy.has(client)) {
       // its runs are in the queue: nothing to take up or to place yet
       await keep.client(client, now.at, { state: "waiting", why:
@@ -178,9 +190,6 @@ export function createService(o: ServiceOptions) {
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
     for (const d of await marketingSilenceSweep(host.ports, client,
       now.at, win)) report.pieces.push({ ...d, client });
-    await marketingConsentDue({ ...host.ports, second: o.second }, client,
-      now.at, typeof win === "number" ? win : 72)
-      .catch((x) => log(`${client}: consent: ${String(x)}`));
     for (const m of await marketingMakePosts(host.ports.store, client)) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });
