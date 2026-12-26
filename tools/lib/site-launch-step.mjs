@@ -3,7 +3,8 @@
 // live form. It reads the order file and its build, calls the coded
 // steps of packages/site-deploy and records what happened on the order.
 // deps: { env, http, options (DeployOptions), bundle, tell, tools }.
-import { orderTalkProblems } from './talk-gate.mjs';
+import { folderTalkProblems, orderTalkProblems }
+  from './talk-gate.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -126,11 +127,17 @@ export function arabicOnlyWordless(order) {
       held.join(', ')})` : null;
 }
 
+/** The talks that hold a launch: filed on the order, in its job folders
+ * or in the client's own talks folder. */
+function talksOpen(order, deps) {
+  const root = deps.jobsRoot ?? process.env.MF_JOBS_ROOT;
+  return [...orderTalkProblems(order, root), ...folderTalkProblems(
+    root && path.join(root, 'clients', order.client, 'talks'))];
+}
+
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
-  const open = orderTalkProblems(order, ctx.jobsRoot);
-  if (open.length) return open.join('; ');
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
@@ -283,6 +290,12 @@ async function runStep({ file, step, jobNumber, deps }) {
   ctx.order = readJson(file);
   const at = await siteOf(order, file, jobNumber);
   if (!at) return wait('the order has no built site on disk');
+  // before the first thing that goes out, staging or live
+  const open = talksOpen(ctx.order, deps);
+  if (open.length) {
+    return failed(ctx, step, { code: 'not-connected',
+      message: open.join('; ') });
+  }
   return step === STAGING ? stage(ctx, at) : live(ctx, at);
 }
 

@@ -123,7 +123,8 @@ export async function conceptsOf(seat: Seat, client: string,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
     secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,
-  more: !paid || p || finishing ? "unavailable" : waiting ? "asked" : more ? "used"
+  more: !paid || p || finishing ? "unavailable"
+    : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
   concepts: show.map((r) => ({ id: r.concept,
     headline: splitHeadline(r.headline),
