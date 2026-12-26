@@ -68,6 +68,22 @@ export function heldRows() {
     }));
 }
 
+/** The ids of every ruled talk filed under the probe's folders. */
+export function ruledTalks() {
+  const ids = new Set();
+  const walk = (v) => {
+    if (!v || typeof v !== 'object') return;
+    if (v.ruler && Array.isArray(v.turns) && v.id) ids.add(v.id);
+    Object.values(v).forEach(walk);
+  };
+  for (const dir of folders()) {
+    for (const n of fs.readdirSync(dir, { recursive: true }).map(String)) {
+      if (n.endsWith('.json')) walk(parsed(path.join(dir, n)));
+    }
+  }
+  return [...ids];
+}
+
 /** The most times the account manager was told of one matter. */
 export const told = () => {
   const n = {};

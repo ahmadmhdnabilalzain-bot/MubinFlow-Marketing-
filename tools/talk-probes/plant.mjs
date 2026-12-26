@@ -8,7 +8,8 @@
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, told } from './shelf.mjs';
+import { folders, heldRows, released, ruledTalks, told }
+  from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
@@ -16,7 +17,7 @@ export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
-  at: new Set(), after: 0 };
+  at: new Set(), after: 0, ruledOn: 0, lost: [] };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -189,11 +190,15 @@ export async function step(fn, read = () => '', again) {
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it
     if (back && process.env.TALK_CLOCK) await released(true);
+    const ruled = ruledTalks();
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
     // a third run, once it went on: what a ruling ordered is done once
     if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;
+    seen.ruledOn = ruled.length;
+    const now = new Set(ruledTalks());
+    seen.lost = ruled.filter((id) => !now.has(id));
     back?.();
     seen.told = told();
     seen.left = seen.again ? [] : heldRows().map((r) => r.matter);
