@@ -11,6 +11,8 @@ import './lib/gate-testkit.mjs';
 import { madeBytes } from './lib/paid-kill-fal.mjs';
 import { seed } from './lib/paid-kill-roads.mjs';
 import { sweepPaid } from './lib/paid-sweep.mjs';
+import { atPlace } from './lib/paid-place.mjs';
+import { withUsage } from './lib/usage.mjs';
 
 const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
 const MIN = 60_000;
@@ -127,5 +129,45 @@ test('a make that died after the mark has its row from the sweep alone',
     assert.equal(rows(root).length, 1);
     assert.match(rows(root)[0].why, /sent, answer lost/i);
     assert.equal(p.seen.length, 0);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+test('a sweep while the make is still running neither looks nor buys',
+  async () => {
+    const media = await import('../packages/media-gen/src/index.ts');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-sweep-'));
+    const jobs = path.join(root, 'paid-jobs');
+    const looked = [];
+    let finish;
+    const gate = new Promise((done) => { finish = done; });
+    const make = provider(() => 'done');
+    const http = async (r) => {
+      looked.push(r.method);
+      // the job is taken, then the status read hangs while the sweep runs
+      if (r.url.endsWith('/status')) await gate;
+      return make.http(r);
+    };
+    const submit = async (r) => (r.method === 'POST' ? { status: 200,
+      headers: {}, body: Buffer.from(JSON.stringify({ request_id: 'r-1',
+        status_url: 'https://queue.fal.run/x/requests/r-1/status',
+        response_url: 'https://queue.fal.run/x/requests/r-1',
+        cancel_url: 'https://queue.fal.run/x/requests/r-1/cancel' })) }
+      : http(r));
+    const op = media.planFalOp('nano_banana_3', 'generate',
+      { prompt: 'a loaf' }, { check: { notes: [], sections: [] } });
+    const running = withUsage({ job: 'INT-run', step: 's', root }, () =>
+      atPlace('running/1', () => media.runFalOp({ client: 'agency',
+        planId: 'p', key: 'k', http: submit, jobs, timeoutMs: 100_000,
+        filmDelivery: 'inline', sleep: async () => {}, ceilings: {},
+        references: [] }, op)));
+    while (!looked.length) await new Promise((r) => setTimeout(r, 20));
+    const p = provider(() => 'done');
+    const got = await sweepPaid({ dir: jobs, http: p.http,
+      now: () => Date.now() + 40 * 3_600_000 });
+    assert.deepEqual(got.map((x) => x.state), ['busy']);
+    assert.equal(p.seen.length, 0);
+    finish();
+    await running;
+    assert.equal(looked.filter((m) => m === 'POST').length, 0);
     fs.rmSync(root, { recursive: true, force: true });
   });

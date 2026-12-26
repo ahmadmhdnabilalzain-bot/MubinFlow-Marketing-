@@ -115,8 +115,9 @@ for (const road of Object.keys(PIECE)) {
     const clean = await run(road, root);
     assert.equal(clean.ok, true, clean.why);
     const paid = submits(log(root));
-    // the 3D model is a picture and then its mesh
-    assert.equal(paid, road === 'model3d' ? 2 : 1);
+    // the 3D model is a picture and then its mesh; the logo road draws
+    // two candidates
+    assert.equal(paid, ['model3d', 'logo'].includes(road) ? 2 : 1);
     assert.ok(clean.writes > 5);
     fs.rmSync(root, { recursive: true, force: true });
     const bad = (await each(clean.writes, (at) => fault(road, at, paid)))
