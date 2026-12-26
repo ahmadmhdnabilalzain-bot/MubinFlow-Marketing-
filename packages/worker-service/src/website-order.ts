@@ -24,6 +24,7 @@ import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
 import { holdReleased, holdRun } from "./order-held";
+import { arrived } from "./order-arrived";
 import { AFTER_TALK, waitLasts } from "./order-stuck";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
@@ -95,6 +96,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         done: true });
       return;
     }
+    await arrived(e, k, client, order, rk, rec);
     if (rec?.held !== undefined && rec.step === st.step
       && !await holdReleased(e, k, client, order, rk, rec, at)) {
       out.push({ job: `${k.record}:${order}`, slot: st.step,

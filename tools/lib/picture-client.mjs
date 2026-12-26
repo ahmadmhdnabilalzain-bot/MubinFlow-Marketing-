@@ -17,12 +17,22 @@ export const FREES = 'It is freed by the client\'s own photo, sent in the '
  * row apart from the talk's, so neither hides or lifts the other. */
 export const refusedMatter = (step) => `${step}/picture-refused`;
 
+/** The upload's file on this host: `ref` where it is one, else the copy
+ * the app kept beside the signed intake (a store reference is no path). */
+function localOf(order, ref) {
+  const dir = path.dirname(path.resolve(order.intake?.file ?? '.'));
+  const places = path.join(dir, 'upload-places.json');
+  const name = fs.existsSync(places)
+    ? JSON.parse(fs.readFileSync(places, 'utf8'))[ref] : undefined;
+  return name ? path.join(dir, 'uploads', name) : path.resolve(ref);
+}
+
 /** A usable photo of the client's that the step has not yet carried. */
 function photoFor(order, step) {
   const used = [...order.records ?? [], ...order.superseded ?? []]
     .filter((r) => r.artifact === step)
     .flatMap((r) => (r.files ?? []).map((f) => path.resolve(f)));
-  return intakePictures(order).map((p) => path.resolve(p.ref))
+  return intakePictures(order).map((p) => localOf(order, p.ref))
     .find((at) => fs.existsSync(at) && !used.includes(at));
 }
 

@@ -4,6 +4,7 @@
 // that moves the order within one tick; the zip, with its set-up guides,
 // when a site reaches delivery. The flow's functions are the repository's
 // own (tools/lib), loaded when the runner starts.
+import { takeSignedAnew } from "./order-inputs";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -113,6 +114,14 @@ WebsiteOrderPorts {
   const alone = <T>(c: string, fn: () => Promise<T>) =>
     underOrderFile(h.db, c, fn);
   return { orders: (c) => of(c).orders(c),
+    signedMark: (c, id) => alone(c, async () => {
+      const file = d.files(c)[id];
+      if (!file) return undefined;
+      const mark = await takeSignedAnew(h, c, file);
+      // the spend rule reads the profile before any step refreshes it
+      if (mark) await orderProfile(h, c, file);
+      return mark;
+    }),
     state: (c, id) => alone(c, async () => {
       const s = await of(c).state(c, id);
       // a pick or approval just taken onto the order (4zq)

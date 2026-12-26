@@ -2,8 +2,10 @@
 // concept sheet is built by code from them (LEDGER 4yg, 4lc): the signed
 // intake beside the order file, and the client's confirmed brief (the
 // store's signed-off document) on the order's records.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { marketingChatKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { writeAtomic } from "./runner-orders";
 
@@ -27,27 +29,69 @@ function placeFor(dir: string, name: string, bytes: Uint8Array): string {
   }
 }
 
+/** Which local file holds each upload, by its store reference. */
+const PLACES = "upload-places.json";
+
 /** The client's own files (the logo above all) written where the flow
  * looks for them, `uploads/` beside the signed intake, each under its
  * own name only (two of one name are both kept). A file the store cannot
  * give is named, not skipped silently: the build refuses an order whose
  * named logo is missing. */
 export async function keepUploads(h: ProdHost, client: string,
-  signed: string): Promise<void> {
+  signed: string): Promise<boolean> {
   const { uploads = [] } = JSON.parse(fs.readFileSync(signed, "utf8")) as
     { uploads?: { name: string; ref: string }[] };
   const dir = path.join(path.dirname(signed), "uploads");
+  const list = path.join(path.dirname(signed), PLACES);
+  const places: Record<string, string> = fs.existsSync(list)
+    ? JSON.parse(fs.readFileSync(list, "utf8")) : {};
+  let all = true;
   for (const u of uploads) {
     const name = path.basename(u.name);
     if (name.startsWith(".")) continue;
     const got = await h.ports.files.read(client, u.ref);
     if (!got.ok) {
       console.warn(`upload ${name}: ${got.message}`);
+      all = false;
       continue;
     }
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(placeFor(dir, name, got.bytes), got.bytes);
+    const at = placeFor(dir, name, got.bytes);
+    fs.writeFileSync(at, got.bytes);
+    places[u.ref] = path.basename(at);
   }
+  if (uploads.length) writeAtomic(list, `${JSON.stringify(places)}\n`);
+  return all;
+}
+
+/** The signed intake of a client's website order: its chat's file
+ * reference, when the chat was handed over. */
+export async function signedRefOf(h: ProdHost, client: string,
+  order: string): Promise<string | undefined> {
+  const r = await h.ports.store.get(client, "intake-chat" as never,
+    marketingChatKey(client, "website"));
+  const st = r.ok ? (r.record as { signedRef?: string; order?: string })
+    : undefined;
+  return st?.order === order ? st.signedRef : undefined;
+}
+
+/** An intake the client signed anew after the order started is taken onto
+ * the running order, its files with it. The old one stands until every
+ * new file is here. Returns the mark of the intake the order holds. */
+export async function takeSignedAnew(h: ProdHost, client: string,
+  orderFile: string): Promise<string | undefined> {
+  const o = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+    { orderId?: string; intake?: { kind?: string; file?: string } };
+  const file = o.intake?.kind === "chat" ? o.intake.file : undefined;
+  if (!file || !o.orderId || !fs.existsSync(file)) return undefined;
+  const ref = await signedRefOf(h, client, o.orderId);
+  const got = ref ? await h.ports.files.read(client, ref) : undefined;
+  if (got?.ok && !fs.readFileSync(file).equals(got.bytes)) {
+    const next = path.join(path.dirname(file), "signed-intake.new.json");
+    fs.writeFileSync(next, got.bytes);
+    if (await keepUploads(h, client, next)) fs.renameSync(next, file);
+  }
+  return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
 /** A client's uploads folder is their order's brand folder, empty or

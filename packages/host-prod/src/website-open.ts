@@ -7,13 +7,13 @@
 // with no signed intake is named, not faked.
 import fs from "node:fs";
 import path from "node:path";
-import { marketingChatKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
 import {
   brandOnOrder, briefOnOrder, keepSignedIntake, keepUploads, namesOnOrder,
+  signedRefOf,
 } from "./order-inputs";
 import { ensureJobFolder } from "./job-usage";
 import { underOrderFile } from "./order-file-lock";
@@ -24,17 +24,6 @@ export type Opened = { ok: true; file: string; opened: boolean }
     message: string };
 
 type Flow = { main(argv: string[]): Promise<void> };
-type Chat = { signedRef?: string };
-
-/** The chat's record of a client's website order: its signed intake's
- * file reference, when the chat was handed over. */
-async function signedRefOf(h: ProdHost, client: string, order: string):
-Promise<string | undefined> {
-  const r = await h.ports.store.get(client, "intake-chat" as never,
-    marketingChatKey(client, "website"));
-  const st = r.ok ? (r.record as Chat & { order?: string }) : undefined;
-  return st?.order === order ? st.signedRef : undefined;
-}
 
 /** The job number the sign-up opened for the order: the client's
  * pick and the revision rounds are filed under it, and the order's

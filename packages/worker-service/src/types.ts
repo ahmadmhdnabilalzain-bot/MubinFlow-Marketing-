@@ -164,6 +164,9 @@ export interface WebsiteOrderPorts {
   Promise<JobResult>;
   orders(client: string): Promise<string[]>;
   state(client: string, order: string): Promise<OrderState>;
+  /** Takes an intake signed anew onto the running order and returns the
+   * mark of the one it holds; absent: the order never takes another. */
+  signedMark?(client: string, order: string): Promise<string | undefined>;
   /** Asks the spend rule before a paid step; a refusal holds it. */
   maySpend(client: string, order: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
