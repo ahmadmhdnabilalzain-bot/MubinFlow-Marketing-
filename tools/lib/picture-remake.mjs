@@ -19,16 +19,6 @@ const makes = (order, step) => (order.records ?? []).filter((r) =>
 /** Which picture of the step this is: 1 the first, 2 the remade one. */
 export const roundOf = (order, step) => makes(order, step).length;
 
-/** The review's change points: its "- " lines, else its reasons. */
-export function pointsOf(review) {
-  const body = review.split('\n---\n')[0].split('\n')
-    .map((l) => l.trim())
-    .filter((l) => l && !/^(VERDICT|Version):/i.test(l));
-  const listed = body.filter((l) => l.startsWith('- '));
-  return listed.length ? listed.map((l) => l.slice(2))
-    : body.filter((l) => !l.startsWith('{'));
-}
-
 const corrected = 'This is a remake. The first picture is sent as the '
   + 'reference: change only what these points name and keep everything '
   + 'else.';
@@ -116,10 +106,4 @@ export async function remake({ file, step, order, made, flow, jobNumber,
   const refused = await fileRemade(file, step, out.records[0], flow);
   return refused ?? { ok: false, code: 'not-connected', message: `${step}: `
     + 'remade once, waits for the creative director\'s second review' };
-}
-
-/** `ctx`: { file, step, order, made, review, flow, jobNumber, deps }:
- * a refusal with the new picture still to be bought. */
-export async function afterChanges(ctx) {
-  return remake(ctx, pointsOf(ctx.review));
 }

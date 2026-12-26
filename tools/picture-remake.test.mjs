@@ -8,8 +8,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  afterChanges, makeLeft, pointsOf, remakeRefs, remakeTask, roundOf,
+  makeLeft, remake, remakeRefs, remakeTask, roundOf,
 } from './lib/picture-remake.mjs';
+import { pointsOf } from './media-review.mjs';
 import { signRecord } from './lib/picture-judge.mjs';
 import { orderAtPictures } from './fixtures/picture-remake-order.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -36,14 +37,14 @@ const filing = { main: async ([, file, recFile]) => {
   o.records.push(JSON.parse(fs.readFileSync(recFile)));
   fs.writeFileSync(file, JSON.stringify(o));
 } };
-const run = ({ dir, file, o }, deps) => afterChanges({ file, step: STEP,
-  order: o, made: o.records.at(-1), review: REVIEW, flow: filing, deps });
+const run = ({ dir, file, o }, deps) => remake({ file, step: STEP,
+  order: o, made: o.records.at(-1), flow: filing, deps }, pointsOf(REVIEW));
 
 test('the points are what the review lists', () => {
   assert.deepEqual(pointsOf(REVIEW),
     ['the sky is flat', 'the mark is cropped']);
   assert.deepEqual(pointsOf('VERDICT: changes-asked\nVersion: v\nToo dim.\n'
-    + '\n---\n\nModel: m\n'), ['Too dim.']);
+    + '\n---\n'), ['Too dim.']);
 });
 
 test('the first changes-asked remakes once, from the points', async () => {

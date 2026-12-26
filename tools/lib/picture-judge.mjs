@@ -11,7 +11,8 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { modelOf, reviewFile, systemText } from '../media-review.mjs';
+import { modelOf, readRecord, systemText, writeReview }
+  from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -25,7 +26,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, makeLeft, pointsOf, roundOf }
+import { makeLeft, remake, roundOf }
   from './picture-remake.mjs';
 import { rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
@@ -168,10 +169,10 @@ export async function reviewOf(order, step, made, file, ctx) {
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
-  const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
-    outputTokens: r.units?.tokensOut, thoughtTokens: 0 }, r.model,
-  Number(r.costUsd ?? 0).toFixed(4))}Version: ${version}\n`;
-  fs.writeFileSync(out, text);
+  const text = writeReview(out, { text: r.text,
+    inputTokens: r.units?.tokensIn, outputTokens: r.units?.tokensOut,
+    thoughtTokens: 0 }, r.model, Number(r.costUsd ?? 0).toFixed(4), [],
+  `Version: ${version}\n`);
   return { out, text, version };
 }
 
@@ -206,8 +207,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     throw e;
   }
   const ok = approvedFor(r.text, r.version);
+  // a review written before its record was kept names no point
+  const points = readRecord(r.out)?.points ?? [];
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points: pointsOf(r.text), taste: tasteOf(r.text) });
+    { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
@@ -222,11 +225,12 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return holdPicture(ctx, talk);
   }
   if (!ok) {
-    if (makeLeft(readOrder(file), step, deps)) {
-      return afterChanges({ ...ctx, order, review: r.text });
+    if (points.length && makeLeft(readOrder(file), step, deps)) {
+      return remake({ ...ctx, order }, points);
     }
-    return holdPicture(ctx, talk, 'the picture is refused and no new one is '
-      + 'left to buy');
+    return holdPicture(ctx, talk, points.length ? 'the picture is refused and '
+      + 'no new one is left to buy' : 'the picture is refused and its review '
+      + 'names no point to remake from');
   }
   return sign(made, { model: modelOf(r.text), reviewFile: r.out });
 }

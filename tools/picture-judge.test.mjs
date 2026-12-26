@@ -174,3 +174,38 @@ test('the signer\'s model is the footer\'s, never a line of the body',
       process.env.MF_JUDGED_RUNS_FILE = runs;
     }
   });
+
+test('the paid remake is told each point whole, over three lines, EN and '
+  + 'AR', async () => {
+  const runs = process.env.MF_JUDGED_RUNS_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  delete process.env.MF_JUDGED_RUNS_FILE;
+  const en = 'Move the mark out of the sky and give it the calm ground at '
+    + 'the foot of the frame, where the eye rests after the loaf and the '
+    + 'hand that holds it, and keep the warm light on it END-EN.';
+  const ar = 'انقل العلامة من السماء إلى الأرضية الهادئة أسفل الصورة، حيث '
+    + 'تستقر العين بعد الرغيف واليد التي تحمله، وأبقِ الضوء الدافئ عليها، '
+    + 'ولا تغيّر شيئًا آخر في المشهد ولا في ترتيب العناصر داخل الإطار آخر.';
+  // the signer's own answer breaks a point over lines of its own too
+  const broken = (s) => `- ${s.replace(/(.{60}\S*) /g, '$1\n  ')}`;
+  try {
+    const { file } = order();
+    fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+    let got;
+    const ask = async ({ task }) => ({ model: 'claude-opus-4-1', costUsd: 0,
+      units: {}, text: 'VERDICT: changes-asked\nVersion: '
+        + `${/^Version: (\w+)$/m.exec(task)[1]}\n${broken(en)}\n- ${ar}\n` });
+    const make = async (x) => { got = x.remake.points;
+      return { ok: false, code: 'failed' }; };
+    await judgeStep({ file, step: STEP, flow: {}, jobNumber: 'J-1',
+      deps: { ask, make, loopCfg: { reviewHold: { held: false } } } });
+    assert.deepEqual(got, [en, ar]);
+    const rec = JSON.parse(fs.readFileSync(path.join(path.dirname(file),
+      'docs', `${STEP}-review.record.json`), 'utf8'));
+    assert.deepEqual(rec, { verdict: 'changes-asked', points: [en, ar],
+      findings: [] });
+  } finally {
+    process.env.MF_JUDGING_HOLD_FILE = HELD;
+    process.env.MF_JUDGED_RUNS_FILE = runs;
+  }
+});
