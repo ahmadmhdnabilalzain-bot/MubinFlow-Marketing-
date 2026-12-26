@@ -3120,6 +3120,10 @@
   ],
   "4yh": [
    [
+    "Turn each concept into its own picture prompt that shows exactly",
+    "it: five concepts, five Nano Banana 3 pictures, none built by code."
+   ],
+   [
     "Code never composes a preview: it supplies exact facts; a reader",
     "checks names, licence, year, actions, Arabic with the records."
    ],
@@ -4073,7 +4077,7 @@
   "4hf": "tells the lead not to fix agent work in code",
   "4jj": "carded as 4db",
   "4jr": "replaced by 4yh",
-  "4qf": "replaced by 4yh",
+  "4qf": "carried in the further cards of 4yh",
   "4ni": "carded as 5ap",
   "4oa": "carded as 4yk",
   "4ol": "carded as 4vc",

@@ -8,6 +8,7 @@ import { writerSystem } from './lib/maker-write.mjs';
 import { OWNER_GUIDE, PEOPLE_LINES } from './lib/makers-own.mjs';
 import { QUESTION } from './lib/people-judge.mjs';
 import { filmRefusal } from './lib/social-genfilm-plan.mjs';
+import { seatText } from './rule-reach.mjs';
 
 const block = (actions, stepKind) => makerPages({ actions, stepKind,
   role: 'film-producer' }, { order: {}, root: ROOT }).block;
@@ -36,4 +37,11 @@ test('a guest in a uniform is refused, as a speaker is', () => {
   const out = filmRefusal({ shots: [{ scene: 'a counter', seconds: 4 }],
     guest: { look: 'a man in a police uniform' } });
   assert.match(JSON.stringify(out), /guest\.look:/);
+});
+
+test('website concept makers and the judge carry one prompt a concept', () => {
+  for (const seat of ['creative-director', 'quality-reviewer']) {
+    assert.match(seatText(seat, 'website', ROOT).replace(/\s+/g, ' '),
+      /five concepts, five Nano Banana 3 pictures, none built by code/, seat);
+  }
 });
