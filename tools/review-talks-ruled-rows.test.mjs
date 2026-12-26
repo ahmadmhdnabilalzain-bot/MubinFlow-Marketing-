@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { FORM } from './lib/talk-say.mjs';
-import { composedTalk, reviewTalk } from './lib/picture-talk.mjs';
+import { reviewTalk } from './lib/picture-talk.mjs';
 import { takeEdit } from './lib/concept-edit-talk.mjs';
 
 const ORDER = 'move the title';

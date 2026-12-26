@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
-import { composedTalk, reviewTalk } from './lib/picture-talk.mjs';
+import { reviewTalk } from './lib/picture-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
