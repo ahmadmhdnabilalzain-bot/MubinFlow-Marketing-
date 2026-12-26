@@ -122,7 +122,8 @@ export async function marketingWhichOrderAgain(store: MarketingStore,
   for (const row of latest(l.records.map((r) => r.record))) {
     const task = await store.get(client, "task", row.subject.split(" ")[1]!);
     const asks = task.ok && task.record.jobNumber === undefined
-      && !["done", "cancelled"].includes(task.record.state);
+      // a run that ended at the question has not had its answer
+      && task.record.state !== "cancelled";
     if (!asks) {
       if (!task.ok && task.code !== "not-found") continue;
       await marketingHeldOver(store, client, row.subject,

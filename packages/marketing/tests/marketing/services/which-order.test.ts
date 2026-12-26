@@ -135,4 +135,17 @@ describe("which order is meant", () => {
     await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
     expect((await rows(r))[0]!.closedAt).toBeDefined();
   });
+  it("keeps its row when the task's run ended at the question", async () => {
+    const r = await twoOrders("signed-off");
+    const call = await runner(r, "graphic-designer", "start",
+      "design-deliverable");
+    await call("artifact_read", { artifact: DOC });
+    const l = await r.ports.store.list(CLIENT, "task");
+    for (const { record, version } of l.ok ? l.records : []) {
+      await r.ports.store.replace(CLIENT, "task",
+        { ...record, state: "done" } as never, version);
+    }
+    await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
+    expect((await rows(r))[0]!.closedAt).toBeUndefined();
+  });
 });
