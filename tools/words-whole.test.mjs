@@ -124,22 +124,28 @@ test('a planted cut of a held reason is found', () => {
 });
 
 // 5dp, the intake chat: neither its code nor the packs it reads may ask
-// it to shorten, sum up or cap what is said to or by the client
+// it to shorten, sum up or cap what is said to or by the client. Kept
+// out of this scan by the lead's ruling: declining what we do not sell
+// in one sentence (five-services.ts, client-words.md).
 const CHAT_ASKS = new RegExp(['short (turns?|questions|reflection)',
-  'few short', 'about \\d+ sentences', 'one (plain )?sentence',
+  'few short', 'about \\d+ sentences', '(in|with) one short sentence',
+  'say (it|them) in one sentence',
   'in one (plain |short )?line', 'one plain line', 'one line of why',
   'name and one line', 'summari[sz]e ', 'briefly',
-  'short\\s+sentences'].join('|'), 'i');
+  'short\\s+sentences', '(at most|up to|no more than) (the )?\\d+ '
+    + '(references|that|gaps|questions|points)', '\\(at most \\d+\\)'
+].join('|'), 'i');
 const CHAT_CODE = ['runner/src/intake-stages.ts',
   'runner/src/intake-agents.ts', 'runner/src/intake-watch.ts',
-  'runner/src/five-services.ts', 'runner/src/positioning-seat.ts',
+  'runner/src/positioning-seat.ts',
   'runner/src/intake-browse-seat.ts',
-  'marketing/src/marketing/services/intake-chat-fields.ts'];
+  'marketing/src/marketing/services/intake-chat-fields.ts',
+  'marketing/src/marketing/services/intake-chat-scope.ts'];
 const PACK = 'skills/client-onboarding/';
 const CHAT_PACK = ['SKILL.md', 'library/discovery/index.md',
   'library/discovery/new-site.md', 'library/discovery/staged-questions.md',
   'frameworks/needs-method.md', 'frameworks/question-design.md',
-  'frameworks/plain-word-intake.md', 'frameworks/client-words.md',
+  'frameworks/plain-word-intake.md',
   'playbooks/lead-a-non-marketer.md'];
 
 test('no instruction the chat agent gets asks it to be short', () => {
@@ -157,7 +163,8 @@ test('no instruction the chat agent gets asks it to be short', () => {
 
 test('planted: a short turn asked of the chat is found', () => {
   for (const s of ['Keep short turns.', 'At most about 5 sentences',
-    'said back in one short line', 'in plain short sentences']) {
+    'said back in one short line', 'in plain short sentences',
+    'at most the 3 that block', 'at most 5 references']) {
     assert.match(s, CHAT_ASKS);
   }
 });

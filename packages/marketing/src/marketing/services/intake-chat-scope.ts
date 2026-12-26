@@ -74,7 +74,6 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       else if (!seen.has(url)) { seen.add(url); value.push({ url, like }); }
     }
   }
-  if (value.length > 5) problems.push("at most 5 references");
   const same = JSON.stringify(value) === JSON.stringify(st.benchmarks);
   return { value, changed: !same, problems };
 }
