@@ -70,3 +70,19 @@ test('a person\'s release buys one more judging', async () => {
   await hear(yes, 'c');
   assert.ok(first().acted);
 });
+
+test('ruled "stands" and unconfirmed lifts nothing', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-unhad-'));
+  const talk = peopleTalks({ job: 'J-r', dir, ask: async (c) => ({ text:
+    c.task.startsWith(TALK_FORM.rule) ? ruled(ORDER, true)
+      : c.task.startsWith(TALK_FORM.have)
+        ? '{"confirmed":false,"words":"I do not have it."}' : 'No.' }) });
+  for (let i = 0; i < 3; i += 1) {
+    await talk.heard({ key: 'w', verdict: no, bytes: Buffer.from(`t${i}`),
+      carried: null }).catch(() => {});
+  }
+  const [kept] = storeOf(dir).talks;
+  assert.equal(kept.stands, true);
+  assert.notEqual(kept.state, 'confirmed');
+  assert.equal(talk.ruledOn('w').stands, false);
+});

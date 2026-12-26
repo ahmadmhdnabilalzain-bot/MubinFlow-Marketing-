@@ -6,7 +6,7 @@ import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
-import { endedWell } from './talk-state.mjs';
+import { goesOn } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -174,7 +174,7 @@ const latest = (talks, kind) => new Map(talks.filter((x) => x.channel
  * whichever build its row was filed on. */
 function closedWell(ctx, talks, kind) {
   for (const [to, t] of latest(talks, kind)) {
-    if (endedWell(t)) rowGone(ctx.file, `${kind}/${to}/`);
+    if (goesOn(t)) rowGone(ctx.file, `${kind}/${to}/`);
   }
 }
 
