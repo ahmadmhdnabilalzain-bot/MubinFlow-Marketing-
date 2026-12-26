@@ -87,7 +87,11 @@ const silenceOn = (kept, id) => async (role, threw) => {
 async function wakeThrown(kept, id) {
   const i = kept.talks.findIndex((t) => t.id === id);
   const t = kept.talks[i];
-  if (!t || !unsettled(t) || !t.turns.findLast((x) => x.silent)?.threw) return;
+  if (!t || !unsettled(t)) return;
+  // only a silence nothing has woken yet: the clock's own wake stands
+  const mute = t.turns.findLastIndex((x) => x.silent);
+  if (!t.turns[mute]?.threw
+    || mute < t.turns.findLastIndex((x) => x.reasked)) return;
   kept.talks[i] = woken(kept.talks[i], new Date().toISOString(), true);
   await kept.save();
 }
