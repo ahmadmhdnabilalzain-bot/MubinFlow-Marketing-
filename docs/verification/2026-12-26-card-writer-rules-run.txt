@@ -1,0 +1,14 @@
+The card writer's prompt carries no rule only the lead works by. Run on
+2026-12-26: the real card writer (draftCards, claudeAsk, the usage gate)
+on the mubinflow-ae-site order, with a stand-in `claude` that records what
+it is sent and answers nothing. No model was called, so the empty answer
+is refused afterwards by the sector bar; that is the stand-in, not a fault.
+Rules file whole: 198636 characters. Sent to an agent: 87525.
+Six calls: three writers, each tried twice.
+
+call 1: prompt 132834 characters, rules sent 298, of them lead-only 0
+call 2: prompt 135885 characters, rules sent 298, of them lead-only 0
+call 3: prompt 136018 characters, rules sent 298, of them lead-only 0
+call 4: prompt 132834 characters, rules sent 298, of them lead-only 0
+call 5: prompt 135885 characters, rules sent 298, of them lead-only 0
+call 6: prompt 136018 characters, rules sent 298, of them lead-only 0
