@@ -13,6 +13,7 @@ import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
+import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
@@ -73,21 +74,6 @@ function turned(out, files, given) {
     // the manager asked again with the side's question before them
     words: mode() === 'two' && given.includes('Which thing?') ? SECOND
       : MARK });
-}
-
-/** Work no call gave before: each string of the reply says so. */
-function renewed(v, n) {
-  const more = (x) => {
-    if (typeof x === 'string') return `${x} New ${n}.`;
-    if (Array.isArray(x)) return x.map(more);
-    if (!x || typeof x !== 'object' || ArrayBuffer.isView(x)) return x;
-    return Object.fromEntries(Object.entries(x)
-      .map(([k, y]) => [k, more(y)]));
-  };
-  const said = typeof v === 'string' ? json(v) : json(v?.text);
-  if (said && typeof said === 'object') return inShape(v, more(said));
-  if (typeof v === 'string') return more(v);
-  return typeof v?.text === 'string' ? { ...v, text: more(v.text) } : v;
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -293,7 +279,7 @@ export function plant(fn) {
           `${JSON.stringify(given)}\n`);
       }
       if (mode() === 'fresh' && !asked && !TALK.test(given)) {
-        return renewed(v, seen.calls);
+        return renewed(v, seen.calls, inShape);
       }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
