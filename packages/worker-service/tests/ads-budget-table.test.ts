@@ -189,3 +189,35 @@ describe("a raise is measured from the lowest figure since the stop", () => {
     expect(await t.open()).toEqual([]);
   });
 });
+
+describe("one campaign never has two rows", () => {
+  it.each([0.2, 0.6])("closed, pause failed, budget %s", async (share) => {
+    const t = await live();
+    platform(t, "failed");
+    t.budget(0.5);
+    await t.tick();
+    await stop(t, "closed");
+    t.budget(share);
+    for (const d of [3, 4]) await adsCloseJobs(t.e, t.ports, C, day(d));
+    const open = await t.open();
+    expect(open.map((a) => a.figures)).toHaveLength(1);
+    expect(open[0]!.figures).toContain("not confirmed");
+    if (share > 0.5) expect(open[0]!.figures).toContain("raised the budget");
+  });
+});
+
+describe("back to the lowest figure or below", () => {
+  it.each([0.2, 0.1])("after a stop, %s closes the row", async (share) => {
+    const t = await live();
+    t.reads();
+    await stop(t, "total");
+    t.budget(0.2);
+    await t.tick(24);
+    t.budget(0.6);
+    await t.tick(24);
+    expect(await t.open()).toHaveLength(1);
+    t.budget(share);
+    await t.tick(24);
+    expect(await t.open()).toEqual([]);
+  });
+});
