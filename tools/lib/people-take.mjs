@@ -15,7 +15,7 @@ const tagged = (role, model) => (model === 'muse_image_2' && role
   : role);
 
 export async function takeOf(o, { task, uploads, people = true,
-  role = ROLES, sizes = SIZES }) {
+  role = ROLES, sizes = SIZES, seen }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
   const { job, dir, ratio, d, model } = o;
   const head = tagged(role, model);
@@ -37,6 +37,7 @@ export async function takeOf(o, { task, uploads, people = true,
   };
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
+    ...(seen?.length && { files: seen }),
     people, model, edit: uploads.length > 0, planCheck: d.planCheck,
     // the role words of the references stand in the reviewed prompt, and
     // a banned word goes back to the writer: code edits nothing after

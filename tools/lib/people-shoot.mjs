@@ -86,7 +86,7 @@ function released(ports, was, kind, order) {
   const turn = { judge: ports.judgeFaceless ?? ports.judge };
   if (kind === 'faceless') return [ports.faceless, turn];
   const make = kind === 'fresh' && !order ? () => ports.fresh(was)
-    : () => ports.change(was, order ?? was.verdict.change);
+    : () => ports.change(was, order ?? was.verdict.change, Boolean(order));
   return [make, { carried: order }];
 }
 
@@ -125,7 +125,8 @@ export async function shootJudged(ports) {
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
     t = await run(`change-${n}`, () => ports.change(was,
-      was.order ?? was.verdict.change), { carried: was.order });
+      was.order ?? was.verdict.change, Boolean(was.order)),
+    { carried: was.order });
   }
   if (t.verdict.believed) return done(t, false);
   ruled = await ports.spent?.() ?? ruled;
