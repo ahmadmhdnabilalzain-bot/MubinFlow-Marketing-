@@ -246,7 +246,10 @@ export function chatAsk(ask, o = {}) {
       reviewed, ctx });
     const owed = reviewed || (book.talks.length
       && unsettled(book.talks.at(-1)));
-    const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
+    const request = { system: a.system, task: base, ctx,
+      message: name ?? tagOf(base) };
+    const talk = () => ({ ctx, cfg, book, request, reply: r.text,
+      words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
         await mend([{ what, where: "answer", rule: "the review talk" }]);
         keep();

@@ -17,16 +17,23 @@ import { eachClient } from "./each-client";
 /** `{ ask, config }` as `settleChatTalks` takes them. */
 export type ChatSeats = { ask?: unknown; config?: unknown };
 
+const SIX_HOURS = 6 * 3_600_000;
+
 async function run(h: ProdHost, client: string, dir: string,
   chat: ChatSeats | undefined) {
   const file = path.join(dir, "order.json");
   await settleChatTalks(dir, chat);
   sweepHeld(file, path.basename(dir));
   for (const row of openRows(file, path.basename(dir))) {
+    // a hold no seat answers is told again every six hours it lasts
+    const again = row.since ? Math.floor((h.time.ms()
+      - Date.parse(row.since)) / SIX_HOURS) : undefined;
+    const stuck = /switch\.|next try\./.test(row.why) && again !== undefined;
     // one alarm a row: told once, however often it is read
     await marketingHeldAlarm(h.ports.store, client,
       // the row's name is the talk's id: a later note raises no second
-      `run ${row.order} ${row.matter}`, `client ${client}`,
+      `run ${row.order} ${row.matter}${stuck ? ` held ${again}` : ""}`,
+      `client ${client}`,
       `client ${client}: ${row.why}`, row.at, "run");
   }
 }

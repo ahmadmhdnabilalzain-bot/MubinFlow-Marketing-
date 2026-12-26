@@ -21,7 +21,7 @@ export function passedOlder(ids, name, bookOf) {
 
 /** What the ask carries where several messages wait. */
 export const askAll = (ids, texts) => (ids.length > 1 && texts
-  ? '\n\n--- client messages not yet answered: answer each ---\n'
+  ? '\n\n--- owed to the client, not yet answered: answer each ---\n'
     + texts.map((t, i) => `${ids[i]}: ${t}`).join('\n') : '');
 
 const FORM = 'For each client message below, say whether the reply answers '

@@ -89,7 +89,14 @@ export async function replyTalk(o) {
   let done;
   try {
     done = await settle(talks, spec);
-  } finally { await rows(o, talks); }
+  } finally {
+    // a direct caller's request: what a lost draft is written again from
+    if (o.request && talks.length) {
+      talks.at(-1).request = o.request;
+      await save?.();
+    }
+    await rows(o, talks);
+  }
   // a reply the talk still holds is not sent
   if (unsettled(done)) {
     throw new LoopRefusal(talkProblems([done]).join('; '));

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { markSent } from './lib/chat-settle.mjs';
+import { markSent, settleChatTalks } from './lib/chat-settle.mjs';
 import { chatAsk, chatSession } from './lib/gen-loop-chat.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
@@ -243,6 +243,50 @@ test('a direct caller: stored first, then marked, a death between loses '
   assert.equal(stored.size, 1);
   assert.ok(w.talks().every((x) => x.sent));
 });
+
+clocked('a switch held by a person: the row says so', async (t) => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  const [row] = w.rows();
+  at(t, START + 11 * 60_000);
+  const calls = w.calls;
+  await releaseRow(w.file, JOB, { matter: row.matter, words: '',
+    by: 'clock', clock: true }, { chat: { ask: w.chat.ask,
+    config: config(true) } });
+  assert.equal(w.calls, calls, 'nobody is asked');
+  assert.match(w.rows()[0].why, /held by a person's switch/);
+  w.pass = true;
+  await releaseRow(w.file, JOB, { matter: row.matter, words: '',
+    by: 'clock', clock: true }, { chat: w.chat });
+  assert.match(w.rows()[0].why, /passed, not sent/);
+});
+
+test('a direct reply whose draft is gone is written again once, checked',
+  async () => {
+    const w = world();
+    w.pass = false;
+    const run = () => withUsage({ job: JOB, dir: w.dir, message: 'm1' },
+      () => chatAsk(w.chat.ask, { ...w.chat, services: ['support'] })(
+        { task: 'ASKED hours?' }));
+    await assert.rejects(run());
+    fs.rmSync(path.join(w.dir, 'chat-drafts'), { recursive: true });
+    const talks = w.talks()[0];
+    for (const x of talks.turns) {
+      x.at = new Date(Date.parse(x.at) - 11 * 60_000).toISOString();
+    }
+    const at1 = path.join(w.dir, 'talks', fs.readdirSync(
+      path.join(w.dir, 'talks'))[0]);
+    fs.writeFileSync(at1, JSON.stringify([talks]));
+    w.pass = true;
+    const [got] = await settleChatTalks(w.dir, w.chat);
+    assert.equal(got.state, 'confirmed');
+    assert.equal(w.talks()[0].remade, true);
+    await run();
+    const calls = w.calls;
+    await run();
+    assert.equal(w.calls, calls, 'nothing drafted again');
+  });
 
 clocked('the held row says where the draft lies', async () => {
   const w = world();

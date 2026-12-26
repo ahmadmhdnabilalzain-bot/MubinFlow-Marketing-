@@ -97,6 +97,8 @@ const about = (o) => o.of ?? ((t) => (!o.channel || t.channel === o.channel)
 function rowsOf(o) {
   if (o.on) {
     return { has: (id) => o.on.approvals?.some((r) => r.matter === id),
+      say: (id, to) => o.on.approvals.filter((r) => r.matter === id)
+        .forEach((r) => Object.assign(r, to(r))),
       put: (row) => rowOn(o.on, row), drop: (id) => rowsOff(o.on, [id]),
       raise: (id, handUp) => o.on.approvals.filter((r) => r.matter === id
         && (r.handUp ?? 0) < handUp).forEach((r) => { r.handUp = handUp; }) };
@@ -107,6 +109,8 @@ function rowsOf(o) {
       + 'held rows');
   }
   return { has: (id) => openRows(file, o.order).some((r) => r.matter === id),
+    say: (id, to) => changeRows(file, o.order, id,
+      (r) => ({ ...r, ...to(r) })),
     put: (row) => (fs.existsSync(file) ? fileHeld(file, row)
       : fileHeldIn(path.dirname(file), row)),
     raise: (id, handUp) => changeRows(file, o.order, id,
@@ -131,12 +135,18 @@ function note(rows, o, matter, seat, why, handUp) {
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
   waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t));
 
-/** A reply its talk passed and no road has sent yet: the row says so. */
-export function noteUnsent(t, o) {
+/** The row of a talk something other than a seat holds says what does:
+ * `since` is when that began, and stays while it lasts. */
+export function noteStuck(t, o, why) {
   const rows = rowsOf(o);
-  if (rows.has(t.id)) rows.drop(t.id);
-  rows.put(heldRow({ order: o.order, matter: t.id, seat: t.to,
-    why: `talk ${t.id} passed, not sent`, at: new Date().toISOString() }));
+  const now = new Date().toISOString();
+  const said = `talk ${t.id} ${why}.`;
+  if (!rows.has(t.id)) {
+    rows.put(heldRow({ order: o.order, matter: t.id, seat: t.to, why: said,
+      at: now }));
+  }
+  rows.say(t.id, (r) => (r.why.endsWith(`${why}.`) && r.since ? {}
+    : { why: said, since: now }));
 }
 
 /** A talk file nobody can read holds, and the alarm says which. */

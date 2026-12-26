@@ -18,7 +18,7 @@ import { keptDraft } from './chat-kept.mjs';
 import { delivered, replyTalk } from './chat-talk.mjs';
 import { LoopRefusal, loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { talkSay } from './gen-loop-chat.mjs';
-import { noteUnsent } from './talk-unfinished.mjs';
+import { noteStuck } from './talk-unfinished.mjs';
 import { talksAt, unsettled } from './talks.mjs';
 
 const APPLY = 'You wrote this reply to a client. Apply the ruling to it and '
@@ -48,16 +48,39 @@ async function one(dir, tag, o, cfg) {
   const book = bookOf(dir, tag);
   if (!open(book.talks.at(-1))) return undefined;
   const draft = keptDraft(dir, tag);
-  const kept = draft.read();
-  const ctx = { ...kept?.ctx, dir };
+  const off = reviewHeld(cfg);
+  const kept = draft.read() ?? (off ? null
+    : await remade(dir, { o, cfg, book, draft }));
+  const ctx = { ...kept?.ctx, ...book.talks.at(-1).request?.ctx, dir };
   const order = ctx.job ?? ctx.client ?? path.basename(dir);
-  if (kept && unsettled(book.talks.at(-1)) && !reviewHeld(cfg)) {
+  if (kept && unsettled(book.talks.at(-1)) && !off) {
     await ask(dir, { tag, o, cfg, book, draft, kept, ctx, order });
   }
   const t = book.talks.at(-1);
-  // confirmed and nobody has sent it: the row says so, and stays
-  if (!unsettled(t) && !t.sent) noteUnsent(t, { dir, order });
+  // held by something no seat answers: the row says what, and stays
+  const why = (!unsettled(t) && 'passed, not sent')
+    || (off && 'is held by a person\'s switch')
+    || (!draft.read() && 'lost its draft: written again at the next try');
+  if (why) noteStuck(t, { dir, order }, why);
   return { talk: t.id, state: t.state };
+}
+
+/** A direct reply whose draft is gone is written once more, from the
+ * request kept on its talk, and then checked like any other. */
+async function remade(dir, { o, cfg, book, draft }) {
+  const last = book.talks.at(-1);
+  const q = last.request;
+  if (!q || last.remade || !unsettled(last)) return null;
+  const say = talkSay(o, { ...q.ctx, dir }, { usd: 0 });
+  const text = await say(q.ctx.role, cfg.models.draft, q.system ?? '',
+    q.task);
+  last.remade = true;
+  await book.save();
+  const value = { message: q.message, points: [{ what: last.question }],
+    answer: { text, costUsd: 0, model: cfg.models.draft }, reviewed: true,
+    ctx: q.ctx };
+  draft.write(value);
+  return value;
 }
 
 async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
