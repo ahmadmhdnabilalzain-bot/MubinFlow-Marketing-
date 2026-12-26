@@ -71,8 +71,8 @@ export async function pageTalk(io, deps, state) {
     await hold();
     return { event: 'The page is written again.' };
   };
-  // an open talk goes on over the page that stands now
-  const open = state.talks.find((t) => t.state !== 'confirmed');
+  // an open talk, or a ruled one not acted on, goes on over this page
+  const open = state.talks.find(unsettled);
   // a talk left held files its row on the run that leaves it
   try {
     await seatTalk(state.talks, { id: open?.id ?? fresh,

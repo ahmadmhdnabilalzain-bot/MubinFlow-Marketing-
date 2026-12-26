@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
 import { talksIn } from './talk-gate.mjs';
-import { held, silent } from './talk-ruling.mjs';
+import { held, makerOwes, silent } from './talk-ruling.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
 
 const named = (file) => path.basename(path.dirname(file)) === 'talks'
@@ -30,7 +30,8 @@ export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
         noteUnreadable(String(name), e.message, at);
         continue;
       }
-      for (const t of talksIn(value).filter(held)) {
+      const stuck = (t) => held(t) || makerOwes(t) !== undefined;
+      for (const t of talksIn(value).filter(stuck)) {
         noteTalk(t, at, key(file, t.id));
         if (silent(t)) asleep.add(key(file, t.id));
       }

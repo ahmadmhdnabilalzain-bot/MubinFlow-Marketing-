@@ -13,7 +13,7 @@ import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, whole }
+import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -222,7 +222,7 @@ function refusal(t, ask) {
 async function takeUp(t) {
   let r = null;
   for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && !running.has(`${t.seat.file}#${x.id}`)) {
+    if (unsettled(x) && !running.has(`${t.seat.file}#${x.id}`)) {
       r = await run(t, x);
     }
   }

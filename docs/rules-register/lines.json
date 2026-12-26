@@ -31742,27 +31742,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3247",
+   "id": "org/knowledge-map.json:3251",
    "file": "org/knowledge-map.json",
-   "line": 3247,
+   "line": 3251,
    "words": [
     "\"why\": \"what each talk channel must hand over: data a gate ",
     "reads\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3427",
-   "file": "org/knowledge-map.json",
-   "line": 3427,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31805,6 +31790,21 @@
    "id": "org/knowledge-map.json:3439",
    "file": "org/knowledge-map.json",
    "line": 3439,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3443",
+   "file": "org/knowledge-map.json",
+   "line": 3443,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36973,6 +36973,20 @@
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
     "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:7",
+   "file": "org/talk-lifts.json",
+   "line": 7,
+   "words": [
+    "\"the judge's no of taste on a take; code refusals never ",
+    "reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/talk-lifts.test.mjs"
    ]
   },
   {
