@@ -1,4 +1,5 @@
 // A ruled doubt on a source of a built document (lib/site-used.mjs).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

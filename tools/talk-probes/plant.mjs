@@ -6,6 +6,7 @@
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
+import 'tsx';
 import { writeSync } from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
