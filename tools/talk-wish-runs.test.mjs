@@ -88,6 +88,11 @@ async function world(answer, road, life = {}) {
       () => ({}) } });
   const picture = async (_c, _o, id) => {
     const file = path.join(dir, `${id}.png`);
+    if (life.kill === id) {
+      life.kill = undefined;
+      life.dead = true;
+      throw new Error('process died');
+    }
     if (!fs.existsSync(file)) {
       paid[id] += 1;
       fs.writeFileSync(file, 'png');
@@ -281,8 +286,8 @@ test('an extra key is left alone', async () => {
     []);
 });
 
-test('a silent judge at the make step: nothing paid for that piece, then '
-  + 'it is made once', async () => {
+test('a silent judge at the make step: no picture is paid for that piece '
+  + '(its design text is written before the check), then one', async () => {
   let ready = false;
   const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'make');
   await x.day(0, 8 * 60);
@@ -294,3 +299,38 @@ test('a silent judge at the make step: nothing paid for that piece, then '
   assert.deepEqual([x.paid.p1, x.paid.p2], [1, 1]);
   assert.deepEqual((await x.piece('p1')).files, ['p1.png']);
 });
+
+test('a kill between the judge\'s pass and the make gives one make',
+  async () => {
+    let ready = false;
+    const life = { dead: false };
+    const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'make',
+      life);
+    await x.day(0, 60);
+    ready = true;
+    life.kill = 'p1';
+    await x.day(75, 30 * 60, () => { life.dead = false; });
+    assert.equal(life.kill, undefined, 'the make was reached and killed');
+    assert.equal((await x.piece('p1'))?.check, 'passed');
+    assert.equal(x.paid.p1, 1);
+  });
+
+for (const words of ['Stop this one.', 'Do not send it.',
+  'أوقفوا هذا المنشور']) {
+  test(`a person's "${words}" to the alarm acts at once`, async () => {
+    let ready = false;
+    const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'senior');
+    await x.day(0, 30);
+    const [alarm] = await x.alarms();
+    const calls = x.calls.p1;
+    await x.answer(alarm.subject, words);
+    ready = true;
+    await x.day(45, 30 * 60);
+    assert.equal(x.calls.p1, calls, 'no more asks');
+    assert.notEqual((await x.piece('p1'))?.check, 'passed');
+    assert.equal(x.rows().length, 1);
+    assert.match(x.rows()[0].why, /stopped/i);
+    assert.equal((await x.alarms()).length, 1);
+    assert.equal((await x.piece('p2'))?.check, 'passed');
+  });
+}

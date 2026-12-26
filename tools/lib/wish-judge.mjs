@@ -66,13 +66,13 @@ const orderDir = (file) => path.dirname(path.dirname(file));
 
 /** The row of a held asking, made sure of, as the error that holds the
  * piece: it names the row, so its road holds this piece and no other. */
-function holding(file, job, matter) {
+function holding(file, job, matter, clock = true) {
   const dir = orderDir(file);
   fileHeldIn(dir, { order: job, matter, seat: SEATS.judge,
     why: `${UNREAD}: the piece is held and asked again` });
   const row = openRows(path.join(dir, 'order.json'), job)
     .find((r) => r.matter === matter);
-  return Object.assign(heldError({ ...row, clock: true }),
+  return Object.assign(heldError({ ...row, ...(clock && { clock }) }),
     { name: 'TalkHeld', wishUnread: true });
 }
 
@@ -100,6 +100,23 @@ export function retire(file, job, of, mark) {
     held.save();
   }
   if (!(held.talks ?? []).some((t) => t.id === now)) dropRows(file, job, of);
+}
+
+/** A person stopped the piece: no more is asked, and the row says so. */
+export function stopWish(file, job, { matter, by, words }) {
+  const held = heldFile(file);
+  held.stopped = { ...held.stopped, [matter]: { by, words } };
+  held.save();
+  changeRows(path.join(orderDir(file), 'order.json'), job, matter,
+    ({ clock: _, ...row }) => ({ ...row,
+      why: `Stopped by ${by}: ${words} The piece is not used.` }));
+}
+
+/** Throws, asking nothing, where a person stopped the piece. */
+export function stoppedPiece(file, job, of) {
+  if (heldFile(file).stopped?.[matterOf(of)]) {
+    throw holding(file, job, matterOf(of), false);
+  }
 }
 
 /** The judge's answer by `ask()`, read by `read`; where none comes, the

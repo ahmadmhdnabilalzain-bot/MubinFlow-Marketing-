@@ -10,7 +10,8 @@ import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
 import { markOf } from './really-changed.mjs';
 import { silentHeld } from './talk-ruling.mjs';
-import { askJudge, retire, wishAnswer } from './wish-judge.mjs';
+import { askJudge, retire, stoppedPiece, wishAnswer }
+  from './wish-judge.mjs';
 import { ruledText } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -99,6 +100,7 @@ const READING = 3;
  * was shown, so a later run of the same buys nothing. */
 export async function refuseByWishes({ ask, model, wishes, piece, file,
   job, of, now }) {
+  if (file) stoppedPiece(file, job, of);
   const found = wishFaults(wishes, piece);
   const unjudged = found.length || !ask || !wishes.length;
   if (file && unjudged) retire(file, job, of);

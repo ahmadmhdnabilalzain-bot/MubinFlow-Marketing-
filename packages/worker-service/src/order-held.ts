@@ -7,6 +7,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
+import { saysStop } from "./says-stop";
 import type { JobResult } from "./types";
 
 type HeldResult = Extract<JobResult, { code: "held" }>;
@@ -62,7 +63,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   }
 }
 
-type Said = { matter: string; words: string; by: string; clock?: boolean };
+type Said = { matter: string; words: string; by: string; clock?: boolean;
+  stop?: boolean };
 
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
@@ -72,14 +74,18 @@ const due = (h: Noted, at: string) => h.clock === true
 async function answered(e: JobEnv, client: string, held: Noted[],
   at: string, take: (said: Said, h: Noted) => Promise<void>) {
   for (const h of [...held]) {
+    // stopped by a person: nothing more is asked
+    if (h.stopped) continue;
     const got = await e.host.ports.store.get(client, "alarm",
       `talk-held/${h.alarm}`);
     const said = got.ok ? got.record.answer : undefined;
     // words cannot make a silent wish judge speak: they are kept on the
-    // alarm, and the clock goes on asking under the same alarm
+    // alarm, and the clock goes on asking under the same alarm. A "stop"
+    // acts at once
     const quiet = h.clock && h.matter.startsWith("wish-judge/");
-    if (said && !quiet) await take({ matter: h.matter, words: said.words,
-      by: said.by }, h);
+    const stop = quiet && said !== undefined && saysStop(said.words);
+    if (said && (!quiet || stop)) await take({ matter: h.matter,
+      words: said.words, by: said.by, ...(stop ? { stop } : {}) }, h);
     else if (due(h, at)) await take({ matter: h.matter, words: "",
       by: "clock", clock: true }, h);
   }
@@ -95,7 +101,9 @@ export async function carried(e: JobEnv, client: string,
   await answered(e, client, rec.held ?? [], at, async (said, h) => {
     await release(said);
     rec.held = (rec.held ?? []).flatMap((x) => x !== h ? [x]
-      : said.clock ? [{ ...x, tries: x.tries! + 1, woken: true }] : []);
+      : said.clock ? [{ ...x, tries: x.tries! + 1, woken: true }]
+        : said.stop ? [{ alarm: x.alarm, matter: x.matter, stopped: true }]
+          : []);
     await keep();
   });
   if ((rec.held ?? []).some((h) => !h.woken)) return false;

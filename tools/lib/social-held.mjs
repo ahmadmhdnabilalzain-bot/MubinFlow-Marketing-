@@ -7,6 +7,7 @@ import { fileHeldIn } from './held-file.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
+import { stopWish } from './wish-judge.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
 const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
@@ -40,6 +41,9 @@ export function dropRows(dir, job, piece) {
 
 /** The answer to a row's alarm: its talk reopened, the row taken away. */
 export async function releasePiece(dir, job, said) {
+  if (said.matter.startsWith('wish-judge/') && !said.clock) {
+    return stopWish(path.join(dir, 'talks', 'wish-passed.json'), job, said);
+  }
   const [piece, ...talk] = said.matter.split('/');
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);
