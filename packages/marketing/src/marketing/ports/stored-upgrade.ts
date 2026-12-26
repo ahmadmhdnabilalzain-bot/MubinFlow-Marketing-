@@ -5,6 +5,7 @@
 import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
 import { marketingReadGuesses } from "./stored-guess";
+import { marketingReadRetired } from "./stored-retired";
 
 const Order = z.looseObject({
   estimate: z.looseObject({ roundsSold: z.literal(1) }) });
@@ -34,35 +35,8 @@ function routing(r: unknown): unknown {
     state: "recorded", was };
 }
 
-/** Keys a stored record may still hold although its type dropped them
- * (LEDGER 5di). Each is dropped on a read only at the one value that
- * changes nothing; any other value is refused by name. A new write with
- * the key is refused by the type itself. */
-const RETIRED: Record<string, Record<string, unknown>> = {
-  profile: { cameBy: "self-serve" },
-};
-
 const held = (r: unknown) => (r !== null && typeof r === "object"
   ? r as Record<string, unknown> : {});
-
-/** Why a stored record cannot be read, or null. */
-export function marketingStoredRefusal(collection: string,
-  record: unknown): string | null {
-  const r = held(record);
-  for (const [key, ok] of Object.entries(RETIRED[collection] ?? {})) {
-    if (Object.hasOwn(r, key) && r[key] !== ok) {
-      return `the stored ${collection} holds the retired key "${key}" as `
-        + `${JSON.stringify(r[key])}, which is not read`;
-    }
-  }
-  return null;
-}
-
-function profile(r: unknown): unknown {
-  if (held(r)["cameBy"] !== "self-serve") return r;
-  const { cameBy: _, ...rest } = held(r);
-  return rest;
-}
 
 /** A consult as written before 25 December 2026 (midnight in the UAE):
  * exactly its old fields, so no other record is taken for one. */
@@ -94,8 +68,17 @@ function consult(r: unknown): unknown {
 
 const STEPS: Record<string, (r: unknown) => unknown> = {
   "service-order": order, "job-request-routing": routing,
-  profile, consult, document: marketingReadGuesses,
+  consult, document: marketingReadGuesses,
 };
 
 export const marketingUpgradeStored = (collection: string,
   record: unknown): unknown => STEPS[collection]?.(record) ?? record;
+
+/** A stored record as a read answers it, or `undefined` when it is
+ * work that is no longer done and is not read. */
+export function marketingReadStored(collection: string,
+  record: unknown): unknown {
+  const r = marketingReadRetired(collection,
+    marketingUpgradeStored(collection, record));
+  return "record" in r ? r.record : undefined;
+}

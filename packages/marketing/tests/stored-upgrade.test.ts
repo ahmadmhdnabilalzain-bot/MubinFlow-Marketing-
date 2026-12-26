@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingJobRequestRouting, MarketingServiceOrder }
   from "@payroll/contract";
-import { marketingStoredRefusal, marketingUpgradeStored }
+import { marketingReadStored, marketingUpgradeStored }
   from "../src/marketing";
 import { marketingStoreOps }
   from "../src/marketing/memory/store-ops";
@@ -62,23 +62,14 @@ describe("the retired key cameBy (LEDGER 5di)", () => {
     "profile", new Map([["mubinflow-ae-site",
       { version: 1, record }]])]]) as never);
 
-  it("is dropped on a read at self-serve only", async () => {
-    expect(marketingUpgradeStored("profile", profile))
-      .toEqual({ client: "mubinflow-ae-site" });
-    expect(marketingStoredRefusal("profile", profile)).toBe(null);
-    const got = await ops(profile).get("mubinflow-ae-site", "profile",
-      "mubinflow-ae-site");
-    expect(got.ok && "cameBy" in got.record).toBe(false);
-  });
-  it("is refused by name at any other value, on every read", async () => {
-    const old = { ...profile, cameBy: "proposal" };
-    const store = ops(old);
-    for (const got of [
-      await store.get("mubinflow-ae-site", "profile", "mubinflow-ae-site"),
-      await store.list("mubinflow-ae-site", "profile"),
-    ]) {
-      expect(got).toMatchObject({ ok: false, code: "invalid-record" });
-      expect(JSON.stringify(got)).toContain("cameBy");
+  it("is dropped on every read, whatever it holds", async () => {
+    for (const cameBy of ["self-serve", "proposal"]) {
+      const old = { ...profile, cameBy };
+      expect(marketingReadStored("profile", old))
+        .toEqual({ client: "mubinflow-ae-site" });
+      const got = await ops(old).get("mubinflow-ae-site", "profile",
+        "mubinflow-ae-site");
+      expect(got.ok && "cameBy" in got.record).toBe(false);
     }
   });
   it("is refused in a new write, whatever it holds", async () => {

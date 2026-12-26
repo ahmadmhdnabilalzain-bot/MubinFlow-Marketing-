@@ -6,9 +6,10 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingJobRule, marketingOk, marketingRefuse, marketingStoredRefusal,
+  marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
+  marketingReadStored,
   marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
-  MARKETING_TALK_EMPTY, marketingUpgradeStored,
+  MARKETING_TALK_EMPTY,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -52,21 +53,27 @@ function taken(data: MarketingClientData, c: string, key: string, r: any) {
   return false;
 }
 
-/** The refusal for a collection that holds a record no read takes. */
-function unread(data: MarketingClientData, c: string) {
-  for (const e of data.get(c)?.values() ?? []) {
-    const why = marketingStoredRefusal(c, e.record);
-    if (why) return no("invalid-record", why);
-  }
-  return null;
+/** The rows a read answers, each as it is read today. */
+function readable(c: string,
+  rows: [string, { record: unknown; version: number }][]) {
+  return rows.flatMap(([, e]) => {
+    const read = marketingReadStored(c, e.record);
+    return read === undefined ? [] : [{ record: marketingCopy(read) as
+      never, version: e.version }];
+  });
 }
 
 type Checked = { key: string; record: unknown };
-function check(client: string, c: MarketingCollection, value: unknown):
-Checked | ReturnType<typeof no> {
+function check(client: string, c: MarketingCollection, value: unknown,
+  replayed: boolean): Checked | ReturnType<typeof no> {
   const def = defOf(c);
   if (!def) return no("invalid-record", "no such collection");
-  const r = def.schema.safeParse(value);
+  let r = def.schema.safeParse(value);
+  // a write played again is kept as it was made, though a value in it
+  // has since been removed
+  if (!r.success && replayed && marketingHoldsRemoved(value)) {
+    r = { success: true, data: value };
+  }
   if (!r.success) {
     const at = r.error.issues.map((i: any) => i.path.join(".") || "(record)");
     return no("invalid-record", `fails its schema at ${at.slice(0, 5)}`);
@@ -102,7 +109,7 @@ export function marketingStoreOps(
     if (version !== null && !Number.isInteger(version)) {
       return no("version-mismatch", "a version is a whole number");
     }
-    const k = check(client, c, value); if ("ok" in k) return k;
+    const k = check(client, c, value, replaying()); if ("ok" in k) return k;
     const d = data(client), t = table(d, c), at = t.get(k.key);
     const named = marketingJobNamed(k.record);
     const why = marketingJobRule(c, k.record,
@@ -139,11 +146,10 @@ export function marketingStoreOps(
       const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
-      const why = e && marketingStoredRefusal(c, e.record);
-      if (why) return no("invalid-record", why);
-      return e ? marketingOk({ record: marketingCopy(
-        marketingUpgradeStored(c, e.record)) as never,
-        version: e.version }) : no("not-found", "no such record");
+      const read = e && marketingReadStored(c, e.record);
+      return read === undefined ? no("not-found", "no such record")
+        : marketingOk({ record: marketingCopy(read) as never,
+          version: e!.version });
     },
     list: async (client, c, filter) => {
       const bad = guard(client); if (bad) return bad;
@@ -151,13 +157,8 @@ export function marketingStoreOps(
         && typeof filter !== "function")) {
         return no("invalid-record", "no such collection or filter");
       }
-      const why = unread(data(client), c);
-      if (why) return why;
-      const rows = [...(data(client).get(c) ?? [])]
-        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-        .map(([, e]) => ({ record: marketingCopy(
-        marketingUpgradeStored(c, e.record)) as never,
-          version: e.version }))
+      const rows = readable(c, [...(data(client).get(c) ?? [])]
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
         .filter((x) => !filter || filter(x.record));
       return marketingOk({ records: rows });
     },
@@ -166,15 +167,10 @@ export function marketingStoreOps(
       if (!defOf(c) || !marketingValidRange(q)) {
         return no("invalid-record", "no such collection or range");
       }
-      const why = unread(data(client), c);
-      if (why) return why;
-      const rows = [...(data(client).get(c) ?? [])]
+      const rows = readable(c, [...(data(client).get(c) ?? [])]
         .filter(([k]) => k >= q.from && k <= q.to)
-        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-        .slice(0, q.limit)
-        .map(([, e]) => ({ record: marketingCopy(
-        marketingUpgradeStored(c, e.record)) as never,
-          version: e.version }));
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+        .slice(0, q.limit);
       return marketingOk({ records: rows });
     },
     remove: async (client, c, key, v) => {

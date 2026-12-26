@@ -2,7 +2,7 @@ import { MarketingStoredDocument } from "@payroll/contract";
 import { marketingQuestionsView } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
-import { marketingStoredRefusal, marketingUpgradeStored }
+import { marketingUpgradeStored }
   from "../../src/marketing/ports/stored-upgrade";
 
 const MARK = [{ field: "unitEconomics.contributionPerOrder.amount",
@@ -43,7 +43,6 @@ describe("a stored document holding a guess", () => {
     expect(asked.map((q) => q.field)).toContain(`${G}.baselineValue`);
     expect(sound(now)).toEqual([]);
     expect(JSON.stringify(was)).toBe(kept);
-    expect(marketingStoredRefusal("document", was)).toBeNull();
   });
   it("margin and pillar baseline: not given", () => {
     const filed = old("budget-allocation", (b) => {
