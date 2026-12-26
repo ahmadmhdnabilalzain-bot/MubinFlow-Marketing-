@@ -4,6 +4,7 @@
 // holds only gates: a tiny floor of facts the business cannot run
 // without, the site survey for an upgrade, a second agent's recorded
 // "enough" on the current brief, and the client's own confirmation.
+import { MarketingPassedWords } from "./marketing-support-entry";
 import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
@@ -175,7 +176,9 @@ export const MarketingIntakeChatState = z.strictObject({
   /** The watch took this conversation off the normal road: nothing is
    * sold or charged; `told` says whether our team got the notice. */
   safeRoad: z.strictObject({ at: Timestamp, reason: marketingData(2000),
-    turn: z.number().int().min(0), told: z.boolean() }).optional(),
+    turn: z.number().int().min(0), told: z.boolean(),
+    /** The one line sent after a manager ruled on the reply stopped. */
+    passed: MarketingPassedWords.optional() }).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),

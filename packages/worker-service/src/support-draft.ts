@@ -94,31 +94,45 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
     p.on("close", (c) => end(c ?? 1, t));
   });
 
-/** The drafter over the repository's metered Claude command. `jobs` is
- * the folder the gateway keeps its usage lines in. */
+export type SeatCall = { root: string; jobs: string; job: string;
+  role: string; step: string; system: string; task: object;
+  limitMs?: number | undefined };
+
+/** One metered call for one seat over the repository's Claude command,
+ * on the seat's own model; its answer as text. */
+export async function seatCall(c: SeatCall): Promise<
+  { ok: true; text: string } | { ok: false; message: string;
+    code?: "over-cap" }> {
+  const dir = mkdtempSync(path.join(tmpdir(), "seat-call-"));
+  try {
+    writeFileSync(path.join(dir, "system.md"), c.system);
+    writeFileSync(path.join(dir, "task.md"), JSON.stringify(c.task));
+    const r = await run(c.root, ["--model", marketingModelOf(c.role),
+      "--system", path.join(dir, "system.md"),
+      "--task", path.join(dir, "task.md"),
+      "--out", path.join(dir, "out.md"), "--job", c.job, "--step", c.step,
+      "--role", c.role, "--work", "reply"],
+    { ...process.env, MF_JOBS_ROOT: c.jobs }, c.limitMs ?? DRAFT_LIMIT_MS);
+    if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
+      ...(/seat spend refused/.test(r.text)
+        ? { code: "over-cap" as const } : {}) };
+    return { ok: true, text: readFileSync(path.join(dir, "out.md"), "utf8") };
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/** The drafter over that call. `jobs` is the folder the gateway keeps
+ * its usage lines in. */
 export function claudeSeatDrafter(root: string, jobs: string,
   job = "INT-support", limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
-    const dir = mkdtempSync(path.join(tmpdir(), "support-draft-"));
-    try {
-      writeFileSync(path.join(dir, "system.md"),
-        SUPPORT_SYSTEM(a.seat, a.matter, a.final === true));
-      writeFileSync(path.join(dir, "task.md"), JSON.stringify({
-        topic: a.topic, language: a.lang, order: a.order ?? null,
-        message: a.message, round: a.round,
-        passedUpFrom: a.from ?? null,
-        ...a.note ? { accountManagerSays: a.note } : {} }));
-      const r = await run(root, ["--model", marketingModelOf(a.seat),
-        "--system",
-        path.join(dir, "system.md"), "--task", path.join(dir, "task.md"),
-        "--out", path.join(dir, "out.md"), "--job", job, "--step",
-        `support-${a.seat}-r${a.round}`, "--role", a.seat, "--work", "reply"],
-      { ...process.env, MF_JOBS_ROOT: jobs }, limitMs);
-      if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
-        ...(/seat spend refused/.test(r.text)
-          ? { code: "over-cap" as const } : {}) };
-      const d = readDraft(readFileSync(path.join(dir, "out.md"), "utf8"));
-      return d ?? { ok: false, message: "the seat's answer was not usable" };
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    const r = await seatCall({ root, jobs, job, limitMs, role: a.seat,
+      step: `support-${a.seat}-r${a.round}`,
+      system: SUPPORT_SYSTEM(a.seat, a.matter, a.final === true),
+      task: { topic: a.topic, language: a.lang, order: a.order ?? null,
+        message: a.message, round: a.round, passedUpFrom: a.from ?? null,
+        ...a.note ? { accountManagerSays: a.note } : {} } });
+    if (!r.ok) return r;
+    return readDraft(r.text)
+      ?? { ok: false, message: "the seat's answer was not usable" };
   };
 }

@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./error-log": "./src/error-log.ts",
-    "./own-order": "./src/own-order.ts"
+    "./own-order": "./src/own-order.ts",
+    "./talk-holds": "./src/talk-holds.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

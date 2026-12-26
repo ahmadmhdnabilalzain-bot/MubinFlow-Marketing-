@@ -142,7 +142,15 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
       if (!w.ok) throw new Error(`guide talk not kept: ${w.message}`);
     });
   }
-  const ruling = talk?.turns.find((t) => t.kind === "ruling")?.text;
+  // ruled to stand: it is published, where the checker read this draft
+  // and the code found nothing wrong with its shape
+  const read = !task.checks.at(-1)?.steps.some((x) =>
+    x.id === "draft" || x.id === "check");
+  if (talk?.state === "confirmed" && talk.stands === true && read
+    && task.draft) {
+    return finish(env, d, client, task, task.draft, keep);
+  }
+  const ruling = talk?.turns.filter((t) => t.kind === "ruling").at(-1)?.text;
   const why = [...(ruling ? [ruling] : []), findings.join("; ")];
   const held = await keep({ ...task, state: "held", closedAt: env.now(),
     heldBecause: note(why.join(" | ")) });

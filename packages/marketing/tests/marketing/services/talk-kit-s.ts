@@ -29,7 +29,7 @@ export const hold = async (r: Rig) =>
 /** `creative-director` proposes, `account-manager` approves. */
 export async function lessonTalk() {
   const x = await lessonRig();
-  await approved(x);
+  await approved(x, {}, true);
   return { r: x.r, id: (await only(x.r, "lesson")).id };
 }
 
@@ -99,7 +99,8 @@ const byOpener = async (r: Rig, id: string, settled: boolean, n = 0) => {
   expect(c.ok, c.message).toBe(true);
 };
 /** A talk that opens answered: confirmed, and refused to the end. */
-async function toldProbe(open: () => Promise<{ r: Rig; id: string }>) {
+async function toldProbe(open: () => Promise<{ r: Rig; id: string }>,
+  say = (words: string) => words) {
   const { r, id } = await open();
   const t = await talkOf(r, id);
   const block = [await hold(r),
@@ -108,7 +109,7 @@ async function toldProbe(open: () => Promise<{ r: Rig; id: string }>) {
   const s = await open();
   for (let n = 1; n <= 3; n += 1) {
     await byOpener(s.r, s.id, false, n);
-    if (n < 3) await answer(s.r, s.id, t.to, `Again ${n}.`);
+    if (n < 3) await answer(s.r, s.id, t.to, say(`Again ${n}.`));
   }
   await ruled(s.r, s.id);
   return { block, confirmed: await talkOf(r, id),
@@ -149,6 +150,6 @@ export const SHARE_S = {
   support: () => toldProbe(async () => {
     const x = await supportTalk();
     return { r: x.r, id: (await only(x.r, "support")).id };
-  }),
+  }, (words) => `${words}\nArabic: مرة أخرى.`),
   "build-review": buildProbe,
 };

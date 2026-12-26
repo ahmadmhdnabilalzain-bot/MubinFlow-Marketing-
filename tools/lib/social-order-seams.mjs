@@ -23,6 +23,7 @@ import { judgingDoors } from './social-order-judge.mjs';
 import { vettingDoors } from './social-order-vet.mjs';
 import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
+import { heldMake } from './social-held.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
@@ -90,8 +91,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
     .map(([name, f]) => [name, async (c, o, ...a) => {
       claimFolders(jobsRoot, jobOf(o), c, o);
-      return withUsage({ job: jobOf(o), order: o, service: 'social-content',
-        root: jobsRoot, spend }, () => f(c, o, ...a));
+      const run = () => withUsage({ job: jobOf(o), order: o,
+        service: 'social-content', root: jobsRoot, spend },
+      () => f(c, o, ...a));
+      return name === 'makeSet' || name === 'makePlan'
+        ? heldMake(k.dir(c, o), jobOf(o), run) : run();
     }]));
   return asJob(ofItsPiece({
     ...script,

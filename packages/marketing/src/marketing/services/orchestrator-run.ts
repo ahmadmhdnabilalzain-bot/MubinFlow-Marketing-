@@ -91,16 +91,19 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
 }
 
 /** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
+ * used up, waiting on the talk's own clock, and told. */
 async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
+  const owed = await marketingTalkTurns(p.store, task);
+  if (!owed.spent) {
     await marketingSetTask(p.store, task.client, task.id, "queued");
     return;
   }
   const now = await p.clock.now();
   await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
+    reason: "consult", at: now.ok ? now.instant
+      : "1970-01-01T00:00:00.000Z",
+    note: `waiting for consult ${owed.talks[0]!.id}; asked ${owed.times} `
+      + "times" });
   await marketingTellUnclosed(p, task.client, task.id);
 }
 
@@ -139,7 +142,7 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   }
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+    : await marketingTalksOwed(p.store, task);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0

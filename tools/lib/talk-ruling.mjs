@@ -175,8 +175,9 @@ const refusals = (t) => {
 
 /** The talk with its missing confirmation to be asked afresh by a later
  * run: the askings are new, the tries at the ruled work stay used. */
-export const reasked = (t, at) => ({ ...t, asks: {}, turns: [...t.turns,
-  { by: t.to, kind: 'event', text: 'The confirmation is asked again.', at,
+export const reasked = (t, at, by = t.to) => ({ ...t, asks: {},
+  turns: [...t.turns,
+  { by, kind: 'event', text: 'The confirmation is asked again.', at,
     reasked: true }] });
 
 /** A counted try's mark, either kind. */
@@ -207,11 +208,15 @@ function askManager(t) {
 export const silentHeld = (t) => t.state !== 'confirmed'
   && refusals(t).length > 0;
 
-/** True where nothing more is asked or bought on the talk by itself. */
-export const held = (t) => silentHeld(t) || (t.ruler !== undefined
+/** Held because somebody said nothing: a side gave no confirmation, or
+ * the manager was asked twice and gave no ruling. The clock asks these
+ * again; no other hold. */
+export const silent = (t) => silentHeld(t) || (t.ruler !== undefined
   && rulerAsks(t) >= 2
-  && !t.turns.some((x) => x.kind === 'ruling'))
-  || (waits(t) && spent(t));
+  && !t.turns.some((x) => x.kind === 'ruling'));
+
+/** True where nothing more is asked or bought on the talk by itself. */
+export const held = (t) => silent(t) || (waits(t) && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held

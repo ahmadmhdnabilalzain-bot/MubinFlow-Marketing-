@@ -11,6 +11,7 @@ import { marketingOk } from "../ports";
 import { marketingFindDocument } from "./queue-docs";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingTx } from "./queue-seat";
+import { marketingAboutDocument, marketingTalkShut } from "./talk-door";
 import type { MarketingActPorts } from "./queue-types";
 
 /** The steps a seat releases itself: a release whose releaser is an
@@ -31,6 +32,10 @@ export async function marketingSeatReleases(
       const found = await marketingFindDocument(s, v.client, step);
       if (!found.ok) return found;
       const d = found.found.record;
+      // held by a talk: the step stays, and goes at a later walk
+      if (await marketingTalkShut(s, v.client, marketingAboutDocument(d))) {
+        return marketingOk({ held: true });
+      }
       const m = marketingApplyMove(d.envelope, { kind: "release",
         by: String(step.by), date: v.today, level: v.level },
       { today: v.today, major: v.major, newerSignedOff: false });
@@ -41,6 +46,7 @@ export async function marketingSeatReleases(
       return w.ok ? marketingOk({}) : { ok: false as const,
         code: "store-failed", message: w.message };
     });
+    if (r.ok && (r as { held?: true }).held) continue;
     if (r.ok) out.released += 1;
     else out.refused.push({ task: `${step.artifact}/${step.version}`,
       why: `the ${String(step.by)} seat could not release it: ${

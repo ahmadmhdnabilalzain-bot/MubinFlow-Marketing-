@@ -29,7 +29,9 @@ type Slot = { id: string; slot: string; platform: string };
 
 /** One slot's outcome. */
 export type MarketingMadePost = { slot: string; platform: string;
-  post?: string; why?: string };
+  post?: string; why?: string;
+  /** No file was exported: the post waits for one. */
+  noFile?: true };
 
 const keyOf = (id: string) => id.replace(/_/g, "-");
 const gulf = (t: string) => new Date(Date.parse(`${t.replace(" ", "T")}:00Z`)
@@ -144,8 +146,8 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     ? { media: [], classes: [], holds: {} }
     : await filesFor(s, client, piece, slot.platform,
       kind === "carousel" || kind === "story");
-  if (!text && media.length === 0) return { ...out, why: "no file is "
-    + `exported for ${slot.platform}` };
+  if (!text && media.length === 0) return { ...out, noFile: true,
+    why: `no file is exported for ${slot.platform}` };
   if (classes.length > 1) return { ...out, why: "its films were exported "
     + `in two frame-rate classes: ${classes.join(" and ")}` };
   const words = copy ? wordsOf(copy, String(lang)) : undefined;

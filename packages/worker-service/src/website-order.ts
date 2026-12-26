@@ -96,7 +96,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       return;
     }
     if (rec?.held !== undefined && rec.step === st.step
-      && !await holdReleased(e, k, client, order, rk, rec)) {
+      && !await holdReleased(e, k, client, order, rk, rec, at)) {
       out.push({ job: `${k.record}:${order}`, slot: st.step,
         state: "held" });
       return;
@@ -139,6 +139,10 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         await e.records.put(k.record, rk, rec);
         const r = await guarded(e, k, client, order, st.step, at,
           begin(e, k, client, order, st, at));
+        if (r.ok && rec.held) {
+          delete rec.held;
+          await e.records.put(k.record, rk, rec);
+        }
         if (!r.ok) why = r.message;
         if (!r.ok && r.code === "held") {
           await holdRun(e, client, order, rec, r, at);

@@ -114,12 +114,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
+    const work = reviewInput(
+      await marketingWithoutRemoved(d.profile, st));
     const { open, silent } = await marketingIntakeAsked(d.ports.store,
-      { ...talk, words });
+      { ...talk, words, work });
     if (silent) return { silent: true as const };
-    const input = { ...reviewInput(
-      await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
+    const input = { ...work, ...(open.length ? { open } : {}) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -133,7 +133,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (v instanceof Error) return { error: v.message };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
-      enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
+      enough: v.enough, gaps: v.gaps, words: v.words, made: words, work },
+    d.ruler)
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,

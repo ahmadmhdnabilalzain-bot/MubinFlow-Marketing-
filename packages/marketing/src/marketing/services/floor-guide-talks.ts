@@ -17,11 +17,15 @@ import {
   marketingSaid,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
-  marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuler, marketingTalkUnheard, marketingTalkWaits,
+  type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { floorAllGuidelines } from "./floor-guide-check";
 import type { FloorVerdict } from "./floor-guide-prompts";
+import {
+  FLOOR_TALKS_FILE, floorFiledTalks, floorResumed,
+} from "./floor-guide-resume";
 import {
   MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
 } from "./floor-guide-seats";
@@ -51,7 +55,12 @@ export class FloorTalks {
   /** What code itself found on a refusal: the ruler is told it. */
   private readonly found = new Map<string, string | undefined>();
 
-  constructor(private readonly now: () => string) {}
+  /** The talks a stopped run left on file. */
+  private readonly filed: Map<string, MarketingTalk>;
+
+  constructor(private readonly now: () => string, dir?: string) {
+    this.filed = floorFiledTalks(dir);
+  }
 
   all(): MarketingTalk[] { return [...this.talks.values()]; }
   open(): MarketingTalk[] {
@@ -64,13 +73,27 @@ export class FloorTalks {
   }
   refusedOpen(id: string): boolean { return !this.ruled.has(id); }
 
+  /** Every talk as it is on record: the filed one gone on with. */
+  record(): MarketingTalk[] {
+    return this.all().map((t) => floorResumed(this.filed.get(t.id), t));
+  }
+  /** A seat gave no words: on each talk that waits for it. */
+  unheard(): void {
+    for (const t of this.open()) {
+      for (const who of marketingTalkWaits(t)) {
+        this.talks.set(t.id,
+          marketingTalkUnheard(this.talks.get(t.id)!, who, this.now()));
+      }
+    }
+  }
+
   /** The talks, filed beside the kept answers, so a stopped run shows
    * them by name. */
   file(dir: string | undefined): void {
     if (dir === undefined || this.talks.size === 0) return;
     mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(dir, "talks.json"),
-      `${JSON.stringify(this.all(), null, 1)}\n`);
+    writeFileSync(path.join(dir, FLOOR_TALKS_FILE),
+      `${JSON.stringify(this.record(), null, 1)}\n`);
   }
 
   /** A ruling is final: a kept guideline is as it stood, a dropped one
@@ -198,7 +221,8 @@ export class FloorTalks {
     await this.confirmRuled(ids, ask);
   }
 
-  /** Both sides say they have the ruling; they cannot refuse it. */
+  /** Each side confirms the ruling; a no leaves its talk open, and an
+   * open talk holds the run. */
   private async confirmRuled(ids: string[], ask: FloorTalkAsk):
     Promise<void> {
     const rulings = ids.map((id) => ({ id, kept: this.ruled.get(id),
@@ -206,12 +230,16 @@ export class FloorTalks {
     for (const [seat, who] of [["checker", FLOOR_TALK_CHECKER],
       ["writer", FLOOR_TALK_WRITER]] as const) {
       const said = await ask(seat, `RULINGS:\n${JSON.stringify(rulings)}`
-        + "\n\nRound 1: the ruling is final. Confirm you have each, in "
-        + `your words. ${MARKETING_SAY_FULL} Answer with JSON only: ${HAVE}`,
+        + "\n\nRound 1: the ruling is final. For each, confirm that you "
+        + "take it, or say false and what is wrong, in your words. "
+        + `${MARKETING_SAY_FULL} Answer with JSON only: ${HAVE}`,
       HAVE, readHave(ids));
       for (const id of ids) {
-        this.put(id, marketingTalkConfirm(this.talks.get(id)!, who,
-          marketingSaid(said.get(id)!, who), this.now()));
+        const { confirmed, words } = said.get(id)!;
+        const move = confirmed ? marketingTalkConfirm
+          : marketingTalkRefused;
+        this.put(id, move(this.talks.get(id)!, who,
+          marketingSaid(words, who), this.now()));
       }
     }
     // "does not stand" is acted on by the drop, a fact of the code
@@ -227,7 +255,7 @@ export class FloorTalks {
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
-const HAVE = '{"have":[{"id":"...","words":"..."}]}';
+const HAVE = '{"have":[{"id":"...","confirmed":true,"words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
   schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
@@ -255,7 +283,8 @@ const readRulings = (ids: string[]) => (text: string) => {
 };
 const readHave = (ids: string[]) => (text: string) => {
   const h = parse(text, z.object({ have: z.array(z.object({
-    id: z.string(), words: z.string().trim().min(1) })) })).have;
+    id: z.string(), confirmed: z.boolean(),
+    words: z.string().trim().min(1) })) })).have;
   covers(ids, h.map((x) => x.id));
-  return new Map(h.map((x) => [x.id, x.words]));
+  return new Map(h.map((x) => [x.id, x]));
 };

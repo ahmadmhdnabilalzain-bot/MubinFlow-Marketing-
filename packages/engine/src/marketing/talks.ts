@@ -9,6 +9,7 @@ import {
   MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
   MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
+  marketingEmptyWords,
 } from "@payroll/contract";
 
 export type MarketingTalk = MarketingConsult;
@@ -155,6 +156,7 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   if (!marketingTalkWaits(t).includes(by as Agent)) {
     return no(`this talk does not wait for ${by}`);
   }
+  if (marketingEmptyWords(line)) return no("a confirmation says something");
   const next = add(t, by as Agent, "confirm", line, at);
   const done = t.ruler === undefined
     || marketingTalkWaits(next).length === 0;
@@ -215,24 +217,52 @@ const SILENT = "gave no words when asked";
 const RETRY = "another try was asked for";
 const UNCLEAR = "ruled without saying whether the work stands";
 
-/** How often `fact` is on record of `who`, since the last answer, ruling
- * or try again. */
-function noted(t: MarketingTalk, who: string, fact: string): number {
+/** The turns since the last answer, ruling, try again or wake of
+ * `who`; `woken` where a wake is what they start from. */
+function sinceAsked(t: MarketingTalk, who: string) {
   const now = since(t);
+  const mine = (x: MarketingTalkTurn) => x.reasked === true && x.by === who;
   const from = now.map((x) => x.kind === "answer" || x.kind === "ruling"
-    || (x.kind === "event" && x.text === RETRY)).lastIndexOf(true);
-  return now.slice(from + 1).filter((x) => x.kind === "event"
-    && x.text === `${who} ${fact}`).length;
+    || mine(x) || (x.kind === "event" && x.text === RETRY))
+    .lastIndexOf(true);
+  return { turns: now.slice(from + 1),
+    woken: from >= 0 && mine(now[from]!) };
 }
 
-/** `who` said nothing as often as allowed: not called again. */
+/** `who` was asked for `fact` as often as allowed: `allowed` asks, and
+ * one only after a wake. */
+function spent(t: MarketingTalk, who: string, fact: string,
+  allowed: number): boolean {
+  const { turns, woken } = sinceAsked(t, who);
+  return turns.filter((x) => x.kind === "event"
+    && x.text === `${who} ${fact}`).length >= (woken ? 1 : allowed);
+}
+
+/** `who` said nothing as often as allowed: not called again until the
+ * talk is woken or tried again. */
 export const marketingTalkSilent = (t: MarketingTalk, who: string) =>
-  noted(t, who, SILENT) >= MARKETING_TALK_ASKS;
+  spent(t, who, SILENT, MARKETING_TALK_ASKS);
+
+/** When the silence now on the talk began: its first mark since the last
+ * answer, ruling, release or try. Every wake is counted from it. */
+export function marketingTalkHeldSince(
+  t: MarketingTalk): string | undefined {
+  return marketingTalkAfterWord(t).find((x) => x.silent
+    || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`))?.at;
+}
+
+/** The turns since the last answer, ruling, release or try. */
+export function marketingTalkAfterWord(t: MarketingTalk) {
+  const now = since(t) as (MarketingTalkTurn & { released?: boolean })[];
+  return now.slice(now.map((x) => x.released === true || x.kind === "answer"
+    || x.kind === "ruling" || (x.kind === "event" && x.text === RETRY))
+    .lastIndexOf(true) + 1);
+}
 
 /** The ruler was asked as often as allowed and never said whether the
  * work stands: the talk waits for a person. */
 export const marketingTalkUnclear = (t: MarketingTalk, by: string) =>
-  noted(t, by, UNCLEAR) >= MARKETING_TALK_RULING_ASKS;
+  spent(t, by, UNCLEAR, MARKETING_TALK_RULING_ASKS);
 
 /** The seats a talk is held for by their silence. */
 export const marketingTalkSilenced = (t: MarketingTalk): Agent[] =>
@@ -253,7 +283,7 @@ export const marketingTalkVague = (t: MarketingTalk, by: string,
 
 /** A note of the record's own, never a seat's matter. */
 export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
-  x.kind === "event" && (x.text === RETRY
+  x.kind === "event" && (x.text === RETRY || x.reasked === true
     || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
 
 /** "Try again": every seat may be asked afresh, within the same limits.
@@ -262,6 +292,22 @@ export const marketingTalkRetry = (t: MarketingTalk, at: string,
   said?: { by: string; words: string }): MarketingTalk => {
   const next = note(t, t.asker, RETRY, at);
   return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
+};
+
+/** A fact filed by the maker's side while a ruling is acted on; `held`
+ * where it stops the talk until a person releases it. */
+export const marketingTalkOnRuling = (t: MarketingTalk, by: string,
+  fact: string, at: string, held = false): MarketingTalk => ({ ...t,
+  turns: [...t.turns, { by: by as Agent, kind: "event", text: fact, at,
+    ...(held ? { refusal: true } : {}) }] });
+
+/** True where acting on the ruling was stopped and not released. */
+export const marketingTalkActStuck = (t: MarketingTalk): boolean => {
+  const now = since(t);
+  const tried = now.map((x) => x.kind === "event" && x.text === RETRY)
+    .lastIndexOf(true);
+  return now.slice(tried + 1)
+    .some((x) => x.kind === "event" && x.refusal === true);
 };
 
 /** How often a held talk has been released. */
@@ -371,7 +417,8 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
   words: string | undefined, at: string): MarketingTalkMove {
   if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed") return no("this talk has ended");
-  const { ruler: _r, choice: _c, ...rest } = t;
+  // the ruling goes, and what it said of the work with it
+  const { ruler: _r, choice: _c, stands: _s, ...rest } = t;
   const next = { ...rest, state: "answered" as const,
     cancelled: { by: by as Agent, at, after: t.turns.length } };
   return yes(words === undefined ? next

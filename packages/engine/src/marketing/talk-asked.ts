@@ -16,12 +16,28 @@ export function marketingTalkSince(t: MarketingTalk): MarketingTalkTurn[] {
     .lastIndexOf(true) + 1);
 }
 
+const SPOKEN = ["answer", "ruling", "confirm", "again"];
+
+/** A hold that stands: one for silence is lifted by waking that seat. */
 export const marketingTalkStuck = (t: MarketingTalk): boolean =>
-  marketingTalkSince(t).some((x) => x.refusal);
+  marketingTalkSince(t).some((x, i, all) => x.refusal && !(x.silent
+    && all.slice(i + 1).some((y) => y.reasked && y.by === x.by)));
+
+/** Whether `by` may still be asked for `mark`: three times, and once
+ * after a wake, until it next speaks. */
+function open(t: MarketingTalk, by: string, mark: string): boolean {
+  const turns = marketingTalkSince(t);
+  const from = turns.map((x) => x.by === by
+    && (x.reasked === true || SPOKEN.includes(x.kind))).lastIndexOf(true);
+  const woken = from >= 0 && turns[from]!.reasked === true;
+  return turns.slice(woken ? from + 1 : 0)
+    .filter((x) => x.text === mark).length < (woken ? 1 : ASKS);
+}
 
 /** A fact filed on a talk, whatever its state. */
 export function marketingTalkNote(t: MarketingTalk, by: string,
-  words: string, at: string, more: { refusal?: boolean } = {}):
+  words: string, at: string,
+  more: { refusal?: boolean; silent?: boolean } = {}):
   MarketingTalk {
   const turn = { by, kind: "event", text: marketingSaid(words, by),
     at, ...more };
@@ -30,8 +46,9 @@ export function marketingTalkNote(t: MarketingTalk, by: string,
 
 /** `t` held until a person releases it, for `words`. */
 export const marketingTalkHold = (t: MarketingTalk, by: string,
-  words: string, at: string): MarketingTalk =>
-  marketingTalkNote(t, by, words, at, { refusal: true });
+  words: string, at: string,
+  more: { silent?: boolean } = {}): MarketingTalk =>
+  marketingTalkNote(t, by, words, at, { refusal: true, ...more });
 
 /** `by` asked for `what` until `ok`; `got` is null once its asks are
  * used up. */
@@ -41,8 +58,7 @@ export async function marketingTalkAsked<T>(was: MarketingTalk,
   Promise<{ t: MarketingTalk; got: T | null }> {
   const mark = `Asked for ${what}.`;
   let t = was;
-  while (marketingTalkSince(t).filter((x) => x.text === mark).length
-    < ASKS) {
+  while (open(t, by, mark)) {
     t = marketingTalkNote(t, by, mark, at);
     await keep(t);
     const got = await ask(t);

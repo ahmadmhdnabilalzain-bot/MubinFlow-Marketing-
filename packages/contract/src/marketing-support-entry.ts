@@ -42,6 +42,15 @@ export const MarketingSupportEntry = z.strictObject({
 });
 export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
 
+/** Words that may go to a client: the very words the passing seat
+ * passed, their sha-256, who passed them, and the client's language.
+ * What is sent is read from here and checked against the hash. */
+export const MarketingPassedWords = z.strictObject({ lang: Lang,
+  en: text(1, 1200), ar: text(1, 1200),
+  hash: z.string().regex(/^[0-9a-f]{64}$/), by: Seat,
+  /** The owner's decision whose draft these words replace. */
+  decision: text(1, 80).optional() });
+
 /** One round of a seat on an entry (LEDGER 4rm, 4qp). Key: entry and
  * round. Written once. `answered`: the reply is queued for the client.
  * `escalated`: the seat could not settle it and the next one has it.
@@ -62,6 +71,11 @@ export const MarketingSupportReply = z.strictObject({
   until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),
+  /** The draft of a matter passed up, as put to the passing seat. It
+   * marks that a reply waits; nothing is ever sent from it. */
+  waits: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) })
+    .optional(),
+  passed: MarketingPassedWords.optional(),
   at: Timestamp,
 }).superRefine((r, ctx) => {
   if ((r.outcome === "deferred") !== (r.until !== undefined)) {

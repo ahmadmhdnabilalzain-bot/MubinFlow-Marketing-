@@ -1,4 +1,7 @@
 {
+  "packages/marketing/src/marketing/services/toolhost-misc.ts": [
+    "if (!t.ok || t.record.state !== \"confirmed\""
+  ],
   "packages/arabic-gate/src/approve.ts": [
     "n >= MARKETING_ARABIC_MAX_REWRITES"
   ],

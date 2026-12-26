@@ -10,6 +10,9 @@ import {
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
+import {
+  changedAsRuled, lessonProposers, lessonTalkId,
+} from "./lesson-talks";
 import { marketingTalkTell } from "./talks-s";
 import {
   marketingLessonDue, marketingMayDecide, marketingMayPropose,
@@ -101,13 +104,22 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   if (!now.ok) return marketingToolNo("internal", "no clock");
   const status = i.decision === "approve" ? "approved" as const
     : "retired" as const;
-  const w = lessons.replace({ ...l, status, decidedBy: run.agent,
+  // an approval waits for each proposer's yes before it is in force
+  const waitsFor = status === "approved"
+    ? lessonProposers(l, run.agent).map((who) => lessonTalkId(run.client, l.id,
+      status, who)) : [];
+  const { waitsFor: _w, ...was } = l;
+  const w = lessons.replace({ ...was, status, decidedBy: run.agent,
     decidedAt: now.instant, reason: i.reason,
+    ...(waitsFor.length > 0 ? { waitsFor } : {}),
     ...(i.rule === undefined ? {} : { rule: i.rule }) });
   if (!w.ok) return no(w.message);
   const a = await marketingAuditMove(ports, run.client, run.agent,
     ["lesson", l.id, i.decision]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);
+  if (!await changedAsRuled(env, l, status, now.instant)) {
+    return marketingToolNo("store-failed", "nobody was asked to read it");
+  }
   const t = await toldProposers(env, l, i, status, now.instant);
   return t ?? marketingOk({ output: { id: l.id, status, notice: NOTICE } });
 }
@@ -118,10 +130,9 @@ async function toldProposers(env: MarketingToolEnv, l: MarketingLesson,
   i: MarketingLessonDecideInput, status: string, now: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
-  for (const who of new Set([l.proposedBy, ...(l.askedBy ?? [])])) {
-    if (who === run.agent) continue;
+  for (const who of lessonProposers(l, run.agent)) {
     const r = await marketingTalkTell(ports.store, {
-      id: marketingKeyedId("talk-lesson", run.client, l.id, status, who),
+      id: lessonTalkId(run.client, l.id, status, who),
       client: run.client, channel: "lesson", opener: who, to: run.agent,
       jobNumber: run.task.jobNumber,
       // the decision is an event; the answer is the decider's own reason

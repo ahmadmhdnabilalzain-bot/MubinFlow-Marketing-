@@ -219,6 +219,15 @@ it": the run now names its order, and its last record is the held row. Why:
 before, this hold filed no row, so no alarm went out and nothing could
 release it (lead: after three returns a hold has its row like every talk).
 Every other record is still an agent's decision.
+
+## The come-back clock wakes a silent hold (web)
+
+`tools/logo-held-bridge.test.mjs` and `tools/talk-unfinished-bridge.test.mjs`
+said that no time starts a held step again. By the lead's rule a talk with a
+silent side or ruler is now asked again 10 minutes, 1 hour and every 6 hours
+after it was held, so a day's tick runs the step. Still asserted: the same one
+alarm and nothing made. A hold that is not silence is still never woken
+(`tools/talk-clock.test.mjs`).
 - N bf49f89582 and reader 30f692185d answer one red two ways: kept the
   reader (no service: the client chat asks), N's throw test left out.
 - ledger debts: re-dating taken; rows 5dy and 5dz left out until their

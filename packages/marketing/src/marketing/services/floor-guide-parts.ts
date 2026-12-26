@@ -13,6 +13,7 @@ import {
   MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_SECTOR_MAX,
 } from "@payroll/contract";
 import { floorAnswerLimit, floorExpectOut } from "./floor-guide-limits";
+import { FloorSilent } from "./floor-guide-resume";
 import {
   FLOOR_GENERAL_SHAPE, FLOOR_SECTORS_SHAPE, floorGeneralPrompt,
   floorPromptKey, floorRepairPrompt, floorSectorsPrompt,
@@ -76,6 +77,8 @@ export async function floorKeptPart<T>(ask: Ask, o: PartsOptions,
     try { return read(kept); } catch { /* asked again below */ }
   }
   const text = await ask(prompt, limit);
+  // silence is nobody's bad shape: no second asking in this run
+  if (text.trim() === "") throw new FloorSilent();
   try {
     const v = read(text);
     o.store?.put(key, text);

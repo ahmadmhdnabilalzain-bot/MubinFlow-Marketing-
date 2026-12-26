@@ -10,19 +10,17 @@ import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
-import {
-  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
-} from "@payroll/marketing/marketing";
-import {
-  approveBySilence, rulesOf, type SilenceDone,
-} from "./silence";
+import { marketingMakePosts, marketingPublishingLog, marketingSilenceSweep }
+  from "@payroll/marketing/marketing";
+import { talkHoldsStep } from "./talk-holds";
+import { approveBySilence, rulesOf, type SilenceDone }
+  from "./silence";
 import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
-import {
-  periodOf, readWork, runsIn, runsOn, type ClientWork,
-} from "./work";
+import { periodOf, readWork, runsIn, runsOn, type ClientWork }
+  from "./work";
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
@@ -39,6 +37,8 @@ export type ServiceOptions = {
   /** The seats' answers to open support entries (LEDGER 4rm): once a
    * tick, over every client; absent: none are answered here. */
   support?: (at: string) => Promise<unknown>;
+  /** The watch's ruled talks, once a tick, over every client. */
+  watched?: (at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -170,6 +170,8 @@ export function createService(o: ServiceOptions) {
         why: r.message });
       return undefined;
     }
+    const freed = await talkHoldsStep(host.ports, records, client,
+      r.work.view.today, now.at);
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
@@ -178,11 +180,11 @@ export function createService(o: ServiceOptions) {
     for (const m of await marketingMakePosts(host.ports.store, client)) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });
-      else if (m.why?.startsWith("no file")) report.waiting.push({ client,
+      else if (m.noFile) report.waiting.push({ client,
         why: `${m.slot}: ${m.why}` });
     }
     await marketingPublishingLog(host.ports.store, client, now.at);
-    if (done.length > 0) {
+    if (done.length + freed.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
     }
@@ -236,7 +238,8 @@ export function createService(o: ServiceOptions) {
     }
     await pool(work, report, now);
     await dueActions(now.at);
-    await supportAnswers(now.at);
+    await hooked("support-answer", o.support, now.at);
+    await hooked("watch-after", o.watched, now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -252,14 +255,16 @@ export function createService(o: ServiceOptions) {
         : { lastError: r.message, state: "retrying" }) });
   }
 
-  async function supportAnswers(at: string) {
-    if (!o.support) return;
-    const r = await o.support(at).then((v) => ({ ok: true as const, v }),
+  /** A hook over every client, its outcome kept as its own job. */
+  async function hooked(job: string,
+    hook: ((at: string) => Promise<unknown>) | undefined, at: string) {
+    if (!hook) return;
+    const r = await hook(at).then((v) => ({ ok: true as const, v }),
       (x) => ({ ok: false as const, message: String(
         (x as Error)?.message ?? x) }));
-    await records.put("job-state", "-/support-answer", {
-      job: "support-answer", client: "-", slot: at, failures: 0,
-      lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }
+    await records.put("job-state", `-/${job}`, { job, client: "-",
+      slot: at, failures: 0, lastRunAt: at, ...(r.ok
+        ? { lastOk: at, state: "done" }
         : { lastError: r.message, state: "retrying" }) });
   }
 

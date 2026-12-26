@@ -50,6 +50,7 @@
   },
   {
    "id": "alarm-up",
+   "filedAs": "escalation",
    "road": "app",
    "about": "client",
    "gate": "app-delivery",
@@ -153,7 +154,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
-    "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
+    "packages/marketing/src/marketing/services/orchestrator-meeting.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
@@ -166,7 +168,8 @@
    "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
-    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
+    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
@@ -191,6 +194,7 @@
   },
   {
    "id": "floor-guide",
+   "notClocked": "no order, nothing goes on, not clocked: a re-run resumes",
    "road": "app",
    "about": "client",
    "gate": "floor-write",
@@ -1057,6 +1061,7 @@
    ],
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
+    "packages/marketing/src/marketing/services/intake-watch-after.ts",
     "packages/marketing/src/marketing/services/intake-chat-core.ts"
    ]
   },
@@ -1165,6 +1170,12 @@
   }
  ],
  "noTalk": [
+{
+ "why": "the clock asks a talk already filed again; its channel is its row",
+ "files": [
+  "packages/marketing/src/marketing/services/talks-wake.ts"
+ ]
+},
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]

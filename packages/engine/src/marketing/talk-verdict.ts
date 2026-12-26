@@ -4,11 +4,13 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
-import { MARKETING_RUNAWAY_CHARS, type MarketingTalkChannel }
-  from "@payroll/contract";
+import {
+  MARKETING_RUNAWAY_CHARS, marketingEmptyWords, type MarketingTalkChannel,
+} from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm,
+  marketingTalkActStuck,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
@@ -64,6 +66,8 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A side that was silent before any ruling, asked for its word. */
+  word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
 export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */
@@ -111,7 +115,7 @@ export function marketingSaid(s: string, who = "a seat"): string {
   return t;
 }
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && s.trim() !== "";
+  s !== undefined && !marketingEmptyWords(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
@@ -166,7 +170,8 @@ export async function marketingTalkTake(t: MarketingTalk,
     return note(asked.t, t.to, TAKES + marketingSaid(got.words, t.to), at);
   }
   return hold(asked.t, t.to, `${t.to} did not take the ruling: ${
-    got?.words ?? "asked three times, it said nothing"}`, at);
+    got?.words ?? "asked three times, it said nothing"}`, at,
+  { silent: got === null });
 }
 
 /** The judge's reading of the piece the maker worked on again: its yes
@@ -230,7 +235,8 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
  * refused. It waits for a person. */
 export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
   if (t.state === "confirmed") {
-    return marketingTalkDue(t) && marketingTalkSilent(t, t.to);
+    return marketingTalkDue(t)
+      && (marketingTalkSilent(t, t.to) || marketingTalkActStuck(t));
   }
   return marketingTalkSilenced(t).length > 0
     || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
@@ -340,7 +346,7 @@ async function makersWord(t: MarketingTalk, v: MarketingTalkVerdict,
   if (asked.got !== null) return { t: asked.t, v: { ...v,
     mended: asked.got } };
   return { t: hold(asked.t, t.to, `${t.to} was asked three times and said `
-    + "nothing on the new work", v.at), v: null };
+    + "nothing on the new work", v.at, { silent: true }), v: null };
 }
 
 /** A passed piece whose judge said nothing: the judge is asked for its
@@ -350,13 +356,24 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
   const { confirm } = seats;
   if (!confirm || v.open !== null || spoke(v.words) || stuck(t)
     || t.state !== "answered" || t.ruler !== undefined) return t;
+  // a no in words is a no; only no words at all is silence
+  let heard = false;
   const asked = await marketingTalkAsked(t, t.asker, "its word on the pass",
-    v.at, keep, confirm, (x) => x.confirmed && spoke(x.words));
+    v.at, keep, confirm, (x) => {
+      heard ||= spoke(x.words);
+      return x.confirmed && spoke(x.words);
+    });
   return asked.got ? took(marketingTalkConfirm(asked.t, t.asker,
     marketingSaid(asked.got.words, t.asker), v.at))
     : hold(asked.t, t.asker, `${t.asker} passed the work and did not say `
-      + "the matter is closed", v.at);
+      + "the matter is closed", v.at, { silent: !heard });
 }
+
+/** A manager that said nothing in every asking: held by silence, so the
+ * clock asks it again. Nobody is above the managing director. */
+export const marketingTalkMute = (t: MarketingTalk, by: string,
+  at: string): MarketingTalk =>
+  hold(t, by, `${by} gave no ruling`, at, { silent: true });
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,

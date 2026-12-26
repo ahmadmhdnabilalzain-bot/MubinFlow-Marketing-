@@ -28,8 +28,8 @@ export function reopenHeld(file, words, id) {
 }
 
 /** One held talk released, wherever its verdict file keeps it. */
-export const reopenAny = ({ file, words, talk }, seats) =>
-  (readKept(file, {}).talk ? reopenFloor(file, words, seats)
+export const reopenAny = ({ file, words, talk, clock }, seats) =>
+  (readKept(file, {}).talk ? reopenFloor(file, words, seats, clock)
     : reopenHeld(file, words, talk));
 
 export function parseArgs(argv) {

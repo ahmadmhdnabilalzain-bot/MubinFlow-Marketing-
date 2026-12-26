@@ -38,6 +38,10 @@ export interface LogoMakers {
   gates(c: string, o: string): Promise<Made>;
   approve(c: string, o: string): Promise<Made>;
   deliver(c: string, o: string): Promise<Made>;
+  /** The words that answered a held row's alarm, taken to its talk. */
+  release?(c: string, o: string,
+    said: { matter: string; words: string; by: string;
+      clock?: boolean }): Promise<void>;
   maySpend(c: string, o: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
 }
@@ -59,6 +63,7 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
       return n > 0 ? { ...st, round: n + 1 } : st;
     },
     maySpend: (c, o, step) => m.maySpend(c, o, step),
+    release: async (c, o, said) => { await m.release?.(c, o, said); },
     async run(c, o, step, at) {
       const list = await ev.list(c, o);
       const r = await work(m, step, c, o, list);

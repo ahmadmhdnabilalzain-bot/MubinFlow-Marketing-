@@ -1,6 +1,7 @@
 // A seat that ends its run without closing its talk is really asked
-// again, and after its last turn the task stops, loudly (4sm). On the
-// real host and queue: a finished run is never handed back as a new one.
+// again, and after its last turn its task waits on the talk, loudly (4sm).
+// On the real host and queue: a finished run is never handed back as a new
+// one.
 import { describe, expect, it } from "vitest";
 import { workRound } from "@payroll/marketing-queue";
 import { marketingFixture, marketingIntakeChat }
@@ -60,8 +61,9 @@ async function talking() {
   })();
   const walk = () => serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
     period: "2027-01-16-1d", owner: "t", parallel: 1, maxRuns: 10 });
+  const wake = () => serviceHost(h, BUILD_DONE).wakeTalks!(CLIENT);
   const end = async () => { stop.abort(); await loop; await h.close(); };
-  return { ...w, walk, end };
+  return { ...w, walk, wake, end };
 }
 
 async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
@@ -72,15 +74,30 @@ async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
 }
 
 describe("a seat that stays silent on its talk", () => {
-  it("is asked afresh each turn, then the task stops", async () => {
+  it("is asked afresh each turn, then the task waits", async () => {
     asked = 0;
-    const { h, clock, walk, end } = await talking();
+    const { h, clock, walk, wake, end } = await talking();
     for (let i = 0; i < TURNS + 3; i++) {
       await walk();
       clock.add(3_600_000);
     }
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
+    // and it never ends dead: the account manager has its one row
+    const before = asked;
+    for (let i = 0; i < 8; i++) {
+      clock.add(86_400_000);
+      await wake();
+      await walk();
+    }
+    // the timer did come back to the silent seat
+    expect(asked).toBeGreaterThan(before);
+    const rows = await h.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("talk "));
+    expect(rows.ok && rows.records.map((a) => a.record.owner))
+      .toEqual(["account-manager"]);
+    // and however long it stays silent, the queue holds one task for it
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     await end();
   }, 90_000);
 
@@ -108,7 +125,7 @@ describe("a seat that stays silent on its talk", () => {
       clock.add(3_600_000);
     }
     expect(died).toBe(1);
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
     await end();
   }, 90_000);
@@ -132,7 +149,7 @@ describe("a seat that stays silent on its talk", () => {
       clock.add(3_600_000);
       await walk();
     }
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
     await end();
   }, 90_000);
