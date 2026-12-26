@@ -221,6 +221,12 @@ export async function step(fn, read = () => '', again) {
     if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
       read);
     seen.again = await worded(again === SAME ? fn : again, read);
+    // a side silent past the clock's asking: a row stands, and its own way
+    // out, the account manager's answer, must end it
+    if (quiet() && seen.again && heldRows().length) {
+      seen.released += await released();
+      seen.again = await worded(again === SAME ? fn : again, read);
+    }
     // a third run, once it went on: what a ruling ordered is done once
     if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;

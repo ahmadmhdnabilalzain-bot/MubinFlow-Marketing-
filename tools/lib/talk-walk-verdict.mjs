@@ -2,6 +2,7 @@
 // held is allowed only where the matter truly ended by itself: the next
 // run and the one after go on, every talk on file is confirmed and no row
 // is left. Merely going on is no end.
+import { OWED_AFTER_RELEASE } from './talk-exceptions.mjs';
 import { yesFault } from './talk-unhad-verdict.mjs';
 
 export const ended = (run) => run.again === '' && run.third === ''
@@ -20,5 +21,17 @@ const unproved = (run) => (run.channels
   && !run.channels.includes(CASE[run.id] ?? run.id)
   ? 'no talk of its own matter on file: the run proved nothing' : '');
 
-export const walkFault = (run, mode) => yesFault(ended(run)
-  ? { ...run, misnamed: [] } : run, mode) || unproved(run);
+/** The run with the calls its release ordered taken off, and the fault
+ * where it did not make exactly those. */
+function owing(run) {
+  const owed = OWED_AFTER_RELEASE[run.id]?.calls;
+  if (owed === undefined || run.again !== '') return { run, fault: '' };
+  return { run: { ...run, remade: 0 }, fault: run.remade === owed ? ''
+    : `the release owes ${owed} calls, ${run.remade} were made` };
+}
+
+export function walkFault(run, mode) {
+  const { run: rest, fault } = owing(run);
+  return yesFault(ended(rest) ? { ...rest, misnamed: [] } : rest, mode)
+    || fault || unproved(run);
+}

@@ -30,6 +30,16 @@ test('a run with no talk of its own is red, with nothing open', () => {
   assert.equal(walkFault({ ...run, channels: ['x'] }, 'quiet1'), '');
 });
 
+test('a release that orders work owes exactly its calls', () => {
+  const run = { id: 'rule-read', refused: 1, released: 1, step: 'held',
+    again: '', third: '', left: [], open: [], told: 0,
+    channels: ['rule-read'] };
+  assert.equal(walkFault({ ...run, remade: 3 }, 'late1'), '');
+  for (const remade of [2, 4]) {
+    assert.match(walkFault({ ...run, remade }, 'late1'), /owes 3 calls/);
+  }
+});
+
 test('a release, or the clock alone, moves every held talk', async () => {
   const was = process.env.TALK_CLOCK;
   process.env.TALK_CLOCK = '1';
