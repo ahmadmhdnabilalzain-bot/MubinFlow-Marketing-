@@ -12,6 +12,7 @@ import { test } from 'node:test';
 import './lib/ts-load.mjs';
 import { sweepHeld } from './lib/held-sweep.mjs';
 import { keepJson } from './lib/talks.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 const { marketingMemoryStore, marketingTalkHold } = await import(
   '../packages/marketing/src/marketing/index.ts');
@@ -30,7 +31,7 @@ const NOT_CLOCKED = {
 };
 
 const homes = (c) => {
-  if (c.id in NOT_CLOCKED) return [];
+  if (c.id in NOT_CLOCKED || c.notClocked) return [];
   const also = ALSO_IN_FOLDERS[c.id];
   if (c.gate === 'tools' || also?.only) return ['folder'];
   return also ? ['app', 'folder'] : ['app'];
@@ -42,8 +43,8 @@ const table = channels.flatMap((c) => homes(c).map((home) => (
 test('each kind has a home and its one clock, or is named', () => {
   const rows = table.map((r) => `${r.id}@${r.home}`);
   assert.equal(new Set(rows).size, rows.length);
-  assert.deepEqual(channels.filter((c) => !homes(c).length).map((c) => c.id),
-    Object.keys(NOT_CLOCKED));
+  assert.deepEqual(channels.filter((c) => !homes(c).length).map((c) => c.id)
+    .sort(), [...Object.keys(NOT_CLOCKED), 'floor-guide'].sort());
   const lost = table.filter((r) => r.home === 'app' && r.road !== 'app');
   assert.deepEqual(lost, []);
 });
@@ -98,8 +99,27 @@ test('a talk of one home is never taken up by the other clock', async () => {
     /floor-judge:1/);
 });
 
-test('floor-guide is on the app clock', { todo: 'the clock for it is '
-  + 'built by another worker (8ec0cc298c and a read-back of talks.json)' },
-() => {
-  assert.fail('not built in this branch');
+// no order and no clock: a clock never re-runs a paid step unattended
+test('floor-guide is named not clocked, with its reason', () => {
+  assert.deepEqual(channels.filter((c) => c.notClocked)
+    .map((c) => [c.id, c.notClocked]), [['floor-guide',
+    'no order, nothing goes on, not clocked: a re-run resumes']]);
+  assert.deepEqual(table.filter((r) => r.id === 'floor-guide'), []);
+});
+
+test('an order\'s site flow never runs the floor guide step', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-order-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderId: 'o-1',
+    orderVersion: 1, brand: { kind: 'existing' },
+    signed: [], records: [],
+    payments: [{ order: 'o-1', paid: true }] }));
+  const made = [];
+  const port = websiteOrderPort('c', { o: file }, { main: async () => {} },
+    false, { 'floor-guidelines': async () => made.push(1) });
+  assert.notEqual((await port.state('c', 'o')).step, 'floor-guidelines');
+  const r = await port.run('c', 'o', 'floor-guidelines');
+  assert.equal(r.ok, false);
+  assert.deepEqual(made, []);
 });
