@@ -70,6 +70,9 @@ export function heldFault({ again, told, end }, side) {
 function goneOnFault(run) {
   const { own, remade } = run.end.truth;
   if (run.again !== '') return `still held: ${run.again}`;
+  if (run.third || run.open?.length) {
+    return `not ended: ${run.third || run.open.join(', ')}`;
+  }
   const named = [...new Set(run.misnamed ?? [])].sort().join(', ');
   if (named !== own.join(', ')) return `released the row of: ${named || '-'}`;
   if (run.told > 1) return `told ${run.told} times of one held matter`;
