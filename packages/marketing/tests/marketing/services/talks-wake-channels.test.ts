@@ -26,10 +26,14 @@ const OWN_TIMER = ["reader-panel", "arabic-approve", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
  * (tools/talk-floor-clock.test.mjs). */
 const ON_FILE = ["floor-judge"];
+/** Kept on the order's own record and asked by the order's job:
+ * worker-service's search-talk-wake and ads-talk-wake tests. */
+const BY_JOB = ["search-change-set", "ad-reading"];
 /** The channels as the store knows them: a row filed as another one is
  * covered by that one. */
 const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id)
-  && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id))
+  && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id)
+  && !BY_JOB.includes(c.id))
   .map((c) => c.id as MarketingTalk["channel"]);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
@@ -64,7 +68,7 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
-    expect([ROWS.length, APP.length]).toEqual([24, 18]);
+    expect([ROWS.length, APP.length]).toEqual([24, 16]);
     for (const c of ROWS.filter((r) => r.filedAs)) {
       expect(APP).toContain(c.filedAs);
     }
