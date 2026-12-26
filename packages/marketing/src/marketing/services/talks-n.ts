@@ -30,7 +30,7 @@ const kept = (store: Pick<MarketingStore, "get">, client: string,
 async function save(store: MarketingStore, t: MarketingTalk) {
   return store.transaction(t.client, async (tx) => {
     const now = await kept(tx, t.client, t.id);
-    if (now.is === "unreadable") {
+    if (now.is === "unread") {
       return marketingRefuse("store-failed", now.why);
     }
     const w = now.is === "found"
@@ -48,7 +48,7 @@ export function marketingStoreTalks(store: MarketingStore, client: string,
   now: () => Date = () => new Date()): MarketingTalkShelf {
   return { get: async (id) => {
     const got = await kept(store, client, id);
-    if (got.is !== "unreadable") {
+    if (got.is !== "unread") {
       return got.is === "found" ? got.record : undefined;
     }
     // a shelf has no third answer: it throws, and the gate holds
@@ -82,7 +82,7 @@ export async function marketingIntakeAsked(store: MarketingStore,
     at: string }):
   Promise<{ open: string[]; silent: boolean; unread?: string }> {
   const got = await kept(store, c.client, intakeId(c.client, c.order));
-  if (got.is === "unreadable") {
+  if (got.is === "unread") {
     await marketingUnreadTell(store, c.client, c.at);
     return { open: [], silent: true, unread: got.why };
   }
@@ -120,7 +120,7 @@ export async function marketingIntakeJudged(store: MarketingStore,
     throw new Error("the reviewer gave no words on what is missing");
   }
   const got = await kept(store, c.client, id);
-  if (got.is === "unreadable") {
+  if (got.is === "unread") {
     await marketingUnreadTell(store, c.client, c.at);
     return { enough: false, held: got.why };
   }
@@ -173,7 +173,7 @@ async function follow(env: MarketingToolEnv, t: MarketingTalk,
   if (!now.ok) return marketingRefuse("store-failed", "no clock");
   const r = await env.ports.store.transaction(t.client, async (tx) => {
     const had = await kept(tx, t.client, t.id);
-    if (had.is === "unreadable") {
+    if (had.is === "unread") {
       return marketingRefuse("store-failed", had.why);
     }
     if (had.is === "none") {
@@ -210,7 +210,7 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   if (i.words?.trim() || i.asset === undefined) return null;
   const got = await kept(env.ports.store, env.run.client,
     marketingAttemptTalkId(env.run.client, i.piece, i.asset));
-  if (got.is === "unreadable") {
+  if (got.is === "unread") {
     await tell(env);
     return `${got.why}: nothing is made or accepted; try again`;
   }
@@ -228,7 +228,7 @@ export async function marketingAttemptAnswered(env: MarketingToolEnv,
   a: MakeAttempt, words: string | undefined): Promise<void> {
   const got = await stored(env, a);
   // unread: the talk stays open and owed, so it holds what it holds
-  if (got.is === "unreadable") return tell(env);
+  if (got.is === "unread") return tell(env);
   if (got.is === "none") return;
   const t = got.record;
   if (t.state !== "open" || t.ruler !== undefined
@@ -241,6 +241,9 @@ export async function marketingAttemptAnswered(env: MarketingToolEnv,
   t.consultTask === env.run.task.id ? undefined : t.consultTask);
 }
 
+const refusalOf = (a: MakeAttempt) =>
+  `Attempt ${a.attempt} of asset ${a.asset}, piece ${a.piece}, is refused`;
+
 /** The reviewer's verdict on an attempt: a refusal opens the talk or
  * asks again; an acceptance confirms it. `said` is the refusal in the
  * reviewer's words; the cause and the attempt are an event beside it. */
@@ -250,23 +253,29 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   Promise<void> {
   const id = marketingAttemptTalkId(env.run.client, a.piece, a.asset);
   const got = await stored(env, a);
-  if (got.is === "unreadable") {
+  if (got.is === "unread") {
     await tell(env);
     throw new Error(`the verdict was not filed: ${got.why}`);
   }
   const was = got.is === "found" ? got.record : undefined;
+  // a retry after the decision was filed: this attempt is refused once
+  if (refused !== null && was?.turns.some((x) =>
+    x.text.startsWith(`${refusalOf(a)}:`))) return;
   const now = await env.ports.clock.now();
   if (!now.ok) return;
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
     open: refused === null ? null : marketingSaid(refused.said),
-    ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
-      + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
+    ...(refused === null ? {}
+      : { found: `${refusalOf(a)}: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;
   const fresh = was === undefined || was.state === "confirmed";
-  await follow(env, fresh ? { ...t, askerTask: env.run.task.id,
-    consultTask: env.run.task.id,
+  const filed = await follow(env, fresh ? { ...t,
+    askerTask: env.run.task.id, consultTask: env.run.task.id,
     ...(env.run.task.jobNumber === undefined ? {}
       : { jobNumber: env.run.task.jobNumber }) } : t);
+  if (!filed.ok) {
+    throw new Error(`the verdict was not filed: ${filed.message}`);
+  }
 }

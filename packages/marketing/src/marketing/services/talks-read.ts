@@ -1,44 +1,55 @@
 // A read of a talk, a task or a document answers one of three things:
-// found, none on file, or unreadable. A failed read is never "none":
-// its caller holds, says what could not be read and is asked again by
-// the clock. The account manager has one row after the third failure.
+// the record, none on file, unread. A failed read is never "none": its
+// caller holds, says what could not be read and is asked again by the
+// clock. The count of failures is kept in the store, by client and by
+// what is read; at the third the account manager has one row, which
+// closes by itself at the next good read and reopens on a new outage.
 import type {
   MarketingCollection, MarketingRecordOf, MarketingStore,
   MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
-import { marketingHeldAlarm, MARKETING_UNREAD } from "./talks-held";
+import {
+  marketingHeldAlarm, marketingHeldOver, MARKETING_UNREAD,
+} from "./talks-held";
 
 export type MarketingKept<T> =
   | { is: "found"; record: T; version: number }
   | { is: "none" }
-  | { is: "unreadable"; why: string };
+  | { is: "unread"; why: string };
 export type MarketingKeptAll<T> =
   | { is: "found"; records: { record: T; version: number }[] }
-  | { is: "unreadable"; why: string };
+  | { is: "unread"; why: string };
 
 /** The failures in a row before a person is told. */
 const TOLD_AT = 3;
-/** Reads that fail now, by client: how often in a row. */
-const failing = new Map<string, Map<string, number>>();
-
 /** The longest subject an alarm may hold. */
 const SUBJECT = 80;
+/** By client: failures not yet written down, and reads that answered
+ * since the last telling. Emptied at each telling. */
+const lost = new Map<string, Map<string, number>>();
+const good = new Map<string, Set<string>>();
 
 const sentence = (what: string) => `${what} could not be read`;
-
-function failed(client: string, what: string) {
-  const mine = failing.get(client) ?? new Map<string, number>();
-  failing.set(client, mine.set(what, (mine.get(what) ?? 0) + 1));
-  return { is: "unreadable" as const, why: sentence(what) };
-}
-const subject = (client: string, what: string) => {
+const subjectOf = (client: string, what: string) => {
   const words = `${MARKETING_UNREAD}${what}`;
   return words.length <= SUBJECT ? words
     : `${MARKETING_UNREAD}${marketingKeyedId("read", client, what)}`;
 };
-const answered = (client: string, what: string) =>
-  failing.get(client)?.delete(what);
+
+/** Counts a failure of `what`; its answer says so in words. */
+export function marketingUnreadNote(client: string, what: string) {
+  const mine = lost.get(client) ?? new Map<string, number>();
+  lost.set(client, mine.set(what, (mine.get(what) ?? 0) + 1));
+  good.get(client)?.delete(what);
+  return { is: "unread" as const, why: sentence(what) };
+}
+
+/** `what` answered: its count and its row end at the next telling. */
+export function marketingReadGood(client: string, what: string) {
+  lost.get(client)?.delete(what);
+  good.set(client, (good.get(client) ?? new Set<string>()).add(what));
+}
 
 export async function marketingKept<C extends MarketingCollection>(
   ops: Pick<MarketingStoreOps, "get">, client: string, collection: C,
@@ -46,14 +57,14 @@ export async function marketingKept<C extends MarketingCollection>(
   const what = `the ${collection} record ${key}`;
   const got = await ops.get(client, collection, key);
   if (got.ok && got.record) {
-    answered(client, what);
+    marketingReadGood(client, what);
     return { is: "found", record: got.record, version: got.version };
   }
   if (!got.ok && got.code === "not-found") {
-    answered(client, what);
+    marketingReadGood(client, what);
     return { is: "none" };
   }
-  return failed(client, what);
+  return marketingUnreadNote(client, what);
 }
 
 export async function marketingKeptAll<C extends MarketingCollection>(
@@ -62,24 +73,71 @@ export async function marketingKeptAll<C extends MarketingCollection>(
   Promise<MarketingKeptAll<MarketingRecordOf<C>>> {
   const what = `the ${collection} records`;
   const got = await ops.list(client, collection, filter);
-  if (!got.ok || !got.records) return failed(client, what);
-  answered(client, what);
+  if (!got.ok || !got.records) return marketingUnreadNote(client, what);
+  marketingReadGood(client, what);
   return { is: "found", records: got.records };
 }
 
-/** One row for each read that has failed three times in a row. A row
- * that could not be written is tried at the next call. Called outside
- * any transaction: a refused step would take the row with it. */
-export async function marketingUnreadTell(store: MarketingStore,
-  client: string, at: string): Promise<void> {
-  for (const [what, n] of failing.get(client) ?? []) {
-    if (n < TOLD_AT) continue;
-    const told = await marketingHeldAlarm(store, client,
-      subject(client, what), sentence(what),
-      `${sentence(what)}, ${n} times in a row; the work holds`, at);
-    if (!told) console.error(`talk: nobody was told that ${sentence(what)}`);
+/** The row itself. A store that takes none is the service's to tell:
+ * the throw goes down its fault road, to the operator. */
+async function row(store: MarketingStore, client: string, what: string,
+  at: string) {
+  if (!await marketingHeldAlarm(store, client, subjectOf(client, what),
+    sentence(what), `${sentence(what)}, again and again; the work holds`,
+    at)) {
+    throw new Error(`nobody could be told that ${sentence(what)}`);
   }
 }
 
-/** For tests: the count is the process's. */
-export const marketingUnreadForget = () => failing.clear();
+/** Adds `n` failures to the count, in one write; the count now, or
+ * null where the store would not keep it. */
+async function counted(store: MarketingStore, client: string,
+  what: string, n: number, at: string): Promise<number | null> {
+  const id = subjectOf(client, what);
+  const done = await store.transaction(client, async (tx) => {
+    const had = await tx.get(client, "read-fault", id);
+    if (!had.ok && had.code !== "not-found") return had;
+    const count = (had.ok ? had.record.count : 0) + n;
+    const next = { client, id, what, count, at };
+    const w = had.ok
+      ? await tx.replace(client, "read-fault", next, had.version)
+      : await tx.create(client, "read-fault", next);
+    return w.ok ? { ok: true as const, count } : w;
+  });
+  return done.ok ? done.count : null;
+}
+
+/** The counts of reads that answer again end, and their rows close. */
+async function ended(store: MarketingStore, client: string, at: string) {
+  const answered = good.get(client);
+  if (!answered?.size) return;
+  const l = await store.list(client, "read-fault",
+    (r) => answered.has(r.what));
+  // unread: kept for the next telling
+  if (!l.ok) return;
+  for (const { record, version } of l.records) {
+    if (!await marketingHeldOver(store, client, record.id,
+      "it was read again", at)) return;
+    await store.remove(client, "read-fault", record.id, version);
+  }
+  good.delete(client);
+}
+
+/** Writes down what failed and what answered since the last telling,
+ * with one row for each read that has failed three times in a row, or
+ * whose count the store will not keep. Called outside any transaction:
+ * a refused step would take the row with it. */
+export async function marketingUnreadTell(store: MarketingStore,
+  client: string, at: string): Promise<void> {
+  await ended(store, client, at);
+  for (const [what, n] of lost.get(client) ?? []) {
+    const count = await counted(store, client, what, n, at);
+    if (count !== null) lost.get(client)!.delete(what);
+    if (count === null || count >= TOLD_AT) {
+      await row(store, client, what, at);
+    }
+  }
+}
+
+/** For tests: as a process that has just started. */
+export const marketingUnreadForget = () => { lost.clear(); good.clear(); };

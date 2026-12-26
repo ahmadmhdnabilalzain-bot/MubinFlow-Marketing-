@@ -16,7 +16,7 @@ async function latest(env: MarketingToolEnv, artifact: string,
   piece: string): Promise<Doc | "unread" | undefined> {
   const l = await marketingKeptAll(env.ports.store, env.run.client,
     "document", (d) => d.envelope.artifact === artifact && d.key === piece);
-  if (l.is === "unreadable") return "unread";
+  if (l.is === "unread") return "unread";
   return l.records.map((r) => r.record as unknown as Doc)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }

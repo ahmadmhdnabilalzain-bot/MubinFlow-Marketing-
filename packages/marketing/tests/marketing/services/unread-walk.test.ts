@@ -31,15 +31,12 @@ export function emptied(source: string): string[] {
 
 /** file and read, and why an empty answer there is safe. */
 const STRICTER = "read as none, the check that follows refuses more";
-const AGAIN = "nothing is marked done: the next walk reads it again";
 const SHOWN = "shown to a reader only; nothing is let through by it";
-/** Tool files and the take-up are another unit's in this step. */
+/** These tool files are another unit's in this step. */
 const THEIRS = "in another unit's file in this step: read there";
 const NAMED: Record<string, string> = {
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
   "talks-alarm.ts docs:document": "with no job the talk holds every order",
-  "talks-take-up.ts l:consult": AGAIN,
-  "talks-take-up.ts owed:consult": AGAIN,
   "toolhost-calendar.ts l:document": SHOWN,
   "toolhost-five.ts d:document": STRICTER,
   "toolhost-misc.ts l:document": THEIRS,

@@ -17,11 +17,11 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   client: string, period: string): Promise<MarketingStep[]> {
   const l = await marketingKeptAll(ops, client, "consult",
     (c) => c.state !== "confirmed");
-  if (l.is === "unreadable") return [];
+  if (l.is === "unread") return [];
   // whatever period it was asked in: a talk does not end with a month
   const tasks = await marketingKeptAll(ops, client, "task",
     marketingTalkTask);
-  if (tasks.is === "unreadable") return [];
+  if (tasks.is === "unread") return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
   const notDue = (c: (typeof l.records)[number]["record"]) =>
     l.records.some(({ record: o }) => o.id !== c.id && o.state === "open"
@@ -45,7 +45,7 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   // a ruling to act on: the talk has ended, its maker's task has not
   const owed = await marketingKeptAll(ops, client, "consult",
     marketingTalkDue);
-  if (owed.is === "unreadable") return [...steps.values()];
+  if (owed.is === "unread") return [...steps.values()];
   for (const { record: c } of owed.records) {
     const read = marketingTalkFiled(c);
     const t = await marketingKept(ops, client, "task", read ? c.askerTask

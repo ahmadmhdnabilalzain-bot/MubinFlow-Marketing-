@@ -102,7 +102,7 @@ export async function marketingHandOverLeft(ops: MarketingStoreOps,
   for (const { ref, doc } of used) {
     const id = talkId(task, ref, doc);
     const t = await marketingKept(ops, task.client, "consult", id);
-    if (t.is === "unreadable") return null;
+    if (t.is === "unread") return null;
     if (t.is === "found"
       && marketingTalkWaits(t.record).includes(task.agent)) {
       ids.push(id);

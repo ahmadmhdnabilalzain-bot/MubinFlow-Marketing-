@@ -223,10 +223,33 @@ export const MarketingAlarm = z.strictObject({
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */
   closedAt: Timestamp.optional(),
+  /** What closed a held matter's row. */
+  closedWhy: text(1, 400).optional(),
+  /** The row only waits for its talk: it closes when the talk has ended
+   * with nothing owed. Any other row is closed by who raised it. */
+  untilTalkEnds: z.boolean().optional(),
+  /** What the row said before it was brought up to now or reopened. An
+   * answer kept here is never read as an answer to a later hold. */
+  history: z.array(z.strictObject({ figures: text(1, 400),
+    raisedAt: Timestamp, closedAt: Timestamp.optional(),
+    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+      .optional() })).optional(),
 });
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>
   `${a.kind}/${a.subject}`;
+
+/** A read that keeps failing: how often in a row, for one client. It
+ * is kept so that a restart does not start the count again. */
+export const MarketingReadFault = z.strictObject({
+  client: MarketingClientId,
+  id: text(1, 80),
+  what: text(1, 300),
+  count: z.int().min(1),
+  at: Timestamp,
+});
+export type MarketingReadFault = z.infer<typeof MarketingReadFault>;
 
 /** Where a target stands against its path. */
 export const MarketingStanding = z.enum(["ahead", "on-the-path", "behind",

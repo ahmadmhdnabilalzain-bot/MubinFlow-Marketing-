@@ -87,7 +87,7 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   const out: MarketingTrigger[] = withDeclared(v,
     marketingPlanTriggers(released(v)));
   const ev = await marketingKeptAll(ops, v.client, "callback-event");
-  if (ev.is === "unreadable") throw new Error(ev.why);
+  if (ev.is === "unread") throw new Error(ev.why);
   const through = await letThrough(ops, v.client);
   for (const e of ev.records.map((r) => r.record)) {
     if (!through(e)) continue;
@@ -97,7 +97,7 @@ export async function marketingTriggers(ops: MarketingStoreOps,
     }
   }
   const asked = await marketingKeptAll(ops, v.client, "client-request");
-  if (asked.is === "unreadable") throw new Error(asked.why);
+  if (asked.is === "unread") throw new Error(asked.why);
   for (const r of asked.records.map((x) => x.record)) {
     if (!marketingPeriodHas(v.period, marketingGulfDay(r.at))) continue;
     out.push({ artifact: "work-request", key: r.id, period: v.period,

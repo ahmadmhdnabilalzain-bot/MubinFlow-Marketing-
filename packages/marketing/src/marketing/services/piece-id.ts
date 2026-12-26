@@ -48,7 +48,7 @@ export async function marketingSlotKindIn(ops: MarketingStoreOps,
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
   // a wrong kind would name another piece: the step stops
-  if (l.is === "unreadable") throw new Error(l.why);
+  if (l.is === "unread") throw new Error(l.why);
   for (const r of l.records) {
     const k = marketingSlotKindOf(r.record.body, key);
     if (k !== null) return k;

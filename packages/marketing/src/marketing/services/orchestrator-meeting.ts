@@ -45,7 +45,7 @@ async function waiting(e: MarketingWalkEnv, client: string,
   period: string, w: MarketingWalk): Promise<MarketingTask[]> {
   const t = await marketingKeptAll(e.ports.store, client, "task", (x) =>
     x.period === period && x.artifact === "meeting-notes");
-  if (t.is === "unreadable") return [];
+  if (t.is === "unread") return [];
   const retries = e.options.retries ?? 1;
   const out: MarketingTask[] = [];
   const gate = stepGate(e.ports, e.deps, "meeting-notes");

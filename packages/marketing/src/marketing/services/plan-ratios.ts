@@ -53,7 +53,7 @@ export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   const l = await marketingKeptAll(tx, env.run.client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (l.is === "unreadable") return marketingRefuse("not-ready", l.why);
+  if (l.is === "unread") return marketingRefuse("not-ready", l.why);
   for (const r of l.records) {
     const slot = marketingSlotOf(r.record.body, key);
     const gap = slot && marketingPlanRatioGap(piece.ratios ?? [], slot);

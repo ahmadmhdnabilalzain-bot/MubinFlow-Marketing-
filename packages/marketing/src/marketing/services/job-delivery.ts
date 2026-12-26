@@ -70,7 +70,7 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
     d.jobNumber === job
     && d.envelope.artifact === "website-motion-choice");
   // a motion choice unread would ask for fewer documents: hold
-  if (docs.is === "unreadable") throw new Error(docs.why);
+  if (docs.is === "unread") throw new Error(docs.why);
   const top = docs.records.map((d) => d.record)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const motion = (top?.body as { choice?: { motion?: string } } | undefined)
@@ -89,7 +89,7 @@ export async function marketingMayBuild(s: Reads, client: string,
   job: string, f: MarketingBuildFacts): Promise<MarketingStartResult> {
   const docs = await marketingKeptAll(s, client, "document",
     (d) => d.jobNumber === job);
-  if (docs.is === "unreadable") throw new Error(docs.why);
+  if (docs.is === "unread") throw new Error(docs.why);
   const have = docs.records.map((d) => haveOf(d.record));
   const pay = await marketingOrderFacts(s, client, job);
   return marketingCanStart("website-build", have, { scope: f.scope,

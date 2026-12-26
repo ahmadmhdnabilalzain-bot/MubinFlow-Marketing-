@@ -74,7 +74,7 @@ function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
 async function step(c: Ctx, p: Point,
   rule: (t: MarketingTalk) => MarketingTalkMove): Promise<Fail> {
   const got = await read(c, talkId(c, p));
-  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "unread") return failed(got.why);
   if (got.is === "none") return null;
   const m = rule(got.record);
   return m.ok ? save(c, m.talk, got.version) : null;
@@ -105,7 +105,7 @@ async function judged(c: Ctx, move: Judging): Promise<Fail> {
     const words = "words" in x ? x.words : undefined;
     const got = await read(c, talkId(c, p));
     // the verdict waits: a close over an unread talk would be lost
-    if (got.is === "unreadable") return failed(got.why);
+    if (got.is === "unread") return failed(got.why);
     if (got.is === "none"
       || !rule(x.how, words ?? p.id)(got.record).ok) continue;
     if (words === undefined) { silent.push(p.id); continue; }
@@ -145,7 +145,7 @@ async function overridden(c: Ctx, p: Point, items: readonly Item[]):
   const text = decision(p, items);
   if (text === undefined) return failed("no open item for " + p.id);
   const got = await read(c, talkId(c, p));
-  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "unread") return failed(got.why);
   if (got.is === "none") {
     const t = fresh(c, p, "override", by, text);
     const w = await c.tx.create(t.client, "consult", t);
@@ -191,7 +191,7 @@ function talksTodo(talks: readonly MarketingTalk[]): string {
 /** A task no talk waits on any more is done. */
 async function retire(c: Ctx, id: string): Promise<Fail> {
   const got = await marketingKept(c.tx, c.env.run.client, "task", id);
-  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "unread") return failed(got.why);
   if (got.is === "none" || got.record.state === "done") return null;
   const l = await c.tx.list(c.env.run.client, "consult", (t) =>
     (t.askerTask === id || t.consultTask === id)
@@ -222,8 +222,8 @@ async function taskFor(c: Ctx, talks: readonly MarketingTalk[]):
 /** The talks of `ids`; one unread refuses them all. */
 async function allRead(c: Ctx, ids: readonly string[]) {
   const got = await Promise.all(ids.map((id) => read(c, id)));
-  const lost = got.find((g) => g.is === "unreadable");
-  if (lost?.is === "unreadable") return failed(lost.why);
+  const lost = got.find((g) => g.is === "unread");
+  if (lost?.is === "unread") return failed(lost.why);
   return got.flatMap((g) => g.is === "found" ? [g] : []);
 }
 

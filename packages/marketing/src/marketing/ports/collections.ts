@@ -50,6 +50,7 @@ import {
   MarketingGrowthTargets, MarketingPublishedFigures,
   MarketingDailyReading, marketingDailyKey, MarketingPostReading,
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  MarketingReadFault,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
@@ -225,6 +226,7 @@ export const MARKETING_COLLECTIONS = {
   "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
+  "read-fault": def(MarketingReadFault, (r) => r.id),
   // A question from one agent to a colleague, and the answer.
   consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,

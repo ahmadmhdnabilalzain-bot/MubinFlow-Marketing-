@@ -183,7 +183,7 @@ export async function marketingMakePosts(store: Pick<
 client: string): Promise<MarketingMadePost[]> {
   const l = await marketingKeptAll(store, client, "document");
   // unread: the next pass makes them; the walk tells after three
-  if (l.is === "unreadable") return [];
+  if (l.is === "unread") return [];
   const docs = l.records.map((x) => x.record);
   const cals = docs.filter((d) => d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");

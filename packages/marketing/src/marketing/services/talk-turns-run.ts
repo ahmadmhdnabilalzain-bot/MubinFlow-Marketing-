@@ -25,7 +25,7 @@ export async function marketingTalkTurns(e: MarketingWalkEnv,
     && (t.state === "queued" || t.state === "failed"
       || (t.state === "blocked" && t.blockedReason === "payment")));
   // unread: the next call runs them; the walk tells after three
-  if (l.is === "unreadable") return w;
+  if (l.is === "unread") return w;
   for (const { record: t } of l.records) {
     if (!await marketingFreeTalkTurn(store, client, t.id)) continue;
     if (t.state === "failed") {

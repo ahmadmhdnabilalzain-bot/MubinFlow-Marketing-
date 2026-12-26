@@ -17,6 +17,9 @@ import {
 } from "./talks-before";
 import { marketingActHeld, marketingActTask } from "./talks-acted";
 import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadTell,
+} from "./talks-read";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -101,8 +104,8 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
 /** Every such question of a client; how many were asked anew. */
 async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
-  const l = await store.list(client, "consult");
-  const all = l.ok ? l.records.map((r) => r.record) : [];
+  const l = await marketingKeptAll(store, client, "consult");
+  const all = l.is === "found" ? l.records.map((r) => r.record) : [];
   const stuck = await marketingTalkOldStuck(store, all);
   for (const { talk, says, releases } of stuck) {
     if (releases && await marketingTalkSettle(store, talk)) continue;
@@ -127,21 +130,33 @@ async function askAnew(store: MarketingStore, client: string,
  * task, which the orchestrator then runs. How many were. */
 export async function marketingTalksTakeUp(ops: MarketingStore,
   client: string, now: string): Promise<number> {
-  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
-  if (!l.ok) return 0;
+  const taken = await takeUp(ops, client, now);
+  // what could not be read is counted, and after three told
+  await marketingUnreadTell(ops, client, now);
+  return taken;
+}
+
+async function takeUp(ops: MarketingStore, client: string,
+  now: string): Promise<number> {
+  const l = await marketingKeptAll(ops, client, "consult",
+    (c) => c.state !== "confirmed");
+  if (l.is === "unread") return 0;
   let taken = await askAnew(ops, client, now);
   // a task to act that ended without the act: never a silent hold
-  const owed = await ops.list(client, "consult", marketingTalkDue);
-  for (const { record } of owed.ok ? owed.records : []) {
-    const t = await ops.get(client, "task", marketingActTask(record));
-    if (t.ok && ["done", "cancelled"].includes(t.record.state)) {
+  const owed = await marketingKeptAll(ops, client, "consult",
+    marketingTalkDue);
+  for (const { record } of owed.is === "found" ? owed.records : []) {
+    const t = await marketingKept(ops, client, "task",
+      marketingActTask(record));
+    if (t.is === "found"
+      && ["done", "cancelled"].includes(t.record.state)) {
       await marketingActHeld(ops, record, now);
     }
   }
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
-      const t = await ops.get(client, "task", taskOf(c, who));
-      if (!t.ok || t.record.agent !== who || t.record.artifact === "consult"
+      const t = await marketingKept(ops, client, "task", taskOf(c, who));
+      if (t.is !== "found" || t.record.agent !== who || t.record.artifact === "consult"
         || !["done", "cancelled"].includes(t.record.state)) continue;
       const r = await again(ops, client, c.id,
         { now, period: t.record.period! });

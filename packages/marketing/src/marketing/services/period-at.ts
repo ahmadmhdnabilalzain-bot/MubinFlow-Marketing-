@@ -65,7 +65,7 @@ export async function marketingPeriodAt(
   }
   const tasks = await marketingKeptAll(ops, client, "task",
     (t) => holds(t.period));
-  if (tasks.is === "unreadable") throw new Error(tasks.why);
+  if (tasks.is === "unread") throw new Error(tasks.why);
   return latestStart(tasks.records.map((r) => r.record.period));
 }
 
