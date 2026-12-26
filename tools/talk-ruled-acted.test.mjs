@@ -8,8 +8,10 @@ import { planted } from './lib/talk-rows.mjs';
 process.env.TALK_CLOCK = '1';
 const KINDS = ['make-return', 'module-review', 'open-talk', 'people-judge',
   'picture-judge', 'rule-read', 'ruled-arabic-gate', 'ruled-brief-arabic',
-  'ruled-field-repair', 'ruled-ideas', 'ruled-talk-shelf', 'site-legal',
-  'stranger-buyer', 'studies-choice'];
+  'ruled-field-repair', 'ruled-ideas', 'site-legal', 'stranger-buyer',
+  'studies-choice'];
+// Not walked: ruled-talk-shelf. Its road asks the maker for a report of
+// what it changes, never for the work, so nothing new reaches the judge.
 
 async function walk(mode) {
   const queue = [...KINDS];
