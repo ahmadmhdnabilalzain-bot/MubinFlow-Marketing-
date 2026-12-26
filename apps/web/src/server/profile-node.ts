@@ -62,7 +62,7 @@ export async function sheetOldUploads(h: ProfileHost, client: string) {
       return r.ok ? r.bytes : null;
     },
     text: async (bytes, name) => {
-      const r = await reader({ bytes, purpose: "other",
+      const r = await reader({ client, bytes, purpose: "other",
         extension: path.extname(name).slice(1).toLowerCase() });
       return r.ok ? r.text : "";
     } });

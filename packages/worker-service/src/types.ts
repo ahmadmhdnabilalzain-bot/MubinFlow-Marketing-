@@ -23,6 +23,8 @@ export type WalkRequest = {
 
 /** Where the service gets its work done. */
 export interface ServiceHost {
+  /** The clock's pass over one client's due talks (the host's own). */
+  wakeTalks?(client: string, clientAt?: string): Promise<void>;
   ports: ServicePorts;
   /** The capability that takes a run lease and nothing else. */
   run: MarketingRunCapability;
@@ -57,6 +59,8 @@ export type HeldRow = { order: string | null; matter: string; why: string;
   at: string; clock?: boolean;
   /** How often its matter went up past a silent manager. */
   handUp?: number;
+  /** Where not the account manager: a manager with nobody above. */
+  to?: "operations-manager";
   /** What the row said before it changed: a changed row is news. */
   history?: { why: string; at: string }[] };
 

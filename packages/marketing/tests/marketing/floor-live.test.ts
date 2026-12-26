@@ -122,7 +122,7 @@ async function run(score = { ours: 9, ref: 6 }, input = live(),
   evidence = evidenceOf(KIND)) {
   const calls: string[] = [];
   const v = await marketingVisualJudge(seat(score, calls), { kind: KIND,
-    subject: "p", version: "1", ours: [f("o.png")],
+    job: "INT-t", subject: "p", version: "1", ours: [f("o.png")],
     pictures: Object.fromEntries(ids.map((id) => [id, [f("a.png")]])),
     evidence, live: input });
   return { v, calls };

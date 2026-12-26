@@ -50,6 +50,7 @@
   },
   {
    "id": "alarm-up",
+   "filedAs": "escalation",
    "road": "app",
    "about": "client",
    "gate": "app-delivery",
@@ -193,6 +194,7 @@
   },
   {
    "id": "floor-guide",
+   "notClocked": "no order, nothing goes on, not clocked: a re-run resumes",
    "road": "app",
    "about": "client",
    "gate": "floor-write",
@@ -1068,6 +1070,7 @@
    ],
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
+    "packages/marketing/src/marketing/services/intake-watch-after.ts",
     "packages/marketing/src/marketing/services/intake-chat-core.ts"
    ]
   },
@@ -1176,9 +1179,16 @@
   }
  ],
  "noTalk": [
+{
+ "why": "the clock asks a talk already filed again; its channel is its row",
+ "files": [
+  "packages/marketing/src/marketing/services/talks-wake.ts"
+ ]
+},
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
-    "files": ["tools/lib/stand-in-ask.mjs"]
+    "files": ["tools/lib/stand-in-ask.mjs",
+      "tools/lib/told-testkit.mjs"]
   },
   {
     "why": "marks a call as a ruling for the model door; it carries no words",
@@ -1186,7 +1196,8 @@
   },
   {
     "why": "what a message must hold; its caller's channel does the asking",
-    "files": ["packages/contract/src/marketing-talk-content.ts"]
+    "files": ["packages/contract/src/marketing-talk-content.ts",
+      "tools/lib/unread-ask.mjs"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
@@ -1197,7 +1208,9 @@
   },
   {
    "why": "one yes or no check of a file; nobody is answered",
-   "files": ["packages/reader-panel/src/blind.ts"]
+   "files": ["packages/reader-panel/src/blind.ts",
+        "packages/runner/src/intake-watch.ts"
+      ]
   },
   {
    "why": "measures our library or bench; no maker is answered in the run",

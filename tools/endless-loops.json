@@ -1,4 +1,7 @@
 {
+  "packages/marketing/src/marketing/services/toolhost-misc.ts": [
+    "if (!t.ok || t.record.state !== \"confirmed\""
+  ],
   "packages/arabic-gate/src/approve.ts": [
     "n >= MARKETING_ARABIC_MAX_REWRITES"
   ],
@@ -85,6 +88,7 @@
  "tools/lib/gen-loop-answer.mjs": ["n === ANSWER_REPAIRS"],
  "tools/lib/load-engine.mjs": ["if (to === null) return this"],
  "tools/lib/open-talk.mjs": ["else if (reminded++)", "if (refused++) throw"],
+ "tools/lib/people-store.mjs": ["n >= TRIES"],
  "tools/lib/people-casting.mjs": ["if (abandoned(file))"],
  "tools/lib/people-shoot.mjs": ["n >= JUDGE_ASKS"],
  "tools/lib/site-vitals.mjs": ["if (n >= 3) throw err"],
@@ -103,5 +107,8 @@
  "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
  "tools/lib/visual-flow-make.mjs": ["runs.length >= limit"],
  "tools/social-briefing-ask.mjs":
-  ["if (i >= tries) throw", "if (i >= 4) throw"]
+  ["if (i >= tries) throw", "if (i >= 4) throw"],
+  "packages/marketing/src/marketing/services/which-order.ts": [
+    "if (!got.ok) {"
+  ]
 }

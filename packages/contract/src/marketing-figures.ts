@@ -194,10 +194,24 @@ export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
+/** What an answer says of a held reply, as a field of its own beside the
+ * words: nothing is read out of the words. `print` names the draft. */
+export const MarketingAlarmReply = z.discriminatedUnion("do", [
+  z.strictObject({ do: z.literal("send-draft"), print: text(1, 64) }),
+  z.strictObject({ do: z.literal("do-not-send") }),
+  /** The words are the answerer's own reply, in both languages. */
+  z.strictObject({ do: z.literal("own-reply") }),
+  /** The words are what the writer must change. */
+  z.strictObject({ do: z.literal("change") }),
+  /** A draft was stopped and nothing else is to be said to the client. */
+  z.strictObject({ do: z.literal("no-answer-needed") }),
+]);
+export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
+
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
-export const MarketingAlarm = z.strictObject({
+const AlarmRow = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAlarmKind,
   subject: text(1, 80),
@@ -206,24 +220,65 @@ export const MarketingAlarm = z.strictObject({
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
+  /** What broke, as it was raised; no part of the row's print. */
+  detail: text(1, 2000).optional(),
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
-  owner: MarketingAgentId,
-  /** A held talk's matter gone up a level past a silent manager: who was
-   * told, for which hand-up. Absent: the account manager alone. */
-  toldUp: z.array(z.strictObject({ to: MarketingAgentId,
-    handUp: z.int().min(1), at: Timestamp })).optional(),
-  task: MarketingId.optional(),
-  answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+  shelf: z.enum(["ads", "search", "run", "client-words", "chat"])
     .optional(),
+  owner: MarketingAgentId,
+  /** The drafted reply that waits on this row, whole. */
+  draft: z.strictObject({ en: marketingProse(8000),
+    ar: marketingProse(8000), print: text(1, 64) }).optional(),
+  /** Told not to send: the client still waits, and no one is asked. */
+  waits: z.literal(true).optional(),
+  /** A held talk's matter gone up a level past a silent manager: who was
+   * told, for which hand-up, in which talk, and what that seat said.
+   * No `have`: not answered yet. Absent: the account manager alone. */
+  toldUp: z.array(z.strictObject({ to: MarketingAgentId,
+    handUp: z.int().min(1), at: Timestamp,
+    talk: MarketingId.optional(),
+    have: z.strictObject({ confirmed: z.boolean(),
+      words: marketingProse(600), at: Timestamp }).optional() }))
+    .optional(),
+  task: MarketingId.optional(),
+  /** Words said on a row that only its matter ends: the row stays. */
+  noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    words: marketingProse(600) })).optional(),
+  answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    kind: z.enum(["action", "reason"]), words: marketingProse(600),
+    reply: MarketingAlarmReply.optional() }).optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */
   closedAt: Timestamp.optional(),
+  /** What closed a held matter's row. */
+  closedWhy: text(1, 400).optional(),
+  /** A key of what the row stands for, whatever its words. */
+  cause: z.string().max(64).optional(), // bound: id
+  /** The talk whose own row this is: the talk takes the answer. */
+  ofTalk: z.string().min(1).max(200).optional(), // bound: id
+  /** Its writer named no shelf: filed with "run", to be answerable. */
+  shelfForgotten: z.literal(true).optional(),
+  /** Why the row waits, where the sweep of finished talks may end it. A
+   * row with none is closed only by the code that raised it. */
+  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget",
+    "step-stuck"]).optional(),
+  /** What the row said before it was brought up to now or reopened. An
+   * answer kept here is never read as an answer to a later hold. */
+  history: z.array(z.strictObject({ figures: text(1, 400),
+    raisedAt: Timestamp, closedAt: Timestamp.optional(),
+    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+      .optional() })).optional(),
 });
+/** Checked at every write. A held row nothing would take the answer of
+ * is filed with the shelf "run": never refused, never lost. */
+export const MarketingAlarm = AlarmRow.transform((a) =>
+  a.kind === "talk-held" && a.shelf === undefined
+    && a.ofTalk === undefined
+    ? { ...a, shelf: "run" as const, shelfForgotten: true as const } : a);
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>
   `${a.kind}/${a.subject}`;

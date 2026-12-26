@@ -2,15 +2,19 @@
 // whose new piece the next judgement reads: the judge's yes ends it. A
 // maker that will not take it, or a new piece still refused, holds the
 // talk: that is filed, once, as the job's held row for the account manager
-// (people/held.json). Only a person's words release it, by
-// `talk-reopen.mjs`, which puts the ruling to the maker once more.
+// (people/held.json). A person's words release it, by `talk-reopen.mjs`,
+// which puts the ruling to the maker once more; a silent maker's is also
+// asked again by the order's clock.
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
+import { keepHandIn } from './hand-in-note.mjs';
+import { commandNow } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
+import { askAgain, judgeSeats, plain, talkShelf }
+  from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -37,14 +41,19 @@ function fileRow(file, a, t) {
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
     : t.turns.at(-1).text;
+  // a silent manager has nobody above: the operations manager is told
+  const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
+  // a silent maker of a confirmed ruling is marked on the hold itself
   const quiet = silentHeld(t)
+    || t.turns.findLast((x) => x.refusal)?.silent === true
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
   writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
+    ...(top && { to: 'operations-manager' }),
     ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
@@ -60,6 +69,9 @@ export function holdRuled(a, talk) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
+  // whoever tells of this talk says how the new piece is handed in
+  keepHandIn(path.dirname(path.resolve(a.out)), t.id, commandNow(a.order
+    ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }
@@ -109,7 +121,8 @@ async function releaser(out, by) {
 async function comeBack(v, t, seats, put) {
   const s = seats ?? judgeSeats({ job: v.jobNumber });
   const at = new Date().toISOString();
-  put(await withOrderFile(v.orderFile, () => s.back(t, at)));
+  put(await withOrderFile(v.orderFile,
+    () => askAgain(v.jobNumber, s)(t, at)));
 }
 
 /** The person's release: their words are filed, then whoever is still

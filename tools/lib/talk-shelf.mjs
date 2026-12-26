@@ -11,6 +11,20 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+/** One file a key, made only by the first who asks, over processes. They
+ * lie beside the talks' folder: whoever reads talks never meets one. */
+function claimed(dir, key) {
+  const name = createHash('sha256').update(key).digest('hex').slice(0, 32);
+  fs.mkdirSync(`${dir}.claims`, { recursive: true });
+  try {
+    fs.writeFileSync(path.join(`${dir}.claims`, name), key, { flag: 'wx' });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+    return false;
+  }
+}
+
 const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
 
 /** The files a talk may be in, the one it takes first. A kept talk
@@ -34,6 +48,7 @@ export function talkShelf(dir) {
       const [plain, printed] = filesOf(dir, t.id);
       keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
     },
+    claim: (key) => claimed(dir, key),
   };
 }
 
@@ -122,12 +137,35 @@ export function judgeSeats({ job, ask, models, service }) {
         orderOf(t)}`, t.channel)),
   };
   // a talk with no order has no row, and nobody to come back for
-  return job ? { ...seats, back: backOn(job, seats) } : seats;
+  return job ? { ...seats, back: back(job, seats) } : seats;
 }
 
-/** The held talk, through the helper every unfinished talk goes through.
- * The floor files its own row (floor-hold.mjs), with its verdict file. */
-const backOn = (job, seats) => async (t, at) => {
+/** The manager not yet heard, or a confirmed ruling not acted on: the
+ * engine wakes that one seat and takes the talk on from there. */
+async function askRuled(t, at, seats) {
+  const engine = await import('../../packages/engine/src/marketing/index.ts');
+  const { talk, who } = engine.marketingTalkWake(t, at);
+  if (who === undefined) return t;
+  let last = talk;
+  try {
+    return plain(await engine.marketingTalkUp(talk, seats, () => at,
+      (x) => { last = x; }));
+  } catch (e) {
+    const { marketingTalkMute, marketingTalkSilenced } = engine;
+    const mute = marketingTalkSilenced(last)[0];
+    if (mute === undefined || mute !== last.ruler) throw e;
+    return plain(marketingTalkMute(last, mute, at));
+  }
+}
+
+const forSeat = (t) => t.ruler !== undefined && (t.state === 'confirmed'
+  || !t.turns.some((x) => x.kind === 'ruling'));
+
+/** The held talk asked again now, through the helper every unfinished talk
+ * goes through. The floor files its own row (floor-hold.mjs), with its
+ * verdict file. */
+export const askAgain = (job, seats) => async (t, at) => {
+  if (forSeat(t)) return askRuled(t, at, seats);
   const { unfinished } = await import('./talk-unfinished.mjs');
   // the floor's own row is the one kept; this list's is let go
   const talks = atHome([t], { on: { approvals: [] }, job });
@@ -139,6 +177,17 @@ const backOn = (job, seats) => async (t, at) => {
     if (e.name !== 'TalkHeld') throw e;
   }
   return plain(talks[0]);
+};
+
+/** `askAgain` where the engine's clock is not asked by someone else: a
+ * seat the engine wakes is asked only at its own time. */
+export const back = (job, seats) => async (t, at) => {
+  const { marketingTalkWakeAt } = await import(
+    '../../packages/engine/src/marketing/index.ts');
+  const due = marketingTalkWakeAt(t);
+  if (forSeat(t)
+    && (due === undefined || Date.parse(at) < Date.parse(due))) return t;
+  return askAgain(job, seats)(t, at);
 };
 
 /** A judge's talk goes into its verdict, which the strict contract reads:

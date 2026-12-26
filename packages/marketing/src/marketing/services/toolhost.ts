@@ -11,6 +11,7 @@ import { z } from "zod";
 import type { MarketingToolHost } from "../ports";
 import { marketingRefuse } from "../ports";
 import type { MarketingFlagger } from "./flagger";
+import { marketingOrderMeant } from "./which-order";
 import { marketingToolDecide, marketingToolReview } from "./toolhost-docs";
 import { marketingToolRead } from "./toolhost-docs-read";
 import { MARKETING_DOC_ISSUES, marketingShapeOf } from "./toolhost-shape";
@@ -184,7 +185,9 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   // a meeting part is handed in too, though it ends no gate
   const handIn = ends(tool, p.data) || tool === "meeting_contribute";
   const used = (p.data as { used?: MarketingUsedRows }).used ?? [];
-  const a = await gated(env, tool, p.data, handIn, used);
+  const of = await marketingOrderMeant(env, tool, p.data);
+  if ("refused" in of) return of.refused;
+  const a = await gated(of.env, tool, p.data, handIn, used);
   return "refused" in a ? a.refused
     : marketingBounded(env, a.done, key, asked?.cursor);
 }
