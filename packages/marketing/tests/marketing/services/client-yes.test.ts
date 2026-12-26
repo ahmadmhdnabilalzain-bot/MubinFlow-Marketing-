@@ -170,3 +170,41 @@ describe("our look, and what is going out", () => {
       expect(marketingGoingOf(reply)).toBe("words");
     });
 });
+
+describe("asked twice and no more", () => {
+  const twice = async () => {
+    const x = await set();
+    await x.asked();
+    await x.t.said("hmm, who sees it", "unclear");
+    await x.up();
+    await x.asked();
+    await x.t.said("let me think", "unclear");
+    await x.up();
+    const rows = async () => {
+      const l = await x.t.r.ports.store.list(CLIENT, "alarm",
+        (a) => a.subject.startsWith("consent asks "));
+      return l.ok ? l.records : [];
+    };
+    return { ...x, rows };
+  };
+
+  it("a third question is not filed; one row has their words", async () => {
+    const x = await twice();
+    await expect(x.asked()).rejects.toThrow(/not filed/);
+    const [row, ...more] = await x.rows();
+    expect(more).toEqual([]);
+    expect(row!.record.figures).toMatch(/let me think/);
+    expect((await x.up()).output.status).toBe("refused");
+  });
+
+  it.each([["the client said yes by phone", "filed"],
+    ["The client said no by phone.", "refused"], ["ok", "refused"]])(
+    "the account manager declares '%s': %s", async (words, status) => {
+      const x = await twice();
+      const [row] = await x.rows();
+      await x.t.r.ports.store.replace(CLIENT, "alarm", { ...row!.record,
+        answer: { by: "account-manager", at: x.t.stamp(), kind: "reason",
+          words } }, row!.version);
+      expect((await x.up()).output.status).toBe(status);
+    });
+});

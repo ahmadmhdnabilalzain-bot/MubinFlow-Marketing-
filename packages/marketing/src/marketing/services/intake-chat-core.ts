@@ -47,7 +47,8 @@ import {
 import { marketingConsentSettle } from "./consent-record";
 import { marketingOrderPicturesRows } from "./consent-order";
 import { marketingClaimsChecked } from "./intake-material-door";
-import { marketingAsked } from "./intake-chat-asked";
+import { marketingAsked, marketingAskRefusal }
+  from "./intake-chat-asked";
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
 } from "./intake-scrub";
@@ -215,6 +216,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       `intake-chat/${r.cur.service}`,
       r.cur.turns.filter((x) => x.from === "client").at(-1)?.at ?? at,
       t.consent);
+    const spent = await marketingAskRefusal(d, r.cur, t.asks, at);
+    if (spent) { r.notice = spent; return "again"; }
     const a = marketingChatApply(r.cur, t, at,
       await marketingClaimsChecked(d, r.cur, t.materials ?? [], at));
     if (!a.ok) { r.notice = a.problems.join("; ");

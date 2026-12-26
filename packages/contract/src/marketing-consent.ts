@@ -35,6 +35,9 @@ export const MarketingConsent = z.strictObject({
   answer: z.enum(MARKETING_CONSENT_ANSWERS),
   /** What a no took out of the order's pictures: names, refs, prints. */
   took: z.array(marketingData(200)).optional(),
+  /** What the account manager declared after asking by phone. */
+  phone: z.strictObject({ says: z.enum(["yes", "no"]),
+    at: Timestamp }).optional(),
   /** What the client said, as typed. */
   reply: marketingData(4000).optional(),
 });

@@ -47,8 +47,11 @@ export function marketingConsentNow(q: MarketingConsent,
   const a = marketingAnswerOf(q, chats);
   const whole = a.answer.map((l) => l.text).join("\n");
   const reply = whole.length > 4000 ? "" : whole;
-  const against = marketingAgainst(chats, said, q.subject, q.askedAt);
+  if (q.phone?.says === "no") return { answer: "no", reply };
+  const against = marketingAgainst(chats, said, q.subject,
+    q.phone?.at ?? q.askedAt);
   if (against) return { answer: against, reply };
+  if (q.phone) return { answer: "yes", reply: "said by phone" };
   if (!a.answer.length) {
     return { answer: a.closed ? "closed" : "open", reply };
   }

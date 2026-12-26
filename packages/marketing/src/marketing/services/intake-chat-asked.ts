@@ -2,6 +2,9 @@
 // from the record itself (the page's address, the print of the file's
 // bytes, the list's print), and the words are the ones sent.
 import type { MarketingIntakeChatState } from "@payroll/contract";
+import {
+  marketingAskRow, marketingAsksOf, marketingAsksSpent,
+} from "./consent-asks";
 import { marketingConsentAsk, marketingPrint } from "./consent-record";
 import { marketingChatAddress } from "./intake-chat-fields";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
@@ -28,4 +31,20 @@ export async function marketingAsked(d: MarketingIntakeChatDeps,
   await marketingConsentAsk(d.ports.store, { client: st.client,
     kind: asks.kind, subject, words, at,
     chat: `intake-chat/${st.service}` });
+}
+
+/** Why this thing may not be asked about again; the row is filed. */
+export async function marketingAskRefusal(d: MarketingIntakeChatDeps,
+  st: MarketingIntakeChatState, asks: MarketingIntakeAgentTurn["asks"],
+  at: string): Promise<string | undefined> {
+  if (!asks) return undefined;
+  const subject = await subjectOf(d, st, asks);
+  const all = await d.ports.store.list(st.client, "client-consent");
+  if (subject === undefined || !all.ok) return undefined;
+  const same = marketingAsksOf(all.records.map((r) => r.record), asks.kind,
+    subject);
+  if (!marketingAsksSpent(same)) return undefined;
+  await marketingAskRow(d.ports.store, st.client, same, at);
+  return "that was asked twice already: do not ask about it again. Our "
+    + "account manager will call them. Answer without that question.";
 }

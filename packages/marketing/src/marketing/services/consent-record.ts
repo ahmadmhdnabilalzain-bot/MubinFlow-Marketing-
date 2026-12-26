@@ -5,6 +5,10 @@ import { createHash } from "node:crypto";
 import {
   MarketingConsent, type MarketingAskKind,
 } from "@payroll/contract";
+import {
+  marketingAskRow, marketingAskRows, marketingAsksOf, marketingAsksSpent,
+  marketingPhoneSaid,
+} from "./consent-asks";
 import { marketingPlain } from "./consent-words";
 import { marketingClientChats } from "./consent-chats";
 import { marketingConsentNow } from "./consent-state";
@@ -23,6 +27,15 @@ export type MarketingAsk = { client: string; kind: MarketingAskKind;
  * could not be filed. */
 export async function marketingConsentAsk(store: MarketingStore,
   q: MarketingAsk): Promise<string | null> {
+  const had = await store.list(q.client, "client-consent");
+  if (!had.ok) return null;
+  const same = marketingAsksOf(had.records.map((r) => r.record), q.kind,
+    q.subject);
+  // asked twice already: the account manager asks by phone
+  if (marketingAsksSpent(same)) {
+    await marketingAskRow(store, q.client, same, q.at);
+    return null;
+  }
   const chats = await marketingClientChats(store, q.client);
   const after = Object.fromEntries(Object.entries(chats)
     .map(([k, v]) => [k, v.length]));
@@ -49,11 +62,14 @@ export async function marketingConsentSettle(store: MarketingStore,
   const chats = await marketingClientChats(store, client);
   const out: MarketingConsent[] = [];
   for (const { record, version } of all.records) {
-    const now = marketingConsentNow(record, chats,
+    const phone = record.phone ?? await marketingPhoneSaid(store, client,
+      record, all.records.map((r) => r.record));
+    const asked = phone ? { ...record, phone } : record;
+    const now = marketingConsentNow(asked, chats,
       said.records.map((r) => r.record));
-    let next: MarketingConsent = { ...record, answer: now.answer,
+    let next: MarketingConsent = { ...asked, answer: now.answer,
       ...(now.reply ? { reply: now.reply } : {}) };
-    if (now.answer !== record.answer) {
+    if (now.answer !== record.answer || (phone && !record.phone)) {
       if (next.answer === "no") {
         const took = await marketingWithdrawn(store, next);
         if (took.length) next = { ...next, took };
@@ -64,5 +80,6 @@ export async function marketingConsentSettle(store: MarketingStore,
     }
     out.push(next);
   }
+  await marketingAskRows(store, client, out);
   return out.sort((a, b) => a.askedAt.localeCompare(b.askedAt));
 }
