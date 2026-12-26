@@ -17,6 +17,8 @@ test('a film maker and its judge get the guide and the people rule', () => {
     const got = block(['film-shot'], kind);
     assert.ok(got.includes(OWNER_GUIDE) && got.includes('## Motion graphics'));
     assert.ok(got.includes(PEOPLE_LINES), kind);
+    assert.match(got, /24 fps/);
+    assert.match(got, /A title is never still/);
   }
   assert.ok(block(['motion-script']).includes(OWNER_GUIDE));
   assert.ok(!block(['caption']).includes(OWNER_GUIDE));

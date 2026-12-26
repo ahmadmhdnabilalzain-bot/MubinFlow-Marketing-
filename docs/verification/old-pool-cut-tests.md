@@ -173,3 +173,26 @@ pool-fix-web**
 - Protected: no stale phrase returns to the pack pages (they pass today).
 - Why: they guard pages no agent reads.
 - Verdict: dead; lenis in starters: owner-noes-product.
+
+## By case: subjects still in the tree
+
+A case not listed here had its subject removed with the pool (the page,
+index, search, preload, guide, receipt, playbook command or module it
+read). pool-fix-* cases are dead (ruled).
+
+| deleted case | subject | tested now |
+| --- | --- | --- |
+| maker-guidelines: over-limit door text by file | claude-spawn | claude-spawn-args |
+| maker-guidelines: over limit never one argument | claude-spawn | claude-spawn-args |
+| knowledge: keeps role, protocol, rules and bans | prompt.ts | system-prompt |
+| knowledge: refuses an old agent file | prompt.ts | system-prompt |
+| catalogue-lists: capped list refuses past limit | props.ts | list-limits |
+| pool-audit-checks: scripted 3D kit, tests only | door-scan | audit-door-scan |
+| pool-audit-checks: a price figure is a breach | price rule | owner-terms-* |
+| review-video-sources: film guide 24 fps, titles | owner guide | makers-own |
+| door-ab-scope: no scope, flag or entry opens | judging-hold | judging-scope |
+| gen-loop-floor: final record, held, open talk | gen-loop | gen-loop |
+| review-bar-gaps: a sign-off is judging | make-host | make-host-judged |
+| pool-reach-segments: banned blocks, gate lines | web gate | seat-lines (*) |
+
+(*) built by the joining branch, not this one.
