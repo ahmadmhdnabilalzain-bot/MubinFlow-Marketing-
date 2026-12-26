@@ -27,11 +27,12 @@ export const returnedBy = (text) => ([...text.matchAll(
 const NO_TALK = 'none nothing-refused';
 
 /** The footer line that says where the review's talk stands. */
-// passed by the manager's word, not by new work: the reader is told
-const passed = (talk) => (talk.state === 'confirmed' && talk.stands === true
-  ? 'ruled' : talk.state);
-export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : passed(talk)}\n`
+// a returned review passed by the manager's word, not by new work: the
+// reader of the footer is told
+const passed = (talk, returned) => (returned && talk.state === 'confirmed'
+  && talk.stands === true ? 'ruled' : talk.state);
+export const talkLine = (talk, returned) => (talk ? `Talk: ${talk.id} ${
+  !talk.acted && ruledStop(talk) ? 'stopped' : passed(talk, returned)}\n`
   : `Talk: ${NO_TALK}\n`);
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
@@ -138,7 +139,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
-    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
+    line: `${await owedWith(talk, a, say, asked)}${
+      talkLine(talk, returned)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
