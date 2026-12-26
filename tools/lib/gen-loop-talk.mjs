@@ -8,8 +8,9 @@ import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { RULE_ASK, HAVE_ASK, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
+import { ruledText } from './talk-state.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
@@ -62,6 +63,20 @@ export async function reviewTalk(ctx, review, first, tools) {
     text = a.text;
     return a.rows[0];
   };
+  // the reviewer reads the ruled draft; on a no the earlier one stands. The
+  // earlier one is kept on the record: the answer may come in a later run
+  const ruledDraft = () => checked(onNewWork(() => text, async (order) => {
+    ctx.record.beforeRuled = text;
+    if ((await mend(order)).outcome === 'refused') {
+      throw new LoopRefusal('the ruling was not applied');
+    }
+  }, { free: true }), async (t) => {
+    const ok = await askerCheck(t, (task) => say(reviewer, 'confirm',
+      ctx.models.review, task), { ruling: ruledText(t), draft: text },
+    () => save?.(text));
+    if (!ok && t.turns.at(-1).kind === 'again') text = ctx.record.beforeRuled;
+    return ok;
+  });
   const { maker, reviewer } = seatsOf(ctx);
   // the reviewer confirms with the craft pages it reviewed with (4zi)
   const { service } = usageContext();
@@ -84,16 +99,7 @@ export async function reviewTalk(ctx, review, first, tools) {
       return say(t.ruler, 'rule', ctx.models.review,
         ruling(t.ruler, shown()));
     },
-    // the reviewer reads the ruled draft; on a no the earlier one stands
-    act: onNewWork(() => text, async (order, t) => {
-      const was = text;
-      if ((await mend(order)).outcome === 'refused') {
-        throw new LoopRefusal('the ruling was not applied');
-      }
-      if (text !== was && !await askerCheck(t, (task) => say(reviewer,
-        'confirm', ctx.models.review, task),
-      { ruling: order, draft: text }, () => save?.(text))) text = was;
-    }, { free: true }),
+    act: ruledDraft(),
     have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
       who === reviewer ? ctx.models.review : ctx.models.draft,
       `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
