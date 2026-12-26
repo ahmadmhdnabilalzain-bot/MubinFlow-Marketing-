@@ -31,8 +31,13 @@ export function signedDocs(order) {
   const docs = new Map();
   for (const r of order.records ?? []) {
     if (r.kind !== 'sign-off' || r.verdict !== 'approved') continue;
+    // a round filed on a ruling goes by its round: its sign-off may carry
+    // the order file's version, which did not move
+    const redone = (order.records ?? []).some((m) => m.kind === 'make'
+      && m.reworked && m.artifact === r.artifact && m.round === r.round);
     docs.set(r.artifact, { artifact: r.artifact,
-      version: r.version ?? r.round, files: r.files ?? [] });
+      version: redone ? r.round : r.version ?? r.round,
+      files: r.files ?? [] });
   }
   return [...docs.values()];
 }
