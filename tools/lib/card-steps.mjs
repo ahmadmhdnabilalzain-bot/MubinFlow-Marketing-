@@ -9,7 +9,8 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { carryTalks, fileCardRows, heldAsFiled, reworkAgain,
+import { carryTalks, fileCardRows, heldAsFiled, heldForRules,
+  reworkAgain,
   talkReply, talkWaits }
   from './card-talk-step.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
@@ -81,7 +82,8 @@ async function cardsStep({ file, deps, jobNumber }) {
   const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) };
-  const rec = await carryTalks(await runCards(order, d), before, file, d);
+  const rec = await carryTalks(heldForRules(await runCards(order, d)),
+    before, file, d);
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
     ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };

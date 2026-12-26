@@ -9,6 +9,7 @@ import { isRuleSystem } from './rule-reader.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { rankSystem, SHOW } from './concept-select.mjs';
 import { unsettled } from './talk-state.mjs';
+import { talksOf } from './card-talk-step.mjs';
 
 const NO_ANSWER = /reader gave no answer/;
 
@@ -30,7 +31,7 @@ export function refusedParts(rec) {
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
   // a ruled talk still unsettled asks nothing afresh: its ruling stands
-  if (before?.status === 'held' && !(before.talks ?? []).some((t) =>
+  if (before?.status === 'held' && !talksOf(before).some((t) =>
     unsettled(t) && t.turns.some((x) => x.kind === 'ruling'))) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }

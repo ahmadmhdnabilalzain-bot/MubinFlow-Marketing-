@@ -22,7 +22,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
-import { answerRead, carryRead, hearRead, openReads, raiseRead }
+import { answerRead, carryRead, hearRead, openReads, raiseRead, closeRead }
   from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
   from '../../packages/contract/src/marketing-rounds.ts';
@@ -205,6 +205,7 @@ export async function mendRound(o) {
   for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
+  for (const s of state.values()) await closeRead(o, s);
   await carryRuled(o, ctx, state);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
