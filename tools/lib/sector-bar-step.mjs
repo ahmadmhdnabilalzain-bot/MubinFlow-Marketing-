@@ -311,7 +311,8 @@ async function stepped(ctx) {
   // checked first: a flat build is never worth a comparison
   const flat = builtDepthProblems(order, file);
   // all of these can end in a paid build or call: what it needs is read
-  if (flat.length || contactDue(order) || barDue(order, file)) {
+  if (ctx.maker && (flat.length || contactDue(order)
+    || barDue(order, file))) {
     const lost = buildUnread(file, ctx.jobNumber, refsLost(order, file,
       deps));
     if (lost.length) return wait(lost.join('; '));

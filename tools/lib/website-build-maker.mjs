@@ -238,8 +238,8 @@ export function buildMaker(deps = {}) {
     if (gate.length) return { ok: false, code: 'render-refused',
       message: `website-build: ${gate.map((r) => r.why).join('; ')}` };
     // what the page is made with is read before anything is bought
-    const lost = deps.live && ctx.file
-      ? buildUnread(ctx.file, ctx.jobNumber) : [];
+    const lost = deps.live && ctx.file && fs.existsSync(ctx.file)
+      ? buildUnread(ctx.file, ctx.jobNumber, [], false) : [];
     if (lost.length) return { ok: false, code: 'not-connected',
       message: `website-build: ${lost.join('; ')}` };
     const c = conceptOf(ctx.order, deps.read);

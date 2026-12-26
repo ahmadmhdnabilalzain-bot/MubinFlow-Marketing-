@@ -37,10 +37,11 @@ function hero(order) {
 }
 
 /** Why a paid build may buy nothing now, said on its one row; [] when all
- * is there, and the row is gone. */
-export function buildUnread(orderFile, job, more = []) {
+ * is there, and the row is gone. `built: false`: the maker, who makes the
+ * page anew and needs none. */
+export function buildUnread(orderFile, job, more = [], built = true) {
   const order = readOrderFile(orderFile);
   return holdFor(orderFile, job,
-    [...pictures(order), ...hero(order), ...page(order, orderFile),
+    [...pictures(order), ...hero(order), ...(built ? page(order, orderFile) : []),
       ...more.map((why) => `${why}: ${BACK}`)], MATTER);
 }
