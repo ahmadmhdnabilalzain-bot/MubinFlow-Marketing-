@@ -98,7 +98,9 @@ export function heldBy(lock) {
   let who = 'another process';
   let since = 'now';
   try {
-    who = fs.readFileSync(lock, 'utf8').trim();
+    // the lock's mark names its process (file-lock.mjs)
+    const mark = fs.readFileSync(lock, 'utf8').trim();
+    who = /"pid":(\d+)/.exec(mark)?.[1] ?? mark;
     since = fs.statSync(lock).mtime.toISOString();
   } catch { /* given back meanwhile */ }
   return `hand-over: held by run ${who} since ${since}; nothing was asked `

@@ -286,7 +286,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
   const now = act?.counted
-    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
+    ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);
