@@ -1,6 +1,7 @@
 // The words of a post or carousel judged before anything is paid for:
 // the stranger, the buyer and our own checks, in bounded tries (4zd).
 import { fileSha } from './build-folder.mjs';
+import { changed } from './really-changed.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
@@ -173,12 +174,12 @@ export function judgingDoors(k) {
         redo: async (said, ruled) => {
           // an unreadable buyer is no reason to write again
           // a ruling, or a refusal with no fault named, goes to the writer
-          const was = JSON.stringify(cur);
+          const was = structuredClone(cur);
           if (said || !(j.read?.unread !== undefined && j.cold.length === 1)) {
             await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           }
           // nothing new on a ruling: held, and no reader is paid
-          if (ruled && JSON.stringify(cur) === was) return;
+          if (ruled && !changed(was, cur)) return;
           j = await judge();
         } });
     }

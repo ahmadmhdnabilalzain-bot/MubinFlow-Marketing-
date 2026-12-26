@@ -21185,6 +21185,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-empty-words.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// clear up (LEDGER 4eb), and what code alone refuses in a ",
+    "ruling or a ⏎ // layout that shows as nothing is dropped, ",
+    "never read as a gap"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-envelope.ts",
    "rules": 3,
    "kinds": "all",
@@ -43075,11 +43091,35 @@
     "// a row that outlived its answer is a new hold, never the ",
     "old one"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-held.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a row that outlived its answer is a new hold, never the ",
+    "old one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-held.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a row that outlived its answer is a new hold, never the ",
+    "old one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts"
    ]
   },
   {
@@ -43105,6 +43145,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts",
     "packages/worker-service/tests/review-missing-tool.test.ts"
    ]
   },

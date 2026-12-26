@@ -676,27 +676,27 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327782
+   "bytes": 10327584
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618106
+   "bytes": 5617908
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770561
+   "bytes": 9770363
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062372
+   "bytes": 6062174
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855014
+   "bytes": 9854816
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569972
+   "bytes": 9569774
   },
   "website/order-steps": {
    "files": 54,
@@ -15098,9 +15098,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "b33a67bcf93f79f0",
+      "dea022d6b1dbcb02",
       "craft",
-      12858
+      12660
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",

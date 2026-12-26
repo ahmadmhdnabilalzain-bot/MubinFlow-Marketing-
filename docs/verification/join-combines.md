@@ -232,3 +232,14 @@ silent side or ruler is now asked again 10 minutes, 1 hour and every 6 hours
 after it was held, so a day's tick runs the step. Still asserted: the same one
 alarm and nothing made. A hold that is not silence is still never woken
 (`tools/talk-clock.test.mjs`).
+
+## Arabic gate: the same line back is not an act (lead's ruling)
+
+Under a ruling that the line does not stand, a rewrite that leaves every
+ruled line as it was (marks, stretching and spaces aside) is asked once
+more with the ruling, then held. Red first:
+packages/arabic-gate/tests/same-line.test.ts.
+
+Expectations changed: talk-ruling.test.ts and talk-restart.test.ts had a
+writer that handed the same line back on the ruling and was approved; it
+now changes the line.

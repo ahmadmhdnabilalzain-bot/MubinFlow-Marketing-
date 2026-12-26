@@ -108,8 +108,8 @@ async function answers(near, task, gap, o) {
   if (!near.length) return false;
   const q = { channel: 'guide-research',
     model: CHEAP, system: "Answer YES or NO.",
-    task: `## The task\n${task.slice(0, 2000)}\n\n## The guides\n${near.map(
-      (g) => g.body.slice(0, 6000)).join("\n\n")}\n\nTHE TASK NOW: do these `
+    task: `## The task\n${task}\n\n## The guides\n${near.map(
+      (g) => g.body).join("\n\n")}\n\nTHE TASK NOW: do these `
     + `guides say how to do this work: ${gap.is}? Reply with one word only, `
     + "YES or NO." };
   const file = path.join(o.dir, "judged",

@@ -13,6 +13,7 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
+import { newWords } from './talk-maker.mjs';
 import { awaitsSign, nextRound, unsigned } from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
@@ -134,8 +135,7 @@ const found = (dir, f) => (fs.existsSync(path.resolve(f))
 
 function textOf(dir, doc, most = TALK_CHARS) {
   return doc.files.map((f) =>
-    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')
-      .slice(0, most)}`).join('\n');
+    `--- ${f} ---\n${fs.readFileSync(found(dir, f), 'utf8')}`).join('\n');
 }
 
 const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');

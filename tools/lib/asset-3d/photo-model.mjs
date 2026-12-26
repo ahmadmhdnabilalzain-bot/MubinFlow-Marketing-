@@ -25,7 +25,7 @@ export const PRODUCT_SHOT = 'One single object, centred, three-quarter '
 
 async function json(res, what) {
   const t = await res.text();
-  if (!res.ok) throw new Error(`${what}: ${res.status} ${t.slice(0, 200)}`);
+  if (!res.ok) throw new Error(`${what}: ${res.status} ${t}`);
   return JSON.parse(t);
 }
 
