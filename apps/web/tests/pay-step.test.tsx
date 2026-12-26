@@ -9,6 +9,7 @@ import en from "../src/messages/en.json";
 
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => lang,
   getTranslations: async (ns: string) => {
     const m = ns.split(".").reduce((o, k) => o[k],
       (lang === "en" ? en : ar) as any) as Record<string, string>;

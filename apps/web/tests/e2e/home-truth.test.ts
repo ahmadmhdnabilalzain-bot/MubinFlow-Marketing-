@@ -14,6 +14,8 @@ import { passFloor } from
 import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import { marketingFileSiteBar, marketingFinalApproval,
   marketingRecordAsset } from "@payroll/marketing/marketing";
+import { giveList } from
+  "../../../../packages/signup/tests/list-kit";
 import { deliverSiteZip } from "../../src/server/zip-deliver";
 import { all, chromium, CLIENT, jobWorld, moveOn, save, walk,
   type World } from "./home-truth-kit";
@@ -89,8 +91,27 @@ async function deliver(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
   if (!d.ok) throw new Error(d.message);
 }
 
+/** The website list of the made-up client, short of the named lines. */
+const answers = (without: string[]) => moveOn((k) => giveList(
+  k.ports.store, CLIENT, world.orderId, "website", without));
+
 describe("a walk of the order's states", () => {
+  it("unpaid, answers missing: waiting for them, no payment", async () => {
+    await answers(["goal"]);
+    const { en } = await walk(browser, world.job, "incomplete", 3184, log);
+    for (const n of ["home", "orders", "job", "waiting", "plan"]) {
+      expect(en[n], n).toMatch(/Waiting for your answers/i);
+      expect(en[n], n).toMatch(/needed before you can pay: 1\./);
+      expect(en[n], n).toMatch(/Answer now/i);
+    }
+    expect(all(en)).not.toMatch(/Waiting for (your )?payment/i);
+    expect(all(en)).not.toMatch(/Go to payment|study goes on/i);
+    expect(all(en)).not.toMatch(/Pay in full, so/i);
+    expect([en["orders"], en["job"], en["plan"]].join("\n"))
+      .not.toMatch(/In progress/);
+  }, 400_000);
   it("unpaid: one state everywhere, with the payment", async () => {
+    await answers([]);
     const { en } = await walk(browser, world.job, "unpaid", 3181, log);
     for (const n of ["home", "orders", "job", "waiting", "plan"]) {
       expect(en[n], n).toMatch(/Waiting for (your )?payment/i);
@@ -100,6 +121,7 @@ describe("a walk of the order's states", () => {
       .not.toMatch(/In progress/);
     expect(all(en)).not.toMatch(/Your order is paid/);
     expect(all(en)).not.toMatch(/as soon as you have looked/);
+    expect(all(en)).not.toMatch(/study goes on|Waiting for your answers/i);
     expect(en["home"]).toMatch(/Go to payment/);
     expect(en["home"]).not.toMatch(/Something waits/);
     expect(en["job"]).not.toMatch(/Approve this version/);

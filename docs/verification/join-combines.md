@@ -216,9 +216,17 @@ before, this hold filed no row, so no alarm went out and nothing could
 release it (lead: after three returns a hold has its row like every talk).
 Every other record is still an agent's decision.
 
+
 - clean-lab: a yes leaves no talks file; every talk kind asserted; its
   duplicate site-used skip row and stale option row dropped.
 - reader b67c3b2744: its one composer (the contract function) replaces
   the gate composer; the dropped-stage guard now checks the real files.
 - film-bar: core files the held row (needs a job) ruled or not; Ks case
   now passes the job and takes either wording of the hold.
+
+## A held approval always has its row (web)
+`tools/approval-run.test.mjs`, "the final seat decides; three returns hold
+it": the run now names its order, and its last record is the held row. Why:
+before, this hold filed no row, so no alarm went out and nothing could
+release it (lead: after three returns a hold has its row like every talk).
+Every other record is still an agent's decision.
