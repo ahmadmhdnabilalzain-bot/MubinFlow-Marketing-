@@ -191,6 +191,39 @@ export function codeLines(was, now) {
     complete: complete && out.length <= MOST };
 }
 
-/** The lines of the text files alone that differ. */
-export const textLines = (was, now) => codeLines(...[was, now].map((x) =>
-  Object.fromEntries(Object.entries(x).filter(([f]) => TEXTS.test(f)))));
+// what is read in one asking, and how many askings at most
+const PART = 60;
+const PARTS = 5;
+
+/** `line` whole, in pieces that each fit the room. */
+const pieces = (line) => Array.from(
+  { length: Math.ceil(line.length / WIDE) || 1 },
+  (_, i) => line.slice(i * WIDE, (i + 1) * WIDE));
+
+/** Every differing line of the text files, none cut: { parts, files,
+ * tooLong } where `tooLong` says five parts do not hold them. */
+export function textParts(was, now) {
+  const files = [...new Set([...Object.keys(was), ...Object.keys(now)])]
+    .filter((f) => TEXTS.test(f) && was[f] !== now[f]).sort();
+  const lines = [];
+  let whole = true;
+  for (const f of files) {
+    const got = hunks(...[was, now].map((x) => (x[f] ?? '').split('\n')));
+    if (!got) {
+      whole = false;
+      continue;
+    }
+    lines.push(`--- ${f}`);
+    for (const { gone, came } of got) {
+      for (let i = 0; i < Math.max(gone.length, came.length); i += 1) {
+        for (const [mark, l] of [['-', gone[i]], ['+', came[i]]]) {
+          if (l === undefined) continue;
+          lines.push(...pieces(l).map((x) => `${mark} ${x}`));
+        }
+      }
+    }
+  }
+  const parts = Array.from({ length: Math.ceil(lines.length / PART) },
+    (_, i) => lines.slice(i * PART, (i + 1) * PART).join('\n'));
+  return { parts, files, tooLong: !whole || parts.length > PARTS };
+}

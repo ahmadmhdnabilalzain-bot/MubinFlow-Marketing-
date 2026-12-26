@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
-import { textLines } from './page-seen-code.mjs';
+import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -178,9 +178,9 @@ async function sinceRuled(ctx, order) {
   if (was) files.push(...pictures(was, now));
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
-  const lines = was ? textLines(was.code.text, now.code.text).text : '';
-  return { files, text: `${names}${unshown}${lines
-    ? `\nText files, the lines that differ:\n${lines}` : ''}` };
+  const read = was ? textParts(was.code.text, now.code.text)
+    : { parts: [], files: [], tooLong: false };
+  return { files, text: `${names}${unshown}`, read };
 }
 
 /** Whether the newest build meets the ruling still owed, in the
@@ -190,12 +190,30 @@ export async function pageMet(ctx, ask) {
   const talk = owed(order);
   if (!talk) return null;
   const since = await sinceRuled(ctx, order);
-  const reply = await ask(REVIEWER, { step: 'met', files: since.files,
-    system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
-    task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
-      + `changed ---\n${since.text}\nDoes the page as it now is meet the `
-      + 'ruling?' });
-  return metOf(reply.text);
+  const { parts, files, tooLong } = since.read;
+  if (tooLong) return unread(ctx, files);
+  // changed text is read to its end, an asking a part; one fault is a fault
+  const lines = parts.length ? parts.map((x, i) => `\nText files, the lines `
+    + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
+  let got;
+  for (const part of lines) {
+    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+      system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
+      task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
+        + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
+        + 'the ruling?' });
+    got = metOf(reply.text);
+    if (!got.met) break;
+  }
+  return got;
+}
+
+/** More than can be read is never passed: the Account Manager is told. */
+function unread({ file, jobNumber }, files) {
+  const words = `the changed text is too long to be read: ${files.join(', ')}`;
+  fileHeld(file, { order: jobNumber, matter: `page-review:${jobNumber}:text`,
+    seat: MAKER, why: `the page is held: ${words}` });
+  return { met: false, words };
 }
 
 function metOf(text) {

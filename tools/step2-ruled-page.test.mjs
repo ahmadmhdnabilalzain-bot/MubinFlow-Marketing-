@@ -278,3 +278,56 @@ test('a price changed only in llms.txt reaches the reviewer as lines',
     await run(file, 9, refuses(true, asked));
     assert.match(asked[0].task, /\+ Coffee AED 600/);
   });
+
+/** Ruled with an llms.txt of `n` price lines, then every price changed. */
+async function prices(n) {
+  const file = order();
+  const at = (price) => fs.writeFileSync(path.join(path.dirname(file),
+    read(file).records.at(-1).buildDir, 'llms.txt'), Array.from(
+    { length: n }, (_, i) => `Item ${i} AED ${price}`).join('\n'));
+  for (let i = 1; i <= 4; i += 1) {
+    if (i > 1) rebuild(file, i);
+    at(500);
+    await run(file, 3, NO);
+    if (read(file).talks.some((t) => t.ruler)) break;
+  }
+  copy(file, read(file).records.at(-1).buildDir, 'again');
+  at(600);
+  return file;
+}
+
+test('a long text change is read whole, in parts', async () => {
+  const file = await prices(80);
+  const asked = [];
+  assert.deepEqual((await run(file, 9, refuses(true, asked))).done,
+    { ok: true });
+  assert.equal(asked.length, 3);
+  const all = asked.map((q) => q.task).join('\n');
+  for (const n of [0, 40, 79]) {
+    assert.match(all, new RegExp(`^- Item ${n} AED 500$`, 'm'));
+    assert.match(all, new RegExp(`^\\+ Item ${n} AED 600$`, 'm'));
+  }
+  assert.match(asked[2].task, /part 3 of 3/);
+});
+
+test('a fault in any part is a fault', async () => {
+  const file = await prices(80);
+  const last = { door: async (q) => {
+    if (q.step !== 'met') return NO.door(q);
+    const bad = /part 3 of 3/.test(q.task);
+    return { costUsd: 0, model: 'judge-test', text: JSON.stringify({
+      met: !bad, words: bad ? 'The last price is wrong.' : 'Right.' }) };
+  } };
+  const { done } = await run(file, 9, last);
+  assert.equal(done.ok, false);
+  assert.ok(done.returns.some((r) => /The last price is wrong/.test(r)));
+});
+
+test('more than five parts hold: no pass, a row naming the file', async () => {
+  const file = await prices(400);
+  const asked = [];
+  assert.equal((await run(file, 9, refuses(true, asked))).done.ok, false);
+  assert.equal(asked.length, 0);
+  assert.ok(rows(file).some((r) => /too long to be read: llms\.txt/
+    .test(r.why)), JSON.stringify(rows(file)));
+});
