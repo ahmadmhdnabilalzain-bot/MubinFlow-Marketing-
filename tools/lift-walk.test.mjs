@@ -49,7 +49,8 @@ const using = (re) => files.filter((f) => re.test(fs.readFileSync(
   .sort();
 
 test('only the shared function sets a lift', () => {
-  assert.deepEqual(using(/\blifted\s*:\s*(true|false|got)|\.lifted\s*=\s*(true|false|got)/),
+  const sets = /\blifted\s*(:|=)\s*(true|false|got)/;
+  assert.deepEqual(using(sets),
     ['lift-ask.mjs', 'talks.mjs']);
   assert.deepEqual(using(/\bliftAsk\(/), ['lift-ask.mjs', 'talk-seats.mjs']);
   assert.deepEqual(using(/\bsecondLook\(/), ['lift-second.mjs',
