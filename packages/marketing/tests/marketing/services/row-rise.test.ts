@@ -11,7 +11,8 @@ const C = "c1", AT = "2026-12-20T09:00:00.000Z";
 
 it("is told again when a reopened row goes up again", async () => {
   const s = marketingMemoryStore();
-  const raise = () => marketingHeldAlarm(s, C, "m1", "the matter", "why", AT);
+  const raise = () => marketingHeldAlarm(s, C, "m1", "the matter",
+    "why", AT, "run");
   const row = async () => {
     const got = await s.get(C, "alarm", "talk-held/m1");
     if (!got.ok) throw new Error(got.message);

@@ -39,8 +39,12 @@ export async function marketingTellOnce(p: Ports, client: string,
  * cannot be written: then nothing is bought. */
 export async function marketingRunStarted(p: Ports,
   task: MarketingTask): Promise<boolean> {
+  const had = await p.store.list(task.client, "agent-run",
+    (x) => x.task === task.id);
+  if (!had.ok) return false;
   const w = await p.store.create(task.client, "run-start", {
-    client: task.client, id: task.id, at: await marketingRunInstant(p) });
+    client: task.client, id: task.id, before: had.records.length,
+    at: await marketingRunInstant(p) });
   return w.ok;
 }
 
@@ -59,11 +63,20 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
 }
 
+/** Whether the record on file under this run's id is this run. */
+async function onFile(p: Ports, run: MarketingAgentRun) {
+  const got = await p.store.get(run.client, "agent-run", run.id);
+  return got.ok && got.record.task === run.task
+    && got.record.startedAt === run.startedAt
+    && got.record.actualCost === run.actualCost;
+}
+
 /** The run and its cost; false where either is not yet on the books. */
-async function book(p: Ports, d: Deps, task: MarketingTask,
-  run: MarketingAgentRun): Promise<boolean> {
+export async function marketingBooked(p: Ports, d: Deps,
+  task: MarketingTask, run: MarketingAgentRun): Promise<boolean> {
   const kept = await p.store.create(task.client, "agent-run", run);
-  if (!kept.ok && kept.code !== "exists") {
+  if (!kept.ok
+    && !(kept.code === "exists" && await onFile(p, run))) {
     await marketingTellOnce(p, task.client, run.id, "run-not-kept");
     return false;
   }
@@ -129,7 +142,8 @@ async function settle(p: Ports, task: MarketingTask,
 export async function marketingBookRun(p: Ports, d: Deps,
   task: MarketingTask, run: MarketingAgentRun): Promise<string> {
   const client = task.client;
-  if (await book(p, d, task, run) && await settle(p, task, run)) {
+  if (await marketingBooked(p, d, task, run)
+    && await settle(p, task, run)) {
     const start = await marketingKept(p.store, client, "run-start", task.id);
     if (start.is === "found") {
       await p.store.remove(client, "run-start", task.id, start.version);

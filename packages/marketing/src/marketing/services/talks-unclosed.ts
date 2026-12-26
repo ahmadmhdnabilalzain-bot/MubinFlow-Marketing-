@@ -15,6 +15,7 @@ import type {
 import {
   marketingAboutHeld, marketingTalkHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
+import { marketingShown } from "./standing-row";
 import {
   marketingKept, marketingKeptAll, marketingUnreadSaid,
 } from "./talks-read";
@@ -108,9 +109,9 @@ export async function marketingTellUnclosed(
   if (!now.ok) throw new Error("no clock: a held talk was not told");
   for (const c of owed.talks) {
     await silence(p.store, client, c.id, t.record.agent, now.instant);
-    const what = (`${c.asker} with ${c.to}: ${t.record.agent} ended its `
-      + "turns with the talk still open"
-      + await marketingUnreadSaid(p.store, client)).slice(0, 400);
+    const what = marketingShown(`${c.asker} with ${c.to}: ${
+      t.record.agent} ended its turns with the talk still open`
+      + await marketingUnreadSaid(p.store, client), 400);
     if (!await marketingAboutHeld(p.store, c)
       && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
         what, now.instant, undefined, "talk-open")) {

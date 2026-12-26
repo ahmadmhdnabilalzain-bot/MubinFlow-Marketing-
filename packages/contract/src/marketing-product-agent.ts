@@ -105,6 +105,8 @@ export const MarketingRunStart = z.strictObject({
   client: MarketingClientId,
   id: MarketingId,
   at: Timestamp,
+  /** The runs the task had on file when this one started. */
+  before: z.int().min(0),
   run: MarketingAgentRun.optional(),
 });
 export type MarketingRunStart = z.infer<typeof MarketingRunStart>;

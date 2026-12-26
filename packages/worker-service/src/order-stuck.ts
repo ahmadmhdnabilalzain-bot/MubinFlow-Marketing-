@@ -5,7 +5,7 @@
 // and a read-back page (filed on the team's queue, team-matter.ts) are
 // told elsewhere. A held row has its own alarm (order-held.ts).
 import {
-  marketingHeldAlarm, marketingHeldOver,
+  marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
 import { logError } from "./error-log";
 import type { JobEnv } from "./jobs";
@@ -79,8 +79,8 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
     await e.records.put("order-stuck", rk, had);
     return;
   }
-  const said = `order ${s.order}, step ${s.st.step}: ${s.why}. ${
-    s.way ?? AGAIN}`.slice(0, 400);
+  const said = marketingShown(`order ${s.order}, step ${s.st.step}: ${
+    s.why}. ${s.way ?? AGAIN}`, 400);
   const key = reason(s.why);
   if (had.row !== undefined && had.told === key) {
     await standing(e, s, had.row, said);

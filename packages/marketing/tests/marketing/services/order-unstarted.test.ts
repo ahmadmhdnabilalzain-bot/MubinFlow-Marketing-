@@ -2,6 +2,7 @@
 // client already has the documents: one row to the account manager, on
 // the first pass, once, closed when a step of that order starts.
 import { describe, expect, it } from "vitest";
+import { marketingAnswerAlarm } from "../../../src/marketing";
 import { marketingOrdersUnstarted }
   from "../../../src/marketing/services/orchestrator-orders";
 import { CLIENT, PERIOD, RIG, m2aRig, storeDoc } from "./m2a-kit";
@@ -55,6 +56,21 @@ describe("a paid order with no step", () => {
       period: PERIOD, createdAt: AT, state: "queued", builtFrom: [] });
     await marketingOrdersUnstarted(r.ports.store, CLIENT, AT);
     expect((await rows(r))[0]!.closedAt).toBe(AT);
+  });
+  it("comes back a day after an answer while no step starts", async () => {
+    const r = await world(true);
+    const pass = (at: string) =>
+      marketingOrdersUnstarted(r.ports.store, CLIENT, at);
+    await pass(AT);
+    await marketingAnswerAlarm(r.ports.store, CLIENT, "talk-held",
+      `no-step ${J2}`, AT, "account-manager",
+      { kind: "reason", words: "I will look" });
+    await pass("2026-12-06T10:00:00.000Z");
+    expect((await rows(r))[0]!.answer).toBeDefined();
+    await pass("2026-12-07T10:00:00.000Z");
+    const [row] = await rows(r);
+    expect(row!.answer).toBeUndefined();
+    expect(row!.figures).toContain("answered: \"I will look\"");
   });
   it("is not raised for an order that is not paid", async () => {
     const r = await world(false);

@@ -98,7 +98,8 @@ async function row(store: MarketingStore, client: string, what: string,
   const began = since === undefined ? "" : ` since ${since}`;
   if (!await marketingHeldAlarm(store, client, subjectOf(client, what),
     sentence(what),
-    `${sentence(what)}, again and again${began}; the work holds`, at)) {
+    `${sentence(what)}, again and again${began}; the work holds`, at,
+    "run")) {
     throw new Error(`nobody could be told that ${sentence(what)}`);
   }
 }

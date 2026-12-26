@@ -37,6 +37,7 @@ export const MARKETING_SAY_TAKE_BACK = "Reply with one JSON object only: "
   + '"takeBack" is true only where you take your earlier decision back; '
   + "false keeps it in force. " + MARKETING_SAY_FULL;
 
-/** One claim of a paid question, written once. */
+/** One claim of a paid question, written once. The id is a key and is
+ * built from a subject cut to 100 (bound: id, a record's key). */
 export const MarketingArabicAsk = z.strictObject({
   client: z.string().min(1), id: z.string().min(1).max(200) });

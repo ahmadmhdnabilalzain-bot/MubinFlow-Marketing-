@@ -38,8 +38,7 @@ async function world() {
       calls.push("maker");
       return { words: seats.silent ? "" : "Mended.", drop: [] };
     },
-    store: async () => undefined,
-    seen: async () => ({ brief: "{}", client: "", work: "" }) };
+    store: async () => undefined };
   const records = sending(memoryRecords());
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,

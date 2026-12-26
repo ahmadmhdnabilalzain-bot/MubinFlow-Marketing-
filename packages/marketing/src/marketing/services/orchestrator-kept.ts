@@ -2,10 +2,12 @@
 // in whatever period it ran; a start with no result holds that step
 // alone, with one row, and is never bought again by itself. The row's
 // answer is a person's release: one more take.
-import type { MarketingTask } from "@payroll/contract";
+import type {
+  MarketingRunStart, MarketingTask,
+} from "@payroll/contract";
 import {
-  marketingBookRun, marketingRunInstant, marketingRunSubject,
-  MARKETING_RUN_KEPT,
+  marketingBooked, marketingBookRun, marketingKeepRun,
+  marketingRunInstant, marketingRunSubject, MARKETING_RUN_KEPT,
 } from "./orchestrator-keep";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts,
@@ -17,26 +19,67 @@ import { marketingKept } from "./talks-read";
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
 
-async function released(p: Ports, client: string, task: string) {
-  const row = await p.store.get(client, "alarm",
-    `talk-held/${marketingRunSubject(task)}`);
-  return row.ok && row.record.answer !== undefined
-    && row.record.closedAt === undefined;
+/** The row's words name the take, so each take has its own say. */
+async function released(p: Ports, start: MarketingRunStart) {
+  const row = await p.store.get(start.client, "alarm",
+    `talk-held/${marketingRunSubject(start.id)}`);
+  return row.ok && row.record.closedAt === undefined
+    && row.record.answer !== undefined
+    && row.record.answer.at > start.at;
 }
 
 /** A start with no result and no one left to bring it. */
-async function lost(p: Ports, task: MarketingTask) {
+async function lost(p: Ports, task: MarketingTask,
+  start: MarketingRunStart) {
   const at = await marketingRunInstant(p);
   await marketingSetTask(p.store, task.client, task.id, "blocked",
     { reason: "no-progress", at,
       note: `${MARKETING_RUN_KEPT}started, no result` });
-  const what = `a paid run of task ${task.id} started and gave no result`;
+  const what = `a paid run of task ${task.id} started at ${start.at} and `
+    + "gave no result";
   if (!await marketingHeldAlarm(p.store, task.client,
     marketingRunSubject(task.id), what,
     `${what}, is not bought again, and an answer allows one more take`, at,
     "run")) {
     throw new Error(`nobody could be told that ${what}`);
   }
+}
+
+async function ended(p: Ports, start: MarketingRunStart, version: number,
+  why: string) {
+  await p.store.remove(start.client, "run-start", start.id, version);
+  await marketingHeldOver(p.store, start.client,
+    marketingRunSubject(start.id), why, await marketingRunInstant(p));
+}
+
+/** A start whose own record carries no result: the run may be on file
+ * already, or the runner may still hold its answer. True where either
+ * finished it. */
+async function found(p: Ports, d: Deps, task: MarketingTask,
+  start: MarketingRunStart, version: number): Promise<boolean> {
+  const runs = await p.store.list(task.client, "agent-run",
+    (r) => r.task === task.id);
+  // unread: nothing is said of the start until the runs answer
+  if (!runs.ok) return true;
+  const made = runs.records.length > start.before
+    ? runs.records.map((r) => r.record)
+      .sort((a, b) => a.startedAt.localeCompare(b.startedAt)).at(-1)
+    : undefined;
+  if (made) {
+    if (task.state !== "done") {
+      await marketingBookRun(p, d, task, made);
+    } else if (await marketingBooked(p, d, task, made)) {
+      await ended(p, start, version, "the run is on the books");
+    }
+    return true;
+  }
+  const held = await p.runner.collect?.(task.client, task)
+    .catch(() => undefined);
+  if (held === undefined) return false;
+  // still going: waited for
+  if (!held.ok && held.code === "pending") return true;
+  await marketingKeepRun(p, d, task, held);
+  return true;
 }
 
 /** Takes up every start on file; how many were finished. */
@@ -53,17 +96,13 @@ export async function marketingFinishKept(p: Ports, d: Deps,
       if (await marketingBookRun(p, d, task, start.run) !== "pending") {
         n += 1;
       }
-    } else if (await released(p, client, task.id)) {
-      await p.store.remove(client, "run-start", start.id, version);
+    } else if (await released(p, start)) {
+      await ended(p, start, version, "one more take was allowed");
       await marketingSetTask(p.store, client, task.id, "queued");
-      await marketingHeldOver(p.store, client,
-        marketingRunSubject(task.id), "one more take was allowed",
-        await marketingRunInstant(p));
-    } else if (task.state !== "running" || !p.runner.collect
-      || await p.runner.collect(client, task).catch(() => undefined)
-        === undefined) {
-      // a runner that can still bring the answer is waited for
-      await lost(p, task);
+    } else if (await found(p, d, task, start, version)) {
+      n += 1;
+    } else {
+      await lost(p, task, start);
     }
   }
   return n;

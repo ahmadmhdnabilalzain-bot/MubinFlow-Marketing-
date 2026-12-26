@@ -5,6 +5,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
+import type { MarketingAlarm } from "@payroll/contract";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import { filesIn } from "../src";
 import { pgRecords } from "../src/kv";
@@ -87,6 +89,23 @@ it.each([["with its order id", true], ["with no order id", false]] as const)(
     await w.round();
     await w.round();
     expect(told()).toBeGreaterThan(before26);
+    // an answer rests the row a day, never for good
+    const [row] = (await w.h.ports.store.list(CLIENT, "alarm", (x) =>
+      x.subject === `order-file ${c.order.id}`) as { records:
+      { record: MarketingAlarm }[] }).records.map((x) => x.record);
+    expect(await marketingAnswerAlarm(w.h.ports.store, CLIENT, row!.kind,
+      row!.subject, w.h.time.iso(), "account-manager",
+      { kind: "reason", words: "I will ring them" }))
+      .toMatchObject({ ok: true });
+    clock.add(26 * 3_600_000);
+    await w.round();
+    await w.round();
+    const again = await w.h.ports.store.get(CLIENT, "alarm",
+      `talk-held/${row!.subject}`);
+    expect(again).toMatchObject({ ok: true });
+    if (!again.ok) return;
+    expect(again.record.answer).toBeUndefined();
+    expect(again.record.figures).toContain("I will ring them");
     const units = await w.h.db.query("select * from marketing_queue_unit "
       + "where payload::text like $1", [`%${c.order.id}%`]).catch(() => ({
       rows: [] }));

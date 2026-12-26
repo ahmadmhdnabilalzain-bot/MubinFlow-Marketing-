@@ -1,7 +1,8 @@
 // `artifact_read`: what a caller may read of the task's client, and the
 // views that plan the work. Who calls is the run's, never the input's.
 import { marketingOrdersAsked, marketingPickDoc } from "./doc-pick";
-import { marketingHeldAlarm } from "./talks-held";
+import { marketingRowsOver, marketingStandingRow }
+  from "./standing-row";
 import { marketingRunAt } from "./toolhost-moves";
 import type {
   MarketingAgentId, MarketingArtifactReadInput,
@@ -61,9 +62,10 @@ async function askWhichOrder(env: MarketingToolEnv, artifact: string,
   orders: string[]): Promise<MarketingToolAnswer> {
   const words = `${artifact} is on file under ${orders.join(", ")}`;
   const now = await env.ports.clock.now();
-  if (!now.ok || !await marketingHeldAlarm(env.ports.store, env.run.client,
-    `which-order ${artifact} ${orders.join(" ")}`, "a run with no order",
-    `${words}: which order is meant?`, now.instant, "run")) {
+  if (!now.ok || await marketingStandingRow(env.ports.store, env.run.client,
+    { subject: `which-order ${artifact} ${orders.join(" ")}`,
+      what: "a run with no order", head: `${words}:`,
+      why: "which order is meant?" }, now.instant) === "failed") {
     return marketingToolNo("store-failed", "the question was not kept");
   }
   return marketingToolNo("no-such-document",
@@ -133,6 +135,12 @@ export async function marketingToolRead(env: MarketingToolEnv,
     return marketingToolNo("no-such-document", l.records.length === 0
       ? "none stored" : `no ${i.artifact} for ${run.task.period} on file: `
         + "say so and end your run");
+  }
+  // a run with no order that finds one document has no question to ask
+  if (top && run.task.jobNumber === undefined) {
+    await marketingRowsOver(ports.store, run.client,
+      `which-order ${i.artifact} `, "one order's document is found now",
+      ports.clock);
   }
   const now = await ports.clock.now();
   if (!now.ok || !await marketingHandOverRead(ports.store, run.task, top,

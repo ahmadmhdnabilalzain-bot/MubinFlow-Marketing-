@@ -5,13 +5,11 @@
 // signed (kept as a file by `handOver`), never by hand. A verified
 // payment calls it before its payment is put on the file. A paid order
 // with no signed intake is named, not faked.
-import {
-  marketingHeldAlarm, marketingKeyedId,
-} from "@payroll/marketing/marketing";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingChatKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
+import { tellNotStarted } from "./paid-not-started";
 import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
@@ -137,32 +135,11 @@ export function standingOrder(dir: string, client: string): string {
     .filter(Boolean).join(" ");
 }
 
-/** The account manager's one row for a paid order that is not started,
- * and word of it again each day until the row is answered. False once
- * somebody has acted. */
-export async function tellOtherOrder(h: ProdHost, client: string,
-  order: string, first: string): Promise<boolean> {
-  const jobs = await h.ports.store.list(client, "job",
-    (j) => j.order === order);
-  const job = jobs.ok ? jobs.records[0]?.record.number : undefined;
-  const named = job === undefined ? `order ${order}`
-    : `order ${order} (${job})`;
-  const subject = `order-file ${order}`;
-  if (!await marketingHeldAlarm(h.ports.store, client, subject, named,
-    `${named} is PAID and not started: ${OTHER_ORDER}`
-    + `${first && `: ${first}`}. The client has heard nothing yet: `
-    + "tell them.", h.time.iso(), "run")) {
-    throw new Error(`no row could be raised for ${named}`);
-  }
-  const got = await h.ports.store.get(client, "alarm",
-    `talk-held/${subject}`);
-  if (got.ok && got.record.answer) return false;
-  await h.ports.notify.put(client, { to: { kind: "operator" },
-    kind: "to-read", refersTo: ["order-not-opened", order.toLowerCase()],
-    idempotencyKey: marketingKeyedId("order-file", client, order,
-      h.time.iso().slice(0, 10)) });
-  return true;
-}
+/** The second order's row: paid, and another order's file in the way. */
+export const tellOtherOrder = (h: ProdHost, client: string, order: string,
+  first: string) => tellNotStarted(h, client, order, `order-file ${order}`,
+  `${OTHER_ORDER}${first && `: ${first}`}. The client has heard nothing `
+  + "yet: tell them.");
 
 /** Opens the order file of a paid website order, once; a file that
  * stands is left as it is. Then records the verified payment and puts

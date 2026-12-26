@@ -44,6 +44,10 @@ async function rig() {
 }
 type Rig = Awaited<ReturnType<typeof rig>>;
 
+/** The clock an hour on: a take is later than the answer before it. */
+const later = (c: any) => ({ ...c, now: async () => ({ ok: true,
+  instant: "2026-12-06T11:00:00.000Z" }) });
+
 /** Every run bought is on file with exactly one cost. */
 async function booked(x: Rig) {
   const runs = (await x.all("agent-run")).filter((k: any) =>
@@ -105,5 +109,86 @@ describe("a result that never reaches the file", () => {
     const id = row.subject.slice(4);
     expect(x.state.runs.filter((t) => t === id)).toHaveLength(2);
     expect(first).toContain(id);
+  });
+});
+
+describe("a released take that is lost again", () => {
+  it("is never silent: the row stands open again", async () => {
+    const x = await rig();
+    x.state.cut = ["create agent-run", "replace run-start"];
+    x.state.idle = true;
+    await x.walk();
+    x.state.cut = [];
+    await x.walk();
+    const [row] = await rows(x);
+    const id = row.subject.slice(4);
+    x.r.ports.clock = later(x.r.ports.clock) as never;
+    await marketingAnswerAlarm(x.good, CLIENT, "talk-held", row.subject,
+      "2026-12-06T10:00:00.000Z", "account-manager",
+      { kind: "action", words: "Make it again." });
+    x.state.cut = ["create agent-run", "replace run-start"];
+    await x.walk();
+    x.state.cut = [];
+    await x.walk();
+    expect(x.state.runs.filter((t) => t === id)).toHaveLength(2);
+    expect((await rows(x)).map((a: any) => a.subject))
+      .toContain(row.subject);
+  });
+});
+
+describe("a start that cannot be read while the run is booked", () => {
+  it("calls nothing lost that is on the books", async () => {
+    const x = await rig();
+    x.state.cut = ["get run-start"];
+    await x.walk();
+    x.state.cut = [];
+    for (let n = 0; n < 3; n += 1) await x.walk();
+    expect(await rows(x)).toEqual([]);
+    expect(await x.all("run-start")).toEqual([]);
+    expect(new Set(x.state.runs).size).toBe(x.state.runs.length);
+    await booked(x);
+  });
+});
+
+describe("a result the runner still holds", () => {
+  it("is collected, booked and never lost", async () => {
+    const x = await rig();
+    const ports = x.r.ports as any;
+    const made = new Map<string, unknown>();
+    const run = ports.runner.run;
+    ports.runner.run = async (c: string, i: any) => {
+      const out = await run(c, i);
+      made.set(i.task.id, out);
+      return out;
+    };
+    ports.runner.collect = async (_c: string, t: any) => made.get(t.id);
+    x.state.cut = ["create agent-run", "replace run-start"];
+    await x.walk();
+    x.state.cut = [];
+    for (let n = 0; n < 3; n += 1) await x.walk();
+    expect(await rows(x)).toEqual([]);
+    await booked(x);
+  });
+});
+
+describe("another run under the same id", () => {
+  it("is not taken for this one", async () => {
+    const x = await rig();
+    const ports = x.r.ports as any;
+    const run = ports.runner.run;
+    const id = "00000000-0000-4000-8000-0000000000aa";
+    await x.good.create(CLIENT, "agent-run", { id, client: CLIENT,
+      task: id, agent: "copywriter", model: "m", state: "done",
+      usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
+      actualCost: 5, startedAt: "2026-12-01T00:00:00Z",
+      endedAt: "2026-12-01T00:00:00Z" });
+    ports.runner.run = async (c: string, i: any) => {
+      const out = await run(c, i);
+      return { ...out, run: { ...out.run, id } };
+    };
+    await x.walk();
+    const starts = await x.all("run-start");
+    expect(starts.length).toBeGreaterThan(0);
+    expect(starts.every((s: any) => s.run.id === id)).toBe(true);
   });
 });
