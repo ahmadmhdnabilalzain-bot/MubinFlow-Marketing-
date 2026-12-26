@@ -32,6 +32,9 @@ export interface ServiceHost {
    * holds answers `skipped`. */
   walk(r: WalkRequest): Promise<
     { ok: true; walk: MarketingWalk } | { ok: false; message: string }>;
+  /** Takes what a client approved and a talk held, once it lets go;
+   * answers what was taken. Absent: the host takes no money. */
+  payHeld?(client: string): Promise<string[]>;
   /** Keeps what the runs placed earlier made, once they have ended;
    * absent when walks wait for their runs. */
   collect?(client: string, period: string): Promise<void>;

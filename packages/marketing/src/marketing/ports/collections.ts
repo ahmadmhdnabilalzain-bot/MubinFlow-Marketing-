@@ -77,6 +77,7 @@ import {
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
+import { MarketingHeldPayment } from "../services/billing-held";
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";
@@ -106,6 +107,7 @@ export const MARKETING_COLLECTIONS = {
   "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
+  "held-payment": def(MarketingHeldPayment, (r) => r.id),
   "processed-event": def(MarketingProcessedEvent, (r) => r.id, true),
   "provider-funding": def(MarketingProviderFunding, (r) => r.period),
   piece: def(MarketingPiece, (r) => r.id),

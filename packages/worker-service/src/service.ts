@@ -171,7 +171,8 @@ export function createService(o: ServiceOptions) {
       return undefined;
     }
     const freed = await talkHoldsStep(host.ports, records, client,
-      r.work.view.today, now.at);
+      r.work.view.today, now.at, async (c) => await host.payHeld?.(c)
+        .catch((x) => (log(`${c}: held payment: ${String(x)}`), [])) ?? []);
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;

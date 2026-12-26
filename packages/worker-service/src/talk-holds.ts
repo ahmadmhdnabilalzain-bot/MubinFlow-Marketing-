@@ -7,7 +7,7 @@ import {
   marketingAboutDocument, marketingReleaseDocument, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
-import type { ServicePorts } from "./types";
+import type { ServiceHost, ServicePorts } from "./types";
 
 type Row = { status: string };
 
@@ -65,9 +65,10 @@ async function heldActions(ports: ServicePorts, records: ServiceRecords,
 
 /** One client's step. */
 export async function talkHoldsStep(ports: ServicePorts,
-  records: ServiceRecords, client: string, today: string, now: string):
-  Promise<string[]> {
+  records: ServiceRecords, client: string, today: string, now: string,
+  payHeld?: ServiceHost["payHeld"]): Promise<string[]> {
   const gone = await releaseKept(ports, records, client, today, now);
+  gone.push(...await payHeld?.(client) ?? []);
   await heldActions(ports, records, client, now);
   return gone;
 }

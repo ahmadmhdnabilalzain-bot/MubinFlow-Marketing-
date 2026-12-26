@@ -18,6 +18,9 @@ import {
   marketingRefuseInternal, marketingSafely,
 } from "./common";
 import { marketingTake } from "./billing-charge";
+import {
+  marketingKeepYes, marketingPayHeld, type MarketingOnPaid,
+} from "./billing-held";
 import { marketingHandleEvent } from "./billing-events";
 import { marketingRenewalNotice } from "./billing-renewal";
 import {
@@ -25,7 +28,8 @@ import {
   type MarketingBillingEnv, type MarketingBillingPorts,
 } from "./billing-types";
 import {
-  MarketingPlanIn, MarketingPlanStateIn, MarketingTopUpIn,
+  MarketingClientIn, MarketingPlanIn, MarketingPlanStateIn,
+  MarketingTopUpIn,
 } from "./input";
 import { marketingListMissing } from "./list-missing";
 
@@ -55,6 +59,9 @@ export function marketingBilling(
     event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
+    /** Takes the payments a talk held, once it lets them go. */
+    payHeld: (i: unknown, onPaid?: MarketingOnPaid) => marketingSafely(
+      () => payHeld(env, i, onPaid), marketingRefuseInternal),
     /** Whether a period's plan is in force: approved and paid. */
     planInForce: guard((i) => planInForce(env, i)),
   };
@@ -127,6 +134,12 @@ async function approvePlan(e: Env, input: unknown):
     return boostOnly(e, i, who, budget.record.budgets);
   }
   const r = await plan(e, i, who, budget.record.budgets, amount);
+  if (!r.ok && r.code === "talk-open") {
+    const kept = await marketingKeepYes(e, i, who, amount, {
+      budgets: budget.record.budgets, documents: i.documents,
+      standingReleases: i.standingReleases });
+    if (!kept.ok) return kept;
+  }
   return r.ok ? marketingOk({ ...r, charged: true }) : r;
 }
 
@@ -163,7 +176,7 @@ async function boostOnly(e: Env, i: PlanIn, w: Who,
 }
 
 /** The earlier answer for an approval already stored and paid. */
-async function approved(e: Env, i: PlanIn):
+async function approved(e: Env, i: { client: string; id: string }):
   Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
     charged: boolean }> | null> {
   const mine = await e.ports.store.get(i.client, "plan-approval", i.id);
@@ -176,7 +189,7 @@ async function approved(e: Env, i: PlanIn):
     ? marketingOk({ charge: c.record, already: true, charged: true }) : null;
 }
 
-async function plan(e: Env, i: PlanIn, w: Who,
+async function plan(e: Env, i: Omit<PlanIn, "session">, w: Who,
   budgets: { contentCreating: string; boostingAndOthers: string },
   amount: string) {
   const record = (charge: string) => ({ id: i.id, client: i.client,
@@ -225,7 +238,28 @@ async function topUp(e: Env, input: unknown) {
   if (owed) return owed;
   const rec = stored.ok ? stored : await ask(e, i, w);
   if (!rec.ok) return rec;
-  return charge(e, i, w, rec.record.amount);
+  const r = await charge(e, i, w, rec.record.amount);
+  if (!r.ok && r.code === "talk-open") {
+    const kept = await marketingKeepYes(e, i, w, rec.record.amount);
+    if (!kept.ok) return kept;
+  }
+  return r;
+}
+
+async function payHeld(e: Env, input: unknown,
+  onPaid?: MarketingOnPaid) {
+  const d = marketingDoor(MarketingClientIn, input);
+  if (!d.ok) return d;
+  return marketingPayHeld(e, d.value.client, async (h) => {
+    const w = { signer: h.signer, now: h.at };
+    const i = { client: h.client, id: h.id, period: h.period,
+      cardRef: h.cardRef };
+    if (!h.plan) return charge(e, i, w, h.amount);
+    const whole = { ...i, documents: h.plan.documents,
+      standingReleases: h.plan.standingReleases };
+    return await approved(e, whole)
+      ?? plan(e, whole, w, h.plan.budgets, h.amount);
+  }, onPaid);
 }
 
 /** Prices a new top-up from the owner's fixed table and stores it
@@ -257,7 +291,8 @@ async function ask(e: Env, i: TopIn, w: Who) {
   return marketingOk({ record: rec.data, version: made.version });
 }
 
-async function charge(e: Env, i: TopIn, w: Who, amount: string) {
+async function charge(e: Env, i: { client: string; id: string;
+  cardRef: string }, w: Who, amount: string) {
   return marketingTake(e, { client: i.client, signer: w.signer,
     cardRef: i.cardRef, id: i.id, amount,
     keyParts: [i.client, "top-up", i.id],
