@@ -77,7 +77,7 @@ describe("a host that cannot read an ad's media", () => {
   it("files one row a person sees, and clears it once read", async () => {
     const r = rig();
     r.st.bytes = "print-a";
-    r.ports.mediaPrint = undefined;
+    delete r.ports.mediaPrint;
     await r.pay();
     r.st.linked = [own("meta"), own("tiktok")];
     await r.tick(START);
