@@ -94,9 +94,8 @@ export async function fileRound(c, h, talk, { record, by }) {
 }
 
 // a maker's no, in the first words of it
-const REFUSAL = new RegExp('^\\W*(sorry\\b|no\\b[,.]|i\\s*(am\\s+|\'m\\s+)?'
-  + '(will not|won\'t|cannot|can\'t|can not|refuse|unable|not able|do not|'
-  + 'don\'t))', 'i');
+const DECLARE = 'Answer one JSON object only: {"document": "the whole new '
+  + 'text"}. Anything else is read as your answer, never as the document.';
 
 const jsonOf = (s) => {
   try { return JSON.parse(s.trim().replace(/^```(json)?|```$/g, '')); } catch {
@@ -104,14 +103,13 @@ const jsonOf = (s) => {
   }
 };
 
-/** True where `got` can stand in `record`'s place: words, no refusal, and
- * data only where the record is data of the same shape. */
-export function isDocument(got, record) {
-  if (!/[\p{L}\p{N}]/u.test(got) || REFUSAL.test(got)) return false;
-  const [now, was] = [jsonOf(got), jsonOf(record)];
-  const data = (v) => v !== null && typeof v === 'object';
-  if (!data(was)) return !data(now);
-  return data(now) && Object.keys(was).some((k) => k in now);
+/** The document the maker declared in `got`, else undefined. Data is
+ * taken as data only where the record it replaces is data. */
+function declared(got, record) {
+  const doc = jsonOf(got)?.document;
+  if (typeof doc === 'string') return doc;
+  return doc && typeof doc === 'object' && typeof jsonOf(record) === 'object'
+    ? JSON.stringify(doc, null, 2) : undefined;
 }
 
 /** The talk's `act`: the rework. `fileRound` files what it made. */
@@ -123,14 +121,19 @@ export function nextRound(c, h, { record, write, check }) {
   const old = bare(h, record);
   return rework({ record: old, save: c.save, check,
     write: async (task, t) => {
-      const got = text ? String(await write(`${task}${keep}`) ?? '') : '';
-      if (!one && !split(h.files, got)) return '';
-      const made = one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
-      if (!made.trim() || isDocument(made, old)) return made;
-      // what it said instead is its answer of the talk, never a document
-      t.turns.push({ by: t.to, kind: 'event',
-        text: `Gave no new document but: ${made.trim().slice(0, 2000)}`,
-        at: new Date().toISOString() });
-      return '';
+      const got = text
+        ? String(await write(`${task}${keep}\n${DECLARE}`) ?? '') : '';
+      const made = declared(got, old);
+      if (made === undefined) {
+        // what it said instead is its answer of the talk, never a document
+        if (got.trim()) {
+          t.turns.push({ by: t.to, kind: 'event',
+            text: `Gave no new document but: ${got.trim().slice(0, 2000)}`,
+            at: new Date().toISOString() });
+        }
+        return '';
+      }
+      if (!one && !split(h.files, made)) return '';
+      return one ? made.replace(new RegExp(HEAD, 'm'), '') : made;
     } });
 }

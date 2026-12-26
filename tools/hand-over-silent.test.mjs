@@ -15,6 +15,7 @@ import { later } from './lib/hand-over-later-testkit.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 const NEW = 'The hero line, for phones.';
+const doc = (document) => JSON.stringify({ document });
 const no = JSON.stringify({ 'website-design':
   { usable: false, words: 'Which screen?' } });
 const kind = (t) => (t.includes('cannot stay as it is') ? 'make'
@@ -24,7 +25,7 @@ const kind = (t) => (t.includes('cannot stay as it is') ? 'make'
         : t.includes('Answer the open') ? 'answer' : 'read');
 const GOOD = { read: () => no, answer: () => 'For phones.',
   rule: () => ruled('Name it.', false), have: () => had('I have it.'),
-  make: () => NEW, check: () => '{"settled":true,"words":"I take it."}' };
+  make: () => doc(NEW), check: () => '{"settled":true,"words":"I take it."}' };
 const boom = () => { throw new Error('boom'); };
 
 function world(over) {
@@ -102,8 +103,8 @@ for (const [who, seat, more] of [['maker', 'make', 0],
     });
 }
 
-for (const said of ['I will not.', '{"confirmed":false}',
-  'Sorry, I cannot do that.', '...']) {
+for (const said of ['I will not.', '{"confirmed":false}', NEW,
+  'Sorry, I cannot do that.', '...', doc('...'), doc('')]) {
   test(`not a document, not filed: ${said}`, async () => {
     const w = world({ make: () => said });
     await w.run();
@@ -113,3 +114,18 @@ for (const said of ['I will not.', '{"confirmed":false}',
     assert.ok(w.calls.filter((c) => c === 'make').length <= 2);
   });
 }
+
+test('the declared document, and it alone, is filed', async () => {
+  const w = world({});
+  await w.run();
+  const [made] = w.order().records.filter((r) => r.reworked);
+  assert.equal(fs.readFileSync(path.join(w.dir, made.files[0]), 'utf8'),
+    NEW);
+});
+
+test('"false" in words is no yes from the reader', async () => {
+  const w = world({ check: () => '{"settled":"false","words":"No."}' });
+  await w.run();
+  assert.deepEqual(w.order().records.filter((r) => r.reworked), []);
+  assert.equal(w.rows().length, 1);
+});

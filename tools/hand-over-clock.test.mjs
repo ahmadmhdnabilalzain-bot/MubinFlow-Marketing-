@@ -16,8 +16,8 @@ import { websiteOrderPort } from './lib/website-order-port.mjs';
 const seats = (delivers, seen) => async (q) => {
   if (q.task.includes('cannot stay as it is')) {
     seen.push('maker');
-    return { text: delivers ? 'The hero line, for phones.'
-      : 'The hero line.' };
+    return { text: JSON.stringify({ document: delivers
+      ? 'The hero line, for phones.' : 'The hero line.' }) };
   }
   if (q.task.includes('Confirm or not')) {
     return { text: '{"settled":true,"words":"I take it."}' };
