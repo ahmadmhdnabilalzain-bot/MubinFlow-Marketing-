@@ -152,7 +152,8 @@ export async function month() {
       .map((d) => `${d.key ?? ""} v${d.envelope.version} ${
         d.envelope.status}`);
   };
-  return { p, store, prompts, post, asksAgain, ownPost, designs, svc, clock: c, session: session1,
+  return { p, store, prompts, post, asksAgain, ownPost, designs, svc,
+    clock: c, session: session1,
     changes: marketingChanges(p.ports as never),
     ticks: async () => { for (let i = 0; i < 3; i += 1) {
       c.hours(1); await tickUntilQuiet(svc); } } };

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingGoingOf, marketingMarkUploads, marketingOrderPicturesRows,
-  marketingOrderPicturesShut,
+  marketingOrderPicturesShut, marketingAnswerAlarm,
 } from "../../../src/marketing";
 import { CLIENT, rig } from "./order-pictures-rig";
 
@@ -38,6 +38,12 @@ async function filed(seen = look) {
   return { t, ports, uploads, sign, mark, shut, rows };
 }
 
+/** The manager's answer, through the real door. */
+const answer = (x: Awaited<ReturnType<typeof filed>>, subject: string) =>
+  marketingAnswerAlarm(x.ports.store, CLIENT, "talk-held", subject, AT,
+    "account-manager", { kind: "reason",
+      words: "None of them is in it." });
+
 describe("the whole-order hold", () => {
   it("mark yes, then 'remove it' in the app: held, one row, and the "
     + "manager's declared answer lets it go", async () => {
@@ -51,9 +57,7 @@ describe("the whole-order hold", () => {
     const [row, ...more] = await x.rows();
     expect(more).toEqual([]);
     expect(row!.record.figures).toMatch(/shop\.png.*none of them is in it/);
-    await x.ports.store.replace(CLIENT, "alarm", { ...row!.record,
-      answer: { by: "account-manager", at: AT, kind: "reason",
-        words: "None of them is in it." } }, row!.version);
+    expect(await answer(x, row!.record.subject)).toEqual({ ok: true });
     expect(await x.shut()).toBeNull();
   });
 
@@ -119,9 +123,7 @@ describe("the reader's order cases", () => {
   const declare = async (x: Awaited<ReturnType<typeof filed>>) => {
     for (const row of await x.rows()) {
       if (row.record.answer) continue;
-      await x.ports.store.replace(CLIENT, "alarm", { ...row.record,
-        answer: { by: "account-manager", at: AT, kind: "reason",
-          words: "None of them is in it." } }, row.version);
+      expect(await answer(x, row.record.subject)).toEqual({ ok: true });
     }
   };
 

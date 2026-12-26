@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingGoingOf, marketingHeardWords, marketingPrint,
   marketingUploadsNotRefused, marketingConsentDue,
+  marketingAnswerAlarm,
 } from "../../../src/marketing";
 import { CLEAN, CLIENT, picture, rig } from "./order-pictures-rig";
 
@@ -209,9 +210,9 @@ describe("asked twice and no more", () => {
     "the account manager declares '%s': %s", async (words, status) => {
       const x = await twice();
       const [row] = await x.rows();
-      await x.t.r.ports.store.replace(CLIENT, "alarm", { ...row!.record,
-        answer: { by: "account-manager", at: x.t.stamp(), kind: "reason",
-          words } }, row!.version);
+      expect(await marketingAnswerAlarm(x.t.r.ports.store, CLIENT,
+        "talk-held", row!.record.subject, x.t.stamp(), "account-manager",
+        { kind: "reason", words })).toEqual({ ok: true });
       expect((await x.up()).output.status).toBe(status);
     });
 });
