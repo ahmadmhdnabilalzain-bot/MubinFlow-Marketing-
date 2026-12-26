@@ -36,14 +36,14 @@ async function ruled() {
   return { r, id };
 }
 
-/** The documents cannot be listed, `times` times. */
-function failing(r: Rig, times: number) {
+/** The documents, or `of` another kind, cannot be listed, `times` times. */
+function failing(r: Rig, times: number, of = "document") {
   let left = times;
   const real = r.ports.store.transaction.bind(r.ports.store);
   r.ports.store.transaction = ((c: string, fn: (tx: unknown) => never) =>
     real(c, (tx) => fn(new Proxy(tx, { get: (o, k) => k !== "list"
       ? Reflect.get(o, k)
-      : (cl: string, what: string, f: never) => what === "document"
+      : (cl: string, what: string, f: never) => what === of
         && left > 0 ? (left -= 1, Promise.resolve({ ok: false,
           code: "store-failed", message: "down" }))
         : o.list(cl, what as never, f) })))) as never;
@@ -69,6 +69,23 @@ describe("the documents cannot be listed", () => {
     expect((await talkOf(r, id)).acted).toBeUndefined();
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
     expect(await rows(r)).toEqual([`talk ${id}`]);
+  });
+});
+
+describe("the talks cannot be listed as the new version is filed", () => {
+  it("once: nothing is filed, and filing again is read", async () => {
+    const { r, id } = await ruled();
+    await close(r, id, TO, true);
+    const redo = await runFor(r, TO, "start", "research-dossier", 2);
+    const file = () => redo.host.call("artifact_submit",
+      submission("research-dossier", 2, "draft")) as
+      Promise<{ ok: boolean }>;
+    failing(r, 1, "consult");
+    expect((await file()).ok).toBe(false);
+    expect((await talkOf(r, id)).acted).toBeUndefined();
+    expect((await file()).ok).toBe(true);
+    expect((await close(r, id, "copywriter", true)).ok).toBe(true);
+    expect((await talkOf(r, id)).acted).toBeDefined();
   });
 });
 
