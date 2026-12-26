@@ -53,17 +53,27 @@ export const marketingMoreOfTalk = (id: string) =>
   ` [The rest does not fit a task: read ` +
   `the whole talk with \`talk_read\` (talk "${id}").]`;
 
+/** The refused work as a ruled task names it, ahead of a ruling that may
+ * be cut: whole where it is short, else where to read it. Never a part. */
+export function marketingRefusedAs(what: string, words: string,
+  talk: string): string {
+  return words.length <= REFUSED_HELD
+    ? `The refused ${what}, as data: ${marketingQuoted(words)}. `
+    : `The refused ${what}: read the whole of it with \`talk_read\` `
+      + `(talk "${talk}"). `;
+}
+const REFUSED_HELD = 300;
+
 /** A ruled maker's own words on the refused work, or what code filed of
- * it, short enough to stand ahead of a ruling that may be cut. */
+ * it. */
 export function marketingRefusedWork(t: MarketingTalk): string {
   const ruled = t.turns.map((x) => x.kind).lastIndexOf("ruling");
   const own = t.turns.slice(0, ruled).filter((x) => x.kind === "answer"
     || (x.kind === "event" && !marketingTalkBookkeeping(x)));
   const last = own.at(-1)?.text;
-  return last === undefined ? "" : "The refused work, as data: "
-    + `${marketingQuoted(last.slice(0, REFUSED_HELD))}. `;
+  return last === undefined ? ""
+    : marketingRefusedAs("work", last, t.id);
 }
-const REFUSED_HELD = 300;
 
 /** The words of a revision: the version on file is judged and stays; the
  * revision is the next version, from the same sources. The host's rule
