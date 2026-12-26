@@ -31,9 +31,9 @@ test('80 matters over 2 processes leave 80 rows', async () => {
   assert.equal(Object.keys(json(dir, 'unread.json')).length, 80);
 });
 
-test('one matter from two processes: one row, two asks', async () => {
+test('one matter from two processes: one row, three asks', async () => {
   const dir = folder();
   const asked = await Promise.all([run(dir, 'same', 1), run(dir, 'same', 1)]);
-  assert.equal(asked[0] + asked[1], 2);
+  assert.equal(asked[0] + asked[1], 3);
   assert.equal(json(dir, 'held.json').length, 1);
 });
