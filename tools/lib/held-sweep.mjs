@@ -24,7 +24,7 @@ const last = (t, file) => Date.parse(t.turns.at(-1)?.at
   ?? fs.statSync(file).mtime.toISOString());
 
 /** Open, waiting on nobody's release, and no run is working on it. */
-const left = (t, file) => unsettled(t) && !held(t) && !leased(t.id)
+const left = (t, file) => unsettled(t) && !held(t) && !leased(t.id, file)
   && Date.now() - last(t, file) >= LEFT_AFTER_MS;
 
 /** Every talk under `dir`, one a row's matter: of two copies the one that

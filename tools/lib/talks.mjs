@@ -273,7 +273,9 @@ async function move(r, t, spec, at, file) {
 export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   // the host's sweep leaves a talk alone for as long as a run works on it
-  const free = leaseTalk(spec.id);
+  const at0 = homeOf(talks);
+  const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
+    ?? (at0?.dir && path.join(at0.dir, 'order.json')));
   try {
     return await settled(talks, spec, at);
   } finally { free(); }
