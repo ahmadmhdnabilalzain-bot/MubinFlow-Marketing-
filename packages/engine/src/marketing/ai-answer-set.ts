@@ -66,7 +66,7 @@ export function marketingAiAnswerSet(input: unknown):
   const warnings: string[] = [];
   const n = parsed.data.length;
   if (n < 30 || n > 50) {
-    warnings.push(`The set has ${n} prompts; the pack asks for 30 to 50.`);
+    warnings.push(`The set has ${n} prompts; a set holds 30 to 50.`);
   }
   for (const l of MARKETING_AI_ANSWER_LANGUAGES) {
     if (per[l] === 0) {

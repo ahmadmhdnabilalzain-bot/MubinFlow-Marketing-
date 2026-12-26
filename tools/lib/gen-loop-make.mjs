@@ -14,8 +14,8 @@ import { UsageRefusal } from "./usage.mjs";
 export const MOST_MAKES = 2;
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
-const ASK = "Judge the made thing below against the same segments and its "
-  + "approved sheet. An adjustment is a fault that needs it made again; "
+const ASK = "Judge the made thing below against the segments above and "
+  + "its approved sheet. An adjustment is a fault that needs it made again; "
   + "none found needs a reason per segment.";
 
 export const sheetTask = (ctx, plan, made) => `${ASK}\n\n${ctx.job.task}\n\n`

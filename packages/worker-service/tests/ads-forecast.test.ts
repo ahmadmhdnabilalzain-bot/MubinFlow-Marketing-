@@ -104,8 +104,8 @@ describe("ranges never read as promises", () => {
     expect(lines.join(" ")).toContain("not a promise");
   });
   it("records the sector and says the pack has no sector rate", () => {
-    expect(lines.join(" ")).toContain("sector cafe: the pack holds no "
-      + "sector rate");
+    expect(lines.join(" ")).toContain("sector cafe: no sector rate "
+      + "is held");
   });
 });
 

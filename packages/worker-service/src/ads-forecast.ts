@@ -2,7 +2,7 @@
 // platform, a reach and click range read from the pack's rates, every
 // figure an estimate with its source line, never a promise (owner's
 // no-claim rule). A budget below a platform's own minimum is refused.
-// The sector is recorded; the pack holds no sector rate (it says so),
+// The sector is recorded; no sector rate is held (it says so),
 // so the market-wide median is used and the table says that.
 import {
   marketingRateReach, MarketingRateRow,
@@ -88,7 +88,7 @@ function one(pp: AdsPlatformPlan): ForecastPlatform {
   const clk = row.cpc && range(row.cpc, pp.totalAed, "clicks");
   if (imp) out.impressions = imp;
   if (clk) out.clicks = clk;
-  if (!imp && !clk) out.notes.push("the pack holds no sourced rate for "
+  if (!imp && !clk) out.notes.push("no sourced rate is held for "
     + "this platform, so no reach or click figure is shown");
   return out;
 }
@@ -103,8 +103,8 @@ export function forecastPlan(plan: Pick<AdsPlan, "platforms">,
         + "the high end of the range, the platform is paused and the "
         + "client is asked" },
     notes: ["every figure is an estimate from a published median, not a "
-      + "promise of results", sector ? `sector ${sector}: the pack holds `
-      + "no sector rate, so the market-wide median is used"
+      + "promise of results", sector ? `sector ${sector}: no sector rate `
+      + "is held, so the market-wide median is used"
       : "no sector was given: the market-wide median is used"] };
 }
 

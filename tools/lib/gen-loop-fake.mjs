@@ -22,7 +22,7 @@ export function withFixed(task, text) {
 export function stepOf(system) {
   if (String(system).includes("Rule read. You did not write")) return "rules";
   // (the sections follow it in the system text, after the stable mark)
-  if (/Review (against the same segments|this reply)/.test(system)) {
+  if (/Review (against the segments above|this reply)/.test(system)) {
     return "review";
   }
   if (/Apply every adjustment/.test(system)) return "adjust";

@@ -2,7 +2,7 @@
 //   1 pool    the job's service segments (LEDGER 4tt-4tx)
 //   2 draft   Sonnet writes; media: Sonnet writes the sheet (no vendor
 //             call)
-//   3 review  Opus reviews against the same segments: adjustments
+//   3 review  Opus reviews against the segments above: adjustments
 //   4 adjust  Sonnet applies every one (applied, or refused + reason)
 //   5 final   made from the adjusted draft or sheet; media are made
 //             once, judged, and again only for a named fault
@@ -39,7 +39,7 @@ const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
 const FORM = {
   draft: "Write the draft for the job below, carrying every rule of the "
     + "segments.",
-  review: "Review against the same segments. Answer one JSON object: "
+  review: "Review against the segments above. Answer one JSON object: "
     + '{"adjustments":[{"what","where","rule"}],"checked":[{"segment",'
     + '"reason"}]}. An empty list needs a reason per segment.',
   adjust: "Apply every adjustment. Answer one JSON object: "

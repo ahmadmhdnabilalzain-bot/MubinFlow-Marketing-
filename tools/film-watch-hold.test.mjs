@@ -1,5 +1,6 @@
 // No film is watched by Google Flash before the owner's yes, and a test
 // run never reaches a paid door. No paid call.
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
@@ -46,7 +47,7 @@ const judged = async (deps) => {
   const card = path.join(dir, 'order.json');
   fs.mkdirSync(docsDir(card), { recursive: true });
   const calls = [];
-  await reviewOf({ job: 'INT-watch', records: [] }, 'website-motion',
+  await reviewOf(withBasis(dir, { job: 'INT-watch' }), 'website-motion',
     { files: [film] }, card, { jobNumber: 'INT-watch', deps: {
       describe: async () => calls.push('describe'),
       ask: async () => { calls.push('ask'); return { text: 'x' }; },

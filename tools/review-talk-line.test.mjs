@@ -1,5 +1,6 @@
 // The writers of a judged review end it with its `Talk:` line: without it
 // the gate refuses the file (media-review.mjs judgementProblems).
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,10 +41,11 @@ test('the picture review ends with its talk line', async () => {
   const png = path.join(dir, 'a.png');
   fs.writeFileSync(png, 'one');
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    signed: ['website-concept'], records: [{ artifact: 'website-visuals',
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, {
+    client: 'c', orderVersion: 1, signed: ['website-concept'],
+    records: [{ artifact: 'website-visuals',
       role: 'generation-specialist', kind: 'make', files: [png],
-      orderFileVersion: 1 }] }));
+      orderFileVersion: 1 }] })));
   const hold = path.join(dir, 'hold.json');
   fs.writeFileSync(hold, '{"held":false,"needs":[]}');
   process.env.MF_JUDGING_HOLD_FILE = hold;
