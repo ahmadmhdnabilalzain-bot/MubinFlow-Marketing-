@@ -12,11 +12,12 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
+import { askedHeld, keptModules } from './own-module-kept.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { talkProblems } from './talks.mjs';
+import { talkProblems, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const TRIES = 2;
@@ -146,6 +147,7 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
     const told = [`The ruling, which you follow: ${order}`, ...faults()];
     const before = box.now.js;
     box.now = await remade(run, box.now.need, told);
+    run.keep(box.now);
     const words = box.now.words || await wordsOf(run, told, box.now);
     if (box.now.js !== before
       && !await checked(run, t, box.now, order, save)) {
@@ -154,9 +156,19 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
     return words;
   }, { free: true });
 
+const seatsFor = ({ ctx, deps }, act) => upSeats(meteredSay({
+  job: ctx.jobNumber, root: deps.jobsRoot,
+  step: 'website-interaction-module', door: deps.ask ?? claudeAsk }), act);
+
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {
   const { ctx, deps, models } = run;
+  // a module taken up from file is not talked over again once settled
+  const base = `${ctx.jobNumber}/module/${first.id}`;
+  const had = latestTalk(kept.talks, base);
+  if (run.resumed && had && !unsettled(had)) {
+    return { talk: had, made: first };
+  }
   const box = { now: first };
   let faults = [];
   const look = async () => {
@@ -165,17 +177,16 @@ async function moduleTalk(run, first, kept) {
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: !faults.length, words: seen.reply };
   };
-  const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
-    step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
-  onModule(run, box, () => faults, kept.save));
+  const up = seatsFor(run, onModule(run, box, () => faults, kept.save));
   const spec = {
-    base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
+    base, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: `A module was handed over for: ${first.need.what}`,
     event: 'opener', look, save: kept.save,
     material: () => box.now.js,
     remake: async () => {
       box.now = await remade(run, first.need, faults);
+      run.keep(box.now);
       return { words: box.now.words || await wordsOf(run, faults, box.now),
         event: 'The module was written again and passes the page check.' };
     },
@@ -210,14 +221,21 @@ async function spent(run, kept, { base, up, box, why }) {
   }
 }
 
-/** Each module's talk, then the passed ones filed: the faults left. */
+/** Each module's talk, then the passed ones filed: the faults left. A
+ * talk still unfinished has its held row filed for the clock. */
 async function reviewedAll(run, made) {
   const kept = talksAt(talkFileOf(run.ctx, run.file));
+  const asked = () => askedHeld(run.ctx, run.file, kept, seatsFor(run),
+    made.map((m) => m.code).join('\n'));
+  await asked();
   const passed = [];
   for (const first of made) {
     const got = await moduleTalk(run, first, kept);
     const open = talkProblems([got.talk]);
-    if (open.length) return open.map((f) => `interaction: ${f}`);
+    if (open.length) {
+      await asked();
+      return open.map((f) => `interaction: ${f}`);
+    }
     // other code since a ruling against it: the module goes on
     if (ruledStop(got.talk)) {
       if (!ruledMet(got.talk)) {
@@ -234,13 +252,8 @@ async function reviewedAll(run, made) {
   return [];
 }
 
-/** The live check with the written modules in the page. `deps.interact`
- * tries the page; a module that passes it and the review is filed. */
-export async function checkWithModules(ctx, deps, plan, file, root) {
-  const cfg = deps.loop ?? loopConfig();
-  if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
-    + 'the review is held (4ts)'];
-  const models = loopModels(cfg);
+/** Written and tried on the page: { faults, made }. */
+async function tried(ctx, deps, plan, file, root, models) {
   let last = [];
   let made = [];
   for (let n = 1; n <= TRIES; n += 1) {
@@ -248,10 +261,38 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
       last, models));
     if (!last.length) break;
   }
-  if (last.length) return last;
+  return { faults: last, made };
+}
+
+/** The live check with the written modules in the page. `deps.interact`
+ * tries the page; a module that passes it and the review is filed. */
+export async function checkWithModules(ctx, deps, plan, file, root) {
+  const cfg = deps.loop ?? loopConfig();
+  if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
+    + 'the review is held (4ts)'];
+  const models = loopModels(cfg);
+  const held = keptModules(talkFileOf(ctx, file),
+    plan.needsModule.map((n) => slug(n.what)));
+  let made = held.made;
+  if (made) {
+    for (const m of made) inject(file, m.id, m.js);
+  } else {
+    const got = await tried(ctx, deps, plan, file, root, models);
+    if (got.faults.length) return got.faults;
+    made = got.made;
+    held.keep(made);
+  }
+  const keep = (m) => {
+    made[made.findIndex((x) => x.id === m.id)] = m;
+    held.keep(made);
+  };
   try {
-    return await reviewedAll({ ctx, deps, plan, file, root, models }, made);
+    const faults = await reviewedAll({ ctx, deps, plan, file, root, models,
+      keep, resumed: !!held.made }, made);
+    held.done(talksAt(talkFileOf(ctx, file)).talks);
+    return faults;
   } catch (e) {
+    if (e.held) return [`interaction: ${e.message}`];
     if (!e.faults) throw e;
     return e.faults;
   }
