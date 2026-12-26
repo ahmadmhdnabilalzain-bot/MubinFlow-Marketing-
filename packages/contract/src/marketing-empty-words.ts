@@ -9,27 +9,30 @@ export const MARKETING_VAGUE = [
   "make it nicer", "redo", "start again", "from scratch",
 ];
 
-// layout that shows as nothing is dropped, never read as a gap
-// but for the format signs that are drawn (Arabic, Syriac, Kaithi)
+// layout that shows as nothing is dropped, never read as a gap, but for
+// the format signs that are drawn (Arabic, Syriac, Kaithi)
 const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
   + "\\u{110BD}\\u{110CD}";
-const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, "gu");
+const INVISIBLE = new RegExp(
+  `(?![${DRAWN}])[\\p{Cf}\\p{Default_Ignorable_Code_Point}]`, "gu");
 
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-
-/** Whether there are no words at all: empty or punctuation. What words
- * mean is judged by the one who must act on them, never by a list. */
-export function marketingEmptyWords(value: string): boolean {
-  return bare(value) === "";
-}
 
 /** Whether the two say the same words, marks and case aside. */
 export const marketingSameWords = (a: string, b: string): boolean =>
   bare(a) === bare(b);
 
-/** Words a seat said: not marks alone, a bare object or a lone JSON
- * value. The one check of whether an answer is an answer. */
-export const marketingSpoken = (value: string): boolean =>
-  !marketingEmptyWords(value)
-  && !/^\s*(\{[\s\S]*\}|true|false|null)\s*$/i.test(value);
+// marks an answer may be dressed in: none of them is a word
+const MARKUP = /<\/?[a-z!][^>]*>|&#?[a-z0-9]+;|```[a-z]*/gi;
+/** A value standing where words should, alone in the answer. */
+const VALUE = new RegExp("^[^\\p{L}\\p{N}{]*(true|false|null|none|n\\s*/\\s*a"
+  + "|undefined|error)[^\\p{L}\\p{N}}]*$", "iu");
+
+/** Whether a seat said something: not marks or markup alone, not a bare
+ * object, not a lone value. The one check of whether an answer is an
+ * answer; what the words mean is judged by the one who must act. */
+export function marketingSpoken(value: string): boolean {
+  const w = value.replace(INVISIBLE, "").replace(MARKUP, " ").trim();
+  return bare(w) !== "" && !/^\{[\s\S]*\}$/.test(w) && !VALUE.test(w);
+}

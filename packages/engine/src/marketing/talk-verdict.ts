@@ -5,7 +5,7 @@
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
 import {
-  MARKETING_RUNAWAY_CHARS, marketingEmptyWords, type MarketingTalkChannel,
+  MARKETING_RUNAWAY_CHARS, marketingSpoken, type MarketingTalkChannel,
 } from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
@@ -124,7 +124,7 @@ export function marketingSaid(s: string, who = "a seat"): string {
   return t;
 }
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && !marketingEmptyWords(s);
+  s !== undefined && marketingSpoken(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
