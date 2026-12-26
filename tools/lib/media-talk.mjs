@@ -7,7 +7,7 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { handInWhy } from './hand-in.mjs';
+import { byCommand, handInWhy } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
@@ -15,7 +15,8 @@ import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
-import { fileSaid, onFile } from './work-print.mjs';
+import { changedSays, changedSince, fileSaid, heldOnFile, onFile, rulable }
+  from './work-print.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { ruledText } from './talk-state.mjs';
 import { rowGone } from './held-file.mjs';
@@ -74,7 +75,7 @@ function holdFor(a, talk, unlifted) {
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
   const rows = order.approvals ?? [];
   const why = unlifted ? `${talk.id} is held: ${unlifted}`
-    : onFile(talk) ? `${talk.id} is held: ${fileSaid(talk)}`
+    : onFile(talk) ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand()}`
       : handInWhy(talk, a.maker);
   const row = heldRow({ order: a.job, matter: talk.id, seat: a.maker,
     at: new Date().toISOString(), why, clock: !unlifted });
@@ -128,6 +129,32 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
   return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
+
+/** Before anything is asked or paid: where a ruled piece still waits and
+ * the files handed in are no new take, why; else ''. A file that is empty,
+ * cut or gone holds the talk, and its row names it. */
+export function noNewTake(a) {
+  const marks = path.join(path.dirname(path.resolve(a.out)),
+    `${a.job}-${a.step}`);
+  const { talks, save } = talksAt(`${marks}.talks.json`);
+  const talk = latestTalk(talks, `${a.job}/${a.step}/media-review`);
+  // a ruling still being confirmed is the talk's to finish
+  if (!talk?.prints || talk.state !== 'confirmed' || !owed(talk)) return '';
+  const changed = changedSince(talk.prints);
+  if (changed && !rulable(changed)) {
+    const at = new Date().toISOString();
+    Object.assign(talk, heldOnFile(talk, changedSays(changed), at).talk);
+    save();
+    holdFor(a, talk);
+    return fileSaid(talk);
+  }
+  const mark = `${marks}.ruled-take-${fileOf(talk.id)}`;
+  const seen = fs.existsSync(mark) && fs.readFileSync(mark, 'utf8')
+    === takeOf(a.media);
+  if (changed && !seen) return '';
+  holdFor(a, talk);
+  return 'no new take was handed in: the ruled piece waits';
+}
 
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
