@@ -1,5 +1,6 @@
 // The walked site step: the one module a built page needs is written,
 // reviewed and filed. Only the browser check of the page is a stand-in.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loopConfig } from '../lib/gen-loop-config.mjs';

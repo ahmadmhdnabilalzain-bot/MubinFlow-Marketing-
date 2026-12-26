@@ -1,5 +1,6 @@
 // The walked social step: the order's writer writes its posts through the
 // five-step loop, as the social agents do.
+import 'tsx';
 import path from 'node:path';
 import { claudeAsk } from '../lib/claude-ask.mjs';
 import { loopConfig } from '../lib/gen-loop-config.mjs';

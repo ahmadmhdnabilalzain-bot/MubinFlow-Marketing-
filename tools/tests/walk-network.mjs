@@ -1,6 +1,7 @@
 // The picture service of a walked command: its queue, job by job, with no
 // network. A submit is a paid call: one line in the log. A job's number
 // comes from what was asked, so a fetch by number finds its picture.
+import 'tsx';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { PNG } from '../lib/preview-testkit.mjs';

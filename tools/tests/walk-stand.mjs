@@ -2,6 +2,7 @@
 // The stand-in model command of a walked command: one line a call in
 // WALK_LOG, and an answer shaped for the seat that was asked. WALK_FIX
 // holds what only the command knows (the writer's answer, the lines).
+import 'tsx';
 import fs from 'node:fs';
 import { ruleAnswer } from '../lib/rule-read-standin.mjs';
 

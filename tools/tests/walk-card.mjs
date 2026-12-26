@@ -1,5 +1,6 @@
 // The walked card preview: the writer, the picture and the reader of one
 // card, one remake after a refused first reading.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from '../lib/claude-ask.mjs';
