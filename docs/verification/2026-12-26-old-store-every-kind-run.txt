@@ -1,0 +1,13 @@
+Old store, every kind, run 2026-12-26. The code of commit aa772a2778
+(before services, seats and platforms left) wrote one record of each kind
+into a real file store: 99 written, 2 refused by that code itself
+(card-preview, concept-cards). No model was called.
+
+Head before this change: OPEN FAILED, website-concept (who signs it has
+changed). website-design and website-motion also stopped it (who checks).
+
+With this change the store opens. 72 are read. 27 are not read and are
+untouched on disk: kinds no longer sold, and old documents of kinds we
+still sell that mix removed work into them (agency-recommendation,
+community-rules, cro-audit, disclosure-record, optimisation-plan,
+project-plan, qa-report, task-log, win-plan).

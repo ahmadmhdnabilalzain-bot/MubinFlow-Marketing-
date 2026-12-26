@@ -78,6 +78,15 @@ export function marketingHoldsRemoved(record: unknown): boolean {
     || JSON.stringify(seated(record)) !== JSON.stringify(record);
 }
 
+/** The fields that name who signed or checked a document. */
+const SIGNERS = [/^envelope\.signOff\.by$/, /^body\.checks\.\d+\.by$/];
+
+/** Whether all a record fails today is who signed or checked it: the
+ * rule on that has changed since the write was made. */
+export const marketingOnlySignerMoved = (issues:
+  readonly { path: PropertyKey[] }[]): boolean => issues.every((i) =>
+  SIGNERS.some((s) => s.test(i.path.join("."))));
+
 /** How a stored record is read today: as `record`, or not at all. */
 export type MarketingRetiredRead =
   { record: unknown } | { hidden: true };
