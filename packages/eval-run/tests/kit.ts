@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import type {
   ModelSession, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
+import { runEval } from "../src/run";
 import { indexFiles } from "../../../tools/lib/knowledge-index.mjs";
 
 export const REAL = path.resolve(path.dirname(fileURLToPath(
@@ -137,4 +138,11 @@ export function judge(rule: (answer: string) => number,
       score: rule(a), ground: g })) });
     return { costMicros: cost };
   });
+}
+
+/** The first run of a file loads and hashes the knowledge pool, seconds
+ * of work: it is done here, once, before any test is timed. */
+export async function warm(root: string): Promise<void> {
+  await runEval({ root, pack: "copywriter", only: ["1"],
+    agentSession: says("warm"), judgeSession: says("warm") });
 }
