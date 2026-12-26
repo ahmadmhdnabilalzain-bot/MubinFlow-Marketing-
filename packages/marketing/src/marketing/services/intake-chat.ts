@@ -160,10 +160,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
      * it now is. `shown` is the print of the list the client's page
-     * showed: an answer to an older list confirms nothing. The turn
+     * showed: an answer to an older list confirms nothing, and a caller
+     * that shows no list says so. The turn
      * keeps the exact words and the time. */
     async confirm(client: string, typed: string, click = false,
-      shown?: string) {
+      shown?: MarketingShownList) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -182,7 +183,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
-      if (shown !== undefined && shown !== st.deliverables.sha256) {
+      if (shown !== MARKETING_NO_LIST_SHOWN
+        && shown !== st.deliverables.sha256) {
         return marketingRefuse("list-changed", MARKETING_LIST_CHANGED);
       }
       if (!click && !marketingIsConfirmWord(set, typed)) {
@@ -201,7 +203,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
-    approve(client: string, shown?: string) {
+    approve(client: string, shown?: MarketingShownList) {
       return this.confirm(client, "", true, shown);
     },
     /** The client changes the list after confirming: the chat opens
@@ -257,6 +259,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     },
   };
 }
+
+/** What the caller's page showed: the list's print, or that it shows
+ * none. Left out, the list is asked again. */
+export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
+export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
 
 /** A film is far larger than a logo (4wj): it is kept as one. */
 const FILM = /^(mp4|mov|m4v|webm)$/;

@@ -6,6 +6,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import { startServiceOrder } from "./service-hooks";
+import type { MarketingShownList } from "@payroll/marketing/marketing";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
 import {
@@ -25,9 +26,10 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
-  | ({ kind: "confirm"; text: string; shown?: string | undefined } & Of)
+  | ({ kind: "confirm"; text: string;
+    shown?: MarketingShownList | undefined } & Of)
   /** `shown`: the print of the list the client's page showed. */
-  | ({ kind: "approve"; shown?: string | undefined } & Of)
+  | ({ kind: "approve"; shown?: MarketingShownList | undefined } & Of)
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);

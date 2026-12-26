@@ -11,7 +11,7 @@ import { marketingOk } from "../ports";
 import {
   marketingFilePicture,
 } from "./toolhost-material";
-import { marketingPermission, NO_YES } from "./toolhost-consent";
+import { marketingPictureDoor } from "./toolhost-picture-door";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -43,18 +43,18 @@ async function withDir<T>(f: (dir: string) => Promise<T>): Promise<T> {
 
 type Road = { file: string; name: string; shows: string; source: string;
   from: "video" | "upload";
-  clientSaid: MarketingOrderPicturesInput["clientSaid"];
+  consent: string | undefined;
   product: string | undefined;
   names: MarketingOrderPicturesInput["names"] };
 
 /** Checks, covers with a yes, and files. */
 async function fileIt(env: MarketingToolEnv, r: Road, dir: string):
   Promise<MarketingToolAnswer> {
-  // the file itself is the material: a recording's still names it too
-  const may = await marketingPermission(env,
-    { material: r.source.split("#")[0]!, use: "upload" }, r.clientSaid,
-    "sent this file to us themselves");
-  if (!may.ok) return refused(may.why);
+  const door = await marketingPictureDoor(env, {
+    bytes: new Uint8Array(readFileSync(r.file)), extension: "png",
+    name: r.name, id: r.consent, rule: { needsYes: !!r.names?.length,
+      standing: "sent this file to us themselves" } });
+  if (!door.ok) return refused(door.why);
   const v = await tools();
   let m = v.measurePicture(r.file);
   if (m.spread < 4) return refused("the picture is blank");
@@ -64,7 +64,6 @@ async function fileIt(env: MarketingToolEnv, r: Road, dir: string):
   }
   let file = r.file;
   if (r.names?.length) {
-    if (!may.yes) return refused(NO_YES);
     // the boxes are in the pixels of the shrunk picture that was shown
     const k = Math.max(1, Math.max(m.width, m.height) / SHOWN_LONG_EDGE);
     file = v.coverBoxes(r.file, join(dir, "covered.png"), r.names.map((b) =>
@@ -74,7 +73,8 @@ async function fileIt(env: MarketingToolEnv, r: Road, dir: string):
   }
   return marketingFilePicture(env, { product: r.product, file,
     name: r.name, shows: r.shows,
-    source: r.source, from: r.from, permission: may.line, width: m.width,
+    source: r.source, from: r.from, permission: door.line,
+    print: door.print, consent: door.consent, width: m.width,
     height: m.height, covered: r.names?.length ? ["names or figures"]
       : [] });
 }
@@ -94,7 +94,7 @@ export async function marketingUpload(env: MarketingToolEnv,
   return withDir(async (dir) => {
     const file = await onDisk(env, ref, dir);
     return file ? fileIt(env, { file, name: i.name!, shows: i.shows!,
-      source: ref, from: "upload", clientSaid: i.clientSaid,
+      source: ref, from: "upload", consent: i.consent,
       product: i.product,
       names: i.names }, dir) : refused("that picture cannot be read");
   });
@@ -120,7 +120,7 @@ export async function marketingStills(env: MarketingToolEnv,
       if (!i.name || !i.shows) return await stillShown(env, still);
       return await fileIt(env, { file: still, name: i.name, shows: i.shows,
         source: `${ref}#t=${c.seconds}`, from: "video",
-        clientSaid: i.clientSaid, names: i.names, product: i.product },
+        consent: i.consent, names: i.names, product: i.product },
       dir);
     } catch (e) {
       if (e instanceof v.StillsError) return refused(e.message);

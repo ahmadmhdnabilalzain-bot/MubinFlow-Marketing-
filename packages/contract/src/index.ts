@@ -154,6 +154,7 @@ export * from "./marketing-intake-chat";
 export * from "./marketing-intake-files";
 export * from "./marketing-intake-lines";
 export * from "./marketing-intake-needs";
+export * from "./marketing-consent";
 export * from "./marketing-intake-stages";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";

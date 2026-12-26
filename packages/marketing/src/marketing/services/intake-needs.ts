@@ -3,66 +3,55 @@
 // an open must-have, a "met" that no file stands behind, a capture the
 // client never allowed, a way round that says nothing.
 import {
-  MarketingClientWord, MarketingMaterial, MarketingNeed,
-  type MarketingIntakeChatState,
+  MarketingMaterial, MarketingNeed, type MarketingIntakeChatState,
 } from "@payroll/contract";
-import { marketingClientRead } from "./client-word";
+import type { MarketingClaimsChecked } from "./intake-material-door";
 import { marketingChatAddress } from "./intake-chat-fields";
 
 export type MarketingMaterialClaim = {
   need: string; name: string; address?: string | undefined;
-  clientSaid?: unknown;
+  /** The id of our question about this very thing. */
+  consent?: string | undefined;
 };
-
-/** The client's own yes to capturing the page, from its latest message:
- * the words, or why there is none. A no takes out what was captured. */
-function allowed(st: MarketingIntakeChatState, claim: unknown):
-  { words: string } | { why: string; no: boolean } {
-  const w = MarketingClientWord.safeParse(claim);
-  const why = (x: string, no = false) => ({ why: x, no });
-  if (!w.success) {
-    return why("give `clientSaid`: `answer`, `words` (the client's whole "
-      + "message) and `question` (yours that it answers)");
-  }
-  const r = marketingClientRead(st.turns, w.data);
-  if (!r.ok) return why(r.why);
-  if (!r.latest) return why("the client has written since");
-  return r.answer === "yes" ? { words: w.data.words }
-    : why(`the client's answer is ${r.answer}`, r.answer === "no");
-}
 
 /** The contract's ceiling of a capture's permission. */
 const PERMISSION_HELD = 400;
 
-/** The upload a claim names, checked, as material; or why not. */
+type Gone = { why: string; no: { ref: string; address?: string } };
+
+/** The upload a claim names, checked, as material; or why not. `may` is
+ * the door's verdict on it: without one nothing is taken. */
 function materialOf(st: MarketingIntakeChatState,
-  c: MarketingMaterialClaim, at: string):
-  MarketingMaterial | string | { why: string; no: string } {
+  c: MarketingMaterialClaim, at: string, may: MarketingClaimsChecked):
+  MarketingMaterial | string | Gone {
   const up = st.uploads.find((u) => u.name === c.name);
   if (!up) return `material "${c.name}": no such file was handed over`;
   if (!up.look) return `material "${c.name}": nobody has looked at it`;
   const bad = [...(up.look.own ? [] : ["it is not the client's own"]),
     ...(up.look.sharp ? [] : ["it is not sharp or large enough"]),
     ...(up.look.privateData ? ["it shows private data: ask for a clean "
-      + "one"] : [])];
-  if (bad.length > 0) return `material "${c.name}": ${bad.join(", ")}`;
+      + "copy"] : [])];
+  if (bad.length) return `material "${c.name}": ${bad.join("; ")}`;
+  const address = c.address === undefined ? undefined
+    : marketingChatAddress(c.address);
+  if (c.address !== undefined && !address) {
+    return `material "${c.name}": not a web address`;
+  }
+  const v = may.get(c);
+  const why = (x: string) => `material "${c.name}": ${x}`;
+  if (!v) return why("it has not been checked");
+  if (!v.ok) {
+    return v.no ? { why: why(v.why), no: { ref: up.ref,
+      ...(address ? { address } : {}) } } : why(v.why);
+  }
   const base = { need: c.need, name: up.name, ref: up.ref, at };
-  if (c.address === undefined) {
+  if (!address) {
     return MarketingMaterial.parse({ ...base, source: "client-upload" });
   }
-  const address = marketingChatAddress(c.address);
-  if (!address) return `material "${c.name}": not a web address`;
-  const may = allowed(st, c.clientSaid);
-  if ("why" in may) {
-    const why = `material "${c.name}": a page is captured only with the `
-      + `client's yes in the chat (${may.why})`;
-    return may.no ? { why, no: address } : why;
-  }
-  if (may.words.length > PERMISSION_HELD) {
-    return `material "${c.name}": ask for a short yes`;
-  }
+  const words = v.words ?? "";
+  if (words.length > PERMISSION_HELD) return why("ask for a short yes");
   return MarketingMaterial.parse({ ...base, source: "public-capture",
-    address, permission: may.words });
+    address, permission: words });
 }
 
 /** Why one need cannot stand as written. */
@@ -84,15 +73,16 @@ function needFaults(n: MarketingNeed,
 /** The needs and materials of a turn, taken together. */
 export function marketingNeedsTaken(st: MarketingIntakeChatState,
   t: { needs?: unknown; materials?: MarketingMaterialClaim[] | undefined },
-  at: string) {
+  at: string, may: MarketingClaimsChecked = new Map()) {
   const problems: string[] = [];
   let materials = [...(st.materials ?? [])];
   for (const c of t.materials ?? []) {
-    const m = materialOf(st, c, at);
+    const m = materialOf(st, c, at, may);
     if (typeof m === "string") { problems.push(m); continue; }
     if ("why" in m) {
-      // a no is no refusal of the turn: the capture goes, the need waits
-      materials = materials.filter((x) => x.address !== m.no);
+      // a no is no refusal of the turn: the material goes, the need waits
+      materials = materials.filter((x) => x.ref !== m.no.ref
+        && (m.no.address === undefined || x.address !== m.no.address));
       continue;
     }
     if (!materials.some((x) => x.need === m.need && x.ref === m.ref)) {

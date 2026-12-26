@@ -1,7 +1,7 @@
 // The one road by which a picture becomes the order's material: from a
 // walk, a store page, a recording or an upload. It records source, date,
-// permission and what it shows. A yes to it is judged in
-// `toolhost-consent.ts`.
+// permission and what it shows. Whether it may be is decided at the door
+// (`toolhost-picture-door.ts`).
 import { readFileSync } from "node:fs";
 import { marketingFileLimit, marketingOk } from "../ports";
 import {
@@ -25,6 +25,8 @@ export type MarketingPictureIn = {
   from: "walk" | "store" | "video" | "upload"; permission: string;
   width: number; height: number; covered: string[];
   product: string | undefined;
+  /** The print of the bytes the door judged, and the yes it rested on. */
+  print: string; consent?: string | undefined;
 };
 
 /** Keeps the picture as the client's file and records it by name. */
@@ -42,7 +44,8 @@ export async function marketingFilePicture(env: MarketingToolEnv,
   const record = { client: env.run.client, name: p.name, ref: put.ref,
     from: p.from, source: p.source, date: now.instant,
     permission: p.permission, shows: p.shows, width: p.width,
-    height: p.height, covered: p.covered, product: p.product ?? null };
+    height: p.height, covered: p.covered, product: p.product ?? null,
+    print: p.print, ...(p.consent ? { consent: p.consent } : {}) };
   // the same name again is a re-take: it replaces the earlier picture
   const old = await env.ports.store.get(env.run.client, "web-material",
     p.name);

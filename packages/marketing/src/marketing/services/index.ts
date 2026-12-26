@@ -242,3 +242,7 @@ export * from "./library";
 export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
+export * from "./consent-record";
+export * from "./consent-door";
+export * from "./consent-material";
+export * from "./consent-look";

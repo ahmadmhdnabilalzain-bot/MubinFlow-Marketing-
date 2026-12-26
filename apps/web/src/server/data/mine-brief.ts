@@ -7,7 +7,8 @@ import { no, seatFor, yes, type Result } from "./common";
 
 export type BriefView = { state: "none" | "drafting" | "ready"
   | "approved"; make: string[]; pages: string[]; languages: string[];
-  vision: string; approvedAt: string | null };
+  /** `list`: the print of the list shown, sent back with a yes. */
+  list: string; vision: string; approvedAt: string | null };
 
 const OWN = ["client-owner", "client-member"] as const;
 const LIST = /[\n,;،•·]+/;
@@ -15,7 +16,7 @@ const words = (v: string | undefined) => (v ?? "").split(LIST)
   .map((x) => x.trim()).filter(Boolean).slice(0, 30);
 
 type Chat = { status: string; ready: boolean; confirmedAt?: string;
-  deliverables?: { list: string[] };
+  deliverables?: { list: string[]; sha256: string };
   floor: Record<string, { value: string }>;
   brief: Record<string, string> };
 
@@ -34,6 +35,7 @@ export function readBrief(c: Chat): BriefView {
   const state = approved ? "approved" as const
     : c.ready ? "ready" as const : "drafting" as const;
   return { state, make: c.deliverables?.list ?? [],
+    list: c.deliverables?.sha256 ?? "",
     pages: words(f("pages")), languages: words(f("language")),
     vision: visionOf(c), approvedAt: c.confirmedAt ?? null };
 }

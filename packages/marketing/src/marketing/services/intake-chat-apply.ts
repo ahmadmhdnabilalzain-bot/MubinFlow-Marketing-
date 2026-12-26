@@ -11,7 +11,7 @@ import {
   MARKETING_INTAKE_FIELDS, MarketingBrandSource, marketingLogoSignProblems,
   MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
-  type MarketingClientWord,
+  type MarketingClientWord, type MarketingAskKind,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -34,6 +34,7 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
+import type { MarketingClaimsChecked } from "./intake-material-door";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
 const HEADING_HELD = 60;
@@ -82,6 +83,9 @@ export type MarketingIntakeAgentTurn = {
   needs?: unknown;
   /** Files that passed the look, each against the need it meets. */
   materials?: MarketingMaterialClaim[] | undefined;
+  /** What this message asks the client's consent for, if anything: a
+   * page by its address, a picture by its file name, the list. */
+  asks?: { kind: MarketingAskKind; of: string } | undefined;
   /** The agent saw a password or other secret in the client's words. */
   secretSeen?: boolean | undefined;
   /** The agent holds that the brief is enough to be reviewed. */
@@ -186,7 +190,8 @@ function brandOf(st: MarketingIntakeChatState,
  * words are not added to the transcript here. `site` is set when the
  * client gave an address the survey has not read. */
 export function marketingChatApply(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, at: string):
+  t: MarketingIntakeAgentTurn, at: string,
+  may: MarketingClaimsChecked = new Map()):
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
 | { ok: false; problems: string[] } {
@@ -199,7 +204,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const pos = marketingPositioningTaken({ ...st, floor: f.floor },
     t.positioning);
   const written = pos.value ?? st.positioning;
-  const needs = marketingNeedsTaken(st, t, at);
+  const needs = marketingNeedsTaken(st, t, at, may);
   const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...marketingSectorListShown(t.say),

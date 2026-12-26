@@ -48,19 +48,18 @@ export const needsProps = {
         "agent", "cannot"] }, status: { enum: ["open", "met"] }, by: str,
       around: str, file: bool } } },
   materials: { type: "array", description: "Files that passed the look, "
-    + "each against its need. For a page you captured give `address` and "
-    + "`clientSaid`: the client's answer to your question about that "
-    + "very page.", items: { type: "object",
+    + "each against its need. For a page you captured give `address`; it "
+    + "is taken only on the client's own plain yes to your question "
+    + "about that very page (`asks`).", items: { type: "object",
     required: ["need", "name"], properties: { need: str, name: str,
-      address: str, clientSaid: { type: "object",
-        required: ["answer", "words", "question"], properties: {
-          answer: { enum: ["yes", "no", "unclear"], description: "yes "
-            + "only when the client plainly agreed to this page; no when "
-            + "it refused; unclear for anything else" },
-          words: { type: "string", description: "The client's whole "
-            + "latest message, as typed." },
-          question: { type: "string", description: "The words of your "
-            + "message that it answers." } } } } } },
+      address: str, consent: { type: "string", description: "The id of "
+        + "your question about it." } } } },
+  asks: { type: "object", description: "Set when this message asks the "
+    + "client to allow using one thing: one question about one thing in "
+    + "one message, plainly, answerable with yes or no. `of` is the "
+    + "page's address, the file's name, or the list.", required: ["kind",
+    "of"], properties: { kind: { enum: ["page", "picture", "list"] },
+    of: str } },
   secretSeen: { type: "boolean", description: "True when the client's "
     + "last words held a password or other secret." },
 };

@@ -1,0 +1,63 @@
+// The door reads our look at the very bytes: private data, a real face
+// or a child is refused, whatever the client said. No look, or one that
+// cannot say, means looked at first and held until then.
+import type { MarketingPictureLook, MarketingUploadLook }
+  from "@payroll/contract";
+import { marketingHeldAlarm } from "./talks-held";
+import { marketingPrint } from "./consent-record";
+import type { MarketingIntakeLooker } from "./intake-chat-types";
+import type { MarketingStore } from "../ports";
+
+export type MarketingLookAt = { client: string; bytes: Uint8Array;
+  extension: string; name: string; at: string;
+  /** A look already made of these bytes (an upload of the chat). */
+  seen?: MarketingUploadLook | undefined;
+  looker?: MarketingIntakeLooker | undefined };
+export type MarketingLooked =
+  { ok: true; print: string } | { ok: false; print: string; why: string };
+
+type Said = Pick<MarketingUploadLook, "privateData" | "face" | "child">;
+type Full = { privateData: boolean; face: boolean; child: boolean };
+const full = (s: Said | undefined): Full | undefined =>
+  s?.face === undefined || s.child === undefined ? undefined
+    : { privateData: s.privateData, face: s.face, child: s.child };
+
+/** The look on file, or one made and filed now. */
+async function lookOf(store: MarketingStore, i: MarketingLookAt,
+  print: string): Promise<MarketingPictureLook | undefined> {
+  const had = await store.get(i.client, "picture-look", print);
+  if (had.ok) return had.record;
+  const said = full(i.seen) ?? full(await i.looker?.({ bytes: i.bytes,
+    extension: i.extension, name: i.name, needs: [] })
+    .catch(() => undefined));
+  if (!said) return undefined;
+  const record = { client: i.client, print, at: i.at,
+    privateData: said.privateData, face: said.face, child: said.child };
+  const w = await store.create(i.client, "picture-look", record);
+  return w.ok || w.code === "exists" ? record : undefined;
+}
+
+/** A refusal is one row to the account manager for these bytes. */
+async function told(store: MarketingStore, i: MarketingLookAt,
+  print: string, why: string) {
+  const subject = `picture ${print.slice(0, 24)}`;
+  await marketingHeldAlarm(store, i.client, subject, subject,
+    `${i.name}: ${why}`.slice(0, 300), i.at);
+}
+
+export async function marketingLookGate(store: MarketingStore,
+  i: MarketingLookAt): Promise<MarketingLooked> {
+  const print = marketingPrint(i.bytes);
+  const look = await lookOf(store, i, print);
+  if (!look) {
+    return { ok: false, print, why: "it is held until we have looked "
+      + "at it" };
+  }
+  const why = [...(look.privateData ? ["private data"] : []),
+    ...(look.face ? ["a real face"] : []),
+    ...(look.child ? ["a child"] : [])].join(", ");
+  if (!why) return { ok: true, print };
+  await told(store, i, print, `our look found ${why}`);
+  return { ok: false, print, why: `it may not be used: our look found ${
+    why}` };
+}

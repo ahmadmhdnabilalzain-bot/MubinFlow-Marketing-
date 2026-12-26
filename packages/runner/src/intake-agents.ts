@@ -95,8 +95,10 @@ const Turn = z.object({
   positioning: z.unknown().optional(),
   needs: z.unknown().optional(),
   materials: z.array(z.object({ need: z.string(), name: z.string(),
-    address: z.string().optional(), clientSaid: z.unknown().optional() }))
+    address: z.string().optional(), consent: z.string().optional() }))
     .optional(),
+  asks: z.object({ kind: z.enum(["page", "picture", "list"]),
+    of: z.string() }).optional(),
   secretSeen: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),

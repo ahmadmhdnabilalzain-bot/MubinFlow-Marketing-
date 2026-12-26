@@ -43,6 +43,9 @@ import { marketingChatBrowser, marketingClaimFault }
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
+import { marketingConsentSettle } from "./consent-record";
+import { marketingClaimsChecked } from "./intake-material-door";
+import { marketingAsked } from "./intake-chat-asked";
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
 } from "./intake-scrub";
@@ -98,7 +101,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const why = base && marketingAnswerLost(base, st)
       ? await d.beforeChange?.() : undefined;
     if (why) return marketingRefuse("payment-page-open", why);
-    return d.ports.store.transaction(st.client, async (tx) => {
+    const kept = await d.ports.store.transaction(st.client, async (tx) => {
       const key = marketingChatKey(st.client, st.service);
       const now = await tx.get(st.client, "intake-chat", key);
       const same = now.ok
@@ -108,6 +111,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
+    // what the client just wrote counts at once, a no above all
+    if (kept.ok) await marketingConsentSettle(d.ports.store, st.client);
+    return kept;
   };
   const failed = (w: { code: string; message: string }) => marketingRefuse(
     w.code === "changed" || w.code === "payment-page-open" ? w.code
@@ -199,7 +205,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The turn applied to the record, the social topics, the survey. */
   async function taken(r: Run, t: Turn, at: string):
     Promise<Go | "review"> {
-    const a = marketingChatApply(r.cur, t, at);
+    const a = marketingChatApply(r.cur, t, at,
+      await marketingClaimsChecked(d, r.cur, t.materials ?? [], at));
     if (!a.ok) { r.notice = a.problems.join("; ");
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
@@ -271,7 +278,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const product = await marketingProfileKeep(d.profile, next, r.was);
     await marketingProfileRemember(d.profile, next,
       t.remember?.map((x) => marketingScrubbed(x).words));
-    return keep(product ? { ...next, product } : next, base);
+    const kept2 = await keep(product ? { ...next, product } : next, base);
+    if (kept2.ok) await marketingAsked(d, next, t.asks, told2, at);
+    return kept2;
   }
 
   const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
