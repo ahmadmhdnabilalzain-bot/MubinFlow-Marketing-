@@ -80,6 +80,7 @@
   "tools/lib/interaction-ruling.mjs",
   "tools/lib/ledger-digest.mjs",
   "tools/lib/made-talk.mjs",
+  "tools/lib/make-count.mjs",
   "tools/lib/make-talk.mjs",
   "tools/lib/people-shoot.mjs",
   "tools/lib/people-store.mjs",
