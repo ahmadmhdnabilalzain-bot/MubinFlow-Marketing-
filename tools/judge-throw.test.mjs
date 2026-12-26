@@ -43,9 +43,9 @@ async function held(name, step) {
   const rows = openRows(file, 'J-1');
   assert.deepEqual(rows.map((r) => r.clock), [true], name);
   // what the Account Manager reads: which piece, what failed, what to do
-  assert.match(rows[0].why, /website-concept of job J-1 is held/, name);
-  assert.match(rows[0].why, /answer could not be used/, name);
-  assert.match(rows[0].why, /[Rr]elease it to ask the judge again/, name);
+  assert.match(rows[0].why, new RegExp('^The step website-concept of job J-1'
+    + " is held: the judge's answer could not be used and nothing passed\\. "
+    + 'Release it and the judge is asked again \\(.*\\)\\.$', 's'), name);
 }
 
 for (const [name, fn, rest] of READERS) {

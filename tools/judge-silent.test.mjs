@@ -108,7 +108,7 @@ test('the helper counts over runs and holds with no verdict', async () => {
     read: () => ({ kind: 'unreadable', why: 'nothing' }) });
   await assert.rejects(run, (e) => e.held.clock === true
     && /answer could not be used/.test(e.held.why)
-    && /[Rr]elease it to ask/.test(e.held.why));
+    && /[Rr]elease it and the judge is asked/.test(e.held.why));
   assert.equal(rows(dir)[0].matter, 'J-1/x');
 });
 

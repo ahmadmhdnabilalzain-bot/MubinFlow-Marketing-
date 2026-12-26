@@ -87,7 +87,8 @@ const HOW = ['After your answer, even where you are told to answer with '
   + 'JSON or the text alone, add a block (taken off before the answer is '
   + 'read), one line for every point number, saying how this work meets '
   + 'it (or where it does not apply to this task). One line for each '
-  + 'point, no heading, nothing after the last point:', '<bar>',
+  + 'point, only the ids listed, no heading, nothing after the last point:',
+'<bar>',
 'any-1: how', '...', '</bar>'];
 const JUDGE_HOW = ['After your answer, even where you are told to answer '
   + 'with JSON alone, add a block (taken off before the answer is read), '
@@ -95,7 +96,7 @@ const JUDGE_HOW = ['After your answer, even where you are told to answer '
   + 'maker saying it met a point is a claim; only your own look counts. '
   + 'On a no, name the aspect it is about, one of concept, pictures, '
   + 'motion, design, build, words, sound, arabic. One line for each point, '
-  + 'no heading, nothing after the last point:', '<bar>',
+  + 'only the ids listed, no heading, nothing after the last point:', '<bar>',
 'any-1: yes - what you saw', 'any-2: no (motion) - what you saw', '...',
 '</bar>'];
 
@@ -138,53 +139,45 @@ const HEADINGS = ['points', 'bar', 'the bar'];
 const heading = (l) => HEADINGS.includes(l.trim().toLowerCase()
   .replace(/\s*:$/, ''));
 
-/** A block's points, or null where it is not the door's: point lines one
- * after another (empty lines aside), an indented line being the rest of the
- * point before it, under one of HEADINGS at most, one id at least asked for
- * (of `ids`, where the caller knows them). Any other line, and it is not. */
+/** A block's points, or null where it is not the door's: one line a
+ * point, each under an id that was asked for (of `ids`, where the caller
+ * knows them), under one of HEADINGS at most. Any other line, and it is
+ * not: nothing a seat said is taken off with the block. */
 function points(block, ids) {
   const all = block.split('\n').filter((l) => l.trim());
   const got = [];
   for (const [n, line] of all.entries()) {
-    const [, id, words] = POINT.exec(line) ?? [];
-    if (id) got.push({ id, words: words.trim() });
-    else if (got.length && /^[ \t]/.test(line)) {
-      got.at(-1).words += ` ${line.trim()}`;
-    } else if (n > 0 || !heading(line)) return null;
+    const [, id, words] = /^\s/.test(line) && got.length ? []
+      : POINT.exec(line) ?? [];
+    if (id && (!ids || ids.includes(id))) got.push([id, words.trim()]);
+    else if (n > 0 || !heading(line)) return null;
   }
-  const asked = (p) => !ids || ids.includes(p.id);
-  return got.some(asked) ? { said: got.filter(asked),
-    unknown: got.filter((p) => !asked(p)).map((p) => p.id) } : null;
+  return got.length ? got : null;
 }
 
-/** Takes the door's block off the answer: { id: how }, with the ids
- * nobody asked for in `unknown`. Anything that is not the door's stays
- * with the answer, for its reader to see. */
+/** Takes the door's block off the answer: { id: how }. Anything that is not
+ * the door's stays with the answer, for its reader to see. */
 export function takeBar(a, ids) {
   const at = textHolder(a);
   if (!at) return {};
   const said = [];
-  const unknown = [];
   at.text = at.text.replace(TAG, (all, block) => {
     const got = points(block, ids);
     if (!got) return all;
-    said.push(...got.said);
-    unknown.push(...got.unknown);
+    said.push(...got);
     return '\n';
   }).trim();
-  const met = Object.fromEntries(said.filter((p) => p.words.length >= 8
-    && !UNJUDGED.test(p.words)).map((p) => [p.id, p.words]));
-  return unknown.length
-    ? Object.defineProperty(met, 'unknown', { value: unknown }) : met;
+  return Object.fromEntries(said.filter(([, words]) => words.length >= 8
+    && !UNJUDGED.test(words)));
 }
 
 /** An agent's session with the block taken off its messages and kept in
  * `said`: its run returns no text of its own. */
-export function barless(session, said) {
+export function barless(session, said, ids) {
   return { run: (r) => session.run({ ...r, emit: (e) => {
     if (e.kind !== 'message') return r.emit(e);
     const at = { text: e.text };
-    const got = takeBar(at);
+    const got = takeBar(at, ids);
     said.push(...Object.entries(got).map(([k, v]) => `${k}: ${v}`));
     return at.text === '' ? undefined : r.emit({ ...e, text: at.text });
   } }) };
@@ -205,20 +198,18 @@ export function judged(said) {
       aspect: m[2]?.toLowerCase(), saw: m[3].trim() }]));
 }
 
-function file(dir, step, row, said, unknown) {
+function file(dir, step, row, said) {
   if (!dir) return;
   const f = path.join(dir, 'sector-bar.jsonl');
   fs.mkdirSync(dir, { recursive: true });
   fs.appendFileSync(f, `${JSON.stringify({ at: new Date().toISOString(),
-    step, row: row.id, how: row.how, points: said,
-    ...(unknown && { unknown }) })}\n`);
+    step, row: row.id, how: row.how, points: said })}\n`);
 }
 
 function agentTake({ a, bar, c, dir, judging }) {
-  const got = takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` },
-    bar.points.map((p) => p.id));
-  const said = answered(got, judging);
-  file(dir, c.step, bar.row, said, got.unknown);
+  const said = answered(takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` },
+    bar.points.map((p) => p.id)), judging);
+  file(dir, c.step, bar.row, said);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) a.barAnswers = said;
   return { answer: a, met: { row: bar.row.id, how: bar.row.how,
@@ -259,20 +250,18 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
   }
   let got = a;
   const ids = bar.points.map((p) => p.id);
-  let raw = takeBar(got, ids);
-  let said = answered(raw, judging);
+  let said = answered(takeBar(got, ids), judging);
   if (unsaid(bar, said).length > 0) {
     const b = await again();
     const costs = [got.costUsd, b.costUsd];
     got = { ...b, costUsd: costs.every(Number.isFinite)
       ? costs[0] + costs[1] : null };
-    raw = takeBar(got, ids);
-    said = answered(raw, judging);
+    said = answered(takeBar(got, ids), judging);
   }
   const left = unsaid(bar, said);
   if (left.length > 0) throw new BarRefusal('the answer does not say '
     + `how it meets: ${left.join(', ')}`);
-  file(dir, c.step, bar.row, said, raw.unknown);
+  file(dir, c.step, bar.row, said);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) got.barAnswers = said;
   return { answer: got, met: { row: bar.row.id, how: bar.row.how,

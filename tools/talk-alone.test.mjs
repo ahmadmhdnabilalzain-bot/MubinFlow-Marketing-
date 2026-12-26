@@ -6,7 +6,8 @@ import { judged, objectOf, readFaultLists, readSaid }
   from './lib/strict-answer.mjs';
 import { haveOf, ruleOf } from './lib/talks.mjs';
 import { judgingObject } from './lib/judging-object.mjs';
-import { takeBar } from './lib/sector-bar-door.mjs';
+import { judged as judgedLines, takeBar }
+  from './lib/sector-bar-door.mjs';
 
 const RULING = '{"stands":true,"words":"your ruling"}';
 const HAVE = '{"confirmed":true,"words":"I have it."}';
@@ -91,21 +92,35 @@ const door = (block, ids = ['any-1', 'any-2']) => {
 const YES2 = 'any-1: yes - seen plainly\nany-2: yes - seen plainly';
 const BOTH = ['any-1', 'any-2'];
 
-test('the block: point lines, a known heading, indented rest', () => {
+test('the block: asked point lines, one each, a known heading', () => {
   for (const block of [YES2, YES2.replace('\n', '\n\n'),
     `Points:\n${YES2}`, `BAR\n${YES2}`, `The bar:\n${YES2}`,
-    `${YES2}\nold-9: yes - seen plainly`,
-    'any-1: yes - the price is shown\n  on the first screen\n'
-      + 'any-2: no - the button is cut',
-    'any-1: yes - السعر ظاهر في\n\tالشاشة الأولى\nany-2: yes - ظاهر هنا']) {
+    'any-1: yes - السعر ظاهر هنا\nany-2: yes - ظاهر هنا']) {
     const { said, left } = door(block);
     assert.equal(left, RULING, block);
     assert.deepEqual(Object.keys(said), BOTH, block);
   }
-  assert.match(door('any-1: yes - the price is shown\n  on the first screen')
-    .said['any-1'], /shown on the first/);
-  assert.deepEqual(door(`${YES2}\nold-9: yes - seen plainly`).said.unknown,
-    ['old-9']);
+});
+
+test('an unknown id or an indented line stays with the answer', () => {
+  for (const block of [`${YES2}\nzz-9: the line above only quotes the form`,
+    `${YES2}\nzz-9: yes - السطر أعلاه مجرد الشكل`,
+    `${YES2}\n  I could not see it.`, `${YES2}\n\tلم أر شيئا`,
+    'any-1: yes - the price is shown\n  on the first screen']) {
+    const { said, left } = door(block);
+    assert.match(left, /<bar>/, block);
+    assert.deepEqual(Object.keys(said), [], block);
+  }
+});
+
+test('without a leading yes, a point that saw nothing is not met', () => {
+  for (const words of ['could not see it', 'I did not look at it',
+    'the page did not load', 'لم أتمكن من رؤيتها']) {
+    const { said } = door(`any-1: ${words}\nany-2: yes - seen plainly`);
+    const met = judgedLines(said);
+    assert.equal(met['any-1']?.yes === true, false, words);
+    assert.equal(met['any-2'].yes, true);
+  }
 });
 
 const LINES = ['I could not see it.', 'I did not look.', 'Nothing loaded.',
@@ -131,7 +146,7 @@ test('a free line, a strange heading or a quoted form stays', () => {
 });
 
 test('a point that says it was not judged is unsaid, rest and all', () => {
-  for (const words of ['I judged nothing', 'yes - seen\n  I judged nothing',
+  for (const words of ['I judged nothing', 'yes - seen, I judged nothing',
     'not judged, the picture did not load', 'لم أحكم على شيء',
     'لم أتمكن من رؤية الصورة']) {
     const { said } = door(`any-1: ${words}\nany-2: yes - seen plainly`);

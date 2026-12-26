@@ -48,6 +48,27 @@ test('an asking whose process died counts as ended unread', async () => {
   assert.equal(asked.length, 1);
 });
 
+test('an outage is no asking: the good judge is asked afterwards',
+  async () => {
+    const dir = folder();
+    const down = async () => { throw new Error('overloaded'); };
+    for (let n = 0; n < 3; n += 1) {
+      const [got] = await side(down, dir, 1);
+      assert.match(got.reason.message, /overloaded/);
+    }
+    assert.equal(fs.existsSync(path.join(dir, 'people', 'held.json')), false);
+    const [got] = await side(slow('yes', []), dir, 1);
+    assert.equal(got.value.a, 'yes');
+  });
+
+test('the row says what to do, the error last', async () => {
+  const dir = folder();
+  await side(slow('no', []), dir, 1);
+  assert.match(json(dir, 'held.json')[0].why, new RegExp('^One of job J is '
+    + "held: the judge's answer could not be used and nothing passed\\. "
+    + 'Release it and the judge is asked again \\(.*\\)\\.$'));
+});
+
 const WRITER = fileURLToPath(new URL('./fixtures/unread-writer.mjs',
   import.meta.url));
 const folder = () => fs.mkdtempSync(path.join(os.tmpdir(), 'unread-'));

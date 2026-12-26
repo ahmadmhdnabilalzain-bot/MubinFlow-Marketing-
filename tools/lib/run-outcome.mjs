@@ -49,9 +49,9 @@ export async function withOutcome(file, run, job, step = 'a step') {
   if (fault && read.length && job) {
     thrown = tellHeld(path.dirname(path.resolve(file)),
       `${job}/unread-judge`,
-      `The step ${step} of job ${job} is held: a judge's `
-        + 'answer could not be used. Release it to ask the judge again. '
-        + `What was wrong: ${fault.message}`, job, 'quality-reviewer',
+      `The step ${step} of job ${job} is held: the judge's answer could not `
+        + 'be used and nothing passed. Release it and the judge is asked '
+        + `again (${fault.message})`, job, 'quality-reviewer',
       undefined, { clock: true });
     fault = undefined;
   }

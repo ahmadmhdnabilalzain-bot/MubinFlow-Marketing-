@@ -98,9 +98,11 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     } catch (e) {
       const unread = e instanceof Unreadable;
       if (unread) why = e.message;
+      // an outage is no asking: only an answer that could not be read
       ended(next.token, (t) => {
-        t.asks += 1;
-        if (unread) t.why = e.message;
+        if (unread) Object.assign(t, { asks: t.asks + 1, why: e.message });
+        // a waking that reached nobody is not used up
+        else if (t.told) t.wakes -= 1;
       });
       if (!unread) throw e;
       continue;
@@ -119,9 +121,12 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     return got;
   }
-  const row = tellHeld(root, matter, `${matter} is held: the judge's answer `
-    + `could not be used (no readable answer from ${seat}). `
-    + `Release it to ask again. What was wrong: ${why}`, order, seat,
+  // for the Account Manager: which piece, what happened, what to do
+  const piece = matter.replace(`${order}/`, '').replace(/(^|\/)unread-/, '$1');
+  const row = tellHeld(root, matter, `${piece[0].toUpperCase()}${
+    piece.slice(1)} of job ${order} is held: the judge's answer could not be `
+    + 'used and nothing passed. Release it and the judge is asked again '
+    + `(no readable answer from ${seat}: ${why})`, order, seat,
     undefined, { clock: true });
   // marked told only once the row is there
   change((t) => Object.assign(t, { why, told: t.told ?? now,
