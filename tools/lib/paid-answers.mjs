@@ -8,11 +8,10 @@
 //   given     handed to that later run; suspect unless that run went on
 //   suspect   not to be read back: the next ask buys and writes over it
 // A run goes on when it makes a later door call after the answer returned,
-// or ends well or held. One ending in an error also marks suspect what its
-// unfinished pieces accepted. Two such ends in a row that bought nothing
-// mark suspect the answers with no reader that were handed back in them.
-// An answer bought to replace another is never marked suspect again, so
-// each is bought anew once at most.
+// or ends well or held. What was taken stays through an error. Two runs in
+// a row that end in one and buy nothing mark suspect the answers handed
+// back in them. An answer bought to replace another is never marked suspect
+// again, so each is bought anew once at most.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -24,12 +23,8 @@ import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
 import { jobDir, usageContext } from './usage.mjs';
 
 const own = new AsyncLocalStorage();
-const pieces = new AsyncLocalStorage();
-/** Pieces that are still running, by name. */
-const live = new Map();
-
 const fresh = () => ({ run: randomUUID(), seq: 0, taken: new Map(),
-  groups: new Map(), given: new Set(), back: new Set(), paid: false });
+  given: new Set(), back: new Set(), paid: false });
 let whole = null;
 
 const write = (file, record) => {
@@ -71,12 +66,9 @@ function wentOn(s) {
   }
 }
 
-/** A run that threw: what its unfinished pieces accepted is suspect, and
- * what it was handed back counts one more quiet throw. */
+/** A run that threw: what it was handed back counts one more quiet
+ * throw. */
 function threw(s) {
-  for (const group of s.groups.values()) {
-    for (const e of group) file_(e, 'suspect');
-  }
   for (const e of s.back) {
     if (e.done || e.renewed) continue;
     e.quiet = s.paid ? undefined : (e.quiet ?? 0) + 1;
@@ -90,18 +82,6 @@ function end(s, ok) {
   else threw(s);
   s.given.clear();
   s.back.clear();
-  s.groups.clear();
-}
-
-/** The group of `tag`; a new one first closes every finished piece. */
-function groupOf(s, tag) {
-  if (s.groups.has(tag)) return s.groups.get(tag);
-  for (const name of s.groups.keys()) {
-    if (!live.get(name)) s.groups.delete(name);
-  }
-  const group = new Set();
-  s.groups.set(tag, group);
-  return group;
 }
 
 function current() {
@@ -137,16 +117,6 @@ export async function command(fn) {
   }));
 }
 
-/** Every call `fn` makes belongs to the piece `name`. */
-export async function piece(name, fn) {
-  live.set(name, (live.get(name) ?? 0) + 1);
-  try {
-    return await pieces.run(name, fn);
-  } finally {
-    live.set(name, live.get(name) - 1);
-  }
-}
-
 const folderOf = (c) => c.dir
   ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 
@@ -162,14 +132,15 @@ function slot(s, dir, print) {
 }
 
 /** What is on file for this ask, handed over free, or null. */
-function filed(s, dir, print, free) {
+function filed(s, dir, print, free, renew) {
   const { file, use } = slot(s, dir, print);
   if (!fs.existsSync(file)) return null;
   const rec = read(file);
   const entry = entryOf(file, s.run, rec);
   if (rec.state === 'accepted') {
     use();
-    if (rec.blind) s.back.add(entry);
+    // a picture, film or sound is never bought again for a throw
+    if (renew) s.back.add(entry);
     return plain(free(rec.got));
   }
   // one given by a run that stopped is suspect, unless it is a renewal
@@ -180,7 +151,7 @@ function filed(s, dir, print, free) {
   // marked before it is handed out
   file_(entry, 'given');
   s.given.add(entry);
-  s.back.add(entry);
+  if (renew) s.back.add(entry);
   return { got: free(rec.got),
     accept: () => {
       entry.blind = false;
@@ -192,7 +163,7 @@ function filed(s, dir, print, free) {
 
 /** A new answer: with no reader it is filed unread at once; `accept` files
  * it for good, in the piece `tag` while that piece is open. */
-function bought(s, dir, print, got, { unread, tag }) {
+function bought(s, dir, print, got, { unread }) {
   let entry;
   const put = (state) => {
     if (!entry) {
@@ -205,32 +176,27 @@ function bought(s, dir, print, got, { unread, tag }) {
   };
   s.paid = true;
   if (unread) put('unread');
-  return { got, returned: nothing, accept: () => {
-    put('accepted');
-    if (tag) groupOf(s, tag).add(entry);
-  } };
+  return { got, returned: nothing, accept: () => put('accepted') };
 }
 
 /** The answer on file for `request`, or `pay()`'s: { got, accept,
  * returned }. `free` is one read back; `unread` says no reader will look. */
-async function once(request, pay, { good, free, talk, unread, inPiece }) {
+async function once(request, pay, { good, free, talk, unread, renew }) {
   const c = usageContext();
   const dir = folderOf(c);
   // a talk's question goes by its turn; work inside a talk is kept
   const question = talk && inTalk() && !request.work;
   if (!dir || (question && !talkTurn())) return plain(await pay());
   const s = current();
-  const tag = inPiece ? pieces.getStore() ?? `${c.step}|${c.role}` : null;
-  if (tag) groupOf(s, tag);
   const print = printOf(request, { job: c.job, step: c.step, role: c.role,
     order: c.order, ...(question && { turn: talkTurn() }) });
-  const had = filed(s, dir, print, free);
+  const had = filed(s, dir, print, free, renew);
   if (had) return had;
   const got = await pay();
   if (!good(got) || (question && !mayKeep(request.task, got.result))) {
     return plain(got);
   }
-  return bought(s, dir, print, got, { unread, tag });
+  return bought(s, dir, print, got, { unread });
 }
 
 /** True where the caller's reading function took the answer. */
@@ -252,7 +218,7 @@ export const answered = (request, pay, right, { unread } = {}) =>
   once(request, pay, {
     talk: true,
     unread,
-    inPiece: true,
+    renew: true,
     good: (got) => !got.is_error && right(got)
       && says(String(got.result ?? '')),
     free: (got) => ({ ...got, total_cost_usd: 0, usage: {} }),
