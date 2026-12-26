@@ -2,6 +2,7 @@
 // account manager with the person's answer, releases it with their own
 // words, filed as theirs. It is then asked anew under the same limits.
 //   node tools/talk-reopen.mjs <verdict file> --words "..."
+//     --by <seat>    (who releases it; a floor verdict needs it)
 //     [--talk <id>]  (where the file holds more than one held talk)
 // A floor verdict's talk is on its shelf beside it, and its maker is asked
 // at once.
@@ -12,7 +13,7 @@ import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 
 /** Releases the one held talk of `file` (or the held talk `id`). */
-export function reopenHeld(file, words, id) {
+export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
   const waiting = (rec.talks ?? []).filter((t) => held(t)
     && (!id || t.id === id));
@@ -21,21 +22,21 @@ export function reopenHeld(file, words, id) {
       waiting.map((t) => t.id).join(', ') || 'none'}`);
   }
   const [talk] = waiting;
-  rec.talks[rec.talks.indexOf(talk)] = reopen(talk, words);
+  rec.talks[rec.talks.indexOf(talk)] = reopen(talk, words, by);
   keepJson(file, rec);
   return talk.id;
 }
 
 /** One held talk released, wherever its verdict file keeps it. */
-export const reopenAny = ({ file, words, talk }, seats) =>
-  (readKept(file, {}).talk ? reopenFloor(file, words, seats)
-    : reopenHeld(file, words, talk));
+export const reopenAny = ({ file, words, talk, by }, seats) =>
+  (readKept(file, {}).talk ? reopenFloor(file, words, seats, { by })
+    : reopenHeld(file, words, talk, by));
 
 export function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === '--words' || k === '--talk') a[k.slice(2)] = argv[++i];
+    if (['--words', '--talk', '--by'].includes(k)) a[k.slice(2)] = argv[++i];
     else if (!k.startsWith('--') && !a.file) a.file = k;
     else throw new Error(`unknown argument ${k}`);
   }

@@ -113,7 +113,8 @@ test('still bad: held with one row, reopened by a person, tried again',
       ['held', 'f1', 'account-manager']);
     assert.match(rows[0].why, /Cut the second panel/);
 
-    const free = (words) => reopenAny({ file: out, words }, s.seats);
+    const free = (words) => reopenAny(
+      { file: out, words, by: 'account-manager' }, s.seats);
     await assert.rejects(free(' '), /needs the words/);
     await free('Show it once more.');
     assert.match(s.asked.at(-1), /Show it once more\./);
