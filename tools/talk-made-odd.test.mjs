@@ -31,7 +31,7 @@ const ODD = {
 
 /** `seat`: the step answered oddly; the manager is reached by a judge
  * who never takes the thing, the second make by one who refuses the first. */
-function world(seat, odd, take) {
+function world(seat, odd, take, stands = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'made-odd-'));
   const w = { renders: 0, calls: 0, ruled: false };
   const faulty = (c) => made(c);
@@ -42,7 +42,7 @@ function world(seat, odd, take) {
       reason: seat === 'ack' ? '' : 'as told' }],
     text: `draft v${w.renders + 2}` }),
     confirm: () => json({ settled: false, words: 'Still bent.' }),
-    rule: () => ruled('Use it.', true),
+    rule: () => ruled(stands ? 'Use it.' : 'Make it again.', stands),
     have: () => had('I have it.'), ack: () => had('I have it.'),
   };
   const name = seat === 'judging' ? 'review' : seat;
@@ -60,11 +60,12 @@ function world(seat, odd, take) {
     render: async () => ({ content: `made ${++w.renders}`, model: 'm',
       files: [{ name: 'x.png', bytes: Buffer.from(`x${w.renders}`) }] }) })
     .then(() => 'delivered', () => 'held');
-  w.rows = () => {
+  w.held = () => {
     const file = path.join(dir, 'held.json');
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))
-      .filter((r) => r.kind === 'held').map((r) => r.matter) : [];
+      .filter((r) => r.kind === 'held') : [];
   };
+  w.rows = () => w.held().map((r) => r.matter);
   return w;
 }
 
@@ -97,3 +98,17 @@ for (const seat of ['judging', 'ack', 'confirm', 'rule', 'have']) {
     }
   }
 }
+
+test('a ruling against the thing that nobody confirms holds one row for '
+  + 'the Account Manager over three runs', async (t) => {
+  mock.timers.enable({ apis: ['Date'], now: START });
+  t.after(() => mock.timers.reset());
+  const w = world('have', ODD.throws, false, false);
+  for (const m of [0, 90, 600]) {
+    mock.timers.setTime(START + m * MIN);
+    assert.equal(await w.run(), 'held');
+  }
+  assert.ok(w.calls > 0, 'the side that never confirms was asked');
+  assert.deepEqual(w.held().map((r) => [r.to, r.matter]),
+    [['account-manager', 'job-1/made']]);
+});
