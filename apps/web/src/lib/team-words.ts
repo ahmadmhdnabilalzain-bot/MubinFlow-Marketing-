@@ -33,6 +33,15 @@ export const KINDS: Record<string, L> = {
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "
     + "الصفحة"),
+  "payment-held": l("A payment is held and the order's work waits. "
+    + "Read what was paid and what the order asks, settle it with the "
+    + "client, then tell them", "دفعة محتجزة والعمل على الطلب متوقف. "
+    + "راجعوا المبلغ المدفوع وما يطلبه الطلب، وسووا الأمر مع العميل ثم "
+    + "أبلغوه"),
+  "payment-twice": l("The client paid twice for one order. Arrange the "
+    + "second amount with them, then tell them what was done",
+    "دفع العميل مرتين لطلب واحد. رتبوا أمر المبلغ الثاني معه ثم أبلغوه "
+    + "بما تم"),
   "price-not-set": l("A client is ready to pay and no price is set. "
     + "Nothing was charged. Set the price, then tell the client",
     "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
