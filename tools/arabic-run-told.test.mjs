@@ -3,6 +3,7 @@
 // it.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -119,3 +120,41 @@ test('on the list of all jobs each job has its own row', async () => {
   assert.equal(closeLostRow(w.team()[0].matter), false);
   assert.equal(w.team().length, 1);
 });
+
+/** The row's give-up command, its why filled in, pasted into a new login
+ * shell somewhere else with nothing set. */
+const giveUp = (row) => spawnSync('bash', ['-lc', row.why
+  .split('given up: ')[1].split(' #')[0]
+  .replace("'<why>'", "'The client stopped.'")], { cwd: os.tmpdir(),
+  encoding: 'utf8', env: { HOME: os.homedir(), PATH: '/usr/bin:/bin' } });
+
+for (const [name, ordered] of [['an order', true], ['no order', false]]) {
+  test(`a job given up closes its own row only, on record: ${name}`,
+    async () => {
+      const w = world('J-7');
+      const file = path.join(w.root, 'J-7', 'order.json');
+      if (ordered) {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, '{"jobNumber":"J-7"}');
+      }
+      const rows = () => (ordered ? openRows(file, 'J-7') : w.team());
+      await w.go(held);
+      // another job's row, on the list of all jobs
+      await run('plain', { job: 'J-9', 'jobs-root': w.root, out: temp(),
+        log: path.join(temp(), 'spend.jsonl') },
+      { gate: gate(held), lines: LINES });
+      const got = giveUp(rows().find((r) => r.matter.includes('J-7')));
+      assert.equal(got.status, 0, got.stderr);
+      const left = [...(ordered ? openRows(file, 'J-7') : []), ...w.team()]
+        .map((r) => r.matter);
+      assert.deepEqual([...new Set(left)], ['arabic-approve/J-9/plain']);
+      const kept = JSON.parse(fs.readFileSync(path.join(ordered
+        ? path.dirname(file) : w.root, 'given-up.json')));
+      assert.deepEqual(kept.map((r) => [r.matter, r.by, r.why]),
+        [['arabic-approve/J-7/plain', 'account-manager',
+          'The client stopped.']]);
+      // it approves nothing: the same job asks the gate again
+      await w.go(held);
+      assert.ok(rows().some((r) => r.matter === 'arabic-approve/J-7/plain'));
+    });
+}
