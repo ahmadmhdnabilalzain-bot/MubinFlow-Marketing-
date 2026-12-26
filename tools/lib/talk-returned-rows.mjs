@@ -12,8 +12,6 @@ export const WAITING = {
   'page-review': 'claude/w-talks-d',
   'contact-check': 'claude/w-contact-check',
   'chat-reply': 'claude/w-chat-reply',
-  // the app cuts a task at 2,000 characters; the lead's to decide
-  'concept-judge': 'lead: app task ceiling',
   // no maker prompt is reached by the probe: not walked at the seat yet
   'make-judge': 'not walked: both paid makes spent',
   'picture-judge': 'not walked: the remake is the flow\'s own',
@@ -34,6 +32,8 @@ export const ROADS = {
     'See the work before you read'),
   'cards-review': road(/rule-read","step":"adjust/, 'card-p-4'),
   'concept-bar': road(/Senior copywriting knowledge/, 'Fresh each day'),
+  'concept-judge': road(/## Rules that bind you/,
+    'One suite, shown plainly.'),
   'copy-review': road(/"Home","The heading/, 'version 4'),
   'document-sheet': road(/You write the fact sheet/, 'It files post too'),
   'film-bar': road(/"film-editor","answer"/, 'film.mp4'),

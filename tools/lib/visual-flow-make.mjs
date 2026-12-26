@@ -104,17 +104,19 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
     status: after?.record.envelope.status };
 }
 
-/** The maker's run on a ruling, as the next version of the document: its
- * words go whole in the shared material (a task is cut at 2000). */
+/** `shared` with the manager's words whole: a task is cut at 2,000. */
+export const ruledShared = (shared, words) => `${shared}\n\n`
+  + `--- the manager ruled on this document, do all of it ---\n${words}`;
+
+/** The maker's run on a ruling, as the next version of the document. */
 const remakeOn = (w, artifact, base, deps, now) => ({
   work: async () => (await docOf(w, artifact))?.record.body,
   make: async (words) => {
     const doc = await docOf(w, artifact);
     const { life, runs } = now();
     const next = { agent: life.prod, kind: 'start',
-      version: doc.record.envelope.version + 1, shared: `${base.shared}\n\n`
-        + `--- the manager ruled on this document, do all of it ---\n${
-          words}` };
+      version: doc.record.envelope.version + 1,
+      shared: ruledShared(base.shared, words) };
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
     if (!r.ok) throw new Error(`${life.prod}: ${r.why}`);
