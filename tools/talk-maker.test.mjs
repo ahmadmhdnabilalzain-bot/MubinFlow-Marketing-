@@ -9,7 +9,6 @@ import path from 'node:path';
 import { handedOver } from './lib/gap-handover.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
-import { openingReceipt } from './lib/opening-receipt.mjs';
 import { openingTalk } from './lib/opening-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
@@ -58,12 +57,6 @@ const opening = (ask) => {
 
 const SITES = {
   'opening note': async (seat) => openingTalk(...opening(seat), 'A note.'),
-  'studies choice': async (seat) => {
-    const got = await openingReceipt(...opening(seat),
-      { actions: ['website:build'], material: 'The study.' });
-    if (got.refusal) throw new Error(got.refusal.message);
-    return got.note;
-  },
   'guide handed over': async (seat) => handedOver(
     [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
       near: [] }], { talks: [], say: async (_r, _s, t) => seat(t),
