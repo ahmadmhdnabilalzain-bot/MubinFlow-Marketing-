@@ -86,8 +86,9 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-/** A make that failed three times over has its row while it is tried. */
-const failing = (t) => !t.acted && t.broke?.n >= 3;
+/** A make that failed waits for the clock, so it has its row. The spend
+ * gate's refusal counts none here: its row is its own (make-gate). */
+const failing = (t) => !t.acted && t.broke?.n > 0;
 
 const stays = (t) => (held(t) || failing(t)
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))

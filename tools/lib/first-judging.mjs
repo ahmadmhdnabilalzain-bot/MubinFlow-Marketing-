@@ -1,8 +1,9 @@
 // The first judging of a made thing, before any talk on it. A judge that
 // breaks or says nothing usable is asked again on the common clock (10
-// minutes, 1, 6 and 12 hours, then every 6); after the third failure the
-// thing has one row. The count is filed by the piece, the same for every
-// shelf, before the judge is asked. Nothing made is bought again for it.
+// minutes, 1, 6 and 12 hours, then every 6). Nothing waits without the row
+// that wakes it: filed before the mark, and made sure of at every run that
+// waits. The count is filed by the piece, the same for every shelf, before
+// the judge is asked. Nothing made is bought again for it.
 import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -12,8 +13,6 @@ import { madeTalkId } from './made-talk.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { ours } from './talk-quiet.mjs';
 import { waitingAt } from './waiting-work.mjs';
-
-const TOLD_AFTER = 3;
 
 function row(ctx, why) {
   const { order, dir, on } = rowsFor(ctx);
@@ -52,12 +51,12 @@ export async function judgedOnClock(ctx, shelf, judge) {
   const failed = count.get();
   const now = Date.now();
   if (failed && !due(failed, now)) {
-    // made sure of at every run: a run may die before it files the row
-    if (failed.n >= TOLD_AFTER) row(ctx, failed.why);
+    row(ctx, failed.why);
     throw waits(ctx, 'the first judging is waiting for its clock');
   }
   const asked = { n: (failed?.n ?? 0) + 1, since: failed?.since ?? now,
     last: now, why: 'the first judging did not come through' };
+  row(ctx, asked.why);
   count.put(asked);
   try {
     const faults = await judge();
@@ -67,12 +66,14 @@ export async function judgedOnClock(ctx, shelf, judge) {
   } catch (e) {
     if (ours(e)) {
       if (failed) count.put(failed);
-      else count.drop();
+      else {
+        rowGone(ctx);
+        count.drop();
+      }
       throw e;
     }
     const why = `${asked.why}: ${e.message}`;
     count.put({ ...asked, why });
-    if (asked.n >= TOLD_AFTER) row(ctx, why);
     throw waits(ctx, why);
   }
 }
