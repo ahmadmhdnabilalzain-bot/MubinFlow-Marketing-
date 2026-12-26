@@ -35,7 +35,7 @@ export async function ruling(r, t, spec, at) {
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
-  const reply = await asTalk(() => asRuling(() => spec.rule(t), work));
+  const reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);

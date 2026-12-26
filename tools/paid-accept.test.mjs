@@ -8,6 +8,7 @@ import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { answeredMedia, command, hasFile } from './lib/paid-answers.mjs';
 import { settle } from './lib/talks.mjs';
+import { FORM } from './lib/talk-say.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
 
 const dir = tempDir('paid-accept-');
@@ -57,7 +58,10 @@ test('1: a talk\'s question is asked anew under any step name', async () => {
     channel: 'hand-over', opener: 'copywriter', answerer: 'web-developer',
     about: 'A doubt.', again: async () => 'An answer.',
     read: async () => {
-      await ask('SAY nonsense', (t) => t, 'notes');
+      // the opener's own question, as the talk road asks it
+      await withUsage(at('notes'), () => claudeAsk({ channel: 'floor-judge',
+        model: 'claude-sonnet-5-6', system: 'You answer.',
+        task: `${FORM.confirm}\nSAY nonsense`, read: (t) => t }));
       throw new Error('unreadable');
     } }).catch(() => {}));
   assert.equal(await spent(run), 1);

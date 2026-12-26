@@ -22,7 +22,7 @@ export async function askUntil(t, who, ask, read, save) {
     const was = askedOf(t, who);
     count(t, who, was + 1);
     await save?.();
-    const reply = await asTalk(ask);
+    const reply = await asTalk(ask, t);
     if (reply === LATER) {
       count(t, who, was);
       await save?.();

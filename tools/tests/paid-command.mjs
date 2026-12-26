@@ -8,10 +8,11 @@ import { asTalk } from '../lib/paid-held.mjs';
 import { withUsage } from '../lib/usage.mjs';
 
 const ends = process.argv[2];
-const ask = (name, step = 'draft') => withUsage({ job: 'INT-run', step,
+const ask = (name, step = 'draft', as = { work: 'draft' }) => withUsage({
+  job: 'INT-run', step,
   role: 'logo-designer', service: 'logo-and-identity' }, () => claudeAsk({
   model: 'claude-sonnet-5-6', system: 'You answer.', task: name,
-  work: 'draft', read: (text) => text }));
+  ...as, read: (text) => text }));
 
 if (ends.startsWith('both')) {
   let open;
@@ -29,7 +30,8 @@ if (ends.startsWith('both')) {
   }
 }
 if (ends === 'talk') {
-  await piece('talk', () => asTalk(() => ask('Do you have it?', 'have')));
+  await piece('talk', () => asTalk(() => ask('Do you have it?', 'have',
+    { channel: 'floor-judge' })));
 }
 if (ends === 'held') {
   heldRow({ order: 'INT-run', matter: 'x', seat: 's', why: 'a talk waits' });

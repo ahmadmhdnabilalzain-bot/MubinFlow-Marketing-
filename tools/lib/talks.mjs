@@ -25,7 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { asTalk } from './paid-held.mjs';
+import { asTalk, setKeepable } from './paid-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -149,11 +149,20 @@ export function haveOf(reply) {
  * and a side's yes are kept: after anything else, asking again must reach
  * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
+  // an opener's reading of an answer is settled or not, in its own words
+  if (asked.includes('{"settled":true|false')) {
+    try {
+      const o = JSON.parse(/\{[\s\S]*\}/.exec(answer)[0]);
+      return typeof o.settled === 'boolean';
+    } catch { return false; }
+  }
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
   return h.confirmed && !h.unread && h.words !== '';
 }
+
+setKeepable(keepable);
 
 export const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
@@ -242,10 +251,11 @@ async function move(r, t, spec, at, file) {
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
-    const said = await asTalk(() => spec.again(t.turns.at(-1).text, t));
+    const said = await asTalk(() => spec.again(t.turns.at(-1).text, t),
+      t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await asTalk(() => spec.read(t, t.answer));
+  const v = await asTalk(() => spec.read(t, t.answer), t);
   if (v === LATER) return LATER;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');

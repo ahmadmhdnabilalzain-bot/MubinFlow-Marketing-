@@ -19,7 +19,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { heldScope, inTalk, sawHeld } from './paid-held.mjs';
+import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
+  from './paid-held.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
 const own = new AsyncLocalStorage();
@@ -215,16 +216,20 @@ function bought(s, dir, print, got, { unread, tag }) {
 async function once(request, pay, { good, free, talk, unread, inPiece }) {
   const c = usageContext();
   const dir = folderOf(c);
-  if (!dir || (talk && inTalk())) return plain(await pay());
+  // a talk's question goes by its turn; work inside a talk is kept
+  const question = talk && inTalk() && !request.work;
+  if (!dir || (question && !talkTurn())) return plain(await pay());
   const s = current();
   const tag = inPiece ? pieces.getStore() ?? `${c.step}|${c.role}` : null;
   if (tag) groupOf(s, tag);
   const print = printOf(request, { job: c.job, step: c.step, role: c.role,
-    order: c.order });
+    order: c.order, ...(question && { turn: talkTurn() }) });
   const had = filed(s, dir, print, free);
   if (had) return had;
   const got = await pay();
-  if (!good(got)) return plain(got);
+  if (!good(got) || (question && !mayKeep(request.task, got.result))) {
+    return plain(got);
+  }
   return bought(s, dir, print, got, { unread, tag });
 }
 

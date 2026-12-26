@@ -85,7 +85,7 @@ async function rule(c) {
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
     const ask = () => asTalk(() => seat(c, who, step, system,
-      { between: [t.asker, t.to], talk: turns(now) }));
+      { between: [t.asker, t.to], talk: turns(now) }), now);
     let ruled = null;
     // two askings for a ruling that says whether the change stands,
     // counted on the record over every run; then the talk is held

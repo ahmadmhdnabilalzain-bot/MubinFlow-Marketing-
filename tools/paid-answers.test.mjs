@@ -188,7 +188,9 @@ test('a declared talk ask under any step name is asked anew, held or not',
   async () => {
     for (const mark of [FORM.confirm, HAVE_ASK, RULE_ASK]) {
       const run = () => held(() => asTalk(() => ask(
-        { task: `${mark}\n\nthe case` }, at('review'))));
+        // a question declares no work: it has a channel
+        { task: `${mark}\n\nthe case`, work: undefined,
+          channel: 'floor-judge' }, at('review'))));
       assert.equal((await spent(run))[0], 1);
       assert.equal((await spent(run))[0], 1, mark.slice(0, 40));
     }
