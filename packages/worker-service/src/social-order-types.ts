@@ -2,6 +2,7 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { OrderRecord } from "./order-kind";
 import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
@@ -88,7 +89,7 @@ export type PieceState = SocialPiece & { status: PieceStatus;
     | "unprepared";
   reasons?: string[]; checkedAt?: string;
   /** The alarms of the talk that holds it, until answered. */
-  talkHeld?: { alarm: string; matter: string }[];
+  talkHeld?: OrderRecord["held"];
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
   /** A video only (4xa): where its script stands. The video is made
@@ -138,7 +139,7 @@ export type MadeSet = { ok: true; pieces: SocialPiece[] }
 
 export type SocialRecord = { step: string; since: string;
   /** The alarms of the talks that hold the make step. */
-  talkHeld?: { alarm: string; matter: string }[];
+  talkHeld?: OrderRecord["held"];
   /** The month's making window, and the first day it runs from. */
   making?: Making; firstDay?: string; mix?: Mix;
   /** The account's best hours per platform, when it has insights. */
@@ -261,7 +262,8 @@ export interface SocialOrderPorts {
   Promise<SeniorAnswer>;
   /** The words that answered a held row's alarm, taken to its talk. */
   release?(client: string, order: string,
-    said: { matter: string; words: string; by: string }): Promise<void>;
+    said: { matter: string; words: string; by: string;
+      clock?: boolean }): Promise<void>;
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;

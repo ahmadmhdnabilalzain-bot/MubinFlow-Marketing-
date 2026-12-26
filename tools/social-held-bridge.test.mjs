@@ -13,7 +13,9 @@ import './lib/ts-load.mjs';
 const { heldTalk } = await import('./lib/held-testkit.mjs');
 const { heldMake, releasePiece } = await import('./lib/social-held.mjs');
 const { held } = await import('./lib/talk-ruling.mjs');
-const { keepJson, readKept } = await import('./lib/talks.mjs');
+const { keepJson, readKept, settle, LATER } = await import(
+  './lib/talks.mjs');
+const { unfinished } = await import('./lib/talk-unfinished.mjs');
 const { standInTalk } = await import('./lib/social-talk-standin.mjs');
 const { seniorSeam } = await import('./lib/social-order-senior.mjs');
 const { loadApprovals } = await import('./lib/approvals.mjs');
@@ -184,6 +186,43 @@ test('held while the month is being made: an alarm, nothing made again '
   assert.equal(more.length, 0);
   await x.answer(alarm.subject);
   await x.tick(3);
+  assert.equal(made, 1);
+  assert.equal((await x.record()).talkHeld, undefined);
+});
+
+test('a silent talk holds the month: the clock asks again on the order\'s '
+  + 'own run, one alarm, and a yes lets the month be made', async () => {
+  const x = making();
+  const file = path.join(x.dir, 'talks', 'wish-check.json');
+  const talks = [];
+  await settle(talks, { id: 'wish-check:p1', channel: 'wish-check',
+    opener: 'creative-director', answerer: 'copywriter', about: 'x',
+    answer: 'y', spent: true, read: async () => LATER,
+    again: async () => LATER, rule: async () => ({ stands: true,
+      words: 'Cut it.' }), have: async () => ({ words: '' }),
+    act: async () => LATER });
+  keepJson(file, { talks });
+  let says = { words: '' };
+  let asked = 0;
+  let made = 0;
+  x.make(async () => {
+    const kept = readKept(file);
+    await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
+      order: 'INT-social-o1', matter: 'p1', dir: x.dir,
+      rule: async () => ({ stands: true, words: 'Cut it.' }),
+      have: async () => { asked += 1; return says; } });
+    made += 1;
+    return { ok: true, pieces: [] };
+  });
+  await x.tick(0);
+  assert.equal(made, 0);
+  await x.tick(1);
+  assert.ok(asked > 0, 'the clock asked again');
+  assert.equal(made, 0);
+  assert.equal((await x.alarms()).length, 1);
+  assert.equal((await x.record()).talkHeld[0].tries, 1);
+  says = { confirmed: true, words: 'I have it.' };
+  await x.tick(2);
   assert.equal(made, 1);
   assert.equal((await x.record()).talkHeld, undefined);
 });

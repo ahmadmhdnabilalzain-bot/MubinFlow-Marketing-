@@ -153,6 +153,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
         c.rec.mix);
     if (!made.ok) return makeFailed(c, made);
+    delete c.rec.talkHeld;
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
     let set = made.pieces;

@@ -42,7 +42,8 @@ export async function releasePiece(dir, job, said) {
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);
   }
-  releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'));
+  releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'),
+    [], said.clock);
   changeRows(orderFile(dir), job, said.matter, () => null);
 }
 
@@ -57,8 +58,8 @@ export async function heldMake(dir, job, run) {
     fault = e;
   }
   if (made?.ok) return made;
-  sweepHeld(orderFile(dir), job, { key: keyed });
-  const rows = openRows(orderFile(dir), job);
+  const marked = sweepHeld(orderFile(dir), job, { key: keyed });
+  const rows = marked(openRows(orderFile(dir), job));
   if (rows.length) {
     return { ok: false, code: 'held', held: rows,
       message: rows.map((r) => r.why).join('; ') };

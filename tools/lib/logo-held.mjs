@@ -20,13 +20,13 @@ export async function heldRoad(dir, order, run) {
     fault = e;
   }
   if (made?.ok) return made;
-  sweepHeld(orderFile(dir), order);
+  const marked = sweepHeld(orderFile(dir), order);
   // an approval can hold with no talk left open: it has its row too
   const { stopped, ...said } = made ?? {};
   if (stopped && !openRows(orderFile(dir), order).length) {
     fileHeldIn(dir, { order, ...stopped, why: said.message });
   }
-  const rows = openRows(orderFile(dir), order);
+  const rows = marked(openRows(orderFile(dir), order));
   if (rows.length) {
     return { ok: false, code: 'held', held: rows,
       message: rows.map((r) => r.why).join('; ') };

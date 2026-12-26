@@ -25,8 +25,7 @@ import { held, reasked, silentHeld } from './talk-ruling.mjs';
 import { unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
 
-/** Minutes before the missing confirmation is asked again: the come-back
- * rhythm, the last one repeating. */
+/** The come-back rhythm, in minutes after the hold; the last repeats. */
 export const COME_BACK = [10, 60, 360];
 
 const later = async () => LATER;
@@ -36,16 +35,19 @@ const ruled = (t) => t.ruler !== undefined;
 const pending = (t, confirm) => unsettled(t)
   && (ruled(t) || silentHeld(t) || (!!confirm && t.state !== 'open'));
 
+/** Minutes after it was first held that asking `n` (from 0) is due: 10,
+ * 60, then every 360. The order's clock keeps the same (order-held.ts). */
+export const dueAfter = (n) => (n < COME_BACK.length ? COME_BACK[n]
+  : COME_BACK.at(-1) * (n - COME_BACK.length + 2));
+
 /** A new answer asks at once; else the come-back time must have passed. */
 function dueAgain(t, now) {
   const since = t.turns.slice(t.turns.findLastIndex((x) => x.released) + 1);
   const refused = since.findLastIndex((x) => x.refusal);
   if (since.slice(refused + 1).some((x) => x.kind === 'answer')) return true;
   const n = since.filter((x) => x.reasked).length;
-  // from the last asking by the run's clock, else from the silence itself
-  const from = since.findLast((x) => x.reasked) ?? since[refused];
-  const wait = COME_BACK[Math.min(n, COME_BACK.length - 1)] * 60_000;
-  return Date.parse(now) - Date.parse(from.at) >= wait;
+  const first = since.find((x) => x.refusal) ?? since.at(-1);
+  return Date.parse(now) - Date.parse(first.at) >= dueAfter(n) * 60_000;
 }
 
 /** The asker's word on unruled work, counted on the kept talk; silence to

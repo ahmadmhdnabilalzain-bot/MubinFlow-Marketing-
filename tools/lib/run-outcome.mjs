@@ -22,8 +22,8 @@ function tap() {
 }
 
 const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
-  held: rows.map(({ order, matter, why, at }) => (
-    { order, matter, why, at })) });
+  held: rows.map(({ order, matter, why, at, clock }) => (
+    { order, matter, why, at, ...(clock && { clock }) })) });
 
 /** `run`'s result, with what the flow said of it. A row still open holds
  * the run, whenever it was filed, so a restart loses none. */
@@ -38,8 +38,8 @@ export async function withOutcome(file, run, job) {
     else fault = e;
   }
   // a step that could not go on: no held talk of the order without a row
-  if (!r?.ok) sweepHeld(file, job);
-  const rows = openRows(file, job);
+  const marked = r?.ok ? (rows) => rows : sweepHeld(file, job);
+  const rows = marked(openRows(file, job));
   if (thrown && !rows.some((x) => x.matter === thrown.matter)) {
     rows.push(thrown);
   }

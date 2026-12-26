@@ -113,9 +113,11 @@ for (const [name, past, file, done] of [
     const alarms = await x.alarms();
     assert.ok(alarms.length, x.s.asked.join());
     assert.ok(!x.events.some((e) => e.kind === done));
-    const before = x.s.asked.length;
+    // a day on, the clock asks the silent side again: same alarm, no make
     await x.tick(8);
-    assert.equal(x.s.asked.length, before, 'no time starts it again');
+    assert.equal((await x.alarms()).length, alarms.length);
+    assert.ok(!x.events.some((e) => e.kind === done));
+    const before = x.s.asked.length;
     x.s.fixed = true;
     for (const a of alarms) await x.answer(a.subject);
     await x.tick(9);

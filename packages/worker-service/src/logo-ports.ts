@@ -40,7 +40,8 @@ export interface LogoMakers {
   deliver(c: string, o: string): Promise<Made>;
   /** The words that answered a held row's alarm, taken to its talk. */
   release?(c: string, o: string,
-    said: { matter: string; words: string; by: string }): Promise<void>;
+    said: { matter: string; words: string; by: string;
+      clock?: boolean }): Promise<void>;
   maySpend(c: string, o: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
 }
