@@ -89,9 +89,17 @@ async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
     const at = o.now();
     if (t.ruler !== undefined) await ruled(o, state, i, n, save);
     else if (t.state === "open") {
-      const c = await rewrite(o, state.creatives[n]!, noteOf(t));
+      const { talk, got: c } = await marketingTalkAsk(t, t.to,
+        () => rewrite(o, state.creatives[n]!, noteOf(t)), () => true,
+        o.now, async (x) => {
+          state.talks[i] = x;
+          await save();
+        });
+      if (c === null) {
+        throw new Error(`talk ${t.id} is held: the writer gave no new ad`);
+      }
       state.creatives[n] = c;
-      state.talks[i] = moved(marketingTalkHanded(t,
+      state.talks[i] = moved(marketingTalkHanded(talk,
         `the ad was rewritten: ${said(c)}`, at));
     } else {
       const asked = await marketingTalkAsk(t, t.asker, async () => {

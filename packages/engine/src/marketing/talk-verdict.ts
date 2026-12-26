@@ -252,7 +252,16 @@ export async function marketingTalkAsk<T>(was: MarketingTalk, who: string,
   Promise<{ talk: MarketingTalk; got: T | null }> {
   let talk = was;
   while (!marketingTalkSilent(talk, who)) {
-    const got = await call();
+    let got: T;
+    try {
+      got = await call();
+    } catch (e) {
+      // a broken answer is an unanswered ask: counted, not bought again
+      // in this pass
+      const counted = marketingTalkUnheard(talk, who, now());
+      if (counted !== talk) await keep(counted);
+      throw e;
+    }
     if (spoken(got)) return { talk, got };
     const next = marketingTalkUnheard(talk, who, now());
     // a talk that takes no note cannot count: no second call on it
