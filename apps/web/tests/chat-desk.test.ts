@@ -187,7 +187,7 @@ describe("are you there", () => {
 
 describe("a failing turn", () => {
   it("tries again, then says so once and tells the team", async () => {
-    const w = world({ fail: 5 });
+    const w = world({ fail: 4 });
     await post(w, "m1", "hello");
     for (let i = 0; i < 5; i += 1) {
       await w.desk.sweep();
@@ -196,6 +196,7 @@ describe("a failing turn", () => {
     const codes = (await view(w)).extras.map((e) => e.code);
     expect(codes.filter((c) => c === "failed")).toHaveLength(1);
     expect(w.team).toHaveLength(1);
+    w.pass(600_000);
     await w.desk.sweep();
     expect((await view(w)).busy).toBe(false);
     expect(w.turns.filter((t) => t.from === "client")).toHaveLength(1);

@@ -67,10 +67,10 @@ describe("a turn with no sign of life", () => {
     expect(w.turns.map((t) => t.text)).toEqual(["hello", "to: hello"]);
   });
 
-  it("says so and tells the team after the third", async () => {
-    const w = world(3);
+  it("says so and tells the team when the third retry fails", async () => {
+    const w = world(4);
     await w.say("m1", "hello");
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 4; i += 1) {
       void w.desk.run("c1", "website");
       await soon();
       await w.pass(181_000);

@@ -86,11 +86,10 @@
   },
   {
    "files": [
-    "apps/web/scripts/w-briefs-run.ts",
     "apps/web/src/server/chat-people.ts"
    ],
    "kind": "text",
-   "why": "client chat: loop, not held, review off (4ua); w-briefs too"
+   "why": "client chat: loop, not held, review off (4ua)"
   },
   {
    "files": [

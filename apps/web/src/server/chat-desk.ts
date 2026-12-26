@@ -71,7 +71,12 @@ async function post(d: DeskDeps, client: string, service: string,
     if (t.said.some((x) => x.id === m.id)) return;
     const msg: Msg = { ...m, kind: m.kind ?? "reply", at: d.now(),
       state: "waiting" };
-    const next = { ...t, said: [...t.said, msg] };
+    // a refused turn does not make new words wait out its clock
+    const due = msg.kind === "reply"
+      && pending(t).some((x) => x.unanswered);
+    if (due) others = false;
+    const next = { ...t, said: [...t.said, msg],
+      ...(due ? { nextTry: 0 } : {}) };
     return m.secret ? addLine(next, d.now(), "secret") : next;
   });
   if (others && (m.kind ?? "reply") === "reply") {
@@ -131,7 +136,9 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
       next = { ...t, lease: { owner: d.id, until: now + LEASE_MS } };
     }
     const last = Math.max(open[0]!.at, ...t.lines.map((l) => l.at));
-    if (now - last >= WORD_AFTER_MS) {
+    // nothing runs while a failed turn waits its time: nothing to say
+    const waits = t.lease === null && t.fails > 0;
+    if (!waits && now - last >= WORD_AFTER_MS) {
       next = addLine(next ?? t, now, "still-working", t.run?.step);
     }
     return next;

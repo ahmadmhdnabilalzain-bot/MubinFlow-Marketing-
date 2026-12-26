@@ -1,6 +1,7 @@
 // What the chat desk keeps of one talk (LEDGER 5bz), and the small
 // pure rules over it. The talk record is never deleted.
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import { dueAfter } from "../../../../tools/lib/talk-due.mjs";
 
 export const DESK = "chat-talk";
 /** A wait this long gets a word from the agent; never past 3 minutes. */
@@ -8,9 +9,10 @@ export const WORD_AFTER_MS = 150_000;
 /** A turn longer than this names what is being done. */
 export const STEP_AFTER_MS = 10_000;
 export const LEASE_MS = 60_000;
-/** Waits between tries of a failed turn; the last one repeats. */
-const RETRY_MS = [5_000, 30_000, 120_000, 300_000];
-export const TOLD_AFTER_FAILS = 3;
+/** Waits of the first tries of a failed turn. */
+const RETRY_MS = [5_000, 30_000, 120_000];
+/** The try after those that fails too is told to the team, once. */
+export const TOLD_AFTER_FAILS = RETRY_MS.length + 1;
 
 export type Step = "studying" | "reading-site" | "reading-files"
   | "researching" | "checking-brief";
@@ -24,6 +26,8 @@ export type Msg = { id: string; at: number; text: string;
   base?: number | undefined;
   /** An aside whose turn has been answered: the record places it. */
   settled?: boolean; order?: string; secret?: boolean;
+  /** Its turn was refused: the held line is not its answer. */
+  unanswered?: boolean;
   /** Who wrote it, for the order chats' own gates. */
   by?: string;
   files?: { name: string; ref: string }[] | undefined };
@@ -33,6 +37,8 @@ export type Line = { id: string; at: number; code: LineCode;
   said?: string };
 export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
+  /** When the team was told: the shared clock counts from here. */
+  since?: number | undefined;
   lease: { owner: string; until: number } | null;
   run: { since: number; step: Step;
     /** The turn's last sign of life. */
@@ -53,8 +59,17 @@ export const fresh = (client: string, service: string): Talk => ({
   nextTry: 0, lease: null, run: null });
 export const pending = (t: Talk) =>
   t.said.filter((m) => m.state === "waiting" || m.state === "taken");
-export const retryIn = (fails: number) =>
-  RETRY_MS[Math.min(fails, RETRY_MS.length) - 1]!;
+
+/** When a turn that has failed `fails` times is tried next: after the
+ * short waits, on the clock every held talk keeps (10 min, 1 h, 6 h,
+ * 12 h, then every 6 h from the telling). Missed times are not made up;
+ * there is no last try. */
+export function nextTryAt(fails: number, since: number, now: number) {
+  if (fails <= RETRY_MS.length) return now + RETRY_MS[fails - 1]!;
+  let n = 0;
+  while (since + dueAfter(n) * 60_000 <= now) n += 1;
+  return since + dueAfter(n) * 60_000;
+}
 
 export function addLine(t: Talk, at: number, code: LineCode,
   step?: Step, said?: string): Talk {

@@ -2,7 +2,7 @@
 // stopped the last try, the record says what already happened, so no
 // message is sent to the agent twice.
 import {
-  addLine, edit, LEASE_MS, pending, retryIn, TOLD_AFTER_FAILS,
+  addLine, edit, LEASE_MS, nextTryAt, pending, TOLD_AFTER_FAILS,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
@@ -26,7 +26,12 @@ async function claim(d: DeskDeps, client: string, service: string) {
     const open = pending(t);
     const held = open.filter((m) => m.state === "taken");
     // a start or an upload goes alone; words go together
-    const next = held.length > 0 ? held : open[0]?.kind !== "reply"
+    // newer words take a refused message along: one answer for both
+    const more = held.some((m) => m.unanswered)
+      ? open.filter((m) => m.state === "waiting" && m.kind === "reply")
+      : [];
+    const next = held.length > 0 ? [...held, ...more]
+      : open[0]?.kind !== "reply"
       ? open.slice(0, 1) : open.filter((m) => m.kind === "reply");
     if (next.length === 0) return;
     const ids = new Set(next.map((m) => m.id));
@@ -53,6 +58,15 @@ async function perform(d: DeskDeps, client: string, service: string,
   }
   const after = turns.slice(first.base);
   const heard = after.findIndex((x) => x.from === "client");
+  if (heard >= 0 && first.unanswered) {
+    // what the record does not yet hold is said; else the turn is redone
+    const words = mine.filter((m) => !m.unanswered && !after.some((x) =>
+      x.from === "client" && x.text.includes(m.text)))
+      .map((m) => m.text).join(" ");
+    return words ? d.engine.reply(client, service, words, step,
+      first.by ?? "", wanted)
+      : d.engine.resume(client, service, step, first.by ?? "", wanted);
+  }
   if (heard >= 0) {
     return after.slice(heard).some((x) => x.from === "agent")
       ? { ok: true }
@@ -67,7 +81,7 @@ async function perform(d: DeskDeps, client: string, service: string,
 }
 
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
-  nextTry: 0, lease: null, run: null, cleared: t.lines.length,
+  since: undefined, nextTry: 0, lease: null, run: null, cleared: t.lines.length,
   said: t.said.map((m) =>
     m.state === "aside" ? { ...m, settled: true }
       : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
@@ -76,6 +90,12 @@ const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
 async function finish(d: DeskDeps, client: string, service: string,
   mine: Msg[], said: DeskSaid) {
   const ids = new Set(mine.map((m) => m.id));
+  // did the refused turn leave the client a held line of its own?
+  const after = said.ok ? []
+    : (await d.engine.turns(client, service)).slice(mine[0]!.base);
+  const heard = after.findIndex((x) => x.from === "client");
+  const held = heard >= 0
+    && after.slice(heard).some((x) => x.from === "agent");
   let tell = false;
   await edit(d.records, client, service, (t) => {
     tell = false;
@@ -87,9 +107,18 @@ async function finish(d: DeskDeps, client: string, service: string,
         said.message);
     }
     const fails = t.fails + 1;
-    const out = { ...t, fails, lease: null, nextTry: now + retryIn(fails) };
+    const refused = said.code === "agent-refused";
     tell = fails === TOLD_AFTER_FAILS;
-    return tell ? addLine(out, now, "failed") : out;
+    const since = tell ? now : t.since ?? now;
+    // words that came while this try ran are answered at once
+    const news = pending(t).some((m) => !ids.has(m.id)
+      && m.state === "waiting");
+    const out = { ...t, fails, since, lease: null,
+      nextTry: news && refused ? 0 : nextTryAt(fails, since, now),
+      said: refused ? t.said.map((m) => ids.has(m.id)
+        ? { ...m, unanswered: true } : m) : t.said };
+    // a client that has had the held line hears no second one
+    return tell && !held ? addLine(out, now, "failed") : out;
   });
   if (tell) {
     await d.team(client, service, `${said.code}: ${said.message ?? ""}`);
