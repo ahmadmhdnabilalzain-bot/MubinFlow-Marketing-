@@ -3,14 +3,14 @@
 // row stays until the answer to its alarm has released it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { withFile } from './file-lock.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
 
 /** The repository's root, whatever folder a command starts in. */
-const REPO = fileURLToPath(new URL('../..', import.meta.url));
+const REPO = decodeURIComponent(new URL('../..',
+  import.meta.url).pathname);
 
 /** The folder of all jobs a live run tells on; in a test none. */
 export const allJobs = (env = process.env) => !env.NODE_TEST_CONTEXT

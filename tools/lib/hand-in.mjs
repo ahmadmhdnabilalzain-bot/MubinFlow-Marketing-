@@ -4,10 +4,10 @@
 // The command runs as copied, in a shell that holds nothing: it says where
 // it runs from, the settings it reads and this Node. What follows it is a
 // shell comment, so the rest of the row does it no harm.
-import { fileURLToPath } from 'node:url';
 import { ruledText } from './talk-state.mjs';
 
-const REPO = fileURLToPath(new URL('../..', import.meta.url));
+const REPO = decodeURIComponent(new URL('../..',
+  import.meta.url).pathname);
 
 /** The settings a hand-in reads; none of them is a secret. */
 const SETTINGS = ['MF_ORDER_FILE', 'MF_JOBS_ROOT', 'MF_SPEND_ROOT',
