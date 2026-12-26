@@ -15,7 +15,7 @@ import { FAULT, read, site } from './lib/contact-testkit.mjs';
 
 const NOTHING = { summary: 'Read.', findings: [], leads: [] };
 const approveStep = (w) => stateOf({ ...read(w.file), ownSite: true,
-  signed: ['website-build'] }).step;
+  signed: ['website-build'] }, w.file).step;
 const passes = (w) => (read(w.file).contactChecks ?? [])
   .filter((c) => c.outcome === 'pass');
 

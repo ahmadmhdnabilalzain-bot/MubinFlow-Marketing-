@@ -227,7 +227,8 @@ async function sendBack(ctx, entry) {
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
-  const again = await repair(ctx, mine.map((r) => r.why).join('; '));
+  const again = await repair(ctx, mine.map((r) => r.why).join('; '),
+    entry.refused);
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');
@@ -282,9 +283,15 @@ async function contacted(ctx) {
   }
   const returns = linesOf(done.findings).map((why) => ({
     seat: BUILD_SEATS[0], why }));
+  // a repair on a manager's ruling is shown the pages as they were built
+  const ruled = done.findings.some((f) => f.ruling);
   return sendBack(ctx, { why: `a page does not lead to contact or buy: ${
-    returns.map((r) => r.why).join(' | ')}`, returns });
+    returns.map((r) => r.why).join(' | ')}`, returns,
+  ...(ruled && { refused: builtDir(ctx.file) }) });
 }
+
+const builtDir = (file) => path.resolve(path.dirname(file),
+  buildOf(readOrder(file), file).dir);
 
 /** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
