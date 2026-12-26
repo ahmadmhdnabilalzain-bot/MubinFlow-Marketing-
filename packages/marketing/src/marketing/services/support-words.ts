@@ -34,6 +34,13 @@ export function marketingSupportOwnerLine(w: MarketingSupportWords,
   return { en: add(w.en, ml.en), ar: add(w.ar, ml.ar) };
 }
 
+/** The part of a reply record that lets its words go out: these words,
+ * their hash, and who passed them. */
+export const marketingSupportPassedBy = (w: MarketingSupportWords,
+  lang: "en" | "ar", by: string, decision?: string) => ({ lang, en: w.en,
+  ar: w.ar, hash: marketingSupportHash(w), by,
+  ...decision ? { decision } : {} });
+
 export const MARKETING_SUPPORT_FORM = "Write it as the client gets it: "
   + "the English words, then a new line `Arabic:` and the same in Arabic.";
 

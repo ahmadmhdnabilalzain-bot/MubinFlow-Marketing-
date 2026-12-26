@@ -6,7 +6,7 @@ import type {
   MarketingSupportEntry, MarketingSupportReply,
 } from "@payroll/contract";
 import {
-  marketingTalkFile, marketingTalkFiled, marketingTalkRetries,
+  marketingMarkOf, marketingTalkFile, marketingTalkFiled, marketingTalkRetries,
   marketingTalkSilent, marketingTalkUnheard, marketingTalkUnmet,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -19,12 +19,22 @@ import {
 } from "./support-asked";
 import {
   marketingSupportOwnerLine, marketingSupportSay,
+  type MarketingSupportWords,
 } from "./support-words";
 import { marketingSupportHeld } from "./support-reask";
 import { marketingActRead } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 
 type Env = { store: MarketingStore; now: () => string };
+
+/** Whether these are words ruled against: they answer nothing. */
+export function marketingSupportBanned(t: MarketingTalk,
+  w: MarketingSupportWords): boolean {
+  const ruled = t.turns.map((x) => x.kind).lastIndexOf("ruling");
+  const mark = marketingMarkOf(marketingSupportSay(w));
+  return t.turns.slice(0, ruled).some((x) => x.kind === "answer"
+    && x.by === t.to && marketingMarkOf(x.text) === mark);
+}
 
 /** The talk as it is waited on: drafts where it may, and keeps the
  * alarm open. False where something could not be kept. */
@@ -59,10 +69,17 @@ async function drafted(env: Env, draft: MarketingSupportDrafter,
   const od = owner ? await env.store.get(e.client, "owner-decision",
     `od-${e.id}`) : undefined;
   if (od && !od.ok) return false;
-  const words = { en: line(d.en), ar: line(d.ar) };
-  const m = marketingTalkFile(t, "reply: " + marketingSupportSay(od?.ok
-    ? marketingSupportOwnerLine(words, od.record.promisedDays) : words),
-  now);
+  const plain = { en: line(d.en), ar: line(d.ar) };
+  const words = od?.ok
+    ? marketingSupportOwnerLine(plain, od.record.promisedDays) : plain;
+  // the ruled-against words again are no answer: not filed, asked again
+  if (marketingSupportBanned(t, words)) {
+    const w = await env.store.replace(e.client, "consult",
+      marketingTalkUnheard(t, t.to, now), version);
+    return w.ok;
+  }
+  const m = marketingTalkFile(t, "reply: " + marketingSupportSay(words),
+    now);
   if (!m.ok) return false;
   const period = await marketingTalkPeriod(env.store, e.client, now);
   const r = await env.store.transaction(e.client, async (tx) => {

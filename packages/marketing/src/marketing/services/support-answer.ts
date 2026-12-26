@@ -18,7 +18,8 @@ import {
   marketingManagementLine, MARKETING_OWNER_REPLY_DAYS,
 } from "./support-line";
 import {
-  marketingSupportOwnerLine, marketingSupportSay,
+  marketingSupportOwnerLine, marketingSupportPassedBy as passedBy,
+  marketingSupportSay,
 } from "./support-words";
 import {
   marketingSupportAsked as asked, marketingSupportLine as line,
@@ -126,11 +127,8 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }
       : null;
-    // passed up: the words wait until the passing seat has confirmed
-    if (text && round === 1 && !await queue(env, e, id, text)) {
-      out.failed += 1;
-      return;
-    }
+    // the first seat passes its own; passed up, the words wait until
+    // the passing seat has confirmed them
     if (text && round > 1
       && !await back(env, e, seat, marketingSupportSay(text))) {
       out.failed += 1;
@@ -140,8 +138,15 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
       id: `${e.id}/r${round}`, entry: e.id, client: e.client, round, seat,
       outcome: settled ? "answered" : "escalated",
       ...(text ? { message: id } : {}),
-      ...(text && round > 1 ? { waits: text } : {}), at: env.now() });
+      ...(text && round > 1 ? { waits: text } : {}),
+      ...(text && round === 1
+        ? { passed: passedBy(text, e.lang, seat) } : {}), at: env.now() });
     if (!w.ok && w.code !== "exists") { out.failed += 1; return; }
+    // recorded first: nothing without a record is sent
+    if (text && round === 1 && !await queue(env, e, id, text)) {
+      out.failed += 1;
+      return;
+    }
     out[settled ? "answered" : "escalated"] += 1;
     if (settled) return;
     round += 1;
@@ -181,10 +186,6 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   const id = `reply-${e.id}-r${round}`;
   // nothing drafted leaves nothing to confirm: the line goes at once
   const waits = round > 1 && d !== null;
-  if (!waits && !await queue(env, e, id, text)) {
-    out.failed += 1;
-    return;
-  }
   // the passing seat reads all the client would, the line about
   // management included
   if (round > 1 && !await back(env, e, seat,
@@ -205,9 +206,14 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   if (!od.ok && od.code !== "exists") { out.failed += 1; return; }
   const w = await env.store.create(e.client, "support-reply", {
     id: `${e.id}/r${round}`, entry: e.id, client: e.client, round, seat,
-    outcome: "owner", message: id,
-    ...(waits ? { waits: text } : {}), at: env.now() });
+    outcome: "owner", message: id, ...(waits ? { waits: text }
+      : { passed: passedBy(text, e.lang, seat, `od-${e.id}`) }),
+    at: env.now() });
   if (!w.ok && w.code !== "exists") { out.failed += 1; return; }
+  if (!waits && !await queue(env, e, id, text)) {
+    out.failed += 1;
+    return;
+  }
   out.owner += 1;
 }
 
