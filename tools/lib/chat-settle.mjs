@@ -52,6 +52,14 @@ async function one(dir, tag, o, cfg) {
   return { talk: t.id, state: t.state };
 }
 
+/** True where a chat talk of this folder is not yet confirmed. */
+export const hasOpenChat = (dir) => {
+  const at = path.join(dir, 'talks');
+  return fs.existsSync(at) && fs.readdirSync(at)
+    .filter((n) => /^chat-[0-9a-f]+\.json$/.test(n))
+    .some((n) => talksAt(path.join(at, n)).talks.some(unsettled));
+};
+
 /** `o`: { ask, config, orderFile }, as `chatAsk` takes them. */
 export async function settleChatTalks(dir, o = {}) {
   const cfg = o.config ?? loopConfig();
