@@ -7,8 +7,10 @@ import {
   marketingClientChats, type MarketingChats,
 } from "./consent-chats";
 import { marketingConsentSettle } from "./consent-record";
+import { marketingClientQuote } from "./consent-row";
 import {
-  marketingAgainst, marketingAnswerPending, MARKETING_ASKING,
+  marketingAgainst, marketingAnswerPending, marketingRefusalOf,
+  MARKETING_ASKING,
   MARKETING_STANDING,
   type MarketingSaidSoFar,
 } from "./consent-state";
@@ -58,7 +60,10 @@ function verdict(all: readonly MarketingConsent[],
     if (latest.answer !== "yes") {
       const is = marketingAnswerPending(latest, chats, said)
         ? "unclear, still being read" : latest.answer;
-      return no(`the client's answer is ${is}`, latest.answer === "no");
+      const theirs = latest.answer === "no"
+        ? marketingClientQuote(latest.reply ?? "") : "";
+      return no(`the client's answer is ${is}${theirs
+        ? ` (${theirs})` : ""}`, latest.answer === "no");
     }
     const words = latest.reply ?? "";
     return { ok: true, line: `client: ${words}`, yes: true,
@@ -72,7 +77,10 @@ function verdict(all: readonly MarketingConsent[],
   const against = marketingAgainst(said, thing.subject,
     rule.since ?? "");
   if (against) {
-    return no(`the client's answer is ${against}`, against === "no");
+    const theirs = against === "no" ? marketingClientQuote(
+      marketingRefusalOf(chats, said, thing.subject)) : "";
+    return no(`the client's answer is ${against}${theirs
+      ? ` (${theirs})` : ""}`, against === "no");
   }
   return { ok: true, line: `client: ${rule.standing}`, yes: false };
 }

@@ -3,6 +3,7 @@
 // account manager gets one row that names it. No file is erased.
 import { marketingUsableMaterial } from "./consent-material";
 import { marketingPrint } from "./consent-record";
+import { marketingClientQuote } from "./consent-row";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore } from "../ports";
 
@@ -36,19 +37,46 @@ function strings(v: unknown, into: string[] = []): string[] {
   return into;
 }
 
+/** What the client wrote in saying no to the pictures named, quoted. */
+export async function marketingRefusedWords(store: MarketingStore,
+  client: string, names: readonly string[]): Promise<string> {
+  const all = await store.list(client, "client-consent");
+  if (!all.ok) throw new Error(all.message);
+  const no = all.records.map((x) => x.record).filter((r) =>
+    r.answer === "no" && names.includes(r.took?.[0] ?? r.subject))
+    .sort((a, b) => a.askedAt.localeCompare(b.askedAt)).at(-1);
+  return marketingClientQuote(no?.reply ?? "");
+}
+
+/** A new piece without the refused picture: its row is done. */
+async function closed(store: MarketingStore, client: string,
+  begins: string, at: string) {
+  const open = await store.list(client, "alarm", (a) => !a.closedAt
+    && !a.answer && a.figures.startsWith(begins));
+  for (const { record, version } of open.ok ? open.records : []) {
+    await store.replace(client, "alarm", { ...record, closedAt: at },
+      version);
+  }
+}
+
 /** The held pictures a piece's content names; a row is filed for them. */
 export async function marketingPieceHeld(store: MarketingStore,
   client: string, piece: string, content: unknown, at: string):
   Promise<string[]> {
   const marks = await marketingHeldMarks(store, client);
+  const begins = `${piece} is held: it uses a picture`;
   const names = [...new Set(strings(content)
     .flatMap((s) => marks.get(s) ?? []))];
   if (names.length) {
     const subject = `piece ${marketingPrint(Buffer.from(
       `${piece} ${names.join(" ")}`))}`;
-    const figures = `${piece} is held: it uses a picture the client has `
-      + "not left in use. Make it again without it.";
-    await marketingHeldAlarm(store, client, subject, subject, figures, at);
-  }
+    const figures = `${begins} the client has not left in use. Make it `
+      + "again without it.";
+    const theirs = await marketingRefusedWords(store, client, names);
+    const whole = `${figures} ${theirs}`.trim();
+    await marketingHeldAlarm(store, client, subject, subject,
+      whole.length <= 400 ? whole
+        : `${figures} Their words are on the record.`, at);
+  } else await closed(store, client, begins, at);
   return names;
 }

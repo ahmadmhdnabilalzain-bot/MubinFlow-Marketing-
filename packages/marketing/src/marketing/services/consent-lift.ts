@@ -11,6 +11,7 @@ import type { MarketingStore } from "../ports";
 const WORDS = "consent words ";
 const ASKS = "consent asks ";
 const ORDER = "order pictures ";
+const PIECE = "piece ";
 
 type Cause = (subject: string) => Promise<boolean>;
 
@@ -49,14 +50,14 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt && !a.answer
-    && [WORDS, ASKS, ORDER].some((s) => a.subject.startsWith(s)));
+    && [WORDS, ASKS, ORDER, PIECE].some((s) => a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
   if (!all) return;
   const none = await marketingPicturesHeld(store, client) === 0;
   for (const { record, version } of open.records) {
     const s = record.subject;
-    const lifted = s.startsWith(ORDER) ? none
+    const lifted = s.startsWith(ORDER) || s.startsWith(PIECE) ? none
       : s.startsWith(ASKS) ? await asksLifted(all)(s)
         : await wordsLifted(store, client, all, none)(s);
     if (lifted) {

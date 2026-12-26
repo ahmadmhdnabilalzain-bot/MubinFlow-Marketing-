@@ -63,15 +63,20 @@ const needed = async (p: MarketingSaidPorts, m: MarketingMessage,
   || pictures.some((x) => entryOf(m.first, x)?.says !== "not_mentioned")
   || await atStake(p, m.client);
 
+/** A plain no: its row is filed once the order's rows are. */
+const SAID_NO = "They said no: not used.";
+
 /** Why a person must look at this message, if they must. */
 function why(m: MarketingMessage, pictures: MarketingPictureRef[],
-  second: MarketingSecondAnswer, held: boolean, says: string[]) {
+  second: MarketingSecondAnswer, held: boolean, says: string[],
+  refused: boolean) {
   if (second.pictures.some((s) => s.condition)) {
     return "They set a condition: held.";
   }
   if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
     return "The reading left a picture out: held.";
   }
+  if (refused) return SAID_NO;
   if (!held) return null;
   return says.length ? `Held on their words "${says.join(" ")}".`
     : "Their words may refuse a picture: held.";
@@ -85,10 +90,12 @@ async function judged(p: MarketingSaidPorts, m: MarketingMessage,
   // a page has no answering agent to speak of pictures
   const owed = !m.chat.startsWith("page/");
   let held = says.length > 0;
+  let refused = false;
   for (const x of pictures) {
     const is = marketingJoined({ first: entryOf(m.first, x)?.says,
       second: entryOf(second.pictures, x), owed, net: says.length > 0 });
     held ||= is === "unclear";
+    refused ||= is === "no";
     await marketingSaidFiled(p.store, m, x.subject, is);
   }
   // no picture by name yet: it stands for every later one
@@ -97,8 +104,9 @@ async function judged(p: MarketingSaidPorts, m: MarketingMessage,
     held = true;
     await marketingSaidFiled(p.store, m, MARKETING_STANDING, "unclear");
   }
-  const look = why(m, pictures, second, held, says);
-  if (look) await marketingWordsRow(p.store, m, look);
+  const look = why(m, pictures, second, held, says, refused);
+  if (look && look !== SAID_NO) await marketingWordsRow(p.store, m, look);
+  return look === SAID_NO;
 }
 
 /** The pictures the first seat's answer leaves out. */
@@ -129,9 +137,13 @@ async function ask(p: MarketingSaidPorts, m: MarketingMessage,
   const names = pictures.map((x) => x.name);
   const second = await marketingSecondAnswer(p, m,
     names.length ? names : ["*"], asked);
-  if (!second) return marketingWordsRow(p.store, m, failed);
-  await judged(p, m, pictures, second, asked);
+  if (!second) {
+    await marketingWordsRow(p.store, m, failed);
+    return false;
+  }
+  const no = await judged(p, m, pictures, second, asked);
   await marketingAskClosed(p.store, m, key);
+  return no;
 }
 
 /** With no picture yet nothing is bought. A chat's lines are on file
@@ -149,15 +161,26 @@ async function one(p: MarketingSaidPorts, m: MarketingMessage,
   const had = await p.store.get(m.client, "consent-read", key);
   // two messages of one instant are told apart by their words
   if (had.ok && (had.record.kept || had.record.done
-    && had.record.of === marketingConsentKey(m.words))) return;
+    && had.record.of === marketingConsentKey(m.words))) return false;
   const pictures = await marketingPicturesOf(p, m.client);
   if (!await marketingPicturePresent(p.store, m.client, pictures.length)) {
     if (!had.ok) await keep(p, m, key);
   } else if (await needed(p, m, pictures)) {
-    await ask(p, m, pictures, key,
+    return ask(p, m, pictures, key,
       (had.ok ? had.record.tries ?? 0 : 0) + 1, now);
   } else {
     await marketingAskClosed(p.store, m, key);
+  }
+  return false;
+}
+
+/** A clear no always has its one row: the order's own, which quotes it,
+ * else one for the words. */
+async function noRow(p: MarketingSaidPorts, m: MarketingMessage) {
+  const open = await p.store.list(m.client, "alarm", (a) => !a.closedAt
+    && !a.answer && a.subject.startsWith("order pictures "));
+  if (!open.ok || !open.records.length) {
+    await marketingWordsRow(p.store, m, SAID_NO);
   }
 }
 
@@ -168,8 +191,9 @@ export async function marketingReadSaid(p: MarketingSaidPorts,
   m: MarketingMessage, now: string = m.at): Promise<void> {
   const key = marketingMessageKey(m.chat, m.at);
   await marketingAskEarlier(p, m.client, now, key);
-  await one(p, m, key, now);
+  const no = await one(p, m, key, now);
   await marketingOrderPicturesRows(p.store, m.client);
+  if (no) await noRow(p, m);
   await marketingConsentLift(p.store, m.client, now);
 }
 

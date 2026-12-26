@@ -25,7 +25,9 @@ import {
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
-import { marketingPieceHeld } from "./consent-release";
+import {
+  marketingPieceHeld, marketingRefusedWords,
+} from "./consent-release";
 import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
 import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
@@ -202,8 +204,11 @@ async function pictureHold(env: MarketingToolEnv, i: Input) {
   const piece = i.ref.artifact;
   const held = await marketingPieceHeld(env.ports.store, env.run.client,
     piece, content, now.instant);
-  return held.length ? marketingToolNo("action-refused", `${piece} uses a `
-    + `picture the client has not left in use: ${held.join(", ")}`) : null;
+  if (!held.length) return null;
+  const theirs = await marketingRefusedWords(env.ports.store,
+    env.run.client, held);
+  return marketingToolNo("action-refused", `${piece} uses a picture the `
+    + `client has not left in use: ${held.join(", ")}. ${theirs}`.trim());
 }
 
 async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,

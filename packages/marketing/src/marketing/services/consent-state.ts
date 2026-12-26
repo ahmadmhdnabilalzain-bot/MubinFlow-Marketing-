@@ -41,6 +41,15 @@ export function marketingAgainst(said: MarketingSaidSoFar,
   return mine.some((s) => s.says === "unclear") ? "unclear" : null;
 }
 
+/** The words of the client's latest message that said no to it. */
+export function marketingRefusalOf(chats: MarketingChats,
+  said: MarketingSaidSoFar, subject: string): string {
+  const no = of(said, subject).filter((s) => s.says === "no")
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+  return no ? (chats[no.chat] ?? []).filter((l) => l.at === no.at
+    && theirs(l)).map((l) => l.text).join(" ") : "";
+}
+
 /** Whether what they answered is still waiting for our reading: a
  * message being read, or one nothing has read yet. That is our silence,
  * not their answer. */

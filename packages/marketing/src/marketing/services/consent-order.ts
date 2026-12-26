@@ -9,6 +9,7 @@ import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom } from "./consent-door";
 import { marketingMaterialHeld } from "./consent-material";
 import { marketingPrint } from "./consent-record";
+import { marketingClientQuote } from "./consent-row";
 import { marketingConsentNow, MARKETING_ASKING }
   from "./consent-state";
 import { marketingNet, marketingPlain } from "./consent-words";
@@ -125,6 +126,15 @@ const lastNo = (r: Read) => [
   ...Object.values(r.words).flat().filter((l) => l.from === "client"
     && marketingNet(l.text)).map((l) => l.at)].sort().at(-1) ?? "";
 
+/** The words of their latest no, quoted as theirs. */
+function theirNo(r: Read): string {
+  const no = r.said.filter((x) => x.says === "no")
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+  return no ? marketingClientQuote((r.words[no.chat] ?? [])
+    .filter((l) => l.at === no.at && l.from === "client")
+    .map((l) => l.text).join(" ")) : "";
+}
+
 /** The print of the work a declaration is said of: the order's
  * documents as they now stand. */
 function workOf(r: Read, meant: Set<string>) {
@@ -162,7 +172,7 @@ const lastAt = (r: Read) => [...Object.values(r.words).flat(), ...r.marks,
 /** The row for these pictures, filed once; true when a manager has
  * declared that none of them is in it. */
 async function declared(ops: MarketingPictureOps, client: string,
-  subject: string, names: string[], at: string) {
+  subject: string, names: string[], theirs: string, at: string) {
   const rows = await ops.list(client, "alarm",
     (a) => a.subject === subject);
   const said = rows.ok ? rows.records[0]?.record.answer?.words ?? "" : "";
@@ -170,8 +180,10 @@ async function declared(ops: MarketingPictureOps, client: string,
     return true;
   }
   if (ops.create) {
+    const figures = figuresOf(names);
+    const whole = `${figures} ${theirs}`.trim();
     await marketingHeldAlarm(ops as MarketingStore, client, subject,
-      subject, figuresOf(names), at);
+      subject, whole.length <= 400 ? whole : figures, at);
   }
   return false;
 }
@@ -190,7 +202,7 @@ export async function marketingOrderPicturesShut(ops: MarketingPictureOps,
   if (held.length === 0) return null;
   const names = [...new Set(held.map((h) => h.name))].sort();
   if (await declared(ops, client, rowKey(r, held), names,
-    lastAt(r))) return null;
+    theirNo(r), lastAt(r))) return null;
   return `pictures that may no longer be used may be in it: ${
     names.join(", ")}`;
 }

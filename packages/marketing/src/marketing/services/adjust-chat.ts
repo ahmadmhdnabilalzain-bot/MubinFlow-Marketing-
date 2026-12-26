@@ -28,7 +28,9 @@ import {
   marketingRequestRoutingOpen, MARKETING_OUTSIDE_ORDER,
 } from "./job-request-routing";
 import { marketingAdjustmentAsked } from "./job-delivery";
-import { marketingWords, marketingWordTurns } from "./chat-words";
+import {
+  marketingSaidFor, marketingWords, marketingWordTurns,
+} from "./chat-words";
 import { marketingChatClean } from "./intake-chat-fields";
 
 /** What the agent is given at each turn. */
@@ -90,6 +92,13 @@ type Route = { route: "revision" | "request-routing"; reason?: string };
 /** The code's judgement of one turn: why it is refused, or the route
  * its request takes (LEDGER 4qr): a revision round when the
  * feedback is clear and workable, else a paid new order. */
+/** The client's own words of the message that asked the change. */
+function askedIn(st: MarketingAdjustChat, at: string | undefined) {
+  const words = st.turns.filter((x) => x.from === "client" && x.at === at)
+    .map((x) => x.text).join(" ");
+  return words ? marketingSaidFor(words) : undefined;
+}
+
 function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   delivered: readonly string[], left: number): string | Route | null {
   const say = marketingWords(t.say);
@@ -247,7 +256,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         say += ` ${line}`;
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
-          st.jobNumber, by, st.pending.request, d.rounds);
+          st.jobNumber, by, st.pending.request, d.rounds, undefined,
+          askedIn(st, st.pending.at));
         if (!r.ok) return r;
         round = r.round;
         const l = marketingRoundLine(r.round);
