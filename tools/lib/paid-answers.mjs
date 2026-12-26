@@ -10,8 +10,9 @@
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. What was taken stays through an error. Two runs in
 // a row that end in one and buy nothing mark suspect the answers handed
-// back in them. An answer bought to replace another is never marked suspect
-// again, so each is bought anew once at most.
+// back in them. Such an answer is bought anew at once the first time, then
+// only by the clock: after ten minutes, an hour, and six hours from then on,
+// until one can be read.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
@@ -40,12 +41,17 @@ const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'),
 const file_ = (entry, state) => {
   entry.state = state;
   write(entry.file, { state, run: entry.run, refused: entry.refused,
-    renewed: entry.renewed, quiet: entry.quiet, done: entry.done,
-    got: entry.got });
+    renewals: entry.renewals, renewedAt: entry.renewedAt, quiet: entry.quiet,
+    done: entry.done, got: entry.got });
 };
 const entryOf = (file, run, rec) => ({ file, run, got: rec.got,
-  state: rec.state, renewed: rec.renewed, quiet: rec.quiet,
-  done: rec.done });
+  state: rec.state, renewals: rec.renewals, renewedAt: rec.renewedAt,
+  quiet: rec.quiet, done: rec.done });
+
+/** How long after its last renewal an answer is not bought anew again. */
+const WAITS = [0, 10, 60, 360].map((minutes) => minutes * 60_000);
+const due = (r) => Date.now() >= (r.renewedAt ?? 0)
+  + WAITS[Math.min(r.renewals ?? 0, WAITS.length - 1)];
 
 /** The run went on: what it was given is its own now. */
 function prove(s, before = Infinity) {
@@ -70,9 +76,9 @@ function wentOn(s) {
  * throw. */
 function threw(s) {
   for (const e of s.back) {
-    if (e.done || e.renewed) continue;
+    if (e.done) continue;
     e.quiet = s.paid ? undefined : (e.quiet ?? 0) + 1;
-    file_(e, e.quiet >= 2 ? 'suspect' : e.state);
+    file_(e, e.quiet >= 2 && due(e) ? 'suspect' : e.state);
   }
 }
 
@@ -156,9 +162,9 @@ function filed(s, dir, print, free, renew) {
     if (renew) s.back.add(entry);
     return plain(free(rec.got));
   }
-  // one given by a run that stopped is suspect, unless it is a renewal
+  // one given by a run that stopped is suspect, once a new buy is due
   const open = rec.state === 'unread' || (rec.state === 'given'
-    && rec.renewed);
+    && !due(rec));
   if (!open || rec.run === s.run) return null;
   use();
   // marked before it is handed out
@@ -194,8 +200,9 @@ function bought(s, dir, print, got, { keep }) {
       const { file, use } = slot(s, dir, print);
       const had = fs.existsSync(file) ? onFile(file) : null;
       use();
-      entry = { file, run: s.run, got,
-        renewed: Boolean(had && !had.refused) };
+      // one bought in the place of another counts, and dates, a renewal
+      entry = { file, run: s.run, got, ...(had && !had.refused
+        && { renewals: (had.renewals ?? 0) + 1, renewedAt: Date.now() }) };
     }
     file_(entry, state);
   };
