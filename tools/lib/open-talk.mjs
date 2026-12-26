@@ -190,11 +190,15 @@ async function run(t, talk) {
   return t.next;
 }
 
+/** The piece a talk is on: the print of the task it was opened under. */
+const pieceOf = (t) => crypto.createHash('sha256')
+  .update(String(t.o.task)).digest('hex').slice(0, 12);
+
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${
-      crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
+    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${pieceOf(t)
+    }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
     to: ask.to, question: whole(ask.question.trim(), t.seat.id),
     jobNumber: t.seat.job }, new Date().toISOString());
   keep(t, talk);
@@ -217,12 +221,14 @@ function refusal(t, ask) {
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-/** Talks this seat opened on this step and never confirmed (a lost
- * run) are taken up before anything else. */
+/** Talks this seat opened on this piece and never confirmed (a lost
+ * run) are taken up before anything else. Another piece's talk stays
+ * open, and its own. */
 async function takeUp(t) {
   let r = null;
   for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && !running.has(`${t.seat.file}#${x.id}`)) {
+    if (x.state !== 'confirmed' && x.id.includes(`#${pieceOf(t)}-`)
+      && !running.has(`${t.seat.file}#${x.id}`)) {
       r = await run(t, x);
     }
   }

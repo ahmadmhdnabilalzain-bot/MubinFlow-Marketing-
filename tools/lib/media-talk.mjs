@@ -54,17 +54,11 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
     await nextAsk(talk, a, say, file)}\n` : '');
 
-/** One row on the order's file for the account manager, while no take has
- * met the ruling: the take itself is made by the step's worker. */
+/** While no take has met the ruling the piece is held: the take itself is
+ * made by the step's worker. */
 function holdFor(a, talk) {
-  if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
-  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
-    why: `${talk.id} is held until a new take meets the ruling` })];
-  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
+  if (!owed(talk)) return;
+  fileRow(a, talk.id, `${talk.id} is held until a new take meets the ruling`);
 }
 
 /** Ends the review file with the talk's line, replacing an earlier one. */
@@ -111,6 +105,47 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
+/** The piece judged, by its own files: their paths from the order's
+ * folder. A long one is cut to its tail with a print of the whole. */
+function pieceOf(a) {
+  const root = path.dirname(path.resolve(a.order ?? a.out));
+  const name = a.media.map((f) => path.relative(root, path.resolve(f)))
+    .sort().join('+').replace(/[\s:#@]+/g, '_') || a.step;
+  return name.length <= 60 ? name : `${name.slice(-48)}~${
+    createHash('sha256').update(name).digest('hex').slice(0, 11)}`;
+}
+
+/** The talk base of this judgement: the piece's open or ruled talk, else
+ * one named after the piece and the print of the version judged. Another
+ * piece's talk is never taken up. */
+function baseOf(talks, stem, a) {
+  const own = `${stem}:${pieceOf(a)}@`;
+  const had = talks.findLast((t) => t.id.startsWith(own)
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+  return had ? had.id.split('#')[0]
+    : `${own}${takeOf(a.media).slice(0, 12)}`;
+}
+
+/** A talk on file from before talks named their piece is nobody's to
+ * close: while open it is held, with its row. */
+function holdNameless(a, talks, stem) {
+  for (const t of talks) {
+    if (t.id.split('#')[0] !== stem || t.state === 'confirmed') continue;
+    fileRow(a, t.id, `${t.id} names no piece: held until a person rules`);
+  }
+}
+
+/** One row on the order's file for the account manager. */
+function fileRow(a, matter, why) {
+  if (!a.order || !fs.existsSync(a.order)) return;
+  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
+  const rows = order.approvals ?? [];
+  if (rows.some((r) => r.kind === 'held' && r.matter === matter)) return;
+  order.approvals = [...rows, heldRow({ order: a.job, matter,
+    seat: a.maker, at: new Date().toISOString(), why })];
+  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
+}
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
@@ -118,7 +153,9 @@ export async function mediaTalk({ a, text, returned, say }) {
     a.out)), `${a.job}-${a.step}.talks.json`));
   const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
-  const base = `${a.job}/${a.step}/media-review`;
+  const stem = `${a.job}/${a.step}/media-review`;
+  const base = baseOf(talks, stem, a);
+  holdNameless(a, talks, stem);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
   const talk = await judgeTalk(talks, {
@@ -129,7 +166,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
   holdFor(a, talk);
-  if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
+  if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, talk.id);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
