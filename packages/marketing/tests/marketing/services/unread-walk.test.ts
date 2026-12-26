@@ -32,18 +32,13 @@ export function emptied(source: string): string[] {
 /** file and read, and why an empty answer there is safe. */
 const STRICTER = "read as none, the check that follows refuses more";
 const SHOWN = "shown to a reader only; nothing is let through by it";
-/** These tool files are another unit's in this step. */
-const THEIRS = "in another unit's file in this step: read there";
 const NAMED: Record<string, string> = {
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
   "talks-alarm.ts docs:document": "with no job the talk holds every order",
   "toolhost-calendar.ts l:document": SHOWN,
   "toolhost-five.ts d:document": STRICTER,
-  "toolhost-misc.ts l:document": THEIRS,
   "toolhost-moves.ts l:document": STRICTER,
-  "toolhost-recommend.ts b:document": THEIRS,
-  "toolhost-recommend.ts l:document": THEIRS,
-  "toolhost-render-size.ts l:document": THEIRS,
+  "toolhost-recommend.ts b:document": STRICTER,
   "toolhost-review.ts docs:document": SHOWN,
   "toolhost-site-rivals.ts l:document": STRICTER,
   "toolhost-talk-view.ts l:consult": SHOWN,

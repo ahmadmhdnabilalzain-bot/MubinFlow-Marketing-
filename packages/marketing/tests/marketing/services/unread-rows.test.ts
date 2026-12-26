@@ -10,9 +10,15 @@ import {
 } from "../../../src/marketing/services/talks-read";
 import { marketingTalksTakeUp }
   from "../../../src/marketing/services/talks-take-up";
+import { marketingBriefFieldIn }
+  from "../../../src/marketing/services/toolhost-misc";
+import { marketingPieceDestinations }
+  from "../../../src/marketing/services/toolhost-render-size";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { ask, judge, make, maker, mkRig, reviewer } from "./mk-kit";
 import { heldRows, unreadable } from "./unread-kit";
+import { ATTEMPT_MAKER, refusedAttempt } from "./talk-n-probes";
+import { moveOf, talkOf } from "./talk-kit";
 
 const AT = "2026-12-06T09:00:00.000Z";
 beforeEach(marketingUnreadForget);
@@ -145,5 +151,48 @@ describe("an answered row of a failing read", () => {
     const later = "2027-01-20T09:00:00.000Z";
     await fail(s, 3, later);
     expect((await open(s)).filter((r: any) => !r.answer)).toHaveLength(1);
+  });
+});
+
+describe("the maker's words over an unread talk", () => {
+  it("are kept and filed when the talk reads again", async () => {
+    const a = await refusedAttempt();
+    const ports = a.r.ports as { store: unknown };
+    const good = a.r.ports.store;
+    const real = a.r.media.media;
+    let cut = false;
+    const at = await moveOf(a.r as never, a.id, ATTEMPT_MAKER);
+    // the talk stops answering once the paid picture is being made
+    const generate = real.generate.bind(real);
+    real.generate = (async (...x: Parameters<typeof generate>) => {
+      cut = true;
+      ports.store = unreadable(good, "consult", Infinity, "refused", "get");
+      return generate(...x);
+    }) as never;
+    const m = ask(await at.host.call("media_make", make("still-one",
+      "key-unread-2", { redo: { replaces: 1, why: "Cold light" },
+        words: "I warmed the light." })));
+    expect(cut).toBe(true);
+    expect(m.ok, m.message).toBe(true);
+    ports.store = good;
+    ask(await a.q.call("media_make", judge("still-one", 2, "accept",
+      { words: "The light is warm now." })));
+    const t = await talkOf(a.r as never, a.id);
+    expect(t.turns.map((x) => x.text)).toContain("I warmed the light.");
+    expect(t.state).toBe("confirmed");
+  });
+});
+
+describe("tool reads of documents that never answer", () => {
+  const down = async () => unreadable((await m2aRig()).ports.store,
+    "document", Infinity);
+  it("raises nothing about what the brief may ask", async () => {
+    await expect(marketingBriefFieldIn({ ports: { store: await down() },
+      run: { client: CLIENT } } as never, "the price"))
+      .rejects.toThrow("could not be read");
+  });
+  it("renders no size for an unread calendar", async () => {
+    await expect(marketingPieceDestinations(await down(), CLIENT, "k1"))
+      .rejects.toThrow("could not be read");
   });
 });

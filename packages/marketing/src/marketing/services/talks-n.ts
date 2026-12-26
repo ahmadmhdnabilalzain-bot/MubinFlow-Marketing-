@@ -223,22 +223,43 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
     + "in full";
 }
 
-/** The maker's next attempt answers the reviewer's refusal. */
+/** The maker's words on an open talk it owes an answer in. */
+const owes = (t: MarketingTalk, who: string) =>
+  t.state === "open" && t.ruler === undefined && t.to === who;
+
+/** The maker's next attempt answers the reviewer's refusal. False where
+ * the talk could not be read: the caller keeps the words for later. */
 export async function marketingAttemptAnswered(env: MarketingToolEnv,
-  a: MakeAttempt, words: string | undefined): Promise<void> {
+  a: MakeAttempt, words: string | undefined): Promise<boolean> {
   const got = await stored(env, a);
   // unread: the talk stays open and owed, so it holds what it holds
-  if (got.is === "unread") return tell(env);
-  if (got.is === "none") return;
+  if (got.is === "unread") {
+    await tell(env);
+    return false;
+  }
+  if (got.is === "none" || !owes(got.record, env.run.agent)) return true;
   const t = got.record;
-  if (t.state !== "open" || t.ruler !== undefined
-    || t.to !== env.run.agent) return;
   // made from another task: the one asking for it is done, or it would
   // pay for the same thing again
   const answered = marketingTalkMended(t, words ?? "", a.at);
-  if (answered === t) return;
+  if (answered === t) return true;
   await follow(env, answered,
   t.consultTask === env.run.task.id ? undefined : t.consultTask);
+  return true;
+}
+
+/** Words kept over an unread talk are filed now that it reads. */
+async function fileSaid(env: MarketingToolEnv, a: MakeAttempt,
+  t: MarketingTalk | undefined) {
+  if (!a.said || !t || !owes(t, a.by ?? "generation-specialist")) return t;
+  const answered = marketingTalkMended(t, a.said, a.at);
+  if (answered === t) return t;
+  const filed = await follow(env, answered);
+  if (!filed.ok) throw new Error(`the words were not filed: ${
+    filed.message}`);
+  const now = await stored(env, a);
+  if (now.is !== "found") throw new Error("the talk could not be read");
+  return now.record;
 }
 
 const refusalOf = (a: MakeAttempt) =>
@@ -257,7 +278,8 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
     await tell(env);
     throw new Error(`the verdict was not filed: ${got.why}`);
   }
-  const was = got.is === "found" ? got.record : undefined;
+  const was = await fileSaid(env, a,
+    got.is === "found" ? got.record : undefined);
   // a retry after the decision was filed: this attempt is refused once
   if (refused !== null && was?.turns.some((x) =>
     x.text.startsWith(`${refusalOf(a)}:`))) return;

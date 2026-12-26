@@ -5,6 +5,7 @@ import {
   marketingTalkDue, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
+import { marketingKept } from "./talks-read";
 
 const NOTE = "waiting for hand-over ";
 
@@ -14,8 +15,10 @@ export const marketingQuestioned = (t: MarketingTalk) =>
 /** Blocks the task until the talks named are confirmed. */
 export async function marketingHandOverHold(ops: MarketingStoreOps,
   client: string, id: string, talks: readonly string[], now: string) {
-  const got = await ops.get(client, "task", id);
-  if (!got.ok || !["queued", "running"].includes(got.record.state)) return;
+  // unread: counted, and told after three; the hand-in is refused anyway
+  const got = await marketingKept(ops, client, "task", id);
+  if (got.is !== "found"
+    || !["queued", "running"].includes(got.record.state)) return;
   await ops.replace(client, "task", { ...got.record, state: "blocked",
     blockedReason: "consult", blockedAt: now,
     blockedNote: NOTE + talks.join(" ") }, got.version);
