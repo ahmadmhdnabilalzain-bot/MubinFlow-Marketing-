@@ -1,41 +1,27 @@
-// LEDGER 4te: the owner's two typed words as app functions. A copy of
-// a real order in a temp folder (test word only; the live order is
-// never signed here): wrong word refused, nothing changes, the view
-// shows the brief first and the read-back only when current.
+// LEDGER 4te: the owner's two typed words as app functions, on the made
+// order in a temp folder (test word only): wrong word refused, nothing
+// changes, the view shows the brief first and the read-back only when
+// current.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {
   ownerSign, ownerView, readBackCurrent,
 } from './lib/owner-sign.mjs';
+import { madeAwaitingBrief } from './lib/made-order.mjs';
 
-const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
-  import.meta.url)
-  .pathname;
+const copyOrder = async () => (await madeAwaitingBrief()).file;
 
-function copyOrder() {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'osign-'));
-  fs.cpSync(REAL, d, { recursive: true });
-  const f = path.join(d, 'order.json');
-  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
-  // the copy's own paths
-  const fix = (x) => (typeof x === 'string'
-    ? x.replace(/^jobs\/mubinflow-ae-site\//, `${d}/`) : x);
-  o.awaiting = (o.awaiting ?? []).map((a) => ({ ...a, doc: fix(a.doc) }));
-  fs.writeFileSync(f, JSON.stringify(o, null, 2));
-  return f;
-}
-
-test('the view shows the brief first, the read-back page not yet', () => {
-  const v = ownerView(copyOrder());
+test('the view shows the brief first, the read-back page not yet', async () => {
+  const v = ownerView(await copyOrder());
   assert.equal(v.next, 'sign-brief');
-  assert.equal(v.brief.version, 8);
+  assert.equal(v.brief.version, 1);
+  assert.equal(v.readBack, null);
 });
 
 test('a wrong word signs nothing', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const before = fs.readFileSync(f, 'utf8');
   const r = await ownerSign(f, 'brief', { typed: 'banana', by: 'Owner' });
   assert.equal(r.ok, false);
@@ -44,14 +30,14 @@ test('a wrong word signs nothing', async () => {
 });
 
 test('the read-back refuses a word while the page is not current', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const r = await ownerSign(f, 'readback', { typed: 'Confirmed',
     by: 'Owner' });
   assert.equal(r.ok, false);
   assert.match(r.lines[0], /not ready/);
 });
 
-test('a page made before the brief was signed is not current', () => {
+test('a page made before the brief was signed is not current', async () => {
   const o = { readBack: { status: 'awaiting-client',
     at: '2026-12-20T05:00:00.000Z' }, awaiting: [],
   records: [{ artifact: 'client-brief', kind: 'sign-off', typed: 'x',
@@ -62,7 +48,7 @@ test('a page made before the brief was signed is not current', () => {
 });
 
 test('the right word signs the brief in the copy, history logged', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const r = await ownerSign(f, 'brief', { typed: 'Confirmed',
     by: 'Test owner' });
   assert.equal(r.ok, true, r.lines.join('\n'));

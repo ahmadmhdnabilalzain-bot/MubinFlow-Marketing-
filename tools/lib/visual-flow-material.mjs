@@ -8,10 +8,11 @@ import { execFileSync } from 'node:child_process';
 import {
   cloneOf, hashOf, materialProblems, readSource,
 } from './order-materials.mjs';
+import { productsOf } from './client-names.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
 /** The entry the options describe, read from the clone; or why not. */
-export function entryOf(opts) {
+export function entryOf(opts, order) {
   const m = { id: opts.id, repo: opts.repo, path: opts.path,
     scope: opts.scope, ledger: opts.ledger };
   const dir = m.repo && cloneOf(m.repo);
@@ -21,7 +22,7 @@ export function entryOf(opts) {
   try { m.sha256 = hashOf(m, dir); } catch (e) {
     return { why: [`material: ${String(e.message)}`] };
   }
-  const bad = materialProblems(m);
+  const bad = materialProblems(m, productsOf(order));
   if (bad.length > 0) return { why: bad };
   try { readSource(m, dir); } catch (e) { return { why: [e.message] }; }
   return { m };
@@ -29,7 +30,7 @@ export function entryOf(opts) {
 
 export async function materialCommand(file, opts, deps) {
   const order = deps.read(file);
-  const got = entryOf(opts);
+  const got = entryOf(opts, order);
   const have = (order.materials ?? []).some((x) => x.id === opts.id);
   const bad = got.why ?? (have ? [`material: ${opts.id} is already filed`]
     : []);

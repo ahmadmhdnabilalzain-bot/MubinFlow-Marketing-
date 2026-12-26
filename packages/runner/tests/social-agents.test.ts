@@ -46,6 +46,8 @@ describe("the design of a post", () => {
       expect(got[0]!.design?.loop?.accentWords).toEqual(["today", 0]);
       expect(seen[0]!.first).toMatch(/Seed 1: keep cta=visit/);
       expect(seen[0]!.system).toMatch(/Social design options/);
+      // the writer of a client's posts is told no name of ours
+      expect(seen[0]!.system).not.toMatch(/MubinFlow/);
     });
   it("only a post carries a design: a reel with one is refused",
     async () => {

@@ -28,11 +28,6 @@ test('planted: a returned post is repaired once and read twice, by one '
   assert.equal(got.returned.en, 'Bread, ready by 3 pm.');
   assert.equal(got.returned.arOk, true);
 });
-test('planted: a post that breaks the brand term is refused at every '
-  + 'exit of the writer (4sv, post-copy gate)', () => {
-  assert.deepEqual(got.gated, { write: true, repair: true,
-    revise: true });
-});
 test('hashtags: a banned tag is repaired by the writer, or the order '
   + 'stops in words (4wm)', () => {
   assert.equal(got.hashtags.fixed, 1);

@@ -243,8 +243,9 @@ export function refusalOf(text) {
 // Where a text is read decides which terms bind it. A text that speaks
 // for the agency to the client (a reply, a brief, a mail) keeps every
 // term. A text made for the client's own public (post copy, page text)
-// is the client's voice: its own prices, hosting and VAT are its own
-// business, so only the brand terms bind it. The scheduling and
+// is the client's voice: its own prices, hosting, VAT and names are its
+// own business, so no term of ours binds it; on our own app's pieces
+// (`own`) the brand terms do. The scheduling and
 // campaigns services post for the client, and so do the social and ads
 // services (4ul): where the place names only such services, 4gl does not
 // bind. With no service named it does.
@@ -277,9 +278,10 @@ export const visibleText = (html) => unheld(html)
  * 'mail', each with ':<service>[,<service>]' (agency voice),
  * 'post-copy' or 'page-text' (the client's voice). An unknown place
  * throws. */
-export function clientTextFaults(text, where, theirs = []) {
+export function clientTextFaults(text, where, theirs = [], own = false) {
   const [kind, service] = String(where).split(':');
   if (PUBLIC.includes(kind)) {
+    if (!own) return [];
     const t = kind === 'page-text' ? visibleText(text) : text;
     return ownerTermsFaults(t, BRAND_IDS);
   }
@@ -294,8 +296,8 @@ export function clientTextFaults(text, where, theirs = []) {
 /** The text when it keeps the owner terms; a refusal that names each
  * term and line when it does not. The one call at every exit of a
  * client-facing text (a refused text is never shown or sent). */
-export function gateClientText(text, where, theirs) {
-  const faults = clientTextFaults(text, where, theirs);
+export function gateClientText(text, where, theirs, own) {
+  const faults = clientTextFaults(text, where, theirs, own);
   if (faults.length > 0) throw new OwnerTermsRefusal(where, faults);
   return text;
 }

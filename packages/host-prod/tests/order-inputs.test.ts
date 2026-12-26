@@ -106,7 +106,11 @@ describe("an opened order keeps its signed records", () => {
     expect(on.records.map((r: { artifact: string }) => r.artifact)).toEqual([
       "client-brief",
     ]);
-    expect(slotTable(on).products.length).toBeGreaterThan(1);
+    // the buttons are the actions filed on the order, as for any order
+    const table = slotTable({ ...on,
+      actions: [{ action: "Book a visit", target: "/book" }] });
+    expect(table.products.length).toBeGreaterThan(1);
+    expect(table.actions).toEqual({ primary: "Book a visit" });
   });
 
   it("leaves a brief the client has not approved off", async () => {

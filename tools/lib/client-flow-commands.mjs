@@ -199,7 +199,9 @@ async function briefArabicCmd(file, order, opts, deps) {
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names,
+    wait.version ?? 1, { ...withAsk(opts, deps),
+      // our product names bind our own app's texts, never a client's
+      names: order.ownSite ? names : undefined,
       keep: (o) => deps.write(file, o) });
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',

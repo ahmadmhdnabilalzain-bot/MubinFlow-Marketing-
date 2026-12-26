@@ -13,10 +13,10 @@ import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
 import { briefTalkProblems, confirmBrief } from './brief-arabic-talk.mjs';
+import { namesOf } from './client-names.mjs';
 
 export const BRIEF_ARABIC_SEAT = 'arabic-editor';
 export const BRIEF_ARABIC_STATUS = 'awaiting-arabic-check';
-const LATIN_KEPT = /MubinFlow - [A-Z][a-z]+(?: [A-Z][a-z]+)*/g;
 const ARABIC = /[\u0600-\u06FF]/;
 
 /** A fingerprint of the English lines, so a changed brief is seen. */
@@ -28,16 +28,19 @@ export const linesOfBody = (body) => flatten(body)
   .join('\n').split('\n');
 
 /** Faults of an Arabic draft against its English lines: empty. */
-export function arabicDraftProblems(en, ar, names) {
+export function arabicDraftProblems(en, ar, names, kept = []) {
   const out = [];
+  const without = (line) => kept.reduce((t, n) => t.split(n).join(' '),
+    line);
   if (!Array.isArray(ar) || ar.length !== en.length) {
     return [`the translation has ${Array.isArray(ar) ? ar.length : 'no'} `
       + `lines for ${en.length}`];
   }
   en.forEach((line, i) => {
-    if (/[A-Za-z]{4}/.test(line.replace(LATIN_KEPT, '')) && !ARABIC
-      .test(ar[i] ?? '')) out.push(`line ${i + 1} is not Arabic`);
-    for (const m of line.match(LATIN_KEPT) ?? []) {
+    if (/[A-Za-z]{4}/.test(without(line)) && !ARABIC.test(ar[i] ?? '')) {
+      out.push(`line ${i + 1} is not Arabic`);
+    }
+    for (const m of kept.filter((n) => line.includes(n))) {
       if (!String(ar[i]).includes(m)) {
         out.push(`line ${i + 1} changes the name ${m}`);
       }
@@ -55,8 +58,8 @@ export function arabicDraftProblems(en, ar, names) {
 
 const SYSTEM = 'Translate each English line of a business brief into '
   + 'formal Modern Standard Arabic for a UAE business owner. Keep every '
-  + 'number, date and colour code as written. Keep every name of the '
-  + 'form "MubinFlow - <Product>" exactly as written, in Latin letters. '
+  + 'number, date and colour code as written. Keep every brand, product '
+  + 'and person\'s name exactly as the line writes it, in its own letters. '
   + 'Keep a leading indent and any "Label:" in step with the line. Never '
   + 'write the words "AI" or "artificial intelligence" unless the English '
   + 'line does. Answer with a JSON array of strings, one per input line, '
@@ -69,7 +72,8 @@ export async function translateLines(lines, deps, note = '') {
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
     const r = await deps.ask({ channel: 'arabic-pass',
-      seat: BRIEF_ARABIC_SEAT, system: note ? `${SYSTEM} ${note}` : SYSTEM,
+      seat: BRIEF_ARABIC_SEAT, system: [SYSTEM, note].filter(Boolean)
+        .join(' '),
       task: JSON.stringify(chunk) });
     const m = /\[[\s\S]*\]/.exec(r.text ?? '');
     let got = [];
@@ -85,7 +89,9 @@ export async function translateLines(lines, deps, note = '') {
 async function draftOf(order, lines, sha, deps) {
   const had = order.briefArabicDraft;
   if (had?.sha === sha) return had;
-  const t = await translateLines(lines, deps);
+  const kept = namesOf(order);
+  const t = await translateLines(lines, deps, kept.length
+    ? `The names kept: ${kept.join('; ')}.` : '');
   return t.problems ? t : { sha, ar: t.ar, open: [] };
 }
 
@@ -98,7 +104,7 @@ export async function briefArabic(order, lines, version, deps) {
   const draft = await draftOf(order, lines, sha, deps);
   if (draft.problems) return draft;
   const check = (ar) => arabicDraftProblems(lines, ar,
-    deps.names ? listOf(deps.names) : undefined);
+    deps.names ? listOf(deps.names) : undefined, namesOf(order));
   const faults = check(draft.ar);
   if (faults.length > 0) return { problems: faults };
   const kept = { talks: structuredClone(order.talks ?? []),

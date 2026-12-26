@@ -19,7 +19,8 @@ import { seatRepaired } from './site-seat.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
 
-export const EDIT_RULES = 'Reviewers returned a UAE business website\'s '
+export const editRules = (brand) => 'Reviewers returned a UAE business '
+  + 'website\'s '
   + 'copy. TEXTS lists every text you may correct with its address. '
   + 'Answer each point with the smallest edits that settle it wholly. '
   + 'Use the reviewer\'s own words where they give them, exactly. Where '
@@ -36,8 +37,9 @@ export const EDIT_RULES = 'Reviewers returned a UAE business website\'s '
   + 'that needs a passage written anew goes in `write`; one only the '
   + 'client or another person can answer goes in `ask`, each with why in '
   + 'one sentence. Our own rules stand above a reviewer\'s wording: the '
-  + 'brand is always written "MubinFlow - <Product>" except in the '
-  + 'client\'s own footer line, and that line stays word for word. Where '
+  + `brand is always written as the client writes it${brand
+    ? ` ("${brand}")` : ''}, and the client's own `
+  + 'footer line stays word for word. Where '
   + 'a point asks for words a rule refuses, or for a change to a line of '
   + 'the client\'s, leave the text and put the point in `keep` with the '
   + 'rule as why. Every point is in at least one list. Answer one JSON '
@@ -107,7 +109,7 @@ export const answerFaults = (f, body, points) => (a) => {
 /** The answer to the points, a list for each of KINDS. */
 export async function exactEdits(ctx, f, body, points, version) {
   const a = await seatRepaired(ctx, { role: 'copywriter',
-    step: `edits-v${version}`, system: EDIT_RULES, facts: f,
+    step: `edits-v${version}`, system: editRules(f.brand), facts: f,
     task: `[POINTS]\n${listed(points)}\n[END POINTS]\n[TEXTS]\n${
       JSON.stringify(editable(body))}\n[END TEXTS]\n[LEGAL]\n${
       JSON.stringify(f.legal ?? {})}\n[END LEGAL]` },

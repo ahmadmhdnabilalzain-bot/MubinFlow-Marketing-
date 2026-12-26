@@ -52,9 +52,10 @@ test('planted: with the hold off the five steps run', async () => {
 test('a draft with no list of posts is refused', () => {
   assert.throws(() => parsePieces('no posts here'), /no list/);
 });
-test('planted: a caption that breaks an owner term is refused after two '
+test('planted: a caption that names two products is refused after two '
   + 'repairs, never at the writer\'s first word', async () => {
-  const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
+  const two = 'MubinFlow - Marketing and MubinFlow - Legal.';
+  const bad = { ...post, caption: { en: two,
     ar: post.caption.ar } };
   const badAsk = async (c) => ({ text: JSON.stringify([bad]),
     model: c.model });
@@ -74,9 +75,9 @@ test('planted: a caption that breaks an owner term is refused after two '
     repair: async (_b, w, x) => { why.push(...x); return w; } });
   await assert.rejects(never.write({ business: 'K', languages: ['en'] },
       ['2026-12-28'],
-    'ig'), /4sv/);
+    'ig'), /4yy/);
   assert.equal(why.length, 2);
-  assert.match(why[0], /Posts by MubinFlow today/);
+  assert.match(why[0], /Marketing and MubinFlow - Legal/);
 });
 
 test('the studio catalogue is never in the task: it is in the system '

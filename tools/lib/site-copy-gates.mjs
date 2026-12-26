@@ -120,7 +120,8 @@ export function copyFaults(parts, facts) {
     // 4kl (never "AI") is held by the AI rule below instead (4to)
     const credits = makerCredits(facts.footer?.lines);
     out.push(...ownerTermsFaults(withoutCredits(text, credits))
-      .filter((f) => f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
+      .filter((f) => (facts.ownBrand || f.term !== BRAND_TERM)
+        && f.id !== '4kl' && !(f.id === '4rq' && facts.quotes
         && ownerTermsFaults(priced, ['4rq']).length === 0))
       .map((f) => ({ field, fault: toldTerm(f) })));
   }

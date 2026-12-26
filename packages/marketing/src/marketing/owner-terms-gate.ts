@@ -127,9 +127,12 @@ export const marketingOwnerTermVisible = (html: string): string => html
  * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
  * (the client's voice). An unknown place throws. */
 export function marketingOwnerTermClientFaults(text: string, where: string,
-  theirs: readonly string[] = []): MarketingOwnerTermFault[] {
+  theirs: readonly string[] = [],
+  own = false): MarketingOwnerTermFault[] {
   const [kind = "", service = ""] = where.split(":");
   if (PUBLIC.includes(kind)) {
+    // a client's piece is the client's voice; ours keeps the brand terms
+    if (!own) return [];
     const t = kind === "page-text" ? marketingOwnerTermVisible(text) : text;
     return marketingOwnerTermFaults(t, BRAND_IDS);
   }

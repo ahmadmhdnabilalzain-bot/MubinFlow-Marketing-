@@ -25,24 +25,26 @@ git('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'x');
 process.env.MF_MATERIALS_ROOT = root;
 const opts = { id: 'p1', repo: 'https://github.com/x/prodrepo',
   path: 'docs/p.html', scope: 'insurance-brokers', ledger: '4tf' };
+const ORDER = { briefItems: ['Insurance Brokers'] };
+const problems = (m) => materialProblems(m, ORDER.briefItems);
 
 test('an entry is read from the clone: commit and hash recorded', () => {
-  const got = entryOf(opts);
+  const got = entryOf(opts, ORDER);
   assert.ok(got.m, JSON.stringify(got));
   assert.match(got.m.sha256, /^[0-9a-f]{64}$/);
-  assert.deepEqual(materialProblems(got.m), []);
+  assert.deepEqual(problems(got.m), []);
 });
 
 test('planted: bad entries are refused', () => {
-  const m = entryOf(opts).m;
-  assert.ok(materialProblems({ ...m, scope: 'nope' }).length > 0);
-  assert.ok(materialProblems({ ...m, path: '../x' }).length > 0);
-  assert.ok(materialProblems({ ...m, repo: 'http://evil' }).length > 0);
-  assert.ok(materialProblems({ ...m, ledger: '' }).length > 0);
+  const m = entryOf(opts, ORDER).m;
+  assert.ok(problems({ ...m, scope: 'nope' }).length > 0);
+  assert.ok(problems({ ...m, path: '../x' }).length > 0);
+  assert.ok(problems({ ...m, repo: 'http://evil' }).length > 0);
+  assert.ok(problems({ ...m, ledger: '' }).length > 0);
 });
 
 test('the door text carries the source, text only, names stripped', () => {
-  const m = entryOf(opts).m;
+  const m = entryOf(opts, ORDER).m;
   const t = materialsText({ materials: [m] });
   assert.match(t, /Renewals at 45 days/);
   assert.doesNotMatch(t, /Manar/i);
@@ -52,7 +54,7 @@ test('the door text carries the source, text only, names stripped', () => {
 });
 
 test('planted: a changed file or a moved clone is refused', () => {
-  const m = entryOf(opts).m;
+  const m = entryOf(opts, ORDER).m;
   fs.appendFileSync(path.join(dir, 'docs/p.html'), ' tampered');
   assert.throws(() => readSource(m), /does not match its hash/);
   git('checkout', '-q', '--', 'docs/p.html');

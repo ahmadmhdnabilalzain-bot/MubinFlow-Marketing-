@@ -2,7 +2,6 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
-import { gateClientText } from './owner-terms-gate.mjs';
 import { received } from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -38,10 +37,6 @@ export function parseDirections(text) {
   }
   if (options.some((o, i) => options.slice(i + 1).some((p) =>
     tooAlike(o.say, p.say)))) throw new Error('two directions are one idea');
-  for (const o of options) {
-    gateClientText(o.say, 'post-copy');
-    gateClientText(o.why, 'post-copy');
-  }
   const n = Number(doc.pick);
   return { options, pick: [1, 2, 3].includes(n) ? n - 1 : 0 };
 }

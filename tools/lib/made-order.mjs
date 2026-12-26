@@ -80,3 +80,45 @@ export async function fileConcept(file, order) {
 /** The made order as an agency's own site: its screens are a family and
  * it shows no readiness mark. */
 export const madeOwnSite = () => ({ ...madeOrder().order, ownSite: true });
+
+/** Files a document in the order's store as the client first sees it. */
+async function fileUnapproved(file, order, doc) {
+  const { openMakeHost } = await import('./make-util.mjs');
+  const { envelope, body } = JSON.parse(fs.readFileSync(doc, 'utf8'));
+  const { clientApproval, ...unapproved } = envelope;
+  const w = await openMakeHost(file, order);
+  try {
+    const made = await w.store.create(w.client, 'document',
+      { client: w.client, envelope: unapproved, body });
+    if (!made.ok) throw new Error(JSON.stringify(made));
+  } finally { await w.close(); }
+}
+
+/** What the client asked for after first reading the brief. */
+const ASKED = ['Name Nakhla - Stock first and Nakhla - Bookings second.',
+  'Say that we are based in Sharjah.',
+  'The one thing a visitor should do is book a demo.'];
+
+/** The made order waiting for the owner's word on its brief: the brief
+ * filed in the order's store without the client's approval, the client's
+ * dated changes on the order, no Arabic draft yet. The brief's path is
+ * absolute, so the order is read from anywhere. */
+export async function madeAwaitingBrief(top) {
+  const made = madeOrder(top);
+  const was = JSON.parse(fs.readFileSync(made.file, 'utf8'));
+  const order = { ...was,
+    signed: was.signed.filter((a) => a !== 'client-brief'),
+    awaiting: [{ artifact: 'client-brief', version: 1,
+      since: '2026-12-20T11:00:00.000+04:00',
+      doc: path.join(made.dir, 'docs/client-brief.json') }],
+    amendments: ASKED.map((said) => ({ date: '2026-12-19', by: 'Nakhla',
+      said, changes: [] })),
+    // the read-back page was made before the brief was signed
+    readBack: { status: 'awaiting-client', seat: 'quality-reviewer',
+      at: '2026-12-20T05:00:00.000Z' } };
+  delete order.briefArabic;
+  fs.writeFileSync(made.file, `${JSON.stringify(order, null, 2)}\n`);
+  await fileUnapproved(made.file, order, path.join(made.dir,
+    'docs/client-brief.json'));
+  return { ...made, order };
+}

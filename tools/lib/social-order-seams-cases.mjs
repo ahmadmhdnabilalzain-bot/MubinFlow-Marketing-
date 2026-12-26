@@ -52,38 +52,6 @@ for (const [name, failFirst] of [['clean', false], ['returned', true]]) {
     en: a.piece?.caption.en, arOk: AR.test(a.piece?.caption.ar ?? '') };
 }
 // planted: a caption that breaks the brand term never leaves the writer
-const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
-  ar: post.caption.ar } };
-const gated = {};
-for (const [name, agents] of [['write', { write: async () => [bad] }],
-  ['repair', { repair: async () => bad }],
-  ['revise', { revise: async () => bad }]]) {
-  const seams = socialSeams({ talkAsk: standInTalk, pictures,
-  arabicGate: standInArabic,
-  agents: { seat: async () => SEAT_YES,
-    ...agents }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-  briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
-    goals: 'orders', tone: 'warm' }) });
-  const id = `o-g-${name}`;
-  const ok = await seams.makeSet('c', id, 1, '2026-12-21T08:00:00Z')
-    .catch(() => null);
-  if (name === 'write') { gated.write = ok.ok === false
-    && /4sv/.test(ok.message); continue; }
-  const base1 = (await (socialSeams({ talkAsk: standInTalk, pictures,
-  arabicGate: standInArabic,
-  agents: { write: async () => [post],
-    seat: async () => SEAT_YES }, base, platform: 'instagram',
-  jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-  briefOf: async () => ({ languages: ['en', 'ar'],
-    business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
-    goals: 'o',
-    tone: 'w' }) })).makeSet('c', id, 1, '2026-12-21T08:00:00Z')).pieces[0];
-  gated[name] = await seams[name]('c', id, base1, 'x').then(() => false,
-    (e) => /4sv/.test(e.message));
-}
-out.gated = gated;
 // hashtags (on in the production wiring): a banned tag goes back to the
 // writer; a writer that never fixes it stops the order
 {

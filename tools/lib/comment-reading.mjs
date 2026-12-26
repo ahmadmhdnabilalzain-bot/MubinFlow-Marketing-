@@ -6,7 +6,6 @@
 import { ruledStop } from './judge-talk.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ruledWork } from './talk-baseline.mjs';
-import { gateClientText } from './owner-terms-gate.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 
 export const GROUNDS = ['fact', 'rule', 'figure', 'harm', 'delivery',
@@ -83,11 +82,8 @@ const str = (v, n) => (typeof v === 'string'
 const list = (v) => (Array.isArray(v) ? v : []);
 const strings = (v, n) => list(v).map((x) => str(x, n)).filter(Boolean);
 
-/** Client-facing words that keep the owner terms, else ''. */
-function clean(t) {
-  if (!t || WIDENS.test(t)) return '';
-  try { gateClientText(t, 'post-copy'); return t; } catch { return ''; }
-}
+/** The words, else '' when they would widen what was asked. */
+const clean = (t) => (!t || WIDENS.test(t) ? '' : t);
 
 function wishOf(w, known, refused) {
   const say = str(w?.say, MAX.say);

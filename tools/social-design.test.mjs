@@ -97,21 +97,11 @@ test('a trend post never names a real person; a place in allowNames '
   assert.deepEqual(got.unit.place, []);
 });
 
-test('every word of a design is read by the owner terms gate', () => {
-  const t = got.unit.texts;
-  assert.ok(t.includes('Order today') && t.includes('H') && t.includes('C'));
-  assert.ok(t.includes('كرك طازج كل صباح'));
-});
-
-test('a line given in both languages is drawn in English and gated in '
-  + 'both', () => {
+test('a line given in both languages is drawn in English', () => {
   assert.deepEqual(got.unit.norm.loop, { line: 'Order',
     accentWords: ['Order'] });
   assert.deepEqual(got.unit.norm.variants, { hooks: ['h', 'g'],
     ctas: ['c'] });
-  for (const t of ['Order', 'اطلب', 'h', 'ه']) {
-    assert.ok(got.unit.bothTexts.includes(t), t);
-  }
 });
 
 test('winners: traits only, a thin ad is held, empty is null', () => {

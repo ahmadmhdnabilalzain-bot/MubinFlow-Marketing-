@@ -12,13 +12,16 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
-export const SCOPES = ['insurance-brokers', 'projects',
-  'factories', 'legal', 'fnb', 'event-management', 'facilities-management'];
+/** A product's name as a scope word. */
+export const scopeOf = (name) => String(name).replace(/^.* - /, '')
+  .toLowerCase().replace(/&/g, 'n').replace(/[^\p{L}\p{N}]+/gu, '-')
+  .replace(/^-|-$/g, '');
 const KEYS = ['id', 'repo', 'commit', 'path', 'sha256', 'scope', 'ledger'];
 const word = (v) => typeof v === 'string' && v.trim().length > 0;
 
-/** Why an entry is refused; [] when it stands. */
-export function materialProblems(m) {
+/** Why an entry is refused; [] when it stands. `products`: those filed
+ * on the order; a source is scoped to one of them. */
+export function materialProblems(m, products = []) {
   const out = KEYS.filter((k) => !word(m?.[k])).map((k) =>
     `material: "${k}" is missing`);
   if (word(m?.repo) && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/
@@ -32,8 +35,10 @@ export function materialProblems(m) {
   if (word(m?.path) && (m.path.startsWith('/') || m.path.includes('..'))) {
     out.push('material: path must be relative inside the repository');
   }
-  if (word(m?.scope) && !SCOPES.includes(m.scope)) {
-    out.push(`material: scope must be one of ${SCOPES.join(', ')}`);
+  const filed = products.map(scopeOf);
+  if (word(m?.scope) && !filed.includes(m.scope)) {
+    out.push(`material: scope "${m.scope}" is no product filed on the order`
+      + ` (filed: ${filed.join(', ') || 'none'})`);
   }
   return out;
 }

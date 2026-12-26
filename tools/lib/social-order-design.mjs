@@ -8,7 +8,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { gateClientText } from './owner-terms-gate.mjs';
 import { makeDesign } from './social-design.mjs';
 import { designFaults, familyOffered, sceneProblems }
   from './social-design-spec.mjs';
@@ -23,29 +22,6 @@ export const designerNotes = (faults = [], request) => [
   ...(request ? [`the client asked: ${request}`] : []),
   ...(faults.length ? [`our creative director returned it: ${
     faults.join('; ')}`] : [])].join('. ');
-
-const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
-  ? Object.values(x).filter((v) => typeof v === 'string') : [];
-
-/** Every text of a design a client could read (a line given in two
- * languages counts in both). */
-export function designTexts(d) {
-  if (!d) return [];
-  const own = ['en', 'ar'].flatMap((l) => Object.values(d.copy?.[l] ?? {}));
-  const tr = ['en', 'ar'].flatMap((l) => [d.trend?.reply?.[l],
-    ...(d.trend?.labels?.[l] ?? [])]);
-  const frames = (d.slides ?? []).flatMap((s) => ['en', 'ar'].flatMap(
-    (l) => Object.values(s?.[l] ?? {})));
-  return [...own, ...frames, ...tr, ...strs(d.loop?.line),
-    ...(d.variants?.hooks ?? []).flatMap(strs),
-    ...(d.variants?.ctas ?? []).flatMap(strs)]
-    .filter((x) => typeof x === 'string');
-}
-
-/** The owner terms gate on the words of a design (post-copy). */
-export function gateDesign(d) {
-  for (const t of designTexts(d)) gateClientText(t, 'post-copy');
-}
 
 /** Faults of a post's design in words, before any picture is made: the
  * spec, the people scene, and a trial layout on a stand-in picture. */
