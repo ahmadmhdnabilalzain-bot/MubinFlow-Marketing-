@@ -36,8 +36,9 @@ process.stdin.on("end", () => {
     .map((m) => ({ segment: m[1], reason: "read" }));
   console.log(JSON.stringify({ type: "result", total_cost_usd: 0.01,
     result: model.includes("opus")
-      ? JSON.stringify({ adjustments: [], checked }) : said.includes("JSON")
-      && !said.includes("NOTJSON") ? JSON.stringify({ draft: n }) : "draft " + n,
+      ? JSON.stringify({ adjustments: [], checked })
+      : said.includes("JSON") && !said.includes("NOTJSON")
+        ? JSON.stringify({ draft: n }) : "draft " + n,
     session_id: "s", usage: {},
     modelUsage: { [said.includes("WRONG") ? "claude-haiku-4-5" : model]: {} },
   }));
