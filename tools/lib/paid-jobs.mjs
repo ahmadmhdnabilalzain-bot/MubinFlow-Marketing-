@@ -19,7 +19,9 @@ const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
 // a folder named relative is read from the repository, never from where
 // a process happened to start: one order, one folder, one lock
-const REPO = fileURLToPath(new URL('../../', import.meta.url));
+// (not `new URL('../../', ...)`: a web build reads that as an import)
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
 
 /** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
  * keeps across deploys; else (a developer's machine) the home folder. */
