@@ -36070,9 +36070,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:127",
+   "id": "org/option-sites.json:131",
    "file": "org/option-sites.json",
-   "line": 127,
+   "line": 131,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36084,9 +36084,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:194",
+   "id": "org/option-sites.json:198",
    "file": "org/option-sites.json",
-   "line": 194,
+   "line": 198,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36098,9 +36098,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:227",
+   "id": "org/option-sites.json:231",
    "file": "org/option-sites.json",
-   "line": 227,
+   "line": 231,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36112,9 +36112,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:269",
+   "id": "org/option-sites.json:273",
    "file": "org/option-sites.json",
-   "line": 269,
+   "line": 273,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -36125,9 +36125,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:308",
+   "id": "org/option-sites.json:312",
    "file": "org/option-sites.json",
-   "line": 308,
+   "line": 312,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -36139,9 +36139,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:320",
+   "id": "org/option-sites.json:324",
    "file": "org/option-sites.json",
-   "line": 320,
+   "line": 324,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""

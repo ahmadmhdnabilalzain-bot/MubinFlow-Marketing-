@@ -34,6 +34,11 @@ export type SeeRequest = {
   /** Each part is shown after a text label, in this order. */
   parts: { label: string; part: SeePart | null }[];
   maxCostMicros: number; signal: AbortSignal;
+  /** Whose file this is. */
+  client: string;
+  /** True where the reader can read this reply: a store of answers files
+   * it only then. */
+  takes: (reply: { text: string }) => boolean;
 };
 
 /** What the seam answers: the model's text, who answered, the cost. */

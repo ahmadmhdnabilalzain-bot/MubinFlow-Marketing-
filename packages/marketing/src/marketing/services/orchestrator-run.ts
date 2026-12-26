@@ -19,9 +19,12 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
-  marketingTellUnclosed, marketingUnclosedMark,
+  marketingTalksOwed, marketingTalkTask, marketingTellUnclosed,
+  marketingUnclosedMark,
 } from "./talks-unclosed";
+import {
+  marketingAskAgain, marketingCloseRun,
+} from "./talks-confirm-wait";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -76,6 +79,7 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   const run: MarketingAgentRun = { id: marketingKeyedId("run", task.id,
     String(n.ok ? n.records.length : 0)), client: task.client,
   task: task.id, agent: task.agent, model: "none", state: "failed",
+    ...(task.noOrder ? { noOrder: true as const } : {}),
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   actualCost: 0, startedAt: at, endedAt: at,
   errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
@@ -88,20 +92,6 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
   const t = await p.store.get(client, "task", id);
   return t.ok && t.record.state === "blocked"
     && t.record.blockedReason === "consult";
-}
-
-/** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
-async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
-    return;
-  }
-  const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
 }
 
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
@@ -139,19 +129,20 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   }
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+    : await marketingTalksOwed(p.store, task);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0
       ? marketingUnclosedMark(owed, r.message) : r.message);
-    if (again) await askAgain(p, task);
+    if (again) await marketingAskAgain(p, task);
     else await marketingSetTask(p.store, client, task.id, "failed");
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
+  const of = task.noOrder ? { ...r.run, noOrder: true as const } : r.run;
   const kept = await p.store.create(client, "agent-run", owed.length > 0
-    ? { ...r.run, errorData: marketingUnclosedMark(owed, r.run.errorData) }
-    : r.run);
+    ? { ...of, errorData: marketingUnclosedMark(owed, of.errorData) }
+    : of);
   if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
     // the cost of a run is a cost entry linked to its task, agent and
@@ -163,8 +154,8 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  if (again) await askAgain(p, task);
-  else if (!waits) await marketingSetTask(p.store, client, task.id, state);
+  if (again) await marketingAskAgain(p, task);
+  else if (!waits) await marketingCloseRun(p, task, state, owed.length > 0);
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }
@@ -219,7 +210,13 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
-  if (!t.ok) return "stopped";
+  if (!t.ok) {
+    // a task the store refuses is named, never swallowed
+    const task = marketingTaskId(v.client, s);
+    w.stopped.push({ task, why: t.message });
+    await tellOnce(p, v.client, task, "stopped");
+    return "stopped";
+  }
   const o = t.outcome;
   if (o.kind === "stopped") {
     await marketingTellUnclosed(p, v.client, o.task);

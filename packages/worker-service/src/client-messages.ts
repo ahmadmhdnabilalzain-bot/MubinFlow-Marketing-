@@ -20,7 +20,7 @@ const COLLECTION = "client-message";
 
 /** The second reader of a mail that states a sum: whether a sum in it
  * is given as our price is a question of meaning (5ca). */
-export type MarketingMailReader = (i: { mail: string;
+export type MarketingMailReader = (i: { client: string; mail: string;
   figures: string[]; job: string; role: string; service: string }) =>
   Promise<{ ok: boolean; reason: string }>;
 let reader: MarketingMailReader | undefined;
@@ -53,7 +53,8 @@ async function refusedSum(m: { client: string; key: string },
   for (const mail of texts) {
     const figures = marketingStatedSums(mail);
     if (!reader || figures.length === 0) continue;
-    const v = await reader({ mail, figures, ...meterOf(m) });
+    const v = await reader({ client: m.client, mail, figures,
+      ...meterOf(m) });
     if (!v.ok) return v.reason || "the reader gave no reason";
   }
   return undefined;

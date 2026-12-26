@@ -1,5 +1,5 @@
 export type SheetAsk = (q: { role: string; system: string; task: string;
-  service?: string })
+  service?: string; work?: string })
 => Promise<{ text: string }>;
 export const SHEET_MODEL: string;
 export function chunksOf(text: string, size?: number): string[];

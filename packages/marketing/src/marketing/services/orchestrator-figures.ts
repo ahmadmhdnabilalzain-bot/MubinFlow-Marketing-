@@ -7,15 +7,20 @@ import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import {
+  marketingAskDue, marketingAskKey, marketingKeyOf, marketingLateTodo,
+  marketingReplyTodo,
+} from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
   new Date(Date.parse(iso) + GULF_MS).toISOString().slice(0, 10);
 
-/** The step key of an alarm: its key made safe, cut to 80. */
+/** The step key of an alarm: its key made safe, cut to 74, which leaves
+ * room for the number of an asking. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
   "kind" | "subject">) => `alarm-${marketingAlarmKey(a)}`
-  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 80).replace(/-$/, "");
+  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
 
 /** The ISO week before the one that holds `at`. */
 export function marketingWeekBefore(at: string): string {
@@ -32,8 +37,16 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
+    // told not to send: the client waits and nobody is asked
+    if (a.waits) continue;
+    let key = marketingAlarmStepKey(a);
+    if (a.draft) {
+      const n = await marketingAskDue(ops, client, key, now);
+      if (n === null) continue;
+      key = marketingAskKey(key, n);
+    }
     out.push({ kind: "start", artifact: "escalation", version: 1, period,
-      key: marketingAlarmStepKey(a), by: a.escalatedAt === undefined
+      key, by: a.escalatedAt === undefined
         ? "account-manager" : "operations-manager" });
   }
   const week = marketingWeekBefore(now);
@@ -66,11 +79,13 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   if (s.artifact !== "escalation" || s.key === undefined
     || !s.key.startsWith("alarm-")) return undefined;
   const l = await ops.list(client, "alarm", (a) =>
-    marketingAlarmStepKey(a) === s.key);
+    marketingKeyOf(marketingAlarmStepKey(a), s.key));
   const a = l.ok ? l.records[0]?.record : undefined;
   if (!a) return undefined;
+  if (a.draft) return marketingReplyTodo(a);
   const up = a.escalatedAt === undefined ? ""
     : " It was not answered in time and has been sent up to you.";
+  if (a.shelf === "chat") return marketingLateTodo(a);
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `

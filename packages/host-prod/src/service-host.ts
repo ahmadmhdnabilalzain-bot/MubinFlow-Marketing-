@@ -30,6 +30,17 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       parallel, quietBound: true });
   return {
     ports: h.ports, run: h.capabilities.run,
+    wakeTalks: async (client, clientAt) => {
+      const open = await opened(h, client);
+      if (!open.ok) return;
+      const w = await orchestrator(`talks-${process.pid}`, 1, 1)
+        .wakeTalks(client, clientAt);
+      if (!w.ok) throw new Error(w.message);
+      const failed = w.woken?.failed ?? [];
+      if (failed.length) {
+        throw new Error(failed.map((f) => f.why).join("; "));
+      }
+    },
     walk: async (r) => {
       const first = ownerSiteGate(r.client, site);
       if (!first.ok) return first;
@@ -46,7 +57,10 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
-      const w = await o.runClient({ client: r.client, period: r.period });
+      const { command } = await import(
+        "../../../tools/lib/paid-answers.mjs");
+      const w = await command(() =>
+        o.runClient({ client: r.client, period: r.period }));
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },

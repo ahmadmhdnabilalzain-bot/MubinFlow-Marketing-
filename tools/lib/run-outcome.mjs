@@ -22,9 +22,10 @@ function tap() {
 }
 
 const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
-  held: rows.map(({ order, matter, why, at, clock, handUp }) => (
+  held: rows.map(({ order, matter, why, at, clock, handUp, to }) => (
     { order, matter, why, at, ...(clock && { clock }),
-      ...(handUp && { handUp }) })) });
+      ...(handUp && { handUp }),
+      ...(to === 'operations-manager' && { to }) })) });
 
 /** `run`'s result, with what the flow said of it. A row still open holds
  * the run, whenever it was filed, so a restart loses none. */

@@ -11,7 +11,7 @@ const AT = "2026-12-25T10:00:00Z";
 /** A shelf as a store keeps it: a copy, never the live object. */
 function shelf() {
   const kept = new Map<string, string>();
-  const at: MarketingTalkShelf = {
+  const at: MarketingTalkShelf = { claim: () => true,
     get: (id) => (kept.has(id)
       ? JSON.parse(kept.get(id)!) as MarketingTalk : undefined),
     put: (t) => { kept.set(t.id, JSON.stringify(t)); },

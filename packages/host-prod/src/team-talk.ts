@@ -2,6 +2,7 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
   marketingTeamTalkRun,
@@ -78,6 +79,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
     (await ask({ seat, system, task: turns(t),
       actions: ["client-comms"] })).text;
   return {
+    takeBack: marketingRuling((t, question) => say(t.ruler!, question, t)),
     async decide(t, seat) {
       const found = byTalk.get(t.id);
       const rules = t.ruler !== undefined;

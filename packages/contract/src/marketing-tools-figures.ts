@@ -6,7 +6,9 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { MarketingWeek, marketingProse } from "./marketing-fields";
-import { MarketingAlarmKind } from "./marketing-figures";
+import {
+  MarketingAlarmKind, MarketingAlarmReply,
+} from "./marketing-figures";
 import { MarketingClientId } from "./marketing-product-ids";
 
 /** The roles that may call `alarm_answer`. */
@@ -24,6 +26,7 @@ export const MarketingAlarmAnswerInput = z.strictObject({
   answer: z.strictObject({
     kind: z.enum(["action", "reason"]),
     words: marketingProse(600).min(10),
+    reply: MarketingAlarmReply.optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =
