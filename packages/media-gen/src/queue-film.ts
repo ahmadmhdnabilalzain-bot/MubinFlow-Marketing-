@@ -8,11 +8,11 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  inProgress, jobKey, letGo, mayHaveBeenTaken, scope,
+  inProgress, jobKey, letGo, mayHaveBeenTaken, paidJobsDir, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
-import { placeNow } from "../../../tools/lib/paid-place.mjs";
+import { nextSlot } from "../../../tools/lib/paid-place.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
@@ -87,12 +87,18 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
   // named by its piece, place and take where the caller has one, never by
   // words a seat may draft anew; else by the request itself
-  const place = placeNow();
-  const key = !c.jobs ? "" : place
-    ? jobKey("place", scope(c.client), c.work ?? "", place, s.submitUrl)
+  const slot = nextSlot();
+  // no caller is without a folder, so none is without the lock
+  const jobs = c.jobs ?? paidJobsDir();
+  const key = slot
+    ? jobKey("place", scope(c.client), c.work ?? "", slot, s.submitUrl)
     : jobKey("queue", scope(c.client), c.work ?? "", s.submitUrl, s.body);
+  // what must match what is on file: all but the words a seat drafts
+  const { prompt: _words, ...fixed } = s.body as Record<string, unknown>;
   const auth = { authorization: `Key ${c.key}` };
-  const got = await paidCall({ jobs: c.jobs, key, kind: kindOf(s.noun),
+  const got = await paidCall({ jobs, key, kind: kindOf(s.noun),
+    piece: slot ?? c.work, limit: c.timeoutMs,
+    asked: jobKey(s.submitUrl, fixed),
     how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
       endpoint: new URL(s.submitUrl).pathname.slice(1), client: c.client },
     send: () => submit(c, s, name, join, auth),
@@ -153,7 +159,7 @@ Promise<Sent> {
     }
     const f = submitFailed(name, c.key, put.fault);
     const said = put.fault.status ?? 0;
-    const state = f.chargeUnknown ? "lost" : [401, 403, 429].includes(said)
+    const state = f.chargeUnknown ? "lost" : [401, 402, 403, 429].includes(said)
       ? "unsent" : "refused";
     // refused: told in the provider's own words
     const no = state === "refused" && answered
@@ -165,7 +171,7 @@ Promise<Sent> {
   if (sub.status === 401 || sub.status === 403) {
     return { state: "unsent", no: keyRefused(name, "") };
   }
-  if (sub.status === 429) {
+  if (sub.status === 402 || sub.status === 429) {
     return { state: "unsent",
       no: providerWords(`${name} ${errorWords(sub, c.key)}`) };
   }

@@ -7,7 +7,8 @@ import { standInRecords } from "../../../tools/lib/guide-gate.mjs";
 import { CLIENT, falQueue, request, rig, sheet } from "./kit";
 
 const context = (http: unknown) => ({ client: CLIENT,
-  planId: "plan-call-1", key: "id:secret", http, timeoutMs: 60_000,
+  planId: "plan-call-1",
+  work: "piece", key: "id:secret", http, timeoutMs: 60_000,
   filmDelivery: "inline", sleep: async () => {}, ceilings: {},
   references: [] }) as any;
 

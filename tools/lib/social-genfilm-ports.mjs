@@ -13,7 +13,8 @@ import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
-import { paidJobsDir } from './paid-jobs.mjs';
+import { jobKey, paidJobsDir } from './paid-jobs.mjs';
+import { atPlace } from './paid-place.mjs';
 import { END_709 } from './rec709.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
 import { partsPorts } from './social-genfilm-parts-ports.mjs';
@@ -225,7 +226,9 @@ export async function genFilmPorts(o) {
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
-      const made = await loop('picture', prompt, async (text) => {
+      const place = `plate/${jobKey(prompt, ratio)}`;
+      const made = await atPlace(place, () => loop('picture', prompt, async (
+        text) => {
         const op = planned(m.planFalEndpoint(NB3, { prompt: text,
           aspect_ratio: ratio, resolution: '2K', num_images: 1,
           output_format: 'png' }, { check, uploads: [] }));
@@ -234,7 +237,7 @@ export async function genFilmPorts(o) {
         return { content: bytes, bytes, files: [{ name: 'plate.png',
           bytes }], note: 'the plate', costUsd: got.cost / 1e6,
           paidRecords: got.paidRecords };
-      }, { model: 'nano_banana_3', fixed: [PLATE] });
+      }, { model: 'nano_banana_3', fixed: [PLATE] }));
       return { bytes: made.bytes, standIn: false, costUsd: made.costUsd };
     },
     /** The speaker or the guest: a cast and judged person, on every

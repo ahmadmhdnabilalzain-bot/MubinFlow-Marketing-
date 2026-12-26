@@ -14,7 +14,8 @@ import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 beforeAll(() => injectGate(openGate()));
 
 const ctx = (http: Http): CallContext => ({ client: "demo-bakery",
-  planId: "plan-call-1", key: "stand-in-key", http, timeoutMs: 1000,
+  planId: "plan-call-1",
+  work: "piece", key: "stand-in-key", http, timeoutMs: 1000,
   sleep: async () => {}, ceilings: {}, filmDelivery: "inline",
   references: [] });
 

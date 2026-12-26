@@ -38,7 +38,7 @@ async function json(res, what) {
  * `fetchFn`) until the caller lets go of what `onRecord` names. */
 export async function falCall(model, input, { every = 4000,
   limit = 100, fetchFn = gatedFetch,
-  jobs = fetchFn === gatedFetch ? paidJobsDir() : undefined,
+  jobs = paidJobsDir(),
   onRecord } = {}) {
   const url = `${QUEUE}/${model}`;
   const body = JSON.stringify(input);

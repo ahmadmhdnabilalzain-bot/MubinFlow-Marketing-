@@ -177,6 +177,13 @@ async function sendOnce(x, rec) {
  * (sent after a release) }. */
 async function ordered(x) {
   const rec = x.open.rec ?? {};
+  // one name, one request: another's answer is never served for it
+  if (rec.asked && x.asked && rec.asked !== x.asked) {
+    const why = 'what is on file under this name was asked with other words '
+      + 'or files: held, nothing served and nothing bought';
+    holdRow(x.matter, why);
+    return refusal('refused', why);
+  }
   x.failed = rec.failed ?? 0;
   const kept = keptFiles(x.record, rec);
   if (kept) {
@@ -213,20 +220,35 @@ async function ordered(x) {
 /** `ordered`, under the lock of `key` in `jobs` (none: nothing is kept).
  * `record` of the answer is what its caller lets go of once it has filed
  * what it made. */
-export async function paidCall({ jobs, key, now = Date.now, ...x }) {
+export async function paidCall({ jobs, key, piece, limit = 900_000,
+  now = Date.now, ...x }) {
+  // without a folder to write in and a piece to name, nothing may be bought
+  if (!jobs || !piece) {
+    return refusal('unsent', 'a paid ask names its jobs folder and its '
+      + `piece: ${jobs ? 'the piece' : 'the folder'} is missing, so nothing `
+      + 'was sent');
+  }
   let open = claim(jobs, key);
-  // an ask named by its place is waited for: the other run's answer is
-  // then read, never bought again
-  while (open.busy && placeNow()) {
+  // the other run's answer is waited for, then read, never bought again;
+  // no longer than the ask itself may take, and a minute
+  const until = Date.now() + limit + 60_000;
+  while (open.busy && placeNow() && Date.now() < until) {
     await new Promise((done) => setTimeout(done, 200));
     open = claim(jobs, key);
   }
-  if (open.busy) return { state: 'busy' };
+  // an ask named by its words alone says it is under way
+  if (open.busy && !placeNow()) return { state: 'busy' };
+  if (open.busy) {
+    const why = 'another run has held this ask too long: nothing was bought';
+    holdRow(`paid:${key}`, why);
+    return refusal('busy', why);
+  }
   try {
     const record = jobs ? `${jobs}/${key}` : '';
     // every record says whose it is and how to look: the sweep needs both
     const put = (next) => open.put({ home: home(), how: x.how,
-      ...(placeNow() && { placed: true }), ...next });
+      ...(placeNow() && { placed: true }),
+      ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}` });
     return { ...got, record };

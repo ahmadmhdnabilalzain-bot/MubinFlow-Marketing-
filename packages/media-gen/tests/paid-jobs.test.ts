@@ -102,7 +102,7 @@ describe("a queued picture", () => {
   const op = () => planFalOp("nano_banana_3", "generate",
     { prompt: "a loaf" }, { check: { notes: [], sections: [] } }) as any;
   const ctx = (http: unknown, jobs: string) => ({ client: CLIENT, jobs,
-    planId: "plan-1", key: "id:secret", http, timeoutMs: 10_000,
+    planId: "plan-1", work: "piece", key: "id:secret", http, timeoutMs: 10_000,
     filmDelivery: "inline", sleep: async () => {}, ceilings: {},
     references: [] }) as any;
 
@@ -133,7 +133,8 @@ describe("a queued call that cannot have been bought", () => {
   const op = () => planFalOp("nano_banana_3", "generate",
     { prompt: "a jar" }, { check: { notes: [], sections: [] } }) as any;
   const ctx = (http: unknown, jobs: string, more: object = {}) => ({
-    client: CLIENT, jobs, planId: "plan-1", key: "id:secret", http,
+    client: CLIENT, jobs, planId: "plan-1",
+    work: "piece", key: "id:secret", http,
     timeoutMs: 10_000, filmDelivery: "inline", sleep: async () => {},
     ceilings: {}, references: [], ...more }) as any;
 

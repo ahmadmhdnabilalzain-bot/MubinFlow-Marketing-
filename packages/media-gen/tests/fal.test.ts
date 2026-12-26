@@ -189,6 +189,7 @@ describe("running an operation", () => {
     const r = await rig({ http: s.http });
     const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!, CK);
     const out: any = await runFalOp({ client: CLIENT, planId: "plan-call-1",
+    work: "piece",
       key: "id:secret",
       http: s.http, timeoutMs: 60_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as any, op);

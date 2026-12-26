@@ -7,7 +7,18 @@ const at = new AsyncLocalStorage();
 
 /** Runs `fn` with its paid asks named `place`, within any place it is
  * already in. */
-export const atPlace = (place, fn) => at.run(at.getStore()
-  ? `${at.getStore()}/${place}` : place, fn);
+export const atPlace = (place, fn) => {
+  const outer = at.getStore()?.name;
+  return at.run({ name: outer ? `${outer}/${place}` : place, asked: 0 }, fn);
+};
 
-export const placeNow = () => at.getStore();
+export const placeNow = () => at.getStore()?.name;
+
+/** The name of this ask within the place: the second ask of one make is
+ * not the first one's, and a rerun numbers them the same way. */
+export function nextSlot() {
+  const here = at.getStore();
+  if (!here) return undefined;
+  here.asked += 1;
+  return `${here.name}#${here.asked}`;
+}

@@ -1,14 +1,14 @@
 // One paid call to fal's queue for the doors outside media-gen (speech to
 // text, the 3D model), in the one order of every paid call (paid-call.mjs).
 import { paidCall } from './paid-call.mjs';
-import { placeNow } from './paid-place.mjs';
+import { nextSlot } from './paid-place.mjs';
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from './paid-jobs.mjs';
 
 /** Whether the answer to a result read ends the job: the provider's no,
  * not our key, a job not there just now, or too many at once. */
 export const ended = (res) => res.status >= 400 && res.status < 500
-  && ![401, 403, 404, 429].includes(res.status);
+  && ![401, 402, 403, 404, 429].includes(res.status);
 
 /** `read(res)`, marked `failed` where the provider ended the job. */
 export async function resultOf(res, read) {
@@ -33,7 +33,7 @@ async function submit({ send, read, job }) {
   } catch (e) {
     const gone = res.ok || res.status >= 500;
     // our key, or too many at once: nothing was taken
-    const ours = [401, 403, 429].includes(res.status);
+    const ours = [401, 402, 403, 429].includes(res.status);
     return { state: gone ? 'lost' : ours ? 'unsent' : 'refused',
       why: e.message, no: e };
   }
@@ -46,8 +46,9 @@ async function submit({ send, read, job }) {
  * `record` go once it has filed what it made. */
 export async function queuedOnce(door) {
   const { jobs, url, body } = door;
-  const key = jobs ? jobKey('door', scope(), url, placeNow() ?? body) : '';
-  const got = await paidCall({ jobs, key, kind: 'json',
+  const slot = nextSlot();
+  const key = jobs ? jobKey('door', scope(), url, slot ?? body) : '';
+  const got = await paidCall({ jobs, key, kind: 'json', piece: slot,
     how: { by: 'json', kind: 'json' },
     send: () => submit(door),
     look: async (job) => {
