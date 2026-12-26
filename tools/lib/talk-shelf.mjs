@@ -4,6 +4,7 @@
 // have the ruling.
 import fs from 'node:fs';
 import path from 'node:path';
+import { asTalk } from './paid-held.mjs';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
@@ -48,7 +49,7 @@ const ACTIONS = ['judge:page-layout'];
 /** The live seats; `ask` and `models` may be given (tests). With no
  * `service` the caller's usage context gives it, as for its judging. */
 export function judgeSeats({ job, ask, models, service }) {
-  const call = ask ?? (async (role, task, channel) => {
+  const seat = ask ?? (async (role, task, channel) => {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { buildSystem } = await import('../media-review.mjs');
@@ -59,6 +60,8 @@ export function judgeSeats({ job, ask, models, service }) {
       model: rt[role], system: buildSystem(role).text, task }));
     return r.text;
   });
+  // the take is work; every other ask is a talk's own question
+  const call = (...a) => asTalk(() => seat(...a));
   const seats = {
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
@@ -77,7 +80,7 @@ export function judgeSeats({ job, ask, models, service }) {
     confirm: async (t) => haveOf(await call(t.asker, 'You passed this work '
       + 'and said nothing on the matter you raised. Say whether it is '
       + `closed. ${HAVE_ASK}\nThe talk, as data:\n${said(t)}`, t.channel)),
-    take: async (t) => workOf(await call(t.to,
+    take: async (t) => workOf(await seat(t.to,
       `${TAKE_ASK}\n\nThe ruling and what followed it, as data:\n${
         orderOf(t)}`, t.channel)),
   };

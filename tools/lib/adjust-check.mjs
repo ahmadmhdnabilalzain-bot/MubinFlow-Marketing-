@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { asTalk } from './paid-held.mjs';
 import { orderAsk } from './order-context.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { oursAlone } from './sector-bar-compare.mjs';
@@ -83,8 +84,8 @@ async function rule(c) {
     t.ruler);
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
-    const ask = () => seat(c, who, step, system,
-      { between: [t.asker, t.to], talk: turns(now) });
+    const ask = () => asTalk(() => seat(c, who, step, system,
+      { between: [t.asker, t.to], talk: turns(now) }));
     let ruled = null;
     // two askings for a ruling that says whether the change stands,
     // counted on the record over every run; then the talk is held

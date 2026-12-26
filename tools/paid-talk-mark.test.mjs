@@ -10,6 +10,7 @@ import { inTalk } from './lib/paid-held.mjs';
 import { askedTwice } from './lib/talk-seats.mjs';
 import { askUntil } from './lib/talk-ask.mjs';
 import { settle } from './lib/talks.mjs';
+import { judgeSeats } from './lib/talk-shelf.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'web-developer';
@@ -61,3 +62,20 @@ test('no seat\'s part of a talk is called outside an asker of the mark', () => {
   }
   assert.deepEqual(bare, []);
 });
+
+test('the shelf\'s talk seats mark every question; the take is work',
+  async () => {
+    const seen = [];
+    const seats = judgeSeats({ job: 'INT-mark', ask: async (role, task) => {
+      seen.push([task.slice(0, 24), inTalk()]);
+      return '{"words":"Done.","confirmed":true,"stands":true}';
+    } });
+    const t = { turns: [{ by: 'x', kind: 'ruling', text: 'Do it.' }],
+      ruler: 'managing-director', asker: 'creative-director',
+      to: 'web-developer', answer: 'An answer.', channel: 'floor-judge' };
+    await seats.rule(t);
+    await seats.have('web-developer', t);
+    await seats.answer(t, 'a piece');
+    await seats.confirm(t);
+    assert.deepEqual(seen.filter(([, marked]) => !marked), []);
+  });
