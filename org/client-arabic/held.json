@@ -1531,11 +1531,6 @@
    "message-time": [
     "There is a short delay with {what}. We are on it and ",
     "expect to be back on track in {time}."
-   ],
-   "picture-composed": [
-    "We made one part of your site from your brand, type and ",
-    "screens, without a picture. You can ask for another picture ",
-    "when you check your site."
    ]
   },
   "documents": {
