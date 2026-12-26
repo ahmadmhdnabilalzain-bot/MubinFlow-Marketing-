@@ -165,7 +165,14 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       : { client, jobNumber: job, turns: [] };
     const st: MarketingConceptChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
-    const version = had.ok ? had.version : null;
+    let version = had.ok ? had.version : null;
+    if (!d.heard) {
+      // on file before anything reads it
+      const w = await save(st, version);
+      if (w) return w;
+      const now = await store.get(client, "concept-chat", job);
+      version = now.ok ? now.version : version;
+    }
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,
       { client: client, own: `concepts, job ${job}` },

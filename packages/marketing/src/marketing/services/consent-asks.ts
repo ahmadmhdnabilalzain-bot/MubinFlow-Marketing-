@@ -5,6 +5,7 @@ import type {
   MarketingAskKind, MarketingConsent,
 } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
+import { marketingOneLine } from "./consent-row";
 import { marketingPlain } from "./consent-words";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore } from "../ports";
@@ -40,7 +41,8 @@ export async function marketingAskRow(store: MarketingStore,
   const name = (marks.ok ? marks.records : []).flatMap((r) =>
     r.record.uploads).find((u) => u.print === last.subject)?.name
     ?? (last.kind === "page" ? last.subject : "a picture they sent");
-  const said = same.flatMap((r) => r.reply ?? []).join(" / ");
+  const said = marketingOneLine(same.flatMap((r) => r.reply ?? [])
+    .join(" / "));
   const ask = `Ask by phone, then answer "${MARKETING_PHONE_YES}" or `
     + `"${MARKETING_PHONE_NO}".`;
   const whole = `${name}: asked twice. They wrote: ${said || "nothing"}. `

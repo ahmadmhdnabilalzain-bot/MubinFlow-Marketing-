@@ -40,6 +40,8 @@ Promise<MarketingSecondAnswer | undefined> {
       job: await marketingReadingJob(p.store, m.client, m.chat) });
     if (!got) return undefined;
     const answer = Array.isArray(got) ? { pictures: got } : got;
+    // silent about every picture is no answer, and is not kept
+    if (!answer.pictures.length) return undefined;
     await p.store.create(m.client, "consent-answer", { client: m.client,
       id: key, pictures: answer.pictures,
       ...(answer.sentences ? { sentences: answer.sentences } : {}) });

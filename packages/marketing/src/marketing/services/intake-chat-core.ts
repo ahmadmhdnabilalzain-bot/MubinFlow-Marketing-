@@ -58,6 +58,7 @@ import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
 import { marketingKeepRecord } from "./survey-keep";
+import { marketingTheirs } from "./consent-unread";
 import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
@@ -220,6 +221,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const missed = r.consentAsked ? [] : await marketingPicturesMissed(
       d.ports, r.cur.client, t.consent);
     const said = r.cur.turns.filter((x) => x.from === "client").at(-1);
+    // a long message is several turns: all of them are what was said
+    const whole = r.cur.turns.filter((x) => x.at === said?.at
+      && marketingTheirs(x)).map((x) => x.text).join("\n");
     if (said && missed.length) {
       r.consentAsked = true;
       r.notice = `give \`consent\` for every picture of theirs, each `
@@ -230,7 +234,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (said) {
       await marketingReadSaid({ ...d.ports, second: d.second },
         { client: r.cur.client, chat: `intake-chat/${r.cur.service}`,
-          at: said.at, words: said.text, first: t.consent,
+          at: said.at, words: whole || said.text, first: t.consent,
           question: r.cur.turns.filter((x) => x.from === "agent").at(-1)
             ?.text });
     }
@@ -348,9 +352,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
 
+  /** The client's words and files go on file before anything reads
+   * them, so a run that dies leaves them there. */
+  async function onFile(st: State, base: State) {
+    if (st.turns.length <= base.turns.length) return { base };
+    const w = await save({ ...base, turns: st.turns,
+      uploads: st.uploads }, base);
+    if (!w.ok) return { refused: failed(w) };
+    const now = await d.ports.store.get(st.client, "intake-chat",
+      marketingChatKey(st.client, st.service));
+    return { base: now.ok ? now.record : base };
+  }
+
   /** Runs the agent until a turn passes the gates, then keeps it. */
-  async function advance(st0: State, base: State | null,
+  async function advance(st0: State, was: State | null,
     secret = false) {
+    const filed = was ? await onFile(st0, was) : { base: was };
+    if ("refused" in filed) return filed.refused!;
+    const base = filed.base;
     const sw = await socialOf(st0);
     // the product may only now be named: what is known of it goes in
     const now = await stamp(d.ports);

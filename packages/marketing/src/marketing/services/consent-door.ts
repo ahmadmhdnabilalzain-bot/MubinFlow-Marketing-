@@ -11,6 +11,7 @@ import {
   marketingAgainst, MARKETING_ASKING, MARKETING_STANDING,
   type MarketingSaidSoFar,
 } from "./consent-state";
+import { marketingUnreadLines } from "./consent-unread";
 import type { MarketingStore } from "../ports";
 
 export type MarketingThingAsked = { kind: MarketingAskKind;
@@ -29,8 +30,19 @@ const ASK_AGAIN = "ask the client, plainly, about this very thing";
 const no = (why: string, refused = false): MarketingMay =>
   ({ ok: false, why: `${why}: ${ASK_AGAIN}`, no: refused });
 
-/** The verdict from records already settled. */
+/** The verdict from records already settled. While something the
+ * client wrote is being read, or nothing has read it, nothing is used. */
 export function marketingMayFrom(all: readonly MarketingConsent[],
+  chats: MarketingChats, said: MarketingSaidSoFar,
+  thing: MarketingThingAsked, rule: MarketingRule): MarketingMay {
+  const may = verdict(all, chats, said, thing, rule);
+  if (!may.ok) return may;
+  return said.some((s) => s.subject === MARKETING_ASKING)
+    || marketingUnreadLines(chats, said).length
+    ? no("the client's answer is unclear, still being read") : may;
+}
+
+function verdict(all: readonly MarketingConsent[],
   chats: MarketingChats, said: MarketingSaidSoFar, thing: MarketingThingAsked,
   rule: MarketingRule): MarketingMay {
   const same = (r: MarketingConsent) => r.kind === thing.kind
@@ -39,9 +51,6 @@ export function marketingMayFrom(all: readonly MarketingConsent[],
     : all.find((r) => r.id === thing.id);
   if (thing.id !== undefined && !(named && same(named))) {
     return no("that question was not about this thing");
-  }
-  if (said.some((s) => s.subject === MARKETING_ASKING)) {
-    return no("the client's answer is unclear, still being read");
   }
   const latest = all.filter(same).at(-1);
   if (latest) {
@@ -58,7 +67,7 @@ export function marketingMayFrom(all: readonly MarketingConsent[],
     return no("the client's answer is unclear, said before any picture "
       + "was there");
   }
-  const against = marketingAgainst(chats, said, thing.subject,
+  const against = marketingAgainst(said, thing.subject,
     rule.since ?? "");
   if (against) {
     return no(`the client's answer is ${against}`, against === "no");

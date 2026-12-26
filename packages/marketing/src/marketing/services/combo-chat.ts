@@ -209,6 +209,9 @@ export function marketingComboChat(d: ComboChatDeps) {
       `${client}/${id}`)) ?? { turns: [] };
     const turns = [...st.turns,
       ...marketingWordTurns("client" as const, said, at)];
+    // on file before anything reads it
+    await d.records.put("combo-chat", `${client}/${id}`,
+      { ...st, turns });
     return turn({ combo, st: { ...st, turns }, by, at,
       said: marketingSaidFor(said), ctx });
   }

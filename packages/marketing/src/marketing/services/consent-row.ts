@@ -1,0 +1,28 @@
+// One row with the client's words, where a person must look; and whether
+// any picture of theirs is there at all.
+import { marketingMessageKey } from "./consent-state";
+import { marketingHeldAlarm } from "./talks-held";
+import type { MarketingStore } from "../ports";
+
+export async function marketingWordsRow(store: MarketingStore,
+  m: { client: string; chat: string; at: string; words: string },
+  why: string, key = marketingMessageKey(m.chat, m.at)) {
+  const subject = `consent words ${key}`;
+  // a row is one line: the client's line breaks and marks come out
+  const whole = marketingOneLine(`${why} They wrote: ${m.words}`);
+  await marketingHeldAlarm(store, m.client, subject, subject,
+    whole.length <= 400 ? whole
+      : `${why} Their words are in the chat at ${m.at}.`, m.at);
+}
+
+/** One line of plain text, as a row holds it. */
+export const marketingOneLine = (text: string): string => text
+  .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]+/g, " ");
+
+/** One we know by name, or one any road has looked at. */
+export async function marketingPicturePresent(store: MarketingStore,
+  client: string, named: number) {
+  if (named) return true;
+  const looks = await store.list(client, "picture-look");
+  return !looks.ok || looks.records.length > 0;
+}

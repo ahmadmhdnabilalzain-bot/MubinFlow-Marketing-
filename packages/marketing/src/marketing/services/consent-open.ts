@@ -54,9 +54,11 @@ export function marketingAskDue(tries: number, from: string): string {
 
 /** The message is read: the hold of asking goes. */
 export async function marketingAskClosed(store: MarketingStore,
-  m: { client: string; chat: string; at: string }, key: string) {
+  m: { client: string; chat: string; at: string; words?: string },
+  key: string) {
   await marketingSaidFiled(store, m, MARKETING_ASKING, null);
   await marketingSaidFiled(store, m, "read", "read");
   await marketingReadFiled(store, { client: m.client, id: key,
-    chat: m.chat, at: m.at, done: true });
+    chat: m.chat, at: m.at, done: true,
+    ...(m.words ? { words: m.words.slice(0, 4000) } : {}) });
 }

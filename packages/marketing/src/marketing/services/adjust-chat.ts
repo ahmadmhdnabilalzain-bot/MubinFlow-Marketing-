@@ -159,8 +159,16 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       : { client, jobNumber: job, turns: [] };
     const st: MarketingAdjustChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
-    if (no) return used(st, had.ok ? had.version : null, at);
-    return advance(st, had.ok ? had.version : null, by, at, left);
+    let version = had.ok ? had.version : null;
+    if (!d.heard) {
+      // on file before anything reads it
+      const w = await save(st, version);
+      if (w) return w;
+      const now = await store.get(client, "adjust-chat", job);
+      version = now.ok ? now.version : version;
+    }
+    if (no) return used(st, version, at);
+    return advance(st, version, by, at, left);
   }
 
   /** A third request is not taken as a round (LEDGER 4qr): the client

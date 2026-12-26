@@ -202,6 +202,8 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     const had = (await d.state.get(client, job)) ?? { turns: [] };
     const st: SceneChatRecord = { ...had,
       turns: d.heard ? had.turns : [...had.turns, ...turns] };
+    // on file before anything reads it
+    if (!d.heard) await d.state.set(client, job, st);
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);

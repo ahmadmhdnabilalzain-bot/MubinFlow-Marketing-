@@ -6,8 +6,9 @@ import { createHash } from "node:crypto";
 import type {
   MarketingConsent, MarketingConsentAnswer, MarketingConsentSaid,
 } from "@payroll/contract";
-import type { MarketingChatLine, MarketingChats } from "./consent-chats";
-import { marketingNet, marketingRefusalWord } from "./consent-words";
+import type { MarketingChats } from "./consent-chats";
+import { marketingRefusalWord } from "./consent-words";
+import { marketingTheirs as theirs } from "./consent-unread";
 
 export type MarketingSaidSoFar = readonly MarketingConsentSaid[];
 /** The subject a refusal said before any picture existed is kept by. */
@@ -21,8 +22,6 @@ export const marketingMessageKey = (chat: string, at: string): string =>
 export const MARKETING_ASKING = "asking";
 const of = (said: MarketingSaidSoFar, subject: string) =>
   said.filter((s) => s.subject === subject || s.subject === "*");
-const theirs = (l: MarketingChatLine) =>
-  l.from === "client" && !l.text.startsWith("[the client ");
 
 /** The client's answer to `q`: its messages in the chat asked, up to the
  * next thing we wrote there. */
@@ -34,19 +33,12 @@ export function marketingAnswerOf(q: Pick<MarketingConsent,
     answer: (next < 0 ? since : since.slice(0, next)).filter(theirs) };
 }
 
-/** A declared no, or a doubt: declared, or caught by the net in a
- * message no agent declared anything about. */
-export function marketingAgainst(chats: MarketingChats,
-  said: MarketingSaidSoFar, subject: string, since: string):
-  "no" | "unclear" | null {
+/** A declared no, or a doubt, said since. */
+export function marketingAgainst(said: MarketingSaidSoFar,
+  subject: string, since: string): "no" | "unclear" | null {
   const mine = of(said, subject).filter((s) => s.at >= since);
   if (mine.some((s) => s.says === "no")) return "no";
-  if (mine.some((s) => s.says === "unclear")) return "unclear";
-  const declared = new Set(said.map((s) => `${s.chat} ${s.at}`));
-  const caught = Object.entries(chats).some(([chat, lines]) =>
-    lines.some((l) => theirs(l) && l.at > since
-      && !declared.has(`${chat} ${l.at}`) && marketingNet(l.text)));
-  return caught ? "unclear" : null;
+  return mine.some((s) => s.says === "unclear") ? "unclear" : null;
 }
 
 /** The answer on a question of ours as it now stands. A no is kept. */
@@ -58,7 +50,7 @@ export function marketingConsentNow(q: MarketingConsent,
   const whole = a.answer.map((l) => l.text).join("\n");
   const reply = whole.length > 4000 ? "" : whole;
   if (q.phone?.says === "no") return { answer: "no", reply };
-  const against = marketingAgainst(chats, said, q.subject,
+  const against = marketingAgainst(said, q.subject,
     q.phone?.at ?? q.askedAt);
   if (against) return { answer: against, reply };
   if (q.phone) return { answer: "yes", reply: "said by phone" };

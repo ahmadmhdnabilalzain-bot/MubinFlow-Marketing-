@@ -7,8 +7,8 @@ import type {
 import { marketingConsentMay } from "./consent-door";
 import { marketingLookGate } from "./consent-look";
 import { marketingOrderPicturesRows } from "./consent-order";
-import { marketingAskKept, type MarketingSecondSeat }
-  from "./consent-said";
+import { marketingAskEarlier } from "./consent-earlier";
+import type { MarketingSecondSeat } from "./consent-second";
 import { marketingPrint } from "./consent-record";
 import type { MarketingIntakeLooker } from "./intake-chat-types";
 import { marketingHeldAlarm } from "./talks-held";
@@ -17,7 +17,7 @@ import type { MarketingPorts } from "../ports";
 export type MarketingMarkDeps = {
   ports: Pick<MarketingPorts, "store" | "files">;
   looker?: MarketingIntakeLooker | undefined;
-  /** Asks what was kept from before any picture, before marking. */
+  /** Reads what nothing has read, before marking. */
   second?: MarketingSecondSeat | undefined;
   /** Reads an upload's bytes; the files store when not given. */
   bytes?: ((client: string, ref: string) =>
@@ -120,7 +120,8 @@ export async function marketingMarkUploads(d: MarketingMarkDeps,
   s: Uploads, at: string, filed: readonly MarketingIntakeUpload[] = []):
   Promise<MarketingIntakeUpload[]> {
   if (d.second) {
-    await marketingAskKept({ ...d.ports, second: d.second }, s.client, at);
+    await marketingAskEarlier({ ...d.ports, second: d.second }, s.client,
+      at);
   }
   const had = await filedBefore(d, s, filed);
   const out: MarketingIntakeUpload[] = [];

@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingGoingOf, marketingHeardWords, marketingPrint,
-  marketingUploadsNotRefused,
+  marketingUploadsNotRefused, marketingConsentDue,
 } from "../../../src/marketing";
 import { CLEAN, CLIENT, picture, rig } from "./order-pictures-rig";
 
@@ -106,6 +106,11 @@ describe("a no, from any chat, however worded", () => {
     "احذفوا هذا السطر"])("an edit holds nothing: %s", async (words) => {
     const { t, up } = await set();
     await t.said(words);
+    // said before any picture: read when the first one comes
+    await up();
+    await marketingConsentDue({ ...t.r.ports, second: async () => [
+      { picture: "*", says: "not_mentioned" as const,
+        condition: false }] }, CLIENT, t.stamp(), 72);
     expect((await up()).output.status).toBe("filed");
   });
 });
