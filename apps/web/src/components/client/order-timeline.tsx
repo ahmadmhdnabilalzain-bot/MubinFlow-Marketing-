@@ -18,9 +18,7 @@ import {
 import type { Service } from "../../lib/order-flows";
 import { isPayStep } from "../../lib/step-action";
 
-import { appLine } from "../../lib/app-lines";
-import { shownDir, shownLang }
-  from "../../../../../org/client-arabic/lines";
+import { AppHome } from "./app-home-line";
 /** The done rows shown before "Show all". */
 export const SHOWN_DONE = 5;
 
@@ -76,12 +74,6 @@ function doneStep(row: TimelineRow, i: number, locale: Locale): Step {
 /** An order that still owes answers before it can be paid. */
 export type Owes = { count: number; href: string };
 
-function Held({ id, locale }: { id: string; locale: Locale }) {
-  return <span lang={shownLang(locale, `app-home.${id}`)}
-    dir={shownDir(locale, `app-home.${id}`)}>
-    {appLine("app-home", id, locale === "ar" ? "ar" : "en")}</span>;
-}
-
 /** The step in progress, marked "Now", and the steps after it. */
 function comingSteps(todo: ReturnType<typeof stepsToCome>,
   locale: Locale, offer?: Offer, payWord?: string,
@@ -94,14 +86,14 @@ function comingSteps(todo: ReturnType<typeof stepsToCome>,
     ...(i === 0 && owes && isPayStep(s.id) ? { note: <Link
       data-testid="step-action" href={owes.href}
       className="app-t-label inline-flex min-h-11 items-center gap-1">
-      <Held id="answers-go" locale={locale} />
+      <AppHome id="answers-go" lang={locale === "ar" ? "ar" : "en"} />
       <ChevronRight size={16} aria-hidden className="app-dir" />
     </Link> } : {}),
     state: i === 0 ? "current" as const : "upcoming" as const,
     title: <span data-testid="timeline-next" data-step={s.id}
       className="flex flex-wrap items-center gap-2">
       {i === 0 && owes && isPayStep(s.id)
-        ? <Held id="answers-title" locale={locale} />
+        ? <AppHome id="answers-title" lang={locale === "ar" ? "ar" : "en"} />
         : <Words id={s.line === "flow" ? `timeline.flow-${s.id}`
           : `order.${s.line}.${s.id}`} locale={locale} />}
       {i === 0 ? <Status tone="mark">

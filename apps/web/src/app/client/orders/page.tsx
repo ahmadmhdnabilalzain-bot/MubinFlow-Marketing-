@@ -14,7 +14,9 @@ import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day, range } from "../../../lib/format";
-import { orderName, truthOf } from "../../../server/data/order-truth";
+import { AppHome, ServiceNames }
+  from "../../../components/client/app-home-line";
+import { orderServices, truthOf } from "../../../server/data/order-truth";
 import { StepWords } from "../../../components/client/step-words";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
@@ -60,8 +62,7 @@ export default async function Orders() {
   const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   const titles = new Map(await Promise.all(orders.map(async (o) =>
-    [o.id, await orderName(seat.client, o.id,
-      locale === "ar" ? "ar" : "en")] as const)));
+    [o.id, await orderServices(seat.client, o.id)] as const)));
   return <div className="app-rise">
     <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
     <p className="app-t-lead mt-2 max-w-prose">
@@ -87,7 +88,9 @@ export default async function Orders() {
           className="flex w-full flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="app-t-h3">{titles.get(o.id) || name(o.tier)}</h3>
+              <h3 className="app-t-h3">{titles.get(o.id)?.length
+                ? <ServiceNames of={titles.get(o.id)!} lang={lang} />
+                : name(o.tier)}</h3>
               {o.state === "paid" ? <p className="app-t-small mt-0.5">
                 <span className="sr-only">{a("period")}: </span>
                 <bdi dir="ltr">
@@ -98,7 +101,7 @@ export default async function Orders() {
               : STAGE[now.stage] ?? "neutral"}
               live={now.code === "in-progress"}>
               {now.code === "answers-due"
-                ? appLine("app-home", "answers-title", lang)
+                ? <AppHome id="answers-title" lang={lang} />
                 : now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
                   : a(`stage.${now.stage}` as never)}</Status>
           </div>
@@ -111,11 +114,11 @@ export default async function Orders() {
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
           {now.code === "answers-due" && k?.answers ? <>
-            <p className="app-t-small m-0">{appLine("app-home",
-              "answers-lead", lang, { n: k.answers.count })}</p>
+            <p className="app-t-small m-0"><AppHome id="answers-lead"
+              lang={lang} vars={{ n: k.answers.count }} /></p>
             <Button asChild data-testid="answers-due">
               <Link href={k.answers.href}>
-                {appLine("app-home", "answers-go", lang)}</Link></Button>
+                <AppHome id="answers-go" lang={lang} /></Link></Button>
           </> : null}
           {k?.step?.href && now.next !== "pay"
             && now.code !== "answers-due" ? <Button asChild

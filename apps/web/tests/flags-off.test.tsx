@@ -131,7 +131,7 @@ vi.mock("../src/server/data/mine-setup", () => ({
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
 // what each order can do now is its own module's business
 vi.mock("../src/server/data/order-truth", () => ({
-  orderName: async () => "",
+  orderServices: async () => [],
   answersDue: async () => undefined,
   truthOf: async (_s: unknown, _c: string,
     orders: { id: string; state: string }[]) => new Map(orders.map((o) =>

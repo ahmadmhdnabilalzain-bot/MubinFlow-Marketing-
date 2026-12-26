@@ -13,7 +13,7 @@ vi.mock("../src/server/flags", async (real) => ({
   ...await real<object>(), paymentsOn: () => true }));
 vi.mock("../src/server/data/order-truth", async () => {
   const k = await import("./home-orders-kit");
-  return { orderName: async () => "",
+  return { orderServices: async () => [],
   answersDue: async () => undefined,
   truthOf: k.truthOf, payableNow: async (_c: string, o: string) =>
     k.state.payable[o] ?? false };
