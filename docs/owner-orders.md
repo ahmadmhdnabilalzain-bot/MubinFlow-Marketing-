@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T01:42Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T02:09Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -95,7 +95,7 @@ is added here the moment it comes.
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `yo--` I ran it: 74 of 75 checks pass; 12 dead lines still to go
+  `yo--` I ran it: 74 of 75 checks pass; dead lines out, not joined yet
 - **5.2** Letterhead and presentation are in service 2
   `yyy-` Checked by me on the saved version; waits for main
 - **5.3** Social media packages of 12 and 24 a month
@@ -114,7 +114,7 @@ is added here the moment it comes.
 ## 6 The first chat with the client
 
 - **6.1** Accounts are connected only after payment
-  `o---` Sign-in to any platform is shut until payment, by report
+  `o---` Shut until that service is paid; a reader said yes
 - **6.2** One full checklist for each of the five services
   `o---` Weak answers closed a point; being mended
 - **6.3** Every possible scenario thought of in the list
