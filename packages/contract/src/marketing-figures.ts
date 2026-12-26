@@ -194,6 +194,25 @@ export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
+/** What kind of held matter a talk-held row tells of. */
+export const MarketingHeldKind = z.enum(["consult", "side-no",
+  "build-unclear", "team", "support", "act-owed", "client-words",
+  "order-row", "stuck", "shelf", "gate-silent", "writer-owes"]);
+export type MarketingHeldKind = z.infer<typeof MarketingHeldKind>;
+
+/** What an answer to a held row declares, beside its words: nothing is
+ * read out of the words. */
+export const MarketingAlarmReply = z.discriminatedUnion("do", [
+  z.strictObject({ do: z.literal("ask-again") }),
+  /** The words are the manager's ruling, put to whoever owes the work. */
+  z.strictObject({ do: z.literal("rule") }),
+  /** The words are what was asked for, handed over. */
+  z.strictObject({ do: z.literal("hand-over") }),
+  z.strictObject({ do: z.literal("stop") }),
+  z.strictObject({ do: z.literal("send-up") }),
+]);
+export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
+
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
@@ -211,14 +230,16 @@ export const MarketingAlarm = z.strictObject({
    * at its own next pass. */
   shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
+  /** Set on a talk-held row. */
+  held: MarketingHeldKind.optional(),
   /** A held talk's matter gone up a level past a silent manager: who was
    * told, for which hand-up. Absent: the account manager alone. */
   toldUp: z.array(z.strictObject({ to: MarketingAgentId,
     handUp: z.int().min(1), at: Timestamp })).optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-    .optional(),
+    kind: z.enum(["action", "reason"]), words: marketingProse(600),
+    reply: MarketingAlarmReply.optional() }).optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */

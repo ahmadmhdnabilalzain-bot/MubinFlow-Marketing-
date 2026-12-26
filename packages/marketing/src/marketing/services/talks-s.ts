@@ -126,7 +126,7 @@ export async function marketingBuildTalk(store: MarketingStore,
     if (move === "unclear" && marketingTalkUnclear(m.talk, by)
       && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
         i.client, m.talk, `${by} did not say whether the change `
-        + "stands; the order is held", i.now)) {
+        + "stands; the order is held", i.now, "build-unclear")) {
       return marketingRefuse("store-failed", "nobody was told");
     }
     if (m.talk.ruler === undefined || move === "unclear") {

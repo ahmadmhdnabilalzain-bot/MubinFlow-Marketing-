@@ -1,5 +1,6 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
+import { marketingHeldTurn } from "./held-walk";
 import {
   marketingVisualKindOf,
   type MarketingAgentId,
@@ -121,6 +122,11 @@ export async function marketingEnsureTask(store: MarketingStore,
           || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
         // a hand-over's first answer is the version itself
         - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
+      const turn = await marketingHeldTurn(tx, got.record,
+        runs.records.length, now);
+      if (turn !== undefined) {
+        return held(tx, client, got.record, got.version, turn);
+      }
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
@@ -149,6 +155,24 @@ export async function marketingEnsureTask(store: MarketingStore,
       : marketingRefuse("store-failed", w.message);
   });
   return r.ok ? r : marketingRefuse("store-failed", r.message);
+}
+
+type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
+
+/** A held row's task, queued for its next asking or left to the clock. */
+async function held(tx: Tx, client: string, task: MarketingTask,
+  version: number, turn: "run" | "wait"): Promise<Step> {
+  if (turn === "wait") {
+    return say({ kind: "stopped", task: task.id, first: false,
+      why: "it waits for the next asking" });
+  }
+  if (task.state === "queued") return say({ kind: "run", task });
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+    = task;
+  const next = { ...rest, state: "queued" as const };
+  const w = await tx.replace(client, "task", next, version);
+  return w.ok ? say({ kind: "run", task: next })
+    : marketingRefuse("store-failed", w.message);
 }
 
 async function decide(tx: Parameters<Parameters<

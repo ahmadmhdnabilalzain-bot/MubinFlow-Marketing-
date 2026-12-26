@@ -354,7 +354,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ...(seat ? { capSeat: capSeatOf(seat) } : {}),
     capDoor: {
       held: (c, t, f, at) => marketingTalkHeldAlarm(h.ports.store, c, t,
-        f, at, "ads"),
+        f, at, "shelf", "ads"),
       released: (c, t) => marketingTalkReleased(h.ports.store, c, t),
     },
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),

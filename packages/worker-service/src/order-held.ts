@@ -3,7 +3,7 @@
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
 import {
-  marketingHeldAlarm, marketingHeldToldUp,
+  marketingHeldAlarm, marketingHeldDueAfter, marketingHeldToldUp,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
@@ -12,10 +12,7 @@ import type { JobResult } from "./types";
 type HeldResult = Extract<JobResult, { code: "held" }>;
 type Noted = NonNullable<OrderRecord["held"]>[number];
 
-/** Minutes after a silent hold that its asking `n` (from 0) is due: 10,
- * 60, then every 360 (tools/lib/talk-unfinished.mjs keeps the same). */
-export const dueAfter = (n: number) =>
-  n === 0 ? 10 : n === 1 ? 60 : 360 * (n - 1);
+export { marketingHeldDueAfter as dueAfter };
 
 /** The note of a row: a matter held before keeps its alarm, its first
  * time and its count, so it is told once and asked on one clock. */
@@ -54,7 +51,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     // a row that outlived its answer is a new hold, never the old one
     const subject = name + (old.ok && old.record.answer ? at : row.at);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-      `job ${job}`, `job ${job}: ${row.why}`, row.at, "run")) {
+      `job ${job}`, `job ${job}: ${row.why}`, row.at, "order-row",
+      "run")) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at));
@@ -65,7 +63,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
 type Said = { matter: string; words: string; by: string; clock?: boolean };
 
 const due = (h: Noted, at: string) => h.clock === true
-  && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
+  && Date.parse(at) - Date.parse(h.since!)
+    >= marketingHeldDueAfter(h.tries!) * 60_000;
 
 /** Each noted alarm of `held` that was answered in words, and each silent
  * hold the clock has come to (`at`): nobody's words, only "ask again". */

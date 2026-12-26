@@ -153,7 +153,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
     p.rules);
   await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
-    `search order ${o.id}`, at, "search");
+    `search order ${o.id}`, at, "shelf", "search");
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do

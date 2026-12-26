@@ -50,7 +50,7 @@ export async function marketingClientWords(store: Store, client: string,
     // the next pass reads the store again: this shelf keeps the answer
     if (!await marketingHeldAlarm(store, client, subject,
       `no words of client ${client}`, why, new Date().toISOString(),
-      "client-words")) {
+      "client-words", "client-words")) {
       throw new Error(`no alarm could be raised: ${why}`);
     }
     throw new Error(why);

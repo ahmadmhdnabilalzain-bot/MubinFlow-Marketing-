@@ -172,6 +172,8 @@ export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";
 export * from "./talks-held";
+export * from "./held-table";
+export * from "./held-clock";
 export * from "./support-decide";
 export * from "./support-seats";
 export * from "./job-launch-gate";

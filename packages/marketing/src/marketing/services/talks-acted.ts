@@ -43,7 +43,7 @@ export const marketingActHeld = async (store: MarketingStoreOps,
   `talk ${t.id}: ${marketingTalkFiled(t)
     ? `${t.asker} has not read the new version`
     : `${t.to} has not acted on the ruling`}; the order is held`,
-  at);
+  at, "act-owed");
 
 /** The document whose next version the maker may file, if the talk is
  * about one of its own. */

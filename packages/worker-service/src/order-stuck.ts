@@ -46,7 +46,7 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
   if (!await marketingHeldAlarm(e.host.ports.store, s.client,
     `stuck ${s.order} ${s.st.step}`, `order ${s.order}`,
     `order ${s.order}, step ${s.st.step}: ${s.why}. ${s.way ?? AGAIN}`,
-    s.at, "run")) {
+    s.at, "stuck", "run")) {
     return; // not told: tried again on the next pass
   }
   await e.records.put("order-stuck", rk, { ...had, told: true });

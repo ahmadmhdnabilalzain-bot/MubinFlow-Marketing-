@@ -1,7 +1,9 @@
 // A talk whose seat has nothing to say holds its order, and the account
 // manager is told: one alarm each time it is held. Answering that alarm
 // in words is the way out; no time and no silent closing releases it.
-import { MarketingAlarm } from "@payroll/contract";
+import {
+  MarketingAlarm, type MarketingHeldKind,
+} from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
   marketingTalkRetries, marketingTalkDue, marketingTalkFiled,
@@ -29,12 +31,12 @@ type Shelf = MarketingAlarm["shelf"];
 /** A held matter's alarm. True when it stands. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
-  at: string, shelf?: Shelf): Promise<boolean> {
+  at: string, held: MarketingHeldKind, shelf?: Shelf): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
-    owner: "account-manager", ...shelf ? { shelf } : {} });
+    owner: "account-manager", held, ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);
   return w.ok || w.code === "exists";
 }
@@ -58,18 +60,19 @@ export async function marketingHeldToldUp(store: MarketingStore,
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
-  shelf?: Shelf): Promise<boolean> {
+  held: MarketingHeldKind, shelf?: Shelf): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
-  return marketingHeldAlarm(store, client, name, name, figures, at, shelf);
+  return marketingHeldAlarm(store, client, name, name, figures, at, held,
+    shelf);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
 export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
-  at: string, shelf?: Shelf): Promise<void> {
+  at: string, held: MarketingHeldKind, shelf?: Shelf): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf)) {
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at, held, shelf)) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }

@@ -7,6 +7,7 @@ import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingHeldExamples } from "./held-table";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
@@ -53,6 +54,11 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   return out;
 }
 
+/** What a held row's task asks: one of its declared answers. */
+const marketingHeldAsk = (a: MarketingAlarm, by: string) =>
+  "A plain yes is no answer and moves nothing. Call alarm_answer with "
+  + `one of these: ${marketingHeldExamples(a, by)}. `;
+
 /** The words of a figures step's task, or undefined for another step. */
 export async function marketingFigureTodo(ops: MarketingStoreOps,
   client: string, s: MarketingStep): Promise<string | undefined> {
@@ -74,8 +80,10 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
-    + "Call alarm_answer with kind, subject and an answer: an action "
+    + (a.held !== undefined ? marketingHeldAsk(a, a.escalatedAt
+      === undefined ? "account-manager" : "operations-manager")
+      : "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
-    + "words. The client sees the alarm in these words: "
-    + `"${a.clientWords}"`;
+    + "words. ")
+    + `The client sees the alarm in these words: "${a.clientWords}"`;
 }

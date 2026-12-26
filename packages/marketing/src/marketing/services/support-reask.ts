@@ -25,7 +25,7 @@ export async function marketingSupportHeld(store: MarketingStore,
   e: MarketingSupportEntry, seat: string, at: string): Promise<boolean> {
   const t = await talkOf(store, e);
   return t.ok && marketingTalkHeldAlarm(store, e.client, t.record,
-    `support entry ${e.id}: ${seat} drafted nothing`, at);
+    `support entry ${e.id}: ${seat} drafted nothing`, at, "support");
 }
 
 /** The words that released the talk and are not yet put to the seat. */
