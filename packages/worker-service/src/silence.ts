@@ -231,7 +231,7 @@ export async function approveBySilence(ports: ServicePorts,
     const shut = await marketingTalkShut(ports.store, w.client,
       marketingAboutDocument(d.record));
     await talkHoldRow(records, w.client,
-      `${s.artifact}/${s.version}/${s.key}`, shut, now);
+      `silence/${s.artifact}/${s.version}/${s.key}`, shut, now);
     if (shut) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;

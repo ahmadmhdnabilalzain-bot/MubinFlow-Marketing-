@@ -48,7 +48,7 @@ describe("an open talk stops delivery", () => {
       maySpend: async () => ({ ok: true }) } as never as LogoMakers,
     () => T);
     const e = jobEnv({ logoOrders: ports } as JobPorts);
-    const talk = openTalk(e, "cafe");
+    const talk = openTalk(e, "cafe", "L1");
     const tick = () => logoJobs(e as never, row("logo-order"), "cafe", T,
       "Asia/Dubai");
     const held = await tick();
@@ -66,7 +66,7 @@ describe("an open talk stops delivery", () => {
         done: true }),
       maySpend: async () => ({ ok: true }),
       run: async () => ({ ok: true }) } } as never as JobPorts);
-    const talk = openTalk(e, "cafe");
+    const talk = openTalk(e, "cafe", "o1");
     const tick = () => orderJobs(e as never, row("website-order"), "cafe",
       T, "Asia/Dubai");
     const mail = async () => (await queuedMessages(e.records, "cafe"))
@@ -83,7 +83,7 @@ describe("an open talk stops delivery", () => {
   it("social: nothing is delivered, then it is", async () => {
     const s = stub();
     const r = socialRig(s);
-    const talk = openTalk(r.e, "demo-bakery");
+    const talk = openTalk(r.e, "demo-bakery", "o1");
     await r.tick();
     for (const id of ["p1", "p2", "p3"]) {
       act(s, { kind: "approve", piece: id });
@@ -104,7 +104,7 @@ describe("an open talk stops delivery", () => {
 
   it("schedule: no post is queued, then one is", async () => {
     const r = scheduleRig({ pieces: [signed] });
-    const talk = openTalk(r.e, "demo-bakery");
+    const talk = openTalk(r.e, "demo-bakery", "o1");
     await r.tick(NOW);
     expect(r.queue).toHaveLength(0);
     talk.settle();
@@ -116,7 +116,7 @@ describe("an open talk stops delivery", () => {
     async () => {
       const r = scheduleRig({ pieces: [signed] });
       await r.tick(NOW);
-      const talk = openTalk(r.e, "demo-bakery");
+      const talk = openTalk(r.e, "demo-bakery", "o1");
       await expect(r.drain(NOW)).rejects.toThrow(/talk-not-confirmed/);
       expect(r.fake.posts.size).toBe(0);
       await r.tick(NOW);
@@ -134,7 +134,7 @@ describe("an open talk stops delivery", () => {
     r.state.approval = { campaignId: "c1", adAccountId: "ad1",
       dailyAed: 50, totalAed: 200, by: "Mariam", at: NOW,
       how: "client-signed-in" };
-    const talk = openTalk(r.e, "demo-bakery");
+    const talk = openTalk(r.e, "demo-bakery", "o1");
     expect((await r.tick(NOW))[0]).toMatchObject({ state: "held" });
     expect(r.fake.campaigns.size).toBe(0);
     talk.settle();
@@ -144,7 +144,7 @@ describe("an open talk stops delivery", () => {
 
   it("ads: no campaign is started, then both are", async () => {
     const r = adsRig();
-    const talk = openTalk(r.e, C);
+    const talk = openTalk(r.e, C, ORDER);
     await r.pay();
     r.st.linked = [own("meta"), own("tiktok")];
     await r.tick(START);
@@ -184,7 +184,7 @@ describe("an open talk stops delivery", () => {
     }
     await tick();
     await recordClientAct(e as never, "c1", "S1", T, { kind: "approve" });
-    const talk = openTalk(e, "c1");
+    const talk = openTalk(e, "c1", "S1");
     const held = await tick();
     await tick();
     await tick();

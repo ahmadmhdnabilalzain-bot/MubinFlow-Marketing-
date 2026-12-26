@@ -63,7 +63,9 @@ async function meant(ops: Reads, client: string, a: MarketingAbout) {
 function holds(t: MarketingTalk, a: MarketingAbout,
   m: { jobs: Set<string>; orders: Set<string> }): boolean {
   const refs = [...t.ref ? [t.ref] : [], ...t.refs ?? []];
-  const itsJob = t.jobNumber !== undefined && m.jobs.has(t.jobNumber);
+  // an order road keeps its order's id as the talk's job number
+  const itsJob = t.jobNumber !== undefined
+    && (m.jobs.has(t.jobNumber) || m.orders.has(t.jobNumber));
   if (a.whole && (itsJob || t.jobNumber === undefined
     && t.order !== undefined && m.orders.has(t.order))) return true;
   if (refs.length > 0) {

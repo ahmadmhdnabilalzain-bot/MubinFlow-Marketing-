@@ -27,7 +27,7 @@ export async function mailPiece(ports: ServicePorts,
   const shut = await marketingTalkShut(ports.store, client,
     { artifacts: [s.artifact] });
   await talkHoldRow(records, client,
-    `${s.artifact}/${s.version}/${s.key ?? "-"}`, shut, now);
+    `mail/${s.artifact}/${s.version}/${s.key ?? "-"}`, shut, now);
   if (shut) return;
   const base = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
   const line = (id: string) => window === null

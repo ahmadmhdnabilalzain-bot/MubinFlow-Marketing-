@@ -2,11 +2,13 @@
 // Manager for each piece, and at each clock step a release the client
 // already asked for goes by itself once the talk is confirmed. The doors
 // ask; this never decides (no limit ends a talk, 5ds).
-import { marketingScreenOf } from "@payroll/engine/marketing";
 import {
-  marketingAboutDocument, marketingReleaseDocument, marketingTalkShut,
-} from "@payroll/marketing/marketing";
+  marketingScreenOf, type MarketingStep,
+} from "@payroll/engine/marketing";
+import { marketingReleaseDocument }
+  from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
+import { talkHeldRows, type TalkHeld } from "./talk-held-rows";
 import type { ServiceHost, ServicePorts } from "./types";
 
 type Row = { status: string };
@@ -24,9 +26,10 @@ export async function talkHoldRow(records: ServiceRecords, client: string,
     by: { kind: "system", id: "talk-holds" } });
 }
 
-/** Releases what the client asked for and a talk held. */
-async function releaseKept(ports: ServicePorts, records: ServiceRecords,
-  client: string, today: string, now: string): Promise<string[]> {
+/** Releases what the client asked for and a talk held; `failed` holds
+ * the refusals that are no talk's. */
+async function releaseKept(ports: ServicePorts, client: string,
+  today: string, failed: TalkHeld): Promise<string[]> {
   const l = await ports.store.list(client, "document",
     (d) => d.releaseAsked !== undefined);
   if (!l.ok) return [];
@@ -41,11 +44,9 @@ async function releaseKept(ports: ServicePorts, records: ServiceRecords,
         proof: `release asked on ${asked.date}`,
         ...(marketingScreenOf(artifact as never) === "plan"
           ? { via: "plan" as const } : {}) }));
-    const out = tx.ok && (tx as { status?: string }).status === "released";
-    if (out) gone.push(piece);
-    await talkHoldRow(records, client, piece, out ? null : tx.ok
-      ? await marketingTalkShut(ports.store, client,
-        marketingAboutDocument(d)) : tx.message, now);
+    if (tx.ok && (tx as { status?: string }).status === "released") {
+      gone.push(piece);
+    } else if (!tx.ok) failed.set(piece, tx.message);
   }
   return gone;
 }
@@ -66,9 +67,13 @@ async function heldActions(ports: ServicePorts, records: ServiceRecords,
 /** One client's step. */
 export async function talkHoldsStep(ports: ServicePorts,
   records: ServiceRecords, client: string, today: string, now: string,
-  payHeld?: ServiceHost["payHeld"]): Promise<string[]> {
-  const gone = await releaseKept(ports, records, client, today, now);
-  gone.push(...await payHeld?.(client) ?? []);
+  more: { payHeld?: ServiceHost["payHeld"];
+    steps?: readonly MarketingStep[] } = {}): Promise<string[]> {
+  const failed: TalkHeld = new Map();
+  const gone = await releaseKept(ports, client, today, failed);
+  gone.push(...await more.payHeld?.(client) ?? []);
   await heldActions(ports, records, client, now);
+  await talkHeldRows(ports, records, client, more.steps ?? [], failed,
+    now);
   return gone;
 }
