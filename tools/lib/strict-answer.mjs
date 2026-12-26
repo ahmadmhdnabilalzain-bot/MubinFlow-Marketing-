@@ -59,7 +59,7 @@ export function objectOf(answer, keys) {
     return unreadable(`it reports an error: ${String(value.error
       ?? value.errors).slice(0, 200)}`);
   }
-  const odd = keys && names.find((k) => !keys.includes(k));
+  const odd = keys ? names.find((k) => !keys.includes(k)) : undefined;
   if (odd !== undefined) return unreadable(`"${odd}" was not asked`);
   return { value };
 }

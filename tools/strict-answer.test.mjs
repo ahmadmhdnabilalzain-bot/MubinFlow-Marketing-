@@ -66,3 +66,9 @@ test('words are words: not JSON, a lone flag or marks', () => {
     'null values are mended');
   assert.equal(objectOf('{"a":1}').value.a, 1);
 });
+
+test('any other key is taken where the caller says so', () => {
+  const got = readSaid('{"settled":true,"words":"ok","note":"x"}',
+    { also: null });
+  assert.equal(got.kind, 'passed');
+});
