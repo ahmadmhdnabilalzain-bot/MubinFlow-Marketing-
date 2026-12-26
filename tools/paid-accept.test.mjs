@@ -57,9 +57,9 @@ test('1: a talk\'s question is asked anew under any step name', async () => {
     channel: 'hand-over', opener: 'copywriter', answerer: 'web-developer',
     about: 'A doubt.', again: async () => 'An answer.',
     read: async () => {
-      await ask('SAY nonsense', (t) => t, 'used-read');
+      await ask('SAY nonsense', (t) => t, 'notes');
       throw new Error('unreadable');
-    } }));
+    } }).catch(() => {}));
   assert.equal(await spent(run), 1);
   talks.length = 0;
   assert.equal(await spent(run), 1);
