@@ -174,8 +174,9 @@ function attempt(d: DeskDeps, client: string, service: string,
     };
   });
   // a retry answers the same message; a newer one is a new draft
-  const message = `${talkKey(client, service)}/${mine.at(-1)!.id}`;
-  const done = inTurn({ signal: ctl.signal, beat, message }, () =>
+  const messages = mine.map((m) => `${talkKey(client, service)}/${m.id}`);
+  const done = inTurn({ signal: ctl.signal, beat, messages,
+    message: messages.at(-1)! }, () =>
     perform(d, client, service, mine, step, () => live)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));

@@ -1,0 +1,210 @@
+// One message, one talk: nothing said about a newer message touches an
+// older one's, a death at any file write loses nothing, the sweep and the
+// clock carry a held chat talk on with nobody retrying, and a session
+// reply names its client message.
+import 'tsx';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { chatSession } from './lib/gen-loop-chat.mjs';
+import { config } from './lib/gen-loop-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { withOutcome } from './lib/run-outcome.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { inTurn } from './lib/turn-stop.mjs';
+import { withUsage } from './lib/usage.mjs';
+
+const JOB = 'INT-reader';
+const points = (w) => JSON.stringify({ adjustments: w.clean ? [] : [{
+  what: 'shorter', where: 'all', rule: 'support/bar' }], checked:
+  [...String(w.task).matchAll(/^## segment (\S+)$/gm)]
+    .map((m) => ({ segment: m[1], reason: 'read' })) });
+
+/** A chat over a job folder. `w.pass`: the checker says yes, else it is
+ * silent. Each client message has its own words in the reply. */
+function world() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-reader-'));
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify({ orderId: 'o1', jobNumber: JOB }));
+  const w = { dir, file, pass: true, clean: false, calls: 0, sent: [],
+    checked: [] };
+  const ask = async (a) => {
+    w.calls += 1;
+    const all = `${a.system ?? ''}\n${a.task}`;
+    if (/"settled"/.test(all)) {
+      w.checked.push(all);
+      return { costUsd: 0, text: w.pass
+        ? '{"settled":true,"words":"This may go out."}' : '' };
+    }
+    return { costUsd: 0, text: points({ ...w, task: a.task }) };
+  };
+  const inner = { run: async (r) => {
+    w.calls += 1;
+    const about = /ASKED ([\w?]+)/.exec(r.first)?.[1] ?? '';
+    r.emit({ kind: 'message', text: `reply about ${about}` });
+    return { reason: 'finished', turns: 1, costMicros: 0, usage: {} };
+  } };
+  w.chat = { ask, config: config(false) };
+  const session = chatSession(inner, { ask, services: ['support'],
+    config: config(false) });
+  w.send = (message, text, { messages } = {}) => inTurn({ message, messages },
+    () => withUsage({ job: JOB, step: 'chat', role: 'account-manager', dir },
+      () => session.run({ first: `ASKED ${text}`,
+        emit: (e) => w.sent.push(e.text) }))).then((e) => e.reason, (e) => {
+      w.why = e.message;
+      return 'held';
+    });
+  w.rows = () => openRows(file, JOB);
+  w.talks = () => (fs.existsSync(path.join(dir, 'talks'))
+    ? fs.readdirSync(path.join(dir, 'talks')).filter((f) =>
+      f.endsWith('.json')).flatMap((f) => JSON.parse(
+      fs.readFileSync(path.join(dir, 'talks', f), 'utf8'))) : []);
+  return w;
+}
+
+const at = (t, ms) => t.mock.timers.setTime(ms);
+const START = Date.parse('2026-12-01T08:00:00Z');
+const clocked = (name, body) => test(name, async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  await body(t);
+});
+
+clocked('a newer message never ends an older held talk', async (t) => {
+  const w = world();
+  w.pass = false;
+  assert.equal(await w.send('m1', 'hours?'), 'held');
+  at(t, START + 11 * 60_000);
+  w.pass = true;
+  w.clean = true;
+  assert.equal(await w.send('m2', 'price?'), 'finished');
+  assert.deepEqual(w.sent, ['reply about price?']);
+  assert.equal(w.rows().length, 1, 'the older one still stands');
+  assert.equal(w.talks().filter((x) => x.state !== 'confirmed').length, 1);
+  w.clean = false;
+  assert.equal(await w.send('m1', 'hours?'), 'finished');
+  assert.deepEqual(w.sent.at(-1), 'reply about hours?');
+  assert.deepEqual(w.rows(), []);
+});
+
+clocked('a newer question is answered while an older is held', async (t) => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  at(t, START + 60_000);
+  w.pass = true;
+  assert.equal(await w.send('m2', 'price?'), 'finished');
+});
+
+clocked('one reply made for both closes both, told so', async (t) => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  at(t, START + 60_000);
+  w.pass = true;
+  w.clean = true;
+  assert.equal(await w.send('m2', 'both?', { messages: ['m1', 'm2'] }),
+    'finished');
+  assert.match(w.checked.at(-1), /answers the client messages m1, m2/);
+  assert.deepEqual(w.rows(), []);
+  assert.ok(w.talks().every((x) => x.state === 'confirmed'));
+});
+
+test('a session reply names its client message, or nothing is bought',
+  async () => {
+    const w = world();
+    const run = () => withUsage({ job: JOB, dir: w.dir }, () => chatSession(
+      { run: async () => { w.calls += 1; } }, { ask: async () => {
+        w.calls += 1; }, services: ['support'], config: config(false) })
+      .run({ first: 'yes', emit: () => {} }));
+    await assert.rejects(run(), /names no client message/);
+    assert.equal(w.calls, 0);
+  });
+
+clocked('the sweep and the clock settle a held chat, nobody retrying',
+  async (t) => {
+    const w = world();
+    w.pass = false;
+    await w.send('m1', 'hours?');
+    // the death at the row's own write: no row
+    fs.writeFileSync(w.file, JSON.stringify({ orderId: 'o1',
+      jobNumber: JOB }));
+    fs.rmSync(path.join(w.dir, 'held.json'), { force: true });
+    at(t, START + 11 * 60_000);
+    const got = await withOutcome(w.file, async () => ({ ok: false,
+      message: 'a step stopped' }), JOB);
+    assert.equal(got.code, 'held');
+    assert.equal(got.held.length, 1);
+    assert.equal(got.held[0].clock, true);
+    w.pass = true;
+    await releaseRow(w.file, JOB, { matter: got.held[0].matter, words: '',
+      by: 'clock', clock: true }, { chat: w.chat });
+    assert.deepEqual(w.rows(), []);
+    assert.ok(w.talks().every((x) => x.state === 'confirmed'));
+  });
+
+clocked('the held row says where the draft lies', async () => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  const [row] = w.rows();
+  const draft = /chat-drafts\/chat-[0-9a-f]+\.json/.exec(row.why)?.[0];
+  assert.ok(draft && fs.existsSync(path.join(w.dir, draft)), row.why);
+});
+
+test('two asks at once of one message lose no talk', async () => {
+  const w = world();
+  w.pass = false;
+  await Promise.all([w.send('m1', 'hours?'), w.send('m1', 'hours?')]);
+  assert.equal(w.talks().length, 1);
+  assert.equal(w.rows().length, 1);
+});
+
+/** Dies at write `n` of the run: a throw from the file system. */
+function dieAt(n) {
+  let writes = 0;
+  const real = {};
+  const names = ['writeFileSync', 'renameSync', 'appendFileSync'];
+  for (const name of names) {
+    real[name] = fs[name];
+    fs[name] = (...a) => {
+      writes += 1;
+      if (writes === n) throw new Error('the process died here');
+      return real[name](...a);
+    };
+  }
+  return () => { for (const k of names) fs[k] = real[k];
+    return writes >= n; };
+}
+
+clocked('a death at any write, two messages open: nothing is lost',
+  async (t) => {
+    for (let n = 1; ; n += 1) {
+      at(t, START);
+      const w = world();
+      const back = dieAt(n);
+      w.pass = false;
+      await w.send('m1', 'hours?');
+      await w.send('m2', 'price?');
+      const died = back();
+      w.pass = true;
+      // an asking cut off by the death is used: the clock asks at its next
+      for (const [id, text] of [['m1', 'hours?'], ['m2', 'price?']]) {
+        let got = 'held';
+        for (let wake = 1; got === 'held' && wake <= 2; wake += 1) {
+          at(t, START + wake * 7 * 3_600_000);
+          got = await w.send(id, text);
+        }
+        assert.equal(got, 'finished', `write ${n}: ${w.why}`);
+      }
+      assert.equal(w.talks().length, 2, `write ${n}: one talk a message`);
+      assert.deepEqual(w.rows(), [], `write ${n}`);
+      const bought = w.calls;
+      await w.send('m1', 'hours?');
+      await w.send('m2', 'price?');
+      assert.equal(w.calls, bought, `write ${n}: delivered, not drafted`);
+      if (!died) break;
+      assert.ok(n < 60, 'the writes end');
+    }
+  });

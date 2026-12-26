@@ -91,7 +91,16 @@ const waiting = (t) => {
   return last?.released ? 'cut' : undefined;
 };
 
-/** The release of one matter of the order; `seats` are the floor's. */
+/** True where the chat talks of `dir` were run and `matter` still holds. */
+async function chatHeld(dir, matter, chat) {
+  if (!fs.existsSync(path.join(dir, 'chat-drafts'))) return false;
+  const { settleChatTalks } = await import('./chat-settle.mjs');
+  return (await settleChatTalks(dir, chat)).some((t) => t.talk === matter
+    && t.state !== 'confirmed');
+}
+
+/** The release of one matter of the order; `seats` are the floor's, and
+ * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   const verdicts = openRows(orderFile, job)
@@ -108,6 +117,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
       releaseHeld(d, words, by, matter, said.clock);
+      // a chat talk has no step of its own to run again: it is run here
+      stillHeld ||= await chatHeld(d, matter, seats?.chat);
     }
   }
   changeRows(orderFile, job, matter, (r) => (stillHeld

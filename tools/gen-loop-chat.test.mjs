@@ -35,7 +35,7 @@ async function go(held, o = {}, says = []) {
     config: config(held), ask, gate: o.gate,
     onRecord: (r) => log.rec.push(r) });
   const end = await withUsage({ job: "J", step: "chat", role: "am",
-    dir: folder() },
+    dir: folder(), message: "m1" },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, end };

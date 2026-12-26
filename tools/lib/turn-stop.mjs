@@ -12,6 +12,8 @@ export const inTurn = (turn, fn) => turns.run(turn, fn);
 
 /** The client message this turn answers, where the host named it. */
 export const turnMessage = () => turns.getStore()?.message;
+/** Every client message this turn's one reply is made for. */
+export const turnMessages = () => turns.getStore()?.messages;
 
 /** Tells the turn this call is alive; nothing outside a turn. */
 export const turnBeat = () => turns.getStore()?.beat ?? (() => {});

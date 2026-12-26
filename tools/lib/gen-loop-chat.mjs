@@ -11,47 +11,23 @@
 // `o.gate(text)` is the owner-terms gate (FIX-ROLE): its faults send
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
-import { needsFolder, replyBook } from "./chat-book.mjs";
+import { alone, needsFolder, needsMessage, replyBook }
+  from "./chat-book.mjs";
 import { deliveredReply, keptFor, passed, replay, sayAgain, tagOf }
   from "./chat-kept.mjs";
-import { replyTalk } from "./chat-talk.mjs";
-import { LoopRefusal, loopConfig, reviewHeld } from
-  "./gen-loop-config.mjs";
+import { coverOlder, owedTalk, replyTalk, stillHeld }
+  from "./chat-talk.mjs";
+import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
 import { orderAsk } from "./order-context.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
-import { due } from "./talk-due.mjs";
-import { silent } from "./talk-ruling.mjs";
 import { unsettled } from "./talk-state.mjs";
-import { turnMessage } from "./turn-stop.mjs";
+import { turnMessage, turnMessages } from "./turn-stop.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:client-message"];
-
-/** A talk held by silence that the clock is not yet due to ask refuses
- * the run before anything is bought: a draft could not be sent. */
-function stillHeld(book) {
-  const last = book.talks.at(-1);
-  if (last && unsettled(last) && silent(last)
-    && !due(last, new Date().toISOString())) {
-    throw new LoopRefusal(`talk ${last.id} holds this reply: nothing is sent`);
-  }
-}
-
-/** A talk still unconfirmed on this reply, from an earlier run, holds it
- * where this run's review asked nothing: the checker reads the new words
- * and passes them in its own words, or they are not sent. */
-async function owedTalk(o) {
-  const last = o.book.talks.at(-1);
-  if (!last || !unsettled(last)) return undefined;
-  if (reviewHeld(o.cfg)) {
-    throw new LoopRefusal(`an earlier talk on this reply is not confirmed `
-      + `(${last.id}), and the review is on hold: nothing is sent`);
-  }
-  return replyTalk({ ...o, points: [{ what: last.question }] });
-}
 
 /** The owner-terms gate at the chat's exit: a fault per line. */
 const ownerTerms = (services) => (t) => clientTextFaults(t,
@@ -119,21 +95,26 @@ const told = (rows) => rows.map((r) =>
 async function chat(inner, r, o) {
   const cfg = o.config ?? loopConfig();
   const ctx = { ...usageContext() };
+  const name = turnMessage() ?? ctx.message;
+  if (!reviewHeld(cfg)) needsMessage(name);
+  const book = replyBook(ctx, r.tools?.at(-1)?.name, name);
+  if (!reviewHeld(cfg)) needsFolder(book);
+  return alone(book, () => reply(inner, r, o, { cfg, ctx, name, book }));
+}
+
+async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const services = [].concat(o.services ?? ctx.services ?? ctx.service
     ?? (cfg.stubPool ? ["support"] : []));
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
-  const book = replyBook(ctx, r.tools?.at(-1)?.name);
-  if (!reviewHeld(cfg)) needsFolder(book);
-  const name = turnMessage() ?? ctx.message;
   // a reviewed reply already delivered for this very request
   const past = deliveredReply(!reviewHeld(cfg) && book.dir, [name, first,
     r.system, r.tools?.map((x) => x.name), r.firstImages]);
   const sent = past.read();
   if (sent) return sayAgain(r, sent, rec, o);
   stillHeld(book);
-  const message = name ?? tagOf(first);
+  const message = name ?? "";
   const kept = keptFor(book, message);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
@@ -187,15 +168,22 @@ async function chat(inner, r, o) {
     if (reviewed) await replyTalk({ ...talk(), points: adj });
     else await owedTalk(talk());
   }
-  book.draft.drop();
-  if (gate(t.said).length) return { ...t.end, reason: "error",
-    costMicros: cost.micros + Math.round(cost.usd * 1e6),
-    error: "the owner-terms gate refused the reply again", loop: rec };
+  // older messages answered by this one reply: their talks read it too
+  await coverOlder(talk, turnMessages(), name,
+    (id) => replyBook(ctx, r.tools?.at(-1)?.name, id));
+  if (gate(t.said).length) {
+    book.draft.drop();
+    return { ...t.end, reason: "error",
+      costMicros: cost.micros + Math.round(cost.usd * 1e6),
+      error: "the owner-terms gate refused the reply again", loop: rec };
+  }
   rec.status = reviewHeld(cfg) ? "chat-draft" : "final";
   if (reviewHeld(cfg)) rec.note = "review off while the owner's hold "
     + "stands (4ua)";
   rec.finalHash = sha(t.said);
+  // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
+  book.draft.drop();
   for (const m of t.messages) r.emit({ kind: "message", text: m });
   o.onRecord?.(rec);
   return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),
@@ -228,8 +216,13 @@ export function chatAsk(ask, o = {}) {
     const name = turnMessage() ?? ctx.message;
     // with no message named, the request is its own piece
     const book = replyBook(ctx, tagOf(JSON.stringify([a.system, a.work,
-      name ? null : base])));
+      name ? null : base])), name);
     if (!reviewHeld(cfg)) needsFolder(book);
+    return alone(book, () => asked(a, { cfg, ctx, name, book, base, pool,
+      gate, services, cost }));
+  };
+  async function asked(a, k) {
+    const { cfg, ctx, name, book, base, pool, gate, services, cost } = k;
     const past = deliveredReply(!reviewHeld(cfg) && book.dir,
       [name, { ...a, task: base }]);
     const sent = past.read();
@@ -276,7 +269,7 @@ export function chatAsk(ask, o = {}) {
       if (reviewed) await replyTalk({ ...talk(), points: adj });
       else await owedTalk(talk());
     }
-    book.draft.drop();
+    if (gate(r.text).length) book.draft.drop();
     if (gate(r.text).length) throw new Error("the owner-terms gate "
       + "refused the answer again");
     const record = { version: 1, kind: "chat-ask", service:
@@ -285,6 +278,7 @@ export function chatAsk(ask, o = {}) {
     talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
     past.write({ answer: r, record });
+    book.draft.drop();
     o.onRecord?.(record);
     return { ...r, costUsd: paid + cost.usd };
   };

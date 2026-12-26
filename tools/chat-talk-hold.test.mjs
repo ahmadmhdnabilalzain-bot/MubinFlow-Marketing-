@@ -1,6 +1,6 @@
 // An unconfirmed talk on a reply holds it: the same message asks only the
-// open question on the kept draft; a newer message is drafted anew and its
-// words go out only once the checker passes them.
+// open question on the kept draft. A newer message has its own draft and
+// talk, and nothing said about it touches the older one.
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -47,15 +47,12 @@ async function twice(passes) {
   return { send, seen, dir, checker };
 }
 
-test('a newer message: new words go out once the checker passes them',
-  async () => {
-    const { send, seen } = await twice(true);
-    assert.equal((await send('and another', 'm2')).text, 'the second answer');
-    assert.match(seen.checked.join(''), /the second answer/);
-    const talk = seen.records[0].talks[0];
-    assert.equal(talk.state, 'confirmed');
-    assert.equal(talk.turns.at(-1).text, 'This may go out.');
-  });
+test('a newer message has its own talk; the older one stays', async () => {
+  const { send, seen } = await twice(true);
+  assert.equal((await send('and another', 'm2')).text, 'the second answer');
+  assert.deepEqual(seen.records[0].talks, []);
+  assert.equal(seen.checked.length, 0, 'nothing is asked of the older');
+});
 
 test('the same message again: only the open question is asked', async () => {
   const { send, seen, checker } = await twice(true);
@@ -68,7 +65,7 @@ test('the same message again: only the open question is asked', async () => {
 
 test('words the checker does not pass are not sent', async () => {
   const { send, seen } = await twice(false);
-  await assert.rejects(send('and another', 'm2'));
+  await assert.rejects(send());
   assert.ok(seen.checked.length > 0);
   assert.deepEqual(seen.records, []);
 });

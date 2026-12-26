@@ -119,7 +119,7 @@ async function chat(reads) {
   const s = chatSession(inner, { services: ["support"], ask,
     config: config(false), onRecord: (x) => log.rec.push(x) });
   await withUsage({ job: "J", step: "chat", role: "account-manager",
-    dir: chatDir() },
+    dir: chatDir(), message: "m1" },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, runs: n };
