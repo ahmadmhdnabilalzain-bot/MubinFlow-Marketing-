@@ -298,7 +298,8 @@ async function rounds(c, i, d, k) {
   }
   const ruled = await k.talk.giveUp();
   const why = await k.talk.unended();
-  const reasons = [...k.reasons ?? [], ...ruled ? [`ruled: ${ruled}`] : [],
+  const reasons = [...k.reasons ?? [], ...ruled ? [`ruled: ${ruled}`,
+    'no paid try is left, so no new picture was made'] : [],
     ...why ? [why] : []];
   if (!reasons.length) reasons.push('its paid pictures are spent');
   if (why) noSpentRow(spentAt(c, i, k));

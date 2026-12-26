@@ -77,7 +77,9 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
     }
     const took = await askerCheck(t, judges, { ruling: order, words },
       store.save);
-    return took ? { words } : { nothing: true };
+    // the talk ends saying so: nothing was drawn to the ruling
+    return took ? { event: 'No picture was made: no paid try is left. '
+      + 'The refused picture is used nowhere.', words } : { nothing: true };
   }, { counted: true });
   // the last picture read in this run; after a restart that is said
   let last = 'No picture was read in this run: the talk holds its verdicts.';

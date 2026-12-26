@@ -13,6 +13,7 @@ import { previewTalk } from './lib/preview-talk.mjs';
 import { concept, facts, PNG, prompt, seams, verdict }
   from './lib/preview-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const RULING = 'Show the cup on its own.';
 const ASKED = 'The cup stands alone.';
@@ -94,4 +95,43 @@ test('a picture that did not change does not meet the ruling', async () => {
   assert.deepEqual(r.judged, [false, false]);
   assert.equal(r.row.outcome, 'held');
   assert.equal(r.talk.acted, undefined);
+});
+
+test('a ruling with no try left says no picture was made', async () => {
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const i = facts({ orderId: 'o1' }, { m, ledger: { cost: 0 } });
+  i.jobsRoot = path.join(i.docs, 'jobs');
+  process.env.MF_JOBS_ROOT = i.jobsRoot;
+  const s = seams({ verdicts: [verdict('back')] });
+  let made = 0;
+  const d = { ...s.d,
+    image: async () => ({ png: Buffer.concat([PNG, Buffer.from(
+      `t${made += 1}`)]), costUsd: 0 }),
+    talkAsk: async (q) => {
+      const t = `${q.system}${q.task}`;
+      if (/"confirmed"/.test(t)) return { text: had('Yes.'), costUsd: 0 };
+      if (/"stands"/.test(t)) {
+        return { text: ruled(RULING, false), costUsd: 0 };
+      }
+      if (/"settled"/.test(q.task)) {
+        return { text: '{"settled":true,"words":"That will do."}',
+          costUsd: 0 };
+      }
+      return { text: /which you follow/.test(q.task)
+        ? 'A card with the line alone.' : 'A cup alone, in words.',
+      costUsd: 0 };
+    } };
+  const row = await previewOne(concept(), i, d);
+  assert.equal(made, 2);
+  assert.equal(row.outcome, 'held');
+  assert.equal(row.image, undefined, 'the refused picture is used nowhere');
+  const dir = path.join(i.docs, 'concept-preview', 'council-1');
+  const [talk] = JSON.parse(fs.readFileSync(path.join(dir, 'talks.json')));
+  assert.equal(talk.state, 'confirmed');
+  assert.match(talk.turns.map((x) => x.text).join('\n'),
+    /No picture was made/);
+  const rows = openRows(path.join(i.docs, 'order.json'), 'INT-test');
+  assert.equal(rows.length, 1, JSON.stringify(rows));
+  assert.match(rows[0].why, /no new picture was made/);
+  assert.match(row.reasons.join(), /no new picture was made/);
 });
