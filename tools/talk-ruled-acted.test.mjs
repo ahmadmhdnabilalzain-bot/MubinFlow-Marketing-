@@ -10,6 +10,13 @@ const KINDS = ['make-return', 'module-review', 'open-talk', 'people-judge',
   'picture-judge', 'rule-read', 'ruled-arabic-gate', 'ruled-brief-arabic',
   'ruled-field-repair', 'ruled-ideas', 'site-legal', 'stranger-buyer',
   'studies-choice'];
+// open-talk: its maker is handed the ruling twice, in the order and in the
+// talk's history; only with both taken away does it go red.
+// picture-judge: the case here is the client's own photo, handed in after
+// both bought pictures: it shows handed-in work judged by the same judge,
+// not a maker given the ruling. No remake after a ruling is walked: the
+// ruling comes once the one new picture is spent (picture-talk.mjs), and
+// a third is never bought (picture-remake.mjs, makeSpent).
 // Not walked: ruled-talk-shelf. Its road asks the maker for a report of
 // what it changes, never for the work, so nothing new reaches the judge.
 
