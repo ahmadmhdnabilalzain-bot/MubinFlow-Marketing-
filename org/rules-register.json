@@ -31678,6 +31678,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ea",
+   "source": {
+    "ledger": "5ea",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Merge in two steps\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Step 1 on main and proven, then step 2 on main and proven."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -5861,3 +5861,8 @@ The owner's words are in
   the 53 and the pool are later."
   Rule: the study and the pool wait until after the five tasks; no work on
   them and no question about them before.
+- **5ea** (2026-12-26) Owner, asked whether merge 2 may go to main in two
+  steps, the five services and the closed loops as they stand first, the
+  repair that brings every silent talk back by itself second: "Merge in two
+  steps".
+  Rule: merge 2 lands in two steps; loops are not called done before both.

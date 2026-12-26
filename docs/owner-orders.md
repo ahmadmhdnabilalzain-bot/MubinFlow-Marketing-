@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T00:09Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T00:37Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 56 kinds, hardest test: 44 pass, 5 listed, 7 still open
+  `----` Count of 56 kinds: 31 come back alone, 20 wait, 5 redo some work
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Merge 2, new full check: 20 of 46 parts pass, 2 fail, rest runs
+  `----` Two steps by your word; last check: 35 of 46 parts pass, 11 fail
+- **2.7** Merge 2 goes to main in two steps (your word, 26 December)
+  `----` Step 1: services and loops as they are; step 2: they come back
 
 ## 3 Why an order stops, and how it never does
 
@@ -69,7 +71,7 @@ is added here the moment it comes.
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Clock for stuck talks is built; app talks and the reader to come
+  `----` Clock: first version refused by its reader, being rebuilt in one place
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
@@ -156,7 +158,7 @@ is added here the moment it comes.
 - **6.22** A partial answer: it goes deeper until it is whole
   `o---` Half answer keeps payment shut in all five, by report
 - **6.23** The payment link comes only when the whole list is covered
-  `----` List, yes to the brief, then the link: five in a test, by report
+  `----` Chat, yes, link, start: 4 of 5 kinds in one test, by report
 - **6.24** No concept and no other work before payment, in every service
   `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves

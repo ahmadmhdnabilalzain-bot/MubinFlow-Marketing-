@@ -1814,6 +1814,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5ea",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's merges; both steps are proven on main one by one"
+ },
+ {
   "id": "5dz",
   "class": "rule",
   "grade": "partial",

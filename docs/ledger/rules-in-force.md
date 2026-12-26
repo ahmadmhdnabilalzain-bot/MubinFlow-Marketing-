@@ -2879,3 +2879,4 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   true today; the owner sees the list.
 - 5dz: the study and the pool wait until after the five tasks; no work on them
   and no question about them before.
+- 5ea: merge 2 lands in two steps; loops are not called done before both.

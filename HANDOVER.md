@@ -1,51 +1,52 @@
 # Handover
 
-Updated: 2026-12-26T00:09Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T00:37Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
 never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5dz, 25 Dec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5ea, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
 services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 5dw. Then four, five.
 NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
 7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
-MERGE 2. M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 3e175a42; GitHub's check
-   51867092706 on it: 20 pass, 2 red (short asks, cured in the next join;
-   four overdue debts, re-dated here by 5db). M's next head takes core
-   2eP3Geud4dx9TuyazX `w-closed-loop` e1288096, reader
-   2ea827aggcuDG88VCF d169c30b, ads 4739e2be, C c571851a, K f8974a76,
-   keeper 19b6f5e9, CI 2fJsWnxv1b2qqWE2mW bed9d248: START THE CHECK on it.
-   THE MEASURE: tools judge 2eyGofKkN6RMWLfFJC, 56 kinds, six states: 44
-   clean, 5 listed, 7 open: cards-drop, cards-review, make-judge (L
-   2cfnmfnfSwqDsyZ7KA b885f2b2, reader G 2epCbE78tq3qrkVhCi), rule-read (D
-   2ecpFHfEvD3gRVAPpR), judge shelf (J 2h9orvwKfzN3Su1HbN), app-look and
-   arabic-pass (Q 2fvRRW9QgeY1ubgwwe). Clock: web 2cfYPrHtCimGnQSWG1
-   3406713d, app seats next. Readers: 2dSUc8e1RYYRPeEGx3 (J, N 727a8539, G
-   5c66a5f7), app judge 2ejzLyJih7An4ezfrB (sweep a57ccd53, clock, ads).
-   B 2eLuH5fiSqFcGyTiLC and N get NO MACHINE (limit): look at "Allocating
-   sandbox" in list_events before saying anyone has work. K
-   2e6PQSRBPrWR6T2pZc pushes to `w-talks-k`: home page, pay tests by service
-   (tiers are not sold). E is out. Last: R 2dFZnQpwKynzTo4UMo, PR 70.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw f636ad6f; payment 2eRR9MBAvVreW15gMw
-   dd52ea39 (one yes of the client, plan.approve and the tiers go, then
-   self-start timed); p2 2fb6Lf7Am818gLYsdC `w-answers-reach` 28fc271d;
-   browser 2cubj9sbXTYXePY6LW 04ca1d61; chat join 2ehDAU9eN2GumQaRnf
-   a8eccc1e; examples, ad signature 2gAiQEg8oUhH1EZipz 0a9f76dc; no
-   limits 2fnRiF7RtmfAjEJtiw 820ca445; Q `w-full-talks-c` d388c360 (a
-   ruling needs `material`); H 2eNy3j6D6s93EfmEuV 5b4ea9ee; C
-   2fg5y8GQYiGh914xG7 `w-built-from` ba68e6c8; `w-job-dir` J; pool cut
-   2gWqNddtE8CPqP3A4U with 2hLXYKhrvyYV7NYHEW: judge P
-   2gFGW8LK3XUjhKjAKr says NO on four (gate lines, owner's rules in the
-   seats, barJudged, pool-fix-role); 2g3XogYceJ7Gevey7p `w-agent-lines`,
-   `w-old-ways` joins last; map 2ghZ3bdpHXz6ykAPau, made anew at the end.
+MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
+   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops`, next head after 3e175a42,
+   FROZEN, only repairs of reds. Check 51867092706 on 3e175a42: 35 of 46
+   pass, 11 red, each with its owner: START IT AGAIN on the next head.
+   Open: ruled card lost on its second run (core sends the smallest repair);
+   calendar walk stalls (2fnRiF7RtmfAjEJtiw); five browser tests (CI
+   2fJsWnxv1b2qqWE2mW 6f980419); home page seven points, my eyes (K
+   2e6PQSRBPrWR6T2pZc). Verdicts asked of both judges: does any talk CLOSE
+   without a confirmation. Then R 2dFZnQpwKynzTo4UMo, my proof, PR 70.
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: every talk comes back
+   by itself. Judge's count on 568cb3ba: 31 of 56 do, 20 held, 5 redo work.
+   settle() clock: web 2cfYPrHtCimGnQSWG1; silent manager: Q
+   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; read-back, concept-judge,
+   module-review: G 2epCbE78tq3qrkVhCi; 24 app channels: p2
+   2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV; rule-read
+   D 2ecpFHfEvD3gRVAPpR; J 2h9orvwKfzN3Su1HbN f83f1de2. Judges: tools
+   2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Rules: 10
+   min, 1 h, every 6 h; one asking a wake; never ends by a count.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5d9d4633, now `w-tiers-out` (lists to the
+   lead before deletion); payment 2eRR9MBAvVreW15gMw fa4a1241 (level = paid
+   and yes; nothing public or paid without its yes); p2 `w-org-23` 7eafd080,
+   `w-answers-reach` 46191bca, reader N 2dfyTdusDqehizQ4Sg; browser
+   2cubj9sbXTYXePY6LW c23a4e42; chat join 2ehDAU9eN2GumQaRnf a8eccc1e,
+   `w-join-floor-line` c8977352; examples, ad signature 2gAiQEg8oUhH1EZipz
+   9dc844a5; no limits 820ca445; Q `w-full-talks-c` d388c360; H bb695614; C
+   2fg5y8GQYiGh914xG7 bc8a439f; `w-job-dir` J; pool cut 2gWqNddtE8CPqP3A4U
+   42cd5659 with 2hLXYKhrvyYV7NYHEW b24605e9: judge P 2gFGW8LK3XUjhKjAKr:
+   58 rule ids gone, read one by one by meaning, go back from LEDGER;
+   2g3XogYceJ7Gevey7p `w-agent-lines`, `w-old-ways` joins last; map
+   2ghZ3bdpHXz6ykAPau, made anew at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
-   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order`;
+   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order`, `-b` N;
    `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
    study. His website order, old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
