@@ -5,18 +5,20 @@
 // its words back for a new cap; after three rounds the manager above both
 // rules. A new budget is a new matter. Code writes no seat's words.
 import { createHash } from "node:crypto";
+import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingMarkOf, marketingTalkActed, marketingTalkAgain,
-  marketingTalkAnswer, marketingTalkConfirm, marketingTalkDue,
-  marketingTalkEvent, marketingTalkOpen, marketingTalkUp,
+  marketingMarkOf, marketingTalkAgain, marketingTalkAnswer,
+  marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
+  marketingTalkFile, marketingTalkFiled, marketingTalkRead,
+  marketingTalkRuledAgain, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { ASKS as SPECIALIST_ASKS, bidOf } from "./ads-bid";
+import { capAlarm, capTalkId, numberOf } from "./ads-cap-record";
 import type { AdsRun } from "./ads-core";
 import type { AdsBid, AdsPlan, AdsPlatformPlan, CapAsk }
   from "./ads-ports";
-import { fileMatter } from "./team-matter";
 
 export const CAP_TALKS = "ads-cap-talk";
 const LEAD = "performance-lead", SPECIALIST = "ppc-specialist";
@@ -26,10 +28,11 @@ const ASKINGS = 3, GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
   /** Askings of each seat not yet answered, and when the last was. */
   asked: Record<string, { n: number; at: string }>;
-  /** The figures ruled on, and whether they have changed since. */
-  ruled?: string; redone?: boolean; held?: string };
+  held?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
+
+export { capTalkId };
 
 const whole = (s: string) => s.trim();
 const took = (m: MarketingTalkMove) => {
@@ -82,10 +85,18 @@ async function again(o: Run, note: string) {
 const figures = (o: Run) => marketingMarkOf(o.lines.map((l) =>
   o.kept.caps[l.platform]!.aed));
 
-/** A cap ruled not to stand: the figure itself must change. One asking
- * of the specialist a pass, with the ruling, then held. */
-async function redo(o: Run, ruling: string) {
-  const { asked } = o.kept;
+/** The turns since the manager last ruled. */
+const sinceRuling = (t: MarketingTalk) => t.turns.slice(t.turns
+  .map((x) => x.kind).lastIndexOf("ruling") + 1);
+const noes = (t: MarketingTalk) => sinceRuling(t)
+  .filter((x) => x.by === LEAD && x.kind === "answer");
+const lastRuling = (t: MarketingTalk) => whole(t.turns
+  .filter((x) => x.kind === "ruling").at(-1)!.text);
+
+/** The specialist changes the cap: the figure itself, one asking a pass,
+ * with the ruling and the Lead's last reason, then held. */
+async function redo(o: Run) {
+  const { asked } = o.kept, t = o.kept.talk;
   const was = asked[SPECIALIST], n = was?.n ?? 0;
   if (n >= ASKINGS) {
     throw held(`the click cap is unchanged after ${ASKINGS} askings`);
@@ -93,30 +104,59 @@ async function redo(o: Run, ruling: string) {
   if (was && Date.parse(o.r.at) - Date.parse(was.at) < GAP_MS) {
     throw held("the specialist is asked again at a later pass");
   }
-  const before = o.kept.ruled ??= figures(o);
-  await again(o, n === 0 ? ruling : `${ruling} The click cap is unchanged `
-    + `and must change (asking ${n + 1} of ${ASKINGS}).`);
+  const no = noes(t).at(-1)?.text;
+  const before = figures(o);
+  await again(o, lastRuling(t)
+    + (no ? ` The Lead did not pass the last cap: ${no}` : "")
+    + (n ? ` The click cap is unchanged and must change (asking ${n + 1} `
+      + `of ${ASKINGS}).` : ""));
   if (figures(o) === before) {
     asked[SPECIALIST] = { n: n + 1, at: o.r.at };
     await o.save();
     throw held("the click cap is unchanged since the ruling");
   }
   delete asked[SPECIALIST];
-  o.kept.redone = true;
+  o.kept.talk = took(marketingTalkFile(t, shown(o), o.r.at));
   await o.save();
 }
 
-/** The changed cap, passed by the Lead in its confirmation, is the act. */
-async function acted(o: Run) {
-  o.kept.talk = took(marketingTalkActed(o.kept.talk, {
-    event: "The click cap was changed on the ruling and the Lead passed it.",
-    words: whole(o.lines.map((l) => o.kept.caps[l.platform]!.why)
-      .join("; ")) }, o.r.at));
+/** After a third no the manager rules again; after a third more, the
+ * plan is held. */
+async function up(o: Run) {
+  const t = o.kept.talk;
+  if (t.turns.filter((x) => x.kind === "ruling").length > 1) {
+    o.kept.held = held("the Lead passed no cap, ruled on twice").message;
+    throw new Error(o.kept.held);
+  }
+  const got = await marketingRuling(() => seat(o, { role: t.ruler!,
+    flag: "stands", question: "The Lead has passed none of the new caps. "
+      + "Does the click cap as last set stand? Your ruling is final.",
+    material: `${history(t)}\n${shown(o)}` }))();
+  o.kept.talk = took(marketingTalkRuledAgain(t, t.ruler!, got.words,
+    o.r.at, got.yes));
   await o.save();
 }
 
-/** The manager's ruling, then each side's own word on it. A cap ruled
- * not to stand is changed before either side speaks. */
+/** A ruling "does not stand" is acted on by a changed cap that the Lead
+ * passes in its own words; a no goes back with its reason. */
+async function act(o: Run) {
+  const t = o.kept.talk;
+  if (marketingTalkFiled(t)) {
+    const got = await seat(o, { role: LEAD, flag: "confirmed",
+      question: "The manager ruled that the click cap does not stand; the "
+        + "cap below is the new one. Do you pass it?",
+      material: `${history(t)}\n${shown(o)}` });
+    o.kept.talk = took(marketingTalkRead(t, LEAD, got.yes, got.words,
+      o.r.at));
+    await o.save();
+  } else if (noes(t).length >= MARKETING_TALK_ROUNDS) {
+    await up(o);
+  } else {
+    await redo(o);
+  }
+}
+
+/** The manager's ruling, then each side's own word on it. */
 async function ruled(o: Run) {
   const next = await marketingTalkUp(o.kept.talk, {
     rule: marketingRuling(async (t) => {
@@ -127,16 +167,9 @@ async function ruled(o: Run) {
       return { stands: got.yes, words: got.words };
     }),
     have: async (who, t) => {
-      if (t.stands === false && !o.kept.redone) {
-        await redo(o, whole(t.turns.filter((x) => x.kind === "ruling")
-          .at(-1)!.text));
-      }
       const got = await seat(o, { role: who, flag: "confirmed",
-        question: t.stands === false && who === LEAD
-          ? "The manager ruled that the click cap does not stand; the cap "
-            + "below is the new one. Do you pass it, and work by it?"
-          : "The manager has ruled on the click cap. Do you accept the "
-            + "ruling and work by it?",
+        question: "The manager has ruled on the click cap. Do you accept "
+          + "the ruling and work by it?",
         material: `${history(t)}\n${shown(o)}` });
       return { confirmed: got.yes, words: got.words };
     },
@@ -159,7 +192,7 @@ async function settle(o: Run) {
     || marketingTalkDue(o.kept.talk)) {
     const t = o.kept.talk;
     if (marketingTalkDue(t)) {
-      await acted(o);
+      await act(o);
       continue;
     }
     if (t.ruler !== undefined) {
@@ -182,24 +215,6 @@ async function settle(o: Run) {
     }
     await o.save();
   }
-}
-
-/** The order's job number, as the client and the team know it; the
- * order's id where no job is opened for it. */
-async function numberOf(r: AdsRun) {
-  const l = await r.e.host.ports.store.list(r.client, "job");
-  const job = l.ok ? l.records.map((x) => x.record)
-    .find((j) => j.order === r.order) : undefined;
-  return job?.number ?? r.order;
-}
-
-/** The talk's id: the order and the matter, or, past the longest id a
- * talk takes, a hash of the order, so two orders never share one. */
-export function capTalkId(order: string, matter: string) {
-  const id = `${order}/click-cap/${matter}`;
-  if (id.length <= 120) return id;
-  const of = createHash("sha256").update(order).digest("hex");
-  return `click-cap/${of.slice(0, 32)}/${matter}`;
 }
 
 /** A new matter's talk, opened on the specialist's own reason. */
@@ -238,25 +253,6 @@ async function release(o: Run) {
   await o.save();
 }
 
-/** The order's alarm for a held talk; the team's list where no door is
- * joined. */
-async function alarm(o: Run, error: string) {
-  const { r } = o;
-  // the reason goes whole, on the one line these fields take
-  const why = error.replace(/\s+/g, " ").trim();
-  if (r.p.capDoor) {
-    if (!await r.p.capDoor.held(r.client, o.kept.talk,
-      `order ${o.kept.talk.jobNumber}, the click cap: ${why}`, r.at)) {
-      throw new Error(`no alarm could be raised on ${o.kept.talk.id}`);
-    }
-    return;
-  }
-  await fileMatter(r.e, `${r.client}/${r.order}/ads-click-cap/held`, {
-    client: r.client, order: r.order, kind: "ads-held",
-    reasons: [`order ${o.kept.talk.jobNumber}: ${why}`],
-    at: r.at });
-}
-
 /** Every capped line of the plan confirmed, in one talk; its caps are
  * then the plan's. Throws while it is not. */
 export async function confirmCaps(r: AdsRun, plan: AdsPlan):
@@ -277,7 +273,7 @@ Promise<void> {
     await settle(o);
   } catch (e) {
     await o.save();
-    if (spent(o)) await alarm(o, (e as Error).message);
+    if (spent(o)) await capAlarm(r, kept.talk, (e as Error).message);
     throw e;
   }
   for (const l of lines) l.bid = kept.caps[l.platform]!;

@@ -209,8 +209,8 @@ describe("the click cap before the plan", () => {
       expect(w.notes.at(-1)).toContain("unchanged");
       // raised on every held pass, under the one talk: one alarm
       expect(new Set(door.raised).size).toBe(1);
-      expect(w.asks.filter((a) => a.flag === "confirmed"
-        && a.material.includes("ruling"))).toEqual([]);
+      expect(w.asks.filter((a) => a.question.includes("pass it")))
+        .toEqual([]);
       await nothing(w.r);
     });
 
@@ -222,11 +222,55 @@ describe("the click cap before the plan", () => {
     expect(t).toMatchObject({ state: "confirmed", stands: false });
     expect(t.acted).toBeDefined();
     expect(marketingTalkDue(t)).toBe(false);
-    const pass = w.asks.find((a) => a.role === "performance-lead"
-      && a.material.includes("ruling") && a.flag === "confirmed")!;
-    expect(pass.question).toContain("pass");
+    const pass = w.asks.find((a) => a.question.includes("pass it"))!;
+    expect(pass.role).toBe("performance-lead");
     expect(pass.material).toContain("AED 5");
     expect((await w.state()).plan.platforms[0].bid.aed).toBe(5);
+  });
+
+  /** Ruled not to stand; the Lead takes the ruling, then says no to
+   * each new cap until `ok(n)` (the n-th new cap it reads). */
+  function passing(ok: (n: number) => boolean) {
+    let read = 0;
+    return world((a) => {
+      if (a.flag === "stands") {
+        return { yes: false, words: "Set it lower." };
+      }
+      if (a.question.includes("pass it")) {
+        read += 1;
+        return ok(read) ? YES : { yes: false, words: `Still ${read}.` };
+      }
+      return a.role === "performance-lead"
+        && !a.material.includes("ruling") ? NO : YES;
+    });
+  }
+
+  it("a no on the new cap goes back with its reason", async () => {
+    const w = passing((n) => n === 3);
+    await w.r.pay();
+    await w.run(6);
+    expect(w.notes.slice(-2).join()).toContain("Still 2.");
+    const t = (await w.talks())[0]!;
+    expect(t.acted).toBeDefined();
+    expect(kinds(t, "ruling")).toHaveLength(1);
+    expect(w.r.st.shows).toBeGreaterThan(0);
+  });
+
+  it("three noes go to the manager, three more hold it", async () => {
+    const w = passing(() => false);
+    const door = doorOf(w.r);
+    await w.r.pay();
+    await w.run(3);
+    const calls = [w.asks.length, w.notes.length];
+    const t = (await w.talks())[0]!;
+    expect(kinds(t, "ruling")).toHaveLength(2);
+    expect(w.asks.filter((a) => a.question.includes("pass it")))
+      .toHaveLength(6);
+    expect(t.acted).toBeUndefined();
+    expect(new Set(door.raised).size).toBe(1);
+    await w.run(5, 3);
+    expect([w.asks.length, w.notes.length]).toEqual(calls);
+    await nothing(w.r);
   });
 
   it("a ruling refused holds the plan and calls no seat again",
