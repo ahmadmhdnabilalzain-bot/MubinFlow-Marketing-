@@ -39,6 +39,10 @@ export const ruleFolder = () => {
   return { kept: path.join(rows, 'rule-reads'), rows, job: 'INT-test' };
 };
 
+/** For the walk over every road: both seats name a hard fault, or say
+ * nothing readable. `asked` counts the questions they were put. */
+export const seatsSay = { mode: undefined, asked: 0 };
+
 /** The two seats of a "stands" (lift-ask.mjs) as stand-ins: every sentence
  * of the review a finding of `kind`, its quote the sentence itself.
  * undefined for any other ask. */
@@ -48,6 +52,9 @@ export function lifting(task, kind = 'mood') {
   const own = asking.includes('"findings":[');
   if (!task.includes('--- the review ---')
     || !own && !asking.includes('"faults":[')) return undefined;
+  seatsSay.asked += 1;
+  if (seatsSay.mode === 'silent') return '{}';
+  if (seatsSay.mode === 'hard') kind = 'defect';
   const review = task.split('--- the review ---\n')[1]
     .split('\n--- the work ---')[0];
   const rows = [...new Set(review.split(/[.!?؟\n]+/).map((s) => s.trim())

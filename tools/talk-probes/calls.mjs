@@ -3,6 +3,7 @@
 // of the talks, in the order they happen, with the size of what it was
 // given and gave; otherwise it does nothing.
 import fs from 'node:fs';
+import { lifting, seatsSay } from '../lib/had-testkit.mjs';
 
 /** A sentence that only a talk asks: its answer, read, ruling or confirm,
  * word for word from the code (a knowledge pack may use the same words
@@ -39,15 +40,34 @@ function note(args, out) {
     talk: TALK.test(given) })}\n`);
 }
 
+/** Under the walk of tools/lift-walk.test.mjs (`seatsSay.mode`): the
+ * manager says "stands" on every ruling and the two seats answer as set,
+ * whatever the probe's own stand-in would say. */
+function walked(args, out) {
+  if (!seatsSay.mode) return out;
+  const task = args.flatMap((a) => (typeof a === 'string' ? [a]
+    : Object.values(a ?? {}))).find((v) => typeof v === 'string'
+    && v.includes('--- the review ---'));
+  const both = task && lifting(task);
+  const said = typeof out === 'string' ? out : out?.text;
+  const give = (text) => (out && typeof out === 'object' && 'text' in out
+    ? { ...out, text } : text);
+  if (both) return give(both);
+  if (typeof said === 'string') {
+    return give(said.replace(/("stands"\s*:\s*)false/g, '$1true'));
+  }
+  return typeof out?.stands === 'boolean' ? { ...out, stands: true } : out;
+}
+
 /** `fn` as a counted stand-in; a call that throws answered nothing. */
 export const counted = (fn) => (...args) => {
   const r = fn(...args);
   if (typeof r?.then !== 'function') {
     note(args, r);
-    return r;
+    return walked(args, r);
   }
   return r.then((v) => {
     note(args, v);
-    return v;
+    return walked(args, v);
   });
 };
