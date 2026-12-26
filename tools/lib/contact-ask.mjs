@@ -112,18 +112,13 @@ export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
   noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, id);
 }
 
-/** Wakes the unanswered ask `t`, read before: the talk as filed now, and
- * nothing where an answer has since taken it off. */
-export const wakeAsk = (file, t, now) => changeTalk(file, t.id,
-  (was) => (was ? woken(was, now) : null));
-
 /** Why an unanswered ask still waits, or null where it is time to ask: a
  * woken or released one, or one whose clock is due (it is woken here). */
 export function askWaits({ file, jobNumber }) {
   const now = new Date().toISOString();
   let waiting = null;
   for (const t of talksIn(file).filter((x) => isAsk(x) && held(x))) {
-    if (due(t, now)) wakeAsk(file, t, now);
+    if (due(t, now)) changeTalk(file, t.id, () => woken(t, now));
     else {
       noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
       waiting = talkProblems([t])[0];
