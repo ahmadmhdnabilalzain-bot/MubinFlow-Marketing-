@@ -195,3 +195,14 @@ describe("the one door", () => {
       expect(JSON.parse(h.seen[0]!.body!).input.long_side).toBe(1920);
     });
 });
+
+// kept by the source and its size, not by any words
+describe("the RunPod path, two runs at once", () => {
+  it("sends one job; the other is told it is under way", async () => {
+    const h = route(["COMPLETED"]);
+    const both: any[] = await Promise.all([matteRunpod(deps(h), film(4)),
+      matteRunpod(deps(h), film(4))]);
+    expect(h.seen.filter((r) => r.url.endsWith("/run"))).toHaveLength(1);
+    expect(both.filter((r) => r.ok)).toHaveLength(1);
+  });
+});

@@ -160,3 +160,35 @@ describe("the remote Blender engine", () => {
     expect(seen.calls).toEqual([]);
   });
 });
+
+// kept by what is rendered, not by any words: two at once are one pod
+describe("the remote Blender engine, two runs at once", () => {
+  it("starts one pod; the other is told it is under way", async () => {
+    const env = await fakeEnv();
+    const { seen, http } = rig(env, true);
+    // the first pod's start is held until the second run has its answer
+    let posted = () => {}, go = () => {};
+    const started = new Promise<void>((r) => { posted = r; });
+    const gate = new Promise<void>((r) => { go = r; });
+    const held: typeof fetch = async (a, b) => {
+      const r = new Request(a, b);
+      if (r.method === "POST" && r.url.endsWith("/v2/pods")) {
+        posted();
+        await gate;
+      }
+      return http(r);
+    };
+    const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+    const run = async (work: string) => (await engine(env, held, { jobs }))
+      .render(timeline(), { base: "/", work: path.join(dir, work),
+        mode: "final" });
+    const first = run("t1");
+    await started;
+    const second = await run("t2");
+    go();
+    expect(second.ok).toBe(false);
+    expect((await first).ok).toBe(true);
+    expect(seen.calls.filter((c) => c === "POST /v2/pods"))
+      .toHaveLength(1);
+  });
+});

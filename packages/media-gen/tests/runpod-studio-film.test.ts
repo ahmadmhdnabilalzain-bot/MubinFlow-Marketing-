@@ -138,3 +138,14 @@ describe("filmSite", () => {
       site: new Uint8Array([9]) })).toMatchObject({ site_b64: "CQ==" });
   });
 });
+
+// kept by what is rendered, not by any words: two at once are one job
+describe("filmSite, two runs at once", () => {
+  it("sends one job; the other is told it is under way", async () => {
+    const { deps, seen } = rig([done({})]);
+    const both: any[] = await Promise.all([filmSite(ASK, deps),
+      filmSite(ASK, deps)]);
+    expect(seen.filter((s) => s.url.endsWith("/run"))).toHaveLength(1);
+    expect(both.filter((r) => r.ok)).toHaveLength(1);
+  });
+});
