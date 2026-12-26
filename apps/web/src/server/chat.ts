@@ -15,7 +15,7 @@ import { loadServer } from "./load";
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
-  type ChatPeople,
+  type ChatPeople, chatServiceOf,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { chatOn } from "./chat-on";
@@ -144,7 +144,7 @@ export async function runChat(a: ChatAct,
       ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}),
       beforeChange: async () => (await closeOpenPage(a.client,
-        a.service ?? "website"))?.message }, a);
+        chatServiceOf(a)))?.message }, a);
     });
 }
 

@@ -69,12 +69,17 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"] };
 
+/** The one place that says it: an act naming no service is the
+ * website's chat. */
+export const chatServiceOf = (a: { service?: string | undefined }) =>
+  a.service ?? "website";
+
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
   const ref = marketingChatRef(a.client, a.service);
   switch (a.kind) {
     case "start": return chat.start({ client: a.client, order: a.order,
-      service: (a.service ?? "website") as MarketingIntakeService });
+      service: chatServiceOf(a) as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
     case "confirm": return chat.confirm(ref, a.text);
@@ -95,7 +100,7 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
   if (a.kind !== "hand-over") return { ok: true };
-  const svc = a.service ?? "website";
+  const svc = chatServiceOf(a);
   const s = await startOf(ports, a.client, svc);
   // the search order is filed by a file Node loads itself: it reaches
   // the worker service, which the bundler cannot follow (host-pg's SQL)
@@ -125,7 +130,7 @@ async function startOf(ports: ChatPorts, client: string, service: string) {
 export async function chatView(ports: ChatPorts, client: string,
   service?: string) {
   const r = await ports.store.get(client, "intake-chat",
-    marketingChatKey(client, service ?? "website"));
+    marketingChatKey(client, chatServiceOf({ service })));
   if (!r.ok) return null;
   const s = r.record;
   return { status: s.status, ready: s.ready, order: s.order,
