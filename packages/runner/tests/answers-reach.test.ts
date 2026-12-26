@@ -63,8 +63,8 @@ const known = new Set<string>(MARKETING_ARTIFACTS.map((a) => a.id));
 
 // these are delivered by host writers, not as runner artifacts; a new
 // one has to be given a step or added here with its door
-const NOT_ARTIFACTS = ["ads-order", "community-report", "logo-kit",
-  "search-audit", "search-set", "site-audit", "site-build"];
+const NOT_ARTIFACTS = ["ads-order", "logo-kit", "search-set",
+  "site-build"];
 
 test("a reader that is no artifact is one of the named ones", () => {
   const not = new Set(SERVICES.flatMap((service) =>

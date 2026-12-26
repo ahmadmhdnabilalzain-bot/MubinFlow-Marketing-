@@ -50,8 +50,6 @@ const ROUTES: Record<string, (h: ProdHost) => Promise<string>> = {
     return JSON.parse(fs.readFileSync(file, "utf8")).clientAnswers;
   },
 };
-// named by the list; no step or output of the code has these names yet
-const NO_READER = ["community-report", "search-audit", "site-audit"];
 const known = new Set<string>(MARKETING_ARTIFACTS.map((a) => a.id));
 
 describe.each(SERVICES)("%s", (service) => {
@@ -61,8 +59,7 @@ describe.each(SERVICES)("%s", (service) => {
     for (const l of marketingAnswerLines(service)) {
       for (const u of l.usedBy) {
         const [of, reader] = u.split("/") as [string, string];
-        if ((of !== service && of !== "all") || known.has(reader)
-          || NO_READER.includes(reader)) continue;
+        if ((of !== service && of !== "all") || known.has(reader)) continue;
         const got = await ROUTES[reader]!(h);
         if (!got.includes(`: value-${l.field}-z`)
           || !got.includes(words(l.field))) {

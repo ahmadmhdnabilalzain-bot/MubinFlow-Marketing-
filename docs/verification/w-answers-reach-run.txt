@@ -24,3 +24,9 @@ public details, confirmed: published; files out: 2
 private address: not published: it holds a postal address the client did not call public; files out: 0
 no confirmed chat: not published: it holds a phone number the client did not call public; files out: 0
 no confirmed chat, no contact: published; files out: 2
+
+Third run: the four moved lines through the real answers block.
+search-optimisation/earlierWork -> seo-audit: arrives whole
+website/site -> seo-audit: arrives whole
+organic-social/community -> community-rules: arrives whole
+paid/answering -> paid-media-plan: arrives whole

@@ -218,7 +218,7 @@
       "hours and languages?"
      ],
      "what": ["Who answers enquiries, how fast, hours and languages"],
-     "usedBy": ["paid/ads-order", "paid/community-report"], "readFrom": [],
+     "usedBy": ["paid/ads-order", "paid/paid-media-plan"], "readFrom": [],
      "inHand": [
       "A person, a time, hours, languages, and how an enquiry",
       "becomes a sale"

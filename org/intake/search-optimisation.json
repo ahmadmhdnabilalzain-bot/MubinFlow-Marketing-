@@ -98,7 +98,7 @@
       "Earlier search work, bought links, a penalty, a move of", "address"
      ],
      "usedBy": [
-      "search-optimisation/search-set", "search-optimisation/search-audit"
+      "search-optimisation/search-set", "search-optimisation/seo-audit"
      ],
      "readFrom": ["web-search"],
      "inHand": "What happened, or that nothing did", "answer": "fact",

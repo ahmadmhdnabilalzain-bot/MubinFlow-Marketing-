@@ -172,7 +172,7 @@
      ],
      "what": "Who answers comments and messages, and when",
      "usedBy": [
-      "organic-social/content-calendar", "organic-social/community-report"
+      "organic-social/content-calendar", "organic-social/community-rules"
      ],
      "readFrom": ["social"], "inHand": "A person and hours, and their yes",
      "answer": "fact", "ownYes": true
