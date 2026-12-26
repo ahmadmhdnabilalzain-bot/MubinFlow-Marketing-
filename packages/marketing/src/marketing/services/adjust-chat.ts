@@ -6,7 +6,7 @@
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
 import {
-  marketingAnsweringTurns, marketingRepliedWith,
+  marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
 }
   from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
@@ -65,6 +65,9 @@ export type MarketingAdjustChatDeps = { ports: Ports;
   heard?: boolean;
   /** The client messages the turn's reply answers, when the host
    * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
   answers?: (() => string[] | undefined) | undefined;
   /** The rounds the order includes; the shared default (two,
    * LEDGER 4qr) when absent, and never more than two. */
@@ -165,7 +168,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const given = marketingRepliedWith(base.turns, d.answers?.());
     if (given) return marketingOk({ say: given });
     const st: MarketingAdjustChat = { ...base,
-      turns: d.heard ? base.turns : [...base.turns, ...said] };
+      turns: d.heard ? base.turns
+        : [...base.turns, ...marketingHolding(said, d.saying?.())] };
     if (no) return used(st, had.ok ? had.version : null, at);
     return advance(st, had.ok ? had.version : null, by, at, left);
   }

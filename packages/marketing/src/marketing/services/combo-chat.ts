@@ -11,7 +11,8 @@
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
 import {
-  marketingAnsweringTurns, marketingFiledFor, marketingRepliedWith,
+  marketingAnsweringTurns, marketingFiledFor, marketingHolding,
+  marketingRepliedWith,
   marketingUnfiled,
 }
   from "./chat-once";
@@ -76,6 +77,9 @@ export type ComboChatDeps = { records: ComboRecords;
   tries?: number;
   /** The client messages the turn's reply answers, when the host
    * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
   answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
@@ -213,8 +217,8 @@ export function marketingComboChat(d: ComboChatDeps) {
       `${client}/${id}`)) ?? { turns: [] };
     const given = marketingRepliedWith(st.turns, d.answers?.());
     if (given) return marketingOk({ say: given });
-    const turns = [...st.turns,
-      ...marketingWordTurns("client" as const, said, at)];
+    const turns = [...st.turns, ...marketingHolding(marketingWordTurns(
+      "client" as const, said, at), d.saying?.())];
     return turn({ combo, st: { ...st, turns }, by, at,
       said: marketingSaidFor(said), ctx });
   }

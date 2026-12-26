@@ -8,6 +8,11 @@ type Turn = { from: "client" | "agent"; text: string;
 const key = (ids: readonly string[] | undefined) =>
   ids?.length ? [...ids].sort().join("+") : undefined;
 
+/** Client turns marked with the messages they hold, where named. */
+export const marketingHolding = <T>(turns: T[],
+  ids: string[] | undefined): T[] => (ids?.length
+  ? turns.map((t) => ({ ...t, ids })) : turns);
+
 /** The reply already stored for these messages, if there is one. */
 export function marketingRepliedWith(turns: readonly Turn[],
   ids: readonly string[] | undefined) {

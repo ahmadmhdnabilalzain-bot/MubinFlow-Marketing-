@@ -22,7 +22,10 @@ export type Held = { stop?: ((why: Why) => void) | undefined };
 /** The client's words that the record does not hold, and where in it
  * they were said. */
 export type Aside = { base: number; text: string };
-export type DeskTurn = { from: "client" | "agent"; text: string };
+export type DeskTurn = { from: "client" | "agent"; text: string;
+  at?: string;
+  /** The client messages a client's turn holds. */
+  ids?: string[] | undefined };
 
 /** The chat itself: what the record holds and what moves it. */
 export type DeskEngine = {

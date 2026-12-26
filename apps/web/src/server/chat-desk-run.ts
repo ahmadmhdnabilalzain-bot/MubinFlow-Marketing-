@@ -62,15 +62,13 @@ async function claim(d: DeskDeps, client: string, service: string) {
   return mine;
 }
 
-const flat = (s: string) => s.replace(/\s+/g, " ").trim();
-
-/** The record holds the message: its words, and its files handed over. */
-function recorded(m: Msg, after: DeskTurn[]) {
-  const said = flat(after.filter((x) => x.from === "client")
-    .map((x) => x.text).join(" "));
-  return said.includes(flat(m.text)) && (m.files ?? [])
-    .every((f) => said.includes(`uploaded ${f.name}`))
-    && after.some((x) => x.from === "client");
+/** The record holds the message: a client turn carries its id. A turn
+ * from before ids counts only with its whole text and the same time. */
+function recorded(key: string, m: Msg, after: DeskTurn[]) {
+  const id = `${key}/${m.id}`;
+  return after.some((x) => x.from === "client" && (x.ids
+    ? x.ids.includes(id)
+    : x.text === m.text && Date.parse(x.at ?? "") === m.at));
 }
 
 /** What the agent is told when it is given a message put aside. */
@@ -105,9 +103,12 @@ async function perform(d: DeskDeps, client: string, service: string,
   }
   const after = turns.slice(first.base);
   // these messages' own words and files, not any later client turn
-  const missing = mine.filter((m) => !recorded(m, after));
+  const key = talkKey(client, service);
+  const missing = mine.filter((m) => !recorded(key, m, after));
+  turn.saying = missing.map((m) => `${key}/${m.id}`);
   if (missing.length === 0) {
-    const from = after.findIndex((x) => x.from === "client");
+    const from = after.findIndex((x) => x.ids?.includes(
+      `${key}/${first.id}`));
     if (!first.unanswered && answered(after.slice(from))) {
       return { ok: true };
     }
@@ -141,7 +142,8 @@ async function stands(d: DeskDeps, client: string, service: string,
     .some((x) => x.from === "agent" && !marketingIsHeldLine(x.text));
   return mine.every((m) => m.kind === "start"
     || had.has(`${talkKey(client, service)}/${m.id}`)
-    || (recorded(m, turns.slice(m.base)) && (!m.unanswered || fresh)));
+    || (recorded(talkKey(client, service), m, turns.slice(m.base))
+      && (!m.unanswered || fresh)));
 }
 
 /** Writes how the turn went, unless another worker now holds it. A turn
@@ -223,7 +225,7 @@ async function requeue(d: DeskDeps, client: string, service: string,
   const after = (await d.engine.turns(client, service))
     .slice(mine[0]!.base);
   const heard = after.findIndex((x) => x.from === "client");
-  if (mine.every((m) => recorded(m, after))
+  if (mine.every((m) => recorded(talkKey(client, service), m, after))
     && answered(after.slice(heard))) {
     return finish(d, client, service, mine, { ok: true });
   }
@@ -241,7 +243,8 @@ async function requeue(d: DeskDeps, client: string, service: string,
 /** What a try says of itself: the messages it made its reply for. */
 type Turn = { messages?: string[]; answered?: string[];
   /** Turns the record held as this try began. */
-  before?: number; retry?: string };
+  before?: number; retry?: string;
+  saying?: string[] };
 
 /** One try of the turn, which the desk may stop while it runs. */
 function attempt(d: DeskDeps, client: string, service: string,

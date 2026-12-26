@@ -5,7 +5,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { chatDesk, type DeskEngine, type DeskTurn }
   from "../src/server/chat-desk";
-import { turnRetry } from "../../../tools/lib/turn-stop.mjs";
+import { turnRetry, turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
 const START = Date.UTC(2026, 11, 7, 9);
 const MIN = 60_000;
@@ -20,13 +20,13 @@ function world() {
     calls.push(call);
     if (turnRetry()) retries.push(turnRetry()!);
     if (fails && w.broken) return no;
-    turns.push({ from: "client", text: words },
+    turns.push({ from: "client", text: words, ids: turnSaying() },
       { from: "agent", text: `re ${words}` });
     return { ok: true };
   };
   const engine: DeskEngine = { turns: async () => [...turns],
     reply: async (_c, _s, text) => take(`reply:${text}`, text,
-      text === "one"),
+      !!turnSaying()?.includes("demo/website/m1")),
     upload: async (_c, _s, text, files) => take("upload",
       `${text} [the client uploaded ${files[0]!.name}: a logo]`, true),
     resume: async () => { calls.push("resume"); return { ok: true }; },
@@ -69,5 +69,25 @@ describe("a message put aside", () => {
       expect(view.busy).toBe(false);
       expect(view.extras.filter((e) => e.code === "still-working"))
         .toEqual([]);
+    });
+});
+
+describe("messages with words alike", () => {
+  it.each([["a yes inside a later message", "yes",
+    "yes please, and the Sunday hours?"],
+  ["the same words twice", "ok", "ok"]])(
+    "%s: each is on record once", async (_n, first, second) => {
+      const y = world();
+      await y.post("m1", { text: first });
+      await y.wait(5, MIN);
+      // the later one is answered while the first stands aside
+      await y.post("m2", { text: second });
+      y.w.broken = false;
+      await y.wait(40, 30 * MIN);
+      const said = y.turns.filter((t) => t.from === "client");
+      expect(said.map((t) => t.ids)).toEqual(expect.arrayContaining([
+        ["demo/website/m1"], ["demo/website/m2"]]));
+      expect(said).toHaveLength(2);
+      expect((await y.desk.view("demo", "website")).busy).toBe(false);
     });
 });

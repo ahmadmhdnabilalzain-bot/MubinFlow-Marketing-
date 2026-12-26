@@ -11,7 +11,7 @@ import { chatDesk, type DeskEngine, type DeskTurn }
 import { markSent, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
 import { chatSession } from "../../../tools/lib/gen-loop-chat.mjs";
-import { turnAnswers } from "../../../tools/lib/turn-stop.mjs";
+import { turnAnswers, turnSaying } from "../../../tools/lib/turn-stop.mjs";
 import { config } from "../../../tools/lib/gen-loop-testkit.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 
@@ -88,7 +88,7 @@ function world() {
   };
   const engine: DeskEngine = { turns: async () => [...turns],
     reply: async (_c, _s, text) => {
-      turns.push({ from: "client", text });
+      turns.push({ from: "client", text, ids: turnSaying() });
       return answer(text);
     },
     resume: async () => answer(turns.filter((t) => t.from === "client")

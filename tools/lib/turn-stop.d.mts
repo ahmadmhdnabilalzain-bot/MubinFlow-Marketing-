@@ -1,12 +1,14 @@
 export function inTurn<T>(turn: { signal: AbortSignal;
   beat: () => void; message?: string;
   messages?: string[]; texts?: string[];
-  answered?: string[]; retry?: string }, fn: () => T): T;
+  answered?: string[]; retry?: string;
+  saying?: string[] }, fn: () => T): T;
 export function turnMessage(): string | undefined;
 export function turnMessages(): string[] | undefined;
 export function turnTexts(): string[] | undefined;
 export function turnAnswers(): string[] | undefined;
 export function turnRetry(): string | undefined;
+export function turnSaying(): string[] | undefined;
 export function turnAnswered(ids: string[]): void;
 export function turnBeat(): () => void;
 export function onStop(stop: () => void): () => void;

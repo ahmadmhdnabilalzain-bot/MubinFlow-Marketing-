@@ -21,6 +21,9 @@ export function turnAnswers() {
   const turn = turns.getStore();
   return turn?.answered ?? turn?.messages;
 }
+/** The messages whose words this turn writes to the record. */
+export const turnSaying = () => turns.getStore()?.saying
+  ?? turns.getStore()?.messages;
 /** What a try of a message put aside says of it, to the agent. */
 export const turnRetry = () => turns.getStore()?.retry;
 /** Says which of the turn's messages the reply was made for. */

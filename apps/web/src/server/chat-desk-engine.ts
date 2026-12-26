@@ -4,7 +4,7 @@
 // The page checks who may write before a word is kept.
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
-import { answeredIn, runChat, viewChat } from "./chat";
+import { answeredIn, recordTurns, runChat } from "./chat";
 import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
 } from "./chat-desk";
@@ -34,7 +34,7 @@ const seatOf = (client: string, by: string): Seat => ({ session: "",
 async function turns(client: string, talk: string): Promise<DeskTurn[]> {
   const n = talkName(talk);
   if (n.kind === "intake") {
-    return (await viewChat(client, n.service))?.turns ?? [];
+    return recordTurns(client, n.service);
   }
   const s = (await kit()).ports.store;
   if (n.kind === "scene") {

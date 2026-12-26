@@ -8,6 +8,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { chatDesk, type DeskEngine, type DeskTurn }
   from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 import { markSent, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
 import { chatSession } from "../../../tools/lib/gen-loop-chat.mjs";
@@ -65,7 +66,7 @@ function world(words: (typeof LANGS)["en"]) {
   };
   const engine: DeskEngine = { turns: async () => [...turns],
     reply: async (_c, _s, text) => {
-      turns.push({ from: "client", text });
+      turns.push({ from: "client", text, ids: turnSaying() });
       return answer(text);
     },
     resume: async () => answer(turns.filter((t) => t.from === "client")

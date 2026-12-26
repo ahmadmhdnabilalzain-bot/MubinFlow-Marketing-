@@ -7,7 +7,9 @@
 // client confirms what was said back, and it counts as one round
 // (4rl). A fact of the client's own is put right at once and uses no
 // round. The schema is read, never imported: the host hands it in.
-import { marketingAnsweringTurns, marketingRepliedWith }
+import {
+  marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
+}
   from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
@@ -129,6 +131,9 @@ export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   heard?: boolean;
   /** The client messages the turn's reply answers, when the host
    * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
   answers?: (() => string[] | undefined) | undefined;
   rounds?: number;
   /** The scene's settings now; the schema defaults when absent. */
@@ -200,7 +205,8 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     const given = marketingRepliedWith(had.turns, d.answers?.());
     if (given) return marketingOk({ say: given });
     const st: SceneChatRecord = { ...had,
-      turns: d.heard ? had.turns : [...had.turns, ...turns] };
+      turns: d.heard ? had.turns
+        : [...had.turns, ...marketingHolding(turns, d.saying?.())] };
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);

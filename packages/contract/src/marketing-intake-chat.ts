@@ -94,7 +94,8 @@ export const MarketingAnswersTo = z.array(marketingData(200)).min(1)
 const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
   at: Timestamp,
-  answers: MarketingAnswersTo });
+  /** The client messages this client's turn holds, by their ids. */
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */

@@ -5,6 +5,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { chatDesk, type DeskEngine, type DeskTurn }
   from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
 const START = Date.UTC(2026, 11, 7, 9);
 
@@ -16,7 +17,7 @@ function world(held: boolean) {
   const engine: DeskEngine = { turns: async () => [...turns],
     reply: async (_c, _s, text) => {
       asked.push(text);
-      turns.push({ from: "client", text },
+      turns.push({ from: "client", text, ids: turnSaying() },
         { from: "agent", text: `re ${text}` });
       return { ok: true };
     },
@@ -92,7 +93,7 @@ describe("a message that keeps failing", () => {
       };
       const engine: DeskEngine = { turns: async () => [...turns],
         reply: async (_c, _s, text) => {
-          turns.push({ from: "client", text });
+          turns.push({ from: "client", text, ids: turnSaying() });
           return answer(text);
         },
         resume: async (_c, _s, _p, _b, _w, words) => answer(words!),

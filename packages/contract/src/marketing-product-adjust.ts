@@ -16,7 +16,8 @@ import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
   from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
-  text: text(1, 4000), at: Timestamp, answers: MarketingAnswersTo });
+  text: text(1, 4000), at: Timestamp, 
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 
 /** The chat that takes changes to a built site. Key: the job. The
  * `pending` request is what the agent last said back to the client and

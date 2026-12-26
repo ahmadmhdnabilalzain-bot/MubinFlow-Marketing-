@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
-type Turn = { from: "client" | "agent"; text: string };
+type Turn = { from: "client" | "agent"; text: string;
+  ids?: string[] | undefined };
 const soon = () => new Promise((r) => setTimeout(r, 5));
 
 /** An agent whose first `hang` calls never come back until released. */
@@ -20,7 +22,7 @@ function world(hang: number) {
       late.push(wanted);
       await new Promise(() => undefined);
     }
-    turns.push({ from: "client", text: words },
+    turns.push({ from: "client", text: words, ids: turnSaying() },
       { from: "agent", text: `to: ${words}` });
     return { ok: true };
   };

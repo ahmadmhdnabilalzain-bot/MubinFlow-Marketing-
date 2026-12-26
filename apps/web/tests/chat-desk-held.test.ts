@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
-import { turnMessage } from "../../../tools/lib/turn-stop.mjs";
+import { turnMessage, turnSaying } from "../../../tools/lib/turn-stop.mjs";
 import { chatRig } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
@@ -27,7 +27,7 @@ async function world(fails: number) {
     }
     const n = i.state.turns.filter((t) => t.from === "client").length;
     return { say: `real answer ${n}`, floor: [], ready: false };
-  }]);
+  }], undefined, { saying: turnSaying });
   await chat.start({ client: "demo-bakery", order: "j1",
     service: "website" });
   left = fails;

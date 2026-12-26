@@ -5,7 +5,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { chatDesk, type DeskEngine, type DeskTurn }
   from "../src/server/chat-desk";
-import { turnAnswers } from "../../../tools/lib/turn-stop.mjs";
+import { turnAnswers, turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
 /** Two messages; the process dies at write `at` of those counted. */
 async function run(at: number) {
@@ -35,7 +35,7 @@ async function run(at: number) {
   const engine: DeskEngine = { turns: async () => [...turns],
     reply: async (_c, _s, text) => {
       write();
-      turns.push({ from: "client", text });
+      turns.push({ from: "client", text, ids: turnSaying() });
       return answer();
     },
     resume: async () => answer(),

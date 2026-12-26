@@ -4,8 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
-type Turn = { from: "client" | "agent"; text: string };
+type Turn = { from: "client" | "agent"; text: string;
+  ids?: string[] | undefined };
 const gate = () => {
   let open!: () => void;
   const wait = new Promise<void>((r) => { open = r; });
@@ -33,7 +35,9 @@ function world(o: { fail?: number; hold?: Promise<void>;
     turns: async () => [...turns],
     reply: async (_c, _s, text, step) => {
       calls.push(`reply:${text}`);
-      if (o.keepOnFail !== false) turns.push({ from: "client", text });
+      if (o.keepOnFail !== false) {
+        turns.push({ from: "client", text, ids: turnSaying() });
+      }
       return answer(step)();
     },
     resume: async (_c, _s, step) => {

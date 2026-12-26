@@ -9,7 +9,9 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
-import { marketingAnsweringTurns, marketingRepliedWith }
+import {
+  marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
+}
   from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
@@ -60,6 +62,9 @@ export type MarketingConceptChatDeps = { ports: Ports;
   heard?: boolean;
   /** The client messages the turn's reply answers, when the host
    * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
   answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; adjustment?: number },
   string>;
@@ -164,7 +169,8 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     const given = marketingRepliedWith(base.turns, d.answers?.());
     if (given) return marketingOk({ say: given });
     const st: MarketingConceptChat = { ...base,
-      turns: d.heard ? base.turns : [...base.turns, ...said] };
+      turns: d.heard ? base.turns
+        : [...base.turns, ...marketingHolding(said, d.saying?.())] };
     const version = had.ok ? had.version : null;
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,

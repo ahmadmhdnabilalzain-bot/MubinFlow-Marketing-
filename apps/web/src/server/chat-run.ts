@@ -66,6 +66,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   profile?: MarketingIntakeChatDeps["profile"];
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"];
+  /** The messages this turn's words are. */
+  saying?: MarketingIntakeChatDeps["saying"];
   /** The messages this turn's reply answers. */
   answers?: MarketingIntakeChatDeps["answers"] };
 
@@ -127,6 +129,13 @@ export async function chatAnswered(ports: ChatPorts, client: string,
   const r = await ports.store.get(client, "intake-chat",
     marketingChatKey(client, service));
   return r.ok ? r.record.turns.flatMap((t) => t.answers ?? []) : [];
+}
+
+export async function chatTurns(ports: ChatPorts, client: string,
+  service: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  return r.ok ? r.record.turns : [];
 }
 
 export async function chatView(ports: ChatPorts, client: string,

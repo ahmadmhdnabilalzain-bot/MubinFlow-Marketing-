@@ -13,12 +13,13 @@ import { chatSocialPort, SOCIAL_SERVICE }
 import { loadServer } from "./load";
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
-  chatAct, chatAnswered, chatView, noChatAgent, noChatReviewer, type ChatAct,
+  chatAct, chatAnswered, chatTurns, chatView, noChatAgent, noChatReviewer,
+  type ChatAct,
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { intakeJob } from "../../../../tools/lib/chat-intake-job.mjs";
-import { turnAnswers } from "../../../../tools/lib/turn-stop.mjs";
+import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
 import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
@@ -143,7 +144,8 @@ export async function runChat(a: ChatAct,
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}),
-      answers: turnAnswers }, a);
+      answers: turnAnswers,
+        saying: turnSaying }, a);
     });
 }
 
@@ -153,6 +155,11 @@ export const chatReady = async () => (await people()).agent !== undefined;
 /** The client messages the record holds a reply to. */
 export async function answeredIn(client: string, service: string) {
   return chatAnswered((await kit()).ports, client, service);
+}
+
+/** The record's own turns, with the ids of the messages they hold. */
+export async function recordTurns(client: string, service: string) {
+  return chatTurns((await kit()).ports, client, service);
 }
 
 export async function viewChat(client: string, service?: string) {
