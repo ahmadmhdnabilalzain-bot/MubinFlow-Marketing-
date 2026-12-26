@@ -39,3 +39,40 @@ export const changed = (before, after) => laid(before) !== laid(after);
 /** The mark a version of the work is known by. */
 export const markOf = (v) => createHash('sha256').update(String(laid(v)))
   .digest('hex');
+
+// A mark is punctuation that is no part of a number or an amount: a point
+// or comma before a digit, a minus and a per cent sign all count as words.
+const MARK = /(?![%‰‱٪])\p{P}(?!\p{N})/gu;
+
+const unmarked = (v) => {
+  if (typeof v === 'string') {
+    return v.replace(MARK, ' ').replace(/\s+/g, ' ').trim();
+  }
+  if (Array.isArray(v)) return v.map(unmarked);
+  if (!v || typeof v !== 'object') return v;
+  return Object.fromEntries(Object.entries(v)
+    .map(([k, x]) => [k, unmarked(x)]));
+};
+
+/** 'same' (layout only), 'marks' (punctuation only) or 'changed'. */
+export function howChanged(before, after) {
+  if (!changed(before, after)) return 'same';
+  const bare = (v) => JSON.stringify(unmarked(plain(v)));
+  return bare(before) === bare(after) ? 'marks' : 'changed';
+}
+
+/** What a judge is told where only marks differ; else undefined. */
+export function marksTold(before, after) {
+  if (howChanged(before, after) !== 'marks') return undefined;
+  const left = laid(before).match(MARK) ?? [];
+  const added = (laid(after).match(MARK) ?? []).filter((m) => {
+    const i = left.indexOf(m);
+    if (i < 0) return true;
+    left.splice(i, 1);
+    return false;
+  });
+  const said = [['removed', left], ['added', added]]
+    .filter(([, marks]) => marks.length)
+    .map(([how, marks]) => `${how} "${marks.join(' ')}"`);
+  return `only these marks changed: ${said.join(', ') || 'their order'}`;
+}
