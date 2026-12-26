@@ -9,6 +9,7 @@
 // buys exactly one more. Every held state files one row.
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
+import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
 import { placeNow } from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
@@ -235,6 +236,15 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
   }
   jobs = paidDirFor(home()?.dir, jobs);
   const row = (why) => holdRow(`paid:${key}`, `${why}${named(piece)}`);
+  // only the folder: a record that cannot be read has its own row
+  try {
+    fs.mkdirSync(jobs, { recursive: true });
+  } catch (e) {
+    const why = 'the folder for paid records cannot be written ('
+      + `${e.code ?? e.message}): nothing was bought`;
+    row(why);
+    return refusal('unsent', why);
+  }
   let open = claim(jobs, key);
   // the other run's answer is waited for, then read, never bought again;
   // no longer than the ask itself may take, and a minute
@@ -259,7 +269,9 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
     const record = jobs ? `${jobs}/${key}` : '';
     // every record says whose it is and how to look: the sweep needs both
     const put = (next) => open.put({ home: home(), how: x.how,
-      ...(placeNow() && { placed: true }),
+      // an ask with a place, whoever passed it, is kept after filing: a
+      // death before the file, or a second run, finds it there
+      ...((placeNow() || x.placed) && { placed: true }),
       piece, ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}`, row });

@@ -81,7 +81,9 @@ async function attempt(card, k, d, paid, fix) {
   k.sending = true;
   const img = await bought(paid, k.out, card, w.prompt, () => d.image({
     prompt: w.prompt, refs: w.refs,
-    planId: w.record.writerCallId ?? card.planId }));
+    planId: w.record.writerCallId ?? card.planId,
+    // this card's picture of this number, whatever its words
+    place: `card ${card.id}, picture ${paid.pictures.length + 1}` }));
   k.sending = false;
   if (!img) return null;
   k.rounds += 1;

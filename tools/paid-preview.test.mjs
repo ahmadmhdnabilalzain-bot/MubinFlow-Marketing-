@@ -8,6 +8,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
+import { fakeFal, submits } from './lib/paid-kill-fal.mjs';
+import { runCardStep } from './lib/card-steps.mjs';
+import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { PNG } from './lib/preview-testkit.mjs';
 import { jobDir, withUsage } from './lib/usage.mjs';
 
@@ -67,3 +70,38 @@ test('one worded place of two orders is two pictures', async () => {
   }
   assert.equal(w.sent(), 2);
 });
+
+test('every card picture ask of the card step names its place', async () => {
+  const file = cardOrder();
+  const places = [];
+  const { deps } = standInDeps(file);
+  const seam = deps.image;
+  deps.image = (a) => (places.push(a.place), seam(a));
+  for (const artifact of ['concept-cards', 'card-preview']) {
+    await runCardStep(artifact, { file, deps, jobNumber: 'INT-places' });
+  }
+  assert.ok(places.length > 1);
+  assert.ok(places.every(Boolean), JSON.stringify(places));
+  assert.equal(new Set(places).size, places.length);
+});
+
+/** The stand-in maker answers whole; `kept` says what a run files. */
+function made() {
+  const w = world();
+  const log = path.join(w.root, 'fal.log');
+  w.deps.http = fakeFal(log);
+  w.sent = () => (fs.existsSync(log) ? submits(log) : 0);
+  return w;
+}
+
+test('a place asked again after its picture came back buys no other',
+  async () => {
+    const w = made();
+    const at = { place: 'card c1, take 1' };
+    const first = await ask(w, 'a red jug', at);
+    // the run died before filing: the next one asks the same place
+    const again = await ask(w, 'a red jug', at);
+    assert.ok(again.png.equals(first.png));
+    await assert.rejects(ask(w, 'a blue jug', at), /other words/);
+    assert.equal(w.sent(), 1);
+  });
