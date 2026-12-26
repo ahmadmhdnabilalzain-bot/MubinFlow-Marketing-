@@ -116,6 +116,36 @@ test('a failed picture is retried alone, then held', async () => {
     images, 'a held picture is not bought again');
 });
 
+test('a card out of tries is read again only on a release of its ruling',
+  async () => {
+    const file = cardOrder();
+    const { deps, calls } = standInDeps(file, { failImageFor: 0 });
+    await step(file, 'concept-cards', deps);
+    await step(file, 'card-preview', deps);
+    const out = path.join(path.dirname(file), 'docs', 'card-preview');
+    const [card] = read(path.join(path.dirname(file), 'docs',
+      'card-preview.json')).cards.filter((c) => c.outcome === 'held');
+    const talks = path.join(out, `talks-${card.card}.json`);
+    fs.writeFileSync(path.join(out, 'tries.json'),
+      JSON.stringify({ [card.card]: 3 }));
+    const run = () => cardPicturesStep({ file, deps, jobNumber: 'job-1' });
+    const asks = () => calls.filter((c) => c === 'ask').length;
+    let before = asks();
+    await run();
+    assert.equal(asks(), before, 'three tries: nothing is asked');
+    // ruled against and released, the yes still owed
+    const [t] = read(talks);
+    fs.writeFileSync(talks, JSON.stringify([{ ...t, stands: false,
+      state: 'answered', acted: undefined, turns: [...t.turns,
+        { by: 'managing-director', kind: 'ruling', text: 'Fix it.',
+          at: new Date().toISOString() },
+        { by: 'account-manager', kind: 'event', released: true,
+          text: 'Try again.', at: new Date().toISOString() }] }]));
+    before = asks();
+    await run();
+    assert.ok(asks() > before, 'the release started nothing');
+  });
+
 test('the concept is written for the picked card only', async () => {
   const file = cardOrder();
   const { deps, expanded } = standInDeps(file);
