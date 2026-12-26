@@ -36,7 +36,7 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
   from './preview-row.mjs';
 
 export { DETAIL, fixOf, plainOf, scoreOf };
-import { bought, declare, gated, keptSeat, mayBuy, noSpentRow, owed,
+import { alone, bought, declare, gated, keptSeat, mayBuy, noSpentRow, owed,
   paidOf, refusedToo, refusedWork, refuseGate, releases,
   TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
@@ -302,6 +302,7 @@ function keptRow(c, i, k, how) {
   const row = rowOf(c, i, k, how);
   const last = mine(k).filter((p) => p.file)[k.round - 1];
   k.paid.kept = { print: k.print, file: last.file, row };
+  noSpentRow(spentAt(c, i, k));
   // a release still open ends with the pass
   if (owed(k.paid, k.talks())) k.paid.taken = (k.paid.taken ?? 0) + 1;
   k.paid.save();
@@ -315,6 +316,13 @@ export async function previewOne(c, i0, d) {
   const i = { ...i0, pf: i0.pf ?? previewFactsOf(i0.order, i0.suite) };
   const dir = path.join(i.docs, 'concept-preview', c.id);
   fs.mkdirSync(dir, { recursive: true });
+  return alone(dir, c.id, () => worked(c, i, d, dir), (why) => ({
+    concept: c.id, headline: c.headline, outcome: 'held', rounds: 1,
+    costUsd: 0, reasons: [why] }));
+}
+
+/** The concept's run, while it is this run's alone. */
+async function worked(c, i, d, dir) {
   const k = { dir, concept: c.id, round: 0, cost: 0,
     fix: ownerFixOf(i.before, c.id),
     log: [], verdicts: [],
@@ -359,7 +367,12 @@ export async function previewOne(c, i0, d) {
       guidesText(ENDPOINT)));
     declare(k.paid, k.change, talkFiles());
     const before = keptBefore(k, DETAIL);
-    if (before) return before;
+    if (before) {
+      // a run that died after the pass left its row: closed here
+      await k.talk.unended();
+      noSpentRow(spentAt(c, i, k));
+      return before;
+    }
     for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
       'loop.json', 'verdict.json.answers.txt']) {
       fs.rmSync(path.join(dir, f), { force: true });

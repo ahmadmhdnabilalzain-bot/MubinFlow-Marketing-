@@ -14,6 +14,7 @@ import { keptAsk } from './bar-keep.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openCall } from './paid-job.mjs';
+import { claim, inProgress } from './paid-jobs.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 export const TRIES = 2;
@@ -30,6 +31,10 @@ const fileOf = (dir, piece) => path.join(dir, `pictures-${piece}.json`);
 export function paidOf(dir, piece) {
   const file = path.join(dir, `pictures-${piece}.json`);
   const kept = readKept(file, { pictures: [] });
+  // a picture filed just before its run died is read back, not bought
+  for (const p of kept.pictures) {
+    if (!p.file && p.to && fs.existsSync(path.join(dir, p.to))) p.file = p.to;
+  }
   return { grants: [], declared: [], ...kept, file, save() {
     const { save, file: at, ...rest } = this;
     keepJson(at, rest);
@@ -61,6 +66,14 @@ export function declare(paid, change, talkFiles) {
   paid.base = granted(paid, talkFiles);
   delete paid.taken;
   paid.save();
+}
+
+/** Runs `run` while no other run works on the piece; else `busy(why)`,
+ * with nothing read, written or bought. */
+export async function alone(dir, piece, run, busy) {
+  const held = claim(path.join(dir, 'locks'), `preview-${piece}`);
+  if (held.busy) return busy(inProgress(`the preview of ${piece}`));
+  try { return await run(); } finally { held.done(); }
 }
 
 /** The pictures on file that still fit what is drawn now. */
@@ -98,6 +111,10 @@ export const mayBuy = (paid, drawn, talkFiles) => counted(paid, drawn)
 /** A person's release of a spent piece: one more make. */
 export function grant(file, words, by) {
   const kept = readKept(file, { pictures: [] });
+  if (kept.passed || kept.kept) {
+    console.log(`  ${file}: the piece already passed; nothing is bought`);
+    return;
+  }
   keepJson(file, { ...kept, grants: [...kept.grants ?? [],
     { words, by, at: new Date().toISOString() }] });
 }
@@ -114,8 +131,11 @@ export async function bought(paid, a, buy) {
   const released = owed(paid, a.talks)
     && (a.forced || counted(paid, a.drawn).length >= TRIES);
   const entry = { drawn: a.drawn, era: paid.declared.length,
-    prompt: a.prompt, ...(released ? { released } : {}) };
+    prompt: a.prompt, model: 'picture seat',
+    ...(released ? { released } : {}) };
   paid.pictures.push(entry);
+  // named before it is bought, so that a later run finds it
+  entry.to = a.name(paid.pictures.length);
   if (released) paid.taken = (paid.taken ?? 0) + 1;
   paid.save();
   let img;
@@ -130,19 +150,17 @@ export async function bought(paid, a, buy) {
   // who made it, kept for the copy that is shown
   Object.assign(entry, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  const file = a.name(paid.pictures.length);
-  writeAtomic(path.join(path.dirname(paid.file), file), img.png);
-  entry.file = file;
+  writeAtomic(path.join(path.dirname(paid.file), entry.to), img.png);
+  entry.file = entry.to;
   paid.save();
   return { ...img, entry };
 }
 
 export const REFUSED_TOO = 'the take a person released was refused too';
-const LOST_TOO = 'the take a person released was paid for and never '
-  + 'arrived';
+const LOST_TOO = 'the take a person released did not arrive';
 
-/** What became of a released take that did not pass: refused, or paid for
- * and never arrived. '' where there is none or it is not yet judged. */
+/** What became of a released take that did not pass: refused, or one that
+ * did not arrive. '' where there is none or it is not yet judged. */
 export function releasedNote(paid) {
   const last = paid?.pictures.findLast((p) => p.released);
   if (!last) return '';

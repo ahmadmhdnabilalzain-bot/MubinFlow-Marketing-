@@ -44,7 +44,7 @@ async function after(kind, nth) {
   } else {
     assert.equal(rows(dir).length, 1, at);
     // held only where the released take was lost, and said so
-    assert.match(got.reasons.join(' '), /never arrived/, at);
+    assert.match(got.reasons.join(' '), /did not arrive/, at);
     assert.doesNotMatch(got.reasons.join(' '), /refused too/, at);
   }
   assert.ok(count(dir).image <= 3, at);

@@ -35,6 +35,8 @@ export default async function run(dir, story, called) {
     },
     image: async (a) => {
       called('image');
+      await new Promise((r) => setTimeout(r,
+        Number(process.env.SLOW_MS ?? 0)));
       if (story === 'no-picture') throw new Error('request timed out');
       return s.d.image(a);
     },

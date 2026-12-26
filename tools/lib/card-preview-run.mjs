@@ -14,7 +14,7 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
-import { best, bought, declare, fitting, gated, heldOf, keptSeat, mayBuy,
+import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat, mayBuy,
   noSpentRow, owed, paidOf, print, refusedToo, refusedWork, releasedNote,
   refuseGate, releases, spentRow } from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
@@ -171,6 +171,13 @@ function ledgerOf(card, k, d) {
 
 /** One card to its row; a crash holds it and keeps what it cost. */
 export async function previewCard(card, i, d) {
+  return alone(i.out, card.id, () => worked(card, i, d), (why) => ({
+    card: card.id, headline: card.headline, outcome: 'held', rounds: 0,
+    costUsd: 0, seconds: 0, unjudged: true, reasons: [why] }));
+}
+
+/** The card's run, while it is this run's alone. */
+async function worked(card, i, d) {
   const dir = path.join(i.out, card.id);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -228,6 +235,7 @@ async function told(card, k, d, row) {
   const gate = k.paid && k.paid.gate?.drawn === k.drawn;
   const spent = k.paid && (gate || !mayBuy(k.paid, k.drawn, [k.talks])
     || (k.paid.verdict && !owed(k.paid, [k.talks])));
+  if (row.outcome === 'passed') noSpentRow(at);
   if (row.outcome === 'held' && spent) {
     spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
       card.id} is held, ${gate
@@ -285,6 +293,12 @@ async function shownRow(card, k, d, paid, mine) {
     const store = talksAt(k.talks);
     await metByWork(store.talks, store.save,
       'New work came on the ruling: the reader passed it.');
+  }
+  // closed before the pass is filed: no row outlives it
+  paid.passed = !why.length;
+  paid.save();
+  if (paid.passed) {
+    await told(card, k, d, { outcome: 'passed', reasons: [] });
   }
   if (!why.length && owed(paid, [k.talks])) {
     paid.taken = (paid.taken ?? 0) + 1;

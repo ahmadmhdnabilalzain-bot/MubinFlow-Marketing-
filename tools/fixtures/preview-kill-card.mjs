@@ -41,6 +41,8 @@ export default async function run(dir, story, called) {
   const d = { model: 'm',
     image: async () => {
       called('image');
+      await new Promise((r) => setTimeout(r,
+        Number(process.env.SLOW_MS ?? 0)));
       if (story === 'no-picture') throw new Error('request timed out');
       if (story.startsWith('lost') && seen() === (story === 'lost' ? 2 : 1)) {
         throw new Error('request timed out');

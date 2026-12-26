@@ -23,6 +23,7 @@ for (const name of ['writeFileSync', 'renameSync', 'copyFileSync',
     return real.apply(fs, a);
   };
 }
+// `SLOW_MS` holds each picture call, so two runs overlap
 const row = await (await import(`./preview-kill-${kind}.mjs`))
   .default(dir, story, called);
 fs.writeFileSync(path.join(dir, '..', `${path.basename(dir)}.out`),
