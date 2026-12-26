@@ -1,5 +1,17 @@
 # docs/ files on the list, page 8 of 9
 
+- verification/audit-read/host.txt
+  23 Dec; first lines only; nothing names it
+  ce4c7ad8ab98 packages/e2e-agency/tests/agency.test.ts
+- verification/audit-read/marketing-a.txt
+  23 Dec; first lines only; nothing names it
+  35fcd3d1399e packages/marketing/tests/limits/no-silent-cut.test.ts
+- verification/audit-read/marketing-b.txt
+  23 Dec; first lines only; nothing names it
+  e25b86c7ead3 packages/marketing/tests/marketing/services/intake-kit.ts
+- verification/audit-read/site-tools.txt
+  23 Dec; first lines only; nothing names it
+  eeecd1c2b6b4 tools/build-agents.mjs
 - verification/audit-read/sites.txt
   23 Dec; first lines only; nothing names it
   8650a08d7651 packages/domain-connect/tests/arabic-gate.test.ts
@@ -273,15 +285,3 @@
 - verification/social-briefing/run5/s45-iraqi-furniture.md
   20 Dec; first lines only; nothing names it
   s45-iraqi-furniture: home furnishing store, Dubai
-- verification/social-briefing/run5/s46-cartoon-copy.md
-  20 Dec; first lines only; nothing names it
-  s46-cartoon-copy: children's party supplies, Ajman
-- verification/social-briefing/run5/s47-b2b-cyber.md
-  20 Dec; first lines only; nothing names it
-  s47-b2b-cyber: cybersecurity consultancy, Abu Dhabi
-- verification/social-briefing/run5/s48-used-phones-chaos.md
-  20 Dec; first lines only; nothing names it
-  s48-used-phones-chaos: used phone market stall, Dubai
-- verification/social-briefing/run5/summary.md
-  20 Dec; first lines only; nothing names it
-  Briefing run summary

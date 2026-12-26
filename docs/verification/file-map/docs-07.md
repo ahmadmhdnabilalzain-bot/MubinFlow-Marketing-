@@ -97,6 +97,9 @@
 - handover/2026-12-23-code.md
   23 Dec; first lines only; nothing names it
   Code units and join order at the lead change of 23 December.
+- plan/ads-management-service.md
+  20 Dec; first lines only; nothing names it
+  Proposal for the ads service; waits for the owner's approval.
 - plan/arabic-check.md
   20 Dec; read whole; nothing names it
   How every client Arabic line is checked by tool, and why these tools.
@@ -154,6 +157,9 @@
 - plan/master-plan-gap.md
   17 Dec; first lines only; named by org/ledger-debt.json
   Gap map of the master build plan; its rows live in org/.
+- plan/one-concept-build.md
+  21 Dec; read whole; nothing names it
+  The one path for every card order, sign-off to build.
 - plan/parity/other-services.md
   21 Dec; first lines only; named by org/rival-gaps/logo.json
   Audit of logo, campaign and search features against rivals.
@@ -188,6 +194,12 @@
 - plan/rival-units.md
   20 Dec; first lines only; named by org/ledger-debt.json
   Plan of build units for rival gaps; written as not yet built.
+- plan/site-form-server.md
+  ?; read whole; nothing names it
+  How our site's form server works; Cloudflare setup still to do.
+- plan/social-order-path.md
+  22 Dec; read whole; nothing names it
+  The social content order, step by step, with the code for each.
 - plan/w-converge-spec.md
   21 Dec; first lines only; named by tools/lib/five-services-allowed.json
   State and fix specification of one finished website branch.
@@ -272,15 +284,3 @@
 - verification/audit-read/engine.txt
   23 Dec; first lines only; nothing names it
   27dd5bd1e915 packages/engine/tests/marketing/admath-economics.test.ts
-- verification/audit-read/host.txt
-  23 Dec; first lines only; nothing names it
-  ce4c7ad8ab98 packages/e2e-agency/tests/agency.test.ts
-- verification/audit-read/marketing-a.txt
-  23 Dec; first lines only; nothing names it
-  35fcd3d1399e packages/marketing/tests/limits/no-silent-cut.test.ts
-- verification/audit-read/marketing-b.txt
-  23 Dec; first lines only; nothing names it
-  e25b86c7ead3 packages/marketing/tests/marketing/services/intake-kit.ts
-- verification/audit-read/site-tools.txt
-  23 Dec; first lines only; nothing names it
-  eeecd1c2b6b4 tools/build-agents.mjs
