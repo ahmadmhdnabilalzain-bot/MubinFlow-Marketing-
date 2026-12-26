@@ -63,8 +63,10 @@ test('an async body is refused before it runs', async () => {
 
 test('no caller hands the lock an async body', () => {
   const dir = new URL('./lib/', import.meta.url);
+  const hands = /withFile\([^;]{0,120}?,\s*async\b/;
+  assert.match('withFile(file, async () => 1)', hands);
   const bad = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')
-    && /withFile\([^;]{0,120}?,\s*async\b/.test(fs.readFileSync(
+    && hands.test(fs.readFileSync(
       new URL(f, dir), 'utf8')));
   assert.deepEqual(bad, []);
 });

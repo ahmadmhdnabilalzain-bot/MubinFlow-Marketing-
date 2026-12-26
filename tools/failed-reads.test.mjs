@@ -162,7 +162,8 @@ for (const [how, breakIt] of Object.entries(BROKEN)) {
     breakIt(id, { orderId: 'o1' });
     assert.match(orderTalkProblems(w.order, w.root)[0], /names no order/);
     const made = rows(path.join(lost, 'held.json'));
-    assert.ok(made.every((r) => r.order === 'C-0001-J1'), 'the order\'s row');
+    assert.ok(made.length && made.every((r) => r.order === 'C-0001-J1'),
+      'the order\'s row');
     fs.rmSync(id, { force: true });
     put(id, { orderId: 'o9' });
     assert.deepEqual(orderTalkProblems(w.order, w.root), []);

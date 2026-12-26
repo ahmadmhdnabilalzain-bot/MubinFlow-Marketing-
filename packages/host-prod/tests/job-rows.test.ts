@@ -47,7 +47,8 @@ describe("held rows of a job folder with no order", () => {
     expect(alarms.map((a) => a.figures).sort()).toEqual([
       "job J-1: Talk talk-1 is held: no answer.",
       "job J-2: Talk talk-1 is held: no answer."]);
-    expect(alarms.every((a) => a.owner === "account-manager")).toBe(true);
+    expect(alarms.map((a) => a.owner)).toEqual(["account-manager",
+      "account-manager"]);
   });
 });
 
