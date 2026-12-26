@@ -36,7 +36,7 @@ test('the list names no place that does not act, and none twice', () => {
 });
 
 // the one question, by the two marks or by the gate that lifts nothing
-const ASKS = { 'two-marks': /\b(cannotLift|hardByReviewer|\.lifts)\(/,
+const ASKS = { 'two-marks': /\b(cannotLift|hardByReviewer|\.lifts|liftSeat)\(/,
   nothing: /\bkeptRefused\(/ };
 
 test('each lifting place asks the one question, none unmarked', () => {

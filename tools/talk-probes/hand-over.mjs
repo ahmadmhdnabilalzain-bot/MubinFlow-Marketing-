@@ -9,6 +9,7 @@ import { runHandOvers } from '../lib/hand-over.mjs';
 import { orderTalkProblems } from '../lib/talk-gate.mjs';
 import { directorSignOff } from '../lib/visual-flow-records.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { counted } from './calls.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-probe-'));
@@ -36,7 +37,7 @@ const seats = (usable) => async (q) => {
 
 async function run(usable) {
   const file = order();
-  await runHandOvers(file, {}, { ask: seats(usable) });
+  await runHandOvers(file, {}, { ask: counted(seats(usable)) });
   return read(file).talks[0];
 }
 

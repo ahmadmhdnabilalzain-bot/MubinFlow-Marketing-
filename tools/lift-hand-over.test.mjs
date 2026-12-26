@@ -1,0 +1,65 @@
+// A reader's objection to a handed document, ruled "stands": it goes only
+// for taste by both seats; else the talk stays unsettled with one row,
+// until the document's next version.
+import 'tsx';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { directorSignOff } from './lib/visual-flow-records.mjs';
+
+function order() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-lift-'));
+  fs.writeFileSync(path.join(dir, 'copy.md'), 'The hero line.');
+  const file = path.join(dir, 'order.json');
+  const made = { artifact: 'website-copy', role: 'copywriter', round: 1,
+    files: ['copy.md'] };
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J-1', records: [
+    { ...made, kind: 'make' },
+    { artifact: 'website-design', role: 'graphic-designer', kind: 'make' },
+    directorSignOff({}, { ...made, role: 'creative-director' },
+      { version: 1, model: 'stand-in' })] }));
+  return file;
+}
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const rows = (f) => (read(f).approvals ?? []).filter((r) => r.kind === 'held');
+
+const run = async (file, both) => runHandOvers(file, { 'job-number': 'J-1' },
+  { ask: async (q) => {
+    const lift = lifting(q.task);
+    if (lift) return { text: both(q.task, lift) };
+    if (q.task.includes('Rule on it')) return { text: ruled('Use it.') };
+    if (q.task.includes('"confirmed"')) return { text: had('I have it.') };
+    if (q.task.includes('Answer the open')) return { text: 'For phones.' };
+    return { text: JSON.stringify({ 'website-copy': { usable: false,
+      words: 'The opening is heavy to look at.' } }) };
+  } });
+
+test('taste by both seats goes', async () => {
+  const file = order();
+  const left = await run(file, (_t, lift) => lift);
+  assert.deepEqual(left, []);
+  assert.equal(read(file).talks[0].lifted, true);
+});
+
+for (const [name, both] of [
+  ['a hard fault', (t) => lifting(t, 'claim')],
+  ['silence', () => '']]) {
+  test(`${name}: the talk stays unsettled with one row`, async () => {
+    const file = order();
+    const left = await run(file, both);
+    assert.equal(left.length, 1);
+    await run(file, both);
+    assert.equal(rows(file).length, 1);
+    assert.match(rows(file)[0].why, /lifts nothing/);
+    const next = read(file);
+    next.records.find((r) => r.kind === 'sign-off').version = 2;
+    fs.writeFileSync(file, JSON.stringify(next));
+    await run(file, (_t, lift) => lift);
+    assert.equal(rows(file).length, 0, 'the next version clears it');
+    assert.deepEqual(handOverProblems(read(file)), []);
+  });
+}

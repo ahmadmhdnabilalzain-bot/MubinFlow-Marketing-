@@ -13,6 +13,9 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
+import { keptRefused } from './lift-gate.mjs';
+import { liftSeat } from './talk-seats.mjs';
+import { rowsOff } from './held-file.mjs';
 import { newWords } from './talk-maker.mjs';
 import { awaitsSign, nextRound, unsigned } from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
@@ -54,8 +57,9 @@ const versionOf = (r) => r.version ?? r.round;
 /** Says of a hand-over whether it is confirmed and its document stands. */
 function hadOf(order) {
   // ruled and not acted on is not confirmed
+  // a ruling of "stands" that lifts nothing settles nothing
   const ids = new Set((order.talks ?? [])
-    .filter((t) => !unsettled(t)).map((t) => t.id));
+    .filter((t) => !unsettled(t) && !keptRefused(t)).map((t) => t.id));
   return (h, reader) => ids.has(idOf(h, reader))
     && !against(order.talks, `${h.artifact}@${h.version}`).length;
 }
@@ -196,8 +200,25 @@ function talkOf(c, talks, h, first, hold) {
       record: textOf(c.dir, h, Infinity),
       write: (task) => seatCall(c, h.maker, task),
       check: (task) => seatCall(c, h.reader, task) }),
+    lift: liftSeat((seat, task) => seatCall(c, seat, task)),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
+}
+
+/** One row for each objection a ruling could not lift; the row of a
+ * version no longer handed over goes. */
+function fileRows(c, order) {
+  const now = new Set(handOvers(order).map((h) => idOf(h, h.reader)));
+  const held = JSON.parse(fs.readFileSync(c.file, 'utf8'));
+  const gone = order.talks.filter((t) => t.channel === 'hand-over'
+    && !now.has(t.id)).map((t) => t.id);
+  if (rowsOff(held, gone)) {
+    writeAtomic(c.file, `${JSON.stringify(held, null, 2)}\n`);
+  }
+  for (const t of order.talks) {
+    if (now.has(t.id)) keptRefused(t, { file: c.file, job: c.job });
+  }
+  order.approvals = JSON.parse(fs.readFileSync(c.file, 'utf8')).approvals;
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.
@@ -226,5 +247,6 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     }
     for (const h of list) await talkOf(c, order.talks, h);
   }
+  fileRows(c, order);
   return handOverProblems(order);
 }

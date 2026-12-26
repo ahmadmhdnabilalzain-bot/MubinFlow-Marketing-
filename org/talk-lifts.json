@@ -9,6 +9,9 @@
  "rule finding, which is hard and never cleared by \"stands\"."
  ],
  "lifts": {
+  "tools/lib/hand-over.mjs": ["two-marks",
+    "a reader's objection to a handed document"
+  ],
   "tools/lib/media-talk.mjs": ["two-marks",
     "a returned media review: it passes"
   ],
