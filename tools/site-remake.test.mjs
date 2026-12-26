@@ -14,19 +14,19 @@ import { conceptOf } from './lib/website-makers.mjs';
 import { asksOf, staleFile } from './lib/site-remake.mjs';
 import { revised } from './lib/site-revise.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
-import { beforeProjects } from './lib/before-projects.mjs';
+import { madeSiteDocs, madeSiteOrder } from './lib/made-site.mjs';
 
-const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-// the V2 brief and its plan are of the two-product order
-const order = () => beforeProjects(
-  read('jobs/fixtures-own-site/order.json'));
-const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
+const made = await madeSiteOrder();
+const order = () => structuredClone(made.order);
+/** A brief filed before the code that fills its pages was corrected. */
+const OLD = (await madeSiteDocs(made.order))['website-brief'];
+OLD.body.pages[0].sections = ['Something the code no longer says'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
 const changed = (body) => codeChanged('website-brief', factsOf(order()),
   conceptOf(order()), body);
 
-test('the real v2 no longer matches its corrected source', () => {
-  assert.equal(changed(V2.body), true);
+test('an old brief no longer matches its corrected source', () => {
+  assert.equal(changed(OLD.body), true);
 });
 
 test('a brief just built matches, whatever the writer wrote', async () => {
@@ -51,7 +51,7 @@ test('the waiting file is named only when it is stale', async () => {
   const o = { ...order(), awaiting: [] };
   const file = path.join(dir, 'order.json');
   const doc = path.join(dir, 'website-brief.json');
-  fs.writeFileSync(doc, JSON.stringify(V2));
+  fs.writeFileSync(doc, JSON.stringify(OLD));
   const wait = { artifact: 'website-brief', version: 2, doc };
   assert.equal(staleFile(file, o, wait), doc);
   fs.writeFileSync(doc, JSON.stringify(fresh.document));

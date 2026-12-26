@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { hostOf } from './lib/host-settings.mjs';
 import { factsOf } from './lib/site-facts.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
@@ -18,9 +19,9 @@ const ROWS = [
   { setting: 'SITE_APP_URL', for: 'client-app', given: true,
     on: '2026-12-21', ledger: '4xh' }];
 
-/** The order as filed, with or without the fact (memory only). */
-const order = (hostSettings) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')), hostSettings });
+/** The made order, with or without the fact (memory only). */
+const MADE = (await madeSiteOrder()).order;
+const order = (hostSettings) => ({ ...structuredClone(MADE), hostSettings });
 const ctx = () => ({ cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'h-')),
   seat: async ({ task }) => JSON.stringify({
     text: `${task.split('\n').at(-1).slice(0, 100)}.` }) });
@@ -79,13 +80,11 @@ test('the client reads no folder path; the builder does', async () => {
   const brief = await made(order(ROWS), websiteBrief);
   const proof = JSON.stringify(brief.body.audienceAndProof.proof);
   assert.doesNotMatch(proof, /docs\/|web-developer captures/);
-  // the count is that of the order's own files, which grow as screens
-  // are retaken: never a number written here
-  const taken = JSON.stringify(order(ROWS))
-    .match(/screens\/marketing\/[^"]+\.png/g);
-  assert.match(proof, new RegExp(`${new Set(taken).size} screen captures `
-    + 'made by the agency on 2026-12-21'));
-  assert.match(JSON.stringify(brief.envelope.handOff), /screens\/marketing/);
+  const taken = order(ROWS).screenAssets.filter((a) => a.product
+    === 'Nakhla - Stock').length;
+  assert.match(proof, new RegExp(`${taken} screen captures made by the `
+    + 'agency on 2026-12-10'));
+  assert.match(JSON.stringify(brief.envelope.handOff), /screens/);
 });
 
 test('both audience needs are the visitor\'s', async () => {

@@ -27579,7 +27579,7 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-signoff.test.mjs"
+    "tools/owner-sign.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27842,7 +27842,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/concept-gate-wiring.test.mjs"
    ],
    "kinds": "social-content social-campaigns pictures-and-video"
@@ -27869,7 +27868,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/own-site-brief-v9.test.mjs",
     "tools/review-own-site-4.test.mjs"
    ],
    "kinds": "all"

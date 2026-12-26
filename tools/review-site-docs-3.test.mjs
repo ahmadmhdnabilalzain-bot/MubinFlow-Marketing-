@@ -1,19 +1,16 @@
 // The holes the reviews listed in the free guard: each one refused.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { clientWords } from './lib/site-client-words.mjs';
-import { beforeProjects } from './lib/before-projects.mjs';
-import { byLanguage } from './lib/site-page-text.mjs';
+import { madeSiteDocs, madeSiteOrder } from './lib/made-site.mjs';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
+const { order } = await madeSiteOrder();
+const DOCS = await madeSiteDocs(order);
+const RIVAL = 'Shelf Sharjah';
 const refused = (artifact, cut) => {
-  const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
-  const doc = JSON.parse(fs.readFileSync(
-    `lab/w-site-docs/samples/${artifact}.json`, 'utf8'));
-  doc.body = byLanguage(artifact, doc.body);
+  const doc = structuredClone(DOCS[artifact]);
   cut(doc.body);
   return guardFaults(order, artifact, doc).join('\n');
 };
@@ -23,7 +20,7 @@ const hole = (name, artifact, cut, what) => test(name, () => {
 });
 const C = 'website-copy';
 
-test('the samples as made pass', () => {
+test('the documents as made pass', () => {
   for (const a of [C, 'website-brief', 'measurement-plan',
     'arabic-brand-sheet']) assert.equal(refused(a, () => {}), '', a);
 });
@@ -39,7 +36,7 @@ hole('Arabic footer dropped', C, (b) => { const p = page(b, '/');
 hole('home footer rule removed', C, (b) => { const p = page(b, '/');
   p.text.en.body = p.text.en.body.replace('\n---', ''); }, /footer/);
 hole('a product page without its action', C, (b) => {
-  page(b, '/insurance-brokers').callsToAction = [{ destination: '/about',
+  page(b, '/stock').callsToAction = [{ destination: '/about',
     label: { en: 'x', ar: 'x' } }]; }, /action/);
 // LEDGER 5br: a claim word is a note to the rule read, not a refusal
 test('a claim word added after writing is a note, not a refusal', () => {
@@ -50,7 +47,7 @@ test('a claim word added after writing is a note, not a refusal', () => {
 });
 hole('a rival named after writing', C, (b) => {
   page(b, '/about').text.en.body
-    += '\n\nUnlike Odoo, it is whole.'; }, /rival/);
+    += '\n\nUnlike Shelf Sharjah, it is whole.'; }, /rival/);
 hole('a reply time promised', C, (b) => {
   page(b, '/contact').text.en.body += '\n\nWe reply in one working day.'; },
 /time promise/);

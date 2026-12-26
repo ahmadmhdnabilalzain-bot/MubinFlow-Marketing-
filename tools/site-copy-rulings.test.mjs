@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import { register } from 'tsx/esm/api';
 import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { copyRecord } from './lib/site-copy-record.mjs';
+import { conceptOf } from './lib/concept-of.mjs';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
 
 register();
@@ -83,14 +85,22 @@ test('4 records: the Arabic gate, sources and cultural review', () => {
   assert.match(got.records, /Cultural review: /);
 });
 
-test('1 the judge reads the headline from the signed order only', () => {
-  const file = 'jobs/fixtures-own-site/order.json';
-  if (!fs.existsSync(file)) return;
-  // the client took the first word off after signing (LEDGER 4zc): the
-  // judge reads the words that stand now, never the ones replaced
-  const now = LONG.replace('See c', 'C');
+test('1 the judge reads the headline from the signed order only',
+  async () => {
+  const { file, order } = await madeSiteOrder();
+  order.signed = [...(order.signed ?? []), 'website-concept'];
+  fs.writeFileSync(file, JSON.stringify(order));
+  const concept = conceptOf(order);
+  const [signed] = concept.headline.split(' / ');
+  assert.ok(signedHeadlines(file).includes(signed));
+  // the client changed a word after signing (LEDGER 4zc): the judge reads
+  // the words that stand now, never the ones replaced
+  const now = signed.replace('Software', 'Systems');
+  const later = { from: { en: signed }, to: { en: now }, by: 'The client',
+    on: '2026-12-12' };
+  fs.writeFileSync(file, JSON.stringify({ ...order, wording: [later] }));
   assert.ok(signedHeadlines(file).includes(now));
-  assert.ok(!signedHeadlines(file).includes(LONG));
+  assert.ok(!signedHeadlines(file).includes(signed));
   assert.deepEqual(signedHeadlines(undefined), []);
   const v = c.marketingCdFaultsOf({ headline: LONG, ctas: [], copy: [],
     facts: [], results: [], focal: null, signedHeadlines: [LONG] }, false);

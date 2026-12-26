@@ -6,20 +6,22 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { conceptOf } from './lib/website-makers.mjs';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { englishOfScreen, firstScreen } from './lib/site-first-screen.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
-const concept = () => conceptOf(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
+const { order } = await madeSiteOrder();
+const concept = () => conceptOf(order);
 const facts = { live: [], notLive: [] };
 const AR = 'نرحب بكم';
 
 /** A seat and a gate that answer every line, keeping the names. */
 function ctxOf(change = (l) => l) {
   const seat = async ({ task }) => JSON.stringify({ lines: JSON.parse(
-    task.slice(task.indexOf('['))).map(({ id, en }) => ({ id, ar:
-    [AR, ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
+    task.split('\n')[0]).map(({ id, en }) => ({ id, ar:
+    [AR, ...(/UAE/.test(en) ? ['الإمارات'] : []),
+      ...(en.match(/Nakhla - [A-Z][a-z]+/g) ?? [])]
       .join(' ') })) });
   return { cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'screen-')), seat,
     pageGate: async (lines) => ({ approved: true, lines: change(lines) }) };
@@ -27,15 +29,11 @@ function ctxOf(change = (l) => l) {
 
 test('the English is the signed concept, word for word', () => {
   const en = englishOfScreen(concept());
-  assert.equal(en.headline,
-    'See complete business systems built for the work you do.');
+  assert.equal(en.headline, concept().headline.split(' / ')[0]);
   assert.equal(en.lead, concept().message);
-  assert.deepEqual(en.actions, [
-    'Book a MubinFlow - Insurance Brokers demo',
-    'Start MubinFlow - Marketing',
-    'Book a walkthrough: MubinFlow - Projects']);
-  assert.deepEqual(en.menu, ['Home', 'Products', 'Marketing', 'About',
-    'Contact']);
+  assert.deepEqual(en.actions, ['Book a Nakhla - Stock demo',
+    'Start Nakhla - Bookings']);
+  assert.deepEqual(en.menu, ['Home']);
   assert.equal(en.liveMark, undefined);
   assert.equal(en.demoLabel, 'Example: demo with fictional data');
 });
@@ -51,9 +49,9 @@ test('a line the concept does not give is refused', () => {
 test('both languages fill the contract field', async () => {
   const got = await firstScreen(ctxOf(), facts, concept());
   MarketingWebsiteCopyBody.shape.firstScreen.parse(got);
-  assert.equal(got.menu.length, 5);
+  assert.equal(got.menu.length, 1);
   assert.match(got.headline.ar, /[\u0600-\u06FF]/);
-  assert.equal(got.actions[1].product, 'MubinFlow - Marketing');
+  assert.equal(got.actions[1].product, 'Nakhla - Bookings');
 });
 
 test('an Arabic line the gate drops is refused and not kept', async () => {

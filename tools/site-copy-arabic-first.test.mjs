@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { factsOf } from './lib/site-facts.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
 import { homeDraft } from './lib/site-home.mjs';
@@ -14,8 +15,7 @@ import { turnsDraft } from './lib/site-turns.mjs';
 import { standInSeat } from './lib/site-standins-testkit.mjs';
 import { legalRow } from './lib/site-legal.mjs';
 
-const order = { ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['ar'] };
+const order = { ...(await madeSiteOrder()).order, languages: ['ar'] };
 
 const run = async (draft) => {
   const log = [];

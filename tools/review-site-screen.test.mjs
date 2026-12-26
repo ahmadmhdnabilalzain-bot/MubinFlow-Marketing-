@@ -2,19 +2,14 @@
 // changed English or a faulty Arabic line.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { contentOf } from './lib/site-client.mjs';
-import { beforeProjects } from './lib/before-projects.mjs';
-import { byLanguage } from './lib/site-page-text.mjs';
+import { madeSiteDocs, madeSiteOrder } from './lib/made-site.mjs';
 
-const ORDER = 'jobs/fixtures-own-site/order.json';
+const { order } = await madeSiteOrder();
+const COPY = (await madeSiteDocs(order))['website-copy'];
 const refused = (cut) => {
-  const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
-  const doc = JSON.parse(fs.readFileSync(
-    'lab/w-site-docs/samples/website-copy.json', 'utf8'));
-  doc.body = byLanguage('website-copy', doc.body);
-  delete doc.body.firstScreen.liveMark; // 5bk
+  const doc = structuredClone(COPY);
   cut(doc.body.firstScreen, doc.body);
   return guardFaults(order, 'website-copy', doc).join('\n');
 };
@@ -46,16 +41,15 @@ hole('an Arabic action loses the name', (s) => {
 hole('a reply time on the screen', (s) => {
   s.demoLabel.ar = 'سنرد خلال يوم واحد'; }, /demoLabel: ar/);
 hole('the screen headline differs from the page', (s) => {
-  s.headline.ar = 'شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.'; },
+  s.headline.ar = 'أنظمة أخرى لعملكم اليوم.'; },
 /headline: ar/);
 
 test('the client reads the first screen before approving it', () => {
-  const body = byLanguage('website-copy', JSON.parse(fs.readFileSync(
-    'lab/w-site-docs/samples/website-copy.json', 'utf8')).body);
+  const { body } = COPY;
   const [first] = contentOf('website-copy', body).pages;
   assert.equal(first.heading, 'First screen');
   const s = body.firstScreen;
-  for (const line of [s.headline, s.lead, s.demoLabel, s.menu[1],
+  for (const line of [s.headline, s.lead, s.demoLabel, s.menu[0],
     s.actions[0].label]) {
     assert.ok(first.english.includes(line.en), line.en);
     assert.ok(first.arabic.includes(line.ar), line.ar);

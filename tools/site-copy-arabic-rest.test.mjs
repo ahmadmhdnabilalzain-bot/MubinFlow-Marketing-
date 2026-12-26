@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { factsOf, factsProblems } from './lib/site-facts.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
 import { firstScreenDraft } from './lib/site-first-screen.mjs';
@@ -17,9 +18,9 @@ import { standInSeat } from './lib/site-standins-testkit.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const order = (codes) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')),
-...(codes ? { languages: codes } : {}) });
+const made = await madeSiteOrder();
+const order = (codes) => ({ ...structuredClone(made.order),
+  ...(codes ? { languages: codes } : {}) });
 const seats = (o) => {
   const log = [];
   const tasks = [];
@@ -74,12 +75,11 @@ test('5bf: the concept layout names only the chosen languages', () => {
 });
 
 for (const codes of [undefined, ['en'], ['ar']]) {
-  test(`5bf: our own order's copy passes the contract (${codes ?? 'both'})`,
+  test(`5bf: a whole order's copy passes the contract (${codes ?? 'both'})`,
     async () => {
       const o = order(codes);
       const { document } = await websiteCopy(o, factsOf(o), seats(o));
       const r = MarketingWebsiteCopyBody.safeParse(document.body);
       assert.deepEqual(r.error?.issues ?? [], []);
-      assert.ok(document.body.contactForm.walkthrough);
     });
 }

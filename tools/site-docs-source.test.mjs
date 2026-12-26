@@ -1,16 +1,12 @@
 // The one source rule and the free guard of the website documents: a
-// made-up business in the test kit, then the real order's returned v1.
+// made-up business in the test kit, then a whole made order's documents.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { briefPages, needSentences, sourceOf } from './lib/site-source.mjs';
 import { whole } from './lib/site-sentences.mjs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { ctxOf } from './lib/site-testkit.mjs';
-import { beforeProjects } from './lib/before-projects.mjs';
-import { byLanguage } from './lib/site-page-text.mjs';
+import { madeSiteDocs, madeSiteOrder } from './lib/made-site.mjs';
 
 const BRIEF = { sectorWords: 'Cakes and classes.',
   snapshot: { business: 'Sources: Amendments 1 to 2. Pages: Home, Bake - '
@@ -57,36 +53,28 @@ test('nothing is cut: every sentence is kept, however long (4za)', () => {
   assert.equal(whole([long]), long);
 });
 
-const ORDER = 'jobs/fixtures-own-site';
-const docsIn = (v) => (!v || typeof v !== 'object' ? []
-  : v.envelope?.artifact ? [v] : Object.values(v).flatMap(docsIn));
-const stored = () => fs.readFileSync(`${ORDER}/order.json.store/store/`
-  + 'mubinflow-ae-site.jsonl', 'utf8').split('\n').filter(Boolean)
-  .flatMap((l) => docsIn(JSON.parse(l)));
+const made = await madeSiteOrder();
+const DOCS = await madeSiteDocs(made.order);
 
-test('the guard fails on the returned v1 of the real order', (t) => {
-  if (!fs.existsSync(ORDER)) return t.skip('the order is not here');
-  const order = beforeProjects(
-    JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8')));
-  const v1 = stored().findLast((d) => d.envelope.artifact === 'website-brief'
-    && d.envelope.version === 1);
-  const said = guardFaults(order, 'website-brief', v1).join('\n');
-  for (const what of [/page "Marketing"/, /section "Vision"/,
-    /footer line "MubinFlow is made by/, /ban "The short word/,
-    /not a second goal/, /text is cut|purpose of Home is cut/]) {
+test('the guard fails on a returned brief that lost signed lines', () => {
+  const doc = structuredClone(DOCS['website-brief']);
+  const { body } = doc;
+  body.pages = body.pages.filter((p) => p.name !== 'Stock');
+  body.pages.find((p) => p.name === 'About').sections.pop();
+  body.pages[0].purpose = 'We build booking and';
+  body.limits.tech = body.limits.tech.replace('DET Licence No. 7001234', '');
+  body.limits.outOfScope = [];
+  body.goals = body.goals.filter((g) => g.primary);
+  const said = guardFaults(made.order, 'website-brief', doc).join('\n');
+  for (const what of [/page "Stock"/, /Vision or named section of About/,
+    /footer line "DET/, /ban "No cure/, /not a second goal/,
+    /purpose of Home is cut/]) {
     assert.match(said, what);
   }
 });
 
-test('the guard passes the four rebuilt samples', () => {
-  if (!fs.existsSync(ORDER)) return;
-  const order = beforeProjects(
-    JSON.parse(fs.readFileSync(`${ORDER}/order.json`, 'utf8')));
-  for (const a of ['website-brief', 'measurement-plan',
-    'arabic-brand-sheet', 'website-copy']) {
-    const doc = JSON.parse(fs.readFileSync(
-      `lab/w-site-docs/samples/${a}.json`, 'utf8'));
-    doc.body = byLanguage(a, doc.body);
-    assert.deepEqual(guardFaults(order, a, doc), [], a);
+test('the guard passes the four documents as made', () => {
+  for (const [name, doc] of Object.entries(DOCS)) {
+    assert.deepEqual(guardFaults(made.order, name, doc), [], name);
   }
 });

@@ -6,14 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { factsOf } from './lib/site-facts.mjs';
 import { turnLines, turnScreens } from './lib/site-turns.mjs';
 import { conceptOf } from './lib/website-makers.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const order = () => JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8'));
+const made = await madeSiteOrder();
+const order = () => structuredClone(made.order);
 const asked = (task) => JSON.parse(task.slice(task.lastIndexOf('\n[') + 1));
 
 function ctxOf({ en = (l) => l, ar = (l) => l } = {}) {
@@ -36,19 +37,18 @@ conceptOf(order()));
 
 test('the screens are the concept\'s turns, in its order', () => {
   const got = turnScreens(conceptOf(order()), factsOf(order()).products);
-  assert.deepEqual(got.map((s) => s.screen), ['broker-home',
-    'company-fleet', 'company-medical', 'client-claims',
-    'marketing-content-calendar', 'marketing-concepts']);
-  assert.equal(got[5].product, 'MubinFlow - Marketing');
+  assert.deepEqual(got.map((s) => s.screen), ['stock-home', 'stock-list',
+    'bookings-day', 'bookings-form']);
+  assert.equal(got[3].product, 'Nakhla - Bookings');
 });
 
 test('each screen gets one line in both languages', async () => {
   const ctx = ctxOf();
   const got = await run(ctx);
   MarketingWebsiteCopyBody.shape.turns.parse(got);
-  assert.equal(got.length, 6);
+  assert.equal(got.length, 4);
   assert.match(got[0].line.ar, /[\u0600-\u06FF]/);
-  assert.match(ctx.tasks[0], /A month of posts/);
+  assert.match(ctx.tasks[0], /stock-home/);
 });
 
 test('a missing line, a figure or a promise is refused', async () => {

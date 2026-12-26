@@ -9,6 +9,7 @@ import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { copyDocFaults } from './lib/site-page-checks.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { factsOf } from './lib/site-facts.mjs';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'one-lang-'));
@@ -45,8 +46,7 @@ test('5bf: English-only asks nothing about the Arabic legal text',
   });
 
 test('5bf: the facts and the brief name the chosen language', async () => {
-  const order = { ...JSON.parse(fs.readFileSync(
-    'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['en'] };
+  const order = { ...(await madeSiteOrder()).order, languages: ['en'] };
   const facts = factsOf(order);
   assert.deepEqual(facts.languages, ['en']);
   const { document } = await websiteBrief(order, facts);

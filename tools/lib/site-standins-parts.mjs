@@ -8,7 +8,7 @@ const sent = (task) => JSON.parse(task.split('\n')[0]);
 
 /** What the Arabic must carry over from the English. */
 const kept = (en) => [...(/UAE/.test(en) ? ['الإمارات'] : []),
-  ...(en.match(/MubinFlow - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])];
+  ...(en.match(/[A-Z][A-Za-z]+ - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])];
 
 /** An answer of 45 words: varied in a rehearsal, so the page reads as
  * one page's own words. */
