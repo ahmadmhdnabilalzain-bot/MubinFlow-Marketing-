@@ -18,6 +18,7 @@ import {
 import { dossierOfOrder, orderProfileBlock } from './client-dossier.mjs';
 import { withoutGone } from './client-dossier-gone.mjs';
 import { lessonContext } from './lesson-context.mjs';
+import { mustRead } from './named-intake.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 const fileOf = (f) => {
@@ -65,7 +66,11 @@ export function patternLine(order) {
 
 /** The intake the order holds, as an object ({} when unreadable). */
 export function intakeOf(order) {
-  try { return JSON.parse(fileOf(order?.intake?.file ?? '')); } catch {
+  const file = order?.intake?.file;
+  try {
+    return JSON.parse(fs.readFileSync(path.resolve(file ?? ''), 'utf8'));
+  } catch (e) {
+    mustRead(order, e);
     return {};
   }
 }
