@@ -111,6 +111,9 @@
    "platform"
   ]
  },
+ "rivals": {
+  "file": "{dir}/docs/rivals.json"
+ },
  "screenAssets": [
   {
    "id": "stock-home",

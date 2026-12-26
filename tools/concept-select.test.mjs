@@ -10,11 +10,12 @@ import {
   shuffled, STEP_SELECT,
 } from './lib/concept-select.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
-import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { MODELS } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 import { usageContext } from './lib/usage.mjs';
 
 const setUp = async () => {
-  const o = ownOrder();
+  const o = madeOwnSite();
   const d = { ask: standInAsk(o), models: MODELS, job: 'J1' };
   const r = await draftCards(o, d);
   return { o, d, sheet: r.sheet, kept: gateCards(o, r.cards).kept };
@@ -27,7 +28,10 @@ test('the ranking task shows letters and fields: no writer, no lens',
     assert.match(task, /^\[A\]$/m);
     assert.doesNotMatch(task, /product-led|sector-led|brand-led|card-[psb]-/);
     for (const [k] of RUBRIC) assert.match(task, new RegExp(`"${k}"`));
-    assert.match(task, /MubinFlow - Insurance Brokers/, 'slots filled');
+    // the sheet names products by slot; the cards section has them filled
+    const cards = task.split('## The cards')[1].split('\nScore ')[0];
+    assert.match(cards, /Nakhla - Stock/, 'slots filled');
+    assert.doesNotMatch(cards, /\{product:/);
   });
 
 test('the shuffle is deterministic and keeps every card', () => {

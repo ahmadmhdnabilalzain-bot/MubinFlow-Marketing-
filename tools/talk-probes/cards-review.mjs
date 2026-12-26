@@ -4,7 +4,8 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { finish, runCards } from '../lib/cards-run.mjs';
-import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
+import { MODELS } from '../lib/cards-test-kit.mjs';
+import { madeOwnSite } from '../lib/made-order.mjs';
 import { rankSystem } from '../lib/concept-select.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
@@ -30,7 +31,7 @@ function marking(order, low) {
 }
 
 export default async function probe() {
-  const order = ownOrder();
+  const order = madeOwnSite();
   const run = (low) => runCards(order, { models: MODELS, job: 'J1',
     ask: counted(marking(order, low)) });
   const good = await run();

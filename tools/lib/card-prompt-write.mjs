@@ -41,13 +41,9 @@ const STRIKE = 'Strike every callout, dimension and note from any drawn '
   + 'prop (a plan, drawing, paper or model): it is fine lines only, and the '
   + 'prompt asks for nothing written on it.';
 
-const PRODUCT_SCREEN = /^projects-/;
 /** What one screen reference is for. */
-const screenJob = (id) => (PRODUCT_SCREEN.test(id)
-  ? `the real MubinFlow - Projects screen (${id}), cropped; it stands `
-    + 'where the card puts Projects, beside or in place of the drawing'
-  : `the crop of the real screen ${id}, shown as supplied, standing where `
-    + 'the card puts its product');
+const screenJob = (id) => `the crop of the real screen ${id}, shown as `
+  + 'supplied, standing where the card puts its product';
 
 /** What the picture must carry: the exact lettering and references. */
 export function briefOf(card, facts, screenIds) {

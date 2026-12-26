@@ -8,14 +8,15 @@ import path from 'node:path';
 import { draftCards } from './lib/concept-cards.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './lib/concept-sheet.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
-import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { MODELS } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 
 function bigOrder() {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-')),
     'rivals.json');
   fs.writeFileSync(file, JSON.stringify({ readOn: '2026-12-22',
     rivals: [{ name: 'longreader', line: 'word '.repeat(2000) }] }));
-  return { ...ownOrder(), rivals: { file } };
+  return { ...madeOwnSite(), rivals: { file } };
 }
 
 test('4yi: a sheet over 8 KB is warned about and still drafted',

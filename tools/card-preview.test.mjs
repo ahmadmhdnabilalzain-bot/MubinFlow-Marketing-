@@ -11,7 +11,8 @@ import { cardFacts, markNameOf, screenIdsOf, cardRefs } from
   './lib/card-preview.mjs';
 import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
   writeTask, writerModel } from './lib/card-prompt-write.mjs';
-import { ownOrder } from './lib/cards-test-kit.mjs';
+import {  } from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
@@ -27,7 +28,7 @@ const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
 
 const card = { id: 'c1', headline: 'One name. A system.',
   lead: 'Choose your system.',
-  firstScreen: 'Real company fleet and client home screens rise.',
+  firstScreen: 'Real stock list and bookings day screens rise.',
   look: '#F4F6F8 on #10151C headline. Inter with IBM Plex Sans Arabic.',
   motion: 'Still.' };
 const facts = { products: ['A - One', 'A - Two'], marks: ['Live'],
@@ -35,22 +36,24 @@ const facts = { products: ['A - One', 'A - Two'], marks: ['Live'],
   footer: ['DET Licence No. 1633275', '\u00a9 2026 Q'] };
 const good = [card.headline, card.lead, ...facts.products,
   ...facts.actions, ...facts.marks, ...facts.footer];
-const same = { logo: { differences: [] }, screens: ['client-home',
-  'company-fleet'].map((id) => ({ id, differences: [] })) };
+const same = { logo: { differences: [] }, screens: ['stock-list',
+  'bookings-day'].map((id) => ({ id, differences: [] })) };
 const faultsOf = (extra, lines = good) => readFaults({ faults: [], ...same,
   lines: [...lines, ...extra] }, card, facts);
 
-const ids = ['client-home', 'company-fleet'];
+const ids = ['stock-list', 'bookings-day'];
 const brief = briefOf(card, facts, ids);
 const answer = () => JSON.parse(standInWriter({ brief,
   prompting: 'write' }).text);
+/** The made order as an agency's own site: its screens are a family. */
+const ownSite = () => ({ ...madeOrder().order, ownSite: true });
 const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
   reviewCallId: 'r', followed: ['x'], guides: GUIDES.map((file) => ({ file })),
   promptSha: sha(prompt), ...more });
 
 test('the writer gets the guides whole, the card and the facts', () => {
-  assert.deepEqual(screenIdsOf(card, ownOrder()), ids);
+  assert.deepEqual(screenIdsOf(card, ownSite()), ids);
   const t = writeTask(card, brief, ['the lead']);
   // the guides travel in the cached system text, whole, once
   const sent = guidesText(GUIDES, {});
@@ -63,7 +66,12 @@ test('the writer gets the guides whole, the card and the facts', () => {
     assert.ok(t.includes(s), s);
   }
   assert.equal(writerModel(), 'claude-opus-5-6');
-  assert.equal(markNameOf(card), 'mubinflow-wordmark-paper.svg');
+  // of two kept marks, the one for the ground the headline sits on
+  const two = { brand: { kind: 'existing', logo: {
+    file: 'nakhla-ink.svg, nakhla-paper.svg' } } };
+  assert.equal(markNameOf(card, two), 'nakhla-paper.svg');
+  assert.equal(markNameOf({ look: '#10151C on #F4F6F8' }, two),
+    'nakhla-ink.svg');
 });
 
 test('code holds a written prompt to the facts and the guides', () => {
@@ -108,8 +116,8 @@ test('the reader holds the lettering to the card and records', () => {
 async function run(reads, more = {}) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'card-test-'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-files-'));
-  for (const f of ['client-home.png', 'company-fleet.png',
-    'mubinflow-wordmark-paper.svg']) {
+  for (const f of ['stock-list.png', 'bookings-day.png',
+    'nakhla-paper.svg']) {
     fs.writeFileSync(path.join(dir, f), PNG);
   }
   const sent = [];
@@ -149,14 +157,14 @@ async function run(reads, more = {}) {
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
     // our own order: its wordmark says so, so our screens are known
-    { out, order: { brand: { logo: {
-      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
+    { out, order: { brand: { kind: 'existing', logo: {
+      file: 'nakhla-paper.svg' } } }, opts, facts }, d);
   const file = path.join(out, `talks-${card.id}.json`);
   const talks = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   const again = () => previewCard({ ...card, planId: 'call-1' }, { out,
-    order: { brand: { logo: {
-      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
+    order: { brand: { kind: 'existing', logo: {
+      file: 'nakhla-paper.svg' } } }, opts, facts }, d);
   return { row, sent, asked, read, talks, again, out, ruledOn,
     dir: path.join(out, card.id) };
 }
@@ -166,10 +174,10 @@ test('references go with the call; one remake fixes it', async () => {
   assert.equal(r.row.outcome, 'passed');
   assert.equal(r.row.rounds, 2);
   assert.deepEqual(r.sent[0].refs.map((x) => x.label), ['wordmark',
-    'screen client-home', 'screen company-fleet']);
+    'screen bookings-day', 'screen stock-list']);
   assert.match(r.asked[2].task, /headline .* is missing/);
   assert.deepEqual(r.read[0].slice(1), ['logo.png',
-    'screen-client-home.png', 'screen-company-fleet.png']);
+    'screen-bookings-day.png', 'screen-stock-list.png']);
   for (const f of ['prompt.txt', 'preview.png', 'check.json',
     'prompt-record.json']) {
     assert.ok(fs.existsSync(path.join(r.dir, f)), f);
@@ -262,8 +270,7 @@ test('a writer\'s call id is filed on each of its cards', async () => {
   const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
     .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
       .map((f) => [f, f === 'suits' ? 'film' : MOVES]))) }) });
-  const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
-    'mubinflow-ae-site', 'order.json'), 'utf8'));
+  const order = ownSite();
   const cwd = process.cwd();
   process.chdir(ROOT);
   try {
@@ -275,40 +282,44 @@ test('a writer\'s call id is filed on each of its cards', async () => {
 });
 
 test('5bk: our own order sends no status mark and no "null"', () => {
-  const f = cardFacts(ownOrder());
+  const f = cardFacts(ownSite());
   assert.deepEqual(f.marks, []);
-  assert.doesNotMatch(writeTask(card, briefOf(card, f, ['client-home'])),
+  assert.doesNotMatch(writeTask(card, briefOf(card, f, ['stock-list'])),
     /Status marks|^"null"$|^"Live"$/m);
 });
 
 test('a card may name any screen the order has on file', () => {
-  const said = { firstScreen: 'Marketing approvals and broker renewals.' };
-  assert.deepEqual(screenIdsOf(said, ownOrder()).sort(),
-    ['broker-renewals', 'marketing-approvals']);
+  const said = { firstScreen: 'The bookings form beside the stock home.' };
+  assert.deepEqual(screenIdsOf(said, ownSite()).sort(),
+    ['bookings-form', 'stock-home']);
 });
 
-test('Projects has its own button to the contact form; no drawing is '
-  + 'lettered', () => {
-  const f = cardFacts(ownOrder());
-  assert.deepEqual(f.actions, ['Start Marketing', 'Book a demo',
+test('a further product has its own button to the contact form; no '
+  + 'drawing is lettered', () => {
+  const name = 'Actions: Nakhla - Stock Start opens the app (book a demo); '
+    + 'Bookings: book a walkthrough';
+  const f = cardFacts({ ...ownSite(), amendments: [{ changes: [{ kind:
+    'service', action: 'change', name }] }] });
+  assert.deepEqual(f.actions, ['Start Stock', 'Book a demo',
     'Book a walkthrough']);
-  const t = writeTask(card, briefOf(card, f, ['client-home']));
+  const t = writeTask(card, briefOf(card, f, ['stock-list']));
   assert.match(t, /"Book a walkthrough"/);
   assert.match(t, /Drawings are fine lines without text/);
 });
 
 test('our own site shows a real screen of every product', () => {
-  const order = ownOrder();
-  const opts = { 'screens-dir':
-    'docs/briefs/site-v3-client/screens/projects' };
-  const got = (first) => cardRefs({ ...card, firstScreen: first }, order,
-    opts).screens.map((s) => s.id);
-  assert.deepEqual(got('the real broker home beside a plan'),
-    ['broker-home', 'marketing-approvals', 'projects-project-home']);
-  assert.deepEqual(got('the real marketing dashboard and broker home'),
-    ['broker-home', 'marketing-dashboard', 'projects-project-home']);
-  assert.deepEqual(got('a phone with the real client claims screen'),
-    ['client-claims', 'marketing-approvals', 'projects-project-home']);
+  const order = ownSite();
+  const got = (first, o = order) => cardRefs({ ...card, firstScreen: first },
+    o, {}).screens.map((s) => s.id);
+  assert.deepEqual(got('the real stock list beside a plan'),
+    ['stock-list', 'bookings-day']);
+  assert.deepEqual(got('the real stock home and stock list'),
+    ['stock-home', 'stock-list', 'bookings-day']);
+  assert.deepEqual(got('a phone with the real bookings form screen'),
+    ['bookings-form', 'stock-home']);
+  // another's site is shown only what its card names
+  assert.deepEqual(got('the real stock list beside a plan',
+    { ...order, ownSite: false }), ['stock-list']);
 });
 
 test('no ruling lifts what code holds against a picture', async () => {

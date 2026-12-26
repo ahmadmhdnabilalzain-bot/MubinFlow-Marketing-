@@ -1,6 +1,6 @@
-// Shared set-up of the card path's tests: the stored own-site order and
-// a made-up order of another business (the path is never special to one
-// order), both read from files, never invented inline.
+// Shared set-up of the card path's tests: the models, temporary folders
+// and a second made-up order of another business (the path is never
+// special to one order).
 import './sector-bar-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,13 +22,6 @@ export function tempDir(prefix) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   temps.push(dir);
   return dir;
-}
-
-/** The stored own-site order, read from the repository root. */
-export function ownOrder() {
-  process.chdir(ROOT);
-  return JSON.parse(fs.readFileSync(path.join(ROOT,
-    'jobs/mubinflow-ae-site/order.json'), 'utf8'));
 }
 
 /** A made-up order of three live products and its own colours, patterns

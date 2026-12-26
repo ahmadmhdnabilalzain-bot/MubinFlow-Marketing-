@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { readFaults } from './lib/card-preview-read.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
-import { ownOrder } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 import { gateCards } from './lib/concept-cards.mjs';
 import { keptColourFaults } from './lib/gate-rules-card.mjs';
 import { liveOnlyFaults } from './lib/live-only.mjs';
@@ -18,7 +18,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rev-low-'));
 test('a rehearsal never overwrites a paid record', async () => {
   const out = path.join(tmp(), 'cards.json');
   fs.writeFileSync(out, '{"mode":"paid"}');
-  const order = ownOrder();
+  const order = madeOwnSite();
   const log = console.log;
   const said = [];
   console.log = (s) => said.push(s);
@@ -73,14 +73,14 @@ test('the lift\'s words must be inside the owner\'s quotation', () => {
 });
 
 test('a twin of two cards is named once, and stays', async () => {
-  const order = ownOrder();
+  const order = madeOwnSite();
   const got = await standInAsk(order)({ task: '## Your lens: product-led' });
   const base = JSON.parse(got.text).cards[0];
   const one = 'amber basalt cedar delta ember flint granite harbour';
   const two = 'indigo juniper kestrel linen marble nickel onyx pewter';
   const card = (id, words) => ({ ...base, id, idea: words,
     headline: words,
-    firstScreen: '{product:1} {product:2} {product:3}' });
+    firstScreen: '{product:1} {product:2}' });
   const { kept, again } = gateCards(order, [card('a', one),
     card('b', two), card('c', `${one} ${two}`)]);
   // the lead's ruling under 5br: a twin goes back, it is not refused

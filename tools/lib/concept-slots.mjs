@@ -21,7 +21,7 @@ export function actionLabels(order) {
     secondary: order.actions.secondary ?? order.actions.primary };
   const said = list(order?.amendments).map((a) => JSON.stringify(a))
     .join(' ');
-  const start = /MubinFlow - (\w[\w ]*?) Start opens/.exec(said);
+  const start = / - (\w[\w ]*?) Start opens/.exec(said);
   const demo = /\(book a demo\)/i.test(said) ? 'Book a demo' : null;
   const primary = start ? `Start ${start[1]}` : demo ?? 'Contact';
   // a further product with its own way in (5bi: Projects' walkthrough)

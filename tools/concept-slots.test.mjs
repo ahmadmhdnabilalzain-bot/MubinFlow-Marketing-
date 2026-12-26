@@ -8,38 +8,45 @@ import {
   actionLabels, fillCard, fillSlots, slotFaults, slotLines, slotTable,
 } from './lib/concept-slots.mjs';
 import { cardTypedFacts } from './lib/card-facts.mjs';
-import { otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { otherOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 
+const own = () => ({ ...madeOwnSite(), amendments: [{ changes: [{ kind:
+  'service', action: 'change', name:
+    'Actions: Nakhla - Stock Start opens the app (book a demo)' }] }] });
 const card = (o = {}) => ({ id: 'card-t-1', idea: 'Two screens, {product:1}'
   + ' and {product:2}', firstScreen: 'The real screen, {product:1}',
 headline: 'One system', lead: '{action:primary}', look: 'x', motion: 'y',
 sectorPattern: 'suite-first: z', ...o });
 
 test('the table holds the order\'s products, marks and actions', () => {
-  const t = slotTable(ownOrder());
+  const t = slotTable(own());
   assert.deepEqual(t.products.map((p) => p.name), [
-    'MubinFlow - Insurance Brokers', 'MubinFlow - Marketing',
-    'MubinFlow - Projects']); // 5bi
+    'Nakhla - Stock', 'Nakhla - Bookings']); // 5bi: in the brief's order
   // 5bk: our own site marks no product, so no status slot is offered
-  assert.deepEqual(t.products.map((p) => p.mark), [null, null, null]);
+  assert.deepEqual(t.products.map((p) => p.mark), [null, null]);
   assert.doesNotMatch(slotLines(t).join(), /status|Live/);
-  assert.equal(t.actions.primary, 'Start Marketing');
-  assert.ok(t.facts.includes('1633275'), 'the licence number is a fact');
-  assert.equal(slotLines(t).length, 6);
+  assert.equal(t.actions.primary, 'Start Stock');
+  assert.ok(t.facts.includes('7001234'), 'the licence number is a fact');
+  assert.equal(slotLines(t).length, 5);
 });
 
 test('a card of slots only stands', () => {
-  assert.deepEqual(slotFaults(card(), slotTable(ownOrder())), []);
+  assert.deepEqual(slotFaults(card(), slotTable(own())), []);
 });
 
 test('a typed product name, status, action, licence or year is refused',
   () => {
-    const t = slotTable(ownOrder());
+    const t = slotTable(own());
     const say = (patch) => slotFaults(card(patch), t).join(' | ');
-    assert.match(say({ headline: 'MubinFlow - Marketing, live' }),
-      /types "MubinFlow - Marketing"/);
-    assert.match(say({ lead: 'Insurance Brokers at work' }),
-      /types "Insurance Brokers"/);
+    assert.match(say({ headline: 'Nakhla - Bookings, live' }),
+      /types "Nakhla - Bookings"/);
+    // a short name of two words is the product; one word is ordinary
+    const long = { ...t, products: [{ name: 'Nakhla - Front Desk',
+      mark: null }] };
+    assert.match(slotFaults(card({ lead: 'Front Desk at work' }), long)
+      .join(), /types "Front Desk"/);
+    assert.doesNotMatch(say({ lead: 'Bookings at work' }), /types/);
     // 5bk: our order shows no mark, so "live" is an ordinary word there
     assert.doesNotMatch(say({ lead: 'It is Live today' }), /types "Live"/);
     const marked = { ...t, products: t.products.map((p) => ({ ...p,
@@ -47,24 +54,24 @@ test('a typed product name, status, action, licence or year is refused',
     assert.match(slotFaults(card({ lead: 'It is Live today' }), marked)
       .join(), /types "Live"/);
     assert.match(say({ lead: 'Book a demo' }), /types "Book a demo"/);
-    assert.match(say({ lead: 'DET Dubai Trader Licence No. 1633275' }),
+    assert.match(say({ lead: 'DET Dubai Trader Licence No. 7001234' }),
       /licence/);
-    assert.match(say({ lead: 'Licence 1633275' }), /types "1633275"/);
+    assert.match(say({ lead: 'Licence 7001234' }), /types "7001234"/);
     assert.match(say({ motion: 'since 2026' }), /a year/);
-    assert.match(say({ motion: 'see mubinflow.ae' }), /web address/);
+    assert.match(say({ motion: 'see nakhla.ae' }), /web address/);
   });
 
 test('a slot the order has no value for is refused', () => {
-  const t = slotTable(ownOrder());
+  const t = slotTable(own());
   assert.match(slotFaults(card({ lead: '{product:4}' }), t).join(),
     /\{product:4\}.*no value/);
 });
 
 test('slots fill from the records, never from a model', () => {
-  const t = slotTable(ownOrder());
+  const t = slotTable(own());
   const f = fillCard(card(), t);
-  assert.match(f.idea, /MubinFlow - Insurance Brokers and MubinFlow - M/);
-  assert.equal(fillSlots('{brand}', t).text, 'MubinFlow');
+  assert.match(f.idea, /Nakhla - Stock and Nakhla - Bookings/);
+  assert.equal(fillSlots('{brand}', t).text, 'Nakhla');
   assert.deepEqual(fillSlots('{status:2}', t).missing, ['{status:2}']);
   assert.deepEqual(fillSlots('{product:9}', t).missing, ['{product:9}']);
 });

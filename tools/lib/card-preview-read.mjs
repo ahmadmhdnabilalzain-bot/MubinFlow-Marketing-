@@ -22,7 +22,7 @@ export const readerTask = (facts, ids = []) => 'The first file is the '
   + 'exactly as drawn (keep misspellings), a sentence that wraps as one '
   + 'line. "faults": garbled or half-formed lettering, a misspelling, '
   + 'another company\'s logo. "logo": compare the drawn '
-  + `${facts.brand ?? 'MubinFlow'} wordmark with the logo file and name `
+  + `${facts.brand ?? 'client'} wordmark with the logo file and name `
   + 'every difference: shape, colour, spacing, shading, shadow, glow, '
   + 'bevel or an added mark. "screens": one entry for each screen file; '
   + 'compare the screen drawn in the picture with that file and name '
