@@ -252,8 +252,6 @@ describe("hand-over: no end without the receiver's word", () => {
       { consult: id, answer: "Warm, final.", stands: true })).ok)
       .toBe(true);
     const asker = await moveOf(r, id, "copywriter");
-    expect((await close(asker.host, id, false, "Still no.")).ok)
-      .toBe(false);
     expect((await close(asker.host, id, true)).ok).toBe(true);
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
     const maker = await moveOf(r, id, MAKER);
@@ -546,7 +544,7 @@ describe("a doubt beside a sister task of the same agent", () => {
       { consult: id, answer: "The order's budget stands.",
         stands: true });
     expect((await move(r, id, "copywriter", "talk_close",
-      { talk: id, settled: false, words: "No." })).ok).toBe(false);
+      { talk: id, settled: false, words: "No." })).ok).toBe(true);
     expect((await finish(b, plain)).ok).toBe(false);
     expect(await taskState(r, b.task.id)).toBe("blocked");
   });

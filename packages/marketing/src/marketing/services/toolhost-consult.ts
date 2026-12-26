@@ -351,13 +351,12 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
-    // where the work does not stand, a no is a question back to the
-    // manager who ruled
+    // a no to a ruling is filed and goes back to the manager who ruled
     const rule: Rule = (t) => marketingTalkFiled(t)
       ? marketingTalkRead(t, run.agent, i.settled, i.words, now)
       : i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkRuled(t) && t.stands === false
+      : marketingTalkRuled(t)
         ? marketingTalkRefused(t, run.agent, i.words, now)
         : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
