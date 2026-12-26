@@ -240,7 +240,7 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
-  const LATER_ACT = async () => later('not acted on here');
+  const LATER_ACT = async () => later();
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;

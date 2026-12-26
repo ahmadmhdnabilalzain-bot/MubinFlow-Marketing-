@@ -290,22 +290,30 @@ export async function carryOut(r, t, spec, at, file) {
       if (now !== t) await file(t);
       return LATER;
     }
-    if (isOutcome(said) && !said.made) {
+    if (isOutcome(said) && !said.made && said.outcome !== 'same-work') {
       return BY_OUTCOME[said.outcome]({ r, t, now, at, said, file });
     }
-    if (said?.outcome !== undefined && !said.made) {
+    if (said?.outcome !== undefined && !said.made
+      && said.outcome !== 'same-work') {
       throw new Error(`talk ${spec.id}: ${t.to} answered the unknown `
         + `outcome "${said.outcome}"`);
     }
     // `made`: the work is there, and the one who asked has not taken it
-    if (said?.nothing || said?.made) {
+    const same = said?.outcome === 'same-work';
+    if (said?.nothing || said?.made || same) {
       // the asker said nothing: the made work waits for the clock
       if (said.made && muteKept(now, t.turns.length, said.made, at())) {
         return { ok: true, held: true, talk: now };
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now), said.lost);
+      // the same work from an act that counts no tries is one all the same
+      const tried = same && !said.made && !act.counted && now === t
+        ? noted(t, TRIED, at()) : now;
+      const got = unmet(tried, said.why, at(), !sent || spent(tried),
+        said.lost);
+      // only a reason that is said aloud stops the run
+      return same && !said.loud ? { ...got, stop: undefined } : got;
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };

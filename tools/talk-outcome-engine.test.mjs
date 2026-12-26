@@ -141,9 +141,8 @@ test('the one who asked is silent on the new work: asked without end, and '
       assert.equal(talks[0].acted, undefined, 'unread is never passed');
       // a door that names no time, and seats no asker, loses no row
       const bare = { approvals: [] };
-      await assert.rejects(unfinished({ talks: structuredClone(talks),
-        order: 'INT-1', matter: 'job-1', on: bare, of: () => true }),
-      { name: 'TalkHeld' });
+      await unfinished({ talks: structuredClone(talks), order: 'INT-1',
+        matter: 'job-1', on: bare, of: () => true });
       assert.equal(bare.approvals.length, 1, 'the row stays');
     }
   }

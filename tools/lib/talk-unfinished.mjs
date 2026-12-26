@@ -21,6 +21,7 @@ import { askUntil } from './talk-ask.mjs';
 import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
+import { owedCheck } from './talk-asker.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
@@ -159,6 +160,13 @@ export async function unfinished(o) {
     const why = taken.has(t.id) ? stays(t)
       : (held(t) || failing(t) ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
+      // work nobody has read keeps its row, also once the clock woke it:
+      // the run goes on to ask, and a run that never comes is not silent
+      if (owedCheck(t)) {
+        note(rows, { ...o, at }, key(t.id), waitsFor(t),
+          `${o.matter} is held: the new work is not read yet`, 0);
+        continue;
+      }
       if (rows.has(key(t.id))) rows.drop(key(t.id));
       continue;
     }

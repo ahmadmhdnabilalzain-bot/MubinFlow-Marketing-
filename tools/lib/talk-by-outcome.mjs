@@ -52,13 +52,6 @@ export const BY_OUTCOME = {
     if (now !== t || due) await file(kept);
     return LATER;
   },
-  // the same work back is an answer: one of the two tries, then asked once
-  // more, and nothing is thrown at the caller
-  'same-work': ({ t, now, at, said }) => {
-    const got = unmet(now === t ? noted(t, TRIED, at()) : now, said.why,
-      at(), true, said.lost);
-    return said.loud ? got : { ...got, stop: undefined };
-  },
   'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
   'nobody-to-act': ({ t, now, at, said }) => heldOn(t, now, at,
     `Nobody can act on it: ${said.who} is missing.`,
