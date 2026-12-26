@@ -3,7 +3,8 @@
 // the Account Manager while it is held, closed once it is not.
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
-  marketingAboutDocument, marketingAboutNote, marketingTalkShut,
+  marketingAboutDelivery, marketingAboutDocument, marketingAboutNote,
+  MARKETING_LIVE_CHAT, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import { talkHoldRow } from "./talk-holds";
@@ -54,9 +55,11 @@ async function deliveries(ports: ServicePorts, client: string):
   const have = new Set(l.records.map((r) => r.record.id));
   for (const { record: m } of l.records) {
     if (m.direction !== "out" || m.state !== "queued"
-      || m.reason !== "delivery" || have.has(`${m.id}/sent`)) continue;
+      || MARKETING_LIVE_CHAT.includes(m.reason)
+      || have.has(`${m.id}/sent`)) continue;
     const why = await marketingTalkShut(ports.store, client,
-      { jobs: [m.jobNumber] });
+      marketingAboutDelivery(m.jobNumber ? { jobs: [m.jobNumber] }
+        : "order-unknown"));
     if (why) held.set(m.id, why);
   }
   return held;
@@ -68,7 +71,7 @@ async function notes(ports: ServicePorts, records: ServiceRecords,
   const all = await records.list<{ client: string; key: string;
     kind?: string }>("client-message", `${client}/`);
   for (const { key, value: m } of all) {
-    const about = marketingAboutNote(m);
+    const about = await marketingAboutNote(ports.store, client, m);
     if (!about || await records.get("client-message-handed", key)
       || await records.get("client-message-sent", key)) continue;
     const why = await marketingTalkShut(ports.store, client, about);
@@ -85,8 +88,8 @@ async function charges(ports: ServicePorts, client: string):
   if (!l.ok) return held;
   for (const { record: h } of l.records) {
     const why = await marketingTalkShut(ports.store, client, {
-      periods: [h.period],
-      artifacts: h.plan?.documents.map((d) => d.artifact) });
+      order: { periods: [h.period] }, piece: null,
+      governedBy: h.plan?.documents.map((d) => d.artifact) });
     if (why) held.set(h.id, why);
   }
   return held;

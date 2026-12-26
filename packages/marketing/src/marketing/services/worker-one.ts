@@ -7,8 +7,7 @@ import {
 import { marketingLevelStops } from "@payroll/engine/marketing";
 import type { MarketingWorkerCapability } from "../ports";
 import {
-  MARKETING_TALK_OPEN, marketingAboutAction, marketingAboutPost,
-  marketingTalkShut,
+  MARKETING_TALK_OPEN, marketingAboutOperation, marketingTalkShut,
 } from "./talk-door";
 import { marketingWorkerCarry } from "./worker-carry";
 import { marketingWorkerClaim } from "./worker-claim";
@@ -122,10 +121,8 @@ export async function carryOne(r: MarketingWorkerRun, l: Lease,
   if (again.end) return again.end;
   const p = again.payload;
   // put back, not held for a person: it goes by itself once confirmed
-  if (await marketingTalkShut(r.c.deps.store, a.client, p.op === "publish"
-    || p.op === "boost" ? await marketingAboutPost(r.c.deps.store,
-    a.client, p.post) : await marketingAboutAction(r.c.deps.store, a,
-    p.op === "createCampaign" ? p.spec : undefined))) {
+  const about = await marketingAboutOperation(r.c.deps.store, a, p);
+  if (about && await marketingTalkShut(r.c.deps.store, a.client, about)) {
     return stop(r, l, MARKETING_TALK_OPEN);
   }
   const claim = await marketingWorkerClaim(r.c.deps, f, r.c.now, l,

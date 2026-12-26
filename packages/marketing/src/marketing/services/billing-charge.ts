@@ -132,8 +132,8 @@ export async function marketingTake(e: Env, t: MarketingTake):
   Promise<Taken> {
   // before any claim: nothing is charged while a talk about it is open
   const shut = await marketingTalkShut(e.ports.store, t.client,
-    { periods: [await periodOf(e, t)],
-      artifacts: (t.part as { approval?: { documents?: { artifact:
+    { order: { periods: [await periodOf(e, t)] }, piece: null,
+      governedBy: (t.part as { approval?: { documents?: { artifact:
         string }[] } }).approval?.documents?.map((d) => d.artifact) });
   if (shut) return marketingBillingRefuse("talk-open", shut);
   const c = await claim(e, t);

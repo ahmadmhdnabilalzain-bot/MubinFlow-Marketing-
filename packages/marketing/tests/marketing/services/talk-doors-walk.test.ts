@@ -47,7 +47,7 @@ async function goes(about: object, note: { key: string; kind: string }) {
     question: "Is it right?" }, "2026-12-01T00:00:00Z"), ...about };
   const made = await store.create("cafe", "consult", t as never);
   expect(made.ok, JSON.stringify(made)).toBe(true);
-  const of = marketingAboutNote(note);
+  const of = await marketingAboutNote(store, "cafe", note);
   return of === null
     || await marketingTalkShut(store, "cafe", of) === null;
 }
@@ -69,11 +69,13 @@ describe("the messages a talk holds, and those it does not", () => {
   it("(c) a delay notice about the very matter goes at once",
     async () => expect(await goes({ order: "o1" },
       { key: "delay/J1/s1", kind: "delay" })).toBe(true));
-  it("(d) another document, another order or naming none: it goes",
-    async () => {
-      expect(await goes(other, piece)).toBe(true);
-      expect(await goes({ order: "o2" }, ready)).toBe(true);
-      expect(await goes({}, piece)).toBe(true);
-      expect(await goes({}, ready)).toBe(true);
-    });
+  it("(d) another order's talk: it goes", async () => {
+    expect(await goes({ order: "o2" }, ready)).toBe(true);
+    expect(await goes({ order: "o2", ...other }, ready)).toBe(true);
+  });
+  it("(e) a talk that names no order holds every delivery", async () => {
+    expect(await goes(other, piece)).toBe(false);
+    expect(await goes({}, piece)).toBe(false);
+    expect(await goes({}, ready)).toBe(false);
+  });
 });

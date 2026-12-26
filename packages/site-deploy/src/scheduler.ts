@@ -138,7 +138,7 @@ async function handWorkerNotes(d: SchedulerDeps, client: string,
     if (m.client !== client
       || await d.records.get("client-message-handed", key)
       || await d.records.get("client-message-sent", key)) continue;
-    const about = marketingAboutNote(m);
+    const about = await marketingAboutNote(d.env.store, client, m);
     if (to === null || (about
       && await marketingTalkShut(d.env.store, client, about))) {
       c.held.push(key);

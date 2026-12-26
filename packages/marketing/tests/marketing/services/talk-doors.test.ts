@@ -37,17 +37,20 @@ const doc = async (r: any, artifact: string) => (await
   r.host.ports.store.list(r.client, "document",
     (d: any) => d.envelope.artifact === artifact)).records[0].record;
 
+const of = (order: string) =>
+  ({ order: { orders: [order] }, piece: null });
+
 describe("what a talk holds", () => {
   it("is its own piece or order, never another order's", async () => {
     const r = await rig();
     const s = r.host.ports.store;
     await talk(s, r.client, { order: "order-1" });
-    expect(await marketingTalkShut(s, r.client, { orders: ["order-1"] }))
+    expect(await marketingTalkShut(s, r.client, of("order-1")))
       .toContain("talk-door");
-    expect(await marketingTalkShut(s, r.client, { orders: ["order-2"] }))
+    expect(await marketingTalkShut(s, r.client, of("order-2")))
       .toBeNull();
     await confirm(s, r.client);
-    expect(await marketingTalkShut(s, r.client, { orders: ["order-1"] }))
+    expect(await marketingTalkShut(s, r.client, of("order-1")))
       .toBeNull();
   });
   it("still holds after a confirmed ruling that says no", async () => {
@@ -56,7 +59,7 @@ describe("what a talk holds", () => {
     await talk(s, r.client, { order: "order-1" });
     await confirm(s, r.client, { stands: false,
       stopped: AT });
-    expect(await marketingTalkShut(s, r.client, { orders: ["order-1"] }))
+    expect(await marketingTalkShut(s, r.client, of("order-1")))
       .not.toBeNull();
   });
 });

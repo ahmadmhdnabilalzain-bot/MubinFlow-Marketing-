@@ -11,7 +11,10 @@ import { marketingOk, type MarketingAnswer } from "../ports/common";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
 import { marketingSupportHash } from "./support-words";
-import { marketingTalkShut } from "./talk-door";
+import {
+  MARKETING_LIVE_CHAT, MARKETING_ORDER_UNKNOWN, marketingAboutDelivery,
+  marketingTalkShut,
+} from "./talk-door";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
@@ -91,8 +94,9 @@ export async function marketingSendQueued(env: MarketingJobEnv,
       || have.has(`${m.id}/sent`)) continue;
     const addr = m.to ?? to;
     if (addr === null || !await asPassed(env, m)
-      || (m.reason === "delivery" && await marketingTalkShut(env.store,
-        client, { jobs: [m.jobNumber] }))) {
+      || (!MARKETING_LIVE_CHAT.includes(m.reason) && await marketingTalkShut(
+        env.store, client, marketingAboutDelivery(m.jobNumber
+          ? { jobs: [m.jobNumber] } : MARKETING_ORDER_UNKNOWN)))) {
       out.held.push(m.id);
       continue;
     }

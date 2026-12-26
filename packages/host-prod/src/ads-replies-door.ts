@@ -128,7 +128,7 @@ export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
         // not read while a talk is open: the window stays, so each
         // message is answered once the talk is confirmed
         const shut = await marketingTalkShut(h.ports.store, client,
-          { orders: [order] });
+          { order: { orders: [order] }, piece: null });
         await talkHoldRow(rec, client, `replies/${order}`, shut, at);
         if (shut) continue;
         const r = await runReplies(ports.replies, rec, client, order, on,

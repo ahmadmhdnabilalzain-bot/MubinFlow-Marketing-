@@ -6,7 +6,9 @@
 import { marketingClientLine } from "@payroll/contract";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
-import { marketingTalkShut } from "@payroll/marketing/marketing";
+import {
+  marketingAboutDelivery, marketingAboutNote, marketingTalkShut,
+} from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import type { ServiceRecords } from "./records";
 import { talkHoldRow } from "./talk-holds";
@@ -25,7 +27,9 @@ export async function mailPiece(ports: ServicePorts,
   const e = { host: { ports }, records };
   // held by a talk about the piece: asked again at the next tick
   const shut = await marketingTalkShut(ports.store, client,
-    { artifacts: [s.artifact] });
+    await marketingAboutNote(ports.store, client, { key:
+      `piece/${s.artifact}/${s.version}/${s.key ?? "-"}` })
+      ?? marketingAboutDelivery("order-unknown"));
   await talkHoldRow(records, client,
     `mail/${s.artifact}/${s.version}/${s.key ?? "-"}`, shut, now);
   if (shut) return;
