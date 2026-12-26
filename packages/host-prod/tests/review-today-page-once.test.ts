@@ -50,7 +50,7 @@ async function paid(page: () => Promise<unknown>) {
     list: async () => ({ ok: true, records: [{ record:
       { order: "o1" } }] }),
     get: async (_c: string, kind: string) => ({ ok: true, record:
-      kind === "signup-order" ? { service: "logo-identity" }
+      kind === "signup-order" ? { service: "logo-identity", state: "paid" }
         : { floor: answers } }) } } };
   let asked = 0;
   const step = readBackStep(h as never, { page: async () => {

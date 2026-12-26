@@ -57,7 +57,7 @@ describe("the read-back step", () => {
         list: async () => ({ ok: true,
           records: [{ record: { order: "o1" } }] }),
         get: async () => ({ ok: true,
-          record: { service: "logo-identity" } }) } } };
+          record: { service: "logo-identity", state: "paid" } }) } } };
     const step = readBackStep(h as never, { page: async (p) => {
       asked.push(p.client);
       if (p.client === "a") throw new Error("seat down");
