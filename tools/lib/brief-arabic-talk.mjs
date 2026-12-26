@@ -10,6 +10,7 @@ import { answered, before, NOT_LIFTED, ourFault, refuse, ruledWork }
   from './brief-arabic-make.mjs';
 import { printOf, refusedPrint } from './brief-arabic-print.mjs';
 import { fileHeld } from './held-file.mjs';
+import { orderText } from './ruled-order.mjs';
 import { changeRows } from './held-rows.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
@@ -204,9 +205,9 @@ async function oneMore(run, t, next, settled) {
 function noteOf(talks, run) {
   const hard = talks.filter((x) => x.turns.some((y) => y.hard));
   if (!hard.length) return {};
-  const ruling = hard.at(-1).turns.findLast((x) => x.kind === 'ruling').text;
   return { hold: hard.length > 1, note: `The ruling, which you follow: ${
-    ruling}. ${NOT_LIFTED}\nThe refused text: ${JSON.stringify(run.ar)}` };
+    orderText(hard.at(-1))}\n${NOT_LIFTED}\nThe refused text: ${
+    JSON.stringify(run.ar)}` };
 }
 
 /** `ar`, drafted where empty and mended in place until the writer

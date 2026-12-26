@@ -25,9 +25,10 @@ async function world(t) {
   fs.writeFileSync(order, '{"jobNumber":"J1"}');
   fs.writeFileSync(task, 'Judge it.');
   const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', piece: 'p1',
+    media: [media] };
   const argv = ['tools/media-review.mjs', ...['role', 'maker', 'job', 'step',
-    'order', 'out'].flatMap((k) => [`--${k}`, a[k]]), '--task', task,
+    'order', 'out', 'piece'].flatMap((k) => [`--${k}`, a[k]]), '--task', task,
   '--media', media];
   const say = async (_agent, c) => {
     if (c.task.startsWith('Rule on')) return ruled('Show the shop.', false);

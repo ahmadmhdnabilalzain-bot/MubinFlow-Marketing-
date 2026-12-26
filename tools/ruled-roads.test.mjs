@@ -15,7 +15,8 @@ const OWN = /find(Last)?\(\(x\)\s*=>\s*x\.kind === 'ruling'\)\??\.text/;
 const ONE = /\b(orderText|orderOf|withRefused)\(/;
 
 /** Roads whose words go to a maker: each through the one function. */
-const MAKERS = ['build-talk', 'concept-talk', 'gap-handover',
+const MAKERS = ['brief-arabic-talk', 'build-talk', 'concept-talk',
+  'gap-handover',
   'interaction-trial', 'media-talk', 'opening-receipt', 'people-talk',
   'site-ruled',
   'social-ideas-first', 'study-talk', 'talk-ruling', 'talk-shelf',
@@ -43,6 +44,8 @@ const NO_MAKER = {
   'talk-held': 'whether the talk is held',
   'ledger-digest': 'a ledger entry, no talk',
   'made-talk': 'asks whether a ruling is there',
+  'media-rows': 'the row a person reads',
+  'media-take': 'counts rulings, to date a take',
   'picture-talk': 'the ruled review a person reads',
   'ruled-order': 'the one function',
   'screen-choice': 'asks whether a ruling is there',

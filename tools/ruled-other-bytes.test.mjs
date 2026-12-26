@@ -22,7 +22,8 @@ async function world(t) {
   const order = path.join(dir, 'order.json');
   fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', piece: 'p1',
+    media: [media] };
   const looked = [];
   const say = async (_agent, { task }) => {
     if (task.startsWith('Rule on')) return ruled('Show the shop.', false);
