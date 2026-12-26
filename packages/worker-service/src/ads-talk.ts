@@ -4,6 +4,7 @@
 // and only its pass confirms. Three rewrites not passed go up to the
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
+import { marketingSpoken } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingSaid, marketingSeenText,
@@ -223,7 +224,10 @@ export async function talkedAds(o: AdsTalkRun,
           state.asking = t ? { ...rest, [id]: t } : rest;
           await save();
         } }, () => readCreative(o.read, c),
-      (x) => !open(x).length || openWords(x) !== "");
+      // every point is read, and in words: a wordless clear is no pass
+      (x) => !open(x).length ? x.readings.every((y) =>
+        y.verdict !== "failed" && marketingSpoken(y.why))
+        : openWords(x) !== "");
       if (!open(first).length) continue;
       const talk = marketingTalkOpen({ id, client: o.client,
         channel: "ad-reading", opener: READER, to: WRITER,

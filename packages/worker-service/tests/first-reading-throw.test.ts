@@ -59,3 +59,39 @@ describe("the first reading of an ad that throws", () => {
     expect(await rows()).toBe(0);
   });
 });
+
+describe("a wordless or an older reading", () => {
+  const shown = async (read: PanelRead, at = START) => {
+    const r = rig();
+    const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
+      async () => [{ id: "cr-meta", platform: "meta",
+        text: { en: "Fresh bread.", ar: "" } }], read,
+      async () => undefined, () => at), () => at);
+    return { r, show: () => preview.show(C, ORDER, PLAN)
+      .then(() => "shown", () => "held") };
+  };
+  it("a clear with no words passes nothing", async () => {
+    const x = await shown(async () =>
+      ({ verdict: "clear", why: "", costMicros: 1 }));
+    expect(await x.show()).toBe("held");
+  });
+  it("is read again once the reader's instructions change", async () => {
+    let asked = 0;
+    const read: PanelRead = Object.assign(async () => {
+      asked += 1;
+      return { verdict: "clear" as const, why: "plain", costMicros: 1 };
+    }, { print: "rules-1" });
+    const make = preflightMaker(rig().e as never,
+      async () => [{ id: "cr-meta", platform: "meta",
+        text: { en: "Fresh bread.", ar: "" } }], read,
+      async () => undefined, () => START);
+    const show = () => make(C, ORDER, PLAN);
+    await show();
+    const first = asked;
+    await show();
+    expect(asked).toBe(first);
+    read.print = "rules-2";
+    await show();
+    expect(asked).toBe(first * 2);
+  });
+});
