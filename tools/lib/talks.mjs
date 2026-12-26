@@ -29,7 +29,7 @@ import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { readAs, writeRead } from './file-lock.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -87,9 +87,10 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
-  if (!fs.existsSync(file)) return empty;
+  if (!fs.existsSync(file)) return readAs(empty, '');
   try {
-    return homed(JSON.parse(fs.readFileSync(file, 'utf8')), file);
+    const filedBytes = fs.readFileSync(file, 'utf8');
+    return readAs(homed(JSON.parse(filedBytes), file), filedBytes);
   } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
@@ -99,7 +100,7 @@ export function readKept(file, empty) {
 /** Files `value` whole: a reader meets the old file or the new one. */
 export function keepJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+  writeRead(file, value, `${JSON.stringify(value, null, 1)}\n`);
   homed(value, file);
 }
 

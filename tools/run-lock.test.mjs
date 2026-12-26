@@ -20,11 +20,11 @@ test('a live run keeps its lock; one that died is taken over', () => {
   const dead = spawnSync(process.execPath, ['-e', '']).pid;
   put(file, `${dead}`);
   assert.equal(lockRun(file), true);
-  assert.equal(fs.readFileSync(file, 'utf8'), `${process.pid}`);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).pid, process.pid);
 });
 
-test('a lock that names nobody is kept', () => {
+test('a lock that names nobody living is freed at once', () => {
   const file = at();
   put(file, 'held');
-  assert.equal(lockRun(file), false);
+  assert.equal(lockRun(file), true);
 });

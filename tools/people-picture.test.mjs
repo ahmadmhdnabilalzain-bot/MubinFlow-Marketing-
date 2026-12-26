@@ -120,9 +120,10 @@ test('a scene of a person with nobody accepted on file is refused',
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
     const sizes = [];
     const door = testDoor(dir, sizes);
-    await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5' }),
-      /no cast id was given/);
+    await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5',
+      piece: 'p1 cover' }), /no cast id was given/);
     await assert.rejects(door.edit({ prompt: 'a desk', ratio: '4:5',
+        piece: 'p1 cover',
       refs: [], character: 'char-none' }), /no accepted person on file/);
     assert.deepEqual(sizes, [], 'nothing was rendered');
     await assert.rejects(testDoor(dir, sizes, false).person(who),
@@ -163,6 +164,7 @@ test('under age is refused in words or numbers, before any call',
     await assert.rejects(door.person({ ...who, age: 17 }), /refused/);
     await assert.rejects(door.person(who, 'a teenager'), /adults only/);
     await assert.rejects(door.make({ prompt: 'a child', ratio: '4:5',
+        piece: 'p1 cover',
       character: 'x' }), /adults only/);
     assert.deepEqual(sizes, []);
   });
@@ -175,6 +177,7 @@ test('cast, views, file, scene: one 2K make each, kept',
     const door = testDoor(dir, sizes);
     const person = await door.person(who, 'a woman at a desk');
     const make = () => door.make({ prompt: 'a desk', ratio: '4:5',
+        piece: 'p1 cover',
       character: person.id });
     assert.equal(person.bible.who, 'woman');
     assert.deepEqual(person.refs.map((r) => r.label), ['person-face',
@@ -248,7 +251,8 @@ test('an order without a cap gets none from the people door', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
   const door = testDoor(dir, []);
   const { id } = await door.person(who);
-  await door.make({ prompt: 'a desk', ratio: '4:5', character: id });
+  await door.make({ prompt: 'a desk', ratio: '4:5',
+      piece: 'p1 cover', character: id });
   assert.equal(fs.existsSync(path.join(dir, CAP_FILE)), false);
   fs.rmSync(dir, { recursive: true });
 });

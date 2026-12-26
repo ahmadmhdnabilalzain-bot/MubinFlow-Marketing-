@@ -80,7 +80,7 @@ function mainOf(w, base, doors) {
  * paid for; `doors` are `doorsOf` it. A slide with nobody goes the place
  * way, and one refused for age goes round (adult-shot.mjs). */
 export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
-  pin, doors = doorsOf({}) }) {
+  pin, piece, doors = doorsOf({}) }) {
   const asked = (w.design?.slides ?? []).map((s, i) => [i, s.picture])
     .filter(([, scene]) => scene?.trim());
   if (!asked.length) return {};
@@ -95,6 +95,7 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
         `${w.picture} ${p.prompt}${more && ' monitors'}${
           n ? ` take ${n}` : ''}`,
         () => edit({ prompt: `${p.prompt}${more}`, ratio, scene: words,
+          piece: `${piece} slide-${i + 2}`,
           character: p.character, people: !!p.character,
           blankScreens: !!more, refs: [{ label: 'cover', bytes: cover }] }));
       // a slide whose monitors are planned has their screens pinned

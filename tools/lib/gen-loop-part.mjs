@@ -29,9 +29,12 @@ export function rowsFor(ctx) {
     ...(dir ? { dir } : { on: ctx.record }) };
 }
 
-/** What the job is made from: its task, and its reference files' bytes. */
-const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
-  job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
+/** What the job is made from: its task, its reference files' bytes, and
+ * `of`, what a maker makes it from that neither says (size, references). */
+const madeFrom = (job) => tag(job.files?.length || job.of
+  ? JSON.stringify([job.task, (job.files ?? [])
+    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
+  : job.task);
 
 /** The finished part, where it was made of the same `of` (the input the
  * file's name does not carry): { record, content, extra }, else null. */
