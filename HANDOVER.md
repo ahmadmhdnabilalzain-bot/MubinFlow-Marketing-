@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T21:04Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T21:29Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 21:04Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop 72c4e10f YES = door, lock, sweep, its table mends,
-  web build. In its gate, one push: talks-d 7dd40ace, sweep 25ab2fef,
-  failed-reads 193f0cca (all YES). Next told-walk 8726be94 (YES).
-- Reds on core: talk-released-twice, told-walk x2 (told-walk); talk-ruled
-  x4 (work-returned, contact); talk-ruling-redo (talks-d); picture-spend
-  taste (may-lift); talk-late-yes, talk-comes-back (contact, previews).
+Rows, 21:29Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
+- core: closed-loop 294b621e YES (builds, sweep, failed-reads in). In its
+  gate: told-walk b400e5a5 + talks-d 40173dd0 (YES).
+- Reds on core: talk-released-twice, told-walk x2, talk-guard x2
+  (told-walk); talk-ruled x4 (work-returned, contact); ruling-arrives
+  (contact); picture-spend taste (may-lift); talk-late-yes, comes-back
+  (chat, contact, work-returned, talks-d); contact-ruling (failed-reads).
 - Order: told-walk, outcomes, strict, work-returned (with talks-copy,
   step1), may-lift-b, contact, paid-collected, no-paid-repeat, previews,
-  client-yes-b, app join.
-- App line: app-core-join 46c17376 YES (/sign-in 200); on it come ads
-  8b311a69, failed-reads-app, chat, names, talks-k, wish.
-- YES: outcomes ea3d7e16; no-paid-repeat 4a1a11ae; talks-copy ff40d096;
-  step1 dc72c933 (closed); work-returned 1c31a1e1; previews 62ce70f8;
-  client-yes-b c54fb05b (seven reds of its own being mended).
-- readers: tools previews 758f0e90; app talks-k 5cfaca30, chat bfdce847;
-  app 2 ads 8b311a69 and the suites on 46c17376.
-- mending: strict 7ebf731e (three), names 9ef996a3 (four), contact
-  c64bc4e7, work-returned (same bytes judged once; the ruling's words to
-  the maker; old talks), told-walk (four channels off the road list),
-  failed-reads-app 3cf51534 (onto 46c17376), paid-collected a4bc18e0,
-  may-lift-b c6d2cbfb (tests), outcomes' join, one-lock-join.
-- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers, 1d7890cc, and in
-  step 2 failed-reads 0b17e16a and faba1bda. Nine test files unsaved in
-  q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Closed: door, may-lift's first half, website talks, step1. About 30
+  client-yes-b, app join. Each author takes 294b into his own branch.
+- App line: app-core-join 46c17376 (app side YES; 24 tools reds of the
+  join being mended); then failed-reads-app 47ed28e7 YES, talks-k
+  5cfaca30 YES (merge f42438b0 unread), ads, names, chat, wish.
+- YES, join under way: outcomes ea3d7e16; strict 6299e634; previews
+  758f0e90; no-paid-repeat 4a1a11ae; told-walk 892f639c (one head owed).
+- readers: tools: a throwing maker on every road; app: chat bfdce847;
+  app 2: names caa27267, ads da81caf7; builds and 58 kinds free.
+- mending: failed-reads (papers read before a buy, two heads), its app
+  part (queue-runner held unit), work-returned 6558fb51, may-lift-b
+  1da71647, contact d42d1372, paid-collected 54a79483, client-yes-b
+  31c124c0, chat, one-lock-join 437cca47, talks-d (walks over all kinds).
+- Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, w-held-answers, 1d7890cc,
+  ac1f38f1; in step 2 failed-reads 0b17e16a, faba1bda. Nine test files
+  unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+- Closed: door, may-lift's first half, website talks, page. About 30
   machines at once. A stop sent to a worker halts it wholly.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
