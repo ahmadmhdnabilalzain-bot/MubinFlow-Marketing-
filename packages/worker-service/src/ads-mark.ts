@@ -3,6 +3,8 @@
 import { createHash } from "node:crypto";
 import type { AdsAct, AdsCreative, AdsPorts } from "./ads-ports";
 import type { AdsState } from "./ads-order";
+import type { AdsRun } from "./ads-core";
+import { clearMatter, fileMatter } from "./team-matter";
 
 /** The mark of one ad's words, media and round of change. */
 export const adMark = (c: AdsCreative, rounds: number): string =>
@@ -31,6 +33,19 @@ export async function stampPrints(s: AdsState, read: MediaRead) {
     const print = await read(c.creative.media.file);
     if (print !== undefined) c.print = print;
   }
+}
+
+/** One row while an ad's media cannot be read, so no yes to it is
+ * taken; cleared once it is read. */
+export async function tellUnread({ e, s, client, order, at }: AdsRun) {
+  const key = `${client}/${order}/media-unread`;
+  const ids = Object.values(s.creatives).filter((c) => c.creative.media
+    && c.status !== "approved" && c.print === undefined)
+    .map((c) => c.creative.id);
+  if (ids.length === 0) return clearMatter(e, key);
+  await fileMatter(e, key, { client, order, kind: "ads-held", at,
+    reasons: [`The picture or film of ad ${ids.join(", ")} cannot be read, `
+      + "so no approval of it is taken. Put the file right."] });
 }
 
 /** An ad that is no longer what was shown or approved (other words, or

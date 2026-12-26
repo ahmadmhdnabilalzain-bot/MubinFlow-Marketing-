@@ -8,7 +8,7 @@ import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
 import { fileMatter } from "./team-matter";
 import {
-  approve, dropMoved, mediaOf, stampPrints,
+  approve, dropMoved, mediaOf, stampPrints, tellUnread,
 } from "./ads-mark";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
@@ -92,6 +92,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
   await acts(r);
   await rewrite(r);
   await stampPrints(r.s, mediaOf(r.p, r.client));
+  await tellUnread(r);
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status !== "approved");
   for (const c of open.filter((x) => x.status === "shown")) {

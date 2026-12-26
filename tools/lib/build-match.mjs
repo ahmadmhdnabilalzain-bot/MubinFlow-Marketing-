@@ -43,7 +43,9 @@ export function approvedPictures(order) {
     return [{ concept: card.id, image: card.pictureFile,
       sha256: card.picture }];
   }
-  const picked = list(order.picks).at(-1)?.pick;
+  const last = list(order.picks).at(-1);
+  if (last?.print) return [pickedPicture(order, last)];
+  const picked = last?.pick;
   const only = (all) => (picked
     ? all.filter((p) => p.concept === picked) : all);
   if (list(order.keptPreviews).length > 0) return only(order.keptPreviews);
@@ -51,6 +53,22 @@ export function approvedPictures(order) {
   return only(keptFrom(doc, list(doc?.body?.previews)
     .filter((r) => r.outcome === 'passed').map((r) => r.concept)));
 }
+
+/** The picture the client picked, by its print: a file on record that
+ * still holds those bytes, else one that fails as gone or changed. */
+function pickedPicture(order, { pick, print }) {
+  const on = [...list(order.keptPreviews),
+    ...list(previewOf(order)?.doc?.body?.previews)]
+    .filter((p) => p.concept === pick && p.image)
+    .map((p) => ({ concept: pick, image: p.image, sha256: print }));
+  return on.find((p) => pictureFaults(p).length === 0) ?? on[0]
+    ?? { concept: pick, image: '', sha256: print };
+}
+
+/** Why the picture the client picked is not on file; [] when it is, and
+ * for a pick that carries no print. */
+export const pickedFaults = (order) => (list(order.picks).at(-1)?.print
+  ? approvedPictures(order).flatMap(pictureFaults) : []);
 
 /** Whether the order shows it went through concept pictures or cards. */
 export const wentThroughPictures = (order) => Boolean(order.ownerPick

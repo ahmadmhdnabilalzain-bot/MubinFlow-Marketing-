@@ -28,6 +28,7 @@ import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
 import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
+import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
 import { writePlan } from './rich-media-record.mjs';
@@ -120,6 +121,9 @@ export async function runBound(step, ctx) {
   if (step === 'website-concept-pictures' && onCardPath(order)) {
     return fillCardPictures(file);
   }
+  // the build takes the picture the client picked, never a newer one
+  const lost = step === 'website-build' ? pickedFaults(order) : [];
+  if (lost.length > 0) return fail('not-connected', lost.join('; '));
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);
   if (held) return held;

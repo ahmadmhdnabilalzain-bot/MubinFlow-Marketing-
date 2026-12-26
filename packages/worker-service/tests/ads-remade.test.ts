@@ -73,3 +73,22 @@ describe("media of the same name with other bytes", () => {
         status: "shown", moved: true });
     });
 });
+
+describe("a host that cannot read an ad's media", () => {
+  it("files one row a person sees, and clears it once read", async () => {
+    const r = rig();
+    r.st.bytes = "print-a";
+    r.ports.mediaPrint = undefined;
+    await r.pay();
+    r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(START);
+    r.act({ kind: "approve-creative", creative: "cr-meta" });
+    await r.tick(at(1));
+    await r.tick(at(2));
+    const rows = async () => (await r.records.list<{ status: string;
+      reasons: string[] }>("senior-queue")).map((x) => x.value)
+      .filter((v) => String(v.reasons).includes("cannot be read"));
+    expect((await rows()).map((v) => v.status)).toEqual(["open"]);
+    expect(String((await rows())[0]!.reasons)).toContain("cr-meta");
+  });
+});
