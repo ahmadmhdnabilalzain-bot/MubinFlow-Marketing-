@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { closeOpenPage } from "./pay-page";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
@@ -15,7 +16,7 @@ import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
   chatAct, chatAnswered, chatTurns, chatView, noChatAgent, noChatReviewer,
   type ChatAct,
-  type ChatPeople,
+  type ChatPeople, chatServiceOf,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { intakeJob } from "../../../../tools/lib/chat-intake-job.mjs";
@@ -145,7 +146,9 @@ export async function runChat(a: ChatAct,
       ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}),
       answers: turnAnswers,
-        saying: turnSaying }, a);
+        saying: turnSaying,
+      beforeChange: async () => (await closeOpenPage(a.client,
+        chatServiceOf(a)))?.message }, a);
     });
 }
 

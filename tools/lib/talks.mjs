@@ -28,10 +28,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { unsettled, waits } from './talk-state.mjs';
+import { ruledText, unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -72,7 +73,8 @@ const heldBy = (t) => {
     return `${t.state}, not confirmed${why}`;
   }
   const tries = failedTries(t);
-  return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
+  return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
+    t.turns ? ruledText(t) : ''}"`;
 };
 
 /** Why talks still hold the work; [] when every one is confirmed. */
@@ -85,7 +87,7 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
   if (!fs.existsSync(file)) return empty;
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+  try { return parseJson(fs.readFileSync(file, 'utf8')); } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
   }
@@ -115,9 +117,11 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
-/** At least one drawn letter or digit; the Hangul fillers draw nothing. */
-const drawn = (s) => typeof s === 'string'
-  && /[\p{L}\p{N}]/u.test(s.replace(/[\u115F\u1160\u3164\uFFA0]/g, ''));
+/** Words hold a letter or a figure in some script: marks, dashes and
+ * invisible characters alone say nothing (LEDGER 5dp). */
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
+export const worded = (s) => typeof s === 'string'
+  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
@@ -127,9 +131,23 @@ export function ruleOf(reply) {
       return null;
     }
   }
-  const said = drawn(o?.words) ? o.words.trim() : '';
+  const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
+}
+
+/** The manager's answer to a take-back question, in a field of its own:
+ * "stands" is never read as one, and anything but a true `takeBack` keeps
+ * the decision. null where the manager said nothing. */
+export function takeBackOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  return worded(o?.words)
+    ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }
 
 /** A side's reply to a ruling, as its seat gave it: text or the object
@@ -143,7 +161,7 @@ export function haveOf(reply) {
   }
   return { confirmed: o?.confirmed === true,
     // marks alone are no words
-    words: drawn(o?.words) ? o.words.trim() : '',
+    words: worded(o?.words) ? o.words.trim() : '',
     ...(typeof o?.confirmed !== 'boolean' || o.unread
       ? { unread: true } : {}) };
 }

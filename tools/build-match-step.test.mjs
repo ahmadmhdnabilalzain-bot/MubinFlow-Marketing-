@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { buildMatchStep, REPAIRS } from './lib/build-match-step.mjs';
+import { lockRun, unlockRun } from './lib/run-lock.mjs';
 import { matchDue } from './lib/build-match.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { builder, capture, page, put, read, run, seat, world }
@@ -38,25 +39,39 @@ test('a named difference goes back to the builder, then matches',
     assert.deepEqual(told, ['the headline differs']);
   });
 
-test(`after ${REPAIRS} repairs it tells once and pays no more`, async () => {
+test(`${REPAIRS} repairs and the ruled build, then it tells once`, async () => {
   const w = world();
   const [asked, told] = [[], []];
   const deps = { ask: seat(['differs'], asked) };
   const r = await run(w, deps, builder(w, told));
   assert.equal(r.told, true);
   assert.match(r.message, /after 2 repairs: the headline differs/);
-  assert.equal(told.length, REPAIRS);
+  assert.equal(told.length, REPAIRS + 1);
   const compared = () => asked.filter((q) => q.step === 'review').length;
-  assert.equal(compared(), REPAIRS + 1);
+  assert.equal(compared(), REPAIRS + 2);
   // three rounds without a match: the manager above rules, both have it
   const [talk] = read(w.file).talks;
   assert.equal(talk.state, 'confirmed');
   assert.equal(talk.turns.filter((t) => t.kind === 'ruling').length, 1);
-  assert.equal(asked.length, REPAIRS + 4);
+  // the ruling and both yeses, the ruled build compared, the manager's look
+  assert.equal(asked.length, REPAIRS + 6);
   const again = await run(w, deps, builder(w, told));
   assert.equal(again.ok, false);
-  assert.equal(asked.length, REPAIRS + 4);
-  assert.equal(told.length, REPAIRS);
+  assert.equal(asked.length, REPAIRS + 6);
+  assert.equal(told.length, REPAIRS + 1);
+});
+
+test('waiting for another run\'s build is no repair try', async () => {
+  const w = world();
+  const lock = path.join(path.dirname(w.file), 'build.lock');
+  assert.equal(lockRun(lock), true);
+  const told = [];
+  const r = await run(w, { ask: seat(['differs']) }, builder(w, told));
+  unlockRun(lock);
+  assert.equal(r.code, 'not-connected');
+  assert.equal(told.length, 0);
+  assert.deepEqual((read(w.file).buildMatchTries ?? [])
+    .filter((t) => t.kind === 'repair'), []);
 });
 
 test('a refused repair leaves the last good build on disk', async () => {
@@ -132,7 +147,7 @@ test('a comparison that keeps failing is paid three times, then told',
     assert.match(all.at(-1).message, /could not be compared.*seat down/);
   });
 
-test('a repair that is never connected is tried twice, then told',
+test('never connected: two repairs and two tries of the ruled build',
   async () => {
     const w = world();
     let paid = 0;
@@ -145,7 +160,7 @@ test('a repair that is never connected is tried twice, then told',
     for (let i = 0; i < 6; i += 1) {
       all.push(await run(w, { ask: seat(['differs']) }, b));
     }
-    assert.equal(paid, REPAIRS);
+    assert.equal(paid, REPAIRS + 2);
     assert.equal(all.at(-1).told, true);
   });
 

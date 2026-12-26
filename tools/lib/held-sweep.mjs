@@ -5,32 +5,58 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
-import { talksIn } from './talk-gate.mjs';
-import { held, silent } from './talk-ruling.mjs';
+import { atRoot, holdFor, neededFiles, unreadFaults }
+  from './needed-file.mjs';
+import { parseJson } from './own-record.mjs';
+import { talkFiles } from './talk-files.mjs';
+import { liftRead, talksIn } from './talk-gate.mjs';
+import { held, makerOwes, silent } from './talk-ruling.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
 
-const named = (file) => path.basename(path.dirname(file)) === 'talks'
-  || /^talk-|talks([.-][^/]*)?\.json$/.test(path.basename(file));
+/** The order as filed; nothing where its own file cannot be read, which
+ * is its readers' to say. */
+const readOr = (file) => {
+  try { return parseJson(fs.readFileSync(file, 'utf8')); } catch {
+    return undefined;
+  }
+};
+
+/** The papers looked at again: their one row is renewed, and goes by
+ * itself once they all read. Returns where they lie. */
+function renew(orderFile, order) {
+  const filed = fs.existsSync(orderFile) ? readOr(orderFile) : undefined;
+  if (filed) holdFor(orderFile, order, unreadFaults(filed));
+  return new Set(neededFiles(filed).map(([, f]) => atRoot(f)));
+}
+
+/** Before an outcome that needs no new talk row: every row of a file that
+ * is back goes, so an ok run is not told as held. */
+export function liftRows(orderFile, order) {
+  renew(orderFile, order);
+  for (const dir of heldDirs(orderFile, order)) {
+    liftRead(dir, talkFiles(dir));
+  }
+}
 
 /** `key(file, id)` names a row's matter where talk ids repeat. Returns
  * the marker of its rows: `clock` on those whose talk is silent. */
 export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
   const at = { file: orderFile, order };
   const asleep = new Set();
+  const papers = renew(orderFile, order);
   for (const dir of heldDirs(orderFile, order)) {
-    for (const name of fs.readdirSync(dir, { recursive: true })) {
-      const file = path.join(dir, String(name));
-      if (!file.endsWith('.json') || !fs.statSync(file).isFile()) continue;
-      const text = fs.readFileSync(file, 'utf8');
-      if (!named(file) && !text.includes('"turns"')) continue;
-      let value;
-      try {
-        value = JSON.parse(text);
-      } catch (e) {
-        noteUnreadable(String(name), e.message, at);
+    const files = talkFiles(dir);
+    liftRead(dir, files);
+    for (const { file, value, why } of files) {
+      // a held list that cannot be read is its one reader's to set aside
+      if (why !== undefined) {
+        if (path.basename(file) !== 'held.json' && !papers.has(file)) {
+          noteUnreadable(path.relative(dir, file), why, at);
+        }
         continue;
       }
-      for (const t of talksIn(value).filter(held)) {
+      const stuck = (t) => held(t) || makerOwes(t) !== undefined;
+      for (const t of talksIn(value).filter(stuck)) {
         noteTalk(t, at, key(file, t.id));
         if (silent(t)) asleep.add(key(file, t.id));
       }

@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { ownRecord } from './own-record.mjs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { sizeOf } from './social-genfilm-rules.mjs';
@@ -186,10 +187,11 @@ export async function attachFile(base, c, o, { name, bytes, of,
     return { ok: false, reasons: [`${name}: ${e.message}`] };
   }
   fs.mkdirSync(dir, { recursive: true });
+  // the list is read first: nothing is written beside one nobody can read
+  const index = readIndex(dir);
   const b = Buffer.from(bytes);
   const stored = `${id}.${EXT[got.kind]}`;
   fs.writeFileSync(path.join(dir, stored), b);
-  const index = readIndex(dir);
   // a file of the same id kept under another extension is replaced
   for (const x of index) if (x.id === id && x.stored !== stored) {
     fs.rmSync(path.join(dir, x.stored), { force: true });
@@ -208,10 +210,7 @@ export async function attachFile(base, c, o, { name, bytes, of,
   return { ok: true, file };
 }
 
-function readIndex(dir) {
-  try { return JSON.parse(fs.readFileSync(path.join(dir, 'index.json'),
-    'utf8')); } catch { return []; }
-}
+const readIndex = (dir) => ownRecord(path.join(dir, 'index.json')) ?? [];
 
 /** The order's files by id, each with the path of its kept copy. */
 export function filesOfOrder(base, c, o) {

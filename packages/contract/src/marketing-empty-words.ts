@@ -13,11 +13,13 @@ export const MARKETING_VAGUE = [
 // but for the format signs that are drawn (Arabic, Syriac, Kaithi)
 const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
   + "\\u{110BD}\\u{110CD}";
-// letters by category that draw nothing: the Hangul fillers
-const BLANK = "\\u115F\\u1160\\u3164\\uFFA0";
-const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}|[${BLANK}]`, "gu");
+const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, "gu");
+
+// signs that are letters by their class and still show blank
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
 
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
+  .replace(BLANK, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Whether there are no words at all: empty or punctuation. What words

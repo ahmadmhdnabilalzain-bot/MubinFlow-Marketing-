@@ -21,7 +21,8 @@ async function copy(rewritten) {
   const next = [page('v1')];
   await copyTalk(record, next, { rule,
     have: async () => had('I have it.'),
-    confirm: async () => '## Home\n1: not, it still claims it',
+    confirm: async (pages) => (pages[0].en.english === 'v2'
+      ? '## Home\n1: mended' : '## Home\n1: not, it still claims it'),
     rewrite: async (_, why) => (why.includes(ORDER) ? rewritten(page)
       : page('v1')) });
   return record.talks;
@@ -44,6 +45,10 @@ test('copy review: a new page meets the ruling', async () => {
 async function brief(again) {
   const kept = { talks: [], open: [] };
   const ask = async (q) => {
+    // the writer checks the changed Arabic on the ruling and takes it
+    if (q.task.includes('"new"')) {
+      return { text: '{"settled":true,"words":"meant now"}' };
+    }
     if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
     if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };
     return { text: JSON.stringify({ settled: false, words: 'not meant',

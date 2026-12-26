@@ -58,6 +58,12 @@ export {
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, socialOf, surveyed, open } =
     marketingChatCore(d);
+  /** A reopening takes the client's yes away: its page closes before
+   * the agent is asked. Any other loss is seen when the record is saved. */
+  const notTaken = async () => {
+    const why = await d.beforeChange?.();
+    return why ? marketingRefuse("payment-page-open", why) : null;
+  };
 
   return {
     /** Opens the chat of an order; the agent speaks first. */
@@ -213,6 +219,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "characters or less; nothing was changed");
       }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
+      const refused = await notTaken();
+      if (refused) return refused;
       const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
       const list = st.deliverables;
       return advance({ ...rest, status: "open", ready: false,

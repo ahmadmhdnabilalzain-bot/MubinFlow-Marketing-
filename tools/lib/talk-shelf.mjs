@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -9,21 +10,59 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+
+/** The files a talk may be in, the one it takes first. A kept talk
+ * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
+ * name holds another id, this one adds a short print of its own; the last
+ * is the name files had before, found by the id inside. */
+function filesOf(dir, id) {
+  const kept = /^(.*)~(\d+)$/s.exec(id);
+  const plain = kept ? `${safe(kept[1])}~${kept[2]}` : safe(id);
+  const print = createHash('sha256').update(id).digest('hex').slice(0, 8);
+  return [...new Set([plain, `${plain}-${print}`, safe(id)])]
+    .map((name) => path.join(dir, `talk-${name}.json`));
+}
+
 export function talkShelf(dir) {
-  const file = (id) => path.join(dir,
-    `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
+  const held = (id) => filesOf(dir, id)
+    .find((f) => readKept(f, undefined)?.id === id);
   return {
-    get: (id) => readKept(file(id), undefined),
-    put: (t) => keepJson(file(t.id), t),
+    get: (id) => readKept(held(id) ?? '', undefined),
+    put: (t) => {
+      const [plain, printed] = filesOf(dir, t.id);
+      keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+    },
   };
 }
 
-/** Where the live Arabic gate files its talks for a job, so a stopped run
- * takes them up. No job or no jobs folder: nowhere to file them. */
-export function gateShelf(jobsRoot, job) {
+/** One run of the live Arabic gate on a job: `run(talks)` gets the shelf
+ * its talks are filed on, so a stopped run takes them up (none where there
+ * is no job or jobs folder). After it, the rows of talks that hold no
+ * longer are dropped; the sweep files and clocks the ones that still do
+ * (held-sweep). */
+export async function onGateShelf(jobsRoot, job, run) {
   const root = jobsRoot ?? process.env.MF_JOBS_ROOT;
-  return root && job
-    ? talkShelf(path.join(root, job, 'talks', 'arabic-gate')) : undefined;
+  if (!root || !job) return run(undefined);
+  const dir = path.join(root, job, 'talks', 'arabic-gate');
+  const result = await run(talkShelf(dir));
+  if (fs.existsSync(dir)) await dropFreed(root, job, dir);
+  return result;
+}
+
+async function dropFreed(root, job, dir) {
+  const { openRows, changeRows } = await import('./held-rows.mjs');
+  const { held } = await import('./talk-ruling.mjs');
+  const file = path.join(root, job, 'order.json');
+  for (const name of fs.readdirSync(dir)) {
+    const t = readKept(path.join(dir, name), undefined);
+    if (!t?.turns || held(t)) continue;
+    for (const r of openRows(file, job)) {
+      if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
+        changeRows(file, job, r.matter, () => null);
+      }
+    }
+  }
 }
 
 const said = (t) => (t.turns ?? [])

@@ -149,7 +149,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await adjust(w, order, path.resolve(file), arg, opts);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
-      const unmatched = [...orderTalkProblems(order, opts['jobs-root']),
+      const unmatched = [...orderTalkProblems(order, opts['jobs-root'],
+        path.resolve(file)),
         ...buildMatchProblems(order, Number(opts.version),
           path.resolve(file), { copy: deliveredCopy(w.job) })];
       if (unmatched.length > 0) {
@@ -171,7 +172,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
       // go-live: the folder is still the approved one (4qh)
-      const p = [...orderTalkProblems(order, opts['jobs-root']),
+      const p = [...orderTalkProblems(order, opts['jobs-root'],
+        path.resolve(file)),
         ...releaseProblems(order, path.resolve(file),
           { copy: deliveredCopy(w.job) }),
       ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,

@@ -2,8 +2,13 @@
 // `mountClip` on a tall page (a sticky block inside a 400vh section)
 // and gives the test hooks to read what the page shows: the clip
 // progress the block publishes, and picture numbers from a screenshot.
+import { FrameMeter } from "../src/scenes/form";
 import { mountClip } from "../src/web-b/clip";
 import type { Env } from "../src/capabilities";
+
+// The frame budget has its own tests. Here a slow software renderer must
+// not end the block half way through what these tests are about.
+FrameMeter.prototype.over = () => false;
 
 const q = new URLSearchParams(location.search);
 const env: Env = { reducedMotion: q.get("rm") === "1", coarsePointer: false,

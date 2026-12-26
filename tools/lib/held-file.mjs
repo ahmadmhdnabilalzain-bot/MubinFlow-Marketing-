@@ -3,8 +3,8 @@
 // with no order (the rows are lib/held-row.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
+import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 
 const has = (rows, { matter, seat }) => rows.some((r) => r.kind === 'held'
@@ -52,12 +52,11 @@ export function fileHeldIn(dir, row) {
   const order = path.join(dir, 'order.json');
   if (fs.existsSync(order)) return fileHeld(order, row);
   const file = path.join(dir, 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const rows = heldList(file) ?? [];
   if (has(rows, row)) return;
-  const next = JSON.stringify([...rows, rowOf(row)], null, 1);
+  const next = [...rows, rowOf(row)];
   fs.mkdirSync(dir, { recursive: true });
-  writeAtomic(file, `${next}\n`);
+  writeList(file, next);
 }
 
 function dropFrom(file, over) {
@@ -72,11 +71,8 @@ function drop(where, over) {
   if (where.endsWith('.json')) return dropFrom(where, over);
   dropFrom(path.join(where, 'order.json'), over);
   const file = path.join(where, 'held.json');
-  if (!fs.existsSync(file)) return;
-  const kept = { approvals: JSON.parse(fs.readFileSync(file, 'utf8')) };
-  if (offRows(kept, over)) {
-    writeAtomic(file, `${JSON.stringify(kept.approvals, null, 1)}\n`);
-  }
+  const kept = { approvals: heldList(file) };
+  if (kept.approvals && offRows(kept, over)) writeList(file, kept.approvals);
 }
 
 /** `matter` closed well: its rows leave the order file, and the copy

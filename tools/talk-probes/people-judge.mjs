@@ -11,10 +11,12 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { reading, step } from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
-async function run(real, takes) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
+async function run(real, takes,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-')),
+  from = 1) {
   let take = 0;
   const ask = counted(async (c) => {
     if (c.task.startsWith(TALK_FORM.rule)) return {
@@ -26,25 +28,27 @@ async function run(real, takes) {
     return { text: JSON.stringify({ believed: real(take),
       change: 'the skin is waxy' }) };
   });
-  const watch = counted(async () => ({ youngest: 40,
-    seen: ['a baker at work'] }));
-  const d = { looksReal: looksRealDoor({ watch, ask, model: 'stand-in' }),
+  const watch = reading(counted(async () => ({ youngest: 40,
+    seen: ['a baker at work'] })));
+  const d = { looksReal: looksRealDoor({ watch, ask: reading(ask),
+    model: 'stand-in' }),
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');
   const said = [];
-  try {
-    for (take = 1; take <= takes; take += 1) {
-      fs.writeFileSync(file, `take ${take}`);
-      said.push(await shotsLookMade([{ id: 's1', file, seconds: 5 }], d));
-    }
-    return { talk: storeOf(dir).talks[0], said, open: d.talk.problems(
-      ['film s1']) };
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  for (take = from; take <= takes; take += 1) {
+    fs.writeFileSync(file, `take ${take}`);
+    said.push(await shotsLookMade([{ id: 's1', file, seconds: 5 }], d));
+  }
+  return { talk: storeOf(dir).talks[0], said,
+    open: d.talk.problems(['film s1']) };
 }
 
 export default async function probe() {
   const good = await run((n) => n > 1, 2);
   const stuck = await run(() => false, 1);
-  const never = await run(() => false, 4);
+  const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
+  // once more: the last take judged again, as it is on disk
+  const never = await step(() => run(() => false, 4, kept),
+    (r) => r.open.join('; '), () => run(() => false, 4, kept, 4));
   return { block: stuck.open, confirmed: good.talk, third: never.talk };
 }

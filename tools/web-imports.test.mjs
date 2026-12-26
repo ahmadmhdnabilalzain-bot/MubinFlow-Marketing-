@@ -39,13 +39,19 @@ function resolve(spec, from) {
 const COMMENTS = /^\s*\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm;
 const STATIC = new RegExp(String.raw`^\s*(?:import|export)\s+(?!type\s)`
   + String.raw`(?:[\w*{}\s,$]+?\s+from\s+)?['"]([^'"\n]+)['"]`, 'gm');
-const CALL = /(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
+// `typeof import()` is a type: nothing of it is bundled
+const CALL = /(?<!typeof )(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
 /** Loaders that compile as they run: a bundler cannot take them. A tool
  * that needs one loads it at its own entry, never in a shared file. */
 const LOADER = /^(tsx|jiti|ts-node|esbuild-register)(\/|$)/;
 /** The same names taken by a road a bundler cannot follow. */
 const HIDDEN = /createRequire|getBuiltinModule/;
 const NAMED = /['"`](?:tsx|jiti|ts-node|esbuild-register)(?:\/[\w/.-]*)?['"`]/;
+
+/** A tools module the bundle reaches has no folder of its own at load:
+ * `next build` fails on it. */
+const TOOL = /[\\/]tools[\\/].*\.mjs$/;
+const AT_LOAD = /^(?:export\s+)?const\s[^;{]*?import\.meta\.dirname/m;
 
 function importsOf(f) {
   const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
@@ -55,10 +61,10 @@ function importsOf(f) {
   return specs;
 }
 
-function walkApp() {
-  const todo = fs.readdirSync(APP, { recursive: true })
+function walkApp(from = APP) {
+  const todo = fs.readdirSync(from, { recursive: true })
     .filter((f) => CODE.test(f) && !/\.test\./.test(f))
-    .map((f) => path.join(APP, f));
+    .map((f) => path.join(from, f));
   const via = new Map(todo.map((f) => [f, null]));
   const bad = [];
   const road = (f) => (via.get(f) ? [...road(via.get(f)), f] : [f])
@@ -75,7 +81,10 @@ function walkApp() {
       }
     }
   }
-  return { bad, seen: via.size };
+  const atLoad = [...via.keys()].filter((f) => TOOL.test(f)
+    && AT_LOAD.test(fs.readFileSync(f, 'utf8'))).map((f) => road(f)
+    .join(' > '));
+  return { bad, atLoad, seen: via.size };
 }
 
 test('the app\'s server graph holds no run-time loader', () => {
@@ -84,31 +93,7 @@ test('the app\'s server graph holds no run-time loader', () => {
   assert.deepEqual(bad, []);
 });
 
-/** The tools a bundled chat file may import: each needs nothing of where
- * it lies on disk. */
-const LIGHT = ['turn-stop', 'chat-intake-job', 'talk-due', 'usage'];
-
-/** The files Node loads by their address (`loadServer`). */
-const nodeLoaded = (dir, names) => new Set(names.flatMap((f) => [
-  ...fs.readFileSync(path.join(dir, f), 'utf8')
-    .matchAll(/["'](chat[\w-]*)\.ts["']\)/g)].map((m) => `${m[1]}.ts`)));
-
-/** Bundled chat files that pull a server-only tool into the app. */
-const chatPulls = (read, names, loaded) => names.filter((f) =>
-  !loaded.has(f)).flatMap((f) => [...read(f).matchAll(
-  /^import (?!type)[^;]*?from\s+["'][./]*tools\/(?:lib\/)?([\w-]+)\.mjs/gms)]
-  .filter((m) => !LIGHT.includes(m[1])).map((m) => `${f}: ${m[1]}`));
-
-test('no bundled chat file pulls a server-only tool into the app', () => {
-  const dir = path.join(APP, 'server');
-  const names = fs.readdirSync(dir).filter((f) => /^chat.*\.ts$/.test(f));
-  const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-  const loaded = nodeLoaded(dir, fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.ts')));
-  assert.ok(names.length > 8 && loaded.has('chat-desk-marks.ts'));
-  assert.deepEqual(chatPulls(read, names, loaded), []);
-  // it fails on the import that broke the build
-  assert.deepEqual(chatPulls(() => 'import { markSent } from '
-    + '"../../../../tools/lib/chat-settle.mjs";', ['chat.ts'], loaded),
-  ['chat.ts: chat-settle']);
+test('no tools module the app bundles finds its folder at load', () => {
+  // from the routes: what is only loaded by file address is not bundled
+  assert.deepEqual(walkApp(path.join(APP, 'app')).atLoad, []);
 });

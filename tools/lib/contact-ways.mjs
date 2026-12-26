@@ -59,7 +59,7 @@ export function builtPages(dir) {
     const html = fs.readFileSync(path.join(dir, file), 'utf8');
     if (/http-equiv="refresh"/i.test(html)) return [];
     const body = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
-    return [{ page: file, text: clean(body).slice(0, 1500),
+    return [{ page: file, text: clean(body),
       ways: waysOf(body), other: otherOf(body) }];
   });
 }

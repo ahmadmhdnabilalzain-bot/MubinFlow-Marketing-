@@ -153,7 +153,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
-    "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
+    "packages/marketing/src/marketing/services/orchestrator-meeting.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
@@ -166,7 +167,8 @@
    "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
-    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
+    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
@@ -574,6 +576,8 @@
    "opener": "the creative director",
    "answerer": "the generation seat",
    "confirm": "the director confirms the remade version",
+   "rounds": 1,
+   "roundsWhy": "two paid pictures in all: the second no goes to the ruling",
    "sites": [
     "tools/lib/picture-judge.mjs",
     "tools/lib/make-preview.mjs",
@@ -623,6 +627,7 @@
     "tools/lib/app-look/judging.mjs",
     "tools/lib/talk-ask.mjs",
     "tools/lib/talk-ruling.mjs",
+    "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
    ]
@@ -1269,8 +1274,6 @@
     "tools/lib/order-consistency.mjs",
     "tools/lib/order-context.mjs",
     "tools/lib/past-seats.mjs",
-    "tools/lib/picture-again.mjs",
-    "tools/lib/picture-composed.mjs",
     "tools/lib/pool-ingest-audit.mjs",
     "tools/lib/pool-page.mjs",
     "tools/lib/pool-proof.mjs",
@@ -1475,6 +1478,9 @@
     "tools/gen-loop-session-scenario.mjs",
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",
+    "tools/talk-probes/ruled-approval-seats.mjs",
+    "tools/talk-probes/ruled-hand-over.mjs",
+    "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
@@ -1482,6 +1488,7 @@
     "tools/lib/open-talk-testkit.mjs",
     "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
+    "tools/lib/sector-bar-step-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",
     "tools/lib/social-seat-guides-cases.mjs",

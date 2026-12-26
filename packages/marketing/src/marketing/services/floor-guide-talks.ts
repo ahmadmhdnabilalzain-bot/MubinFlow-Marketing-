@@ -17,7 +17,8 @@ import {
   marketingSaid,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { floorAllGuidelines } from "./floor-guide-check";
@@ -198,7 +199,8 @@ export class FloorTalks {
     await this.confirmRuled(ids, ask);
   }
 
-  /** Both sides say they have the ruling; they cannot refuse it. */
+  /** Each side confirms the ruling; a no leaves its talk open, and an
+   * open talk holds the run. */
   private async confirmRuled(ids: string[], ask: FloorTalkAsk):
     Promise<void> {
     const rulings = ids.map((id) => ({ id, kept: this.ruled.get(id),
@@ -206,12 +208,16 @@ export class FloorTalks {
     for (const [seat, who] of [["checker", FLOOR_TALK_CHECKER],
       ["writer", FLOOR_TALK_WRITER]] as const) {
       const said = await ask(seat, `RULINGS:\n${JSON.stringify(rulings)}`
-        + "\n\nRound 1: the ruling is final. Confirm you have each, in "
-        + `your words. ${MARKETING_SAY_FULL} Answer with JSON only: ${HAVE}`,
+        + "\n\nRound 1: the ruling is final. For each, confirm that you "
+        + "take it, or say false and what is wrong, in your words. "
+        + `${MARKETING_SAY_FULL} Answer with JSON only: ${HAVE}`,
       HAVE, readHave(ids));
       for (const id of ids) {
-        this.put(id, marketingTalkConfirm(this.talks.get(id)!, who,
-          marketingSaid(said.get(id)!, who), this.now()));
+        const { confirmed, words } = said.get(id)!;
+        const move = confirmed ? marketingTalkConfirm
+          : marketingTalkRefused;
+        this.put(id, move(this.talks.get(id)!, who,
+          marketingSaid(words, who), this.now()));
       }
     }
     // "does not stand" is acted on by the drop, a fact of the code
@@ -227,7 +233,7 @@ export class FloorTalks {
 
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
-const HAVE = '{"have":[{"id":"...","words":"..."}]}';
+const HAVE = '{"have":[{"id":"...","confirmed":true,"words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
   schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
@@ -255,7 +261,8 @@ const readRulings = (ids: string[]) => (text: string) => {
 };
 const readHave = (ids: string[]) => (text: string) => {
   const h = parse(text, z.object({ have: z.array(z.object({
-    id: z.string(), words: z.string().trim().min(1) })) })).have;
+    id: z.string(), confirmed: z.boolean(),
+    words: z.string().trim().min(1) })) })).have;
   covers(ids, h.map((x) => x.id));
-  return new Map(h.map((x) => [x.id, x.words]));
+  return new Map(h.map((x) => [x.id, x]));
 };

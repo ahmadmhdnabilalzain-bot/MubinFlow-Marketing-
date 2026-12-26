@@ -6,6 +6,7 @@
 // reference outside the order's sector, is refused.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { heldFile } from './live-evidence.mjs';
 import { assertStudyWatch } from './film-watch-hold.mjs';
 import { describeVideo } from './motion-gemini.mjs';
@@ -13,7 +14,9 @@ import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { rawEvidenceNow, SECTORS } from './reference-index.mjs';
 import { refsDir } from './references.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..', '..');
+// from the file's address: the app's bundle has no dirname
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
 /** Films the owner or a client gave us: described as asked, not by
  * sector (the owner's test films live in the clone under this path). */
 export const OWN_FILMS = 'lab/owner-tests/';

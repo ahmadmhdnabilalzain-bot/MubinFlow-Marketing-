@@ -246,8 +246,11 @@ describe("the largest paint is unharmed", () => {
       const lcp = async (q: string) => {
         const p = await open(q, 600);
         await p.waitForTimeout(1500);
-        const v = await p.evaluate(() => (window as never as {
-          __lcp: { time: number; el: string } }).__lcp);
+        const v = await p.evaluate(() => {
+          const w = window as never as { __spent: object;
+            __lcp: { time: number; el: string } };
+          return { ...w.__lcp, script: w.__spent };
+        });
         await p.context().close();
         return v;
       };
@@ -261,7 +264,8 @@ describe("the largest paint is unharmed", () => {
       proof["lcp"] = { without: base, with: withL,
         medianWithout: med(base), medianWith: med(withL) };
       for (const v of [...base, ...withL]) expect(v.el).toBe("hero");
-      expect(med(withL)).toBeLessThanOrEqual(med(base) + 100);
+      expect(med(withL), JSON.stringify(proof["lcp"]))
+        .toBeLessThanOrEqual(med(base) + 100);
       expect(med(withL)).toBeLessThan(2500);
     });
 });

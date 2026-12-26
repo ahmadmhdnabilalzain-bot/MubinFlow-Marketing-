@@ -51,9 +51,14 @@ const reading = (confirm, save, at) => !confirm ? later : async (t) => {
     : { settled: got.confirmed, words: got.words };
 };
 
+/** The work filed on the talk, for a door that holds none of its own when
+ * it takes the talk up again; none filed, and no ruling is asked. */
+const filed = (t) => t.work
+  ?? t.turns?.find((x) => x.kind === 'answer')?.text ?? t.answer;
+
 const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
-  have: o.have, material: o.material,
+  have: o.have, material: o.material ?? (() => filed(t)),
   read: reading(o.confirm, save, at),
   again: later, act: later, save });
 

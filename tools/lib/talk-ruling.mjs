@@ -5,13 +5,22 @@ import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
-import { askerNo, ruledText, waits } from './talk-state.mjs';
-import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
+import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
+  tookBack } from './talk-second.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
+  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+import { askerNo, ruledText } from './talk-state.mjs';
+import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
-import { haveOf, LATER, ruleOf, words } from './talks.mjs';
+import { haveOf, LATER, ruleOf, takeBackOf, words }
+  from './talks.mjs';
 
 export { ASKINGS, askUntil };
+export { against, AGREED, disowned, stopped, UNREAD }
+  from './talk-against.mjs';
+export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
+  TRIED };
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether
@@ -31,7 +40,11 @@ export async function ruling(r, t, spec, at) {
   const reply = await asRuling(() => spec.rule(t), work);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
-  if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+  if (v) {
+    const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+    return m.ok && v.stands === false
+      ? { ...m, talk: ruledOnWork(m.talk, work) } : m;
+  }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
     ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
@@ -57,9 +70,10 @@ const holding = (now, at, who, text, more) => ({ ok: true, held: true,
     at: at(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
-  async () => asRuling(() => spec.rule(shown), await workNow(spec)),
-  (x) => ruleOf(x) ?? undefined,
+const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
+  now, now.ruler,
+  async () => asRuling(() => spec.rule(shown), await workNow(spec), asked),
+  (x) => read(x) ?? undefined,
   () => file(now));
 
 /** True where `who` has already put a question on the ruling. */
@@ -80,14 +94,25 @@ export async function confirmHad(r, t, spec, at, file) {
   const who = r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
-  const open = openQuestion(now);
-  if (open) {
-    const got = await answered(now, spec, { ...now,
-      answer: `${now.answer}\n\n${open}` }, file);
-    if (got === LATER) return LATER;
-    if (!got) return holding(now, at, who, open);
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+  const ask = (seen, read, asked) => answered(now, spec, seen, file, read,
+    asked);
+  const owed = takeBackOwed(now);
+  const open = owed ? undefined : openQuestion(now);
+  if (owed || open) {
+    let again;
+    if (owed) {
+      again = await takeBack(r, now, owed, at, ask);
+    } else {
+      const got = await ask({ ...now, answer: `${now.answer}\n\n${open}` });
+      if (got === LATER) return LATER;
+      if (!got) return holding(now, at, who, open);
+      again = await ruledOnQuestion(r, now, open, got, at, ask);
+    }
+    if (again.later) return LATER;
+    if (again.silent) {
+      return holding(now, at, who, open ?? `${NO_ANSWER}${who}: ${
+        owed.question}`, { silent: true });
+    }
     if (!again.ok) return again;
     now = again.talk;
     shown = now;
@@ -115,8 +140,13 @@ export async function confirmHad(r, t, spec, at, file) {
       return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
         { silent: true });
     }
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
+      got, at, ask);
+    if (again.later) return LATER;
+    if (again.silent) {
+      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
+        { silent: true });
+    }
     if (!again.ok) return again;
     now = again.talk;
     shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
@@ -125,127 +155,10 @@ export async function confirmHad(r, t, spec, at, file) {
   return undefined;
 }
 
-/** True where a ruling stopped the work: the talk is over and what it was
- * about is still not to be taken on. */
-export const stopped = (t) => t.stands === false && t.stopped !== undefined;
-
-/** A maker's answer that leaves the doubt on its document standing. */
-export const AGREED = ' agrees it is wrong: ';
-export const UNREAD = ' gave no readable answer';
-
-/** The fact that the maker's side disowns or never answered for the
- * document, as filed since the asker last spoke; undefined where not. */
-export function disowned(t) {
-  const turns = t.turns ?? [];
-  const asked = turns.findLastIndex((x) => x.by === t.asker);
-  return [...turns.slice(asked + 1).map((x) => x.text), t.answer]
-    .map((x) => String(x ?? ''))
-    .find((x) => x.includes(AGREED) || x.includes(UNREAD));
-}
-
-/** Ruled against, and the maker has not acted on it yet. */
-const due = (t) => t.stands === false && t.state === 'confirmed' && !t.acted;
-
-/** A version a ruling still waits on: the one ruled on where a reviewer
- * or the maker was on the point, and any later one once the maker has had
- * a try at it that was not accepted. */
-function waitsOn(t, at) {
-  const m = /^(?:hand-over\/(.+)@(\d+)>|([a-z-]+):.*@v(\d+))/.exec(t.id);
-  const [name, version] = at.split('@');
-  if (!due(t) || m === null || (m[1] ?? m[3]) !== name) return false;
-  const ruled = Number(m[2] ?? m[4]);
-  return Number(version) === ruled
-    || (Number(version) > ruled && t.turns.some((x) => x.text === TRIED));
-}
-
-/** Why one talk leaves the document it is about not to be taken on. */
-function refusedBy(t) {
-  if (stopped(t) || due(t)) {
-    const r = t.turns.findLast((x) => x.kind === 'ruling');
-    return `${r.by} ruled it must be corrected: ${ruledText(t)}`;
-  }
-  return t.state !== 'confirmed' ? disowned(t) : undefined;
-}
-
-/** The one place that says whether a version of a document stands: why
- * not, for every user of it, one entry a talk. Its maker answers them in
- * a new version, and nothing else clears them. */
-export const against = (talks, at) => (talks ?? []).filter((t) =>
-  t.id.startsWith(`hand-over/${at}>`) || waitsOn(t, at))
-  .map(refusedBy).filter(Boolean);
-
 const APPLIED = 'New work came on the ruling.';
-const NOTHING_NEW = 'No new work came on the ruling.';
-const TRIED = 'A try at the ruled work begins.';
-const FREE_TRIED = 'A try at the ruled work, which costs no make, begins.';
 const DIED = 'the run stopped during it';
+const LOST = 'That try brought nothing back.';
 export const SILENT = 'The one who asked gave no answer on the new work.';
-
-const refusals = (t) => {
-  const now = sinceRelease(t);
-  return now.slice(now.findLastIndex((x) => x.reasked) + 1)
-    .filter((x) => x.refusal && !askerNo(t, x));
-};
-
-/** The talk with what is missing to be asked afresh by a later run: the
- * confirmation of a side, or the silent manager's word (talk-manager).
- * The tries at the ruled work stay used. */
-export const reasked = (t, at) => (managerOwes(t) ? askManagerAgain(t, at)
-  : { ...t, asks: {}, turns: [...t.turns, { by: t.to, kind: 'event',
-    text: 'The confirmation is asked again.', at, reasked: true }] });
-
-/** A counted try's mark, either kind. */
-const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
-
-/** True where nothing more is bought on the ruled work: a side gave no
- * answer, or its makes are used. Two over all runs; free work the asker
- * has refused twice has one more, on the manager's answer. */
-function spent(t) {
-  const now = sinceRelease(t);
-  const starts = now.filter(isTry);
-  const more = starts.at(-1)?.text === FREE_TRIED
-    && now.filter((x) => askerNo(t, x)).length >= 2;
-  return refusals(t).length > 0 || starts.length >= (more ? 3 : 2);
-}
-
-/** True where free work was refused twice and the manager has not yet
- * been asked about it. */
-function askManager(t) {
-  const now = sinceRelease(t);
-  const at = now.map((x, i) => (askerNo(t, x) ? i : -1))
-    .filter((i) => i >= 0)[1];
-  return at !== undefined
-    && !now.slice(at).some((x) => x.kind === 'ruling');
-}
-
-/** True where a seat refused or confirmed nothing, and the talk is held. */
-export const silentHeld = (t) => t.state !== 'confirmed'
-  && refusals(t).length > 0;
-
-/** Held because somebody said nothing: a side gave no confirmation, or
- * the manager no ruling or answer. The clock asks these again; no other
- * hold. */
-export const silent = (t) => (silentHeld(t)
-  && refusals(t).every((x) => x.silent)) || managerOwes(t)
-  || askerOwes(t);
-
-/** True where nothing more is asked or bought on the talk by itself. */
-export const held = (t) => silentHeld(t) || managerOwes(t)
-  || (waits(t) && spent(t));
-
-/** The talk with its hold released: fresh tries under the same limits,
- * `words` filed as `by`'s own turn. Called by the answer to the talk-held
- * alarm and nothing else; the caller saves what it gets. */
-export function reopen(t, words, by = 'person') {
-  // a run that died while asking again left the row and no refusal yet
-  if (!held(t) && !t.turns.at(-1)?.reasked) {
-    throw new Error(`talk ${t.id} is not held: nothing to reopen`);
-  }
-  const text = String(words ?? '').trim();
-  if (!text) throw new Error(`talk ${t.id}: reopening needs the words`);
-  return { ...t, asks: {}, turns: [...t.turns, { by, kind: 'event', text,
-    at: new Date().toISOString(), released: true }] };
-}
 
 /** What the maker must do: the ruling, then what the one who asked said
  * of the new work, and what released each hold. */
@@ -253,6 +166,9 @@ const orderOf = (t) => [ruledText(t),
   ...t.turns.filter((x) => x.released || askerNo(t, x))
     .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
       : 'of the new work'}: ${x.text}`)].join('\n');
+
+/** A maker's readable no: an answer, so a try. */
+export class Refused extends Error {}
 
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
@@ -265,7 +181,10 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await make(order, t);
   } catch (e) {
-    return { nothing: true, why: e.message };
+    // a throw or an unreadable make is a try on every road, said to have
+    // brought nothing back
+    return { nothing: true, why: e.message,
+      ...(e instanceof Refused ? {} : { lost: true }) };
   }
   if (words === LATER) return LATER;
   if (laid(await work()) === was) return { nothing: true };
@@ -275,33 +194,48 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
 const noted = (t, text, at) => ({ ...t,
   turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
+/** True where free work was refused twice and the manager has not yet
+ * been asked about it. */
+function askManager(t) {
+  const now = sinceRelease(t);
+  const at = now.map((x, i) => (askerNo(t, x) ? i : -1))
+    .filter((i) => i >= 0)[1];
+  return at !== undefined
+    && !now.slice(at).some((x) => x.kind === 'ruling');
+}
+
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
-  ...(why ? { stop: why } : {}) });
+const unmet = (t, why, at, stays, lost) => {
+  const talk = noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at);
+  return { ok: true, held: stays, talk: lost ? noted(talk, LOST, at) : talk,
+    ...(why ? { stop: why } : {}) };
+};
 
 /** The manager is asked about work still refused: its answer is the
  * ruling as it now is, which both sides then confirm. */
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
-  const got = await answered(now, spec, now, file);
+  const q = secondAsk(now, await workNow(spec));
+  const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  return r.marketingTalkRuledAgain(now, now.ruler, got.words, at(),
-    got.stands);
+  return r.marketingTalkRuledAgain(got.takeBack ? tookBack(now, at()) : now,
+    now.ruler, got.words, at(), got.takeBack);
 }
 
 /** What stopped each counted try of the ruled work, from the talk's own
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
-  for (const x of sinceRelease(t)) {
+  const lost = new Set();
+  for (const x of t.turns ?? []) {
     if (isTry(x)) out.push(DIED);
     else if (!out.length) continue;
+    else if (x.text === LOST) lost.add(out.length - 1);
     else if (x.refusal) out[out.length - 1] = x.text;
     else if (x.text.startsWith(NOTHING_NEW)) {
       const why = x.text.slice(NOTHING_NEW.length).trim();
@@ -309,7 +243,11 @@ export function failedTries(t) {
       else if (out.at(-1) === DIED) out[out.length - 1] = 'nothing new came';
     }
   }
-  return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
+  const none = out.length >= 2
+    && out.every((why, i) => why === DIED || lost.has(i));
+  const often = out.length === 2 ? 'twice' : `${out.length} times`;
+  return [...(none ? [`tried ${often}, nothing came back`] : []),
+    ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
 /** A wake for the silent asker: the same work, one asking; past its
@@ -348,7 +286,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
   const now = act?.counted
-    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
+    ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);
@@ -363,7 +301,7 @@ export async function carryOut(r, t, spec, at, file) {
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now));
+      return unmet(now, said.why, at(), !sent || spent(now), said.lost);
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };

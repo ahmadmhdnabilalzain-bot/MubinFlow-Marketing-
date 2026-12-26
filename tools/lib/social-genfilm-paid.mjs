@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
+import { heldRecord } from './paid-record.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
@@ -51,7 +52,7 @@ function taken(file) {
 /** What each paid slot (a door, a shot) was last bought with. */
 function bought(dir, id) {
   const file = path.join(dir, 'paid', `bought-${id}.json`);
-  const was = held(file) ?? {};
+  const was = heldRecord(file, dir) ?? {};
   return {
     /** Why this is a new purchase: the inputs that changed, [] when the
      * slot was never bought, null when the same ask was bought before. */
