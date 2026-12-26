@@ -68,8 +68,8 @@ test('a revised script with no reading is not confirmed by the old talk',
     const s = seats({ write: () => script('Bread by six.'), content: true });
     const brief = { ...BRIEF, positioning: {
       buyer: BRIEF.positioning.buyer } };
-    const got = { talks: jobTalks(), script: script('Bread by 6.'), base: '', reading: null,
-      talks: [] };
+    const got = { script: script('Bread by 6.'), base: '', reading: null,
+      talks: jobTalks() };
     await settleScript({ ...s, brief, got });
     const next = await reviseScript({ ...s, brief, got, notes: 'Say six.' });
     assert.notDeepEqual(scriptHolds(next), []);
