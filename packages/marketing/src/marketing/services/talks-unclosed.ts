@@ -5,9 +5,12 @@
 // task.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkDue, marketingTalkWaits,
+  marketingTalkDue, marketingTalkSilent, marketingTalkUnheard,
+  marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import type { MarketingNotify, MarketingStoreOps } from "../ports";
+import type {
+  MarketingClock, MarketingNotify, MarketingStoreOps,
+} from "../ports";
 import { marketingToldCut } from "./told-cut";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
@@ -55,16 +58,37 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
 
+/** Turns used up without a word is silence, and is written on the talk:
+ * the clock then comes back to it (talks-wake.ts). */
+async function silence(ops: MarketingStoreOps, client: string, id: string,
+  who: string, at: string): Promise<void> {
+  const got = await ops.get(client, "consult", id);
+  if (!got.ok) throw new Error(got.message);
+  let t: MarketingTalk = got.record;
+  while (!marketingTalkSilent(t, who)) {
+    const next = marketingTalkUnheard(t, who, at);
+    if (next === t) break;
+    t = next;
+  }
+  if (t === got.record) return;
+  const w = await ops.replace(client, "consult", t, got.version);
+  if (!w.ok) throw new Error(w.message);
+}
+
 /** Once the turns are used up, the team is told, once for each talk, by
- * the talk and the two who hold it. */
+ * the talk and the two who hold it, and the silent seat is marked. */
 export async function marketingTellUnclosed(
-  p: { store: MarketingStoreOps; notify: MarketingNotify },
+  p: { store: MarketingStoreOps; notify: MarketingNotify;
+    clock: MarketingClock },
   client: string, taskId: string): Promise<void> {
   const t = await p.store.get(client, "task", taskId);
   if (!t.ok) return;
   const owed = await marketingTalkTurns(p.store, t.record);
   if (!owed.spent) return;
+  const now = await p.clock.now();
+  if (!now.ok) throw new Error("no time to mark the silence at");
   for (const c of owed.talks) {
+    await silence(p.store, client, c.id, t.record.agent, now.instant);
     await p.notify.put(client, { to: { kind: "operator" },
       kind: "operator-advice",
       refersTo: [c.id, `${c.asker}-with-${c.to}`],
