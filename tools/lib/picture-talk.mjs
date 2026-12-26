@@ -62,6 +62,19 @@ const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
     return 'A new picture is made on the ruling.';
   }, { free: true });
 
+/** The director refuses the picture made on the ruling: the ruling is not
+ * met, whatever was filed as done when it was made. The talk as it is. */
+export function notMet(file, talk) {
+  const store = onOrder(file);
+  const t = store.talks.find((x) => x.id === talk.id);
+  delete t.acted;
+  t.turns.push({ by: SIGNER, kind: 'event', refusal: true,
+    text: 'The work made on the ruling was refused.',
+    at: new Date().toISOString() });
+  store.save();
+  return t;
+}
+
 const held = (step, why) => ({ ok: false, code: 'not-connected',
   message: `${step}: held: ${why}` });
 

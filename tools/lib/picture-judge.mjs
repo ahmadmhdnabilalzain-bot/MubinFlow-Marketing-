@@ -33,7 +33,7 @@ import { fileGone, makeLeft, remake, roundOf }
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
 import { TASTE_IS, tasteOf } from './taste-class.mjs';
-import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
+import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -262,12 +262,13 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const record = ok ? readRecord(r.out)
     : await recordOfReview(r, order, step, { file, jobNumber, deps });
   const points = record ? [record.answer] : [];
-  const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
+  let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
   // gone while it was reviewed: held before anything is bought or signed
   const since = gone();
   if (since) return since;
+  if (!ok && talk?.acted && talk.stands === false) talk = notMet(file, talk);
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
   if (roundOf(readOrder(file), step) > roundOf(order, step)) {

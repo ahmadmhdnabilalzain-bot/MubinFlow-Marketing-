@@ -9,7 +9,7 @@ import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { makes, SAME, seesNew, step }
+import { makes, SAME, seesNew, step, walking }
   from './plant.mjs';
 
 async function run(t, verdicts, dir = temp(t, 'opening-')) {
@@ -51,7 +51,7 @@ export default async function probe() {
   const kept = temp(t, 'opening-');
   const never = await step(() => run(t, () => false, kept),
     (n) => n.got.refusal?.message, SAME);
-  if (process.env.TALK_PLANT !== 'fresh') {
+  if (!walking()) {
     assert.match(never.got.note, /added to the direction/);
   }
   t.done();
