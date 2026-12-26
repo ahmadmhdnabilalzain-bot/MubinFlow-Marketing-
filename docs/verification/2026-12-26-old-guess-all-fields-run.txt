@@ -1,0 +1,44 @@
+Old guesses in every field that no longer takes one, run 2026-12-26.
+The real file store: a sound document is written, its journal line is
+rewritten with the guess the code of the time allowed, and the folder is
+opened again. No model was called. The 13 fields come from comparing the
+document schemas before and after client facts became stated or not given.
+
+Before the fix (head a58dcdc263), these did not open: budget-allocation
+allocation.envelope, averageOrder and costCeiling, both marketing-strategy
+contribution figures, and a disclosure chain saying "assumed".
+
+With the fix:
+an old guess in any field that no longer takes one > budget-allocation 
+allocation.envelope: the store opens, not given
+an old guess in any field that no longer takes one > budget-allocation 
+unitEconomics.averageOrder: the store opens, not given
+an old guess in any field that no longer takes one > budget-allocation 
+unitEconomics.contributionPerOrder.amount: the store opens, not given
+an old guess in any field that no longer takes one > budget-allocation 
+unitEconomics.costCeiling: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+budget.agencyFee: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+budget.mediaMonthly: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+goalTargetCeilingLeadDefinition.baselineValue: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+goalTargetCeilingLeadDefinition.costCeiling: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+goalTargetCeilingLeadDefinition.targetDate: the store opens, not given
+an old guess in any field that no longer takes one > client-brief 
+goalTargetCeilingLeadDefinition.targetValue: the store opens, not given
+an old guess in any field that no longer takes one > content-pillars 
+campaignIdeas.ideas.0.baseline: the store opens, not given
+an old guess in any field that no longer takes one > marketing-strategy 
+budgetAndForecast.contributionPerSale: the store opens, not given
+an old guess in any field that no longer takes one > marketing-strategy 
+budgetAndForecast.firstSaleContribution: the store opens, not given
+an old guess in any field that no longer takes one > a disclosure chain 
+that says assumed: opens, not read
+
+A charged plan that held a guess: not mended here. Plan approval and its
+charge leave whole with the merge-3 work, so no plan can stay stuck.
+An old guess opens no checklist line: the checklist reads the talk, never
+a filed document, and no second road of asking is built.

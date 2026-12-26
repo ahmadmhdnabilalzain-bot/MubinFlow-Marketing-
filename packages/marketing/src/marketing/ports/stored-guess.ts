@@ -9,12 +9,17 @@ const held = (r: unknown): Held => (r !== null && typeof r === "object"
   && !Array.isArray(r) ? r as Held : {});
 
 const G = "goalTargetCeilingLeadDefinition";
-/** Where each kind of document could hold a guess; `*` is every row. */
+/** Every field that was open to a guess and is now stated or not given,
+ * by kind of document; `*` is every row. */
 const FACTS: Record<string, string[]> = {
   "client-brief": [`${G}.baselineValue`, `${G}.targetValue`,
     `${G}.targetDate`, `${G}.costCeiling`, "budget.mediaMonthly",
     "budget.agencyFee"],
-  "budget-allocation": ["unitEconomics.contributionPerOrder.amount"],
+  "budget-allocation": ["unitEconomics.contributionPerOrder.amount",
+    "unitEconomics.averageOrder", "unitEconomics.costCeiling",
+    "allocation.envelope"],
+  "marketing-strategy": ["budgetAndForecast.contributionPerSale",
+    "budgetAndForecast.firstSaleContribution"],
   "content-pillars": ["campaignIdeas.ideas.*.baseline"],
 };
 

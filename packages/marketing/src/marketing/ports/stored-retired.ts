@@ -74,6 +74,7 @@ function cut(root: unknown, path: Path): boolean {
 /** Whether a record holds anything that has been removed. */
 export function marketingHoldsRemoved(record: unknown): boolean {
   return removed(record, []) !== null
+    || assumedChain("document", record)
     || JSON.stringify(seated(record)) !== JSON.stringify(record);
 }
 
@@ -90,9 +91,21 @@ function without(collection: string, record: unknown): unknown {
   return rest;
 }
 
+/** A disclosure chain that could say a hop was assumed. The record is
+ * not read: a chain with that hop dropped would tell something else. */
+function assumedChain(collection: string, record: unknown): boolean {
+  if (collection !== "document" || !isHeld(record)) return false;
+  const body = record["body"] as Held | undefined;
+  const hops = (body?.["chain"] as Held | undefined)?.["hops"];
+  return Array.isArray(hops)
+    && hops.some((h) => isHeld(h) && h["howKnown"] === "assumed");
+}
+
 export function marketingReadRetired(collection: string,
   stored: unknown): MarketingRetiredRead {
-  if (GONE.has(collection)) return { hidden: true };
+  if (GONE.has(collection) || assumedChain(collection, stored)) {
+    return { hidden: true };
+  }
   const record = without(collection, stored);
   if (!Object.hasOwn(MARKETING_COLLECTIONS, collection)
     || removed(record, []) === null) {
