@@ -7,8 +7,7 @@
 // (4sm), so the step then stands at "ready to judge". Motion where it
 // is off (website-motion-maker.mjs), the build (the web-developer
 // toolchain is not wired)
-// and the floor guidelines (a run far above any test cap) are named
-// gaps: dry, never faked.
+// are named gaps: dry, never faked.
 import { MATCH } from './build-match-key.mjs';
 import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';

@@ -74,7 +74,7 @@ review-pool-redacted**
 **pool-ingest-ledger**
 - Protected: ledger digest stale after a ledger change.
 - Why: the pool half is gone.
-- Verdict: covered by rules-in-force, rules-in-force-live.
+- Verdict: covered by rules-in-force, -live; stale digest: guard-rails.
 
 **knowledge-pool, pool-cache, pool-linked, pool-page, pool-report,
 pool-retrieve, pool-raw-note, pool-wanted**
@@ -95,7 +95,7 @@ pool-retrieve, pool-raw-note, pool-wanted**
 **pool-audit-checks**
 - Protected: no AED figure but the price file's (4vf, 5ca).
 - Why: the pool half is gone.
-- Verdict: covered by owner-terms-figures, owner-terms-parity.
+- Verdict: covered by owner-terms-*; a role-file price: guard-rails.
 
 **pool-proof, review-pool-proof, worked-from, loop-claim, social-receipt**
 - Protected: which pool files and guides a run used.
@@ -172,7 +172,7 @@ website-guide-roles, web-guide, review-video-sources, sector-bar-actions**
 pool-fix-web**
 - Protected: no stale phrase returns to the pack pages (they pass today).
 - Why: they guard pages no agent reads.
-- Verdict: dead; lenis in starters: owner-noes-product.
+- Verdict: dead; lenis in templates and starters: guard-rails.
 
 ## By case: subjects still in the tree
 
@@ -188,7 +188,7 @@ read). pool-fix-* cases are dead (ruled).
 | knowledge: refuses an old agent file | prompt.ts | system-prompt |
 | catalogue-lists: capped list refuses past limit | props.ts | list-limits |
 | pool-audit-checks: scripted 3D kit, tests only | door-scan | audit-door-scan |
-| pool-audit-checks: a price figure is a breach | price rule | owner-terms-* |
+| pool-audit-checks: a price figure is a breach | price rule | guard-rails |
 | review-video-sources: film guide 24 fps, titles | owner guide | makers-own |
 | door-ab-scope: no scope, flag or entry opens | judging-hold | judging-scope |
 | gen-loop-floor: final record, held, open talk | gen-loop | gen-loop |

@@ -1,7 +1,6 @@
 // What a tool that judges or makes a piece must reach before it acts
-// (LEDGER 4ny, 4nx): the pack of its agent, the floor guidelines (study
-// hash current), the visual evidence and the pictures, fetched by hash
-// from the references clone when not on this machine. Any gap throws
+// (LEDGER 4ny, 4nx): the visual evidence and the pictures, fetched by
+// hash from the references clone when not on this machine. Any gap throws
 // "references missing: ...", naming each one; nothing is skipped and no
 // smaller set is used. With `videoNotes: { sector, job }` it also
 // describes the sector's reference videos that have no note (LEDGER
