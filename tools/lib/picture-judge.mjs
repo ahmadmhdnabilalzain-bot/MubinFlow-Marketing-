@@ -11,7 +11,7 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { reviewFile, systemText } from '../media-review.mjs';
+import { readRecord, systemText, writeReview } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -170,10 +170,10 @@ export async function reviewOf(order, step, made, file, ctx) {
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
-  const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
-    outputTokens: r.units?.tokensOut, thoughtTokens: 0 }, r.model,
-  Number(r.costUsd ?? 0).toFixed(4))}Version: ${version}\n`;
-  fs.writeFileSync(out, text);
+  const text = writeReview(out, { text: r.text,
+    inputTokens: r.units?.tokensIn, outputTokens: r.units?.tokensOut,
+    thoughtTokens: 0 }, r.model, Number(r.costUsd ?? 0).toFixed(4), [],
+  `Version: ${version}\n`);
   return { out, text, version };
 }
 
@@ -220,7 +220,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version)
-    && !(talk.stands !== false && cannotLift(r.text))) return byRuling(ctx);
+    && !(talk.stands !== false && cannotLift(readRecord(r.out)?.findings))) {
+    return byRuling(ctx);
+  }
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

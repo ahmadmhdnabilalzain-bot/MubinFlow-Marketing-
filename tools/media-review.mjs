@@ -32,6 +32,7 @@ import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
+import { findingsOf } from "./lib/may-lift.mjs";
 import { keepJudgement, keptJudgement, mediaTalk, returnedBy,
   reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
@@ -220,6 +221,45 @@ export function wrapLong(text) {
   }).join("\n");
 }
 
+const KEY = /^(VERDICT|Version|Model):|^\{|^-{3,}$/i;
+
+/** The change points of a seat's raw answer, each whole: its "- " items
+ * with the lines that go on from them; where it lists none, its reasons. */
+export function pointsOf(raw) {
+  const listed = [];
+  const loose = [];
+  let open = false;
+  for (const line of String(raw).split('\n').map((l) => l.trim())) {
+    if (line.startsWith('- ')) {
+      listed.push(line.slice(2));
+      open = true;
+    } else if (!line || KEY.test(line)) open = false;
+    else if (open) listed[listed.length - 1] += ` ${line}`;
+    else loose.push(line);
+  }
+  return listed.length ? listed : loose;
+}
+
+/** Where the record of the review at `out` lies, beside it. */
+export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
+
+/** The record of the review at `out`, or undefined where there is none. */
+export const readRecord = (out) => (fs.existsSync(recordPath(out))
+  ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
+
+/** Writes the review at `out` and, beside it, what its raw answer holds,
+ * as data: never read back out of the wrapped text. `tail` follows the
+ * review; gives back the review's text. */
+export function writeReview(out, r, model, usd, sent = [], tail = '') {
+  const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
+    ?.toLowerCase() ?? null, points: pointsOf(r.text),
+    findings: findingsOf(r.text) };
+  fs.writeFileSync(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
+  const text = reviewFile(r, model, usd, sent) + tail;
+  fs.writeFileSync(out, text);
+  return text;
+}
+
 export function reviewFile(r, model, usd, sent = []) {
   const files = sent.length
     ? `Files sent (${sent.length}):\n${sent.map((f) => `- ${f}`)
@@ -251,7 +291,11 @@ export function judgementProblems(rec, read) {
     return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
   }
-  const open = reviewTalkFault(text);
+  let record;
+  try { record = JSON.parse(read(recordPath(rec.reviewFile))); } catch {
+    record = undefined;
+  }
+  const open = reviewTalkFault(text, record);
   return open ? [`${at}: ${open}`] : [];
 }
 
@@ -301,7 +345,7 @@ async function bought(a, bar, ask) {
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
   return { text: r.text, returned, premium: pv?.returned,
-    head: reviewFile(r, r.model, usd, sent) + wrapLong(tail),
+    review: r, usd, sent, tail: wrapLong(tail),
     paid: `cost USD ${usd} (${r.inputTokens} in, `
       + `${r.outputTokens + r.thoughtTokens} out)` };
 }
@@ -321,14 +365,16 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     : orderAsk(claudeAsk, a.order);
   const kept = keptJudgement(a);
   const judged = kept ?? await bought(a, bar, ask);
-  const { talk, line } = await mediaTalk({ a, text: judged.text,
+  const { talk, line, unlifted } = await mediaTalk({ a, text: judged.text,
     returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: ask }) });
   if (!kept) keepJudgement(a, judged);
-  fs.writeFileSync(a.out, judged.head + line);
+  writeReview(a.out, judged.review, judged.review.model, judged.usd,
+    judged.sent, judged.tail + line);
   console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
-  if (talk.state !== "confirmed" || line.includes(" stopped")) {
+  if (unlifted) console.log(unlifted);
+  if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
     console.error(judged.premium
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");

@@ -169,9 +169,7 @@ export function haveOf(reply) {
  * and a side's yes are kept: after anything else, asking again must reach
  * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
-  if (asked.includes(RULE_ASK)) {
-    return ruleOf(answer) !== null || takeBackOf(answer) !== null;
-  }
+  if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
   return h.confirmed && !h.unread && h.words !== '';

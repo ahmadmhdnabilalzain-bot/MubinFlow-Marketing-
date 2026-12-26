@@ -20,6 +20,7 @@ import { talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { readRecord } from '../media-review.mjs';
 import { withUsage } from './usage.mjs';
 
 const SIGNER = 'creative-director';
@@ -141,7 +142,7 @@ export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
   // "stands" lifts a matter of taste alone, by either mark of the review
-  const hard = cannotLift(r.text);
+  const hard = cannotLift(readRecord(r.out)?.findings);
   if (talk.stands !== true || hard
     || (talk.work && talk.work.refusal !== 'taste')) {
     return holdPicture({ file, step, jobNumber, deps }, talk, hard

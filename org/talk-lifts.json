@@ -13,7 +13,7 @@
     "ideas ranked below the fresh set"],
   "tools/lib/concept-edit-talk.mjs": ["quality",
     "the opener's objection to an edit"],
-  "tools/lib/concept-talk.mjs": ["quality",
+  "tools/lib/concept-talk.mjs": ["unmarked",
     "the concept matters; concept gate faults stay"],
   "tools/lib/social-directions.mjs": ["quality",
     "a direction the director did not take"],

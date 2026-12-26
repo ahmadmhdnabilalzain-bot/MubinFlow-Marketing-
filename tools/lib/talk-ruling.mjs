@@ -157,7 +157,7 @@ export async function confirmHad(r, t, spec, at, file) {
 
 const APPLIED = 'New work came on the ruling.';
 const DIED = 'the run stopped during it';
-const LOST = 'nothing came back: ';
+const LOST = 'That try brought nothing back.';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** What the maker must do: the ruling, then what the one who asked said
@@ -183,8 +183,8 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   } catch (e) {
     // a throw or an unreadable make is a try on every road, said to have
     // brought nothing back
-    return { nothing: true, why: e instanceof Refused ? e.message
-      : `${LOST}${e.message}` };
+    return { nothing: true, why: e.message,
+      ...(e instanceof Refused ? {} : { lost: true }) };
   }
   if (words === LATER) return LATER;
   if (laid(await work()) === was) return { nothing: true };
@@ -206,9 +206,11 @@ function askManager(t) {
 
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
-  ...(why ? { stop: why } : {}) });
+const unmet = (t, why, at, stays, lost) => {
+  const talk = noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at);
+  return { ok: true, held: stays, talk: lost ? noted(talk, LOST, at) : talk,
+    ...(why ? { stop: why } : {}) };
+};
 
 /** The manager is asked about work still refused: its answer is the
  * ruling as it now is, which both sides then confirm. */
@@ -229,9 +231,11 @@ async function again(r, t, spec, at, file) {
  * record; a try with nothing filed after it died with its run. */
 export function failedTries(t) {
   const out = [];
+  const lost = new Set();
   for (const x of t.turns ?? []) {
     if (isTry(x)) out.push(DIED);
     else if (!out.length) continue;
+    else if (x.text === LOST) lost.add(out.length - 1);
     else if (x.refusal) out[out.length - 1] = x.text;
     else if (x.text.startsWith(NOTHING_NEW)) {
       const why = x.text.slice(NOTHING_NEW.length).trim();
@@ -240,7 +244,7 @@ export function failedTries(t) {
     }
   }
   const none = out.length >= 2
-    && out.every((why) => why === DIED || why.startsWith(LOST));
+    && out.every((why, i) => why === DIED || lost.has(i));
   const often = out.length === 2 ? 'twice' : `${out.length} times`;
   return [...(none ? [`tried ${often}, nothing came back`] : []),
     ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
@@ -297,7 +301,7 @@ export async function carryOut(r, t, spec, at, file) {
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now));
+      return unmet(now, said.why, at(), !sent || spent(now), said.lost);
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };

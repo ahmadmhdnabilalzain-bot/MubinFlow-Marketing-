@@ -184,7 +184,8 @@ const UNREAD = { findings: [], answers: [], setAside: null };
 const recordOf = (ctx, s) => {
   const r = s.last ?? UNREAD;
   const status = r.setAside ? "set-aside"
-    : openReads(s.talks) || (open(r) && !letStand(s)) ? "blocked" : "clear";
+    // a finding is a rule, never a matter of taste: no ruling lifts it
+    : openReads(s.talks) || open(r) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
     answers: r.answers, findings: r.findings, history: s.history,
     talks: s.talks,
