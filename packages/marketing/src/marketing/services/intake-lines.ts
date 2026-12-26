@@ -93,7 +93,8 @@ export function marketingLineRefusal(q: MarketingIntakeAsked,
     return `"${q.field}" needs the whole story: ask deeper until a `
       + "stranger could write that page from it";
   }
-  if (q.answer === "fact" && (yes || NO.includes(v))) {
+  if (q.answer === "fact" && (yes || NO.includes(v)
+    || (q.oneAtLeast === true && /^(none|nothing)$/.test(v)))) {
     return `"${q.field}" needs ${q.inHand}; a yes or no alone is not it`;
   }
   return undefined;

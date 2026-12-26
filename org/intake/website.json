@@ -44,14 +44,16 @@
     {
      "id": "action", "field": "action", "required": true,
      "en": [
-      "When someone lands on your site, what is the single most",
-      "important action you want them to take (book a call,",
-      "buy, request a quote, WhatsApp you)?"
+      "What should a visitor do on your site (book, call,",
+      "WhatsApp, buy, ask for an offer)? Name each, the most",
+      "important first, and where it leads: number, address or",
+      "page. One is enough."
      ],
-     "what": "The one main action of the site",
+     "what": "The visitor's actions, most important first, with targets",
      "usedBy": ["website/website-brief", "website/website-build"],
-     "readFrom": ["site-tech"], "inHand": "One action named", "answer": "fact",
-     "ownYes": true
+     "readFrom": ["site-tech"],
+     "inHand": "At least one action, and a target for each one named",
+     "answer": "fact", "ownYes": true, "oneAtLeast": true
     },
     {
      "id": "whyUs",
