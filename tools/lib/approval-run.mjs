@@ -12,6 +12,7 @@ import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
   makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
+import { unsettled } from './talk-state.mjs';
 import { against, assertAgent, disagree, file, review }
   from './approval-review.mjs';
 import { askConsult, Unclear } from './approval-asks.mjs';
@@ -140,6 +141,17 @@ async function readAgain(run, t) {
   }
   return { status: 'held', by: t.asker, records: run.records,
     secondStop: true };
+}
+
+/** A run that died on the road the second read picked goes on from there:
+ * the seats that returned the document are not asked again. */
+async function onRoad(run, t) {
+  if (t.state === 'open') {
+    await run.rework(run.artifact, [t.turns[0].text], t.asker);
+    await answerOpen(run, t);
+    await remade(run, t.asker);
+  }
+  return lastRead(run, t.asker);
 }
 
 async function lastRead(run, seat) {
@@ -288,6 +300,10 @@ async function climb(run, opts) {
   const { artifact, matrix } = run;
   const back = await ruledBefore(run, opts);
   if (back) return back;
+  const road = secondReadOf(run);
+  if (road && road.readStopped === undefined && unsettled(road)) {
+    return onRoad(run, road);
+  }
   await takenUp(run);
   const read = secondReadOf(run);
   if (read?.readStopped !== undefined) return readAgain(run, read);
