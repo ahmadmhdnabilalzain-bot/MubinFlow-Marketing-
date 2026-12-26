@@ -8,3 +8,7 @@ export function wordsOf(sent) {
   assert.ok(at >= 0, `no refused work follows: ${sent}`);
   return String(sent).slice(0, at);
 }
+
+/** The findings line a reviewer's answer declares, as its task asks. */
+export const FOUND = 'Findings: {"findings": [{"finding": "the light is '
+  + 'flat", "kind": "light"}]}';

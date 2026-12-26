@@ -175,37 +175,78 @@ test('the signer\'s model is the footer\'s, never a line of the body',
     }
   });
 
-test('the paid remake is told each point whole, over three lines, EN and '
-  + 'AR', async () => {
+const FOUND = 'Findings: {"findings": [{"finding": "the headline is cut", '
+  + '"kind": "composition"}]}';
+// a tools reader's answers, and long points in both languages
+const ANSWERS = [
+  '1. The headline is cut off at the right edge.\n2. The hand holds the cup '
+    + 'the wrong way.\n3. العنوان العربي مقطوع.\n- minor: warm the light',
+  '- The headline is cut off.\n\nالعنوان مقطوع من اليمين.',
+  'What works:\n- the light is good\n\nWhat fails: the headline is cut off '
+    + 'and the price is wrong.',
+  '## Points\n* headline cut off\n* wrong price\n- keep the light',
+  `- ${'Move the mark to the calm ground. '.repeat(8)}END-EN\n`
+    + `- ${'انقل العلامة إلى الأرضية الهادئة. '.repeat(8)}النهاية`,
+];
+const NOTHING = ['refused', 'I cannot see the picture.',
+  '**VERDICT: changes-asked**'];
+
+/** One judged step whose signer answers `said`, then `again` when it is
+ * asked for its findings; what the maker and the signer were sent. */
+async function judged(said, again = 'I have nothing to add.') {
   const runs = process.env.MF_JUDGED_RUNS_FILE;
   process.env.MF_JUDGING_HOLD_FILE = LIFTED;
   delete process.env.MF_JUDGED_RUNS_FILE;
-  const en = 'Move the mark out of the sky and give it the calm ground at '
-    + 'the foot of the frame, where the eye rests after the loaf and the '
-    + 'hand that holds it, and keep the warm light on it END-EN.';
-  const ar = 'انقل العلامة من السماء إلى الأرضية الهادئة أسفل الصورة، حيث '
-    + 'تستقر العين بعد الرغيف واليد التي تحمله، وأبقِ الضوء الدافئ عليها، '
-    + 'ولا تغيّر شيئًا آخر في المشهد ولا في ترتيب العناصر داخل الإطار آخر.';
-  // the signer's own answer breaks a point over lines of its own too
-  const broken = (s) => `- ${s.replace(/(.{60}\S*) /g, '$1\n  ')}`;
   try {
     const { file } = order();
     fs.mkdirSync(path.join(path.dirname(file), 'docs'));
-    let got;
-    const ask = async ({ task }) => ({ model: 'claude-opus-4-1', costUsd: 0,
-      units: {}, text: 'VERDICT: changes-asked\nVersion: '
-        + `${/^Version: (\w+)$/m.exec(task)[1]}\n${broken(en)}\n- ${ar}\n` });
-    const make = async (x) => { got = x.remake.points;
+    const made = [];
+    const asks = [];
+    const ask = async ({ task }) => {
+      asks.push(task);
+      const version = task.startsWith('Judge ')
+        ? /^Version: (\w+)$/m.exec(task)[1] : undefined;
+      return { model: 'claude-opus-4-1', costUsd: 0, units: {},
+        text: version ? `VERDICT: changes-asked\nVersion: ${version}\n${said}`
+          : again };
+    };
+    const make = async (x) => { made.push(x.remake.points);
       return { ok: false, code: 'failed' }; };
-    await judgeStep({ file, step: STEP, flow: {}, jobNumber: 'J-1',
-      deps: { ask, make, loopCfg: { reviewHold: { held: false } } } });
-    assert.deepEqual(got, [en, ar]);
-    const rec = JSON.parse(fs.readFileSync(path.join(path.dirname(file),
-      'docs', `${STEP}-review.record.json`), 'utf8'));
-    assert.deepEqual(rec, { verdict: 'changes-asked', points: [en, ar],
-      findings: [] });
+    const run = () => judgeStep({ file, step: STEP, flow: {},
+      jobNumber: 'J-1', deps: { ask, make,
+        loopCfg: { reviewHold: { held: false } } } });
+    await run();
+    const rows = () => (JSON.parse(fs.readFileSync(file)).approvals ?? [])
+      .filter((r) => r.kind === 'held');
+    return { made, asks, run, rows };
   } finally {
     process.env.MF_JUDGING_HOLD_FILE = HELD;
     process.env.MF_JUDGED_RUNS_FILE = runs;
   }
+}
+
+test('the paid remake is told the whole answer, word for word', async () => {
+  for (const said of ANSWERS) {
+    const { made } = await judged(`${said}\n${FOUND}`);
+    assert.equal(made.length, 1);
+    const [[told]] = made;
+    assert.ok(told.includes(`${said}\n${FOUND}`), told);
+    assert.doesNotMatch(told, /^(Model|Cost|Tokens):/m);
+  }
+});
+
+test('no declared finding: no make, the reviewer is asked again',
+  async () => {
+    for (const said of [...ANSWERS.slice(0, 4), ...NOTHING]) {
+      const got = await judged(said);
+      assert.equal(got.made.length, 0, said);
+      assert.equal(got.asks.length, 2, said);
+      assert.equal(got.rows().length, 1, said);
+    }
+  });
+
+test('findings given when asked again buy the remake', async () => {
+  const { made } = await judged('refused', FOUND);
+  assert.equal(made.length, 1);
+  assert.ok(made[0][0].includes('refused'));
 });

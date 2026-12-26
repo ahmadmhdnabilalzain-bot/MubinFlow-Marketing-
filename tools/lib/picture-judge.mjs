@@ -11,8 +11,9 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { modelOf, readRecord, systemText, writeReview }
-  from '../media-review.mjs';
+import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
+  writeReview } from '../media-review.mjs';
+import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -116,6 +117,7 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
   `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
+  FINDINGS_NOTE,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -176,6 +178,28 @@ export async function reviewOf(order, step, made, file, ctx) {
   return { out, text, version };
 }
 
+const ASK_AGAIN = 'You reviewed a picture and asked for no change that '
+  + 'can be read. Say what is wrong with it. ' + FINDINGS_NOTE;
+
+/** The record of the review `r`, with the findings its reviewer declared:
+ * asked again for them, in words and never by a make, where it declared
+ * none. A review filed before its record was kept is its filed text. */
+async function recordOfReview(r, order, step, ctx) {
+  const record = readRecord(r.out)
+    ?? { verdict: null, answer: bodyOf(r.text), findings: [] };
+  if (declared(record.findings).length) return record;
+  const said = await withUsage({ actions: ACTIONS, job: ctx.jobNumber,
+    step: `${step}-review`, role: SIGNER, service: 'website',
+    root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
+    channel: 'picture-judge', model: MODEL, step: 'review',
+    system: systemText(SIGNER, []), files: [],
+    task: `${ASK_AGAIN}\n\nYour review:\n${record.answer}` }));
+  const findings = findingsOf(said.text);
+  const got = declared(findings).length ? { ...record, findings } : record;
+  writeRecord(r.out, got);
+  return got;
+}
+
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
@@ -207,8 +231,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     throw e;
   }
   const ok = approvedFor(r.text, r.version);
-  // a review written before its record was kept names no point
-  const points = readRecord(r.out)?.points ?? [];
+  // the maker is told the reviewer's whole answer, never a selection
+  const record = ok ? readRecord(r.out)
+    : await recordOfReview(r, order, step, { jobNumber, deps });
+  const points = record ? [record.answer] : [];
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
@@ -225,12 +251,13 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return holdPicture(ctx, talk);
   }
   if (!ok) {
-    if (points.length && makeLeft(readOrder(file), step, deps)) {
+    const found = declared(record.findings).length > 0;
+    if (found && makeLeft(readOrder(file), step, deps)) {
       return remake({ ...ctx, order }, points);
     }
-    return holdPicture(ctx, talk, points.length ? 'the picture is refused and '
-      + 'no new one is left to buy' : 'the picture is refused and its review '
-      + 'names no point to remake from');
+    return holdPicture(ctx, talk, found ? 'the picture is refused and no new '
+      + 'one is left to buy' : 'the picture is refused and its reviewer has '
+      + 'named nothing to change; they are asked again');
   }
   return sign(made, { model: modelOf(r.text), reviewFile: r.out });
 }

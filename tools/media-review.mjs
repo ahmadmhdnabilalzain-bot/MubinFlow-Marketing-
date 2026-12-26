@@ -26,6 +26,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { findingsOf } from './lib/may-lift.mjs';
+import { worded } from './lib/talks.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -219,25 +221,6 @@ export function wrapLong(text) {
   }).join("\n");
 }
 
-const KEY = /^(VERDICT|Version|Model):|^\{|^-{3,}$/i;
-
-/** The change points of a seat's raw answer, each whole: its "- " items
- * with the lines that go on from them; where it lists none, its reasons. */
-export function pointsOf(raw) {
-  const listed = [];
-  const loose = [];
-  let open = false;
-  for (const line of String(raw).split('\n').map((l) => l.trim())) {
-    if (line.startsWith('- ')) {
-      listed.push(line.slice(2));
-      open = true;
-    } else if (!line || KEY.test(line)) open = false;
-    else if (open) listed[listed.length - 1] += ` ${line}`;
-    else loose.push(line);
-  }
-  return listed.length ? listed : loose;
-}
-
 /** Where the record of the review at `out` lies, beside it. */
 export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
 
@@ -245,13 +228,29 @@ export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
 export const readRecord = (out) => (fs.existsSync(recordPath(out))
   ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
 
-/** Writes the review at `out` and, beside it, what its raw answer holds,
- * as data: never read back out of the wrapped text. `tail` follows the
+// what `findingsOf` gives where a review declares none
+const UNDECLARED = findingsOf('')[0].finding;
+
+/** The findings the reviewer itself declared, each with words. */
+export const declared = (findings) => (findings ?? []).filter((f) =>
+  worded(f?.finding) && f.finding !== UNDECLARED);
+
+/** A filed review's text without the footer the code writes. */
+export const bodyOf = (text) => String(text).split('\n\n---\n\n')[0];
+
+/** Writes the record beside the review at `out`. */
+export const writeRecord = (out, record) => fs.writeFileSync(recordPath(out),
+  `${JSON.stringify(record, null, 2)}\n`);
+
+/** Writes the review at `out` and, beside it, its raw answer whole and
+ * what it declares, as data: never read back out of the wrapped text.
+ * `tail` follows the
  * review; gives back the review's text. */
 export function writeReview(out, r, model, usd, sent = [], tail = '') {
   const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
-    ?.toLowerCase() ?? null, points: pointsOf(r.text), findings: [] };
-  fs.writeFileSync(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
+    ?.toLowerCase() ?? null, answer: r.text,
+    findings: findingsOf(r.text) };
+  writeRecord(out, record);
   const text = reviewFile(r, model, usd, sent) + tail;
   fs.writeFileSync(out, text);
   return text;

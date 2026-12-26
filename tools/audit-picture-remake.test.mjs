@@ -7,7 +7,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { pointsOf } from './media-review.mjs';
 import { remake } from './lib/picture-remake.mjs';
 
 const STEP = 'website-visuals';
@@ -43,7 +42,7 @@ for (const [n, rounds] of [[1, [1]]]) {
         const r = await remake({ file, step: STEP, order: o,
           made: o.records.at(-1), flow, deps: { make },
           sign: async () => { throw new Error('signed'); } },
-        pointsOf(REVIEW));
+        [REVIEW]);
         assert.equal(r.ok, false);
         assert.equal(r.code, 'not-connected');
         assert.match(r.message, /usage refused/);

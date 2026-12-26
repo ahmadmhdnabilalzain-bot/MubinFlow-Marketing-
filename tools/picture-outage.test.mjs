@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { pointsOf } from './media-review.mjs';
 import { remake } from './lib/picture-remake.mjs';
 import { isOutage } from './lib/picture-outage.mjs';
 
@@ -39,7 +38,7 @@ const flow = { main: async () => {
 const pass = (file, o, make) => remake({ file, step: STEP,
   order: o, made: o.records.at(-1), flow,
   deps: { make }, sign: async () => { throw new Error('signed'); } },
-pointsOf(REVIEW));
+[REVIEW]);
 
 for (const rounds of [[1]]) {
   test(`round ${rounds.length}: an outage is neither a try nor a `

@@ -10,7 +10,6 @@ import path from 'node:path';
 import {
   makeLeft, remake, remakeRefs, remakeTask, roundOf,
 } from './lib/picture-remake.mjs';
-import { pointsOf } from './media-review.mjs';
 import { signRecord } from './lib/picture-judge.mjs';
 import { orderAtPictures } from './fixtures/picture-remake-order.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -38,14 +37,7 @@ const filing = { main: async ([, file, recFile]) => {
   fs.writeFileSync(file, JSON.stringify(o));
 } };
 const run = ({ dir, file, o }, deps) => remake({ file, step: STEP,
-  order: o, made: o.records.at(-1), flow: filing, deps }, pointsOf(REVIEW));
-
-test('the points are what the review lists', () => {
-  assert.deepEqual(pointsOf(REVIEW),
-    ['the sky is flat', 'the mark is cropped']);
-  assert.deepEqual(pointsOf('VERDICT: changes-asked\nVersion: v\nToo dim.\n'
-    + '\n---\n'), ['Too dim.']);
-});
+  order: o, made: o.records.at(-1), flow: filing, deps }, [REVIEW]);
 
 test('the first changes-asked remakes once, from the points', async () => {
   const at = order([1]);
@@ -58,7 +50,7 @@ test('the first changes-asked remakes once, from the points', async () => {
   assert.equal(r.ok, false);
   assert.equal(r.team, undefined);
   assert.match(r.message, /remade once/);
-  assert.equal(got.points.length, 2);
+  assert.deepEqual(got.points, [REVIEW]);
   assert.deepEqual(got.previous, at.o.records[0].files);
   const after = JSON.parse(fs.readFileSync(at.file));
   assert.equal(roundOf(after, STEP), 2);
@@ -75,10 +67,10 @@ test('a remade step waits for its judge again, as round 2', () => {
   assert.equal(state([1, 2]).round, 2);
 });
 
-test('the maker is told to change only what the points name', () => {
+test('the maker is told to change only what the review names', () => {
   const t = remakeTask({ points: ['the sky is flat'] });
   assert.match(t, /change only/i);
-  assert.match(t, /- the sky is flat/);
+  assert.match(t, /\n\nthe sky is flat|\nthe sky is flat/);
   assert.equal(remakeTask(undefined), '');
   const { dir } = order([1]);
   const refs = remakeRefs({ previous: [path.join(dir, 'p1.png')] });

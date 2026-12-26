@@ -20,13 +20,13 @@ const makes = (order, step) => (order.records ?? []).filter((r) =>
 export const roundOf = (order, step) => makes(order, step).length;
 
 const corrected = 'This is a remake. The first picture is sent as the '
-  + 'reference: change only what these points name and keep everything '
+  + 'reference: change only what the words below name and keep everything '
   + 'else.';
 
 /** The lines the maker adds to its task for a remake; '' otherwise. */
 export const remakeTask = (remake) => (remake
   ? `\n\n${corrected}\n`
-    + remake.points.map((p) => `- ${p}`).join('\n') : '');
+    + remake.points.join('\n\n') : '');
 
 export const remakeRefs = (remake) => (remake?.previous ?? []).map((f) =>
   ({ label: 'the picture to correct', bytes:
