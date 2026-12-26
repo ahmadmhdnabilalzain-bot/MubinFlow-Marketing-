@@ -11,6 +11,9 @@ import { openGate } from './pre-make.mjs';
 import { approvedScript } from './prompt-record-testkit.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
+import { atPlace } from './paid-place.mjs';
+import { takeOf } from './people-take.mjs';
+import { pictureModel } from './people-render.mjs';
 import { genFilmPorts } from './social-genfilm-ports.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -98,7 +101,21 @@ const model3d = async ({ jobs, http }) => {
   writeAtomic(path.join(dir, 'cot.glb'), made.content);
 };
 
-export const ROADS = { 'film-direct': shot('direct'),
+/** Two candidates of a cast member: the same words, two takes. */
+const people = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const o = { job: JOB, dir, ratio: '4:5',
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask: seat, config: config(false), premake: openGate(),
+      read: async () => ({ people: true, under21: false, why: '' }) } };
+  for (const n of [0, 1]) {
+    const got = await atPlace(`cast/face/${n}`, () => takeOf(o, {
+      task: 'Write the prompt of a portrait.', uploads: [] }));
+    writeAtomic(path.join(dir, `candidate-${n}.png`), got.bytes);
+  }
+};
+
+export const ROADS = { people, 'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,

@@ -1,6 +1,7 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
+import { placeNow } from './paid-place.mjs';
 import { paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
@@ -71,12 +72,15 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     references: [], planId, checklist: files,
+    ...(placeNow() && { work: `${placeNow()}|${step}` }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
     service: 'social-content', planId, checklist: files },
   () => (d.run ?? m.runFalOp)(ctx, op));
-  if (got.ok === false) throw new Error(got.message);
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
   // the job is let go by whoever files the piece (gen-loop-make.mjs)
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,

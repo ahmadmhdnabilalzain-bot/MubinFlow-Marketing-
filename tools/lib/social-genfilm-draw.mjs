@@ -8,6 +8,7 @@ import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
+import { atPlace } from './paid-place.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -65,8 +66,9 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     row.n += 1;
     k.keep();
     k.pay(k.d.parts.price, `${kind} picture`);
-    const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
-      shape: shapeOfFilm(k.film) });
+    const got = await atPlace(`${k.id}/${name}#${row.n}`,
+      () => k.d.parts.picture({ kind, prompt: ask, entry, refs,
+        shape: shapeOfFilm(k.film) }));
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
     had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
       bytes: got.bytes, carried: had }) ?? null;

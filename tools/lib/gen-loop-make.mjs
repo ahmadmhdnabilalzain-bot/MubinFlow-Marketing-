@@ -70,7 +70,13 @@ async function attempt(ctx, shelf, at, steps) {
     }
     return { made };
   } catch (e) {
-    if (!neverAccepted(e, sent)) throw e;
+    // held or unsent by the paid layer: nothing was bought, it is a try
+    const unbought = ['refused', 'unsent'].includes(e.state);
+    if (!unbought && !neverAccepted(e, sent)) {
+      // a failure with no paid job behind it: the make is used, not owed
+      if (!e.state) shelf.spent(entry);
+      throw e;
+    }
     shelf.tried(entry);
     ctx.record.makes.pop();
     // the spend gate refused: no call went out, so it is no try either
