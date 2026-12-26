@@ -5,8 +5,9 @@ import {
   marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
-import { marketingHeldAlarm } from "./talks-held";
-import { marketingToldCut } from "./told-cut";
+import {
+  marketingHeldAlarm, marketingTalkHeldSubject,
+} from "./talks-held";
 
 /** How one channel asks one seat, once. */
 export type MarketingTalkAsker =
@@ -28,14 +29,13 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
       && Date.parse(clientAt) > Date.parse(last));
 }
 
-const SILENT = "silent talk ";
-
-/** One alarm a talk to the Operations Manager, on its first re-asking.
- * The talk such an alarm later becomes raises none of its own. */
+/** The silent talk's one row, to the Operations Manager, filed under the
+ * name its release opens: a hold told elsewhere is the same row. The talk
+ * such a row later becomes files none of its own. */
 async function alarmed(store: MarketingStore, client: string,
   t: MarketingTalk, who: string, at: string): Promise<void> {
-  if (t.question.startsWith(`talk-held/${SILENT}`)) return;
-  const subject = marketingToldCut(`${SILENT}${t.id}`, 80);
+  if (t.question.startsWith("talk-held/talk ")) return;
+  const subject = marketingTalkHeldSubject(t);
   if (!await marketingHeldAlarm(store, client, subject, subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
     at, undefined, "operations-manager")) {

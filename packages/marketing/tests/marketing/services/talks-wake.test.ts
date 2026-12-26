@@ -116,7 +116,7 @@ describe("the due-talks reader", () => {
     const l = await r.ports.store.list(CLIENT, "alarm");
     expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner,
       x.record.subject])).toEqual([["talk-held",
-      "operations-manager", "silent talk talk-1"]]);
+      "operations-manager", "talk talk-1"]]);
   });
   it("is still asked after twelve wakes: one alarm, never closed",
     async () => {

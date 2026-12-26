@@ -3,7 +3,8 @@
 // in words is the way out; no time and no silent closing releases it.
 import { MarketingAlarm } from "@payroll/contract";
 import {
-  marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
+  marketingAlarmWords, marketingAnswerBy, marketingMarkOf,
+  marketingTalkNeedsPerson,
   marketingTalkRetries, marketingTalkDue, marketingTalkRetry,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -16,7 +17,11 @@ import { marketingToldCut } from "./told-cut";
 export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
+  const name = `talk ${t.id}`, room = 80 - again.length;
+  if (name.length <= room) return name + again;
+  // cut names keep the whole id's mark, so no two talks share a row
+  const mark = ` ${marketingMarkOf(t.id)}`;
+  return marketingToldCut(name, room - mark.length) + mark + again;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
