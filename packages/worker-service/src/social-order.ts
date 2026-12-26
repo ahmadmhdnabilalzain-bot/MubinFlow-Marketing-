@@ -13,6 +13,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
+import { raiseHeld } from "./social-order-held";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -111,6 +112,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
     Object.assign(p, next, { status: "held",
       check: v.unprepared ? "unprepared" : "returned",
       reasons: v.reasons, checkedAt: c.at });
+    await raiseHeld(c, p, v.rows);
     await tellHold(c, p);
     return;
   }

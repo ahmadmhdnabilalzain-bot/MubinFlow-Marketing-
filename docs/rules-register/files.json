@@ -43794,8 +43794,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// and a retry must not make them again ⏎ * asked again ",
-    "once a day, never every tick. */"
+    "// and a retry must not make them again ⏎ * other is asked ",
+    "again once a day, never every tick. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
