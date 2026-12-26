@@ -25,6 +25,7 @@ import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { partOf } from "./gen-loop-part.mjs";
+import { worded } from "./talks.mjs";
 import { unsettled } from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
@@ -51,6 +52,10 @@ const FORM = {
 };
 const MAKER_STEPS = ["draft", "adjust", "ack"];
 
+/** Our own fault, never a seat's silence. */
+const wrongModel = (why) => Object.assign(new LoopRefusal(why),
+  { ours: true });
+
 async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
@@ -58,7 +63,7 @@ async function ask(ctx, step, model, task, files = []) {
   const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
     : FORM[step];
   const want = MAKER_STEPS.includes(step) ? isSonnet : isOpus;
-  if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
+  if (!want(model)) throw wrongModel(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
   const a = await withActions({ actions: ctx.job.actions,
     kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
@@ -67,8 +72,9 @@ async function ask(ctx, step, model, task, files = []) {
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job }));
-  if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
-    + `served by ${a.model}`);
+  if (!want(a.model ?? model)) {
+    throw wrongModel(`${step} was served by ${a.model}`);
+  }
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
   if (step === "draft" || step === "adjust") ctx.planId = a.callId;
@@ -118,6 +124,20 @@ async function draftStep(ctx, media) {
 const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
   ctx.models.review, t, files), task, (text) =>
   parseReview(text, ctx.pool.segments));
+
+/** The first judging of a made thing: one ask, then the clock's
+ * (first-judging.mjs). No repair is asked in the same run. */
+const judgedOnce = async (ctx, task, files) => {
+  const review = parseReview(await ask(ctx, "review", ctx.models.review,
+    task, files), ctx.pool.segments);
+  // marks alone are no words: nothing passes or fails on them
+  const said = review.adjustments.length
+    ? review.adjustments.map((a) => a.what)
+    : ctx.pool.segments.map((s) => review.checked
+      .find((c) => c.segment === s.id).reason);
+  if (!said.every(worded)) throw new LoopRefusal("the review says no word");
+  return review;
+};
 
 async function reviewStep(ctx, draft, media) {
   const task = handed(ctx, "judge", `${jobWords(ctx)}\n\n--- draft ---\n${
@@ -196,7 +216,8 @@ const makeSteps = (ctx, save) => ({
     noteRender(ctx.record, r);
     return r;
   },
-  judge: (task, files) => judged(ctx, handed(ctx, "judge", task), files),
+  judge: (task, files) => judgedOnce(ctx, handed(ctx, "judge", task),
+    files),
   mend: (plan, faults) => applied(ctx, plan, faults),
   sheet: (plan, made) => handed(ctx, "judge", sheetTask(ctx, plan, made)),
   seats: { say: (seat, step, task, files) => withUsage({ role: seat,

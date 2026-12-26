@@ -1,6 +1,6 @@
 // The owner, 24 December: a re-run takes what is on file and never buys it
 // again; two makes at most over the order; a refused thing is kept.
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -50,10 +50,13 @@ test("a re-run takes the filed thing and buys nothing", async () => {
   assert.equal(b.record.taken, true);
 });
 
-test("a judge call that failed judges the same file again", async () => {
+test("a judge call that failed judges the same file again", async (t) => {
+  mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const shelf = taking(), calls = [];
   await assert.rejects(() => run(shelf, () => {
     throw new Error("the judge timed out"); }, calls), /timed out/);
+  mock.timers.setTime(Date.now() + 10 * 60_000);
   const r = await run(shelf, passes, calls);
   assert.equal(calls.length, 1);
   assert.equal(String(r.content), "made 1");

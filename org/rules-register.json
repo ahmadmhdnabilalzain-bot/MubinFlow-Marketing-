@@ -31795,6 +31795,151 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dy",
+   "source": {
+    "ledger": "5dy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"No need to cut them. You can keep them in the new pool\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The mends of the audit are made when the guides move."
+   ],
+   "kinds": "social-content social-campaigns pictures-and-video"
+  },
+  {
+   "id": "L-5dz",
+   "source": {
+    "ledger": "5dz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i said the 53 and the pool are later.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The study and the pool stay as they are until the five ",
+    "tasks end."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ea",
+   "source": {
+    "ledger": "5ea",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Merge in two steps\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Step 1 on main and proven, then step 2 on main and proven."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5eb",
+   "source": {
+    "ledger": "5eb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont worry about weekly balance\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The lead holds no worker back for the weekly allowance."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ec",
+   "source": {
+    "ledger": "5ec",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the old ones should never merge or continue their work. ",
+    "keep them for later cause their work might be totally ",
+    "against my plan. even if another claude account took over, ",
+    "they shouldnt be touched\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/old-work.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ed",
+   "source": {
+    "ledger": "5ed",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Start wrapping up the sub sessions that are not related ",
+    "to step 1 and 2.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The lead runs workers for steps 1 and 2 only."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ee",
+   "source": {
+    "ledger": "5ee",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea the clean up should cover everything. I dont a single ",
+    "useless line of code or file in repo\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "When the clean-up runs: no unused file, export or line; a ",
+    "check for it."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

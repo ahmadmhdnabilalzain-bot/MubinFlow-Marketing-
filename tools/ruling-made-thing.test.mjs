@@ -1,6 +1,6 @@
 // A ruling on a made thing: both paid makes are bought, so the thing is
 // held for the Account Manager and nothing more is bought, on a rerun too.
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -129,8 +129,18 @@ test('ruled no, made once more and still refused by the judge: held',
     assert.equal(seen.makes, 2);
   });
 
+/** The clock of the talk stands at `minute`. */
+const START = Date.parse('2026-12-01T08:00:00Z');
+function clock(t, minute = 0) {
+  if (minute === 0) {
+    mock.timers.enable({ apis: ['Date'], now: START });
+    t.after(() => mock.timers.reset());
+  } else mock.timers.setTime(START + minute * 60_000);
+}
+
 /** The judge's call dies once, on the thing made on the ruling; then
- * `answer`. A rerun asks again and buys nothing. */
+ * `answer`. A call that breaks is an unanswered ask: asked again, and
+ * nothing is bought again. */
 async function diesOnce(answer) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-dies-'));
   const seen = { makes: 0, reads: 0 };
@@ -161,22 +171,27 @@ async function diesOnce(answer) {
       return { content: `made ${seen.makes}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
     } });
-  await assert.rejects(run(), /the judge run failed/);
   return { seen, run };
 }
 
-test('the judge dies on the remade thing: a rerun asks again, passed',
-  async () => {
+test('the judge dies on the remade thing: asked again on the clock, passed',
+  async (t) => {
+    clock(t);
     const { seen, run } = await diesOnce(
       '{"settled":true,"words":"Straight."}');
+    await assert.rejects(run(), /gave no answer on the new work/);
+    clock(t, 10);
     assert.equal((await run()).content, 'made 2');
     assert.deepEqual([seen.reads, seen.makes], [2, 2]);
   });
 
-test('the judge dies on the remade thing: a rerun asks again, held',
-  async () => {
+test('the judge dies on the remade thing: asked again on the clock, held',
+  async (t) => {
+    clock(t);
     const { seen, run } = await diesOnce(
       '{"settled":false,"words":"Bent."}');
+    await assert.rejects(run(), /gave no answer on the new work/);
+    clock(t, 10);
     await assert.rejects(run(), /held for the Account Manager/);
     await assert.rejects(run(), /held for the Account Manager/);
     assert.deepEqual([seen.reads, seen.makes], [2, 2]);

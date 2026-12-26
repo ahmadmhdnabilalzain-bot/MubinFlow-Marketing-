@@ -2,7 +2,6 @@
 // picture step goes to its judge, and documents due for the client's
 // approval are told to the client once. Every wait is kept on the
 // order's record with who is waited for.
-import { tellDelay } from "./stops";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { documentsWait } from "./order-texts";
@@ -44,10 +43,6 @@ export async function heldStep(h: Held): Promise<boolean> {
           run: () => judge.call(k.ports, client, order, of) } }, client,
         order, of, at);
         if (r.ok) {
-          if (r.composed) {
-            await tellDelay(e, client, `picture/${order}/${of}/composed`,
-              at, "delay.picture-composed");
-          }
           return r;
         }
         why = r.message;

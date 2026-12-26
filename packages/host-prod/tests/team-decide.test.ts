@@ -131,7 +131,8 @@ describe("the team talk holds the seats' own words and no others", () => {
         ["account-manager", "event",
           OPENING],
         ["account-manager", "answer", "the record shows it"],
-        ["account-manager", "event", "the launch is tried again"],
+        ["account-manager", "event",
+          "the launch is tried again once this is confirmed"],
         [RAISER, "confirm", "good"]]);
     });
   it("refuses a decision with no words, and passes it up", async () => {

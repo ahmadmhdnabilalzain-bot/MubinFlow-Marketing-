@@ -1,7 +1,9 @@
 // A hand-over under a doubt holds every task of the receiver that would
 // hand in on it, until the talk is confirmed.
 import type { MarketingTask } from "@payroll/contract";
-import type { MarketingTalk } from "@payroll/engine/marketing";
+import {
+  marketingTalkDue, type MarketingTalk,
+} from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 
 const NOTE = "waiting for hand-over ";
@@ -24,14 +26,17 @@ async function allConfirmed(ops: MarketingStoreOps, client: string,
   for (const id of note.slice(NOTE.length).split(" ")) {
     if (id === closing) continue;
     const t = await ops.get(client, "consult", id);
-    if (!t.ok || t.record.state !== "confirmed") return false;
+    if (!t.ok || t.record.state !== "confirmed"
+      || marketingTalkDue(t.record)) return false;
   }
   return true;
 }
 
-/** A hand-over talk is confirmed: the tasks it held run again. */
+/** A hand-over talk is confirmed, and nothing ruled is still owed: the
+ * tasks it held run again. */
 export async function marketingHandOverFree(ops: MarketingStoreOps,
   t: MarketingTalk): Promise<boolean> {
+  if (marketingTalkDue(t)) return true;
   const l = await ops.list(t.client, "task", (x: MarketingTask) =>
     x.agent === t.asker && x.state === "blocked"
     && (x.blockedNote ?? "").startsWith(NOTE)

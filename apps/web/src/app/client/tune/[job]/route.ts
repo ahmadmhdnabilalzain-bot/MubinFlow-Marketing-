@@ -4,6 +4,7 @@
 // another client's job number finds nothing. The page, its interfaces
 // and its files all answer here, told apart by the query (a Next route
 // cannot share its path with a page).
+import { jobHeld } from "../../../../server/made-work";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   marketingOrderServe, marketingOrderTuneRead,
@@ -30,6 +31,9 @@ export async function GET(req: NextRequest,
   const { job } = await params;
   const folder = tuneFolder();
   if (!folder) return refuse(404, "the tuner is not set up");
+  if (await jobHeld(seat, (await kit()).ports.store, seat.client, job)) {
+    return refuse(404, "there is no such order to tune");
+  }
   const order = await marketingOrderTuneRead(folder, seat.client, job);
   if (!order) return refuse(404, "there is no such order to tune");
   const r = await marketingOrderServe(order, req.nextUrl.searchParams,
