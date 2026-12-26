@@ -3,7 +3,7 @@
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
-import { goesOn, waits } from './talk-state.mjs';
+import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -148,7 +148,7 @@ export function peopleTalks({ job, dir, ask }) {
     /** The ruling on this work, where there was one. */
     ruledOn(key) {
       const t = talksUnder(store.talks, idOf(key)).at(-1);
-      const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+      const words = t && ruledText(t);
       return words && { stands: t.stands === true && goesOn(t), words };
     },
     /** What holds the next take of this work: the ruling's words still to

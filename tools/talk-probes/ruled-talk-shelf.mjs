@@ -13,8 +13,11 @@ export default async function probe() {
   const { marketingTalkJudged } = await import(
     '../../packages/engine/src/marketing/talk-verdict.ts');
   const shelf = talkShelf(fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-')));
-  const ask = counted(async (role, task) => (task.includes('"confirmed"')
-    ? had('I have it.') : ruled('Cut the second panel.')));
+  const ask = counted(async (role, task) => {
+    if (task.includes('"takes"')) return '{"takes":true,"words":"I cut it."}';
+    return task.includes('"confirmed"') ? had('I have it.')
+      : ruled('Cut the second panel.');
+  });
   const seats = judgeSeats({ job: 'INT-x', ask });
   let third;
   // each run is later than the one before, past the wait for a silent side
@@ -29,5 +32,7 @@ export default async function probe() {
   for (let n = 1; n <= 4; n += 1) third = await judge(n);
   await step(() => third, (t) => talkProblems([t]).join('; '),
     () => judge(4));
+  // the next judging sends the maker to work on the ruling
+  await judge(5);
   return { third };
 }
