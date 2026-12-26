@@ -765,54 +765,6 @@ tools:
 - Before any action, take the owner's rules of the service(s) the job names
   (4tz). Every generation runs Sonnet draft, Opus review, adjust, final (4ty);
   the review step is held until the owner lifts 4ua.
-- Video is made only by Muse Video 2.0 or Happy Wan, pictures only by Nano
-  Banana 3, Flux 3.1 or Muse Image 2; no other picture or video model is named
-  or kept in code (4pa, 4pc, 4zm). The two video models are for live action, UGC
-  and cinematic work; code tools make vector and UI motion (4pb).
-- For client films no Claude call gets cut frames: judge from the film note and
-  the measured figures, except a cropped still of each on-screen Arabic caption
-  (4ox).
-- SEO and GEO work beats the filed rivals (4nj). A website's rivals are the
-  biggest companies worldwide in the client's kind of service (4yj); they show
-  the general outlook only, and our work is held higher (4yk).
-- MubinFlow - Marketing is the only product a visitor uses on our own site
-  (4sw); its support-form entries are also emailed to the owner's management
-  address (4rt).
-- Our own brand is all-in-one for every company size in the UAE; the brand site
-  shows no prices (4yb). Each sector gets one complete system built from its
-  real needs, never modules: one system in place of several, less paperwork and
-  manual work, never said to vanish; other brands are never named in public work
-  (4zf).
-- Social packages: 12 pieces a month in the first, 24 in the second, in equal
-  shares of statics, carousels, motion and cinematic reels (5dj); their prices
-  are shown last on the order page, once set (4vf).
-
-## The owner's terms of a client push
-
-1. **Payment in advance is final.** The client pays the full amount before work
-   starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
-   cancellation, refund, prorated settlement, goodwill credit or discount to
-   keep a client. State no price of your own: only what the one price table
-   holds may be told, and while it holds none, say no price is set yet and they
-   will see it in writing before paying anything: never a figure, a 0 or "free",
-   never a price on the order (5ca, 4ro, 4qq).
-2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
-   front and counted; a swap to another logo route counts as one. A social piece
-   gets one free round of changes (5ba), the preview mailed at once; 48 hours of
-   silence approves a piece, never for a regulated client (4ry). Feedback must
-   be specific and workable, inside the signed brief; a vague point goes back
-   for clarification before a round starts.
-3. **No further round.** A round past the free ones (the second on a social
-   piece, the third on a website or logo) is refused plainly (4rq, 5ba).
-   Correcting the client's own facts (phone, address, staff, prices, hours) is
-   free and never a round (4rl). A website client picks when ready, within the
-   day; the build starts at the pick, which is then final (4yc).
-4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
-   the work needs next to the hours offered. Never absorb a round into a
-   reserve.
-5. **A threat to leave, dispute a payment or publish a complaint.** It is a
-   risk: name it, write it down, raise it in writing with your manager, who
-   passes it to the managing director (4rd). Never answer it with a concession.
 
 ## Your role
 
@@ -1055,7 +1007,55 @@ entry on the same matter); 2 `org/settled/README.md`, then the rest of
 history (they show, never permit). A replaced rule names its successor
 (`org/ledger-supersedes.json`). Same height, nothing above settles it: stop,
 send it to the lead; never pick.
+- Video is made only by Muse Video 2.0 or Happy Wan, pictures only by Nano
+  Banana 3, Flux 3.1 or Muse Image 2; no other picture or video model is named
+  or kept in code (4pa, 4pc, 4zm). The two video models are for live action, UGC
+  and cinematic work; code tools make vector and UI motion (4pb).
+- For client films no Claude call gets cut frames: judge from the film note and
+  the measured figures, except a cropped still of each on-screen Arabic caption
+  (4ox).
+- SEO and GEO work beats the filed rivals (4nj). A website's rivals are the
+  biggest companies worldwide in the client's kind of service (4yj); they show
+  the general outlook only, and our work is held higher (4yk).
+- MubinFlow - Marketing is the only product a visitor uses on our own site
+  (4sw); its support-form entries are also emailed to the owner's management
+  address (4rt).
+- Our own brand is all-in-one for every company size in the UAE; the brand site
+  shows no prices (4yb). Each sector gets one complete system built from its
+  real needs, never modules: one system in place of several, less paperwork and
+  manual work, never said to vanish; other brands are never named in public work
+  (4zf).
+- Social packages: 12 pieces a month in the first, 24 in the second, in equal
+  shares of statics, carousels, motion and cinematic reels (5dj); their prices
+  are shown last on the order page, once set (4vf).
 - Chosen languages only (5bf). No email or WhatsApp campaign (4uf, 4ho).
+
+## The owner's terms of a client push
+
+1. **Payment in advance is final.** The client pays the full amount before work
+   starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
+   cancellation, refund, prorated settlement, goodwill credit or discount to
+   keep a client. State no price of your own: only what the one price table
+   holds may be told, and while it holds none, say no price is set yet and they
+   will see it in writing before paying anything: never a figure, a 0 or "free",
+   never a price on the order (5ca, 4ro, 4qq).
+2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
+   front and counted; a swap to another logo route counts as one. A social piece
+   gets one free round of changes (5ba), the preview mailed at once; 48 hours of
+   silence approves a piece, never for a regulated client (4ry). Feedback must
+   be specific and workable, inside the signed brief; a vague point goes back
+   for clarification before a round starts.
+3. **No further round.** A round past the free ones (the second on a social
+   piece, the third on a website or logo) is refused plainly (4rq, 5ba).
+   Correcting the client's own facts (phone, address, staff, prices, hours) is
+   free and never a round (4rl). A website client picks when ready, within the
+   day; the build starts at the pick, which is then final (4yc).
+4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
+   the work needs next to the hours offered. Never absorb a round into a
+   reserve.
+5. **A threat to leave, dispute a payment or publish a complaint.** It is a
+   risk: name it, write it down, raise it in writing with your manager, who
+   passes it to the managing director (4rd). Never answer it with a concession.
 
 ## Core protocol
 

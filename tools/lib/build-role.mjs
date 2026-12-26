@@ -276,6 +276,11 @@ const OWNER_RULES = [
   'Before any action, take the owner\'s rules of the service(s) the job'
     + ' names (4tz). Every generation runs Sonnet draft, Opus review, adjust,'
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
+];
+
+// The owner's rules of the work itself (ledger wording), after the role
+// sections, so the role still starts near the top of the file.
+const WORK_RULES = [
   'Video is made only by Muse Video 2.0 or Happy Wan, pictures only by Nano'
     + ' Banana 3, Flux 3.1 or Muse Image 2; no other picture or video model is'
     + ' named or kept in code (4pa, 4pc, 4zm). The two video models are for'
@@ -348,12 +353,14 @@ export function ownerTermsLines() {
 // The owner's standing rules, which every agent applies.
 export function ownerLines() {
   return ['## Owner rules', '',
-    ...OWNER_RULES.flatMap((t) => wrap(t, '- ')), '', ...ownerTermsLines()];
+    ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
 }
 
 export function wordRuleLines() {
-  return ['- Chosen languages only (5bf). No email '
-    + 'or WhatsApp campaign (4uf, 4ho).'];
+  return [...WORK_RULES.flatMap((t) => wrap(t, '- ')),
+    '- Chosen languages only (5bf). No email '
+      + 'or WhatsApp campaign (4uf, 4ho).',
+    '', ...ownerTermsLines()];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

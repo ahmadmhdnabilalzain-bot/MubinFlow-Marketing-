@@ -61,12 +61,17 @@ export function sharedOf(order, read, reviewing = false,
 
 const WORDS = {
   'business-read': 'Write the business read of this client before any '
-    + 'other work. Your final message is the read itself and nothing else. Its '
+    + 'other work. Your final message is the read itself and nothing '
+    + 'else. Its '
     + 'first section, before any field, is `Ambition:` (required): the '
     + 'biggest credible picture of what this client is and could become, '
     + 'in the client\'s own words where they gave them. ' + AMBITION_NOTE
     + ' Then one screen, one line a field, from the signed intake in the '
-    + 'shared material; write `Not known:` and who is asked for what the '
+    + 'shared material. The fields: Category; What is sold; To whom (the '
+    + 'buyer and the user); Revenue event and decision time; How the '
+    + 'category\'s leaders present themselves; What the work must make '
+    + 'true; What would look wrong for the category; Open fields. Write '
+    + '`Not known:` and who is asked for what the '
     + 'intake does not say. Then at least five statements for the '
     + 'creative council, each its own paragraph starting S1, S2, S3, S4, '
     + 'S5 in plain letters (no bold, no list mark, no heading before it): '
