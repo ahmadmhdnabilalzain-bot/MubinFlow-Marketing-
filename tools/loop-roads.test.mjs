@@ -20,6 +20,8 @@ process.env.MF_CLAUDE_UNCAPPED_FILE = path.join(tmp, 'uncapped.json');
 fs.writeFileSync(process.env.MF_CLAUDE_UNCAPPED_FILE,
   JSON.stringify({ CLAUDE_UNCAPPED_DURING_BUILD: true }));
 delete process.env.MF_JOBS_ROOT;
+// a guide gap of a call with no root is kept here, never in our own jobs
+process.env.MF_GAPS_DIR = path.join(tmp, 'gaps');
 const calls = [];
 useSpawn(fakeClaude(calls));
 test.after(() => useSpawn(null));
@@ -133,7 +135,9 @@ test('social: the direction step reaches the loop through its seam',
     const { C, O } = await import('./lib/social-lang-cases.mjs')
       .then((m) => ({ C: m.C, O: m.O }));
     const o = await orderIn();
-    const [piece] = await o.make({ post: 1 });
+    // the owner's lifts name pieces p1 to p4 of this order, and a lift
+    // used is claimed in the repository itself: direct p5, a carousel
+    const piece = (await o.make({ post: 6 }))[4];
     await reaches(() => o.ports.direct(C, O, piece,
       'warmer light, closer shot'));
   });
