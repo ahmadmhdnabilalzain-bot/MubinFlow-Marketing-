@@ -23,7 +23,8 @@ import {
 export const MARKETING_TALK_TASK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
   "council", "intake-review", "attempt-judge", "intake-watch", "lesson",
-  "build-review", "support"] as const;
+  "build-review", "support", "meeting-decisions",
+  "meeting-action"] as const;
 
 type Store = MarketingWalkEnv["ports"]["store"];
 

@@ -11,7 +11,7 @@ import {
 import {
   MARKETING_TALK_TASK_CHANNELS, marketingWakeClient,
 } from "../../../src/marketing/services/talks-ask";
-import { CLIENT, m2aRig, scriptOf } from "./m2a-kit";
+import { CLIENT, m2aRig, PERIOD, scriptOf } from "./m2a-kit";
 
 // a day before the rig's clock, so the hold is long due
 const AT = "2026-12-01T09:00:00.000Z";
@@ -21,8 +21,18 @@ const SIDES = ["answerer", "opener", "manager"] as const;
 type Side = typeof SIDES[number];
 type Channel = typeof MARKETING_TALK_TASK_CHANNELS[number];
 
+/** A decisions talk is one of a meeting, and its id says which. */
+const MEETING = "0f0f0f0f-0000-4000-8000-000000000001";
+const idOf = (channel: Channel) =>
+  channel === "meeting-decisions" ? `${MEETING}-dec-1` : "talk-1";
+const meeting = { id: MEETING, client: CLIENT, kind: "ideas" as const,
+  chair: SEAT, attendees: [ASKER, "graphic-designer" as const],
+  agenda: "Ideas", refs: [], rounds: 1 as const, period: PERIOD,
+  calledIn: MEETING, calledAt: AT, state: "open" as const,
+  contributions: [] };
+
 function silent(channel: Channel, side: Side): MarketingTalk {
-  let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
+  let t = marketingTalkOpen({ id: idOf(channel), client: CLIENT, n: 1,
     channel, opener: ASKER, to: SEAT, askerTask: "a1",
     consultTask: "c1", question: "Which offer?" }, AT);
   if (side === "manager") {
@@ -50,12 +60,16 @@ async function world(channel: Channel, side: Side,
       && side === "answerer");
     const call = answers
       ? { tool: "consult_answer", input: { client: CLIENT,
-        consult: "talk-1", answer: "The first offer.",
+        consult: idOf(channel), answer: "The first offer.",
         ...(rules ? { stands: true } : {}) } }
-      : { tool: "talk_close", input: { client: CLIENT, talk: "talk-1",
+      : { tool: "talk_close", input: { client: CLIENT, talk: idOf(channel),
         settled: true, words: "I write the first offer." } };
     return { calls: [call] as never, usage: USAGE, actualCost: 1 };
   } });
+  if (channel === "meeting-decisions") {
+    const made = await r.ports.store.create(CLIENT, "meeting", meeting);
+    if (!made.ok) throw new Error(made.message);
+  }
   await r.ports.store.create(CLIENT, "consult", talk);
   const env = { ports: r.ports, options: {}, owner: "wake",
     deps: { run: r.host.capabilities.run, tools: r.tools,
@@ -88,7 +102,8 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s comes back", (channel) => {
     });
 });
 
-describe("a manager that stays silent", () => {
+describe.each(MARKETING_TALK_TASK_CHANNELS)("%s, a silent manager",
+  (channel) => {
   it("is passed to the manager above, who rules and it closes",
     async () => {
       // two seats whose manager has one above: it slept through three
@@ -97,14 +112,14 @@ describe("a manager that stays silent", () => {
         kind: "event" as const, reasked: true,
         text: "creative-director is asked again",
         at: `2026-12-01T1${n}:00:00.000Z` }));
-      const t = silent("consult", "manager");
+      const t = silent(channel, "manager");
       let talk: MarketingTalk = { ...t, ruler: "creative-director",
         turns: t.turns.filter((x) => x.kind === "ask") };
       while (!marketingTalkWakeAt(talk)) {
         talk = marketingTalkUnheard(talk, "creative-director", AT);
       }
       talk = { ...talk, turns: [...talk.turns, ...slept] };
-      const w = await world("consult", "manager", talk);
+      const w = await world(channel, "manager", talk);
       await w.pass();
       expect(w.said).toEqual([boss]);
       expect((await w.read()).talk.ruler).toBe(boss);
