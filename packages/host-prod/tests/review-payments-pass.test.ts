@@ -76,7 +76,9 @@ describe("a payment whose call-back never came", () => {
     await step.run();
     warn.mockRestore();
     const o = (await t.w.book.order(CLIENT, ORDER))!;
-    expect(o).toMatchObject({ state: "paid", grossFils: 4000 });
+    // the old page's money is held: the order keeps its own price
+    expect(o).toMatchObject({ state: "awaiting-payment", grossFils: 5000,
+      held: { session: "cs_old", amountFils: 4000 } });
     expect((await t.toTeam()).map((r) => String(r.key)).sort())
       .toEqual(["money:cs_lost", "money:cs_old"]);
   });

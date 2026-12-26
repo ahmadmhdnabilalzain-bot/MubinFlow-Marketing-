@@ -47,7 +47,7 @@ describe("a changed period closes the old payment page", () => {
       supplier: r.w.supplier, now: r.w.now }, c.body, c.signature);
     const old = (await r.w.book.order(r.client, r.old.id))!;
     expect(old.state).not.toBe("paid");
-    expect(old.differs?.[0]?.paidFils).toBe(r.old.grossFils);
+    expect(old.held?.amountFils).toBe(r.old.grossFils);
   });
 
   it("keeps the old order when its page cannot be closed", async () => {
