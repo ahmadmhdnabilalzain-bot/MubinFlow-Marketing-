@@ -93,6 +93,17 @@ export type MarketingIntakeRuler = {
 const intakeIds = (client: string, order: string) => (n: number) =>
   marketingKeyedId("talk", client, "intake-review", order, ...nth(n));
 
+/** The manager's words on a brief ruled not to stand and still to be
+ * changed, as the onboarding agent's next turn gets them. */
+export async function marketingIntakeRuled(store: MarketingStore,
+  client: string, order: string): Promise<string> {
+  const { t } = await latest(store, client, intakeIds(client, order));
+  if (!t || !marketingTalkDue(t)) return "";
+  const ruled = t.turns!.filter((x) => x.kind === "ruling").at(-1)!.text;
+  return ` The manager ruled that the brief does not stand: "${ruled}". `
+    + "Change it as ruled.";
+}
+
 const RULED_ON = "The brief as ruled on: ";
 
 /** Ruled against: the brief has changed since, and the maker says so. */

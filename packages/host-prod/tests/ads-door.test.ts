@@ -99,3 +99,17 @@ describe("the ads seats at the knowledge door", () => {
     expect(usage("INT-door-read").at(-1)!.agent).toBe("gulf-reader");
   }, 120_000);
 });
+
+describe("a click cap ruled on", () => {
+  it("shows the specialist the ruling whole and that cap", async () => {
+    let task = "";
+    const bid = bidderOf(async (q) => { task = q.task;
+      return '{"cpcAed": 1, "reason": "lower"}'; }, async () => ({
+      goal: "visits", emirates: ["dubai"], languages: ["english"] }) as never);
+    await bid("c", "o1", { platform: "meta", dailyAed: 50, days: 30,
+      bid: { aed: 3, why: "busy season" } } as never,
+    "Set it lower: the budget is small.");
+    expect(task).toContain("Set it lower: the budget is small.");
+    expect(task).toContain("AED 3, because: busy season");
+  });
+});

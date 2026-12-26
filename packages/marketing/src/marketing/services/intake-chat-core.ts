@@ -4,7 +4,7 @@
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
 import {
-  marketingIntakeAsked, marketingIntakeJudged,
+  marketingIntakeAsked, marketingIntakeRuled, marketingIntakeJudged,
 } from "./talks-n";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
@@ -225,16 +225,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
     const v = await review(r.cur, at, t.words);
+    const ruled = () => marketingIntakeRuled(d.ports.store, r.cur.client,
+      r.cur.order);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`: all "
-        + "you changed for them";
+        + `you changed for them.${await ruled()}`;
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}.${await ruled()}`;
+      return "again"; }
     return "on";
   }
 

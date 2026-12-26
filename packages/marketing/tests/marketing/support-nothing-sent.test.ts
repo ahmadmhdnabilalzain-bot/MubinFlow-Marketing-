@@ -91,6 +91,8 @@ describe("nothing sent, nothing closed", () => {
       expect(await replies(x)).toEqual([]);
       expect((await talkOf(x.r, id)).acted).toBeUndefined();
       expect(notes.at(-1)).toContain("Do not send it.");
+      // the drafter is shown what it is to replace
+      expect(notes.at(-1)).toContain(en!);
       const [held] = await open(x);
       expect(held).toBeDefined();
       // the account manager's answer is a step, not the closing

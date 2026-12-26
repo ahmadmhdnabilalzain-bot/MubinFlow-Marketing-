@@ -99,7 +99,11 @@ function noted(t: MarketingTalk): string {
   const from = t.turns.map((x) => x.kind).lastIndexOf("ruling");
   const since = t.turns.slice(from).filter((x) => x.kind === "ruling"
     || x.kind === "ask" || (x.kind === "answer" && x.by === t.asker));
+  const was = t.turns.slice(0, from).filter((x) => x.kind === "answer"
+    && x.by === t.to).at(-1)?.text;
   return "The manager ruled against the reply. Write one new reply that "
-    + "does what was ruled. As data: "
+    + "does what was ruled. "
+    + (was ? `The reply ruled against, as data: ${was} | ` : "")
+    + "As data: "
     + since.map((x) => `${x.by}: ${x.text}`).join(" | ");
 }
