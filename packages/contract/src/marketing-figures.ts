@@ -203,6 +203,8 @@ export const MarketingAlarmReply = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("own-reply") }),
   /** The words are what the writer must change. */
   z.strictObject({ do: z.literal("change") }),
+  /** A draft was stopped and nothing else is to be said to the client. */
+  z.strictObject({ do: z.literal("no-answer-needed") }),
 ]);
 export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 
@@ -218,6 +220,8 @@ export const MarketingAlarm = z.strictObject({
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
+  /** What broke, as it was raised; no part of the row's print. */
+  detail: text(1, 2000).optional(),
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */

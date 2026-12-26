@@ -122,9 +122,31 @@ describe("a drafted reply held for a person", () => {
     await x.tick();
     expect(await x.sent()).toEqual([]);
     expect(await x.open()).toHaveLength(1);
-    await x.answer("It is in your account.\nArabic: هو في حسابك.",
-      { do: "own-reply" });
+    await x.answer(OWN, { do: "own-reply" });
     expect(await x.sent()).toEqual(["It is in your account."]);
+  });
+
+  it.each([{ do: "do-not-send" }, { do: "no-answer-needed" }] as const)(
+    "ends for good on a second end, %j: no row again", async (second) => {
+      const x = await held();
+      await x.answer("No refund was approved.", { do: "do-not-send" });
+      await x.answer("There is nothing to answer.", second);
+      for (let n = 0; n < 4; n += 1) await x.tick();
+      expect(await x.open()).toEqual([]);
+      expect(await x.sent()).toEqual([]);
+      const all = await x.r.ports.store.list(CLIENT, "alarm");
+      expect(all.ok && all.records).toHaveLength(2);
+      expect((await x.talk()).state).toBe("confirmed");
+      const tasks = await x.r.ports.store.list(CLIENT, "task",
+        (t) => t.state === "queued");
+      expect(tasks.ok && tasks.records).toEqual([]);
+    });
+
+  it("takes no-answer-needed only once the draft was stopped", async () => {
+    const x = await held();
+    await x.answer("There is nothing to answer.",
+      { do: "no-answer-needed" }, "account-manager", false);
+    expect(await x.open()).toHaveLength(1);
   });
 
   it("is the person's own reply where they declare it", async () => {

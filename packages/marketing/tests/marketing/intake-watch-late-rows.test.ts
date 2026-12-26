@@ -22,13 +22,14 @@ async function waiting() {
     turns: [turn("client", "Are you there?"), turn("agent", SAFE)] });
   if (!w.ok) throw new Error(w.message);
   let day = 5;
-  const say = { down: true, long: false, no: false, ar: AR,
+  const say = { down: true, long: false, no: false, lost: false, ar: AR,
     en: "Soon." };
   let writes = 0;
   const ports: MarketingWatchAfter = {
     watch: async () => say.no
       ? { ok: false, lost: false, reason: "no", words: "Not this." }
-      : { ok: true, lost: false, reason: "", words: "This may be sent." },
+      : { ok: true, lost: say.lost, reason: "",
+        words: "This may be sent." },
     write: async () => {
       if (say.down) throw new Error("the writer is down");
       writes += 1;
@@ -178,5 +179,34 @@ describe("a writer that stays down", () => {
     for (let n = 0; n < 6; n += 1) await x.run();
     expect((await x.rows()).filter((a) => a.subject.includes("fault")))
       .toHaveLength(1);
+  });
+});
+
+describe("a client who may be giving up", () => {
+  it("is drafted for twice, then one row for a person to write", async () => {
+    const x = await waiting();
+    x.say.down = false;
+    x.say.lost = true;
+    for (let n = 0; n < 30; n += 1) await x.run();
+    expect(x.writes()).toBe(2);
+    expect(await x.got()).toEqual([]);
+    const open = await x.open();
+    expect(open).toHaveLength(1);
+    expect(open[0]!.figures).toContain("may be giving up");
+    await x.answer("I will call them.");
+    for (let n = 0; n < 10; n += 1) await x.run();
+    expect(x.writes()).toBe(2);
+  });
+});
+
+describe("the words of a fault row", () => {
+  it("name the matter, the raw error kept beside them", async () => {
+    const x = await waiting();
+    await x.run();
+    await x.run();
+    const [fault] = await x.faults();
+    expect(fault!.figures).toContain("the watcher cannot run");
+    expect(fault!.figures).not.toContain("the writer is down");
+    expect(fault!.detail).toContain("the writer is down");
   });
 });

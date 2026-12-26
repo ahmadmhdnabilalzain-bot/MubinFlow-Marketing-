@@ -32,6 +32,10 @@ export function marketingReplyRefusal(a: MarketingAlarm,
     return "no draft waits on this row; say own-reply, change or "
       + "do-not-send";
   }
+  if (given.reply?.do === "no-answer-needed" && !a.waits
+    && !marketingSilentRow(a)) {
+    return "a draft waits on this row: say do-not-send first";
+  }
   if (!marketingReplyRow(a)) return null;
   const how = `give one of: ${CHOICES(a.draft?.print ?? "the draft's")}`;
   const r = given.reply;

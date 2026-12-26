@@ -54,6 +54,21 @@ async function put(env: Env, c: Chat, road: Road, said?: string) {
   return marketingOk({});
 }
 
+/** Two drafts and the client may be giving up: the chat's one row says
+ * so for a person to write, and nothing more is bought by itself. */
+async function givingUp(env: Env, c: Chat, name: string) {
+  const got = await env.store.get(c.st.client, "alarm", `talk-held/${name}`);
+  if (!got.ok) throw new Error(got.message);
+  const w = await env.store.replace(c.st.client, "alarm", { ...got.record,
+    figures: `${name}: the client may be giving up: write to them `
+      + "yourself" }, got.version);
+  if (!w.ok) throw new Error(w.message);
+  const road = c.st.safeRoad!;
+  const kept = await put(env, c, { ...road,
+    late: { tries: road.late?.tries ?? [], stuck: true } });
+  if (!kept.ok) throw new Error(kept.message);
+}
+
 /** A write the store would not take: told, and nothing more is bought. A
  * chat that only moved on is read again at the next pass. */
 async function refused(env: Env, c: Chat, name: string,
@@ -69,6 +84,18 @@ async function refused(env: Env, c: Chat, name: string,
     if (!marked.ok) throw new Error(marked.message);
   }
   throw new Error(w.message);
+}
+
+/** The fault row names the matter; what broke is kept beside it. */
+async function fault(env: Env, client: string, name: string, raw: string) {
+  const subject = `${name} fault`;
+  await row(env, client, subject, name,
+    `${name}: the watcher cannot run: the line failed twice running`);
+  const got = await env.store.get(client, "alarm", `talk-held/${subject}`);
+  if (got.ok && got.record.detail !== raw) {
+    await env.store.replace(client, "alarm",
+      { ...got.record, detail: raw }, got.version);
+  }
 }
 
 /** A row of this road: the chat shelf takes its answer. */
@@ -131,7 +158,11 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
   }
   const v = await ports.watch(input(marketingSupportSay(draft)));
   if (!v.ok || v.lost || !marketingSpoken(v.words)) {
-    await tried(env, c, true, false, !v.ok);
+    // a client who may be giving up is a refusal too
+    await tried(env, c, true, false, !v.ok || v.lost);
+    if (v.lost && (c.st.safeRoad!.late?.noes ?? 0) >= 2) {
+      await givingUp(env, c, name);
+    }
     return false;
   }
   const passed = marketingSupportPassedBy(draft, lang, PASSER);
@@ -186,8 +217,7 @@ export async function marketingWatchLate(env: Env,
       if (c.st.safeRoad?.late?.stuck) continue;
       // one failed pass is waited out; the second in a row is told
       if (c.st.safeRoad?.late?.faulted) {
-        await row(env, client, `${name} fault`, name,
-          `the line failed twice running: ${String(e)}`);
+        await fault(env, client, name, String(e));
       }
       await tried(env, c, false, true);
     }

@@ -31,7 +31,8 @@ import {
 import { marketingSupportSilent as silent } from "./support-silent";
 import {
   marketingSupportClose as closeAll, marketingSupportDeclared as declared,
-  marketingSupportTalkId as talkId,
+  marketingSupportTalkId as talkId, marketingSupportEnd as end,
+  marketingSupportNo as no,
   type MarketingSupportDeclared,
 } from "./support-matter";
 import {
@@ -97,9 +98,12 @@ export async function marketingAnswerSupport(env: Env,
       const prior = rs.records.map((x) => x.record);
       // one matter on all its rows: what was declared counts first
       const said = await declared(env.store, e);
-      if (said?.reply?.do === "do-not-send") {
-        if (!await release(env, draft, e, prior)
-          || !await closeAll(env, e)) out.failed += 1;
+      if (no(said)) {
+        // a draft stopped leaves one row; anything else ends the matter
+        const ok = said!.drafted
+          ? await release(env, draft, e, prior) && await closeAll(env, e)
+          : await end(env, e, said!);
+        if (!ok) out.failed += 1;
         continue;
       }
       if (said?.silent && said.reply?.do === "own-reply") {
