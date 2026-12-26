@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T01:11Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T01:17Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -95,19 +95,19 @@ is added here the moment it comes.
 ## 5 Task 3: the five services
 
 - **5.1** Exactly five services, nothing else in the code
-  `oo--` App installs and customer lists out; in the joined version
+  `yo--` I ran it: 74 of 75 checks pass; 12 dead lines are being taken out
 - **5.2** Letterhead and presentation are in service 2
-  `oo--` Reviewed; in the joined version GitHub checks now
+  `yyy-` Checked by me on the saved version; waits for main
 - **5.3** Social media packages of 12 and 24 a month
-  `oo--` Reviewed; in the joined version GitHub checks now
+  `yyy-` Checked by me: 3 or 6 of each kind; no 16 or 30 left
 - **5.4** Paid ads on all platforms, Meta added
-  `oo--` Reviewed; in the joined version GitHub checks now
+  `yyy-` Checked by me: eight platforms, Meta first; waits for main
 - **5.5** No Pinterest ads
-  `oo--` Reviewed; in the joined version GitHub checks now
+  `yyy-` Checked by me: not one of the ad platforms; waits for main
 - **5.6** No email marketing, no email campaigns, no billboards
-  `oo--` Giveaway and influencer question is out; joining
+  `yyy-` Checked by me: none in the product or the agents; waits for main
 - **5.7** Proved by the code only, no service is tested
-  `----` My own search on the joined version
+  `y---` My own run is by code and tests only; no service was started
 - **5.8** Proof before the merge and again on main
   `----` After all three tasks are joined
 
