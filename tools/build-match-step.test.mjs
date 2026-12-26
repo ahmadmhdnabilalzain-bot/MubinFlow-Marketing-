@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { buildMatchStep, REPAIRS } from './lib/build-match-step.mjs';
+import { lockRun, unlockRun } from './lib/run-lock.mjs';
 import { matchDue } from './lib/build-match.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { builder, capture, page, put, read, run, seat, world }
@@ -57,6 +58,19 @@ test(`after ${REPAIRS} repairs it tells once and pays no more`, async () => {
   assert.equal(again.ok, false);
   assert.equal(asked.length, REPAIRS + 4);
   assert.equal(told.length, REPAIRS);
+});
+
+test('waiting for another run\'s build is no repair try', async () => {
+  const w = world();
+  const lock = path.join(path.dirname(w.file), 'build.lock');
+  assert.equal(lockRun(lock), true);
+  const told = [];
+  const r = await run(w, { ask: seat(['differs']) }, builder(w, told));
+  unlockRun(lock);
+  assert.equal(r.code, 'not-connected');
+  assert.equal(told.length, 0);
+  assert.deepEqual((read(w.file).buildMatchTries ?? [])
+    .filter((t) => t.kind === 'repair'), []);
 });
 
 test('a refused repair leaves the last good build on disk', async () => {
