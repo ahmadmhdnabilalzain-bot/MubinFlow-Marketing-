@@ -20,7 +20,7 @@ function judge(answer = '{"broken":[]}') {
       calls.push(1);
       return { text: answer };
     } });
-  return { run, calls };
+  return { run, calls, file };
 }
 
 test('the same piece and wishes are judged once', async () => {
@@ -44,4 +44,15 @@ test('a refusal or an unread answer is not kept', async () => {
     assert.ok((await j.run()).length);
     assert.equal(j.calls.length, 2);
   }
+});
+
+test('pieces judged side by side keep each other\'s passes', async () => {
+  const j = judge();
+  const three = ['one', 'two', 'three'].map((caption) => ({ caption }));
+  const round = () => Promise.all(three.map((p) => j.run(p)));
+  await round();
+  await round();
+  assert.equal(j.calls.length, 3);
+  const file = JSON.parse(fs.readFileSync(j.file, 'utf8'));
+  assert.equal(file.passed.length, 3);
 });

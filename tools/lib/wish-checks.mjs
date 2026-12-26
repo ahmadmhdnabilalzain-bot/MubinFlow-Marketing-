@@ -102,14 +102,15 @@ const shownOf = (piece) => ({ words: clientWords(piece),
 export async function refuseByWishes({ ask, model, wishes, piece, file }) {
   const found = wishFaults(wishes, piece);
   if (found.length || !ask) return found;
-  const held = file ? heldFile(file) : null;
   const mark = markOf({ wishes: wishes.map((w) => w.say),
     shown: shownOf(piece) });
-  if (held?.passed?.includes(mark)) return found;
+  if (file && heldFile(file).passed?.includes(mark)) return found;
   const judged = await judgeWishes({ ask, model, wishes, piece });
-  if (held && !judged.length) {
+  if (file && !judged.length) {
+    // read again: other pieces filed passes while the judge was asked
+    const held = heldFile(file);
     held.passed = [...held.passed ?? [], mark];
-    await held.save();
+    held.save();
   }
   return judged;
 }
