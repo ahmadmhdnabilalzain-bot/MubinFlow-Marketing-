@@ -4,6 +4,9 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { openRows } from './held-rows.mjs';
 import { liftRows, sweepHeld } from './held-sweep.mjs';
+import { judgeReads } from './judging-object.mjs';
+import { tellHeld } from './people-takes.mjs';
+import path from 'node:path';
 
 const said = new AsyncLocalStorage();
 let tapped = false;
@@ -34,9 +37,20 @@ export async function withOutcome(file, run, job) {
   let r;
   let thrown;
   let fault;
-  try { r = await said.run(lines, run); } catch (e) {
+  const read = [];
+  try {
+    r = await judgeReads.run(read, () => said.run(lines, run));
+  } catch (e) {
     if (e.held) thrown = e.held;
     else fault = e;
+  }
+  // a judge was read and the step threw: no verdict is silent. One row,
+  // which the order's clock wakes
+  if (fault && read.length && job) {
+    thrown = tellHeld(path.dirname(path.resolve(file)),
+      `${job}/unread-judge`, `the step stopped after a judge's answer: ${
+        fault.message}`, job, 'quality-reviewer', undefined, { clock: true });
+    fault = undefined;
   }
   // before every outcome no row is left of a file that is back; a step
   // that could not go on has each held talk noted too
