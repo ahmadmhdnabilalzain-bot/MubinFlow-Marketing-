@@ -1,6 +1,9 @@
 // The one set-up of a paid client (LEDGER 5dr): an order is paid by the
 // client's yes to the whole brief and the payment, as in the real flow.
 import { marketingPeriodFrom } from "@payroll/contract";
+import {
+  marketingRecordPlanPayment,
+} from "../../../src/marketing/services/pay-period";
 
 export const PERIOD = "2026-12-01-31d";
 
@@ -47,4 +50,24 @@ export async function chargeOnFile(r: Rig, amount: string) {
       topUpAmount: amount },
     chargedAt: "2026-12-01T09:00:00.000Z" } as never);
   if (!made.ok) throw new Error(made.message);
+}
+
+/** The order paid and its plan written by the payment's own call. */
+export async function paidPlan(r: Rig) {
+  const order = `${r.client}-${PERIOD}`;
+  await paidOrder(r, { id: order });
+  const store = r.host.ports.store as any;
+  const at = "2026-12-01T09:00:00.000Z";
+  const event = { id: "evt_paid_1", amountFils: 150_000 };
+  const terms = await store.list(r.client, "terms");
+  if (terms.records.length === 0) {
+    throw new Error("the seeded client holds no terms");
+  }
+  const paid = await store.create(r.client, "signup-payment", { id:
+    event.id, client: r.client, order, kind: "paid",
+    amountFils: event.amountFils, at });
+  if (!paid.ok) throw new Error(paid.message);
+  const made = await marketingRecordPlanPayment(store,
+    { client: r.client, order, event, at });
+  if (!made.ok) throw new Error(made.why);
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { MARKETING_SCREENS } from "@payroll/contract";
-import { marketingPlan, marketingQueue } from "../../../src/marketing";
-import { action, fx, uid } from "../kit";
+import { marketingQueue } from "../../../src/marketing";
+import { action, uid } from "../kit";
 import {
-  PLAN_DOCS, getDoc, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
+  PLAN_DOCS, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
+import { paidPlan } from "./paid-kit";
 
-const SET = { client: "demo-bakery", period: "2026-12-01-31d" };
 const PLAN = (MARKETING_SCREENS.plan.documents as readonly
   { artifact: string }[]).map((d) => d.artifact);
 const list = async (r: any, c: string) =>
@@ -15,9 +15,6 @@ const list = async (r: any, c: string) =>
 const status = async (r: any, a: string) =>
   (await list(r, "document")).find((d: any) =>
     d.envelope.artifact === a).envelope.status;
-const approveIn = async (r: any) => ({ session: r.owner, client: r.client,
-  id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
-  documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
 async function fresh() {
   const r = await peopleRig();
   await setSwitch(r, { planApproved: false });
@@ -27,25 +24,18 @@ async function fresh() {
 const audits = async (r: any, kind: string) =>
   ((await r.host.ports.audit.list(r.client)) as any).entries
     .filter((e: any) => e.kind === kind);
-const cap = (r: any) => r.host.capabilities.billing;
-const tweak = (b: any): boolean => {
-  b.calendarHeader.goalOfTheMonth += " Also more.";
-  return true;
-};
-async function paidPending(r: any) {
-  r.say.charge = { state: "pending" };
-  await r.plan.approve(await approveIn(r));
-  delete r.say.charge;
-}
-async function paid(r: any) {
-  const ch = (await list(r, "charge"))[0];
-  const payload = JSON.stringify({ id: "ev1", kind: "charge.succeeded",
-    providerRef: ch.providerRef, at: "2026-12-06T09:00:00Z" });
-  await r.billing.event({ payload,
-    signature: r.host.test.payments.signEvent(payload) });
+/** The period's plan on record, its charge in this state. */
+async function charged(r: any, state: "pending" | "failed") {
+  await paidPlan(r);
+  const all: any = await r.host.ports.store.list(r.client, "charge");
+  const { record, version } = all.records[0];
+  const { invoice: _no, ...rest } = record;
+  const w = await r.host.ports.store.replace(r.client, "charge",
+    { ...rest, state }, version);
+  if (!w.ok) throw new Error(w.message);
 }
 
-describe("1. the plan's documents move only through the plan", () => {
+describe("1. the plan's documents move only once the period is paid", () => {
   const doc = (r: any, artifact: string, releasing: boolean) =>
     (releasing ? r.queue.releaseDocument : r.queue.approveDocument)({
       session: r.owner, client: r.client, artifact, version: 1 });
@@ -53,7 +43,7 @@ describe("1. the plan's documents move only through the plan", () => {
     for (const a of PLAN_DOCS) {
       for (const releasing of [false, true]) {
         expect(await doc(r, a, releasing))
-          .toMatchObject({ ok: false, code: "plan-only" });
+          .toMatchObject({ ok: false, code: "not-in-force" });
       }
       expect(await status(r, a)).toBe("signed-off");
     }
@@ -61,58 +51,28 @@ describe("1. the plan's documents move only through the plan", () => {
   it("the list is the contract's, six documents", () => {
     expect(PLAN.slice().sort()).toEqual(PLAN_DOCS.slice().sort());
   });
-  it("with no plan approved", async () => {
+  it("with nothing paid", async () => {
     await noneMoved(await fresh());
   });
   it("with a charge pending", async () => {
     const r = await fresh();
-    await paidPending(r);
+    await charged(r, "pending");
     await noneMoved(r);
   });
   it("with a charge failed", async () => {
     const r = await fresh();
-    r.say.charge = { state: "failed" };
-    await r.plan.approve(await approveIn(r));
+    await charged(r, "failed");
     await noneMoved(r);
   });
-  it("even once the plan is in force; another document still moves",
-    async () => {
-      const r = await fresh();
-      await r.host.ports.store.create(r.client, "document",
-        (await import("./people-kit")).document("client-brief", r.client));
-      expect((await doc(r, "client-brief", false) as any).ok).toBe(true);
-    });
-});
-
-describe("2. a document edited after it was shown is not released", () => {
-  it("refuses the whole settle", async () => {
+  it("unpaid, another document still moves", async () => {
     const r = await fresh();
-    await paidPending(r);
-    const g: any = await getDoc(r, "content-calendar");
-    const body = structuredClone(g.record.body);
-    expect(tweak(body)).toBe(true);
-    const w = await r.host.ports.store.replace(r.client, "document",
-      { ...g.record, body }, g.version);
-    expect(w.ok).toBe(true);
-    await paid(r);
-    expect(await r.plan.settle(SET))
-      .toMatchObject({ ok: false, code: "hash-changed" });
-    for (const a of PLAN_DOCS) expect(await status(r, a)).toBe("signed-off");
-    expect(await list(r, "standing-release")).toHaveLength(0);
-    expect((await list(r, "switch"))[0].planApproved).toBe(false);
+    await r.host.ports.store.create(r.client, "document",
+      (await import("./people-kit")).document("client-brief", r.client));
+    expect((await doc(r, "client-brief", false) as any).ok).toBe(true);
   });
-  it("an approval asked again for other content is refused", async () => {
-    const r = await fresh();
-    r.say.charge = { state: "failed" };
-    await r.plan.approve(await approveIn(r));
-    delete r.say.charge;
-    const g: any = await getDoc(r, "content-calendar");
-    const body = structuredClone(g.record.body);
-    tweak(body);
-    await r.host.ports.store.replace(r.client, "document",
-      { ...g.record, body }, g.version);
-    expect(await r.plan.approve(await approveIn(r)))
-      .toMatchObject({ ok: false, code: "hash-changed" });
+  it("once paid, the client approves and releases each", async () => {
+    const r = await plannedRig();
+    for (const a of PLAN_DOCS) expect(await status(r, a)).toBe("released");
   });
 });
 
@@ -146,22 +106,6 @@ describe("3. a release for an action in flight or past its time", () => {
     }
     expect(await list(r, "release")).toHaveLength(0);
   });
-});
-
-describe("4. settle is for the plan approval and billing only", () => {
-  it("refuses no capability, a made-up one and another capability",
-    async () => {
-      const r = await fresh();
-      await paidPending(r);
-      await paid(r);
-      for (const c of [undefined, {}, { billing: true },
-        r.host.capabilities.worker, r.host.capabilities.adapter]) {
-        expect(await r.plan.raw.settle(c as any, SET))
-          .toMatchObject({ ok: false, code: "wrong-role" });
-      }
-      expect(await status(r, "content-calendar")).toBe("signed-off");
-      expect(await r.plan.raw.settle(cap(r), SET)).toMatchObject({ ok: true });
-    });
 });
 
 describe("5. the audit entry is never lost, never merged", () => {
@@ -267,27 +211,6 @@ describe("6. a junk answer from a port is a refusal of ours", () => {
       expect(out).toMatchObject({ ok: false, code: "store-failed" });
       expect(typeof out.message).toBe("string");
     }
-  });
-});
-
-describe("7. a paid plan charge with no approval", () => {
-  it("tells the operator once and refuses", async () => {
-    const r = await fresh();
-    const c = fx("charge", r.client, { id: uid(40), state: "succeeded",
-      amount: "1500.00", for: { kind: "plan", planApproval: uid(41),
-        contentCreatingBudget: "1500.00" }, chargedAt:
-        "2026-12-06T09:00:00Z" });
-    delete c.invoice;
-    const w = await r.host.ports.store.create(r.client, "charge", c);
-    expect(w.ok).toBe(true);
-    for (let n = 0; n < 3; n++) {
-      expect(await r.plan.settle(SET))
-        .toMatchObject({ ok: false, code: "not-found" });
-    }
-    const n: any = await r.host.ports.notify.list(r.client,
-      { kind: "operator" });
-    expect(n.items.filter((x: any) => x.refersTo[0]
-      === "paid-plan-without-approval")).toHaveLength(1);
   });
 });
 

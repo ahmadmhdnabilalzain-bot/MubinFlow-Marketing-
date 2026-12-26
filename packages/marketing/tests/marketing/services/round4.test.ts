@@ -1,6 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { addJob, addPiece, fx, rig, uid } from "./kit";
+import { topUpInput } from "./paid-kit";
 
 const CARD = "4111111111111111";
 const FORMS = [
@@ -14,10 +15,7 @@ const FORMS = [
 async function paid() {
   const r = await rig();
   const cardRef = await r.card();
-  const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [] });
+  const a: any = await r.billing.topUp(topUpInput(r, cardRef));
   return { r, charge: a.charge, cardRef };
 }
 
@@ -177,7 +175,7 @@ describe("the claim is the gate", () => {
       }
       r.host.test.payments.script(["fail"]);
       const all: any[] = await Promise.all(cards.map((c) =>
-        r.billing.approvePlan(input(r, c))));
+        r.billing.topUp(topUpInput(r, c))));
       expect(all.filter((x) => x.code === "declined")).toHaveLength(1);
       expect(all.filter((x) => x.code === "charge-pending")).toHaveLength(4);
       const n: any = await r.host.ports.notify.list(r.client,

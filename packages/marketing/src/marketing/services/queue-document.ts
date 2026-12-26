@@ -6,7 +6,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingLifecycleRow, marketingScreenOf,
-  marketingStandingCovers,
+  marketingPlanInForce, marketingStandingCovers,
   type MarketingMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
@@ -27,8 +27,6 @@ export type MarketingDocumentArgs = {
   period?: string | undefined; key?: string | undefined;
   /** The tier the client chose (the recommendation only). */
   tier?: string | undefined;
-  /** Set only by the plan approval, which alone moves its documents. */
-  via?: "plan";
   /** The pictures filed per floor reference (LEDGER 4nt). */
   visualEvidence?: MarketingVisualEvidence | undefined;
 };
@@ -37,14 +35,29 @@ type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[];
   /** The client has already approved this version. */
   approved: boolean };
 
+/** A plan whose charge is paid (or that had nothing to charge), for
+ * this period, or for any where the document names none. */
+async function periodPaid(s: MarketingStoreOps, client: string,
+  period: string | undefined): Promise<boolean> {
+  const plans = await s.list(client, "plan-approval",
+    (p) => period === undefined || p.period === period);
+  const charges = await s.list(client, "charge");
+  if (!plans.ok || !charges.ok) return false;
+  const state = new Map(charges.records.map((c) =>
+    [c.record.id, c.record.state]));
+  return plans.records.some((p) => marketingPlanInForce({ approved: true,
+    nothingToCharge: !p.record.charge,
+    chargeState: p.record.charge ? state.get(p.record.charge) : undefined }));
+}
+
 async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[]):
   Promise<MarketingActAnswer<{ status: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
-  if (a.via !== "plan" && marketingScreenOf(a.artifact as never)
-    === "plan") {
-    return marketingActRefuse("plan-only", `${a.artifact} is approved and `
-      + "released by the plan approval, once the plan is in force");
+  if (marketingScreenOf(a.artifact as never) === "plan"
+    && !await periodPaid(s, a.client, a.period)) {
+    return marketingActRefuse("not-in-force", `${a.artifact} is approved `
+      + "and released once the period is paid");
   }
   const floor = await marketingVisualDocProblems(s, a.client, a,
     a.visualEvidence);
@@ -204,5 +217,5 @@ async function rescope(s: MarketingStoreOps, a: MarketingDocumentArgs,
  * the plan alone approves them does not stand in its way. */
 export const marketingReturnDocument = (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
-) => applied(s, { ...a, via: "plan" }, () => [{ kind: "client-return",
+) => applied(s, a, () => [{ kind: "client-return",
   name: a.signer.name, role: a.signer.role, date: a.today }]);
