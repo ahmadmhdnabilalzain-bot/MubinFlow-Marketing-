@@ -316,8 +316,6 @@ export const RULES = [
     'tools/lib/social-piece-faults.mjs', 'tools/lib/web-guide.mjs'],
   'sentence ends, figures, money and claim words the checks look for; '
     + 'never shown'),
-  G('tools/lib/social-safe.mjs', 'the plain invitation line: it passes '
-    + 'the Arabic gate with its piece, in keep(), on every order'),
   S('tools/lib/site-standins-rich.mjs',
     'filler of the rehearsal stand-ins, no client'),
   S('packages/site-runtime/src/fx/webcam-grid/page-entry.ts',

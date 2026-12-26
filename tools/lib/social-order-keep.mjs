@@ -2,6 +2,7 @@
 // client, the files, what was refused and the idea chosen.
 import { commentSorter, resumer } from './social-order-sorted.mjs';
 import { safe } from './social-safe.mjs';
+import { VERSIONS } from './social-best.mjs';
 import fs from 'node:fs';
 import { filesOf } from './social-film.mjs';
 import { arabicPass } from './social-arabic.mjs';
@@ -12,27 +13,52 @@ import { formOfWritten } from './social-order-form.mjs';
 import { refusedOf } from './social-order-kept.mjs';
 import { kindsOf, withPiece } from './action-steps.mjs';
 
+const VIDEO = ['reel', 'story'];
+
 export function keepingDoors(k) {
   const {
     jobsRoot, arabicGate, ideas, sorter, jobOf, door, dir, sidecar, filed,
-    written, briefOf, langsOf, gated, designOf, talksOf, brandOf
+    written, briefOf, langsOf, gated, designOf, talksOf, brandOf, agents,
+    catalogue
   } = k;
   // the writer of the piece confirms what the gate changes or refuses
   const arabic = arabicPass(writerGate(arabicGate
     ?? liveArabicGate({ jobsRoot, jobOf, brandOf }), (x) => ({ dir: x.dir,
     job: jobOf(x.o) })));
   // whatever rewrote it, no piece is kept with a claim nothing proves or a
-  // thing the client refused (4zd)
+  // thing the client refused (4zd): what cannot be cut goes back to the
+  // writer, and a video's words wait for our team
   const held = async (c, o, id, w) => {
-    const got = safe(w, await briefOf(c, o), { things: things(c, o),
-      passed: refusedIdeas(c, o), langs: await langsOf(c, o) });
-    if (got.way === 'as written') return;
-    filed(c, o, { piece: id, way: got.way, faults: got.faults });
-    if (got.way === 'held') throw new Error(`${id}: the ${w.kind} for ${
-      w.day} is held for our team: ${got.faults.join('; ')}`);
-    const left = [...w.left ?? [], ...got.faults, `gone on: ${got.way}`];
+    const rules = { things: things(c, o), passed: refusedIdeas(c, o),
+      langs: await langsOf(c, o) };
+    const b = await briefOf(c, o);
+    const found = [];
+    let cur = w;
+    for (let tries = 0; ; tries++) {
+      const got = safe(cur, b, rules);
+      if (got.way === 'as written') break;
+      filed(c, o, { piece: id, way: got.way, faults: got.faults });
+      found.push(...got.faults);
+      if (got.way === 'sentences removed') {
+        found.push(`gone on: ${got.way}`);
+        cur = got.w;
+        break;
+      }
+      if (VIDEO.includes(cur.kind) || tries >= VERSIONS - 1) {
+        throw new Error(`${id}: the ${w.kind} for ${w.day
+        } is held for our team: ${got.faults.join('; ')}`);
+      }
+      cur = await resume(c, o, `claim-${id}`, { cur, tries,
+        faults: got.faults },
+        async () => gated(c, o, await door('social-repair', 'copywriter', c,
+          o, async () => agents.repair(b, cur, got.faults, catalogue))));
+    }
+    if (!found.length) return;
+    if (!found.at(-1).startsWith('gone on')) found.push('written again');
+    const left = [...w.left ?? [], ...found];
+    const next = { ...cur, left };
     for (const k of Object.keys(w)) delete w[k];
-    Object.assign(w, got.w, { left });
+    Object.assign(w, next);
   };
   const keep = async (c, o, id, w) => {
     if (id !== 'winners') await held(c, o, id, w);

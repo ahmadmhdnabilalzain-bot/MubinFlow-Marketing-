@@ -64,18 +64,14 @@ test('the offending sentence goes; the rest stands', () => {
   assert.equal(got.w.caption.en, 'Bring it in.');
 });
 
-test('a text that cannot be saved becomes a plain one from filed facts',
+test('a text that cannot be saved is held as it was, never rewritten',
   () => {
     for (const w of [piece('The best in town', 'Saves 10 hours.'),
       piece('Come in', 'Call us.', { picture: 'A cartoon mascot waves' })]) {
       const got = safe(w, brief, { langs: ['en', 'ar'],
         things: ['cartoon mascot'] });
-      assert.equal(got.way, 'plain from filed facts');
-      assert.equal(got.w.design.copy.en.headline, 'Rafi Motors');
-      assert.match(got.w.caption.ar, /Rafi Motors/);
-      assert.deepEqual(textClaims(JSON.stringify(got.w.caption), {}, brief),
-        []);
-      assert.doesNotMatch(got.w.picture, /mascot/);
+      assert.equal(got.way, 'held');
+      assert.equal(got.w, w);
     }
   });
 
