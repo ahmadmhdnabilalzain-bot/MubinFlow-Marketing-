@@ -23,7 +23,8 @@ import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
 import {
-  OTHER_ORDER, openWebsiteOrder, otherOrderStands, tellOtherOrder,
+  OTHER_ORDER, openWebsiteOrder, otherOrderStands, standingOrder,
+  tellOtherOrder,
 } from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
@@ -127,7 +128,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       const dir = w.env?.MARKETING_ORDERS_DIR;
       if (!dir || !otherOrderStands(dir, client, order)) return null;
       return { why: `website: ${OTHER_ORDER}`,
-        again: await tellOtherOrder(h, client, order) };
+        again: await tellOtherOrder(h, client, order,
+          standingOrder(dir, client)) };
     },
     async paid(p) {
       // the paid order's file is opened from its signed intake first

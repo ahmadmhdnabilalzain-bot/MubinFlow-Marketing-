@@ -71,6 +71,8 @@ it.each([["with its order id", true], ["with no order id", false]] as const)(
     expect(mine[0]).toMatchObject({ owner: "account-manager" });
     expect(mine[0]!.figures).toMatch(/PAID/);
     expect(mine[0]!.figures).toContain(c.job);
+    // and the one whose file is in the way
+    expect(mine[0]!.figures).toContain(named ? `${w.order} (J-1)` : "J-1");
     expect(mine[0]!.figures).toContain(
       "The client has heard nothing yet: tell them");
     // nothing is said to them of this order in either language

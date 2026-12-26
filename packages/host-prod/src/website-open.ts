@@ -128,11 +128,20 @@ export function otherOrderStands(dir: string, client: string,
   return on.orderId !== order;
 }
 
+/** The order whose file stands, as far as the file names it. */
+export function standingOrder(dir: string, client: string): string {
+  const on = JSON.parse(fs.readFileSync(
+    path.resolve(dir, client, "order.json"), "utf8")) as
+    { orderId?: string; jobNumber?: string };
+  return [on.orderId, on.jobNumber && `(${on.jobNumber})`]
+    .filter(Boolean).join(" ");
+}
+
 /** The account manager's one row for a paid order that is not started,
  * and word of it again each day until the row is answered. False once
  * somebody has acted. */
 export async function tellOtherOrder(h: ProdHost, client: string,
-  order: string): Promise<boolean> {
+  order: string, first: string): Promise<boolean> {
   const jobs = await h.ports.store.list(client, "job",
     (j) => j.order === order);
   const job = jobs.ok ? jobs.records[0]?.record.number : undefined;
@@ -140,8 +149,9 @@ export async function tellOtherOrder(h: ProdHost, client: string,
     : `order ${order} (${job})`;
   const subject = `order-file ${order}`;
   if (!await marketingHeldAlarm(h.ports.store, client, subject, named,
-    `${named} is PAID and not started: ${OTHER_ORDER}. The client has `
-    + "heard nothing yet: tell them.", h.time.iso(), "run")) {
+    `${named} is PAID and not started: ${OTHER_ORDER}`
+    + `${first && `: ${first}`}. The client has heard nothing yet: `
+    + "tell them.", h.time.iso(), "run")) {
     throw new Error(`no row could be raised for ${named}`);
   }
   const got = await h.ports.store.get(client, "alarm",
