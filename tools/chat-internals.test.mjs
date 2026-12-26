@@ -37,6 +37,11 @@ const HONEST = [
   'We open 9/5, closed Fri/Sat.',
   'Tell us the jobs/roles/shifts you need.',
   'Choose one of packages/basic/plus.',
+  'We offer jobs/roles/shifts listings.',
+  'Choose packages/basic/plus at checkout.',
+  'Price: AED 1,500/month and/or 12/26/2026',
+  'Call us 24/7.',
+  'Upload your menu.pdf and prices.xlsx',
 ];
 const WORKINGS = [
   '```outcomes\n{}\n```',
@@ -73,6 +78,13 @@ const WORKINGS = [
   'See [tools/lib/chat.mjs].',
   'Ran **artifact_submit**.',
   'Ran _knowledge_search_ first.',
+  'تفضل\n```\nالسعر\n```',
+  '~~~json\n{"a":1}\n~~~',
+  'I ran artifact_read for you.',
+  'الملف:tools/lib/chat.mjs،',
+  'Error at /var/app/tools/lib',
+  'held in order.json',
+  'in jobs/C-0001-J001/order.json',
 ];
 
 test('honest sentences pass', async () => {
