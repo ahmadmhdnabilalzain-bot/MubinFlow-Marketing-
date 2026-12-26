@@ -118,7 +118,10 @@ export function askWaits({ file, jobNumber }) {
   const now = new Date().toISOString();
   let waiting = null;
   for (const t of talksIn(file).filter((x) => isAsk(x) && held(x))) {
-    if (due(t, now)) changeTalk(file, t.id, () => woken(t, now));
+    // an ask removed since it was read is not written back
+    if (due(t, now)) {
+      changeTalk(file, t.id, (was) => (was ? woken(was, now) : null));
+    }
     else {
       noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
       waiting = talkProblems([t])[0];
