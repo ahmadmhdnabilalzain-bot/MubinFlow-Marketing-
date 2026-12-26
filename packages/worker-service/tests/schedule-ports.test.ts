@@ -512,6 +512,15 @@ describe("a link is asked only for what the client said yes to", () => {
     t.d.ports = agreed("s1", { held: ["instagram"] });
     expect((await rewritten(t)).platforms).toEqual(["instagram"]);
   });
+  it("an older order keeps its yes when the chat moved on", async () => {
+    const t = setup();
+    t.d.ports = agreed("s2", { held: ["linkedin"] });
+    const newer = t.d.ports.store.get;
+    const older = agreed("s1", { kept: ["instagram"] }).store.get;
+    t.d.ports.store.get = ((c, k, key) => k === "signup-order"
+      ? older(c, k, key) : newer(c, k, key)) as typeof newer;
+    expect((await rewritten(t)).platforms).toEqual(["instagram"]);
+  });
   it.each([{ state: "awaiting-payment" }, { yes: false }])(
     "no paid order or no yes (%o): no platform", async (o) => {
       const t = setup();

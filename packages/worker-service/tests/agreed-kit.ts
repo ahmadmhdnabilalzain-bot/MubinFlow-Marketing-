@@ -8,13 +8,16 @@ const AT = "2026-12-01T09:00:00.000Z";
 /** `held`: the platforms inside the yes; none: the form filed on the
  * page stands for it. */
 export function agreed(order: string, o: { held?: string[] | undefined;
-  state?: string; yes?: boolean } = {}):
+  state?: string; yes?: boolean;
+  /** The order keeps its own yes; the chat has moved to another. */
+  kept?: string[] | undefined } = {}):
   NonNullable<ScheduleDoors["ports"]> {
   const chat = { service: "organic-social", order, floor: {}, brief: {},
     benchmarks: [], ...(o.held ? { orderForm: { platforms: o.held.map(
       (platform) => ({ platform })) } } : {}) };
   const rows: Record<string, unknown> = {
-    "signup-order": { id: order, state: o.state ?? "paid" },
+    "signup-order": { id: order, state: o.state ?? "paid",
+      ...(o.kept ? { briefYes: { at: AT, platforms: o.kept } } : {}) },
     "intake-chat": { ...chat, ...(o.yes === false ? {} : { briefYes: {
       order, at: AT, by: "Noor",
       hash: marketingBriefHash(chat as never) } }) } };

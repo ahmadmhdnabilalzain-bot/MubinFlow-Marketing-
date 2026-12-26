@@ -16,6 +16,8 @@ const w = vi.hoisted(() => ({ orders: [] as { id: string; state: string;
 forms: {} as Record<string, { platforms: { platform: string }[];
   client: string; savedAt: string }>,
 chats: {} as Record<string, Record<string, unknown>>,
+/** The yes kept on each order, by order id. */
+kept: {} as Record<string, string[]>,
 asked: [] as string[] }));
 const SAYS = "You can connect this account once a paid order of yours "
   + "includes it.";
@@ -40,8 +42,13 @@ vi.mock("../src/server/host", () => {
     w.asked.push(what); return answer; };
   return { config: () => ({ origin: "https://app.test" }),
     kit: async () => ({ prod: { db: {}, time: { iso: () => "" } },
-      ports: { store: { get: async (_c: string, _k: string,
+      ports: { store: { get: async (_c: string, kind: string,
         key: string) => {
+        if (kind === "signup-order") {
+          return { ok: true, record: w.kept[key] ? { briefYes: {
+            at: "2026-12-21T10:00:00.000Z", platforms: w.kept[key] } }
+            : {} };
+        }
         const chat = w.chats[key];
         return chat ? { ok: true, record: chat } : { ok: false };
       } } },
@@ -148,7 +155,7 @@ const both = (ads: string, content: string) => [
   { id: "o3", state: content, service: "organic-social" }];
 
 beforeEach(() => { w.asked = []; w.orders = both("pending", "pending");
-  w.forms = {}; w.chats = {};
+  w.forms = {}; w.chats = {}; w.kept = {};
   says({ o1: ["google", "tiktok"], o3: ["instagram"] }); });
 
 it("walks every file that talks to a connector", () => {
@@ -333,4 +340,26 @@ describe("the return of a posting link", () => {
       w.orders = both("paid", "pending");
       expect(await call(BACK, "-")).toContain("w=pay");
     });
+});
+
+// each paid order keeps its own yes: a re-buy moves the chat on, and
+// the order still running keeps what it named (5dw)
+describe("two paid orders of one service", () => {
+  beforeEach(() => {
+    w.orders = both("pending", "paid");
+    w.orders.push({ id: "o4", state: "paid", service: "organic-social" });
+    w.kept = { o3: ["instagram"], o4: ["linkedin"] };
+    yes("o4", "organic-social", ["linkedin"]);
+  });
+  it("both keep what each named", async () => {
+    expect(await links()).toEqual(["instagram", "linkedin"]);
+    expect(await signIn("instagram")).toEqual(OPEN);
+    expect(await signIn("linkedin")).toEqual(OPEN);
+  });
+  it("a reopened brief takes its own order's yes only", async () => {
+    delete w.kept["o4"];
+    delete w.chats[marketingChatKey("demo-bakery",
+      "organic-social")]!["briefYes"];
+    expect(await links()).toEqual(["instagram"]);
+  });
 });
