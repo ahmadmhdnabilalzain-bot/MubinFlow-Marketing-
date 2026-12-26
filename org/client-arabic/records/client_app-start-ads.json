@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:app-start-ads",
  "textHash": [
-  "8f25f2c1152980e7f875412a66116efa237d08d5554aa8b42ad7",
-  "d69d69884fae"
+  "052ce98d8ef13e697cf4514578652d6dfd4d1821c1cbf03c64b2",
+  "b35005a81790"
  ],
  "lines": [
   {
@@ -111,16 +111,6 @@
    ]
   },
   {
-   "id": "client.app-start-ads.pixel",
-   "ar": "مبيعات: رقم البكسل",
-   "en": "Sales: your pixel number"
-  },
-  {
-   "id": "client.app-start-ads.pixelEvent",
-   "ar": "مبيعات: الحدث المراد عدّه",
-   "en": "Sales: the event to count"
-  },
-  {
    "id": "client.app-start-ads.tier",
    "ar": "الباقة",
    "en": "Package"
@@ -164,11 +154,6 @@
    "id": "client.app-start-ads.platform.x",
    "ar": "X",
    "en": "X"
-  },
-  {
-   "id": "client.app-start-ads.platform.pinterest",
-   "ar": "Pinterest",
-   "en": "Pinterest"
   },
   {
    "id": "client.app-start-ads.goals.enquiries",
@@ -688,6 +673,12 @@
   ],
   "rows": [
    {
+    "mark": "b799f69245922011"
+   },
+   {
+    "mark": "2ac9f317ecafe380"
+   },
+   {
     "mark": "e1dcaa2145f23d98"
    },
    {
@@ -695,6 +686,9 @@
    },
    {
     "mark": "80b0567b6712b8cf"
+   },
+   {
+    "mark": "257d1e3ba0453712"
    },
    {
     "mark": "0d53ab2f959971a9"
