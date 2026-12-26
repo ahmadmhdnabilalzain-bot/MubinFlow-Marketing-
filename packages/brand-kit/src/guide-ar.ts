@@ -5,11 +5,11 @@
 // English. The brand's own story and values are shown as the designer
 // signed them. A page text with no entry stays English, and a test
 // lists any such text, so none slips through.
-import { marketingClientArabicLines, marketingClientLine,
+import { marketingClientShownLines, marketingClientLine,
   type MarketingClientVars } from "@payroll/contract";
 
 const G = "brand-guide";
-const ids = (prefix: string) => marketingClientArabicLines(G)
+const ids = (prefix: string) => marketingClientShownLines(G)
   .filter((l) => l.id.startsWith(`client.${G}.${prefix}`));
 const key = (id: string) => id.slice(`client.${G}.`.length);
 const line = (id: string, v: MarketingClientVars = {}): string =>

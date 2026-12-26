@@ -47,7 +47,6 @@ import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
 } from "./council-types";
-import { marketingToldCut } from "./told-cut";
 
 type Work = { notes: MarketingCouncilNote[];
   distinct?: MarketingCouncilDistinct;
@@ -146,7 +145,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
       const why = slotProblems(c, i, kept, dealt.get(member.id)?.[n],
         rooms.get(member.id)?.[n] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: marketingToldCut(why.join("; "), 600) });
+        why: why.join("; ") });
       else w.drafts.push({ ...c, id, drafter: member.id });
     });
   }
@@ -193,7 +192,7 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     const said = got[0]?.value;
     if (!said) stop("the judge of distinctness gave no verdict");
     const scope = said.scope?.map((x) => ({ pick: ids[x.n - 1] as string,
-      holds: x.holds, why: marketingToldCut(x.why, 300) || "none" }));
+      holds: x.holds, why: x.why || "none" }));
     rounds.push({ picks: ids, why: said.why || "none",
       pairs: said.pairs.map(([a, b]) => [ids[a] as string,
         ids[b] as string]),
@@ -269,7 +268,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   const { refills, talks = [], ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
-    ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
+    ...(why === undefined ? {} : { refusedWhy: why }),
     seats, ...rest, talks, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),

@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mendRound } from './lib/rule-reader.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, ruleFolder }
+  from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const BAD = 'marked live';
@@ -35,7 +36,8 @@ function world(seats) {
 }
 const run = async (write) => {
   const seats = [];
-  const got = await mendRound({ sections: SECTIONS, ask: world(seats),
+  const got = await mendRound({ ...ruleFolder(), sections: SECTIONS,
+    ask: world(seats),
     write, drafts: [{ id: 'c1', text: `Ours, ${BAD}.`, by: 'copywriter' }] });
   const { talks, status } = got.get('c1').record;
   return { seats, talks, status,

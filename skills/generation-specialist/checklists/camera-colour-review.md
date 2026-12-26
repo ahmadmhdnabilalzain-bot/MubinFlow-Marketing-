@@ -27,7 +27,7 @@ Mark each: pass, fix (say what), or refuse (say why).
 9. Clip lengths cover the held seconds with a spare second; the end
    hold is planned. (CAM-CR-1, CAM-CR-2, CAM-CR-9)
 10. The base colour is neutral and gradable; the look is named in
-    numbers for the colourist. (CAM-CL-1, CAM-CL-2)
+    numbers for the film editor. (CAM-CL-1, CAM-CL-2)
 
 ## After generation: the clip
 
@@ -61,7 +61,7 @@ Mark each: pass, fix (say what), or refuse (say why).
 - Refuse the shot to the maker, with the line cited, when: the subject
   changed shape or dress, a face warps, light or direction contradicts
   the sheet, or a second move spoils the end frame.
-- Send to the colourist when: the shots are true but unmatched.
+- Send to the film editor when: the shots are true but unmatched.
 - Send to the editor when: the shots are good but the rhythm is not.
 - A reviewer names the line, not a taste: "CAM-CT-2: shot 3 crosses
   the axis", not "the cut feels wrong".

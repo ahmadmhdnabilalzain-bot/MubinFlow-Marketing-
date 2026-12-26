@@ -138,48 +138,6 @@ Expected: The weights are licensed for non-commercial use; revenue use and use
 
 File: choosing-image-source.md
 
-### Q17
-Level: basic. How many screenshots may Apple accept per device size and in what
-formats?
-
-Expected: At least one and up to 10, jpeg, jpg or png, with no alpha channel.
-
-File: store-screenshots.md
-
-### Q18
-Level: basic. What are Google Play's phone screenshot limits?
-
-Expected: 2 to 8 shots, PNG or JPEG, up to 8 MB each, each side 320 to 3,840 px.
-
-File: store-screenshots.md
-
-### Q19
-Level: senior. Which Apple iPhone sizes are required and what happens to the
-rest?
-
-Expected: One iPhone set at the medium Dynamic Island size (1179x2556 or
-  1206x2622); if the interface is the same the highest required size is scaled
-  down by the console.
-
-File: store-screenshots.md
-
-### Q20
-Level: expert. What does the pack say about device frames on Wear OS shots?
-
-Expected: Google asks for interface only, no device frames or extra text, 1:1
-  and at least 384x384 px.
-
-File: store-screenshots.md
-
-### Q21
-Level: expert. Selection. A game and a utility app both need screenshots. Which
-layout each?
-
-Expected: Utility: raw screens or headline plus screen; game: art leads,
-  headline frames; not a panorama unless every frame stands alone.
-
-File: store-screenshots.md
-
 ### Q22
 Level: basic. Name the five registered variable font axes.
 
@@ -227,32 +185,6 @@ Expected: A stranger makes a card, a post and a slide with only the guide; each
 
 File: brand-guidelines-authoring.md
 
-### Q28
-Level: senior. What does Dubai Municipality's October 2026 guideline cover, and
-what was read?
-
-Expected: Written content, images, logos, animations, promotional displays and
-  interactive elements; only the news page was read, not the full text.
-
-File: uae-print-and-sign-market.md
-
-### Q29
-Level: senior. What must a sign's artwork pack carry for a permit?
-
-Expected: Scaled coloured drawing with height, width and depth, material spec
-  and cross-section, a mock-up on the site, and confirmed wording.
-
-File: uae-print-and-sign-market.md
-
-### Q30
-Level: expert. Selection. Two quotes: '3 days' from one vendor and '5 working
-days from signed proof' from another. How compare?
-
-Expected: Only the second is comparable; ask the first for a lead time from
-  signed proof, in house or outsourced, and the proof type.
-
-File: uae-print-and-sign-market.md
-
 ### Q31
 Level: expert. Selection. A client has no Adobe licence but a printer asking for
 native files. Which tool route?
@@ -263,3 +195,106 @@ Expected: Affinity by Canva fits a client with no Adobe plan, but is a misfit if
   files are required.
 
 File: adobe-affinity-and-image-tools.md
+
+### Q32
+Level: senior. A variable font goes to software that is older. What is
+kept ready, and what do you check about the client's design tool?
+
+Expected: A static file as fallback; test the tool the client edits in.
+
+File: variable-fonts.md
+
+### Q33
+Level: expert. Selection. A variable Arabic family is wanted for width
+changes. What do you check first?
+
+Expected: Many Arabic families vary on weight only; confirm the range, then
+  test the heaviest weight for joins and dots.
+
+File: variable-fonts.md
+
+### Q34
+Level: senior. Why is a golden-ratio type scale a poor fit for most
+interfaces?
+
+Expected: Its steps (16, 26, 42, 68) climb too steeply; pick one ratio per
+  job.
+
+File: composition-and-proportion.md
+
+### Q35
+Level: expert. Selection. A client changes prices monthly and wants them
+shown. Which format, and what misfits?
+
+Expected: A social post or website page; offset print misfits.
+
+File: choosing-format-medium-finish.md
+
+### Q36
+Level: basic. What quick check do you use for a crop on a 1080 px wide
+post?
+
+Expected: Thirds, in steps of 360 px.
+
+File: composition-and-proportion.md
+
+### Q37
+Level: basic. Under similarity, what is one accent colour used for?
+
+Expected: One job only, so things of one colour read as one set.
+
+File: composition-and-proportion.md
+
+### Q38
+Level: senior. On a form, each label sits nearer the field above than its
+own field. Which rule wins and what changes?
+
+Expected: Proximity beats alignment: move each label nearer
+  its own field.
+
+File: composition-and-proportion.md
+
+### Q39
+Level: senior. A designer centres everything to fix a balance problem. What
+goes wrong?
+
+Expected: Centring removes the lead element.
+
+File: composition-and-proportion.md
+
+### Q40
+Level: senior. Start at 16 and use a 1.25 ratio. Which sizes follow, and
+why not a golden-ratio scale?
+
+Expected: 16, 20, 25, 31, 39; the golden steps (16, 26, 42,
+  68) are too steep for most interfaces.
+
+File: composition-and-proportion.md
+
+### Q41
+Level: expert. An Arabic variable family looks right at Regular and Bold but a
+joined form breaks between them. What was not tested and what follows?
+
+Expected: Test both extremes and halfway; a form that breaks at one weight
+  breaks the family.
+
+File: variable-fonts.md
+
+### Q42
+Level: expert. Selection. A site has a variable font. Which weights become
+tokens, and where is an in-between value allowed?
+
+Expected: Named instances such as Regular, Medium and
+  Bold are the tokens; an in-between value only for one effect, such as a
+  hover.
+
+File: variable-fonts.md
+
+### Q43
+Level: expert. Selection. A launch offer and a formal invitation are to be laid
+out. Symmetric or asymmetric for each, and why not the other?
+
+Expected: Asymmetric for the offer so one element leads; symmetric for the
+  invitation, which wants calm; swapping them weakens both.
+
+File: composition-and-proportion.md

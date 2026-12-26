@@ -51,7 +51,7 @@ export const P = {
   cursor: g('no cursor effect kit: nothing tunes, previews or exports a '
     + 'pointer effect as HTML, Svelte or React', 'w-hx-cursor-kit'),
   sound: { ...o('packages/media-gen/src/eleven-sound.ts',
-    'packages/piece-make/src/sound.ts', 'agents/sound-designer/agent.md'),
+    'packages/piece-make/src/sound.ts', 'agents/film-editor/agent.md'),
     ...g('we make a sound to order; no browsable library of thousands of '
       + 'ready UI, game and impact sounds to preview and download as WAV '
       + 'or MP3', 'w-hx-sound-library') },

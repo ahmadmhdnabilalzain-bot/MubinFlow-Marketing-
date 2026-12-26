@@ -1,8 +1,9 @@
-// The real adapters of the search order (LEDGER 4rw): the read-only site
+// The real adapters of the search order (LEDGER 5di): the read-only site
 // audit and the AI-readiness reading as the audit steps, a coded gate in
 // the approving seat's place until the seat's own run is allowed (the
 // judging is held, 4sm), and a folder for the hand-over pack. Read only:
 // GET and HEAD, robots obeyed, one request a second, no form sent.
+import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { audit } from "../../site-audit/src/audit";
@@ -120,11 +121,15 @@ export const folderZip = (dir: string) => async (o: SearchOrder,
 
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
-  audit?: Partial<AuditOptions>; placementSeeds?: string[] }):
+  audit?: Partial<AuditOptions>; placementSeeds?: string[];
+  /** Where the client's signed brief and own words are read. */
+  store: Parameters<typeof marketingJobSeen>[0] }):
   SearchJobPorts {
   const seeds = o.placementSeeds ?? [];
   const read = siteAuditPort(o.audit);
   return { audit: read, geoRead: read.geoRead, approve: gateApprover(),
+    seen: (x, work) => marketingJobSeen(o.store, x.client, x.id, work,
+      x.brief, x.brief),
     store: folderStore(o.packs), storeZip: folderZip(o.packs),
     ...(seeds.length > 0 ? { placementPages: () => readPages(seeds,
       new Date().toISOString().slice(0, 10)) } : {}),

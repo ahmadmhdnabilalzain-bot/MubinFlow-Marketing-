@@ -37,6 +37,14 @@ describe("order mail keeps the owner terms at the queue", () => {
     await expect(queueClientMessage(env(), msg("order/1/d", "Hello.",
       "مع تحيات فريق مبين فلو."))).rejects.toThrow(/4pu/);
   });
+  it("lets the social order say it schedules (4ul), and no other",
+    async () => {
+      const line = "We schedule each one on the accounts you connect.";
+      expect(await queueClientMessage(env(), msg("social/s1/delivery",
+        line))).toBe(true);
+      await expect(queueClientMessage(env(), msg("order/s1/delivery",
+        line))).rejects.toThrow(/4gl/);
+    });
   it("lets the scheduling service say it posts", async () => {
     expect(await queueClientMessage(env(), msg("schedule/9/e",
       "We post your approved posts at the times you chose."))).toBe(true);

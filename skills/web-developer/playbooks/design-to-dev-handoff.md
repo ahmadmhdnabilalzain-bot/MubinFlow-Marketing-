@@ -6,7 +6,7 @@ Verified: 2026-12-10
 client's staff, a platform builder) will build it; or a build comes
 back for review.
 **Inputs**: signed design, tokens and components, the
-`landing-page-spec`, copy in both languages, the measurement plan,
+page brief, copy in both languages, the measurement plan,
 the QA checklist.
 **Output**: a handoff pack: spec per template, states, content model,
 tokens, assets, tracking plan, acceptance list; later a review note.

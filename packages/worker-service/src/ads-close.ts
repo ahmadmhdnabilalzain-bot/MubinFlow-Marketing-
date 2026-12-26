@@ -1,4 +1,4 @@
-// A closed ads order never keeps spending (LEDGER 4un, 4rw): when the
+// A closed ads order never keeps spending (LEDGER 4un, 5di): when the
 // order is closed (the 30-day close, or the order's own flag) every
 // campaign the machine started is paused at once, each once, and the
 // client is told in plain words. The only change made is a pause; a

@@ -1,4 +1,4 @@
-// The campaign writer for Meta, TikTok, X and Pinterest, through the
+// The campaign writer for every platform but Google, through the
 // connect service that already holds the client's ads sign-in and ad
 // account (docs.zernio.com/v2/ads/create-ad-account-ad and
 // /ad-campaigns/create-standalone-ad, read 2026-12-23). Everything is
@@ -19,11 +19,12 @@ import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
-import { apart, bodyOf, CAP } from "./ads-zernio-words";
+import { partsOf } from "./ads-zernio-parts";
+import { youtubeParts } from "./ads-youtube-parts";
 export { bodyOf } from "./ads-zernio-words";
 
-export const ZERNIO_WRITERS = ["meta", "tiktok", "x",
-  "pinterest"] as const;
+export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
+  "snapchat", "linkedin", "x", "reddit"] as const;
 const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
 /** The service remembers a key for about a day: an unclear create is
  * sent again only well inside that, never after. [judgment] */
@@ -36,6 +37,10 @@ export type ZernioPortDeps = { key: string; http: Http;
   /** Now, in milliseconds. */
   ms?(): number;
   form(order: string): Promise<MarketingAdsForm | undefined>;
+  /** The publisher the order holds for a platform, if any: Snapchat's
+   * Public Profile id, or the LinkedIn Company Page's id. */
+  identity?(client: string, order: string, platform: AdsPlatform):
+  Promise<string | undefined>;
   account(client: string, platform: AdsPlatform, ref: string):
   Promise<ZernioAccount | undefined>;
   /** An address the service can fetch the client's file from. */
@@ -49,76 +54,6 @@ const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
 const plusDays = (day: string, n: number) => new Date(
   Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const GOAL = { followers: "engagement", awareness: "awareness",
-  visits: "traffic" } as Record<string, string>;
-
-/** Meta's button by goal, never "Learn more"; else "Contact us". */
-const BUTTON: Record<string, string> = { sales: "SHOP_NOW" };
-
-/** The goal asked of the service and what it needs, or nothing: a goal
- * is never turned into another. Leads need the client's instant form. */
-function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
-  const lead = form.goal === "enquiries" || form.goal === "bookings";
-  const to = form.destination;
-  if (lead) return platform === "meta" && to?.kind === "instant-form"
-    ? { goal: "lead_generation", leadGenFormId: to.formId } : undefined;
-  const goal = GOAL[form.goal];
-  return goal ? { goal } : undefined;
-}
-/** What this platform needs beyond the words, or why it cannot be had. */
-type Parts = { why: string; mend: AdsMend; parts?: never;
-  file?: never; video?: never; second?: never }
-  | { why?: never; mend?: never; parts: object; file?: string;
-    video?: boolean; second?: string };
-
-async function partsOf(d: ZernioPortDeps, client: string,
-  form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
-  const b = await d.business(client);
-  const made = goalOf(form, c.platform);
-  if (!made) return { mend: "goal" as const, why: `an ad for the goal `
-    + `"${form.goal}" cannot be made on ${c.platform}` };
-  const goal = made.goal;
-  const needsFile = { meta: "image or film", tiktok: "film",
-    pinterest: "image", x: "" }[c.platform as "x"];
-  const fits = c.media && (c.platform !== "tiktok"
-    || c.media.kind === "video") && (c.platform !== "pinterest"
-    || c.media.kind === "image");
-  if (needsFile && !fits) return { mend: "media" as const,
-    why: `${c.platform} needs your own ${needsFile} and none is stored` };
-  if ((goal === "traffic" || c.platform === "meta") && !b.site) {
-    return { mend: "site" as const,
-      why: "there is no website address to send people to" };
-  }
-  if (needsFile && !await d.address(client, c.media!.file)) {
-    return { mend: "other" as const, why: "the picture could not be "
-      + "shared" };
-  }
-  const each = apart(c, form);
-  const body = each ? c.text.en : bodyOf(c, form);
-  const second = each ? c.text.ar : undefined;
-  const cap = c.platform === "pinterest" ? 100 : 255;
-  if (c.platform !== "x" && b.name.length > cap) return {
-    mend: "long" as const,
-    why: "your business name is too long to be the ad's headline" };
-  const two = !!(c.text.en && c.text.ar);
-  if ((c.platform === "x" || two) && [body, second ?? ""].some((t) =>
-    [...t].length > CAP[c.platform]!)) {
-    return { mend: "long" as const,
-      why: `the words are too long for ${c.platform}` };
-  }
-  return { ...(second ? { second } : {}),
-    parts: { ...made, body, ...(c.platform === "x" ? {}
-    : { headline: b.name }),
-  ...(b.site ? { linkUrl: b.site } : {}),
-  ...(c.platform === "meta"
-    ? { callToAction: BUTTON[form.goal] ?? "CONTACT_US" } : {}),
-  },
-  // the file's own name stands in what is remembered: its address is
-  // new at every call
-  ...(needsFile ? { file: c.media!.file,
-    video: c.platform === "meta" && c.media!.kind === "video" } : {}) };
-}
-
 async function follow(d: ZernioPortDeps, r: { status: number;
   body: unknown }): Promise<Job | null> {
   let j = readJob(r.body);
@@ -191,7 +126,8 @@ Promise<{ id: string; adSet?: string }
     retry: true };
   await d.records.put(SENT, at, { hash, sent: address,
     first: held?.hash ? held.first ?? 0 : now } satisfies Sent);
-  const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/ads`,
+  const r = await post(d, `ad-accounts/${encodeURIComponent(ref)}/`
+    + (x === "youtube" ? "youtube-ads" : "ads"),
     hash, { ...body, ...address });
   if (r.status === 429) {
     // an earlier send that got no answer still counts
@@ -238,7 +174,9 @@ Promise<AdsBuildAnswer> {
     + "dirhams", "currency");
   if (account.timeZone && account.timeZone !== "Asia/Dubai") return no(
     "the ad account's time zone is not Dubai", "timezone");
-  const made = await partsOf(d, client, form, c);
+  const yt = x === "youtube";
+  const made = yt ? await youtubeParts(d, client, form, c, p)
+    : await partsOf(d, client, order, form, c);
   if (!made.parts) return no(made.why!, made.mend);
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
@@ -252,21 +190,29 @@ Promise<AdsBuildAnswer> {
     if (!made.file) return {};
     const url = await d.address(client, made.file);
     if (!url) return undefined;
+    if (yt) return { logoUrl: url };
     return made.video ? { video: { url } } : { imageUrl: url };
   };
-  const sent = await create(d, x, at, p.accountRef, {
-    accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
-    name,
-    budgetAmount: p.dailyAed, budgetType: "daily",
-    // off at the campaign alone: a resume writes only that switch
-    campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
-    countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
-    endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", share);
+  const days = { countries: ["AE"],
+    startDate: `${p.startDate}T00:00:00+04:00`,
+    endDate: `${endDate}T23:59:59+04:00` };
+  const sent = await create(d, x, at, p.accountRef, yt
+    // this door makes everything with the campaign paused, always
+    ? { ...made.parts, name, budgetAmount: p.dailyAed, ...days }
+    : { accountId: p.adAccountId, adAccountId: p.accountRef,
+      ...made.parts, name,
+      budgetAmount: p.dailyAed, budgetType: "daily",
+      // off at the campaign alone: a resume writes only that switch
+      campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
+      ...days }, made.file ?? "", share);
   if (!("id" in sent)) return { ...no(sent.why, sent.mend),
     ...(sent.retry ? { retry: true } : {}) };
   if (made.second) {
     // the ad group keeps its goal
     const { goal: _goal, ...parts } = made.parts as { goal?: string };
+    // the second language is the words: a Snap Ad's are its headline
+    const words = x === "snapchat" ? { headline: made.second }
+      : { body: made.second };
     const set = sent.adSet ?? await d.records.get<string>(SENT, `${at}/set`);
     if (!set) return no(`the campaign “${name}” is made but its ad group `
       + "is not known: look in the ad account before the Arabic ad is "
@@ -274,7 +220,7 @@ Promise<AdsBuildAnswer> {
     await d.records.put(SENT, `${at}/set`, set);
     const also = await create(d, x, `${at}/ar`, p.accountRef, {
       ...parts, accountId: p.adAccountId, adAccountId: p.accountRef,
-      body: made.second, name: `${name} ar`, adSetId: set,
+      ...words, name: `${name} ar`, adSetId: set,
       adStatus: "ACTIVE" }, made.file ?? "", share);
     if (!("id" in also)) return { ...no(also.why, also.mend),
       ...(also.retry ? { retry: true } : {}) };

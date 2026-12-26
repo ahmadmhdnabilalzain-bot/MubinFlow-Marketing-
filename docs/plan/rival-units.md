@@ -249,7 +249,7 @@ listening, checkout and responsive-layout text (found with
 - Creates: `packages/site-forms/**` (new package: form block, submit
   handler, tests).
 - Changes: nothing shared. It uses `packages/connect-crm` and
-  `packages/connect-email` through their ports.
+  the mail door through their ports.
 - Tests: a form on a built site reaches the client's CRM or inbox; a
   consent line in both languages; spam guard; no data kept beyond the
   hand-over; a failing door is a named hold.

@@ -11,7 +11,7 @@ and the shop owner as approver for imagery. Item by item:
    what is left in the package or a new order, paid first.
 3. Swap the banner photo. The shop owner approves imagery, not Noura:
    outside her authority, so it waits for the owner's written answer.
-4. Fix the wrong phone number on the leaflet. No approval needed: the
+4. Fix the wrong phone number on the static post. No approval needed: the
    agency's own error, remade at the agency's cost.
 
 If Noura later asks a second change to the poster, there is no further

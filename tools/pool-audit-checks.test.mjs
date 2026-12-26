@@ -13,7 +13,7 @@ import { serviceDefaultProblems } from "./lib/door-scan-pool.mjs";
 import { fileProblems, walk } from "./lib/door-scan.mjs";
 import { REPO } from "./lib/knowledge-pool.mjs";
 
-const FILE = "skills/costing-analyst/price.md";
+const FILE = "skills/costing/price.md";
 const items = (text) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pool-price-"));
   fs.mkdirSync(path.join(root, path.dirname(FILE)), { recursive: true });
@@ -37,14 +37,14 @@ const withPrices = (price, run) => {
 };
 
 test("while no price is set, any figure is a breach (5ca)", () => {
-  withPrices(0, () => assert.equal(items("AED 5,000 for 16 pieces\n"
+  withPrices(0, () => assert.equal(items("AED 5,000 for 12 pieces\n"
     + "and AED 8,000 for 30 (6\n").length, 2));
 });
 
 test("only the figure the price file holds may be told (4vf, 5ca)", () => {
   withPrices(1234, () => {
-    assert.deepEqual(items("AED 1,234 for 16 pieces\n"), []);
-    assert.equal(items("AED 5,000 for 16 pieces\n").length, 1);
+    assert.deepEqual(items("AED 1,234 for 12 pieces\n"), []);
+    assert.equal(items("AED 5,000 for 12 pieces\n").length, 1);
   });
 });
 

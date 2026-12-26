@@ -36,14 +36,14 @@ compliance pack already says so (`skills/compliance/`). Replace
 regulator; where it names an old document or a past act, keep the old
 name with "(now the NMA)". Files: `copywriter/uae.md`,
 `seo-specialist/uae.md`, `performance-lead/uae.md` and `sources.md`,
-`graphic-designer/sources.md`, `compositor/sources.md` and
+`graphic-designer/sources.md`, `compositing/sources.md` and
 `frameworks/content-credentials-handback.md`,
 `social-media-manager/uae.md`, `sources.md`,
 `frameworks/creator-scoring.md`, `playbooks/creator-collaboration.md`,
-`trend-analyst/uae.md` and `frameworks/rights-in-trends.md`,
+`trends/uae.md` and `frameworks/rights-in-trends.md`,
 `gulf-reader/tools.md`, `film-editor/sources.md`,
 `project-manager/uae.md`, `uae-market/culture.md`,
-`media-platforms.md`, `sources.md`, `community-manager/sources.md`,
+`media-platforms.md`, `sources.md`, `community/sources.md`,
 `marketing-strategist/uae.md` (all under `skills/`). Not the creative
 director's pack (another unit has it).
 
@@ -85,7 +85,7 @@ prices if a dated source gives them, else "not found". (5) The line
 "example details are not defaults" in `generation-specialist/
 frameworks/higgsfield-recipe-happy-wan.md`, `-pictures.md`,
 `-tools-edit.md` and `playbooks/client-in-the-room.md`. (6)
-`skills/costing-analyst/frameworks/rate-card.md`: the same dated
+`skills/costing/frameworks/rate-card.md`: the same dated
 credit values.
 
 ## RT5. fal Wan 3.0 in the route table (code)

@@ -9,7 +9,7 @@ import { CLIENT, jobWorld } from "./job-world";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
-beforeAll(async () => { w = await jobWorld(); }, 120_000);
+beforeAll(async () => { w = await jobWorld({ list: true }); }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
 const truth = async (w: W, state = "awaiting-payment") =>

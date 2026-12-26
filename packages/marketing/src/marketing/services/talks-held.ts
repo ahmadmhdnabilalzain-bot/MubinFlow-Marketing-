@@ -4,24 +4,25 @@
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
-  marketingTalkRetries, marketingTalkDue, marketingTalkRetry,
+  marketingTalkRetries, marketingTalkDue, marketingTalkFiled,
+  marketingTalkRetry,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
-import { marketingToldCut } from "./told-cut";
 
 /** The alarm of this hold of `t`: a later hold has its own. */
 export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  return marketingToldCut(`talk ${t.id}`, 80 - again.length) + again;
+  return `talk ${t.id}` + again;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
 export const marketingTalkActSubject = (t: MarketingTalk) =>
-  marketingToldCut(`act ${t.consultTask}`, 80);
+  // the task it waits on: the asker's read once a version is filed
+  `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];
 
@@ -31,7 +32,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   at: string, shelf?: Shelf): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
+    figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner: "account-manager", ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);

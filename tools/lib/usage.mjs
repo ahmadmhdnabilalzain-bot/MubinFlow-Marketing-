@@ -54,6 +54,7 @@ import {
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
   from './reader-prompts.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -392,6 +393,7 @@ export function doorOf(c, dir) {
       role: c.role, order, stepKind: c.stepKind });
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
+      blind: c.blind,
       service: c.services ?? c.service ?? readService(dir),
       query: c.query, queries: c.queries, gate: c.gate, order, byStep,
       stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
@@ -448,11 +450,13 @@ async function withGapsFilled(k, c) {
 /** A side of the guide talk, asked under its own role. */
 const talkSeat = (role, step, task, channel) => withUsage({ role,
   step: `guide-talk-${step}` }, () => seatAsk({ channel,
-  model: "claude-sonnet-5-6", system: "", task }));
+  model: modelOfAgent(role), system: "", task }));
 
 /** The research and check seats: metered like any call. */
 async function seatAsk(q) {
-  const { claudeAsk } = await import("./claude-ask.mjs");
+  // never bundled into the web app: Node loads it when a call is made
+  const { claudeAsk } = await import(
+    /* turbopackIgnore: true */ "./claude-ask.mjs");
   return (await claudeAsk({ ...q, step: "guide-gap" })).text;
 }
 
@@ -620,7 +624,7 @@ export async function gatedFetch(url, init = {}) {
   if (held) fail(held);
   const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
-    provider: r.provider, model: modelOf(r), body: bodyOf(init),
+    use: c.use,    provider: r.provider, model: modelOf(r), body: bodyOf(init),
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);

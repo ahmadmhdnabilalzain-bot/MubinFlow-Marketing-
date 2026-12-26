@@ -209,7 +209,6 @@ QR code and company name, the reviewer checks them against the permit,
 and only then are the posts scheduled.
 
 See also: [permit-chain-check.md](permit-chain-check.md),
-[advertiser-and-creator-permits.md](advertiser-and-creator-permits.md),
-[outdoor-and-site-permits.md](outdoor-and-site-permits.md) (site and
-billboard permits; the property permit number still goes on the
+[advertiser-and-creator-permits.md](advertiser-and-creator-permits.md)
+(the property permit number still goes on the
 artwork), [map-of-regulators.md](map-of-regulators.md).

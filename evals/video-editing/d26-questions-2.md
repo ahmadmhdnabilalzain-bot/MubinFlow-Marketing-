@@ -126,9 +126,9 @@ skills/video-editing/sources.md), read 2026-12-14.
 - level: expert
 - kind: selection
 
-### Q54. A long piece for a short slot: how?
-- answer: Cut the topic, not the pace.
-- file: skills/video-editing/long-form.md
+### Q54. Six second advert: how many ideas?
+- answer: One idea, 2 to 4 shots, brand by second 1.
+- file: skills/video-editing/rhythm-by-format.md
 - level: basic
 - kind: selection
 

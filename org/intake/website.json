@@ -1,32 +1,18 @@
 {
  "note": [
-  "Staged intake questions of the website order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-website.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "website",
- "name": {
-  "en": "Website"
- },
- "needs": {
-  "site": true,
-  "brandSource": true
- },
+ "service": "website", "name": {"en": "Website"},
+ "needs": {"site": true, "brandSource": true}, "with": ["every"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and conversion goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and conversion goal"},
    "questions": [
     {
      "id": "contact",
-     "field": "contact",
-     "required": true,
      "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What is your name, and what is the best number or email",
@@ -34,19 +20,22 @@
      ]
     },
     {
-     "id": "site",
-     "field": "site",
-     "required": true,
+     "id": "site", "field": "site", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
-      "Do you have a website today? If yes, what is the",
-      "address; if not, say none."
-     ]
+      "What is the address of your website today? If there is",
+      "none, say none."
+     ],
+     "what": "The website they have today",
+     "usedBy": [
+      "website/website-brief", "website/website-build", "website/site-audit"
+     ],
+     "readFrom": ["site-text"], "inHand": "Its address, or that there is none",
+     "answer": "fact", "ownYes": true,
+     "touches": ["change", "hosting", "oldAddresses", "legalPages", "domain"]
     },
     {
      "id": "offer",
-     "field": "offer",
-     "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
@@ -54,20 +43,20 @@
      ]
     },
     {
-     "id": "action",
-     "field": "action",
-     "required": true,
+     "id": "action", "field": "action", "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "When someone lands on your site, what is the single most",
       "important action you want them to take (book a call,",
       "buy, request a quote, WhatsApp you)?"
-     ]
+     ],
+     "what": "The one main action of the site",
+     "usedBy": ["website/website-brief", "website/website-build"],
+     "readFrom": ["site-tech"], "inHand": "One action named", "answer": "fact",
+     "ownYes": true
     },
     {
      "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "Why do your best customers choose you over your top two",
@@ -76,8 +65,6 @@
     },
     {
      "id": "buyer",
-     "field": "buyer",
-     "required": false,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -86,27 +73,18 @@
     },
     {
      "id": "today",
-     "field": "today",
-     "required": false,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
      "id": "annoys",
-     "field": "annoys",
-     "required": false,
      "source": "client-onboarding/library/discovery/new-site.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "en": ["What annoys them about doing it that way?"]
     },
     {
      "id": "proof",
-     "field": "proof",
-     "required": false,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -115,97 +93,115 @@
     },
     {
      "id": "notReady",
-     "field": "notReady",
-     "required": false,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
+    },
+    {
+     "id": "change", "field": "change", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What on your site today should stay, what should go, and", "why?"
+     ],
+     "what": "New or changed: what stays, what goes, why",
+     "usedBy": ["website/website-brief"],
+     "readFrom": ["site-text", "site-look", "site-tech"],
+     "inHand": "What stays, what goes and why", "answer": "fact",
+     "ownYes": true, "notNeeded": "there is no website today",
+     "skipIf": {"line": "site", "is": "none"}
     }
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Brand vibe and visual taste"
-   },
+   "id": "taste-references", "title": {"en": "Brand vibe and visual taste"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
       "Share two or three websites you love, even outside your",
-      "industry, and tell me in a few words what you like about",
-      "each.",
+      "industry, and tell me in a few words what you like about", "each.",
       "No sites in mind? Say: show me three directions."
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "client-onboarding/library/discovery/index.md",
+     "id": "feel", "source": "client-onboarding/library/discovery/index.md",
+     "en": ["If your brand walked into a room, how would it feel?"],
      "choices": [
-      {
-       "en": "ultra-luxury and minimal"
-      },
-      {
-       "en": "bold, high-energy and modern"
-      },
-      {
-       "en": "warm, trustworthy and approachable"
-      }
-     ],
-     "en": [
-      "If your brand walked into a room, how would it feel?"
+      {"en": "ultra-luxury and minimal"},
+      {"en": "bold, high-energy and modern"},
+      {"en": "warm, trustworthy and approachable"}
      ]
     },
     {
-     "id": "assets",
-     "records": "assets",
-     "required": true,
-     "source": "client-onboarding/library/discovery/index.md",
+     "id": "assets", "source": "client-onboarding/library/discovery/index.md",
      "en": [
-      "Do you already have a logo, brand colours (HEX codes),",
-      "written text for the pages, or product and team photos,",
-      "or are we creating the visual identity from scratch?"
+      "Which of these do you have, and which should we create:",
+      "a logo, brand colours, page text, product or team",
+      "photos? Name each."
      ]
+    },
+    {
+     "id": "motion", "field": "motion", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What movement, 3D or film do you want on the site? You",
+      "may leave that to us."
+     ],
+     "what": "Movement, 3D and film wanted",
+     "usedBy": ["website/creative-direction", "website/website-build"],
+     "readFrom": [], "inHand": "Their wish, or that they leave it to us",
+     "answer": "taste", "ownYes": false
+    },
+    {
+     "id": "motion", "field": "motion", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "How should the site move: live 3D, a film, 3D made in",
+      "advance, or our recommendation and why? Choose before", "payment."
+     ],
+     "what": "How the site moves", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "Their choice: live-3d, film or made-3d",
+     "answer": "taste", "ownYes": true
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope and practical logistics"
-   },
+   "id": "scope", "title": {"en": "Scope and practical logistics"},
    "questions": [
     {
-     "id": "pages",
-     "field": "pages",
-     "required": true,
+     "id": "pages", "field": "pages", "required": true,
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
-      "Do you need a single high-converting landing page, or",
-      "several pages (services, about, case studies)?"
-     ]
+      "Do you need one landing page or several? Name each page,",
+      "how many pages and how many products the site holds, and",
+      "the action of each."
+     ],
+     "what": ["Pages wanted and what each must make a visitor do"],
+     "usedBy": ["website/website-brief", "website/website-build"],
+     "readFrom": ["site-text"],
+     "inHand": "Each page and action, and the counts", "answer": "fact",
+     "ownYes": true, "touches": ["pageWords", "serviceDetail"]
     },
     {
-     "id": "tools",
-     "field": "tools",
-     "required": true,
+     "id": "tools", "field": "tools", "required": true,
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
       "Which tools must the site connect to: WhatsApp, booking,",
       "CRM, payment, email? Say none if none."
-     ]
+     ],
+     "what": "What the site connects to",
+     "usedBy": ["website/website-brief", "website/website-build"],
+     "readFrom": ["site-tech", "site-text"],
+     "inHand": [
+      "Each of WhatsApp, booking, form, map, chat, shop, or", "none"
+     ],
+     "answer": "fact", "ownYes": true
     },
     {
      "id": "language",
-     "field": "language",
-     "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
       "Should the site be in English, Arabic or both? The",
@@ -213,9 +209,7 @@
      ]
     },
     {
-     "id": "exports",
-     "field": "exports",
-     "required": false,
+     "id": "exports", "field": "exports", "required": true,
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
       "Would you like a video file of a moving scene to keep in your",
@@ -223,165 +217,290 @@
       "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast",
       "files make the build much longer and heavier (1920 at 120 is the",
       "most we make). Say none if you do not need one."
-     ]
+     ],
+     "what": ["A video file of a moving scene for the hand-off folder"],
+     "usedBy": ["website/video-deliverable", "website/website-build"],
+     "readFrom": [], "inHand": "Format, width and frame rate, or none",
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "testimonials",
-     "field": "testimonials",
-     "required": false,
+     "id": "testimonials", "field": "testimonials", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
-       "Has a customer said something we may show? Send their exact",
-       "words in quotation marks, then their name, then (agreed) if they",
-       "agreed to it being shown, like this: \"words\" - Name (agreed).",
-       "Separate several with a semicolon. Say none if none."
-     ]
+      "Has a customer said something we may show? Send their exact",
+      "words in quotation marks, then their name, then (agreed) if they",
+      "agreed to it being shown, like this: \"words\" - Name (agreed).",
+      "Separate several with a semicolon. Say none if none."
+     ],
+     "what": "Customers' exact words we may show",
+     "usedBy": ["website/copy-deliverable", "website/website-build"],
+     "readFrom": ["site-text", "google-listing", "social"],
+     "inHand": "Exact words, name and agreement", "answer": "fact",
+     "ownYes": true
     },
     {
-     "id": "prices",
-     "field": "prices",
-     "required": false,
+     "id": "prices", "field": "prices", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
-       "Should the site show any prices? Write each as the item, a",
-       "colon, then the price in AED, like this: Item: AED 100.",
-       "Separate several with a semicolon. Say none if you want none."
-     ]
+      "Should the site show any prices? Write each as the item, a",
+      "colon, then the price in AED, like this: Item: AED 100.",
+      "Separate several with a semicolon. Say none if you want none."
+     ],
+     "what": "Prices the site may show",
+     "usedBy": ["website/website-build", "website/copy-deliverable"],
+     "readFrom": ["site-text"],
+     "inHand": "Item and price, or that none is shown", "answer": "fact",
+     "ownYes": true
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "client-onboarding/playbooks/contract-scope-handoff.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
      ]
+    },
+    {
+     "id": "pageWords", "field": "pageWords", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Who writes the words for each page: you, or us from the",
+      "facts you give?"
+     ],
+     "what": [
+      "Words for each page: theirs, or written by us from the", "facts"
+     ],
+     "usedBy": ["website/copy-deliverable", "website/website-build"],
+     "readFrom": ["site-text"], "inHand": "Who writes them, per page",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "serviceDetail", "field": "serviceDetail", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "For each service: what is included, who is it for, and",
+      "what is its price, or that no price is shown?"
+     ],
+     "what": [
+      "Each service with what it includes, for whom, and price",
+      "or none shown"
+     ],
+     "usedBy": ["website/copy-deliverable", "website/website-build"],
+     "readFrom": ["site-text"],
+     "inHand": ["Per service: contents, buyer, price or none shown"],
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "realPictures", "field": "realPictures", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Please send real pictures of your product or place.",
+      "Behind a sign-in, send screenshots with no private data."
+     ],
+     "what": "Real pictures of the app, place or product",
+     "usedBy": ["website/website-build", "website/design-deliverable"],
+     "readFrom": ["site-text"], "inHand": "The pictures, private data removed",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "shop", "field": "shop", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Will the site sell anything? If so: the products and how",
+      "many, prices, pictures, stock, delivery and fee,",
+      "returns, the payment provider, cash on delivery, VAT and",
+      "order notices."
+     ],
+     "what": ["Products, prices, pictures, stock, delivery, returns"],
+     "usedBy": ["website/website-build"],
+     "readFrom": ["site-text", "site-tech"],
+     "inHand": "Each of these, or that it sells nothing", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "legalPages", "field": "legalPages", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Do you give us your privacy, terms and returns text, or",
+      "who will write it?"
+     ],
+     "what": ["Privacy, terms, returns: theirs, or who gives them"],
+     "usedBy": ["website/website-build", "website/copy-deliverable"],
+     "readFrom": ["site-text"], "inHand": "The text, or who will give it",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "booking", "field": "booking", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Does the site take bookings? If so: the system, each",
+      "service and its length, staff, hours, deposit and",
+      "cancellation rule."
+     ],
+     "what": "Booking system and rules", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "All of these, or no bookings",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "forms", "field": "forms", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which forms do you want: which fields each form asks the",
+      "visitor, where the entries are stored, who sees them,",
+      "and is a customer sign-in needed?"
+     ],
+     "what": "Forms, fields, storage, sign-in",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "Each form's details, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "analytics", "field": "analytics", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which analytics, advertising pixel or cookie choice do",
+      "you want, and in whose account?"
+     ],
+     "what": "Analytics, pixel and cookie choice",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "The tools and owner, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "extras", "field": "extras", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Are there careers or vacancies, team names with roles",
+      "and photos, or a menu or brochure to download? Send them",
+      "or say none."
+     ],
+     "what": "Team, vacancies, downloads", "usedBy": ["website/site-build"],
+     "readFrom": [], "inHand": "The items, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch logistics"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch logistics"},
    "questions": [
     {
-     "id": "domain",
-     "field": "domain",
-     "required": true,
+     "id": "domain", "field": "domain", "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
      "en": [
-      "Do you already own your domain name, and do you know who",
-      "holds the login?"
-     ]
+      "Which domain name will the site use? If none, the name",
+      "you want plus two spares, who will buy it, in whose name",
+      "and who pays. Where is it registered, who signs in, and",
+      "is e-mail on it?"
+     ],
+     "what": [
+      "The domain: owned by whom, registered where, who signs",
+      "in, e-mail on it"
+     ],
+     "usedBy": ["website/access-checklist", "website/website-build"],
+     "readFrom": ["site-tech", "web-search"],
+     "inHand": [
+      "Domain (or wanted names and buyer), registrar, sign-in,", "e-mail"
+     ],
+     "answer": "fact", "ownYes": true
     },
     {
-     "id": "traffic",
-     "field": "traffic",
-     "required": false,
+     "id": "traffic", "field": "traffic", "required": true,
      "source": "client-onboarding/library/discovery/upgrade.md",
      "en": [
       "Where is your traffic coming from (ads, search, social,",
       "word of mouth)?"
-     ]
+     ],
+     "what": "Where traffic comes from today",
+     "usedBy": ["website/marketing-strategy", "website/measurement-plan"],
+     "readFrom": [], "inHand": "The sources, or that there is none yet",
+     "answer": "fact", "ownYes": false
     },
     {
-     "id": "maintainer",
-     "field": "maintainer",
-     "required": false,
+     "id": "maintainer", "field": "maintainer", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
-     "en": [
-      "Who will update text, prices or blog posts after launch?"
-     ]
+     "en": ["Who will update text, prices or blog posts after launch?"],
+     "what": "Who changes the site later",
+     "usedBy": ["website/website-build", "website/sop"], "readFrom": [],
+     "inHand": "A name, or that we do", "answer": "fact", "ownYes": true
     },
     {
      "id": "launch",
-     "field": "launch",
-     "required": true,
      "source": "client-onboarding/library/discovery/new-site.md",
-     "en": [
-      "By what date do you need the site live?"
-     ]
+     "en": ["By what date do you need the site live?"]
     },
     {
-     "id": "enquiries",
-     "field": "enquiries",
-     "required": true,
+     "id": "enquiries", "field": "enquiries", "required": true,
      "source": "client-onboarding/library/discovery/index.md",
      "en": [
       "Where must form enquiries arrive (which email, WhatsApp",
       "number or system), and who answers them?"
-     ]
+     ],
+     "what": "Where an enquiry arrives and who answers",
+     "usedBy": ["website/website-build", "website/website-brief"],
+     "readFrom": ["site-tech"],
+     "inHand": "The address or number and the person", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "hosting", "field": "hosting", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which hosting or platform will run the site, and who",
+      "signs in? An existing Wix, WordPress or Shopify site:",
+      "stay or move? If none, what will you buy and who does", "it?"
+     ],
+     "what": ["Where the site is hosted and who signs in; we do not", "host"],
+     "usedBy": ["website/access-checklist", "website/website-build"],
+     "readFrom": ["site-tech"],
+     "inHand": "Host or plan to buy, who signs in, stay or move",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "oldAddresses", "field": "oldAddresses", "required": false,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "Which old page addresses must keep working, and which",
+      "pages rank today?"
+     ],
+     "what": ["Old addresses that must keep working and pages that rank"],
+     "usedBy": ["website/website-build", "website/search-set"],
+     "readFrom": ["site-text", "web-search"],
+     "inHand": "The list, or that none matter", "answer": "fact",
+     "ownYes": true, "notNeeded": "there is no website today",
+     "skipIf": {"line": "site", "is": "none"}
+    },
+    {
+     "id": "mapPin", "field": "mapPin", "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is the Google Maps location pin of each branch, and",
+      "who will point the domain (without breaking your e-mail", "records)?"
+     ],
+     "what": "Map pins and who points the domain",
+     "usedBy": ["website/site-build"], "readFrom": [],
+     "inHand": "A pin per branch and a name", "answer": "fact", "ownYes": true
     }
    ]
   },
-  {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
-   "questions": [
-    {
-     "id": "licence",
-     "field": "licence",
-     "required": false,
-     "requiredFor": [
-      "health",
-      "property",
-      "finance",
-      "law",
-      "education",
-      "construction",
-      "hotels-hospitality",
-      "travel-tourism",
-      "food-drink",
-      "beauty-salons",
-      "fitness-wellness"
-     ],
-     "source": "web-developer/library/legal/index.md",
-     "en": [
-      "Does the footer need to show a UAE trade licence number,",
-      "a TRN, or a sector permit number (for example a RERA",
-      "permit for property, a DHA licence for a clinic)? We",
-      "only display what you give us."
-     ]
-    }
-   ]
-  }
+  {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
  ],
  "guardrails": {
   "directions": [
    {
     "id": "dark-editorial-luxury",
-    "en": [
-     "Dark editorial luxury: deep tones, large type,",
-     "slow reveals."
-    ]
+    "en": ["Dark editorial luxury: deep tones, large type,", "slow reveals."]
    },
    {
     "id": "clean-swiss-tech",
-    "en": [
-     "Clean Swiss tech: crisp grid, plain type, one",
-     "sharp accent."
-    ]
+    "en": ["Clean Swiss tech: crisp grid, plain type, one", "sharp accent."]
    },
    {
     "id": "warm-minimalist",
     "en": [
-     "Warm minimalist: soft light tones, space and real",
-     "photography."
+     "Warm minimalist: soft light tones, space and real", "photography."
     ]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -8,8 +8,8 @@ Report to the lead session `session_01CnH9wt6XhAcUhHV3HNiWX3` with
 `send_message` when done or blocked: files changed, checks with output.
 
 Read first: `CLAUDE.md` (Worker, Everyone); `LEDGER.md` 4de, 4ez step
-12, 4fu (lead's reading), 4fx; the costing-analyst pack in full
-(`skills/costing-analyst/`), and `skills/managing-director/checklists/`
+12, 4fu (lead's reading), 4fx; the costing pack in full
+(`skills/costing/`), and `skills/managing-director/checklists/`
 `plan-and-field-work-checks.md`.
 
 ## Why
@@ -35,16 +35,16 @@ for revision rounds; that is wrong for the free revision.
 
 ## Scope
 
-In: `skills/costing-analyst/` (retries-and-rejects, method-and-formula,
+In: `skills/costing/` (retries-and-rejects, method-and-formula,
 the cost-sheet checklist, templates, the worked examples whose totals
 change: recompute them), `skills/managing-director/checklists/`
 `plan-and-field-work-checks.md` (one check line), and
-`evals/costing-analyst/` (add `scenarios-rev.md`, `rubric-rev.md`, 3
+`evals/costing/` (add `scenarios-rev.md`, `rubric-rev.md`, 3
 cases). Out: everything else.
 
 ## Checks
 
-`node tools/validate-pack.mjs skills/costing-analyst` and
+`node tools/validate-pack.mjs skills/costing` and
 `skills/managing-director`; `node tools/check-lines.mjs`;
-`node --test skills/costing-analyst/scripts/*.test.mjs`; every worked
+`node --test skills/costing/scripts/*.test.mjs`; every worked
 example's arithmetic recomputed by a script you run (paste output).

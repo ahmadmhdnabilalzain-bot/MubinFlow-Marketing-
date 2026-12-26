@@ -19,7 +19,8 @@ import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
-import { askUntil, onNewWork } from './talk-ruling.mjs';
+import { askUntil } from './talk-ruling.mjs';
+import { realWork } from './talk-maker.mjs';
 import { holds } from './talk-say.mjs';
 
 const ASK = 'You read this piece. The faults below are what the checks and '
@@ -202,10 +203,11 @@ export function judgingDoors(k) {
         await redo(faulted ? undefined : said);
         return words();
       },
-      act: onNewWork(words, async (order) => {
+      act: realWork(words, async (order) => {
         await redo(order, true);
         return words();
-      }, { free: true }),
+      }, (task) => talkSay(c, o)('creative-director', 'confirm', task,
+        'stranger-buyer'), save),
       ...bossTalk(talkSay(c, o)) });
     // a piece the talk still holds goes no further
     if (unsettled(done)) {

@@ -75,9 +75,7 @@ write on a card.
 4. Greet with the given-name field the client holds; if none exists,
    greet with the full display form or a neutral line, never a split at
    the first space (the kunya problem above).
-5. Count the SMS length on the display form with its real characters;
-   the units per message are in
-   [SMS segments](../../platform-specs/sms-segments.md).
+5. Count the SMS length on the display form with its real characters.
 
 **Match key** (finding duplicates across lists): a hidden, lossy copy.
 1. Apply NFKC, which folds presentation forms pasted from PDFs into

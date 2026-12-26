@@ -77,9 +77,8 @@ same shot. [judgment]
 
 - Expose for the skin of the main subject, not for the room. Ask the
   person filming to tap the face and slide the exposure so the skin
-  is a natural mid-tone; then lock exposure and focus on the phone
-  ([phone-shooting.md](phone-shooting.md)). Done when the face is
-  neither a bright patch nor a dark mask.
+  is a natural mid-tone; then lock exposure and focus on the phone.
+  Done when the face is neither a bright patch nor a dark mask.
 - Deep skin tones need more light on the face, not a brighter
   background; add a reflector to the shadow side. Do not raise
   exposure until the background clips.

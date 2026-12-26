@@ -31,7 +31,7 @@ describe("posts", () => {
     await run(r, 60);
     expect(await approved(r)).toBe(0);
     await run(r, 9);
-    expect(await approved(r)).toBe(16);
+    expect(await approved(r)).toBe(12);
     expect(await notices(r)).toEqual([]);
   });
   it("a longer choice moves the date and the client is told it",
@@ -44,7 +44,7 @@ describe("posts", () => {
       expect(await notices(r)).toEqual([expect.stringMatching(
         /is approved before .*24 Dec/)]);
       await run(r, 9);
-      expect(await approved(r)).toBe(16);
+      expect(await approved(r)).toBe(12);
     });
   it("from never to 48: the client is told and the window runs from then",
     async () => {
@@ -55,7 +55,7 @@ describe("posts", () => {
       expect(await approved(r)).toBe(0);
       expect(await notices(r)).toHaveLength(1);
       await run(r, 9);
-      expect(await approved(r)).toBe(16);
+      expect(await approved(r)).toBe(12);
     });
 });
 
@@ -70,7 +70,7 @@ describe("scripts and ideas", () => {
       await run(r, 66);
       expect(await scripts(r)).toBe(0);
       await run(r, 6);
-      expect(await scripts(r)).toBe(8);
+      expect(await scripts(r)).toBe(6);
     });
   it("an idea keeps the window it was told", async () => {
     const r = month(72);

@@ -1,5 +1,5 @@
-// Live proof of the script-first flow (LEDGER 4xa, 4xb): a 16-piece
-// and a 30-piece social order run through the real order job, from
+// Live proof of the script-first flow (LEDGER 4xa, 4xb): a 12-piece
+// and a 24-piece social order run through the real order job, from
 // payment to the review screen, on recorded stand-ins for every paid
 // model call (the writer, the film maker, the writer's script check):
 // nothing is spent. Per order: one script edited (and passed), one
@@ -98,5 +98,5 @@ async function run(name: string, mix: typeof MIX1) {
   line();
 }
 
-await run("16-piece order (package 1)", MIX1);
-await run("30-piece order (package 2)", MIX2);
+await run("12-piece order (package 1)", MIX1);
+await run("24-piece order (package 2)", MIX2);

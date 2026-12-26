@@ -36,8 +36,7 @@ Verified: 2026-12-06
   submissions or any single day shows more than ten junk entries.
   [judgment]
 - Prefer an invisible or managed challenge; a visible puzzle can cut
-  genuine conversions on mobile. Test form completion rate before and
-  after (see [A/B hooks](ab-test-hooks.md)).
+  genuine conversions on mobile.
 - A challenge widget is a third-party script. Count it in the
   [performance budget](performance-budget.md) and name it in the
   privacy text the client publishes.

@@ -77,6 +77,9 @@ describe("hover on the exploded product in a real page", () => {
       await page.waitForFunction(() => ((window as never as Wc).__wc[
         "state"]!() as { frames: number }).frames > 3);
       await page.evaluate(() => scrollTo(0, 0.6 * (4 * 600 - 600)));
+      // the stack has opened to where the page was scrolled
+      await page.waitForFunction(() => Math.abs(Number(((window as never as
+        Wc).__wc["state"]!() as { progress: string }).progress) - 0.6) < 0.002);
       await frames(6, page);
       const shot = async (name: string) => {
         const b = await page.screenshot({ type: "png" });

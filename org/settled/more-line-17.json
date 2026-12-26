@@ -24,17 +24,7 @@
     "org/settled/README.md urgent matter; LEDGER 5bh."
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/community-manager/frameworks",
-     "file": "escalation-speed.md",
-     "line": 80,
-     "says": [
-      "Level 3 and 4: one public line at most, from the Account Manager's",
-      "wording."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "cover-hours-against-fifteen-minutes",
@@ -54,17 +44,7 @@
     "LEDGER 4hr, 4uo; settled reply window."
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/community-manager/examples",
-     "file": "cover-budget-hibr.md",
-     "line": 7,
-     "says": [
-      "rules: emergency 15 minutes; complaint 60; buying 60; question 120;",
-      "praise 1,440; spam 240."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "arabic-editor-duty-hours",
@@ -83,16 +63,7 @@
     "LEDGER 4me; settled: our agents answer any hour."
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/community-manager/examples",
-     "file": "religion-error-post-nahla.md",
-     "line": 7,
-     "says": [
-      "the Arabic Editor is off until 09:00."
-     ]
-    }
-   ]
+   "places": []
   }
  ]
 }

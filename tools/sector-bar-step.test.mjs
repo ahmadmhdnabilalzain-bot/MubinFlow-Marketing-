@@ -50,6 +50,8 @@ function world(over = {}) {
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', sector: 'software', records: [
       { artifact: 'website-build', buildDir: 'build', finished: 'a' }],
+    // the contact check of this build has passed (its own tests)
+    contactChecks: [{ record: '1|build|a', outcome: 'pass' }],
     ...over }));
   const walk = async () => Object.fromEntries(['main', 'menu', 'phone']
     .map((k) => [k, [1, 2, 3, 4].map((i) => put(path.join(dir, 'walk',
@@ -62,6 +64,12 @@ function world(over = {}) {
 const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
+  // the contact check of a rebuilt site: the specialist, then the signer
+  if (q.step === 'contact-check') {
+    return { ...base, text: JSON.stringify({ findings: [], leads: [],
+      summary: 'Every page leads a visitor to contact.' }) };
+  }
+  if (q.step === 'contact-sign') return { ...base, text: '{"sign":true}' };
   if (q.step === 'talk') {
     const asks = (w) => q.task.includes(w);
     const text = asks('"stands"') ? ruled('It goes back.', false)
@@ -265,7 +273,8 @@ async function bounced(plan, at) {
     if (plan[told.length - 1] === 'refuse') {
       return { ok: false, code: 'failed', message: 'no' };
     }
-    put(path.join(w.dir, 'build', 'index.html'), `<p>${told.length}</p>`);
+    put(path.join(w.dir, 'build', 'index.html'),
+      `<p>${told.length}</p><a href="tel:+97140000000">Call us</a>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
       finished: `r${told.length}` }], doc: { envelope: { version: 1 },
       body: {} } };
@@ -290,6 +299,8 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
   test(`bar ${plan.join(' then ')}: a drop at any call ends the same`,
     async () => {
       const want = await bounced(plan, 0);
+      assert.deepEqual(want.threw, [], 'the clean run throws nothing');
+      assert.ok(want.calls.names.includes('contact-check'));
       assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
       const bad = [];
       for (let at = 1; at <= want.calls.n; at += 1) {

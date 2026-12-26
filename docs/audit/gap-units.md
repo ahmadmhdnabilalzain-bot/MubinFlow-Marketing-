@@ -95,8 +95,8 @@ Files:
 - packages/engine/src/marketing/proposal-price.ts
 - packages/engine/tests/marketing/proposal.test.ts
 - packages/contract/tests/marketing-product-ids.test.ts
-- skills/costing-analyst/SKILL.md
-- skills/costing-analyst/frameworks/service-costs.md
+- skills/costing/SKILL.md
+- skills/costing/frameworks/service-costs.md
 - tools/landed-scheduling-bundles.test.mjs
 - skills/quality-reviewer/scripts/creator-price.mjs
 - skills/quality-reviewer/scripts/creator-price.test.mjs
@@ -677,7 +677,7 @@ Files:
 - docs/standards/skill-matrix-web.md
 - docs/assessment/bars/film-producer.md (new)
 - docs/assessment/bars/logo-designer.md (new)
-- docs/assessment/bars/business-kit-designer.md (new)
+- docs/assessment/bars/business-kit.md (new)
 
 Proof (each must fail when the rule is broken):
 - 4e: the video-editing pack is attached to the four named agents. Fails if
@@ -723,8 +723,8 @@ After: nothing
 
 Files:
 - skills/logo-designer/playbooks/hand-over.md
-- skills/business-kit-designer/library
-- skills/business-kit-designer/sources.md
+- skills/business-kit/library
+- skills/business-kit/sources.md
 - org/logo-package.json (new)
 - tools/logo-package.test.mjs (new)
 - tools/kit-library.test.mjs (new)

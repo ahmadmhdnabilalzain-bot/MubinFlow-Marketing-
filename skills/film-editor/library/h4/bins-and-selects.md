@@ -77,7 +77,7 @@ subclips are the working tools; proxy workflow is attached at ingest.
 - Numbered bins by purpose: fit a team that hands over; a solo
   editor on one short can use two bins.
 - Transcript-led selects (a paper edit): fit interviews and talks;
-  see [documentary edit](documentary-edit.md). They do not fit
+  mark the lines in the transcript, then cut to them. They do not fit
   footage with no speech.
 - Proxies: fit camera files that stutter, or remote work. Original
   media fits a colour-critical finish; relink before the grade

@@ -1,5 +1,5 @@
 // A film's music bed from our licensed library (tools/assets/beds/
-// library: CC0, licence filed per track). The sound seat picks one for
+// library: CC0, licence filed per track). The film-editor seat picks one for
 // the script's mood, or none; code refuses a track that is not filed.
 // Generated music stays shut for clients (social-genfilm-rules). Free.
 import fs from 'node:fs';

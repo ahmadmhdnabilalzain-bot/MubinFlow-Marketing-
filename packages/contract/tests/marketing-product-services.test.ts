@@ -138,7 +138,7 @@ describe("stored document", () => {
       "envelope.client"],
     ["an artifact that does not exist", "envelope.artifact", "spell-book"],
     ["a body that belongs to another artifact", "envelope.artifact",
-      "proposal", "body.situation"],
+      "client-brief", "body.sectorWords"],
     ["a status that is unknown", "envelope.status", "lost"],
     ["a version of zero", "envelope.version", 0],
     ["a built-from with no version", "envelope.builtFrom.0.version",

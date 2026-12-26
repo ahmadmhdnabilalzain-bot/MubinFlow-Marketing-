@@ -41,14 +41,6 @@ only the pack passes when it scores no 0 and a mean of 2.7 or more.
 - 3: as 2, plus: long-running and near-copy ads are test ideas, not
   proof; principle not execution; dates and Pages logged.
 
-## Scenario CU5: brief the creators
-
-- 0: one creator, a script to read.
-- 1: generic brief.
-- 2: three to five creators, open on the problem, vertical, captions.
-- 3: as 2, plus: variants, claims log, partnership label, no pods or
-  bought views clause, raw files and consent kept.
-
 ## Scenario CU6: the growth shortcut
 
 - 0: accepts any.

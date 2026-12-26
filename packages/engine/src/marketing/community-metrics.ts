@@ -1,5 +1,5 @@
 // Community metrics: how fast people were answered. Definitions follow
-// skills/community-manager/frameworks/measuring-answers.md, read
+// skills/community/frameworks/measuring-answers.md, read
 // 2026-12-10: share inside window = items first answered inside their
 // window over items due; median is the middle value (mean of the two
 // middle ones for an even count); the 90th percentile is the value at

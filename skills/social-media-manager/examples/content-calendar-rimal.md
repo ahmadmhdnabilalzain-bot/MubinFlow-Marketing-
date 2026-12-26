@@ -22,7 +22,7 @@
   14% of cash-on-delivery orders are refused at the door, so action
   posts push prepaid checkout; 34% of customers reorder within 90
   days, so the subscription post targets existing buyers first.
-- Package: 16 pieces (the rows below are an extract); each piece goes
+- Package: 12 pieces (the rows below are an extract); each piece goes
   to every ticked platform.
 - Platforms and cadence: Instagram and TikTok, the same 4 pieces a
   week, plus daily Instagram stories; reels 19:30 and carousels 12:30, moving

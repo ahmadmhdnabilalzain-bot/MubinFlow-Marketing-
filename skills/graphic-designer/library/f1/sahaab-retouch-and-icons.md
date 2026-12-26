@@ -1,18 +1,15 @@
-# Worked example: portrait retouch and app icons for Sahaab Skin Clinic
+# Worked example: portrait retouch and website icons for Sahaab Skin Clinic
 
-Verified: 2026-12-14 (Android layers and safe zone [S18704]; iOS icon
-[S5117], page not re-read; GIMP tools [S5107]; 3% flow is
-[judgment]).
+Verified: 2026-12-14 (GIMP tools [S5107]; 3% flow is [judgment]).
 
 Client: Sahaab Skin Clinic (fictional fixture client), Jumeirah.
-Job: new booking page and a small booking app icon. Playbook:
+Job: new booking page and its website icons. Playbook:
 [image craft](image-craft.md).
 
 ## Brief in one line
 
 Show the clinic's three doctors honestly on the booking page, and give
-the booking shortcut an icon that works on iPhone, Android and a
-browser tab.
+the site an icon that works on a home screen and a browser tab.
 
 ## Retouch decisions
 
@@ -37,14 +34,11 @@ photographs also count as claims about the doctors.
 
 ## Icon decisions
 
-- App icon master: 1024 x 1024 px square, layered, no baked rounded
-  corners or shadows, so the system can mask it
+- Home-screen icons: a 180 px touch icon and 192 and 512 px manifest
+  icons, plus a maskable 512 px on a full ground
   ([icons](iconography.md)).
-- Android adaptive: two 432 px layers (108 dp at 4x), foreground art
-  inside the centre 264 px (66 dp at 4x) [S18704]; the script printed
-  that figure.
 - Favicon: an SVG of the mark alone plus a 32 px PNG; at 16 px the
-  mark loses its fine leaf lines, so the logo designer supplies a
+  mark loses its fine leaf lines, so the Brand Identity Designer supplies a
   simplified version.
 - Not the full logo lock-up: it becomes a smear at 16 px and its
   Arabic line cannot be read.
@@ -52,11 +46,8 @@ photographs also count as claims about the doctors.
   clinic's service icons; the booking icon is a calendar with a small
   check.
 
-## Spec check (ran 2026-12-13)
+## Spec check
 
-- `ios-icon 1024 1024 220000`: passes.
-- `adaptive 432 432 90000`: passes; warning to keep art in the
-  264 px centre.
 - Page weight stays inside the fixture's page budget: portrait files
   exported at 1200 px wide, WebP, about 80 KB each.
 
@@ -69,18 +60,15 @@ photographs also count as claims about the doctors.
 
 ## Choosing
 
-- This example fits: honest portraits of professionals and an app icon
+- This example fits: honest portraits of professionals and a website icon
   set. It does not fit before-and-after treatment images, which need
   `compliance`.
 - Retouch: correct cast and exposure. Not skin or features, since the
   photographs count as claims about the doctors.
-- App icon: one master and per-platform exports. Not a single size.
+- Icons: one master and exports for each size. Not a single size.
 - Doctor sign-off on every portrait claim.
 
 ## Traps
-
-- Art past the 66 dp centre is clipped by some phone masks [S18704].
-- Baking rounded corners into the iOS master [S5117].
 
 - A warm cast fixed on one side only.
 - An icon that fails on a dark home screen.

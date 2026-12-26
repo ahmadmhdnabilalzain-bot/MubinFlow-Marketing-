@@ -72,7 +72,7 @@ its reason.
 ## MSA where dialect is wanted, and the reverse
 
 - MSA where the client asked for dialect: `يسعدنا الإعلان عن إطلاق`
-  on a reel. Reads like a press release. Suggest a Gulf turn:
+  on a reel. Reads like an announcement. Suggest a Gulf turn:
   `جاهزين نطلق`, glossed "ready to launch". [judgment]
 - Dialect where MSA is wanted: a Gulf future `بـ` or `الحين` on a
   clinic's claim page. Reads as casual about a serious claim. Return
@@ -122,7 +122,7 @@ bilingual page is the baseline).
    stays plain; a person on camera may speak as they speak, if the
    voice was approved by the sheet.
 4. **Channel.** Fast and private (a reply, a story) is warmer than
-   slow and public (a billboard, a tender).
+   slow and public (a press statement, a tender).
 5. **Length.** The longer the line, the more the register must hold;
    one Gulf word in a short line is a seasoning, in a paragraph it is
    an accent that can slip.

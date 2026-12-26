@@ -112,7 +112,7 @@
     "by": "2027-01-25"
    },
    {
-    "to": "crm-email-specialist",
+    "to": "cro-specialist",
     "next": "No lifecycle or WhatsApp sends are planned (LEDGER 4ho, 4hr); confirm and record the form-reply route only.",
     "by": "2027-01-04"
    },
@@ -122,7 +122,7 @@
     "by": "2027-01-04"
    },
    {
-    "to": "community-manager",
+    "to": "social-media-manager",
     "next": "Voice: short, plain, level; no superlatives; replies to comments only if the owner buys it.",
     "by": "2027-01-04"
    },
@@ -653,16 +653,16 @@
    ],
    "contributionPerSale": {
     "notKnown": "Needs the costing sheet and a customer term (questions 14, 15)",
-    "askedOf": "costing-analyst; Owner of MubinFlow"
+    "askedOf": "project-manager; Owner of MubinFlow"
    },
    "firstSaleContribution": {
     "notKnown": "Needs the costing sheet (question 14)",
-    "askedOf": "costing-analyst"
+    "askedOf": "project-manager"
    },
    "breakEvenReturnOnAdSpend": {
     "value": {
      "notKnown": "Needs contribution; no paid media is planned",
-     "askedOf": "costing-analyst"
+     "askedOf": "project-manager"
     },
     "basis": "Not computed: AED 0.00 paid media"
    },

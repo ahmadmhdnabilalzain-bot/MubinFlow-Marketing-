@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
-  marketingTalkWaits, marketingTalkCancel, type MarketingTalk,
+  marketingTalkWaits, marketingTalkCancel, marketingTalkActed,
+  type MarketingTalk,
 } from "../../src/marketing/talks";
 
 const AT = "2026-12-25T10:00:00Z";
@@ -173,5 +174,22 @@ describe("a talk whose task is cancelled", () => {
       "copywriter", "Good.", AT));
     expect(marketingTalkCancel(done, "project-manager", "x", AT).ok)
       .toBe(false);
+  });
+});
+
+describe("an act is filed only where a ruling waits for one", () => {
+  const done = { ...open(), state: "confirmed" as const, stands: false };
+  it("files the event, once", () => {
+    const t = ok(marketingTalkActed(done, { event: "version 2 filed" }, AT));
+    expect(t.acted).toBe(AT);
+    expect(marketingTalkActed(t, { event: "again" }, AT).ok).toBe(false);
+  });
+  it.each([["no ruling yet", open()],
+    ["a ruling that stands", { ...done, stands: true }]])(
+    "refuses where there is %s", (_n, t) => {
+      expect(marketingTalkActed(t, { event: "x" }, AT).ok).toBe(false);
+    });
+  it("refuses where nothing says what was done", () => {
+    expect(marketingTalkActed(done, {}, AT).ok).toBe(false);
   });
 });

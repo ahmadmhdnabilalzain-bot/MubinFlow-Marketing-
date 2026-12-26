@@ -6,7 +6,7 @@ import type { MarketingAnswer } from "./common";
 /** What a stored file is for. */
 export const MARKETING_FILE_PURPOSES = [
   "logo", "profile", "licence", "catalogue", "other", "media",
-  "preview", "master", "evidence", "customer-list", "request-sheet",
+  "preview", "master", "evidence", "request-sheet",
   "model",
 ] as const;
 /** One purpose a file may be stored for. */

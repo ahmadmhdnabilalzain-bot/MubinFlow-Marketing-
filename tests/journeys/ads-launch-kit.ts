@@ -17,6 +17,8 @@ import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { allOf }
+  from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
 export const DAY = 864e5, D0 = Date.UTC(2026, 11, 21);
@@ -103,13 +105,12 @@ export async function approvePlan(w: World, client: string, order: string) {
 }
 
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
-  (platform) => ({ platform, adAccount: null })), goal: "enquiries",
+  (platform) => ({ platform, adAccount: null })), goal: "visits",
 emirates: ["dubai", "sharjah"],
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
 monthlyAdBudgetAed: 18000, tier: null,
-destination: { kind: "instant-form", pageId: "100200300",
-  formId: "400500600", link: "https://bakery.example/enquire" } });
+accounts: { "meta-page": "yes", "tiktok-identity": "yes" } });
 
 const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "for families in Dubai"], ["goal", "Enquiries by message, AED 40 each"],
@@ -130,7 +131,8 @@ export async function briefChat(w: World, client: string, order: string,
     id: "food-drink" };
   const turns = [{ say: "What do you do?" }, { say: "Which platforms?",
     sector }, { say: `We deliver: ${DELIVER.join(", ")}. Shall I send?`,
-    floor: FLOOR, brief: [{ heading: "The business", text: "A home "
+    floor: allOf("paid-social", FLOOR),
+    brief: [{ heading: "The business", text: "A home "
       + "bakery in Dubai." }], deliverables: DELIVER, sector,
     benchmarks: [{ handle: "@flourandfig", platform: "instagram",
       like: "warm close photos" }], assets: { copy: false, photos: true,
@@ -147,5 +149,8 @@ export async function briefChat(w: World, client: string, order: string,
   const a = await chat.reply(ref, "Meta, TikTok, Google. I like "
     + "@flourandfig.");
   const b = await chat.reply(ref, "Yes, send it.");
+  // the client's own yes to the list: the till waits for it (5dp)
+  const yes = await chat.confirm(ref, "yes");
+  if (!yes.ok) throw new Error(yes.message);
   return { st, a, b };
 }

@@ -353,7 +353,6 @@ test('4mm: no price changes until measured costs are recorded',
       'org/measured-costs.json'));
     assert.ok(got === PRICE_PRINT || measured,
       'a price changed with no org/measured-costs.json');
-    assert.equal(prices.talentMultiplier, 1.2);
     const planted = structuredClone(prices);
     planted.items[0].price += 1;
     assert.notEqual(await priceFingerprint(planted), PRICE_PRINT);

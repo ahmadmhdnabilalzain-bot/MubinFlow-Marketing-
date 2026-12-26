@@ -2,26 +2,26 @@
 // premium grade with fewer than three rounds is refused. The films of
 // a round keep the first and the last scroll frame.
 import { describe, expect, it } from "vitest";
-import { MarketingLandingPageBuild } from "@payroll/contract";
+import { MarketingWebsiteBuild } from "@payroll/contract";
 import { collector } from "../src/frames";
 import {
   loadFixture, withPath,
 } from "../../contract/tests/marketing-fixture";
 
-const good = loadFixture("landing-page-build");
+const good = loadFixture("website-build");
 const round = (n: number, verdict: "fix" | "accept") => ({
   round: n, verdict,
   films: [`films/r${n}-desktop.webm`, `films/r${n}-phone.webm`],
   referenceFilms: [`films/r${n}-reference.webm`],
   critique: "The hero scroll stutters at the fold.",
   critiqueBy: "quality-reviewer",
-  fixes: "Moved the hero animation to the compositor.",
+  fixes: "Moved the hero animation to the compositor thread.",
   date: "2026-12-04",
 });
 const premium = (rounds: unknown[]) => withPath(
   withPath(good, "body.grade.premium", true),
   "body.reviewLoop", { rounds });
-const ok = (v: unknown) => MarketingLandingPageBuild.safeParse(v).success;
+const ok = (v: unknown) => MarketingWebsiteBuild.safeParse(v).success;
 
 describe("4ji: rounds and grade are recorded", () => {
   it("accepts a premium record with three rounds", () => {

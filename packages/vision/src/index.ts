@@ -32,3 +32,11 @@ export function withPictures(tools: Hostable, files: MarketingFiles,
     } };
   } };
 }
+
+/** The pictures of the chat agent's own looks, as images (5dq). */
+export function chatPictures(files: MarketingFiles, folder: string,
+  o: Options = {}) {
+  return async (client: string, refs: readonly string[]) =>
+    (await convert(files, folder, client,
+      refs.map((ref) => ({ ref, strict: true })), o)).images;
+}

@@ -1,18 +1,18 @@
 # The look book: a deliverable and a method
 
 Verified: 2026-12-14. T30. A look book is a short document that
-fixes how the film looks and sounds so that the director, camera,
-art, grade and generation agree. It is a working plan; it claims
+fixes how the post looks and sounds so that generation, grade and
+graphics agree. It is a working plan; it claims
 nothing about approval.
 
 ## When to use, and when not
 
-Use for any film with more than one maker (shoot crew, grade,
-generated shots, graphics) or a client who judges from pictures. Not
-for a one-person job where the production plan already holds the
+Use for a cinematic post with generated shots, grade and graphics, or a
+client who judges from pictures. Not for a one-step job where the production
+plan already holds the
 look; see `../../frameworks/format-and-look.md`.
 
-## Contents (six to ten pages)
+## Contents (two to four pages)
 
 1. **Intent.** One line: the feeling and the brand.
 2. **Palette.** Six to eight swatches with names and hex values, the
@@ -41,7 +41,7 @@ look; see `../../frameworks/format-and-look.md`.
    brand colours and a skin tone.
 5. For a generated film, make test frames with the real tool and
    keep the prompt and seed with each; see `media-generation`.
-6. Show the client the book before any shoot or batch; take notes
+6. Show the client the book before any batch; take notes
    (the one free round, 5ba).
 7. Lock the book. A change after lock is a change note.
 
@@ -56,7 +56,7 @@ look; see `../../frameworks/format-and-look.md`.
 3. **Language rule.** A word is only in the book with a frame beside
    it.
 4. **Delivery rule.** The book travels to every maker; the
-   colourist and the generation tool get the same page.
+   film editor and the generation tool get the same page.
 
 ## Trap
 
@@ -66,12 +66,12 @@ A mood board with fifty images and no decisions.
 
 - **Frames-led book** fits a visual brief and a client who decides
   from pictures. It does not fit a dialogue film.
-- **Words-and-numbers book** fits a small crew. It does not fit a
+- **Words-and-numbers book** fits a small job. It does not fit a
   client who needs to see.
 - **One-page look card** fits a social film. It does not fit a
-  hero film.
-- **Generated look test** fits a film made of generated shots. It
-  does not fit a shoot where light decides.
+  longer cinematic post.
+- **Generated look test** fits a post made of generated shots. It
+  does not fit the client's own clips, where light decides.
 
 ## Worked example (invented)
 

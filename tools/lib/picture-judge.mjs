@@ -18,7 +18,7 @@ import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { isFilmName } from './motion-crops.mjs';
-import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
+import { describeFilm, MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -26,9 +26,10 @@ import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { afterChanges, heard, pointsOf, roundOf }
   from './picture-remake.mjs';
-import { byRuling, composedTalk, reviewTalk, talksOf }
+import { byRuling, composedTalk, reviewTalk, talksOf, unended }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
+import { goesOn } from './talk-state.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-records.mjs';
@@ -120,6 +121,7 @@ async function noted(at, order, notesRoot, ctx) {
   if (held) throw new FilmWatchHeld(held);
   await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
     usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+      use: MOTION_USE,
       service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
 }
 
@@ -213,6 +215,11 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     && spokeOf(talk, r.version)) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
       deps });
+  }
+  // ruled, and not ended by both: nothing is signed and nothing remade
+  if (wasRuled(talk) && !goesOn(talk)) {
+    const why = await unended({ file, step, jobNumber, deps }, talk.id);
+    return wait(step, why ?? `held: talk ${talk.id} is not confirmed`);
   }
   if (!ok) {
     return afterChanges({ file, step, order, made, review: r.text, flow,

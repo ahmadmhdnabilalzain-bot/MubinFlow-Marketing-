@@ -27,7 +27,7 @@ and the request to the person who has the tool.
 
 Input: 1,900 contacts never emailed, no consent record, average client
 AED 30,000 a year, clients stay 3.4 years. Task: write the lifecycle
-strategy and the brief for the CRM specialist.
+strategy and the brief for the Conversion Specialist.
 
 ### Scenario B4: where does demand leak (Sahaab Skin Clinic)
 

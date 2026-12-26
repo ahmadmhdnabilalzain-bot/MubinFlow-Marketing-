@@ -6,7 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `assessment-website` v1, `brand-guidelines`
   v1
-- Sign-off: `creative-director`, 2026-12-18
+- Sign-off: `managing-director`, 2026-12-18
 - Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
   his written reply in the account folder
 - Release: Not known: the client releases after its own approval (release
@@ -134,7 +134,7 @@ One set was turned down; the new five differ from it.
 |---|---|---|
 | Client approval of the idea and page map | Hadi, owner | 2027-01-08 |
 | Confirm the batch dates may be public | Hadi, owner | 2027-01-08 |
-| Risk: heavy pictures slow old phones | `cro-specialist` | 2027-01-22 |
+| Risk: heavy pictures slow old phones | `web-developer` | 2027-01-22 |
 | Risk: too few photographs | `generation-specialist` | 2027-01-12 |
 
 ## Hand-off
@@ -145,4 +145,3 @@ One set was turned down; the new five differ from it.
 | `graphic-designer` | Build the grid, labels and icons | 2027-01-15 |
 | `generation-specialist` | Review the five concept prompts | 2027-01-12 |
 | `web-developer` | Plan the build from the page map | 2027-01-19 |
-| `cro-specialist` | Review the page map for the order path | 2027-01-12 |

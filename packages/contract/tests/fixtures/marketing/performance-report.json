@@ -17,10 +17,6 @@
         "version": 1
       },
       {
-        "artifact": "lifecycle-report",
-        "version": 1
-      },
-      {
         "artifact": "publishing-log",
         "version": 1
       }
@@ -57,11 +53,6 @@
       {
         "to": "marketing-strategist",
         "next": "Check the sale lift against strategy",
-        "by": "2026-12-04"
-      },
-      {
-        "to": "cro-specialist",
-        "next": "Use basket and conversion findings",
         "by": "2026-12-04"
       }
     ]

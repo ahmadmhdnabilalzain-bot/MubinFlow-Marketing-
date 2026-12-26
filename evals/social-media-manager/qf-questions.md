@@ -9,10 +9,10 @@ emirate); no per-client rival search. File: `playbooks/social-study.md`.
 
 ### Q2
 When does the calendar run for a new client, and for which package? Once,
-for the package ordered: 16 or 30 pieces a month. File:
+for the package ordered: 12 or 24 pieces a month. File:
 `playbooks/monthly-calendar.md`.
 
 ### Q3
 A stored entry's `asOf` is 50 days old. What happens? It is stale (over 45
-days): the trend-analyst refreshes it and the strategist signs before it is
-used. File: `playbooks/social-study.md`.
+days): the social-media-manager refreshes it and the strategist signs before it
+is used. File: `playbooks/social-study.md`.

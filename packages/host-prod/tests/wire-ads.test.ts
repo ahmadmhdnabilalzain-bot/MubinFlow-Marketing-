@@ -3,7 +3,7 @@
 // till, and rides on a renewal; one Zernio profile for a client; the
 // crisis hold and the ads jobs are joined. Recorded doors only: no real
 // ad account, no model, nobody is contacted.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
   adsDoorsOf, adsFormStore, liftAds, metaInputsOf, wiringOf,
@@ -12,14 +12,18 @@ import { keptProfile } from "../src/ads-accounts";
 import { adsMaker, creativesFrom } from "../src/ads-maker";
 import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
+import { giveAdFiles } from "./ads-files-kit";
 import { CLIENT, freshDb, host } from "./kit";
 import { signBrief } from "./social-world";
+import { socialFormRecords, writeSocialForm } from "../src/social-form";
+import { chatted } from "./signed-store";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 const PLAN = { id: "p1", monthlyAed: 3000, totalAed: 3000,
@@ -32,6 +36,10 @@ const ANSWER = JSON.stringify({ ads: [{ platform: "meta",
 /** A client with an ads order, its signed brief, and the order's job. */
 async function world() {
   const h = await host(await freshDb());
+  // the till sells only what is connected: the Zernio connector is on
+  Object.assign(h.config.vendors.zernio, { on: true, live: true,
+    keySecret: "k" });
+  vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
   const s = await hostServices(h).signup();
   const store = h.ports.store, at = new Date().toISOString();
   await store.create("operator-own", "client-number", { client:
@@ -49,6 +57,7 @@ async function world() {
     if (!c.ok) throw new Error(c.message);
     return c;
   };
+  await giveAdFiles(h, CLIENT);
   return { h, s, choose, forms: adsFormStore(h.db, h.time.iso) };
 }
 
@@ -56,19 +65,21 @@ describe("the form's Meta destination", () => {
   it("is asked for at the form for the goals that need one", async () => {
     const { forms } = await world();
     const { destination: _d, ...bare } = FORM;
-    for (const goal of ["enquiries", "bookings", "sales", "installs"]) {
+    for (const goal of ["enquiries", "bookings"]) {
       const r = await forms.save(CLIENT, ORDER, { ...bare, goal });
       expect(r, goal).toMatchObject({ ok: false, code: "invalid" });
       expect((r as { why: string }).why).toContain("destination");
     }
     expect(await forms.save(CLIENT, ORDER, { ...bare, goal: "awareness" }))
       .toMatchObject({ ok: true });
-    // a goal asking for a pixel is not answered by an instant form
+    // no writer of ours sells or installs through Meta: refused here
     expect(await forms.save(CLIENT, ORDER, { ...FORM, goal: "sales" }))
       .toMatchObject({ ok: false });
     const nometa = { ...bare, platforms: [{ platform: "tiktok",
-      adAccount: null }] };
-    expect(await forms.save(CLIENT, "o2", nometa)).toMatchObject({
+      adAccount: null }], accounts: { "tiktok-identity": "yes" },
+      monthlyAdBudgetAed: 6000 };
+    expect(await forms.save(CLIENT, "o2", { ...nometa,
+      goal: "awareness" })).toMatchObject({
       ok: true });
   });
 
@@ -91,19 +102,6 @@ describe("the form's Meta destination", () => {
     return { rec, run: () => metaInputsOf(h)(CLIENT, ORDER, p, [cr]) };
   }
 
-  it("goes to Meta as a pixel for sales", async () => {
-    const t = await inputsFor({ ...FORM, goal: "sales", destination: {
-      kind: "pixel", pixelId: "700800900", event: "PURCHASE" } });
-    expect(await t.run()).toMatchObject({ ok: true, destination: {
-      kind: "website-sales", pixelId: "700800900", event: "PURCHASE" } });
-  });
-  it("goes to Meta as a store page for installs", async () => {
-    const t = await inputsFor({ ...FORM, goal: "installs", destination: {
-      kind: "app", appId: "600700800", store: "google",
-      storeUrl: "https://play.google.com/store/apps/details?id=a.b" } });
-    expect(await t.run()).toMatchObject({ ok: true, destination: {
-      kind: "app", appId: "600700800", store: "google" } });
-  });
   it("goes as an instant form, made from a stored picture", async () => {
     const t = await inputsFor(FORM);
     expect(await t.run()).toMatchObject({ ok: false,
@@ -142,6 +140,11 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
     const c = await w.s.flow.choose(CLIENT, "standard", { start:
       "2026-12-21", days: 30 }, "organic-social");
     if (!c.ok) throw new Error(c.message);
+    // its own form is filed: the ads form is what is not asked of it
+    expect(await writeSocialForm(socialFormRecords(w.h)!, CLIENT,
+      c.order.id, { platforms: [{ platform: "instagram",
+        handle: "demo.bakery" }], goal: "enquiries", package: 1,
+      } as never)).toMatchObject({ ok: true });
     expect(await w.s.flow.payState(CLIENT, c.order.id)).not.toMatchObject({
       code: "form-not-filled" });
   });
@@ -204,7 +207,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
     const shown = await ads.ports.preview.show(CLIENT, c.order.id, PLAN);
     expect(shown.creatives).toEqual([{ id: "cr-meta", platform: "meta",
       text: { en: "Fresh bread, baked at dawn in Dubai",
-        ar: "خبز طازج يُخبز كل فجر في دبي" } }]);
+        ar: "خبز طازج يُخبز كل فجر في دبي" },
+      media: expect.objectContaining({ kind: "image" }) }]);
     expect(seen[0]).toMatch(/Business: .*\nSector: /);
     expect(seen[0]).toContain("Goal of the ads: enquiries");
     const rec = pgRecords(w.h.db, w.h.time.iso);
@@ -246,6 +250,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
       const c = await w.choose("2026-12-21");
       await w.forms.save(CLIENT, c.order.id, FORM);
       await signBrief(w.h, c.job!);
+      // the manager who rules is shown what the client wrote
+      chatted(w.h.ports.store, "no promises");
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
         read: async (a) => JSON.stringify(/promise results/.test(a.task)
           ? { verdict: "stop", why: "a claim" }

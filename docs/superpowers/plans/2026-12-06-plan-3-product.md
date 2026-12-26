@@ -18,7 +18,7 @@ tested against the documented shapes with an injected transport.
 
 **Specs:** `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
 and `2026-12-06-stage-3-core-design.md`. **Owner's words:**
-`docs/direction/` files 2 to 11 and `LEDGER.md` sections 4 to 4j.
+`docs/history/chat-owner-*` records 2 to 11 and `LEDGER.md` sections 4 to 4j.
 **Facts:** `docs/research/`.
 
 **Tools:** as plan 2 (Node 22, pnpm 10.28.0, TypeScript 7.0.2, zod

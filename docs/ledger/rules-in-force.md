@@ -21,11 +21,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   eventually with my other repo (mubinflow). The direction lists ten service
   areas the module must "handle and master", the agent roles with full job
   descriptions, a thirteen-agent workflow "from client onboarding → strategy →
-  execution → reporting", and how each role connects. It is kept word for word
-  in `docs/direction/2026-12-06-owner-direction.md`. It ends: now you need to
-  create the plan and build tasks for the sub sessions as per the above and
-  ingest the required knowledge in details. all agents need to be equivalent to
-  senior human experts in their related fields.
+  execution → reporting", and how each role connects. His words are on record in
+  `docs/history/chat-owner-2026-12-06.md`; 5de and 5di now rule. It ends: now
+  you need to create the plan and build tasks for the sub sessions as per the
+  above and ingest the required knowledge in details. all agents need to be
+  equivalent to senior human experts in their related fields.
 - 3g: Every changeable fact carries its source (2026-12-06) | Give every
   changeable fact (price, law, platform rule) its source; never state one
   without it.
@@ -76,8 +76,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4x: The media creator blueprint (owner, 2026-12-06) | The owner attached a
   thirty-one section specification of a professional media content creator and
   editor agent and asked whether we have all of it
-  (`docs/direction/2026-12-06-owner-direction-27.md`, with the document beside
-  it).
+  (`docs/history/chat-owner-2026-12-06-27.md`, with the document beside it).
 - 4ad: The studio inside the product, and the top five (owner, 2026-12-06) | Ask
   of every piece: would the top five brands of this field in the world publish
   it? If not, it is not good enough.
@@ -173,7 +172,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   direction** (owner): three files, a senior social media content creator, a
   senior SEO expert and a senior website designer, sent as "examples for the
   minimum standard required. i cant create for each agent but i am showing you
-  an example". Kept as `docs/direction/2026-12-10-owner-direction-58.md`.
+  an example". Kept as `docs/history/chat-owner-2026-12-10-58.md`.
 - 4cd: The lead writes to Higgsfield itself (owner, 2026-12-10) | - **Owner's
   words**: "yea reply to higgsfield yourself", answering the lead's question
   whether to ask Higgsfield to confirm its training and commercial-use terms in
@@ -189,7 +188,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   **Owner's words**: "we will test on my own website later when the build is
   fully done", answering the lead's proposal of a trial month to get a real
   score per agent.
-- 4ch: A costing agent (owner, 2026-12-10) | - **Owner, same day**: "so
+- 4ch: Costing by an agent (owner, 2026-12-10) | - **Owner, same day**: "so
   anthropic api / gemini / higgsfield / elevenlabs / scrapecreator / run / and
   any other cost should be included". - **Owner, same day**: "of course those
   need to be included", answering whether third-party licences and printing are
@@ -548,52 +547,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4fy: The intake agent leads clients who are not marketers (owner, 13 Dec) | -
   **Owner**: most clients are not marketing experts. Asked "motion graphics,
   carousels or static pictures?", many will not answer usefully.
-- 4fz: Ask whether the client needs real footage or photos and has them; offer
-  no shoot until enough talent is registered. Without real footage, make the
-  content from what the client has (website, menu, photos). Think as a real
-  marketing agency would for every such case. When shoots open, a shoot is
-  charged as stated on top of the package, not x 5. (Replaced in part by 4gc,
-  4wc.)
-- 4ga: UGC: a creator network inside the app (owner, 13 Dec) | - **Owner**:
-  user-generated content needs real people reviewing the product on camera. The
-  app gets a sign-up for content creators: their social accounts, their prices
-  for every option (a 30-second review reel, a story only, and so on), age,
-  nationality, availability, postal address (the client ships the product to
-  them) and IBAN. Followers and average engagement are read from their profiles.
-  This builds a creator database. - **Owner**: a client who ticks UGC chooses by
-  groups: follower bands (1,000-5,000, 5,000-10,000, 10,000-20,000,
-  20,000-50,000, 50,000-100,000 and up), nationality and other criteria; the
-  price shown changes with the band. The client picks how many reviews, pays,
-  and the chosen creators' addresses and availability go to the client,
-  automatically. - **Owner** (13 December): nationality stays a filter, as well
-  as language.
-- 4gb: UGC: services, the chat, deadlines and payouts (owner, 13 Dec) | -
-  **Owner**: the client may sell a service (a clinic, say), not a product: then
-  nothing is shipped; the creator books a visit. Client and creator agree the
-  date and how it will go in a chat inside the app that the agency monitors and
-  keeps (owner's answer: in-app chat only; phone numbers and emails are not
-  exchanged). - **Owner**: a creator who does not respond within 3 working days:
-  the client is refunded in full; the creator gets a first warning; a second
-  time, a ban from working with the agency. (This full refund is the one
-  exception to the no-refund rule.) - **Owner**: the UAE advertiser permit is
-  uploaded at sign-up; no sign-up without it. - **Owner** (answer, 13 December):
-  no advance to the creator. The agency holds the client's money. The job goes
-  to several matching creators in the chosen group; the first to accept gets it.
-  Once the content is done and posted, an agent verifies it, then the creator is
-  paid. Creators sign up for clips of up to one minute (not a fixed 30 seconds).
-  - **Owner**: the agency sends every creator a standard UGC brief (dress,
-  make-up where it fits, set-up, how to shoot), written by the agency as the
-  expert.
-- 4gc: Photographers and videographers sign up too (owner, 13 Dec) | -
-  **Owner**: the platform is fully automated, so photographers and videographers
-  sign up like UGC creators. An agent asks them every question needed for the
-  agency to know their prices for any client request. Each uploads sample photos
-  and videos by category; clients see that work on the platform, choose the
-  shooter they like, and the same procedure as UGC follows (4ga, 4gb). -
-  **Owner** (answer, 13 December): the agency's margin on a shoot is a fixed 20%
-  of the shooter's own price. This replaces the fixed AED 2,000 and 4,000 of
-  4fz, which stay only as the agent's sanity check on a quote. The UGC tiers of
-  4ga are unchanged.
 - 4gd: The exams are a job interview; finish them fast (owner, 13 Dec) | -
   **Owner**: an exam is the interview a senior human would sit for the role the
   agent holds: what it knows and how it uses that knowledge, without searching
@@ -604,9 +557,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   company works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A request for
   approval is answered and resolved, never left to time out or be rejected for
-  want of a reply. The costing agent records everything as it happens: the money
-  spent (for example on model calls), which agent generates, which model, how
-  many shots. The manager checks the result is sufficient. Every piece of
+  want of a reply. The project manager records everything as it happens: the
+  money spent (for example on model calls), which agent generates, which model,
+  how many shots. The manager checks the result is sufficient. Every piece of
   content is made to perform (to go viral), not made for its own sake, or no
   client stays past one month.
 - 4ge: No Opus sub-sessions (owner, 13 Dec) | - **Owner**: no more Opus for
@@ -635,8 +588,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   those chats. In the ads service, reply to comments when the client says yes,
   within confirmed details; a general comment needs no reply. (Replaced in part
   by 4un, 4uo.)
-- 4gk: Serve clinics, finance, food, education: ask for the one sector permit or
-  ad approval that settles it, carry on. (Replaced in part by 4un, 4rw.)
+- 4gk: Clinics, finance, food and education stay. Where one sector document the
+  client attaches at intake (an advertising approval, a permit, a regulator
+  licence) settles the matter, the agency asks for it and carries on. (Replaced
+  in part by 4un, 5di.)
 - 4gl: Check and set up the client's profile and settings, then run campaigns:
   ask if they have something in mind, else choose what to boost. Set the
   campaign's aim and where people are sent; show the client's insights before we
@@ -662,7 +617,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   landed and the same mistake cannot recur, then moves to exam 2.
 - 4gq: Scheduling puts posts, ours or the client's own, at the peak interaction
   hours for UAE audiences. Scheduling connects with limited access: posting
-  only, no deeper rights. (Replaced in part by 4un, 4rw, 4ml.)
+  only, no deeper rights. (Replaced in part by 4un, 5di, 4ml.)
 - 4gr: Ad spend is the client's (owner, 13 Dec) | - **Owner**: the boosting
   budget the client decides is the client's own money; the agency takes none of
   it. This closes the open question of 4gl: ad spend stays on the client's own
@@ -743,9 +698,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   either: the question is why the work would need that time at all.
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
-  effects. Agents run Sonnet; the managing director, the writers of final
-  generation prompts and client onboarding run Opus; the account manager runs
-  Sonnet (5bn). (Replaced in part by 4ml, 4lf.)
+  effects. Who runs Opus and who Sonnet: 5dh. (Replaced in part by 4ml, 4lf,
+  5dh.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)
@@ -791,9 +745,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   platform"
 - 4ho: Offer no WhatsApp marketing for now; Meta's message fees are the client's
   own. (Replaced in part by 4qt, 4ro, 4ru, 4vf, 4un, 4rz.)
-- 4hp: Outside talent: their price plus 20% (owner, 14 Dec) | - **Owner**: UGC
-  creators, photographers, videographers and any other outside talent: whatever
-  their price, the agency adds 20%. That is the whole rule.
 - 4hq: Run paid ads management as one service, daily comment and DM replies
   included. (Replaced in part by 4ro.)
 - 4hr: Offer no email marketing; reply to comments and DMs the moment they
@@ -1287,28 +1238,25 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   brandmark.io, brandcrowd.com, blinq.me, hihello.com, skyne.com, marrow.red,
   vowels.ae, aimstyle.com.
 - 4nl: Owner handed over a benchmark of horizonx.so and a blueprint for beating
-  it, filed as `docs/direction/horizonx-blueprint.md`. The lead's reading: it is
-  direction under 4ng and 4nh, not a spec to copy. Its scorecard (section 12:
-  thirteen capability rows and twelve 0-5 project scores) and its hard gates
-  (broken build, broken route, dead primary action, severe accessibility fault,
-  exposed secret, unverified integration) join the rivals judgement in code, and
-  a test fails on a row we do not hold or a gate not wired.
+  it, filed as `docs/history/chat-owner-horizonx-blueprint.md`. The lead's
+  reading: it is direction under 4ng and 4nh, not a spec to copy. Its scorecard
+  (section 12: thirteen capability rows and twelve 0-5 project scores) and its
+  hard gates (broken build, broken route, dead primary action, severe
+  accessibility fault, exposed secret, unverified integration) join the rivals
+  judgement in code, and a test fails on a row we do not hold or a gate not
+  wired.
 - 4nm: "for social media we need to beat these": feedbird.com, mixbloom.com,
   lyfemarketing.com, 99dollarsocial.com, superside.com, vaynermedia.com,
   wearesocial.com, jellyfish.com, monks.com, whalar.com, viralnation.com,
   ignitesocialmedia.com, ogilvy.com, edelman.com.
 - 4nn: Owner handed over "Autonomous AI Company - Master Build Plan", filed as
-  `docs/direction/master-build-plan.md`: "this would help you to understand what
-  i have in mind".
+  `docs/history/chat-owner-master-build-plan.md`: "this would help you to
+  understand what i have in mind".
 - 4no: Give no credits or refunds on any service. Rounds of changes are as 4qr
   and 5ba set them. (Replaced in part by 4qr, 5ba.)
 - 4np: Every client page has a help widget: "I'm stuck" and "raise a complaint",
   each opening a ticket on the job with the page, the step and the client's
   words; complaints follow the complaint rules. (Replaced in part by 4rz.)
-- 4nq: "for ugc the client can share a common request as per the criteria he
-  needs so after who ever approves, then the client payment will be released
-  otherwise it will be reversed". Meaning: the client posts one open request
-  with their criteria to all matching creators.
 - 4nr: Sell per job and as our packages, with no cheap entry plan. A monthly
   package is one order per month, billed monthly and paid in full in advance
   (4uo). (Replaced in part by 4uo, 4vf.)
@@ -1615,11 +1563,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4rv: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- 4rw: Five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation and scheduling;
-  SEO, GEO and related services; paid ads campaign management. Each has its own
-  chat (4rk). UGC, photography and videography launch later, after a talent
-  recruiting campaign. (Replaced in part by 4un.)
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -1671,9 +1614,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   from their public pages, with the source) is listed and matched to ours; a
   capability we lack blocks that service's launch until built and proven, and is
   reported to the owner.
-- 4so: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (4rw).
+- 4so: The only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). (Replaced in part by 5di.)
 - 4sp: MubinFlow's audience is UAE businesses of every size, small, mid-sized
   and large; no page, brief or pack for our own brand narrows it to small or
   mid-sized.
@@ -1755,17 +1697,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   lead do not call visual work good.
 - 4ts: The creative director's review is judging, and runs once the builds are
   merged and the checks green (4vx). (Replaced in part by 4vx.)
-- 4tt: one knowledge pool every agent can search and read (all packs, standards
-  and the taste library, indexed where they live, never copied).
-- 4tu: the pool (4tt) is a map of sections and segments (for example design >
-  logo > bans, craft, taste, studies, references, review bar).
-- 4tv: the pool (4tt, 4tu) is the one home for knowledge.
-- 4tw: The pool's top level is the services of 4rw as 4un splits them. Each
-  service section holds everything for that service in the same segments: rules
-  and bans, craft, taste, studies and references, review bar, order steps.
-  Common knowledge is copied into every service that needs it. (Replaced in part
-  by 4un, 4tx, 4ut.)
-- 4tx: no shared section.
 - 4ty: Every generation, any kind, runs one loop in code: open the pool, make,
   review, apply changes, make the final version. (1) The seat opens its
   service's pool segments (4tt-4tx); the call carries them. (2) Sonnet writes
@@ -1774,9 +1705,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (4) Sonnet applies every one. (5) The final is made from the adjusted draft or
   plan. No step is skipped, else it is refused; the pre-make gate (4tp) runs
   before spend. (Replaced in part by 4va, 4vx, 4zm.)
-- 4tz: not only generation (4ty) but every agent action (a chat reply, a
-  read-back, a triage, an approval, a plan, a report, a message to a client)
-  opens the pool first.
 - 4ua: The generation loop's review step runs once every pending unit is built
   and the checks are green (4vx). (Replaced in part by 4va, 4vx.)
 - 4ub: the lead runs more workers in parallel, up to the 30 cap (4fn, 4sq),
@@ -1869,13 +1797,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   call path, warm calls of a service read the stable part from the cache,
   measured live; a target of at least 90 per cent of a warm call's input tokens
   read from the cache, and a test fails on any break of the stable part.
-- 4uv: - Order: the pool first (4ur, 4ut); then every open gap of the rival
-  comparison (4sq, `org/workflow-gaps.json`) is closed. - Clean injection: once
-  the pool passes, new knowledge enters only through one ingest command that
-  places it by the map (service and segment), copies common knowledge into every
-  service that needs it, runs the per-service audit on the change and refuses it
-  when it adds any finding (conflict, duplicate gap, wrong scope, cache break).
-  A pool file added or changed any other way fails the check.
 - 4uw: - While work runs, the lead commits and pushes `HANDOVER.md` at least
   every 30 minutes: at every worker check (every 15 to 20 minutes, 4up) and at
   once after any merge or owner instruction. - `HANDOVER.md` carries a line
@@ -1887,17 +1808,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
   machine. (Replaced in part by 4vd.)
-- 4uy: the pool is done, and the subject closed, only when all of these hold on
-  one commit: - The full audit (`node tools/pool.mjs audit --full`) is 0 on
-  every check for all six services, and is a gate in `npm run check`. - Every
-  service sits its pool exam through the door with the real loop: Sonnet makes,
-  Opus reviews; each case passes at 90 (4uc). The exam marks use, not access:
-  the pool items the task needs are retrieved, the rules are followed (traps
-  refused), and the maker and the reviewer of a case carried the same service
-  pool (same prefix hash in their pool records). - Caching is measured on that
-  run: share of input read from the cache, and time to first reply cold against
-  warm. - After that, the pool changes only through ingest (4uv); a change any
-  other way fails the checks, so the subject does not reopen.
 - 4uz: A worker opens only for a real unit whose files overlap no running unit,
   with a brief that names its files; no session is opened to fill a slot.
   (Replaced in part by 4vd.)
@@ -1947,19 +1857,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   texts stay out of pushed files (lab/private only; pushed results call them
   site A to D); nobody is contacted; seat calls only, no Anthropic API (4us).
   Nothing in 4su changes until the owner reads the result.
-- 4vi: "we won't launch only one service. We will launch them all except UGC and
-  the photo video", answering the Wednesday terms. Rulings: (1) launch website,
-  logo-and-identity, social-content, social-campaigns and seo-geo;
-  ugc-photo-video stays off. (2) Prices and the Opus review are set by the owner
-  at launch ("a matter of 5-10 minutes"); they do not hold the build. (3)
-  Pictures are not on hold: Nano Banana is reused; the first case study is the
-  upgrade of our own website (order `mubinflow-ae-site`, already allowed by
-  4pq), resumed now through the coded flow (4lc) since the pool is done. (4)
-  Arabic: "There will never be an Arabic reviewer or reader"; Arabic is checked
-  by a tool (an open-source Arabic checker wired as an automatic check), never
-  by a person. (5) Zernio is the owner's (5-10 minutes). (6) Go-live follows:
-  the website upgrade done, the app built, the visuals made by the agents; then
-  deploy to the existing domain.
+- 4vi: Launch the five services of 5di. Prices are set by the owner at launch
+  and do not hold the build. Arabic is checked by a tool, never by a person.
+  Zernio is the owner's. (Replaced in part by 5di.)
 - 4vj: "And for render you are connected" / "So you can create a project for
   that" / "Stripe you are already connected as well" / "The repo should have my
   trade license". Done: Render project `mubinflow-marketing` (production and
@@ -2011,8 +1911,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   groups), cap USD 15 on job INT-arabic-gate; every other judging stays held.
 - 4vs: "Let one of the agents from the logo and branding team design the invoice
   template". The invoice template is made through the coded flow (4lc) as an
-  internal logo-and-identity order for our own brand, by the business-kit
-  designer with its pool, reviewed by the creative director; the client invoice
+  internal logo-and-identity order for our own brand, by the Brand Identity
+  Designer with its pool, reviewed by the creative director; the client invoice
   then renders from that template, EN and AR. Workers never call it good (4tr).
 - 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
   template cause it will burn alot of tokens". W-INVOICE-DESIGN (4vs) waits, not
@@ -2043,9 +1943,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 4wb: 4K (4vz) does not block the launch. Self-serve logo generators (pick
   styles, see many logos, edit in a browser editor, unlimited changes) are not a
   service we sell: those rival rows are an exception, not a gap.
-- 4wc: the launch app has the talent sign-up for UGC creators (4ga, 4gb) and for
-  photographers and videographers (4gc); talent can register. Clients cannot
-  order UGC, influencer or shoot work until enough talent is registered (4so).
 - 4wd: we offer no edit-any-time-in-an-app feature and no studio brief or
   meetings; those rival rows are an exception, not a gap.
 - 4wf: No client can choose a 4K export; the export question names no 4K, and an
@@ -2081,10 +1978,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   client's profile with caption, hashtags, date and time. Make the month plan,
   statics and carousels within 24 hours of payment; the 48-hour review starts
   when they are shown. (Replaced in part by 4xa, 4xb, 5ba.)
-- 4wn: Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6 static,
-  8 carousels, 16 videos. The client chooses how package 2's 16 videos split
-  between motion and cinematic reels; 8 and 8 when they do not choose. (Replaced
-  in part by 5ca.)
 - 4wo: launch on the current set-up (one app server, the RunPod pod with about
   60 GB); size for one to two new clients a day; capacity is raised (more
   servers, higher vendor limits) only after the first two or three clients, on
@@ -2869,3 +2762,105 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   confirmation. Until then the work it belongs to cannot be handed in, signed or
   delivered. After three rounds the manager above both rules, and both confirm
   that ruling. Every channel is on one list, each with its gate.
+- 5dg: any agent may open a talk with any other on any matter, with no cap on
+  how many or on what; only an agent who judges blind is left out, by name. The
+  approval of the one who asked, after checking the work, is the confirmation:
+  no further message. The old one-way way is deleted, with no allowance for old
+  records, and the running system refuses a call to an agent that belongs to no
+  talk.
+- 5dh: eight agents run on Opus 5.6: the managing director, client onboarding,
+  the creative director, the graphic designer, the generation specialist, the
+  film editor, the marketing strategist and the quality reviewer. The other
+  fifteen run on Sonnet 5.6; a manager among them decides between two agents on
+  Opus.
+- 5di: five services and no other: website; logo and identity (logo, business
+  cards, email signatures, stamp, letterhead, presentation); social media
+  content; search; paid ads management. Every other service, open or closed,
+  leaves the code whole: its code, knowledge, questions, documents, settings,
+  tests, screens and every mention. Owner, same day, on the lead's advice to
+  keep the Conversion Specialist for checking that every website page leads
+  visitors to contact or buy: "Fine keep him". Owner, same day, on the knowledge
+  pages outside the five services: "Who told you to work on knowledge? I gave
+  you 4 tasks only"; then, asked whether they stay out: "No we dont do email
+  campaigns, not billboards".
+- 5dj: package 1 is 12 pieces a month and package 2 is 24. The lead's mix until
+  the owner says otherwise: an equal share of statics, carousels, motion and
+  cinematic reels (3 of each, 6 of each); in package 2 the client splits the 12
+  videos, 6 and 6 when they do not choose.
+- 5dk: the service is named "Paid ads management" wherever a client or an agent
+  reads it. It covers Meta (Facebook, Instagram), TikTok, Snapchat, LinkedIn, X,
+  Reddit, and Google with YouTube, each able to build a campaign, paused. No
+  Pinterest ads.
+- 5dl: every task in the code has one named agent as its owner, or it is
+  deleted; a test over the whole list fails when one has none. The three tasks
+  before it are merged once their proof has passed on that version, and the same
+  proof is run again on main.
+- 5dm: the fifth task's start is set by 5do. Two things are never deleted by it:
+  the screenshots of the owner's two other products (Insurance Brokers,
+  Projects) and the study of the 53 websites, its list, guides and recordings.
+  What the program, its agents and its tests use stays because it is used, not
+  because it is old.
+- 5dn: no old run, its output or its walk-through is proof or an example of what
+  is right. After the fifth task the owner directs one small test at a time: its
+  whole workflow is shown, only what failed is mended, the log is cleared and
+  the same test is run again; then the next one.
+- 5do: the clean-up of 5dm runs beside the first three tasks, on branches of its
+  own, on files those tasks do not change; it joins after they are on main. What
+  the three tasks change is cleaned when they are joined. A test holds the two
+  kept things before anything is deleted. The own website order goes as well.
+  Kept screenshots: Insurance Brokers and Projects; those of Marketing go. Every
+  trial made before 25 December goes with its log: its order, pictures, runs,
+  reports and old walk-through. What was paid stays only in `spend/`. The proof
+  is one search of every file for each thing named, by path, by word and by the
+  picture's own content, before and after, and on main.
+- 5dp: words between agents are never cut or asked to be short. A manager who
+  decides is shown the client's brief, the client's own words, the work and the
+  whole talk. An agent does not refuse a manager's decision; it may only ask
+  what is unclear, and the manager answers in full. Nothing a later step needs
+  from the client may be missing when payment is asked: the order is on hold,
+  the chat is saved, and the agent says what to come back with. No agent takes
+  an answer for the client. The counts of rounds stay only as the last safety.
+  Every stop without a real reason is a fault to mend. Each kind of message
+  holds a fixed list of points, so the other side can act on it alone; a vague
+  one goes back.
+- 5dq: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood, then
+  asks only what is missing; with no website it asks everything. A line closes
+  on a fact the client confirmed, not on a bare yes. Payment is asked only when
+  every line is closed. Accounts are connected after payment; before it the
+  client names them, who holds them, and agrees.
+- 5dr: an order of the owner is applied in three steps: inspect what is in the
+  code, put the new thing in whole, and remove everything that goes against it
+  (code, prompts, guides, templates, tests, settings, briefs). For each order
+  since the three tasks began, one row names the old thing, how it is searched
+  for, and a test that fails if it comes back. Work is not done while such a row
+  is missing or finds anything. A file no service uses goes; every other file is
+  read whole, by record.
+- 5ds: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when the
+  lead has seen it in the code, run its test, searched for anything against it
+  and found it on main with green checks. The owner is given the list with what
+  is confirmed and what is not. No test the owner directs is run before all
+  these points pass again. No limit ends a conversation.
+- 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
+  its index and every copy). There is no switch and no way back to it. Its files
+  stay until the owner says delete.
+- 5du: nothing of that paper enters an agent before each line is compared with
+  what the agent already has, its real steps and the owner's rules. A line goes
+  in only where it fills a proved gap, for one agent at a time, in that
+  service's small test, and comes out again if the work is not better.
+- 5dv: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our work
+  goes above it. Then: "All your questions and checklists or whatever are a
+  must"; if the client "in advance ... mentioned an answer for something in the
+  checklist, then it's already triggered"; "he gave a partial answer, then it
+  goes deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it and
+  whenever. A line answered early is not asked again. A partial answer keeps it
+  open and is followed up until it is whole, however often.
+- 5dw: before payment only the first chat, its own study and the brief run. No
+  concept, strategy, calendar, picture or other work starts, in any service,
+  until that order is paid; then the concepts start by themselves.
+- 5dx: no work on cost figures, tables or estimates until the owner asks.

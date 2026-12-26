@@ -1,9 +1,10 @@
 // The scroll starter's words stay readable over any scene: black or
 // white, chosen from the frame's own pixels under them, with no plate.
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-const STARTER = "../../../skills/web-developer/templates/"
-  + "cap-scrollseq-starter";
-const { coverRegion, inkFor } = await import(`${STARTER}/src/ink.js`);
+const INK = path.resolve(import.meta.dirname, "../../../skills",
+  "web-developer/templates/cap-scrollseq-starter/src/ink.js");
+const { coverRegion, inkFor } = await import(INK);
 
 const flat = (...greys: number[]) => Uint8ClampedArray.from(
   greys.flatMap((g) => [g, g, g, 255]));

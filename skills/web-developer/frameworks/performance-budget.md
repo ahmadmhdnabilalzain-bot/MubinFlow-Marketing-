@@ -35,7 +35,7 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
 
 ## Aims to set on every build
 
-Write the budget into the `landing-page-build` before coding. These
+Write the budget into the `website-build` before coding. These
 numbers are starting points for booking, enquiry and buying pages
 without 3D on mobile [judgment]; a store template needs more. A rich
 page keeps its first view inside them and budgets the scene apart.

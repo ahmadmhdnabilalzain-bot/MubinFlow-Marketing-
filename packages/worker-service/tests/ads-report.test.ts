@@ -115,6 +115,8 @@ describe("the month's report", () => {
           results: -50 } }], spentAed: 900, approvedAed: 3000,
       pausedAt: [], madeAt: START });
     expect(w.en).toContain("down 25%");
+    // what stands for "before" is all the account ran, not ads of ours
+    expect(w.en).toContain("whole ad account");
     expect(w.ar).toContain("انخفاض 25%");
   });
 });

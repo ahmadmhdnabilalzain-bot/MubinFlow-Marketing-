@@ -85,8 +85,7 @@ function checkStaging(t, p) {
     out.push({ level: 'INFO', msg: 't=y has no effect with p=none' });
   }
   if (t.sp?.toLowerCase() === 'none' && p !== 'none') {
-    out.push({ level: 'WARN', msg: 'sp=none: subdomains are not enforced' +
-      ' and BIMI will not show' });
+    out.push({ level: 'WARN', msg: 'sp=none: subdomains are not enforced' });
   }
   return out;
 }

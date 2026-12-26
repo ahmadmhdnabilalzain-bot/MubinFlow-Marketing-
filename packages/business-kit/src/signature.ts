@@ -5,12 +5,12 @@
 // into their mail app; we never hold their mailbox. No script, no
 // tracking pixel, no disclaimer we wrote.
 import type { Identity } from "@payroll/marketing-brand-kit";
-import { ensure, NEAR_BLACK } from "./card-style";
+import { ensure, NEAR_BLACK } from "./ink";
 import { type Tokens, lockupFor, tokensOf } from "./design";
 import type { View } from "./gate";
 import { type SurfLine, type SurfRec, bareWeb } from "./surface-rec";
 import { KitRefused } from "./types";
-import { telUri } from "./vcard";
+import { telUri } from "./tel";
 
 export const MAX_BYTES = 10 * 1024;
 const LATIN = "Inter, Arial, Helvetica, sans-serif";

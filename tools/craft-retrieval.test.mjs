@@ -52,9 +52,17 @@ test('most questions reach a new craft file in the top three', () => {
 
 test('the craft files serve every video service', () => {
   for (const s of ['social-content', 'social-campaigns',
-    'ugc-photo-video', 'website']) {
+    'pictures-and-video', 'website']) {
     const got = retrieve({ services: [s], role: 'graphic-designer',
       query: 'craft lines for a lower third, a counter and a join' });
     assert.ok(got.length > 0, s);
   }
+});
+
+test('the sound pages lead for a sound task, not for a title card', () => {
+  const lead = (query) => first3(['film-editor', query])
+    .filter((p) => p.startsWith('skills/sound-design/')).length;
+  assert.equal(lead(ASKS[0][1]), 0);
+  assert.ok(lead('Set the loudness and ducking of the sound mix for a '
+    + 'clinic reel before export') >= 2);
 });

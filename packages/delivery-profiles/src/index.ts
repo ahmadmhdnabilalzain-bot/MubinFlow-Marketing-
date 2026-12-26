@@ -3,7 +3,7 @@
 import { FACEBOOK, TIKTOK } from "./data-facebook-tiktok";
 import { INSTAGRAM } from "./data-instagram";
 import { META_ADS, META_CARDS } from "./data-meta-ads";
-import { GOOGLE_ADS, TIKTOK_ADS } from "./data-other-ads";
+import { GOOGLE_ADS, REDDIT_ADS, TIKTOK_ADS } from "./data-other-ads";
 import {
   LINKEDIN_ADS, SNAPCHAT_ADS, X_ADS,
 } from "./data-li-snap-x-ads";
@@ -31,6 +31,7 @@ export const PROFILES: readonly DeliveryProfile[] = [
   ...INSTAGRAM, ...FACEBOOK, ...TIKTOK, ...YOUTUBE, ...LINKEDIN, ...X,
   ...SNAPCHAT, ...GBP, ...META_ADS, ...META_CARDS, ...TIKTOK_ADS,
   ...GOOGLE_ADS, ...LINKEDIN_ADS, ...SNAPCHAT_ADS, ...X_ADS,
+  ...REDDIT_ADS,
   ...THREADS, ...PINTEREST,
 ];
 
@@ -62,16 +63,4 @@ export { assertCaptions, checkCues } from "./captions-check";
 export { stamp, toSrt, toVtt } from "./captions-write";
 export { burnInPlan, type BurnPlan, type PlanItem } from "./captions-plan";
 
-export * from "./dooh-types";
-export { DOOH_SOURCES } from "./dooh-sources";
-export { DOOH_PROFILES, getDoohProfile } from "./dooh-data";
-export {
-  checkDoohFile, checkDoohMeasured, type DoohCheck,
-} from "./dooh-check";
-export {
-  ARABIC_LETTER_MARGIN, capHeightPx, checkLegibility, CONTRAST_FLOOR,
-  CONTRAST_OUTDOOR, contrastRatio, LETTER_BANDS, letterNeed,
-  physicalCm, pixelsPerMetre, resolutionFor,
-  type LetterNeed, type TextInput, type TextVerdict,
-} from "./dooh-legibility";
 export * from "./market-index";

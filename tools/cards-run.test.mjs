@@ -9,14 +9,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
-import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { jobsRoot, MODELS, otherOrder, ownOrder, ROOT }
+  from './lib/cards-test-kit.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
 
 const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
-  job: 'J1' });
+  job: 'J1', jobsRoot: jobsRoot() });
 
 test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
   const o = ownOrder();

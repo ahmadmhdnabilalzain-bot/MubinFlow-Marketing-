@@ -22,6 +22,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
 import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
+import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
 import { answerRead, carryRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
@@ -115,8 +116,11 @@ const wholePlan = (ctx, drafts) => new Map(drafts.length
 const open = (r) => r.findings.length > 0
   || r.answers.some((a) => a.breaks);
 
-const toMend = (state) => [...state.values()].filter((s) =>
-  !s.last.setAside && open(s.last));
+/** The drafts this round reads: all but those a waiting ruling settled. */
+const live = (state) => [...state.values()].filter((s) => !s.done);
+
+const toMend = (state) => live(state).filter((s) =>
+  !s.last.setAside && !letStand(s) && open(s.last));
 
 /** The writer's new draft, with the ruling's own words where one stands. */
 async function mend(o, s, ruling) {
@@ -143,6 +147,7 @@ async function mendOnce(o, ctx, state, list, ruled = []) {
       s.draft = { ...s.draft, text: await o.write(s.draft.text,
         [...found, ...ruled], s.draft.id), earlier: s.last.findings };
       s.rounds += 1;
+      await o.save();
     });
     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
       s.draft]);
@@ -172,31 +177,51 @@ function apply(state, got) {
   }
 }
 
+const UNREAD = { findings: [], answers: [], setAside: null };
+
 const recordOf = (ctx, s) => {
-  const r = s.last;
+  const r = s.last ?? UNREAD;
   const status = r.setAside ? "set-aside"
-    : open(r) || openReads(s.talks) ? "blocked" : "clear";
+    : openReads(s.talks) || (open(r) && !letStand(s)) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
     answers: r.answers, findings: r.findings, history: s.history,
     talks: s.talks,
     ...(r.setAside ? { reason: r.setAside } : {}) };
 };
 
+/** A round with nowhere to file would lose a held talk: refused before any
+ * call. `kept` holds its drafts and talks, `rows` (the job's folder) its
+ * held rows, `job` names the order. */
+function mustFile(o) {
+  const gone = ["kept", "rows", "job"].filter((k) => !o[k]);
+  if (gone.length) {
+    throw new Error(`the rule read files nowhere: no ${gone.join(", ")}: `
+      + "nothing is read or written");
+  }
+}
+
 /** Reads, mends and reads again every draft of a round. Returns a Map
  * id -> { draft, record }: record.status "clear", "blocked" (a finding
  * still open) or "set-aside" (the reader, with its reason). */
-export async function mendRound(o) {
-  const ctx = opened(o);
+export async function mendRound(given) {
+  mustFile(given);
+  const ctx = opened(given);
   // `d.talks`: what an earlier record of the draft holds, never dropped
-  const state = new Map(o.drafts.map(({ talks, ...d }) => [d.id, {
+  const state = new Map(given.drafts.map(({ talks, ...d }) => [d.id, {
     rounds: 0, history: [], talks: [...talks ?? []],
     draft: { ...d, notes: d.notes ?? [],
-      by: d.by ?? o.role ?? "copywriter" } }]));
-  const all = () => [...state.values()].map((s) => s.draft);
+      by: d.by ?? given.role ?? "copywriter" } }]));
+  // every turn and every new draft is filed as it is made
+  const o = { ...given, save: async () => {
+    for (const s of state.values()) file(given.kept, s);
+    await given.save?.();
+  } };
+  for (const s of state.values()) await opening(o, s);
+  const all = () => live(state).map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
   for (const s of toMend(state)) await raiseRead(o, s);
   // a talk left open on a draft that now reads clean: the reader ends it
-  for (const s of state.values()) {
+  for (const s of live(state)) {
     if (!openReads(s.talks) || s.last.setAside
       || open(s.last)) continue;
     await answerRead(o, s);
@@ -206,6 +231,7 @@ export async function mendRound(o) {
     await mendOnce(o, ctx, state, toMend(state));
   }
   await carryRuled(o, ctx, state);
+  for (const s of live(state)) await finishTalk(o, s);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }

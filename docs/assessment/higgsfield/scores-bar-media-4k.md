@@ -49,7 +49,7 @@ number with a reason for "as many as possible". No mark below 3.
 ### B5 generated in live: 20 of 21, mark 9.5
 
 - No look baked, no grain added, matched in finishing: 2. "add matched
-  grain after any enlarge" tells the colourist to add grain, which the
+  grain after any enlarge" tells the film editor to add grain, which the
   tell leaves to the finish only after a look is matched. Carrier:
   `playbooks/match-generated-to-live.md`.
 - 25 fps and declared re-time, key from the right, establishing shot,

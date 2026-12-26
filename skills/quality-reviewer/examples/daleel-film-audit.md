@@ -71,7 +71,7 @@ on screen.
 1. 00:33 to 00:36, price caption lacks "a visit". Set the approved
    string. Owner `film-editor` with `graphic-designer`.
 2. Export true peak -0.4 dBTP, limit -1. Lower the final limiter
-   ceiling and re-export. Owner `sound-designer`.
+   ceiling and re-export. Owner `film-editor`.
 3. End card holds the offer 0.8 s and at 13 px-equivalent height;
    hold 2.0 s and raise the type; check contrast. Owner `film-editor`.
 Stands: the opening, the three shots and their ranges, the voice.
@@ -86,6 +86,5 @@ Re-review scope: the export's loudness and the last four seconds.
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Findings 1 and 3; export v3 | 2027-06-22 |
-| `sound-designer` | Finding 2 | 2027-06-22 |
+| `film-editor` | Findings 1 to 3; export v3 | 2027-06-22 |
 | `creative-director` | Sign and score after a pass | 2027-06-24 |

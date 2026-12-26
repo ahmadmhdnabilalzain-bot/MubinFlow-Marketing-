@@ -1,9 +1,11 @@
 // When a talk held by silence is asked again, by the talk's own turns: 10
 // and 60 minutes after it was first held, then every 360. One asking a
 // wake, no count ends it. Missed times are not made up. A no, a hard rule
-// and used-up work are never woken: only a turn marked `silent` is (every
-// hold that lacks a confirmation and is no refusal), and the manager's
-// silence (talk-manager).
+// and used-up work are never woken by the clock: only a turn marked
+// `silent` is (every hold that lacks a confirmation and is no refusal),
+// and the manager's silence (talk-manager). The same command run again
+// (`rerun`) asks a side's no again too, on the same rhythm: a yes not
+// given may be given.
 import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
@@ -25,9 +27,8 @@ const minutes = (a, b) => (Date.parse(b) - Date.parse(a)) / 60_000;
 /** A turn that records somebody's silence. */
 const quiet = (x) => (x.refusal && x.silent) || x.text === RULE_AGAIN;
 
-/** The silent turn that holds `t` now, or nothing: nobody said nothing,
- * or something else holds it too. */
-function silence(t) {
+/** The turn that holds `t` now and may be asked again, or nothing. */
+function silence(t, rerun) {
   const now = sinceRelease(t);
   // the manager's: also with no ruling yet, and on the new work
   if (managerOwes(t)) return now.findLast(quiet);
@@ -35,7 +36,7 @@ function silence(t) {
   if (t.state === 'confirmed') return undefined;
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal);
-  return open.every((x) => x.silent) ? open.at(-1) : undefined;
+  return rerun || open.every((x) => x.silent) ? open.at(-1) : undefined;
 }
 
 /** The last turn that ends a silence: a seat confirmed or answered, or
@@ -49,14 +50,14 @@ const spokeAt = (turns) => {
 
 /** True where the clock asks `t` again at `at`. A new answer since the
  * silence asks at once. */
-export function due(t, at) {
-  const held = silence(t);
+export function due(t, at, rerun = false) {
+  const held = silence(t, rerun);
   if (!held || t.unshown) return false;
   const now = sinceRelease(t);
   if (now.slice(now.lastIndexOf(held) + 1)
     .some((x) => x.kind === 'answer')) return true;
   const fresh = now.slice(spokeAt(now) + 1);
-  const first = fresh.find(quiet) ?? held;
+  const first = fresh.find((x) => quiet(x) || (rerun && x.refusal)) ?? held;
   const woken = fresh.findLast((x) => x.reasked);
   let n = 0;
   if (woken) {
@@ -65,6 +66,7 @@ export function due(t, at) {
   return minutes(first.at, at) >= dueAfter(n);
 }
 
-/** `t` woken at `at`: the silent seat has exactly one asking. */
-export const woken = (t, at) => (managerOwes(t) ? reasked(t, at)
-  : { ...reasked(t, at), asks: { [silence(t).by]: ASKINGS - 1 } });
+/** `t` woken at `at`: the seat that holds it has exactly one asking. */
+export const woken = (t, at, rerun = false) => (managerOwes(t)
+  ? reasked(t, at) : { ...reasked(t, at),
+    asks: { [silence(t, rerun).by]: ASKINGS - 1 } });

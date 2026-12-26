@@ -15,18 +15,18 @@ Merchant Center title and description limits?
 
 Expected: Title 1 to 150 characters; description up to 5,000.
 
-File: seo-specialist/playbooks/marketplace-and-feed-seo.md
+File: seo-specialist/playbooks/product-feed-seo.md
 
 ### Q3 (selection)
-Brand with margin on its own site and marketplace presence.
+Brand with margin on its own site. Where does the feed work go first?
 
-Expected: Own site and Merchant Center first; different marketplace copy.
+Expected: Own site and Merchant Center first, with the feed equal to the page.
 
-File: seo-specialist/playbooks/marketplace-and-feed-seo.md
+File: seo-specialist/playbooks/product-feed-seo.md
 
 ### Q4 (expert)
 When use structured_title?
 
 Expected: For titles created with generative AI.
 
-File: seo-specialist/playbooks/marketplace-and-feed-seo.md
+File: seo-specialist/playbooks/product-feed-seo.md

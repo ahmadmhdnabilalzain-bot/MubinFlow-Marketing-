@@ -23,7 +23,7 @@ export async function finish(db: SqlRunner, step: string, slot: number,
   owner: string, at: string, result: string): Promise<void> {
   await db.query("update host_kv set value = $3, updated_at = $4 where "
     + "area = 'runner' and key = $1 and value = $2",
-  [`${step}/${slot}`, owner, `${owner} ${result}`.slice(0, 500), at]);
+  [`${step}/${slot}`, owner, `${owner} ${result}`, at]);
 }
 
 /** Forgets slots older than a day, so the table stays small. */

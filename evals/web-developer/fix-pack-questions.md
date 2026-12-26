@@ -36,7 +36,7 @@ File: art-ordering.md
 Level: senior. How does a page get sound, and what is the default?
 
 Expected: Web Audio synthesis in code by default (no file, no licence);
-  recorded or composed sound is asked of the sound designer through the
+  recorded or composed sound is asked of the film editor through the
   generation plan. The first screen stays silent, with an off switch.
 
 File: art-ordering.md

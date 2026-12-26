@@ -94,7 +94,7 @@ first two frames of the test pattern, which is synthetic and dips
 below 16).
 
 Depart when: the master is full-range by design (a ProRes 4444 from a
-compositor): record it and convert at the single delivery step.
+compositing tool): record it and convert at the single delivery step.
 Trap: converting range twice. Tag and convert exactly once, at the
 end.
 

@@ -38,7 +38,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 1. A static hero: the client's own photograph as the still, a slow push-in
    or a 90-degree orbit of 5 seconds, light constant [judgment].
 2. A plate and composite: the road, the dusk sky or the showroom generated
-   empty, the real car laid in with shadow and reflection (the compositor).
+   empty, the real car laid in with shadow and reflection (the film editor).
 3. A detail close-up: a wheel arch, a headlamp, a stitched seat, slow.
 
 ### Shots that fail
@@ -85,7 +85,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 - Fine jewellery, watch dials, embroidery and Arabic calligraphy
   embroidery: composite or photograph.
 - Hands adjusting a cuff or a hijab pin.
-- A real model's or influencer's face without consent (see [people and
+- A real model's or creator's face without consent (see [people and
   consent](../playbooks/people-and-consent.md)).
 - Garments that change cut or colour between frames; a pattern that does
   not repeat.

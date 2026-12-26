@@ -37,16 +37,12 @@ The selling price of a package is never cost times a number (4ml).
 It is the owner's fixed price (4hj, 4ho, 4hq) or outside talent at
 their price plus 20% (4hp); an item in neither has no price: the owner
 sets it. You quote that figure and do not set a margin of your own.
-The Costing Analyst's cost sheet (lines, totals, rate-card date,
+The Project Manager's cost sheet (lines, totals, rate-card date,
 assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
-Real-world work is not on the sheet. A shoot (not sold until talent
-signs up) is the shooter's price + 20% (LEDGER 4gc), never cost times a
-number; every other real-world
-service is its own line at the higher end of three dated UAE sources,
-with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
+Real-world work (a shoot or any other service in person) is not sold (4so).
 
 - Scheduling is inside the social content package, with no price of
   its own (4ul). Ads management is separate and quoted nowhere yet
@@ -54,13 +50,13 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   two content packages have a told price; all other prices are held
   until real cost is measured (4vf).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
-- Social media has two packages (4hi, 4wn): 16 pieces a period (4 posts,
-  4 carousels, 4 motion-graphics reels, 4 cinematic reels) and 30 pieces
-  (6 posts, 8 carousels and 16 videos, 8 motion and 8 cinematic unless
+- Social media has two packages (4hi, 4wn): 12 pieces a period (3 posts,
+  3 carousels, 3 motion-graphics reels, 3 cinematic reels) and 24 pieces
+  (6 posts, 6 carousels and 12 videos, 6 motion and 6 cinematic unless
   the client picks otherwise); no VAT charged. No price is set yet (5ca):
   ask the owner, and state no figure. The price is not worked out per
   client; the cost sheet shows the margin, and a discount or change is
-  the owner's. One piece is defined in the Costing Analyst's sheet.
+  the owner's. One piece is defined in the Project Manager's sheet.
 - A change of count, language, length or platform is a new sheet and
   a new price from the owner, never a negotiated one.
 - Search work and other services are priced apart, by the same rule.
@@ -145,8 +141,8 @@ serve (review-heavy packages, many rounds, Arabic checks).
    (on
    the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
-   rest from the Costing Analyst's sheet, or mark the missing line as
-   a gap for the Costing Analyst. A human reviewer rate is never used.
+   rest from the Project Manager's sheet, or mark the missing line as
+   a gap for the Project Manager. A human reviewer rate is never used.
 2. **Run it for every package** in the brief, not only the one
    called a problem: `scripts/agency-sums.mjs cost-to-serve
    --sheet S --checks K --reruns R --pieces N`. It prints price,
@@ -156,14 +152,14 @@ serve (review-heavy packages, many rounds, Arabic checks).
    or add a fee. Flag it, show the gap per period and per piece, record it, and
    propose only a change of scope or count (a new sheet).
 
-Worked case (fictional): a bakery chain's package of 30 pieces in three
+Worked case (fictional): a bakery chain's package of 24 pieces in three
 languages. Sheet API cost AED 2,100; the price is what the owner's table
-holds for the 30-piece package (none yet, 5ca). The automated
+holds for the 24-piece package (none yet, 5ca). The automated
 reader panels and OCR round trips on the Arabic pieces are not on the
 sheet: about AED 8,300 for the period at the volume the package triggers,
 plus re-runs of AED 1,900. Cost to serve is AED 12,300. If that exceeds
 the table's price, flag the gap, record it, and propose
-the 16-piece package in three languages on a new sheet. No fee for
+the 12-piece package in three languages on a new sheet. No fee for
 checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"

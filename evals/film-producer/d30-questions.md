@@ -43,12 +43,6 @@ As a stills sequence, a filmed take, or the moment before and after; a
 generated contact shot is not planned.
 `film-producer/playbooks/dialogue-and-action-coverage.md`
 
-### D8 (expert) A trailer needs 60 shots but the estimate carries 40 at two
-  attempts. What do you cut?
-Down to the 40 shots that carry the three acts; fewer, longer shots in
-act 1.
-`film-producer/playbooks/plan-a-cinema-trailer.md`
-
 ### D9 (selection) Five durations are requested. Answer?
 Refuse; offer 6, 15 and 30 seconds. A campaign that needs five lengths
 has five pieces.
@@ -63,13 +57,6 @@ fixed file if offered; then check the sibling files from the same mix.
   a paid clip. Which is cheapest to fix?
 The diagram, then the still, then the clip: change the shot at previs.
 `film-producer/playbooks/previs-and-storyboard.md`
-
-### D12 (expert) Is any UAE crew day rate or permit lead time held in the
-  pack, and what do you do on a live job?
-No: none could be read from a primary page (three attempts). Ask the
-licensed house or authority in writing, enter the dated answer, and never
-use a foreign rate.
-`film-producer/library/m10/uae-rates-and-drones-today.md`
 
 ### D13 (selection) A shot shows a real product label and a steam plate over
   it. Generate, film or composite?

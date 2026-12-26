@@ -1,0 +1,168 @@
+Paid ads review (scope services-ads), 2026-12-25
+Reviewed: claude/w-services-ads up to bcdb7743ed. Later commit 6b87cca4b3
+(client file upload) is not in this review.
+
+Changed by the review
+1 TikTok words over 100 are held in one language too.
+2 The connect page names comment and message rights per platform door.
+3 Reddit: in the product ids, client document forms, rate table, link
+  names, delivery profiles and the intake question.
+4 TikTok daily floor at the till is AED 184, the plan's own floor.
+5 Needs test parses again; journeys answer the platform questions and
+  order a package that is sold; generated agent files regenerated.
+
+Checks on the final code (vitest, then tsc with 0 errors in each)
+contract 3971; engine 3046; delivery-profiles 138; connect-zernio 116;
+connect-pinterest 55 (1 skipped); worker-service 1167 (2 skipped);
+package-plan 36; piece-post 32; social-chain 52; spec-cost 41;
+social-templates 183; marketing 3275; host-prod 886 (4 skipped);
+apps/web 17 ads, connect and wording files, 116.
+Not run to the end: the whole apps/web suite, the whole tools suite.
+Tool tests (138 related files, 1301): 6 fail, all six also fail on the
+reviewed head (captions 4, rules-4rf 1, five-packs 1). 2 build-agents
+failures seen before regeneration pass after it (54 of 54).
+Journeys ads-launch, social-campaigns, front-walk-machines: 13 passed,
+2 skipped. Recorded stand-ins only; no paid call, no real account.
+
+Live walk output (ads-launch, recorded platform doors)
+[en] sign-up: client demo-bakery-12a209 chose paid-social, order 
+demo-bakery-12a209-2026-12-20-31d
+[en] form: refused outside the UAE and a nil budget; kept 3 platforms, AED 
+18000 a month to the platforms, dubai,sharjah
+[en] brief-chat: 7 turns, ready true
+[en] paid: We have your order. Next we send you what we understood, for you 
+to confirm. Nothing is due from you now.
+[en] unit: 
+{"state":"done","result":{"started":"demo-bakery-12a209-2026-12-20-31d"}}
+[en] link: To start, link your own ad accounts with one tap each: 
+https://connect.example.test/meta, https://connect.example.test/tiktok, 
+https://connect.example.test/google. We never ask for a password.
+[en] preview: Your ads plan is ready to see. Budget: AED 18000 in all, from 
+2026-12-22: Meta up to AED 200 a day for 30 days (AED 6000); TikTok up to AED 
+200 a day for 30 days (AED 6000); Google up to AED 200 a day for 30 days (AED 
+6000). Your ads: Meta: “Fresh and made for you. Order today” | Meta: 
+“Guaranteed best bread in Dubai” | TikTok: “Fresh and made for you. 
+Order today” | Goog
+[en] preflight: Before any money is spent, automated readers looked at your 
+ads. Within each platform the ads are shown best first. An ad that makes a 
+claim we would not run, such as a promise of results, is shown last; we 
+suggest asking us to change it. This is advice, not a promise of results: the 
+readers are automated, and only your own figures will show what works. You 
+decide which ads to appr
+[en] revision: We are changing this ad as you asked (change 1 of 2).
+[en] money-asked: Your campaigns are built and paused. To start them, sign in 
+and approve AED 18000 in all, up to AED 200 a day at most per platform. It is 
+your own budget, paid to the platforms. Nothing is spent until you approve.
+[en] launched: Your campaigns have started within the AED 18000 you approved. 
+They pause by themselves at that amount.
+[en] figures: 72 hours: 1 new client message(s); day 8: 0 more; day 10: 1 
+more (WLA-03)
+[en] report: Your first month of ads is complete (2026-12-22 to 2027-01-20). 
+Spent AED 1,050 of the AED 18,000 you approved. This month beside the 30 days 
+before we started: Facebook and Instagram: 2,900 people reached (before 800; 
+up 263%), 118 clicks (before 30; up 292%), 7 results (before 3; up 130%). 
+TikTok: 2,900 people reached (before 800; up 263%), 118 clicks (before 30; up 
+292%), 7 results
+[en] period: report 2026-12-22 to 2027-01-20; the plan began 2026-12-22 for 
+30 days (WLA-04)
+[en] renewal: order demo-bakery-12a209-2027-02-04-28d; form carried over: yes 
+(WLA-05)
+[en] renewal-link: To start, link your own ad accounts with one tap each: 
+https://connect.example.test/meta, https://connect.example.test/tiktok, 
+https://connect.example.test/google. We never ask for a password.
+[ar] sign-up: client demo-bakery-236811 chose paid-social, order 
+demo-bakery-236811-2026-12-20-31d
+[ar] form: refused outside the UAE and a nil budget; kept 3 platforms, AED 
+18000 a month to the platforms, dubai,sharjah
+[ar] brief-chat: 7 turns, ready true
+[ar] paid: We have your order. Next we send you what we understood, for you 
+to confirm. Nothing is due from you now.
+[ar] unit: 
+{"state":"done","result":{"started":"demo-bakery-236811-2026-12-20-31d"}}
+[ar] link: للبدء، اربطوا حساباتكم الإعلانية 
+الخاصة بنقرة واحدة لكل حساب: 
+https://connect.example.test/meta، https://connect.example.test/tiktok، 
+https://connect.example.test/google. لا نطلب كلمة مرور 
+أبدًا.
+[ar] preview: خِطَّة إعلاناتكم جاهزة للمعاينة. 
+الميزانية 18000 درهم إجمالًا ابتداءً من 
+2026-12-22: ‏Meta: بحد أقصى 200 درهم في اليوم، وعدد 
+الأيام: 30 (الإجمالي 6000 درهم)؛ ‏TikTok: بحد 
+أقصى 200 درهم في اليوم، وعدد الأيام: 30 
+(الإجمالي 6000 درهم)؛ ‏Googl
+[ar] preflight: قبل صرف أي مبلغ، قرأت إعلاناتكم 
+قارئات آلية. تُعرض الإعلانات في كل منصة من 
+الأفضل إلى الأضعف. الإعلان الذي يتضمن 
+ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض 
+أخيرًا، ونقترح أن تطلبوا منا تغييره. هذه 
+نصيحة وليست وعد
+[ar] revision: نعدّل هذا الإعلان كما طلبتم 
+(التعديل 1 من 2).
+[ar] money-asked: حملاتكم جاهزة ومتوقفة. لبدئها 
+سجّلوا الدخول ووافقوا على 18000 درهم 
+إجمالًا، وبحد أقصى 200 درهم يوميًا لكل منصة. 
+هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن 
+يُصرف شيء قبل موافقتكم.
+[ar] launched: بدأت حملاتكم ضمن المبلغ الذي 
+وافقتم عليه، وقدره 18000 درهم. تتوقف 
+تلقائيًا عند هذا المبلغ.
+[ar] figures: 72 hours: 1 new client message(s); day 8: 0 more; day 10: 1 
+more (WLA-03)
+[ar] report: اكتمل شهركم الأول من الإعلانات 
+(2026-12-22 إلى 2027-01-20). صُرف مبلغ 1,050 درهم من 
+مبلغ 18,000 درهم الذي وافقتم عليه. هذا الشهر 
+مقابل 30 يومًا قبل أن نبدأ: Facebook and Instagram: 2,900 
+أشخاص وصلنا إليهم (قبل 800؛ ارتفاع 263%)، 118 
+نقرات (قبل 30؛ ارتفاع
+[ar] period: report 2026-12-22 to 2027-01-20; the plan began 2026-12-22 for 
+30 days (WLA-04)
+[ar] renewal: order demo-bakery-236811-2027-02-04-28d; form carried over: yes 
+(WLA-05)
+[ar] renewal-link: للبدء، اربطوا حساباتكم 
+الإعلانية الخاصة بنقرة واحدة لكل حساب: 
+https://connect.example.test/meta، https://connect.example.test/tiktok، 
+https://connect.example.test/google. لا نطلب كلمة مرور 
+أبدًا.
+
+Second round, same day: reviewed up to 19fb4fa428 (upload road, needs).
+Later writer commits, up to a8a5074c28, are not reviewed.
+Changed: a removed ad file no longer passes the till; a platform whose
+ad links to the website is not paid for without one (one rule for till
+and writer). Tests and journeys give a website and a file.
+
+Checks, no model reachable (ANTHROPIC_BASE_URL=http://127.0.0.1:9):
+contract 3980; marketing 3275; worker-service 1168 (2 skipped); engine
+3046; delivery-profiles 138; host-prod without six-orders 877 (4
+skipped); apps/web ads, connect and wording 148; tsc 0 errors in each.
+six-orders alone: 4 pass, organic-social fails (research step has no
+stand-in). Journeys (three files): 13 passed, 2 skipped. Related tool
+tests: 6 of 1301 fail, as before. Upload road run on the real web routes
+for TikTok, Snapchat, LinkedIn, Reddit and Meta: none, wrong, right,
+removed. Not proven: a real phone, and real platform acceptance.
+
+Third round: the writer's commits up to d80404ba70 (floors, "Google
+Search", YouTube). Changed: the YouTube writer is told its 90 character
+line and a line of each language is judged alone; a business name too
+long for YouTube or Snapchat is refused before payment; a YouTube order
+is not asked for the account's website; the preview and figures pages
+name YouTube and Google Search. Checks: contract 4001, host-prod ads
+tests 307, apps/web ads and wording 150, engine review 16,
+worker-service ads 413, journeys 13 passed 2 skipped, Arabic check 0
+findings (no spelling layer here), related tool tests 6 of 1301 fail as
+before. Not proven: a live YouTube create and its job answer.
+
+The writer's d1f52c9b30 (click cap, film link, film confirmed) merged:
+one type missing on the preview page added (tsc failed on it). Checks
+after: contract ads 58, worker-service ads 420, host-prod ads tests 311
+and the till test re-run (14), apps/web ads 124, journeys 13 passed 2
+skipped, tsc 0, Arabic check 0 findings.
+
+Fourth round: writer's head 309502da9d (click cap through the
+specialist's own pack, film link on the preview). Changed: the click cap
+is asked twice at most until the client answers or the build changes,
+and an answer is kept across a new plan of the same daily share.
+Checks on the merged head, no model reachable: worker-service ads 426,
+host-prod ads tests 315, apps/web ads 125, contract ads 58, tsc 0,
+journeys 13 passed 2 skipped. Related tool tests: four captions tests
+also fail on main 918e661a94 here (pysubs2 is not installed); two more
+pass on main: landed-org-6 (16) and rules-4rf judge. Not ads files.

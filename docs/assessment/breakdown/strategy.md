@@ -1,9 +1,9 @@
-# Strategy and insight: four agents
+# Strategy and insight
 
-The Marketing Strategist, the Marketing Analyst, the Trend and Culture Analyst
-and the Quality Reviewer. Together they hold 98 senior-bar points. Before the
-build 60 were matched; now 87 are. Four are still partly open and seven are a
-person's job by design.
+The Marketing Strategist, the Marketing Analyst, the Social Media Manager's
+trend work and the Quality Reviewer. Together they hold 98 senior-bar
+points. Before the build 60 were matched; now 87 are. Four are still partly
+open and seven are a person's job by design.
 
 Read the main summary first (README.md in this folder).
 
@@ -88,7 +88,7 @@ having no live data feed.
 `docs/assessment/bars/marketing-analyst.md`; coverage
 `docs/assessment/coverage/marketing-analyst.md`.
 
-## Trend and Culture Analyst
+## Trends
 
 **What it does for a client.** It tells the agency what is rising in the
 Emirates, which trends fit each client, and which dates are coming. It owns
@@ -123,9 +123,9 @@ the weekly trend watch and the daily scan.
 
 **Verdict: Ready for most work, named gaps.**
 
-**Where it lives.** Pack `skills/trend-analyst/`; bar
-`docs/assessment/bars/trend-analyst.md`; coverage
-`docs/assessment/coverage/trend-analyst.md`.
+**Where it lives.** Pack `skills/trends/`; bar
+`docs/assessment/bars/trends.md`; coverage
+`docs/assessment/coverage/trends.md`.
 
 ## Quality Reviewer
 

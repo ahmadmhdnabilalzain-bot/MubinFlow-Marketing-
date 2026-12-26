@@ -94,7 +94,7 @@ failure modes.
   built, and they apply to reports, not to history unless chosen
   [S4148].
 - Decision rule: create a custom channel group only to split what the
-  default merges (WhatsApp click-to-chat, influencer links, QR on
+  default merges (WhatsApp click-to-chat, partner links, QR on
   menus) and only after the UTM convention is in force ([UTM](
   utm-convention.md)). Trap: building a rule on `source` text that
   differs by case; `Instagram` and `instagram` are separate values.

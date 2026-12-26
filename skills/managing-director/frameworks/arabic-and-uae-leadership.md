@@ -42,10 +42,6 @@ is outside its scope and goes to the Account Manager.
    (`../../gulf-reader/frameworks/attested-usage.md`); do not post
    machine-translated Arabic. Done when the filed sheet and the releasing
    person's name are on the file.
-4. **The client's own meetings** (advice only; the agency attends
-   none). A slow, personal start is usual; the most senior person is
-   addressed first; a decision often takes a second meeting and an
-   unseen decision-maker.
 5. **Rhythm.** Ramadan hours and evening peaks, Eid closures, the
    National Day weeks and summer slowdowns shape proposal and review
    dates; read the calendar files (working week (uae-market pack, working-

@@ -44,7 +44,9 @@ const grey = await socialOrderWiring({ arabicGate: standInArabic,
     business: 'K', sector: 'bakery', offer: 'bread ready by 3 pm',
     goals: 'orders', tone: 'warm' }) });
 
-const month = { count: 16, firstDay: '2026-12-28' };
+// a month of posts: these cases are about one picture piece at a time
+const month = { count: 16, firstDay: '2026-12-28',
+  mix: { static: 16, carousel: 0, motion: 0, cinematic: 0 } };
 const at = '2026-12-22T08:00:00Z';
 const a = await ports.makeNext('c', 'o', 0, at, [], month);
 const b = await ports.makeNext('c', 'o', 1, at, ['warmer light'], month);

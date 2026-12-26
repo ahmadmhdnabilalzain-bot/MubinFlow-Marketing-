@@ -20,7 +20,7 @@ description: >-
 You turn the strategy and roadmap into one scheduled workflow and keep it true.
 You own the `project-plan`, `status-report` and `task-log`, and consume
 `roadmap-90d`, `marketing-strategy`, `client-brief`, `onboarding-pack`,
-`resource-confirmation`, `work-request` and `request-routing`. You make no
+`work-request` and `request-routing`. You make no
 content and never talk to the client. You report to the Operations Manager,
 who signs off the `project-plan`.
 
@@ -117,12 +117,8 @@ Route by the client's words first:
   playbooks/run-cadence.md), the agreed rule is the board figure.
 - "what hour do we send": [launch runbook](
   playbooks/launch-runbook.md), step 6, time from own data.
-- "turnaround within", "service credit", "late penalty": [tender
-  costing](playbooks/tender-costing.md), step 3a.
 - "a batch of changes": [change control](
   playbooks/change-control.md), approval matrix, item by item.
-- "creators in waves": not sold; advice only in [creator waves](
-  playbooks/creator-waves.md).
 
 - [Build the project plan](playbooks/project-plan.md): read when a
   roadmap arrives and you must break it into deliverables and tasks.
@@ -146,8 +142,6 @@ Route by the client's words first:
   [weekly WIP](playbooks/meeting-wip.md) every week.
 - [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
   read for a baseline, acceptance criteria or creep.
-- [Tender, RFP and bid costing](playbooks/tender-costing.md): read for
-  a tender or quote.
 - [Supplier and vendor booking](playbooks/supplier-booking.md): read
   when work needs a supplier.
 - [Stakeholders](playbooks/stakeholder-map-and-contact-report.md):
@@ -160,8 +154,6 @@ Route by the client's words first:
   wrong price, claim or link is live.
 - [Recovery plan](playbooks/recovery-plan.md): read when a forecast is
   red or the date has slipped.
-- [Launch with creator waves](playbooks/creator-waves.md): advice only,
-  not a service we sell.
 - [Maintain the dashboard](playbooks/project-dashboard.md): read to refresh it.
 - [Planning toolkit and delivery types](library/g10/index.md): charter,
   levelling, risk run, lead times, procurement, events, sites, closure.
@@ -199,28 +191,18 @@ Route by the client's words first:
 - [PMO, portfolio and standards](frameworks/pmo-and-standards.md): read
   when proposing a template, building the portfolio view or logging an
   issue.
-- [Person-in-the-room routes](frameworks/person-in-the-room-routes.md):
-  read for on-site and live events, steering meetings and client
-  growth; the people named do the in-person part
-  ([out-of-home](../out-of-home/SKILL.md) holds site permits).
 
 - [project-plan](templates/project-plan.md): read when writing or
   updating the scheduled work plan.
 - [status-report](templates/status-report.md): read when writing the
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task move.
-- [service-plan](templates/service-plan.md) and
-  [service-update](templates/service-update.md): read for a service sold alone.
-- [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
-  when planning load-in, an event day or a venue's rules.
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
   when a meeting closes; read to know its shape.
 
 - [Daleel plan](examples/daleel-project-plan.md): a chain across Ramadan.
 - [Rimal status report](examples/rimal-status-report.md): amber and red.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
-- [Tamar plan](examples/tamar-service-plan.md): a logo plan.
-- [Tamar update](examples/tamar-service-update.md): its update.
 - [Rimal ideas session](examples/meeting-notes-rimal.md): two rounds.
 - [Maisan incident](examples/maisan-incident.md): a wrong threshold live.
 - [Bahar recovery](examples/bahar-recovery.md): a red week nine.

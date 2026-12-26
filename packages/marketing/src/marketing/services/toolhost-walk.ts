@@ -16,7 +16,6 @@ import { marketingOk } from "../ports";
 import {
   marketingFilePicture, marketingPermission, NO_YES,
 } from "./toolhost-material";
-import { marketingToldCut } from "./told-cut";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -94,21 +93,26 @@ async function trail(env: MarketingToolEnv, v: WalkView,
   Promise<MarketingToolAnswer | null> {
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  if (v.url.length > MARKETING_URL_CHARS) return tooLong(v.url.length);
   const made = await env.ports.store.create(env.run.client, "web-walk-step",
     { client: env.run.client, task: env.run.task.id,
       id: `${now.instant}-${String(sequence++).padStart(8, "0")}-${
         randomUUID().slice(0, 4)}`, at: now.instant,
-      move: i.do, what: line(what, 200), why: i.why, status: v.status,
-      note: v.why === null ? null : line(v.why, 300),
-      url: marketingToldCut(v.url, MARKETING_URL_CHARS), ref });
+      move: i.do, what: line(what), why: i.why, status: v.status,
+      note: v.why === null ? null : line(v.why),
+      url: v.url, ref });
   return made.ok ? null
     : marketingToolNo("store-failed", "the walk's trail was not kept");
 }
 
+const tooLong = (n: number) => marketingToolNo("bad-input", `the walk's `
+  + `address is ${n} characters, above the ${MARKETING_URL_CHARS} a kept `
+  + "address may hold; nothing is cut");
+
 /** A page's words as one safe line: control and direction marks out. */
-const line = (s: string, n: number) => marketingToldCut(s
+const line = (s: string) => s
   .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, " ")
-  .trim(), n);
+  .trim();
 
 const refused = (why: string) =>
   marketingOk({ output: { asData: true, status: "refused", why } });

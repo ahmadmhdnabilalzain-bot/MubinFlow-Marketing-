@@ -4,7 +4,7 @@
 // shown to the client before the reviewer and Approve.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  MARKETING_CHAT_ASKED,
   marketingPositioningFaults,
 } from "@payroll/contract";
 import {
@@ -124,12 +124,10 @@ describe("the positioning", () => {
     });
 });
 
-describe("a signed intake from before the questions", () => {
-  it("is not missing them, while a new chat is", () => {
-    const need = MARKETING_INTAKE_FIELDS["organic-social"].required;
+describe("who buys and why the client is stronger", () => {
+  it("is missing from a new chat until asked", () => {
     const state = { service: "organic-social", floor: {} } as never;
     for (const f of MARKETING_CHAT_ASKED) {
-      expect(need).not.toContain(f);
       expect(marketingChatMissing(state)).toContain(f);
     }
   });

@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6d52dea430",
+   "hash":"h6bb317f84c",
    "tags":[
    "aspects","references","rubric","judge","piece","same","every","first"
   ],"sections":[
    [12,1,"Judge standards (generated)"],
    [19,2,"Files"],
-   [37,2,"First of all"]
+   [36,2,"First of all"]
   ]},
   {"file":
    "guidelines.md",
-   "hash":"8ad3a697c6",
+   "hash":"h8ad3a697c6",
    "tags":[
    "first","page","show","button","screen","phone","every","products"
   ],"sections":[
@@ -43,7 +43,7 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"7210fd207f",
+   "hash":"h7210fd207f",
    "tags":[
    "page","pictures","filed","home","https","colour","copy","imagery"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"5495e5778d",
+   "hash":"h5495e5778d",
    "tags":[
    "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
@@ -77,18 +77,8 @@
    [77,2,"Reference sites"]
   ]},
   {"file":
-   "standards-card-page.md",
-   "hash":"47bde080dd",
-   "tags":[
-   "every","button","first","phone","picture","action","show","text"
-  ],"sections":[
-   [1,1,"Standards for a card-page"],
-   [109,2,"The creative director's rubric"],
-   [141,2,"Reference sites"]
-  ]},
-  {"file":
    "standards-concept.md",
-   "hash":"a541e0d49f",
+   "hash":"ha541e0d49f",
    "tags":[
    "every","button","first","phone","picture","show","text","page"
   ],"sections":[
@@ -97,7 +87,7 @@
   ]},
   {"file":
    "standards-deck.md",
-   "hash":"1ce89e644d",
+   "hash":"h1ce89e644d",
    "tags":[
    "picture","business","text","copy","reference","scores","against",
    "deck"
@@ -107,7 +97,7 @@
   ]},
   {"file":
    "standards-email.md",
-   "hash":"70dcb9b50b",
+   "hash":"h70dcb9b50b",
    "tags":[
    "picture","business","text","copy","reference","scores","sites",
    "against"
@@ -117,7 +107,7 @@
   ]},
   {"file":
    "standards-guide.md",
-   "hash":"bc0e848f3f",
+   "hash":"hbc0e848f3f",
    "tags":[
    "picture","business","text","copy","reference","scores","against",
    "ground"
@@ -127,7 +117,7 @@
   ]},
   {"file":
    "standards-kit.md",
-   "hash":"95e9aaecc9",
+   "hash":"h95e9aaecc9",
    "tags":[
    "picture","text","business","reference","scores","against","copy",
    "ground"
@@ -137,7 +127,7 @@
   ]},
   {"file":
    "standards-logo.md",
-   "hash":"2a8434b51c",
+   "hash":"h2a8434b51c",
    "tags":[
    "picture","text","business","reference","scores","against","ground",
    "logo"
@@ -147,7 +137,7 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"f64b2ebd09",
+   "hash":"hf64b2ebd09",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[
@@ -157,7 +147,7 @@
   ]},
   {"file":
    "standards-post.md",
-   "hash":"880c11f597",
+   "hash":"h880c11f597",
    "tags":[
    "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
@@ -167,7 +157,7 @@
   ]},
   {"file":
    "standards-report.md",
-   "hash":"fb61a65fce",
+   "hash":"hfb61a65fce",
    "tags":[
    "picture","business","text","copy","reference","scores","against",
    "ground"
@@ -177,7 +167,7 @@
   ]},
   {"file":
    "standards-story.md",
-   "hash":"020e734375",
+   "hash":"h020e734375",
    "tags":[
    "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
@@ -187,7 +177,7 @@
   ]},
   {"file":
    "standards-ui-component.md",
-   "hash":"b7b83ffd25",
+   "hash":"hb7b83ffd25",
    "tags":[
    "picture","text","business","reference","scores","against","ground",
    "piece"

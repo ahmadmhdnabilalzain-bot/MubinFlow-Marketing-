@@ -6,7 +6,7 @@ import { z } from "zod";
 import {
   MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
 } from "./marketing-tools-check";
-import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { MARKETING_RUNAWAY_CHARS, Timestamp }
   from "./primitives";
 import { MARKETING_URL_CHARS } from "./marketing-bounds";
@@ -14,7 +14,7 @@ import { MARKETING_URL_CHARS } from "./marketing-bounds";
 /** The roles that may call `web_capture`. `web_read` is open to all. */
 export const MARKETING_WEB_CAPTURE_CALLERS = ["web-developer",
   "creative-director", "graphic-designer", "marketing-strategist",
-  "seo-specialist", "cro-specialist", "quality-reviewer",
+  "seo-specialist", "quality-reviewer",
   // the interview looks at the client's own site and links
   "client-onboarding"] as const;
 
@@ -48,6 +48,9 @@ export const MarketingWebReadInput = z.strictObject({
   search: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   /** The most addresses (map) or pages (crawl, never above ten). */
   limit: z.number().int().min(1).max(50).optional(),
+  /** A long page is read in parts: the number of the one wanted. */
+  // bound: id: which part of a long answer
+  part: z.number().int().min(1).max(10_000).optional(),
 });
 export type MarketingWebReadInput = z.infer<typeof MarketingWebReadInput>;
 
@@ -86,11 +89,21 @@ export const MarketingWebUse = z.strictObject({
   // bound: id
   task: z.string().min(1).max(120),
   n: z.number().int().min(1),
-  tool: z.enum(["web_read", "web_capture"]),
+  /** `public_figures`: a wired source asked for a profile (5dq). */
+  tool: z.enum(["web_read", "web_capture", "public_figures",
+    "places", "search"]),
   // bound: url: the longest address the tool opens
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,
   ms: z.number().int().min(0).optional(),
+  /** `public_figures` only: what the call could have cost, in
+   * millionths of a dollar. */
+  micros: z.number().int().min(0).optional(),
+  /** Why the address was not read; final for the chat (5dq). */
+  refused: marketingData(400, 0).optional(),
+  /** `public_figures` only: what the source answered, used again
+   * instead of paying twice. */
+  answer: marketingData(200_000, 0).optional(),
   /** `web_capture` only: this call was a glance (one look). */
   glance: z.literal(true).optional(),
   /** `web_read` only: the social profile addresses the page linked.

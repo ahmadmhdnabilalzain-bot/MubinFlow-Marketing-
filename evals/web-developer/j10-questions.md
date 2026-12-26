@@ -205,7 +205,7 @@ File: csp-and-hardening.md
 
 
 ### Q22 (selection)
-Level: senior. A one-page brochure on a builder that cannot set
+Level: senior. A one-page site on a builder that cannot set
   headers. Which hardening route?
 
 Expected: No CSP; state it in the handover; keep few scripts, add SRI
@@ -225,10 +225,10 @@ File: edge-caching.md
 
 
 ### Q24 (selection)
-Level: senior. A hospital contract names JAWS. A brochure site has
+Level: senior. A hospital contract names JAWS. An information site has
   none. Which reader testing for each?
 
-Expected: Contract: add JAWS (paid, needs the owner). Brochure: NVDA
+Expected: Contract: add JAWS (paid, needs the owner). Information site: NVDA
   and VoiceOver; JAWS is not justified.
 
 File: screen-reader-tests.md

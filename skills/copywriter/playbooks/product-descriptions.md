@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A product catalogue, new range or a `landing-page-spec` for a
+A product catalogue, new range or a page for a
 collection needs descriptions. Inputs: product data feed or sheet,
 `creative-brief`, `keyword-map` for category and product terms,
 `seo-change-set` (on-page changes asked for),

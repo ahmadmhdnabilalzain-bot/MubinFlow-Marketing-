@@ -5,7 +5,7 @@ import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import {
-  MarketingClientId, MarketingAdPlatformId, MarketingFileRef,
+  MarketingClientId, MarketingAdPlatformId,
   MarketingPlatformId,
 } from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
@@ -18,20 +18,17 @@ const Targeting = z.strictObject({
   interests: z.array(text(1, 120)),
 });
 
-/** A group of people to reach. A customer list is a file reference,
- * never entries held here. */
+/** A group of people to reach. Never from a customer list: we build
+ * no audience from one. */
 export const MarketingAudienceSpec = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   platform: MarketingPlatformId,
   name: text(1, 120),
-  source: z.enum(["targeting", "customer-list", "lookalike", "retarget"]),
+  source: z.enum(["targeting", "lookalike", "retarget"]),
   targeting: Targeting,
-  listFile: MarketingFileRef.optional(),
   settings: z.record(z.string(), z.json()),
-}).refine((a) => (a.source === "customer-list") === (a.listFile !== undefined),
-{ message: "a customer list is a file reference, and only that",
-  path: ["listFile"] }).refine((a) => a.targeting.ageMin === undefined
+}).refine((a) => a.targeting.ageMin === undefined
   || a.targeting.ageMax === undefined
   || a.targeting.ageMin <= a.targeting.ageMax,
 { message: "the youngest age is not above the oldest", path:
@@ -42,7 +39,7 @@ export type MarketingAudienceSpec = z.infer<typeof MarketingAudienceSpec>;
 export const MarketingCampaignCommon = z.strictObject({
   objective: z.enum([
     "awareness", "traffic", "engagement", "leads", "sales", "messages",
-    "app-installs", "video-views",
+    "video-views",
   ]),
   budget: z.strictObject({
     amount: Money,

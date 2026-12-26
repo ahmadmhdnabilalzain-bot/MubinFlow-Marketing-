@@ -113,7 +113,7 @@ export async function chooseFirstDay(client: string, order: string,
     await capacityCheck(r, `${client}/${order}`)) : undefined;
 }
 
-/** Keeps the client's split of the 16 videos, or the words refusing. */
+/** Keeps the client's split of the 12 videos, or the words refusing. */
 export async function chooseSplit(client: string, order: string,
   motion: number, cinematic: number) {
   const r = serviceRecords();

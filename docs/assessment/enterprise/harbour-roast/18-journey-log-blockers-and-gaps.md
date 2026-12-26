@@ -12,7 +12,7 @@ fictional client. Nothing here claims compliance or certification.
    in form. Blocked by: the client's own figures (a person confirms).
 2. recommendation (choose a tier or none): done in 02. App: three
    content packages plus services priced apart; price rule applies.
-   Partly. Blocked by: Costing Analyst (agent 28 not built); no
+   Partly. Blocked by: Project Manager (not built); no
    enterprise tier; no hourly rate card for a global buyer.
 3. setup (access, onboarding pack, Arabic brand sheet): 03, 04, 05.
    App: access by each platform's own sharing screen; no password.
@@ -66,7 +66,7 @@ fictional client. Nothing here claims compliance or certification.
 
 ## Blockers met (a "Blocked by" line each)
 
-- Costing Analyst (agent 28) not built: costing done by hand.
+- Costing not built: costing done by hand.
 - Claude token rate and credit prices not read at source today.
 - No enterprise tier; three packages only. No hourly rate card.
 - Click-through terms only; no master agreement, data addendum,
@@ -104,7 +104,7 @@ fictional client. Nothing here claims compliance or certification.
    unrealistic in the brief (the rehearsal did it by hand).
 7. Brand colour contrast: the designer's checks do not list a contrast
    test for the client's brand book accent. The rehearsal added it.
-8. Cost lines: the cost sheet shape for the Costing Analyst should show
+8. Cost lines: the cost sheet shape for the Project Manager should show
    internal and client views (4bh); this rehearsal had to separate them.
 9. Multi-market: only the UAE was rehearsed. Qatar, Kuwait and Bahrain
    have packs (gcc-markets) and a franchise partner for four markets;

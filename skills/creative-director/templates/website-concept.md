@@ -22,7 +22,7 @@ how it will be found where a fact is missing, or "Not applicable:" and why.
   superseded
 - Built from: `client-brief` v<n>, `assessment-website` v<n> (the
   strategy and brand sheet too, when they exist)
-- Sign-off: `creative-director`, YYYY-MM-DD
+- Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: Not applicable: the client picks pictures (4ld)
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
@@ -149,5 +149,4 @@ Job: agency-only (our own site) or client.
 | `graphic-designer` | make the graphics | YYYY-MM-DD |
 | `generation-specialist` | review the five concept prompts | YYYY-MM-DD |
 | `web-developer` | plan the build to the page map | YYYY-MM-DD |
-| `cro-specialist` | read the page map | YYYY-MM-DD |
 ```

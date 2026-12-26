@@ -91,7 +91,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   chance. The held-out weeks clause has no code and no test, and the assumptions
   are listed only as workings; no real history is read in.
 
-### PL03. Budget pacing and guaranteed buys
+### PL03. Budget pacing
 
 - Mastery: spends the budget to plan across the month, catches under- and
   over-delivery early.
@@ -101,13 +101,12 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   and Meta published budget pacing behaviour, as method.
 - Pass line: the gap against the even plan is printed for each day of the
   fixture, and the shortfall and the overspend show on the days planted.
-- Taught in: skills/performance-lead/frameworks/allocation-and-pacing.md,
-  guaranteed-buy-pacing.md; playbooks/scale-decision.md
+- Taught in: skills/performance-lead/frameworks/allocation-and-pacing.md;
+  playbooks/scale-decision.md
 - State: built
 - Backed by: packages/engine/src/marketing/admath-pacing.ts,
   packages/engine/tests/marketing/admath-pacing.test.ts,
-  skills/performance-lead/frameworks/allocation-and-pacing.md,
-  skills/performance-lead/frameworks/guaranteed-buy-pacing.md
+  skills/performance-lead/frameworks/allocation-and-pacing.md
 - Gap: Ten pacing tests read and pass (ahead, behind, overspend, missing day,
   leap day). Platform spend is read through connectors tested on fakes only.
 
@@ -319,8 +318,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - State: partly built
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
-  packages/engine/src/marketing/billing-rules.ts,
-  skills/uae-media-buying/rates-and-budgets.md
+  packages/engine/src/marketing/billing-rules.ts
 - Gap: Margin on piece cost entries is tested; the engine has no tax rule for
   media spend, no media-fee line and no platform invoice reconciliation.
 
@@ -340,7 +338,7 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   packages/connect-tiktok/src/ads-read.ts,
   packages/connect-linkedin/src/ads-read.ts,
   packages/connect-snapchat/src/ads-read.ts
-- Gap: All tested on fakes; no live account has been read. No Pinterest, X or
+- Gap: All tested on fakes; no live account has been read. No X or
   YouTube ad read; no common spend shape across the five.
 
 ### PL15. Signing off specialist work

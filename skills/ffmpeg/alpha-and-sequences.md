@@ -156,4 +156,4 @@ or trim the PNG sequence and encode once.
 - A social post: bake onto the brand colour in H.264; platforms
   take no alpha file.
 - Near alternative: EXR sequences keep float colour and alpha for
-  a compositor; too large to deliver, right for a hand-off.
+  a compositing tool; too large to deliver, right for a hand-off.

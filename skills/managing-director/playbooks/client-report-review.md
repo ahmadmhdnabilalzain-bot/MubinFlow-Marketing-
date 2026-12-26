@@ -6,8 +6,8 @@ revenue or above 15% of revenue (the rule for high-value accounts);
 for other accounts, one report in four. The Account Manager then signs
 it off; it is released when shown to the client (hand-offs.md).
 
-Inputs: `client-report` (from the Marketing Analyst), `account-plan`,
-`agency-scorecard` line for the
+Inputs: `client-report` (from the Marketing Analyst), monthly figures line for
+the
 account, the contract's success measure.
 
 ## Steps

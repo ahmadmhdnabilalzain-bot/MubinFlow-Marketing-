@@ -15,7 +15,6 @@ import { campaignDays, fmt, minor, sumDays } from "./spend-watch-math";
 import { checkDaily, checkLifetime, checkNoResults, checkPace, checkRise }
   from "./spend-watch-checks";
 
-
 const WORDS: Record<SpendAlarmKind, string> = {
   "spend-pace": "Spend is off the planned pace",
   "spend-daily-cap": "A day's spend went above the daily cap",
@@ -59,7 +58,7 @@ export function spendAlarms(client: string, findings: readonly SpendFinding[],
     out.push({
       client, kind: f.kind, subject, raisedAt,
       answerBy: marketingAnswerBy(raisedAt),
-      figures: `${f.campaignName}: ${f.figures}`.slice(0, 400),
+      figures: `${f.campaignName}: ${f.figures}`,
       clientWords: `${WORDS[f.kind]} (${f.campaignName}). Your account `
         + "manager is looking at it and will say what changes.",
       owner: "performance-lead",

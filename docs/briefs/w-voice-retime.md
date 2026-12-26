@@ -35,10 +35,10 @@ installer). Done when:
    timing for the same script re-time one composition; scenes,
    captions and sound events land on their lines within one frame;
    each refusal fires.
-5. Rules: a new file in `skills/sound-designer/frameworks/` on
+5. Rules: a new file in `skills/sound-design/frameworks/` on
    voice-led timing (when to re-time, the hold limits, what to check
    after) and one routing line in `skills/video-production/SKILL.md`
-   and `skills/sound-designer/SKILL.md`. One new eval file under
+   and `skills/sound-design/SKILL.md`. One new eval file under
    `evals/`.
 
 ## Scope
@@ -51,7 +51,7 @@ other file.
 ## Checks to run
 
 `pnpm --filter` the media-studio package `test` and `typecheck`,
-`node tools/validate-pack.mjs skills/sound-designer`,
+`node tools/validate-pack.mjs skills/sound-design`,
 `node tools/validate-pack.mjs skills/video-production`,
 `node tools/check-lines.mjs`, `npm run check`.
 

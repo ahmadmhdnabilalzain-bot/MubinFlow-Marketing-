@@ -94,9 +94,6 @@ the document count:
 - Google responsive search ad: headline 30, description 90, path 15
   characters [S17500].
 - Instagram feed: primary text 125, headline 40 [S17518].
-- Google Play: name 30, short description 80, full 4,000 [S17519].
-- App Store Connect: promotional text 170 characters; keywords 100
-  bytes, which Arabic letters use faster than Latin [S9700].
 - Meta text generation reads English, Portuguese and Spanish only, so
   an Arabic variant is never machine-made [S17501].
 

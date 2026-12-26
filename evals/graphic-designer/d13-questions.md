@@ -89,25 +89,6 @@ Expected: Re-convert with the uncoated profile and ask for a proof on the job
 
 File: library/d13/print-inks-and-pdfx.md
 
-### Q11
-Level: senior. Selection: roadside bulletin or shelter poster, and which
-letter-height basis?
-
-Expected: Bulletin: distance and speed, seven words, the media owner's table
-  over the 2.78 mm per metre floor. Shelter: size from 2 to 3 m and allow more
-  words.
-
-File: frameworks/large-format-and-objects.md
-
-### Q12
-Level: expert. The 1 inch per 30 feet rule has what weakness, and what
-replaces it?
-
-Expected: It comes from one university guide and the outdoor source gives no
-  table. Treat it as a floor; the media owner's own table replaces it.
-
-File: frameworks/large-format-and-objects.md
-
 ### Q13
 Level: senior. Selection: the printer is silent on flavour. What do you send
   and say?
@@ -197,4 +178,3 @@ Level: basic. Who moves files to signed-off?
 Expected: Only the Creative Director.
 
 File: playbooks/export-handoff.md
-

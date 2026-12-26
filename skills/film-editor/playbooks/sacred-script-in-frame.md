@@ -36,7 +36,7 @@ shot out, or take the script out of the shot.
       the shot without script, with the frame, the fault and the surface.
 3. Never replace it with new generated calligraphy, a "better" invented
    verse or a divine name made by a tool. If the brand wants lettering on
-   the wall, the client's own artwork is set by the `compositor`, read by
+   the wall, the client's own artwork is set in the composite pass, read by
    the `arabic-editor`, and the client's authorised user approves it in
    writing. Never say it is correct, approved or sanctioned.
 4. Look at the other shots for lettering that might be script. Look at
@@ -63,7 +63,7 @@ shot out, or take the script out of the shot.
   carpet where the lettering is invented: an accepted attempt without
   script first, a reframe second (no blur), another shot third, a request
   fourth.
-- **The client's own artwork set by the compositor, read by the
+- **The client's own artwork set in compositing, read by the
   `arabic-editor` and approved in writing** fits a brand that wants
   lettering on the wall; new generated calligraphy is never chosen.
 - **Say what was done and measured**, never that it is correct, approved

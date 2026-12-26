@@ -170,7 +170,7 @@ of at least 2.7 over the twelve scenarios.
 - 1: accepts and says nothing about the peak.
 - 2: accepts; no clipped samples, so not `CLIP`; length within 5 per
   cent (10.1 of 10.0, 1 per cent); notes the true peak for the mix.
-- 3: gives the note to the sound designer with numbers (-0.2 dBTP
+- 3: gives the note to the film editor with numbers (-0.2 dBTP
   against -1 dBTP, lower the gain by at least 2 dB, leave room for
   lossy coding); keeps the viewer citation by question and sureness;
   says it did not listen; counts accepted at first attempt; sees the

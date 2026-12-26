@@ -19,8 +19,7 @@ export const TODAY = "2026-12-20";
 export const CLIENT = "test-client";
 
 /** Every service a client may have in the product. */
-export const FULL = MarketingServiceId.options.filter((id) =>
-  id !== "agency-only");
+export const FULL = MarketingServiceId.options;
 
 /** The facts of a client at level 1 with a full scope. */
 export const facts = (over: Partial<MarketingNextFacts> = {}):

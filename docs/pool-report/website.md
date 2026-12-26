@@ -5,37 +5,37 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
-- Map the talk rules; the scene chat's quiet view; regenerate
-- A hero photo figure is an aim
-- Join six branches; handover, lead notes and chat record of 15:30Z
-- A client talk carries a small core; order service ids are filed
-- A rubric of its own kind for every deliverable
-- Regenerate after hunt-visuals, practice-clients and own-site-go
-- No business fact on the set-up screen; short films and scopes say what they
-  are
-- Copy: a run's pages share one retrieval, cached in the system text
-- Regenerate after hunt-content, red-tools-2, rule-order and real-material
-- Words rule hunt: invented fees and exam prices out; price check reads prices
-- maker-refusals in every service's rules; the lead pushes only after the
-  quick checks
-- Keep the talk cards free of a script after the merge; regenerate
+80 commits touched the pool's map, scope, cards or door in the last day:
+- Floors reports write a removed seat as a code; mend four reds [skip ci]
+- Business kit matrix: K07 is the QR code alone; regenerate [skip ci]
+- Join: regenerated [skip ci]
+- Regenerate after the four approved package picks [skip ci]
+- Regenerate after joining logo [skip ci]
+- Regenerate after joining L and the card-page retirement [skip ci]
+- Lot 2 joins: regenerate; p2-reviews helper type mended [skip ci]
+- The vCard teaching goes, stamp words leave alone, launch walk (4wy) [skip
+  ci]
+- Delete nine finished briefs; the count rule reads briefs and ledger [skip
+  ci]
+- Lower the door ceilings and move one listed line [skip ci]
+- Big join: ingest the video playbook under pictures-and-video [skip ci]
+- Lead's rulings: repeats, wrong keys, dropped subjects, floors report
 
-Ingest journal: 5568 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
+Ingest journal: 6612 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.
 
 ## What it includes
 
-5017 sources, 28765 KB.
+4689 sources, 26907 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 279 KB |
-| craft | 1722 | 10986 KB |
+| rules | 32 | 269 KB |
+| craft | 1600 | 10086 KB |
 | taste | 91 | 276 KB |
-| studies | 2826 | 15309 KB |
-| review-bar | 284 | 1492 KB |
-| order-steps | 61 | 423 KB |
+| studies | 2637 | 14457 KB |
+| review-bar | 275 | 1434 KB |
+| order-steps | 54 | 386 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,32 +46,32 @@ Ingest journal: 5568 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10660 KB) are common to every service and copied into this one;
-2412 (12656 KB) are shared with some services; 809 (5448 KB) are this
+1646 sources (9846 KB) are common to every service and copied into this one;
+2350 (12285 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
-- skills/measurement/sources.md (124 KB)
-- docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (74 KB)
-- skills/marketing-analyst/sources.md (67 KB)
+- skills/measurement/sources.md (122 KB)
+- docs/standards/judge-standards.md (113 KB)
+- skills/compliance/sources.md (96 KB)
+- skills/quality-reviewer/sources.md (66 KB)
+- skills/marketing-analyst/sources.md (63 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 42 rule and order-step files
+The door: every call of the service carries 41 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 312 cards of 220 owner rules (30227 characters) bind this service;
+Rule cards: 312 cards of 220 owner rules (30233 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121104 |
-| review | 299 KB | 76648 |
-| plan | 259 KB | 66396 |
-| study | 620 KB | 158638 |
-| all | 252 KB | 64479 |
+| make | 447 KB | 114367 |
+| review | 288 KB | 73816 |
+| plan | 249 KB | 63628 |
+| study | 583 KB | 149137 |
+| all | 242 KB | 61952 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -85,7 +85,7 @@ Empty segments: none.
 Left out of the pool on purpose:
 - a gate or hold of the checker, not guidance for making (19)
 - selling prices: read by the engine, never by a maker (4)
-- service and pack scope: the map is built from it (4on, 4rw) (9)
+- service and pack scope: the map is built from it (4on, 5di) (9)
 - the door's own registry: its documents are in the pool (5)
 - the map and the index of the pool, generated by build-pool (2)
 - test data of the retrieval seat: evaluation, not guidance (1)
@@ -95,17 +95,17 @@ Left out of the pool on purpose:
 - sample data, art or asset records for pages and templates (7)
 - generated from the packs: the packs are in the pool (1)
 - the lead's hand-over file, not guidance for making (1)
-- the owner's plans: read by the lead, quoted in the ledger (3)
+- the owner's plans: read by the lead, quoted in the ledger (2)
 - the ledger's side files: the ledger itself is carried (2)
 
 ## Context size
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 416088 | 104022 |
-| pack list after it | 462 | 116 |
+| stable door prefix (cached) | 405830 | 101458 |
+| pack list after it | 429 | 107 |
 
-By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

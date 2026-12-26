@@ -19,7 +19,7 @@ the provider's own, charged to the client's own account.
 - **Agent can** / **Client only**: who does which step.
 - **Modes**: test and live.
 - **Provider fees**: the provider's own price, from its page.
-- **Our cost**: the cost lines the costing analyst prices (4ch), then
+- **Our cost**: the cost lines the project manager prices (4ch), then
   times five. Our cost is agent tokens, relay calls and hosting; it
   never includes the provider's fee. Size is S, M or L work.
   [judgment]

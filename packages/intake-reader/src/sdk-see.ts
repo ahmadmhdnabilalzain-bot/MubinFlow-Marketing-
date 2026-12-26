@@ -17,6 +17,8 @@ import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 import { heldStart }
   from "../../../tools/lib/no-live-model.mjs";
 
@@ -49,7 +51,7 @@ function mainModel(use: unknown, fallback: string): string {
 }
 
 /** The model that sees, over the signed-in client. */
-export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
+export function sdkSee(model: string = SONNET, exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return (r) => gatedCommand({ provider: "anthropic", model,

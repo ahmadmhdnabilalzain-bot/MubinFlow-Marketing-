@@ -4,9 +4,8 @@
 - Version: v2, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `brand-guidelines` v1, `creative-brief` v1,
-  `creative-direction` v1,
-  `paid-media-plan` v1, `keyword-map` v2, `landing-page-spec` v1
+- Built from: `brand-guidelines` v1, `creative-brief` v1, `creative-direction`
+  v1, `paid-media-plan` v1, `keyword-map` v2
 - Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review

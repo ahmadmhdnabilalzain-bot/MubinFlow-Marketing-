@@ -1,6 +1,7 @@
 // The seats of an intake brief's talk that went up (channel
 // `intake-review`): the managing director rules; then the account
 // manager and the onboarding agent each say they have the ruling.
+import { marketingRuling } from "@payroll/contract/ruling";
 import { z } from "zod";
 import type { MarketingIntakeRuler } from "@payroll/marketing/marketing";
 import { marketingRunnerOne, type IntakeAgentsConfig,
@@ -36,9 +37,10 @@ export function runnerIntakeRuler(cfg: IntakeAgentsConfig,
     return r.value;
   };
   return {
-    rule: (t) => ask("managing-director", "Two agents did not agree "
+    rule: marketingRuling((t) => ask("managing-director",
+      "Two agents did not agree "
       + "whether a client's draft brief is enough. You rule; your ruling "
-      + "is final.", RULING, Ruling, talk(t)),
+      + "is final.", RULING, Ruling, talk(t))),
     have: (who, t) => ask(who, "A manager has ruled a talk of yours. The "
       + "ruling is final. Say whether you confirm it, in your own words.",
     HAVE, Have, talk(t)),

@@ -13,14 +13,14 @@ Sources as in part 1; read 2026-12-14.
 - level: expert
 - kind: selection
 
-### Q76. Talking explainer pacing?
-- answer: Chapters with cut-aways by information density.
-- file: skills/video-editing/long-form.md
+### Q76. A 45 s talking reel: visual change how often?
+- answer: Every 2 to 3 s: a cut, framing change, title or graphic.
+- file: skills/video-editing/rhythm-by-format.md
 - level: basic
 
-### Q77. Series: what is fixed first?
-- answer: One sound and picture standard across episodes.
-- file: skills/video-editing/long-form.md
+### Q77. First frame of a vertical video?
+- answer: Already a valid thumbnail: face, product or the key word.
+- file: skills/video-editing/rhythm-by-format.md
 - level: expert
 - kind: selection
 

@@ -88,7 +88,7 @@ Pick by what the frames hold:
 - A photographic scene, a person, camera movement through space:
   generated or shot film; code cannot make that.
 - A mix: generate the plate, then lay Remotion's text and graphics over
-  it, or hand the plate to the compositor
+  it, or hand the plate to the film editor
   (`playbooks/composite-or-generate.md`).
 - One poster or one short title: do not set up a project; a designer
   tool or the edit bench is faster.

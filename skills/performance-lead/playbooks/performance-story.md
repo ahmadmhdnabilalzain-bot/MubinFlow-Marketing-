@@ -4,7 +4,7 @@ Verified: 2026-12-14. A method file: no vendor setting governs it.
 
 **Trigger.** Weekly briefing to the Account Manager, monthly review,
 or the Managing Director asking for the position on an account.
-**Inputs.** `optimisation-plan`, `agency-scorecard` (for the account
+**Inputs.** `optimisation-plan`, monthly figures (for the account
 position), `performance-report`,
 reconciled business numbers.
 **Output.** A short brief the Account Manager can put into a

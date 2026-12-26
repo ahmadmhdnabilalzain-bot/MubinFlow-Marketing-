@@ -1,8 +1,9 @@
 // The campaign a create with no clear answer may have made, looked for
 // in the ad account by our own name (docs.zernio.com/v2/ads/
 // list-ad-account-live-campaigns and /list-ad-account-campaigns, read
-// 2026-12-23). The live list is read from the network now; X has none,
-// so its stored list is searched and finding nothing there is no proof.
+// 2026-12-23). Meta and TikTok have a live list, read from the network
+// now; the others have none, so their stored list is searched and
+// finding nothing there is no proof.
 import {
   auth, ZERNIO_API, type Http,
 } from "@payroll/marketing-connect-zernio";
@@ -21,9 +22,10 @@ type Row = { platformCampaignId?: unknown; campaignName?: unknown;
 export async function findByName(d: { key: string; http: Http },
   x: AdsPlatform, ref: string, name: string): Promise<FoundByName> {
   const at = `${ZERNIO_API}/ad-accounts/${encodeURIComponent(ref)}`;
-  const first = x === "x" ? `${at}/campaigns?${new URLSearchParams({
-    search: name, limit: "100", includeMetrics: "false" })}`
-    : `${at}/live-campaigns?limit=500`;
+  const first = x === "meta" || x === "tiktok"
+    ? `${at}/live-campaigns?limit=500`
+    : `${at}/campaigns?${new URLSearchParams({
+      search: name, limit: "100", includeMetrics: "false" })}`;
   const rows: Row[] = [];
   let url = first;
   for (let n = 0; ; n += 1) {

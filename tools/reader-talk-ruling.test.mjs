@@ -67,6 +67,8 @@ async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
         asks.push(step);
         return answer ? answer(asks.length) : say(reads > takes, OWN);
       }
+      // the director takes the piece made on the ruling
+      if (step === 'confirm') return '{"settled":true,"words":"I take it."}';
       return step === 'have' ? had('I have the ruling.')
         : ruled('Name the hour.', stands);
     },

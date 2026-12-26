@@ -42,7 +42,7 @@ state, the deadline and who waits, the placeholder rule in
    approved on the brief, and the placeholder box (the signed mark's
    bounding box, clear space and anchor). Done when each is marked
    `ready` and the box is a named file.
-5. Hold what does: the mark itself, small forms, favicon, app icon,
+5. Hold what does: the mark itself, small forms, favicon, home-screen icon,
    print files. Done when each is marked `held until signature`.
 6. If a controlled draft of the mark is needed to lay out a page, make
    it a proxy at 600 px across with "DRAFT, NOT APPROVED" over it; a

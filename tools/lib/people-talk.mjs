@@ -3,14 +3,15 @@
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
-import { endedWell, ruledText, waits } from './talk-state.mjs';
+import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, askedTwice, doorSeats, settleSoFar, spokeOf, talkFor,
-  talksAt, talksUnder, filedAs, TalkWaits, versionTag }
+import { modelOfAgent } from './seat-model.mjs';
+import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
+  talkFor, talksAt, talksUnder, TalkWaits, versionTag }
   from './talk-seats.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
@@ -151,7 +152,7 @@ export function peopleTalks({ job, dir, ask }) {
     ruledOn(key) {
       const t = talksUnder(store.talks, idOf(key)).at(-1);
       const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
-      return words && { stands: t.stands === true, words };
+      return words && { stands: t.stands === true && goesOn(t), words };
     },
     /** What holds the next take of this work: the ruling's words still to
      * be carried out, the takes a person released, and how to release. */
@@ -198,7 +199,7 @@ export function peopleTalks({ job, dir, ask }) {
         `${tag} A take was handed over to be judged.`, refusal),
       event: 'opener', again: handed(version), act: later,
       read: (t) => reading(verdict, t) });
-      if (endedWell(t)) closed(base);
+      if (goesOn(t)) closed(base);
       return ordered(t);
     },
     /** No take left: the manager rules, and both have the ruling. Gives
@@ -226,7 +227,7 @@ export function peopleTalks({ job, dir, ask }) {
       return settle(store.talks, { ...spec(id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
         read: async (t) => jsonOf((await door({ model:
-          'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
+          modelOfAgent(JUDGE), task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + `"…"}. ${holds('approval', 'change')}` })).text,
           'the judge\'s word'),

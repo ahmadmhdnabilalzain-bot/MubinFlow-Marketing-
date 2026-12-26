@@ -11,7 +11,6 @@ import {
 import { marketingProviderId, marketingSetupGuide } from "./guide";
 import type { Guide, Lang } from "./guide-types";
 
-
 /** What the client reads while their guide is made or held. The
  * Arabic is fixed text: it is served only once the Arabic gate has
  * passed it (LEDGER 4me); until then the English stands. */
@@ -75,7 +74,7 @@ export async function marketingNeedGuide(env: MarketingJobEnv,
       arabicOk) });
   }
   const task: MarketingGuideTask = { client, jobNumber: job,
-    provider: provider.trim().slice(0, 80), providerId, domain,
+    provider: provider.trim(), providerId, domain,
     state: "drafting", rounds: 0, checks: [], openedAt: env.now() };
   const put = await env.store.create(client, "guide-task", task);
   if (!put.ok) return put;

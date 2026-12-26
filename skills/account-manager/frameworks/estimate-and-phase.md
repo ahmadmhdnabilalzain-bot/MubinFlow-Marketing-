@@ -7,7 +7,7 @@ Verified: 2026-12-10.
 When sizing a new scope, a new order, a proposal or a plan for a
 launch, and when work will not fit the time or the team. The project-
 manager pack owns the plan and the resource calendar; the specialists
-own their hours; the costing analyst's sheet sets the price.
+own their hours; the project manager's cost sheet sets the price.
 You own the estimate you give the client and the phasing you propose.
 
 ## Price rule
@@ -35,7 +35,7 @@ a loss against a card to the Managing Director as a pricing question.
 3. **Add the invisible hours**: project management and account time
    (10 to 15 per cent), the free rounds (one social, two website or logo),
    approvals waiting, and client-owned inputs [judgment]. Never zero.
-4. **Send the hours to the costing analyst**; the price is the owner's
+4. **Send the hours to the project manager**; the price is the owner's
    (AED, no discount); the sheet shows cost and margin. Never multiply hours by
    a rate.
 5. **Check capacity**: the Project Manager shows who is free, in which
@@ -69,15 +69,11 @@ the queue; show the order.
 
 ## Worked example: Daleel annual-contract page, phased
 
-Ask: new landing page, quote form rebuild, Arabic and Urdu versions and
-an email series (not sold: the client's own task). Specialists' likely
-hours: 40 for page and form, 12 for Arabic, 10 for Urdu; account and PM
-time 12.
-Phase 1: page, form and Arabic
-(52 plus 6 account hours = 58); measure: form completion; decision in
-four weeks. Phase 2: Urdu; the emails stay the client's own task. Khalid sees
-the order and the
-gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
+Ask: new landing page, quote form rebuild, Arabic and Urdu versions.
+Specialists' likely hours: 40 for page and form, 12 for Arabic, 10 for Urdu;
+account and PM time 12. Phase 1: page, form and Arabic (52 plus 6 account hours
+= 58); measure: form completion; decision in four weeks. Phase 2: Urdu. Khalid
+sees the order and the gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 
 ## Failure modes
 

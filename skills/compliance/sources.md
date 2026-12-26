@@ -1108,25 +1108,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: barred and gated ad categories, housing and jobs,
   destination rules, placement
 
-## S128
-- title: Microsoft Advertising: what's new, November 2026
-- publisher: Microsoft Advertising
-- url: https://about.ads.microsoft.com/en/blog/post/november-2026/put-ai-to-work-engaging-customers-in-more-places-whats-new-in-microsoft-advertising-this-november
-- published: 2026-11-19
-- retrieved: 2026-12-10
-- tier: P
-- supports: ads in Bing AI Overviews market coverage, Discover
-  markets, AI content label controls
-
-## S129
-- title: AI Content Labels (Campaign Management API)
-- publisher: Microsoft Learn
-- url: https://learn.microsoft.com/en-us/advertising/guides/ai-transparency?view=bingads-13
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: AdvertiserAILabel values, label cannot be cleared, detection signal
-
 ## S130
 - title: Google Marketing Live 2025
 - publisher: Google (The Keyword)
@@ -1173,54 +1154,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-10
 - tier: P
 - supports: trainedAlgorithmicMedia term, definition and modified date
-
-## S135
-- title: Advertising content guidelines launched
-- publisher: Dubai Municipality
-- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
-- published: 2026-10-17
-- retrieved: 2026-12-10
-- tier: P
-- supports: launch of the Advertising Content Regulation Guidelines, scope, call
-  centre 800900
-
-## S136
-- title: Mohammed bin Rashid issues Decree on regulation of advertisements in
-  Dubai
-- publisher: Dubai Media Office
-- url: https://www.mediaoffice.ae/en/news/2020/feb/25-02/mohammed-bin-rashid-issues-decree-on-regulation-of-advertisements-in-dubai
-- published: 2020-02-25
-- retrieved: 2026-12-10
-- tier: P
-- supports: Decree 6 of 2020: prior permission, authorities, banned locations,
-  removal, 30-day appeal
-
-## S137
-- title: Mada Media tops AED1.5bn in H1 2026 contracts
-- publisher: Dubai Media Office
-- url: https://mediaoffice.ae/en/news/2026/august/23-08/mada-media-tops-aed1billion-in-h1-2026-contracts
-- published: 2026-08-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: Mada Media role, contract value and asset count
-
-## S138
-- title: DMT tour for advertising companies of billboard sites
-- publisher: Department of Municipalities and Transport, Abu Dhabi
-- url: https://dmt.gov.ae/en/adm/Media-Centre/News/24May2024
-- published: 2024-05-24
-- retrieved: 2026-12-10
-- tier: P
-- supports: DMT organises billboard sites for advertising companies
-
-## S139
-- title: ZA06 Advertisement Permit (Road Ads)
-- publisher: Ras Al Khaimah Municipality
-- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-30
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: 16 working days, annual renewal, 15-day removal, fees
 
 ## S140
 - title: Data protection laws (Digital UAE)
@@ -1629,16 +1562,6 @@ Every source used in this pack. Tags such as [S12] point here.
   barred; under-13 personal data barred unless strict conditions; Cabinet
   Resolution 106 of 2026
 
-## S8900
-- title: OpenAI Ad policies (v1.8)
-- publisher: OpenAI
-- url: https://openai.com/policies/ad-policies/
-- published: 2026-12-09
-- retrieved: 2026-12-14
-- tier: P
-- supports: health, finance and legal ads gated to one named market, UAE not
-  named; licence proof; geographic compliance
-
 ## S14205
 - title: United Arab Emirates Flag Guidelines (2023)
 - publisher: UAE Government portal (u.ae)
@@ -1875,17 +1798,6 @@ Every source used in this pack. Tags such as [S12] point here.
   only, UAE absent, list may not be exhaustive; ads above or below AI
   Overviews in every country with AI Overviews; Search, Shopping and
   Performance Max eligible; no opt-out; all Google Ads policies apply
-
-## S18407
-- title: About ads in Copilot
-- publisher: Microsoft Advertising
-- url: https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_adsforcopilot
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: automatic opt-in, no opt-out, no guarantee; eligible ad
-  types; restricted categories that serve on Bing can serve in Copilot,
-  prescription ads need disclaimers; no market list on the page
 
 ## S18410
 - title: Advertiser Permit for Individuals (NMA service page, re-read)
@@ -2186,53 +2098,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: Table 1 items 1 to 15 and Table 3 items 1 to 6 penalty amounts;
   tables amended effective 14 April 2026
-
-## S30800
-- title: TDRA FAQs (promotional SMS, 7726 block codes, Kashif caller ID)
-- publisher: Telecommunications and Digital Government Regulatory
-  Authority (TDRA)
-- url: https://tdra.gov.ae/en/FAQs
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 07:00 to 21:00 window, free unsubscribe, 24-hour complaint
-  rule, BALL, UALL, GET, Help and sender and sector block codes, sector
-  names, complaint steps, Kashif caller name (25 characters, mandatory
-  for private companies)
-
-## S30801
-- title: Regulatory Policy: Unsolicited Electronic Communications v1.1
-- publisher: TDRA
-- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/cellular-phone-spam-regulatory-policy-English.ashx
-- published: 2022-06-13
-- retrieved: 2026-12-14
-- tier: P
-- supports: Arts 7.3 to 7.4 consent requests, 8.8 and 8.9 AD- code and
-  seven classes, 8.11 recycled numbers, 9.2.4 to 9.2.8 contract duties,
-  10.1 to 10.3 records and three working days, 12.3 suspension, 13
-  government exemption
-
-## S30802
-- title: Etisalat (e&) Consent Management Service policy
-- publisher: Emirates Telecommunications Group (e&)
-- url: https://www.etisalat.ae/en/system/wst/assets/docs/business/general/etisalat-consent-management-service-policy.pdf
-- published: 2024-06
-- retrieved: 2026-12-14
-- tier: P
-- supports: sender ID formats, categories, unique IDs across operators,
-  NOC template, documents, 24 to 48 hour approval, consent file fields
-  and limits, scrub checks, cessation and porting rules
-
-## S30803
-- title: Enterprise SMS Portal (du)
-- publisher: Emirates Integrated Telecommunications Company (du)
-- url: https://www.du.ae/business/managedservices/enterprisesmsportal
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: brands must register promotional sender IDs and upload
-  consent; documents and 30-day licence validity; no fee now, 30 days'
-  notice; transactional IDs stay on the existing process
 
 ## S30804
 - title: Federal Decree-Law 38 of 2021 on Copyrights and Neighbouring
@@ -2586,4 +2451,3 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Sharjah municipal outdoor advertising permit, not a property permit
-

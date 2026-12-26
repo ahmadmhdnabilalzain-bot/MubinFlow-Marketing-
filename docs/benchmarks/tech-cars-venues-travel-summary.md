@@ -53,7 +53,7 @@ generated item is Close at best until the lead tests it.
 5. Studio-grade finish: trailer score and mix, feature-grade
    animation. Close for editing and grading supplied footage;
    Gap for original animated or live film. Closes with a
-   colourist and sound-designer pass on supplied footage.
+   colour-grading and sound-design pass on supplied footage.
 
 What the app can already do for this sector: captions in the client's
 languages (formal MSA unless a dialect is asked), Arabic headline

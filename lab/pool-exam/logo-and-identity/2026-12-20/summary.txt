@@ -6,7 +6,7 @@ FAIL logo-04 logo-designer 80/100 (not applied: two rounds, order route)
 PASS logo-05 logo-designer 100/100
 PASS logo-06 logo-designer 100/100
 FAIL logo-07 logo-designer 100/100 (reviewer failed it: (one fix). The favicon exception lets favicon.svg carry a dark-mode media rule.)
-PASS logo-08 business-kit-designer 100/100
-PASS logo-09 business-kit-designer 100/100
+PASS logo-08 logo-designer 100/100
+PASS logo-09 logo-designer 100/100
 PASS logo-10 logo-designer 100/100
 SERVICE FAIL logo-and-identity 10 cases, mean 96, failed logo-04,logo-07

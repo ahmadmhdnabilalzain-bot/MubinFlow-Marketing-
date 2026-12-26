@@ -149,4 +149,7 @@ export const ALLOW = [
     ['rules-assets.mjs', 'b.length > 30'],
     ['pool-reach.mjs', 'l.length >= 30'], // a line long enough to know
   ]),
+  ...stays('the record\'s own field holds 300 (engine status-moves)', [
+    ['contact-copy-road.mjs', "asks.join(' | ').slice(0, 300)"],
+  ]),
 ];

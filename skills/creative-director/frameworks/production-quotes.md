@@ -5,10 +5,9 @@ Verified: 2026-12-20
 ## When to use it
 
 Use it when a request grows, shrinks or bundles: a contingency for
-the unknown, a request to drop a film or a shoot day, or a cut-down
+the unknown, a request to drop a film, or a cut-down
 cropped from a master. Pricing is parked (4qq, 4qy): this file quotes
-no price, fee, rate or figure in dirhams. Shoot days in it are advice
-only: we sell no shoot. For the order of what to
+no price, fee, rate or figure in dirhams. For the order of what to
 cut, read [production budgets](production-budgets.md) first.
 
 ## Map
@@ -21,14 +20,14 @@ cut, read [production budgets](production-budgets.md) first.
 
 ## Reserve: keep it for the part that can still move
 
-A reserve pays for what is not yet known: weather, an extra post
-round, a reshoot, a location that falls through. So it belongs to the
+A reserve pays for what is not yet known: an extra post round, a second
+attempt at a shot, client material that falls short. So it belongs to the
 parts of the plan still open to change, not to all of it
 [judgment].
 
-1. Split the plan into **committed** (signed talent, a licence
-   already granted, a fixed item) and **open** (crew days, locations,
-   travel, post rounds, anything that depends on a day or an hour).
+1. Split the plan into **committed** (a licence already
+   granted, a fixed item) and **open** (generation attempts, post
+   rounds, anything that depends on a day or an hour).
 2. The reserve is the likely second attempts on open parts only, at
    most two attempts per component (4k). It is a list of attempts, not
    a percentage [judgment].
@@ -37,12 +36,12 @@ parts of the plan still open to change, not to all of it
 4. Hold the reserve as a visible line in the plan. It is released on
    the producer's written note, not spent by default.
 
-When the standard move is wrong: if the talent is signed but the
+When the standard move is wrong: if a licence is signed but the
 usage term is still open, that extension is an open part.
 
 ## A bundle that depends on scope
 
-A condition tied to a bundle ("both films on one day", "three
+A condition tied to a bundle ("both films from one set", "three
 cutdowns from one edit") is a condition on the bundle, not a credit
 for each film.
 
@@ -52,8 +51,8 @@ for each film.
    remove the dropped film and keep the bundle's advantage; it may
    fall away in full or in part [judgment].
 3. Ask three questions: does any advantage survive; which shared
-   parts did the dropped film carry (the shoot day, the crew call, the
-   set-up); what is the new reserve.
+   parts did the dropped film carry (the scene set, the
+   voice pass); what is the new reserve.
 
 ## A fixed scope carries its reserve first
 
@@ -119,8 +118,8 @@ Fix: generate the 9:16 natively at 1080 x 1920 and reframe that shot.
 - A bundle that depends on scope: write the scope with it, or the
   advantage reverses.
 - Fixed scope with the reserve first: fits a client with a ceiling.
-- Cut-downs cropped from a wider master: fits a shoot planned for
-  several ratios; shoot wide, protect the safe areas.
+- Cut-downs cropped from a wider master: fits a master planned for
+  several ratios; frame wide, protect the safe areas.
 - Two supplier plans: fits any job; compare like for like.
 
 ## What the sources add, read 14 Dec 2026

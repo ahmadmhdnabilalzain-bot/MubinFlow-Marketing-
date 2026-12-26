@@ -4,6 +4,7 @@
 // what is still open. The words are the seat's own each time.
 import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { rowsFor } from './gen-loop-part.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { RULE_ASK, HAVE_ASK, onRoster, settle,
@@ -11,6 +12,7 @@ import { RULE_ASK, HAVE_ASK, onRoster, settle,
 import { ruledText } from './talk-state.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
 export const TALK_FORM = {
@@ -48,6 +50,18 @@ const ownWords = (id) => fs.readFileSync(
 export const ruling = (id, body) => `--- you are ${id}, the manager above both `
   + `---\n${ownWords(id)}\n\n${body}`;
 
+/** The talk `id` after the shared helper has filed its one held row, or
+ * taken it away: in the job's folder, else on the record. */
+async function heldRowOf(ctx, id, seats) {
+  try {
+    await unfinished({ talks: ctx.record.talks, ...seats,
+      ...rowsFor(ctx), matter: id, of: (t) => t.id === id });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
+  return ctx.record.talks.find((t) => t.id === id);
+}
+
 /** The talk about one review's points. `tools.ask` and `tools.applied`
  * are the loop's own; returns the text the talk ended on. */
 export async function reviewTalk(ctx, review, first, tools) {
@@ -83,6 +97,11 @@ export async function reviewTalk(ctx, review, first, tools) {
   const say = (seat, step, model, task) => withUsage({ role: seat,
     step: `loop-talk-${step}`, service },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
+  const rule = (t) => say(t.ruler, 'rule', ctx.models.review,
+    ruling(t.ruler, shown()));
+  const have = (who, t) => say(who, who === reviewer ? 'have' : 'ack',
+    who === reviewer ? ctx.models.review : ctx.models.draft,
+    `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`);
   const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker, material: shown,
@@ -95,18 +114,15 @@ export async function reviewTalk(ctx, review, first, tools) {
       const row = await mend(what);
       return `${row.outcome}: ${row.reason || what}`;
     },
-    rule: async (t) => {
-      return say(t.ruler, 'rule', ctx.models.review,
-        ruling(t.ruler, shown()));
-    },
+    rule,
     act: ruledDraft(),
-    have: (who, t) => say(who, who === reviewer ? 'have' : 'ack',
-      who === reviewer ? ctx.models.review : ctx.models.draft,
-      `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`),
+    have,
     save: () => save?.(text),
   });
-  if (unsettled(done)) {
-    throw new LoopRefusal(talkProblems([done]).join('; '));
+  const now = await heldRowOf(ctx, done.id, { rule, have,
+    save: () => save?.(text) });
+  if (unsettled(now)) {
+    throw new LoopRefusal(talkProblems([now]).join('; '));
   }
   return text;
 }

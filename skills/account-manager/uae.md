@@ -12,8 +12,7 @@ Practitioner guides describe UAE business as relationship-led, with trust built
 face to face and titles mattering [judgment]. I found no verified national
 culture scores, so none are quoted here.
 
-Advice only for client relations: we hold no meetings or visits with
-clients; all contact is written.
+We hold no meetings or visits with clients; all contact is written.
 - Match seniority in writing: a senior person answers the owner.
 - Use titles and honorifics ("Dr Reem", "Sheikh", "Eng.") until invited
   otherwise; spell names as the person writes them.

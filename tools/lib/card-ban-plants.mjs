@@ -33,11 +33,6 @@ SHARED[79] = SHARED[52];
 SHARED[88] = SHARED[52];
 
 export const ONLY = {
-  digital: {
-    2: (e) => { e.insetPx = 16; },
-    53: (e) => { e.lines.at(-1).text = 'Scan Me!'; },
-    91: (e) => { delete e.boxes.find((b) => b.role === 'qr').hex; },
-  },
   signature: {
     3: (e) => e.lines.push(...['a.ae', 'b.ae'].map((text) => ({
       ...detail(e, 'web'), text }))),
@@ -57,7 +52,6 @@ export const ONLY = {
 export const PAIRS = {
   60: (e, a) => { a.lines[0].sizePx = 10; },
   68: (e, a) => { a.boxes.find((b) => b.role === 'logo').hPx = 1; },
-  69: (e, a) => { a.insetPx += 4; },
   87: (e, a) => a.hexes.push('#c0392b'),
 };
 

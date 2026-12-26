@@ -134,22 +134,6 @@ ends plus a week.
 
 File: playbooks/content-refresh-decay.md
 
-### Q17
-What base size makes a survey headline usable, and what below it?
-
-Expected: About 300 or more; below that call it a pulse check and do not
-extrapolate.
-
-File: playbooks/digital-pr-data-studies.md
-
-### Q18
-How many follow-ups to a journalist, and who sends outreach?
-
-Expected: One, after about a week. The client releases and sends; the
-agent drafts.
-
-File: playbooks/digital-pr-data-studies.md
-
 ### Q19
 State the content-gap rule for a keyword.
 
@@ -191,18 +175,19 @@ evidence; never create duplicate profiles.
 File: playbooks/local-seo-multi-location.md
 
 ### Q25
-State the Apple and Google store test limits the SEO role should know.
+Where do you write a core phrase first, and why?
 
-Expected: Up to 70 custom product pages; up to three product page optimisation
-treatments; Play: one default graphics experiment or up to five localised.
+Expected: For the shortest field, in English and Arabic, then expanded; it
+must fit there before it goes anywhere else.
 
 File: frameworks/multi-channel-search-alignment.md
 
 ### Q26
-What does the SEO role own in app-store work, and what does it hand over?
+What does the SEO role own across video and social search, and what does it
+hand over?
 
-Expected: The demand map, term sheet, web-to-app bridge and measurement chain;
-listings and tests are not offered: advice only.
+Expected: The demand map, term sheet and measurement; production belongs to
+the film, video and social roles.
 
 File: frameworks/multi-channel-search-alignment.md
 

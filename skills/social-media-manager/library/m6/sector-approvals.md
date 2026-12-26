@@ -19,7 +19,7 @@ The licence of the facility decides the rulebook, not the audience: for
 health, DHA, DoH or MOHAP by where the facility is licensed; medical
 products sit with the Emirates Drug Establishment. Some DoH items were
 not opened and are marked unverified there. The permit chain sheet
-(advertiser, agency, creator, site, platform) is signed by the client's
+(advertiser, agency, site, platform) is signed by the client's
 licence-holder, never by the agent. The settled regulator wording is
 the National Media Authority, formerly the UAE Media Council. Read the
 compliance pack's map of regulators, healthcare advertising, financial
@@ -29,8 +29,8 @@ not restate it.
 ## The approval chain for the calendar
 
 Per sector, record: who approves (named role at the client, then the
-regulator or licensed reviewer if required), what is submitted (copy,
-image, video, caption, creator script), how long it takes (ask; never
+regulator or licensed reviewer if required), what is submitted (copy, image,
+video, caption, script), how long it takes (ask; never
 assume), the validity of an approval, and what changes void it (new
 claim, new image, new price).
 
@@ -46,11 +46,9 @@ record exists.
    month.
 2. **Approve the final asset.** Trap: approving a script and then
    changing the cut.
-3. **Creators are inside the chain.** A creator post follows the same
-   sector approval and the permit rule.
-4. **Store the record with the post.** Trap: an approval nobody can
+3. **Store the record with the post.** Trap: an approval nobody can
    find at a complaint.
-5. **Unknown means stop.** If the regime is unclear, hold the item and
+4. **Unknown means stop.** If the regime is unclear, hold the item and
    ask the client in writing. [judgment]
 
 ## Choosing

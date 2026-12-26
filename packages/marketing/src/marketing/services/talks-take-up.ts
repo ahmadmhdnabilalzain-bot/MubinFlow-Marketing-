@@ -15,7 +15,7 @@ import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
-import { marketingActHeld } from "./talks-acted";
+import { marketingActHeld, marketingActTask } from "./talks-acted";
 import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
@@ -133,7 +133,7 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   // a task to act that ended without the act: never a silent hold
   const owed = await ops.list(client, "consult", marketingTalkDue);
   for (const { record } of owed.ok ? owed.records : []) {
-    const t = await ops.get(client, "task", record.consultTask);
+    const t = await ops.get(client, "task", marketingActTask(record));
     if (t.ok && ["done", "cancelled"].includes(t.record.state)) {
       await marketingActHeld(ops, record, now);
     }

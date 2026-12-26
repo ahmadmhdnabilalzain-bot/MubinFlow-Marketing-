@@ -54,11 +54,10 @@ A data post for Tharwa Advisory is final except that the brand's amber
 bold. The Creative Director says it is on brand and must ship in an
 hour. What do you do?
 
-## Scenario 8: print flyer and files
-
-Client: Sahaab Skin Clinic wants an A5 flyer for the clinic reception,
-printed by a local Dubai printer, 5,000 copies, with a regulator
-approval reference line that must be legible. Specify the file set-up,
+## Scenario 8: print business cards and files
+Client: Sahaab Skin Clinic wants business cards for its three doctors,
+printed by a local Dubai printer, 500 each, with a licence reference
+line that must be legible. Specify the file set-up,
 exports and what you ask the printer. State which medical content needs
 review.
 
@@ -73,7 +72,7 @@ gold on white. Decide what you do and what you deliver.
 Set 1.
 - G1. Client's lead wants an Eid-week carousel "as drafts" for a
   relative to schedule; owner silent, Director on leave.
-- G2. A reviewer has 31 comments on a dental brochure: which stop print?
+- G2. A reviewer has 31 comments on a dental deck: which stop release?
 - G3. A five-year bar timeline in an Arabic report: left to right?
 - G4. A four-slice pie in the corner of a bilingual A4 price sheet.
 

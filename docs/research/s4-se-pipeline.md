@@ -246,7 +246,7 @@ What the arithmetic says (mine):
 
 - A film tier with its own budget (take-seconds), per piece and per
   month, and which services are paid for it.
-- Who finishes: a staff editor and colourist, or a partner studio,
+- Who finishes: a staff editor and film-editor, or a partner studio,
   with day rates (money; contacting real people).
 - Whether the product may offer "a trailer" at all, and the words
   it uses: "cinematic film" yes; "studio-quality" no, on this

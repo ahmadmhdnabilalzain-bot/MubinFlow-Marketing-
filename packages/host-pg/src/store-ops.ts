@@ -3,8 +3,8 @@
 // handle of a transaction (the transaction's connection, the lock
 // already held). Each decision is the in-memory Store's.
 import {
-  marketingCopy, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
-  marketingTalkEmpty, MARKETING_TALK_EMPTY,
+  marketingCopy, marketingOk, marketingStoredRefusal, marketingTalkNamed,
+  MARKETING_TALK_UNHELD, marketingTalkEmpty, MARKETING_TALK_EMPTY,
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
   type MarketingCollection,
@@ -49,6 +49,9 @@ export function pgStoreOps(reach: Reach, only?: string,
       if (typeof key !== "string") return no("not-found", "no such record");
       const row = (await reach.read(client, (db) =>
         db.run(S.recGet, c, key))).rows[0];
+      const why = row
+        && marketingStoredRefusal(c, asRecord(row.record));
+      if (why) return no("invalid-record", why);
       return row ? marketingOk({ record: marketingCopy(
         marketingUpgradeStored(c, asRecord(row.record))) as never,
         version: Number(row.version) })
@@ -131,6 +134,15 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
   });
 }
 
+/** The refusal for rows that hold a record no read takes. */
+function unread(c: string, rows: readonly { record?: unknown }[]) {
+  for (const r of rows) {
+    const why = marketingStoredRefusal(c, asRecord(r.record));
+    if (why) return no("invalid-record", why);
+  }
+  return null;
+}
+
 async function list(reach: Reach, guard: (c: unknown) => Refusal | null,
   client: string, c: MarketingCollection,
   filter?: (r: never) => boolean) {
@@ -141,6 +153,8 @@ async function list(reach: Reach, guard: (c: unknown) => Refusal | null,
   }
   const rows = (await reach.read(client, (db) =>
     db.run(S.recList, c))).rows;
+  const why = unread(c, rows);
+  if (why) return why;
   const out = rows.sort((a, b) => byKey(String(a.key), String(b.key)))
     .map((r) => ({ record: marketingCopy(
       marketingUpgradeStored(c, asRecord(r.record))) as never,
@@ -158,6 +172,10 @@ async function many(reach: Reach, guard: (c: unknown) => Refusal | null,
   }
   const rows = (await reach.read(client, (db) =>
     db.run(S.recMany, cs.join(",")))).rows;
+  for (const c of cs) {
+    const why = unread(c, rows.filter((r) => String(r.collection) === c));
+    if (why) return why;
+  }
   const by: Record<string, { key: string; record: never;
     version: number }[]> = {};
   for (const c of cs) by[c] = [];
@@ -178,6 +196,8 @@ async function range(reach: Reach, guard: (c: unknown) => Refusal | null,
   }
   const rows = (await reach.read(client, (db) =>
     db.run(S.recRange, c, q.from, q.to, q.limit))).rows;
+  const why = unread(c, rows);
+  if (why) return why;
   return marketingOk({ records: rows.map((r) => ({
     record: marketingCopy(
       marketingUpgradeStored(c, asRecord(r.record))) as never,

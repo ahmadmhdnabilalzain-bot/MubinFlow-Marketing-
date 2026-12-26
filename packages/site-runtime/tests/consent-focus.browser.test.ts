@@ -13,7 +13,22 @@ const at = (p: Page) => p.evaluate(() => {
   return e.closest("#cc-main") ? "notice" : e.id || e.tagName;
 });
 
+// keeps the page busy as the notice is drawn, as a slow device does
+const BUSY = `new MutationObserver((_, o) => {
+  if (!document.querySelector("#cc-main .cm")) return;
+  o.disconnect();
+  const t = performance.now(); while (performance.now() - t < 400) {}
+}).observe(document, { childList: true, subtree: true });`;
+
 describe.each(["en", "ar"])("the notice (%s)", (lang) => {
+  it("takes focus on a busy page too", async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.addInitScript(BUSY);
+    await p.goto(`${site.url}/consent.${lang}.html`);
+    await p.waitForFunction(() => document.activeElement?.closest(
+      "#cc-main .cm") != null);
+    await c.close();
+  });
   it("takes focus, never traps it, and gives it back", async () => {
     const c = await browser.newContext(), p = await c.newPage();
     await p.goto(`${site.url}/consent.${lang}.html`);

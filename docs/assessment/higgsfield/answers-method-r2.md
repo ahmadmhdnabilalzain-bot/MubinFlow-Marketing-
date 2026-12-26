@@ -137,7 +137,7 @@ refs:     composite source: the front photograph; two side views
 Ladder (composite or generate): a label that must read at the last
 frame is composited, always. Plate: "an empty place where a product
 will be set, flat shelf, light from the left, soft shadows", camera
-locked, so no tracking is needed. The compositor adds matte, shadow and
+locked, so no tracking is needed. The film editor adds matte, shadow and
 reflection; grain matches (plate at the same size).
 
 Arabic line: recorded by the human voice actor, never from a model;

@@ -94,7 +94,7 @@ federal law's Article 4 and the breach-notice regulations
 (uaelegislation.gov.ae answered 403 on every path; the UAE Data Office
 host did not connect), free-zone freelance licences, vendor payment
 terms, tax-record retention, and the Make API. Meta's pricing page was
-read (S66); the AED service rate is in the community-manager pack.
+read (S66); the AED service rate is in the community pack.
 Check the questionnaire shape against a real buyer
 form in the first real job.
 

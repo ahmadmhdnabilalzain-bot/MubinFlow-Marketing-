@@ -12,7 +12,7 @@ import { clicheHits } from "./logo-symbol.mjs";
 import { guardrailHits, sizeHits } from "./ambition-gate.mjs";
 
 const LIVE = /(?<![\p{L}-])live(?![\p{L}-])/iu;
-const SOCIAL = /social|ugc|photo|video/;
+const SOCIAL = /social|photo|video/;
 const LOGO = /logo/;
 
 const first = (re, text) => {

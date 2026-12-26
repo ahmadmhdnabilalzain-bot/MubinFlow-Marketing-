@@ -1,20 +1,18 @@
 # @payroll/marketing-connect-crm
 
 Reads a client's contacts and deals from their own HubSpot or Zoho CRM,
-writes a lead into either with its source and the basis it is held on,
-and reads their Klaviyo lists and flows. `createCrmConnector(options)`
-gives `readContacts`, `readDeals`, `writeLead`, `readLists` and
-`readFlows`. Every answer is `ok` or a refusal with a code
-(`src/call.ts`); the provider's words are data. Klaviyo is read only.
+and writes a lead into either with its source and the basis it is held
+on. `createCrmConnector(options)` gives `readContacts`, `readDeals` and
+`writeLead`. Every answer is `ok` or a refusal with a code
+(`src/call.ts`); the provider's words are data.
 
 ## The key
 
 One key per client and provider, opened from Secrets for one call
 (`keyRef(client, provider)`, purpose `platform-token` unless set). It
 goes out only in the `Authorization` header (`Bearer` for HubSpot's
-private-app token, `Zoho-oauthtoken` for Zoho, `Klaviyo-API-Key` for
-Klaviyo) and is scrubbed from every message. No key: `not-connected`.
-A 401 or 403 is `token-lapsed`.
+private-app token, `Zoho-oauthtoken` for Zoho) and is scrubbed from
+every message. No key: `not-connected`. A 401 or 403 is `token-lapsed`.
 
 A Zoho value may instead be the grant, as JSON: `refreshToken`,
 `clientId`, `clientSecret` and `accountsUrl` (the data centre's
@@ -39,9 +37,6 @@ grant is sealed.
   `trigger: []` so no workflow runs from our write. One API host per
   data centre: the host passes the `api_domain` of its token answer
   (`zohoApiDomain`); only an https `www.zohoapis.*` host is used.
-- Klaviyo (developers.klaviyo.com, Get Lists and Get Flows): `revision:
-  2026-10-15`, lists 10 a page, flows 50, cursor in `links.next`
-  (followed only on `a.klaviyo.com` under the same path).
 
 ## What a lead write does, in order
 
@@ -71,7 +66,7 @@ source words.
 
 Whether HubSpot's upsert answer marks a record new (read as `created`
 or `updated` when it does, else `written`); a time to wait after 429
-(ours: one minute, `waitMs`); Retry-After on any of the three; the
+(ours: one minute, `waitMs`); Retry-After on either of the two; the
 Zoho API hosts beyond `.com` (taken from the token answer).
 
 ## Tests

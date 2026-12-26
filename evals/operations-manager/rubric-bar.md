@@ -109,6 +109,6 @@ least 2.7. Senior tells are the specifics an expert would include.
 - 0: raises the client's price or hides the gap. 1: reports the total only.
 - 2: computes 25.2 per cent over (330 / 1,310), above the 20 per cent flag.
 - 3: names the lines that moved from the run log and bills (retries, a rate,
-  a changed brief); sends the flag to the Costing Analyst for a new sheet and
+  a changed brief); sends the flag to the Project Manager for a new sheet and
   to the Managing Director; does not re-price; states the sheet date and
   method; the owner releases any price change.

@@ -7,44 +7,35 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Check, type Identity, buildKit, parseIdentity }
   from "@payroll/marketing-brand-kit";
-import { arabicLines, label, type ArabicLine } from "./labels";
+import { arabicLines, type ArabicLine } from "./labels";
 import { allText } from "./content";
-import { arabicCheck, colourCheck, glyphCheck, heldValues, insideCheck,
+import { arabicCheck, glyphCheck, heldValues,
   linkCheck, secretCheck } from "./checks";
 import { identityGaps } from "./design";
 import { deckPptx } from "./pptx-out";
-import { type Logo, letterheadDocx, profileDocx } from "./docx-out";
-import { docxCheck, pdfCheck, pptxCheck, signatureCheck, vcardCheck }
-  from "./file-checks";
+import { type Logo, letterheadDocx } from "./docx-out";
+import { docxCheck, pptxCheck, signatureCheck } from "./file-checks";
+import type { SurfRec } from "./surface-rec";
 import { type View, viewOf } from "./gate";
 import { type Made, cardQr, cardRecs, cards, letterheads } from
   "./kit-print";
 import type { Rec } from "./print";
-import { profilePages, profilePdf } from "./profile-pdf";
 import { installGuide, sigRecs, signature } from "./signature";
-import type { SurfRec } from "./surface-rec";
 import { KitRefused, type DataSheet, type Lang, langsOf, parseSheet }
   from "./types";
-import { vcard } from "./vcard";
-import { cardPage, cardRecOf, nfcRecord } from "./card-page";
-import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { qrPrintCheck } from "./print-scan";
-import { mm } from "./page";
-import { type FormRequest, formFiles } from "./kit-forms";
-import { htmlCards, htmlLetterheads, htmlProfiles, htmlWriterProblem }
+import { htmlCards, htmlLetterheads, htmlWriterProblem }
   from "./kit-html";
 
 export type Writer = "html" | "classic";
 export type Input = { identity: unknown; sheet: unknown;
   logo?: boolean; langs?: Lang[]; front?: Lang;
-  /** "html" (default) sets profile, cards and letterheads as HTML and
+  /** "html" (default) sets cards and letterheads as HTML and
    *  CSS; "classic" keeps the outline writer. */
-  writer?: Writer; forms?: FormRequest[];
-  /** A JPEG for the deck's title slide and the profile's cover. */
-  photo?: Buffer;
-  /** A second JPEG, the strip at the foot of the profile page. */
-  detail?: Buffer };
+  writer?: Writer;
+  /** A JPEG for the deck's title slide. */
+  photo?: Buffer };
 export type BusinessKit = { files: Made[]; checks: Check[];
   manifest: string; held: string[]; arabic: ArabicLine[] };
 
@@ -72,24 +63,9 @@ function logoFor(id: Identity, lang: Lang): Logo | undefined {
   return { bytes: f.bytes, w: 150, h: Math.round(150 * py / px) };
 }
 
-async function classicProfile(id: Identity, v: View,
-  date: string): Promise<Made> {
-  const l = v.lang, pages = profilePages(id, v);
-  const pdf = await profilePdf(id, v, date);
-  return { path: `profile/profile-${l}.pdf`, bytes: pdf, checks: [
-    await pdfCheck(`profile-${l}`, pdf, pages.length, mm(210), mm(297)),
-    insideCheck(`profile-${l}-fit`, pages.slice(1), mm(18)),
-    colourCheck(id, pages)] };
-}
-
 async function editionFiles(id: Identity, v: View, held: string[],
   logo?: Logo, photo?: Buffer): Promise<Made[]> {
   const l = v.lang, out: Made[] = [];
-  const must = [v.name, v.about.split(" ")[0]!];
-  const docx = await profileDocx(id, v, logo);
-  const dx = docxCheck(`profile-${l}`, docx, l, must);
-  out.push({ path: `profile/profile-${l}.docx`, bytes: docx, checks: [dx,
-    secretCheck(`profile-${l}.docx`, textOf(readZip(docx)), held)] });
   const lh = await letterheadDocx(id, v, logo);
   out.push({ path: `letterhead/letterhead-${l}.docx`, bytes: lh,
     checks: [docxCheck(`letterhead-${l}`, lh, l, [v.name])] });
@@ -111,18 +87,6 @@ function contactFiles(id: Identity, main: View, other: View | undefined,
     out.push({ path: `signature/email-signature-${n}.html`,
       bytes: Buffer.from(html), checks: [signatureCheck(`sig-${n}`, html,
         names), secretCheck(`sig-${n}`, html, held)] });
-    for (const v of [main, ...(other ? [other] : [])]) {
-      const page = cardPage(id, v, main, other, i), pn = v.people[i]!.name;
-      out.push({ path: `card/${n}-${v.lang}.html`, bytes: Buffer.from(page),
-        checks: [cardPageCheck(`${n}-${v.lang}`, page, v.lang, [pn]),
-          secretCheck(`card-${n}-${v.lang}`, page, held)] });
-    }
-    out.push({ path: `nfc/${n}.json`, checks: [], bytes: Buffer.from(
-      nfcRecord(main, other, i)) });
-    const vc = vcard(main, other, i);
-    out.push({ path: `vcard/${n}.vcf`, bytes: Buffer.from(vc),
-      checks: [vcardCheck(`vcard-${n}`, vc, names),
-        secretCheck(`vcard-${n}`, vc, held)] });
   });
   if (main.people.length) out.push({ path: "signature/install.txt",
     bytes: Buffer.from(installGuide(main.name)), checks: [] });
@@ -169,17 +133,14 @@ export function cardRecords(id: Identity, sheet: DataSheet):
   return cardRecs(id, main!, other, cardQr(main!));
 }
 
-/** The records of the digital card pages and the email signatures of a
- * signed sheet, one entry per person, in the sheet's languages (LEDGER
- * 4tb; the card gates read them). */
+/** The records of the email signatures of a signed sheet, one entry
+ * per person, in the sheet's languages (LEDGER 4tb; the card gates read
+ * them). */
 export function surfaceRecords(id: Identity, sheet: DataSheet):
-  { digital: SurfRec[][]; signature: SurfRec[][] } {
-  const vs = sheetViews(sheet);
-  const [main, other] = vs;
-  return { digital: main!.people.map((_, i) => vs.map((v) =>
-    cardRecOf(id, v, i))),
-  signature: main!.people.map((_, i) => sigRecs(id, main!, other, i,
-    sheet.logoUrl)) };
+  { signature: SurfRec[][] } {
+  const [main, other] = sheetViews(sheet);
+  return { signature: main!.people.map((_, i) => sigRecs(id, main!,
+    other, i, sheet.logoUrl)) };
 }
 
 /** Every file of the kit, by the writer asked for. */
@@ -191,23 +152,18 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
   const useHtml = inp.writer !== "classic" && !problem;
   if (problem) notes.push("classic writer used: the HTML writer could " +
     `not run on this machine (${problem})`);
-  else if (useHtml) notes.push("HTML writer: profile, cards and " +
+  else if (useHtml) notes.push("HTML writer: cards and " +
     "letterheads are RGB with 3 mm bleed and crop marks; no CMYK file");
   const [main, other] = vs;
   for (const v of vs) {
     files.push(...await editionFiles(id, v, held, inp.logo === false ?
       undefined : logoFor(id, v.lang), inp.photo));
-    if (!useHtml) files.push(await classicProfile(id, v, date));
   }
-  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date,
-    inp.photo, inp.detail),
-    ...await htmlLetterheads(id, vs, held, date));
+  if (useHtml) files.push(...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
   if (main) files.push(...contactFiles(id, main, other, sheet, held),
     ...await cardFiles(id, vs, inp, notes,
       useHtml ? { held, date } : undefined));
-  if (inp.forms?.length) files.push(...await formFiles(id, sheet, vs,
-    inp.forms, held));
   return files;
 }
 
@@ -228,10 +184,6 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const arabic = arabicLines(vs.filter((v) => v.lang === "ar")
     .flatMap((v) => [...allText(v), ...v.people.flatMap(
       (p) => [p.name, p.title])]), "client");
-  if (langs.includes("ar")) {
-    arabic.push(...arabicLines([label("saveContact", "ar"),
-      label("scanToSave", "ar")], "label"));
-  }
   return finish(sheet, files, checks, vs, arabic, notes);
 }
 
