@@ -60,6 +60,7 @@ import { applyDirections, directionsBlock, independentCheck }
 import { barRecordOf, wired } from './concept-wire-run.mjs';
 import { withNo } from './sector-bar-concept.mjs';
 import { sharedOf } from './make-text.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -543,7 +544,7 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   await supersede(w, fileName, order, ART, c.docFile);
   const text = json({ envelope, body });
-  fs.writeFileSync(c.docFile, text);
+  writeAtomic(c.docFile, text);
   // the sign-off is for this text alone, the one the review approved
   rec.docMark = markOf(text);
   order.signed = council.signed;

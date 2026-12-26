@@ -71,7 +71,7 @@ function holdFor(a, talk) {
 export function stampTalk(file, talk) {
   const text = fs.readFileSync(file, 'utf8')
     .replace(/Talk: \S+ \S+\s*$/, '');
-  fs.writeFileSync(file, text + talkLine(talk));
+  writeAtomic(file, text + talkLine(talk));
 }
 
 const takeOf = (media) => media.reduce((h, f) => h.update(

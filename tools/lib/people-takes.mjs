@@ -6,6 +6,7 @@ import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 await import('./ts-load.mjs');
 const { MARKETING_MAKE_LIMITS } = await import(
@@ -34,7 +35,7 @@ export const ruledRefusals = (dir, talk) => rowsIn(fileIn(dir,
 export function refuseRuled(dir, talk, version, words) {
   const file = fileIn(dir, 'ruled.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rowsIn(file),
+  writeAtomic(file, `${JSON.stringify([...rowsIn(file),
     { talk, version, words }], null, 1)}
 `);
 }

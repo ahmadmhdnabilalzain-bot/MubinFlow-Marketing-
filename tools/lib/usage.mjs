@@ -59,6 +59,7 @@ import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
+import { writeAtomic } from './atomic-write.mjs';
 
 export const USAGE_FILE = "usage.jsonl";
 export const CAP_FILE = path.join("order-file", "cap.json");
@@ -216,7 +217,7 @@ export function writeOrderId(dir, orderId, service) {
   if (have !== null && have !== orderId) fail(`this job belongs to `
     + `order ${have}; it cannot also belong to ${orderId}`);
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, ORDER_FILE),
+  writeAtomic(path.join(dir, ORDER_FILE),
     `${JSON.stringify({ orderId, ...(service ? { service } : {}) })}\n`);
 }
 
