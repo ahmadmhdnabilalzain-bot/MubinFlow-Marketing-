@@ -69,10 +69,13 @@ const unheard = (t) => held(t)
 /** A ruling against the piece, or one a side never confirmed, fails the
  * command that judged it. */
 export function stopIfRuled(talk) {
-  if (talk && (unheard(talk) || (ruledStop(talk) && !ruledMet(talk)))) {
-    console.log(ruledStop(talk)
-      ? 'STOPPED by the manager\'s ruling: nothing more goes on'
-      : `STOPPED: talk ${talk.id} is not confirmed by both sides`);
+  if (!talk) return talk;
+  if (ruledStop(talk)) {
+    if (ruledMet(talk) && !unheard(talk)) return talk;
+    console.log('STOPPED by the manager\'s ruling: nothing more goes on');
+    process.exitCode = 1;
+  } else if (unheard(talk)) {
+    console.log(`STOPPED: talk ${talk.id} is not confirmed by both sides`);
     process.exitCode = 1;
   }
   return talk;
