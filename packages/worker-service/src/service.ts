@@ -11,7 +11,8 @@ import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
-  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
+  marketingConsentDue, marketingMakePosts, marketingPublishingLog,
+  marketingSilenceSweep, type MarketingSecondSeat,
 } from "@payroll/marketing/marketing";
 import {
   approveBySilence, rulesOf, type SilenceDone,
@@ -26,6 +27,8 @@ import {
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
+  /** Reads a client's words for consent, when a read is due again. */
+  second?: MarketingSecondSeat | undefined;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
   /** Runs the tick only while this host may (one host at a time); null
@@ -175,6 +178,9 @@ export function createService(o: ServiceOptions) {
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
     for (const d of await marketingSilenceSweep(host.ports, client,
       now.at, win)) report.pieces.push({ ...d, client });
+    await marketingConsentDue({ ...host.ports, second: o.second }, client,
+      now.at, typeof win === "number" ? win : 72)
+      .catch((x) => log(`${client}: consent: ${String(x)}`));
     for (const m of await marketingMakePosts(host.ports.store, client)) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });

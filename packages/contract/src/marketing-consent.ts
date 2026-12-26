@@ -68,6 +68,14 @@ export const MarketingConsentRead = z.strictObject({
   id: boundedData(120, "id"),
   chat: boundedData(120, "id"),
   at: Timestamp,
+  /** False while the second seat has not answered: read again when
+   * `due`, with what is kept here. */
+  done: z.boolean(),
+  tries: z.number().int().min(0).optional(),
+  due: Timestamp.optional(),
+  words: marketingData(4000).optional(),
+  question: marketingData(4000).optional(),
+  first: MarketingDeclared.optional(),
 });
 export type MarketingConsentRead = z.infer<typeof MarketingConsentRead>;
 

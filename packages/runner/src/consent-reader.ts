@@ -8,6 +8,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 import type { SessionTool } from "./types";
 
 const SAYS = ["yes", "no", "unclear", "not_mentioned"] as const;
@@ -38,8 +39,15 @@ export function runnerConsentReader(cfg: IntakeAgentsConfig,
     const first = asData("client", JSON.stringify({
       question: i.question ?? null, message: i.words,
       pictures: i.pictures }, null, 1));
-    const r = await marketingRunnerOne(cfg, stats, "account-manager",
-      RULES, TOOL, Read, first);
+    // every paid call is in the usage ledger, under its own step
+    const job = i.chat.split("/")[1];
+    const real = job && /-J\d/.test(job) ? job : undefined;
+    // the ledger names the order: its job, else the client's own
+    const r = await withUsage({ role: "account-manager",
+      step: "consent-read", order: real ?? i.client, service: "website",
+      ...(real ? { job: real } : {}) }, () =>
+      marketingRunnerOne(cfg, stats, "account-manager", RULES, TOOL, Read,
+        first));
     if (!r.value) throw new Error(r.error ?? "not read");
     return r.value.pictures;
   };

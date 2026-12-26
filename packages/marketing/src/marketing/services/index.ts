@@ -250,4 +250,5 @@ export * from "./consent-mark";
 export * from "./consent-release";
 export * from "./consent-order";
 export * from "./consent-said";
+export * from "./consent-due";
 export * from "./consent-pictures";

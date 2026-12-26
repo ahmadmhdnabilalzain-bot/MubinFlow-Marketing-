@@ -17,7 +17,9 @@ type Says = MarketingDeclared[number]["says"];
 /** The second seat: it is given our question, the message and the
  * pictures' names, and never what the first seat said. */
 export type MarketingSecondSeat = (i: { question?: string | undefined;
-  words: string; pictures: string[] }) => Promise<{ picture: string;
+  words: string; pictures: string[];
+  /** Whose money and which chat: the call is in the usage ledger. */
+  client: string; chat: string }) => Promise<{ picture: string;
     says: Says; condition: boolean }[]>;
 
 export type MarketingSaidPorts = { store: MarketingStore;
@@ -82,7 +84,8 @@ async function read(p: MarketingSaidPorts, m: MarketingMessage,
   pictures: MarketingPictureRef[]): Promise<boolean> {
   if (!needed(m, pictures)) return true;
   const second = await p.second?.({ question: m.question, words: m.words,
-    pictures: pictures.map((x) => x.name) }).catch(() => undefined);
+    pictures: pictures.map((x) => x.name), client: m.client,
+    chat: m.chat }).catch(() => undefined);
   const refusal = marketingRefusalWord(m.words);
   for (const x of pictures) {
     const says = joined(entryOf(m.first, x)?.says,
@@ -106,16 +109,37 @@ export async function marketingPicturesMissed(p: MarketingSaidPorts,
     .filter((x) => !entryOf(first, x)).map((x) => x.name);
 }
 
+const RETRY_MINUTES = [10, 60, 360];
+
+/** A read that failed is kept to be read again by the clock; one row
+ * after the first failure. */
+async function pending(p: MarketingSaidPorts, m: MarketingMessage,
+  key: string, tries: number, from: string) {
+  const wait = RETRY_MINUTES[Math.min(tries, RETRY_MINUTES.length) - 1]!;
+  if (tries === 1) {
+    await row(p, m, "The second reading failed: held, read again.");
+  }
+  return { client: m.client, id: key, chat: m.chat, at: m.at, done: false,
+    tries, due: new Date(Date.parse(from) + wait * 60_000).toISOString(),
+    words: m.words, ...(m.question ? { question: m.question } : {}),
+    ...(m.first ? { first: m.first } : {}) };
+}
+
 /** Reads a message once and files at once the row of what it holds.
- * With no second seat it is held and read again the next time. */
+ * With no second seat it is held, and read again by the clock. */
 export async function marketingReadSaid(p: MarketingSaidPorts,
-  m: MarketingMessage): Promise<void> {
+  m: MarketingMessage, now: string = m.at): Promise<void> {
   const key = id(m.chat, m.at);
-  const done = await p.store.get(m.client, "consent-read", key);
+  const had = await p.store.get(m.client, "consent-read", key);
   const pictures = await marketingPicturesOf(p, m.client);
-  if (!done.ok && pictures.length && await read(p, m, pictures)) {
-    const w = await p.store.create(m.client, "consent-read",
-      { client: m.client, id: key, chat: m.chat, at: m.at });
+  if (pictures.length && !(had.ok && had.record.done)) {
+    const ok = await read(p, m, pictures);
+    const record = ok ? { client: m.client, id: key, chat: m.chat,
+      at: m.at, done: true } : await pending(p, m, key,
+      (had.ok ? had.record.tries ?? 0 : 0) + 1, now);
+    const w = had.ok
+      ? await p.store.replace(m.client, "consent-read", record, had.version)
+      : await p.store.create(m.client, "consent-read", record);
     if (!w.ok && w.code !== "exists") {
       throw new Error(`the reading could not be filed: ${w.message}`);
     }
