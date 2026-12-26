@@ -26957,11 +26957,9 @@
     "// ad, a post, a logo sheet, a file. It refuses aloud a ",
     "phone or e-mail"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/public-known.test.ts"
    ]
   },
   {

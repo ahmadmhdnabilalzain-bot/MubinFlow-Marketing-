@@ -32,7 +32,8 @@ function world(clients: string[], page: (c: string) => string) {
     return { rows };
   } }, ports: { store: {
     operatorViewClientIds: async () => ({ ok: true, clients }),
-    list: async () => ({ ok: true, records: [] }) },
+    list: async () => ({ ok: true, records: [] }),
+    get: async () => ({ ok: false }) },
   notify: { put: async (c: string) => { told.push(c); } } } };
   const d = { tools: tools as never, builds, files: (c: string) =>
     ({ [c]: path.join(dirs.get(c)!, "order.json") }) } as OrderDeps;

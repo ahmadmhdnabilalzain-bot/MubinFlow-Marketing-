@@ -3,6 +3,7 @@
 // lines; any other phone, e-mail or postal address in an output is
 // refused, naming its kind and never its value. With no confirmed
 // chat nothing is known to be public, so the door is shut.
+import { marketingKnownHeld } from "./marketing-public-known";
 import { marketingTextReadings } from "./marketing-public-text";
 
 const EMAIL = new RegExp("[\\p{L}\\p{M}\\p{N}._%+-]+@[\\p{L}\\p{M}\\p{N}-]+"
@@ -118,25 +119,6 @@ export function marketingPrivateAnswers(chats: { status: string;
 /** What the client called public, carrying what they filed as private. */
 export type MarketingAllowed = string[] & { known?: readonly string[] };
 
-// spaces and marks dropped: a number is its digits wherever it sits
-const squashed = (s: string) => s.toLowerCase()
-  .replace(/[^\p{L}\p{N}@]+/gu, "");
-
-/** The first known private contact anywhere in these texts, code too;
- * each text is decoded once, however many are known. */
-function firstHeld(texts: string[], secret: Contact[]): Contact | undefined {
-  if (!secret.length) return undefined;
-  // a UAE number with or without its country code and 0
-  const wants = secret.map((c) => ({ c, want: squashed(
-    c.kind === "phone number" ? c.way.replace(/^971/, "") : c.way) }));
-  for (const text of texts) {
-    const seen = marketingTextReadings(text).map(squashed);
-    const hit = wants.find((w) => seen.some((t) => t.includes(w.want)));
-    if (hit) return hit.c;
-  }
-  return undefined;
-}
-
 /** Why this may not go out; null when it may. `read` is what a person
  * reads: any contact not called public is refused in it. `code` is
  * scripts and styles: only a contact filed as private is refused there
@@ -147,7 +129,7 @@ export function marketingContactRefusal(read: string[],
     .map((c) => c.way));
   const secret = marketingContactsIn((allowed.known ?? []).join("\n"))
     .filter((c) => !ok.has(c.way));
-  const bad = firstHeld([...read, ...code], secret)
+  const bad = marketingKnownHeld([...read, ...code], secret)
     ?? read.flatMap(marketingContactsIn).find((c) => !ok.has(c.way));
   return bad ? `not published: it holds ${bad.kind.startsWith("e")
     ? "an" : "a"} ${bad.kind} the client did `

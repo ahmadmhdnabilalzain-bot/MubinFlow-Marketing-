@@ -229,6 +229,7 @@ export * from "./marketing-product-switch";
 export * from "./marketing-promises";
 export * from "./marketing-public";
 export * from "./marketing-public-figures";
+export * from "./marketing-public-known";
 export * from "./marketing-public-text";
 export * from "./marketing-reference-index";
 export * from "./marketing-registry";

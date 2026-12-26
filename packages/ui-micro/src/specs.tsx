@@ -55,7 +55,7 @@ export const MICRO_SPECS: readonly MicroSpec[] = [
       </div> },
   { id: "input", title: BI("micro.input"),
     schema: INPUT_SCHEMA, Sample: (p) => <Input lang={p.lang} ltr
-      tune={p.tune} type="tel" defaultValue="+971 50 123 4567"
+      tune={p.tune} type="tel" defaultValue="+971 5X XXX XXXX"
       label={pick(p.lang, TEXT.phone)}
       hint={pick(p.lang, TEXT.phoneHint)} /> },
   { id: "selector", title: BI("micro.selector"),

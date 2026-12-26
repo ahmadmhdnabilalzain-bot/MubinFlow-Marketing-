@@ -35,7 +35,8 @@ function world() {
     } },
     ports: { store: { list: async (_c: string, _k: string,
       f: (d: object) => boolean) => ({ ok: true, records: docs.filter(
-      (d) => f((d as { record: object }).record)) }) } } };
+      (d) => f((d as { record: object }).record)) }),
+      get: async () => ({ ok: false }) } } };
   const build = (n: number) => {
     fs.mkdirSync(path.join(dir, "build"), { recursive: true });
     fs.mkdirSync(path.join(dir, "docs"), { recursive: true });

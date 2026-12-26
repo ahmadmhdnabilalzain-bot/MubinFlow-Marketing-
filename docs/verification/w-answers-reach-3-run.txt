@@ -46,3 +46,13 @@ tracked runtime files 20, refused 0
 private number inside a script -> not published: it holds a phone number the client did not call public
 look-alike inside a script -> published
 number on the page -> not published: it holds a phone number the client did not call public
+
+Known contacts in every disguise (lead's ask), real door:
+"055 • 987 • 6543" in a script -> refused
+"055|987|6543" in a script -> refused
+"055\n987\n6543" in a script -> refused
+"559876543" in a script -> refused
+"owner (a) nakhla dot example" in a script -> refused
+"Owner At Nakhla.Example" in a script -> refused
+"AED 1,050,000" in a script -> passes
+"order 0012345678" in a script -> passes
