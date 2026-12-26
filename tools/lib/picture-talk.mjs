@@ -15,7 +15,11 @@ import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
   talkFor, talksUnder } from './talk-seats.mjs';
-import { settle } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
+import { fileHeld } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
+import { openRows } from './held-rows.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -94,6 +98,29 @@ export async function reviewTalk(ctx, { version, ok, points }) {
     again: laterAnswer(version, drawn), ...seats });
 }
 
+/** A ruled talk that does not yet let the step go on: the missing yes is
+ * asked in its time, and one held row tells the Account Manager. */
+export async function holdPicture(ctx, talk) {
+  const { file, step, jobNumber } = ctx;
+  const store = onOrder(file);
+  let why;
+  try {
+    await unfinished({ talks: store.talks, save: store.save, file,
+      order: jobNumber, matter: step, of: (t) => t.id === talk.id,
+      ...doorSeats(door(ctx, readOrder(file)), RULING) });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    why = e.message;
+  }
+  why ??= talkProblems([talk])[0] ?? `talk ${talk.id} is not confirmed`;
+  if (!openRows(file, jobNumber).some((r) => r.matter === talk.id)) {
+    fileHeld(file, heldRow({ order: jobNumber, matter: talk.id,
+      seat: talk.to, why: `${step} is held: ${why}`,
+      at: new Date().toISOString() }));
+  }
+  return held(step, why);
+}
+
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'
   + `${points}\nThe picture is not used: the step is now composed without `
   + 'it, from the brand\'s type, marks and filed screens. Answer one JSON '
@@ -116,7 +143,7 @@ export async function composedTalk(ctx) {
   if (!had || (had.state === 'confirmed' && !waits(had))) return had;
   // a ruled composition its asker turned down holds; nothing is bought
   if (had.stands === false && failedTries(had)) {
-    return held(step, refusal(had));
+    return holdPicture(ctx, had);
   }
   const ask = door(ctx, readOrder(file));
   const say = async (agent, task) => {
@@ -140,7 +167,7 @@ export async function composedTalk(ctx) {
       throw new Error(`picture-judge: ${step}: ruled against the composition`
         + `: ${words}`);
     } });
-  return unsettled(after) ? held(step, refusal(after)) : after;
+  return unsettled(after) ? holdPicture(ctx, after) : after;
 }
 
 /** The managing director's ruling ends the matter: the picture is used
@@ -150,7 +177,9 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
   // composed by the ruled act already: only its sign-off is owed
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
   if (talk.stands === false) {
-    if (!talk.acted) return held(step, refusal(talk));
+    if (!talk.acted) {
+      return holdPicture({ file, step, jobNumber, deps }, talk);
+    }
     return composeStep({ file, step, sign,
       fileRemade: await filing(file, step, flow) }, [ruling.text]);
   }
