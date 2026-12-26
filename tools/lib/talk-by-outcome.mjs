@@ -4,7 +4,7 @@ import { arrived } from './answer-arrived.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { later, sameWork } from './talk-outcome.mjs';
 import { paidSent } from './usage-watch.mjs';
-import { NOTHING_NEW, TRIED } from './talk-held.mjs';
+import { isTry, NOTHING_NEW, TRIED } from './talk-held.mjs';
 import { LATER } from './talks.mjs';
 
 /** A turn that holds the talk until `reopen`. */
@@ -48,8 +48,12 @@ export const BY_OUTCOME = {
       since: t.broke?.since ?? at(), why: said.why };
     const due = broke ? new Date(Date.parse(broke.since)
       + dueAfter(Math.max(broke.n - 1, 0)) * 60_000).toISOString() : said.at;
-    const kept = { ...t, ...(broke ? { broke } : {}),
-      ...(due ? { notBefore: due } : {}) };
+    // what the make filed on the talk stays (work made is never made
+    // again); the try's mark and a silence's refusal do not
+    const filed = broke ? now.turns.slice(t.turns.length)
+      .filter((x) => !isTry(x) && !x.refusal) : [];
+    const kept = { ...t, turns: [...t.turns, ...filed],
+      ...(broke ? { broke } : {}), ...(due ? { notBefore: due } : {}) };
     // a failure is said aloud to the caller, and no try is counted
     if (broke) return { ok: true, held: true, talk: kept, stop: said.why };
     if (now !== t || due) await file(kept);

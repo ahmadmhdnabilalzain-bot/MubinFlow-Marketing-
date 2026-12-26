@@ -58,6 +58,7 @@
   "tools/lib/app-look/held-talk.mjs",
   "tools/lib/approval-review.mjs",
   "tools/lib/approval-run.mjs",
+  "tools/lib/talk-unhad-verdict.mjs",
   "tools/lib/approval-talks.mjs",
   "tools/lib/card-preview-run.mjs",
   "tools/lib/card-talk-step.mjs",

@@ -1,7 +1,7 @@
 // A dropped call at any step of a ruled remake: the next run asks it
 // again, keeps what was paid for, buys nothing twice and ends as a run
 // with no drop does (LEDGER 5dp).
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -59,14 +59,23 @@ function world({ same, answer }, at) {
 
 /** Runs the job until it ends passed or held; other failures rerun. */
 async function toEnd(w) {
+  // a dropped call comes back on the clock: each rerun is 7 hours on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  try { return await reruns(w); } finally { mock.timers.reset(); }
+}
+
+async function reruns(w) {
   for (let n = 0; n < 4; n += 1) {
+    mock.timers.setTime(Date.now() + 7 * 3_600_000);
     try {
       return { end: `passed ${(await w.run()).content}`, made: w.made };
     } catch (e) {
       if (/held for the Account Manager/.test(e.message)) {
         return { end: 'held', made: w.made };
       }
-      if (!/dropped|vendor|refused the call/.test(e.message)) throw e;
+      // a drop leaves the talk waiting for its clock: the next run asks
+      if (!/dropped|vendor|refused the call|not confirmed|not acted on|clock/
+        .test(e.message)) throw e;
     }
   }
   return { end: 'never ended', made: w.made };

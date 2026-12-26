@@ -78,7 +78,7 @@ test('a maker whose thing was made again is not told none was bought',
         makes += 1;
         return { content: 'made', model: 'm',
           files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
-      } }), /held for the Account Manager/);
+      } }), /is held: .*not confirmed/);
     const after = told.filter((x) => /the judge holds/.test(x.task));
     assert.equal(makes, 2);
     assert.match(after[0].task, /It was made again/);

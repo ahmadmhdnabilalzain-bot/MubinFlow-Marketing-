@@ -1,5 +1,6 @@
 // The store a release reads: every talk file a probe wrote, and every list
 // it keeps in memory, put on disk as the flow's own store would have it.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

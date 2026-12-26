@@ -195,7 +195,9 @@ export async function madeTalk(ctx, faults, make, seats) {
 /** The words that refuse a thing the ruling stops. */
 export function stopped(t, makes) {
   // a make that brought nothing back is still to be tried: nothing is said
-  if (!ruledStop(t) || t.acted || (t.broke && !held(t))) return null;
+  // nor of a ruling a side has not confirmed: the clock asks it first
+  if (!ruledStop(t) || t.acted || t.state !== 'confirmed'
+    || (t.broke && !held(t))) return null;
   const last = t.turns.findLast((x) => ['ask', 'again'].includes(x.kind));
   return new LoopRefusal(`${HELD_FOR}: made ${makes} times and still `
     + `faulty: ${last.text}`);
