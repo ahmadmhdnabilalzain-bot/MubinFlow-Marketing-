@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T02:09Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T02:40Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -12,37 +12,37 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e7087f82, check 51878425240
-   (reds read, each with its mender). Waits ONLY for: two payment mends
-   (2ea827aggcuDG88VCF, unsaved in a long wait; second road K
-   2e6PQSRBPrWR6T2pZc `w-step1-payment-b`; reader P 2gFGW8LK3XUjhKjAKr), a
-   green check, my proof, PR 70. ONE last push, on my word: H `w-step1-app`
-   5b7aa353, L 2d87cfdf, K 0738f6f9, records `w-step1-records-all` d8bc38b8
-   (95 dead rows, read), CI 2fJsWnxv1b2qqWE2mW a2d2f176 (owes: concept
-   pictures front-walk:119, tool-bytes.json writer, browser tests one at a
-   time, set-up time in check.yml). J's `w-step1-ruled` went to step 2. Two
-   files in jobs/internal/guide-gaps: writer mended; I delete them at my join
-   (owner's yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 7e4218bb: each talk comes
-   back; "no" + nothing changed = held. web 2cfYPrHtCimGnQSWG1 2cff1c98
-   (Arabic clock test, release road per service); L 2cfnmfnfSwqDsyZ7KA
-   `w-talks-l9` 19fde511 (cards, rule-read, review loop); 2ghZ3bdpHXz6ykAPau
-   `w-talks-word`; Q 2fvRRW9QgeY1ubgwwe; D 2ecpFHfEvD3gRVAPpR (film-bar,
-   film-seats); app clock p2 2fb6Lf7Am818gLYsdC 806aa5ac, 2fnRiF7RtmfAjEJtiw
-   8ec0cc29; engine H 2eNy3j6D6s93EfmEuV a77b888d; J 2h9orvwKfzN3Su1HbN
-   1bc265ef. Judges: tools 2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB,
+   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e7087f82. Waits ONLY for:
+   the payment mend, a green check, my proof, PR 70. NOW: M pushes all but
+   payments (H, L 2d87cfdf, K 0738f6f9, records d8bc38b8, CI 7987327d); at
+   once start check.yml on it. Then ONE LAST push: payment `w-step1-payment`
+   f7a9e263 (2ea827aggcuDG88VCF; read by me; needs the yes of reader P
+   2gFGW8LK3XUjhKjAKr; K's fedb57df is NOT used), H `w-step1-app` e820bf04
+   (judge 2ejzLyJih7An4ezfrB), CI 2fJsWnxv1b2qqWE2mW's one-at-a-time browser
+   group 0202d961 once proven. Known talk faults: step 2, named in the proof.
+   Two files in jobs/internal/guide-gaps: I delete them at my join (owner's
+   yes).
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` c46823f8 (holds step 1's
+   e7087f82). To join: L 2cfnmfnfSwqDsyZ7KA 7c9e24f0; Q 2fvRRW9QgeY1ubgwwe
+   a4bee849; web 2cfYPrHtCimGnQSWG1 7ae6eae3 (now `w-talks-copy` + the
+   approval mend at approval-run.mjs:129); D 2ecpFHfEvD3gRVAPpR;
+   `w-talks-word` 5e3af1af (2ghZ3bdpHXz6ykAPau); J 2h9orvwKfzN3Su1HbN
+   `w-step1-ruled` ad055a14; app clock p2 2fb6Lf7Am818gLYsdC 5a98030e,
+   2fnRiF7RtmfAjEJtiw 8ec0cc29; engine H 2eNy3j6D6s93EfmEuV 6c4eec25 (build
+   hash owed). Judges: 2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB,
    2dSUc8e1RYYRPeEGx3.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw `w-tiers-out` 12f8ee7d; payment
-   2eRR9MBAvVreW15gMw a91128fd; connect gates 2gAiQEg8oUhH1EZipz 003ac56b (a
-   platform opens only by a PAID order naming it for that use); reader N
-   2dfyTdusDqehizQ4Sg (building: only the client's own seat signs); C
-   2fg5y8GQYiGh914xG7 `w-answers-reach-3` c34554d9 (NO: refuses honest sites,
-   two checks ruled); agent lines 2g3XogYceJ7Gevey7p 2d86e83e; browser
-   2cubj9sbXTYXePY6LW 37b4439e; pool cut 0f71d648 done, its maker
-   2gWqNddtE8CPqP3A4U now `w-paid-budget`; join helper 2hLXYKhrvyYV7NYHEW;
-   `w-client-references`, no limits 820ca445, H bb695614, `w-job-dir`, chat
-   join 862ea6bf, `w-documents-paid` K; `w-old-ways` joins last; file map
-   2dd94195 (9,245 files, 551 MB) made anew at the end.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw `w-tiers-out` 607cba47 (plan approval out);
+   payment 2eRR9MBAvVreW15gMw a7145055 (eight old browser reds, 13x5 table);
+   connect gates 2gAiQEg8oUhH1EZipz b2193fb8; signing N 2dfyTdusDqehizQ4Sg
+   620a94d8 (being mended: only the client's own seat signs); C
+   2fg5y8GQYiGh914xG7 `w-answers-reach-3` b4359c22; agent lines
+   2g3XogYceJ7Gevey7p e92d682a (I read 37baf3c9 before merge 3); browser
+   2cubj9sbXTYXePY6LW 9ad2b1e9; pool cut 0f71d648 done, its maker
+   2gWqNddtE8CPqP3A4U `w-paid-budget` 8242ee53 (NO, being mended); join helper
+   2hLXYKhrvyYV7NYHEW 7c35b5a7; `w-client-references`, no limits 820ca445, H
+   bb695614, `w-job-dir`, chat join 862ea6bf, `w-documents-paid` K;
+   `w-old-ways` joins last; file map 93c360af (9,249 files, 551 MB) made anew
+   at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
