@@ -3,14 +3,19 @@
 // of org/talk-channels.json). No plan reaches the client, and no money is
 // asked, until the Lead has confirmed both in its own words. A no hands
 // its words back for a new cap; after three rounds the manager above both
-// rules. A new budget is a new matter. Code writes no seat's words.
+// rules. A seat that says nothing is asked again at the talk's wake times;
+// no count ends it. A new budget is a new matter. Code writes no seat's
+// words.
 import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkEvent, marketingTalkOpen, marketingTalkUp,
-  marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
+  marketingTalkEvent, marketingTalkNeedsPerson, marketingTalkNoes,
+  marketingTalkOpen, marketingTalkSilent, marketingTalkUnheard,
+  marketingTalkUp, marketingTalkWaits, type MarketingTalk,
+  type MarketingTalkMove,
 } from "@payroll/engine/marketing";
+import { marketingTalkWoken } from "@payroll/marketing/marketing";
 import { ASKS as SPECIALIST_ASKS, bidOf } from "./ads-bid";
 import type { AdsRun } from "./ads-core";
 import type { AdsBid, AdsPlan, AdsPlatformPlan, CapAsk }
@@ -19,12 +24,12 @@ import { fileMatter } from "./team-matter";
 
 export const CAP_TALKS = "ads-cap-talk";
 const LEAD = "performance-lead", SPECIALIST = "ppc-specialist";
-/** Askings of a seat that brings nothing usable, over every restart,
- * and the least time between two: each pass makes one. */
-const ASKINGS = 3, GAP_MS = 60_000;
+/** The least time between two first askings of a seat: each pass makes
+ * one. */
+const GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
-  /** Askings of each seat not yet answered, and when the last was. */
-  asked: Record<string, { n: number; at: string }>;
+  /** When each seat not yet answered was last asked. */
+  asked: Record<string, string>;
   redone?: boolean; held?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
@@ -44,36 +49,65 @@ const shown = (o: Run) => o.lines.map((l) => {
 const history = (t: MarketingTalk) => t.turns.map((x) =>
   `${x.by} ${x.kind}: ${x.text}`).join("\n");
 
-/** One seat's answer: words and a plain yes or no. The asking is filed
- * before the call, so one that throws or is lost counts too; a pass that
- * brings no answer ends there. */
+/** Throws where `who` has had every asking and its wake time has not
+ * come. */
+function due(o: Run, who: string) {
+  if (marketingTalkSilent(o.kept.talk, who)) {
+    throw held(`${who} gave no answer and is asked again later`);
+  }
+}
+
+/** One seat's answer: words and a plain yes or no. The asking is put on
+ * the talk as unanswered before the call, so one that throws or is lost
+ * counts too, and taken off by an answer. */
 async function seat(o: Run, ask: CapAsk) {
   const call = o.r.p.capSeat;
   if (!call) throw held("no seat is joined to confirm it");
+  due(o, ask.role);
   const { asked } = o.kept;
   const was = asked[ask.role];
-  if (was && was.n >= ASKINGS) {
-    throw held(`${ask.role} was asked ${ASKINGS} times and gave no answer`);
-  }
-  if (was && Date.parse(o.r.at) - Date.parse(was.at) < GAP_MS) {
+  if (was && Date.parse(o.r.at) - Date.parse(was) < GAP_MS) {
     throw held(`${ask.role} is asked again at a later pass`);
   }
-  asked[ask.role] = { n: (was?.n ?? 0) + 1, at: o.r.at };
+  const before = o.kept.talk;
+  asked[ask.role] = o.r.at;
+  o.kept.talk = marketingTalkUnheard(before, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
   if (typeof got.yes !== "boolean" || !got.words.trim()) {
     throw held(`${ask.role} gave no answer`);
   }
+  o.kept.talk = before;
   delete asked[ask.role];
   return { yes: got.yes, words: whole(got.words) };
 }
 
+/** A specialist whose paid askings are used up is silent on the talk. */
+function hushed(o: Run) {
+  const spent = o.lines.some((l) => {
+    const b = o.r.s.bids?.[`${l.platform}:again`];
+    return b !== undefined && !b.said && b.tries >= SPECIALIST_ASKS;
+  });
+  let t = o.kept.talk;
+  while (spent && !marketingTalkSilent(t, SPECIALIST)) {
+    t = marketingTalkUnheard(t, SPECIALIST, o.r.at);
+  }
+  o.kept.talk = t;
+}
+
 /** New caps for every line, from what was said against the last. */
 async function again(o: Run, note: string) {
+  due(o, SPECIALIST);
   const round = o.kept.talk.turns.filter((x) => x.kind === "again"
     || x.kind === "ruling").length;
   for (const l of o.lines) {
-    o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
+    try {
+      o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
+    } catch (e) {
+      o.kept.talk = marketingTalkUnheard(o.kept.talk, SPECIALIST, o.r.at);
+      hushed(o);
+      throw e;
+    }
   }
 }
 
@@ -105,10 +139,14 @@ async function ruled(o: Run) {
     o.kept.talk = t;
     await o.save();
   });
-  // a refusal of the ruling is final: no seat is called on it again
   if (next.state !== "confirmed") {
-    const no = held(`${marketingTalkWaits(next).join(" and ")} did not `
-      + "accept the ruling");
+    const who = marketingTalkWaits(next).join(" and ");
+    // silence is no refusal: the clock asks again
+    if (!marketingTalkNoes(next).length) {
+      throw held(`${who} gave no answer on the ruling`);
+    }
+    // a refusal of the ruling is final: no seat is called on it again
+    const no = held(`${who} did not accept the ruling`);
     o.kept.held = no.message;
     throw no;
   }
@@ -171,14 +209,26 @@ function opened(r: AdsRun, matter: string,
       answered: whole(lines.map((l) => l.bid!.why).join("; ")) }, r.at) };
 }
 
-/** Held for good until the alarm is answered: a seat or the specialist
- * has had every asking, or the ruling was refused. */
-const spent = (o: Run) => o.kept.held !== undefined
-  || Object.values(o.kept.asked).some((a) => a.n >= ASKINGS)
-  || o.lines.some((l) => {
+/** A silent seat whose time has come is put on the talk to be asked
+ * once more; the specialist's paid question opens for that one asking. */
+async function wake(o: Run) {
+  const next = await marketingTalkWoken(o.r.e.host.ports.store,
+    o.r.client, o.kept.talk, o.r.at);
+  if (next === o.kept.talk) return;
+  o.kept.talk = next;
+  if (next.turns.at(-1)!.by === SPECIALIST) {
+    tries(o, SPECIALIST_ASKS - 1);
+  }
+  await o.save();
+}
+
+/** The unanswered paid questions, set to `n` askings used. */
+function tries(o: Run, n: number) {
+  for (const l of o.lines) {
     const b = o.r.s.bids?.[`${l.platform}:again`];
-    return b !== undefined && !b.said && b.tries >= SPECIALIST_ASKS;
-  });
+    if (b && !b.said) b.tries = Math.min(b.tries, n);
+  }
+}
 
 /** An answer to the alarm opens the talk anew, every count at zero. */
 async function release(o: Run) {
@@ -187,10 +237,7 @@ async function release(o: Run) {
   o.kept.talk = next;
   o.kept.asked = {};
   delete o.kept.held;
-  for (const l of o.lines) {
-    const b = o.r.s.bids?.[`${l.platform}:again`];
-    if (b && !b.said) b.tries = 0;
-  }
+  tries(o, 0);
   await o.save();
 }
 
@@ -228,12 +275,15 @@ Promise<void> {
     save: () => r.e.records.put(CAP_TALKS, key, kept) };
   await o.save();
   await release(o);
+  await wake(o);
   try {
     if (kept.held) throw new Error(kept.held);
     await settle(o);
   } catch (e) {
     await o.save();
-    if (spent(o)) await alarm(o, (e as Error).message);
+    if (kept.held || marketingTalkNeedsPerson(kept.talk)) {
+      await alarm(o, (e as Error).message);
+    }
     throw e;
   }
   for (const l of lines) l.bid = kept.caps[l.platform]!;

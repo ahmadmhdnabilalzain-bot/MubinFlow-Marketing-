@@ -60,7 +60,7 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
-  const site = writeSite(goodFiles(today()));
+  site = writeSite(goodFiles(today()));
   addLive3d(order, site);
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
     buildDir: path.relative(tmp, site),
@@ -96,6 +96,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
 });
 
 const shot = put('main-1.jpg', 'a picture');
+let site;
 /** `adjust` with stand-in seats: each call takes the next answer. */
 const checked = (file, answers) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `
@@ -154,7 +155,11 @@ test('three refusals go up, are ruled and confirmed, then a pass', () => {
     yes('I check the footer.')]);
   assert.match(had, /CONFIRMED by web-developer[^]*by quality-reviewer/);
   assert.match(open(), /OPEN adjustment round 2 is not done/);
-  assert.match(checked(done, [{ pass: true, words: 'In the footer.' }]),
+  // ruled not to stand: the same build passes nothing, whatever is said
+  const pass = [{ pass: true, words: 'In the footer.' }];
+  assert.match(checked(done, pass), /content has not changed/);
+  fs.appendFileSync(path.join(site, 'index.html'), '<footer>1 Way</footer>');
+  assert.match(checked(done, pass),
     /RECORDED round 2 done/);
 });
 

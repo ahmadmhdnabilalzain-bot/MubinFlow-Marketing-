@@ -23,8 +23,7 @@ const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
 /** Listed by name. read-back-page goes with the read-back.
  * arabic-approve: kept in job files, the tools' clock's, not this one. */
 const DELETED = ["read-back-page"];
-// click-cap: a row the engine branch added; it has no wake yet.
-const NOT_CLOCKED_HERE = ["arabic-approve", "click-cap"];
+const NOT_CLOCKED_HERE = ["arabic-approve"];
 /** Asked by their own timer's step: talks-wake-own.test.ts. */
 const OWN_TIMER = ["reader-panel", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
@@ -32,7 +31,7 @@ const OWN_TIMER = ["reader-panel", "team-queue"];
 const ON_FILE = ["floor-judge"];
 /** Kept on the order's own record and asked by the order's job:
  * worker-service's search-talk-wake and ads-talk-wake tests. */
-const BY_JOB = ["search-change-set", "ad-reading"];
+const BY_JOB = ["search-change-set", "ad-reading", "click-cap"];
 /** The channels as the store knows them: a row filed as another one is
  * covered by that one. */
 const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id)

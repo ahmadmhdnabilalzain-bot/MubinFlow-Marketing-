@@ -46,8 +46,10 @@ describe("a held click-cap talk on the real host", () => {
       for (const hour of [0, 1, 2]) {
         await expect(r.pass(hour)).rejects.toThrow("service down:");
       }
-      await expect(r.pass(3)).rejects.toThrow("asked 3 times");
-      expect(r.seat.asked).toBe(3);
+      // its wake time is past at hour 3: asked once; at hour 4 it is not
+      await expect(r.pass(3)).rejects.toThrow("service down:");
+      await expect(r.pass(4)).rejects.toThrow("asked again later");
+      expect(r.seat.asked).toBe(4);
       const l = await r.h.ports.store.list(CLIENT, "alarm");
       const alarms = l.ok ? l.records.map((x) => x.record) : [];
       expect(alarms).toHaveLength(1);
@@ -66,7 +68,7 @@ describe("a held click-cap talk on the real host", () => {
       alarms[0]!.subject, { kind: "action",
         words: "The service is back; ask again." })).toBe(true);
       expect((await r.pass(5)).platforms[0]!.bid.aed).toBe(1);
-      expect(r.seat.asked).toBe(4);
+      expect(r.seat.asked).toBe(5);
       await r.h.close();
     }, 60_000);
 });
