@@ -399,6 +399,17 @@ export const marketingTalkMute = (t: MarketingTalk, by: string,
   at: string): MarketingTalk =>
   hold(t, by, `${by} gave no ruling`, at, { silent: true });
 
+/** A new matter takes a confirmed talk's id: where a manager ruled on the
+ * old one, it stays on the shelf under a name of its own. */
+async function keepRuled(shelf: MarketingTalkShelf,
+  was: MarketingTalk | undefined, now: MarketingTalk): Promise<void> {
+  if (was?.ruler === undefined || was.state !== "confirmed"
+    || marketingTalkDue(was) || now === was) return;
+  let n = 1;
+  while (await shelf.get(`${was.id}~${n}`) !== undefined) n += 1;
+  await shelf.put({ ...was, id: `${was.id}~${n}` });
+}
+
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   v: MarketingTalkVerdict, seats?: MarketingTalkSeats):
@@ -416,6 +427,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   }
   let t = read === null ? was : marketingTalkVerdict(was, read);
   if (t === undefined) return undefined;
+  await keepRuled(shelf, was, t);
   if (seats !== undefined) {
     await shelf.put(t);
     t = await openersWord(t, v, seats, shelf.put);

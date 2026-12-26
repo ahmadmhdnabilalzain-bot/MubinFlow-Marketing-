@@ -9,6 +9,10 @@ describe("the mark of a work", () => {
     expect(marketingMarkOf({ list: ["a", "b "], words:
       "  Warm   bread daily. " })).toBe(marketingMarkOf(work));
   });
+  it("changes with a capital letter", () => {
+    expect(marketingMarkOf({ ...work, words: "Warm Bread daily." }))
+      .not.toBe(marketingMarkOf(work));
+  });
   it("changes with a word, an order of a list or a dropped item", () => {
     for (const other of [{ ...work, words: "Warm bread weekly." },
       { ...work, list: ["b", "a"] }, { ...work, list: ["a"] }]) {

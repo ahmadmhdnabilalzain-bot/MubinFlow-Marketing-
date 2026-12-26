@@ -130,6 +130,7 @@ for (const [name, back] of unanswered) {
       assert.deepEqual(confirmed, []);
       assert.notEqual(t.state, 'confirmed');
       assert.equal(t.stands, false);
+      assert.ok(asked.length > 2, 'no take-back was asked');
       assert.ok(asked.slice(2).every(Boolean), 'only the take-back');
     });
 }

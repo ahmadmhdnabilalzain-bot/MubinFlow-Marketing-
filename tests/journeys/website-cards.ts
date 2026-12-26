@@ -40,6 +40,8 @@ export function cardSeams(order: () => string) {
   return { get models() { return probe().models; },
     get readerModel() { return probe().readerModel; },
     get brandDir() { return path.dirname(order()); },
+    // the walk's own jobs folder, as the real host gives its makers
+    get jobsRoot() { return process.env["MF_JOBS_ROOT"]; },
     ask: bakery,
     seat: (q: unknown) => deps().seat(q),
     image: (a: unknown) => deps().image(a),
