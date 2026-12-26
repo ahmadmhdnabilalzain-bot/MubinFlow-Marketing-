@@ -107,7 +107,8 @@ function rowsOf(o) {
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
-const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind === 'ruling')
+export const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind
+  === 'ruling')
   ? t.ruler : t.to);
 
 /** The one row of a matter, filed once. */
