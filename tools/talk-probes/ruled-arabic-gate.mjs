@@ -23,7 +23,7 @@ export default async function probe() {
   });
   const gate = writerGate(async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),
-  () => ({ writer: 'copywriter', dir, say }));
+  () => ({ writer: 'copywriter', dir, say, piece: 'p' }));
   await step(() => gate([{ id: LINE, en: 'Book a visit', ar: AR }]),
     undefined, SAME)
     .catch((e) => e);
