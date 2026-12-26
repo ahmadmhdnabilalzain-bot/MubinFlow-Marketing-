@@ -5,8 +5,7 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
-import { fileMatter } from "@payroll/marketing-worker-service";
-import { serviceRecords } from "../social-view-node";
+import { loadServer } from "../load";
 import { releaseTool } from "../release-load";
 import { conceptsWait } from "../talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
@@ -190,12 +189,11 @@ async function readable(kit: import("../kit").HostKit, client: string,
 
 async function unprinted(client: string, job: string, concept: string,
   why: string) {
-  const records = serviceRecords();
-  if (!records) return;
-  await fileMatter({ records } as never,
-    `${client}/concept-print/${job}/${concept}`, { client, order: "-",
-      kind: "concept-print", at: new Date().toISOString(),
-      reasons: [why] });
+  const row = await loadServer<typeof import("../team-row-node")>(
+    "team-row-node.ts");
+  await row.fileRow(`${client}/concept-print/${job}/${concept}`, { client,
+    order: "-", kind: "concept-print", at: new Date().toISOString(),
+    reasons: [why] });
 }
 
 /** Whether the picked concept's picture is the file that was picked. A

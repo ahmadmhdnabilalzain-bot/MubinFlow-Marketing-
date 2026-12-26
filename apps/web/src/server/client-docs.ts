@@ -11,8 +11,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { seatFor } from "./data/common";
 import { noteComment } from "./social-view";
-import { serviceRecords } from "./social-view-node";
-import { fileMatter } from "@payroll/marketing-worker-service";
+import { loadServer } from "./load";
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import type { Seat } from "./seat";
 
 export type DocState = "waiting" | "approved" | "change-asked"
@@ -66,14 +66,15 @@ function fileOf(client: string): string | null {
 /** A signed copy that cannot be read is ours to put right: one row for
  * each document, and nothing else is lost to it. */
 export async function fileFaults(client: string, docs: SiteDoc[],
-  records = serviceRecords()) {
+  records?: ServiceRecords) {
   for (const d of docs) {
-    if (!d.approvedFault || !records) continue;
-    await fileMatter({ records } as never,
-      `${client}/approved-copy/${d.artifact}`, { client, order: "-",
-        kind: "approved-copy", at: new Date().toISOString(),
-        reasons: [`the signed copy of ${d.artifact} is changed, cut or `
-          + "missing"] });
+    if (!d.approvedFault) continue;
+    const row = await loadServer<typeof import("./team-row-node")>(
+      "team-row-node.ts");
+    await row.fileRow(`${client}/approved-copy/${d.artifact}`, { client,
+      order: "-", kind: "approved-copy", at: new Date().toISOString(),
+      reasons: [`the signed copy of ${d.artifact} is changed, cut or `
+        + "missing"] }, records);
   }
 }
 
