@@ -9,6 +9,8 @@ import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
+import { endsHeld } from './held-end.mjs';
+import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 
@@ -49,6 +51,15 @@ const got = async (p) => (await p).get('c1').record;
 const why = (r) => talkProblems(r.talks).join('; ') || r.findings
   .map((f) => `${f.file}:${f.line} "${f.words}" (${f.why})`).join('; ');
 
+// no ruling lifts a rule finding: the draft has one row, the code's own and
+// no talk's, until it is released and the writer works it again
+const STUCK = 'rule-stands-c1';
+const held = (asks) => ({ words: 'blocked: a.md:1 "marked live"', asks,
+  open: 0, rows: [{ matter: STUCK, talk: false,
+    says: 'no ruling lifts a rule: release it' }] });
+// the release's work: the writer once, and the two reads of its draft
+const freed = { goes: true, own: [STUCK], remade: 3 };
+
 export default async function probe() {
   await assert.rejects(run(async () => {
     throw new Error('the writer run failed');
@@ -58,6 +69,8 @@ export default async function probe() {
   // and handed nothing back, so the draft then carries none
   const at = folder();
   let kept;
+  endsHeld({ stop: held([2, 1]), late: freed, quiet: freed },
+    () => released());
   const never = await step(
     async () => (kept = await got(run(async (d) => d, at))),
     (r) => (r.status === 'blocked' ? `blocked: ${why(r)}` : ''),

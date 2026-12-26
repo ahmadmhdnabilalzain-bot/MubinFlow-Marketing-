@@ -16,6 +16,7 @@ import {
   closeRound, endRound, keepRefused, roundBuild, roundOf, roundOpen,
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
+import { buildUnread } from './build-needs.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -342,6 +343,8 @@ async function stepped(ctx) {
   const stamp = buildRecordOf(order)?.stamp;
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
+  const lost = buildUnread(file, ctx.jobNumber);
+  if (lost.length) return wait(lost.join('; '));
   const told = order.buildMatchTold;
   if (told?.record === stamp) {
     const still = await heldStill(ctx, told);

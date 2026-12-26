@@ -10,9 +10,11 @@ const at = (dir, id) => path.join(dir, `hand-in-${
   String(id).replace(/[^a-z0-9.-]+/gi, '_')}-${createHash('sha256')
   .update(String(id)).digest('hex').slice(0, 8)}.txt`);
 
-/** What a floor talk's row says where no note was left. */
-export const FLOOR_HAND_IN = byCommand('node --import tsx '
-  + 'tools/floor-gate.mjs, with the options of the judging it follows');
+/** What a floor talk's row says where no note was left: the judging's
+ * options are not known here, so it is words and no command. */
+export const FLOOR_HAND_IN = 'The maker of the piece works it again, and '
+  + 'whoever runs the floor gate (tools/floor-gate.mjs) judges the new '
+  + 'piece with the options of the last judging.';
 
 export function keepHandIn(dir, id, command) {
   fs.mkdirSync(dir, { recursive: true });
