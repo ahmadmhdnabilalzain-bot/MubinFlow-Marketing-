@@ -770,6 +770,11 @@
    "export": "answerDrops",
    "why": "the agents' own talk on dropped cards; no client sees options"},
   {"dir": "tools/lib", "file": "drop-testkit.mjs", "export": "dropper",
-   "why": "a test helper that fails one call; it shows nothing"}
+   "why": "a test helper that fails one call; it shows nothing"},
+  {"dir": "tools/lib", "file": "social-held.mjs", "export": "dropRows",
+   "why": "removes a held piece's rows; no options are shown"},
+  {"dir": "tools/lib", "file": "cards-drop-talk.mjs",
+   "export": "DROP_READ",
+   "why": "the first words of one seat's task; no options are shown"}
  ]
 }

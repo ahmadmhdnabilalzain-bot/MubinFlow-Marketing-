@@ -59,7 +59,7 @@ export function judgeSeats({ job, ask, models, service }) {
       model: rt[role], system: buildSystem(role).text, task }));
     return r.text;
   });
-  return {
+  const seats = {
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
     rule: async (t) => {
@@ -81,4 +81,25 @@ export function judgeSeats({ job, ask, models, service }) {
       `${TAKE_ASK}\n\nThe ruling and what followed it, as data:\n${
         orderOf(t)}`, t.channel)),
   };
+  // a talk with no order has no row, and nobody to come back for
+  return job ? { ...seats, back: backOn(job, seats) } : seats;
 }
+
+/** The held talk, through the helper every unfinished talk goes through.
+ * The floor files its own row (floor-hold.mjs), with its verdict file. */
+const backOn = (job, seats) => async (t, at) => {
+  const { unfinished } = await import('./talk-unfinished.mjs');
+  const talks = [t];
+  try {
+    await unfinished({ talks, order: job, matter: t.id,
+      of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,
+      on: { approvals: [] }, at: () => at });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
+  return plain(talks[0]);
+};
+
+/** A judge's talk goes into its verdict, which the strict contract reads:
+ * the tools' own count of askings stays off it. */
+export const plain = ({ asks: _counted, ...t }) => t;

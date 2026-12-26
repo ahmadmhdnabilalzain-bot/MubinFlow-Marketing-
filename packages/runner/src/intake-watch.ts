@@ -39,7 +39,7 @@ export const INTAKE_WATCH_RULES = [
   + "price is set yet; you said 5,000 is what you can spend`), as may their "
   + "products' prices and ad spend suggested as paid to Google or Meta.",
   "Do not refuse for style, for length, for a question asked in another "
-  + "order, or for confirming in one line what is already known.",
+  + "order, or for saying back what is already known.",
   "When `again` is true, this reply was rewritten after a refusal, and "
   + "refusing it ends the sale: refuse it only if sending it would do "
   + "harm (promises what we do not sell or cannot give, breaks a rule, "

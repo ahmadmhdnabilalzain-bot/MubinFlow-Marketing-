@@ -29,4 +29,4 @@ client may never have briefed a website.
 ## Watch for
 
 - Over-asking: a new client can be overwhelmed. Lead the talk, one
-  topic at a time, and summarise what you heard before moving on.
+  topic at a time, and say back all you heard before moving on.

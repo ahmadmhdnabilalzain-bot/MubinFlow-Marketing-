@@ -31,6 +31,7 @@ import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
 import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
   from './interaction-index.mjs';
+import { rowGone } from './held-file.mjs';
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
@@ -228,6 +229,7 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   if (ruledStop(talk)) {
     if (!talk.acted) throw heldPlan(ctx, talk);
   }
+  if (talk.state === 'confirmed') rowGone(ctx.file, base, ctx.order);
   return record.plan;
 }
 

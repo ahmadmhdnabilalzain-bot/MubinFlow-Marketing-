@@ -221,3 +221,5 @@ release it (lead: after three returns a hold has its row like every talk).
 Every other record is still an agent's decision.
 - N bf49f89582 and reader 30f692185d answer one red two ways: kept the
   reader (no service: the client chat asks), N's throw test left out.
+- ledger debts: re-dating taken; rows 5dy and 5dz left out until their
+  ledger entries join. Order with no service: checkout shows no price.

@@ -4,6 +4,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { findChromium } from "../src/chromium";
+import { lock } from "../src/session";
 import { createSiteLook } from "../src/look";
 import { files } from "./kit";
 
@@ -69,3 +70,8 @@ describe.skipIf(findChromium() === null)("review-look: nothing is sent",
       expect(got).toEqual([]);
     }, 60_000);
   });
+
+it("keeps a stranger's sites apart: no browser turns isolation off", () => {
+  expect(lock("http://127.0.0.1:1").join(" "))
+    .not.toMatch(/site-per-process|IsolateOrigins|site-isolation/);
+});

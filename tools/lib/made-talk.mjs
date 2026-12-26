@@ -5,6 +5,7 @@
 // rules whether the thing is used.
 import { createHash } from 'node:crypto';
 import { markOf } from './really-changed.mjs';
+import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { held } from './talk-ruling.mjs';
@@ -96,10 +97,7 @@ export function earlierMade(ctx, seats, left) {
   const { reviewer } = seatsOf(ctx);
   const ask = asking(seats);
   return unfinished({ talks: ctx.record.talks, save: seats.save,
-    order: ctx.ports.folder?.job ?? ctx.job.id, matter: id,
-    // the held row lies in the job's folder; with none, on the record
-    ...(ctx.ports.folder ? { dir: ctx.ports.folder.dir }
-      : { on: ctx.record }),
+    ...rowsFor(ctx), matter: id,
     // a confirmed talk stays in sight, so that its row is removed
     // (one held for another reason is the make's own to refuse)
     of: (t) => t.id === id && (unheard(t)

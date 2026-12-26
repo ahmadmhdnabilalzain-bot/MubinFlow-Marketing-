@@ -121,6 +121,21 @@
    "en": "Sales: the event to count"
   },
   {
+   "id": "client.app-start-ads.appId",
+   "ar": "تثبيت التطبيق: رقم تطبيقك",
+   "en": "App installs: your app number"
+  },
+  {
+   "id": "client.app-start-ads.appStore",
+   "ar": "تثبيت التطبيق: المتجر",
+   "en": "App installs: the store"
+  },
+  {
+   "id": "client.app-start-ads.appUrl",
+   "ar": "تثبيت التطبيق: صفحة المتجر (https://)",
+   "en": "App installs: the store page (https://)"
+  },
+  {
    "id": "client.app-start-ads.tier",
    "ar": "الباقة",
    "en": "Package"
@@ -194,6 +209,11 @@
    "id": "client.app-start-ads.goals.bookings",
    "ar": "حجوزات",
    "en": "Bookings"
+  },
+  {
+   "id": "client.app-start-ads.goals.installs",
+   "ar": "تثبيت التطبيق",
+   "en": "App installs"
   },
   {
    "id": "client.app-start-ads.goals.awareness",

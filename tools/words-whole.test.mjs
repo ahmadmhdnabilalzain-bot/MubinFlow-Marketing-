@@ -122,3 +122,49 @@ test('a planted cut of a held reason is found', () => {
   assert.ok(CUT.test(planted));
   assert.equal(ALLOWED.cuts.some((r) => planted.includes(r.has)), false);
 });
+
+// 5dp, the intake chat: neither its code nor the packs it reads may ask
+// it to shorten, sum up or cap what is said to or by the client. Kept
+// out of this scan by the lead's ruling: declining what we do not sell
+// in one sentence (five-services.ts, client-words.md).
+const CHAT_ASKS = new RegExp(['short (turns?|questions|reflection)',
+  'few short', 'about \\d+ sentences', '(in|with) one short sentence',
+  'say (it|them) in one sentence',
+  'in one (plain |short )?line', 'one plain line', 'one line of why',
+  'name and one line', 'summari[sz]e ', 'briefly',
+  'short\\s+sentences', '(at most|up to|no more than) (the )?\\d+ '
+    + '(references|that|gaps|questions|points)', '\\(at most \\d+\\)'
+].join('|'), 'i');
+const CHAT_CODE = ['runner/src/intake-stages.ts',
+  'runner/src/intake-agents.ts', 'runner/src/intake-watch.ts',
+  'runner/src/positioning-seat.ts',
+  'runner/src/intake-browse-seat.ts',
+  'marketing/src/marketing/services/intake-chat-fields.ts',
+  'marketing/src/marketing/services/intake-chat-scope.ts'];
+const PACK = 'skills/client-onboarding/';
+const CHAT_PACK = ['SKILL.md', 'library/discovery/index.md',
+  'library/discovery/new-site.md', 'library/discovery/staged-questions.md',
+  'frameworks/needs-method.md', 'frameworks/question-design.md',
+  'frameworks/plain-word-intake.md',
+  'playbooks/lead-a-non-marketer.md'];
+
+test('no instruction the chat agent gets asks it to be short', () => {
+  const code = sources.filter((s) => CHAT_CODE.includes(s.file))
+    .flatMap(({ file, text }) => strings(parse(text, { sourceType: 'module',
+      plugins: ['typescript'] }).program).map((has) => ({ file, has })));
+  assert.equal(new Set(code.map((c) => c.file)).size, CHAT_CODE.length);
+  const packs = CHAT_PACK.map((f) => ({ file: PACK + f, has: fs
+    .readFileSync(path.join(ROOT, PACK + f), 'utf8') }));
+  assert.deepEqual([...code, ...packs].flatMap(({ file, has }) => {
+    const m = CHAT_ASKS.exec(has.replace(/\s+/g, ' '));
+    return m ? [`${file}: ${m[0]}`] : [];
+  }), []);
+});
+
+test('planted: a short turn asked of the chat is found', () => {
+  for (const s of ['Keep short turns.', 'At most about 5 sentences',
+    'said back in one short line', 'in plain short sentences',
+    'at most the 3 that block', 'at most 5 references']) {
+    assert.match(s, CHAT_ASKS);
+  }
+});

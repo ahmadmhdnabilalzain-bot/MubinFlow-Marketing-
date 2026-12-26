@@ -74,6 +74,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
         event: 'opener', answer: material, save,
+        material: () => material,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
         again: answer,

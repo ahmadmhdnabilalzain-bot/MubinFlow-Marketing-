@@ -112,7 +112,10 @@ const api = {
     h: number) {
     const el = host(w, h), budget = makeBudget(4);
     const m = mountBgRetro(el, envOf(tier), { kind }, budget)!;
-    await new Promise((r) => setTimeout(r, ms));
+    const wait = (t: number) => new Promise((r) => setTimeout(r, t));
+    await wait(ms);
+    // then for the window to be full, however long this machine takes
+    while (m.mode === "live" && m.frames < 30) await wait(100);
     const out = { mode: m.mode, frames: m.frames, steps: m.steps,
       scale: m.scale, over: budget.over() };
     m.dispose(); el.remove();

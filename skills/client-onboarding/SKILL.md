@@ -91,7 +91,7 @@ Open the file the client's words point to, and read it to its end:
 9. Label claims stated, observed or assumed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets
-    your recommended choice in one plain line; a clear request wins.
+    your recommended choice in plain words; a clear request wins.
 12. Settle the media source of every piece: the client's own, or made by
     smart tools from their material. We sell no shoots.
 

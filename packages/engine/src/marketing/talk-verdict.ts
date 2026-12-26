@@ -64,6 +64,9 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A held talk asked again where its time has come (10 minutes, an
+   * hour, then every six); the talk as it now is. */
+  back?: (t: MarketingTalk, at: string) => Promise<MarketingTalk>;
 };
 export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */
@@ -358,12 +361,26 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       + "the matter is closed", v.at);
 }
 
+/** A ruled talk no call can move any more, a side silent or still not
+ * confirming, is held: its row is filed and a release opens it. */
+function ended(t: MarketingTalk, at: string): MarketingTalk {
+  if (t.ruler === undefined || t.state === "confirmed" || stuck(t)
+    || !marketingTalkNeedsPerson(t)) return t;
+  const who = marketingTalkSilenced(t)[0] ?? marketingTalkNoes(t)[0];
+  return who === undefined ? t
+    : hold(t, who, `${who} did not confirm the ruling`, at);
+}
+
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   v: MarketingTalkVerdict, seats?: MarketingTalkSeats):
   Promise<MarketingTalk | undefined> {
   let was = await shelf.get(v.id);
   let read: MarketingTalkVerdict | null = v;
+  if (was !== undefined && seats?.back && stuck(was)) {
+    was = await seats.back(was, v.at);
+    await shelf.put(was);
+  }
   if (was !== undefined && seats !== undefined) {
     const mended = await makersWord(was, v, seats, shelf.put);
     was = mended.t;
@@ -375,6 +392,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
     await shelf.put(t);
     t = await openersWord(t, v, seats, shelf.put);
     t = await marketingTalkUp(t, seats, () => v.at, shelf.put);
+    t = ended(t, v.at);
   }
   await shelf.put(t);
   return t;

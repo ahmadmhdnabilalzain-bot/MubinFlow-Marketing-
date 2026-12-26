@@ -76,7 +76,7 @@ function guardrailProblems(st: MarketingIntakeChatState): string[] {
   if (st.assetsMissing === undefined) out.push("whether copy, photos and "
     + "logo are missing is not recorded (assets)");
   if (st.deliverables === undefined) out.push("no deliverable list: "
-    + "summarise exactly what will be delivered (deliverables)");
+    + "list everything that will be delivered (deliverables)");
   else if (!marketingChatListConfirmed(st)) out.push("the client has "
     + "not typed the confirming word on the current deliverable list");
   return out;
@@ -95,7 +95,7 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   const need = MARKETING_INTAKE_FIELDS[st.service];
   const toConfirm = Object.keys(st.prefilled ?? {});
   if (toConfirm.length > 0) out.push("already known, still to be "
-    + "confirmed or corrected by the client in one short line (then "
+    + "confirmed or corrected by the client, said back whole (then "
     + `record it): ${toConfirm.join(", ")}`);
   if (need.site && marketingChatScenario(st) === "upgrade"
     && st.study === null) {

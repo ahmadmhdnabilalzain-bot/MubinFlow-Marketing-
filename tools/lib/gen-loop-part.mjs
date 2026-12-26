@@ -19,12 +19,22 @@ const dirFor = (folder = {}) => {
   return root && job ? jobDir(root, job) : null;
 };
 
+/** Where a held row of this loop lies, for the shared helper: the job's
+ * folder, however it was named; with none, the record itself. */
+export function rowsFor(ctx) {
+  const { folder } = ctx.ports;
+  const dir = dirFor(folder);
+  return { order: folder?.job ?? usageContext().job ?? ctx.job.id,
+    ...(dir ? { dir } : { on: ctx.record }) };
+}
+
 /** What the job is made from: its task, and its reference files' bytes. */
 const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
   job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
 
-/** { had, save(part), done(talks) } of one job, in `folder` ({ dir } or
- * { job, root }) or the usage context's; null where there is neither. */
+/** { had, save(part), done(talks), kept, rows, job } of one job: `kept`
+ * files its rule read, `rows` (its folder) its held rows, in `folder`
+ * ({ dir } or { job, root }) or the usage context's; null where neither. */
 export function partOf(job, folder) {
   const dir = dirFor(folder);
   if (!dir) return null;
@@ -33,6 +43,9 @@ export function partOf(job, folder) {
   const kept = readKept(file, null);
   const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
+    kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
+    // a job's folder is named by its number
+    rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     save: (part) => keepJson(file, part), waiting,
     done: (talks) => {
       keepJson(file, { done: true, talks });

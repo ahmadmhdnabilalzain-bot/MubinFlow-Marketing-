@@ -94,7 +94,10 @@ export function createFlow(d: FlowDeps) {
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     if (o.tier !== STUDY) {
       const owed = await stillOwed(d, o);
-      if (owed) return refuse(owed.code, owed.message);
+      if (owed) {
+        return { ...refuse(owed.code, owed.message),
+          ...(owed.short ? { short: owed.short } : {}) };
+      }
     }
     if (o.service === undefined) return unsetTier(o);
     const ask = marketingPayAsk(o, {
@@ -326,7 +329,7 @@ export function createFlow(d: FlowDeps) {
     /** Whether the order may be paid now, or the code that says it
      * waits (LEDGER 4re): used by the page before it shows a button. */
     async payState(client: string, id: string):
-    Promise<R<object>> {
+    Promise<R<object> & { short?: number }> {
       const o = await d.book.order(client, id);
       if (!o) return refuse("no-order", "No such order.");
       if (o.state === "paid") return paidAlready();
