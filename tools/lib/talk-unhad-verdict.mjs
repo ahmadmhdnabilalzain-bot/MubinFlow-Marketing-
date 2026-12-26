@@ -1,4 +1,10 @@
 // What the planted runs of one row say where a side never confirms.
+import { MADE_ON_LATE_YES } from './talk-exceptions.mjs';
+
+/** Calls run 2 made that were bought before: a listed row's one ruled
+ * first make is none. */
+export const madeAgain = (run) => (run.id in MADE_ON_LATE_YES
+  && run.ruledMade === 1 ? run.remade - 1 : run.remade);
 
 /** Why the row fails; '' where its step held for the missing confirmation.
  * `both`: the same ruling confirmed by both; `one`: a side withholding;
@@ -44,5 +50,6 @@ export function yesFault(run, mode) {
   if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
   if (run.told > 1) return `told ${run.told} times of one held matter`;
   if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
-  return run.remade ? `made on the late yes: ${run.remade} calls` : '';
+  const paid = madeAgain(run);
+  return paid ? `made on the late yes: ${paid} calls` : '';
 }

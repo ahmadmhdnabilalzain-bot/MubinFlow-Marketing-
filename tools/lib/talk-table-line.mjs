@@ -2,7 +2,8 @@
 // side withholds its yes, each side in turn), `quiet` (it says nothing and
 // nobody releases; the clock asks again) and `late` (the account manager
 // releases). Stand-ins only.
-import { MADE_ON_LATE_YES, NEVER_GOES_ON } from './talk-exceptions.mjs';
+import { NEVER_GOES_ON } from './talk-exceptions.mjs';
+import { madeAgain } from './talk-unhad-verdict.mjs';
 
 export const MODES = ['unhad1', 'unhad2', 'quiet1', 'quiet2', 'late1'];
 
@@ -25,10 +26,7 @@ const cameBack = (id, run) => run.again === ''
     && !run.lost?.length);
 
 /** [runs 2, run 3] bought, a ruled first make taken off. */
-function bought(id, run) {
-  const allowed = id in MADE_ON_LATE_YES && run.ruledMade === 1 ? 1 : 0;
-  return [Math.max(0, (run.remade ?? 0) - allowed), run.after ?? 0];
-}
+const bought = (run) => [madeAgain(run) || 0, run.after ?? 0];
 
 export function line(id, runs) {
   const { unhad1, unhad2, quiet1, quiet2, late1 } = runs;
@@ -41,7 +39,7 @@ export function line(id, runs) {
     && !late1.misnamed?.length && !late1.left?.length;
   // only the released run: a quiet one may stop part way, so that what its
   // run 2 makes was never made before
-  const paid = bought(id, late1);
+  const paid = bought(late1);
   return [id, yes(isHeld(id, unhad1) && isHeld(id, unhad2)),
     yes(cameBack(id, quiet1) && cameBack(id, quiet2)), yes(told),
     paid.every((n) => n === 0) ? 'yes' : `no (${paid.join(', ')})`]

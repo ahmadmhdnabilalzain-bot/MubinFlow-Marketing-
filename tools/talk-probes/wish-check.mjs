@@ -6,6 +6,7 @@ import { settleWishes, wishFaults } from '../lib/wish-checks.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const BAD = { caption: 'Come and see it' };
@@ -45,7 +46,7 @@ export default async function probe() {
   const good = {};
   await run(() => true, good);
   // the fourth mend, made on the ruling, is the first that keeps it
-  const never = {};
+  const never = { talks: onDisk([]) };
   await step(() => run((turn) => turn > 3, never), undefined, SAME);
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
