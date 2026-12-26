@@ -4,8 +4,8 @@
 // caller asks again, and never passes or files it.
 //
 // It reads by shape. An object standing alone is read by its fields; with
-// anything beside it, only its own "verdict" makes it count. A pass is
-// clean: the asked keys and nothing else filled.
+// anything beside it, only a fault that says its own "verdict" counts. A
+// pass counts only alone, and clean: the asked keys and nothing else filled.
 //
 // Every alphabet counts: a letter or digit is \p{L} or \p{N}, never \w.
 // Known to slip: a yes whose words say in some other way than BLIND's that
@@ -118,11 +118,14 @@ function twice(text) {
   return false;
 }
 
+// the block some doors require a seat to add beside its answer
+const BAR = /<bar>[\s\S]*?<\/bar>/g;
+
 /** The tag pairs an answer may stand in; any other is something beside. */
 const TAGS = /^<(answer|verdict|result|output|json)>\s*([\s\S]*?)\s*<\/\1>$/i;
 
 /** `s` without the fence and the one pair of tags it may stand in. */
-const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
+const unwrapped = (s) => s.replace(BAR, '').trim().replace(FENCE, '').trim()
   .replace(TAGS, '$2')
   .replace(FENCE, '').trim();
 
@@ -183,8 +186,9 @@ export function judged(got, kind, keys) {
     && String(value.verdict).toLowerCase() !== kind) {
     return unreadable('"verdict" does not agree with the answer');
   }
-  if (beside && value.verdict === undefined) {
-    return unreadable('words stand beside the object and it has no verdict');
+  // words beside may take a yes back, or be a form quoted by a blind seat
+  if (beside && (kind === 'pass' || value.verdict === undefined)) {
+    return unreadable('words stand beside the object');
   }
   if (kind === 'fault') {
     return ['passed', 'pass'].some((k) => value[k] === true)
