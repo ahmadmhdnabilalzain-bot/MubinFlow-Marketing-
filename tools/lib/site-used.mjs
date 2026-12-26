@@ -53,12 +53,12 @@ export async function say(ctx, role, step, task) {
     ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, role, task);
 }
 
-function hold(ctx, artifact, why, seat) {
+function hold(ctx, artifact, why, seat, matter = `used/${artifact}`) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
   // said for the Account Manager: the row the host tells them from
   rowOn(ctx.order, {
     order: ctx.order.jobNumber ?? ctx.orderNumber ?? ctx.order.orderId,
-    matter: `used/${artifact}`, seat, why });
+    matter, seat, why });
   ctx.save();
   return { hold: why };
 }
@@ -162,7 +162,7 @@ async function makerSays(ctx, source, t) {
 const openDoubt = (talks, source, agent) => {
   const base = handOver(source, agent);
   return talks.find((t) => t.state !== 'confirmed'
-    && (t.id === base || t.id.startsWith(`${base}#`)))?.question;
+    && (t.id === base || t.id.startsWith(`${base}#`)));
 };
 
 /** The doubt to the source's maker and back until the producer confirms
@@ -237,20 +237,24 @@ export async function producerSays(ctx, artifact, agent, document,
     const { artifact: name, version } = sources[i];
     const talks = ctx.order.talks ?? [];
     const [refused] = against(talks, said.at);
-    const doubt = openDoubt(talks, sources[i], agent)
+    const doubt = openDoubt(talks, sources[i], agent)?.question
       ?? (said.wrong ? said.words : undefined);
     const { words, why } = refused || !doubt
       ? { words: said.words, why: refused }
       : await talked(ctx, agent, sources[i], doubt);
     if (why) {
+      // a talk still to be ended gives the row its name, so that a release
+      // of the row reopens it
       return hold(ctx, artifact, `${tell} may not build on ${said.at} `
-        + `(${doubt ?? said.words}); ${why}`, agent);
+        + `(${doubt ?? said.words}); ${why}`, agent,
+      openDoubt(ctx.order.talks ?? [], sources[i], agent)?.id);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
   }
   // it goes on: an earlier hold's row is no longer true
-  if (rowsOff(ctx.order, [`used/${artifact}`])) ctx.save();
+  if (rowsOff(ctx.order, [`used/${artifact}`,
+    ...sources.map((x) => handOver(x, agent))])) ctx.save();
   return { rows };
 }
 
