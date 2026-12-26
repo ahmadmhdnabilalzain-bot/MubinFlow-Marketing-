@@ -19,6 +19,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { heldError, heldRow } from './held-row.mjs';
+import { lockRun, unlockRun } from './run-lock.mjs';
 import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
   from './paid-held.mjs';
 import { jobDir, usageContext } from './usage.mjs';
@@ -212,9 +214,30 @@ function bought(s, dir, print, got, { keep }) {
     reject: () => entry && refuse(entry) };
 }
 
+/** The longest a provider is given: a run waits this long for another. */
+const WAIT_LIMIT = 600_000;
+
+/** One run at a time on one ask, so that two never both pay: the second
+ * waits, then reads the kept answer. A holder that died is taken over; one
+ * that never ends leaves the ask for later. Returns the release. */
+async function alone(dir, print, c) {
+  const file = path.join(dir, 'answers', `${print}.lock`);
+  const until = Date.now() + WAIT_LIMIT;
+  while (!lockRun(file)) {
+    if (Date.now() >= until) {
+      throw heldError(heldRow({ order: c.job, matter: `answer ${c.step}`,
+        seat: c.role, at: new Date().toISOString(),
+        why: 'another run is still buying this answer' }));
+    }
+    await new Promise((ok) => setTimeout(ok, 1000));
+  }
+  return () => unlockRun(file);
+}
+
 /** The answer on file for `request`, or `pay()`'s: { got, accept,
  * returned }. `free` is one read back; `unread` says no reader will look. */
-async function once(request, pay, { good, free, talk, keep, renew }) {
+async function once(request, pay, how) {
+  const { good, free, talk, keep, renew, reading } = how;
   const c = usageContext();
   const dir = folderOf(c);
   // a talk's question goes by its turn; work inside a talk is kept
@@ -223,13 +246,19 @@ async function once(request, pay, { good, free, talk, keep, renew }) {
   const s = current();
   const print = printOf(request, { job: c.job, step: c.step, role: c.role,
     order: c.order, ...(question && { turn: talkTurn() }) });
-  const had = filed(s, dir, print, free, renew);
-  if (had) return had;
-  const got = await pay();
-  if (!good(got) || (question && !mayKeep(request.task, got.result))) {
-    return plain(got);
-  }
-  return bought(s, dir, print, got, { keep });
+  const release = await alone(dir, print, c);
+  try {
+    const had = filed(s, dir, print, free, renew);
+    if (had) return had;
+    const got = await pay();
+    if (!good(got) || (question && !mayKeep(request.task, got.result))) {
+      return plain(got);
+    }
+    const made = bought(s, dir, print, got, { keep });
+    // a render is read before another run may look for it
+    if (reading && await accepts(reading, got)) made.accept();
+    return made;
+  } finally { release(); }
 }
 
 /** True where the caller's reading function took the answer. */
@@ -265,11 +294,11 @@ export const hasSound = (got) => Boolean(got.made?.bytes?.length);
  * its bytes, before anything judges it: what was paid for costs nothing. */
 export async function answeredMedia(request, pay, reading) {
   doorIn();
-  const { got, accept } = await once(request, pay, {
+  const { got } = await once(request, pay, {
+    reading,
     good: (a) => a.ok !== false,
     free: (a) => ({ ...a, ...(a.cost !== undefined && { cost: 0 }),
       ...(a.made && { made: { ...a.made, cost: 0 } }) }),
   });
-  if (await accepts(reading, got)) accept();
   return got;
 }
