@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { heldList, writeList } from './held-list.mjs';
-import { joinRows, sameHold } from './held-join.mjs';
+import { afterRoad, joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
 
 const rowOf = (row) => heldRow({ ...row, at: new Date().toISOString() });
@@ -32,11 +32,18 @@ const isOn = (r, matter) => r.matter === matter
   || String(r.matter).startsWith(/[:/]$/.test(matter) ? matter
     : `${matter}#`);
 
-/** Takes away the held rows `over` names; true where there was one. */
+/** A road takes back its holds `over` names (never a talk's, held-join);
+ * true where something changed. */
 function offRows(order, over) {
   const rows = order.approvals ?? [];
-  const left = rows.filter((r) => r.kind !== 'held' || !over(r));
-  if (left.length === rows.length) return false;
+  let changed = false;
+  const left = rows.flatMap((r) => {
+    if (r.kind !== 'held' || !over(r)) return [r];
+    const kept = afterRoad(r);
+    changed ||= kept !== r;
+    return kept ?? [];
+  });
+  if (!changed) return false;
   order.approvals = left;
   return true;
 }

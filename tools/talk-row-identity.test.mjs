@@ -46,7 +46,8 @@ for (const first of ['door', 'step']) {
       const w = world();
       const talk = talkOf('J-1/a');
       const filers = { door: () => w.door(talk),
-        step: () => w.step('J-1/a', { verdict: 'v.json', clock: true,
+        step: () => w.step('J-1/a', { talk: 'J-1/a', verdict: 'v.json',
+          clock: true,
           seat: 'film-producer' }) };
       filers[first]();
       filers[first === 'door' ? 'step' : 'door']();
@@ -62,3 +63,17 @@ for (const first of ['door', 'step']) {
       assert.deepEqual(w.rows(), []);
     });
 }
+
+test('a road\'s own hold shares the row and outlives the talk', () => {
+  const w = world();
+  const talk = talkOf('J-1/a');
+  w.door(talk);
+  w.step('J-1/a', { seat: 'web-developer', why: 'no build is left' });
+  const [row, ...more] = w.rows();
+  assert.deepEqual(more, []);
+  assert.deepEqual(row.reasons.map((r) => r.by), ['talk', 'web-developer']);
+  assert.match(row.why, /^Talk J-1\/a is held: .* No build is left\.$/);
+  rowClosed(talk);
+  assert.deepEqual(w.rows().map((r) => [r.seat, r.why, r.talk]),
+    [['web-developer', 'No build is left.', undefined]]);
+});

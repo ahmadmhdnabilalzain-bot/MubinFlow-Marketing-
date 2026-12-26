@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { changeRows, openRows } from './held-rows.mjs';
 import { homeOf } from './talk-home.mjs';
+import { afterTalk } from './held-join.mjs';
 import { held } from './talk-ruling.mjs';
 import { waits } from './talk-state.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
@@ -53,19 +54,22 @@ const fileOf = (at) => at.file ?? path.join(at.dir, 'order.json');
 const rowsHad = (at, mine) => (at.on ? at.on.approvals ?? []
   : openRows(fileOf(at))).filter(mine);
 
-/** Takes the door's rows of this talk away, whatever job they name. */
+/** Takes the door's rows of this talk away, whatever job they name; a
+ * road's own reason in one stays. */
 function drop(at, matter, mine) {
   if (!at.on) {
-    changeRows(fileOf(at), undefined, matter, (r) => (mine(r) ? null : r));
+    changeRows(fileOf(at), undefined, matter,
+      (r) => (mine(r) ? afterTalk(r) : r));
   } else if (at.on.approvals?.some(mine)) {
-    at.on.approvals = at.on.approvals.filter((r) => !mine(r));
+    at.on.approvals = at.on.approvals
+      .flatMap((r) => (mine(r) ? afterTalk(r) ?? [] : [r]));
   }
 }
 
 /** What a step added to a row, so that rewriting it loses none. */
 const added = (row = {}) => {
   const { kind, order, matter, seat, to, why, at, reason, talk, handUp,
-    ...more } = row;
+    reasons, ...more } = row;
   return more;
 };
 

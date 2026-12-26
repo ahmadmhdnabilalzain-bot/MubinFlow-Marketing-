@@ -62,7 +62,8 @@ function holdFor(a, talk) {
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
   const rows = order.approvals ?? [];
   if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
+  order.approvals = [...rows, heldRow({ order: a.job,
+    matter: talk.id, talk: talk.id,
     seat: a.maker, at: new Date().toISOString(),
     why: `${talk.id} is held until a new take meets the ruling` })];
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);

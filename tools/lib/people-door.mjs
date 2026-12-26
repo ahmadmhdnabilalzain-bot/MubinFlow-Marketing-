@@ -97,7 +97,8 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const takes = [];
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.('place')) {
-    throw heldError(talk.told({ key,
+    // no release since: the standing hold is repeated, not reworded
+    throw heldError(talk.standing(key) ?? talk.told({ key,
       why: `the scene is held under a ruling: ${held.order}` }), held.how);
   }
   const turns = [['place', ''], ['place-again', EMPTY_WORDS],

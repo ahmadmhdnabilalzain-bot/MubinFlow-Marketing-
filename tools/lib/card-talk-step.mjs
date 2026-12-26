@@ -123,7 +123,7 @@ export async function fileCardRows(file, rec, d) {
   }
   const open = new Set(openRows(file, d.job).map((r) => r.matter));
   for (const t of talksOf(rec).filter((x) => why(x) && !rowed(open, x.id))) {
-    fileHeld(file, heldRow({ order: d.job, matter: t.id, seat: t.to,
+    fileHeld(file, heldRow({ order: d.job, matter: t.id, talk: t.id, seat: t.to,
       why: `concept-cards is held: ${why(t)}`,
       at: new Date().toISOString() }));
   }

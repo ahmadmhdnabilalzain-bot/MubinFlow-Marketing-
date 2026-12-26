@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
 import { fileHeld, fileHeldIn, rowOn } from './held-file.mjs';
-import { doorsRow, sameHold } from './held-join.mjs';
+import { afterTalk, doorsRow, sameHold } from './held-join.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -113,8 +113,11 @@ function rowsOf(o) {
         .forEach((r) => { r.order = row.order; }),
       drop: (id, talk) => {
         const had = o.on.approvals ?? [];
-        const left = had.filter((r) => !theirs(id, talk)(r));
-        if (left.length < had.length) o.on.approvals = left;
+        const mine = theirs(id, talk);
+        if (had.some(mine)) {
+          o.on.approvals = had
+            .flatMap((r) => (mine(r) ? afterTalk(r) ?? [] : [r]));
+        }
       },
       raise: (id, handUp) => o.on.approvals.filter((r) => r.matter === id
         && (r.handUp ?? 0) < handUp).forEach((r) => { r.handUp = handUp; }) };
@@ -134,20 +137,20 @@ function rowsOf(o) {
     name: (row) => changeRows(file, undefined, row.matter,
       (r) => (sameHold(r, row) ? { ...r, order: row.order } : r)),
     drop: (id, talk) => changeRows(file, o.order, id,
-      (r) => (theirs(id, talk)(r) ? null : r)) };
+      (r) => (theirs(id, talk)(r) ? afterTalk(r) : r)) };
 }
 
 export const waitsFor = (t) => (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
 /** The one row of a hold, filed once; it says how often the matter has
- * since gone up past a silent manager. `more`: { talk, reason, step } and
+ * since gone up past a silent manager. `more`: { talk, reason } and
  * what else the row already carries. */
 function note(rows, o, matter, seat, why, handUp, more = {}) {
   const said = [why.replace(/\.+$/, ''), more.reason].filter(Boolean)
     .join('. ');
   const row = heldRow({ ...more, order: o.order, matter, seat, handUp,
-    why: more.step ? `${said.replace(/\.+$/, '')}. ${more.step}` : said,
+    why: said,
     at: (o.at ?? (() => new Date().toISOString()))() });
   // the door's row joins what a step filed for the same talk
   if (!rows.has(row) || doorsRow(row)) rows.put(row);
