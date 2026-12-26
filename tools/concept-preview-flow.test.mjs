@@ -18,7 +18,7 @@ import {
   good, keptOf, make, prepare, run, versioned,
 } from './lib/concept-flow-kit.mjs';
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
-import { previewed } from './lib/preview-flowkit.mjs';
+import { filed, previewed } from './lib/preview-flowkit.mjs';
 import { PNG, verdict } from './lib/preview-testkit.mjs';
 import {
   jobDir, nowUae, usageContext, writeOrderId,
@@ -41,24 +41,6 @@ const RULE = { cap: 'none', until: 'order-finished', by: 'Ahmad',
   said: 'No cap until the order is finished.', date: '2026-12-19' };
 const AR_MSG = '\u0643\u0644 \u0635\u0641\u062d\u0629 \u0645\u0628\u0646\u064a'
   + '\u0629 \u0628\u0647\u062f\u0648\u0621';
-
-/** An order with the concepts filed, the screens and the wordmark on
- * disk: { w, ids, shots, wordmark }. */
-async function filed(name) {
-  const w = await prepare(name);
-  const kept = await keptOf();
-  const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
-  const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
-    kept)))), scriptedAsk().ask);
-  assert.equal(made.code, 0, made.out);
-  const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
-  for (const n of [1, 2, 3, 4, 5]) {
-    fs.writeFileSync(path.join(shots, `screen-${n}.png`), PNG);
-  }
-  const wordmark = path.join(shots, 'wordmark.png');
-  fs.writeFileSync(wordmark, PNG);
-  return { w, ids, shots, wordmark, kept };
-}
 
 /** As the real floors do: the judge's own reply beside its verdict. */
 const judgeSaid = (a) => a?.out && fs.writeFileSync(`${a.out}.answers.txt`,
