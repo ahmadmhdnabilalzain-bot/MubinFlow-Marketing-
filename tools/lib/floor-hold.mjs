@@ -2,16 +2,22 @@
 // whose new piece the next judgement reads: the judge's yes ends it. A
 // maker that will not take it, or a new piece still refused, holds the
 // talk: that is filed, once, as the job's held row for the account manager
-// (people/held.json). Only a person's words release it, by
-// `talk-reopen.mjs`, which puts the ruling to the maker once more.
+// (people/held.json). A person's words release it, by `talk-reopen.mjs`,
+// which puts the ruling to the maker once more; a silent maker's is also
+// asked again by the order's clock.
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, talkShelf } from './talk-shelf.mjs';
-import { held, reopen } from './talk-ruling.mjs';
+import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
+
+/** Held by silence: a ruled talk's silent maker is marked by the engine
+ * on the hold itself. */
+const mute = (t) => silent(t)
+  || t.turns.findLast((x) => x.refusal)?.silent === true;
 
 /** The held row of the job, filed once a talk. */
 function tell(a, t) {
@@ -33,7 +39,8 @@ function tell(a, t) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   fs.writeFileSync(file, `${JSON.stringify([...rows,
-    { ...row, verdict: path.resolve(a.out) }], null, 1)}\n`);
+    { ...row, verdict: path.resolve(a.out),
+      ...(mute(t) && { clock: true }) }], null, 1)}\n`);
   console.log(`  ${row.why}`);
 }
 
@@ -78,8 +85,9 @@ async function checkOrderNumber(out, job) {
 }
 
 /** The release of a held floor piece, from its verdict file: the words
- * are filed and the ruling is put to the maker once more. */
-export async function reopenFloor(out, words, seats) {
+ * are filed, or with `clock` nobody's are, and the ruling is put to the
+ * maker once more. */
+export async function reopenFloor(out, words, seats, clock) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
@@ -87,7 +95,8 @@ export async function reopenFloor(out, words, seats) {
   // order, and its call is booked to this order's number
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
-  const freed = reopen(t, words);
+  const freed = clock ? reasked(t, new Date().toISOString())
+    : reopen(t, words);
   shelfOf(out).put(freed);
   const { marketingTalkTake } = await import(
     '../../packages/engine/src/marketing/index.ts');
