@@ -55,6 +55,12 @@ async function world(channel: Channel, side: Side,
   const r = await m2aRig({ script: (t) => {
     if (t.artifact !== "consult") return scriptOf(t);
     said.push(t.agent);
+    // the talk that tells Operations of a matter gone up
+    if (t.key !== idOf(channel)) {
+      return { calls: [{ tool: "talk_close", input: { client: CLIENT,
+        talk: t.key, settled: true, words: "I have it." } }] as never,
+      usage: USAGE, actualCost: 1 };
+    }
     const rules = t.agent !== ASKER && t.agent !== SEAT;
     const answers = rules || (t.agent === SEAT && said.length === 1
       && side === "answerer");
@@ -78,7 +84,10 @@ async function world(channel: Channel, side: Side,
     const l = await r.ports.store.list(CLIENT, "consult");
     const d = await r.ports.store.list(CLIENT, "document");
     if (!l.ok || !d.ok) throw new Error("not read");
-    return { talk: l.records[0]!.record, documents: d.records.length };
+    const mine = l.records.find((x) => x.record.id === idOf(channel))!;
+    return { talk: mine.record, documents: d.records.length,
+      told: l.records.map((x) => x.record)
+        .filter((c) => c.id !== idOf(channel)) };
   };
   return { said, read, pass: () => marketingWakeClient(env, CLIENT) };
 }
@@ -122,9 +131,12 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s, a silent manager",
       talk = { ...talk, turns: [...talk.turns, ...slept] };
       const w = await world(channel, "manager", talk);
       await w.pass();
-      expect(w.said).toEqual([boss]);
+      // the manager above rules; Operations is told, once
+      expect(w.said).toEqual([boss, "operations-manager"]);
       expect((await w.read()).talk.ruler).toBe(boss);
       for (let n = 0; n < 3; n += 1) await w.pass();
-      expect((await w.read()).talk.state).toBe("confirmed");
+      const end = await w.read();
+      expect(end.talk.state).toBe("confirmed");
+      expect(end.told.map((c) => c.state)).toEqual(["confirmed"]);
     });
 });

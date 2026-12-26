@@ -5,8 +5,10 @@ import {
   marketingTalkWake, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
+import { marketingTellHandUps } from "./talks-told";
 import {
-  marketingAboutHeld, marketingHeldAlarm, marketingTalkHeldSubject,
+  marketingAboutHeld, marketingHeldAlarm, marketingHeldToldUp,
+  marketingTalkHeldSubject,
 } from "./talks-held";
 
 /** How one channel asks one seat, once. */
@@ -31,8 +33,8 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
 
 /** The silent talk's one row, the account manager's, filed under the name
  * its release opens. Where the matter went up past a silent manager the
- * Operations Manager is told too, noted on that row, once a hand-up. The
- * talk such a row later becomes files none of its own. */
+ * Operations Manager is told too, once a hand-up, in a talk of its own
+ * noted on that row. That talk files no row. */
 async function alarmed(store: MarketingStore, client: string,
   t: MarketingTalk, who: string, at: string, up: boolean): Promise<void> {
   if (await marketingAboutHeld(store, t)) return;
@@ -40,14 +42,13 @@ async function alarmed(store: MarketingStore, client: string,
   if (!await marketingHeldAlarm(store, client, subject, subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
     at)) throw new Error(`talk ${t.id}: no alarm could be raised`);
-  if (!up) return;
-  const got = await store.get(client, "alarm", `talk-held/${subject}`);
-  if (!got.ok) throw new Error(got.message);
-  const told = got.record.toldUp ?? [];
-  const w = await store.replace(client, "alarm", { ...got.record,
-    toldUp: [...told, { to: "operations-manager",
-      handUp: told.length + 1, at }] }, got.version);
-  if (!w.ok) throw new Error(`talk ${t.id}: ${w.message}`);
+  if (up) {
+    const got = await store.get(client, "alarm", `talk-held/${subject}`);
+    if (!got.ok) throw new Error(got.message);
+    const next = (got.record.toldUp?.length ?? 0) + 1;
+    await marketingHeldToldUp(store, client, subject, next, at);
+  }
+  await marketingTellHandUps(store, client, t, subject, at);
 }
 
 /** Whether this wake took the matter to a manager higher than before. */

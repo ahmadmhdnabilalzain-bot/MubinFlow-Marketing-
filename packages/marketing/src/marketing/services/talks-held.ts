@@ -44,6 +44,22 @@ export async function marketingHeldAlarm(store: MarketingStore,
   return w.ok || w.code === "exists";
 }
 
+/** The operations manager is told of a held matter's hand-up `handUp`,
+ * noted on the matter's own row, each hand-up once. */
+export async function marketingHeldToldUp(store: MarketingStore,
+  client: string, subject: string, handUp: number, at: string) {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) throw new Error(got.message);
+  const told = got.record.toldUp ?? [];
+  const last = Math.max(0, ...told.map((x) => x.handUp));
+  if (handUp <= last) return;
+  const more = Array.from({ length: handUp - last }, (_, i) =>
+    ({ to: "operations-manager" as const, handUp: last + i + 1, at }));
+  const w = await store.replace(client, "alarm",
+    { ...got.record, toldUp: [...told, ...more] }, got.version);
+  if (!w.ok) throw new Error(`talk-held/${subject}: ${w.message}`);
+}
+
 /** A talk about a held row files none of its own, or each row would beget
  * the next: the alarm sent up, and whatever is asked while answering it. */
 export async function marketingAboutHeld(ops: MarketingStoreOps,

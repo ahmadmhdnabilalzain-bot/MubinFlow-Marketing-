@@ -38,10 +38,17 @@ async function world(channel: MarketingTalk["channel"],
   boss: string = marketingTalkRuler(ASKER, SEAT)) {
   const mute: string = side === "answerer" ? SEAT
     : side === "opener" ? ASKER : boss;
-  const seats = { quiet: true, said: [] as string[] };
+  const seats = { quiet: true, deaf: false, said: [] as string[] };
   const r = await m2aRig({ script: (t) => {
     if (t.artifact !== "consult") return scriptOf(t);
     seats.said.push(t.agent);
+    // the talk that tells Operations of a matter gone up
+    if (t.key !== "talk-1") {
+      const calls = seats.deaf || t.agent !== "operations-manager" ? []
+        : [{ tool: "talk_close", input: { client: CLIENT, talk: t.key,
+          settled: true, words: "I have it and will chase." } }];
+      return { calls: calls as never, usage: USAGE, actualCost: 1 };
+    }
     if (seats.quiet && t.agent === mute) {
       return { calls: [], usage: USAGE, actualCost: 1 };
     }
@@ -203,6 +210,47 @@ describe.each(CHANNELS)("%s, carried by a task", (channel) => {
       for (let n = 0; n < 4; n += 1) await w.pass(1);
       expect((await w.talk()).state).toBe("confirmed");
       expect((await task()).state).toBe("done");
+      expect(await w.list("alarm")).toHaveLength(1);
+    });
+});
+
+const OM = "operations-manager";
+
+describe.each(CHANNELS)("%s, Operations told", (channel) => {
+  async function gone(deaf: boolean) {
+    const w = await world(channel, "manager", "account-manager");
+    w.seats.deaf = deaf;
+    for (let n = 0; n < 8
+      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+    for (const min of [10, 50, 300, 360]) await w.pass(min);
+    for (let n = 0; n < 4; n += 1) await w.pass(1);
+    const told = async () => (await w.list("alarm"))
+      .flatMap((a) => a.toldUp ?? []);
+    return { w, told };
+  }
+  it("asks its seat once, and keeps its own words on the note",
+    async () => {
+      const { w, told } = await gone(false);
+      expect(w.seats.said.filter((a) => a === OM)).toHaveLength(1);
+      expect((await told()).map((x) => x.have)).toEqual([{
+        confirmed: true, words: "I have it and will chase.",
+        at: expect.any(String) }]);
+      const [told1] = (await w.list("consult"))
+        .filter((c) => c.id !== "talk-1");
+      expect(told1!.question).toContain("Which offer?");
+      expect(told1!.state).toBe("confirmed");
+      expect(await w.list("alarm")).toHaveLength(1);
+    });
+  it("is asked again by the clock where silent, with no further row",
+    async () => {
+      const { w, told } = await gone(true);
+      const before = w.seats.said.filter((a) => a === OM).length;
+      expect((await told())[0]!.have).toBeUndefined();
+      w.seats.deaf = false;
+      for (const min of [15, 1, 70, 1, 370, 1]) await w.pass(min);
+      expect(w.seats.said.filter((a) => a === OM).length)
+        .toBeGreaterThan(before);
+      expect((await told())[0]!.have?.confirmed).toBe(true);
       expect(await w.list("alarm")).toHaveLength(1);
     });
 });

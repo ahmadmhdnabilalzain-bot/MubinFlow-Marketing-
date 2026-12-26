@@ -3,6 +3,7 @@
 // keeps a task from ending while a talk waits for its agent; and the
 // hold on delivering an order while a talk is not confirmed.
 import { marketingTalkTask } from "./talks-unclosed";
+import { marketingKeepHave } from "./talks-told";
 import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
@@ -248,6 +249,9 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   }
   if (!await closeSilent(tx, t)) {
     return marketingRefuse("store-failed", "a waiting task did not close");
+  }
+  if (!await marketingKeepHave(tx, t)) {
+    return marketingRefuse("store-failed", "the words were not kept");
   }
   for (const who of marketingTalkWaits(t)) {
     const opener = who === t.asker;

@@ -168,3 +168,27 @@ describe.each(["team-queue", "reader-panel"] as const)("%s", (channel) => {
     }, "2026-12-06T12:00:00.000Z");
   });
 });
+
+// the channels with a step of their own go up through the same door
+it("a hand-up there places the Operations Manager's task", async () => {
+  const r = await m2aRig(), store = r.ports.store;
+  let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
+    channel: "team-queue", opener: "arabic-editor", to: "copywriter",
+    askerTask: "a1", consultTask: "c1", question: "Which?" }, AT);
+  t = { ...t, ruler: "account-manager" };
+  while (!marketingTalkWakeAt(t)) {
+    t = marketingTalkUnheard(t, "account-manager", AT);
+  }
+  await store.create(CLIENT, "consult", t);
+  for (let day = 7; day < 14; day += 1) {
+    const at = `2026-12-${String(day).padStart(2, "0")}T09:00:00.000Z`;
+    await marketingTeamTalkRun(store, CLIENT, {
+      decide: async () => null, confirm: async () => null }, at);
+  }
+  const rows = await store.list(CLIENT, "alarm");
+  const told = rows.ok ? rows.records[0]!.record.toldUp ?? [] : [];
+  expect(told.length).toBeGreaterThan(0);
+  const tasks = await store.list(CLIENT, "task",
+    (x) => x.agent === "operations-manager" && x.state === "queued");
+  expect(tasks.ok && tasks.records.length).toBe(told.length);
+});
