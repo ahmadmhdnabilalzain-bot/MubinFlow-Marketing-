@@ -123,8 +123,8 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
 }
 
 /** The task for `who` to make its move of a talk, made once. */
-export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk, who: Agent,
-  at: { now: string; period: string },
+export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
+  who: Agent, at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
   const version = t.turns.length;
