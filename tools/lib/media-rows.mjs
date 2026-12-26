@@ -42,7 +42,9 @@ const command = (a) => commandNow(a.order
  * was found. */
 export function holdFor(a, talk, unlifted) {
   if (unlifted) {
-    fileRow(a, talk.id, `${talk.id} is held: ${unlifted}`, false);
+    // who makes the new piece, and how it comes in; its talk then passes
+    fileRow(a, talk.id, `${talk.id} is held: ${unlifted}. ${a.maker} makes `
+      + `it. ${byCommand(command(a))}`, false);
   } else if (owed(talk)) {
     fileRow(a, talk.id, onFile(talk)
       ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand(command(a))}`
