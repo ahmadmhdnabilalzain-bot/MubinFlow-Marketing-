@@ -33,7 +33,8 @@ const ASKS: Record<string, () => string> = {
     + `number; tier: ${one(ADS_TIERS)} | null; destination (Meta, for `
     + "enquiries or bookings): {kind: instant-form, pageId, formId, "
     + `link}; accounts: {${ADS_NEEDS.map((n) =>
-      `"${n.field}" for ${n.platform}`).join(", ")}}`,
+      `"${n.field}" for ${n.platform}`).join(", ")}, "youtube-film-same" `
+    + "(yes, or no-file while the file is not added)}",
 };
 
 const searchInput = (f: Record<string, unknown>) => ({ site: "",
