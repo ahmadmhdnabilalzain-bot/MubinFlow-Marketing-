@@ -10,16 +10,27 @@ import { coverFaults, coverIds, coverTold, drawCover, wholeCover }
   from './lib/social-cover.mjs';
 import { layoutReasons } from './lib/social-layout-seam.mjs';
 import { pictureSteps } from './lib/social-order-picture.mjs';
-import { ownBrand } from './lib/social-own-brand.mjs';
+import { madeSocialOrder } from './lib/made-social.mjs';
+import { openFolderOrder } from './lib/social-order-folder.mjs';
+import { memoryRecords } from '../packages/worker-service/src/records.ts';
 
 const sharp = createRequire(new URL('../packages/asset-pipe/package.json',
   import.meta.url))('sharp');
 const root = path.resolve(import.meta.dirname, '..');
-const own = ownBrand('Insurance Brokers', ['en']);
-const brand = { ...own, screens: own.screens.map((s) => ({ ...s,
-  file: path.join(root, s.file) })) };
-const ASK = 'product: broker-quotes, client-claims, broker-commission, '
-  + 'broker-renewals';
+const made = madeSocialOrder();
+// a product screen is mostly light: a white page with one dark bar
+const page = path.join(made.dir, 'screen.png');
+await sharp({ create: { width: 1440, height: 900, channels: 3,
+  background: '#ffffff' } }).composite([{ input: { create: { width: 1440,
+  height: 90, channels: 3, background: '#12302a' } }, top: 0, left: 0 }])
+  .png().toFile(page);
+const shots = made.order.screenAssets.map((s) => ({ id: s.id,
+  file: page, shows: s.id, label: { en: 'Example' } }));
+const records = memoryRecords();
+await openFolderOrder(records, madeSocialOrder(undefined,
+  { screens: shots }).dir, ['en']);
+const brand = await records.get('social-brand', made.key);
+const ASK = `product: ${shots.map((s) => s.id).join(', ')}`;
 
 test('a scene stays a scene; a product cover names its screens', () => {
   assert.equal(coverIds('A baker pulls a tray at dawn.'), null);

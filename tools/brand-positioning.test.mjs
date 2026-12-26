@@ -10,7 +10,6 @@ import test from 'node:test';
 // loaded after ts-load, which is what lets node read the TypeScript
 const { brandFaults } = await import('./lib/brand-rules.mjs');
 const { OWN_POSITIONING: filed } = await import('./lib/positioning-own.mjs');
-const { SETS } = await import('./lib/social-own-products.mjs');
 const { claimFaults } = await import('./lib/social-positioning.mjs');
 const { englishFaults } = await import('./lib/site-copy-page.mjs');
 const { factsOf } = await import('./lib/site-facts.mjs');
@@ -31,7 +30,6 @@ test('4zg: the Marketing positioning is filed and stands', () => {
   assert.deepEqual(marketingPositioningFaults(p), []);
   assert.match(p.buyer.who, /full marketing team/);
   assert.match(JSON.stringify(p.difference), /one marketing manager/i);
-  assert.equal(SETS.Marketing.positioning, filed.Marketing);
 });
 
 test('4zf 4zg: every service finds each line in our profile', () => {
@@ -97,7 +95,7 @@ test('4zf 4zg: words that break the positioning are refused', () => {
 
 test('4zf: our social pieces and site copy meet the same check', () => {
   const w = { caption: { en: 'Leave Zoho behind.' } };
-  const ours = SETS['Insurance Brokers'].positioning;
+  const ours = filed['Insurance Brokers'];
   assert.match(claimFaults(w, ours).join(), /another brand/);
   // a client's own order may name what it likes
   const theirs = { ...ours, difference: [{ say: 'x', source: 'brief' }] };

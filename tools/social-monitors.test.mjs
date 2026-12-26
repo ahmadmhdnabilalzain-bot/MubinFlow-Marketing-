@@ -363,7 +363,8 @@ test('a carried carousel stands on one ground', () => {
 
 const { toneStep } = await import('./lib/social-seam.mjs');
 const { reworded } = await import('./lib/social-direct.mjs');
-const { ownCharacter, ownScenes } = await import('./lib/social-own-scene.mjs');
+const { ownCharacter, ownScenes } = await import(
+  './lib/social-frame-scene.mjs');
 
 test('a picture that stops short of the frame is found', async (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mon-'));
@@ -432,7 +433,7 @@ test('a client in a frame is cast and seen as their own person', async () => {
   assert.equal(out[1].standIn, false);
 });
 
-const { closeIn } = await import('./lib/social-own-scene.mjs');
+const { closeIn } = await import('./lib/social-frame-scene.mjs');
 
 test('a small phone is closed in on until it can be read', async () => {
   const far = await room('<rect x="450" y="380" width="100" height="200" '

@@ -15,7 +15,7 @@ import { usesLayout } from './social-layout-seam.mjs';
 import { pictureSteps } from './social-order-picture.mjs';
 import { mendOf, monitorsOf } from './social-direct.mjs';
 import { lockedShot } from './social-lock.mjs';
-import { ownScenes } from './social-own-scene.mjs';
+import { ownScenes } from './social-frame-scene.mjs';
 import { screened, sameDesign } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { assertApproved } from './social-script-approval.mjs';

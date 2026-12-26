@@ -1,24 +1,17 @@
-// A rehearsal on stand-ins leaves our own client's filed profile as it
+// A rehearsal on stand-ins leaves the client's filed profile as it
 // found it: what stand-ins say is learned by a copy, never by the file.
-import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { madeSocialOrder } from './lib/made-social.mjs';
 import { rehearse } from './lib/social-rehearsal.mjs';
 
-const FILE = path.resolve(import.meta.dirname, '..',
-  'jobs/mubinflow-ae-site/client-profile.json');
+const made = madeSocialOrder();
+const FILE = path.join(made.dir, 'client-profile.json');
 
 test('a rehearsal does not write to the filed profile', async () => {
   const before = fs.readFileSync(FILE, 'utf8');
-  try {
-    assert.equal(await rehearse(() => {}), true);
-    assert.equal(fs.readFileSync(FILE, 'utf8'), before);
-  } finally {
-    // written only to mend a change: other tests read this file
-    if (fs.readFileSync(FILE, 'utf8') !== before) {
-      fs.writeFileSync(FILE, before);
-    }
-  }
+  assert.equal(await rehearse(() => {}, made.dir), true);
+  assert.equal(fs.readFileSync(FILE, 'utf8'), before);
 });
