@@ -33,20 +33,30 @@ type WaitsOn = MarketingAlarm["waitsOn"];
 const talkOver = (t: MarketingTalk) =>
   t.state === "confirmed" && !marketingTalkDue(t);
 
-/** Each reason a row waits on: when the sweep ends it, and whether one a
+/** Each reason a row waits on: when the sweep ends it, and when one a
  * person answered opens again. A reason with no line here (a thing not
  * sent, not there, not begun, or told once) is closed only by the code
- * that sees it done, and stays as the person left it. */
+ * that sees it done. */
+const DAY_MS = 86_400_000;
 type Rule = { over: (t: MarketingTalk) => boolean;
   again: (was: MarketingAlarm, now: MarketingAlarm) => boolean };
 const ENDS: Record<NonNullable<WaitsOn>, Rule> = {
   // the answer releases the talk and a later hold has its own name: a
   // shelf may tell of this one before it has read that answer
   "talk-open": { over: talkOver, again: () => false },
+  // money waits on it: an answer lets it sleep a day, whatever it says
   "act-owed": { over: talkOver, again: (was, now) =>
-    was.figures !== now.figures
-    || /\buntil\b/i.test(was.answer!.words) },
+    Date.parse(now.raisedAt) - Date.parse(was.answer!.at) >= DAY_MS },
 };
+
+/** Whether a row a person answered opens again. A talk's hold does not:
+ * the answer releases it, and a shelf may tell of it before reading that
+ * answer. A row with no reason opens when it says something new. */
+function opensAgain(was: MarketingAlarm, now: MarketingAlarm) {
+  if (now.subject.startsWith("talk ")) return false;
+  return now.waitsOn ? ENDS[now.waitsOn].again(was, now)
+    : was.figures !== now.figures || was.clientWords !== now.clientWords;
+}
 
 /** `was` brought up to what `now` says. The same matter keeps its first
  * day and its deadline, or it would never fall overdue. */
@@ -66,6 +76,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
     delete kept.escalatedAt;
     delete kept.escalatedTo;
   }
+  // asked again after an answer: a deadline from now, not one long past
+  if (was.answer && now.waitsOn === "act-owed") kept.answerBy = now.answerBy;
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
@@ -106,8 +118,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
     if (!got.ok) return false;
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
-    if (was.answer !== undefined
-      && !(waitsOn && ENDS[waitsOn].again(was, alarm))) return true;
+    if (was.answer !== undefined && !opensAgain(was, alarm)) return true;
     if (open && was.figures === alarm.figures && was.waitsOn === waitsOn) {
       return true;
     }
