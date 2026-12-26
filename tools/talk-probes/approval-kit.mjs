@@ -22,7 +22,9 @@ export const back = () => ({ verdict: 'return', reasons: ['line 1 is long'] });
 /** What a seat that is not reviewing would answer. */
 const spoken = (i) => ({
   consult: { stance: 'approve', reasons: ['the tone holds'] },
-  answer: { words: 'I cut what I could; the rest carries the offer.' },
+  answer: { words: 'I cut what I could; the rest carries the offer.',
+    // asked on a ruling, the maker says whether the work is made
+    ...(i.ruling && { confirmed: true }) },
   confirm: { settled: true, words: 'I take the decision.' },
   rule: { stands: true, words: 'Use the shorter line.' },
   have: { confirmed: true, words: 'I have the ruling.' },
@@ -52,11 +54,34 @@ const fileOf = (talks) => {
   return files.get(talks);
 };
 
+/** The maker as the command has one: what it makes from its reasons is the
+ * work that stands after. */
+export function standMaker(rework) {
+  let doc = 'the first draft';
+  const make = counted(async (_a, why) => `reworked: ${why.join(' ')}`);
+  return { work: () => doc, rework: async (...a) => {
+    await rework?.(...a);
+    const made = await make(...a);
+    if (typeof made === 'string') doc = made;
+  } };
+}
+
+// one maker for each list of talks, as one order has
+const makers = new WeakMap();
+const makerFor = (talks, rework) => {
+  if (!makers.has(talks)) makers.set(talks, standMaker());
+  const m = makers.get(talks);
+  return { work: m.work, rework: async (...a) => {
+    await rework?.(...a);
+    await m.rework(...a);
+  } };
+};
+
 /** The second read's stand-in goes in only by approve() itself. */
 const read = (o) => approve({ artifact: 'copy-deliverable', matrix, agents,
   order: 'J1', ...o, talks: onDisk(o.talks ?? []),
   ask: reads(counted(o.ask)),
-  rework: counted(o.rework ?? (async () => {})),
+  ...makerFor(o.talks ?? [], o.rework),
   secondRead: counted(o.secondRead) });
 
 /** One approval, decided and filed on its order as the command does. */
@@ -70,6 +95,7 @@ export async function run(o) {
   try {
     return await decideOnOrder(order, artifact, { matrix, agents, ...more,
       save, ask: reads(counted(o.ask)),
-      rework: counted(o.rework ?? (async () => {})) });
+      ...(more.work ? { rework: counted(o.rework ?? (async () => {})) }
+        : makerFor(talks, o.rework)) });
   } finally { save(); }
 }

@@ -2,6 +2,7 @@
 // program does not make waits on one row that says how to hand it in.
 // The real `approve` command, stand-in seats, USD 0.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -33,6 +34,11 @@ function world(subject, name, body) {
     return { confirmed: true, words: 'I have it.', settled: false };
   };
   const run = async () => {
+    // the command the row names is this process's own: a stand-in here
+    const { argv } = process;
+    const script = path.join(path.dirname(doc), 'approve.cjs');
+    fs.writeFileSync(script, "process.stdout.write('handed in')");
+    process.argv = [argv[0], script];
     const { log, error } = console;
     console.log = () => {};
     console.error = () => {};
@@ -42,6 +48,7 @@ function world(subject, name, body) {
         needsOf: () => ({ needs: [] }), ask });
     } finally {
       Object.assign(console, { log, error });
+      process.argv = argv;
       process.exitCode = 0;
     }
   };
@@ -78,6 +85,10 @@ test('a piece the program does not make: one row, then handed in',
     }
     const [row] = w.rows();
     assert.equal(row.clock, true);
+    // the row's command, typed into a shell that holds nothing, runs
+    const typed = row.why.slice(row.why.indexOf('cd '));
+    assert.match(execFileSync('env', ['-i', '/bin/sh', '-c', typed],
+      { encoding: 'utf8' }), /^handed in/);
     for (const part of [WORDS, 'web-developer', 'node ']) {
       assert.ok(row.why.includes(part), `row lacks ${part}: ${row.why}`);
     }
