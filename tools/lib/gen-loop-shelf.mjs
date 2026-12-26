@@ -71,6 +71,9 @@ export function shelfOf(job) {
   };
   return {
     take,
+    dir,
+    /** The one piece: what the thing is and all it is made from. */
+    key,
     /** Where one run at a time is held; null where each run buys. */
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,

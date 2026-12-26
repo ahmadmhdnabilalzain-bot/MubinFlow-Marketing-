@@ -19,6 +19,9 @@ import { LATER, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
 export const HELD_FOR = 'held for the Account Manager';
+/** What `rebuy` answers when both makes are used. It is never LATER: the
+ * maker then answers the judge in words and the talk goes on. */
+export const NO_MAKE = Symbol('no make left');
 const MADE_ON_RULING = 'It was made again on the ruling.';
 export const madeTalkId = (job) => `${job.id}/made`;
 
@@ -119,7 +122,8 @@ const wordsOwed = (t, maker, judge) => t.turns.slice(t.turns
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
- * `rebuy` buys a new version where one is left: { words, bought }, or null;
+ * `rebuy` buys a new version where one is left: { words, bought }, or
+ * NO_MAKE;
  * `unread()` stays true, over runs, until `read` files the judge's verdict. */
 export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
@@ -146,8 +150,9 @@ export async function madeTalk(ctx, faults, make, seats) {
       const got = await mendOrHold(t, maker, () => make.rebuy(points),
         row.save, (e) => e.mend === true);
       if (got === LATER) return LATER;
-      if (got?.words) return got.words;
-      what = got?.bought ? AGAIN : got ? SAME : SPENT;
+      if (got === NO_MAKE) what = SPENT;
+      else if (got.words) return got.words;
+      else what = got.bought ? AGAIN : SAME;
     }
     return answerOrFile(t, maker, () => seats.say(maker, 'ack',
       `--- the judge holds ---\n${points}\n\n${what}`),

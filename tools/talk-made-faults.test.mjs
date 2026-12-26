@@ -27,7 +27,7 @@ const outcome = (text) => json({ outcomes: [{ index: 0, status: 'applied',
   reason: '' }], text });
 
 /** A job folder run; `over` replaces steps, `w.calls` counts them. */
-function world(over, { kind = 'picture' } = {}) {
+function world(over, { kind = 'picture', take = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'made-fault-'));
   const w = { dir, calls: {}, renders: 0 };
   const count = (name, fn) => (c) => {
@@ -41,7 +41,8 @@ function world(over, { kind = 'picture' } = {}) {
   const model = fakeModel(Object.fromEntries(Object.entries(steps)
     .map(([n, f]) => [n, count(n === 'review' ? 'judge' : n, f)])));
   const what = kind === 'picture' ? job({ kind, madeBy: 'web-developer',
-    premakeConfig: openGate() }) : job();
+    premakeConfig: openGate(), ...(take
+      ? { shelf: { dir: path.join(dir, 'shelf'), take } } : {}) }) : job();
   w.run = () => generate(what, { config: config(false), model,
     folder: { dir, job: 'INT-fault' },
     render: async () => ({ content: `made ${++w.renders}`, model: 'm',
@@ -125,12 +126,15 @@ test('a mend refused by the spend gate stays a loud throw', async () => {
   assert.deepEqual(w.rows(), []);
 });
 
-for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
-  clocked(`a first judging that ${how}: on the clock, one row, no rebuy`,
-    async (t) => {
+const unsaid = () => 'hm';
+for (const [how, broke] of [['throws', boom], ['says nothing', nothing],
+  ['says no verdict', unsaid]]) {
+  for (const take of [false, true]) {
+    clocked(`a first judging that ${how}${take ? ', shelf that takes' : ''
+    }: on the clock, one row, no rebuy`, async (t) => {
       let down = true;
       const w = world({ review: (c) => (made(c)
-        ? (down ? broke(c) : faults([], c)) : faults([], c)) });
+        ? (down ? broke(c) : faults([], c)) : faults([], c)) }, { take });
       const at = await thirty(w, 'judge');
       t.diagnostic(`first judging ${how}: judged at ${at.join(',')}; renders ${
         w.renders}; rows ${w.rows().length}`);
@@ -143,7 +147,19 @@ for (const [how, broke] of [['throws', boom], ['says nothing', nothing]]) {
       assert.deepEqual(w.rows(), []);
       assert.equal(w.renders, 1);
     });
+  }
 }
+
+clocked('missed clock times are not made up', async () => {
+  const w = world({ review: (c) => (made(c) ? boom() : faults([], c)) });
+  await w.run();
+  mock.timers.setTime(START + 720 * MIN);
+  await w.run();
+  const asked = w.calls.judge;
+  mock.timers.setTime(START + 721 * MIN);
+  await w.run();
+  assert.equal(w.calls.judge, asked, 'one ask for the times missed');
+});
 
 const EMPTY = ['...', '{}', '{"confirmed":false}', '{"confirmed":true,'
   + '"words":"..."}', 'true'];

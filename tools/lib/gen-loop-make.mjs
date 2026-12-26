@@ -8,7 +8,7 @@ import { judgedOnClock } from "./first-judging.mjs";
 import { changed } from "./really-changed.mjs";
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
-import { HELD_FOR, madeTalk, madeTalkId, stopped }
+import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { askerOwes } from "./talk-asker.mjs";
@@ -113,9 +113,9 @@ export async function makeJudged(ctx, sheet, steps) {
 }
 
 /** The maker's answer to the judge: mends the sheet and buys the next
- * make where one is left. { words, bought }; null where none is left. */
+ * make where one is left. { words, bought }, or NO_MAKE. */
 const remake = (ctx, shelf, at, steps) => async (points) => {
-  if (at.n >= MOST_MAKES) return null;
+  if (at.n >= MOST_MAKES) return NO_MAKE;
   let mended;
   let plan;
   try {
@@ -139,9 +139,9 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
 };
 
 /** The first judging; true where the thing passes it. */
-async function passes(ctx, at, steps) {
+async function passes(ctx, shelf, at, steps) {
   if (at.faults === undefined) {
-    at.faults = await judgedOnClock(ctx, at,
+    at.faults = await judgedOnClock(ctx, shelf,
       () => faultsOf(ctx, at.plan, at.made, steps));
   }
   ctx.record.judged.push(at.faults ?? UNSEEN(ctx.job.kind));
@@ -171,7 +171,8 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     ctx.part?.waiting?.put(at);
   };
   const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
-  if (at.status === "passed" || (!open && await passes(ctx, at, steps))) {
+  if (at.status === "passed"
+    || (!open && await passes(ctx, shelf, at, steps))) {
     keep("passed");
     shelf.passed(madeTalkId(ctx.job));
     return at.made;
