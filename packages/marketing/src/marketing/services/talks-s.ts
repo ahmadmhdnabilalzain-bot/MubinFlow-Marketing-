@@ -4,8 +4,9 @@
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
   marketingSaid,
-  marketingTalkActed, marketingTalkAgain,
-  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkAgain,
+  marketingTalkDue, marketingTalkFile, marketingTalkFiled,
+  marketingTalkRead, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkUnclear,
   marketingTalkVague,
   type MarketingTalk,
@@ -61,11 +62,18 @@ export type MarketingBuildMove =
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
   move: MarketingBuildMove, words: string, by: string,
   stands?: boolean) => {
-  // after "does not stand" the maker's word is no act: only the
-  // reviewer's pass on the site as it then stands is
-  if (move === "passed" && marketingTalkDue(t)) {
-    return marketingTalkActed(t,
-      { event: "the reviewer passed the change then on record" }, i.now);
+  // after "does not stand": the maker hands a change in, then the
+  // reviewer's pass of it is the act. No record of the site is kept
+  // between rounds, so that it differs is the reviewer's to see
+  if (move !== "confirmed" && move !== "ruled" && marketingTalkDue(t)) {
+    if (move === "made") return marketingTalkFile(t, words, i.now);
+    if (marketingTalkFiled(t) && (move === "passed" || move === "asked")) {
+      return marketingTalkRead(t, i.reviewer, move === "passed", words,
+        i.now);
+    }
+    if (move === "passed") {
+      return { ok: false as const, why: "no change was handed in" };
+    }
   }
   if (move === "made") {
     return marketingTalkAnswer(t, i.maker, words, i.now);

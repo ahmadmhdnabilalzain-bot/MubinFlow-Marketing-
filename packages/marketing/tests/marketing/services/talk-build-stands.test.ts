@@ -51,19 +51,22 @@ describe("the build check's ruling", () => {
     expect((await read()).turns.some((t) => t.kind === "ruling"))
       .toBe(false);
   });
-  it("that does not stand is owed until the next change", async () => {
-    const { move, read, open } = await goneUp();
-    const ruler = (await read()).ruler!;
-    await move("ruled", "Show the price.", ruler, false);
-    await move("confirmed", "I will add it.", I.maker);
-    await move("confirmed", "I have it.", I.reviewer);
-    expect(marketingTalkDue(await read())).toBe(true);
-    await move("made", "I changed nothing.");
-    expect(marketingTalkDue(await read())).toBe(true);
-    await move("passed", "The price reads well now.");
-    expect(marketingTalkDue(await read())).toBe(false);
-    expect(await open()).toEqual([]);
-  });
+  it("that does not stand is owed until a change is handed in and passed",
+    async () => {
+      const { move, read, open } = await goneUp();
+      const ruler = (await read()).ruler!;
+      await move("ruled", "Show the price.", ruler, false);
+      await move("confirmed", "I will add it.", I.maker);
+      await move("confirmed", "I have it.", I.reviewer);
+      // the reviewer's pass alone, with nothing handed in, is no act
+      await move("passed", "It reads well.");
+      expect(marketingTalkDue(await read())).toBe(true);
+      await move("made", "I added the price under the headline.");
+      expect(marketingTalkDue(await read())).toBe(true);
+      await move("passed", "The price reads well now.");
+      expect(marketingTalkDue(await read())).toBe(false);
+      expect(await open()).toEqual([]);
+    });
 });
 
 describe("the council's ruling", () => {
