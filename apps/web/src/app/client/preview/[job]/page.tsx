@@ -3,7 +3,9 @@
 // client's order page once a website order's concept pictures exist:
 // link to /client/preview/<job number> for each picture shown. The tile
 // route beside it serves the pieces.
-import { jobWaits } from "../../../../server/talk-shut";
+import { jobTalkShut } from "../../../../server/talk-shut";
+import { jobHeld } from "../../../../server/made-work";
+import { Finishing } from "../../../../components/client/finishing";
 import { kit } from "../../../../server/host";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -24,9 +26,9 @@ export default async function Preview({ params }:
   const key = previewKey();
   const folder = previewFolder();
   if (!isJob(job) || !key || !folder) notFound();
-  if (await jobWaits(seat, (await kit()).ports.store, seat.client, job)) {
-    notFound();
-  }
+  const store = (await kit()).ports.store;
+  if (await jobHeld(seat, store, seat.client, job)) notFound();
+  if (await jobTalkShut(store, seat.client, job)) return <Finishing />;
   const bytes = await readPreview(folder, seat.client, job);
   if (!bytes) notFound();
   const t = await getTranslations("me.piece");

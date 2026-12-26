@@ -75,6 +75,11 @@ export async function logoDo(seat: Seat, client: string, order: string,
   a: LogoAct): Promise<string> {
   const s = await own(seat, client, order, ["client-owner"]);
   if (!s.ok) return "owner-only";
+  // a new choice waits while a talk about the work is open
+  if ((a.kind === "pick" || a.kind === "accept")
+    && await orderWaits(s.value.ports.store, client, order)) {
+    return "finishing";
+  }
   const text = "text" in a ? a.text ?? "" : "";
   if ("text" in a && !text.trim()) return "say-what";
   if (tooLong(text, "chat")) return "too-long";

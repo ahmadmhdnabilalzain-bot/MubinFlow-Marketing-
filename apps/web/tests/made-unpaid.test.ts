@@ -26,6 +26,8 @@ import {
   confirmSocialBrief, fileRecords, openSocialOrder, recordsPorts,
   socialTick,
 } from "../src/server/social-test-kit";
+import { Finishing } from "../src/components/client/finishing";
+import { logoDo } from "../src/server/logo-view";
 import { fileHeld } from "../src/server/made-work";
 import { fileTalkShut } from "../src/server/talk-shut";
 import { signPreviewLink } from "../src/lib/preview-link";
@@ -245,7 +247,8 @@ const ROUTES: Record<string, () => Promise<boolean>> = {
   "/client/preview/[job]": async () => {
     const Page = (await import(
       "../src/app/client/preview/[job]/page")).default;
-    return Page(job()).then(() => true, () => false);
+    // a held preview is the one sentence, not the viewer
+    return Page(job()).then((x) => x.type !== Finishing, () => false);
   },
   "a post of the month": async () =>
     (await pieceOf(w.owner, CLIENT, SOCIAL, "p1")).ok,
@@ -286,4 +289,11 @@ describe("made work while a talk is open", () => {
       expect(await ROUTES[route]!()).toBe(gives);
     }, 60_000);
   }
+
+  it("takes no new choice either", async () => {
+    expect(await actOn(w.owner, CLIENT, SOCIAL, "p1", { kind: "approve" }))
+      .toMatchObject({ ok: false, code: "finishing" });
+    expect(await logoDo(w.owner, CLIENT, LOGO,
+      { kind: "pick", concept: "c1-1" })).toBe("finishing");
+  });
 });

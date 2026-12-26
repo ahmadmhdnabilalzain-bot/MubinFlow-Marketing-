@@ -1,6 +1,9 @@
 // The client's logo order (LEDGER 4rf, 4rl, 4rn): the ideas as the
 // order's own files hold them, the pick, one more set, their own words
 // for a change, acceptance and the finished files.
+import { Finishing } from "../../../../components/client/finishing";
+import { kit } from "../../../../server/host";
+import { orderWaits } from "../../../../server/talk-shut";
 import { getLocale } from "next-intl/server";
 import { Card, CardHeader } from "../../../../components/app";
 import { Refusal } from "../../../../components/refusal";
@@ -27,11 +30,14 @@ export default async function Logo({ params, searchParams }: {
   const r = await logoScreen(seat, seat.client, order);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
+  const held = await orderWaits((await kit()).ports.store, seat.client,
+    order);
   const lang = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
   const w = heldWords(lang);
   const said = q["r"] === "ok" ? "saved" : q["r"] ? `r-${q["r"]}` : null;
   const early = ["intake", "brief-confirm", "payment"].includes(v.step);
   return <div className="app-rise grid gap-5">
+    {held ? <Finishing /> : null}
     <h1 className="app-t-h1">{w("title")}</h1>
     {said ? <p role="status" className={"app-t-label rounded-app-control "
       + "bg-app-sunken px-4 py-3"}>{w(w.has(said) ? said : "r-other")}

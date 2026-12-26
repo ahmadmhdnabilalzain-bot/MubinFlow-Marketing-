@@ -58,6 +58,8 @@ export async function pieceOf(seat: Seat, client: string, order: string,
   return p ? yes(p) : no("not-found", "there is no such post");
 }
 
+const FINISHING = "your team is still finishing this";
+
 const TYPES: Record<string, string> = { png: "image/png",
   jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
   mp4: "video/mp4", webm: "video/webm" };
@@ -158,6 +160,9 @@ export async function chooseDirection(seat: Seat, client: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
+  if (await orderWaits(s.value.ports.store, client, order)) {
+    return no("finishing", FINISHING);
+  }
   const card = marketingCardRefusal(text);
   if (card) return no(card.code, card.message);
   const r = await (await node()).recordOf(client, order);
@@ -179,6 +184,10 @@ export async function actOn(seat: Seat, client: string, order: string,
   piece: string, a: Act): Promise<Result<true>> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
+  if ((a.kind === "approve" || a.kind === "script-approve")
+    && await orderWaits(s.value.ports.store, client, order)) {
+    return no("finishing", FINISHING);
+  }
   const p = await pieceOf(seat, client, order, piece);
   if (!p.ok) return p;
   const script = a.kind === "script-approve" || a.kind === "script-edit";
@@ -212,6 +221,9 @@ export async function actOn(seat: Seat, client: string, order: string,
 export async function chooseSplit(seat: Seat, client: string,
   order: string, motion: number, cinematic: number) {
   const s = await seatFor(seat, client, ["client-owner"]);
-  if (!s.ok || !FILE.test(order)) return undefined;
+  if (!s.ok || !FILE.test(order)
+    || await orderWaits(s.value.ports.store, client, order)) {
+    return undefined;
+  }
   return (await node()).chooseSplit(client, order, motion, cinematic);
 }

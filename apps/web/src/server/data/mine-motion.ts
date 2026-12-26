@@ -6,6 +6,7 @@
 // answer it reads: the host's `websiteMakers`), and the owner has
 // `MARKETING_MOTION_MAKER=on`; otherwise the page says so. A step that
 // would stall is never offered to a paying client. The owner chooses.
+import { jobWaits } from "../talk-shut";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -91,6 +92,9 @@ export async function chooseMotion(seat: Seat, client: string, job: string,
   motion: string, env: Env = process.env, extra: object = {}):
 Promise<Result<{ motion: Motion }>> {
   const s = await seatFor(seat, client, ["client-owner"]);
+  if (s.ok && await jobWaits(seat, s.value.ports.store, client, job)) {
+    return no("finishing", "your team is still finishing this");
+  }
   return s.ok
     ? writeMotion(client, job, motion, env, extra, seat.signer.name) : s;
 }
