@@ -7,6 +7,7 @@ import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
 
 const DIRECTOR = 'creative-director';
@@ -74,17 +75,35 @@ function noteSettled(record, id) {
   }
 }
 
-/** The director's own reading of the pages sent back. */
-async function reading(record, next, io) {
-  const sent = Object.keys(record.open).map((n) => next[pick(next, n)]);
-  const said = await io.confirm(sent, record.open, record.refused);
-  const left = verdictsOf(said, sent, record.open)
+/** The director's words on the pages sent back. */
+const sent = (record, next) => Object.keys(record.open)
+  .map((n) => next[pick(next, n)]);
+const heard = (record, next, io) => io.confirm(sent(record, next),
+  record.open, record.refused);
+
+/** What those words settle; the faults still open stay on the record. */
+function judged(record, next, said) {
+  const pages = sent(record, next);
+  const left = verdictsOf(said, pages, record.open)
     .filter((r) => r.open.length + r.added.length > 0);
   record.open = Object.fromEntries(left.map((r) => [r.name,
     { points: record.open[r.name].points,
       faults: [...r.open, ...r.added] }]));
   return { settled: left.length === 0, words: said };
 }
+
+/** The director's own reading of the pages sent back. */
+const reading = async (record, next, io) => judged(record, next,
+  await heard(record, next, io));
+
+/** The director's own yes to the pages made on the ruling. Words that
+ * give no verdict are silence, asked again; a failed call is the run's. */
+const passes = (record, next, io, save) => (t) => askerCheck(t,
+  async () => {
+    const said = await heard(record, next, io);
+    try { return JSON.stringify(judged(record, next, said)); }
+    catch { return ''; }
+  }, {}, save);
 
 /** Runs the step's talk to its confirmation. `record.open`: the pages
  * sent back and their faults; `next`: every page as it now stands. */
@@ -102,6 +121,10 @@ export async function copyTalk(record, next, io) {
   record.settled ??= [];
   record.rounds ??= {};
   const id = waiting?.id ?? `copy-review:${record.talks.length + 1}`;
+  const save = () => {
+    noteSettled(record, id);
+    io.save?.(record, next);
+  };
   await settle(record.talks, { id,
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
     spent: spent(record),
@@ -116,16 +139,14 @@ export async function copyTalk(record, next, io) {
       return io.rule(t.ruler, `${JSON.stringify({ turns: t.turns,
         faults: record.open })}\n${RULE_ASK}`);
     },
-    // the ruling is acted on only where a page sent back came out new
-    act: onNewWork(() => JSON.stringify(Object.keys(record.open)
+    // the ruling is acted on only where a page sent back came out new and
+    // the director, reading it, says so
+    act: checked(onNewWork(() => JSON.stringify(Object.keys(record.open)
       .map((n) => next[pick(next, n)])), async (order) => {
       await mend(record, next, io, `The ruling, which you follow: ${order}`);
-    }, { free: true }),
+    }, { free: true }), passes(record, next, io, save)),
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
-    save: () => {
-      noteSettled(record, id);
-      io.save?.(record, next);
-    },
+    save,
   });
 }
 

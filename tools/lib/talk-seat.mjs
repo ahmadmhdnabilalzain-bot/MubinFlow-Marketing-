@@ -167,6 +167,15 @@ export function fileTalks(file) {
   return files.get(at);
 }
 
+/** A release wrote `file`: the list in memory takes it up, so the next
+ * save does not write the hold back over it. */
+export function refreshTalks(file) {
+  const kept = files.get(path.resolve(file));
+  if (kept) {
+    kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+  }
+}
+
 /** The talks of one client order, beside its pieces. */
 export const orderTalks = (base, c, o) => fileTalks(path.join(base,
   'pieces', c, o, 'talks.json'));

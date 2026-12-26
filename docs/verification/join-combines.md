@@ -53,3 +53,14 @@ silent side or ruler is now asked again 10 minutes, 1 hour and every 6 hours
 after it was held, so a day's tick runs the step. Still asserted: the same one
 alarm and nothing made. A hold that is not silence is still never woken
 (`tools/talk-clock.test.mjs`).
+
+## Ruled copy is met only by the director's yes (web)
+
+`tools/copy-review.test.mjs` counted two confirmations on a ruled copy talk,
+one a side. The creative director now reads the pages made on the ruling and
+says whether they pass, so their yes is a third. The channel probe's director,
+never content before the ruling, passes the pages made on it
+(`tools/talk-probes/copy-review.mjs`); `tools/copy-talk-stop.test.mjs` holds
+the case where they never do. `tools/talk-refused-rewrite.test.mjs` had a
+director who never passed the new page and still expected the ruling met; the
+director now passes it.

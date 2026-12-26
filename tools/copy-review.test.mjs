@@ -53,7 +53,8 @@ test('a page under 90 goes to its writer; again when it falls again,\n'
   assert.deepEqual(ruled, ['managing-director']);
   const last = got.record.talks.at(-1);
   assert.equal(last.state, 'confirmed');
-  assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 2);
+  // the two sides of the ruling, and the director's yes to the new pages
+  assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 3);
   assert.match(sent.at(-1)[1], /The ruling, which you follow/);
   // the ruled page is held by its ruling: no fourth talk, no new pay
   const paid = sent.length;
