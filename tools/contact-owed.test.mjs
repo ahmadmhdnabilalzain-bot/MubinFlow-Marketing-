@@ -289,9 +289,10 @@ test('a stopped finding: released, the manager rules: it stands', async () => {
   w.said['contact-rule'] = { stands: true, words: 'It may stay as it is.' };
   await release(w);
   const rules = w.count('contact-rule');
-  w.said['contact-check'] = NOTHING;
-  w.next();
+  const sent = w.count('contact-check');
   assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(w.count('contact-check'), sent, 'asked again');
+  assert.equal(passes(w).length, 1);
   assert.equal(w.count('contact-rule'), rules + 1);
   assert.equal(w.rows().length, 0);
 });
@@ -340,4 +341,34 @@ test('after "does not stand" the specialist reads with the ruling',
     assert.ok(from >= 0, 'no ruling was asked');
     assert.ok(w.calls.slice(from).some((c) => c.step === 'contact-check'
       && c.task.includes(words)), 'the ruling never reached the reading');
+  });
+
+test('a hard finding is not lifted by "stands": held with its row',
+  async () => {
+    const w = await stoppedSite({ 'contact-check': { summary: 'Read.',
+      leads: [], findings: [{ ...FAULT, kind: 'fact' }] } });
+    w.said['contact-rule'] = { stands: true, words: 'It may stay.' };
+    await release(w);
+    const out = await w.run();
+    assert.notEqual(out.ok, true);
+    assert.equal(w.rows().length, 1);
+    assert.deepEqual(passes(w), []);
+  });
+
+test('a refused signature: the reading gets the ruling and the audit',
+  async () => {
+    const words = 'RULED-X: say what the footer does.';
+    const w = site({ findings: [], said: {
+      'contact-sign': { sign: false, why: 'a page was missed' },
+      'contact-check': { summary: 'REFUSED-AUDIT-SUMMARY', findings: [],
+        leads: [] },
+      'contact-rule': { stands: false, words } } });
+    await w.run();
+    const from = w.calls.findIndex((c) => c.step === 'contact-rule');
+    const after = w.calls.slice(from);
+    const read = after.find((c) => c.step === 'contact-check');
+    assert.ok(read?.task.includes(words), 'no ruling');
+    assert.ok(read.task.includes('REFUSED-AUDIT-SUMMARY'), 'no audit');
+    assert.ok(after.some((c) => c.step === 'contact-sign'),
+      'the new reading never went back to the director');
   });

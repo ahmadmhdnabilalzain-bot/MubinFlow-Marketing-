@@ -5,10 +5,9 @@
 // (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { lockRun, unlockRun } from './run-lock.mjs';
-import { answered, askSeat, askWaits, holdAsk, isAsk, takeAnswer,
-  Unread } from './contact-ask.mjs';
-import { changeTalk, talksIn } from './contact-talks-file.mjs';
+import { answered, askSeat, askWaits, takeAnswer, Unread }
+  from './contact-ask.mjs';
+import { alone, heldBy, stop, tellHeld } from './contact-hold.mjs';
 import { auditOf, signOf, worded } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
@@ -19,9 +18,6 @@ import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
-import { noteTalk } from './talk-unfinished.mjs';
-import { homed } from './talk-home.mjs';
-import { held as holds } from './talk-ruling.mjs';
 import { keepable, ruleOf } from './talks.mjs';
 import { freeChanged, holding } from './contact-ruled.mjs';
 
@@ -163,7 +159,8 @@ async function signed(ctx, pages, stamp, dead) {
       sign: async (t) => (await asked(ctx, audit, pages, dead, t)).why ?? '',
       again: async (why) => {
         ({ audit, judged } = await readBy(ctx, pages, stamp, dead,
-          `The director did not sign your last audit: ${why}`));
+          `The director did not sign your last audit: ${why}\n\nThe audit `
+          + `refused, as data:\n${JSON.stringify(audit)}`));
       } });
   if (talk.state !== 'confirmed') {
     return { refused: `the talk on the signature is not confirmed (${
@@ -214,40 +211,6 @@ async function checked(ctx, stamp) {
   return { entry };
 }
 
-const stop = (message) => ({ ok: false, code: 'failed', told: true,
-  message });
-
-/** A held talk is told at the stop that finds it, not one run later. */
-function tellHeld({ file, jobNumber }) {
-  const mine = talksIn(file).filter((t) => !isAsk(t) && holds(t));
-  for (const t of mine) {
-    noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
-  }
-  return mine.length;
-}
-
-/** A silent ruler holds the talk they rule, for the one clock and row;
- * true where there is such a talk. */
-function heldRuling(ctx, e) {
-  const t = talksIn(ctx.file).findLast((x) => !isAsk(x) && x.ruler
-    && x.state !== 'confirmed' && !x.turns.some((y) => y.kind === 'ruling'));
-  if (e.kind !== 'rule' || !t) return false;
-  changeTalk(ctx.file, t.id, (was) => ({ ...was, turns: [...was.turns,
-    { by: was.ruler, kind: 'event', text: e.message,
-      at: new Date().toISOString(), refusal: true, silent: true }] }));
-  tellHeld(ctx);
-  return true;
-}
-
-/** A seat that gave nothing holds the order on a talk and its row. */
-async function heldBy(ctx, e) {
-  if (e.name !== 'Unread') throw e;
-  if (!heldRuling(ctx, e)) {
-    await holdAsk(ctx, { kind: e.kind, seat: e.seat, message: e.message });
-  }
-  return stop(e.message);
-}
-
 async function step(ctx) {
   const order = readOrder(ctx.file);
   if (!contactDue(order)) return { ok: true };
@@ -269,16 +232,27 @@ async function step(ctx) {
     const left = owed(readOrder(ctx.file));
     return left.length ? stop(left.join('; ')) : { ok: true };
   }
-  return { ok: false, findings: withRulings(ctx.file, [...entry.facts,
-    ...entry.open ?? entry.audit.findings]) };
+  return toMend(ctx, entry, stamp);
 }
 
-/** One run at a time on an order: two at once would each pay, and file
- * a row each. */
-async function alone(ctx, run) {
-  const lock = `${ctx.file}.contact-run`;
-  if (!lockRun(lock)) return stop('another run is checking this order now');
-  try { return await run(); } finally { unlockRun(lock); }
+/** What goes back to its maker. A finding ruled since to stand is settled:
+ * it is not sent and not asked about again, only filed; where none is left
+ * and no talk is owed, the build passes. */
+function toMend(ctx, entry, stamp) {
+  const order = readOrder(ctx.file);
+  const dir = path.resolve(path.dirname(ctx.file),
+    buildOf(order, ctx.file).dir);
+  const talks = list(order.contactTalks);
+  const all = entry.open ?? entry.audit.findings;
+  const open = all.filter((f) => !letGo(talks, f, dir));
+  if (entry.facts.length || open.length || owed(order).length) {
+    return { ok: false, findings: withRulings(ctx.file,
+      [...entry.facts, ...open]) };
+  }
+  writeOrder(ctx.file, { ...order, contactChecks: [...order.contactChecks,
+    { ...entry, record: stamp, outcome: 'pass', open: [],
+      lifted: all.map((f) => f.id), at: uae(Date.now()) }] });
+  return { ok: true };
 }
 
 /** { ok: true } when the build passed or none is due; { ok: false,

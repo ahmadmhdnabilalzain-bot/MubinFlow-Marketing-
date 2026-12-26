@@ -82,6 +82,15 @@ export async function ruleAgain({ file, say }) {
     if (!reply) {
       throw new Unread('rule', t.ruler, `${t.ruler} gave no ruling again`);
     }
+    // no manager lifts a hard rule: the talk stays held with its row
+    if (reply.stands && t.hard) {
+      const at = new Date().toISOString();
+      changeTalk(file, t.id, (was) => ({ ...was, stopped: at, turns: [
+        ...was.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
+          at }] }));
+      answered(file, 'rule');
+      continue;
+    }
     const rules = await talkRules();
     const { stopped, ...was } = t;
     const moved = rules.marketingTalkRuledAgain(was, t.ruler, reply.words,
@@ -245,6 +254,7 @@ export async function openFindings({ file, dir, jobNumber }, stamp,
     t.judged = mine.filter((f) => judged.has(f.id))
       .map((f) => ({ page: f.page, words: quoted(f.evidence),
         fault: quoted(f.problem), print: printOf(dir, f.page) }));
+    t.hard = mine.some((f) => !judged.has(f.id));
     t.pages = mine.map((f) => ({ page: f.page, print: printOf(dir, f.page) }));
     await keepPrint(t, dir);
     kept.save();
