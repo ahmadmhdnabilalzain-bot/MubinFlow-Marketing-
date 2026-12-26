@@ -264,7 +264,9 @@ export function buildMaker(deps = {}) {
       return got.refusal;
     };
     const refused = await refusedPage(deps.live ? ctx.refused : undefined,
-      { shots: deps.refusedShots, finding: ctx.differences ?? '' });
+      { shots: deps.refusedShots ?? (deps.look
+        ? (_url, _out, page) => deps.look(page) : undefined),
+      finding: ctx.differences ?? '' });
     // a signed website-brief and its copy: the whole site, every page
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',

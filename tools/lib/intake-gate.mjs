@@ -15,6 +15,7 @@ import { intakeSectorProblems } from './reference-index.mjs';
 import { changeProblems } from './visual-flow-amend.mjs';
 import { fileURLToPath } from 'node:url';
 import { intakeSet, requiredFields } from './intake-set.mjs';
+import { commandNow } from './hand-in.mjs';
 
 export { intakeSet, requiredFields };
 
@@ -157,6 +158,21 @@ export function intakeProblems(opts) {
       + `${r.json?.service}`];
   return [...notWeb, ...signedIntakeProblems(r.json)].map((p) =>
     `signed intake: ${p}`);
+}
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
+  .replace(/\/$/, '');
+
+/** Why a typed intake name is not taken: an order files it as typed, so a
+ * relative one says one thing only, from the repository root. */
+export function typedProblems(option, typed) {
+  if (!typed || path.isAbsolute(typed)) return [];
+  if (process.cwd() === ROOT && path.dirname(typed) !== '.') return [];
+  const whole = path.resolve(typed);
+  const argv = process.argv.slice(1).map((a) => (a === typed ? whole : a));
+  return [`${typed} is a relative name, taken only for a folder under `
+    + `${ROOT} and typed there (--${option}). Type this, with the whole `
+    + `path: ${commandNow({}, argv)}`];
 }
 
 /** What the order records of its intake. */

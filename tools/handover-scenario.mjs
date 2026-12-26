@@ -28,7 +28,7 @@ const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (more) => fs.writeFileSync(file, JSON.stringify(
   { ...(fs.existsSync(file) ? read() : {}), ...more }, null, 2));
 const say = (what) => {
-  const at = stateOf(read());
+  const at = stateOf(read(), file);
   console.log(`${what}\n    step: ${at.step}; ahead: ${
     (at.ahead ?? []).join(', ') || 'nothing'}`);
 };

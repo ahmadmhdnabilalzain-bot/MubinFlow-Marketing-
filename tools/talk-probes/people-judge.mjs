@@ -15,9 +15,8 @@ import { makes, reading, seesNew, step }
   from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
-async function run(real, takes,
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-')),
-  from = 1) {
+async function run(real, takes, kept, from = 1) {
+  const dir = kept ?? fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
   let take = 0;
   const ask = counted(async (c) => {
     if (c.task.startsWith(TALK_FORM.rule)) return {
@@ -37,15 +36,19 @@ async function run(real, takes,
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');
   const said = [];
-  for (take = from; take <= takes; take += 1) {
-    // the next take is made from what the last reading handed back
-    fs.writeFileSync(file, `take ${take}${makes(said)}`);
-    // the film road names each shot's talk before the look
-    said.push(await shotsLookMade([{ id: 's1', file, seconds: 5,
-      talk: 'film s1' }], d));
-  }
-  return { talk: storeOf(dir).talks[0], said,
-    open: d.talk.problems(['film s1']) };
+  // a folder of our own goes when the probe is done with it
+  const mine = !kept;
+  try {
+    for (take = from; take <= takes; take += 1) {
+      // the next take is made from what the last reading handed back
+      fs.writeFileSync(file, `take ${take}${makes(said)}`);
+      // the film road names each shot's talk before the look
+      said.push(await shotsLookMade([{ id: 's1', file, seconds: 5,
+        talk: 'film s1' }], d));
+    }
+    return { talk: storeOf(dir).talks[0], said, open: d.talk.problems(
+      ['film s1']) };
+  } finally { if (mine) fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
 export default async function probe() {

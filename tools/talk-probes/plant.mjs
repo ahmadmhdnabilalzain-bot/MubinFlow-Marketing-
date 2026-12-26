@@ -16,6 +16,7 @@ import { folders, heldRows, released, ruledTalks, told, unconfirmed }
 
 import { renewed } from './renewed.mjs';
 import { onReplay } from '../lib/call-journal.mjs';
+import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';

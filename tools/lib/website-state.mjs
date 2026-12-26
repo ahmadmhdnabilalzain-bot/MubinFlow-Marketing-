@@ -36,11 +36,11 @@ export function buildRound(state, order) {
 
 /** Where an order stands: the flow's next step, with the client's
  * moves (pick, motion choice, payment, approval) named as steps. */
-export function stateOf(order, floorReady = true) {
+export function stateOf(order, orderFile, floorReady = true) {
   const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
   // staging and live are coded steps of the order (W-GO-LIVE); a new
   // build of a live site goes the same way
-  const due = launchDue(order);
+  const due = launchDue(order, orderFile);
   if (due) return { step: due, round: launchRound(order),
     ahead: due === LIVE ? [] : ['approve', 'hosting', LIVE] };
   // a client's finished files are handed over: nothing waits after that
@@ -75,7 +75,7 @@ export function stateOf(order, floorReady = true) {
     // the built site is compared with the approved picture first (4qh)
     // only our own site has a launch; a client's ends at the hand-over
     step = order.approved ? (order.hosting && order.ownSite ? 'launch'
-      : 'hosting') : matchDue(order) ? 'build-match'
+      : 'hosting') : matchDue(order, orderFile) ? 'build-match'
       : contactDue(order) || barDue(order) || pageReviewDue(order)
         ? 'bar-compare' : 'approve';
   }
