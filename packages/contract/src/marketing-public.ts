@@ -89,6 +89,7 @@ export function marketingContactRefusal(texts: string[],
     .map((c) => c.way));
   const bad = texts.flatMap(marketingContactsIn)
     .find((c) => !ok.has(c.way));
-  return bad ? `not published: it holds a ${bad.kind} the client did `
+  return bad ? `not published: it holds ${bad.kind.startsWith("e")
+    ? "an" : "a"} ${bad.kind} the client did `
     + "not call public" : null;
 }

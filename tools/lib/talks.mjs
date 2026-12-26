@@ -104,10 +104,12 @@ export function talksAt(file) {
 
 /** What every seat shown a ruling is asked, after the ruling. */
 export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
-  + 'true or false, "words": "what you now do, or your question about the '
-  + 'ruling"}. The ruling stands; you do not refuse it. "confirmed": false '
-  + 'means it is not clear to you yet: put your question in "words", and the '
-  + `manager answers it. ${FULL}`;
+  + 'true or false, "words": "exactly what you will change and how, in your '
+  + 'own words, or your question about the ruling"}. Ask yourself: can you '
+  + 'do this without guessing? The ruling stands; you do not refuse it. '
+  + '"confirmed": true only if you can. "confirmed": false means the ruling '
+  + 'does not tell you: put your question in "words", and the manager '
+  + `answers it in full. ${FULL}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
@@ -123,7 +125,7 @@ export function ruleOf(reply) {
     }
   }
   const said = typeof o?.words === 'string' ? o.words.trim() : '';
-  return typeof o?.stands === 'boolean' && said
+  return typeof o?.stands === 'boolean' && /[\p{L}\p{N}]/u.test(said)
     ? { stands: o.stands, words: said } : null;
 }
 

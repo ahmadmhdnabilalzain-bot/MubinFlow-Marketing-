@@ -9,6 +9,7 @@ import {
   MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
   MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
+  marketingEmptyWords, marketingSameWords,
 } from "@payroll/contract";
 
 export type MarketingTalk = MarketingConsult;
@@ -172,6 +173,15 @@ export function marketingTalkRefused(t: MarketingTalk, by: string,
   return yes(add(t, by as Agent, "again", text, at));
 }
 
+const NOTHING = "a ruling says something: not punctuation, not the question";
+
+/** No words, or the question said back. What a ruling means is judged by
+ * those who must act on it. */
+const saysNothing = (t: MarketingTalk, text: string) =>
+  marketingEmptyWords(text) || [t.question, ...t.turns
+    .filter((x) => x.kind === "ask" || x.kind === "again").map((x) => x.text)]
+    .some((q) => marketingSameWords(q, text));
+
 /** The opener is not satisfied: the same talk asks again, or goes up. */
 export function marketingTalkAgain(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
@@ -204,6 +214,7 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (saysNothing(t, text)) return no(NOTHING);
   // a new ruling says for itself whether the work stands
   const { stands: _, ...was } = t;
   return yes({ ...add(was, t.ruler, "ruling", text, at), state: "answered",
@@ -276,6 +287,7 @@ export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
     return no("no ruling is being confirmed");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (saysNothing(t, text)) return no(NOTHING);
   return yes({ ...add(t, t.ruler, "ruling", text, at),
     answer: t.answer?.split("\n").includes(text) ? t.answer
       : `${t.answer}\n${text}`, answeredAt: at, stands });
@@ -287,6 +299,7 @@ export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
   text: string, at: string, stands: boolean): MarketingTalkMove {
   if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (saysNothing(t, text)) return no(NOTHING);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: `${t.answer}\n${text}`, answeredAt: at, stands });
 }

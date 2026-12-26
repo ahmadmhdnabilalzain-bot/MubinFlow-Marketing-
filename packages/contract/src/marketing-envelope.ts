@@ -6,6 +6,7 @@ import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { marketingSeatsAbove } from "./marketing-seats";
 import {
   MarketingChange, MarketingFiledPoint, MarketingLedgerPoint,
+  marketingSaidBack,
   MarketingPointAnswer,
   MarketingPointClose, MarketingPointId, MarketingSection,
 } from "./marketing-points";
@@ -69,7 +70,7 @@ const OpenItem = z.strictObject({
   /** The point of the ledger this item records, when it does. */
   point: MarketingPointId.optional(),
   /** The change asked; every item of a return has it. */
-  change: MarketingChange.optional(),
+  change: MarketingChange.superRefine(marketingSaidBack).optional(),
 });
 
 /** The open item of another document that a fix pass answers. */

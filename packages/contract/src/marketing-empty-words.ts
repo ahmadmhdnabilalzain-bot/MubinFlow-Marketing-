@@ -1,6 +1,6 @@
-// Words that ask for nothing: the one list behind the refusal of a vague
-// wish (LEDGER 4eb) and of a change that does not say what the piece
-// must become.
+// Words that ask for nothing: the vague wishes a client is asked to
+// clear up (LEDGER 4eb), and what code alone refuses in a ruling or a
+// change: no words, or the question said back.
 
 /** Wishes that name nothing to do. */
 export const MARKETING_VAGUE = [
@@ -9,23 +9,15 @@ export const MARKETING_VAGUE = [
   "make it nicer", "redo", "start again", "from scratch",
 ];
 
-// stand-ins written where an answer should be
-const BLANK = ["as needed", "as required", "as appropriate",
-  "as discussed", "none", "n a", "na", "nil", "nothing", "tbd", "tbc",
-  "better", "best", "improved", "improvement", "improve", "good",
-  "nicer", "fixed", "fix", "ok"];
-const FILLER = new Set(["a", "an", "the", "it", "this", "that", "be",
-  "to", "make", "made", "more", "much", "please", "is", "should"]);
+const bare = (s: string) => s.toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-const norm = (s: string) => ` ${s.toLowerCase()
-  .replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `;
-
-/** Whether nothing that can be done or checked is left once the vague
- * wishes, the stand-ins and the filler words are taken out. A wish
- * word inside a real instruction ("a fresh loaf photo") stands. */
+/** Whether there are no words at all: empty or punctuation. What words
+ * mean is judged by the one who must act on them, never by a list. */
 export function marketingEmptyWords(value: string): boolean {
-  const left = [...MARKETING_VAGUE, ...BLANK]
-    .sort((a, b) => b.length - a.length)
-    .reduce((held, p) => held.split(norm(p)).join(" "), norm(value));
-  return left.split(" ").every((w) => w === "" || FILLER.has(w));
+  return bare(value) === "";
 }
+
+/** Whether the two say the same words, marks and case aside. */
+export const marketingSameWords = (a: string, b: string): boolean =>
+  bare(a) === bare(b);

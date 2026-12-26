@@ -1,0 +1,10 @@
+Run of 7935d5d355 plus part B, 2026-12-26: the real door on a built site folder,
+and the real ruling rule. No model call: whether a real agent judges a
+vague ruling as unclear has not been run.
+
+shop page with its public number -> published
+web manifest holding a private e-mail -> not published: it holds an e-mail address the client did not call public
+page holding a private mobile split by a tag -> not published: it holds a phone number the client did not call public
+ruling "." -> a ruling says something: not punctuation, not the question
+ruling "The text is cut off." -> a ruling says something: not punctuation, not the question
+ruling "Widen the box to 320px." -> taken

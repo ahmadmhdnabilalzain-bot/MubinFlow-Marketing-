@@ -5,7 +5,8 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
-import { marketingEmptyWords } from "./marketing-empty-words";
+import { marketingEmptyWords, marketingSameWords }
+  from "./marketing-empty-words";
 
 /** A point's id: unique within one document's history. */
 export const MarketingPointId = z.string()
@@ -37,14 +38,25 @@ export const MarketingChange = z.strictObject({
   where: part("exactly where on the piece"),
   wrong: part("what is wrong there, and against what"),
   becomes: text(1, 300)
-    .refine((s) => !marketingEmptyWords(s), "say what it becomes: these "
-      + "words ask for nothing that can be done or checked")
+    .refine((s) => !marketingEmptyWords(s), "say what it becomes")
     .meta({ aim: 300,
       description: "what it must become, so it can be seen or checked" }),
   how: part("how to do it"),
   stays: part("what stays as it is"),
 });
 export type MarketingChange = z.infer<typeof MarketingChange>;
+
+/** A `becomes` that only says what is wrong, or where, says nothing. */
+export function marketingSaidBack(c: { where?: string | undefined;
+  wrong?: string | undefined; becomes?: string | undefined },
+ctx: z.RefinementCtx): void {
+  const { becomes } = c;
+  if (becomes !== undefined && [c.where, c.wrong].some((q) =>
+    q !== undefined && marketingSameWords(q, becomes))) {
+    ctx.addIssue({ code: "custom", path: ["becomes"],
+      message: "say what it becomes, not what is there now" });
+  }
+}
 
 /** A point's words: its parts; a point stored before them, its text. */
 export function marketingPointWords(p: { [K in keyof MarketingChange
@@ -63,6 +75,7 @@ export const MarketingPoint = z.strictObject({
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),
 }).superRefine((p, ctx) => {
+  marketingSaidBack(p, ctx);
   if (p.kind === "blocking" && p.ground === undefined) {
     ctx.addIssue({ code: "custom", path: ["ground"],
       message: "a blocking point names its ground" });
