@@ -31,6 +31,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
+import { askerOwes } from './talk-asker.mjs';
 import { ruledText, unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -286,7 +287,11 @@ export async function settle(talks, spec,
   const i = await opened(r, talks, spec, at);
   // a talk held by silence whose time has come is asked before anything;
   // a call that only opens a talk has no one to ask
-  if ((spec.have || spec.read) && due(talks[i], at())) {
+  // nor is a silent asker woken by one who cannot ask them: a wake that
+  // asks nobody would drop the row
+  const act = spec.act === undefined ? spec.again : spec.act;
+  if ((spec.have || spec.read) && (!askerOwes(talks[i]) || act?.check)
+    && due(talks[i], at())) {
     talks[i] = woken(talks[i], at());
     await kept(talks, i, spec);
   }
