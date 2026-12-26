@@ -25,6 +25,9 @@ export const forget = (dir) => {
   if (at >= 0) dirs.splice(at, 1);
 };
 
+/** The talks of the lists a probe keeps in memory. */
+export const listed = () => lists.flat();
+
 /** `list`, a probe's own talks, as one a release can find. */
 export const onDisk = (list) => {
   lists.push(list);

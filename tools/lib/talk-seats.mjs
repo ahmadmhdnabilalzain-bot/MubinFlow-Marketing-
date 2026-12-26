@@ -134,8 +134,15 @@ const faultsIn = (said) => {
   return (Array.isArray(rows) ? rows : [rows]).map(faultsIn).join('\n');
 };
 
+/** The matter's opening line, where it holds findings: a line code wrote
+ * to open the talk ("handed over to be judged") is no word of the
+ * reviewer's once it has spoken its own. */
+const opening = (t) => (t.turns[0]?.kind === 'event'
+  && t.turns.some((x) => x.by === t.asker && x.kind === 'again')
+  ? [] : [t.question]);
+
 /** The reviewer's own words on the talk, whole. */
-export const reviewOf = (t) => [t.question, ...t.turns
+export const reviewOf = (t) => [...opening(t), ...t.turns
   .filter((x) => x.by === t.asker && x.kind === 'again').map((x) => x.text)]
   .map(faultsIn)
   // the numbers of a numbered no are no sentence of it

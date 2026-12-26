@@ -16,6 +16,7 @@ import { superseded } from './talk-superseded.mjs';
 import { printOf, versionOf } from './talk-piece.mjs';
 import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
+import { liftSeat } from './talk-seats.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
@@ -170,6 +171,7 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, `Answer it. ${FULL}`)),
+  lift: liftSeat((seat, task) => colleague(t, seat, task)),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + `rule on it. ${RULE_ASK}`)),
   act: newWords({ first: talk.answer,

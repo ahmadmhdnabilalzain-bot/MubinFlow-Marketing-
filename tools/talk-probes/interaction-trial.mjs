@@ -25,7 +25,10 @@ async function run(score, builds, ruling = upWords, keep = {}) {
       adjustments: score >= 90 ? [] : [{ what: 'flat', where: 'press',
         rule: 'idea' }] }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
-  const check = trialOf({ jobNumber: 'INT-p', order: {} }, deps, PLAN);
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"INT-p"}');
+  const check = trialOf({ jobNumber: 'INT-p', order: {}, file: order },
+    deps, PLAN);
   // as the build loop does: the web developer makes each page, told the
   // last faults, and the trial reads it
   let pages = 0;

@@ -27,19 +27,28 @@ function note(args, out) {
     talk: TALK.test(given) })}\n`);
 }
 
-/** Under the walk of tools/lift-walk.test.mjs (`seatsSay.mode`): the
+/** The question of the two seats in a stand-in's call, else undefined. */
+const taskOf = (args) => args.flatMap((a) => (typeof a === 'string' ? [a]
+  : Object.values(a ?? {}))).find((v) => typeof v === 'string'
+  && v.includes('--- the sentences ---'));
+
+/** Under the walk of tools/lift-walk.test.mjs (`seatsSay.walk`): the
  * manager says "stands" on every ruling and the two seats answer as set,
  * whatever the probe's own stand-in would say. */
 function walked(args, out) {
-  if (!seatsSay.mode) return out;
-  const task = args.flatMap((a) => (typeof a === 'string' ? [a]
-    : Object.values(a ?? {}))).find((v) => typeof v === 'string'
-    && v.includes('--- the sentences ---'));
+  if (!seatsSay.walk) return out;
+  const task = taskOf(args);
   const both = task && lifting(task);
   const said = typeof out === 'string' ? out : out?.text;
   const give = (text) => (out && typeof out === 'object' && 'text' in out
     ? { ...out, text } : text);
-  if (both) return give(both);
+  if (both) {
+    // a session's end is no answer: its words are already given
+    if (out?.usage) return out;
+    // a stand-in that answers in data gives the seats' answer as data
+    return out && typeof out === 'object' && !('text' in out)
+      ? JSON.parse(both) : give(both);
+  }
   if (typeof said === 'string') {
     return give(said.replace(/("stands"\s*:\s*)false/g, '$1true'));
   }

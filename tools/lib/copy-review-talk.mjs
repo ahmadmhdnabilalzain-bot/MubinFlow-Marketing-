@@ -2,6 +2,7 @@
 // is one talk of the step: the writer answers with the new pages, the
 // director reads them against their own named faults, all in one call,
 // and confirms only when none is left.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
@@ -148,6 +149,7 @@ export async function copyTalk(record, next, io) {
       await mend(record, next, io, `The ruling, which you follow: ${order}`);
     }, { free: true }), passes(record, next, io, save)),
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
+    lift: liftSeat((seat, task) => io.rule(seat, task)),
     save,
   });
 }

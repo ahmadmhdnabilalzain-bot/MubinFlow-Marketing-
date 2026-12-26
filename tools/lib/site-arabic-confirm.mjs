@@ -3,6 +3,7 @@
 // meant goes back to the Arabic seat and through the Arabic gate, until
 // the copywriter confirms. No copy is delivered before that, first time
 // or on a return.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
@@ -142,7 +143,10 @@ function talkOf(run) {
       await mend(run, t, `The ruling, which you follow: ${order}`);
     }, { free: true }),
     have: (who, t) => answered(ctx, f, who, 'have',
-      `--- the ruling ---\n${t.answer}`) };
+      `--- the ruling ---\n${t.answer}`),
+    lift: liftSeat(async (role, task) => JSON.stringify(await seatRepaired(
+      ctx, { role, step: `arabic-talk-lift-${role}`, facts: f, task,
+        system: '' }, () => []))) };
 }
 
 /** `body` with its Arabic confirmed by the writer; with `was`, the

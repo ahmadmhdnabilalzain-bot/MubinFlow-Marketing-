@@ -15,7 +15,7 @@ import {
   briefInput, inOrder, openOrder, read, readText, says, signs, submits,
   workdir, write, writesRead,
 } from '../lib/make-testkit.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -43,6 +43,8 @@ const open = () => says('{"settled":false,"words":"the aim is not there"}');
 const asks = (r, form) => JSON.stringify(r)
   .includes(JSON.stringify(form).slice(1, 60));
 const talking = (session) => ({ run: (r) => {
+  const two = typeof r.first === 'string' && lifting(r.first);
+  if (two) return says(two).run(r);
   if (asks(r, TALK_FORM.rule)) return says(ruled('it stands.')).run(r);
   if (asks(r, TALK_FORM.have)) return says(had('I have it.')).run(r);
   return session.run(r);

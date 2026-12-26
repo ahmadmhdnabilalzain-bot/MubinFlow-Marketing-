@@ -3,6 +3,7 @@
 // asks a colleague or hands a matter up is the opener; it confirms with
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -45,6 +46,9 @@ async function spoken(ask) {
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
+// the seat's answer comes back parsed
+const asText = (r) => (typeof r === 'string' ? r : JSON.stringify(r));
+
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
@@ -54,6 +58,8 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
     artifact: run.artifact, positions: log(now) }),
   have: (who, now) => run.ask({ kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
+  lift: liftSeat(async (seat, task) => asText(await run.ask({
+    kind: 'lift', seat, artifact: run.artifact, task }))),
   ...over });
 
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
@@ -117,6 +123,7 @@ export const finishPiece = (run) => unfinished({ talks: run.talks,
   at: run.now, of: (x) => x.id.split(':')[1] === run.artifact,
   rule: (x) => specOf(run, x).rule(x),
   have: (who, x) => specOf(run, x).have(who, x),
+  lift: (x, work) => specOf(run, x).lift(x, work),
   material: () => run.work?.() ?? run.artifact });
 
 /** A ruled talk still open after its maker was asked, or nothing. */

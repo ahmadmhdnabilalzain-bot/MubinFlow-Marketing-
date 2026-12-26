@@ -42,7 +42,8 @@ export const ruleFolder = () => {
 
 /** For the walk over every road: both seats name a hard fault, or say
  * nothing readable. `asked` counts the questions they were put. */
-export const seatsSay = { mode: undefined, asked: 0 };
+// `walk`: the walk of every road is on
+export const seatsSay = { mode: undefined, asked: 0, walk: false };
 
 /** The two seats of a "stands" (lift-ask.mjs) as stand-ins: every sentence
  * of the review a finding of `kind`, its quote the sentence itself.

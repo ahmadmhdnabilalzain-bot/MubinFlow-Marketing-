@@ -40,7 +40,8 @@ test('a late yes buys no review and no take', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'item-1', '--media',
+    at('review.md'), '--job', 'J1', '--step', 'pictures',
+    '--piece', 'item-1', '--media',
     at('a.png', 'take one')];
   const run = async () => {
     await main(argv, { ask });
