@@ -316,8 +316,14 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
         // a repair that died may be charged: it is one of the two
         // each seat that would be held is held, with no more notes; a
         // repair that died may be charged and leave the builder held too
-        // never past 2+1+1: two repairs, the ruled build, one on a no
-        const same = got.told.length <= BAR_REPAIRS + 2 && (dropped === 'build'
+        // never past the clean run's exact count. One case differs: where
+        // the build that would be refused is dropped, nothing is refused
+        // or ruled early, so it is the plain 2+1+1, four
+        const unrefused = plan[0] === 'refuse'
+          && at === want.calls.names.indexOf('build') + 1;
+        const same = (unrefused ? got.told.length === 4
+          : got.told.length <= want.told.length)
+          && (dropped === 'build'
           ? want.held.split('+').every((s) => got.held.includes(s))
           : got.held === want.held && got.rows <= want.rows
             && got.told.length === want.told.length);
