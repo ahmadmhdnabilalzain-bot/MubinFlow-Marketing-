@@ -54,11 +54,6 @@ const got = async (p) => (await p).get('c1').record;
 const why = (r) => talkProblems(r.talks).join('; ') || r.findings
   .map((f) => `${f.file}:${f.line} "${f.words}" (${f.why})`).join('; ');
 
-/** Why a draft is blocked, as the command says it: its talks, else the
- * findings still open. */
-const why = (r) => talkProblems(r.talks).join('; ') || r.findings
-  .map((f) => `${f.file}:${f.line} "${f.words}" (${f.why})`).join('; ');
-
 export default async function probe() {
   await assert.rejects(run(async () => {
     throw new Error('the writer run failed');
