@@ -80,6 +80,8 @@ function turnsOf(s: MarketingIntakeService, site: string) {
         like: "warm close photos" }],
       assets: { copy: false, photos: true, logo: true },
       ...(formsOf()[s] ? { orderForm: formsOf()[s] } : {}),
+      ...(s === "website" ? { actions: [{ action: "Order a cake",
+        target: "WhatsApp 0501234567" }] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
       // they have a logo (no website is paid without one)

@@ -6,6 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingIntakeChat } from "../../marketing/src/marketing";
+import { allOf, STORY } from
+  "../../marketing/tests/marketing/services/intake-chat-kit";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
@@ -51,7 +53,7 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "feel", value: "warm, friendly, a little playful" },
   { field: "names", value: "Demo Bakery" },
   { field: "usages", value: "Shop sign, boxes, Instagram" },
-  { field: "language", value: "English and Arabic" },
+  { field: "language", value: "English" },
   { field: "approver", value: "Noor approves within a day" },
   { field: "files", value: "SVG and PNG" },
   { field: "launch", value: "Sunday 3 January" },
@@ -65,7 +67,7 @@ async function logoForm(w: World, client: string, order: string) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: FOOD }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. ${DIFFERENCE}. Shall I send?`,
-    floor: FLOOR, positioning: POSITIONING,
+    floor: allOf("logo-identity", FLOOR), positioning: POSITIONING,
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },
@@ -78,7 +80,7 @@ async function logoForm(w: World, client: string, order: string) {
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
-    "Shop sign, boxes and Instagram."]) await chat.reply(ref, x);
+    `Shop sign, boxes and Instagram. ${STORY}`]) await chat.reply(ref, x);
   await chat.confirm(ref, "Confirmed");
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(JSON.stringify(hand));

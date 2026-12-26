@@ -4,19 +4,18 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import {
-  marketingIsPieceDocument, marketingScreenOf, type MarketingStep,
+  marketingIsPieceDocument, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { Decision, Decisions } from "./decisions";
+import { pilotPay } from "./enter-pay";
 import type { Pilot } from "./host";
 import {
   noteAttached, noteEntered, readEntered, type Entered,
 } from "./ledger";
 
-/** `early`: not a fault, the decision waits for what it answers. */
 type Out = { ok: true; result: string }
-  | { ok: false; message: string; early?: boolean };
+  | { ok: false; message: string };
 const fail = (message: string): Out => ({ ok: false, message });
 const said = (a: { ok: boolean; message?: unknown; code?: unknown }) =>
   `${String(a.code ?? "refused")}: ${String(a.message ?? "")}`;
@@ -88,53 +87,10 @@ async function release(p: Pilot, d: Decisions, x: Decision & {
     x.action}` } : fail(said(a));
 }
 
-async function plan(p: Pilot, d: Decisions, x: Decision & {
-  kind: "plan" }, s: string): Promise<Out> {
-  const card = await p.ports.payments.saveCard(d.client,
-    { providerRef: x.card });
-  if (!card.ok) return fail(said(card));
-  const docs = x.documents ?? await planDocuments(p, d.client);
-  if (docs.length === 0) return waitsForPlanDocuments(x.id);
-  const a = await p.plan.approve({ session: s, client: d.client,
-    id: uuidOf(x.id), period: d.period, cardRef: card.cardRef,
-    documents: docs });
-  let settled = a.ok ? String((a as { settled?: string }).settled) : "";
-  if (a.ok && settled !== "done") {
-    const again = await p.plan.settle(p.host.capabilities.billing,
-      { client: d.client, period: d.period });
-    settled = again.ok ? "done" : `${again.code}: ${again.message}`;
-  }
-  if (!a.ok && String(a.code) === "documents-missing") {
-    return { ok: false, early: true, message: "it waits for the "
-      + `documents it approves, which are still to come: ${a.message}` };
-  }
-  return a.ok ? { ok: true, result: `plan approved with ${docs.length} `
-    + `documents; the plan is ${settled === "done" ? "in force"
-      : `not yet in force (${settled})`}` } : fail(said(a));
-}
-
-/** The plan's documents are not there yet: the decision waits for
- * them, and the message says which they are. */
-function waitsForPlanDocuments(id: string): Out {
-  const names = MARKETING_ARTIFACTS.filter((a) =>
-    marketingScreenOf(a.id as never) === "plan").map((a) => a.id);
-  return { ok: false, early: true, message: `it waits for the documents `
-    + `it approves, which are not signed off yet (${names.join(", ")})` };
-}
-
-async function planDocuments(p: Pilot, client: string) {
-  const l = await p.ports.store.list(client, "document");
-  const best = new Map<string, number>();
-  if (l.ok) {
-    for (const r of l.records) {
-      const e = r.record.envelope;
-      if (marketingScreenOf(e.artifact as never) !== "plan") continue;
-      if (e.status !== "signed-off" && e.status !== "released") continue;
-      best.set(e.artifact, Math.max(best.get(e.artifact) ?? 0,
-        e.version));
-    }
-  }
-  return [...best].map(([artifact, version]) => ({ artifact, version }));
+async function pay(p: Pilot, d: Decisions, x: Decision): Promise<Out> {
+  const made = await pilotPay(p, d, x.at);
+  return made.ok ? { ok: true, result: "the period is paid; its documents "
+    + "are approved one by one" } : fail(made.why);
 }
 
 async function expert(p: Pilot, d: Decisions, x: Decision & {
@@ -164,7 +120,7 @@ export async function enterOne(p: Pilot, d: Decisions, x: Decision,
     case "approve-document": case "release-document":
       return document(p, d, x, s, waiting);
     case "release": return release(p, d, x, s);
-    case "plan": return plan(p, d, x, s);
+    case "pay": return pay(p, d, x);
     case "expert-decides": return expert(p, d, x, s);
     default: return change(p, d, x, s);
   }
@@ -185,7 +141,7 @@ function covered(d: Decisions, waiting: readonly MarketingStep[]):
     if (rule && marketingIsPieceDocument(s.artifact)) continue;
     const kind = s.kind === "client-approve" ? "approve-document"
       : s.kind === "release" ? "release-document" : undefined;
-    if (!kind || !st.covers.includes(kind) || s.screen === "plan"
+    if (!kind || !st.covers.includes(kind)
       || s.artifact === "agency-recommendation") continue;
     out.push({ kind, id: `standing-${kind}-${s.artifact}-${s.version}${
       s.key ? `-${s.key}` : ""}`, by: st.by, at: st.at,
@@ -201,7 +157,7 @@ export async function enterDecisions(p: Pilot, d: Decisions,
   sessionOf: SessionOf, waiting: readonly MarketingStep[]) {
   const done = new Set(readEntered(p.folder).map((e) => e.id));
   const entered: Entered[] = [];
-  const pending: { id: string; message: string; early?: boolean }[] = [];
+  const pending: { id: string; message: string }[] = [];
   let laneOpen = true;
   for (const x of [...d.decisions, ...covered(d, waiting)]) {
     const lane = x.kind === "review" || x.kind === "pause"
@@ -225,8 +181,7 @@ export async function enterDecisions(p: Pilot, d: Decisions,
       noteEntered(p.folder, n);
       entered.push(n);
     } else {
-      pending.push({ id: x.id, message: r.message,
-        ...(r.early ? { early: true } : {}) });
+      pending.push({ id: x.id, message: r.message });
       if (lane) laneOpen = false;
     }
   }

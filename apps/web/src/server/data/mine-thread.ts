@@ -88,7 +88,13 @@ async function noticesOf(k: HostKit, client: string, tos: To[],
   for (const to of tos) {
     const l = await k.ports.notify.list(client, to);
     for (const it of l.ok ? l.items : []) {
-      const [what, lower] = it.refersTo;
+      const [what, lower, , service] = it.refersTo;
+      if (it.kind === "to-read" && what === "month-ends" && lower) {
+        out.push({ id: it.id, kind: "month-ends", end: lower, at: it.at,
+          read: it.read, ...(service ? { service } : {}) });
+        if (!it.read) marks.push({ to, id: it.id });
+        continue;
+      }
       if (it.kind !== "to-read" || !lower
         || (what !== "site-live" && what !== "site-waiting")) continue;
       const job = jobs.find((j) => j.toLowerCase() === lower);

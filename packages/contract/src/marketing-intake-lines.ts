@@ -59,6 +59,8 @@ export const MARKETING_INTAKE_LINE = {
   touches: z.array(z.string().min(1).max(40)).optional(),
   /** A story: fewer words than this is not yet in hand. */
   // bound: count: words of one answer
+  /** At least one must be named: "none" does not close it. */
+  oneAtLeast: z.boolean().optional(),
   minWords: z.number().int().min(1).max(60).optional(),
   /** Asking is the must: whatever the client answers closes it. */
   free: z.boolean().optional(),

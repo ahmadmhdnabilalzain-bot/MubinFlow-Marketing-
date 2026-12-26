@@ -2270,6 +2270,10 @@
     "Send the link of your YouTube film, tell me you own all ",
     "in it, and the website a click should open."
    ],
+   "q.youtubeFilmSame": [
+    "Please send me the film file itself too. Is it exactly the ",
+    "same film as the one behind your YouTube link?"
+   ],
    "q.xPayment": [
     "Does your X Ads account hold a payment method? Tell me ",
     "which kind."

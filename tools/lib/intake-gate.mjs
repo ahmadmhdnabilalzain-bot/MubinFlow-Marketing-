@@ -37,6 +37,7 @@ export function intakeSet(service) {
   const names = [...(own.with ?? []).flatMap(shared), service];
   for (const st of names.flatMap((n) => rawSet(n).stages)) {
     for (const q of st.questions) {
+      if (own.without?.includes(q.id)) continue;
       if (!home.has(q.id)) home.set(q.id, st.id);
       by.set(q.id, { ...by.get(q.id), ...q });
     }

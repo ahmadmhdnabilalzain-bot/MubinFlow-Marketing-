@@ -20,7 +20,7 @@ export type MarketingIntakeRawQuestion = Record<string, unknown>
 export type MarketingIntakeRawStage = { id: string;
   questions: MarketingIntakeRawQuestion[] } & Record<string, unknown>;
 export type MarketingIntakeFile = { stages: MarketingIntakeRawStage[];
-  with?: string[] } & Record<string, unknown>;
+  with?: string[]; without?: string[] } & Record<string, unknown>;
 
 const FILES: Record<string, unknown> = {
   "every-company": company, "every-order": order, "website": website,
@@ -53,6 +53,7 @@ export function marketingIntakeComposed(service: string,
   for (const f of files) {
     for (const st of f.stages) {
       for (const q of st.questions) {
+        if (own.without?.includes(q.id)) continue;
         if (!home.has(q.id)) home.set(q.id, st.id);
         by.set(q.id, { ...by.get(q.id), ...q });
       }
@@ -65,6 +66,6 @@ export function marketingIntakeComposed(service: string,
   const stages = top.stages.map((st) => ({ ...st, questions:
     [...by.values()].filter((q) => home.get(q.id) === st.id)
       .sort((x, y) => at(x) - at(y)) }));
-  const { with: _with, ...rest } = top;
+  const { with: _with, without: _without, ...rest } = top;
   return { ...rest, stages };
 }

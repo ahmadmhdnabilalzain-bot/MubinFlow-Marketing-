@@ -35,8 +35,8 @@
     {
      "id": "offer", "field": "offer", "required": true,
      "en": [
-      "In one plain sentence, what do you sell and who is your",
-      "ideal buyer?"
+      "Tell me fully what you sell: each thing you offer, who it is",
+      "for, what it costs or the range, and what sets you apart."
      ],
      "what": "What the business does, in the client's words",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
@@ -95,8 +95,8 @@
     {
      "id": "buyer", "field": "buyer", "required": true,
      "en": [
-      "Who buys from you, exactly: what kind of person or",
-      "company, and who decides? A few words or a voice note is", "enough."
+      "Who buys from you, exactly: what kind of person or company,",
+      "and who decides? Tell me all you can; a voice note is fine."
      ],
      "what": "Who buys and who decides",
      "usedBy": [

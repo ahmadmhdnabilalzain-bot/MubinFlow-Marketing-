@@ -70,6 +70,8 @@ export type MarketingIntakeAgentTurn = {
   brief?: { heading: string; text: string }[] | undefined;
   /** Fields of the order's form, as the client has answered them. */
   orderForm?: Record<string, unknown> | undefined;
+  /** The visitor's actions in the client's order, with targets. */
+  actions?: unknown;
   /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
    * own words and the sector id the agent resolved them to. A sector
    * not on our list is a new one, added for this order. */

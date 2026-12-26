@@ -1,42 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { marketingPeriodFrom } from "@payroll/contract";
 import { marketingNextPeriod } from "@payroll/engine/marketing";
-import { rig, uid } from "./services/kit";
+import { rig } from "./services/kit";
+import { paidOrder, PERIOD } from "./services/paid-kit";
 
 // LEDGER 4uo, 4nr, 4no: the two social services are sold by the
 // month; the notice names the next month, not the next day count;
 // every other service keeps its day count; a renewal is a new order.
-async function paid() {
-  const r = await rig();
-  await r.billing.approvePlan({ session: r.owner, client: r.client,
-    id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [] });
-  return { r };
-}
 const period = (start: string, days: number) =>
   marketingPeriodFrom(start, days)!;
-const order = (client: string, service: string, p: ReturnType<
-  typeof period>, id: string) => ({
-  id, client, period: p, tier: "standard", service,
-  lines: [{ kind: "service", description: "Plan", quantity: 1,
-    unitFils: 100_000, netFils: 100_000 }],
-  netFils: 100_000, grossFils: 100_000, 
-  state: "paid", notices: [], createdAt: "2026-12-07T09:00:00.000Z" });
 
 async function notice(service: string, p: ReturnType<typeof period>,
   day: string) {
-  const { r } = await paid();
-  const put = await r.host.ports.store.create(r.client, "signup-order",
-    order(r.client, service, p, `${r.client}-${p.start}-${p.days}d`) as never);
-  expect(put.ok ? "" : put.message).toBe("");
+  const r = await rig();
+  await paidOrder(r, { service, start: p.start, days: p.days });
   r.host.test.clock.set(`${day}T09:00:00.000Z`);
   const key = `${p.start}-${p.days}d`;
   const sent = await r.billing.renewal({ client: r.client, period: key,
     daysBefore: 5 });
   const n: any = await r.host.ports.notify.list(r.client,
     { kind: "user", userId: "u-owner-1", role: "client-owner" });
-  const refs = n.items.filter((x: any) => x.kind === "to-approve")
+  const refs = n.items.filter((x: any) => x.refersTo[0] === "month-ends")
     .flatMap((x: any) => x.refersTo as string[]);
   return { sent, refs, r, key };
 }
@@ -67,7 +51,7 @@ describe("the renewal notice of a monthly service (4uo)", () => {
   it("charges nothing and gives nothing back (4no)", async () => {
     const p = period("2026-12-20", 31);
     const n = await notice("organic-social", p, "2027-01-16");
-    expect(n.r.host.test.payments.effects()).toBe(1);
+    expect(n.r.host.test.payments.effects()).toBe(0);
     const names = Object.keys(n.r.billing);
     expect(names.filter((x) => /refund|credit|reverse/i.test(x)))
       .toEqual([]);
@@ -87,10 +71,10 @@ describe("other services keep their day count (4nr)", () => {
   });
   it("keeps the day count of a period with no order behind it",
     async () => {
-      const { r } = await paid();
+      const r = await rig();
       r.host.test.clock.set("2026-12-27T09:00:00.000Z");
       const a = await r.billing.renewal({ client: r.client,
-        period: "2026-12-01-31d", daysBefore: 5 });
+        period: PERIOD, daysBefore: 5, ownerUserId: "u-owner-1" });
       expect(a).toMatchObject({ ok: true, sent: true });
     });
 });

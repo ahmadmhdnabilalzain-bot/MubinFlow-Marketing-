@@ -65,7 +65,7 @@
      "id": "buyer",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
-      "and who decides? A few words or a voice note is enough."
+      "and who decides? Tell me all you can; a voice note is fine."
      ]
     },
     {
@@ -150,7 +150,8 @@
      "ownYes": false,
      "touches": [
       "adAccounts", "metaPage", "tiktokIdentity", "snapchatProfile",
-      "linkedinPage", "youtubeFilm", "xPayment", "redditSetup"
+      "linkedinPage", "youtubeFilm", "youtubeFilmSame", "xPayment",
+      "redditSetup"
      ]
     },
     {
@@ -474,6 +475,22 @@
       "The film link, ownership of everything in it, and the", "site link"
      ],
      "answer": "fact", "ownYes": true, "notNeeded": "YouTube is not chosen",
+     "skipIf": {"line": "channels", "lacks": ["youtube"]}
+    },
+    {
+     "id": "youtubeFilmSame", "field": "youtubeFilmSame", "required": false,
+     "en": [
+      "Please send me the film file itself too. Is it exactly the",
+      "same film as the one behind your YouTube link?"
+     ],
+     "what": [
+      "Their film file, and their yes that it is the same film",
+      "as the one behind the link"
+     ],
+     "usedBy": ["paid/ads-order"], "readFrom": [],
+     "inHand": "The file added, and their yes that the two are the same",
+     "answer": "fact", "ownYes": true,
+     "notNeeded": "YouTube is not chosen",
      "skipIf": {"line": "channels", "lacks": ["youtube"]}
     },
     {
