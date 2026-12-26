@@ -2,6 +2,8 @@
 // the people road (people/held.json). The host reads it and tells the
 // Account Manager; the run itself ends with the record's sentence.
 
+import { noteHeld } from './paid-held.mjs';
+
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
   return `${s[0].toUpperCase()}${s.slice(1)}.`;
@@ -14,6 +16,7 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places }) => {
     throw new Error(`the held row for ${matter} names no order, so it `
       + `would hold nothing: ${why}`);
   }
+  noteHeld();
   return { kind: 'held', order, matter, seat, to: 'account-manager',
     why: sentence(why), at, ...(piece && { piece, places }) };
 };

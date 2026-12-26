@@ -7,7 +7,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { kept } from './lib/paid-answers.mjs';
+import { command } from './lib/paid-answers.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
 import { LoopRefusal } from './lib/gen-loop-config.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
@@ -58,7 +58,7 @@ const ask = (over = {}, ctx = at()) => withUsage(ctx,
 
 test('the same accepted request is bought once; any changed part again',
   async () => {
-    const one = () => kept(() => ask());
+    const one = () => command(() => ask());
     const [first, a] = await spent(one);
     const [again, b] = await spent(one);
     assert.deepEqual([first, again], [1, 0]);
@@ -68,13 +68,13 @@ test('the same accepted request is bought once; any changed part again',
       [{ files: [{ name: 'a.png', bytes: PNG }] }],
       [{ model: 'claude-opus-5-6' }], [{}, at('two')],
       [{}, at('one', 'creative-director')]]) {
-      const [n] = await spent(() => kept(() => ask(over, ctx)));
+      const [n] = await spent(() => command(() => ask(over, ctx)));
       assert.equal(n, 1, JSON.stringify([over, ctx?.step, ctx?.role]));
     }
   });
 
 test('two asks of the same words in one step stay two', async () => {
-  const two = () => kept(async () => [await ask({ task: 'Twins.' }),
+  const two = () => command(async () => [await ask({ task: 'Twins.' }),
     await ask({ task: 'Twins.' })]);
   const [first, a] = await spent(two);
   const [again, b] = await spent(two);
@@ -82,22 +82,18 @@ test('two asks of the same words in one step stay two', async () => {
   assert.deepEqual(b.map((x) => x.text), a.map((x) => x.text));
 });
 
-test('what the caller refused, and what no caller keeps, is bought again',
-  async () => {
-    const refused = () => kept(async () => {
-      await ask({ task: 'Refuse me.' });
-      throw new Error('refused');
-    }).catch(() => {});
-    assert.equal((await spent(refused))[0], 1);
-    assert.equal((await spent(refused))[0], 1);
-    const bare = () => ask({ task: 'Bare.' });
-    assert.equal((await spent(bare))[0], 1);
-    assert.equal((await spent(bare))[0], 1);
-  });
+test('a command that fails keeps nothing of its failing piece', async () => {
+  const fails = () => command(async () => {
+    await ask({ task: 'Refuse me.' });
+    throw new Error('refused');
+  }).catch(() => {});
+  assert.equal((await spent(fails))[0], 1);
+  assert.equal((await spent(fails))[0], 1);
+});
 
 test('a finished loop run again buys nothing; a changed file buys',
   async () => {
-    const run = (bytes) => kept(() => generateWith({ id: 'INT-kept:l',
+    const run = (bytes) => command(() => generateWith({ id: 'INT-kept:l',
       kind: 'text', service: 'logo-and-identity', task: 'A tag line.' },
     (c) => withUsage(at(`l-${c.step}`), () => claudeAsk({ ...c,
       ...(c.channel ? {} : { work: c.work ?? 'draft' }),
@@ -115,7 +111,7 @@ test('a finished loop run again buys nothing; a changed file buys',
 
 test('an answer the loop cannot read is bought again, its repair is not',
   async () => {
-    const run = () => kept(() => {
+    const run = () => command(() => {
       let seen = 0;
       return readAnswer((t) => ask({ task: t }, at('shape')), 'Shape.',
         (text) => {

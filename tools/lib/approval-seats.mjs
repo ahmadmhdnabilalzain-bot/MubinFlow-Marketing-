@@ -6,6 +6,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 import { modelOfSeat } from './talk-say.mjs';
+import { piece } from './paid-answers.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -102,10 +103,13 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
       || i.kind === 'consult');
     const files = eyes ? await look?.(i.artifact, i) : [];
     if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
-    const r = await ask({ channel: channelOf(i), actions: ACTIONS,
+    const call = () => ask({ channel: channelOf(i), actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
     ...(files.length ? { files } : {}) });
+    // a talk's own ask is not work: the paid door never keeps it
+    const r = await (['review', 'consult'].includes(i.kind) ? call()
+      : piece(`talk ${i.kind}`, call));
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `
         + r.model);
