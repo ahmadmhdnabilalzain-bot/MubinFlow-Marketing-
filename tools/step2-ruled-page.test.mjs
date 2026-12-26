@@ -21,7 +21,6 @@ function rebuild(file, n) {
   fs.writeFileSync(path.join(dir, 'index.html'),
     '<h1>Run your brokerage from one place</h1>'
     + `<p>Words${'.'.repeat(n)}</p>`);
-    + `<p>Words${'.'.repeat(n)}</p>`);
   const o = read(file);
   o.records.push({ artifact: 'website-build', kind: 'make',
     buildDir: `build${n}` });
