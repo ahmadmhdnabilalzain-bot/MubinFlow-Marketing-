@@ -1,0 +1,32 @@
+w-paid-budget, run 2026-12-26. The real webhook route and the real
+payment code, with Stripe stood in: no live Stripe call was made.
+
+== apps/web: tests/card-fails.test.ts tests/team-kinds.test.ts
+ ✓ tests/card-fails.test.ts > a card that fails > is one held sentence; the or
+der waits, unpaid
+ ✓ tests/card-fails.test.ts > a card that fails > leaves the same link working
+, and it can then be paid
+ ✓ tests/card-fails.test.ts > a card that fails > tells the Account Manager at
+ the third failure, once
+ ✓ tests/team-kinds.test.ts > the team's queue > has words for every kind of m
+atter a job files
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+== packages/host-prod: tests/paid-budget.test.ts
+ ✓ tests/paid-budget.test.ts > a paid event makes the period's budget > writes
+ it from the sum paid, with no plan approval
+ ✓ tests/paid-budget.test.ts > a paid event makes the period's budget > makes 
+nothing twice for a second identical event
+ ✓ tests/paid-budget.test.ts > a paid event makes the period's budget > keeps 
+the advertising money the client stated
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== packages/marketing: tests/marketing/services/sync-owner.test.ts
+ ✓ tests/marketing/services/sync-owner.test.ts > the client's owner > is the s
+igner of the terms when no plan was approved
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+
+Full suites of the touched packages against a91128fdd1: signup and
+pay-stripe pass; contract 1, host-prod 8 and marketing 3 tests fail
+on both. apps/web fails 24 on both, after the team words were added.
