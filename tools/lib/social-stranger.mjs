@@ -34,20 +34,39 @@ export const strangerReader = (ask, { config } = {}) => async ({ w,
   const seen = files.length ? 'The picture is attached.'
     : `The picture shows: ${coverShows(w.picture)}\n`
       + `The words on it: ${coverText(w)}`;
-  const r = await ask({ channel: 'stranger-buyer',
-    model: loopModels(config ?? loopConfig()).draft,
-    system: '', task: `${TASK}\n\n<post>${seen}</post>`,
-    files: files.map(asFile),
-    step: 'review' });
-  return parseDoc(r.text);
+  // asked twice for its shape, as the buyer is; else {unread}
+  for (let tries = 0; tries < 2; tries++) {
+    const r = await ask({ channel: 'stranger-buyer',
+      model: loopModels(config ?? loopConfig()).draft,
+      system: '', task: `${TASK}\n\n<post>${seen}</post>`,
+      files: files.map(asFile),
+      step: 'review' });
+    const a = answerOf(r.text);
+    if (read(a)) return a;
+  }
+  return { unread: true };
 };
 
+const answerOf = (text) => {
+  try { return parseDoc(text); } catch { return null; }
+};
+
+const read = (a) => a && !a.error && typeof a.stops === 'boolean'
+  && Array.isArray(a.puzzling)
+  && a.puzzling.every((x) => typeof x === 'string');
+
 /** What a stranger's answer asks to be changed; [] when they stopped and
- * nothing puzzled them. An answer that cannot be read asks nothing. */
+ * nothing puzzled them. An answer that cannot be read is no pass. */
 export function strangerFaults(a) {
   if (!a) return [];
   const saw = `A stranger who saw only the cover took it for: ${a.about}.`;
   const puzzles = [a.puzzling ?? []].flat().filter(Boolean);
+  // neither a puzzle nor a word on stopping: nothing was judged
+  if (a.unread || a.error || (typeof a.stops !== 'boolean'
+    && !puzzles.length)) {
+    return ['the stranger gave no readable answer, so the piece is not '
+      + 'passed'];
+  }
   const out = puzzles.map((x) => `${saw} They could not explain: `
     + `${x}. Take it out, or show the moment it belongs to`);
   if (a.stops === false) out.push(`${saw} They would scroll past. Open on `
