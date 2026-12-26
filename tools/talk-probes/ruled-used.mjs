@@ -6,7 +6,8 @@ import path from 'node:path';
 import { usedRows } from '../lib/site-used.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking, walkingRuled }
+  from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 import { writerSays, writerStep } from './writer.mjs';
 
@@ -20,6 +21,14 @@ const store = { list: async () => ({ ok: true, records: [{ record: {
 export default async function probe() {
   const seat = counted(async (s) => {
     if (s.step.startsWith('ruled-')) return writerSays();
+    // the writer's work on the ruling: the change only where it was told
+    if (s.step === 'used-remake' && walking()) {
+      return JSON.stringify({ kind: 'document',
+        document: { finding: `the menu is on the page${makes(s)}` } });
+    }
+    if (s.step === 'used-check' && walkingRuled() && !seesNew(s)) {
+      return '{"settled":false,"words":"The change is not there."}';
+    }
     if (s.step === 'used-check') {
       return '{"settled":true,"words":"The menu is named now."}';
     }
