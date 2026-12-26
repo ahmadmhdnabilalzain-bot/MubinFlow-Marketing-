@@ -46,14 +46,17 @@ describe("a chat with no order", () => {
       }
       // one of the ten asks before any order; the seat says nothing
       const dir = path.join(root, "internal", "INT-intake-client-3");
-      const session = chatSession({ run: async (r: { emit(e: unknown):
-        void }) => {
-        r.emit({ kind: "message", text: "the answer" });
+      // the one sending road: the message run through the session again
+      const got: string[] = [];
+      const session = chatSession({ run: async (r: {
+      first?: string; emit(e: unknown): void }) => {
+        r.emit({ kind: "message", text: "السعر يظهر قبل الدفع." });
         return { reason: "finished", turns: 1, costMicros: 0, usage: {} };
       } }, { ...chat, services: ["support"] });
-      await expect(withUsage({ job: "INT-intake-client-3", dir,
-        message: "m1" }, () => session.run({ first: "What does it cost?",
-        emit: () => {} }))).rejects.toThrow();
+      const send = () => withUsage({ job: "INT-intake-client-3", dir,
+        message: "m1" }, () => session.run({ first: "كم السعر؟",
+        emit: (e: { text: string }) => got.push(e.text) }));
+      await expect(send()).rejects.toThrow();
       const step = runnerSteps(h, { env: { MF_JOBS_ROOT: root }, chat })
         .find((s) => s.id === "chat-talks")!;
       const tick = async (m: number) => {
@@ -78,8 +81,16 @@ describe("a chat with no order", () => {
       expect((await alarms()).length).toBe(1);
       speaks = true;
       await tick(36 * 60);
-      expect((await tick(36 * 60 + 10)).open).toBe(0);
-      const held = path.join(dir, "held.json");
-      expect(JSON.parse(fs.readFileSync(held, "utf8"))).toEqual([]);
+      // passed, and nothing sent by the clock: the row stays
+      expect(got).toEqual([]);
+      const rows = () => JSON.parse(fs.readFileSync(path.join(dir,
+        "held.json"), "utf8")) as { why: string }[];
+      expect(rows()[0]!.why).toMatch(/passed, not sent/);
+      expect((await tick(36 * 60 + 10)).open).toBe(1);
+      await send();
+      expect(got).toEqual(["السعر يظهر قبل الدفع."]);
+      expect((await tick(36 * 60 + 20)).open).toBe(0);
+      expect(rows()).toEqual([]);
+      expect((await alarms()).length).toBe(1);
     });
 });

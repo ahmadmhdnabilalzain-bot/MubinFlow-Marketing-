@@ -102,6 +102,9 @@ export async function replyTalk(o) {
 async function rows(o, talks) {
   const { book, ctx } = o;
   if (!book.dir || !talks.length) return;
+  // a talk about a reply ends only when the reply is delivered: the row
+  // of one confirmed and not yet sent stays
+  if (!unsettled(talks.at(-1)) && !talks.at(-1).sent) return;
   const last = talks.at(-1).id;
   try {
     await unfinished({ talks, save: book.save, order: book.order,
@@ -110,6 +113,18 @@ async function rows(o, talks) {
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }
+}
+
+/** The reply on this book reached its client: its talk is marked sent,
+ * the draft goes and so does the row. Safe to say again. */
+export async function delivered(book, ctx) {
+  const last = book.talks.at(-1);
+  if (last && !unsettled(last) && !last.sent) {
+    last.sent = true;
+    await book.save?.();
+  }
+  book.draft.drop();
+  await rows({ book, ctx }, book.talks);
 }
 
 /** The reply made for older messages too closes their talks: each older
@@ -130,7 +145,6 @@ export async function coverOlder(talk, ids = [], name, bookOf) {
         await book.save?.();
       }
       await replyTalk(o);
-      book.draft.drop();
     });
   }
 }

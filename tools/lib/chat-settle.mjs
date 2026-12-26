@@ -18,18 +18,49 @@ import { keptDraft } from './chat-kept.mjs';
 import { replyTalk } from './chat-talk.mjs';
 import { LoopRefusal, loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { talkSay } from './gen-loop-chat.mjs';
+import { noteUnsent } from './talk-unfinished.mjs';
 import { talksAt, unsettled } from './talks.mjs';
 
 const APPLY = 'You wrote this reply to a client. Apply the ruling to it and '
   + 'answer with the whole reply only.';
 
+/** The chat talk files of a folder, by their tags. */
+const tags = (dir) => {
+  const at = path.join(dir, 'talks');
+  return (fs.existsSync(at) ? fs.readdirSync(at) : [])
+    .map((n) => /^chat-([0-9a-f]+)\.json$/.exec(n)?.[1]).filter(Boolean);
+};
+const bookOf = (dir, tag) => talksAt(path.join(dir, 'talks',
+  `chat-${tag}.json`));
+
+/** A talk about a reply is over once confirmed and its reply sent. */
+const open = (t) => !!t && (unsettled(t) || !t.sent);
+
+/** True where a chat talk of this folder is not over. */
+export const hasOpenChat = (dir) => tags(dir)
+  .some((tag) => open(bookOf(dir, tag).talks.at(-1)));
+
+/** The chat talk `id` of this folder, or undefined. */
+export const chatTalkOf = (dir, id) => tags(dir)
+  .flatMap((tag) => bookOf(dir, tag).talks).find((t) => t.id === id);
+
 async function one(dir, tag, o, cfg) {
+  const book = bookOf(dir, tag);
+  if (!open(book.talks.at(-1))) return undefined;
   const draft = keptDraft(dir, tag);
   const kept = draft.read();
-  const book = talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
-  const last = book.talks.at(-1);
-  if (!kept || !last || !unsettled(last)) return undefined;
-  const ctx = { ...kept.ctx, dir };
+  const ctx = { ...kept?.ctx, dir };
+  const order = ctx.job ?? ctx.client ?? path.basename(dir);
+  if (kept && unsettled(book.talks.at(-1)) && !reviewHeld(cfg)) {
+    await ask(dir, { tag, o, cfg, book, draft, kept, ctx, order });
+  }
+  const t = book.talks.at(-1);
+  // confirmed and nobody has sent it: the row says so, and stays
+  if (!unsettled(t) && !t.sent) noteUnsent(t, { dir, order });
+  return { talk: t.id, state: t.state };
+}
+
+async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
   const say = talkSay(o, ctx, { usd: 0 });
   let text = kept.answer?.text ?? kept.said;
   const adjust = async (what) => {
@@ -39,8 +70,8 @@ async function one(dir, tag, o, cfg) {
   };
   try {
     const done = await replyTalk({ ctx, cfg, book: { ...book, dir, tag,
-      order: ctx.job ?? ctx.client ?? path.basename(dir) },
-      points: kept.points, reply: text, words: text, say, adjust });
+      order, draft }, points: kept.points, reply: text, words: text, say,
+    adjust });
     const reply = kept.answer ? { answer: { ...kept.answer,
       text: done.text } } : { said: done.text,
       messages: [...kept.messages.slice(0, -1), done.text] };
@@ -48,27 +79,14 @@ async function one(dir, tag, o, cfg) {
   } catch (e) {
     if (!(e instanceof LoopRefusal)) throw e;
   }
-  const t = book.talks.at(-1);
-  return { talk: t.id, state: t.state };
 }
-
-/** True where a chat talk of this folder is not yet confirmed. */
-export const hasOpenChat = (dir) => {
-  const at = path.join(dir, 'talks');
-  return fs.existsSync(at) && fs.readdirSync(at)
-    .filter((n) => /^chat-[0-9a-f]+\.json$/.test(n))
-    .some((n) => talksAt(path.join(at, n)).talks.some(unsettled));
-};
 
 /** `o`: { ask, config, orderFile }, as `chatAsk` takes them. */
 export async function settleChatTalks(dir, o = {}) {
   const cfg = o.config ?? loopConfig();
-  const at = path.join(dir, 'chat-drafts');
-  if (reviewHeld(cfg) || !fs.existsSync(at)) return [];
   const out = [];
-  for (const name of fs.readdirSync(at)) {
-    const tag = /^chat-([0-9a-f]+)\.json$/.exec(name)?.[1];
-    const got = tag && await one(dir, tag, o, cfg);
+  for (const tag of tags(dir)) {
+    const got = await one(dir, tag, o, cfg);
     if (got) out.push(got);
   }
   return out;

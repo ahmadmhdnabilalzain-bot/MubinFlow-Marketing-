@@ -131,6 +131,14 @@ function note(rows, o, matter, seat, why, handUp) {
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
   waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t));
 
+/** A reply its talk passed and no road has sent yet: the row says so. */
+export function noteUnsent(t, o) {
+  const rows = rowsOf(o);
+  if (rows.has(t.id)) rows.drop(t.id);
+  rows.put(heldRow({ order: o.order, matter: t.id, seat: t.to,
+    why: `talk ${t.id} passed, not sent`, at: new Date().toISOString() }));
+}
+
 /** A talk file nobody can read holds, and the alarm says which. */
 export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
   'operations-manager', `talk file ${name} cannot be read: ${why}`);

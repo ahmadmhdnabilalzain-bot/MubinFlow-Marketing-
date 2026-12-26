@@ -15,7 +15,7 @@ import { alone, needsFolder, needsMessage, replyBook }
   from "./chat-book.mjs";
 import { deliveredReply, keptFor, passed, replay, sayAgain, tagOf }
   from "./chat-kept.mjs";
-import { coverOlder, owedTalk, replyTalk, stillHeld }
+import { coverOlder, delivered, owedTalk, replyTalk, stillHeld }
   from "./chat-talk.mjs";
 import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
@@ -112,7 +112,6 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const past = deliveredReply(!reviewHeld(cfg) && book.dir, [name, first,
     r.system, r.tools?.map((x) => x.name), r.firstImages]);
   const sent = past.read();
-  if (sent) return sayAgain(r, sent, rec, o);
   stillHeld(book);
   const message = name ?? "";
   const kept = keptFor(book, message);
@@ -121,6 +120,18 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
     adjustments: [], talks: book.talks, status: "chat-draft" };
+  // this message's book, and any older one this one reply answers
+  const bookOf = (id) => replyBook(ctx, r.tools?.at(-1)?.name, id);
+  const finish = async () => {
+    for (const id of turnMessages() ?? []) {
+      if (id !== name) await delivered(bookOf(id), ctx);
+    }
+    await delivered(book, ctx);
+  };
+  if (sent) {
+    await finish();
+    return sayAgain(r, sent, rec, o);
+  }
   const gate = o.gate ?? ownerTerms([].concat(services));
   const calls = kept?.calls ?? [];
   let t = kept ? await replay(r, kept)
@@ -169,8 +180,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     else await owedTalk(talk());
   }
   // older messages answered by this one reply: their talks read it too
-  await coverOlder(talk, turnMessages(), name,
-    (id) => replyBook(ctx, r.tools?.at(-1)?.name, id));
+  await coverOlder(talk, turnMessages(), name, bookOf);
   if (gate(t.said).length) {
     book.draft.drop();
     return { ...t.end, reason: "error",
@@ -183,7 +193,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   rec.finalHash = sha(t.said);
   // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
-  book.draft.drop();
+  await finish();
   for (const m of t.messages) r.emit({ kind: "message", text: m });
   o.onRecord?.(rec);
   return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),
@@ -227,6 +237,7 @@ export function chatAsk(ask, o = {}) {
       [name, { ...a, task: base }]);
     const sent = past.read();
     if (sent) {
+      await delivered(book, ctx);
       o.onRecord?.(sent.record);
       return { ...sent.answer, costUsd: 0 };
     }
@@ -278,7 +289,7 @@ export function chatAsk(ask, o = {}) {
     talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
     past.write({ answer: r, record });
-    book.draft.drop();
+    await delivered(book, ctx);
     o.onRecord?.(record);
     return { ...r, costUsd: paid + cost.usd };
   };

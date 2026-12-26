@@ -17,6 +17,7 @@ import {
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
+import { intakeJob } from "../../../../tools/lib/chat-folder.mjs";
 import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
@@ -116,8 +117,7 @@ export async function runChat(a: ChatAct,
     throw new Error("the intake chat has no watch: no interview runs");
   }
   // the call names its job, step and role: the door (4sk) needs them
-  const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
+  const job = intakeJob(a.client);
   return withUsage({ job, step: "intake-chat", role: "client-onboarding",
       service: (a as { service?: string }).service,
       preBrief: true },

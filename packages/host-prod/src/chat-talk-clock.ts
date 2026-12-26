@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import { clientFolders } from "../../../tools/lib/chat-folder.mjs";
 import { hasOpenChat, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
 import { openRows } from "../../../tools/lib/held-rows.mjs";
@@ -16,14 +17,6 @@ import { eachClient } from "./each-client";
 /** `{ ask, config }` as `settleChatTalks` takes them. */
 export type ChatSeats = { ask?: unknown; config?: unknown };
 
-/** Where a client's chats file: their own folder, and their intake. */
-const folders = (root: string, client: string) => {
-  const slug = client.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return [path.join(root, "clients", client),
-    path.join(root, "internal", `INT-intake-${slug || "chat"}`)];
-};
-
 async function run(h: ProdHost, client: string, dir: string,
   chat: ChatSeats | undefined) {
   const file = path.join(dir, "order.json");
@@ -32,7 +25,8 @@ async function run(h: ProdHost, client: string, dir: string,
   for (const row of openRows(file, path.basename(dir))) {
     // one alarm a row: told once, however often it is read
     await marketingHeldAlarm(h.ports.store, client,
-      `run ${row.order} ${row.matter} ${row.at}`, `client ${client}`,
+      // the row's name is the talk's id: a later note raises no second
+      `run ${row.order} ${row.matter}`, `client ${client}`,
       `client ${client}: ${row.why}`, row.at, "run");
   }
 }
@@ -45,7 +39,7 @@ export function chatTalkStep(h: ProdHost,
     if (!root) return { open: 0 };
     let open = 0;
     await eachClient(await clients(), async (client) => {
-      for (const dir of folders(root, client)) {
+      for (const dir of clientFolders(root, client)) {
         if (!fs.existsSync(dir) || !hasOpenChat(dir)) continue;
         open += 1;
         await run(h, client, dir, chat);

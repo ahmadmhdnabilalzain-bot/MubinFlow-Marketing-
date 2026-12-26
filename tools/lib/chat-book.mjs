@@ -6,16 +6,12 @@ import { LoopRefusal } from './gen-loop-config.mjs';
 import { locked } from './gen-loop-lock.mjs';
 import { keptDraft, tagOf } from './chat-kept.mjs';
 import { talksAt } from './talks.mjs';
-import { jobDir } from './usage.mjs';
+import { chatFolder } from './chat-folder.mjs';
 
 /** The talks and kept draft of `message` in the chat of `ctx`; `seat`
  * tells apart the seats that answer it. The record holds `talks`. */
 export function replyBook(ctx, seat, message) {
-  // with no job yet, the client's own folder takes the talk and its row
-  const own = ctx.root && ctx.client
-    ? path.join(ctx.root, 'clients', ctx.client) : null;
-  const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : own);
+  const dir = chatFolder(ctx);
   const tag = tagOf(JSON.stringify([ctx.job, ctx.client, ctx.service,
     ctx.role, ctx.step, ctx.piece, seat, message ?? null]));
   const none = [];

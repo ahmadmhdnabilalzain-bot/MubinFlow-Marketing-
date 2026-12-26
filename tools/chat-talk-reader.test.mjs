@@ -138,11 +138,32 @@ clocked('the sweep and the clock settle a held chat, nobody retrying',
     assert.equal(got.held.length, 1);
     assert.equal(got.held[0].clock, true);
     w.pass = true;
-    await releaseRow(w.file, JOB, { matter: got.held[0].matter, words: '',
-      by: 'clock', clock: true }, { chat: w.chat });
+    const release = (chat) => releaseRow(w.file, JOB, { matter:
+      got.held[0].matter, words: '', by: 'clock', clock: true }, { chat });
+    await release(w.chat);
+    assert.deepEqual(w.sent, [], 'the sweep has no road to the client');
+    assert.match(w.rows()[0].why, /passed, not sent/);
+    // the sending road: the message is run again, once
+    assert.equal(await w.send('m1', 'hours?'), 'finished');
+    assert.deepEqual(w.sent, ['reply about hours?']);
     assert.deepEqual(w.rows(), []);
-    assert.ok(w.talks().every((x) => x.state === 'confirmed'));
+    assert.ok(w.talks().every((x) => x.sent));
   });
+
+clocked('what cannot be told is never nothing held', async (t) => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  const [row] = w.rows();
+  const release = (chat) => releaseRow(w.file, JOB, { matter: row.matter,
+    words: '', by: 'clock', clock: true }, { chat });
+  at(t, START + 11 * 60_000);
+  await release({ ask: w.chat.ask, config: config(true) });
+  assert.equal(w.rows().length, 1, 'the review hold switched on again');
+  fs.rmSync(path.join(w.dir, 'chat-drafts'), { recursive: true });
+  await release(w.chat);
+  assert.equal(w.rows().length, 1, 'the drafts gone');
+});
 
 clocked('the held row says where the draft lies', async () => {
   const w = world();
@@ -165,7 +186,8 @@ test('two asks at once of one message lose no talk', async () => {
 function dieAt(n) {
   let writes = 0;
   const real = {};
-  const names = ['writeFileSync', 'renameSync', 'appendFileSync'];
+  const names = ['writeFileSync', 'renameSync', 'appendFileSync',
+    'rmSync'];
   for (const name of names) {
     real[name] = fs[name];
     fs[name] = (...a) => {
@@ -178,33 +200,43 @@ function dieAt(n) {
     return writes >= n; };
 }
 
-clocked('a death at any write, two messages open: nothing is lost',
-  async (t) => {
+for (const both of [false, true]) {
+  clocked(`a death at any write, ${both ? 'one reply for both'
+    : 'two messages open'}: the client gets each`, async (t) => {
     for (let n = 1; ; n += 1) {
       at(t, START);
       const w = world();
       const back = dieAt(n);
       w.pass = false;
       await w.send('m1', 'hours?');
-      await w.send('m2', 'price?');
+      const second = both ? { messages: ['m1', 'm2'] } : {};
+      await w.send('m2', 'price?', second);
       const died = back();
-      w.pass = true;
+      // a dead process's lock is broken by the next run; this one lives
+      fs.rmSync(path.join(w.dir, 'locks'), { recursive: true, force: true });
       // an asking cut off by the death is used: the clock asks at its next
-      for (const [id, text] of [['m1', 'hours?'], ['m2', 'price?']]) {
+      w.pass = true;
+      const ids = both ? [['m2', 'price?']]
+        : [['m1', 'hours?'], ['m2', 'price?']];
+      for (const [id, text] of ids) {
         let got = 'held';
-        for (let wake = 1; got === 'held' && wake <= 2; wake += 1) {
+        for (let wake = 1; got === 'held' && wake <= 3; wake += 1) {
           at(t, START + wake * 7 * 3_600_000);
-          got = await w.send(id, text);
+          got = await w.send(id, text, second);
         }
         assert.equal(got, 'finished', `write ${n}: ${w.why}`);
+        assert.ok(w.sent.includes(`reply about ${text}`),
+          `write ${n}: the client got ${w.sent}`);
       }
-      assert.equal(w.talks().length, 2, `write ${n}: one talk a message`);
       assert.deepEqual(w.rows(), [], `write ${n}`);
       const bought = w.calls;
-      await w.send('m1', 'hours?');
-      await w.send('m2', 'price?');
+      for (const [id, text] of ids) {
+        assert.equal(await w.send(id, text, second), 'finished',
+          `write ${n}: asked again: ${w.why}`);
+      }
       assert.equal(w.calls, bought, `write ${n}: delivered, not drafted`);
       if (!died) break;
-      assert.ok(n < 60, 'the writes end');
+      assert.ok(n < 90, 'the writes end');
     }
   });
+}
