@@ -159,6 +159,10 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
       // one held at the wish check is checked when it is made
       const why = unmade ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
-    } catch (e) { return { ok: false, message: String(e.message) }; }
+    } catch (e) {
+      // a comment not read yet holds the piece: no failed make
+      return { ok: false, message: String(e.message),
+        ...(e.held && { code: 'held', held: [e.held] }) };
+    }
   },
 });

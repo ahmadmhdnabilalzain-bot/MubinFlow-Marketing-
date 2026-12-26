@@ -26,7 +26,7 @@ const { marketingMemoryStore } = await import(
   '../packages/marketing/src/marketing/index.ts');
 const { memoryRecords, runJobs, SERVICE_DEFAULTS } =
   await import('../packages/worker-service/src/index.ts');
-const { stub } = await import(
+const { stub, act } = await import(
   '../packages/worker-service/tests/social-order-kit.ts');
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -140,7 +140,8 @@ async function world(answer, road, life = {}) {
     now: async () => new Date(T0 + 3_600_000).toISOString() }, CLIENT,
   'talk-held', subject, { kind: 'action', words,
     ...(declared && { reply: declared }) });
-  return { calls, rows, run, dir, paid, said, answer: reply,
+  return { calls, rows, run, dir, paid, said, answer: reply, records, k,
+    jobs, socialOrders,
     wish: (say) => keepReading(records, CLIENT, { wishes: [{ say,
       replaces: [] }], facts: [] }, { words: say, at: '2026-12-21T09:00:00Z',
       piece: 'p0', order: 'o0', service: 'social' }),
@@ -378,4 +379,39 @@ test('the alarm of a piece that then passed closes by itself', async () => {
   await x.day(75, 3 * 24 * 60);
   assert.equal((await x.piece('p1'))?.check, 'passed');
   assert.equal((await x.alarms()).filter(open).length, 0);
+});
+
+test('a held change stays open, is asked again by the clock under one '
+  + 'row, and is made once it is read', async () => {
+  const x = await world(() => ({ text: KEPT }), 'senior');
+  let sorts = 0;
+  let reading = '{}';
+  let revised = 0;
+  const cp = commentPorts({ records: x.records, base: x.jobs,
+    jobsRoot: x.jobs, jobOf: () => JOB, model: 'm',
+    briefOf: async () => ({ business: 'B', sector: 'food',
+      goals: ['sales'], tone: 'plain' }),
+    ask: async () => { sorts += 1; return { text: reading }; } });
+  x.socialOrders.revise = async (c, o, p) => {
+    try { await cp.sort(c, o, 'warmer', { caption: 'x' }); } catch (e) {
+      if (e.unread !== 'comment-sort') throw e;
+      return { held: [e.held] };
+    }
+    revised += 1;
+    return p;
+  };
+  await x.run(0);
+  await x.run(15);
+  act(x.k, { kind: 'comment', piece: 'p1', text: 'warmer' });
+  await x.day(30, 30 * 60);
+  assert.ok(sorts > 3, `asked ${sorts}`);
+  assert.equal(x.rows().filter((r) => r.matter.startsWith(
+    'comment-sort/')).length, 1);
+  assert.equal((await x.alarms()).length, 1);
+  assert.equal((await x.piece('p1'))?.status, 'revising');
+  reading = '{"changes_piece":false,"idea_refused":false}';
+  await x.day(30 * 60 + 15, 60 * 60);
+  assert.equal(revised, 1);
+  assert.deepEqual(x.rows(), []);
+  assert.equal((await x.alarms()).filter((a) => !a.closedAt).length, 0);
 });

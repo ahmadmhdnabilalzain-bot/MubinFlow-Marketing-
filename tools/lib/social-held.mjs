@@ -48,6 +48,14 @@ export async function releasePiece(dir, job, said) {
       'comment-sort/') ? 'comment-sort.json' : 'wish-passed.json');
     return (said.stop ? stopWish : goOn)(file, job, said);
   }
+  // the clock only asks again: a held reading keeps its row until it is
+  // read or stopped
+  if (said.clock && /^(wish-judge|comment-sort)\//.test(said.matter)) {
+    const name = said.matter.startsWith('comment-sort/') ? 'comment-sort'
+      : 'wish-passed';
+    return releaseFile(path.join(dir, 'talks', `${name}.json`), '', 'clock',
+      said.matter, [], true);
+  }
   const [piece, ...talk] = said.matter.split('/');
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);

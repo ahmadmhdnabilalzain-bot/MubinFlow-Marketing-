@@ -248,7 +248,7 @@ export interface SocialOrderPorts {
     comments: string[], month: { count: number; firstDay?: string;
       mix?: Partial<Mix> | undefined }):
   Promise<{ ok: true; piece: SocialPiece }
-  | { ok: false; message: string }>;
+  | { ok: false; message: string; code?: "held"; held?: HeldRow[] }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
     script: Words): Promise<SocialPiece>;

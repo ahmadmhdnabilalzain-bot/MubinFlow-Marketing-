@@ -13,6 +13,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
+import { closeRows } from "./order-held";
 import { heldAnswered, raiseHeld } from "./social-order-held";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
@@ -97,7 +98,14 @@ async function taken(c: Ctx, a: ClientAct) {
 async function reviseOne(c: Ctx, p: PieceState) {
   const changed = await c.p.revise(c.client, c.order, p, p.request ?? "");
   // the comment could not be read yet: its row, and the change waits
-  if ("held" in changed) return raiseHeld(c, p, changed.held);
+  if ("held" in changed) {
+    await raiseHeld(c, p, changed.held);
+    return changed.held;
+  }
+  // it was read: its row and alarm are over
+  await closeRows(c.e, c.client, p.talkHeld ?? [], "the change was read",
+    c.at);
+  delete p.talkHeld;
   const { rescript, ...next } = changed;
   if (rescript) {
     await reopenScript(c, Object.assign(p, next), rescript);
@@ -136,9 +144,11 @@ async function reviseDue(c: Ctx) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
       `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
       c.zone, async () => {
-        await reviseOne(c, p);
+        const held = await reviseOne(c, p);
         await save(c);
-        return { ok: true };
+        // held work is not done: its slot stays open for the next asking
+        return held ? { ok: false, code: "held", held,
+          message: held[0]!.why } : { ok: true };
       });
     if (ran) c.out.push(ran);
   }
