@@ -28,15 +28,13 @@ export type SiteLookOptions = GuardOptions & {
 
 /** What the browser is started with: it can reach the door and
  * nothing else, resolves no name itself, and sends nothing in the
- * background. A frame of another site stays in the page's process: in
- * one of its own, its worker could send before the watch reached it. */
+ * background. */
 export const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
   `--proxy-server=${door}`, "--proxy-bypass-list=<-loopback>",
   "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
   "--disable-quic", "--disable-background-networking", "--no-pings",
   "--disable-component-update", "--disable-sync",
-  "--disable-features=PrivateNetworkAccessChecks,IsolateOrigins,"
-    + "site-per-process", "--disable-site-isolation-trials",
+  "--disable-features=PrivateNetworkAccessChecks",
   "--force-webrtc-ip-handling-policy",
   "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
 

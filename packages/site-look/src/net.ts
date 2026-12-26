@@ -29,7 +29,9 @@ export type Net = {
 /** Nothing is sent from a form, by a person or by the page's own
  * script: a submit is stopped in the page, and a send is refused on
  * the wire as well. `__name` is a helper some transpilers add to the
- * functions that are run in the page; the page has none, so it is set. */
+ * functions that are run in the page; the page has none, so it is set.
+ * A frame starts no worker: one in another site's process could send
+ * before the watch had reached it. */
 const NO_SUBMIT = `${NAME_SHIM}
 document.addEventListener("submit", (e) =>
   e.preventDefault(), true);
@@ -37,7 +39,8 @@ HTMLFormElement.prototype.submit = () => undefined;
 HTMLFormElement.prototype.requestSubmit = () => undefined;
 navigator.sendBeacon = () => true;
 window.open = () => null;
-window.SharedWorker = undefined;`;
+window.SharedWorker = undefined;
+if (window !== window.top) window.Worker = undefined;`;
 
 function end(net: Net, why: string) {
   if (net.stop !== null) return;
