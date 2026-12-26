@@ -5,7 +5,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { FORM, FULL } from './lib/talk-say.mjs';
 import { bossTalk, received } from './lib/talk-seat.mjs';
 import { HAVE_ASK, RULE_ASK, settle, talkProblems } from './lib/talks.mjs';
@@ -27,7 +27,7 @@ test('no shared ask wants it short, and no seat\'s words are cut', () => {
 });
 
 const run = (over = {}) => {
-  const talks = [];
+  const talks = jobTalks();
   const spec = { id: 'x/1', channel: 'direction', opener: 'copywriter',
     answerer: 'creative-director', about: 'Is it usable?', answer: 'Draft.',
     read: async () => ({ settled: false, words: 'The hour is missing.' }),

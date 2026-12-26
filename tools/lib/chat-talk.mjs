@@ -19,8 +19,11 @@ export const CHAT_ROUNDS = 2;
 /** The talks of a reply: what the job's folder keeps, where there is
  * one. The reply's record holds this same list. */
 export function replyBook(ctx, key) {
+  // with no job yet, the client's own record takes the talk and its row
+  const own = ctx.client && ctx.root
+    ? path.join(ctx.root, 'clients', ctx.client) : null;
   const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : null);
+    ? jobDir(ctx.root, ctx.job) : own);
   const talks = [];
   if (!dir) return { talks, save: undefined };
   const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);

@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { refuseDialect } from './social-dialect.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ARABIC = /[\u0621-\u064A]/u;
 const SKIP = new Set(['retrieved']);
@@ -80,7 +81,7 @@ export const arabicPass = (gate) => async (w, ctx) => {
   if (!r.approved) {
     // the words and the faults that stood, to troubleshoot the hold
     fs.mkdirSync(ctx.dir, { recursive: true });
-    fs.writeFileSync(path.join(ctx.dir, `${ctx.id}.arabic-held.json`),
+    writeAtomic(path.join(ctx.dir, `${ctx.id}.arabic-held.json`),
       JSON.stringify({ lines, record: r.record ?? null }, null, 1));
     throw new Error(`${ctx.id}: the Arabic is held: `
       + `${r.heldBecause ?? 'no reason given'}`);

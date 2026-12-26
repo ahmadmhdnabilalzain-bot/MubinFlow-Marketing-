@@ -3,6 +3,7 @@
 // dropper confirms an agreement, or takes the drop back, or holds it; held
 // for three rounds, the manager above both rules whether the drop stands.
 import { acted, later } from './talk-outcome.mjs';
+import { atJob } from './cards-talk.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
@@ -110,6 +111,7 @@ function overturned(t) {
  * the ids of the cards whose drop was taken back. */
 export async function answerDrops(lists, round, d, writerOf, talks) {
   const back = new Set();
+  atJob(talks, d);
   for (const [dropper, dropped] of lists) {
     for (const [lens, mine] of byLens(dropped)) {
       const id = `${d.job}/drops-${round}-${lens}-${dropper}`;

@@ -1,6 +1,6 @@
-// What a manager's "stands" may lift of a review: findings of a taste kind,
-// so named by the reviewer alone, with no word of a hard matter. Everything
-// else is hard, an odd shape and a review that lists nothing among it.
+// What a manager's "stands" may lift of a review: for now nothing. A kind of
+// taste named by the reviewer alone, with a word net under it, let hard
+// findings through; it takes a second seat that agrees, which is not built.
 import { hardSaid, HARD_WORDS } from './hard-words.mjs';
 import { objectOf, saidWords } from './strict-answer.mjs';
 
@@ -17,7 +17,7 @@ export const FINDINGS_NOTE = 'When you return it, list every finding on a '
   + `${[...TASTE_KINDS, ...HARD_KINDS].join(', ')}.`;
 
 /** The one question every lifting place asks. */
-export const mayLift = (finding) => TASTE_KINDS.includes(finding?.kind);
+export const mayLift = () => false;
 
 const UNLISTED = [{ finding: 'the review lists no finding that may be '
   + 'lifted' }];
@@ -35,7 +35,10 @@ function listed(line) {
   const at = /^Findings: (\{.*\})\s*$/.exec(line)?.[1];
   let whole = false;
   try { whole = JSON.parse(at) !== null; } catch { whole = false; }
-  const list = whole ? objectOf(at, ['findings']).value?.findings : null;
+  const value = whole ? objectOf(at).value : undefined;
+  // a list with anything unasked beside it is not the list asked for
+  const list = Object.keys(value ?? {}).every((k) => k === 'findings')
+    ? value?.findings : null;
   const got = Array.isArray(list) ? list.map(row) : [];
   return got.length && got.every(Boolean) ? got : null;
 }

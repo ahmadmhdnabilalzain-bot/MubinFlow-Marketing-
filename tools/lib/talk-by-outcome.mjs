@@ -4,7 +4,7 @@ import { arrived } from './answer-arrived.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { later, sameWork } from './talk-outcome.mjs';
 import { paidSent } from './usage-watch.mjs';
-import { isTry, NOTHING_NEW, TRIED } from './talk-held.mjs';
+import { isTry, NOTHING_NEW, PAID_TRIED } from './talk-held.mjs';
 import { LATER } from './talks.mjs';
 
 /** A turn that holds the talk until `reopen`. */
@@ -28,7 +28,7 @@ export const unmet = (t, why, at, stays, lost) => {
 /** Held at once on what the act said; the asker is told why. */
 const heldOn = (t, now, at, why, more) => holding(
   // a try is on file, so the row can say why it came to nothing
-  now === t ? noted(t, TRIED, at()) : now, at, t.to,
+  now === t ? noted(t, PAID_TRIED, at()) : now, at, t.to,
   `${NOTHING_NEW} ${why} ${t.asker} is told.`, more);
 
 /** What each outcome does (talk-outcome.mjs). `t` is the talk before this

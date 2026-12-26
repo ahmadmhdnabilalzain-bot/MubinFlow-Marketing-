@@ -5,9 +5,10 @@ import { askManagerAgain, managerOwes, sinceRelease }
   from './talk-manager.mjs';
 import { askerNo, waits } from './talk-state.mjs';
 
-export const TRIED = 'A try at the ruled work begins.';
-export const FREE_TRIED = 'A try at the ruled work, which costs no make, '
-  + 'begins.';
+/** What every try's mark starts with. */
+export const TRIED = 'A try at the ruled work';
+export const PAID_TRIED = `${TRIED} begins.`;
+export const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 
 /** Heads the event of a try that left the ruled work as it was. */
 export const NOTHING_NEW = 'No new work came on the ruling.';
@@ -34,7 +35,7 @@ export function reasked(t, at) {
 export const failing = (t) => !t.acted && t.broke?.n > 0;
 
 /** A counted try's mark, either kind. */
-export const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
+export const isTry = (x) => x.text === PAID_TRIED || x.text === FREE_TRIED;
 
 /** True where nothing more is bought on the ruled work: a side gave no
  * answer, or its makes are used. Two in all; free work the asker has

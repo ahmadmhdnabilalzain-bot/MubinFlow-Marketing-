@@ -45,7 +45,7 @@ export async function fileBeat(file, v, say) {
     ? fs.readFileSync(file, 'utf8') : '');
   fs.writeFileSync(file, `${JSON.stringify(fileVerdict(rec, v), null, 1)}\n`);
   return stopIfRuled(await pairTalk(file, v, {
-    maker: 'web-developer', say,
+    maker: 'web-developer', say, job: JOB,
     channel: 'templates-beat', piece: `${v.template}--${v.rival.slug}`,
     words: v.outcome === 'win' ? 'it beats the rival'
       : [v.reasons?.ours, v.reasons?.verdict].flat().filter(Boolean)

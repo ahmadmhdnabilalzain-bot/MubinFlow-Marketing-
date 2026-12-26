@@ -31727,9 +31727,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3235",
+   "id": "org/knowledge-map.json:3239",
    "file": "org/knowledge-map.json",
-   "line": 3235,
+   "line": 3239,
    "words": [
     "\"why\": \"what each message between agents must hold: the ",
     "door reads it\""
@@ -31742,42 +31742,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3247",
+   "id": "org/knowledge-map.json:3255",
    "file": "org/knowledge-map.json",
-   "line": 3247,
+   "line": 3255,
    "words": [
     "\"why\": \"what each talk channel must hand over: data a gate ",
     "reads\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3427",
-   "file": "org/knowledge-map.json",
-   "line": 3427,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3431",
-   "file": "org/knowledge-map.json",
-   "line": 3431,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31805,6 +31775,36 @@
    "id": "org/knowledge-map.json:3439",
    "file": "org/knowledge-map.json",
    "line": 3439,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3443",
+   "file": "org/knowledge-map.json",
+   "line": 3443,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3447",
+   "file": "org/knowledge-map.json",
+   "line": 3447,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36847,9 +36847,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1056",
+   "id": "org/talk-channels.json:1058",
    "file": "org/talk-channels.json",
-   "line": 1056,
+   "line": 1058,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36865,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1163",
+   "id": "org/talk-channels.json:1165",
    "file": "org/talk-channels.json",
-   "line": 1163,
+   "line": 1165,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36883,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1173",
+   "id": "org/talk-channels.json:1175",
    "file": "org/talk-channels.json",
-   "line": 1173,
+   "line": 1175,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1181",
+   "id": "org/talk-channels.json:1183",
    "file": "org/talk-channels.json",
-   "line": 1181,
+   "line": 1183,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36973,6 +36973,21 @@
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
     "tools/talk-short-asks.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:10",
+   "file": "org/talk-lifts.json",
+   "line": 10,
+   "words": [
+    "\"the judge's no of taste on a take; code refusals never ",
+    "reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/talk-lifts.test.mjs"
    ]
   },
   {

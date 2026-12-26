@@ -7,13 +7,13 @@ import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { readRecord } from '../media-review.mjs';
-import { cannotLift } from './may-lift.mjs';
 import { makeLeft, makeSpent, remake } from './picture-remake.mjs';
 import { filePhoto, FREES, photoWaits, refusedMatter }
   from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
+import { readRecord } from '../media-review.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
   from './talk-seats.mjs';
@@ -30,10 +30,11 @@ const RULING = ' A refused picture is never used here, whatever you rule: '
 export const talkId = (step) => `${step}/picture`;
 export const talksOf = (order, step) => talksUnder(order.talks,
   talkId(step));
+import { atHome } from './talk-home.mjs';
 
 /** The order's talks, and how they are saved back onto it. */
-function onOrder(file) {
-  const talks = readOrder(file).talks ?? [];
+function onOrder(file, job) {
+  const talks = atHome(readOrder(file).talks ?? [], { file, job });
   return { talks, save: () => writeOrderFile(file,
     { ...readOrder(file), talks }) };
 }
@@ -67,7 +68,7 @@ const held = (step, why) => ({ ok: false, code: 'not-connected',
  * with the talk, or nothing where nothing was ever refused. */
 export async function reviewTalk(ctx, { version, ok, points, hard }) {
   const { file, step, made } = ctx;
-  const store = onOrder(file);
+  const store = onOrder(file, ctx.jobNumber);
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
   const said = points.join('; ');
@@ -102,7 +103,7 @@ export async function reviewTalk(ctx, { version, ok, points, hard }) {
 export async function freeByPhoto(ctx) {
   const { file, step, jobNumber } = ctx;
   if (!photoWaits(file, step, jobNumber)) return null;
-  const talk = talksUnder(onOrder(file).talks, talkId(step)).at(-1);
+  const talk = talksUnder(onOrder(file, jobNumber).talks, talkId(step)).at(-1);
   if (!(talk?.stands === false && !talk.acted)) return filePhoto(ctx);
   await releaseRow(file, jobNumber, { matter: talk.id,
     words: 'The client sent their own photo.', by: 'account-manager' },
@@ -114,7 +115,7 @@ export async function freeByPhoto(ctx) {
  * asked in its time, and one held row tells the Account Manager. */
 export async function holdPicture(ctx, talk, said) {
   const { file, step, jobNumber } = ctx;
-  const store = onOrder(file);
+  const store = onOrder(file, jobNumber);
   let why;
   try {
     await unfinished({ talks: store.talks, save: store.save, file,
@@ -136,8 +137,8 @@ export async function holdPicture(ctx, talk, said) {
 }
 
 /** The managing director's ruling on a picture no make is left for: used
- * and signed where the no was of taste and the ruling says it stands; else
- * the step is held. */
+ * and signed where the ruling says it stands and the findings are all of a
+ * kind it may lift; else the step is held. */
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');

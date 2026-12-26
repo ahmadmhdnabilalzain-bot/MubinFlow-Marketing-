@@ -14,6 +14,8 @@ const isFn = (n) => /FunctionExpression$|FunctionDeclaration$/
   .test(n?.type ?? '') || n?.type === 'ObjectMethod';
 const FUNCTIONS = ['again', 'read', 'have', 'rule'];
 const CUTS = ['join', 'trim', 'slice', 'replace', 'toString'];
+/** The fields of a seat's reply, by their exact names in the code. */
+const REPLIES = ['words', 'done', 'reasons', 'text'];
 
 /** The file's own functions and values, by name. */
 function locals(tree, names) {
@@ -46,7 +48,7 @@ const stringified = (n) => n.callee.object?.name === 'JSON'
 /** What reads as a seat's reply: its words, asked for or kept. */
 const reply = (n) => n.type === 'AwaitExpression'
   || (/MemberExpression$/.test(n.type)
-    && /^(words|done|reasons|text)$/.test(n.property?.name ?? ''));
+    && REPLIES.includes(n.property?.name));
 
 /** True where `n` is, as it stands, words or a record the code wrote. */
 function code(n, env, seen) {
@@ -127,13 +129,15 @@ function readWords(n, env, seen) {
   }
 }
 
-const TALKING = /\b(settle|settleSoFar|seatTalk|judgeTalk|mendTalk)$/;
+/** The functions that run a talk, by their exact names in the code. */
+const TALKING = ['settle', 'settleSoFar', 'seatTalk', 'judgeTalk',
+  'mendTalk'];
 /** True where the file runs talks or takes from a module that does. */
 function talking(tree) {
   let yes = false;
   each(tree, (n) => {
     yes ||= (n.type === 'ImportDeclaration' && /talk/.test(n.source.value))
-      || (n.type === 'CallExpression' && TALKING.test(n.callee.name ?? ''));
+      || (n.type === 'CallExpression' && TALKING.includes(n.callee.name));
   });
   return yes;
 }

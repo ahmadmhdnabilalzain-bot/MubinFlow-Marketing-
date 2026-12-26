@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 
@@ -37,7 +38,9 @@ async function reading(run) {
 
 /** The Arabic seat says the open lines again. */
 async function mend(run, ruling = '') {
-  const at = run.kept.open.map((o) => Number(o.id.split('-')[1]) - 1);
+  const open = run.kept.open.map((o) => Number(o.id.split('-')[1]) - 1);
+  // a ruling on the whole draft names no line: all are said again
+  const at = open.length ? open : run.lines.map((_, i) => i);
   const why = run.kept.open.map((o) => o.why).join(' ');
   const got = await run.translate(at.map((i) => run.lines[i]),
     `These lines were not said as meant: ${why} ${ruling}`.trim());
@@ -68,9 +71,11 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
       return said(run, t.ruler, 'rule', `${JSON.stringify(
         { turns: t.turns, open: kept.open })}\n${RULE_ASK}`);
     },
-    act: onNewWork(() => run.ar, async (order) => {
-      await mend(run, `The ruling, which you follow: ${order}`);
-    }),
+    act: checked(onNewWork(() => run.ar, async (order) => {
+      await mend(run, `The ruling, which you follow: ${order}\nThe refused `
+        + `text: ${JSON.stringify(run.ar)}`);
+    }), (t) => askerCheck(t, (task) => said(run, briefWriter(), 'confirm',
+      task), { lines, ar: run.ar }, save)),
     have: (who, t) => said(run, who, 'have',
       `--- the ruling ---\n${t.answer}`),
   });

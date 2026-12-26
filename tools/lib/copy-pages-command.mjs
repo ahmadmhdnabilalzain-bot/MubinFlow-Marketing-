@@ -10,6 +10,7 @@ import { editFiled } from './copy-edits.mjs';
 import { reviewNamed } from './copy-review-command.mjs';
 import { seatContext } from './make-site-docs.mjs';
 import { dirOf } from './make-util.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const USAGE = 'copy-pages <order> --pages "A,B" [--review] '
   + '--preflight|--paid --job-number <n> [--asks file], or copy-pages '
@@ -52,7 +53,7 @@ export async function writeInTurn(names, one, file) {
 function applyEdits(orderFile, order, write) {
   const file = path.join(dirOf(orderFile), 'docs', 'website-copy-pages.json');
   const { pages } = JSON.parse(fs.readFileSync(file, 'utf8'));
-  fs.writeFileSync(file, `${JSON.stringify(
+  writeAtomic(file, `${JSON.stringify(
     { pages: editFiled(pages, order.textEdits) }, null, 2)}\n`);
   const day = new Date().toISOString().slice(0, 10);
   write(orderFile, { ...order, textEdits: (order.textEdits ?? [])

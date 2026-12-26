@@ -7,14 +7,15 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
+import { silentHeld } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
-import { rowGone } from './held-file.mjs';
+import { rowGone, rowOn } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`;
@@ -68,12 +69,12 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
 function holdFor(a, talk, unlifted) {
   if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
+  const had = JSON.stringify(order.approvals);
+  rowOn(order, { order: a.job, matter: talk.id, talk: talk.id,
+    seat: a.maker,
     why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : `${talk.id} is held until a new take meets the ruling` })];
+      : `${talk.id} is held until a new take meets the ruling` });
+  if (JSON.stringify(order.approvals) === had) return;
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
@@ -81,7 +82,7 @@ function holdFor(a, talk, unlifted) {
 export function stampTalk(file, talk) {
   const text = fs.readFileSync(file, 'utf8')
     .replace(/Talk: \S+ \S+\s*$/, '');
-  fs.writeFileSync(file, text + talkLine(talk));
+  writeAtomic(file, text + talkLine(talk));
 }
 
 const takeOf = (media) => media.reduce((h, f) => h.update(
@@ -121,16 +122,41 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
+const talksFile = (a) => path.join(path.dirname(path.resolve(a.out)),
+  `${a.job}-${a.step}.talks.json`);
+const baseOf = (a) => `${a.job}/${a.step}/media-review`;
+const judgedFile = (a) => talksFile(a).replace(/talks\.json$/,
+  'judged.json');
+
+/** A talk that only waits: for a yes, or for a new take on a ruling. */
+const waits = (t) => !!t && (silentHeld(t)
+  || !['open', 'confirmed'].includes(t.state)
+  || (ruledStop(t) && !t.acted));
+
+export const keepJudgement = (a, judged) => writeAtomic(judgedFile(a),
+  JSON.stringify({ ...judged, take: takeOf([a.task, ...a.media]) }));
+
+/** The judgement already bought of this very work, while its talk waits;
+ * else undefined: the work is judged. */
+export function keptJudgement(a) {
+  if (!fs.existsSync(judgedFile(a))) return undefined;
+  const kept = JSON.parse(fs.readFileSync(judgedFile(a), 'utf8'));
+  const talk = latestTalk(talksAt(talksFile(a)).talks, baseOf(a));
+  return kept.take === takeOf([a.task, ...a.media]) && waits(talk)
+    ? kept : undefined;
+}
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
-  const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
-    a.out)), `${a.job}-${a.step}.talks.json`));
+  const { talks, save } = talksAt(talksFile(a));
+  // a held talk files its row on the order the command names, for its job
+  atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
   // the manager is told what their word cannot lift
   const hard = returned ? cannotLift(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
-  const base = `${a.job}/${a.step}/media-review`;
+  const base = baseOf(a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
   // a "stands" that lifted nothing is filed: the same take is not asked

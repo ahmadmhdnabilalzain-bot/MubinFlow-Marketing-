@@ -8,7 +8,9 @@ import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn, placeGone } from './held-file.mjs';
+import { openRows } from './held-rows.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
+import { atHome } from './talk-home.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -112,6 +114,8 @@ async function talked(run, file) {
   about: kept.first.approved ? 'the Arabic gate changed lines you wrote'
     : 'the Arabic gate refused lines you wrote',
   read: (t) => readBy(run, t), mend: (ruling, t) => mendBy(run, ruling, t) });
+  // a held or silent talk has the door's own row, under this home
+  atHome(kept.talks, run.home);
   // a side that does not confirm leaves the talk open: nothing goes on,
   // and the Account Manager is told
   const stop = (why, cause) => {
@@ -137,10 +141,16 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
   const where = order ?? dir;
   const lines = sent.map((l) => `${l.id} "${l.ar}"`).join(', ');
   const same = (p) => at.includes(p);
+  const rows = order ? { rows: order } : { dir };
+  const file = order ?? path.join(dir, 'order.json');
   return {
+    home: { ...rows, job, piece, data: { places: at },
+      reason: `Lines: ${lines}` },
     /** Files the row, in the place of one for the same lines' place. */
     tell(matter, why) {
       placeGone(where, piece, same, matter);
+      // the door has filed this talk's row already
+      if (openRows(file).some((r) => r.talk === matter)) return undefined;
       const row = { order: job, matter, seat: ARABIC_SEAT, piece,
         places: at, why: `${why}. Lines: ${lines}` };
       return order ? fileHeld(order, row) : fileHeldIn(dir, row);
@@ -176,7 +186,7 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
   const out = await talked({ gate, rest, sent, writer, say, kept,
-    tell: held.tell, passed: held.passed }, file);
+    tell: held.tell, passed: held.passed, home: held.home }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));

@@ -67,7 +67,7 @@ export function versionOf(made) {
 export async function signStep({ file, step, flow }, made,
   { model, reviewFile: review }) {
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
+  writeAtomic(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }) }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
@@ -216,9 +216,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
-  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version)
+    // what a ruling cannot lift goes the way of any returned review
     && !(talk.stands !== false && cannotLift(readRecord(r.out)?.findings))) {
     return byRuling(ctx);
   }

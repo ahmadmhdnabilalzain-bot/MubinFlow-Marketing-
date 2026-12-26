@@ -4,7 +4,7 @@
 // to its seat. Scripted seats; the judging hold stands.
 import './lib/open-hold-for-tests.mjs';
 import { STAND_IN } from './lib/sector-bar-testkit.mjs';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -260,7 +260,7 @@ test('a build changed after it passed is compared again', async () => {
   assert.equal(read(w.file).barCompare.length, 2);
 });
 
-/** Four runs of a weak site with a builder that does `plan`, the `at`-th
+/** Eight runs of a weak site with a builder that does `plan`, the `at`-th
  * call dropped once. */
 async function bounced(plan, at) {
   const w = world();
@@ -286,10 +286,14 @@ async function bounced(plan, at) {
     may(q.step);
     return judged(q);
   };
-  for (let n = 0; n < 4; n += 1) {
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  for (let n = 0; n < 8; n += 1) {
+    // an ask that failed is made again on the clock's wait
+    mock.timers.setTime(Date.now() + 11 * 60_000);
     await barCompareStep({ file: w.file, jobNumber: 'J1', maker, flow,
       deps: deps(w, ask) }).catch((e) => threw.push(e.message));
   }
+  mock.timers.reset();
   const rows = (read(w.file).approvals ?? []).filter((r) => r.kind === 'held');
   const held = [...new Set(rows.map((r) => r.seat))].sort().join('+');
   return { calls, told, rows: rows.length, held, threw };
@@ -301,6 +305,8 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
       const want = await bounced(plan, 0);
       assert.deepEqual(want.threw, [], 'the clean run throws nothing');
       assert.ok(want.calls.names.includes('contact-check'));
+      // a refused repair is ruled on early: the ruled builds follow it
+      assert.equal(want.told.length, plan[0] === 'refuse' ? 3 : 4);
       assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
       const bad = [];
       for (let at = 1; at <= want.calls.n; at += 1) {
@@ -310,7 +316,14 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
         // a repair that died may be charged: it is one of the two
         // each seat that would be held is held, with no more notes; a
         // repair that died may be charged and leave the builder held too
-        const same = got.told.length <= BAR_REPAIRS && (dropped === 'build'
+        // never past the clean run's exact count. One case differs: where
+        // the build that would be refused is dropped, nothing is refused
+        // or ruled early, so it is the plain 2+1+1, four
+        const unrefused = plan[0] === 'refuse'
+          && at === want.calls.names.indexOf('build') + 1;
+        const same = (unrefused ? got.told.length === 4
+          : got.told.length <= want.told.length)
+          && (dropped === 'build'
           ? want.held.split('+').every((s) => got.held.includes(s))
           : got.held === want.held && got.rows <= want.rows
             && got.told.length === want.told.length);

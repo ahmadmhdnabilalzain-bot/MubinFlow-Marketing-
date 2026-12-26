@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { sweepHeld } from './held-sweep.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -186,6 +187,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
       if (!dry) {
+        // every talk a dead run left open is found by this pass alone
+        sweepHeld(files[id], jobNumberOf(files[id], id));
         await clockHandOvers(files[id], jobNumberOf(files[id], id),
           makers['hand-overs']);
       }

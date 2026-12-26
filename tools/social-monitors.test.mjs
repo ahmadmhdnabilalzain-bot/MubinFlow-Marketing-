@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './lib/ts-load.mjs';
 import { inventedForm, STYLES } from './lib/social-monitor-forms.mjs';
-import { ruled } from './lib/had-testkit.mjs';
+import { ruled, jobTalks } from './lib/had-testkit.mjs';
 import { findMonitors, monitored, monitorFaults, TAKES }
   from './lib/social-monitors.mjs';
 import { directed, directionFaults, directStep }
@@ -461,7 +461,7 @@ test('nothing is locked while the maker has no confirmed direction',
       age: 50, sex: 'man' };
     await assert.rejects(lockStep({ w: { picture: 'A man aged 50 walks.',
       design: {} }, dir: tmp, take: '0123456789ab', character: who, ask,
-    say }), /nothing is locked/);
+    say, talks: jobTalks() }), /nothing is locked/);
     assert.equal(fs.existsSync(path.join(tmp, 'cast', 'char-1',
       'person.json')), false);
   });

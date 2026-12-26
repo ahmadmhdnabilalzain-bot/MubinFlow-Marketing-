@@ -7,8 +7,8 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
-  silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, TRIED,
+  reasked, reopen, silent, silentHeld, spent } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -25,7 +25,8 @@ import { acted, isOutcome, later, sameWork }
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
-export { held, makerOwes, reasked, reopen, silent, silentHeld };
+export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
+  TRIED };
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether
@@ -273,7 +274,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
   const now = act?.counted && !filed
-    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
+    ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);
@@ -300,7 +301,7 @@ export async function carryOut(r, t, spec, at, file) {
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
       // the same work from an act that counts no tries is one all the same
       const tried = same && !said.made && !act.counted && now === t
-        ? noted(t, TRIED, at()) : now;
+        ? noted(t, PAID_TRIED, at()) : now;
       const got = unmet(tried, said.why, at(), !sent || spent(tried),
         said.lost);
       // only a reason that is said aloud stops the run

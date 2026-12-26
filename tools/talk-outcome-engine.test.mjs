@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { acted, cannotSay, later, nobodyToAct, noneLeft, sameWork }
   from './lib/talk-outcome.mjs';
+import { atHome } from './lib/talk-home.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 import { settle } from './lib/talks.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
@@ -26,6 +27,8 @@ const specFor = (act) => ({ id: 'job-1/made', channel: 'make-judge',
 
 /** One talk ruled against, whose maker's act answers `said`. */
 async function run(said, talks = [], now = at) {
+  // a held talk names its job: the door files there
+  atHome(talks, { on: { approvals: [] }, job: 'INT-1' });
   const seen = { acts: 0 };
   const spec = specFor(Object.assign(async () => {
     seen.acts += 1;
@@ -106,7 +109,7 @@ test('the one who asked is silent on the new work: asked without end, and '
   let ruledYet = false;
   const seen = { asks: 0, makes: 0 };
   const start = Date.parse(at());
-  const talks = [];
+  const talks = atHome([], { on: { approvals: [] }, job: 'INT-1' });
   const act = checked(onNewWork(() => seen.makes, async () => {
     seen.makes += 1;
   }), async (t) => askerCheck(t, async () => {
@@ -160,7 +163,7 @@ for (const [name, paid, asked] of [
 ]) {
   test(name, async () => {
     const start = Date.parse(at());
-    const talks = [];
+    const talks = atHome([], { on: { approvals: [] }, job: 'INT-1' });
     const times = [];
     let down = true;
     let made = 0;

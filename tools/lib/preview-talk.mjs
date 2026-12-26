@@ -4,6 +4,7 @@
 // still refused when its remakes are spent gets the writer's last answer,
 // and after three rounds the manager above both rules.
 import { acted, sameWork } from './talk-outcome.mjs';
+import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -29,7 +30,9 @@ const rulingOf = (t) => (wasRuled(t)
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
 export function previewTalk({ dir, job, concept, ask }) {
-  const store = talksAt(path.join(dir, 'talks.json'));
+  const at = path.join(dir, 'talks.json');
+  const store = talksAt(at);
+  atHome(store.talks, { file: at, job });
   const root = `${job}/preview-${concept}`;
   const door = (q) => ask({ ...q, step: 'review' });
   const seats = doorSeats(door, RULING);

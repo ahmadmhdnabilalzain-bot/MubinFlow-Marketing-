@@ -3,12 +3,14 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { forget } from './shelf.mjs';
 
 async function run(t, verdicts, dir = temp(t, 'opening-')) {
   let readings = 0;
@@ -32,20 +34,32 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
   const got = await openingReceipt({ jobNumber: 'INT-p', order: {},
     file: path.join(dir, 'order.json') }, { ask: counted(ask), jobsRoot: dir },
   { actions: ['website-studies'], material: 'the concept and moments' });
-  return { got, talks: read(path.join(dir, 'docs',
+  return { got, dir, talks: read(path.join(dir, 'docs',
     'website-build-talks.json')) };
 }
 
 export default async function probe() {
   const t = ends();
-  const open = await run(t, () => null);
+  const away = temp(t, 'opening-');
+  const open = await run(t, () => null, away);
   assert.match(open.got.refusal.message, /not confirmed/);
+  // this case ends held by design: its row is not the planted talk's
+  fs.rmSync(away, { recursive: true });
   const good = await run(t, () => true);
   assert.equal(good.got.refusal, undefined);
+  // the planted step's rows are its own folder's alone
+  forget(open.dir);
+  forget(good.dir);
   const kept = temp(t, 'opening-');
   const never = await step(() => run(t, () => false, kept),
     (n) => n.got.refusal?.message, SAME);
-  assert.match(never.got.note, /added to the direction/);
+  // a plant that withholds the yes leaves the step held, with no note;
+  // nothing else may
+  if (never.got.refusal) {
+    assert.ok(process.env.TALK_PLANT, never.got.refusal.message);
+    assert.match(never.got.refusal.message, /not confirmed/);
+    assert.equal(never.got.note, undefined);
+  } else assert.match(never.got.note, /added to the direction/);
   t.done();
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
     third: never.talks[0] };

@@ -130,17 +130,16 @@ test('a returned review is hard however its talk ended', () => {
 });
 
 test('a long list is read whole: the wrap does not break it', async () => {
-  const text = review(`The frame is tight and ${'very '.repeat(30)}flat.`,
-    'crop');
-  assert.equal((await media(text)).fault, '');
+  const long = `The frame is tight and ${'very '.repeat(30)}flat.`;
+  assert.ok((await media(review(long, 'crop'))).fault.includes(long));
 });
 
 for (const [lang, said] of [['English', 'The light is flat, the crop is '
   + 'tight.'], ['Arabic', 'الإضاءة باهتة والقص ضيق.']]) {
-  test(`an ordinary taste refusal still lifts: ${lang}`, async () => {
+  test(`until two seats agree, taste is not lifted: ${lang}`, async () => {
     const text = review(said, 'light');
-    assert.equal((await picture(text)).signed.length, 1);
-    assert.equal((await media(text)).fault, '');
+    assert.deepEqual((await picture(text)).signed, []);
+    assert.match((await media(text)).fault, /cannot lift this/);
   });
 }
 
@@ -155,8 +154,8 @@ test('a "stands" that lifts nothing keeps one row and buys nothing again',
     assert.equal(hard.rulings.length, calls, 'no new ruling');
   });
 
-test('a matter of taste alone is the manager\'s to lift', async () => {
+test('until two seats agree nothing is lifted', async () => {
   const text = review('The frame feels tight.', 'crop');
-  assert.equal((await picture(text)).signed.length, 1);
-  assert.equal((await media(text)).fault, '');
+  assert.deepEqual((await picture(text)).signed, []);
+  assert.match((await media(text)).fault, /cannot lift this/);
 });

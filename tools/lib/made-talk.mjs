@@ -122,7 +122,7 @@ export function earlierMade(ctx, seats, left) {
   const id = madeTalkId(ctx.job);
   const { reviewer } = seatsOf(ctx);
   return unfinished({ talks: ctx.record.talks, save: seats.save,
-    ...rowsFor(ctx), matter: id,
+    ...rowsFor(ctx), matter: id, nextRun: true,
     // a confirmed talk stays in sight, so that its row is removed
     // (one held for another reason is the make's own to refuse)
     // a ruled no that refuses the thing keeps its row as it is
@@ -184,7 +184,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
     // a talk taken up keeps its question: a thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
-    read, again, ...row, act,
+    read, again, ...row, act, nextRun: true,
   }).catch(async (e) => {
     await heldRowOf(ctx, id, row);
     throw e;
