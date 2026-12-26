@@ -219,8 +219,10 @@ const OWNER_RULES = [
     + ' see it in writing before paying"; no figure, 0 or "free"; never quote'
     + ' or hint at any other price or a discount (5ca, 4ro, 4qq, 4qy). We'
     + ' charge no VAT (4ru).',
-  'Full payment in advance; only the payment provider\'s confirmation marks an'
-    + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
+  'Full payment in advance, no deposit: the whole checklist and the client\'s'
+    + ' yes come first, then the payment link, then, paid in full, the work'
+    + ' (4re); only the payment provider\'s confirmation marks an order paid'
+    + ' [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
     + ' ask what is wrong, adjust one concept (4qr, 4rq). A social piece:'
@@ -258,9 +260,10 @@ const OWNER_RULES = [
     + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
-    + ' competitor research uses public pages only (4ic). Name products'
-    + ' "MubinFlow - <Product>" in both languages, in Latin letters (4sv); only'
-    + ' Marketing is live (4sx).',
+    + ' competitor research uses public pages only (4ic). In our apps\' own'
+    + ' texts name our own products "MubinFlow - <Product>" in both languages,'
+    + ' in Latin letters (4sv), while a client\'s names stay exactly as the'
+    + ' client writes them; only Marketing is live (4sx).',
   'Say "smart", never "AI", for our own work (4kl), in English and Arabic;'
     + ' "AI" only on a product page stating AI integration (4to) and for the'
     + ' search engines\' AI answers (4ip). MubinFlow is "all-in-one" (4tm).',
@@ -270,15 +273,38 @@ const OWNER_RULES = [
   'Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).',
   'Each picture shows the business its copy names (4og).',
   'Idea and craft come first; compliance checks after (4qo).',
-  'Every generation runs Sonnet draft, Opus review, adjust, final (4ty);'
-    + ' the review step is held until the owner lifts 4ua.',
+  'Before any action, take the owner\'s rules of the service(s) the job'
+    + ' names (4tz). Every generation runs Sonnet draft, Opus review, adjust,'
+    + ' final (4ty); the review step is held until the owner lifts 4ua.',
+  'Video is made only by Muse Video 2.0 or Happy Wan, pictures only by Nano'
+    + ' Banana 3, Flux 3.1 or Muse Image 2; no other picture or video model is'
+    + ' named or kept in code (4pa, 4pc, 4zm). The two video models are for'
+    + ' live action, UGC and cinematic work; code tools make vector and UI'
+    + ' motion (4pb).',
+  'For client films no Claude call gets cut frames: judge from the film note'
+    + ' and the measured figures, except a cropped still of each on-screen'
+    + ' Arabic caption (4ox).',
+  'SEO and GEO work beats the filed rivals (4nj). A website\'s rivals are the'
+    + ' biggest companies worldwide in the client\'s kind of service (4yj);'
+    + ' they show the general outlook only, and our work is held higher (4yk).',
+  'MubinFlow - Marketing is the only product a visitor uses on our own site'
+    + ' (4sw); its support-form entries are also emailed to the owner\'s'
+    + ' management address (4rt).',
+  'Our own brand is all-in-one for every company size in the UAE; the brand'
+    + ' site shows no prices (4yb). Each sector gets one complete system built'
+    + ' from its real needs, never modules: one system in place of several,'
+    + ' less paperwork and manual work, never said to vanish; other brands are'
+    + ' never named in public work (4zf).',
+  'Social packages: 12 pieces a month in the first, 24 in the second, in equal'
+    + ' shares of statics, carousels, motion and cinematic reels (5dj); their'
+    + ' prices are shown last on the order page, once set (4vf).',
 ];
 
 // One line after the role and order sections: the role has to start
 // within 100 lines and no body may pass 600.
 
 // The owner terms of a client push (money, rounds, threats; 4tx): one
-// source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
+// source, written into every agent file.
 const OWNER_TERMS = [
   ['Payment in advance is final',
    'The client pays the full amount before work starts, no deposit, confirmed'
@@ -287,8 +313,7 @@ const OWNER_TERMS = [
      + ' State no price of your own: only what the one price table holds'
      + ' may be told, and while it holds none, say no price is set yet and'
      + ' they will see it in writing before paying anything: never a figure,'
-     + ' a 0 or "free", never a price on the order (5ca, 4ro, 4qq). We'
-     + ' charge no VAT (4ru).'],
+     + ' a 0 or "free", never a price on the order (5ca, 4ro, 4qq).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
@@ -313,23 +338,17 @@ const OWNER_TERMS = [
      + ' with a concession.'],
 ];
 
-export const OWNER_TERMS_NAME = 'OWNER_TERMS in build-role.mjs';
-export const TERMS_BEGIN = '<!-- generated owner terms. Source:\n'
-  + OWNER_TERMS_NAME + '. Edit there. -->';
-export const TERMS_END = '<!-- end generated owner terms -->';
-
-/** The generated block of an owner-terms.md: a header naming the source
- * and the numbered terms. */
-export function ownerTermsBlock() {
-  const n = OWNER_TERMS.flatMap(([k, t], i) =>
-    wrap(`${i + 1}. **${k}.** ${t}`, '', '   '));
-  return [TERMS_BEGIN, '', '## The terms', '', ...n, '', TERMS_END].join('\n');
+/** The numbered terms of a client push, as lines. */
+export function ownerTermsLines() {
+  return ['## The owner\'s terms of a client push', '',
+    ...OWNER_TERMS.flatMap(([k, t], i) =>
+      wrap(`${i + 1}. **${k}.** ${t}`, '', '   '))];
 }
 
 // The owner's standing rules, which every agent applies.
 export function ownerLines() {
   return ['## Owner rules', '',
-    ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
+    ...OWNER_RULES.flatMap((t) => wrap(t, '- ')), '', ...ownerTermsLines()];
 }
 
 export function wordRuleLines() {

@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
-import { poolBlocks } from './lib/web-pool-summary.mjs';
+import { blockSection } from './lib/web-block-list.mjs';
+import { gateLines } from './lib/web-gate-rules.mjs';
 import { assembledFaults, RUNTIME }
   from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -42,26 +43,34 @@ const page = (...m) => `<!doctype html>\n<html lang="en" dir="ltr"><head>`
 
 const build = async (pages, extra = {}) => {
   const f = put();
-  const asks = [];
-  const ask = async (r) => { asks.push(r.task);
+  const asks = [], systems = [];
+  const ask = async (r) => { asks.push(r.task); systems.push(r.system);
     return { text: pages[Math.min(asks.length, pages.length) - 1],
       costUsd: 0.1, model: 'claude-sonnet-5-5' }; };
   const m = makersFor({ live: true, ask: stepAsk(ask), loop: loopOf(false),
     clip: async () => [], qa: async () => [], ...extra })['website-build'];
   const r = await m({ order: JSON.parse(fs.readFileSync(f, 'utf8')),
     file: f, jobNumber: 'j' });
-  return { r, asks, build: path.join(path.dirname(f), 'build') };
+  return { r, asks, systems, build: path.join(path.dirname(f), 'build') };
 };
 
-test('the task names the order\'s files and carries no block list: '
-  + 'the list is in the system text (R4, 4vc)', async () => {
-  const { asks } = await build([page(mount('glow-surfaces'))]);
+test('every build call carries the block list in its system text, '
+  + 'built from the catalogue; the task names only the files (4vc)',
+async () => {
+  const { asks, systems } = await build([page(mount('glow-surfaces'))]);
   assert.match(asks[0], /holds no files/);
-  assert.match(asks[0], /system text, "Web page build"/);
-  assert.ok(!asks[0].includes(poolBlocks()), 'no pool list in the task');
+  assert.match(asks[0], /system text, "Blocks you may place"/);
   assert.ok(!/- glow-surfaces: /.test(asks[0]), 'no block line in the task');
-  assert.ok(!/blocks you may place \(data/.test(asks[0]));
-  assert.ok(!/FALLBACK:/.test(asks[0]));
+  assert.ok(systems.length > 0);
+  for (const s of systems) {
+    assert.ok(s.includes(blockSection()), 'the list is in the system text');
+    assert.match(s, /- glow-surfaces: /);
+    // with the gates the page is checked by, from the same code
+    assert.match(s, /## What the build checks on your page/);
+    for (const l of gateLines()) {
+      assert.ok(s.replace(/\s+/g, ' ').includes(l.replace(/\s+/g, ' ')), l);
+    }
+  }
 });
 
 test('a page with mounts is filed assembled, before the layer',

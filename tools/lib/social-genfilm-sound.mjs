@@ -1,23 +1,9 @@
 // The sound plan of a generated film (W-CRAFT sfx-music): where the
 // accents fall, what the bed is (tempo, bars, length), how voice and
-// bed are balanced, the loudness, and the craft lines the plan used.
-// Every cue, number and fault names the line of the sound craft files
-// it comes from (skills/sound-design: SFX, KIT, MUS, MIX, LUD, PRM),
-// so a reviewer can open the rule. Free: no call, no spend; the only
-// file read is the craft files, to prove every cited id is a real line.
+// bed are balanced, the loudness, and the rule ids the plan used.
+// Every cue, number and fault carries the id of the rule it follows
+// (SFX, KIT, MUS, MIX, LUD, PRM). Free: no call, no spend, no file read.
 import { FPS } from './social-genfilm-rules.mjs';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
-  '..', '..');
-const PACK = 'skills/sound-design/';
-export const CRAFT_FILES = ['sfx-whooshes-risers-impacts',
-  'foley-and-spot-kits-uae', 'music-bed-and-cut-to-beat',
-  'ad-mix-recipes-and-ducking', 'platform-loudness-and-sound-off',
-  'sound-prompt-patterns-by-model'].map((n) => `${PACK}frameworks/${n}.md`);
-export const REVIEW_BAR = `${PACK}checklists/sound-craft-review-bar.md`;
 
 export { FPS };
 /** Tempi whose beat is a whole number of frames at 24 fps (MUS2). */
@@ -32,18 +18,6 @@ const MOODS = { retail: 'Bright modern pop, soft plucks',
   cafe: 'Soft lo-fi, warm keys and light brushes',
   app: 'Clean modern electronic, soft pluck',
   heritage: 'Soft oud and frame drum' };
-
-/** id -> text of every craft line ("- SFX1. text"), from the files. */
-export function craftLines(root = ROOT) {
-  const out = new Map();
-  for (const f of CRAFT_FILES) {
-    const t = fs.readFileSync(path.join(root, f), 'utf8');
-    for (const m of t.matchAll(/^- ([A-Z]{3}\d+)\. (.*(?:\n {2}.*)*)/gm)) {
-      out.set(m[1], m[2].replace(/\s+/g, ' '));
-    }
-  }
-  return out;
-}
 
 /** The most accents a piece of `total` seconds carries (SFX10, the
  * choosing part of the effects file). */
@@ -173,12 +147,6 @@ export function planFaults(sp, film = {}) {
   if (sp.sector === 'health' && sp.cues.some((c) => c.kind === 'riser'
     || c.kind === 'impact')) out.push('SFX25: no riser or impact in health');
   return out;
-}
-
-/** Cited ids that are not a line of the craft files; [] when all are. */
-export function unknownCites(sp, root = ROOT) {
-  const known = craftLines(root);
-  return sp.craft.filter((id) => !known.has(id));
 }
 
 /** One readable block for the plan record or the order step. */

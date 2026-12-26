@@ -1,6 +1,6 @@
 // Step 1 of the loop: the owner's rules of the job's services (LEDGER
 // 5dt). A job may still name `segments`, or a test `cfg.stubPool`, each a
-// list of files that exist in the repository.
+// list of files that exist in the repository, none of the old pool.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,6 +9,7 @@ import { LoopRefusal } from "./gen-loop-config.mjs";
 import { ruleSection } from "./ledger-scope.mjs";
 import { servicesOf } from "./model-door.mjs";
 
+const POOL = ["skills", "knowledge-index"];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
 /** { services: [service], segments: [{ id: "<service>/<segment>", sha,
@@ -32,7 +33,11 @@ export function openPool(job, root = ROOT, cfg = {}) {
     const h = crypto.createHash("sha256");
     let text = "";
     for (const f of files) {
-      const p = path.join(root, f);
+      const p = path.resolve(root, f);
+      if (POOL.some((d) => path.relative(root, p).split(path.sep)[0] === d)) {
+        throw new LoopRefusal(`segment ${s.id}: ${f} is in the old pool, `
+          + "which no call reads (5dt)");
+      }
       if (!fs.existsSync(p)) throw new LoopRefusal(`segment ${s.id}: `
         + `${f} is missing`);
       const b = fs.readFileSync(p);

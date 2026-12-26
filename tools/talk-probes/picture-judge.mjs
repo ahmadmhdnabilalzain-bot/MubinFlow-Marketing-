@@ -10,6 +10,7 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { withBasis } from '../lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -34,8 +35,8 @@ function setUp() {
     orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] })));
   return { dir, file, png, made };
 }
 

@@ -2,6 +2,7 @@
 // eight words, each seat as it is really built, and the code's roads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ownerLines } from './build-role.mjs';
 
 const PASSAGE = 8;
 /** Where the old pool lies. */
@@ -42,6 +43,8 @@ export function poolGrams(root) {
       for (const g of grams(t)) out.add(g);
     }
   }
+  // the rules as they are rendered, their source split over lines
+  for (const g of grams(ownerLines().join('\n'))) out.delete(g);
   for (const rel of OURS) {
     for (const t of textsUnder(root, rel)) {
       for (const g of grams(t)) out.delete(g);
@@ -79,8 +82,25 @@ const ROAD = new RegExp(['["\'`/]skills["\'`/](?!, "plugins")',
   'knowledge-index',
   'knowledge-pool\\.json', 'knowledge_search', 'SKILL\\.md',
   'from ["\']\\./(knowledge|packs|preload|pack-scope)["\']',
-  '[Oo]pen (the|its) (service\'s )?pool', 'pool segments'].join('|'));
+  '[Oo]pen (the|its) (service\'s )?pool', 'pool segments',
+  // words that send a seat to a page it is not given
+  '\\b(in|from) your pack\\b', '[Yy]our pack\'s', 'playbooks? named',
+  'knowledge of your service'].join('|'));
 
 /** The lines of one file that reach for the old pool. */
 export const roadsIn = (file, text) => text.split('\n')
   .flatMap((l, i) => (ROAD.test(l) ? [`${file}:${i + 1}`] : []));
+
+/** Every code file of the repository outside the pool: not its tests,
+ * fixtures or comment lines. */
+export function codeRoads(root, files) {
+  const code = files.filter((f) => /\.(m?[jt]sx?|py|sh|ya?ml|md)$/.test(f)
+    && !/(^|\/)(tests?|fixtures|golden|node_modules)\//.test(f)
+    && !/\.test\.|(^|\/)test_/.test(f) && fs.existsSync(path.join(root, f)));
+  const comment = /^\s*(\/\/|\*|\/\*|#)/;
+  return Object.fromEntries(code.map((f) => {
+    const text = fs.readFileSync(path.join(root, f), 'utf8').split('\n')
+      .map((l) => (!f.endsWith('.md') && comment.test(l) ? '' : l));
+    return [f, roadsIn(f, text.join('\n'))];
+  }).filter(([, hits]) => hits.length));
+}

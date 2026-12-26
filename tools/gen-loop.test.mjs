@@ -201,3 +201,11 @@ test("a made picture's asset record names model, route and loop id",
       model: fakeModel(), render: draw });
     assert.throws(() => assetRecordOf(held, where), /not delivered/);
   });
+
+test('a segment naming a page of the old pool is refused (5dt)', () => {
+  for (const f of ['skills/taste/SKILL.md', './knowledge-index/x.json',
+    'org/../skills/taste/SKILL.md']) {
+    assert.throws(() => openPool({ id: 'j', service: 'logo',
+      segments: [{ id: 'a', files: [f] }] }), /old pool/, f);
+  }
+});

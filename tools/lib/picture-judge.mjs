@@ -32,7 +32,7 @@ import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
-import { conceptOf } from './website-makers.mjs';
+import { JudgeBasisMissing, judgeBasis } from './judge-basis.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:picture-person', 'judge:picture-place'];
@@ -100,10 +100,10 @@ const MOVING = 'A film is given as its note and figures, second by second. '
   + 'Refuse a thing it tells of that jumps, changes shape, appears or '
   + 'vanishes, or moves in a way no real thing would.';
 
-const taskOf = (order, step, version) => [
-  `Judge the ${step} files sent, made for this client's website, against`,
-  'the signed concept below and the creative bar.',
-  `Signed concept: ${JSON.stringify(conceptOf(order) ?? null)}`,
+const taskOf = (order, step, version, basis) => [
+  `Judge the ${step} files sent, made for this client's website, by the`,
+  'points, bans, signed concept and wishes below.',
+  basis,
   'The first line of your answer is exactly "VERDICT: approved" or',
   '"VERDICT: changes-asked". The second is exactly this line:',
   `Version: ${version}`,
@@ -149,6 +149,8 @@ export async function reviewOf(order, step, made, file, ctx) {
   if (had.includes(`\nVersion: ${version}\n`)) {
     return { out, text: had, version };
   }
+  // refused before anything is paid for: no judge without its basis
+  const basis = judgeBasis(order, made.files);
   const notesRoot = docsDir(file);
   const files = await sentFiles(order, made, notesRoot, ctx);
   const moving = made.files.some(isFilmName) ? `\n\n${MOVING}` : '';
@@ -158,7 +160,7 @@ export async function reviewOf(order, step, made, file, ctx) {
     spend: order.spend }, () => ctx.deps.ask({ channel: 'picture-judge',
       model: MODEL,
     system: buildSystem(SIGNER).text,
-    task: taskOf(order, step, version) + moving, files, notesRoot,
+    task: taskOf(order, step, version, basis) + moving, files, notesRoot,
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
@@ -203,6 +205,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     r = await reviewOf(order, step, made, file, { jobNumber, deps });
   } catch (e) {
     if (e instanceof FilmWatchHeld) return wait(step, e.message);
+    if (e instanceof JudgeBasisMissing) {
+      return { ok: false, code: 'failed',
+        message: `${step}: ${e.message}` };
+    }
     throw e;
   }
   const ok = approvedFor(r.text, r.version);

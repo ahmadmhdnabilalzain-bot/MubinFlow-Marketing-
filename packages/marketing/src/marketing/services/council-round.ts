@@ -44,8 +44,7 @@ export type CouncilRun = {
   renewed: Set<string>;
   /** Each repair turn: the seat, the round, the problem, whether it held. */
   repairs: MarketingCouncilRepair[];
-  /** The core hash each member has said back, and the pack files each
-   * has read. */
+  /** The core hash each member has said back. */
   acked: Map<string, string>;
   phaseMs: Record<MarketingCouncilPhase, number>;
 };
