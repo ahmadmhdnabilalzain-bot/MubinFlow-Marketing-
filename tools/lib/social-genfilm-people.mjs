@@ -81,7 +81,10 @@ export async function shotsLookMade(made, d, keep) {
   const ok = [], no = [], why = [];
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
-    const v = await d.looksReal(s.file, s.seconds);
+    const had = d.refusals?.verdictOf(s.file);
+    const v = had ?? await d.looksReal(s.file, s.seconds);
+    // a no with its reason is on file; a yes is kept by `judged`
+    if (!had && !v.believed && v.change) d.refusals?.saw(s.file, v);
     const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
       bytes: fs.readFileSync(s.file), carried: s.carried });
     if (v.believed) { ok.push(s); continue; }
