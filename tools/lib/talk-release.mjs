@@ -15,7 +15,13 @@ import { keepJson, readKept } from './talks.mjs';
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
 
-/** A second read that ended in a stop takes the words as they are. */
+/** A ruling against, not yet met: what its release says is for the maker,
+ * confirmed or not. */
+const againstOwed = (t) => t.ruler !== undefined && t.stands === false
+  && !t.acted;
+
+/** Words filed with nothing reopened: a second read that ended in a stop,
+ * and a ruling against that is not held, take them as they are. */
 function heard(t, how, done) {
   done.push(t.id);
   return { ...t, turns: [...t.turns, { by: how.by, kind: 'event',
@@ -34,8 +40,10 @@ function released(value, how, done) {
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     // a run that died while asking again left neither hold nor answer
-    if (!(held(value) || value.turns.at(-1)?.reasked)
+    const shut = held(value) || value.turns.at(-1)?.reasked;
+    if (!(shut || (how.matter && againstOwed(value)))
       || !how.wanted(value.id)) return value;
+    if (!shut) return heard(value, how, done);
     done.push(value.id);
     return reopen(value, how.words, how.by);
   }

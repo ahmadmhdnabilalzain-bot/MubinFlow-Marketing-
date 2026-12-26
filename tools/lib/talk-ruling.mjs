@@ -7,8 +7,8 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
-  silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
+  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -19,7 +19,8 @@ import { haveOf, LATER, ruleOf, takeBackOf, words }
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
-export { held, makerOwes, reasked, reopen, silent, silentHeld };
+export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
+  TRIED };
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether
@@ -285,7 +286,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
   const now = act?.counted
-    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
+    ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);
