@@ -17,13 +17,19 @@ const ar = (words) => new RegExp(levelled(words));
 export const HARD_WORDS = {
   'consent': [en('consent|consented|permission|permitted'),
     ar('موافقة|إذن')],
-  'real-person': [en('faces?|likeness|celebrity|celebrities|real person|actor'
+  'real-person': [en('face|faces(?! (?:the|a|an|towards?|away|left|right|up'
+    + '|down|forward))|resembles?|resembling|sheikha?|likeness|celebrity|'
+    + 'celebrities|real person|actor'
     + '|actress|identity|identifiable|recogni[sz]able|looks like'),
     ar('وجه|وجوه|شخصية حقيقية|مشهور|يشبه')],
   'age': [en('child|children|kids?|minors?|under ?age|under (?:18|21)|teen'
-    + '|teenager|boys?|girls?|bab(?:y|ies)|students?|pupils?'),
+    + '|teenager|boys?|girls?|bab(?:y|ies)|students?|pupils?|toddlers?'
+    + '|infants?|school(?:child(?:ren)?|boys?|girls?)|(?:about|around|looks?'
+    + '|aged?) (?:[1-9]|1[0-7]|ten|eleven|twelve|thirteen|fourteen|fifteen'
+    + '|sixteen|seventeen)'),
     ar('طفل|أطفال|قاصر|العمر|بنت|ولد|رضيع|مراهق')],
-  'claim': [en('claims?|guarantee[sd]?|unproven|number one|proven'),
+  'claim': [en('claims?|guarantee[sd]?|unproven|number one|proven|best '
+    + '.{0,30}in (?:the )?(?:uae|emirates|dubai|abu dhabi|sharjah)'),
     ar('ضمان|مضمون')],
   'price-offer': [en('prices?|priced|AED|dirhams?|discounts?'),
     ar('سعر|درهم|خصم|مجان')],
@@ -34,8 +40,9 @@ export const HARD_WORDS = {
     ar('عربي|إملاء|ترجمة')],
   'client-no': [en('client'), ar('العميل')],
   'gate': [en('gate|refused'), ar('مرفوض')],
-  'custom': [en('offensive|offends|immodest|indecent|disrespectful'),
-    ar('مسيء|إساءة|غير محتشم')],
+  'custom': [en('offensive|offends|immodest|indecent|disrespectful|pork'
+    + '|(?:national|uae) flag|bare (?:shoulders?|midriff)'),
+    ar('مسيء|إساءة|غير محتشم|خمر|خنزير')],
   'rival': [en('rival|competitor'), ar('منافس')],
   'defect': [en('missing|deformed|extra fingers?|six fingers'),
     ar('مفقود|ناقص|مشوه')],
