@@ -1,5 +1,6 @@
-// A ruled repair of a whole site: the seats that plan it are given every
-// refused page and a picture of the first, never the reviewer.
+// A ruled repair of a whole site: the planning of the system and of each
+// page, with its own review, is given every refused page and a picture of
+// the first; nobody else is.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -37,12 +38,16 @@ test('the planning seats of a ruled site repair get the refused pages and '
     await make({ ...ctx, refused: was, differences: 'Cut the hero.' });
     const planned = calls.filter((c) => c.task.includes('[DATA the refused'));
     assert.ok(planned.length, 'no seat was given the refused page');
-    // the seats that plan the site, their own review of the plan among them
-    assert.ok(planned.every((c) => /^(system|page-)/.test(c.unit)),
-      planned.map((c) => c.unit).join());
-    const shown = calls.flatMap((c) => c.files ?? [])
-      .map((f) => String(f.bytes));
-    assert.ok(shown.some((t) => t.startsWith('SHOT ')),
+    // exactly who may see the refused site: the planning of the system and
+    // of each page, its draft and the review of that same plan, which is
+    // judged against the same task. No other call sees a word or a picture
+    const saw = (c) => c.task.includes('[DATA the refused')
+      || (c.files ?? []).some((f) => String(f.bytes).startsWith('SHOT '));
+    for (const c of calls.filter(saw)) {
+      assert.match(String(c.unit), /^(system|page-[a-z-]+)$/);
+      assert.ok(['draft', 'review'].includes(c.step), c.step);
+    }
+    assert.ok(calls.some((c) => saw(c) && (c.files ?? []).length),
       'no picture of the refused page');
     const whole = planned.map((c) => c.task).join('\n');
     const pages = fs.readdirSync(build, { recursive: true })
