@@ -1,4 +1,4 @@
-import { OWN_SITE_ORDER } from "../src/own-site";
+import { MADE_OWN_SITE } from "./made-own-site";
 import { describe, expect, it } from "vitest";
 import {
   applyPlan, planChanges, planPartHash, snapshot, type DnsProvider,
@@ -8,7 +8,7 @@ import { answerArgs, type FormAnswer } from "../src/form";
 import { HostError } from "../src/adapter";
 
 // our own site, with the owner's yes: the one DNS we write
-const OWN = { order: OWN_SITE_ORDER, ownerYes: "t" };
+const OWN = { order: MADE_OWN_SITE, ownerYes: "t" };
 
 function zone(failCreate: string) {
   let records: DnsRecord[] = [

@@ -2,7 +2,7 @@
 // records in the approved plan changed, mail records compared before
 // and after, any break a stop with the zone put back. Ownership,
 // contacts, transfer and the authorisation code are not here at all.
-import { isOwnSite, type OwnSite } from "./own-site";
+import { isOwnSite, noneRecorded, type OwnSite } from "./own-site";
 import { type Answer, ok, refuse } from "./answer";
 import { HostError } from "./adapter";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
@@ -180,7 +180,8 @@ export async function applyPlan(
 ): Promise<Answer<Applied>> {
   if (!isOwnSite(i.own)) {
     return refuse("client-dns", "we do not change a client's DNS: hand "
-      + "over the files and the guide, and the client makes every change",
+      + "over the files and the guide, and the client makes every change"
+      + noneRecorded(),
     "client");
   }
   const cur = await snapshot(p, i.plan.zone, i.at);

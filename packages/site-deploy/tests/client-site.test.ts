@@ -1,6 +1,6 @@
 // We never put a client's website on their host (4qt, 4rx, 4rz): only
 // our own site's order goes live, on the owner's yes.
-import { OWN_SITE_ORDER } from "../src/own-site";
+import { MADE_OWN_SITE } from "./made-own-site";
 import { describe, expect, it } from "vitest";
 import { goLive, goLiveElsewhere, type DeployOptions }
   from "../src";
@@ -16,7 +16,7 @@ type Site = Parameters<typeof goLiveSite>[0];
 type Else = Parameters<typeof goLiveElsewhere>[0];
 const WRONG = [undefined,
   { order: "bakery-7", ownerYes: "2026-12-24T00:00:00Z" },
-  { order: OWN_SITE_ORDER, ownerYes: " " }];
+  { order: MADE_OWN_SITE, ownerYes: " " }];
 
 describe("a client's website", () => {
   it.each(WRONG)("is never put live by any door (%o)", async (own) => {

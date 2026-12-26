@@ -1,7 +1,7 @@
 // A rollback takes back what the publish itself made, by the id it
 // kept, and nothing else. A host of files is never written over: its
 // adapter refuses both, and the switch is the only way there.
-import { OWN_SITE_ORDER } from "../src/own-site";
+import { MADE_OWN_SITE } from "./made-own-site";
 import { describe, expect, it } from "vitest";
 import { wordpressAdapter } from "../src/adapters/wordpress";
 import { fileHost, type FileOps } from "../src/fileHost";
@@ -10,7 +10,7 @@ import { applyPlan, planChanges, planPartHash, snapshot,
 import type { Http } from "../src/http";
 
 // our own site, with the owner's yes: the one DNS we write
-const OWN = { order: OWN_SITE_ORDER, ownerYes: "t" };
+const OWN = { order: MADE_OWN_SITE, ownerYes: "t" };
 
 const enc = (s: string) => new TextEncoder().encode(s);
 type Page = { id: number; slug: string; title: string; status: string;

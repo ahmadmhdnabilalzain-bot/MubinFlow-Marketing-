@@ -2,8 +2,8 @@
 // scripted Vercel stand-in. Nothing here makes a live call.
 import {
   hashOf, PRE_LAUNCH, type DeployOptions, type HostRef, type SiteFile,
-  OWN_SITE_ORDER,
 } from "@payroll/marketing-site-deploy";
+import { MADE_OWN_SITE } from "../../site-deploy/tests/made-own-site";
 import {
   approve, draftPost, showToClient, type BlogSite, type Post, type PostBody,
 } from "../src";
@@ -131,7 +131,7 @@ export function live(planHash?: string) {
   release: planHash ? { classId: "publish-page-or-site-change" as const,
     by: "client-owner" as const, at: "t", planHash } : undefined,
   // the publish kit stands for our own site, the one that goes live
-  own: { order: OWN_SITE_ORDER, ownerYes: "t" },
+  own: { order: MADE_OWN_SITE, ownerYes: "t" },
   preLaunch: passAll, stagingProved: true,
   now: Date.parse("2026-12-20T06:00:00Z") };
 }
