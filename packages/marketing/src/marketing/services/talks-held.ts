@@ -45,6 +45,8 @@ const ENDS: Record<NonNullable<WaitsOn>, Rule> = {
   "act-owed": { over: talkOver, repeats: true },
   // a lowered budget the campaign does not yet keep to
   "ads-over-budget": { repeats: true },
+  // an order standing on our side: its closer is the order loop
+  "step-stuck": { repeats: true },
 };
 
 /** Whether a row a person answered opens again: it now says another

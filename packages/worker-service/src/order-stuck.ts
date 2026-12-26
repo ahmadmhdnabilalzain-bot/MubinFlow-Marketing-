@@ -1,8 +1,12 @@
-// A wait on our side that lasts is told to the account manager, once a
-// step: what is missing and the way on. The client's own waits, the clock's
+// A wait on our side that lasts is told to the account manager: what is
+// missing and the way on, a row for each reason. An answered one comes
+// back a day later; the row closes when the order moves on. The client's
+// own waits, the clock's
 // and a read-back page (filed on the team's queue, team-matter.ts) are
 // told elsewhere. A held row has its own alarm (order-held.ts).
-import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import {
+  marketingHeldAlarm, marketingHeldOver,
+} from "@payroll/marketing/marketing";
 import { logError } from "./error-log";
 import type { JobEnv } from "./jobs";
 import { waitedFor } from "./order-waiting";
@@ -24,30 +28,64 @@ const elsewhere = (s: Stuck) => {
     || s.why.includes("held-by-read-back");
 };
 
+type Had = { step: string; since: string;
+  /** The reason told, its numbers masked: the same matter. */
+  told?: string | undefined; said?: string | undefined;
+  row?: string | undefined; n?: number | undefined };
+
+/** A count or an id that moves is not another reason. */
+const reason = (why: string) => why.replace(/\d+/g, "#");
+
 /** Call each time the order is found waiting: the first call of a step
- * starts its time, and one long enough after raises the alarm. A telling
- * that fails never holds up the order: the next pass tries again. */
+ * starts its time, and one long enough after raises the alarm; another
+ * reason is told at once. A telling that fails never holds up the order:
+ * the next pass tries again. */
 export async function waitLasts(e: JobEnv, s: Stuck): Promise<void> {
   await told(e, s).catch((x: unknown) =>
     logError(x, { client: s.client, job: "order-stuck" }));
 }
 
+/** The order moved on, or the wait is no longer ours: its row closes. */
+export async function unstuck(e: JobEnv, client: string, order: string,
+  at: string): Promise<void> {
+  const rk = `${client}/${order}`;
+  const had = await e.records.get<Had>("order-stuck", rk);
+  if (!had?.row) return;
+  if (await close(e, client, had.row, "the order moved on", at)) {
+    const { told: _t, said: _s, row: _r, ...rest } = had;
+    await e.records.put("order-stuck", rk, rest);
+  }
+}
+
+const close = (e: JobEnv, client: string, row: string, why: string,
+  at: string) =>
+  marketingHeldOver(e.host.ports.store, client, row, why, at);
+
 async function told(e: JobEnv, s: Stuck): Promise<void> {
-  if (elsewhere(s)) return;
+  if (elsewhere(s)) return unstuck(e, s.client, s.order, s.at);
   const rk = `${s.client}/${s.order}`;
-  const had = await e.records.get<{ step: string; since: string;
-    told?: boolean }>("order-stuck", rk);
+  let had = await e.records.get<Had>("order-stuck", rk);
   if (had?.step !== s.st.step) {
-    await e.records.put("order-stuck", rk, { step: s.st.step, since: s.at });
+    await unstuck(e, s.client, s.order, s.at);
+    had = { step: s.st.step, since: s.at, n: had?.n };
+    await e.records.put("order-stuck", rk, had);
     return;
   }
+  const same = had.row !== undefined && had.told === reason(s.why);
   const minutes = (Date.parse(s.at) - Date.parse(had.since)) / 60_000;
-  if (had.told || minutes < LASTS_MINUTES) return;
-  if (!await marketingHeldAlarm(e.host.ports.store, s.client,
-    `stuck ${s.order} ${s.st.step}`, `order ${s.order}`,
-    `order ${s.order}, step ${s.st.step}: ${s.why}. ${s.way ?? AGAIN}`,
-    s.at, "run")) {
+  if (had.row === undefined && minutes < LASTS_MINUTES) return;
+  const n = same ? had.n! : (had.n ?? 0) + 1;
+  const row = same ? had.row!
+    : `stuck ${s.order} ${s.st.step}${n > 1 ? ` #${n}` : ""}`;
+  const said = same ? had.said!
+    : `order ${s.order}, step ${s.st.step}: ${s.why}. ${s.way ?? AGAIN}`
+      .slice(0, 400);
+  if (!await marketingHeldAlarm(e.host.ports.store, s.client, row,
+    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck")) {
     return; // not told: tried again on the next pass
   }
-  await e.records.put("order-stuck", rk, { ...had, told: true });
+  if (same) return;
+  if (had.row) await close(e, s.client, had.row, "the reason changed", s.at);
+  await e.records.put("order-stuck", rk,
+    { ...had, told: reason(s.why), said, row, n });
 }

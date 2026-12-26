@@ -250,8 +250,8 @@ export const MarketingAlarm = z.strictObject({
   closedWhy: text(1, 400).optional(),
   /** Why the row waits, where the sweep of finished talks may end it. A
    * row with none is closed only by the code that raised it. */
-  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget"])
-    .optional(),
+  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget",
+    "step-stuck"]).optional(),
   /** What the row said before it was brought up to now or reopened. An
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),
