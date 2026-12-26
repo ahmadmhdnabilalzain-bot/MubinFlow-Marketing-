@@ -7,7 +7,7 @@ import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
-import { orderText } from './ruled-order.mjs';
+import { orderOf, orderText } from './ruled-order.mjs';
 import { goesOn } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
