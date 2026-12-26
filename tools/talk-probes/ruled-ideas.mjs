@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ideaChooser } from '../lib/social-ideas-first.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
+import { resumer } from '../lib/social-order-sorted.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { SAME, step } from './plant.mjs';
@@ -32,7 +33,12 @@ export default async function probe() {
     sets += 1;
     return { text: JSON.stringify(ideas(`set ${sets}`)) };
   });
-  await step(() => ideaChooser(ask)({ brief: { positioning: P }, piece: 'p1',
-    door: (_s, _r, fn) => fn(), ...kept() }), undefined, SAME).catch((e) => e);
+  // the choice is kept as the order's own run keeps it (chooseIdea)
+  const input = { brief: { positioning: P }, piece: 'p1' };
+  const resume = resumer(dir, () => 'INT-ideas');
+  const choose = () => resume('c', 'o1', 'idea-p1', input, async () => ({
+    line: await ideaChooser(ask)({ ...input, door: (_s, _r, fn) => fn(),
+      ...kept() }) }));
+  await step(choose, undefined, SAME).catch((e) => e);
   return { third: kept().talks[0] };
 }
