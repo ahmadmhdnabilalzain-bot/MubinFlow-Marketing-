@@ -3,7 +3,9 @@
 // and the one row that stays open meanwhile.
 import { CHANNEL, isAsk, SPECIALIST, takeAnswer } from './contact-ask.mjs';
 import { saidOf } from './contact-read.mjs';
-import { talksIn } from './contact-talks-file.mjs';
+import { changeTalk, talksIn } from './contact-talks-file.mjs';
+import { printOf } from './contact-ways.mjs';
+import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { seenOf, seenVerdict } from './page-seen.mjs';
 import { cannotSay, sameWork } from './talk-outcome.mjs';
@@ -33,8 +35,33 @@ export async function keepPrint(t, dir) {
 
 /** A ruling on a finding that stopped the work: no page passes over it. A
  * signature is of one build, and is refused with that build. */
-const stoppedWork = (t) => !unsettled(t) && !goesOn(t)
+export const stoppedWork = (t) => !t.freed && !unsettled(t) && !goesOn(t)
   && !t.id.startsWith(`${CHANNEL}:sign:`);
+
+/** The two ways out of a stop, as its row says them. */
+const WAYS = 'the ruling stopped this work. Two ways out: change the words '
+  + 'of the page and build it again, or release this row so the manager '
+  + 'rules again';
+
+/** A stopped finding whose pages all read differently now is over: the
+ * new pages are checked afresh. */
+export function freeChanged(file, dir) {
+  const changed = (t) => t.pages?.length && t.pages
+    .every((p) => p.print !== printOf(dir, p.page));
+  for (const t of talksIn(file).filter((x) => stoppedWork(x) && changed(x))) {
+    changeTalk(file, t.id, (was) => ({ ...was, freed: true,
+      turns: [...was.turns, { by: was.to, kind: 'event',
+        text: 'The page was changed: it is checked afresh.',
+        at: new Date().toISOString() }] }));
+  }
+}
+
+/** A row filed before the stop would keep its old words. */
+function restate(file, id) {
+  const had = (readOrder(file).approvals ?? [])
+    .find((r) => r.kind === 'held' && r.matter === id);
+  if (had && !had.why.includes('Two ways out')) rowGone(file, id);
+}
 
 /** Why these talks still hold the website; [] where none does. */
 export const holding = (talks) => [...talks.filter(unsettled).length
@@ -56,11 +83,14 @@ export function keepRows(file, jobNumber) {
       continue;
     }
     const cannot = t.turns.findLast((x) => x.text.startsWith(CANNOT));
-    if (waits(t) || stoppedWork(t) || (cannot && unsettled(t))) {
+    if (stoppedWork(t)) {
+      restate(file, t.id);
+      fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
+        why: `${WAYS} (${t.id})` });
+    } else if (waits(t) || (cannot && unsettled(t))) {
       fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
         why: cannot ? cannot.text.slice(CANNOT.length)
-          : `the page is held: ${stoppedWork(t) ? 'the ruling stopped it'
-            : 'the ruling is not yet met'} (${t.id})` });
+          : `the page is held: the ruling is not yet met (${t.id})` });
     } else if ((cannot || wasRuled(t)) && !unsettled(t)) {
       rowGone(file, t.id);
     }

@@ -25,6 +25,13 @@ function heard(t, how, done) {
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
+  // a stopped finding of the contact check: its release asks the manager
+  if (isTalk(value) && value.channel === 'contact-check' && value.stopped
+    && value.stands === false && !how.clock && how.wanted(value.id)) {
+    done.push(value.id);
+    return { ...value, turns: [...value.turns, { by: how.by, kind: 'event',
+      text: how.words, at: new Date().toISOString(), released: true }] };
+  }
   if (isTalk(value)) {
     if (how.clock) {
       if (!silent(value) || !how.wanted(value.id)) return value;

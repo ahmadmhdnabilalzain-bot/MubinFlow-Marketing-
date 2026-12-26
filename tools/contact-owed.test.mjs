@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { contactDue } from './lib/contact-check.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { FAULT, read, site } from './lib/contact-testkit.mjs';
 
@@ -207,3 +208,59 @@ for (const nth of [1, 2]) {
       assert.equal(w.rows().length, 0);
     });
 }
+
+/** A finding talk a ruling stopped, held with its one row. */
+async function stoppedSite(said = {}) {
+  const w = site({ said: { ...said } });
+  await w.toRuling();
+  const { id } = w.ruled();
+  onFile(w, (t) => t.id === id, (t) => ({ ...t,
+    stopped: new Date().toISOString() }));
+  await w.run();
+  assert.equal(w.rows().length, 1);
+  assert.match(w.rows()[0].why, /change the words of the page/);
+  assert.match(w.rows()[0].why, /release this row so the manager rules/);
+  return w;
+}
+const release = (w) => releaseRow(w.file, 'J-1', { matter: w.rows()[0].matter,
+  words: 'Please rule on this again.', by: 'account-manager' });
+
+test('a stopped finding: a changed page is checked afresh', async () => {
+  const w = await stoppedSite();
+  w.said['contact-check'] = NOTHING;
+  w.next();
+  await w.run();
+  assert.equal(w.rows().length, 1, 'the same page frees nothing');
+  w.page('Call us to book your table');
+  w.next();
+  assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(w.rows().length, 0);
+  assert.equal(contactDue(read(w.file)), false);
+});
+
+test('a stopped finding: released, the manager rules: it stands', async () => {
+  const w = await stoppedSite();
+  w.said['contact-rule'] = { stands: true, words: 'It may stay as it is.' };
+  await release(w);
+  const rules = w.count('contact-rule');
+  w.said['contact-check'] = NOTHING;
+  w.next();
+  assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(w.count('contact-rule'), rules + 1);
+  assert.equal(w.rows().length, 0);
+});
+
+test('a stopped finding: ruled against again, it is owed again', async () => {
+  const w = await stoppedSite();
+  w.said['contact-rule'] = { stands: false, words: 'Say what the call does.' };
+  await release(w);
+  w.said.ruled = { settled: true, words: 'It does.' };
+  await w.run();
+  assert.equal(w.rows().length, 1);
+  assert.match(w.rows()[0].why, /not yet met/);
+  w.said['contact-check'] = NOTHING;
+  w.page('Call us to book your table');
+  w.next();
+  assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(w.rows().length, 0);
+});

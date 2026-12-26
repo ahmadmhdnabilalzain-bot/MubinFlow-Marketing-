@@ -11,6 +11,7 @@ import { talksIn } from './contact-talks-file.mjs';
 import { auditOf, signOf, worded } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
+  ruleAgain,
   signedTalk, SIGNER, signTalk, SPECIALIST, unended, withRulings }
   from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
@@ -21,7 +22,7 @@ import { noteTalk } from './talk-unfinished.mjs';
 import { homed } from './talk-home.mjs';
 import { held as holds } from './talk-ruling.mjs';
 import { keepable } from './talks.mjs';
-import { holding } from './contact-ruled.mjs';
+import { freeChanged, holding } from './contact-ruled.mjs';
 
 register();
 const c = await import('../../packages/contract/src/index.ts');
@@ -182,6 +183,7 @@ async function checked(ctx, stamp) {
     buildOf(order, ctx.file).dir);
   const pages = builtPages(dir);
   const dead = deadEnds(pages).map((f) => ({ ...f, by: 'code' }));
+  freeChanged(ctx.file, dir);
   await closeFindings({ file: ctx.file, say: sayOf(ctx), dir, ctx,
     jobNumber: ctx.jobNumber }, stamp, pages);
   const made = await signed(ctx, pages, stamp, dead);
@@ -234,6 +236,7 @@ async function step(ctx) {
   ctx = { ...ctx, of: stamp };
   const asleep = askWaits(ctx);
   if (asleep) return stop(asleep);
+  await ruleAgain({ file: ctx.file, say: sayOf(ctx) });
   const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
     say: sayOf(ctx) });
   if (waiting) return stop(waiting);

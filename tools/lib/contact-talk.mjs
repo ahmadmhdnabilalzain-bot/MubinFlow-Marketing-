@@ -9,7 +9,8 @@
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
 import { RULE_FORM } from './judge-talk.mjs';
-import { talkList as store, talksIn } from './contact-talks-file.mjs';
+import { changeTalk, talkList as store, talksIn }
+  from './contact-talks-file.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { held } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
@@ -18,10 +19,11 @@ import { mendTalk, upSeats } from './talk-seats.mjs';
 import { waits } from './talk-state.mjs';
 import { answered, CHANNEL, isAsk, SPECIALIST, takeAnswer, Unread }
   from './contact-ask.mjs';
-import { DATA, keepPrint, keepRows, meetsRuling } from './contact-ruled.mjs';
+import { DATA, keepPrint, keepRows, meetsRuling, stoppedWork }
+  from './contact-ruled.mjs';
 import { saidOf } from './contact-read.mjs';
 import { printOf } from './contact-ways.mjs';
-import { HAVE_ASK, LATER, RULE_ASK, settle, unsettled }
+import { HAVE_ASK, LATER, RULE_ASK, ruleOf, settle, talkRules, unsettled }
   from './talks.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -65,6 +67,29 @@ export function openSign(file) {
     && unsettled(t));
   return talk && { question: talk.question,
     stamp: talk.id.slice(SIGN.length).replace(/#\d+$/, '') };
+}
+
+/** A stopped finding whose row a person released: the manager rules on
+ * it again, and each side then says it has the ruling. */
+export async function ruleAgain({ file, say }) {
+  const asked = talksIn(file).filter((t) => stoppedWork(t)
+    && t.turns.some((x) => x.released && x.at >= t.stopped));
+  for (const t of asked) {
+    const reply = ruleOf(await say(t.ruler, 'contact-rule', 'This work was '
+      + 'stopped and a person asks for your ruling on it again. You are the '
+      + `manager above both. ${DATA} ${RULE_ASK}${RULE_FORM}\n\n${
+        turnsOf(t)}`));
+    if (!reply) {
+      throw new Unread('rule', t.ruler, `${t.ruler} gave no ruling again`);
+    }
+    const rules = await talkRules();
+    const { stopped, ...was } = t;
+    const moved = rules.marketingTalkRuledAgain(was, t.ruler, reply.words,
+      new Date().toISOString(), reply.stands);
+    if (!moved.ok) throw new Error(`talk ${t.id}: ${moved.why}`);
+    changeTalk(file, t.id, () => moved.talk);
+    answered(file, 'rule');
+  }
 }
 
 /** A ruled talk not confirmed, or a held one: the yes is asked in time
@@ -219,6 +244,7 @@ export async function openFindings({ file, dir, jobNumber }, stamp,
     t.judged = mine.filter((f) => judged.has(f.id))
       .map((f) => ({ page: f.page, words: quoted(f.evidence),
         print: printOf(dir, f.page) }));
+    t.pages = mine.map((f) => ({ page: f.page, print: printOf(dir, f.page) }));
     await keepPrint(t, dir);
     kept.save();
   }
