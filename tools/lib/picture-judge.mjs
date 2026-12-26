@@ -29,6 +29,7 @@ import { afterChanges, heard, pointsOf, roundOf }
 import { byRuling, composedTalk, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
+import { goesOn } from './talk-state.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-records.mjs';
@@ -214,6 +215,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     && spokeOf(talk, r.version)) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
       deps });
+  }
+  // ruled, and not ended by both: nothing is signed and nothing remade
+  if (wasRuled(talk) && !goesOn(talk)) {
+    return wait(step, `held: talk ${talk.id} is not confirmed`);
   }
   if (!ok) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
