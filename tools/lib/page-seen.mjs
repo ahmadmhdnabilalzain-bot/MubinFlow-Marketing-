@@ -176,8 +176,8 @@ async function takeAll(at, pages) {
   return out;
 }
 
-/** One view from its two takes: a state's picture counts only where both
- * took the same one, for one that shifts says nothing either way. */
+/** One view from its two takes: a state counts only where both found it
+ * showing the same, for one that shifts says nothing either way. */
 const agreed = (a, b) => {
   const twice = new Set(b.states.map((x) => x.hash));
   const states = a.states.filter((x) => twice.has(x.hash));

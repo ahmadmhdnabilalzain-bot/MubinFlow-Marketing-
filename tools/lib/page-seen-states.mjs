@@ -1,7 +1,8 @@
 // What a pointer, a key or an opening brings up on a page (page-seen.mjs):
 // each is done in turn. Where the browser then paints something else, a
 // picture of the screen is set against the one at rest: what shows no
-// difference there is none. Where a link it brings up goes is read too.
+// difference there is none. Two builds are compared by what was painted.
+// Where a link it brings up goes is read too.
 // One part of each kind is tried (every opening): what is not tried cannot
 // pass as unchanged, for only the same files do.
 import crypto from 'node:crypto';
@@ -147,14 +148,17 @@ export async function statesOf({ page, quiet }, shot) {
       await quiet();
       links.push(...(await page.evaluate(linksOf))
         .filter((x) => !atRest.has(x)));
-      const other = (await page.evaluate(painted)).some((x) => !rest.has(x));
+      const now = (await page.evaluate(painted)).filter((x) => !rest.has(x));
       const file = shot(found.length);
-      const now = other ? sha(await picture(file)) : undefined;
+      const seen = now.length ? sha(await picture(file)) : undefined;
       await UNDO[how](page, h);
       if (page.url() !== url) throw new Error(`${selector} left the page`);
-      // and only what can be seen counts
-      if (now && now !== sha(await picture())) {
-        found.push({ name: `${how} ${selector}`, shot: file, hash: now });
+      // and only what can be seen counts; it is told apart by what the
+      // browser paints, for pixels shift from one look to the next
+      if (seen && seen !== sha(await picture())) {
+        found.push({ name: `${how} ${selector}`, shot: file,
+          // without each part's number: one added unseen moves them all
+          hash: sha(JSON.stringify(now.map((x) => x.slice(x.indexOf('|'))))) });
       }
     }
   }
