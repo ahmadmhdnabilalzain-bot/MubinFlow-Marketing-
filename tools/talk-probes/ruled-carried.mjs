@@ -31,7 +31,8 @@ export default async function probe() {
   });
   // the ruled remake mends it
   const remake = counted(async () => {
-    moved = true;
+    // under `same` the maker changes nothing, the page included
+    moved = process.env.TALK_PLANT !== 'same';
     return 'I moved the ring.';
   });
   const run = () => {
