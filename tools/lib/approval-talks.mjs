@@ -212,9 +212,13 @@ const handedIn = (run, t) => step(run, t, { act: async () => {
 /** A ruling's words go to the rework. It is acted only where the work
  * is new and the maker then says so: `confirmed`, asked three times. */
 export function actOn(run, t) {
-  // closing talks with no maker here (second-read.mjs): the ruled one stays
-  // held, never acted
-  if (!run.work) return undefined;
+  // no maker to call here: the ruled talk is said, never left in silence
+  if (!run.work) {
+    if (!run.nobody) {
+      throw new Error(`talk ${t.id}: ruled, and no maker or row to say so`);
+    }
+    return run.nobody(t);
+  }
   if (run.handIn) return handedIn(run, t);
   let done = false;
   const maker = run.maker ?? t.to;
