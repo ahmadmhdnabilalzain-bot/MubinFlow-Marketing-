@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { repoRoot } from './repo-root.mjs';
@@ -79,7 +79,8 @@ export function changeRows(orderFile, job, matter, to) {
   const changed = (rows) => JSON.stringify(rows)
     !== JSON.stringify(change(rows));
   withFile(orderFile, () => {
-    const order = read(orderFile);
+    // read as a writer reads it: a row taken away here stays away
+    const order = fs.existsSync(orderFile) ? readOrderFile(orderFile) : null;
     if (order?.approvals && changed(order.approvals)) {
       writeOrderFile(orderFile,
         { ...order, approvals: change(order.approvals) });

@@ -5,9 +5,9 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
 import { modelOf, readRecord } from '../media-review.mjs';
 import { cannotLift } from './may-lift.mjs';
+import { talksOn } from './order-talks.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { fileGone, makeLeft, makeSpent, remake }
   from './picture-remake.mjs';
@@ -35,9 +35,9 @@ export const talksOf = (order, step) => talksUnder(order.talks,
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file, job) {
-  const talks = atHome(readOrder(file).talks ?? [], { file, job });
-  return { talks, save: () => writeOrderFile(file,
-    { ...readOrder(file), talks }) };
+  const kept = talksOn(file);
+  atHome(kept.talks, { file, job });
+  return kept;
 }
 
 /** The seats' door, metered under the job like the review itself. */
