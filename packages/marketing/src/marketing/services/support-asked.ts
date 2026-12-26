@@ -1,5 +1,5 @@
 // The asking of a support seat, shared by the pass and the re-ask.
-import { marketingEmptyWords } from "@payroll/contract";
+import { MARKETING_TALK_ASKS, marketingSpoken } from "@payroll/contract";
 import type {
   MarketingSupportAsk, MarketingSupportDrafter,
 } from "./support-answer";
@@ -14,14 +14,23 @@ export const marketingSupportLine = (s: string) =>
   s.replace(TURNS, "").replace(BREAKS, " ").trim();
 
 export const marketingSupportSaid = (d: { en: string; ar: string }) =>
-  !marketingEmptyWords(d.en) && !marketingEmptyWords(d.ar);
+  marketingSpoken(d.en) && marketingSpoken(d.ar);
 
-/** One asking; one that throws is a failed answer like any other. */
+/** A seat that answers with no words is asked again, three times in
+ * all; a call that fails or throws is one failed answer. */
 export async function marketingSupportAsked(draft: MarketingSupportDrafter,
-  ask: MarketingSupportAsk) {
-  try {
-    return await draft(ask);
-  } catch (e) {
-    return { ok: false as const, message: String(e), code: undefined };
+  ask: MarketingSupportAsk, asks: number = MARKETING_TALK_ASKS) {
+  const once = async () => {
+    try {
+      return await draft(ask);
+    } catch (e) {
+      return { ok: false as const, message: String(e), code: undefined };
+    }
+  };
+  let d = await once();
+  for (let n = 1; n < asks && d.ok
+    && !marketingSupportSaid(d); n += 1) {
+    d = await once();
   }
+  return d;
 }

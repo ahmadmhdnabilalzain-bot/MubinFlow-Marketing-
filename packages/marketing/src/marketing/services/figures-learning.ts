@@ -89,6 +89,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  const silence = got.record.subject.startsWith("support ");
+  if (silence) {
+    const no = marketingReplyRefusal(got.record, a);
+    if (no) return { ok: false, why: no };
+  }
   if (marketingReplyRow(got.record)) {
     if (!marketingMayAnswer(by, got.record.escalatedAt !== undefined)) {
       return { ok: false, why: "this row was sent up: nobody passes "

@@ -24,6 +24,11 @@ const CHOICES = (print: string) => [
 export function marketingReplyRefusal(a: MarketingAlarm,
   given: { words: string; reply?: MarketingAlarmReply | undefined }):
   string | null {
+  if (given.reply?.do === "send-draft" && !a.draft
+    && a.subject.startsWith("support ")) {
+    return "no draft waits on this row; say own-reply, change or "
+      + "do-not-send";
+  }
   if (!marketingReplyRow(a)) return null;
   const how = `give one of: ${CHOICES(a.draft?.print ?? "the draft's")}`;
   const r = given.reply;

@@ -63,20 +63,41 @@ export async function marketingSupportHeld(store: MarketingStore,
   return w.ok || w.code === "exists";
 }
 
-/** The words that released the talk and are not yet answered, with the
- * askings that brought nothing since. */
+/** The writer's askings that brought nothing, since anyone spoke. */
+export function marketingSupportFailed(t: MarketingTalk): string[] {
+  const spoke = t.turns.map((x) => marketingTalkBookkeeping(x))
+    .lastIndexOf(false);
+  return t.turns.slice(spoke + 1).filter((x) => x.by === t.to
+    && x.kind === "event" && x.text.includes("gave no words"))
+    .map((x) => x.at);
+}
+
+/** An open talk the writer still owes: released with words, or held by
+ * its silence. */
 function waiting(t: MarketingTalk) {
-  const i = t.turns.map((x) => x.kind).lastIndexOf("ask");
-  const [before, asked] = [t.turns[i - 1], t.turns[i]];
-  const since = t.turns.slice(i + 1);
-  return t.state === "open" && marketingTalkRetries(t) > 0 && before
-    && marketingTalkBookkeeping(before) && asked
-    && since.every(marketingTalkBookkeeping)
-    ? { note: asked.text, failed: since.map((x) => x.at) } : undefined;
+  const spoke = t.turns.map((x) => marketingTalkBookkeeping(x))
+    .lastIndexOf(false);
+  const last = t.turns[spoke];
+  const note = marketingTalkRetries(t) > 0 && last?.kind === "ask"
+    ? last.text : undefined;
+  const failed = marketingSupportFailed(t);
+  return t.state === "open" && (note !== undefined || failed.length > 0)
+    ? { note, failed } : undefined;
+}
+
+/** Puts a silence on the held talk, for the clock to ask after. */
+export async function marketingSupportUnheard(env: { store: MarketingStore;
+  now: () => string }, e: MarketingSupportEntry): Promise<boolean> {
+  const got = await talkOf(env.store, e);
+  if (!got.ok) return false;
+  const w = await env.store.replace(e.client, "consult",
+    marketingTalkUnheard(got.record, got.record.to, env.now()), got.version);
+  return w.ok;
 }
 
 /** True where the clock has come to the next asking. */
-const due = (failed: readonly string[], now: string) => failed.length === 0
+export const marketingSupportDue = (failed: readonly string[],
+  now: string) => failed.length === 0
   || now >= marketingTalkWakeSlot(failed[0]!,
     failed.length > 1 ? failed.at(-1) : undefined);
 
@@ -85,17 +106,23 @@ export async function marketingSupportReask(env: { store: MarketingStore;
   e: MarketingSupportEntry): Promise<void> {
   const got = await talkOf(env.store, e);
   const w8 = got.ok ? waiting(got.record) : undefined;
-  if (!got.ok || !w8 || !due(w8.failed, env.now())) return;
+  if (!got.ok || !w8 || !marketingSupportDue(w8.failed, env.now())) {
+    return;
+  }
   const t = got.record, now = env.now(), { note } = w8;
   const d = await marketingSupportAsked(draft, { seat: t.to, round: 2,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
-    order: e.order, message: e.message, from: t.asker, final: true, note });
+    order: e.order, message: e.message, from: t.asker, final: true,
+    ...(note === undefined ? {} : { note }) },
+  // the clock's asking is one; a person's words get the seat's three
+  w8.failed.length ? 1 : undefined);
   // refused before the call, for its spend cap: nothing was asked
   if (!d.ok && d.code === "over-cap") return;
   if (!d.ok || !marketingSupportSaid(d)) {
     const next = marketingTalkUnheard(t, t.to, now);
     const w = await env.store.replace(e.client, "consult", next, got.version);
-    if (w.ok && w8.failed.length + 1 >= MARKETING_SILENT_TOLD
+    // empty words have had their three asks; failed calls are counted
+    if (w.ok && (d.ok || w8.failed.length + 1 >= MARKETING_SILENT_TOLD)
       && !await marketingSupportHeld(env.store, e, t.to, now)) {
       throw new Error(`no alarm could be raised on support entry ${e.id}`);
     }

@@ -4,7 +4,7 @@
 // talk holds the order; a seat that gives nothing, or words not passed,
 // waits the common clock.
 import {
-  marketingEmptyWords, type MarketingIntakeChatState,
+  marketingSpoken, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingAnswerBy, marketingTalkWakeSlot,
@@ -126,7 +126,7 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
     if (!kept.ok) await refused(env, c, name, kept);
   }
   const v = await ports.watch(input(marketingSupportSay(draft)));
-  if (!v.ok || v.lost || marketingEmptyWords(v.words)) {
+  if (!v.ok || v.lost || !marketingSpoken(v.words)) {
     await tried(env, c, true);
     return false;
   }

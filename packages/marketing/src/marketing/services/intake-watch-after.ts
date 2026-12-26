@@ -7,7 +7,7 @@
 // a line is bought once, a seat that gave nothing is asked again on the
 // common clock, and one talk's fault stops no other. A hand-over with no
 // ruling to take is woken from here too (intake-watch-late.ts).
-import { marketingEmptyWords } from "@payroll/contract";
+import { marketingSpoken } from "@payroll/contract";
 import {
   MARKETING_TALK_ROUNDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -194,7 +194,7 @@ async function judge(env: Env, ports: MarketingWatchAfter, h: Held,
     words: "Nothing new was written." }
     : await ports.watch(input);
   // marks are no words: a watcher that gives only those gave nothing
-  const empty = marketingEmptyWords(v.words);
+  const empty = !marketingSpoken(v.words);
   if (v.ok && empty) throw new Error("the watcher gave no words");
   const passed = v.ok && !v.lost;
   // kept before anything is sent: a send that fails is never bought again
