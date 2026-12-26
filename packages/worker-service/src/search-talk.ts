@@ -3,9 +3,9 @@
 // answers the notes and takes out what it agrees to, and the senior's
 // next verdict on that set is its confirmation. No count of returns
 // decides anything: the engine's three rounds and ruling do.
-import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
-import { marketingTalkActed, marketingTalkActStuck, marketingTalkDue,
+import { marketingMarkOf, marketingTalkActed, marketingTalkActStuck,
+  marketingTalkDue,
   marketingTalkOnRuling, marketingTalkOpen,
   type MarketingTalk } from "@payroll/engine/marketing";
 import { ownWords } from "./own-words";
@@ -70,9 +70,7 @@ const said = (a: Approval) => a.coded ? "" : a.notes.join(" ");
 
 const ASKED = "The set as ruled on: ";
 
-/** The set's words as one short mark, so a change to it is seen. */
-const markOf = (set: ChangeSet) => createHash("sha256")
-  .update(JSON.stringify({ ...set, approval: undefined })).digest("hex");
+const markOf = (set: ChangeSet) => marketingMarkOf(set, ["approval"]);
 
 /** The ruling said the set does not stand: the maker changes it, and the
  * senior who asked reads the changed set and says yes in its own words.

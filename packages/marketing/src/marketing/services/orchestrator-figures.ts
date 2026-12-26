@@ -2,12 +2,15 @@
 // account manager's; the operations manager's once it was sent up), and
 // each week the analyst's learning note. They are steps like the rest:
 // one task each, made once, and closed when the record says it is done.
+import { marketingHeldExamples } from "./held-table";
 import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
 import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
-import { marketingHeldExamples } from "./held-table";
+import {
+  marketingAskDue, marketingAskKey, marketingKeyOf, marketingReplyTodo,
+} from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
@@ -33,8 +36,16 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
+    // told not to send: the client waits and nobody is asked
+    if (a.waits) continue;
+    let key = marketingAlarmStepKey(a);
+    if (a.draft) {
+      const n = await marketingAskDue(ops, client, key, now);
+      if (n === null) continue;
+      key = marketingAskKey(key, n);
+    }
     out.push({ kind: "start", artifact: "escalation", version: 1, period,
-      key: marketingAlarmStepKey(a), by: a.escalatedAt === undefined
+      key, by: a.escalatedAt === undefined
         ? "account-manager" : "operations-manager" });
   }
   const week = marketingWeekBefore(now);
@@ -54,11 +65,6 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   return out;
 }
 
-/** What a held row's task asks: one of its declared answers. */
-const marketingHeldAsk = (a: MarketingAlarm, by: string) =>
-  "A plain yes is no answer and moves nothing. Call alarm_answer with "
-  + `one of these: ${marketingHeldExamples(a, by)}. `;
-
 /** The words of a figures step's task, or undefined for another step. */
 export async function marketingFigureTodo(ops: MarketingStoreOps,
   client: string, s: MarketingStep): Promise<string | undefined> {
@@ -72,18 +78,23 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   if (s.artifact !== "escalation" || s.key === undefined
     || !s.key.startsWith("alarm-")) return undefined;
   const l = await ops.list(client, "alarm", (a) =>
-    marketingAlarmStepKey(a) === s.key);
+    marketingKeyOf(marketingAlarmStepKey(a), s.key));
   const a = l.ok ? l.records[0]?.record : undefined;
   if (!a) return undefined;
+  if (a.draft) return marketingReplyTodo(a);
+  const by = a.escalatedAt === undefined
+    ? "account-manager" : "operations-manager";
   const up = a.escalatedAt === undefined ? ""
     : " It was not answered in time and has been sent up to you.";
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
-    + (a.held !== undefined ? marketingHeldAsk(a, a.escalatedAt
-      === undefined ? "account-manager" : "operations-manager")
-      : "Call alarm_answer with kind, subject and an answer: an action "
-    + "(what is being done) or a reason (why nothing is), in plain "
-    + "words. ")
-    + `The client sees the alarm in these words: "${a.clientWords}"`;
+    + (a.held === undefined
+      ? "Call alarm_answer with kind, subject and an answer: an action "
+      + "(what is being done) or a reason (why nothing is), in plain "
+      + "words. "
+      : "A plain yes is no answer and moves nothing. Call alarm_answer "
+      + `with one of these: ${marketingHeldExamples(a, by)}. `)
+    + "The client sees the alarm in these words: "
+    + `"${a.clientWords}"`;
 }

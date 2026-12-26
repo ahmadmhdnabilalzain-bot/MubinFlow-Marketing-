@@ -200,9 +200,15 @@ export const MarketingHeldKind = z.enum(["consult", "side-no",
   "order-row", "stuck", "shelf", "gate-silent", "writer-owes"]);
 export type MarketingHeldKind = z.infer<typeof MarketingHeldKind>;
 
-/** What an answer to a held row declares, beside its words: nothing is
- * read out of the words. */
+/** What an answer to a held row declares, as a field of its own beside
+ * the words: nothing is read out of the words. `print` names a draft. */
 export const MarketingAlarmReply = z.discriminatedUnion("do", [
+  z.strictObject({ do: z.literal("send-draft"), print: text(1, 64) }),
+  z.strictObject({ do: z.literal("do-not-send") }),
+  /** The words are the answerer's own reply, in both languages. */
+  z.strictObject({ do: z.literal("own-reply") }),
+  /** The words are what the writer must change. */
+  z.strictObject({ do: z.literal("change") }),
   z.strictObject({ do: z.literal("ask-again") }),
   /** The words are the manager's ruling, put to whoever owes the work. */
   z.strictObject({ do: z.literal("rule") }),
@@ -228,14 +234,25 @@ export const MarketingAlarm = z.strictObject({
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
+  shelf: z.enum(["ads", "search", "run", "client-words", "chat"])
+    .optional(),
   owner: MarketingAgentId,
   /** Set on a talk-held row. */
   held: MarketingHeldKind.optional(),
+  /** The drafted reply that waits on this row, whole. */
+  draft: z.strictObject({ en: marketingProse(8000),
+    ar: marketingProse(8000), print: text(1, 64) }).optional(),
+  /** Told not to send: the client still waits, and no one is asked. */
+  waits: z.literal(true).optional(),
   /** A held talk's matter gone up a level past a silent manager: who was
-   * told, for which hand-up. Absent: the account manager alone. */
+   * told, for which hand-up, in which talk, and what that seat said.
+   * No `have`: not answered yet. Absent: the account manager alone. */
   toldUp: z.array(z.strictObject({ to: MarketingAgentId,
-    handUp: z.int().min(1), at: Timestamp })).optional(),
+    handUp: z.int().min(1), at: Timestamp,
+    talk: MarketingId.optional(),
+    have: z.strictObject({ confirmed: z.boolean(),
+      words: marketingProse(600), at: Timestamp }).optional() }))
+    .optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),

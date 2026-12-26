@@ -99,6 +99,14 @@ function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   return typeof sector === "string" ? sector : null;
 }
 
+async function latestJob(tx: Parameters<Parameters<
+  MarketingStore["transaction"]>[1]>[0], client: string) {
+  const l = await tx.list(client, "job");
+  const n = l.ok ? l.records.map((x) => x.record)
+    .sort((a, b) => b.n - a.n)[0]?.number : undefined;
+  return n === undefined ? {} : { jobNumber: n };
+}
+
 /** Makes the step's task if it is not there, in one transaction, and
  * says whether to run it. A task that ran and left its step open is
  * stopped, once. */
@@ -135,9 +143,12 @@ export async function marketingEnsureTask(store: MarketingStore,
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
       returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));
+    // a row's step is built from no document: it takes the client's job
+    const of = figures === undefined || named.jobNumber !== undefined
+      ? named : await latestJob(tx, client);
     const task: MarketingTask = { id, client, ...of, agent,
       artifact: s.artifact,
       step: s.kind, version: s.version,

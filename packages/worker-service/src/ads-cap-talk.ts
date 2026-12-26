@@ -73,7 +73,9 @@ async function again(o: Run, note: string) {
   const round = o.kept.talk.turns.filter((x) => x.kind === "again"
     || x.kind === "ruling").length;
   for (const l of o.lines) {
-    o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
+    // the specialist changes the cap that was said against
+    o.kept.caps[l.platform] = await bidOf(o.r,
+      { ...l, bid: o.kept.caps[l.platform]! }, note, round);
   }
 }
 

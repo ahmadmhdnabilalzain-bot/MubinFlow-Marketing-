@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerSupport, marketingFileSupport,
+  marketingAnswerSupport, marketingFileSupport, marketingToolHost,
 } from "@payroll/marketing/marketing";
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
@@ -38,10 +38,34 @@ describe("support answers by the clock", () => {
             ar: "إنه في الطريق إليك.", settled: true }; }) });
       await s.tick();
       expect(seen).toEqual(["operations-manager"]);
-      const m = await store.list("demo-bakery", "client-message");
-      expect(m.ok && m.records.some((x) => x.record.reason
-        === "support-reply" && x.record.to === "owner@placeholder.example"))
-        .toBe(true);
+      const sent = async () => {
+        const m = await store.list("demo-bakery", "client-message");
+        return m.ok && m.records.some((x) => x.record.reason
+          === "support-reply"
+          && x.record.to === "owner@placeholder.example");
+      };
+      // the seat's own words wait for another seat
+      expect(await sent()).toBe(false);
+      const talks = await store.list("demo-bakery", "consult");
+      const talk = talks.ok ? talks.records.find((x) =>
+        x.record.channel === "support") : undefined;
+      expect(talk?.record).toMatchObject({ asker: "managing-director",
+        to: "operations-manager" });
+      // the passer says yes through its own tool, on its own task
+      const task = await store.get("demo-bakery", "task",
+        talk!.record.askerTask);
+      if (!task.ok) throw new Error(task.message);
+      const tools = marketingToolHost(p.ports, {} as never, {});
+      const said = await tools.forRun({ client: "demo-bakery",
+        agent: "managing-director", task: task.record, step: {
+          kind: "start", artifact: task.record.artifact, version: 1,
+          by: "managing-director" } as never })
+        .call("talk_close", { client: "demo-bakery",
+          talk: talk!.record.id, settled: true,
+          words: "I pass it." });
+      expect(said.ok, said.ok ? "" : said.message).toBe(true);
+      await s.tick();
+      expect(await sent()).toBe(true);
       const st = await records.get("job-state", "-/support-answer");
       expect(st).toMatchObject({ state: "done" });
       await p.close();

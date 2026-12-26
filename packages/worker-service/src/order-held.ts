@@ -3,7 +3,7 @@
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
 import {
-  marketingHeldAlarm, marketingHeldDueAfter, marketingHeldToldUp,
+  marketingHeldAlarm,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
@@ -12,7 +12,10 @@ import type { JobResult } from "./types";
 type HeldResult = Extract<JobResult, { code: "held" }>;
 type Noted = NonNullable<OrderRecord["held"]>[number];
 
-export { marketingHeldDueAfter as dueAfter };
+/** Minutes after a silent hold that its asking `n` (from 0) is due: 10,
+ * 60, then every 360 (tools/lib/talk-unfinished.mjs keeps the same). */
+export const dueAfter = (n: number) =>
+  n === 0 ? 10 : n === 1 ? 60 : 360 * (n - 1);
 
 /** The note of a row: a matter held before keeps its alarm, its first
  * time and its count, so it is told once and asked on one clock. */
@@ -20,14 +23,6 @@ const note = (alarm: string, row: HeldResult["held"][number],
   at: string, was?: Noted): Noted => ({ alarm, matter: row.matter,
   ...(row.clock ? { clock: true, since: was?.since ?? at,
     tries: was?.tries ?? 0 } : {}) });
-
-const toldUp = async (e: JobEnv, client: string, alarm: string,
-  row: HeldResult["held"][number], at: string) => {
-  if (row.handUp) {
-    await marketingHeldToldUp(e.host.ports.store, client, alarm,
-      row.handUp, at);
-  }
-};
 
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
@@ -39,7 +34,6 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const was = before.find((h) => h.matter === row.matter);
     if (was) {
       rec.held.push(note(was.alarm, row, at, was));
-      await toldUp(e, client, was.alarm, row, at);
       continue;
     }
     const job = row.order ?? order;
@@ -52,19 +46,17 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const subject = name + (old.ok && old.record.answer ? at : row.at);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, `job ${job}: ${row.why}`, row.at, "order-row",
-      "run")) {
+      "run", row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at));
-    await toldUp(e, client, subject, row, at);
   }
 }
 
 type Said = { matter: string; words: string; by: string; clock?: boolean };
 
 const due = (h: Noted, at: string) => h.clock === true
-  && Date.parse(at) - Date.parse(h.since!)
-    >= marketingHeldDueAfter(h.tries!) * 60_000;
+  && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
 
 /** Each noted alarm of `held` that was answered in words, and each silent
  * hold the clock has come to (`at`): nobody's words, only "ask again". */

@@ -2,8 +2,9 @@
 // whose new piece the next judgement reads: the judge's yes ends it. A
 // maker that will not take it, or a new piece still refused, holds the
 // talk: that is filed, once, as the job's held row for the account manager
-// (people/held.json). Only a person's words release it, by
-// `talk-reopen.mjs`, which puts the ruling to the maker once more.
+// (people/held.json). A person's words release it, by `talk-reopen.mjs`,
+// which puts the ruling to the maker once more; a silent maker's is also
+// asked again by the order's clock.
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldList, writeList } from './held-list.mjs';
@@ -15,6 +16,11 @@ import { rowGoneIn } from './held-file.mjs';
 import { goesOn } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
+
+/** Held by silence: a ruled talk's silent maker is marked by the engine
+ * on the hold itself. */
+const mute = (t) => silent(t)
+  || t.turns.findLast((x) => x.refusal)?.silent === true;
 
 /** The held row of the job, filed once a talk. */
 function tell(a, t) {
@@ -29,6 +35,8 @@ function tell(a, t) {
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
     : t.turns.at(-1).text;
+  // a silent manager has nobody above: the operations manager is told
+  const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });

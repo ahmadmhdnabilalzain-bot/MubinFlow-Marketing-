@@ -2,9 +2,29 @@
 // stand": the work as one short mark, taken when the ruling is put to its
 // maker and again when the maker says it is done.
 
+// Unicode format characters show as nothing (hyphen, joiners, direction
+// marks), but for these signs, which are drawn and so count.
+const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
+  + "\\u{110BD}\\u{110CD}";
+/** Only the comparison drops them. */
+const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, "gu");
+
+/** JSON written as text is read as what it says. */
+function inner(text: string): unknown {
+  if (!/^\s*[[{"]/.test(text)) return undefined;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
 function plain(v: unknown, skip: readonly string[]): unknown {
   if (typeof v === "string") {
-    return v.replace(/\s+/g, " ").trim().toLowerCase();
+    const held = inner(v);
+    if (held !== undefined) return plain(held, skip);
+    return v.normalize("NFC").replace(INVISIBLE, "").replace(/\s+/g, " ")
+      .trim();
   }
   if (Array.isArray(v)) return v.map((x) => plain(x, skip));
   if (v === null || typeof v !== "object") return v;
@@ -23,7 +43,8 @@ function fnv(s: string, start: number): string {
   return h.toString(16).padStart(8, "0");
 }
 
-/** Key order, spacing and case make no difference; `skip` names the
+/** Key order, spacing, invisible marks and the way a letter is
+ * composed make no difference; `skip` names the
  * fields that are not the work, at any depth. */
 export function marketingMarkOf(work: unknown,
   skip: readonly string[] = []): string {

@@ -464,8 +464,10 @@ export const MARKETING_TOOLS = {
     description: "Answer an alarm about a client's figures with an "
       + "action or a reason, in plain words. Only the account manager "
       + "may; the operations manager may for an alarm that was sent up "
-      + "to them. A held row (talk-held) is answered with `reply`, one "
-      + "of those its task shows; without it nothing is recorded." },
+      + "to them. A row that shows a drafted reply is answered with "
+      + "`reply`: send-draft with that draft's print, do-not-send, "
+      + "own-reply, or change. Without it nothing is sent. A held row "
+      + "(talk-held) takes one of the `reply` answers its task shows." },
   learning_note: { input: MarketingLearningNoteInput,
     description: "Have the learning note of a week written from the "
       + "72-hour judgements of its posts: findings that rest on named "

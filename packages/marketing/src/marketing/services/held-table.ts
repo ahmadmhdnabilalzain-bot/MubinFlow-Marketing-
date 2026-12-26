@@ -8,7 +8,7 @@ import type {
 export type MarketingHeldDo = MarketingAlarmReply["do"];
 
 /** What each declared answer does, as the task tells it. */
-const EFFECT: Readonly<Record<MarketingHeldDo, string>> = {
+const EFFECT: Partial<Record<MarketingHeldDo, string>> = {
   "ask-again": "that side is asked once, now",
   rule: "your words go whole to the side that owes the work, as a ruling",
   "hand-over": "your words are what was missing, and are filed",

@@ -2,7 +2,7 @@
 // open, always the same task. Every run of it is one asking.
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
-import { marketingHeldAskings } from "./held-clock";
+import { marketingTalkWakeSlot } from "@payroll/engine/marketing";
 import { marketingAlarmStepKey } from "./orchestrator-figures";
 
 /** "run" or "wait" for a held row's task; undefined for another task.
@@ -18,5 +18,15 @@ export async function marketingHeldTurn(tx: MarketingStoreOps,
     && a.answer === undefined && marketingAlarmStepKey(a) === task.key);
   const a = l.ok ? l.records[0]?.record : undefined;
   if (a === undefined) return undefined;
-  return runs < marketingHeldAskings(a.raisedAt, now) ? "run" : "wait";
+  return runs < askings(a.raisedAt, now) ? "run" : "wait";
+}
+
+/** Three askings at once, then one at each slot of the talks' clock. */
+function askings(raised: string, now: string): number {
+  let n = 3, slot = marketingTalkWakeSlot(raised, undefined);
+  while (Date.parse(slot) <= Date.parse(now)) {
+    n += 1;
+    slot = marketingTalkWakeSlot(raised, slot);
+  }
+  return n;
 }

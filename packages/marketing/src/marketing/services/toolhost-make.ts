@@ -41,7 +41,8 @@ import {
 type Input = MarketingMediaMakeInput;
 type Rows = MakeAttempt[];
 
-function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
+async function door(env: MarketingToolEnv, i: Input):
+  Promise<MarketingToolAnswer | null> {
   const { run } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
@@ -49,7 +50,8 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
   const who: readonly string[] = MARKETING_MAKE_CALLERS[i.act];
   const web: readonly string[] = MARKETING_MAKE_WEB_ARTIFACTS;
   // the maker's task for a refused attempt makes it again
-  const talk = i.act === "make" && marketingAttemptTalkTask(env, i);
+  const talk = i.act === "make"
+    && await marketingAttemptTalkTask(env, i);
   const place = run.agent !== "web-developer"
     || (i.act === "make" && (web.includes(run.task.artifact) || talk));
   const mine = who.includes(run.agent) && place
@@ -65,7 +67,7 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
 /** `media_make`. */
 export async function marketingToolMake(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
-  const early = door(env, i);
+  const early = await door(env, i);
   if (early) return early;
   const plan = await loadPlan(env, i);
   if (!("view" in plan)) return plan;
@@ -312,7 +314,7 @@ async function looked(c: Ctx, row: MakeAttempt):
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
-  await marketingAttemptAnswered(env, done, c.i.words);
+  await marketingAttemptAnswered(env, done, c.i.words, c.rows);
   const a = await marketingAuditMove(env.ports, env.run.client,
     env.run.agent, ["make", row.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);

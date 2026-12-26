@@ -12,6 +12,9 @@ import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import { marketingTalkHeldRelease } from "./talks-held";
 import { marketingHeldUnanswered } from "./held-table";
+import {
+  marketingReplyRefusal, marketingReplyRow,
+} from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
 const gulf = (iso: string) => new Date(Date.parse(iso) + GULF_MS);
@@ -87,18 +90,28 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
-  const not = marketingHeldUnanswered(got.record, by, a.words, a.reply);
-  if (not !== null) return { ok: false, why: not };
+  if (marketingReplyRow(got.record)) {
+    if (!marketingMayAnswer(by, got.record.escalatedAt !== undefined)) {
+      return { ok: false, why: "this row was sent up: nobody passes "
+        + "their own words" };
+    }
+    const no = marketingReplyRefusal(got.record, a);
+    if (no) return { ok: false, why: no };
+  }
   const reply = a.reply?.do;
-  if (reply === "send-up") {
-    const up = await store.replace(client, "alarm", { ...got.record,
-      escalatedAt: at, escalatedTo: "operations-manager" }, got.version);
-    return up.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+  if (!marketingReplyRow(got.record)) {
+    const not = marketingHeldUnanswered(got.record, by, a.words, a.reply);
+    if (not !== null) return { ok: false, why: not };
+    if (reply === "send-up") {
+      const up = await store.replace(client, "alarm", { ...got.record,
+        escalatedAt: at, escalatedTo: "operations-manager" }, got.version);
+      return up.ok ? { ok: true }
+        : { ok: false, why: "the alarm changed" };
+    }
   }
   // the way out of a held talk; a refusal records nothing
-  if (reply !== "stop" && kind === "talk-held"
-    && !await marketingTalkHeldRelease(store, client, got.record, by,
-      a.words, at)) {
+  if (reply !== "stop" && kind === "talk-held" && !await marketingTalkHeldRelease(store,
+    client, got.record, by, a.words, at)) {
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
@@ -107,8 +120,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       ...a.reply && { reply: a.reply } } }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   // recorded first, so it is placed once; both doors come through here
-  if (kind !== "talk-held" || reply === "stop"
-    || by !== "account-manager") return { ok: true };
+  if (kind !== "talk-held" || by !== "account-manager"
+    || reply === "stop"
+    || marketingReplyRow(got.record)) return { ok: true };
   const bad = await marketingActAgain(store, client, subject,
     { now: at, period: await marketingTalkPeriod(store, client, at) },
     a.words);

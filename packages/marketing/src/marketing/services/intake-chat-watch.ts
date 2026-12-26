@@ -41,7 +41,10 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** True when this reply was rewritten after a refusal. */
   again: boolean;
   /** The services we sell today, by name. */
-  sold: string[] };
+  sold: string[];
+  /** A manager's ruling on an earlier reply, where one stands: the
+   * reply passes only if it does what was ruled. */
+  ruled?: string };
 export type MarketingWatchVerdict = { ok: boolean;
   /** The client has given up, or is too angry to be sold to. */
   lost: boolean; reason: string;

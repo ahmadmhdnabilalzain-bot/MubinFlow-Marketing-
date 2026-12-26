@@ -8,8 +8,8 @@ type Case = { name: string; before: unknown; after: unknown;
   changed: boolean };
 const CASES = (JSON.parse(readFileSync(new URL(
   "../../../tools/lib/really-changed-cases.json", import.meta.url),
-"utf8")) as Case[]).filter((c) => !c.changed
-  && /zero-width|mark|isolate|hyphen|joiner/.test(c.name));
+"utf8")) as Case[]).filter((c) => /zero-width|mark|isolate|hyphen|joiner/
+  .test(c.name) && !c.changed);
 
 describe("the same words with an invisible mark", () => {
   it("has the joiner and soft hyphen cases", () => {
