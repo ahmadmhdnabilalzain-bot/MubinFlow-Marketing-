@@ -27,7 +27,7 @@ export function refusals(upload) {
   if (!RASTER.test(upload.name)) return [];
   if (upload.use?.allowed === true) return [];
   return [upload.use?.why
-    ?? 'held: no mark of the door (file the intake again)'];
+    ?? 'held: no mark of the door (file the intake again on the server)'];
 }
 
 /** The one function by which the order's tools take uploads. */

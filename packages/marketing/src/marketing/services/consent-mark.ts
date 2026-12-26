@@ -22,7 +22,7 @@ type Uploads = Pick<MarketingSignedIntake,
   "client" | "uploads" | "materials">;
 
 const PICTURE = /\.(png|jpe?g|webp)$/i;
-const WAY_OUT = "file the intake again";
+const WAY_OUT = "file the intake again on the server";
 
 /** The row's words: the names, or, past what a row holds, their number
  * and where they are written. Nothing is cut. */

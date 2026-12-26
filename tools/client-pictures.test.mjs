@@ -121,3 +121,34 @@ test('a look that cannot say of a face or a child files nothing',
     await syncFiledScreens(file, io);
     assert.equal(io.read(file).screenAssets, undefined);
   });
+
+test('filing again reads the app\'s own store, and what was said there',
+  async () => {
+    const { order, file, dir } = standIn();
+    const app = path.join(dir, 'app');
+    const h = await import('../packages/host-file/src/index.ts');
+    const { realClock } = await import('./lib/make-host.mjs');
+    const open = () => h.openFileHost(path.join(app, 'host'),
+      { clock: realClock(), allowInsideRepository: true });
+    const r = await open();
+    assert.ok(r.ok);
+    const put = await r.host.ports.files.put(order.client,
+      { purpose: 'other', bytes: new Uint8Array(PNG), extension: 'png' });
+    await r.host.close();
+    fs.writeFileSync(order.intake.file, JSON.stringify({ uploads: [
+      { name: 'shop.png', ref: put.ref, read: true,
+        at: '2026-12-24T09:00:00Z' }] }));
+    const looker = async () => look();
+    const use = async () => (await refileIntake(file, { looker, app }))[0]
+      .use;
+    assert.equal((await use()).allowed, true);
+    const s = await open();
+    assert.ok((await s.host.ports.store.create(order.client, 'intake-chat',
+      { client: order.client, order: 'o1', service: 'website',
+        status: 'open', scenario: 'upgrade', floor: {}, benchmarks: [],
+        brief: {}, briefVersion: 0, uploads: [], study: null, ready: false,
+        startedAt: '2026-12-24T09:00:00Z', turns: [{ from: 'client',
+          text: 'please remove it', at: '2026-12-25T09:00:00Z' }] })).ok);
+    await s.host.close();
+    assert.equal((await use()).allowed, false);
+  });
