@@ -132,3 +132,15 @@ test('by source: every talk kind of the tools road has a told place', () => {
     && !named(c.id)).map((c) => c.id);
   assert.deepEqual(lost, [], 'a talk kind with no place that tells');
 });
+
+/** The writers that can file a row with no job known. A new one is a
+ * row nobody can tie to an order. */
+const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];
+
+test('by source: who files a row with no job known is named', () => {
+  const got = fs.readdirSync(LIB, { recursive: true }).map(String)
+    .filter((f) => f.endsWith('.mjs') && !SKIP.test(f))
+    .filter((f) => /\bNO_JOB\b|order: order \?\? 'none'|order: null/
+      .test(read(f))).sort();
+  assert.deepEqual(got, NO_ORDER);
+});
