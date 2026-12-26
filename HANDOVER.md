@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T18:13Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T18:37Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,34 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 18:13Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 18:37Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md, then -b.md.
-- READ, YES: hand-over 463de4ac (final); take-back full-talks-c 79f7f6b6
-  (final); lock one-lock 32b53681 (renewal and writers' walk to come).
-- core: closed-loop c025da83; scratch tree with door and take-back. REAL
-  joins on the lead's word, the door first.
-- door: talks-i3 6220be91: NO (a held talk's row outlives it); one mended
-  hash to the 58-kinds reader. All others build on it.
-- refused work work-returned acc115ae: builds reader, last diff.
-- outcomes 7617b6e6: YES on its fault, small last hash to come.
-- may-lift 479cf8bf: one shared place asks reviewer and second seat.
-- untold told-walk 24463431: walk and talk set left.
-- failed-reads 13577b88 NO; open-sweep cb77a9b2, failed-reads-app 1b80f056.
-- builds talks-d 879a4b2e: must take 79f7f6b6. step1-ruled 4e69ca08: in
-  work. contact-check 5d7d3543: hash to tools reader 2.
-- no-paid-repeat c7a5f5fa: three small mends, builds reader.
-- previews talks-release 1b9bf352: tools reader; its last kill points wait
-  for paid-collected 9cca1fa7 (picture road first).
-- strict-verdicts 930153c7: NO; a new module to the 58-kinds reader (never
-  c81788aa). website talks-copy 27eebb4d: last runs; media: reader 2.
-- app: w-app-core-join 629a22c2 takes engine app-clock-engine 4d3a6c26 now
-  (never 6e5da063, 73c30b2b). app-paid-once 8269ffad: YES. NO, mending:
-  chat-reply daa896df, talk-ids 4c2c8bcc, wish-talk 5e1d0762, talks-k
-  32053de0. At the app reader: support-person 3daec395, app-clock-b
-  ceda18f4. VOID: w-held-answers.
-- a client's yes: w-client-yes-b 89ec32c0 (never w-client-yes). Nine
-  test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Machines: about 30 at once.
+- YES: hand-over 463de4ac, take-back full-talks-c 79f7f6b6 (both final);
+  lock one-lock 32b53681 (last hash to come); contact-check 4b7a7fc7 (one
+  small mend to come); app-paid-once 8269ffad; app-clock-engine 917ade15.
+- core: closed-loop c025da83: joining 79f7f6b6, then 463de4ac; then the
+  door on its YES, the lock, talks-d and the rest as in the last words.
+- door: talks-i3 250b4951: full set runs, then the 58-kinds reader.
+- strict-verdicts: module 895aba85 at the 58-kinds reader; then the 34
+  kinds where no change was proven to start (work-returned 052d3802).
+- builds reader: no-paid-repeat d96ab4be; first client-yes-b (f320996c or
+  newer; never w-client-yes) when its hash comes.
+- tools reader: previews talks-release 1b9bf352, outcomes 2c5751af, lock;
+  whole-order probe. Reader 2: paid-collected b7d14f08, then talks-copy.
+- app reader: talks-k 7415c06a, talk-ids e712ae78, wish-talk 0b3a3133,
+  chat-reply ce031b53; support-person and app-clock-b: hashes to come.
+- mending: failed-reads 13577b88, open-sweep cb77a9b2, failed-reads-app
+  1b80f056, told-walk 3381d78a, talks-copy 27eebb4d, may-lift b269ebd3.
+- builds talks-d 879a4b2e takes 79f7f6b6 and 32b53681. step1-ruled
+  ca8d87ba merges work-returned after its YES.
+- app: w-app-core-join 629a22c2 takes 917ade15; its e2e must be 23/23
+  (main is; old app branches lack up to 115 commits of main).
+- Void: 6e5da063, 73c30b2b, w-held-answers. Nine test files unsaved in
+  q1oYhPWu9C1qiboFwj until the owner allows a push.
+- Machines: about 30 run at once is the limit; close what is done first.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
