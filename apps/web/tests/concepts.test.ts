@@ -1,3 +1,5 @@
+import { MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { conceptImage, conceptsOf, moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
@@ -7,6 +9,9 @@ import { payOrder, pictureOf, seedPreviews } from "./concept-seed";
 import { seedBrief, people } from "./brief-seed";
 import { chatAct } from "../src/server/chat-run";
 import { splitHeadline } from "../src/lib/concept-rules";
+
+// no page here: the test declares that it shows no list
+const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 // LEDGER 4qp: the client picks a concept in the app; nobody on our
 // side does. The pick is filed with the actor `client`.
@@ -172,7 +177,7 @@ describe("the brief", () => {
       pages: ["Home", "Menu", "Our story", "Gallery", "Contact"] });
     expect(r.value.make).toHaveLength(3);
     expect(r.value.vision).toContain("most loved bakery");
-    const a = await chatAct(w.kit.ports, people, { kind: "approve",
+    const a = await chatAct(w.kit.ports, people, { kind: "approve", ...shownNone,
       client: CLIENT });
     expect(a.ok).toBe(true);
     const after = await briefOf(w.owner, CLIENT);

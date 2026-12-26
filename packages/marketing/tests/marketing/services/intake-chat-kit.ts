@@ -45,6 +45,14 @@ function heldAlready(i: MarketingIntakeAgentInput,
   });
 }
 
+/** `agent` with its unasked consent lines standing for ones the client
+ * agreed to earlier (see `heldAlready`). */
+export const holding = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
+  async (i) => {
+    const t = await agent(i);
+    return t.floor ? { ...t, floor: heldAlready(i, t.floor) } : t;
+  };
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);

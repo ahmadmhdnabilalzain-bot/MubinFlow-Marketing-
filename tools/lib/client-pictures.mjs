@@ -34,6 +34,11 @@ export function refusals(upload) {
 export const usableUploads = (uploads) => list(uploads)
   .filter((u) => refusals(u).length === 0);
 
+/** Which files were handed over and whether each was read: names and a
+ * yes or no, never anything of what is in them. */
+export const sentFiles = (uploads) => list(uploads)
+  .map((u) => ({ name: u.name, read: u.read === true }));
+
 /** The names (without extension) of files refused and never sent clean
  * again: no folder may bring one back. */
 export function refusedIds(order) {

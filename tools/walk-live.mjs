@@ -86,7 +86,9 @@ async function save(w, out) {
     if (!l.ok) throw new Error(l.message);
     return l.records.map((x) => x.record);
   };
-  const kept = await rows("web-material");
+  const { marketingUsableMaterial } = await import(
+    "../packages/marketing/src/marketing/index.ts");
+  const kept = (await marketingUsableMaterial(w.store, w.client)).usable;
   for (const k of kept) {
     await small(w, k.ref, path.join(out, `${k.name}.jpg`), 720);
   }

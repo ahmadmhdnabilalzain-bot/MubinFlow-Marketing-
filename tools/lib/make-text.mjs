@@ -2,6 +2,7 @@
 // order holds that every agent of it shares, and the one line each
 // artifact adds to its task. The agents decide the content; these words
 // say what is asked and in which shape the code can take it.
+import { usableUploads } from './client-pictures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { uploadFactsText, uploadsOf } from './make-facts.mjs';
@@ -25,7 +26,7 @@ function leanIntake(intake) {
   try { said = JSON.parse(intake); } catch { return intake; }
   const rest = Object.fromEntries(Object.entries(said)
     .filter(([k]) => !IN_CONTEXT.includes(k)));
-  const readIn = new Map((said.uploads ?? []).filter((u) => u.summary)
+  const readIn = new Map(usableUploads(said.uploads).filter((u) => u.summary)
     .map((u) => [u.name, u.summary]));
   return JSON.stringify({ ...rest,
     ...(readIn.size ? { uploads: [...readIn] } : {}) });
