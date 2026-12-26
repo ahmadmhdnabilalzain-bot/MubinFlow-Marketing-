@@ -129,6 +129,7 @@ async function run(reads, more = {}) {
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
         ruledOn = q.task;
+        more.ruling?.(out);
         return { text: JSON.stringify({ stands: more.stands === true,
           words: 'decided by the manager' }) };
       }
@@ -430,3 +431,29 @@ test('a new picture handed in is judged on its own bytes and acted',
     assert.ok(talk.acted);
   });
 
+
+for (const when of ['after', 'during']) {
+  test(`a ruling counts for the bytes it was given on only: ${when}`,
+    async () => {
+      const faulted = { differences: ['the mark is tilted'] };
+      const swap = (out) => [1, 2].forEach((n) => fs.writeFileSync(path.join(
+        out, `${card.id}-picture-${n}.png`), Buffer.concat([PNG,
+        Buffer.from(`OTHER ${n}`)])));
+      const more = { stands: true, read: { logo: faulted },
+        ...(when === 'during' && { ruling: swap }) };
+      const r = await run([good], more);
+      assert.equal(r.row.outcome, 'passed', r.row.reasons.join('; '));
+      more.stands = false;
+      delete more.ruling;
+      if (when === 'after') swap(r.out);
+      for (const n of [1, 2]) {
+        const row = await r.again();
+        assert.equal(row.outcome, 'held', `run ${n}`);
+        assert.ok(row.reasons.length);
+      }
+      const talks = JSON.parse(fs.readFileSync(path.join(r.out,
+        `talks-${card.id}.json`), 'utf8'));
+      assert.equal(talks.length, 2, 'the new fault has its own talk');
+      assert.equal(heldRowsIn(r.out).length, 1);
+    });
+}

@@ -82,7 +82,8 @@ export function talkCard(card, k, paid, d, remake, handed) {
   const [first] = paid.pictures;
   let fresh = null;
   const seats = doorSeats(ask, RULE);
-  return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
+  const nth = paid.round > 1 ? `#${paid.round}` : '';
+  return settle(store.talks, { id: `${k.job}/card-preview-${card.id}${nth}`,
     channel: 'card-preview', opener: READER, answerer: MAKER,
     save: store.save, about: first.said,
     material: () => JSON.stringify(fresh ?? first),
@@ -118,7 +119,7 @@ export function talkCard(card, k, paid, d, remake, handed) {
       const reply = await seats.rule(t);
       const ruled = ruleOf(reply);
       if (ruled) {
-        paid.verdict = ruled;
+        paid.verdict = { ...ruled, on: paid.pictures.map((p) => p.print) };
         paid.save();
       }
       return reply;

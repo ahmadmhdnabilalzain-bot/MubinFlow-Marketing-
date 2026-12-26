@@ -120,8 +120,11 @@ async function readEntry(card, k, d, paid, entry) {
   // the card shows these bytes, whatever the file holds later
   k.shown.set(entry.file, png);
   if (entry.faults && entry.print === print) return entry;
-  // a ruling on other bytes is none on these
-  if (entry.print && entry.print !== print) delete paid.verdict;
+  // bytes changed since they were judged: no yes given on them holds
+  if (entry.print && entry.print !== print) {
+    delete entry.judged;
+    paid.changed = true;
+  }
   k.sent ??= k.refs;
   const read = await readPicture(card, k, d, smallOf(png));
   if (read === null) throw stop(['the reader gave no readable answer']);
@@ -179,6 +182,17 @@ export async function previewCard(card, i, d) {
   }
 }
 
+/** New bytes under a finished talk are a new matter: their fault is a
+ * talk of its own. */
+function anew(card, k, paid) {
+  if (!paid.changed) return;
+  const file = path.join(k.out, `talks-${card.id}.json`);
+  const { talks } = talksAt(file);
+  if (!talks.length || talks.some((t) => t.state !== 'confirmed')) return;
+  paid.round = talks.length + 1;
+  paid.save();
+}
+
 /** The card's row from its pictures, their talk and any ruling. */
 async function decided(card, k, d) {
   const paid = paidOf(k.out, card);
@@ -186,6 +200,7 @@ async function decided(card, k, d) {
   for (const p of paid.pictures.filter((x) => x.file)) {
     await readEntry(card, k, d, paid, p);
   }
+  anew(card, k, paid);
   const first = paid.pictures.find((p) => p.file)
     ?? await attempt(card, k, d, paid, []);
   if (!first) throw stop(['both paid pictures are spent and none was kept']);
@@ -204,10 +219,13 @@ async function decided(card, k, d) {
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
-  const lifted = done || paid.verdict?.stands;
+  // a ruling counts for the bytes it was given on, and no other
+  const ruled = paid.verdict?.on?.includes(shown.print)
+    ? paid.verdict : undefined;
+  const lifted = done || ruled?.stands;
   return fileRow(card, k, lifted && !open.length
     ? heldOf(shown) : [...open, ...shown.faults,
-      ...(paid.verdict && !done ? [`ruled: ${paid.verdict.words}`] : [])]);
+      ...(ruled && !done ? [`ruled: ${ruled.words}`] : [])]);
 }
 
 const openTalk = (card, k) => {

@@ -13,7 +13,8 @@ export function paidOf(out, card) {
   const file = path.join(out, `pictures-${card.id}.json`);
   const kept = readKept(file, { pictures: [] });
   return { ...kept, save() {
-    keepJson(file, { pictures: this.pictures, verdict: this.verdict });
+    keepJson(file, { pictures: this.pictures, verdict: this.verdict,
+      round: this.round });
   } };
 }
 
