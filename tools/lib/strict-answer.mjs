@@ -2,28 +2,47 @@
 // Every read gives one of { kind: 'passed' | 'faults' | 'no' } with what
 // was said, or { kind: 'unreadable', why }. Unreadable is no verdict: the
 // caller asks again, and never passes or files it.
+//
+// It reads by shape. An object standing alone is read by its fields; with
+// anything beside it, only its own "verdict" makes it count. A pass is
+// clean: the asked keys and nothing else filled.
+//
+// Known to slip: a yes whose words say in some other way than BLIND's that
+// nothing was seen, and a row that says "nothing wrong" in some other way
+// than NOTHING's.
 import { worded } from './talks.mjs';
+
+/** Added to what every judge is asked: an honest way out. */
+export const HONEST = 'Answer with the object alone, and put in it '
+  + '"verdict": "pass | fault". If you could not see or read the piece, '
+  + 'answer {"unable": "why"} instead.';
+/** Added where an answer could not be read and is asked again at once. */
+export const AGAIN = 'Your answer could not be read. Send the object '
+  + 'alone, nothing beside it.';
 
 const unreadable = (why) => ({ kind: 'unreadable', why });
 const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
-const LONE = /^[\W_]*(true|false|null|undefined|nan)[\W_]*$/i;
+const LONE = new RegExp('^[\\W_]*(true|false|null|undefined|nan|'
+  + 'n\\s*/?\\s*a|none|nil|todo)[\\W_]*$', 'i');
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;
-const ERROR = /^(errors?|error_?message|refusal|refused)$/i;
-const PIECE = ['piece', 'pieceId', 'piece_id'];
-const UNABLE = /^(cannot\w*|unable|unreadable|not_?judged|not_?read)$/i;
-/** Said where there is nothing to say: no words at all. */
-const NOTHING = new RegExp('^(n\\s*/?\\s*a|none|nil|nothing( (was )?(lost|'
-  + 'wrong|found|to report))?|no (faults?|issues?|problems?)( found)?|'
-  + '\u0644\u0627 \u0634\u064a\u0621|\u0644\u0627 \u064a\u0648\u062c\u062f)'
-  + '[\\s.!\u061f]*$', 'i');
 /** A prompt's own blank, sent back unfilled. */
 const BLANK_FORM = /^what you (accept|now do)\b.*\b(open|question)\W*$/i;
-/** Words that take a verdict back. */
-const BACK = /\b(no|not|cannot|can't|unable|never|failed|error|couldn't)\b/i;
-const BLIND = new RegExp('\\bI (cannot|can\'t|could not|couldn\'t|am unable'
-  + ' to|was unable to|was not able to) (see|open|read|view|access|judge|'
-  + 'load)\\b', 'i');
+/** A row that says there is nothing; as the only row, no reading. */
+const NOTHING = new RegExp('^\\W*(no (faults?|errors?|issues?|problems?)'
+  + '( (found|detected))?|nothing( (was )?(lost|wrong|found|to fix|to '
+  + 'report))?|all (is )?good|\u0644\u0627 \u062a\u0648\u062c\u062f '
+  + '\u0623\u062e\u0637\u0627\u0621|\u0644\u0627 \u0634\u064a\u0621|'
+  + '\u0644\u0627 \u064a\u0648\u062c\u062f( \u0634\u064a\u0621)?)\\W*$', 'i');
+/** A yes from a seat that says it saw nothing. */
+const BLIND = new RegExp('\\bI (cannot|can\'t|could not|couldn\'t|don\'t|do '
+  + 'not|did not|am unable to|was (un|not )?able to) (see|open|read|view|'
+  + 'access|judge|load)\\b|\\bno (image|picture|file) (was|is) (provided|'
+  + 'attached|sent)|\u0644\u0627 \u0623\u0633\u062a\u0637\u064a\u0639', 'i');
+/** The names under which an answer declares it failed. */
+const FAILURE = new RegExp('^(errors?|error_?message|refus(al|ed)|failed|'
+  + 'unable|cannot\\w*|unreadable|not_?judged|not_?read)$', 'i');
+const PIECE = ['piece', 'pieceId', 'piece_id'];
 /** The keys under which a row given as an object holds its words. */
 const WORDED = ['text', 'why', 'fault', 'reason'];
 
@@ -38,17 +57,15 @@ const shown = (s) => s.replace(/&(amp;)+/gi, '&').replace(/&lt;/gi, '<')
   .replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, ' ')
   .replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, '').trim();
 
-/** `v` trimmed where it is words: a letter or digit, and no bare JSON or
- * lone true, false or null. Else undefined. */
+/** `v` trimmed where it is words: a letter or digit, and no bare JSON, no
+ * markup alone, no lone true, null, "none" or "N/A". Else undefined. */
 export function saidWords(v) {
   if (typeof v !== 'string') return undefined;
   const bare = v.trim().replace(FENCE, '').trim();
-  if (LONE.test(bare) || typeof parsed(bare) === 'object') return undefined;
+  if (typeof parsed(bare) === 'object') return undefined;
   const text = shown(bare);
-  if (!worded(text) || NOTHING.test(text) || BLANK_FORM.test(text)) {
-    return undefined;
-  }
-  return v.trim();
+  return worded(text) && !LONE.test(text) && !BLANK_FORM.test(text)
+    ? v.trim() : undefined;
 }
 
 /** A fault's words: said as they are, or in a { text | why | fault |
@@ -69,6 +86,10 @@ export function wholeOf(v) {
   return Number.isInteger(n) && n > 0 ? n : undefined;
 }
 
+/** A score: a JSON number from 0 to 100. */
+export const scoreOf = (v) => (typeof v === 'number' && v >= 0 && v <= 100
+  ? v : undefined);
+
 /** Whether one object of the JSON `text` names a key twice. */
 function twice(text) {
   const open = [];
@@ -85,57 +106,43 @@ function twice(text) {
   return false;
 }
 
-/** What stands outside the object, without fences and one [tag]. */
-const outside = (s) => s.replace(/```[a-z]*/gi, ' ').trim()
-  .replace(/^\[[^\]{}]*\]/, '').trim();
-const short = (s) => /^[\p{L}\p{N}'\u2019 .:!-]*$/u.test(s) && !BACK.test(s)
-  && s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 3;
-/** One lead-in that ends with a colon right before the object. */
-const leadIn = (s) => /^[^.!?\n{}[\]]*:$/.test(s) && !BACK.test(s)
-  && !/\b(example|form|template)\b/i.test(s);
+/** `s` without the fence and the one pair of tags it may stand in. */
+const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
+  .replace(/^<([a-z][\w-]*)>\s*([\s\S]*?)\s*<\/\1>$/i, '$2')
+  .replace(FENCE, '').trim();
 
-/** The one object in an answer's text. Beside it only a fence, one [tag],
- * up to three words or a lead-in: any other sentence may take the verdict
- * back, so the answer is unread. A list is no object. */
+/** The one object of an answer's text, and whether anything stands beside
+ * it. A list is no object. */
 function found(answer) {
-  const whole = answer.trim();
-  if (Array.isArray(parsed(whole.replace(FENCE, '').trim()))) return {};
+  const whole = unwrapped(answer);
+  if (Array.isArray(parsed(whole))) return {};
   const from = whole.indexOf('{');
   const to = whole.lastIndexOf('}');
   if (from < 0 || to < from) return {};
-  const before = outside(whole.slice(0, from));
-  const after = outside(whole.slice(to + 1));
-  if (!(short(before) || leadIn(before)) || !short(after)) {
-    return { why: 'words stand beside the object' };
-  }
   const text = whole.slice(from, to + 1);
-  return { text, value: parsed(text) };
+  return { text, value: parsed(text), beside: text !== whole };
 }
 
-/** An error or refusal field with anything in it. */
-const says = (v) => !(v === null || v === undefined || v === false
-  || v === '' || (typeof v === 'object' && !Object.keys(v).length));
+const filled = (v) => !(v === null || v === undefined || v === ''
+  || (typeof v === 'object' && !Object.keys(v).length));
 
-/** The field by which an object declares that it failed. */
-const failure = (o) => Object.entries(o).find(([k, v]) =>
-  (ERROR.test(k) && says(v))
-  || ((/^failed$/i.test(k) || UNABLE.test(k)) && says(v))
+/** The field by which the answer, at its top, says it failed. */
+const declared = (value) => Object.entries(value).find(([k, v]) =>
+  (FAILURE.test(k) && filled(v) && v !== false)
   || (/^status$/i.test(k)
-    && /^(error|failed|unable|cannot\w*|unreadable)$/i.test(String(v))))?.[0];
-
-/** A declared failure at the top or one level down. */
-const declared = (value) => failure(value) ?? Object.values(value)
-  .flat().filter(plain).map(failure).find(Boolean);
+    && /^(error|failed|unable|refused|cannot\w*|unreadable)$/i
+      .test(String(v))))?.[0];
 
 /** The one JSON object of `answer` (its text, or the object already read),
- * declaring no failure and naming no other piece than `piece`. Other keys
- * than those asked are left alone. -> { value } or unreadable. */
+ * declaring no failure and naming no other piece than `piece`. `beside`:
+ * other words stand with it, so it counts only through `judged`.
+ * -> { value, beside } or unreadable. */
 export function objectOf(answer, { piece } = {}) {
   let value = answer;
+  let beside = false;
   if (typeof answer === 'string') {
     const got = found(answer);
-    if (got.why) return unreadable(got.why);
-    ({ value } = got);
+    ({ value, beside = false } = got);
     if (value !== undefined && twice(got.text)) {
       return unreadable('a name is answered twice');
     }
@@ -150,25 +157,46 @@ export function objectOf(answer, { piece } = {}) {
   const other = piece !== undefined && PIECE.find((k) => value[k]
     !== undefined && String(value[k]) !== String(piece));
   if (other) return unreadable(`it names another piece: ${value[other]}`);
-  return { value };
+  return { value, beside };
 }
 
-/** A score: a JSON number from 0 to 100. */
-export const scoreOf = (v) => (typeof v === 'number' && v >= 0 && v <= 100
-  ? v : undefined);
+/** Why `got` (from objectOf) is no verdict of `kind` ('pass' | 'fault'),
+ * or undefined. `keys`: what was asked for. */
+export function judged(got, kind, keys) {
+  const { value, beside } = got;
+  if (value.verdict !== undefined && value.verdict !== kind) {
+    return unreadable('"verdict" does not agree with the answer');
+  }
+  if (beside && value.verdict === undefined) {
+    return unreadable('words stand beside the object and it has no verdict');
+  }
+  if (kind === 'fault') {
+    return ['passed', 'pass'].some((k) => value[k] === true)
+      ? unreadable('it says both a pass and a fault') : undefined;
+  }
+  const known = [...keys, 'verdict', ...PIECE];
+  const odd = Object.entries(value).find(([k, v]) => !known.includes(k)
+    && filled(v) && !(v === false && FAILURE.test(k)));
+  return odd ? unreadable(`"${odd[0]}" stands beside a pass`) : undefined;
+}
 
 /** The rows of `v` as a real list; throws the reason where it is not one.
  * `row(item)` gives the row as taken, or undefined where it is not well
  * formed (a fault's words, unless said otherwise). */
 export function rowsOf(v, name, row = faultWords) {
   if (!Array.isArray(v)) throw new Error(`${name} is not a list`);
-  return v.map((item, i) => {
+  const rows = v.map((item, i) => {
     const got = row(item);
     if (got === undefined) {
       throw new Error(`${name}[${i}] is not a well-formed row`);
     }
     return got;
   });
+  if (rows.length === 1 && typeof rows[0] === 'string'
+    && NOTHING.test(rows[0])) {
+    throw new Error(`${name} says there is nothing in a row`);
+  }
+  return rows;
 }
 
 /** `read()`'s result, or unreadable with what it threw. */
@@ -176,27 +204,18 @@ function strictly(read) {
   try { return read(); } catch (e) { return unreadable(e.message); }
 }
 
-const verdictBy = (lists) => (Object.values(lists)
-  .some((l) => l.length) ? 'faults' : 'passed');
-
-/** Whether the answer says beside its lists the opposite of them. */
-function against(value, kind) {
-  const flags = ['passed', 'pass', 'ok', 'approved'].map((k) => value[k]);
-  const no = flags.includes(false) || flags.includes('false')
-    || /^(changes|fail|reject|no\b|differs|not\b)/i.test(value.verdict ?? '');
-  const yes = flags.includes(true);
-  return kind === 'passed' ? no : yes;
+/** `lists` judged: faults where one holds a row, else a clean pass. */
+function listed(got, lists, keys, more) {
+  const faults = Object.values(lists).some((l) => l.length);
+  return judged(got, faults ? 'fault' : 'pass', keys)
+    ?? { kind: faults ? 'faults' : 'passed', ...more, value: got.value };
 }
 
-/** `got`, unless the answer contradicts it. */
-const agreed = (got) => (against(got.value, got.kind)
-  ? unreadable('it says both a pass and a fault') : got);
-
 /** `{"<key>": {"<id>": [faults]}}`, every id of `ids` answered once and no
- * other; an empty list passes it on purpose.
+ * other; an empty list passes it on purpose. `keys`: what else was asked.
  * -> { kind, faults: { id: [words] }, value } or unreadable. */
-export function readFaultsById(answer, ids, { key = 'faults', row,
-  piece } = {}) {
+export function readFaultsById(answer, ids, { key = 'faults', row, piece,
+  keys = [] } = {}) {
   const got = objectOf(answer, { piece });
   if (!got.value) return got;
   const by = got.value[key];
@@ -208,26 +227,28 @@ export function readFaultsById(answer, ids, { key = 'faults', row,
       if (!Object.hasOwn(by, id)) throw new Error(`"${id}" is not answered`);
       return [id, rowsOf(by[id], id, row)];
     }));
-    return agreed({ kind: verdictBy(faults), faults, value: got.value });
+    return listed(got, faults, [key, ...keys], { faults });
   });
 }
 
 /** An answer of named fault lists: every one of `names` must be a real
- * list, empty said on purpose. `rows[name]` reads that list's rows.
- * -> { kind, lists: { name: [] }, value }. */
-export function readFaultLists(answer, names, { rows = {}, piece } = {}) {
+ * list, empty said on purpose. `rows[name]` reads that list's rows; `keys`:
+ * what else was asked. -> { kind, lists: { name: [] }, value }. */
+export function readFaultLists(answer, names, { rows = {}, piece,
+  keys = [] } = {}) {
   const got = objectOf(answer, { piece });
   if (!got.value) return got;
   return strictly(() => {
     const lists = Object.fromEntries(names.map((n) => [n,
       rowsOf(got.value[n], `"${n}"`, rows[n])]));
-    return agreed({ kind: verdictBy(lists), lists, value: got.value });
+    return listed(got, lists, [...names, ...keys], { lists });
   });
 }
 
 /** `{"<key>": true|false, "words": "..."}` -> { kind: 'passed'|'no',
  * words, value } or unreadable. "true" as text is no flag. */
-export function readSaid(answer, { key = 'settled', piece } = {}) {
+export function readSaid(answer, { key = 'settled', piece,
+  keys = [] } = {}) {
   const got = objectOf(answer, { piece });
   if (!got.value) return got;
   const flag = got.value[key];
@@ -236,9 +257,9 @@ export function readSaid(answer, { key = 'settled', piece } = {}) {
   }
   const words = saidWords(got.value.words);
   if (words === undefined) return unreadable('"words" says nothing');
-  // a yes from a seat that says it saw nothing is no verdict
   if (flag && BLIND.test(words)) {
     return unreadable('"words" says it could not judge');
   }
-  return { kind: flag ? 'passed' : 'no', words, value: got.value };
+  return judged(got, flag ? 'pass' : 'fault', [key, 'words', ...keys])
+    ?? { kind: flag ? 'passed' : 'no', words, value: got.value };
 }
