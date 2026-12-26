@@ -193,7 +193,8 @@ const NOTHING = ['refused', 'I cannot see the picture.',
 
 /** One judged step whose signer answers `said`, then `again` when it is
  * asked for its findings; what the maker and the signer were sent. */
-async function judged(said, again = 'I have nothing to add.') {
+async function judged(said, again = 'I have nothing to add.',
+  silent = false) {
   const runs = process.env.MF_JUDGED_RUNS_FILE;
   process.env.MF_JUDGING_HOLD_FILE = LIFTED;
   delete process.env.MF_JUDGED_RUNS_FILE;
@@ -206,6 +207,7 @@ async function judged(said, again = 'I have nothing to add.') {
       asks.push(task);
       const version = task.startsWith('Judge ')
         ? /^Version: (\w+)$/m.exec(task)[1] : undefined;
+      if (!version && silent) throw new Error('the seat is silent');
       return { model: 'claude-opus-4-1', costUsd: 0, units: {},
         text: version ? `VERDICT: changes-asked\nVersion: ${version}\n${said}`
           : again };
@@ -249,4 +251,29 @@ test('findings given when asked again buy the remake', async () => {
   const { made } = await judged('refused', FOUND);
   assert.equal(made.length, 1);
   assert.ok(made[0][0].includes('refused'));
+});
+
+test('faults listed, none declared, the reviewer silent for 40 hours: one '
+  + 'row, asked on the clock, no make', async (t) => {
+  const start = Date.parse('2026-12-26T08:00:00Z');
+  t.mock.timers.enable({ apis: ['Date'], now: start });
+  const got = await judged(ANSWERS[0], '', true);
+  const asked = [0];
+  for (const min of [5, 11, 30, 61, 300, 361, 721, 1081, 1441, 1801, 2161,
+    2400]) {
+    t.mock.timers.setTime(start + min * 60_000);
+    const n = got.asks.length;
+    const hold = process.env.MF_JUDGING_HOLD_FILE;
+    const runs = process.env.MF_JUDGED_RUNS_FILE;
+    process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+    delete process.env.MF_JUDGED_RUNS_FILE;
+    try { await got.run(); } finally {
+      process.env.MF_JUDGING_HOLD_FILE = hold;
+      process.env.MF_JUDGED_RUNS_FILE = runs;
+    }
+    if (got.asks.length > n) asked.push(min);
+  }
+  assert.deepEqual(asked, [0, 11, 61, 361, 721, 1081, 1441, 1801, 2161]);
+  assert.equal(got.made.length, 0);
+  assert.equal(got.rows().length, 1);
 });

@@ -14,6 +14,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
   writeReview } from '../media-review.mjs';
 import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
+import { dueAfter } from './talk-due.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -181,23 +182,45 @@ export async function reviewOf(order, step, made, file, ctx) {
 const ASK_AGAIN = 'You reviewed a picture and asked for no change that '
   + 'can be read. Say what is wrong with it. ' + FINDINGS_NOTE;
 
+/** True where the clock asks a silent reviewer again: at once the first
+ * time, then by the rhythm of a held talk. */
+const dueNow = (asked, at) => !asked.length
+  || (Date.parse(at) - Date.parse(asked[0])) / 60_000
+    >= dueAfter(asked.length - 1);
+
+/** The findings the reviewer lists when asked again, or none where they
+ * stay silent. */
+async function listedAgain(answer, order, step, ctx) {
+  try {
+    const said = await withUsage({ actions: ACTIONS, job: ctx.jobNumber,
+      step: `${step}-review`, role: SIGNER, service: 'website',
+      root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
+      channel: 'picture-judge', model: MODEL, step: 'review',
+      system: systemText(SIGNER, []), files: [],
+      task: `${ASK_AGAIN}\n\nYour review:\n${answer}` }));
+    return declared(findingsOf(said.text)).length
+      ? findingsOf(said.text) : null;
+  } catch {
+    // a seat that gives nothing is an unanswered ask: the clock's
+    return null;
+  }
+}
+
 /** The record of the review `r`, with the findings its reviewer declared:
  * asked again for them, in words and never by a make, where it declared
  * none. A review filed before its record was kept is its filed text. */
 async function recordOfReview(r, order, step, ctx) {
   const record = readRecord(r.out)
     ?? { verdict: null, answer: bodyOf(r.text), findings: [] };
-  if (declared(record.findings).length) return record;
-  const said = await withUsage({ actions: ACTIONS, job: ctx.jobNumber,
-    step: `${step}-review`, role: SIGNER, service: 'website',
-    root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
-    channel: 'picture-judge', model: MODEL, step: 'review',
-    system: systemText(SIGNER, []), files: [],
-    task: `${ASK_AGAIN}\n\nYour review:\n${record.answer}` }));
-  const findings = findingsOf(said.text);
-  const got = declared(findings).length ? { ...record, findings } : record;
-  writeRecord(r.out, got);
-  return got;
+  const asked = record.unanswered ?? [];
+  const at = new Date().toISOString();
+  if (declared(record.findings).length || !dueNow(asked, at)) return record;
+  // the ask is on file before it is made: a run that dies has used it
+  writeRecord(r.out, { ...record, unanswered: [...asked, at] });
+  const findings = await listedAgain(record.answer, order, step, ctx);
+  if (!findings) return readRecord(r.out);
+  writeRecord(r.out, { ...record, findings });
+  return readRecord(r.out);
 }
 
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
