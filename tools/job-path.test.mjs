@@ -9,7 +9,10 @@ const ROOT = new URL('..', import.meta.url).pathname;
 /** `internal` with a segment after it, in a join or a template. */
 const BUILT = new RegExp('(?:join|resolve)\\([^;]*?[\'"`/]internal[\'"`]'
   + '\\s*,(?!\\s*[\'"]guide-gaps)|[\'"`/}]/?internal/\\$\\{'
-  + '|(?:join|resolve)\\([^;]*?[\'"]jobs/internal[\'"]\\s*,');
+  + '|(?:join|resolve)\\([^;]*?[\'"]jobs/internal[\'"]\\s*,'
+  // the job straight under the jobs root, with no folder between
+  + '|(?:join|resolve)\\(\\s*(?:process\\.env\\.MF_JOBS_ROOT|[\\w.]*[jJ]obsRoot'
+  + '|root)\\s*,\\s*(?:[\\w.]*[jJ]ob(?:Number)?|JOB)\\b');
 const SKIP = /\.test\.|testkit|node_modules|\/dist\/|\/out\//;
 
 const files = (dir) => (fs.existsSync(dir)
@@ -30,7 +33,8 @@ test('no place but jobDir builds a job path by hand', () => {
 test('the pattern sees each way of building it', () => {
   for (const line of ["path.join(root, 'internal', job)",
     'path.join(jobsOf(p), "internal", JOB, b)', '`${root}/internal/${job}`',
-    "path.join(root, 'jobs/internal', job, 'u')"]) {
+    "path.join(root, 'jobs/internal', job, 'u')",
+    "path.join(root, job, 'order.json')", 'resolve(jobsRoot, a.job)']) {
     assert.match(line, BUILT, line);
   }
   assert.doesNotMatch("path.join(root, 'internal')", BUILT);

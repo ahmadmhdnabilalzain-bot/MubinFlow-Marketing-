@@ -33,9 +33,9 @@ async function world(t) {
     process.env.MF_JOBS_ROOT = had ?? '';
     fs.rmSync(root, { recursive: true, force: true });
   });
-  const dir = path.join(root, 'INT-x', 'floor');
+  const dir = path.join(root, 'internal', 'INT-x', 'floor');
   fs.mkdirSync(dir, { recursive: true });
-  const order = path.join(root, 'INT-x', 'order.json');
+  const order = path.join(root, 'internal', 'INT-x', 'order.json');
   fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
   const judge = (n, seats) => marketingTalkJudged(talkShelf(dir), {
     id: 'floor:logo', client: 'mubinflow-floor', channel: 'floor-judge',

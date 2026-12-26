@@ -4,6 +4,7 @@
 // site documents are made by the flow's own `make` with stand-ins, and
 // the build step runs through the flow's own port. Nothing is a
 // client's.
+import 'tsx';
 import { jobHome } from '../../lib/job-home.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';

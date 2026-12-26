@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { holdRuled } from './floor-hold.mjs';
+import { jobHome } from './job-home.mjs';
 
 /** `talk` as the judging left it, on the shelf in `dir`: its row where it
  * is held, none where it is not. */
@@ -11,7 +12,7 @@ export function holdJudged({ dir, job, kind, subject }, talk) {
   if (!talk) return;
   const root = process.env.MF_JOBS_ROOT;
   if (!root) throw new Error(`${job}: no jobs folder for its held rows`);
-  const orderFile = path.join(root, job, 'order.json');
+  const orderFile = path.join(jobHome(root, job), 'order.json');
   if (!fs.existsSync(orderFile)) {
     fs.mkdirSync(path.dirname(orderFile), { recursive: true });
     writeAtomic(orderFile, `${JSON.stringify({ jobNumber: job })}\n`);

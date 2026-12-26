@@ -30,9 +30,9 @@ async function silent(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-rel-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   process.env.MF_JOBS_ROOT = root;
-  const dir = path.join(root, 'INT-x', 'floor');
+  const dir = path.join(root, 'internal', 'INT-x', 'floor');
   fs.mkdirSync(dir, { recursive: true });
-  const order = path.join(root, 'INT-x', 'order.json');
+  const order = path.join(root, 'internal', 'INT-x', 'order.json');
   const seats = judgeSeats({ job: 'INT-x', ask: async (...a) => ruling(...a) });
   let talk;
   for (let n = 1; n <= 4; n += 1) {
