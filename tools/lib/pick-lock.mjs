@@ -9,13 +9,13 @@
 import { signedWithSite } from './site-approval.mjs';
 import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
 import fs from 'node:fs';
-import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
 import { onCardPath } from './card-path.mjs';
 import { takeCardPick } from './card-pick.mjs';
 import { CLIENT_WORDS } from './card-expand-live.mjs';
 import { keepOrderFile } from './order-profile.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -46,7 +46,7 @@ function cardForm(file, order, p) {
  * (already on the order), `waiting` (until the lock), `refused` (the
  * flow's own checks said no: it waits as before) or `taken`. */
 export function takeLockedPick(file, rec, now) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   if (list(order.picks).length > 0) return { status: 'had' };
   if (!rec) return { status: 'none' };
   const locked = lockedPick(rec, now);
@@ -64,8 +64,7 @@ export function takeLockedPick(file, rec, now) {
   const kept = keepShown({ ...card.order,
     picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
-  writeAtomic(file, JSON.stringify(keepOrderFile(file, kept), null, 2)
-    + '\n');
+  keepOrder(file, kept, { made: (o) => keepOrderFile(file, o) });
   return { status: 'taken' };
 }
 
@@ -100,7 +99,7 @@ const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   const fresh = acts.approval && newer(acts.approval, order.approved)
     && !takenBack(order, acts.approval);
   const next = fresh ? { ...signedWithSite(order, acts.approval) }
@@ -117,8 +116,7 @@ export function takeClientActs(file, acts) {
   }
   if (next.approved === order.approved
     && next.hosting === order.hosting) return false;
-  writeAtomic(file, JSON.stringify(keepOrderFile(file, next), null, 2)
-    + '\n');
+  keepOrder(file, next, { made: (o) => keepOrderFile(file, o) });
   return true;
 }
 

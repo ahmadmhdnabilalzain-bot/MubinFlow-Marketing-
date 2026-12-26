@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { keepOrderFile } from './order-profile.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { homed } from './talk-home.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -128,7 +128,7 @@ function stampNew(file, order) {
 }
 
 export function readOrderFile(file) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   if (recordsIn(order).length) {
     markHandEdits(path.dirname(path.resolve(file)), order);
   }
@@ -149,7 +149,6 @@ export function refiled(file, order, doc) {
 export function writeOrderFile(file, order) {
   stampNew(file, order);
   // 4zq: what the client said is on their profile in the same step
-  const kept = keepOrderFile(file, order);
-  writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
+  keepOrder(file, order, { made: (o) => keepOrderFile(file, o) });
   homed(order, file);
 }

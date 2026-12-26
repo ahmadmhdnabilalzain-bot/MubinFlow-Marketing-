@@ -4,11 +4,11 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from '../atomic-write.mjs';
 import { orderFileProblems } from '../step-gates.mjs';
 import { doneProblems } from '../step-loop.mjs';
 import { jobDir } from '../usage.mjs';
 import { receiptFaults } from '../social-receipt.mjs';
+import { keepOrder, readOrderText } from '../order-file.mjs';
 
 export const CLIENT = 'mubinflow-app-look';
 export const STEPS = ['app-read', 'app-directions', 'app-pick',
@@ -22,9 +22,9 @@ export const sha = (bytes) => crypto.createHash('sha256').update(bytes)
 export const shaFile = (f) => sha(fs.readFileSync(f));
 
 export const dirOf = (file) => path.dirname(path.resolve(file));
-export const load = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
-export const save = (file, order) => writeAtomic(file,
-  `${JSON.stringify(order, null, 1)}\n`);
+export const load = (file) => readOrderText(file);
+export const save = (file, order) => keepOrder(file, order,
+  { spaces: 1 });
 
 export function newOrder(file, over = {}) {
   if (fs.existsSync(file)) throw new Error(`${file} is already there`);

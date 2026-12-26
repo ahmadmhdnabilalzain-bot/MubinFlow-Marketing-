@@ -14,6 +14,8 @@ import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
+import { withFile } from './file-lock.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -59,13 +61,15 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
  * met the ruling: the take itself is made by the step's worker. */
 function holdFor(a, talk) {
   if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
-  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
-    why: `${talk.id} is held until a new take meets the ruling` })];
-  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
+  withFile(a.order, () => {
+    const order = readOrderText(a.order);
+    const rows = order.approvals ?? [];
+    if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
+    order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
+      seat: a.maker, at: new Date().toISOString(),
+      why: `${talk.id} is held until a new take meets the ruling` })];
+    keepOrder(a.order, order);
+  });
 }
 
 /** Ends the review file with the talk's line, replacing an earlier one. */

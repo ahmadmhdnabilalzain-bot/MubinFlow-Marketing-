@@ -3,9 +3,9 @@
 // same say as every code-built document (4sm, site-used.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { producerSays, sourceText } from './site-used.mjs';
+import { keepOrder } from './order-file.mjs';
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
@@ -27,7 +27,7 @@ export async function cardSay({ file, deps, jobNumber }, artifact, agent,
     jobsRoot: deps.jobsRoot,
     seat: deps.seat, ask: deps.seatAsk,
     cacheDir: path.join(docsDir(file), 'used-cache'),
-    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
+    save: () => keepOrder(file, order) };
   const got = await producerSays(ctx, artifact, agent, { body }, [source]);
   return got.hold;
 }

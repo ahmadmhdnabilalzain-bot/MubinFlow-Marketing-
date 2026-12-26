@@ -5,7 +5,6 @@
 import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
@@ -21,6 +20,7 @@ import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
   from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -205,14 +205,14 @@ function talkOf(c, talks, h, first, hold) {
  * `deps.ask` stands in for the model in a test; `deps.only`, a set of talk
  * ids, runs those talks and no other. */
 export async function runHandOvers(file, opts = {}, deps = {}) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   order.talks ??= [];
   const c = { file, dir: path.dirname(path.resolve(file)),
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
     order,
-    save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
+    save: () => keepOrder(file, order) };
   atHome(order.talks, { on: order, job: c.job ?? order.jobNumber
     ?? order.orderId ?? path.basename(c.dir) });
   const had = hadOf(order);

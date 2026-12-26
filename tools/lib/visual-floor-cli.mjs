@@ -6,6 +6,7 @@
 import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { coverageProblems, evidenceNow } from './visual-floor.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const refuse = (problems) => {
@@ -15,7 +16,7 @@ const refuse = (problems) => {
 
 export async function visualFloorCommand(file, verdictFile) {
   const c = await import(pkg('contract/src/index.ts'));
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   if (ownerJudges(order)) return refuse([`floor gate: ${OWNER_ONLY}`]);
   const v = JSON.parse(fs.readFileSync(verdictFile, 'utf8'));
   const ok = c.MarketingVisualVerdict.safeParse(v);
@@ -34,7 +35,7 @@ export async function visualFloorCommand(file, verdictFile) {
     return refuse(gaps.map((g) => `floor of the whole list: ${g}`));
   }
   order.visualFloor = [...(order.visualFloor ?? []), v];
-  fs.writeFileSync(file, JSON.stringify(order, null, 2) + '\n');
+  keepOrder(file, order);
   console.log(`RECORDED visual floor ${v.kind} ${v.subject} ${v.version}`
     + `: ${v.outcome}${v.falls.length ? ` (${v.falls.map((f) =>
       f.criterion).join(', ')} fell short)` : ''}`);

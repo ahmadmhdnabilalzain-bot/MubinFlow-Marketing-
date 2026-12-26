@@ -3,8 +3,8 @@
 // same as on the command line. The client's pick is filed on the order
 // as a card pick first; a refusal is returned with the flow's words.
 import { takeCardPick } from './card-pick.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { readOrder } from './card-record.mjs';
+import { keepOrder } from './order-file.mjs';
 
 export const CLIENT_WORDS = 'Picked by the client on their own page';
 
@@ -31,7 +31,7 @@ export async function expandViaFlow({ pick, file, jobNumber }, flow) {
       return { ok: false, code: 'failed',
         message: `website-concept: ${got.problems.join('; ')}` };
     }
-    writeAtomic(file, `${JSON.stringify(got.order, null, 2)}\n`);
+    keepOrder(file, got.order);
   }
   const lines = [];
   const log = console.log;

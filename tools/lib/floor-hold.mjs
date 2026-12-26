@@ -12,6 +12,7 @@ import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { goesOn } from './talk-state.mjs';
+import { withFile } from './file-lock.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -23,24 +24,27 @@ function tell(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  if (rows.some((r) => r.matter === t.id)) return;
-  const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
-  const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
-    : t.turns.at(-1).text;
-  const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
-    why: `${a.kind} ${a.subject} is held: ${why}`,
-    at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  // the release opens the talk by the verdict file (talk-release.mjs)
-  // the order's clock asks a silent talk again (held-sweep.mjs)
-  const quiet = silentHeld(t)
-    || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
-    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
-  null, 1)}\n`);
-  console.log(`  ${row.why}`);
+  const row = withFile(file, () => {
+    const rows = fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+    if (rows.some((r) => r.matter === t.id)) return undefined;
+    const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
+    const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
+      : t.turns.at(-1).text;
+    const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
+      why: `${a.kind} ${a.subject} is held: ${why}`,
+      at: new Date().toISOString() });
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    // the release opens the talk by the verdict file (talk-release.mjs)
+    // the order's clock asks a silent talk again (held-sweep.mjs)
+    const quiet = silentHeld(t)
+      || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
+    fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
+      verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
+    null, 1)}\n`);
+    return row;
+  });
+  if (row) console.log(`  ${row.why}`);
 }
 
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,

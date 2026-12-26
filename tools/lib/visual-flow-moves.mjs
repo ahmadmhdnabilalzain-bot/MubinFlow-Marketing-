@@ -10,17 +10,17 @@ import { pickProblems } from './step-loop.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
 import { keepOrderFile } from './order-profile.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(
-  keepOrderFile(p, v), null, 2)
-  + '\n');
+const write = (p, v) => keepOrder(p, v,
+  { made: (o) => keepOrderFile(p, o) });
 
 /** The moment of a pick or choice: its own date, else now. */
 const nowOf = (rec) => (rec?.at ?? new Date().toISOString());
 
 export function logo(file, recFile) {
-  const order = read(file);
+  const order = readOrderText(file);
   const rec = read(recFile);
   const bad = logoJobProblems(rec, order);
   if (bad.length > 0) {
@@ -37,7 +37,7 @@ export function logo(file, recFile) {
 }
 
 export function pick(file, pickFile) {
-  const order = read(file);
+  const order = readOrderText(file);
   const p = read(pickFile);
   const card = pickedIdOf(order);
   const bad = card ? [`pick: ${card} is picked on its card; it is not `
@@ -55,7 +55,7 @@ export function pick(file, pickFile) {
 }
 
 export function motion(file, choiceFile) {
-  const order = read(file);
+  const order = readOrderText(file);
   const c = read(choiceFile);
   const bad = motionChoiceProblems(c, order);
   if (bad.length > 0) {

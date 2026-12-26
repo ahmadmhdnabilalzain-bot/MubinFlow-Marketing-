@@ -13,7 +13,6 @@ import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn } from './talk-state.mjs';
@@ -27,6 +26,8 @@ import { keepJson, LATER, readKept, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { rowGone } from './held-file.mjs';
 import { folderSha } from './build-folder.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
+import { withFile } from './file-lock.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
 export const AFTER = [100, 400, 900, 1800];
@@ -161,10 +162,12 @@ function holdFor(ctx, talk) {
   const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
   if (!had(ctx.order)) add(ctx.order);
   if (!ctx.file || !fs.existsSync(ctx.file)) return;
-  const filed = JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
-  if (had(filed)) return;
-  add(filed);
-  writeAtomic(ctx.file, `${JSON.stringify(filed, null, 2)}\n`);
+  withFile(ctx.file, () => {
+    const filed = readOrderText(ctx.file);
+    if (had(filed)) return;
+    add(filed);
+    keepOrder(ctx.file, filed);
+  });
 }
 
 /** The director's and the sides' calls of a ruling. */

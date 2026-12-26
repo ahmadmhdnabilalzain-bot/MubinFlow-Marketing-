@@ -7,6 +7,7 @@
 import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { deliveryCommand } from './delivery-dispatch.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const refuse = (problems) => {
@@ -16,7 +17,7 @@ const refuse = (problems) => {
 
 export async function floorCommand(file, verdictFile, opts) {
   const c = await import(pkg('contract/src/index.ts'));
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   if (ownerJudges(order)) return refuse([`floor gate: ${OWNER_ONLY}`]);
   const v = JSON.parse(fs.readFileSync(verdictFile, 'utf8'));
   const ok = c.MarketingFloorVerdict.safeParse(v);
@@ -30,7 +31,7 @@ export async function floorCommand(file, verdictFile, opts) {
     if (process.exitCode) return undefined;
   }
   order.floor = [...(order.floor ?? []), v];
-  fs.writeFileSync(file, JSON.stringify(order, null, 2) + '\n');
+  keepOrder(file, order);
   console.log(`RECORDED floor ${v.kind} ${v.subject} round ${v.round}: `
     + `${v.outcome}${v.falls.length ? ` (${v.falls.map((f) =>
       f.criterion).join(', ')} fell short)` : ''}`);

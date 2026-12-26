@@ -3,6 +3,7 @@
 // job's order file, and the runner takes it from there.
 import fs from "node:fs";
 import path from "node:path";
+import { withFile } from "../../../tools/lib/file-lock.mjs";
 
 type Env = Record<string, string | undefined>;
 type Order = { jobNumber?: string;
@@ -33,12 +34,15 @@ export function heldWhy(client: string, job: string,
 
 export function askRetry(client: string, job: string,
   env: Env = process.env): boolean {
-  if (!launchHeld(client, job, env)) return false;
-  const at = read(env, client, job)!;
-  const { failed: _, ...rest } = at.order.siteLaunch!;
-  const part = `${at.file}.${process.pid}.part`;
-  fs.writeFileSync(part, `${JSON.stringify({ ...at.order,
-    siteLaunch: rest }, null, 2)}\n`);
-  fs.renameSync(part, at.file);
+  const found = read(env, client, job);
+  if (!found || !launchHeld(client, job, env)) return false;
+  withFile(found.file, () => {
+    const at = read(env, client, job)!;
+    const { failed: _, ...rest } = at.order.siteLaunch!;
+    const part = `${at.file}.${process.pid}.part`;
+    fs.writeFileSync(part, `${JSON.stringify({ ...at.order,
+      siteLaunch: rest }, null, 2)}\n`);
+    fs.renameSync(part, at.file);
+  });
   return true;
 }

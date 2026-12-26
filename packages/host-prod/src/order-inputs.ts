@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { ProdHost } from "./build";
 import { writeAtomic } from "./runner-orders";
+import { withFile } from "../../../tools/lib/file-lock.mjs";
 
 const BRIEF = "client-brief";
 
@@ -55,11 +56,13 @@ export async function keepUploads(h: ProdHost, client: string,
  * folder already named stays. */
 export function brandOnOrder(orderFile: string): void {
   const dir = path.join(path.dirname(orderFile), "uploads");
-  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
-    { brandDir?: string };
-  if (order.brandDir) return;
-  writeAtomic(orderFile, `${JSON.stringify({ ...order,
-    brandDir: dir }, null, 2)}\n`);
+  withFile(orderFile, () => {
+    const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+      { brandDir?: string };
+    if (order.brandDir) return;
+    writeAtomic(orderFile, `${JSON.stringify({ ...order,
+      brandDir: dir }, null, 2)}\n`);
+  });
 }
 
 /** The newest version of the job's brief the client approved. */
@@ -80,15 +83,18 @@ export async function briefOnOrder(h: ProdHost, client: string,
   const has = (o: Kept) => o.records?.some((r) => r.artifact === BRIEF);
   if (has(read())) return;
   const doc = await approvedBrief(h, client, job);
-  // read again: a payment may have been put on the file meanwhile
-  const order = read();
-  if (!doc || has(order)) return;
-  const records = order.records ?? [];
+  if (!doc) return;
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  writeAtomic(orderFile, `${JSON.stringify({ ...order, records:
-    [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
+  withFile(orderFile, () => {
+    // read again: a payment may have been put on the file meanwhile
+    const order = read();
+    if (has(order)) return;
+    writeAtomic(orderFile, `${JSON.stringify({ ...order, records:
+      [...order.records ?? [], { artifact: BRIEF, files: [file] }] },
+    null, 2)}\n`);
+  });
 }
 
 /** The client's trade name as they wrote it at sign-up. With no Arabic
@@ -97,11 +103,14 @@ export async function briefOnOrder(h: ProdHost, client: string,
 export async function namesOnOrder(h: ProdHost, client: string,
   orderFile: string): Promise<void> {
   const a = await h.ports.store.get(client, "signup-account", client);
-  // read after the wait: a payment may have been put on the file
-  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
-    { names?: object };
-  if (order.names || !a.ok) return;
+  if (!a.ok) return;
   const business = a.record.business;
-  writeAtomic(orderFile, `${JSON.stringify({ ...order,
-    names: { en: business, ar: business } }, null, 2)}\n`);
+  withFile(orderFile, () => {
+    // read after the wait: a payment may have been put on the file
+    const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+      { names?: object };
+    if (order.names) return;
+    writeAtomic(orderFile, `${JSON.stringify({ ...order,
+      names: { en: business, ar: business } }, null, 2)}\n`);
+  });
 }

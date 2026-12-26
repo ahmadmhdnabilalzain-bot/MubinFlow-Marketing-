@@ -180,7 +180,7 @@ export async function oneTake(o, { prompt, character, label = 'one' }) {
     person.bible), uploads: person.refs });
   t.stored();
   const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
-    age: person.bible.age, scene: prompt });
+    age: person.bible.age, scene: prompt, item: label });
   return { ...t, verdict, record: o.dir
     && keepTake(o.dir, t, verdict, label) };
 }

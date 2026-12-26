@@ -4,11 +4,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 import { uae } from './make-util.mjs';
 
 export const docsDir = (file) => path.join(path.dirname(
   path.resolve(file)), 'docs');
-export const readOrder = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+export const readOrder = (file) => readOrderText(file);
 
 /** One document of the order, written whole; its path from here. */
 export function fileDoc(file, name, value) {
@@ -30,7 +31,7 @@ export function fileStep(file, step, m, more = {}) {
     started: m.started ?? now, finished: now, costUsd: m.costUsd ?? 0,
     ...(m.design ? { design: m.design } : {}),
     orderFileVersion: order.orderVersion ?? 1 };
-  writeAtomic(file, `${JSON.stringify({ ...order, ...more,
+  keepOrder(file, { ...order, ...more,
     records: [...(order.records ?? []), record],
-    signed: [...new Set([...(order.signed ?? []), step])] }, null, 2)}\n`);
+    signed: [...new Set([...(order.signed ?? []), step])] });
 }

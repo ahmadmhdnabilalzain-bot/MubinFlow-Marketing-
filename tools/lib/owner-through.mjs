@@ -5,8 +5,8 @@
 // passed on at once and the pass is recorded on the order. The hard
 // checks of the build (site-qa) still stand in front of the owner.
 import fs from 'node:fs';
-import { writeAtomic } from './atomic-write.mjs';
 import { ownerJudges } from './judge-by.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 export const THROUGH = ['website-visuals', 'website-design',
   'website-motion'];
@@ -14,12 +14,12 @@ export const THROUGH = ['website-visuals', 'website-design',
 /** Marks `step` signed for an owner-judged order; false (and nothing
  * written) for any other order or step. */
 export function passThrough(file, step, at = new Date().toISOString()) {
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   if (!ownerJudges(order) || !THROUGH.includes(step)) return false;
   if ((order.signed ?? []).includes(step)) return false;
   order.signed = [...(order.signed ?? []), step];
   order.ownerThrough = [...(order.ownerThrough ?? []), { step, at,
     note: 'made, no model judge (4xe); the owner reviews the build' }];
-  writeAtomic(file, JSON.stringify(order, null, 2) + '\n');
+  keepOrder(file, order);
   return true;
 }

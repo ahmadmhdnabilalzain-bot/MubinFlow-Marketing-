@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO } from "./model-ask";
-import { writeAtomic } from "./runner-orders";
+import { keepOrder, readOrderText }
+  from "../../../tools/lib/order-file.mjs";
 
 export type Seat = (a: { seat: string; system: string; task: string;
   actions: string[] }) => Promise<{ text: string }>;
@@ -35,11 +36,11 @@ function fileOf(dir: string, client: string): { file: string;
   order: Order } | null {
   const file = path.join(dir, client, "order.json");
   if (!fs.existsSync(file)) return null;
-  const order = JSON.parse(fs.readFileSync(file, "utf8")) as Order;
+  const order = readOrderText(file) as Order;
   return order.intake?.kind === "chat" ? { file, order } : null;
 }
 const write = (file: string, order: Order) =>
-  writeAtomic(file, JSON.stringify(order, null, 2));
+  keepOrder(file, order, { end: "" });
 
 /** The order's brief takes what its client corrected, as an amendment in
  * their own words, each one once; the seat restates every amendment. */

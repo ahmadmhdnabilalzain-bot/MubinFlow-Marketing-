@@ -13,7 +13,7 @@ import { writeAtomic } from './atomic-write.mjs';
 /** How long a lock held on another host stands. */
 export const UNASKED_MS = 60_000;
 /** How long a writer waits for a lock before it says so and stops. */
-export const WAIT_MS = 30_000;
+export const WAIT_MS = Number(process.env.MF_LOCK_WAIT_MS) || 30_000;
 
 const readOr = (file) => {
   try { return fs.readFileSync(file, 'utf8'); } catch (e) {
@@ -37,6 +37,15 @@ const BOOT = (() => {
     return undefined;
   }
 })();
+
+/** When process `pid` started, in the clock's time, where it is told. */
+const startedAt = (pid) => {
+  const ticks = startOf(pid);
+  const boot = /^btime (\d+)$/m.exec(readOr('/proc/stat') ?? '')?.[1];
+  // the kernel counts a process's start in hundredths of a second
+  return ticks && boot ? (Number(boot) + Number(ticks) / 100) * 1000
+    : undefined;
+};
 
 const alive = (pid) => {
   try { process.kill(pid, 0); return true; } catch (e) {
@@ -71,7 +80,12 @@ function free(file, text) {
     const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
     return at !== undefined && Date.now() - at > UNASKED_MS;
   }
-  return !living(who);
+  if (!living(who)) return true;
+  if (who.start || who.host) return false;
+  // the older form names a pid only: a process begun after the lock was
+  // written is another program under the same number
+  const written = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
+  return written !== undefined && startedAt(who.pid) > written + 1000;
 }
 
 const beside = (file) => `${file}.${process.pid}.${randomUUID()}.new`;

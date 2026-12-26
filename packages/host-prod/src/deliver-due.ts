@@ -11,6 +11,7 @@ import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
 import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
+import { withFile } from "../../../tools/lib/file-lock.mjs";
 import { underOrderFile } from "./order-file-lock";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
@@ -50,11 +51,11 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
  * done: we never host or launch a client's site. */
 export function markDelivered(h: ProdHost, client: string, file: string,
   at: string): Promise<void> {
-  return underOrderFile(h.db, client, () => {
+  return underOrderFile(h.db, client, () => withFile(file, () => {
     const order = JSON.parse(fs.readFileSync(file, "utf8")) as object;
     writeAtomic(file, `${JSON.stringify({ ...order,
       delivered: { at } }, null, 2)}\n`);
-  });
+  }));
 }
 
 type Due = OrderDeps & { deliver: Deliver; builds: string };

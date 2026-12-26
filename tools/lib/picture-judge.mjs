@@ -10,7 +10,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
@@ -35,6 +34,7 @@ import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 import { directorSignOff } from './visual-flow-records.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { keepOrder } from './order-file.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:picture-person', 'judge:picture-place'];
@@ -67,8 +67,7 @@ export async function signStep({ file, step, flow }, made,
   fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }),
   ...(made.composed ? { composed: true } : {}) }, null, 2));
-  writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
-    uae(Date.now())), null, 2)}\n`);
+  keepOrder(file, withApproval(readOrder(file), step, uae(Date.now())));
   const why = await refusedBy(flow, ['step', file, recFile]);
   return signedNow(readOrder(file), step) ? { ok: true }
     : unsignedResult(step, why);

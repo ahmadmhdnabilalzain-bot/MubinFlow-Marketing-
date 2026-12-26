@@ -9,12 +9,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { liveSay } from './arabic-say.mjs';
 import { writerGate } from './arabic-talk.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
 import { PAIR }
   from './claude-pair.mjs';
 import { gateShelf } from './talk-shelf.mjs';
+import { keepOrder, readOrderText } from './order-file.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -98,11 +98,11 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
     concept, ctx);
   const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);
   const why = kept ?? r.heldBecause;
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = readOrderText(file);
   order.arabicHeadlines = { concept: concept.id, hash: hashOf(lines),
     approved: r.approved === true && !kept, models: list(r.models),
     at: new Date().toISOString(), ...(why ? { heldBecause: why } : {}) };
-  writeAtomic(file, JSON.stringify(order, null, 2) + '\n');
+  keepOrder(file, order);
   return { ok: order.arabicHeadlines.approved, why };
 }
 

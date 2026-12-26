@@ -21,6 +21,7 @@ import { eachClient } from "./each-client";
 import { ifOrderFileFree, underOrderFile } from "./order-file-lock";
 import { ensureJobFolder } from "./job-usage";
 import { toolsHold } from "./outside-tools";
+import { withFile } from "../../../tools/lib/file-lock.mjs";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -208,17 +209,19 @@ function putOnFile(files: Files, e: { client: string; order: string;
   type Paid = { orderId?: string; payments?: { event?: { id?: string } }[] };
   const shows = (o: Paid) =>
     o.payments?.some((p) => p.event?.id === e.event.id) ?? false;
-  let o: Paid;
-  // an unreadable file keeps its payment and holds back no other's
-  try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
-  catch { return false; }
-  if (!shows(o)) {
-    const id = o.orderId ?? e.order;
-    writeAtomic(file, JSON.stringify({ ...o, orderId: id,
-      payments: [...o.payments ?? [], paymentRecord(id, e.event, e.at)] },
-    null, 2) + "\n");
-  }
-  return shows(JSON.parse(fs.readFileSync(file, "utf8")) as Paid);
+  return withFile(file, () => {
+    let o: Paid;
+    // an unreadable file keeps its payment and holds back no other's
+    try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
+    catch { return false; }
+    if (!shows(o)) {
+      const id = o.orderId ?? e.order;
+      writeAtomic(file, JSON.stringify({ ...o, orderId: id,
+        payments: [...o.payments ?? [], paymentRecord(id, e.event, e.at)] },
+      null, 2) + "\n");
+    }
+    return shows(JSON.parse(fs.readFileSync(file, "utf8")) as Paid);
+  });
 }
 
 /** Puts every recorded payment on its order file, as the record the
