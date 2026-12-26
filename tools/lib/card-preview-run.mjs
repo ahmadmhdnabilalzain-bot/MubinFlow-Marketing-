@@ -88,6 +88,8 @@ async function attempt(card, k, d, paid, fix, forced) {
     talks: [k.talks], name: (n) => `${card.id}-picture-${n}.png`,
     keep: w.keep }, (take) => d.image({ prompt: take.prompt, refs: w.refs,
     planId: take.planId,
+    place: `website preview, card ${card.id}, take ${take.to
+      .match(/(\d+)\.png$/)[1]}`,
     work: `preview/${k.order}/${card.id}/${take.to}` }));
   k.sending = false;
   if (!img) return null;

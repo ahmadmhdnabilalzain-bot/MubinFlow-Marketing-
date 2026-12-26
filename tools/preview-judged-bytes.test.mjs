@@ -105,3 +105,18 @@ test('card: a picture changed between runs is read anew', async () => {
   assert.ok(reads > 1, 'the new bytes are read');
   assert.equal(row.outcome, 'held', JSON.stringify(row));
 });
+
+test('each picture ask names its place in words', async () => {
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const i = facts({ orderId: 'o1' }, { m, ledger: { cost: 0 } });
+  i.jobsRoot = path.join(i.docs, 'jobs');
+  process.env.MF_JOBS_ROOT = i.jobsRoot;
+  const s = seams({ verdicts: [verdict('back'), verdict('pass', 2)] });
+  const places = [];
+  await previewOne(concept(), i, { ...s.d, image: async (a) => {
+    places.push(a.place);
+    return s.d.image(a);
+  } });
+  assert.deepEqual(places, [1, 2].map((n) =>
+    `website preview, concept council-1, take ${n}`));
+});

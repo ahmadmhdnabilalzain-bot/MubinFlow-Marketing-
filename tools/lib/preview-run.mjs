@@ -207,6 +207,9 @@ async function make(c, i, d, k) {
     forced: k.forced, talks: k.talks(), name: (n) => `make-${n}.png`,
     keep: { planId: k.planId, record: w.record } }, (take) => d.image({
     prompt: take.prompt, refs: k.refs, planId: take.planId,
+    // for the paid door and its rows: words a person knows
+    place: `website preview, concept ${c.id}, take ${take.to
+      .replace(/\D/g, '')}`,
     work: `preview/${i.order.orderId}/${c.id}/${take.to}` }));
   noGateRow(gateAt(c, i, k));
   k.calls.image += 1;
