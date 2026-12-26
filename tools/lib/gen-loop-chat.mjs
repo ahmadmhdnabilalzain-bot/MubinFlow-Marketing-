@@ -152,9 +152,13 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       : await owedTalk(talk());
     if (done) keep(done.talk);
   }
+  // older messages answered by this one reply: their talks read it too,
+  // and may change it, so this comes before the reply's last check
+  await coverOlder(talk, turnMessages(), name, bookOf);
   const open = book.talks.some((x) => x.covers && unsettled(x));
+  let checked;
   if (several && !reviewHeld(cfg)) {
-    await answeredTalk({ ...talk(), ids, texts: turnTexts(),
+    checked = await answeredTalk({ ...talk(), ids, texts: turnTexts(),
       adjust: async (what) => {
         rec.adjustments.push(...await mend([{ what, where: "reply",
           rule: "every message is answered" }]));
@@ -165,8 +169,6 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     throw new LoopRefusal("the reply's check of each message is open: "
       + "nothing is sent");
   }
-  // older messages answered by this one reply: their talks read it too
-  await coverOlder(talk, turnMessages(), name, bookOf);
   if (gate(t.said).length) {
     book.draft.drop();
     return { ...t.end, reason: "error",
@@ -177,6 +179,11 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   if (reviewHeld(cfg)) rec.note = "review off while the owner's hold "
     + "stands (4ua)";
   rec.finalHash = sha(t.said);
+  // the words that go out are the words that were read
+  if (checked !== undefined && sha(checked) !== rec.finalHash) {
+    throw new LoopRefusal("nothing is sent: the reply changed after its "
+      + "check");
+  }
   // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
   for (const m of t.messages) {
