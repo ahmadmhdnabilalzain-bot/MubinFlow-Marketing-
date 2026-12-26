@@ -92,6 +92,13 @@ const counted = (paid, drawn) => paid.pictures.filter((p) => !p.handed
 export const owed = (paid, talkFiles) => granted(paid, talkFiles)
   - (paid.base ?? 0) > (paid.taken ?? 0);
 
+/** What the person said in releasing the take now owed, for its writer. */
+export function releaserSays(paid, talkFiles) {
+  const words = owed(paid, talkFiles) && paid.grants.at(-1)?.words;
+  return words ? [`The person who released one more picture says: ${
+    words}`] : [];
+}
+
 /** A prompt the gate refused twice: the piece is not written again. */
 export function refuseGate(paid, drawn, why) {
   paid.gate = { drawn, why };

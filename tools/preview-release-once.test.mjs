@@ -24,7 +24,7 @@ const { marketingTalkJudged } = await import(
  * first one bought and had judged. */
 async function preview(name, gate) {
   const f = await filed(name);
-  const n = { images: [], judged: [] };
+  const n = { images: [], judged: [], asked: [] };
   let writer = 0;
   let subject;
   const floorGate = async (a) => {
@@ -37,6 +37,7 @@ async function preview(name, gate) {
     model: 'claude-sonnet-5-5', 'screens-dir': f.shots }, {
     ask: async (q) => {
       if (q.review) return standInReading(q);
+      n.asked.push(q.task);
       const hex = /Palette hex values to name: (.*)/.exec(q.task)?.[1];
       subject = hex;
       return { text: hex ? `A 16:9 desktop shot ${writer += 1}, header and `
@@ -104,6 +105,21 @@ test('a release gives one more paid picture and no other', async () => {
   await p.make();
   assert.deepEqual([p.n.images.length, first()], after);
   assert.equal(p.rows().length, 1, JSON.stringify(p.rows()));
+});
+
+test('the releaser\'s words on a spent row reach the writer', async () => {
+  const p = await preview('once-words', (_, v) => ({ ...v,
+    outcome: 'back' }));
+  await p.make();
+  const [row] = p.rows();
+  assert.ok(row.makes, JSON.stringify(p.rows()));
+  const asked = p.n.asked.length;
+  await releaseRow(p.f.w.file, p.job, { matter: row.matter,
+    words: 'Show the cup from above.', by: 'account-manager' },
+  judgeSeats({ job: p.job, ask: async () => '' }));
+  await p.make();
+  assert.ok(p.n.asked.slice(asked).some((t) => t
+    .includes('Show the cup from above.')), 'the writer is told');
 });
 
 test('a floor talk whose row was never filed gets it on the next run',

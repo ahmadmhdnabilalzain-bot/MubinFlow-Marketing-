@@ -14,6 +14,7 @@ import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
 import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
+import { grant } from './lib/paid-pictures.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
 import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
@@ -475,6 +476,18 @@ test('a picture call that throws once: the next run goes on', async () => {
 });
 
 // what the card run before this one left of a call that threw
+test('the releaser\'s words reach the writer of the released take',
+  async () => {
+    const r = await run([good.slice(1), good.slice(1), good]);
+    const before = r.asked.length;
+    grant(path.join(r.out, `pictures-${card.id}.json`),
+      'Set the lettering larger.', 'account-manager');
+    await r.again();
+    assert.ok(r.asked.length > before, 'the released take is written');
+    assert.ok(r.asked.slice(before).some((q) => q.task
+      .includes('Set the lettering larger.')));
+  });
+
 test('an empty take left in the ledger holds nothing up', async () => {
   const r = await run([good], { before: (out) => fs.writeFileSync(path.join(
     out, `pictures-${card.id}.json`), JSON.stringify({ pictures: [

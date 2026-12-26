@@ -10,7 +10,7 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { handIn } from './card-preview-talk.mjs';
 import { bought, fitting, gated, mayBuy, noGateRow, pendingOf, refile,
-  refuseGate, refusedWork } from './paid-pictures.mjs';
+  refuseGate, refusedWork, releaserSays } from './paid-pictures.mjs';
 
 /** The reading of one picture: an answer that cannot be read is kept in
  * unread.txt and asked once more of the same picture. */
@@ -91,7 +91,9 @@ async function fresh(card, k, d, paid, fix, forced) {
   if (no || !mayBuy(paid, k.drawn, [k.talks])) return null;
   const last = (paid.verdict || forced)
     && fitting(paid, k.drawn).filter((p) => p.file).at(-1);
-  const w = await written(card, k, d, fix, last && refusedWork(paid, last));
+  const w = await written(card, k, d,
+    [...fix, ...releaserSays(paid, [k.talks])],
+    last && refusedWork(paid, last));
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
   if (faults.length) {
     k.writer.drop();
