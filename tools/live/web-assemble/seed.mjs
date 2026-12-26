@@ -7,7 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { conceptFingerprint } from '../../lib/step-loop.mjs';
+import { conceptFingerprint } from '../../lib/concept-fingerprint.mjs';
 import { createRequire } from 'node:module';
 
 export const STAND_IN = { client: 'stand-in-marsa', name: 'Marsa Roasters',
