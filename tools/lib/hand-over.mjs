@@ -2,6 +2,7 @@
 // used it (its own work needs it) confirms the exact version, or asks
 // the maker back. One call a reader for all its waiting documents.
 // An order with a signed document not confirmed is not delivered.
+import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -192,7 +193,8 @@ function talkOf(c, talks, h, first, hold) {
     rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
       RULE_ASK}`),
     // one road a talk: a website document is made again by make
-    act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
+    act: PRODUCER[h.artifact] ? async () => later('made again by make')
+      : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       write: (task) => seatCall(c, h.maker, task),
       check: (task) => seatCall(c, h.reader, task) }),

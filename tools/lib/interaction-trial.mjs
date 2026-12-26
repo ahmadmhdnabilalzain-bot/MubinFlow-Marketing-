@@ -2,6 +2,7 @@
 // frame by frame, and judged by the creative director against the plan
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
+import { acted, later, sameWork } from './talk-outcome.mjs';
 import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
@@ -124,15 +125,17 @@ const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
   if (!fs.existsSync(mark)) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(mark, now);
-    return LATER;
+    return later('the new page is not built yet');
   }
-  if (fs.readFileSync(mark, 'utf8') === now) return LATER;
+  if (fs.readFileSync(mark, 'utf8') === now) {
+    return later('the new page is not built yet');
+  }
   if (await askerCheck(t, judge)) {
-    return { event: 'A new page was built on the ruling.' };
+    return acted({ event: 'A new page was built on the ruling.' });
   }
   // the refused page is marked: it is never read a second time
   fs.writeFileSync(mark, now);
-  return { nothing: true };
+  return sameWork('');
 // each page the director reads is a paid make: two, then held
 }, { counted: true });
 

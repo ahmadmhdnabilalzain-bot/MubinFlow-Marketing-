@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { sameWork } from './talk-outcome.mjs';
+import { later, sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
@@ -240,7 +240,7 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
-  const LATER_ACT = async () => LATER;
+  const LATER_ACT = async () => later('not acted on here');
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;

@@ -4,6 +4,7 @@
 // them: code writes no sentence of its own. A source called wrong goes
 // to its maker and back; a fact the client gave, a fault in its own
 // document and silence hold the work for the Account Manager.
+import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -181,7 +182,7 @@ async function talked(ctx, agent, source, doubt) {
         `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
         + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
     // a ruling waits for the source's writer (site-ruled.mjs)
-    act: async () => LATER,
+    act: async () => later('the next version is waited for'),
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
   const [why] = against([talk], source.at);

@@ -2,6 +2,7 @@
 // dropped cards, and their writer agrees or objects in its own words. The
 // dropper confirms an agreement, or takes the drop back, or holds it; held
 // for three rounds, the manager above both rules whether the drop stands.
+import { acted } from './talk-outcome.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
@@ -84,7 +85,7 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
     },
     rule: seats.rule, have: seats.have,
     // the drop does not stand: the writer is told, and the cards come back
-    act: checked(Object.assign(async (order) => ({ event: TAKEN_BACK,
+    act: checked(Object.assign(async (order) => acted({ event: TAKEN_BACK,
       words: (await say(writer.role, own, answerAsk('The manager ruled that '
         + `the drop does not stand: ${order}`, drops),
       (t) => agreeOf(t) !== null)).text }), { counted: true, free: true }),
