@@ -175,6 +175,20 @@ test('released, a ruling against goes to the builder', async () => {
   assert.deepEqual([w.asked, w.builds], [[], builds + 1]);
 });
 
+test('the words of a release reach the builder whole, on a confirmed '
+  + 'ruling too', async () => {
+  const w = world(false);
+  w.yes = true;
+  await run(w);
+  assert.ok(read(w.file).talks.every((t) => t.state === 'confirmed'));
+  await release(w);
+  w.verdict = 'match';
+  const got = await run(w);
+  assert.equal(got.ok, true, got.message);
+  assert.match(w.told, /My decision\./);
+  assert.match(w.told, /account-manager, releasing the hold: Ask again\./);
+});
+
 test('released and still differing: two builds, then one row', async () => {
   const w = await against();
   const builds = w.builds;

@@ -13,13 +13,25 @@ import { keepJson, readKept } from './talks.mjs';
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
 
+/** A ruling against, not yet met: what its release says is for the maker,
+ * confirmed or not. */
+const againstOwed = (t) => t.ruler !== undefined && t.stands === false
+  && !t.acted;
+
+/** A release's words on a ruling against that is not held: filed for the
+ * maker, whose next try they go with; its tries are counted anew. */
+const noteRelease = (t, text, by) => ({ ...t, turns: [...t.turns,
+  { by, kind: 'event', text, at: new Date().toISOString(),
+    released: true }] });
+
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
   if (isTalk(value)) {
-    if (!held(value) || !how.wanted(value.id)) return value;
+    const said = held(value) || (how.named && againstOwed(value));
+    if (!said || !how.wanted(value.id)) return value;
     done.push(value.id);
-    return reopen(value, how.words, how.by);
+    return (held(value) ? reopen : noteRelease)(value, how.words, how.by);
   }
   for (const [k, v] of Object.entries(value)) {
     value[k] = released(v, how, done);
@@ -36,7 +48,7 @@ export function releaseFile(file, words, by, matter, done = []) {
   if (!file.endsWith('.json') || !fs.existsSync(file)
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
-  const how = { words, by, wanted: onMatter(matter) };
+  const how = { words, by, wanted: onMatter(matter), named: !!matter };
   const value = released(readKept(file, null), how, done);
   if (done.length > before) keepJson(file, value);
   return done;

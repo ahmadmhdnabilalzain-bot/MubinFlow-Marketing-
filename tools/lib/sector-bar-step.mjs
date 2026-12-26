@@ -8,6 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
+import { released, rowFiled } from './build-release.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildRuled, buildTalks, owedRuling, ranked, withRuling }
   from './build-talk.mjs';
@@ -130,8 +131,12 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 
-const repairsLeft = (ctx) => tries(readOrder(ctx.file), 'repair')
-  < BAR_REPAIRS;
+/** A release gives the repairs anew: only those since the last count. */
+const repairsLeft = (ctx) => {
+  const all = list(readOrder(ctx.file).barTries);
+  const since = all.slice(all.findLastIndex((t) => t.kind === 'release') + 1);
+  return since.filter((t) => t.kind === 'repair').length < BAR_REPAIRS;
+};
 /** The open talks are ruled; a repair still to be paid for is said so. */
 const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
   ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
@@ -146,6 +151,7 @@ async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
   const why = entry.why ?? 'the site is below the middle of its '
     + `references or fails a point (${reasons(entry)})`;
+  if (released(ctx, BAR)) note(ctx.file, 'release');
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
     await ruled(ctx, 'no repair is left for the builder');
     pageHeld(ctx.file, ctx.jobNumber);
@@ -215,6 +221,14 @@ async function contacted(ctx) {
 
 /** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
+  try {
+    return await stepped(ctx);
+  } finally {
+    rowFiled(ctx, BAR);
+  }
+}
+
+async function stepped(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
   // checked first: a flat build is never worth a comparison

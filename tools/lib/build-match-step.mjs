@@ -12,7 +12,7 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
-import { reopened, rowFiled } from './build-release.mjs';
+import { released, rowFiled } from './build-release.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   withRuling } from './build-talk.mjs';
@@ -215,11 +215,22 @@ async function oneRepair(ctx, entry) {
 const made = (again) => ({ rebuilt: true,
   ...(again.doc ? { doc: again.doc } : {}) });
 
+/** True where a release sends the build back: the order is told no longer,
+ * and the repairs are counted anew from here. */
+function reopened(ctx, told) {
+  if (!released(ctx, 'build-match')) return false;
+  const { buildMatchTold: _was, ...order } = readOrder(ctx.file);
+  writeOrder(ctx.file, { ...order, buildMatchTries: [
+    ...list(order.buildMatchTries),
+    { kind: 'release', record: told.record, at: uae(Date.now()) }] });
+  return true;
+}
+
 /** An order told it is held: the confirmation a release opened is still
  * asked, and a ruling that the build stands then lets it on. null: the
  * release sends the build back to the builder. */
 async function heldStill(ctx, told) {
-  const again = reopened(ctx, told, uae(Date.now()));
+  const again = reopened(ctx, told);
   try { await buildAsked(ctx, 'build-match'); } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
     return still(e.message);
@@ -238,7 +249,7 @@ export async function buildMatchStep(ctx) {
   try {
     return await stepped(ctx);
   } finally {
-    rowFiled(ctx);
+    rowFiled(ctx, 'build-match');
   }
 }
 

@@ -183,7 +183,11 @@ export function owedRuling(order, kind) {
   const t = (order.talks ?? []).findLast((x) => x.channel === CHANNEL
     && x.to === MAKER && x.id.startsWith(`${kind}/`) && x.stands === false
     && !x.acted);
-  return t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+  const at = t ? t.turns.findLastIndex((x) => x.kind === 'ruling') : -1;
+  if (at < 0) return undefined;
+  const said = t.turns.slice(at + 1).filter((x) => x.released)
+    .map((x) => ` ${x.by}, releasing the hold: ${x.text}`);
+  return t.turns[at].text + said.join('');
 }
 
 /** What the builder is told: the fault, and the ruling where one is owed. */
