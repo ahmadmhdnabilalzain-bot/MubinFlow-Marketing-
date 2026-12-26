@@ -4,7 +4,8 @@
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
-import { LATER, settle } from './talks.mjs';
+import { LATER, settle, unsettled } from './talks.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -16,9 +17,14 @@ export function makerOf(artifact) {
   return producers.get(artifact);
 }
 
-/** The unconfirmed talks of `artifact`; its id is in each talk's id. */
+/** The unfinished talks of `artifact` (its id is in each talk's id):
+ * not confirmed, or ruled against and not yet acted on. */
 export const heldTalks = (talks, artifact) => (talks ?? []).filter((t) =>
-  t.state !== 'confirmed' && t.id.split(':')[1] === artifact);
+  unsettled(t) && t.id.split(':')[1] === artifact);
+
+/** Those a ruling waits on: the maker has confirmed it, not acted. */
+export const waiting = (run) => heldTalks(run.talks, run.artifact)
+  .filter((t) => t.state === 'confirmed');
 
 /** A seat's reasons as one line; '' where it gave none. */
 export const said = (reasons) => (reasons ?? []).join('; ').trim();
@@ -52,7 +58,7 @@ const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
  * handed up is the seat above's to answer and is not reused. */
 export const openOf = (run, channel, seat) => heldTalks(run.talks,
   run.artifact).find((t) => t.channel === channel && t.asker === seat
-  && !t.id.includes(':up:'));
+  && t.state !== 'confirmed' && !t.id.includes(':up:'));
 
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
@@ -125,6 +131,28 @@ export async function answerOpen(run, t) {
   await answered(run, t, await answerTo(run, t, t.turns.at(-1).text));
 }
 
+/** A ruling's words go to the rework. It is acted only where the work
+ * is new and the maker then says so: `confirmed`, asked three times. */
+export function actOn(run, t) {
+  let done = false;
+  const act = onNewWork(run.work, async (order) => {
+    await run.rework(run.artifact, [order], t.asker);
+    const got = await spoken(async () => {
+      const r = await run.ask({ kind: 'answer', ruling: true, seat: t.to,
+        asker: t.asker, artifact: run.artifact, question: order });
+      const words = String(r?.words ?? '').trim();
+      return typeof r?.confirmed === 'boolean' && words
+        && { confirmed: r.confirmed, words };
+    });
+    done = got?.confirmed === true;
+    return got?.words ?? '';
+  });
+  return step(run, t, { act: Object.assign(async (order, now) => {
+    const got = await act(order, now);
+    return done ? got : { nothing: true, why: got?.why };
+  }, { counted: true }) });
+}
+
 /** A doubt or a split view handed up: the opener asks the seat above. */
 export async function handUp(run, seat, up, why) {
   if (up === seat) return;
@@ -138,11 +166,17 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
+  const LATER_ACT = async () => LATER;
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;
     let first = true;
+    if (t.state === 'confirmed') {
+      await actOn(run, t);
+      continue;
+    }
     await step(run, t, { again: (open) => answerTo(run, t, open),
+      act: LATER_ACT,
       read: async () => {
         const read = () => readingOf(run, run.open(t.id));
         if (!first) return read();
@@ -150,5 +184,9 @@ export async function finishTalks(run) {
         if (!seen.has(key)) seen.set(key, await read());
         return seen.get(key);
       } });
+    // a ruling made just now is acted on before the run ends
+    const ruled = run.open(t.id);
+    if (ruled.state === 'confirmed' && ruled.stands === false
+      && !ruled.acted) await actOn(run, ruled);
   }
 }

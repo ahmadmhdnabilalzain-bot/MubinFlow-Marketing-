@@ -111,9 +111,15 @@ test('a picture that passed is not bought again after a hold', async () => {
   };
   const lead = await make({ doors: { judge: stop('prop', 3) } });
   assert.match(lead.r.error, /prop/);
-  const again = await make({ dir: lead.dir });
+  // its two takes are used (4k): a rerun buys nothing
+  const rerun = await make({ dir: lead.dir });
+  assert.match(rerun.r.error, /prop.*refused: flat/);
+  assert.equal(rerun.of('picture').length, 0);
+  // a person releases one: only the refused angle is asked for again
+  const again = await make({ dir: lead.dir, doors: { talk: {
+    gate: () => ({ releases: 1 }), heard: async () => undefined,
+    told: () => null } } });
   assert.equal(again.r.error, undefined);
-  // only the one angle that was refused is asked for again
   assert.equal(again.of('picture').length, 1);
 });
 
