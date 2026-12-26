@@ -7,6 +7,9 @@ import { marketingHeldAlarm } from "./talks-held";
 
 const subjectOf = (job: string) => `no-step ${job}`;
 
+/** How long an order with a machine of its own may take to begin. */
+const MACHINE_GRACE_MS = 3_600_000;
+
 /** The job numbers that a task or a document names. */
 async function started(store: MarketingStore, client: string) {
   const [t, d] = await Promise.all([store.list(client, "task"),
@@ -40,6 +43,10 @@ export async function marketingOrdersUnstarted(store: MarketingStore,
     if (!earlier || job.order === undefined) continue;
     const order = await store.get(client, "signup-order", job.order);
     if (!order.ok || order.record.state !== "paid") continue;
+    // every service sold at sign-up has its own machine: not cried early
+    const { service, paidAt } = order.record;
+    if (service !== undefined && paidAt !== undefined
+      && Date.parse(now) - Date.parse(paidAt) < MACHINE_GRACE_MS) continue;
     const said = `order ${job.number} of this client: no step starts by `
       + "itself";
     if (!await marketingHeldAlarm(store, client, subjectOf(job.number),

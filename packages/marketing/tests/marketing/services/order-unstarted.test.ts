@@ -9,7 +9,7 @@ import { CLIENT, PERIOD, RIG, m2aRig, storeDoc } from "./m2a-kit";
 const AT = "2026-12-06T09:00:00.000Z";
 const J2 = "C-0001-J002";
 
-async function world(paid: boolean) {
+async function world(paid: boolean, more: object = {}) {
   RIG.job = "C-0001-J001";
   const r = await m2aRig();
   await storeDoc(r, "research-dossier", 1, "signed-off",
@@ -26,7 +26,7 @@ async function world(paid: boolean) {
       days: 31 },
     tier: "standard", lines: [line], netFils: 100, grossFils: 100,
     state: paid ? "paid" : "awaiting-payment", notices: [],
-    createdAt: AT } as never);
+    createdAt: AT, ...more } as never);
   if (!made.ok || !order.ok) {
     throw new Error(`${made.ok || made.message} ${
       order.ok || order.message}`);
@@ -61,4 +61,14 @@ describe("a paid order with no step", () => {
     await marketingOrdersUnstarted(r.ports.store, CLIENT, AT);
     expect(await rows(r)).toEqual([]);
   });
+  it.each(["organic-social", "search-optimisation", "logo-identity"])(
+    "gives a %s order's own machine an hour before it cries", async (of) => {
+      const r = await world(true, { service: of,
+        paidAt: "2026-12-06T08:30:00.000Z" });
+      await marketingOrdersUnstarted(r.ports.store, CLIENT, AT);
+      expect(await rows(r)).toEqual([]);
+      await marketingOrdersUnstarted(r.ports.store, CLIENT,
+        "2026-12-06T09:30:00.000Z");
+      expect(await rows(r)).toHaveLength(1);
+    });
 });
