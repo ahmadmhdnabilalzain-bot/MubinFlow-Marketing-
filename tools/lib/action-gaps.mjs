@@ -106,13 +106,21 @@ async function research(gap, o) {
 
 async function answers(near, task, gap, o) {
   if (!near.length) return false;
-  const said = await o.ask({ channel: 'guide-research',
+  const q = { channel: 'guide-research',
     model: CHEAP, system: "Answer YES or NO.",
     task: `## The task\n${task.slice(0, 2000)}\n\n## The guides\n${near.map(
       (g) => g.body.slice(0, 6000)).join("\n\n")}\n\nTHE TASK NOW: do these `
     + `guides say how to do this work: ${gap.is}? Reply with one word only, `
-    + "YES or NO." });
-  return /\bYES\b/.test(said);
+    + "YES or NO." };
+  const file = path.join(o.dir, "judged",
+    `${createHash("sha256").update(q.task).digest("hex")}.json`);
+  const had = textAt(file);
+  if (had) return JSON.parse(had).yes;
+  const said = await o.ask(q);
+  const yes = /\bYES\b/.test(said);
+  // an answer with neither word is unread: asked again another time
+  if (yes || /\bNO\b/.test(said)) save(file, { yes });
+  return yes;
 }
 
 /** Appends a gap once; only words of our own go into it. */
