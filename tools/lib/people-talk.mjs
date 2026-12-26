@@ -18,6 +18,7 @@ import { verdictOf } from './talk-seat.mjs';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -71,6 +72,8 @@ export function storeOf(dir) {
  * `replaced({ key, by })` where another take serves in its place. */
 export function peopleTalks({ job, dir, ask }) {
   const store = storeOf(dir);
+  // the talks name their job, for the row a held one files
+  atHome(store.talks, { file: path.join(dir, 'people', 'talks.json'), job });
   const door = ({ agent: _a, ...q }) => meteredAsk(job, ask)({
     step: 'talk', files: [], ...q });
   const seats = doorSeats(door, RULING);

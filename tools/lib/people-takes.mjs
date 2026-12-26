@@ -3,6 +3,7 @@
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
 import { heldRow } from './held-row.mjs';
+import { openRows } from './held-rows.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,7 +20,8 @@ const rowsIn = (file) => (fs.existsSync(file)
 /** The releases a person wrote for one talk: rows { talk, by, on, take? },
  * `take` being 'change' (the default), 'fresh' or 'faceless'. */
 export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
-  'releases.json')).filter((r) => r.talk === talk && r.by?.trim()
+  'releases.json')).filter((r) => (r.talk === talk
+  || r.talk?.startsWith(`${talk}#`)) && r.by?.trim()
   && r.on?.trim());
 
 /** The row already filed on `matter`, or undefined. */
@@ -38,9 +40,19 @@ export function refuseRuled(dir, talk, version, words) {
 `);
 }
 
-/** Files that a work is held, once a talk; `matter` is the talk's id. */
+/** The row the talk door filed on this work's talk (`matter`, or a later
+ * talk `matter#n`). */
+const doorRow = (dir, matter, order) => openRows(
+  path.join(dir, 'order.json'), order).find((r) => (r.matter === matter
+  || r.matter.startsWith(`${matter}#`))
+  && r.why.startsWith(`Talk ${r.matter} is held: `));
+
+/** The row a held work ends on. A held talk has the door's row and no
+ * second one; a hold for another reason files its own, once a matter. */
 export function tellHeld(dir, matter, why, order,
   seat = 'quality-reviewer') {
+  const door = doorRow(dir, matter, order);
+  if (door) return door;
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);

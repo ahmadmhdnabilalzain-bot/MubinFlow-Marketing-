@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 
@@ -28,10 +29,7 @@ async function ruledWork() {
   for (let i = 0; i < 3; i += 1) await hear(no);
   assert.equal(talk.gate('w').order, ORDER);
   const first = () => storeOf(dir).talks[0];
-  const held = () => {
-    const file = path.join(dir, 'people', 'held.json');
-    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : [];
-  };
+  const held = () => openRows(path.join(dir, 'order.json'));
   return { dir, talk, hear, first, held };
 }
 

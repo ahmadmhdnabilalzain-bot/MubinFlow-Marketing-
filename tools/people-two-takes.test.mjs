@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
 const { shootJudged, takeFiles } = await import('./lib/people-shoot.mjs');
@@ -17,6 +18,7 @@ const ORDER = 'Turn the face to the window.';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'two-'));
 const read = (dir, f) => JSON.parse(fs.readFileSync(
   path.join(dir, 'people', f), 'utf8'));
+const heldRows = (dir) => openRows(path.join(dir, 'order.json'));
 const talks = (dir) => peopleTalks({ job: 'J1', dir, ask: async (q) => ({
   text: q.task.includes('"stands"') ? ruled(ORDER, false)
     : had('I have it.') }) });
@@ -24,7 +26,7 @@ const talks = (dir) => peopleTalks({ job: 'J1', dir, ask: async (q) => ({
 function release(dir, take) {
   const file = path.join(dir, 'people', 'releases.json');
   const rows = fs.existsSync(file) ? read(dir, 'releases.json') : [];
-  rows.push({ talk: read(dir, 'held.json').at(-1).matter, by: 'A. Person',
+  rows.push({ talk: heldRows(dir).at(-1).matter, by: 'A. Person',
     on: '2026-12-25', ...(take && { take }) });
   fs.writeFileSync(file, JSON.stringify(rows));
 }
@@ -55,7 +57,7 @@ test('4k: a face shot buys two takes over five restarts and tells the '
   const w = shooting();
   for (let n = 0; n < 5; n += 1) await assert.rejects(w.go(), /releases/);
   assert.deepEqual(how(w), ['first', 'change']);
-  const rows = read(w.dir, 'held.json');
+  const rows = heldRows(w.dir);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].to, 'account-manager');
   assert.match(rows[0].why, /tell 2/);
@@ -112,7 +114,7 @@ test('4k: a film shot buys two takes over five restarts; one release buys '
   for (let n = 0; n < 5; n += 1) await w.go();
   assert.equal(w.bought.length, 2);
   assert.equal(w.asked.length, 0);
-  assert.equal(read(w.dir, 'held.json').length, 1);
+  assert.equal(heldRows(w.dir).length, 1);
   release(w.dir);
   for (let n = 0; n < 4; n += 1) await w.go();
   assert.equal(w.bought.length, 3);

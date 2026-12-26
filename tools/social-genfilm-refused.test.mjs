@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 
 const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
 const { peopleTalks } = await import('./lib/people-talk.mjs');
@@ -117,7 +118,7 @@ function release(dir) {
   const file = path.join(dir, 'people', 'releases.json');
   fs.writeFileSync(file, JSON.stringify([
     ...(fs.existsSync(file) ? read('releases.json') : []),
-    { talk: read('held.json').at(-1).matter, by: 'A. Person',
+    { talk: openRows(path.join(dir, 'order.json')).at(-1).matter, by: 'A. Person',
       on: '2026-12-25' }]));
 }
 /** s3 has no other shot in its beat: two takes, then held. */

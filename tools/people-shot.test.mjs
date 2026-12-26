@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { openRows } from './lib/held-rows.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { falDoor, facelessTask, pictureModel, needOf } from
@@ -134,8 +135,7 @@ test('4k: a released faceless picture is written and judged as such',
   const ask = () => d.edit({ prompt: 'He weighs dates', ratio: '4:5',
     character: HIM });
   await assert.rejects(ask(), /releases\.json/);
-  const [held] = JSON.parse(fs.readFileSync(
-    path.join(dir, 'people', 'held.json'), 'utf8'));
+  const [held] = openRows(path.join(dir, 'order.json'));
   fs.writeFileSync(path.join(dir, 'people', 'releases.json'), JSON.stringify(
     [{ talk: held.matter, by: 'A. Person', on: '2026-12-25',
       take: 'faceless' }]));
