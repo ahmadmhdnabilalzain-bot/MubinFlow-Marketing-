@@ -156,6 +156,7 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
   if (at.status === "passed" || (!open && await passes(ctx, at, steps))) {
     keep("passed");
+    shelf.passed(madeTalkId(ctx.job));
     return at.made;
   }
   // a make no one has read yet stays filed so
@@ -178,5 +179,6 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     held(ctx, shelf, why.message);
     throw Object.assign(why, { made: at.made, record: ctx.record });
   }
+  shelf.passed(madeTalkId(ctx.job));
   return at.made;
 }

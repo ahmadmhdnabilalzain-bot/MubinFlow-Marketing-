@@ -65,7 +65,7 @@ async function gate(stands) {
   };
   const check = async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} جديد` })) });
-  const run = writerGate(check, () => ({ say, dir: tmp() }));
+  const run = writerGate(check, () => ({ say, dir: tmp(), piece: 'p' }));
   await run([{ id: 'a', en: 'A line', ar: 'سطر' }]);
   return orders;
 }

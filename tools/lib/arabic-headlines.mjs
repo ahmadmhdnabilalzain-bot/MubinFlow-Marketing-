@@ -91,7 +91,7 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
   const writer = seatsOf({}).find((s) => s.lens === concept.lens)?.role
     ?? 'creative-director';
   const r = await writerGate(gate, () => ({ writer, order: file,
-    job: ctx.jobNumber,
+    job: ctx.jobNumber, piece: 'headlines', whole: true,
     dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(lines,
     concept, ctx);
   const kept = r.approved !== true ? undefined : rewritten(lines, r.lines);
