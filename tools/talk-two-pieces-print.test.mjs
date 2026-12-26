@@ -154,8 +154,8 @@ test('media-review: a bare pass on the returned bytes is refused', async () => {
   const bare = await run('Looks fine.\nVerdict: pass');
   assert.notEqual(bare.talk.state, 'confirmed', 'unchanged work passed');
   assert.equal(rows().length, 1);
-  const said = await run('Withdrawn: the sign is whole at full size; I '
-    + 'read the thumbnail.\nVerdict: pass');
+  const said = await run('Withdrawn: yes\nBecause: the sign is whole at '
+    + 'full size; I read the thumbnail.\nVerdict: pass');
   assert.equal(said.talk.state, 'confirmed');
   assert.deepEqual(rows(), []);
 });
@@ -183,29 +183,69 @@ test('open-talk: page A left open stays open when page B runs later',
     assert.equal(a.replacedBy, undefined);
   });
 
-test('media-review: an empty withdrawal is no withdrawal', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'empty-w-'));
-  const order = path.join(dir, 'order.json');
-  fs.writeFileSync(order, '{"jobNumber":"J1"}');
-  const file = path.join(dir, 'a.png');
-  fs.writeFileSync(file, 'take 1');
-  const run = (text) => mediaTalk({ a: { role: 'creative-director',
-    maker: 'film-editor', job: 'J1', order, step: 'pictures',
-    piece: 'item-1', media: [file], out: path.join(dir, 'review.md') },
-  text, returned: returnedBy(text),
-  say: async (who, c) => makerWords(c.task) });
-  await run('The sign is cut off.\nVerdict: returned');
-  for (const none of ['Withdrawn:', 'Withdrawn: —', 'Withdrawn: ok',
-    'Withdrawn: not needed', 'Withdrawn: اللافتة كاملة',
-    'Withdrawn: <why it no longer stands>',
-    'Withdrawn: why it no longer stands.',
-    'Withdrawn:\nthe sign is whole']) {
-    const got = await run(`${none}\nVerdict: pass`);
-    assert.notEqual(got.talk.state, 'confirmed', none);
+const NOT_WITHDRAWN = ['Withdrawn:', 'Withdrawn: yes',
+  'Withdrawn: the sign is whole at full size.',
+  'Withdrawn: no, it still stands', 'Withdrawn: not at all',
+  'Because: the sign is whole at full size.',
+  ...['<what changed in your view>', 'nothing', 'none', 'n/a', 'لا شيء',
+    'لا يوجد', 'the sign is cut off', 'Too dark to read it.']
+    .map((why) => `Withdrawn: yes\nBecause: ${why}`),
+  'Withdrawn: no\nBecause: the sign is whole at full size.'];
+
+test('media-review: only a declared withdrawal passes returned bytes',
+  async () => {
+    const w = reviews();
+    await w.run('dark', 'Too dark to read it. The sign is cut off.\n'
+      + 'Verdict: returned');
+    for (const none of NOT_WITHDRAWN) {
+      const got = await w.run('dark', `${none}\nVerdict: pass`);
+      assert.notEqual(reviewTalkFault(got.line), '', none);
+    }
+    const ar = await w.run('dark', 'Withdrawn: yes\nBecause: اللافتة '
+      + 'ظاهرة كاملة\nVerdict: pass');
+    assert.equal(reviewTalkFault(ar.line), '');
+  });
+
+test('media-review: two names are two pieces', async () => {
+  const names = [];
+  for (const piece of ['post 1', 'post_1']) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'names-'));
+    const file = path.join(dir, 'a.png');
+    fs.writeFileSync(file, 'take 1');
+    const got = await mediaTalk({ a: { role: 'creative-director',
+      maker: 'film-editor', job: 'J1', step: 'pictures', piece,
+      media: [file], out: path.join(dir, 'review.md') },
+    text: 'Dark.\nVerdict: returned', returned: true,
+    say: async (who, c) => makerWords(c.task) });
+    names.push(got.talk.id.split('@')[0]);
   }
-  const ar = await run('Withdrawn: اللافتة كاملة الآن\nVerdict: pass');
-  assert.equal(ar.talk.state, 'confirmed');
+  assert.notEqual(names[0], names[1]);
 });
+
+// the run dies at each file write in turn, then runs again
+test('media-review: no row outlives its talk, wherever the run dies',
+  async () => {
+    const pass = 'Reads well.\nVerdict: pass';
+    for (let n = 1, died = true; died; n += 1) {
+      const w = reviews();
+      await w.run('dark', 'Too dark to read it.\nVerdict: returned');
+      const real = fs.writeFileSync;
+      let writes = 0;
+      fs.writeFileSync = (file, ...rest) => {
+        if (!String(file).includes('.lock') && ++writes >= n) {
+          throw new Error('killed');
+        }
+        return real(file, ...rest);
+      };
+      try {
+        await w.run('light', pass);
+      } catch { /* the kill */ } finally { fs.writeFileSync = real; }
+      died = writes >= n;
+      const got = await w.run('light', pass);
+      assert.equal(reviewTalkFault(got.line), '', `write ${n}`);
+      assert.deepEqual(w.rows(), [], `write ${n}`);
+    }
+  });
 
 test('open-talk: a remade picture ends the old talk as replaced',
   async () => {
@@ -260,8 +300,8 @@ test('media-review: returned bytes stay returned after another take passes',
     const got = await w.run('dark', 'Fine.\nVerdict: pass');
     assert.notEqual(reviewTalkFault(got.line), '');
     assert.equal(w.rows().length, 1);
-    const said = await w.run('dark', 'Withdrawn: it reads at full size.\n'
-      + 'Verdict: pass');
+    const said = await w.run('dark', 'Withdrawn: yes\nBecause: it reads '
+      + 'at full size.\nVerdict: pass');
     assert.equal(reviewTalkFault(said.line), '');
     assert.deepEqual(w.rows(), []);
   });
