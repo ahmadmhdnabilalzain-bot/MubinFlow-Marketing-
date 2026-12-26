@@ -41,7 +41,7 @@ function hero(order) {
  * page anew and needs none. */
 export function buildUnread(orderFile, job, more = [], built = true) {
   const order = readOrderFile(orderFile);
-  return holdFor(orderFile, job,
-    [...pictures(order), ...hero(order), ...(built ? page(order, orderFile) : []),
-      ...more.map((why) => `${why}: ${BACK}`)], MATTER);
+  const old = built ? page(order, orderFile) : [];
+  return holdFor(orderFile, job, [...pictures(order), ...hero(order), ...old,
+    ...more.map((why) => `${why}: ${BACK}`)], MATTER);
 }
