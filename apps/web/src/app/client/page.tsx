@@ -10,6 +10,7 @@ import { home as homeOf, orderNow, type Home }
 import { FigureLine, figureRow } from
   "../../components/client/figure-line";
 import { isPayStep } from "../../lib/step-action";
+import { Received } from "../../components/signup/received";
 import { StepWords } from "../../components/client/step-words";
 import { moreWaiting } from "../../components/client/owed-cards";
 import { OrdersUnread } from "../../components/client/orders-unread";
@@ -116,6 +117,8 @@ export default async function ClientHome() {
         orderTitle: a("orderTitle"), stages, open: ao("openJob"),
         emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
         emptyAction: tOrders("seePlan") }} />}
+    {rows.map((r) => truth.get(r.id)?.held).map((why, i) => why
+      ? <Received key={i} why={why} /> : null)}
     {unread && waiting === 0 && !docs ? null
       : <HomeStatus waiting={waiting} openQuestions={toAsk} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}

@@ -17,6 +17,7 @@ import { aed, day, range } from "../../../lib/format";
 import { AppHome, ServiceNames }
   from "../../../components/client/app-home-line";
 import { orderServices, truthOf } from "../../../server/data/order-truth";
+import { Received } from "../../../components/signup/received";
 import { StepWords } from "../../../components/client/step-words";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
@@ -113,6 +114,7 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
+          {k?.held ? <Received why={k.held} /> : null}
           {now.code === "answers-due" && k?.answers ? <>
             <p className="app-t-small m-0"><AppHome id="answers-lead"
               lang={lang} vars={{ n: k.answers.count }} /></p>

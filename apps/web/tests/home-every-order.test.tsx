@@ -15,7 +15,8 @@ vi.mock("../src/server/data/order-truth", async () => {
   const k = await import("./home-orders-kit");
   return { orderServices: async () => [],
   answersDue: async () => undefined,
-  truthOf: k.truthOf, payableNow: async (_c: string, o: string) =>
+  truthOf: k.truthOf, heldWhy: async (_c: string, o: string) =>
+    k.state.held[o], payableNow: async (_c: string, o: string) =>
     k.state.payable[o] ?? false };
 });
 vi.mock("../src/server/data/mine-timeline", () => ({
@@ -207,5 +208,19 @@ describe("the pages keep their cards", () => {
       period: { start: "2027-01-01", end: "2027-01-30" } })];
     state.payable = { o1: true };
     expect(await html(await Plan())).toContain('data-testid="plan-pay"');
+  });
+});
+
+describe("an order whose money is held", () => {
+  it("is said so on home, orders and plan", async () => {
+    const why = "We have your payment. Our team is checking it.";
+    state.orders = [row("o1", { state: "awaiting-payment",
+      stage: "received" })];
+    state.held = { o1: why };
+    for (const h of [await home(), await orders(),
+      await html(await Plan())]) {
+      expect(words(h)).toContain(why);
+      expect(words(h)).not.toMatch(/Waiting for payment|unpaid/i);
+    }
   });
 });

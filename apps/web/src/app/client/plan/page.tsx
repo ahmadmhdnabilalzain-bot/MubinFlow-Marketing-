@@ -11,8 +11,9 @@ import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aedFils, day, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { answersDue, orderServices, payableNow }
+import { answersDue, heldWhy, orderServices, payableNow }
   from "../../../server/data/order-truth";
+import { Received } from "../../../components/signup/received";
 import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -40,6 +41,7 @@ export default async function Plan() {
   const answers = order && !owed
     ? await answersDue(seat, seat.client, order.id, order.state)
     : undefined;
+  const held = order && await heldWhy(seat.client, order.id);
   const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
@@ -56,6 +58,7 @@ export default async function Plan() {
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
             : null}
         </div>
+        {held ? <Received why={held} /> : null}
         {answers ? <div data-testid="answers-due">
           <Badge tone="warn">
             <AppHome id="answers-title" lang={lang} /></Badge>
