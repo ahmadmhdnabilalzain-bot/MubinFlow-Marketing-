@@ -26,8 +26,10 @@ function world(findings, { signed }) {
   put(path.join(job, 'docs', 'client-brief.json'), { envelope: {
     status: 'signed-off', signOff: {}, clientApproval: {}, version: 2,
     date: '2026-12-01' }, body: { aim: 'THE BRIEF AIM' } });
+  const intake = path.join(job, 'intake.json');
+  put(intake, {});
   put(path.join(job, 'order.json'), {
-    intake: { kind: 'chat', file: 'intake.json' },
+    intake: { kind: 'chat', file: intake },
     amendments: [{ date: '2026-12-01', by: 'client',
       said: 'THE CLIENT SAID THIS', changes: [] }] });
   const ruled = [];

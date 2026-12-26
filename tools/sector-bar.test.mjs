@@ -133,5 +133,5 @@ test('planted: no comparison, or a weaker one, never reaches approve',
     assert.ok(barDue(BUILT));
     const why = barCompareProblems(BUILT, 1, 'o/order.json').join(' | ');
     assert.match(why, /was not compared/);
-    assert.equal(stateOf(BUILT).step !== 'approve', true);
+    assert.equal(stateOf(BUILT, 'o/order.json').step !== 'approve', true);
   });

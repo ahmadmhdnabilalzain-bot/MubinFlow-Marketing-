@@ -122,3 +122,20 @@ test('two ids that read alike keep two notes', () => {
   assert.match(handInOf(dir, 'floor:v1'), /one/);
   assert.match(handInOf(dir, 'floor/v1'), /two/);
 });
+
+test('an unreadable record of any name keeps the row from a copy', () => {
+  for (const name of ['p1-bar.json', 'verdict-1.json']) {
+    mock.timers.reset();
+    mock.timers.enable({ apis: ['Date'], now: START });
+    const w = job();
+    const own = path.join(w.dir, 'floor', name);
+    put(own, { talk: ruled });
+    mock.timers.setTime(START + 11 * 60_000);
+    sweepHeld(w.file, 'INT-f');
+    fs.writeFileSync(own, '{"ta');
+    put(path.join(w.dir, 'floor', 'old.json'), { talk: acted });
+    sweepHeld(w.file, 'INT-f');
+    assert.ok(openRows(w.file, 'INT-f').some((r) => r.talk === 'floor:v1'),
+      name);
+  }
+});

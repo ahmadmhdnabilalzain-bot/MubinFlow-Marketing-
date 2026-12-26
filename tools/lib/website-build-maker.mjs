@@ -16,6 +16,7 @@ import { conceptText, promptOf, writerModel, CLAIM_WORD }
   from './preview-prompt.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { buildInputs } from './build-assets.mjs';
+import { buildUnread } from './build-needs.mjs';
 import { orderContext } from './order-context.mjs';
 import { BLOCK, TITLE_AIM } from './aims.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
@@ -236,6 +237,11 @@ export function buildMaker(deps = {}) {
     { config: deps.premake });
     if (gate.length) return { ok: false, code: 'render-refused',
       message: `website-build: ${gate.map((r) => r.why).join('; ')}` };
+    // what the page is made with is read before anything is bought
+    const lost = deps.live && ctx.file && fs.existsSync(ctx.file)
+      ? buildUnread(ctx.file, ctx.jobNumber, [], false) : [];
+    if (lost.length) return { ok: false, code: 'not-connected',
+      message: `website-build: ${lost.join('; ')}` };
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
@@ -264,7 +270,9 @@ export function buildMaker(deps = {}) {
       return got.refusal;
     };
     const refused = await refusedPage(deps.live ? ctx.refused : undefined,
-      { shots: deps.refusedShots, finding: ctx.differences ?? '' });
+      { shots: deps.refusedShots ?? (deps.look
+        ? (_url, _out, page) => deps.look(page) : undefined),
+      finding: ctx.differences ?? '' });
     // a signed website-brief and its copy: the whole site, every page
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',
