@@ -150,3 +150,28 @@ describe("a raise where nothing can run", () => {
     expect(await t.open()).toEqual([]);
   });
 });
+
+describe("a raise is measured from the lowest figure since the stop", () => {
+  const cases = (["total", "end", "closed"] as const).flatMap((who) =>
+    [0.2, 0].map((low) => [who, low] as const));
+  it.each(cases)("%s, lowered to %s then raised", async (who, low) => {
+    const t = await live();
+    t.reads();
+    await stop(t, who);
+    const pass = async (d: number) => {
+      await t.tick(24);
+      if (who === "closed") {
+        await adsCloseJobs(t.e, t.ports, C, day(d));
+      }
+    };
+    t.budget(low);
+    await pass(40);
+    expect(await t.open()).toEqual([]);
+    t.budget(0.6);
+    await pass(41);
+    expect(await t.open()).toHaveLength(1);
+    t.budget(low);
+    await pass(42);
+    expect(await t.open()).toEqual([]);
+  });
+});

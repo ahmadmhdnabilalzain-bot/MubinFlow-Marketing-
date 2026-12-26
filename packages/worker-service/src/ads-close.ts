@@ -20,6 +20,8 @@ import type { JobEnv, JobRan } from "./jobs";
 
 export const CLOSED = "ads-closed";
 export type ClosedRecord = { at: string; paused: AdsPlatform[];
+  /** The lowest month's budget seen since the order closed. */
+  lowest?: number;
   /** Platforms read a last time (or given up on after MAX_TRIES). */
   read?: AdsPlatform[]; tries?: number };
 
@@ -56,7 +58,8 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
     if (mine.length) await budgetClosed(e, p, mine, at);
   }
   if (s.plan) {
-    await raisedAfterClose(e, p, client, order, s.plan, done.at, at);
+    await raisedAfterClose(e, p, client, order, s.plan, done, at);
+    await e.records.put(CLOSED, key, done);
   }
   if (todo.length === 0 && unread.length === 0) return null;
   done.paused = [...new Set([...done.paused, ...stopped])];

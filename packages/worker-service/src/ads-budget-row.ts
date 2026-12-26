@@ -163,7 +163,11 @@ async function oneRow(r: AdsRun, was: AdsPlatformPlan,
   const c = await campaignOf(r, x), end = plannedEnd(r, was);
   // a day's grace: the run that stops it comes after this pass
   if (c && (stoppedAt(c) || gulfDate(r.at) > addDays(end, 1))) {
-    if (before !== undefined) (r.s.atStop ??= {})[x] ??= before;
+    // the lowest figure since the stop: any higher one is a raise
+    if (before !== undefined) {
+      (r.s.atStop ??= {})[x] = Math.min(r.s.atStop?.[x] ?? before, before,
+        aed);
+    }
     return stoppedRow(r, c, subject, aed, end);
   }
   const says = budgetSays(r, was, next, rs?.days ?? {}, rs?.part);
@@ -213,14 +217,17 @@ export async function budgetClosed(e: JobEnv, p: AdsPorts,
 /** A budget raised after the order closed starts nothing: one row says a
  * new order is needed; it goes if the raise is undone or a new order runs. */
 export async function raisedAfterClose(e: JobEnv, p: AdsPorts, client: string,
-  order: string, plan: AdsPlan, closedAt: string, at: string) {
+  order: string, plan: AdsPlan, closed: { at: string; lowest?: number },
+  at: string) {
   const form = (await p.order.config(client, order)).form;
   const monthly = form?.adBudget.monthlyAed ?? 0;
   const subject = subjectOf(order, "closed");
-  let raised = monthly > plan.monthlyAed;
+  // the lowest sum since the close: any higher one is a raise
+  closed.lowest = Math.min(closed.lowest ?? plan.monthlyAed, monthly);
+  let raised = monthly > closed.lowest;
   for (const pp of plan.platforms) {
     raised &&= !await runsAnew({ e, p, client, order }, pp.platform,
-      closedAt);
+      closed.at);
   }
   if (!raised) {
     return endRow(e, client, subject, "no raise is left to see to", at);
