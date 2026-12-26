@@ -1,7 +1,8 @@
 // The account manager's release of a build the manager ruled against
 // (org/talk-channels.json, build-compare), and the builds it buys. Only the
 // release tool's own turn on the talk is a release: a row that goes because
-// a late yes closed its talk is none. A ruling is built on in one round:
+// a late yes closed its talk is none. A ruling is built on in one round of
+// its own, past the repairs (two repairs, then the ruled ones):
 // one build once both have confirmed it, and a second only where the ruler,
 // having seen the first, says no in its own words. `kind` is the
 // comparison: build-match or bar-compare.
@@ -141,9 +142,9 @@ export function takeRelease(ctx, kind) {
 export async function nextInRound(ctx, kind, note) {
   const on = owedTalk(readOrder(ctx.file), kind)?.id;
   const was = roundOf(ctx, kind);
-  // another ruling, outside a release, is built on once of its own
-  const round = was && (was.released || was.on === on) ? was
-    : { built: 0, on };
+  // one round until it passes or ends: a ruling on the ruled build itself
+  // opens no new one
+  const round = was ? { ...was, on } : { built: 0, on };
   const ruling = owedRuling(readOrder(ctx.file), kind);
   if (!ruling || round.built > 1 || unchanged(ctx, kind)) return {};
   if (!round.built) {
@@ -161,18 +162,19 @@ export async function nextInRound(ctx, kind, note) {
 
 /** One build of the round by `build(words)`: { again } what it returned,
  * `over` true where nothing more is bought, `wait` why nothing is yet.
- * `left()`: the step's repairs still to be paid for; a round's build is
- * one of them, so only a release buys past them. */
-export async function roundBuild(ctx, kind, note, build, left) {
-  const was = roundOf(ctx, kind) ?? { built: 0 };
+ * `spent()`: a round has ended, so only a release buys another. */
+export async function roundBuild(ctx, kind, note, build, spent) {
+  const on = owedTalk(readOrder(ctx.file), kind)?.id;
+  const was = roundOf(ctx, kind) ?? { built: 0, on };
   takeRelease(ctx, kind);
-  if (!left()) return { over: true };
+  if (spent()) return { over: true };
   const { words, wait } = await nextInRound(ctx, kind, note);
   if (wait) return { wait };
   if (!words) return { over: true };
   const again = await build(words);
-  // not connected: the build may still be made later
-  const later = !again.ok && again.code === 'not-connected';
-  if (later) keepRound(ctx, kind, was);
+  // not connected: the build may still be made later, in a second try
+  const unmade = (was.unmade ?? 0) + 1;
+  const later = !again.ok && again.code === 'not-connected' && unmade < 2;
+  if (later) keepRound(ctx, kind, { ...was, unmade });
   return { again, over: !again.ok && !later };
 }

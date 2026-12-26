@@ -230,9 +230,15 @@ export async function buildAsked(ctx, kind) {
     save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
 }
 
-/** Every talk still open goes to the manager, who rules. `left`: a repair
- * is still to be paid for, so nothing is held yet. */
-export async function buildRuled(ctx, kind, fact, left = false) {
+/** True where both have confirmed the ruling the builder is owed. */
+export const ruledYes = (order, kind) =>
+  owedTalk(order, kind)?.state === 'confirmed';
+
+/** Every talk still open goes to the manager, who rules. `left`: a build
+ * is still to follow. `owed`, read once the ruler has spoken: nothing is
+ * held yet. */
+export async function buildRuled(ctx, kind, fact, left = false,
+  owed = () => left) {
   const order = readOrder(ctx.file);
   const talks = order.talks ?? [];
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
@@ -248,13 +254,18 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     refused(done);
   }
   closedWell(ctx, talks, kind);
-  // no build is left: what was ruled not to stand is held
-  for (const t of left ? [] : [...latest(talks, kind).values()].filter(
+  // no build is owed: what was ruled not to stand is held
+  for (const t of owed() ? [] : [...latest(talks, kind).values()].filter(
     (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {
     held(ctx, t, `${kind} is held: ${t.ruler} ruled the build does not stand `
       + 'and no further build is made');
   }
 }
+
+/** True while the builder's talk on this comparison awaits its ruler. */
+export const unruled = (order, kind) => (order.talks ?? []).some((x) =>
+  x.channel === CHANNEL && x.to === MAKER && x.id.startsWith(`${kind}/`)
+  && x.state !== 'confirmed' && x.stands === undefined);
 
 /** A build-match entry as the talk reads it. */
 export const matched = (m) => m && { record: m.record,

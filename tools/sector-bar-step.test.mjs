@@ -260,7 +260,7 @@ test('a build changed after it passed is compared again', async () => {
   assert.equal(read(w.file).barCompare.length, 2);
 });
 
-/** Five runs of a weak site with a builder that does `plan`, the `at`-th
+/** Eight runs of a weak site with a builder that does `plan`, the `at`-th
  * call dropped once. */
 async function bounced(plan, at) {
   const w = world();
@@ -287,7 +287,7 @@ async function bounced(plan, at) {
     return judged(q);
   };
   mock.timers.enable({ apis: ['Date'], now: Date.now() });
-  for (let n = 0; n < 5; n += 1) {
+  for (let n = 0; n < 8; n += 1) {
     // an ask that failed is made again on the clock's wait
     mock.timers.setTime(Date.now() + 11 * 60_000);
     await barCompareStep({ file: w.file, jobNumber: 'J1', maker, flow,
@@ -305,6 +305,8 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
       const want = await bounced(plan, 0);
       assert.deepEqual(want.threw, [], 'the clean run throws nothing');
       assert.ok(want.calls.names.includes('contact-check'));
+      // a refused repair is ruled on early: the ruled builds follow it
+      assert.equal(want.told.length, plan[0] === 'refuse' ? 3 : 4);
       assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
       const bad = [];
       for (let at = 1; at <= want.calls.n; at += 1) {
@@ -314,7 +316,8 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
         // a repair that died may be charged: it is one of the two
         // each seat that would be held is held, with no more notes; a
         // repair that died may be charged and leave the builder held too
-        const same = got.told.length <= BAR_REPAIRS && (dropped === 'build'
+        // never past 2+1+1: two repairs, the ruled build, one on a no
+        const same = got.told.length <= BAR_REPAIRS + 2 && (dropped === 'build'
           ? want.held.split('+').every((s) => got.held.includes(s))
           : got.held === want.held && got.rows <= want.rows
             && got.told.length === want.told.length);

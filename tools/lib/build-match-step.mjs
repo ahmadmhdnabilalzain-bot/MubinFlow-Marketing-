@@ -13,14 +13,16 @@ import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import {
-  keepRound, roundBuild, roundOpen, rowFiled, shownNow, takeRelease,
+  keepRound, roundBuild, roundOf, roundOpen, rowFiled, shownNow, takeRelease,
   unchanged
 } from './build-release.mjs';
-import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
+import { noteTry, repairsSince, spentSince, triedCount }
+  from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
-  withRuling } from './build-talk.mjs';
+  owedTalk, ruledYes, unruled, withRuling } from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
+import { rowGone } from './held-file.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
@@ -133,14 +135,18 @@ const heard = (ctx) => buildTalks(ctx, 'build-match',
   matched(list(readOrder(ctx.file).buildMatch).at(-1)));
 
 const repairsLeft = (file) => repairsSince(file, KEY, REPAIRS);
-/** True where the builder has a ruling to build on. */
+const spent = (file) => spentSince(file, KEY);
+/** True where the builder has a ruling to build on. Past the repairs only
+ * a confirmed one opens: until the yes the order is told it is held. */
 const onRuling = (ctx) => Boolean(roundOpen(ctx, 'build-match')
-  || (ctx.maker && repairsLeft(ctx.file)
-    && owedRuling(readOrder(ctx.file), 'build-match')));
-/** The open talk is ruled; a repair still to be paid for is said so. */
-const ruled = (ctx, why) => (repairsLeft(ctx.file)
+  || (ctx.maker && !spent(ctx.file) && owedRuling(readOrder(ctx.file),
+    'build-match') && (repairsLeft(ctx.file)
+    || ruledYes(readOrder(ctx.file), 'build-match'))));
+/** The open talk is ruled; a build still to follow is said so. */
+const ruled = (ctx, why) => (!spent(ctx.file)
   ? buildRuled(ctx, 'build-match', `The builder has not repaired it: ${why}. `
-    + 'One more build follows your ruling.', true)
+    + 'One more build follows your ruling.', true, () => repairsLeft(ctx.file)
+      || ruledYes(readOrder(ctx.file), 'build-match'))
   : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
 /** The builder's next repair of `entry`, before any ruling on it. */
 const rebuild = (ctx, entry) => {
@@ -216,7 +222,7 @@ const made = (again) => ({ rebuilt: true,
 async function roundOver(ctx, entry) {
   keepRound(ctx, 'build-match');
   note(ctx.file, 'spent');
-  await ruled(ctx, 'the release has had its builds');
+  await ruled(ctx, 'the ruling has had its builds');
   return { out: passed(ctx.file) ? { ok: true }
     : give(ctx.file, differsStill(entry.note)) };
 }
@@ -233,11 +239,16 @@ async function inRound(ctx, entry) {
     await heard(ctx);
     return { out: { ok: true } };
   }
+  // the ruled build answers the hold: its row goes as the first is bought
+  const talk = owedTalk(readOrder(ctx.file), 'build-match');
+  if (talk && !roundOf(ctx, 'build-match')?.built) {
+    rowGone(ctx.file, talk.id);
+  }
   const { again, over, wait } = await roundBuild(ctx, 'build-match',
     entry.note, (words) => {
       note(ctx.file, 'repair');
       return repair(ctx, withRuling(entry.note, words));
-    }, () => repairsLeft(ctx.file));
+    }, () => spent(ctx.file));
   if (wait) return { out: still(wait) };
   // the same page again: nothing is compared or built on it
   if (again?.ok && unchanged(ctx, 'build-match')) {
@@ -271,7 +282,7 @@ async function heldStill(ctx, told) {
     return still(e.message);
   }
   if (passed(ctx.file)) return { ok: true };
-  if (reopened(ctx)) return null;
+  if (reopened(ctx) || onRuling(ctx)) return null;
   // a confirmed ruling that the build does not stand keeps its row
   await buildRuled(ctx, 'build-match', told.note);
   return passed(ctx.file) ? { ok: true } : still(told.note);
@@ -331,10 +342,13 @@ async function compared(ctx) {
       await ruled(ctx, maker ? 'the repairs are spent' : 'no builder is '
         + 'connected');
       if (passed(file)) return { ok: true, ...built };
-      // with a repair left the step stays open for a builder
+      // the ruled build is owed though the repairs are spent
+      if (onRuling(ctx)) continue;
+      // with a repair or a ruler still to be heard the step stays open
       const why = differsStill(entry.note);
-      return { ...(repairsLeft(file) ? still(why) : give(file, why)),
-        ...built };
+      const open = repairsLeft(file)
+        || (maker && unruled(readOrder(file), 'build-match'));
+      return { ...(open ? still(why) : give(file, why)), ...built };
     }
     const again = await oneRepair(ctx, entry);
     if (again.out) return { ...again.out, ...built };

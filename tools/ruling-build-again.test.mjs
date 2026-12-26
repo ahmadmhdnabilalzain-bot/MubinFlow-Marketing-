@@ -97,11 +97,11 @@ test('no builder yet: once one is connected it gets the ruling', async () => {
   assert.ok(w.asked[0]?.includes(RULING));
 });
 
-test('both repairs spent: held once, and nothing more is built', async () => {
-  const w = world(['new', 'new']);
+test('both repairs spent: one ruled build, then held once', async () => {
+  const w = world(['new', 'new', 'new']);
   await w.step();
   await w.step();
-  assert.equal(w.asked.length, 2);
+  assert.equal(w.asked.length, 3);
   assert.equal(w.rows().length, 1);
 });
 
@@ -130,10 +130,11 @@ for (const [name, plan, first] of [['the same page', ['same', 'new'], true],
       const got = await runs(plan, first, at);
       const { dropped } = got.calls;
       const own = got.threw.filter((x) => !/dropped/.test(x));
-      // a repair that died may be charged: it is one of the two. A first
-      // comparison dropped before any ruling leaves both ordinary repairs
-      const unruled = !first && at === 1 && got.asked.length === 2;
-      const same = got.rows === want.rows && got.asked.length <= 2
+      // a repair that died may be charged: it is one of the two, and the
+      // ruled build follows them. A first comparison dropped before any
+      // ruling leaves both ordinary repairs
+      const unruled = !first && at === 1 && got.asked.length === 3;
+      const same = got.rows === want.rows && got.asked.length <= 3
         && (dropped === 'build' || unruled
           || got.asked.length === want.asked.length
           && got.asked.at(-1).includes(RULING)

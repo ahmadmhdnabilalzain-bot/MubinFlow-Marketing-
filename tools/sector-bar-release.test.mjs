@@ -109,10 +109,11 @@ const flow = { main: async ([, file, rec]) => {
 const rows = (w) => (read(w.file).approvals ?? [])
   .filter((r) => r.kind === 'held' && r.seat === 'web-developer');
 
-/** A site held after its repairs: `w.run(beaten)` is one more step. */
-async function heldSite(mute = false) {
+/** A site held after its repairs and the ruled builds: `w.run(beaten)` is
+ * one more step. */
+async function heldSite(mute = false, word = undefined) {
   const w = world();
-  w.mute = mute;
+  Object.assign(w, { mute, judge: word });
   w.builds = 1;
   const maker = async ({ differences } = {}) => {
     w.told = differences;
@@ -143,9 +144,23 @@ async function heldSite(mute = false) {
   };
   w.run = (beaten) => barCompareStep({ file: w.file, jobNumber: 'J1',
     maker, flow, deps: deps(w, seat(beaten)) });
-  for (let i = 0; i <= BAR_REPAIRS + 1; i += 1) await w.run(0);
+  for (let i = 0; i <= BAR_REPAIRS + 2; i += 1) await w.run(0);
   assert.equal(rows(w).length, 1, 'held with one row');
   return w;
+}
+
+for (const [word, more] of [[undefined, 1], ['no', 2]]) {
+  test(`two repairs, then ${more} ruled, then held (judge ${word})`,
+    async () => {
+      const w = await heldSite(false, word);
+      // the first build, the two repairs and the ruled ones
+      assert.equal(w.builds, 3 + more);
+      assert.deepEqual(w.all.map((x) => /It goes back\./.test(x)),
+        [false, false, ...Array(more).fill(true)]);
+      await w.run(0);
+      await w.run(0);
+      assert.deepEqual([w.builds, rows(w).length], [3 + more, 1]);
+    });
 }
 
 const release = async (w) => {
@@ -215,13 +230,14 @@ const clocked = (t) => t.mock.timers.enable({ apis: ['Date'],
   now: Date.now() });
 
 for (const minutes of [10, 60, 360]) {
+  // the confirmed ruling buys its one build; no release, no second
   test(`a late yes after ${minutes} min is no release`, async (t) => {
     clocked(t);
     const w = await heldSite(true);
     const builds = w.builds;
     later(t, minutes);
     w.mute = false;
-    assert.deepEqual(await ticks(w), [builds, 1]);
+    assert.deepEqual(await ticks(w), [builds + 1, 1]);
   });
   test(`released, the yes ${minutes} min late buys one build`,
     async (t) => {
@@ -243,7 +259,7 @@ test('a ruler who cannot be asked: counted, waited for, then told',
     const w = await heldSite();
     const builds = w.builds;
     await release(w);
-    w.judge = 'throws';
+    Object.assign(w, { judge: 'throws', seen: 0 });
     await w.run(0);
     const asks = [];
     for (const minutes of [0, 1, 10, 1, 50, 1]) {

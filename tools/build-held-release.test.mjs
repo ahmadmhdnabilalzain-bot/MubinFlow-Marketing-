@@ -304,6 +304,7 @@ const marks = (w) => read(w.file).buildMatchTries
 
 for (const stands of [true, false]) {
   for (const minutes of [10, 60, 360]) {
+    // where the build does not stand, the confirmed ruling buys its build
     test(`a late yes after ${minutes} min is no release (stands ${stands})`,
       async (t) => {
         clocked(t);
@@ -314,7 +315,7 @@ for (const stands of [true, false]) {
         w.yes = true;
         for (let i = 0; i < 3; i += 1) await run(w);
         assert.deepEqual([w.builds, marks(w), heldRows(w).length],
-          [builds, 0, stands ? 0 : 1]);
+          [builds + (stands ? 0 : 1), 0, stands ? 0 : 1]);
       });
     test(`released, the yes ${minutes} min late (stands ${stands})`,
       async (t) => {
@@ -343,9 +344,8 @@ async function ruledEarly(judge) {
   return w;
 }
 
-// the ruled build is the second repair: not even a no buys a third
-for (const judge of ['silent', 'no']) {
-  test(`no build on an unconfirmed ruling; then one (judge ${judge})`,
+for (const [judge, more] of [['silent', 1], ['no', 2]]) {
+  test(`no build on an unconfirmed ruling; then ${more} (judge ${judge})`,
     async (t) => {
       clocked(t);
       const w = await ruledEarly(judge);
@@ -354,8 +354,24 @@ for (const judge of ['silent', 'no']) {
       w.yes = true;
       for (let i = 0; i < 4; i += 1) await run(w);
       assert.deepEqual([w.builds, marks(w), heldRows(w).length],
-        [3, 0, 1]);
+        [2 + more, 0, 1]);
       for (const said of w.all.slice(1)) assert.match(said, /My decision/);
+    });
+}
+
+// 2+1+1: two repairs, one build on the confirmed ruling though both are
+// spent, a second only on the ruler's own no having seen it, then held
+for (const [judge, more] of [['silent', 1], ['yes', 1], ['no', 2]]) {
+  test(`two repairs, then ${more} ruled, then held (judge ${judge})`,
+    async (t) => {
+      clocked(t);
+      const w = world(false);
+      Object.assign(w, { yes: true, judge });
+      for (let i = 0; i < 6; i += 1) await run(w);
+      // the first build, the two repairs and the ruled ones
+      assert.deepEqual([w.builds, heldRows(w).length], [3 + more, 1]);
+      assert.deepEqual(w.all.map((x) => /My decision/.test(x)),
+        [false, false, ...Array(more).fill(true)]);
     });
 }
 

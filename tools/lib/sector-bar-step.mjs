@@ -7,13 +7,15 @@
 // frames, jobsRoot, loop, model }.
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { rowGone } from './held-file.mjs';
 import { repair } from './build-match-step.mjs';
-import { keepRound, releasedRound, roundBuild, roundOpen, rowFiled,
+import { keepRound, releasedRound, roundBuild, roundOf, roundOpen, rowFiled,
   takeRelease, unchanged } from './build-release.mjs';
-import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
+import { noteTry, repairsSince, spentSince, triedCount }
+  from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildAsked, buildRuled, buildTalks, owedRuling, ranked,
-  withRuling } from './build-talk.mjs';
+import { buildAsked, buildRuled, buildTalks, owedRuling, owedTalk, ranked,
+  ruledYes, withRuling } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -130,10 +132,17 @@ const heard = (ctx) => buildTalks(ctx, 'bar-compare',
 const unlessRound = (ctx) => (releasedRound(ctx, BAR) ? null : heard(ctx));
 
 const repairsLeft = (ctx) => repairsSince(ctx.file, KEY, BAR_REPAIRS);
-/** The open talks are ruled; a repair still to be paid for is said so. */
-const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
+const spent = (ctx) => spentSince(ctx.file, KEY);
+/** True where the builder is owed a build on a ruling. Past the repairs
+ * only a confirmed one opens. */
+const owed = (ctx) => !spent(ctx) && owedRuling(readOrder(ctx.file), BAR)
+  && (repairsLeft(ctx) || ruledYes(readOrder(ctx.file), BAR));
+/** The open talks are ruled; a build still to follow is said so. `mine`:
+ * the builder is faulted. */
+const ruled = (ctx, why, mine = true) => (ctx.maker && mine && !spent(ctx)
   ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
-    + 'One more build follows your ruling.', true)
+    + 'One more build follows your ruling.', true, () => repairsLeft(ctx)
+      || ruledYes(readOrder(ctx.file), BAR))
   : buildRuled(ctx, 'bar-compare', `No further build will be made: ${why}.`));
 /** True where the manager ruled that this compared build goes on. */
 const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
@@ -143,17 +152,20 @@ const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
 async function roundOver(ctx, why) {
   keepRound(ctx, BAR);
   note(ctx.file, 'spent');
-  await ruled(ctx, 'the release has had its builds');
+  await ruled(ctx, 'the ruling has had its builds');
   pageHeld(ctx.file, ctx.jobNumber);
   return failed(`${why}; it goes back to the seats named`);
 }
 
 /** A build on the manager's ruling and the builder's reasons `told`. */
 async function inRound(ctx, told, why) {
+  // the ruled build answers the hold: its row goes as the first is bought
+  const talk = owedTalk(readOrder(ctx.file), BAR);
+  if (talk && !roundOf(ctx, BAR)?.built) rowGone(ctx.file, talk.id);
   const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
     note(ctx.file, 'repair');
     return repair(ctx, withRuling(told, words));
-  }, () => repairsLeft(ctx));
+  }, () => spent(ctx));
   if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {
     return { ok: true, rebuilt: true,
@@ -174,13 +186,14 @@ async function sendBack(ctx, entry) {
     return failed(e.message);
   }
   if (takeRelease(ctx, BAR)) note(ctx.file, 'round');
-  const onRuling = roundOpen(ctx, BAR) || (repairsLeft(ctx)
-    && owedRuling(readOrder(ctx.file), BAR));
-  if (ctx.maker && mine.length && onRuling && !passed(ctx, entry)) {
-    return inRound(ctx, mine.map((r) => r.why).join('; '), why);
-  }
+  const onRuling = () => ctx.maker && mine.length
+    && (roundOpen(ctx, BAR) || owed(ctx)) && !passed(ctx, entry);
+  const built = () => inRound(ctx, mine.map((r) => r.why).join('; '), why);
+  if (onRuling()) return built();
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
-    await ruled(ctx, 'no repair is left for the builder');
+    await ruled(ctx, 'no repair is left for the builder', mine.length > 0);
+    // the ruled build is owed though the repairs are spent
+    if (onRuling()) return built();
     pageHeld(ctx.file, ctx.jobNumber);
     if (passed(ctx, entry)) return { ok: true };
     return failed(`${why}; it goes back to the seats named`);
