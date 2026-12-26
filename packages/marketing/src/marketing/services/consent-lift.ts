@@ -17,19 +17,22 @@ type Cause = (subject: string) => Promise<boolean>;
 /** A message's row: it was read, and each picture it held has since had
  * its own yes. */
 function wordsLifted(store: MarketingStore, client: string,
-  all: readonly MarketingConsent[]): Cause {
+  all: readonly MarketingConsent[], none: boolean): Cause {
   return async (subject) => {
     const key = subject.slice(WORDS.length);
     const read = await store.get(client, "consent-read", key);
     const said = await store.list(client, "consent-said",
       (s) => marketingMessageKey(s.chat, s.at) === key
-        && s.says !== "yes");
+        && (s.says === "no" || s.says === "unclear"));
     if (!said.ok || (read.ok && !read.record.done)) return false;
     if (!read.ok && !said.records.length) return false;
+    const yes = (since: string, subject?: string) => all.filter((q) =>
+      (!subject || q.subject === subject) && q.askedAt > since)
+      .at(-1)?.answer === "yes";
+    // an early no: every picture there has had its own yes since
     return said.records.every(({ record: s }) =>
-      s.subject !== MARKETING_STANDING && all.filter((q) =>
-        q.subject === s.subject && q.askedAt > s.at).at(-1)
-        ?.answer === "yes");
+      s.subject === MARKETING_STANDING ? none && yes(s.at)
+        : yes(s.at, s.subject));
   };
 }
 
@@ -55,7 +58,7 @@ export async function marketingConsentLift(store: MarketingStore,
     const s = record.subject;
     const lifted = s.startsWith(ORDER) ? none
       : s.startsWith(ASKS) ? await asksLifted(all)(s)
-        : await wordsLifted(store, client, all)(s);
+        : await wordsLifted(store, client, all, none)(s);
     if (lifted) {
       await store.replace(client, "alarm", { ...record, closedAt: at },
         version);

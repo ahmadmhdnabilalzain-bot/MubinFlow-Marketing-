@@ -8,7 +8,8 @@ import {
 } from "./consent-chats";
 import { marketingConsentSettle } from "./consent-record";
 import {
-  marketingAgainst, MARKETING_STANDING, type MarketingSaidSoFar,
+  marketingAgainst, MARKETING_ASKING, MARKETING_STANDING,
+  type MarketingSaidSoFar,
 } from "./consent-state";
 import type { MarketingStore } from "../ports";
 
@@ -38,6 +39,9 @@ export function marketingMayFrom(all: readonly MarketingConsent[],
     : all.find((r) => r.id === thing.id);
   if (thing.id !== undefined && !(named && same(named))) {
     return no("that question was not about this thing");
+  }
+  if (said.some((s) => s.subject === MARKETING_ASKING)) {
+    return no("the client's answer is unclear, still being read");
   }
   const latest = all.filter(same).at(-1);
   if (latest) {

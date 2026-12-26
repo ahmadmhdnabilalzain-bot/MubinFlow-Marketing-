@@ -4,30 +4,30 @@
 // only where both say yes with no condition; kept no only where both say
 // no; anything else holds. The word net only decides when the second
 // seat is asked. What a message said is kept by its chat and time.
-import { createHash } from "node:crypto";
 import type { MarketingDeclared } from "@payroll/contract";
-import { marketingReadingJob } from "./consent-job";
 import { marketingJoined } from "./consent-joined";
 import { marketingConsentLift } from "./consent-lift";
+import {
+  marketingAskClosed, marketingAskDue, marketingAskOpened,
+  marketingReadFiled, marketingSaidFiled,
+} from "./consent-open";
 import { marketingOrderPicturesRows } from "./consent-order";
 import { marketingPicturesOf, type MarketingPictureRef }
   from "./consent-pictures";
+import {
+  marketingSecondAnswer, type MarketingSecondAnswer,
+  type MarketingSecondSeat,
+} from "./consent-second";
+import {
+  marketingAskedSentences, marketingSentencesHeld,
+} from "./consent-sentences";
 import { marketingMessageKey, MARKETING_STANDING }
   from "./consent-state";
-import { marketingNet, marketingRefusalWord } from "./consent-words";
+import { marketingRefusalWord } from "./consent-words";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingPorts, MarketingStore } from "../ports";
 
-type Says = MarketingDeclared[number]["says"];
-/** The second seat: it is given our question, the message and the
- * pictures' names, and never what the first seat said. */
-export type MarketingSecondSeat = (i: { question?: string | undefined;
-  words: string; pictures: string[];
-  /** Whose money and which chat: the call is in the usage ledger,
-   * under the job the chat's answering agent runs under. */
-  client: string; chat: string; job: string }) =>
-  Promise<{ picture: string;
-    says: Says; condition: boolean }[]>;
+export type { MarketingSecondSeat } from "./consent-second";
 
 export type MarketingSaidPorts = { store: MarketingStore;
   files?: MarketingPorts["files"] | undefined;
@@ -36,35 +36,10 @@ export type MarketingMessage = { client: string; chat: string; at: string;
   words: string; question?: string | undefined;
   first?: MarketingDeclared | undefined };
 
-const id = (...of: string[]) => createHash("sha256")
-  .update(of.join("\n")).digest("base64url");
-
 const entryOf = <E extends { picture: string }>(list: readonly E[]
   | undefined, p: MarketingPictureRef) => list?.find((e) =>
   e.picture === p.name || p.also.includes(e.picture))
   ?? list?.find((e) => e.picture === "*");
-
-async function file(p: MarketingSaidPorts, m: MarketingMessage,
-  subject: string, says: "yes" | "no" | "unclear" | null) {
-  const key = id(m.chat, m.at, subject);
-  if (!says) {
-    // read again, and nothing was said of it: the doubt is taken back
-    const was = await p.store.get(m.client, "consent-said", key);
-    if (was.ok) {
-      await p.store.remove(m.client, "consent-said", key, was.version);
-    }
-    return;
-  }
-  const record = { client: m.client, id: key, chat: m.chat, at: m.at,
-    subject, says };
-  const had = await p.store.get(m.client, "consent-said", key);
-  const w = had.ok
-    ? await p.store.replace(m.client, "consent-said", record, had.version)
-    : await p.store.create(m.client, "consent-said", record);
-  if (!w.ok) {
-    throw new Error(`what was said could not be filed: ${w.message}`);
-  }
-}
 
 /** One row with the client's words, where a person must look. */
 async function row(p: MarketingSaidPorts, m: MarketingMessage,
@@ -89,72 +64,59 @@ async function atStake(p: MarketingSaidPorts, client: string) {
       && (r.record.answer === "open" || r.record.answer === "yes"));
 }
 
+/** Whether a picture of theirs is there at all: one we know by name,
+ * or one any road has looked at. */
+async function present(p: MarketingSaidPorts, client: string,
+  pictures: MarketingPictureRef[]) {
+  if (pictures.length) return true;
+  const looks = await p.store.list(client, "picture-look");
+  return !looks.ok || looks.records.length > 0;
+}
+
 const needed = async (p: MarketingSaidPorts, m: MarketingMessage,
   pictures: MarketingPictureRef[]) => marketingRefusalWord(m.words)
   || pictures.some((x) => entryOf(m.first, x)?.says !== "not_mentioned")
   || await atStake(p, m.client);
 
-/** The second seat's answer: the one kept for these very words, question
- * and pictures, else asked and kept. Undefined when it gives none. */
-async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
-  pictures: MarketingPictureRef[]) {
-  const names = pictures.map((x) => x.name);
-  const key = id(JSON.stringify([m.words, m.question ?? "",
-    [...names].sort()]));
-  const had = await p.store.get(m.client, "consent-answer", key);
-  if (had.ok) return had.record.pictures;
-  const got = await p.second?.({ question: m.question, words: m.words,
-    pictures: names, client: m.client, chat: m.chat,
-    job: await marketingReadingJob(p.store, m.client, m.chat) })
-    .catch(() => undefined);
-  if (got) {
-    await p.store.create(m.client, "consent-answer",
-      { client: m.client, id: key, pictures: got });
-  }
-  return got;
-}
+type Seen = { pictures: MarketingPictureRef[]; kept: boolean };
 
 /** Why a person must look at this message, if they must. */
-function why(m: MarketingMessage, pictures: MarketingPictureRef[],
-  second: Awaited<ReturnType<MarketingSecondSeat>> | undefined,
-  held: boolean): string | null {
-  if (second?.some((s) => s.condition)) {
+function why(m: MarketingMessage, seen: Seen,
+  second: MarketingSecondAnswer, held: boolean, says: string[]) {
+  if (second.pictures.some((s) => s.condition)) {
     return "They set a condition: held.";
   }
-  if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
+  if (!seen.kept && m.first
+    && seen.pictures.some((x) => !entryOf(m.first, x))) {
     return "The reading left a picture out: held.";
   }
-  return second && held ? "Their words may refuse a picture: held." : null;
+  if (!held) return null;
+  return says.length ? `Held on their words "${says.join(" ")}".`
+    : "Their words may refuse a picture: held.";
 }
 
-/** Reads one message into what it says of each picture. */
-async function read(p: MarketingSaidPorts, m: MarketingMessage,
-  pictures: MarketingPictureRef[]): Promise<boolean> {
-  if (!await needed(p, m, pictures)) return true;
-  const second = await secondAnswer(p, m, pictures);
-  // a page has no answering agent; everywhere else one owes its word
-  const owed = !m.chat.startsWith("page/");
-  let held = false;
-  for (const x of pictures) {
-    const says = marketingJoined({ first: entryOf(m.first, x)?.says,
-      second: second && entryOf(second, x), owed,
-      net: marketingNet(m.words) });
-    held ||= says === "unclear";
-    await file(p, m, x.subject, says);
+/** Files what the two seats' words come to, and the row of what holds. */
+async function judged(p: MarketingSaidPorts, m: MarketingMessage,
+  seen: Seen, second: MarketingSecondAnswer, asked: string[]) {
+  const says = marketingSentencesHeld(asked, second.sentences);
+  // a page or a kept sentence had no answering agent speak of pictures
+  const owed = !seen.kept && !m.chat.startsWith("page/");
+  let held = says.length > 0;
+  for (const x of seen.pictures) {
+    const is = marketingJoined({ first: entryOf(m.first, x)?.says,
+      second: entryOf(second.pictures, x), owed, net: says.length > 0 });
+    held ||= is === "unclear";
+    await marketingSaidFiled(p.store, m, x.subject, is);
   }
-  const look = why(m, pictures, second, held);
+  // said before the picture was there: it stands for every later one
+  const early = seen.kept || !seen.pictures.length;
+  if (early && (says.length > 0 || second.pictures.some((s) =>
+    s.condition || s.says === "no" || s.says === "unclear"))) {
+    held = true;
+    await marketingSaidFiled(p.store, m, MARKETING_STANDING, "unclear");
+  }
+  const look = why(m, seen, second, held, says);
   if (look) await row(p, m, look);
-  return second !== undefined;
-}
-
-/** A refusal before any picture is there stands: every later one waits
- * for its own yes. */
-async function standing(p: MarketingSaidPorts, m: MarketingMessage) {
-  if (!marketingNet(m.words) && !m.first?.some((x) => x.says === "no")) {
-    return;
-  }
-  await file(p, m, MARKETING_STANDING, "unclear");
-  await row(p, m, "A refusal before any picture: each is asked first.");
 }
 
 /** The pictures the first seat's answer leaves out. */
@@ -165,20 +127,39 @@ export async function marketingPicturesMissed(p: MarketingSaidPorts,
     .filter((x) => !entryOf(first, x)).map((x) => x.name);
 }
 
-const RETRY_MINUTES = [10, 60, 360];
+/** What is kept to ask about a message again. */
+const openOf = (m: MarketingMessage, key: string) => ({
+  client: m.client, id: key, chat: m.chat, at: m.at, done: false,
+  words: m.words, ...(m.question ? { question: m.question } : {}),
+  ...(m.first ? { first: m.first } : {}) });
 
-/** A read that failed is kept to be read again by the clock; one row
- * after the first failure. */
-async function pending(p: MarketingSaidPorts, m: MarketingMessage,
-  key: string, tries: number, from: string) {
-  const wait = RETRY_MINUTES[Math.min(tries, RETRY_MINUTES.length) - 1]!;
-  if (tries === 1) {
-    await row(p, m, "The second reading failed: held, read again.");
+/** Asks the second seat, the asking on file first. With no answer the
+ * hold stays, the clock asks again, and one row says so. */
+async function ask(p: MarketingSaidPorts, m: MarketingMessage,
+  seen: Seen, key: string, tries: number, now: string) {
+  await marketingAskOpened(p.store, { ...openOf(m, key), tries,
+    due: marketingAskDue(tries, now),
+    ...(seen.kept ? { kept: true } : {}) });
+  const failed = "The second reading failed: held, read again.";
+  // asked before and never filed: something dies on it
+  if (tries > 2) await row(p, m, failed);
+  const asked = marketingAskedSentences(m.words);
+  const names = seen.pictures.map((x) => x.name);
+  const second = await marketingSecondAnswer(p, m,
+    names.length ? names : ["*"], asked);
+  if (!second) return row(p, m, failed);
+  await judged(p, m, seen, second, asked);
+  await marketingAskClosed(p.store, m, key);
+}
+
+/** With no picture yet nothing is bought and nothing held: words that
+ * may refuse one are kept until the first comes. */
+async function keep(p: MarketingSaidPorts, m: MarketingMessage,
+  key: string) {
+  if (marketingAskedSentences(m.words).length
+    || m.first?.some((x) => x.says === "no")) {
+    await marketingAskOpened(p.store, { ...openOf(m, key), kept: true });
   }
-  return { client: m.client, id: key, chat: m.chat, at: m.at, done: false,
-    tries, due: new Date(Date.parse(from) + wait * 60_000).toISOString(),
-    words: m.words, ...(m.question ? { question: m.question } : {}),
-    ...(m.first ? { first: m.first } : {}) };
 }
 
 /** Reads a message once and files at once the row of what it holds.
@@ -188,26 +169,43 @@ export async function marketingReadSaid(p: MarketingSaidPorts,
   const key = marketingMessageKey(m.chat, m.at);
   const had = await p.store.get(m.client, "consent-read", key);
   const pictures = await marketingPicturesOf(p, m.client);
-  if (pictures.length && !(had.ok && had.record.done)) {
-    const ok = await read(p, m, pictures);
-    const record = ok ? { client: m.client, id: key, chat: m.chat,
-      at: m.at, done: true } : await pending(p, m, key,
-      (had.ok ? had.record.tries ?? 0 : 0) + 1, now);
-    const w = had.ok
-      ? await p.store.replace(m.client, "consent-read", record, had.version)
-      : await p.store.create(m.client, "consent-read", record);
-    if (!w.ok && w.code !== "exists") {
-      throw new Error(`the reading could not be filed: ${w.message}`);
+  if (!(had.ok && had.record.done)) {
+    const kept = had.ok && had.record.kept === true;
+    if (!await present(p, m.client, pictures)) {
+      if (!had.ok) await keep(p, m, key);
+    } else if (kept || await needed(p, m, pictures)) {
+      await ask(p, m, { pictures, kept }, key,
+        (had.ok ? had.record.tries ?? 0 : 0) + 1, now);
+    } else {
+      await marketingReadFiled(p.store, { client: m.client, id: key,
+        chat: m.chat, at: m.at, done: true });
     }
   }
-  if (!pictures.length) await standing(p, m);
+  // a picture is there now: ask what was kept from before it
+  if (await present(p, m.client, pictures)) {
+    await marketingAskKept(p, m.client, now);
+  }
   await marketingOrderPicturesRows(p.store, m.client);
   await marketingConsentLift(p.store, m.client, now);
 }
 
+/** Asks about the sentences kept from before there was any picture, now
+ * that one is coming. */
+export async function marketingAskKept(p: MarketingSaidPorts,
+  client: string, now: string): Promise<void> {
+  const open = await p.store.list(client, "consent-read",
+    (r) => !r.done && r.kept === true && !r.due);
+  if (!open.ok) throw new Error("consent cannot be read");
+  const pictures = await marketingPicturesOf(p, client);
+  for (const { record: r } of open.records) {
+    await ask(p, { client, chat: r.chat, at: r.at, words: r.words!,
+      question: r.question, first: r.first }, { pictures, kept: true },
+    r.id, 1, now);
+  }
+}
+
 /** Words typed where no agent answers: the second seat reads them when
- * the net says so or something is at stake; without it they can only
- * hold. */
+ * something is at stake; without it they can only hold. */
 export async function marketingHeardWords(p: MarketingSaidPorts,
   client: string, chat: string, at: string, words: string,
   declared?: MarketingDeclared): Promise<void> {

@@ -9,7 +9,8 @@ import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom } from "./consent-door";
 import { marketingMaterialHeld } from "./consent-material";
 import { marketingPrint } from "./consent-record";
-import { marketingConsentNow } from "./consent-state";
+import { marketingConsentNow, MARKETING_ASKING }
+  from "./consent-state";
 import { marketingNet, marketingPlain } from "./consent-words";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
@@ -119,7 +120,8 @@ function holding(r: Read, meant: Set<string>): Held[] {
 
 /** The last time the client said no or was caught saying it. */
 const lastNo = (r: Read) => [
-  ...r.said.filter((x) => x.says !== "yes").map((x) => x.at),
+  ...r.said.filter((x) => (x.says === "no" || x.says === "unclear")
+    && x.subject !== MARKETING_ASKING).map((x) => x.at),
   ...Object.values(r.words).flat().filter((l) => l.from === "client"
     && marketingNet(l.text)).map((l) => l.at)].sort().at(-1) ?? "";
 

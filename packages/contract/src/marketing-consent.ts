@@ -52,7 +52,8 @@ export const MarketingConsentSaid = z.strictObject({
   at: Timestamp,
   // bound: url: the longest address the tools open
   subject: z.string().min(1).max(MARKETING_URL_CHARS),
-  says: z.enum(["yes", "no", "unclear"]),
+  /** `read`: the message was read; it says nothing by itself. */
+  says: z.enum(["yes", "no", "unclear", "read"]),
 });
 export type MarketingConsentSaid = z.infer<typeof MarketingConsentSaid>;
 
@@ -71,6 +72,11 @@ export const MarketingConsentAnswerKept = z.strictObject({
     picture: z.string().max(MARKETING_URL_CHARS),
     says: z.enum(["yes", "no", "unclear", "not_mentioned"]),
     condition: z.boolean() })),
+  /** What it said of each sentence it was quoted. */
+  sentences: z.array(z.strictObject({ n: z.int().min(0),
+    words: marketingData(4000),
+    is: z.enum(["refusal", "condition", "unclear", "not about it"]) }))
+    .optional(),
 });
 export type MarketingConsentAnswerKept =
   z.infer<typeof MarketingConsentAnswerKept>;
@@ -89,6 +95,8 @@ export const MarketingConsentRead = z.strictObject({
   words: marketingData(4000).optional(),
   question: marketingData(4000).optional(),
   first: MarketingDeclared.optional(),
+  /** Said before any picture was there: asked when the first comes. */
+  kept: z.boolean().optional(),
 });
 export type MarketingConsentRead = z.infer<typeof MarketingConsentRead>;
 

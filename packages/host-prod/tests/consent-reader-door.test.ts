@@ -21,7 +21,7 @@ const model = (seen: string[][]): ModelSession => ({ run: async (r) => {
   seen.push(names);
   const answer = r.tools.at(-1)!.name;
   await r.dispatch(answer, { pictures: [{ picture: "a".repeat(64),
-    says: "not_mentioned", condition: false }] });
+    says: "not_mentioned", condition: false }], sentences: [] });
   return { reason: "finished", turns: 1, costMicros: 1000, usage: {
     inputTokens: 10, outputTokens: 10 } as never };
 } });

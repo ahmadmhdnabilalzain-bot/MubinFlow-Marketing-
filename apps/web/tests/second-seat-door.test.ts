@@ -13,7 +13,7 @@ vi.mock("@payroll/marketing-runner", async (real) => ({
     dispatch: (n: string, i: unknown) => Promise<unknown> }) => {
     seen.runs += 1;
     await r.dispatch(r.tools.at(-1)!.name, { pictures: [{ picture: "x",
-      says: "not_mentioned", condition: false }] });
+      says: "not_mentioned", condition: false }], sentences: [] });
     return { reason: "finished", turns: 1, costMicros: 1000,
       usage: { inputTokens: 10, outputTokens: 10 } };
   } }),
@@ -35,7 +35,8 @@ describe("the web app's second reader", () => {
       const job = await marketingReadingJob(store, "demo-bakery", chat);
       expect(job).toBe("INT-intake-demo-bakery");
       await expect(second({ words: "thank you", pictures: ["a.png"],
-        client: "demo-bakery", chat, job })).resolves.toHaveLength(1);
+        client: "demo-bakery", chat, job }))
+        .resolves.toHaveProperty("pictures.length", 1);
     }
     expect(seen.runs).toBe(3);
     expect(readFileSync(path.join(jobs, "internal",

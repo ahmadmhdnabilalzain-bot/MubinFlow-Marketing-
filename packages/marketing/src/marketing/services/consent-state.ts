@@ -13,9 +13,12 @@ export type MarketingSaidSoFar = readonly MarketingConsentSaid[];
 /** The subject a refusal said before any picture existed is kept by. */
 export const MARKETING_STANDING = "standing";
 /** The key one message is kept by. */
+export const marketingConsentKey = (...of: string[]): string =>
+  createHash("sha256").update(of.join("\n")).digest("base64url");
 export const marketingMessageKey = (chat: string, at: string): string =>
-  createHash("sha256").update([chat, at].join("\n"))
-    .digest("base64url");
+  marketingConsentKey(chat, at);
+/** The subject of the hold while a message is still being read. */
+export const MARKETING_ASKING = "asking";
 const of = (said: MarketingSaidSoFar, subject: string) =>
   said.filter((s) => s.subject === subject || s.subject === "*");
 const theirs = (l: MarketingChatLine) =>
