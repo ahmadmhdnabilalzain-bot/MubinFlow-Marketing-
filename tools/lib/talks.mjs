@@ -274,6 +274,8 @@ async function move(r, t, spec, at, file) {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
+  // a silent asker is read again only when the clock has woken it
+  if (silentHeld(t)) return LATER;
   let v = await spec.read(t, t.answer);
   // a clean reply with no words of its own is asked once more
   if (v !== LATER && v?.settled === true && spokenOf(v) === undefined) {

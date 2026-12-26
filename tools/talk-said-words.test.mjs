@@ -26,7 +26,10 @@ function talk(replies) {
       return { settled: !reply.includes('"lost":["'), words: reply };
     } };
   atHome(w.talks, { file: path.join(dir, 'order.json'), job: 'C-0001-J001' });
-  w.run = () => settle(w.talks, spec, at);
+  w.run = (minutes = 0) => settle(w.talks, spec,
+    () => new Date(Date.parse(at()) + minutes * 60_000).toISOString());
+  w.rows = () => (JSON.parse(fs.readFileSync(path.join(dir, 'order.json'),
+    'utf8')).approvals ?? []).length;
   w.said = () => w.talks[0].turns.map((x) => x.text).join('\n');
   return w;
 }
@@ -53,6 +56,35 @@ test('still none: the seat is silent, never settled by code', async () => {
   assert.ok(unsettled(w.talks[0]));
   assert.ok(w.talks[0].turns.some((x) => x.silent && x.refusal));
   assert.ok(!w.said().includes('"lost"'));
+});
+
+test('a silent seat is read again only at the clock\'s times', async () => {
+  const w = talk(['{"lost":[]}']);
+  const read = [];
+  for (const m of [0, 0, 1, 2, 5, 9, 10, 11, 60, 61, 360]) {
+    const was = w.asked;
+    await w.run(m);
+    if (w.asked > was) read.push([m, w.asked - was]);
+  }
+  // once, and once more for its words, at each waking
+  assert.deepEqual(read, [[0, 2], [10, 2], [60, 2], [360, 2]]);
+  assert.equal(w.rows(), 1);
+});
+
+test('prose beside an object with no words settles nothing', async () => {
+  const w = talk(['Sure. {"lost":[]}']);
+  await w.run();
+  assert.equal(w.asked, 2);
+  assert.ok(unsettled(w.talks[0]));
+  assert.ok(!w.said().includes('Sure.'));
+});
+
+test('prose beside an object: its words field alone is filed', async () => {
+  const w = talk(['Sure. {"lost":[],"words":"All there."}']);
+  await w.run();
+  assert.equal(w.talks[0].state, 'confirmed');
+  assert.ok(w.said().includes('All there.'));
+  assert.ok(!w.said().includes('Sure.'));
 });
 
 test('a refusal needs no words: its points are its words', async () => {

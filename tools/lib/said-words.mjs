@@ -14,7 +14,8 @@ const leaves = (v) => (typeof v === 'string' ? [saidWords(v)].filter(Boolean)
 /** The words of `{ settled, words: reply }`, or undefined where none. */
 export function spokenOf({ settled, words: reply }) {
   const got = objectOf(String(reply ?? ''));
-  if (!got.value || got.beside) return saidWords(reply);
+  // no object at all: the reader handed over the words themselves
+  if (!got.value) return saidWords(reply);
   const own = saidWords(got.value.words);
   if (own !== undefined || settled) return own;
   return leaves(got.value).join('; ') || undefined;
