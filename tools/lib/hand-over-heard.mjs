@@ -58,9 +58,12 @@ export function rewriteDue(t, at) {
   const last = turns.findLast(onWork);
   if (!first || turns.slice(turns.indexOf(last)).some((x) => x.reasked)
     || t.acted) return undefined;
-  const asked = turns.filter(onWork).length - 1;
-  const minutes = (Date.parse(at) - Date.parse(first.at)) / 60_000;
-  return minutes >= dueAfter(asked) ? reasked(t, at) : undefined;
+  // missed times are not made up: counted from the last waking
+  const since = (x) => (Date.parse(x) - Date.parse(first.at)) / 60_000;
+  const woken = turns.findLast((x) => x.reasked);
+  let n = 0;
+  while (woken && dueAfter(n) <= since(woken.at)) n += 1;
+  return since(at) >= dueAfter(n) ? reasked(t, at) : undefined;
 }
 
 /** A call whose own count is kept by the talk (ruling, confirmation): one

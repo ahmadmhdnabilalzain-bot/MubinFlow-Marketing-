@@ -100,61 +100,61 @@ const DECLARE = 'Answer one JSON object only, in one of two forms: '
   + '{"kind":"document","document":"the whole new text"} or '
   + '{"kind":"cannot","why":"your reason"}. Any other shape is no answer.';
 
+/** `v` where it says something, markup alone being nothing. */
+export const spoken = (v) => (saidWords(v)
+  && saidWords(v.replace(/<[^>]*>/g, ' ')) ? v.trim() : undefined);
+
 /** The maker's answer in its closed form: { document } or { why }; else
  * undefined, which is no answer. Data beside the kind is taken only where
  * the record it replaces is data. */
 function answerIn(got, record) {
   const { value } = objectOf(got, ['kind', 'document', 'why']);
   if (value?.kind === 'cannot') {
-    const why = saidWords(value.why);
+    const why = spoken(value.why);
     return why ? { why } : undefined;
   }
   if (value?.kind !== 'document') return undefined;
   const doc = value.document;
   if (typeof doc === 'string') {
-    return worded(doc) ? { document: doc } : undefined;
+    return spoken(doc) || worded(doc) && !/^\s*<[^>]*>\s*$/.test(doc)
+      ? { document: doc } : undefined;
   }
   const data = (v) => v !== null && typeof v === 'object';
   return data(doc) && data(objectOf(record).value)
     ? { document: JSON.stringify(doc, null, 2) } : undefined;
 }
 
-/** The talk's `act`: the rework. `fileRound` files what it made. */
-export function nextRound(c, h, { record, write, check, silent }) {
-  // one ask: a verdict that cannot be read is no answer
-  const checked = async (task) => {
-    if (!silent) return check(task);
-    let got;
-    try {
-      got = await check(task);
-    } catch (e) {
-      c.broke ??= e;
-    }
-    return got !== undefined && readSaid(got).kind !== 'unreadable'
-      ? got : LATER;
+/** The two seats of a rework as the talk takes them. The writer declares
+ * its document or why it cannot; a silent or unreadable seat is no try:
+ * `silent(id, who, text)` files it, `text` what was already paid for.
+ * `shape(document)`: the document as it is kept, '' where it cannot be. */
+export function closedSeats({ c, record, reader, write, check, silent,
+  shape = (x) => x, extra = '' }) {
+  if (!silent) {
+    throw new Error('a rework names where a silent seat is filed (silent)');
+  }
+  const unread = (e) => {
+    c.broke ??= e;
   };
-  // what is not text no seat can write again: the talk holds
-  const text = !record.includes('\0');
-  const one = h.files.length === 1;
-  const keep = one ? '' : ' Keep every "--- file ---" heading line.';
-  const old = bare(h, record);
-  return rework({ record: old, save: c.save, check: checked,
-    unchecked: silent && ((t, made) =>
-      silent(t.id, h.reader, { record: old, made })),
-    write: async (task, t) => {
-      // what is not text no seat can write again: the talk holds
-      if (!text) return '';
-      // a caller with no clock of its own for silence keeps plain text
-      if (!silent) {
-        const plain = String(await write(`${task}${keep}`) ?? '');
-        if (!one && !split(h.files, plain)) return '';
-        return one ? plain.replace(new RegExp(HEAD, 'm'), '') : plain;
-      }
+  return {
+    unchecked: (t, made) => silent(t.id, reader(t), { record, made }),
+    // one ask: a verdict that cannot be read is no answer
+    check: async (task) => {
       let got;
       try {
-        got = answerIn(await write(`${task}${keep}\n${DECLARE}`), old);
+        got = await check(task);
       } catch (e) {
-        c.broke ??= e;
+        unread(e);
+      }
+      return got !== undefined && readSaid(got).kind !== 'unreadable'
+        && spoken(readSaid(got).words) ? got : LATER;
+    },
+    write: async (task, t) => {
+      let got;
+      try {
+        got = answerIn(await write(`${task}${extra}\n${DECLARE}`), record);
+      } catch (e) {
+        unread(e);
       }
       if (got?.why) {
         t.turns.push({ by: t.to, kind: 'event',
@@ -162,11 +162,28 @@ export function nextRound(c, h, { record, write, check, silent }) {
           at: new Date().toISOString() });
         return '';
       }
-      if (!got || (!one && !split(h.files, got.document))) {
+      if (!got) {
         silent(t.id, t.to);
         return LATER;
       }
-      return one ? got.document.replace(new RegExp(HEAD, 'm'), '')
-        : got.document;
+      return shape(got.document);
+    } };
+}
+
+/** The talk's `act`: the rework. `fileRound` files what it made. */
+export function nextRound(c, h, { record, write, check, silent, shape }) {
+  // what is not text no seat can write again: the talk holds
+  const text = !record.includes('\0');
+  const one = h.files.length === 1;
+  const keep = one ? '' : ' Keep every "--- file ---" heading line.';
+  const old = bare(h, record);
+  const seats = closedSeats({ c, record: old, check, silent, extra: keep,
+    reader: () => h.reader, write,
+    shape: (doc) => {
+      const got = shape ? shape(doc) : doc;
+      if (!one && !split(h.files, got)) return '';
+      return one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
     } });
+  return rework({ record: old, save: c.save, ...seats,
+    ...(!text && { write: async () => '' }) });
 }

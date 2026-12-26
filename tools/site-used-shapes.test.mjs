@@ -1,6 +1,7 @@
 // The maker of a ruled source answers in any shape: only the source's own
 // form is filed; anything else is no answer, held with a row, and a release
 // buys one more. Stand-in seats and store, USD 0.
+import { later } from './lib/hand-over-later-testkit.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,9 +42,12 @@ function world(answer, { filed = true } = {}) {
     if (s.step === 'used-read') return '{"settled":false,"words":"Not."}';
     if (s.step === 'used-rule') return ruled('Name it.', false);
     if (s.step === 'used-remake') {
+      // declared, as the closed form asks
+      const declare = (document) => JSON.stringify({
+        kind: 'document', document });
       w.made += 1;
       if (answer === 'throw') throw new Error('the line is down');
-      return answer;
+      return declare(answer);
     }
     if (s.step === 'used-check') return '{"settled":true,"words":"Yes."}';
     return had('I have the ruling.');
@@ -77,7 +81,25 @@ const BAD = { prose: 'I added the menu to the page.',
   'JSON and a line': `${GOOD}\nI added the menu.`,
   'other keys': '{"note":"see above"}',
   'two files': `--- a.json ---\n${GOOD}\n--- b.json ---\n${GOOD}`,
-  nothing: '{}', throws: 'throw' };
+};
+// no answer at all: no try, asked again at its time and no sooner
+const SILENT = { nothing: '{}', throws: 'throw' };
+
+for (const [name, answer] of Object.entries(SILENT)) {
+  test(`${name}: no version, one row, and asked again on the clock alone`,
+    async () => {
+      const w = world(answer);
+      for (let i = 0; i < 4; i += 1) assert.ok((await w.run()).hold);
+      assert.deepEqual([w.made, w.filings.length, w.rows().length],
+        [1, 0, 1]);
+      for (const n of [2, 3]) {
+        later(w.file, 361);
+        await w.run();
+        await w.run();
+        assert.deepEqual([w.made, w.rows().length], [n, 1]);
+      }
+    });
+}
 
 for (const [name, answer] of Object.entries(BAD)) {
   test(`${name}: no version is filed, held with one row, two tries, and a `

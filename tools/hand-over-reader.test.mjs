@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { nextRound } from './lib/hand-over-round.mjs';
 import { doc, NEW, world } from './lib/hand-over-silent-testkit.mjs';
 
 const filed = (w) => w.order().records.filter((r) => r.reworked)
@@ -69,7 +70,7 @@ for (const [seat, k] of [['maker', 'make'], ['checker', 'check']]) {
     });
 }
 
-for (const words of ['...', '👍', '✓']) {
+for (const words of ['...', '👍', '✓', '{}', 'null', '<br>']) {
   test(`F4 a verdict of no words is no answer: ${words}`, async () => {
     const w = world({ read: () => JSON.stringify({ 'website-design':
       { usable: true, words } }) });
@@ -81,6 +82,19 @@ for (const words of ['...', '👍', '✓']) {
     assert.equal(w.calls.length, asked);
   });
 }
+
+test('an answer that reports an error is no ruling', async () => {
+  const w = world({ rule: () =>
+    '{"stands":false,"words":"Name it.","error":"model refused"}' });
+  await w.run();
+  assert.equal(w.order().talks[0].stands, undefined);
+  assert.equal(w.rows().length, 1);
+});
+
+test('a rework that names no place for silence is refused', () => {
+  assert.throws(() => nextRound({}, { files: ['a'] },
+    { record: 'x' }), /silent/);
+});
 
 test('F5 a run killed early leaves a talk the clock takes up', async () => {
   const real = fs.renameSync;

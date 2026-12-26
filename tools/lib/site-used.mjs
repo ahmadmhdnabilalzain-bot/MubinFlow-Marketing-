@@ -192,8 +192,15 @@ const openDoubt = (talks, source, agent) => {
  * `{ why }` the source may not be built on. */
 async function talked(ctx, agent, source, doubt) {
   const talks = ctx.order.talks ??= [];
+  // a website document is made again by make (site-ruled.mjs); any
+  // other source is rewritten by its maker here
+  const act = PRODUCER[source.artifact] ? async () => LATER
+    : sourceRemake(ctx, agent, source, (role, step, task) =>
+      say(ctx, role, step, task));
+  const id = idFor(talks, source, agent, doubt);
+  act.wake?.(talks, id);
   const talk = await settle(talks, {
-    id: idFor(talks, source, agent, doubt),
+    id,
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, now) => makerSays(ctx, source, now),
@@ -201,13 +208,10 @@ async function talked(ctx, agent, source, doubt) {
       : verdictOf(await say(ctx, agent, 'used-read',
         `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
         + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
-    // a website document is made again by make (site-ruled.mjs); any
-    // other source is rewritten by its maker here
-    act: PRODUCER[source.artifact] ? async () => LATER
-      : sourceRemake(ctx, agent, source, (role, step, task) =>
-        say(ctx, role, step, task)),
+    act,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
+  await act.told?.(talks, talk.id);
   const [why] = against([talk], source.at);
   if (why) return { why };
   if (talk.state !== 'confirmed') {

@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { askerSigns, fileRound, nextRound } from './hand-over-round.mjs';
+import { rewriteDue, unanswered } from './hand-over-heard.mjs';
+import { askerSigns, closedSeats, fileRound, nextRound }
+  from './hand-over-round.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { TRIED } from './talk-ruling.mjs';
@@ -76,36 +78,49 @@ function releaseSpent(t) {
 
 /** The talk's `act` for `source`: `say(role, step, task)` is a seat. A
  * stored source is remade from its stored body, else from the order's
- * files. A maker that throws gave no answer. */
+ * files. `wake` before the talk is taken and `told` after it keep a silent
+ * seat on the one clock (hand-over-heard.mjs). */
 export function sourceRemake(ctx, agent, source, say) {
   const files = !source.keep && ctx.file && filesOf(ctx.order, source);
   const old = source.body ? JSON.stringify(source.body) : source.text;
-  const form = files ? (got) => filesInForm(ctx, files, got)
-    : (got) => inForm(old, got);
   let talk;
+  let mute;
+  const silent = (id, who, text) => { mute = { who, text }; };
   const write = async (task) => {
-    if (releaseSpent(talk)) return '';
-    const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
-      + 'whole body with the same keys, and nothing else.' : task;
-    let got = '';
-    try {
-      got = await say(source.maker, 'used-remake', asked);
-    } catch { /* a try with nothing back, counted on the talk */ }
-    return form(String(got ?? ''));
+    if (releaseSpent(talk)) {
+      return '{"kind":"cannot","why":"the release bought one try"}';
+    }
+    return String(await say(source.maker, 'used-remake', task) ?? '');
   };
   const check = (task) => say(agent, 'used-check', task);
+  const extra = source.body ? ' The document is the whole body as one JSON '
+    + 'object with the same keys.' : '';
   const made = () => {
     if (!files) {
-      return rework({ record: source.text, save: ctx.save, check, write });
+      return rework({ record: source.text, save: ctx.save,
+        ...closedSeats({ c: ctx, record: source.text, check, silent, write,
+          extra, reader: () => agent,
+          shape: (doc) => inForm(old, doc) }) });
     }
     const { c, h, record } = roundOf(ctx, source, files);
-    return nextRound(c, h, { record, write, check });
+    return nextRound(c, { ...h, reader: agent }, { record, write, check,
+      silent, shape: (doc) => filesInForm(ctx, files, doc) });
   };
   const act = made();
   return Object.assign((order, t) => {
     talk = t;
     return act(order, t);
-  }, { counted: act.counted, free: act.free, check: act.check });
+  }, { counted: act.counted, free: act.free, check: act.check,
+    wake: (talks, id) => {
+      const i = talks.findIndex((t) => t.id === id);
+      const again = talks[i] && rewriteDue(talks[i], new Date().toISOString());
+      if (again) talks[i] = again;
+    },
+    told: async (talks, id) => {
+      const t = talks.find((x) => x.id === id);
+      if (mute && t) await unanswered(ctx, t, mute);
+      mute = undefined;
+    } });
 }
 
 /** A stored source the order also files as one JSON file: the next round of
