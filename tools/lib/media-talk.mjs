@@ -14,6 +14,7 @@ import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { dropRows, holdFor, owed } from './media-rows.mjs';
 import { LATER } from './talks.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
@@ -127,6 +128,23 @@ export function keptJudgement(a) {
     ? kept : undefined;
 }
 
+/** A yes still missing on a ruling is asked before any new round, so one
+ * that comes late buys nothing. Where it stays missing the talk is held
+ * with its row. */
+async function haveOwed(a, t, kept, up) {
+  if (!t?.ruler || t.state === 'confirmed') return false;
+  try {
+    await unfinished({ ...kept, order: a.job,
+      // a review run with no order has nowhere to file a row
+      ...(a.order ? { file: a.order } : { on: { approvals: [] } }),
+      matter: 'the review', of: (x) => x.id === t.id, rule: up.rule,
+      have: up.have });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
+  return true;
+}
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
@@ -145,17 +163,22 @@ export async function mediaTalk({ a, text, returned, say }) {
   // a "stands" that lifted nothing is filed: the same take is not asked
   // about or bought again, however often it runs
   const spent = `${mark}-hard`;
+  const up = upSeats(say, newTake(mark, a, say, lines));
+  const owedYes = await haveOwed(a, latestTalk(talks, base),
+    { talks, save }, up);
   const before = latestTalk(talks, base);
   const same = hard && before?.stands === true && fs.existsSync(spent)
     && fs.readFileSync(spent, 'utf8') === takeOf(a.media);
-  const talk = same ? before : await judgeTalk(talks, {
+  // the run that gets the yes on a ruling opens no round beside it
+  const talk = same || (owedYes && returned) ? before
+    : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
-    up: upSeats(say, newTake(mark, a, say, lines)), save });
+    up, save });
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
