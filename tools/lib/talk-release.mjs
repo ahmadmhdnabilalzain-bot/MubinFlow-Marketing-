@@ -22,12 +22,18 @@ function heard(t, how, done) {
     text: how.words, at: new Date().toISOString(), released: true }] };
 }
 
+/** A stopped finding asks the manager; a hard one let stand asks the
+ * checker. */
+const asksAgain = (t) => t.channel === 'contact-check' && (t.stopped
+  ? t.stands === false : Boolean(t.hard?.length) && t.stands === true
+    && t.state === 'confirmed');
+
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
-  // a stopped finding of the contact check: its release asks the manager
-  if (isTalk(value) && value.channel === 'contact-check' && value.stopped
-    && value.stands === false && !how.clock && how.wanted(value.id)) {
+  // a finding of the contact check that a release asks about again
+  if (isTalk(value) && asksAgain(value) && !how.clock
+    && how.wanted(value.id)) {
     done.push(value.id);
     return { ...value, turns: [...value.turns, { by: how.by, kind: 'event',
       text: how.words, at: new Date().toISOString(), released: true }] };

@@ -20,6 +20,7 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
 import { uae } from './make-util.mjs';
 import { keepable, ruleOf, worded } from './talks.mjs';
 import { freeChanged, holding } from './contact-ruled.mjs';
+import { askAgain, withdrawn } from './contact-hard.mjs';
 
 register();
 const c = await import('../../packages/contract/src/index.ts');
@@ -182,10 +183,12 @@ export const linesOf = (findings) => findings.map((f, i) => lineOf(
   findings.findIndex((o) => o.ruling === f.ruling) === i ? f
     : { ...f, ruling: undefined }));
 
+/** The folder of the newest build. */
+const dirNow = (ctx) => path.resolve(path.dirname(ctx.file),
+  buildOf(readOrder(ctx.file), ctx.file).dir);
+
 async function checked(ctx, stamp) {
-  const order = readOrder(ctx.file);
-  const dir = path.resolve(path.dirname(ctx.file),
-    buildOf(order, ctx.file).dir);
+  const dir = dirNow(ctx);
   const pages = builtPages(dir);
   const dead = deadEnds(pages).map((f) => ({ ...f, by: 'code' }));
   freeChanged(ctx.file, dir);
@@ -219,6 +222,7 @@ async function step(ctx) {
   const asleep = askWaits(ctx);
   if (asleep) return stop(asleep);
   await ruleAgain({ file: ctx.file, say: sayOf(ctx) });
+  await askAgain({ file: ctx.file, ctx }, () => builtPages(dirNow(ctx)));
   const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
     say: sayOf(ctx) });
   if (waiting) return stop(waiting);
@@ -240,11 +244,11 @@ async function step(ctx) {
  * and no talk is owed, the build passes. */
 function toMend(ctx, entry, stamp) {
   const order = readOrder(ctx.file);
-  const dir = path.resolve(path.dirname(ctx.file),
-    buildOf(order, ctx.file).dir);
+  const dir = dirNow(ctx);
   const talks = list(order.contactTalks);
   const all = entry.open ?? entry.audit.findings;
-  const open = all.filter((f) => !letGo(talks, f, dir));
+  const open = all.filter((f) => !letGo(talks, f, dir)
+    && !withdrawn(talks, f));
   if (entry.facts.length || open.length || owed(order).length) {
     return { ok: false, findings: withRulings(ctx.file,
       [...entry.facts, ...open]) };

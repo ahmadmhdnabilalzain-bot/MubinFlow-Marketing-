@@ -23,6 +23,7 @@ import { DATA, keepPrint, keepRows, meetsRuling, stoppedWork }
   from './contact-ruled.mjs';
 import { HONEST, saidOf } from './contact-read.mjs';
 import { printOf } from './contact-ways.mjs';
+import { hardOf, heldAlready, quoted } from './contact-hard.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, ruleOf, settle, talkRules, unsettled }
   from './talks.mjs';
 
@@ -83,7 +84,7 @@ export async function ruleAgain({ file, say }) {
       throw new Unread('rule', t.ruler, `${t.ruler} gave no ruling again`);
     }
     // no manager lifts a hard rule: the talk stays held with its row
-    if (reply.stands && t.hard) {
+    if (reply.stands && t.hard?.length) {
       const at = new Date().toISOString();
       changeTalk(file, t.id, (was) => ({ ...was, stopped: at, turns: [
         ...was.turns, { by: t.ruler, kind: 'ruling', text: reply.words,
@@ -171,10 +172,6 @@ export function withRulings(file, findings) {
   });
 }
 
-/** The words a finding quotes from its page, however they are punctuated. */
-const quoted = (v) => String(v).toLowerCase()
-  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
 /** True where a ruling already lets this judgement go: that one finding,
  * known by its page as it was then, the words it quotes there and the
  * fault it names. Any other, or one in doubt, is new, for one question too
@@ -242,7 +239,8 @@ export async function openFindings({ file, dir, jobNumber }, stamp,
   const kept = store(file, jobNumber);
   const opened = [];
   for (const who of ['web-developer', 'copywriter']) {
-    const mine = list(findings).filter((f) => f.owner === who);
+    const mine = list(findings).filter((f) => f.owner === who
+      && !heldAlready(kept.talks, f));
     if (!mine.length || openFor(kept.talks, who)) continue;
     opened.push(await settle(kept.talks, { id: `${CHANNEL}:${who}@${stamp}`,
       channel: CHANNEL, opener: SPECIALIST, answerer: who, save: kept.save,
@@ -254,7 +252,8 @@ export async function openFindings({ file, dir, jobNumber }, stamp,
     t.judged = mine.filter((f) => judged.has(f.id))
       .map((f) => ({ page: f.page, words: quoted(f.evidence),
         fault: quoted(f.problem), print: printOf(dir, f.page) }));
-    t.hard = mine.some((f) => !judged.has(f.id));
+    t.hard = mine.filter((f) => !judged.has(f.id))
+      .map((f) => hardOf(f, wordsOf(f)));
     t.pages = mine.map((f) => ({ page: f.page, print: printOf(dir, f.page) }));
     await keepPrint(t, dir);
     kept.save();
