@@ -8,7 +8,9 @@ export const end = {};
  *   { words, asks, open, rows: [{ matter, talk, says }] }
  * `asks` is for side 1 and side 2; `talk` true where the row is the talk's
  * own; `words` and `says` are regex sources. `close()`: the act that ends
- * the hold, after which the same command goes on and leaves no row. */
+ * the hold, after which the same command goes on and leaves no row.
+ * Or { goes: true, own, remade }: the release of the step's own rows,
+ * named in `own`, is what closes it, and orders `remade` calls. */
 export function endsHeld(truth, close) {
   Object.assign(end, { truth, close });
 }
@@ -21,6 +23,10 @@ const seenRows = (heldRows) => heldRows().map((r) => ({ matter: r.matter,
 export async function walkEnd(kind, { seen, heldRows, rerun }) {
   const truth = end.truth?.[kind];
   if (!truth) return;
+  if (truth.goes) {
+    seen.end = { truth };
+    return;
+  }
   const made = seen.remade;
   seen.end = { truth, rows: seenRows(heldRows), remade: made,
     asks: seen.asks, open: seen.open.length };

@@ -65,6 +65,19 @@ export function heldFault({ again, told, end }, side) {
     ? `row open after the close: ${end.closedRows.join(', ')}` : '';
 }
 
+/** The fault of a road whose own row the release, or the clock, takes:
+ * it goes on, has named exactly that row, and made only what it ordered. */
+function goneOnFault(run) {
+  const { own, remade } = run.end.truth;
+  if (run.again !== '') return `still held: ${run.again}`;
+  const named = [...new Set(run.misnamed ?? [])].sort().join(', ');
+  if (named !== own.join(', ')) return `released the row of: ${named || '-'}`;
+  if (run.told > 1) return `told ${run.told} times of one held matter`;
+  if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
+  return run.remade === remade ? ''
+    : `made ${run.remade} calls, the release orders ${remade}`;
+}
+
 /** The fault of a row whose missing yes then comes: the run had stopped
  * as it was asked (`stop`), or the held talk was released (`late`). ''
  * where the same command goes on and makes nothing. */
@@ -76,7 +89,10 @@ export function yesFault(run, mode) {
   if (mode.startsWith('late') && !run.released) {
     return 'no held talk on file to release';
   }
-  if (run.end) return heldFault(run, Number(mode.at(-1)));
+  if (run.end) {
+    return run.end.truth.goes ? goneOnFault(run)
+      : heldFault(run, Number(mode.at(-1)));
+  }
   if (run.misnamed?.length) {
     return `a held row names no held talk: ${run.misnamed.join(', ')}`;
   }
