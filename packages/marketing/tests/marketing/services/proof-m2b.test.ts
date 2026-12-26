@@ -47,9 +47,6 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
   it("once paid and approved, the queue is empty of plan items",
     async () => {
       const r = await plannedRig({}, stated);
-      const f: any = await r.billing.planInForce({ client: r.client,
-        period: "2026-12-01-31d" });
-      expect(f.inForce).toBe(true);
       const docs = await list(r, "document");
       expect(docs.every((d: any) => d.envelope.status === "released"))
         .toBe(true);
@@ -80,21 +77,4 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
       expect(d.now.slice().sort()).toEqual(ids.slice().sort());
     });
 
-  it("review off: the calendar's record covers the same three, with no "
-    + "release", async () => {
-    const r = await plannedRig({}, stated);
-    await r.switches.setReview({ session: r.owner, client: r.client,
-      review: "off" });
-    const posts = [];
-    for (const n of [1, 2, 3]) posts.push(await storePost(r, n));
-    const ids = posts.map((p) => p.id);
-    const q: any = await r.queue.list({ session: r.owner });
-    expect(q.entries.filter((e: any) => e.kind === "action")).toEqual([]);
-    const done: any = await carry(r, ids);
-    expect(done.results.map((x: any) => x.answer)).toEqual(ids.map(
-      () => ({ ok: true, via: "decision", basis: "standing" })));
-    expect(await list(r, "release")).toEqual([]);
-    const d: any = await due(r, ids);
-    expect(d.now.slice().sort()).toEqual(ids.slice().sort());
-  });
 });

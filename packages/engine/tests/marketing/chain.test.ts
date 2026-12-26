@@ -157,7 +157,8 @@ describe("the whole chain from a released calendar, by the next steps", () => {
       === "creative-direction");
     expect(dir).toHaveLength(1);
     expect(w.keys[w.docs.indexOf(dir[0] as Doc)]).toBeUndefined();
-    expect(dir[0]?.envelope.status).toBe("signed-off");
+    // its signing manager releases it: the client only reads it
+    expect(dir[0]?.envelope.status).toBe("released");
   });
   it("makes every document of the generated film", () => {
     expect(made(done(), FILM)).toEqual(["composite-pass", "copy-deliverable",
@@ -189,7 +190,9 @@ describe("the whole chain from a released calendar, by the next steps", () => {
         expect(d.envelope.signOff, d.envelope.artifact).toBeUndefined();
       } else {
         expect(d.envelope.signOff?.by, d.envelope.artifact).toBe(e.signOff);
-        expect(d.envelope.status, d.envelope.artifact).toBe("signed-off");
+        const row = lifecycle(d.envelope.artifact as never);
+        expect(d.envelope.status, d.envelope.artifact)
+          .toBe(row?.releaseSeat === e.signOff ? "released" : "signed-off");
       }
     }
   });

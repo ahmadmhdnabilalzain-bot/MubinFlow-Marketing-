@@ -42,3 +42,26 @@ the rule still holds, the case names where it stands now.
   level 1 standing records; nothing makes them until review is changed.
 - talk-channels "ad-reading", no-count-end, no-silent-cut: came with the
   payment branch (commit c547a7ea04); files not touched here.
+
+## Client approval of our plan documents (ruling 5dw)
+
+Each is now released by its signing manager; the client only reads it.
+
+| File and case | Now |
+|---|---|
+| queue-round3 §1: nothing paid, charge pending or failed hold the | the |
+| client's approve and release | client cannot do either at all |
+| queue-round3 §1: once paid, the client approves and releases each | the |
+| | manager releases each |
+| leaving: no plan, opening documents approved and released | manager's |
+| next-steps-e4, proof-e4: a plan document can still be approved | release |
+| chain: plan documents end signed off | they end released |
+| changes: the client says no to a budget allocation | same case on the |
+| | client brief: a released plan document cannot be sent back |
+
+## Red, waiting on a ruling or on the payment side
+
+- community-rules with replies the machine sends alone may be released at
+  level 2 only; its manager releases at level 0 or 1 and is refused
+  (seat-release, arabic-first-walk, m2a-proof, m2a-round2).
+- The plan-approval cases are settled: removed-tests-paid-order.md.

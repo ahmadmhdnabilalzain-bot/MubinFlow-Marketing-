@@ -8,6 +8,7 @@ import {
 import { syncAssetStep }
   from "../../../src/marketing/services/sync-asset";
 import { fx, uid } from "./kit";
+import { paidOrder } from "./paid-kit";
 import { peopleRig, setSwitch } from "./people-kit";
 
 const PERIOD = "2026-12-01-31d";
@@ -16,6 +17,7 @@ describe("one revision request sent again", () => {
   it("answers as before and opens no new order", async () => {
     const r = await peopleRig();
     await setSwitch(r, { planApproved: false });
+    await paidOrder(r, { package: 1 });
     const store = r.host.ports.store as any;
     await store.create(r.client, "post", fx("post", r.client,
       { id: uid(700), state: "ready", dueAt: "2026-12-08T06:00:00Z" }));
