@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-organic-social",
  "textHash": [
-  "4f443d5b950f22848a9b961d85ad0193bd952d2f64483e1d533d",
-  "9e6151f3ec32"
+  "1fcd7982e4a46dac183c97ab036375f9a95ad8293ed9c8283fce",
+  "c6e2bd097ea3"
  ],
  "lines": [
   {
@@ -224,20 +224,6 @@
    "en": "Local details"
   },
   {
-   "id": "client.intake-organic-social.q.licence",
-   "ar": [
-    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
-    "على منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
-    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
-   ],
-   "en": [
-    "Does your sector need a licence, permit or approval ",
-    "number shown on your posts (for example a trade ",
-    "licence or a sector permit)? We only show what you ",
-    "give us and never claim compliance."
-   ]
-  },
-  {
    "id": [
     "client.intake-organic-social.dir.polished-premium-fe",
     "ed"
@@ -364,5 +350,16 @@
    ],
    "clearedBecause": "misfire: plain MSA; short phrase read as dialect"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "4f443d5b950f22848a9b961d85ad0193bd952d2f64483e1d533d",
+   "9e6151f3ec32"
+  ],
+  "rows": [
+   {
+    "mark": "4aa0ab259c68da4d"
+   }
+  ]
+ }
 }

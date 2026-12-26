@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:app-start-social",
  "textHash": [
-  "b20f7b285457543581bdaa9ca52a6f9776c9241bbddc7e1b99c8",
-  "9c277ce5fe28"
+  "500e919d31e7d1c1578ce8389fa77e3191567a3d8864c7e62f68",
+  "fcf356942daf"
  ],
  "lines": [
   {
@@ -83,19 +83,9 @@
    "en": "Package 1"
   },
   {
-   "id": "client.app-start-social.four-posts-a-week",
-   "ar": "أربعة منشورات في الأسبوع",
-   "en": "Four posts a week"
-  },
-  {
    "id": "client.app-start-social.package-2",
    "ar": "الباقة 2",
    "en": "Package 2"
-  },
-  {
-   "id": "client.app-start-social.seven-posts-a-week",
-   "ar": "سبعة منشورات في الأسبوع",
-   "en": "Seven posts a week"
   },
   {
    "id": "client.app-start-social.set-up-your-content",
@@ -275,5 +265,19 @@
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct word (the link); not in the lexicon"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "b20f7b285457543581bdaa9ca52a6f9776c9241bbddc7e1b99c8",
+   "9c277ce5fe28"
+  ],
+  "rows": [
+   {
+    "mark": "09df8fe26ff9169a"
+   },
+   {
+    "mark": "e7af8d787494a7a5"
+   }
+  ]
+ }
 }
