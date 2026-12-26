@@ -171,7 +171,9 @@ export async function mediaTalk({ a, text, returned, say, now }) {
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
-    up: upSeats(say, newTake(mark, a, say, lines)), save });
+    // its own two marks (liftOf), so the shared question is not asked
+    up: { ...upSeats(say, newTake(mark, a, say, lines)), lift: null },
+    save });
   const { lift, unlifted } = returned && talk?.stands === true
     ? await liftOf({ a, text, hard, talk, say, now }) : { unlifted: '' };
   if (unlifted) {

@@ -131,7 +131,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
       { dir: d.jobsRoot && path.join(d.jobsRoot, d.job), job: d.job });
     const accepted = !kept0 && !state.gone.has(id) && !scoreless(state, id)
       && (!ruling || talk.stands === true || Boolean(talk.acted))
-      && !faults.length;
+      && (ruling && talk.stands === true || !faults.length);
     if (accepted) {
       const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });

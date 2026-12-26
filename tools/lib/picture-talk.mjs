@@ -86,7 +86,8 @@ export async function reviewTalk(ctx, { version, ok, points }) {
   const said = points.join('; ');
   const drawn = made.files?.[0] && path.basename(made.files[0]);
   const ask = door(ctx, readOrder(file));
-  const seats = { ...doorSeats(ask, RULING),
+  // its own two marks (liftOf), so the shared question is not asked
+  const seats = { ...doorSeats(ask, RULING), lift: null,
     act: ruledAway(ctx, sayer(ask, 'picture-judge'), store.save) };
   return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,

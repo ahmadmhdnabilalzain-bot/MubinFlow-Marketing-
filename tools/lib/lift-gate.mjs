@@ -18,7 +18,10 @@ export const whyRefused = (id) => `${id} is held: a ruling of "stands" `
  * (where "does not stand" is the lifting word, say so). */
 export function keptRefused(talk, { file, dir, job } = {},
   said = talk?.stands === true) {
-  if (!said || talk.state !== 'confirmed') return false;
+  // the one shared question (lift-ask.mjs) found two marks on the talk
+  if (!said || talk.state !== 'confirmed' || talk.lifted === true) {
+    return false;
+  }
   const row = { order: job, matter: talk.id, seat: talk.to,
     why: whyRefused(talk.id) };
   if (file) fileHeld(file, row);

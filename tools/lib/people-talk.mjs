@@ -76,7 +76,8 @@ export function peopleTalks({ job, dir, ask }) {
   const store = storeOf(dir);
   const door = ({ agent: _a, ...q }) => meteredAsk(job, ask)({
     step: 'talk', files: [], ...q });
-  const seats = doorSeats(door, RULING);
+  // its own two marks (lifts), so the shared question is not asked
+  const seats = { ...doorSeats(door, RULING), lift: null };
   const idOf = (key) => `${job}/people-${hash(String(key))}`;
   // a refusal the look gave no words for (code's age finding among them)
   const judgeLine = async ({ believed, youngest }) => {
@@ -107,7 +108,8 @@ export function peopleTalks({ job, dir, ask }) {
     // the take as read in this run; after a restart its verdicts are all
     material: () => takes.get(id.split('#')[0]) ?? 'No take was read in '
       + 'this run: the talk holds the verdicts on it.',
-    ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
+    ...(refusal === 'taste' ? { ...doorSeats(door, TASTE), lift: null }
+      : seats),
     // the class of the last no is kept on the talk's record
     ...(refusal && { work: () => ({ refusal }) }) });
   const how = (base) => 'no further take is bought; a person may release '

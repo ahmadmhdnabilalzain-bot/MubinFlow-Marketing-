@@ -3,7 +3,7 @@
 // (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
-import { keptRefused, whyRefused } from './lift-gate.mjs';
+import { keptRefused } from './lift-gate.mjs';
 import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { talkCard } from './card-preview-talk.mjs';
-import { best, bought, paidOf, TRIES } from './card-preview-paid.mjs';
+import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -175,16 +175,18 @@ async function decided(card, k, d) {
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
-  // a ruling of "stands" lifts nothing here: every fault stays
-  const stood = keptRefused({ id: card.id, state: 'confirmed' }, undefined,
-    Boolean(paid.verdict?.stands) && !open.length);
-  return fileRow(card, k, [...open, ...shown.faults,
-    ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []),
-    ...(stood ? [whyRefused(card.id)] : [])]);
+  const last = lastTalk(card, k);
+  return fileRow(card, k, paid.verdict?.stands && !open.length
+    && !keptRefused(last) ? heldOf(shown) : [...open, ...shown.faults,
+      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
 }
 
+const talksOfCard = (card, k) => talksAt(path.join(k.out,
+  `talks-${card.id}.json`)).talks;
+const lastTalk = (card, k) => talksOfCard(card, k).at(-1);
+
 const openTalk = (card, k) => {
-  const { talks } = talksAt(path.join(k.out, `talks-${card.id}.json`));
+  const talks = talksOfCard(card, k);
   return talks.some((t) => t.state !== 'confirmed') ? talkProblems(talks) : [];
 };
 

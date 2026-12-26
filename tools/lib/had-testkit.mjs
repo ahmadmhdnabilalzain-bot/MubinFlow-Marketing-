@@ -38,3 +38,17 @@ export const ruleFolder = () => {
   const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-round-'));
   return { kept: path.join(rows, 'rule-reads'), rows, job: 'INT-test' };
 };
+
+/** The two seats of a "stands" (lift-ask.mjs) as stand-ins: every sentence
+ * of the review a finding of `kind`, its quote the sentence itself.
+ * undefined for any other ask. */
+export function lifting(task, kind = 'mood') {
+  const own = task.includes('{"findings":');
+  if (!own && !task.includes('{"faults":')) return undefined;
+  const review = task.split('--- the review ---\n')[1]
+    .split('\n--- the work ---')[0];
+  const rows = review.split(/[.!?؟\n]+/).map((s) => s.trim())
+    .filter((s) => /[\p{L}\p{N}]/u.test(s))
+    .map((s) => ({ [own ? 'finding' : 'fault']: s, kind, quote: s }));
+  return JSON.stringify({ [own ? 'findings' : 'faults']: rows });
+}

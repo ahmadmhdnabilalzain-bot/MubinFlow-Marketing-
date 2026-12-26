@@ -10,7 +10,7 @@ import { runWire } from '../lib/concept-wire.mjs';
 import { JUDGE_SYSTEM } from '../lib/bar-judge.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, lifting } from '../lib/had-testkit.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -57,7 +57,7 @@ export async function run({ lifts, stands = true, over = () => null }) {
     } else if (!task.includes('--- the ruling ---')) {
       text = fresh;
     }
-    text = over({ system, task }) ?? text;
+    text = lifting(task) ?? over({ system, task }) ?? text;
     return { text, model, costUsd: 0,
       units: { tokensIn: 0, tokensOut: 0 } };
   };
