@@ -3,7 +3,8 @@
 // a dropped guide hears why and answers.
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
-import { cleared, lastSaid, newWords } from './talk-maker.mjs';
+import { cleared, lastSaid } from './talk-maker.mjs';
+import { latest, rework } from './talk-rework.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -22,7 +23,9 @@ export const blockOf = (x) => [`## In place of a missing guide `
 ].join('\n\n');
 
 /** `block`, with what the talk's ruling added to it. */
-function ruledBlock(talk, block) {
+function ruledBlock(talk, block, notes) {
+  // the research seat's new record replaces all that was said of the old
+  if (latest(talk, notes) !== notes) return latest(talk, notes);
   const acted = talk.acted
     ? `\n\n### the research seat on the ruling\n${lastSaid(talk)}` : '';
   const ruled = wasRuled(talk)
@@ -42,13 +45,15 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
-    act: newWords(talks, id, undefined,
-      (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
-        'guide-dropped'),
-      (task) => say(maker, 'confirm', task, 'guide-dropped'), save),
+    act: rework({ record: blockOf(x), save,
+      write: (task) => say(researcher, 'answer', task, 'guide-dropped'),
+      check: (task) => say(maker, 'confirm', task, 'guide-dropped') }),
     ...bossTalk(say) });
-  return `\n\n### the research seat on its dropped guide\n${
-    lastSaid(cleared(talk)) ?? talk.answer}`;
+  cleared(talk);
+  const now = latest(talk, blockOf(x));
+  return now !== blockOf(x) ? { record: now }
+    : { said: `\n\n### the research seat on its dropped guide\n${
+      lastSaid(talk) ?? talk.answer}` };
 }
 
 /** The research talk on file for these notes, confirmed. */
@@ -64,22 +69,27 @@ function onFile(talks, prefix, notes) {
 export async function handedOver(done, { talks, save, say, maker: named }) {
   // a seat name that is no agent's is the generation seat's work
   const maker = onRoster(named) ? named : 'generation-specialist';
-  const notes = done.map(blockOf).join('\n\n');
-  let block = notes;
+  // the record the talk is about; what is said of it gathers in `block`
   const researcher = maker === 'generation-specialist' ? 'quality-reviewer'
     : 'generation-specialist';
   // a dropped guide's talk still unconfirmed is owed, whatever today's note
   const owed = (x) => x.note?.startsWith('web guide refused') || talks.some(
     (t) => t.id.startsWith(`guide-dropped/${x.gap.action}#`) && unsettled(t));
+  const shown = done.map(blockOf);
+  let said = '';
   for (const x of done.filter(owed)) {
-    block += await dropped(x, { talks, save, say, maker, researcher });
+    const got = await dropped(x, { talks, save, say, maker, researcher });
+    if (got.record !== undefined) shown[done.indexOf(x)] = got.record;
+    else said += got.said;
   }
+  const notes = shown.join('\n\n');
+  let block = notes + said;
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
   const had = onFile(talks, prefix, notes);
-  if (had) return ruledBlock(had.talk, had.block);
-  const act = newWords(talks, nextTalkId(talks, prefix), block,
-    (task) => say(researcher, 'answer', `From these notes only, answer. ${
-      holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'));
+  if (had) return ruledBlock(had.talk, had.block, notes);
+  const act = rework({ record: notes, save,
+    write: (task) => say(researcher, 'answer', task, 'guide-research'),
+    check: (task) => say(maker, 'confirm', task, 'guide-research') });
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,
     maker, director: researcher, material: () => block, say, save,
@@ -88,5 +98,5 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
         researcher, 'answer', `From these notes only, answer: ${q} ${
           holds('answer')}\n\n${block}`, 'guide-research')}`;
     } });
-  return ruledBlock(talk, block);
+  return ruledBlock(talk, block, notes);
 }

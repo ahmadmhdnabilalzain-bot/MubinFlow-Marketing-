@@ -223,3 +223,12 @@ Every other record is still an agent's decision.
   reader (no service: the client chat asks), N's throw test left out.
 - ledger debts: re-dating taken; rows 5dy and 5dz left out until their
   ledger entries join. Order with no service: checkout shows no price.
+
+## The come-back clock wakes a silent hold (web)
+
+`tools/logo-held-bridge.test.mjs` and `tools/talk-unfinished-bridge.test.mjs`
+said that no time starts a held step again. By the lead's rule a talk with a
+silent side or ruler is now asked again 10 minutes, 1 hour and every 6 hours
+after it was held, so a day's tick runs the step. Still asserted: the same one
+alarm and nothing made. A hold that is not silence is still never woken
+(`tools/talk-clock.test.mjs`).

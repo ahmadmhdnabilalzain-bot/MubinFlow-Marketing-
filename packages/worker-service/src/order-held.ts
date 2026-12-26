@@ -1,19 +1,39 @@
 // A step whose run ended held: the account manager is told by one alarm a
-// held row and the order rests. No retry and no time starts it again: only
-// the answers to those alarms do, each once.
+// held row and the order rests. An answer to the alarm starts it again,
+// once; a silent talk's hold is also asked again by the clock. No other
+// hold is ever started by time.
 import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
 
 type HeldResult = Extract<JobResult, { code: "held" }>;
+type Noted = NonNullable<OrderRecord["held"]>[number];
+
+/** Minutes after a silent hold that its asking `n` (from 0) is due: 10,
+ * 60, then every 360 (tools/lib/talk-unfinished.mjs keeps the same). */
+export const dueAfter = (n: number) =>
+  n === 0 ? 10 : n === 1 ? 60 : 360 * (n - 1);
+
+/** The note of a row: a matter held before keeps its alarm, its first
+ * time and its count, so it is told once and asked on one clock. */
+const note = (alarm: string, row: HeldResult["held"][number],
+  at: string, was?: Noted): Noted => ({ alarm, matter: row.matter,
+  ...(row.clock ? { clock: true, since: was?.since ?? at,
+    tries: was?.tries ?? 0 } : {}) });
 
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
   at: string): Promise<void> {
+  const before = rec.held ?? [];
   rec.held = [];
   for (const row of r.held) {
+    const was = before.find((h) => h.matter === row.matter);
+    if (was) {
+      rec.held.push(note(was.alarm, row, at, was));
+      continue;
+    }
     const job = row.order ?? order;
     // the row's own time: an old answer releases no later hold, and the
     // same row read twice raises one alarm
@@ -26,36 +46,52 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       `job ${job}`, `job ${job}: ${row.why}`, row.at, "run")) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
-    rec.held.push({ alarm: subject, matter: row.matter });
+    rec.held.push(note(subject, row, at));
   }
 }
 
-type Noted = NonNullable<OrderRecord["held"]>[number];
+type Said = { matter: string; words: string; by: string; clock?: boolean };
 
-/** Each noted alarm of `held` that was answered in words. */
-export async function answered(e: JobEnv, client: string, held: Noted[],
-  take: (said: { matter: string; words: string; by: string },
-    h: Noted) => Promise<void>) {
+const due = (h: Noted, at: string) => h.clock === true
+  && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
+
+/** Each noted alarm of `held` that was answered in words, and each silent
+ * hold the clock has come to (`at`): nobody's words, only "ask again". */
+async function answered(e: JobEnv, client: string, held: Noted[],
+  at: string, take: (said: Said, h: Noted) => Promise<void>) {
   for (const h of [...held]) {
     const got = await e.host.ports.store.get(client, "alarm",
       `talk-held/${h.alarm}`);
     const said = got.ok ? got.record.answer : undefined;
     if (said) await take({ matter: h.matter, words: said.words,
       by: said.by }, h);
+    else if (due(h, at)) await take({ matter: h.matter, words: "",
+      by: "clock", clock: true }, h);
   }
 }
 
-/** Releases each matter whose alarm was answered in words, once; true
- * where nothing of the order is still held. */
-export async function holdReleased(e: JobEnv, k: OrderKind, client: string,
-  order: string, rk: string, rec: OrderRecord): Promise<boolean> {
-  await answered(e, client, rec.held ?? [], async (said, h) => {
-    await k.ports.release?.(client, order, said);
-    rec.held = (rec.held ?? []).filter((x) => x !== h);
-    await e.records.put(k.record, rk, rec);
+/** Releases what was answered or is due, each once; true where nothing
+ * of `rec` still waits. A clock's note stays, `woken`, until the step
+ * has run: held again, it goes on counting. */
+export async function carried(e: JobEnv, client: string,
+  rec: Pick<OrderRecord, "held">, at: string,
+  release: (said: Said) => Promise<unknown>,
+  keep: () => Promise<void>): Promise<boolean> {
+  await answered(e, client, rec.held ?? [], at, async (said, h) => {
+    await release(said);
+    rec.held = (rec.held ?? []).flatMap((x) => x !== h ? [x]
+      : said.clock ? [{ ...x, tries: x.tries! + 1, woken: true }] : []);
+    await keep();
   });
-  if ((rec.held ?? []).length > 0) return false;
-  delete rec.held;
-  await e.records.put(k.record, rk, rec);
+  if ((rec.held ?? []).some((h) => !h.woken)) return false;
+  if (!rec.held?.length) delete rec.held;
+  await keep();
   return true;
 }
+
+/** `carried` for an order's own record. */
+export const holdReleased = (e: JobEnv, k: OrderKind, client: string,
+  order: string, rk: string, rec: OrderRecord, at: string) =>
+  carried(e, client, rec, at,
+    async (said) => k.ports.release?.(client, order, said),
+    () => e.records.put(k.record, rk, rec));

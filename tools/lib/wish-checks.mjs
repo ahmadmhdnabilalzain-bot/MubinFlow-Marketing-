@@ -5,6 +5,7 @@
 // piece is a talk with its writer (org/talk-channels.json, wish-check):
 // it ends when the judge reads the mended piece and finds no breach.
 import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
+import { cleared, realWork } from './talk-maker.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const WISH_SEATS = { judge: 'creative-director',
@@ -122,11 +123,16 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     rule: (t) => say(t.ruler, FORM.rule, dataOf({ wishes: why,
       piece: clientWords(cur) })),
     // the breach goes to the writer with what the manager says
-    act: async (order) => set(await mend(cur, [...why, order])) });
+    act: realWork(() => clientWords(cur),
+      async (order) => set(await mend(cur, [...why, order])),
+      (task) => say(WISH_SEATS.judge, FORM.confirm, task),
+      () => held.save?.()) });
   // a ruling cannot set a client's wish aside: the mended piece is
   // judged once more before anyone sees it
   why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];
   if (why.length) throw new Error(`the piece breaks a standing wish: ${
     why.join('; ')}`);
+  // a talk still open shows nothing
+  cleared(talk);
   return cur;
 }

@@ -11,6 +11,9 @@ import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
+import { wasRuled } from './talk-ruled.mjs';
+import { goesOn } from './talk-state.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const REVIEWER = 'creative-director';
@@ -39,6 +42,33 @@ export function pageHeld(file, jobNumber) {
   }
 }
 
+/** A page ruled on and not confirmed by both: the missing yes is asked in
+ * its time and its held row filed. Why it still holds the order, else
+ * null: nothing is sent back and nothing goes on meanwhile. */
+export async function pageUnended({ file, jobNumber }, ask) {
+  const order = readOrder(file);
+  const talks = list(order.talks);
+  const ids = new Set(pageTalks(order)
+    .filter((t) => wasRuled(t) && !goesOn(t)).map((t) => t.id));
+  if (!ids.size) return null;
+  const said = saying(ask);
+  try {
+    await unfinished({ talks, file, order: jobNumber, matter: 'the page',
+      of: (t) => ids.has(t.id),
+      save: () => writeOrder(file, { ...readOrder(file), talks }),
+      rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
+      have: (who, t) => said(who, 'have', `--- the ruling ---\n${
+        t.answer}`) });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return e.message;
+  }
+  return null;
+}
+
+const saying = (ask) => async (role, move, task) => (await ask(role, {
+  step: move, system: talkSystem(role, move), task, files: [] })).text;
+
 /** Moves the page's talk by the review `seen` of one build; returns the
  * ruling when the talk went up. `ask(role, q)`: one metered seat call. */
 export async function pageTalk({ file, jobNumber }, seen, ask) {
@@ -53,8 +83,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const stamp = `[build ${buildOf(order, file).sha256}]`;
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
-  const said = async (role, move, task) => (await ask(role, { step: move,
-    system: talkSystem(role, move), task, files: [] })).text;
+  const said = saying(ask);
   const talk = await settle(talks, {
     id, channel: 'page-review', opener: REVIEWER, answerer: MAKER,
     material: () => folderWork(`${stamp} ${seen.words}`, path.resolve(

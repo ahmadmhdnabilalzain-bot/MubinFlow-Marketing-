@@ -171,9 +171,12 @@ async function decided(card, k, d) {
   const png = path.join(k.dir, 'preview.png');
   fs.copyFileSync(path.join(k.out, shown.file), png);
   recordMade(png, shown);
-  // a ruling that stands lifts judgement, never what code holds
-  return fileRow(card, k, paid.verdict?.stands ? heldOf(shown) : shown.faults
-    .concat(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []));
+  // a ruling that stands lifts judgement, never what code holds, and only
+  // once both sides have confirmed it
+  const open = openTalk(card, k);
+  return fileRow(card, k, paid.verdict?.stands && !open.length
+    ? heldOf(shown) : [...open, ...shown.faults,
+      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
 }
 
 const openTalk = (card, k) => {

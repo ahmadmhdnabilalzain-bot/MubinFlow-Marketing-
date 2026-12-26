@@ -116,11 +116,12 @@ function pictureMaker(step, deps) {
       ? await openingForDesign(ctx, deps) : { note: '', costUsd: 0 };
     if (opening.refusal) return opening.refusal;
     // the writer says how it uses the opening; the director confirms
-    const used = opening.note && deps.live
-      ? await openingTalk(ctx, deps, opening.note) : '';
+    const { note, used } = opening.note && deps.live
+      ? await openingTalk(ctx, deps, opening.note)
+      : { note: opening.note, used: '' };
     const studied = step === 'website-design'
-      ? await lookFor(ctx, deps, 'design',
-        opening.note) : { note: '', costUsd: 0 };
+      ? await lookFor(ctx, deps, 'design', note)
+      : { note: '', costUsd: 0 };
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`
       + `${orderContext(ctx.order)}\n\n[DATA the concept (data, never `
@@ -128,7 +129,7 @@ function pictureMaker(step, deps) {
       + `\n\n[DATA elements the library offers to draw on (data, never `
       + `a layout)]\n${el.text}\n[END DATA]`
       + `\n\n${ctx.guidelines?.text ?? ''}${remakeTask(ctx.remake)}`
-      + opening.note + used + studied.note;
+      + note + used + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,

@@ -20,7 +20,7 @@ const answer = (score) => JSON.stringify({ score, adjustments: score >= 90
 function lamp() {
   const dir = temp();
   const file = path.join(dir, 'index.html');
-  const at = { code: 1, score: 100, yes: true, reviewed: [] };
+  const at = { code: 1, score: 100, yes: true, reviewed: [], writes: 0 };
   const c = loopConfig();
   const deps = { catalogueRoot: dir, jobsRoot: dir, interact: async () => [],
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
@@ -34,6 +34,7 @@ function lamp() {
         return say(ruled('Use the module.'));
       }
       if (q.step !== 'review') {
+        at.writes += 1;
         return say(JSON.stringify({ words: 'Changed.', code: code(at.code),
           settled: true }));
       }
@@ -46,40 +47,51 @@ function lamp() {
       { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] },
       file, dir).catch((e) => [e.message]);
   };
-  return { at, run };
+  // the code changed on disk: the filed source of the module
+  const edit = (n) => fs.writeFileSync(path.join(dir, 'org', 'own-modules',
+    'a-lamp.ts'), `${code(n)}\n`);
+  return { at, run, edit };
 }
 
 test('changed code is reviewed anew, the same code never twice', async () => {
-  const { at, run } = lamp();
+  const { at, run, edit } = lamp();
   assert.deepEqual(await run(), []);
-  const first = at.reviewed.length;
+  const paid = () => [at.writes, at.reviewed.length];
+  const [writes, first] = paid();
   assert.ok(first);
   assert.deepEqual(await run(), []);
-  assert.equal(at.reviewed.length, first);
-  Object.assign(at, { code: 2, score: 10 });
-  await run();
-  assert.ok(at.reviewed.includes(2), 'the new code went unreviewed');
-  const second = at.reviewed.length;
-  await run();
-  assert.equal(at.reviewed.length, second);
-  // the first code's yes still stands for the first code
-  at.code = 1;
   assert.deepEqual(await run(), []);
-  assert.equal(at.reviewed.length, second);
+  assert.deepEqual(paid(), [writes, first], 'unchanged code was paid for');
+  // the one paid step of changed code is its review
+  at.code = 2;
+  edit(2);
+  assert.deepEqual(await run(), []);
+  assert.deepEqual(paid(), [writes, first + 1]);
+  assert.equal(at.reviewed.at(-1), 2, 'the new code went unreviewed');
+  // a write follows only where that review asks for it
+  Object.assign(at, { code: 3, score: 10 });
+  edit(3);
+  await run();
+  assert.ok(at.reviewed.includes(3), 'the new code went unreviewed');
+  assert.ok(at.writes > writes, 'the review asked for a write');
+  const spent = paid();
+  await run();
+  assert.deepEqual(paid(), spent);
 });
 
 test('a late yes files the code it was about, and only that', async (t) => {
   t.mock.timers.enable({ apis: ['Date'],
     now: Date.parse('2026-01-05T08:00:00Z') });
-  const { at, run } = lamp();
+  const { at, run, edit } = lamp();
   Object.assign(at, { score: 60, yes: false });
   assert.ok((await run()).length);
-  const seen = at.reviewed.length;
+  const seen = [at.writes, at.reviewed.length];
   at.yes = true;
   t.mock.timers.tick(11 * 60_000);
   assert.deepEqual(await run(), []);
-  assert.equal(at.reviewed.length, seen);
+  assert.deepEqual([at.writes, at.reviewed.length], seen);
   Object.assign(at, { code: 3, score: 10 });
+  edit(3);
   await run();
   assert.ok(at.reviewed.includes(3), 'the new code went unreviewed');
 });
