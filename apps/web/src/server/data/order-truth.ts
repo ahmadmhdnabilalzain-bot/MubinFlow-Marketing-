@@ -1,7 +1,8 @@
 // The one place that knows, for each of a client's orders, what has
 // happened, what the checkout would take, and which step the client can
 // take now and where. Every screen asks it; none works it out alone.
-import { chatRouteOf, serviceChat } from "../../lib/service-chats";
+import { chatRouteOf, serviceChat, type ServiceChat }
+  from "../../lib/service-chats";
 import { stepsToCome } from "../../lib/order-timeline-view";
 import { owesAnswers, payMend } from "../../lib/pay-mend";
 import { isClientStep, stepOffer, type StepFacts }
@@ -32,16 +33,16 @@ const chatOf = (service: string) =>
 
 const node = () => loadServer<typeof Node>("service-timeline-node.ts");
 
-/** The names of the services an order is for; empty when unknown. */
-export async function orderName(client: string, order: string,
-  lang: "en" | "ar"): Promise<string> {
+/** The services of an order, in the order they were chosen. */
+export async function orderServices(client: string, order: string):
+  Promise<ServiceChat[]> {
   const o = await (await signupWorld()).book.order(client, order);
   const ids: readonly string[] = o?.service ? [o.service]
     : o?.orderedServices ?? [];
   return ids.flatMap((id) => {
     const s = serviceChat(CHAT_ID[id] ?? id);
-    return s ? [s.name[lang]] : [];
-  }).join(" · ");
+    return s ? [s] : [];
+  });
 }
 
 /** Whether the checkout would take a payment for this order now. */
