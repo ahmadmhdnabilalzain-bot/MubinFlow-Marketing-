@@ -22,7 +22,7 @@ the [media source rule](../frameworks/media-source-per-piece.md).
 5. Settle the media source for each piece (client's own or smart-tool
    made; we sell no shoots). Done
    when every piece has one source and one reason.
-6. Write one plain line: what you chose and why, and how to
+6. Write in plain words what you chose and why, and how to
    correct it. Done when a client with no marketing words can answer
    "yes" or say what to change.
 7. A clear client request wins: rebuild inside it, say what it leaves
@@ -43,7 +43,7 @@ No format asked of the client; one media source per piece; the plan
 costed is the plan chosen or requested; assumptions dated.
 
 ## Output
-The `client-brief` with a derived-plan section and the one-line
+The `client-brief` with a derived-plan section and the plain-words
 choice.
 
 ## Failure modes

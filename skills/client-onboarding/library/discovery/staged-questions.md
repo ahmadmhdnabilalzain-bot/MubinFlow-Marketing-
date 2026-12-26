@@ -44,7 +44,7 @@ the three guardrails below. You hold the conversation.
 1. **No reference sites.** Reference sites go in `benchmarks`, each
    with what the client likes about it. A client who names none, or
    says "I don't know what I want", is shown the three `directions`
-   of the set (name and one line each) and picks one: record
+   of the set (name and what each looks like) and picks one: record
    `directionPick`. Do not choose for them.
 2. **Missing assets.** Ask whether the client has the logo, the
    copy and the photos and record `assets` (true means the client
