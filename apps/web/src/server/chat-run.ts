@@ -65,7 +65,9 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
   /** Told what a turn is doing, as it starts. */
-  step?: MarketingIntakeChatDeps["step"] };
+  step?: MarketingIntakeChatDeps["step"];
+  /** The one id of this turn's reply: a second store of it is dropped. */
+  replyId?: MarketingIntakeChatDeps["replyId"] };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {

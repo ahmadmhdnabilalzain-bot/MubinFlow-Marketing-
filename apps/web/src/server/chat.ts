@@ -18,6 +18,7 @@ import {
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { intakeJob } from "../../../../tools/lib/chat-folder.mjs";
+import { turnReplyId } from "../../../../tools/lib/turn-stop.mjs";
 import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
@@ -141,7 +142,8 @@ export async function runChat(a: ChatAct,
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
-      records: await records(), ...(step ? { step } : {}) }, a);
+      records: await records(), ...(step ? { step } : {}),
+      replyId: turnReplyId }, a);
     });
 }
 

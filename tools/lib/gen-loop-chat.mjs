@@ -26,7 +26,7 @@ import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { answeredTalk } from "./chat-answered.mjs";
 import { askAll, passedOlder } from "./chat-turn.mjs";
-import { turnAnswered, turnMessage, turnMessages, turnStored, turnTexts }
+import { turnAnswered, turnMessage, turnMessages, turnReplyId, turnTexts }
   from "./turn-stop.mjs";
 import { carried, NOTE, OUT, outcomesOf, review, talkSay, told }
   from "./chat-seat.mjs";
@@ -89,19 +89,14 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const finish = async () => {
     if (turnMessage() === undefined) await delivered(book, ctx);
   };
-  // words the client already has are not said again, only marked
-  const stored = (messages) => messages.length > 0
-    && messages.every((m) => turnStored().includes(m));
   const older = passedOlder(ids, name, bookOf);
   if (older) {
     turnAnswered([older.id]);
-    return sayAgain(r, stored(older.kept.messages)
-      ? { ...older.kept, messages: [] } : older.kept, rec, o);
+    return sayAgain(r, older.kept, rec, o);
   }
   turnAnswered(ids.length ? ids : undefined);
   if (sent) {
-    const again = await sayAgain(r, stored(sent.messages)
-      ? { ...sent, messages: [] } : sent, rec, o);
+    const again = await sayAgain(r, sent, rec, o);
     await finish();
     return again;
   }
@@ -184,7 +179,9 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   rec.finalHash = sha(t.said);
   // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
-  for (const m of t.messages) r.emit({ kind: "message", text: m });
+  for (const m of t.messages) {
+    r.emit({ kind: "message", text: m, reply: turnReplyId() });
+  }
   o.onRecord?.(rec);
   await finish();
   return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),

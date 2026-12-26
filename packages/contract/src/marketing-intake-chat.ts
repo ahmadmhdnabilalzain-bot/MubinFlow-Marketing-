@@ -88,7 +88,10 @@ export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 
 const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
-  at: Timestamp });
+  at: Timestamp,
+  /** A reply's fixed id: the client messages it answers. The record
+   * takes each id once. */
+  reply: marketingData(400).optional() });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */

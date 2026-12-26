@@ -16,8 +16,11 @@ export const turnMessage = () => turns.getStore()?.message;
 export const turnMessages = () => turns.getStore()?.messages;
 /** Their words, in the same order, where the host gave them. */
 export const turnTexts = () => turns.getStore()?.texts;
-/** The replies already stored for the client for this turn's messages. */
-export const turnStored = () => turns.getStore()?.said ?? [];
+/** The fixed id of the reply being made: the messages it answers. */
+export function turnReplyId() {
+  const turn = turns.getStore();
+  return (turn?.answered ?? turn?.messages)?.join('+') || undefined;
+}
 /** Says which of the turn's messages the reply was made for. */
 export function turnAnswered(ids) {
   const turn = turns.getStore();

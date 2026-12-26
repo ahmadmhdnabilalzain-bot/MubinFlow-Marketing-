@@ -30,6 +30,7 @@ function world() {
   const w = { speaks: false, mute: false, dieAtMark: false, down: false,
     calls: 0, asked: 0 };
   const turns: DeskTurn[] = [];
+  const stored = new Set<string>();
   const ids = (t: string) => [...t.matchAll(/^(\S+\/m\d): /gm)]
     .map((m) => m[1]!);
   const ask = async (a: Ask) => {
@@ -69,8 +70,14 @@ function world() {
         throw new Error("the model is down");
       }
       await withUsage({ job: "INT-intake-demo", dir }, () =>
-        session.run({ first: text, emit: (e: { text: string }) =>
-          said.push({ from: "agent", text: e.text }) }));
+        session.run({ first: text, emit: (e: { text: string;
+          reply?: string }) => {
+          // the store takes each reply id once, as the record does
+          if (!e.reply || !stored.has(e.reply)) {
+            said.push({ from: "agent", text: e.text });
+          }
+          if (e.reply) stored.add(e.reply);
+        } }));
     } catch (e) {
       return { ok: false, code: "agent-refused",
         message: (e as Error).message };
@@ -183,6 +190,17 @@ describe("the reply's checker", () => {
       await x.say("m2", "Do you work Sundays?");
       await x.run(40);
       expect(x.got()).toEqual([PRICE, SUNDAY]);
+      expect(x.rows()).toEqual([]);
+    });
+
+  it("a lost draft and no further message: the desk sends it by itself",
+    async () => {
+      const x = world();
+      await x.passed();
+      fs.rmSync(path.join(x.dir, "chat-drafts"), { recursive: true,
+        force: true });
+      await x.run(180);
+      expect(x.got()).toEqual([PRICE]);
       expect(x.rows()).toEqual([]);
     });
 });

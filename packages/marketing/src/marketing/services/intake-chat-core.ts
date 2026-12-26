@@ -253,9 +253,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
       ? `${MARKETING_SECRET_SAID} ${say}` : say;
-    const next = { ...r.cur, turns: [...kept,
-      ...marketingWordTurns("agent" as const, told2, at),
-      ...marketingWordTurns("agent" as const, back, at)] };
+    // one write: a reply the record already holds is passed over
+    const id = d.replyId?.();
+    const said = id && kept.some((x) => x.reply === id) ? []
+      : [...marketingWordTurns("agent" as const, told2, at),
+        ...marketingWordTurns("agent" as const, back, at)]
+        .map((x) => (id ? { ...x, reply: id } : x));
+    const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
