@@ -15,6 +15,7 @@ import {
   briefInput, inOrder, openOrder, read, readText, says, session, signs,
   submits, workdir, write, writesRead,
 } from './lib/make-testkit.mjs';
+import { ownSeat } from './lib/own-seat-testkit.mjs';
 
 // These tests stand in a maker that submits faults unchecked, to prove the
 // host's own gates still judge it (am-40: a real one checks first).
@@ -224,7 +225,7 @@ test('a brief signed off is not made again', async () => {
   await run('make', w.file, 'client-brief', w.o, inOrder(
     submits(brief(w, GOOD)), signs('demo-bakery', 'client-brief')));
   const ok = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed' });
+    { ...ownSeat(w.file), typed: 'Confirmed' });
   assert.equal(ok.code, 0, ok.out);
   const before = fs.readFileSync(w.file, 'utf8');
   const again = await run('make', w.file, 'client-brief', w.o,

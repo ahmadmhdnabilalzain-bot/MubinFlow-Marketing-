@@ -82,7 +82,7 @@ describe("SOC-L3: a verified payment writes the plan approval", () => {
       expect(c.ok && c.record.state).toBe("succeeded");
       expect(c.ok && c.record.providerRef).toBe(ev!.id);
       const o = (await w.s.book.order(up.client, up.order.id))!;
-      const fils = o.grossFils - o.creditFils;
+      const fils = o.grossFils;
       expect(c.ok && Number(c.record.amount)).toBe(fils / 100);
       // the run budget's gate now says yes to a post of this order
       expect(await w.wiring.schedule!.maySpend(up.client, up.order.id,

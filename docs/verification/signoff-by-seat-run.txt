@@ -1,0 +1,8 @@
+A made-up client order, brief waiting. The real command:
+
+$ visual-flow signoff order.json client-brief --typed Confirmed --by Sara
+REFUSED sign-not-your-order: only the order's own client signs for it (exit 1)
+$ visual-flow signoff order.json client-brief --typed Confirmed --client demo-florist
+REFUSED sign-not-your-order: only the order's own client signs for it (exit 1)
+$ visual-flow signoff order.json client-brief --typed Confirmed --client nakhla-site --by Noor
+SIGNED client-brief by the client (typed word)

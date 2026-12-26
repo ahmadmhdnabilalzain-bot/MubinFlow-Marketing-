@@ -75,8 +75,9 @@ function product(o) {
       `${k}; soft shadow under the plinth.`,
       'A cursor-less highlight steps along the fleet rows.', p(1)),
     C('Straight to the work: {product:2} typed into the first screen',
-      'Types out the name MubinFlow - Marketing beside the broker '
-      + 'screen, wordmark above.',
+      // a name typed in full, not by its slot: code fills the slot (5br)
+      `Types out the name ${slotTable(o).products.at(1)?.name} beside the `
+      + 'first screen, wordmark above.',
       'The platform for UAE business systems',
       'Built for UAE businesses: {product:1} and {product:2}.',
       `${k}.`, 'Slow fade.', p(0))];

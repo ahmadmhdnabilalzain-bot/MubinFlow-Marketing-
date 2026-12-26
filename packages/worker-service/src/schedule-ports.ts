@@ -14,6 +14,7 @@ import {
   sendsAiLabel, totalOf, zernioPlatform, type MediaFile,
   type CampaignApproval, type CampaignPlan, type Http, type Objective,
 } from "@payroll/marketing-connect-zernio";
+import { marketingAgreedPlatforms } from "@payroll/marketing/marketing";
 import type { NewUnit } from "@payroll/marketing-queue";
 import type { ServiceRecords } from "./records";
 import type {
@@ -33,11 +34,23 @@ export const FORM = "social-form";
 export type FormPlatforms = { platforms: { platform: string;
   handle: string }[] };
 const bare = (h: string) => h.trim().replace(/^@/, "").toLowerCase();
+
+/** The platforms a link may be asked for: those of the client's yes to
+ * a paid content order (the sign-in gates' own rule). None when the
+ * order is not paid or the client's records cannot be read. */
+async function agreed(d: ScheduleDoors, client: string, order: string,
+  form: FormPlatforms | undefined): Promise<string[]> {
+  const store = d.ports?.store;
+  const paid = await store?.get(client, "signup-order", order);
+  if (!store || !paid?.ok || paid.record.state !== "paid") return [];
+  return (await marketingAgreedPlatforms(store, client, "organic-social",
+    order, async () => form)).map(canonPlatform);
+}
 const PLANS = "schedule-campaign";
 const APPROVALS = "schedule-campaign-approval";
 
 /** The record of one scheduling order, written when it is paid. */
-export type ScheduleOrderRecord = { profileId?: string; platforms: string[];
+export type ScheduleOrderRecord = { profileId?: string;
   campaign: boolean; periodStart: string; periodDays: number;
   /** The social content order whose approved pieces are scheduled. */
   contentOrder: string; closed?: boolean;
@@ -240,10 +253,12 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
       const shut = r.closed === true || sr?.closed === true;
       const form = await d.records.get<FormPlatforms>(FORM,
         keyOf(client, r.contentOrder));
+      const platforms = await agreed(d, client, r.contentOrder, form);
       const chosen = (form?.platforms ?? []).map((x) => ({
-        platform: canonPlatform(x.platform), handle: bare(x.handle) }));
+        platform: canonPlatform(x.platform), handle: bare(x.handle) }))
+        .filter((x) => platforms.includes(x.platform));
       return { profileId: await profile(client, order),
-        platforms: form ? chosen.map((x) => x.platform) : r.platforms,
+        platforms,
         handles: Object.fromEntries(chosen.map((x) => [x.platform,
           x.handle])),
         campaign: r.campaign, periodStart: r.periodStart,

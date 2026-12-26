@@ -8,6 +8,7 @@ import { assessInput, briefInput, inOrder, openOrder, read, says, session,
   readText, signs, submits, workdir, write, writesRead }
   from './lib/make-testkit.mjs';
 import { STOPPED } from './lib/talk-ruling.mjs';
+import { ownSeat } from './lib/own-seat-testkit.mjs';
 
 const NAME = { 'name-ar': 'مخبز الصباح' };
 
@@ -22,7 +23,8 @@ test('a maker on the tools road is told to send `used`', async () => {
   const order = read(file);
   await run('make', file, 'client-brief', o, { session: inOrder(
     submits(briefInput(order)), signs('demo-bakery', 'client-brief')) });
-  await run('signoff', file, 'client-brief', { typed: 'Confirmed' });
+  await run('signoff', file, 'client-brief', {
+    ...ownSeat(file), typed: 'Confirmed' });
   const told = [];
   const maker = session(async (r) => {
     told.push(JSON.stringify(r, (k, v) => (typeof v === 'function'
@@ -48,7 +50,8 @@ test('a source ruled against is remade with the ruling in the ask',
     await run('make', file, 'client-brief', o, { session: inOrder(
       submits(briefInput(read(file))), signs('demo-bakery',
         'client-brief')) });
-    await run('signoff', file, 'client-brief', { typed: 'Confirmed' });
+    await run('signoff', file, 'client-brief', {
+      ...ownSeat(file), typed: 'Confirmed' });
     await run('make', file, 'assessment-website', o, { session: inOrder(
       submits(assessInput(read(file))), signs('demo-bakery',
         'assessment-website')) });

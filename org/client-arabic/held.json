@@ -2582,6 +2582,13 @@
    ]
   },
   "app-setup": {
+   "afterPayment": [
+    "You can connect this account once a paid order of yours ",
+    "includes it."
+   ],
+   "orderNotOurs": [
+    "This order is a client's own, so only that client can sign it."
+   ],
    "start-label": [
     "Start of the period"
    ],

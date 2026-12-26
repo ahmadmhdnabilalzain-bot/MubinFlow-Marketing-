@@ -1,0 +1,22 @@
+[
+ {
+  "id": "stock-home",
+  "product": "Nakhla - Stock",
+  "file": "tools/fixtures/made-order/screens/stock-home.png"
+ },
+ {
+  "id": "stock-list",
+  "product": "Nakhla - Stock",
+  "file": "tools/fixtures/made-order/screens/stock-list.png"
+ },
+ {
+  "id": "bookings-day",
+  "product": "Nakhla - Bookings",
+  "file": "tools/fixtures/made-order/screens/bookings-day.png"
+ },
+ {
+  "id": "bookings-form",
+  "product": "Nakhla - Bookings",
+  "file": "tools/fixtures/made-order/screens/bookings-form.png"
+ }
+]

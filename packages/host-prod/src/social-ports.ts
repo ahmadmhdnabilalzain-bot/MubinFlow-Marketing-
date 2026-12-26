@@ -179,7 +179,6 @@ SocialOrderPorts {
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
-    ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     // what a caption is checked against: the order's signed-off brief
     captionRules: async (c, o) => await orderOf(c, o)

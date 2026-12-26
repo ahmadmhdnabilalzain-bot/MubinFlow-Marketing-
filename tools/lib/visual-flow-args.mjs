@@ -32,8 +32,7 @@
 //     read-questions <order.json> (the read's open fields as questions)
 //     brief-arabic <order.json> (the Arabic seat drafts the brief)
 //     readback <order.json> (a second seat restates the signed brief;
-//     a fact mismatch holds the order)   readback-confirm <order.json>
-//     --typed <word> --by <name>   questions <order.json>
+//     a fact mismatch holds the order)   questions <order.json>
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -49,6 +48,8 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//     [--client <id of the signed-in seat>; without it only our own
+//     site's order is signed]
 //     [--said "<the sentence the word was in>"]
 //   node --import tsx tools/visual-flow.mjs new-concepts <order.json>
 //     --said "<words>" --by owner  (sets the signed concept round aside)
@@ -109,7 +110,7 @@
 import { NO_FILE } from './delivery-dispatch.mjs';
 
 export const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
-  'readback', 'readback-confirm', 'brief-arabic', 'questions'];
+  'readback', 'brief-arabic', 'questions'];
 
 /** Commands that need no references: they make and judge no picture. */
 export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',

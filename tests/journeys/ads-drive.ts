@@ -87,7 +87,8 @@ export async function paidAdsClient(w: World, t: { did(s: string): void }) {
   await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));
-  const unit = await payAndStart(w, t, up as Required<typeof up>);
+  const unit = await payAndStart(w, t,
+    up as Required<typeof up> & { job: string });
   await approvePlan(w, up.client, up.order.id);
   const env = jobsEnv(w.h, w.wiring, "journey") as unknown as JobEnv;
   const records = pgRecords(w.h.db, w.h.time.iso);
