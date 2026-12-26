@@ -67,11 +67,11 @@ async function against() {
 }
 
 /** Held: not ok, one row, still due, and no seat was asked to judge. */
-async function held(file, why = /have not changed/) {
+async function held(file) {
   for (let i = 0; i < 2; i += 1) {
     const { done, filed } = await run(file, 9, NO);
     assert.equal(done.ok, false);
-    assert.match(done.message, why);
+    assert.match(done.message, /have not changed/);
     assert.deepEqual(filed, []);
   }
   assert.equal(rows(file).length, 1);
@@ -95,7 +95,7 @@ test('ruled against: brought back after a weak change, held', async () => {
   await held(file);
 });
 
-// files that differ with nothing that shows: cannot say, never "unchanged"
+// files that differ in nothing a visitor meets: the same build
 const touched = (page) => [
   ['a zero-width mark', (d) => page(d, (h) => h.replace('one', 'o\u200bne'))],
   ['a direction mark', (d) => page(d, (h) => h.replace('one', '\u202bone'))],
@@ -108,11 +108,11 @@ const onPage = (dir, change) => {
 };
 
 for (const [name, touch] of touched(onPage)) {
-  test(`ruled against: ${name} cannot be told, held`, async () => {
+  test(`ruled against: ${name} is no new build`, async () => {
     const { file, ruledDir } = await against();
     copy(file, ruledDir, 'again');
     touch(path.join(path.dirname(file), 'again'));
-    await held(file, /cannot say what a visitor sees.*files differ/);
+    await held(file);
   });
 }
 

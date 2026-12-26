@@ -15,6 +15,11 @@ const unseen = (name, before, after, css) => test(`cannot say: ${name}`,
     assert.ok(a.mark && b.mark, a.cannot ?? b.cannot);
     assert.equal(seenVerdict(a, b), 'cannot');
   });
+const same = (name, before, after, css) => test(`unchanged: ${name}`,
+  async () => {
+    const [a, b] = [await look(before, css), await look(after, css)];
+    assert.equal(seenVerdict(a, b), 'unchanged', b.cannot);
+  });
 const seen = (name, before, after, css) => test(`changed: ${name}`,
   async () => {
     const [a, b] = [await look(before, css), await look(after, css)];
@@ -30,11 +35,11 @@ unseen('text off the screen', `${OFF}one</p>`, `${OFF}two</p>`);
 const CLIP = '<p style="position:absolute;width:1px;height:1px;'
   + 'overflow:hidden;clip:rect(0 0 0 0)">';
 unseen('text clipped to a point', `${CLIP}one</p>`, `${CLIP}two</p>`);
-unseen('an outside script that never loads', '',
+same('an outside script that never loads', '',
   '<script src="https://example.invalid/a.js"></script>');
-unseen('an outside pixel of no size', '',
+same('an outside pixel of no size', '',
   '<img src="https://example.invalid/p.gif" width="0" height="0" alt="">');
-unseen('a link written another way', '<a href="c.html">Go</a>',
+same('a link written another way', '<a href="c.html">Go</a>',
   '<a href="./c.html">Go</a>');
 
 const DET = (to) => `<details><summary>More</summary><a href="${to}">Go</a>`

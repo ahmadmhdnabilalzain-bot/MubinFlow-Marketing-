@@ -1,5 +1,5 @@
-// Files that differ with nothing a visitor can see: neither
-// "changed" nor "unchanged" (lib/page-seen.mjs).
+// Files that differ with nothing a visitor can see: never "changed"
+// (lib/page-seen.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seenDiff, seenOf, seenVerdict } from './lib/page-seen.mjs';
@@ -42,12 +42,16 @@ const HIDDEN = {
     + '<script src="app.js">'),
 };
 
+// only where words differ that nobody sees is there no answer; the same
+// words, links and painted look are the same build (the lead's ruling)
+const SAID = ['text in a hidden block'];
 const was = await seenOf(build());
 
 for (const [name, change] of Object.entries(HIDDEN)) {
-  test(`cannot say: ${name}`, async () => {
+  const want = SAID.includes(name) ? 'cannot' : 'unchanged';
+  test(`${want}: ${name}`, async () => {
     const now = await seenOf(build(change));
-    assert.equal(seenVerdict(was, now), 'cannot', now.cannot
+    assert.equal(seenVerdict(was, now), want, now.cannot
       ?? JSON.stringify(seenDiff(was, now)));
   });
 }

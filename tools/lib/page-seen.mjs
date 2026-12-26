@@ -157,8 +157,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     const states = await statesOf({ page, quiet: () => quiet(at) },
       (n) => shot.replace(/png$/, `state${n}.png`));
     // what was asked of elsewhere and refused shows, or not, in the pictures
-    return { words: sha(JSON.stringify([read.words, films,
-      [...new Set(states.links)].sort()])),
+    return { words: sha(JSON.stringify([read.words, films])),
+    said: sha(JSON.stringify(read.said)),
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
@@ -209,8 +209,8 @@ export async function seenOf(dir, { keep } = {}) {
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages);
     const two = await takeAll(at(), pages);
-    const moved = Object.keys(one).find((k) => one[k].words
-      !== two[k].words || one[k].picture !== two[k].picture);
+    const moved = Object.keys(one).find((k) => ['words', 'said', 'picture']
+      .some((x) => one[k][x] !== two[k][x]));
     if (moved) {
       const what = one[moved].words === two[moved].words ? 'picture' : 'words';
       return { cannot: `two takes of the same build differ: ${moved} (${
@@ -221,7 +221,8 @@ export async function seenOf(dir, { keep } = {}) {
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
-      unshown };
+      said: sha(JSON.stringify(Object.entries(views)
+        .map(([k, v]) => [k, v.said]))), unshown };
     return keep ? keepLook(keep, look) : look;
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
@@ -231,12 +232,15 @@ export async function seenOf(dir, { keep } = {}) {
   }
 }
 
-/** 'unchanged' (the same files), 'changed' (something seen differs) or
- * 'cannot' (no honest answer), from one build's look to the other's. */
+/** 'changed' (something seen or a link differs), 'unchanged' (the same
+ * files, or the same words, links and painted look) or 'cannot' (words
+ * differ with nothing seen, or no look), from one build's to the other's. */
 export function seenVerdict(was, now) {
   if (was.cannot || now.cannot) return 'cannot';
   if (was.files === now.files) return 'unchanged';
-  return was.mark === now.mark ? 'cannot' : 'changed';
+  if (was.mark !== now.mark) return 'changed';
+  return was.said !== undefined && was.said === now.said
+    ? 'unchanged' : 'cannot';
 }
 
 /** The views added, removed and changed from one build to the other. */

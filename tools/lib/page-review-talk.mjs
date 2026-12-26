@@ -66,19 +66,19 @@ async function looked({ file, looks = new Map(), deps }, dir) {
 const newest = (order, file) =>
   folderOf(file, buildRecordOf(order).rec.buildDir);
 
-const marked = (seen) => `[build sha256:${seen.mark}+${seen.files}]`;
+const marked = (seen) => `[build sha256:${seen.mark}+${seen.said}]`;
 const lookOf = (mark) => mark.split('+')[0];
 
 const talked = (order) => pageTalks(order).flatMap((t) => t.turns)
   .flatMap((x) => x.text.match(BUILDS) ?? []);
 
-/** The mark of the newest build in a talk: what shows of it and the print
- * of its files. Files that differ from an earlier build of the talk with
- * nothing seen to differ are neither a new build nor the same one. */
+/** The mark of the newest build in a talk: what shows of it and what it
+ * says. One that looks like an earlier build of the talk and says other
+ * words is neither a new build nor the same one. */
 export async function buildMark(ctx, order) {
   const mark = marked(await looked(ctx, newest(order, ctx.file)));
   if (talked(order).some((x) => x !== mark && lookOf(x) === lookOf(mark))) {
-    throw new CannotSay('the files differ from an earlier build, and nothing '
+    throw new CannotSay('the words differ from an earlier build, and nothing '
       + 'that shows does');
   }
   return mark;

@@ -19,8 +19,8 @@ export function readPage() {
     words.push(['options', ...[...f.options].map((o) => plain(o.text))]
       .join('|'));
   }
-  words.push(...all('a[href],area[href]').filter(seen).map((a) =>
-    `to ${to(a.href)}`));
+  // every link, on show now or once something is opened
+  words.push(...all('a[href],area[href]').map((a) => `to ${to(a.href)}`));
   words.push(...all('form[action]').filter(seen).map((f) =>
     `post ${to(f.action)}`));
   words.push(...all('[alt]').filter((i) => seen(i) && plain(i.alt))
@@ -29,8 +29,18 @@ export function readPage() {
     .filter((v) => v.getAttribute('src')
       && seen(v.closest('video,audio') ?? v));
   words.push(...players.map((v) => `film ${to(v.src)}`));
+  // every word the page holds, shown or not: the same ones, with the same
+  // look and links, make a build the same to a visitor
+  const said = [plain(document.title)];
+  const every = document.createTreeWalker(document.body,
+    NodeFilter.SHOW_TEXT);
+  for (let n = every.nextNode(); n; n = every.nextNode()) {
+    if (n.parentElement.closest('script,style,noscript,template')) continue;
+    if (plain(n.data)) said.push(plain(n.data));
+  }
   const unshown = [
     players.length && 'films (compared by their file, not watched)',
   ].filter(Boolean);
-  return { words, films: players.map((v) => v.currentSrc || v.src), unshown };
+  return { words, said, unshown,
+    films: players.map((v) => v.currentSrc || v.src) };
 }

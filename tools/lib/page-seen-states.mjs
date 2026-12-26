@@ -2,7 +2,6 @@
 // each is done in turn. Where the browser then paints something else, a
 // picture of the screen is set against the one at rest: what shows no
 // difference there is none. Two builds are compared by what was painted.
-// Where a link it brings up goes is read too.
 // One part of each kind is tried (every opening): what is not tried cannot
 // pass as unchanged, for only the same files do.
 import crypto from 'node:crypto';
@@ -48,10 +47,11 @@ function targetsOf() {
   for (const s of document.styleSheets) {
     try { rules(s.cssRules); } catch { /* from elsewhere: not read */ }
   }
-  return [...['hover', 'focus', 'active'].flatMap((how) =>
-    [...found[how]].map((selector) => ({ how, selector }))),
-  ...['details', '[popover]', 'dialog', '[aria-expanded="false"]']
-    .map((selector) => ({ how: 'open', selector }))];
+  // openings first: the tries of a view are few, and they hide the most
+  return [...['details', '[popover]', 'dialog', '[aria-expanded="false"]']
+    .map((selector) => ({ how: 'open', selector })),
+  ...['hover', 'focus', 'active'].flatMap((how) =>
+    [...found[how]].map((selector) => ({ how, selector })))];
 }
 
 const DO = {
@@ -109,19 +109,10 @@ function painted() {
   return out;
 }
 
-/** In the page: where the links on show go. */
-function linksOf() {
-  return [...document.querySelectorAll('a[href],area[href]')]
-    .filter((a) => a.checkVisibility({ visibilityProperty: true,
-      opacityProperty: true }))
-    .map((a) => a.href.replace(location.origin, ''));
-}
-
-/** { found: [{ name, hash, shot }], links, over } of the states that show
+/** { found: [{ name, hash, shot }], over } of the states that show
  * something the page at rest does not; `shot(n)` names the n-th file. */
 export async function statesOf({ page, quiet }, shot) {
   const found = [];
-  const links = [];
   const done = new Set();
   const picture = async (path) => {
     await quiet();
@@ -131,7 +122,7 @@ export async function statesOf({ page, quiet }, shot) {
   for (const { how, selector } of await page.evaluate(targetsOf)) {
     const parts = await page.$$(selector).catch(() => []);
     for (const h of parts) {
-      if (tried >= TRIES) return { found, links, over: true };
+      if (tried >= TRIES) return { found, over: true };
       if (how !== 'open' && !await h.isVisible()) continue;
       const kind = `${how} ${await h.evaluate(kindOf)}`;
       if (how !== 'open' && done.has(kind)) continue;
@@ -142,12 +133,9 @@ export async function statesOf({ page, quiet }, shot) {
         block: 'center', behavior: 'instant' }));
       await page.mouse.move(-1, -1);
       const rest = new Set(await page.evaluate(painted));
-      const atRest = new Set(await page.evaluate(linksOf));
       const url = page.url();
       await DO[how](page, h);
       await quiet();
-      links.push(...(await page.evaluate(linksOf))
-        .filter((x) => !atRest.has(x)));
       const now = (await page.evaluate(painted)).filter((x) => !rest.has(x));
       const file = shot(found.length);
       const seen = now.length ? sha(await picture(file)) : undefined;
@@ -162,5 +150,5 @@ export async function statesOf({ page, quiet }, shot) {
       }
     }
   }
-  return { found, links, over: false };
+  return { found, over: false };
 }
