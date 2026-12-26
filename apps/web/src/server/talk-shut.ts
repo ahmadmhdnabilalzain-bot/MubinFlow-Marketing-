@@ -4,7 +4,7 @@ import {
   marketingAboutDelivery, marketingAboutPost, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import type { MarketingStore } from "@payroll/marketing/marketing";
-import { jobHeld, orderHeld, postHeld, websiteHeld } from "./made-work";
+import { jobHeld, orderHeld, postHeld } from "./made-work";
 import type { Seat } from "./seat";
 
 /** A job's or an order's download. */
@@ -48,12 +48,23 @@ export const jobWaits = async (seat: Seat, store: MarketingStore,
   client: string, job: string) => await jobHeld(seat, store, client, job)
     || jobTalkShut(store, client, job);
 
-/** The website's documents name no job here: any open talk may be
- * about them. */
-export const websiteWaits = async (store: MarketingStore,
-  client: string) => await websiteHeld(store, client)
-    || await marketingTalkShut(store, client,
-      marketingAboutDelivery("order-unknown")) !== null;
+/** Which of these website documents a talk holds: one about that
+ * document, about the whole website order or job, or naming no order.
+ * Another job's or another piece's talk holds none. */
+export async function websiteDocsShut(store: MarketingStore,
+  client: string, artifacts: readonly string[]): Promise<Set<string>> {
+  const l = await store.list(client, "signup-order", (o) =>
+    o.service === "website"
+    || !!o.orderedServices?.includes("website" as never));
+  const orders = l.ok ? l.records.map((r) => r.record.id) : [];
+  const shut = new Set<string>();
+  for (const artifact of artifacts) {
+    const why = await marketingTalkShut(store, client,
+      { order: { orders }, piece: [artifact], delivery: true });
+    if (why !== null) shut.add(artifact);
+  }
+  return shut;
+}
 
 type Post = Parameters<typeof marketingAboutPost>[2]
   & Parameters<typeof postHeld>[2] & { state: string };
@@ -78,3 +89,16 @@ export const conceptsWait = async (store: MarketingStore, client: string,
   job: string, order: string | null) => await marketingTalkShut(store,
   client, { order: { jobs: [job], orders: [order ?? undefined] },
     piece: CONCEPTS, delivery: true }) !== null;
+
+/** The ads preview while a talk about the order is open: what the client
+ * approved stays; nothing new is shown or asked. */
+export async function adsShown<V extends { moneyAsked: boolean;
+  creatives: { status: string }[] }>(store: MarketingStore,
+  client: string, order: string, v: V):
+  Promise<{ held: boolean; view: V }> {
+  if (!await jobTalkShut(store, client, order)) {
+    return { held: false, view: v };
+  }
+  return { held: true, view: { ...v, moneyAsked: false,
+    creatives: v.creatives.filter((c) => c.status === "approved") } };
+}

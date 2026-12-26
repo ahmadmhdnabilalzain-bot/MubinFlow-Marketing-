@@ -10,6 +10,8 @@ import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor, type AdsAct } from "./door";
+import { kit } from "../../../../server/host";
+import { jobTalkShut } from "../../../../server/talk-shut";
 
 const place = (order: string, plan: string) => withoutBase(
   `/ads-preview/${encodeURIComponent(order)}/`
@@ -31,6 +33,11 @@ async function act(f: FormData, said: string,
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
   const door = await adsDoor();
   const made = a(plan);
+  // a new yes waits while a talk about the order is open
+  if (made && made.kind !== "revise" && await jobTalkShut(
+    (await kit()).ports.store, seat.client, order)) {
+    redirect(`${here}?e=other`);
+  }
   const r = door && made ? await door.act({ client: seat.client,
     name: seat.signer.name }, order, made)
     : { ok: false as const, why: "" };

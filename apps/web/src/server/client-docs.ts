@@ -1,7 +1,8 @@
 // The client's one approval of their website documents (LEDGER 4te,
 // 4yn): the order file of the seat's own client, read and written only
 // through the flow's functions (tools/lib/site-client.mjs).
-import { websiteWaits } from "./talk-shut";
+import { websiteHeld } from "./made-work";
+import { websiteDocsShut } from "./talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -20,6 +21,8 @@ export type SiteDoc = { artifact: "website-brief"
   pages?: { path: string; heading: string; english: string;
     arabic: string }[] };
 export type SiteDocs = { docs: SiteDoc[]; canApprove: boolean;
+  /** A talk holds a document that is not yet approved. */
+  finishing?: true;
   facts: { step: "documents-ready" | "documents-changed"
     | "documents-approved"; at: string }[] };
 type Out = { ok: boolean; code?: string };
@@ -53,7 +56,7 @@ Promise<SiteDocs | null> {
   const file = fileOf(client);
   if (!file) return null;
   const k = await seatFor(seat, client, ["client-owner", "client-member"]);
-  if (!k.ok || await websiteWaits(k.value.ports.store, client)) return null;
+  if (!k.ok || await websiteHeld(k.value.ports.store, client)) return null;
   const flow = await load();
   let v: SiteDocs;
   // the client's home reads this too: a broken or half-written file is
@@ -61,6 +64,14 @@ Promise<SiteDocs | null> {
   try { v = flow.siteDocsView(file); } catch (e) {
     console.error(`documents unreadable for ${client}`, e);
     return null;
+  }
+  // what the client approved stays; a document still to be seen waits
+  const open = v.docs.filter((d) => d.state !== "approved");
+  const shut = await websiteDocsShut(k.value.ports.store, client,
+    open.map((d) => d.artifact));
+  if (shut.size > 0) {
+    return { ...v, canApprove: false, finishing: true,
+      docs: v.docs.filter((d) => !shut.has(d.artifact)) };
   }
   const some = v.facts.length > 0
     || v.docs.some((d) => d.state === "waiting");
@@ -70,8 +81,10 @@ Promise<SiteDocs | null> {
 /** Only the account owner writes. */
 async function owned(seat: Seat, client: string) {
   const k = await seatFor(seat, client, ["client-owner"]);
-  return k.ok && !await websiteWaits(k.value.ports.store, client)
-    ? fileOf(client) : null;
+  if (!k.ok || await websiteHeld(k.value.ports.store, client)) return null;
+  // a new yes or a change waits while any of the documents is held
+  const v = await siteDocsOf(seat, client);
+  return v?.finishing ? null : fileOf(client);
 }
 
 export const mayApprove = async (seat: Seat, client: string) =>

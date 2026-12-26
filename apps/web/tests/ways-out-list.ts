@@ -2,6 +2,9 @@
 
 /** Way out: the test file and title that prove the hold. */
 export const PROVEN: Record<string, [string, string]> = {
+  "apps/web/src/app/ads-preview/[order]/[plan]/page.tsx":
+    ["apps/web/tests/pieces-talk.test.ts",
+      "the ads preview keeps what was approved"],
   "packages/marketing/src/marketing/services/client-send.ts":
     ["packages/marketing/tests/marketing/services/talk-doors-matrix.test.ts",
       "a delivery message"],
@@ -106,6 +109,84 @@ export const ASKS_ONLY: Record<string, string> = {
 
 /** Ways that hand out no work: why. */
 export const NO_WORK: Record<string, string> = {
+  "apps/web/src/app/sign/orders/[id]/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/sign/orders/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/team/queue/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/team/queue/item/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/decide/lessons/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/decide/support/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/quality/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/agents/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/orders/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/orders/[order]/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/costs/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/standing/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/rules/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/health/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/support/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/clients/[client]/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/clients/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/reports/file/route.ts":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/reports/page.tsx":
+    "the team's own screens always show",
+  "apps/web/src/app/owner/reports/schedule/route.ts":
+    "the team's own screens always show",
+  "apps/web/src/app/invoices/[client]/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/invoices/[client]/[number]/route.ts":
+    "money and orders, no work",
+  "apps/web/src/app/checkout/[client]/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/checkout/hosted/[session]/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/start/social/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/start/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/start/seo/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/start/ads/page.tsx":
+    "money and orders, no work",
+  "apps/web/src/app/sign-up/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/sign-back/route.ts":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/sign-in/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/unsubscribe/[id]/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/support/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/gallery/page.tsx":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/health/route.ts":
+    "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/site/[client]/[...path]/route.ts":
+    "the client's live public pages and their forms",
+  "apps/web/src/app/forms/[site]/[form]/route.ts":
+    "the client's live public pages and their forms",
   "apps/web/src/app/client/account/page.tsx":
     "the client's own details and answers",
   "apps/web/src/app/client/profile/page.tsx":

@@ -28,7 +28,7 @@ const doors = [...readdirSync(path.join(ROOT, "packages"))
   .filter((f) => /\.(ts|mjs)$/.test(f) && !f.includes(".test.")
     && SENDS.some((s) => s.test(read(f))));
 const routes = files("apps/web/src/app").filter((f) =>
-  /app\/(client|api)\/(.*\/)?(page\.tsx|route\.ts)$/.test(f));
+  /\/(page\.tsx|route\.ts)$/.test(f));
 
 const listed: Record<string, unknown> = { ...PROVEN, ...NO_WORK,
   ...ASKS_ONLY };

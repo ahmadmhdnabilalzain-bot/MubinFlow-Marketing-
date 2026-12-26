@@ -205,8 +205,10 @@ const picture = async () => (await (await import(
 
 /** What each route gives: true when the made work came out. */
 const ROUTES: Record<string, () => Promise<boolean>> = {
-  "/client/documents": async () =>
-    (await siteDocsOf(w.owner, CLIENT)) !== null,
+  "/client/documents": async () => {
+    const v = await siteDocsOf(w.owner, CLIENT);
+    return v !== null && !v.finishing;
+  },
   "/client/preview/[job]/tile": async () => await tile() === 200,
   "/client/tune/[job]": async () => await tuner() === 200,
   "/client/month/[order]": async () => {

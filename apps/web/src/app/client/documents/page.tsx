@@ -1,6 +1,4 @@
 import { Finishing } from "../../../components/client/finishing";
-import { kit } from "../../../server/host";
-import { websiteWaits } from "../../../server/talk-shut";
 import { getLocale } from "next-intl/server";
 import { FileText } from "lucide-react";
 import { Button, Card, EmptyState, Field, Input, Status }
@@ -38,8 +36,7 @@ export default async function Documents({ searchParams }: {
       <DocWords id={`err-${error}`} locale={locale} /></p> : null}
     {done ? <div role="status" className="mt-3"><Status tone="ok">
       <DocWords id={`done-${done}`} locale={locale} /></Status></div> : null}
-    {!v && await websiteWaits((await kit()).ports.store, seat.client)
-      ? <Finishing /> : null}
+    {v?.finishing ? <Finishing /> : null}
     {!v ? <EmptyState className="mt-6" icon={<FileText size={20} />}
       title={docLine("none-title", locale).text}
       body={docLine("none", locale).text} /> : <div
