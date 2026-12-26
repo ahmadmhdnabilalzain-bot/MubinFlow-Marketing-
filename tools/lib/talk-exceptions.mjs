@@ -4,7 +4,6 @@
 // cannot be what lets them through: they must hold with both confirming too.
 export const NEVER_GOES_ON = {
   'ruled-preview': 'a concept whose picture was ruled out never passes',
-  'film-bar': 'a ruled film is held, whatever the next compare says',
 };
 
 // Nothing is kept between runs, so there is no same command to run again.

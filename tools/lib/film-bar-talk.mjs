@@ -5,6 +5,7 @@
 // confirms the changed film. Code writes no one's word, and no ruling lifts
 // the bar.
 import { heldError } from './held-row.mjs';
+import { openRows } from './held-rows.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
 import path from 'node:path';
@@ -109,6 +110,35 @@ function spec(a, talkId) {
     act: onRuling(a) };
 }
 
+/** A release gives two fresh tries with the ruling whole, then the same
+ * judge (no ruling lowers the bar). */
+const FRESH = 2;
+
+/** The hold as filed; `held` marks it, so that its row's going is seen. */
+async function hold(a, ruling, open) {
+  a.record.held = true;
+  await a.save();
+  return { hold: holdRow(a, ruling, open) };
+}
+
+/** A released hold's next try: { remake } where the maker changed it. */
+async function retried(a, ruling) {
+  const { record, id, job, dir } = a;
+  const row = openRows(path.join(dir, 'order.json'), job)
+    .some((r) => r.matter === `film-bar/${id}`);
+  if (record.held && !row) {
+    delete record.held;
+    record.fresh = FRESH;
+  }
+  while (ruling && record.fresh && a.fault()) {
+    record.fresh -= 1;
+    await a.save();
+    const change = await work(a, orderText(linesOf(record, a.bar), ruling));
+    if (change.recut) return { remake: true };
+  }
+  return undefined;
+}
+
 /** Runs the talk on this film. Returns { remake } where the makers changed
  * something to assemble, or { hold } with the error that holds the film. */
 export async function barTalk(a) {
@@ -128,15 +158,17 @@ export async function barTalk(a) {
     } catch (e) {
       const left = record.talks.at(-1);
       if (!left || !heldTalk(left)) throw e;
-      return { hold: holdRow(a, rulingOf(left), talkProblems([left])[0]) };
+      return hold(a, rulingOf(left), talkProblems([left])[0]);
     }
   }
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
   // a ruled talk one side never confirmed holds the film, whatever it ruled
   if (ruling && talk.state !== 'confirmed') {
-    return { hold: holdRow(a, ruling, talkProblems([talk])[0]) };
+    return hold(a, ruling, talkProblems([talk])[0]);
   }
+  const again = await retried(a, ruling);
+  if (again) return again;
   if (ruling && talk.stands !== false) {
     if (fault() && !record.recut.ruled) {
       const change = await work(a, orderText(linesOf(record, a.bar),
@@ -149,13 +181,15 @@ export async function barTalk(a) {
     } else if (!fault() && record.recut.ruled && !await askerCheck(talk,
       (task) => a.d.barSay(OPENER, 'confirm', task),
       { ruling, film: record.aspects }, save)) {
-      return { hold: holdRow(a, ruling) };
+      return hold(a, ruling);
     }
   }
   const unsure = ruling && talk.stands === false && !talk.acted;
   // a talk left open holds as well, ruled or not
   const open = talkProblems([talk])[0];
-  if (fault() || unsure || open) return { hold: holdRow(a, ruling, open) };
+  if (fault() || unsure || open) return hold(a, ruling, open);
   rowGoneIn(path.join(a.dir, 'people'), `film-bar/${a.id}`);
+  delete record.held;
+  delete record.fresh;
   return {};
 }

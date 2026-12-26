@@ -66,7 +66,8 @@ export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   const got = had ? was : await d.compareBar(out, lines);
   const record = { ledger: '5ar', film, asked,
     fromFilms: bar.fromFilms, aspects: got.aspects, talks: was.talks ?? [],
-    recut: was.recut ?? {} };
+    recut: was.recut ?? {},
+    ...(was.held && { held: true }), ...(was.fresh && { fresh: was.fresh }) };
   const save = () => keepJson(path.join(dir, name), record);
   save();
   const fault = () => barFault(record, out, bar);
