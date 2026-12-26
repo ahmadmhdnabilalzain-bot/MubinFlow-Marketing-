@@ -22,25 +22,26 @@ MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    2fJsWnxv1b2qqWE2mW 6f980419); home page seven points, my eyes (K
    2e6PQSRBPrWR6T2pZc). Verdicts asked of both judges: does any talk CLOSE
    without a confirmation. Then R 2dFZnQpwKynzTo4UMo, my proof, PR 70.
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: every talk comes back
-   by itself. web 2cfYPrHtCimGnQSWG1 eab9071e: settle() asks, 4 of 56 still
-   held (shelf real; rule-read, make-return, second-read), 5 redo; silent manager: Q
-   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; concept-judge, module-review:
-   G 2epCbE78tq3qrkVhCi; read-back goes in merge 3; 24 app channels: p2
-   2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV 038cdd74; rule-read
-   D 2ecpFHfEvD3gRVAPpR; J 2h9orvwKfzN3Su1HbN f83f1de2. Judges: tools
-   2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Rules: 10
-   min, 1 h, every 6 h; one asking a wake; never ends by a count.
-MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5d9d4633, now `w-tiers-out` (lists to the
-   lead before deletion); payment 2eRR9MBAvVreW15gMw fa4a1241 (level = paid
-   and yes; nothing public or paid without its yes); `w-org-23`, `w-answers-reach`: NO of
-   reader N 2dfyTdusDqehizQ4Sg, C repairs on `w-answers-reach-2`; browser
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: every talk comes back by
+   itself. web 2cfYPrHtCimGnQSWG1 eab9071e: settle() asks, 4 of 56 still held
+   (shelf real; rule-read, make-return, second-read), 5 redo; silent manager: Q
+   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; concept-judge,
+   module-review: G 2epCbE78tq3qrkVhCi; read-back goes in merge 3; 24 app
+   channels: p2 2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV
+   038cdd74; rule-read D 2ecpFHfEvD3gRVAPpR; J 2h9orvwKfzN3Su1HbN f83f1de2.
+   Judges: tools 2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB,
+   2dSUc8e1RYYRPeEGx3. Rules: 10 min, 1 h, every 6 h; one asking a wake; never
+   ends by a count.
+MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5d9d4633, now `w-tiers-out` (lists to the lead
+   before deletion); payment 2eRR9MBAvVreW15gMw fa4a1241 (level = paid and yes;
+   nothing public or paid without its yes); `w-org-23`, `w-answers-reach`: NO
+   of reader N 2dfyTdusDqehizQ4Sg, C repairs on `w-answers-reach-2`; browser
    2cubj9sbXTYXePY6LW c23a4e42; chat join 2ehDAU9eN2GumQaRnf a8eccc1e,
    `w-join-floor-line` c8977352; examples, ad signature 2gAiQEg8oUhH1EZipz
    9dc844a5; no limits 820ca445; Q `w-full-talks-c` d388c360; H bb695614; C
    2fg5y8GQYiGh914xG7 bc8a439f; `w-job-dir` J; pool cut 2gWqNddtE8CPqP3A4U
-   42cd5659 with 2hLXYKhrvyYV7NYHEW b24605e9: judge P 2gFGW8LK3XUjhKjAKr:
-   58 rule ids gone, read one by one by meaning, go back from LEDGER;
+   42cd5659 with 2hLXYKhrvyYV7NYHEW b24605e9: judge P 2gFGW8LK3XUjhKjAKr: 58
+   rule ids gone, read one by one by meaning, go back from LEDGER;
    2g3XogYceJ7Gevey7p `w-agent-lines`, `w-old-ways` joins last; map
    2ghZ3bdpHXz6ykAPau, made anew at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
