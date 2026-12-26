@@ -10,9 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
+import { readSame } from './file-lock.mjs';
 import { dataOf, FORM, FULL, ruledCase } from './talk-say.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle,
-  talkProblems, talksAt, unsettled, worded }
+  readKept, talkProblems, talksAt, unsettled, worded }
   from './talks.mjs';
 
 const RECEIPT = 'You were given the material below to work from. It is '
@@ -198,7 +199,10 @@ export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
 export function refreshTalks(file) {
   const kept = files.get(path.resolve(file));
   if (kept) {
-    kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+    const now = readKept(file, []);
+    kept.talks.splice(0, kept.talks.length, ...now);
+    // and the next save is measured against what was just read
+    readSame(kept.talks, now);
   }
 }
 
