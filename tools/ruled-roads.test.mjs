@@ -55,6 +55,7 @@ const NO_MAKER = {
   'talk-manager': 'what the manager is asked',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
+  'media-rows': 'the row a person reads; the maker has the ruling',
   'talk-rework': 'asks whether a release came after the kept text',
   'talk-second': 'what the manager is asked again',
   'talk-state': 'what a talk means',

@@ -7,8 +7,6 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { handInWhy } from './hand-in.mjs';
-import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { silentHeld } from './talk-ruling.mjs';
@@ -16,11 +14,9 @@ import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
+import { dropRows, holdFor, owed } from './media-rows.mjs';
 import { LATER } from './talks.mjs';
-import { fileSaid, onFile } from './work-print.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
-import { ruledText } from './talk-state.mjs';
-import { rowGone, rowOn } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`;
@@ -58,36 +54,10 @@ async function nextAsk(talk, a, say, file, review) {
   return made;
 }
 
-/** The ruling the next take must meet, whole, for its maker; else ''. */
-const owed = (talk) => (ruledStop(talk) && !talk.acted
-  ? `\nThe manager's ruling, to be met by the next take:\n${
-    ruledText(talk)}\n` : '');
-
 /** The review file's part on a ruling not yet met. */
 const owedWith = async (talk, a, say, file, review) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
     await nextAsk(talk, a, say, file, review)}\n` : '');
-
-/** One row on the order's file for the account manager, while no take has
- * met the ruling, or the ruling could not lift what was found: the take
- * itself is made by the step's worker. */
-function holdFor(a, talk, unlifted) {
-  if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
-  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const why = unlifted ? `${talk.id} is held: ${unlifted}`
-    : onFile(talk) ? `${talk.id} is held: ${fileSaid(talk)}`
-      : handInWhy(talk, a.maker);
-  const row = { order: a.job, matter: talk.id, talk: talk.id,
-    seat: a.maker, why, clock: !unlifted };
-  const rows = order.approvals ?? [];
-  const mine = (r) => r.kind === 'held' && r.matter === talk.id;
-  // one row, saying what holds it now
-  const said = heldRow(row).why;
-  if (rows.some((r) => mine(r) && r.why === said)) return;
-  order.approvals = rows.filter((r) => !mine(r));
-  rowOn(order, row);
-  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
-}
 
 /** Ends the review file with the talk's line, replacing an earlier one. */
 export function stampTalk(file, talk) {
@@ -163,6 +133,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(talksFile(a));
   // a held talk files its row on the order the command names, for its job
   atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
+  // a closed talk keeps no row, whichever run closed it
+  dropRows(a, talksFile(a), baseOf(a));
   // the manager is told what their word cannot lift
   const hard = returned ? cannotLift(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
@@ -190,9 +162,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     fs.writeFileSync(spent, takeOf(a.media));
   }
   holdFor(a, talk, unlifted);
-  if (talk?.state === 'confirmed' && !owed(talk) && !unlifted) {
-    rowGone(a.order, base);
-  }
+  if (!unlifted) dropRows(a, talksFile(a), base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk, unlifted,
     line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };
