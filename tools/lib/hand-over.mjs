@@ -13,6 +13,7 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
+import { followRows, heard, quietly } from './hand-over-heard.mjs';
 import { newWords } from './talk-maker.mjs';
 import { awaitsSign, fileRound, nextRound, unsigned }
   from './hand-over-round.mjs';
@@ -164,7 +165,7 @@ const askAll = (c, reader, list) => seatCall(c, reader,
 
 const verdict = (got, name) => {
   const v = got?.[name];
-  if (typeof v?.usable !== 'boolean') {
+  if (typeof v?.usable !== 'boolean' || !String(v.words ?? '').trim()) {
     throw new Error(`hand-over: no verdict on ${name}`);
   }
   return { settled: v.usable, words: v.words };
@@ -182,24 +183,28 @@ async function talkOf(c, talks, h, first, hold) {
     event: 'opener', material: () => textOf(c.dir, h),
     about: `${h.artifact} v${h.version} was handed to ${h.reader}.`,
     read: async (x) => {
-      const v = seen ?? verdict(jsonIn(await seatCall(c, h.reader,
-        `${about(x)}\n\nAnswer one JSON object: {"${h.artifact}":{"usable"`
-        + `:true|false,"words":"…"}}. ${holds('approval', 'question')}`)),
-      h.artifact);
+      // null: the one call for all its documents brought no verdict
+      const v = seen !== undefined ? seen : await heard(c, x, h.reader,
+        () => seatCall(c, h.reader, `${about(x)}\n\nAnswer one JSON object: `
+          + `{"${h.artifact}":{"usable":true|false,"words":"…"}}. ${
+            holds('approval', 'question')}`),
+        (got) => verdict(jsonIn(got), h.artifact));
       seen = undefined;
-      return v;
+      return v === null ? heard(c, x, h.reader, () => '') : v;
     },
-    again: (words, x) => (hold ? null : seatCall(c, h.maker,
-      `${about(x)}\n\nAnswer the open question.`)),
-    rule: (x) => seatCall(c, x.ruler, `${about(x)}\n\nRule on it. ${
-      RULE_ASK}`),
+    again: (words, x) => (hold ? null : heard(c, x, h.maker,
+      () => seatCall(c, h.maker,
+        `${about(x)}\n\nAnswer the open question.`),
+      (got) => String(got ?? '').trim())),
+    rule: (x) => quietly(c, x.ruler, () => seatCall(c, x.ruler,
+      `${about(x)}\n\nRule on it. ${RULE_ASK}`)),
     // one road a talk: a website document is made again by make
     act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       write: (task) => seatCall(c, h.maker, task),
       check: (task) => seatCall(c, h.reader, task) }),
-    have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
-      + `ruling: ${x.answer}\n${HAVE_ASK}`) });
+    have: (who, x) => quietly(c, who, () => seatCall(c, who, `${about(x)}\n\n`
+      + `The ruling: ${x.answer}\n${HAVE_ASK}`)) });
   if (!PRODUCER[h.artifact]) {
     await fileRound(c, h, talk, { record: textOf(c.dir, h, Infinity),
       by: h.reader });
@@ -222,16 +227,35 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
   const had = hadOf(order);
   const waiting = handOvers(order).filter((h) => !had(h, h.reader)
     && (!deps.only || deps.only.has(idOf(h, h.reader))));
-  for (const reader of new Set(waiting.map((h) => h.reader))) {
-    const list = waiting.filter((h) => h.reader === reader);
-    const fresh = list.filter((h) => !order.talks.some((t) =>
-      t.id === idOf(h, reader)));
-    const got = fresh.length ? jsonIn(await askAll(c, reader, fresh)) : null;
-    // one call paid for every fresh verdict: all are on file first
-    for (const h of fresh) {
-      await talkOf(c, order.talks, h, verdict(got, h.artifact), true);
+  try {
+    for (const reader of new Set(waiting.map((h) => h.reader))) {
+      await handTo(c, reader, waiting.filter((h) => h.reader === reader));
     }
-    for (const h of list) await talkOf(c, order.talks, h);
+  } finally {
+    // however the run ends, a held talk has told
+    const job = c.job ?? order.jobNumber ?? order.orderId
+      ?? path.basename(c.dir);
+    if (followRows(order, job)) c.save();
   }
+  if (c.broke) throw c.broke;
   return handOverProblems(order);
+}
+
+const orNull = (f) => {
+  try { return f(); } catch { return null; }
+};
+
+/** Every document `reader` waits on, taken as far as its seats act. */
+async function handTo(c, reader, list) {
+  const { talks } = c.order;
+  const fresh = list.filter((h) => !talks.some((t) =>
+    t.id === idOf(h, reader)));
+  const reply = fresh.length
+    ? await quietly(c, reader, () => askAll(c, reader, fresh)) : '';
+  const got = orNull(() => jsonIn(reply));
+  // one call paid for every fresh verdict: all are on file first
+  for (const h of fresh) {
+    await talkOf(c, talks, h, orNull(() => verdict(got, h.artifact)), true);
+  }
+  for (const h of list) await talkOf(c, talks, h);
 }

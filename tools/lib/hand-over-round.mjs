@@ -87,16 +87,44 @@ export async function fileRound(c, h, talk, { record, by }) {
   return true;
 }
 
+// a maker's no, in the first words of it
+const REFUSAL = new RegExp('^\\W*(sorry\\b|no\\b[,.]|i\\s*(am\\s+|\'m\\s+)?'
+  + '(will not|won\'t|cannot|can\'t|can not|refuse|unable|not able|do not|'
+  + 'don\'t))', 'i');
+
+const jsonOf = (s) => {
+  try { return JSON.parse(s.trim().replace(/^```(json)?|```$/g, '')); } catch {
+    return undefined;
+  }
+};
+
+/** True where `got` can stand in `record`'s place: words, no refusal, and
+ * data only where the record is data of the same shape. */
+export function isDocument(got, record) {
+  if (!/[\p{L}\p{N}]/u.test(got) || REFUSAL.test(got)) return false;
+  const [now, was] = [jsonOf(got), jsonOf(record)];
+  const data = (v) => v !== null && typeof v === 'object';
+  if (!data(was)) return !data(now);
+  return data(now) && Object.keys(was).some((k) => k in now);
+}
+
 /** The talk's `act`: the rework. `fileRound` files what it made. */
 export function nextRound(c, h, { record, write, check }) {
   // what is not text no seat can write again: the talk holds
   const text = !record.includes('\0');
   const one = h.files.length === 1;
   const keep = one ? '' : ' Keep every "--- file ---" heading line.';
-  return rework({ record: bare(h, record), save: c.save, check,
-    write: async (task) => {
+  const old = bare(h, record);
+  return rework({ record: old, save: c.save, check,
+    write: async (task, t) => {
       const got = text ? String(await write(`${task}${keep}`) ?? '') : '';
       if (!one && !split(h.files, got)) return '';
-      return one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
+      const made = one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
+      if (!made.trim() || isDocument(made, old)) return made;
+      // what it said instead is its answer of the talk, never a document
+      t.turns.push({ by: t.to, kind: 'event',
+        text: `Gave no new document but: ${made.trim().slice(0, 2000)}`,
+        at: new Date().toISOString() });
+      return '';
     } });
 }
