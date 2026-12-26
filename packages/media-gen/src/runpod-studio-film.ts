@@ -223,13 +223,12 @@ Promise<FilmAnswer> {
   if (problem) return problem;
   const d = { ...deps,
     http: withTimeout(deps.http, deps.requestMs ?? 120_000) };
-  const jobs = deps.jobs
-    ?? (deps.http === fetchHttp ? paidJobsDir() : undefined);
+  // never without a folder: the piece is this film's own input
+  const jobs = deps.jobs ?? paidJobsDir();
   const base = `${BASE}/${deps.endpointId}`;
   const secret = deps.key;
   const input = filmInput(ask);
-  const key = jobs ? jobKey("film", scope(deps.client), deps.endpointId,
-    input) : "";
+  const key = jobKey("film", scope(deps.client), deps.endpointId, input);
   const open = claim(jobs, key);
   if (open.busy) return no("failed", inProgress("runpod film: this film"));
   try {

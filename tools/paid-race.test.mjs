@@ -45,7 +45,12 @@ for (const road of ['first', 'film-direct', 'film-loop', 'speech', 'music',
         const root = fresh();
         const both = await Promise.all([run(road, root, { PAUSE: '300' }),
           run(road, root, { PAUSE: '300' })]);
-        if (sent(root) !== PAID || !both.every((x) => x.ok)) {
+        // the loop's two runs draft different words for one take: the
+        // second is never handed the first one's picture, it is held
+        const fine = (x) => x.ok
+          || (road === 'first' && /other words/.test(x.why));
+        if (sent(root) !== PAID || !both.every(fine)
+          || !both.some((x) => x.ok)) {
           bad.push(`${i}: sent ${sent(root)} ${both.map((x) => x.why)}`);
         }
         fs.rmSync(root, { recursive: true, force: true });

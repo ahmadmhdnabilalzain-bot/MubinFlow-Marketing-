@@ -1,5 +1,8 @@
 // The cut-out against stand-ins: a scripted Python run, a scripted
 // RunPod and in-memory files. No model is loaded and no job started.
+import path from "node:path";
+import os from "node:os";
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { cutOut } from "../src/matte";
 import { matteAvailable, matteLocal } from "../src/matte-local";
@@ -153,7 +156,9 @@ describe("the RunPod path, against a stand-in", () => {
       throw new Error("timed out"); }, seen: [] }), film(4));
     expect(t).toMatchObject({ ok: false, chargeUnknown: true });
     const h = route(["FAILED"]);
-    const f: any = await matteRunpod(deps(h), film(4));
+    // its own folder: the lost send above stays held in the first one
+    const own = fs.mkdtempSync(path.join(os.tmpdir(), "matte-"));
+    const f: any = await matteRunpod(deps(h, { jobs: own }), film(4));
     expect(f).toMatchObject({ ok: false, message:
       "runpod: the job ended FAILED", charged: 2500 });
   });

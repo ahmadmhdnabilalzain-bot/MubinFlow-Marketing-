@@ -93,12 +93,11 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   const key = slot
     ? jobKey("place", scope(c.client), c.work ?? "", slot, s.submitUrl)
     : jobKey("queue", scope(c.client), c.work ?? "", s.submitUrl, s.body);
-  // what must match what is on file: all but the words a seat drafts
-  const { prompt: _words, ...fixed } = s.body as Record<string, unknown>;
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs, key, kind: kindOf(s.noun),
     piece: slot ?? c.work, limit: c.timeoutMs,
-    asked: jobKey(s.submitUrl, fixed),
+    // the whole request, words included: another's answer is never ours
+    asked: jobKey(s.submitUrl, s.body),
     how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
       endpoint: new URL(s.submitUrl).pathname.slice(1), client: c.client },
     send: () => submit(c, s, name, join, auth),
