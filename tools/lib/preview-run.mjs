@@ -36,7 +36,8 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
   from './preview-row.mjs';
 
 export { DETAIL, fixOf, plainOf, scoreOf };
-import { alone, bought, declare, gated, gateRow, gateSaidNo, noGateRow,
+import { alone, bought, declare, gated, gateRow, gateSaidNo, noGateRow, onShown,
+  print,
   keptSeat, mayBuy, noSpentRow, owed, paidOf, pendingOf, refusedToo,
   refusedWork, refuseGate, releases, TRIES }
   from './paid-pictures.mjs';
@@ -111,8 +112,8 @@ async function writePrompt(c, i, d, k) {
 
 /** The judge's verdict on the PNG: the one filed with the picture where
  * nothing it was judged on has changed, else asked and filed at once. */
-async function judged(c, i, d, k, png, entry) {
-  if (entry.judged?.print === k.print) {
+async function judged(c, i, d, k, png, entry, seen) {
+  if (entry.judged?.print === k.print && entry.judged.seen === seen) {
     const { verdict, said } = entry.judged;
     const talk = verdict.talk && talkShelf(k.dir).get(verdict.talk.id);
     k.verdicts.push({ round: k.round, verdict });
@@ -121,7 +122,8 @@ async function judged(c, i, d, k, png, entry) {
   }
   const got = await judge(c, i, d, k, png);
   if (got.said.trim()) {
-    entry.judged = { print: k.print, verdict: got.verdict, said: got.said };
+    entry.judged = { print: k.print, seen, verdict: got.verdict,
+      said: got.said };
     k.paid.save();
   }
   return got;
@@ -214,7 +216,8 @@ async function oneRound(c, i, d, k) {
   const m = await make(c, i, d, k);
   if (!m.png) return m;
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
-  const j = await judged(c, i, d, k, m.png, m.entry);
+  const j = await onShown(m.png,
+    (bytes) => judged(c, i, d, k, m.png, m.entry, print(bytes)));
   spend(i, k, j.cost);
   // the talk's turn is the judge's own reply: code never speaks for it
   if (!j.said.trim()) {

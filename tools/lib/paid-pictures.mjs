@@ -228,6 +228,15 @@ const rowsAt = ({ root, job, dir }) => (root && job
 /** A held talk has its own row, which is then the piece's one row. */
 export const noSpentRow = (a) => rowGoneIn(rowsAt(a), a.matter);
 
+/** `ask()` about the picture at `file`, which is then as it was shown: what
+ * is filed as made and passed is what the judge saw. */
+export async function onShown(file, ask) {
+  const bytes = fs.readFileSync(file);
+  try { return await ask(bytes); } finally {
+    if (!fs.readFileSync(file).equals(bytes)) writeAtomic(file, bytes);
+  }
+}
+
 /** `row` filed once beside the piece's job, with what `more` adds. */
 function fileRow(a, row, more) {
   const at = rowsAt(a);

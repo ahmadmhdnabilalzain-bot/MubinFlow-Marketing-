@@ -26,9 +26,10 @@ export default async function probe() {
   // a paid try is left, so the new picture is what follows the ruling
   const door = () => previewTalk({ dir, job: 'INT-x', concept: 'a', ask,
     room: () => true });
-  const talk = door();
   for (let round = 1; round <= 4; round += 1) {
-    const heard = (on) => async () => {
+    // each run opens the folder anew, as a run of the command does
+    const heard = async () => {
+      const on = door();
       const ruling = await on.heard({ bytes: Buffer.from(`p${round}`),
         round, passed: false, plain: ['cut off'],
         judged: 'The hand is cut off.', prompt: 'A hand holding a cup.' });
@@ -37,11 +38,12 @@ export default async function probe() {
           passed: true, plain: [], judged: 'The cup stands alone.',
           prompt: 'A cup alone on a table.' });
       }
+      // as the run does: what is still owed on the talk is asked for
+      await on.unended();
       return talkProblems(talks());
     };
-    // run again: a new door on the same folder
-    await step(heard(talk), (left) => left?.[0] ?? '',
-      round === 4 ? heard(door()) : undefined).catch((e) => e);
+    await step(heard, (left) => left?.[0] ?? '',
+      round === 4 ? heard : undefined).catch((e) => e);
   }
   return { third: talks()[0] };
 }

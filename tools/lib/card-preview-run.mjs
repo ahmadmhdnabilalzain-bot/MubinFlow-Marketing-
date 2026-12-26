@@ -15,7 +15,8 @@ import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
 import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat,
-  mayBuy, noGateRow, noSpentRow, gateRow, gateSaidNo, owed, paidOf,
+  mayBuy, noGateRow, onShown,
+  noSpentRow, gateRow, gateSaidNo, owed, paidOf,
   pendingOf, print, refusedToo, refusedWork, releasedNote, refuseGate,
   releases, spentRow }
   from './paid-pictures.mjs';
@@ -136,10 +137,10 @@ const stop = (why) => Object.assign(new Error(why.join('; ')),
  * the picture standing, to be read again. */
 async function readEntry(card, k, d, paid, entry) {
   if (entry.faults) return entry;
-  const png = fs.readFileSync(path.join(k.out, entry.file));
   k.sent ??= k.refs;
   k.reading = entry.file;
-  const read = await readPicture(card, k, d, smallOf(png));
+  const read = await onShown(path.join(k.out, entry.file),
+    (png) => readPicture(card, k, d, smallOf(png)));
   if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
