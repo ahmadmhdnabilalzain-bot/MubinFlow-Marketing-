@@ -19,3 +19,22 @@ account manager: system prompt 10703 characters
   lacks  "That is not something we do"
   lacks  "no fixed order and no scripted"
 set given to the chat: keys service, lines, directions, deliverablesConfirmed; 86 lines, no stages: true
+
+After the four mends (logo list, no promised person, paid ads question,
+one client sentence), run again the same way:
+
+chat:
+  holds  "The logo service is one service"
+  holds  "Never promise a call"
+  holds  "ask for ads they like, by name or link"
+  lacks  "steps into an order"
+  lacks  "something in mind"
+  one service: logo, cards, signatures, stamps, letterhead and presentation.
+account manager:
+  holds  "The logo service is one service"
+  holds  "Never promise a call"
+  holds  "ask for ads they like, by name or link"
+  lacks  "steps into an order"
+  lacks  "something in mind"
+  one service: logo, cards, signatures, stamps, letterhead and presentation.
+app's own answer: We only do websites, logos, social, search and paid ads.

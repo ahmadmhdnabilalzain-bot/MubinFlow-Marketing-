@@ -4,6 +4,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+/** What a client is told where the app itself must answer (4gi): why,
+ * and what we can do instead. Short: a message is one line of 80. */
+export const NOT_OURS =
+  "We only do websites, logos, social, search and paid ads.";
+
 type Map = { services: { name: { en: string }; launch: boolean }[] };
 
 export function fiveServicesRule(root: string): string {
