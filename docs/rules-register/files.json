@@ -43165,8 +43165,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/audit-finish-silence.test.ts",
-    "packages/worker-service/tests/audit-schedule.test.ts"
+    "packages/worker-service/tests/agreed-kit.ts",
+    "packages/worker-service/tests/audit-finish-silence.test.ts"
    ]
   },
   {
@@ -43613,7 +43613,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
     "packages/worker-service/tests/social-month-kit.ts"
    ]
   },

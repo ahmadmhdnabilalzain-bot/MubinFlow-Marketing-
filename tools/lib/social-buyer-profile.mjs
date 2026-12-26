@@ -141,8 +141,3 @@ export async function positionedBrief({ records, profile = records, client,
     positioning: { ...got.positioning, ...(seen ? { seen } : {}) },
     ...(ours ? { positioningNote: NOTE } : {}) };
 }
-
-/** The parts neither the brief nor the client gave. */
-export const buyerGaps = async (profile, client, brief) =>
-  (await positioningForOrder(profile, client, {
-    filed: brief.positioning, about: brief.business })).missing;

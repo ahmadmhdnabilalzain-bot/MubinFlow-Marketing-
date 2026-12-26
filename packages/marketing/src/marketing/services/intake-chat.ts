@@ -38,7 +38,9 @@ import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
-import { marketingYesOnOrder } from "./intake-chat-yes";
+import {
+  marketingUnconfirmed, marketingYesOnOrder,
+} from "./intake-chat-yes";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
@@ -71,9 +73,18 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      if ((await load(marketingChatRef(i.client, i.service))).ok) {
+      const held = await load(marketingChatRef(i.client, i.service));
+      if (held.ok && held.record.order === i.order) {
         return marketingRefuse("exists", "the chat of this service is "
           + "open");
+      }
+      // the same service bought again: what they said stays, and this
+      // order gets its own yes (the earlier one keeps its own)
+      if (held.ok) {
+        return advance({ ...marketingUnconfirmed(held.record),
+          order: i.order, turns: [...held.record.turns, { from: "client",
+            at, text: "[the client ordered this service again]" }] },
+        held.record);
       }
       const pre = await marketingPrefillAtStart(d.ports, i.client,
         i.service, at);
@@ -197,7 +208,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const list = st.deliverables;
       const yes = { at, by: who.by ?? client, hash };
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        yes)) return marketingRefuse("store-failed", "your yes was not "
+        yes, st.orderForm)) return marketingRefuse("store-failed",
+        "your yes was not "
         + "kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },
@@ -227,14 +239,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const why = marketingWords(reason);
       if (why === "" || !at) return marketingRefuse("empty", "say why");
-      const { confirmedAt: _c, review: _r, signedRef: _s,
-        briefYes: _y, ...rest } = st;
-      const list = st.deliverables;
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         null)) return marketingRefuse("store-failed", "not reopened");
-      return advance({ ...rest, status: "open", ready: false,
-        ...(list ? { deliverables: { list: list.list,
-          sha256: list.sha256 } } : {}),
+      return advance({ ...marketingUnconfirmed(st),
         reopenings: [...(st.reopenings ?? []), { at, reason: why,
           ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
         turns: [...st.turns, { from: "client" as const, at,

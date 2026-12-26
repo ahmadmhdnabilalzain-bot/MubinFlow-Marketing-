@@ -31,6 +31,14 @@ describe("the yes kept on the order", () => {
       expect(s.kept.get("o-1").briefYes.hash).toBe("a".repeat(64));
       expect(s.kept.get("o-2")).toEqual({ id: "o-2" });
     });
+  it("keeps the platforms of the form the yes was given to", async () => {
+    const s = store();
+    await marketingYesOnOrder(s.port, "c", "o-1", yes("a".repeat(64)),
+      { platforms: [{ platform: "instagram", handle: "x" }], goal: "g" });
+    expect(s.kept.get("o-1").briefYes.platforms).toEqual(["instagram"]);
+    await marketingYesOnOrder(s.port, "c", "o-2", yes("b".repeat(64)));
+    expect(s.kept.get("o-2").briefYes).not.toHaveProperty("platforms");
+  });
   it("says so when the order is not on file", async () => {
     expect(await marketingYesOnOrder(store().port, "c", "o-9", null))
       .toBe(true);

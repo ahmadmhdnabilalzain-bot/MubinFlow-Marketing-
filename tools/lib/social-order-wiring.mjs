@@ -24,7 +24,7 @@ import { filesOfOrder } from './social-motion-files.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { briefForAll, commentPorts }
   from './social-comment-ports.mjs';
-import { buyerGaps, drafter, positionedBrief }
+import { drafter, positionedBrief }
   from './social-buyer-profile.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { writeBrief } from './social-order-text.mjs';
@@ -179,7 +179,6 @@ export async function socialOrderWiring({ records, profile = records,
     watchFor: said.watchFor,
     job: jobName });
   return { ports: { ...recordsPorts(records, seams),
-    buyerGaps: async (c, o) => buyerGaps(profile, c, await all(c, o)),
     ...(given ? {} : { comments: said.comments,
       directions: said.directions }) }, agents };
 }

@@ -956,7 +956,6 @@
   "grade": "enforced",
   "evidence": [
    "tools/review-profile-positioning.test.mjs",
-   "packages/worker-service/tests/social-buyer-wait.test.ts",
    "packages/host-prod/tests/social-buyer.test.ts"
   ],
   "why": "every client is asked who buys and why them; the writer researches"

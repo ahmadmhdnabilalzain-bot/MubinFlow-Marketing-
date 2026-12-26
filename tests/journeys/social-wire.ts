@@ -7,12 +7,11 @@
 // the order's package names it); the service replies to no one and runs
 // no ad (4uo).
 import { standInArabic } from "../../tools/lib/social-arabic.mjs";
-import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import { recordedSource } from "../../packages/ig-study/src";
 import { NOW, rig } from "../../packages/ig-study/tests/kit";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
-  readSocialForm, socialChatPort, writeSocialForm,
+  readSocialForm, writeSocialForm,
 } from "../../packages/host-prod/src/social-form";
 import { briefOfBook } from "../../packages/host-prod/src/social-ports";
 import { igStudyPorts } from "../../packages/host-prod/src/study-ports";
@@ -21,27 +20,8 @@ import {
 } from "../../packages/host-prod/src/study-record";
 import { noPicture } from "./no-picture";
 import { socialStandIns, type Asked } from "./social-writer";
+import { signedChat } from "./signed-intake";
 import type { World } from "./world";
-import { wholeTurn } from
-"../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-
-const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
-  { field: "offer", value: "Custom cakes for families in Dubai" },
-  { field: "goal", value: "More cake orders from Instagram" },
-  { field: "audience", value: "Families and offices in Dubai" },
-  { field: "whyUs", value: "Baked the same morning, own kitchen" },
-  { field: "feel", value: "warm, friendly, a little playful" },
-  { field: "channels", value: "Instagram @rivala" },
-  { field: "cadence", value: "Four a week" },
-  { field: "language", value: "English and Arabic" },
-  { field: "community", value: "Noor answers, 9 to 9" },
-  { field: "access", value: "Admin login held, partner access agreed" },
-  { field: "approvals", value: "Noor approves within a day" },
-  { field: "launch", value: "Sunday 3 January" },
-  { field: "licence", value: "Trade licence number shown as given" }];
-const LIST = ["4 posts a week", "stories for every piece"];
-const SECTOR = { words: "A home bakery selling custom cakes.",
-  id: "food-drink" };
 
 /** The form as the client's page files it; the Instagram handle is the
  * page the recorded reader holds. */
@@ -57,38 +37,24 @@ export async function fileForm(w: World, client: string, order: string) {
   return { first, again, rec };
 }
 
-/** The briefing chat, for real, with the form record as its port: the
- * answers land on the order's form. Returns the answers kept. */
+/** The briefing chat, for real, with the form record as its port, to the
+ * client's yes and the hand-over: the answers land on the order's form.
+ * Returns what each message got back and the answers kept. */
 export async function briefByChat(w: World, client: string,
   order: string) {
+  const said: { ok: boolean }[] = [];
   const rec = pgRecords(w.db, w.h.time.iso);
-  const turns = [{ say: "What do you do?" },
-    { say: "Photos, music or a voice?", sector: SECTOR },
-    { say: "Anything else I should know?", social: {
-      material: ["shop photos"], music: "calm", voiceover: { voice:
-        "female", language: "Arabic", dialect:
-        "Modern Standard Arabic" } } },
-    { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
-      floor: FLOOR, brief: [{ heading: "The business",
-        text: "A home bakery in Dubai." }], deliverables: LIST,
-      benchmarks: [{ handle: "@flourandfig", platform: "instagram",
-        like: "warm close photos" }],
-      assets: { copy: false, photos: true, logo: true },
-      sector: SECTOR, ready: true, social: { nothingElse: true } }];
-  let n = 0;
-  const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }),
-    social: socialChatPort(rec) });
-  const ref = `${client}/organic-social`;
-  const st = await chat.start({ client, order, service: "organic-social" });
-  const said = [];
-  for (const w2 of ["We bake cakes.", "Our own photos, calm music, a "
-    + "woman's voice in Arabic. I like @flourandfig.", "Nothing else."]) {
-    said.push(await chat.reply(ref, w2));
-  }
-  return { st, said, answers: (await readSocialForm(rec, client, order))
+  // a form filed already stands: the chat says the same package
+  const filed = (await readSocialForm(rec, client, order))
+    ?.package;
+  await signedChat(w, client, order, "organic-social", undefined, {
+    heard: said, ...(filed ? { orderForm: { platforms: [{
+      platform: "instagram", handle: "flourandfig" }], goal: "enquiries",
+    languages: ["en", "ar"], package: filed } } : {}),
+    social: { material: ["shop photos"], music: "calm",
+      voiceover: { voice: "female", language: "Arabic",
+        dialect: "Modern Standard Arabic" }, nothingElse: true } });
+  return { said, answers: (await readSocialForm(rec, client, order))
     ?.answers };
 }
 

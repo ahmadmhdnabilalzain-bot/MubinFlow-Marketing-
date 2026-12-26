@@ -64,7 +64,11 @@ const SignupOrderBase = z.strictObject({
   /** The client's yes to the whole brief of this order, and the hash
    * of the brief as shown (5dw). Gone when the brief is reopened. */
   briefYes: z.strictObject({ at: Timestamp, by: text(1, 120),
-    hash: z.string().regex(/^[0-9a-f]{64}$/) }).optional(),
+    hash: z.string().regex(/^[0-9a-f]{64}$/),
+    /** The platforms of the form the yes was given to: what this order
+     * may connect. Absent when the form was filed from a page. */
+    // bound: rule: the platforms of one form
+    platforms: z.array(text(1, 40)).max(20).optional() }).optional(),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
   /** When the work the payment starts was handed to the host: empty on

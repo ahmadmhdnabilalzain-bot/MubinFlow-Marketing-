@@ -88,8 +88,9 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
   buttons(client: string, order: string): Promise<AdsConnectButton[]>;
   /** The client came back from an ads connect: the account is marked
    * as an ads account, only when the profile is the client's own for
-   * one of the client's ads orders. */
-  returned(client: string, r: AdsReturn): Promise<boolean>;
+   * one of the client's ads orders that `may` lets through: the paid. */
+  returned(client: string, r: AdsReturn,
+    may: (order: string) => Promise<boolean>): Promise<boolean>;
 } {
   const agency = d.agencyAccountIds ?? [];
   const connectUrl = async (client: string, order: string,
@@ -132,8 +133,9 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
       }
       return out;
     },
-    async returned(client, r) {
+    async returned(client, r, may) {
       for (const order of await d.ordersOf?.(client) ?? []) {
+        if (!await may(order)) continue;
         if (await d.profileOf(client, order) !== r.profileId) continue;
         await d.marks?.add(r.profileId, r.accountId);
         return true;
