@@ -21,7 +21,8 @@ async function copy(rewritten) {
   const next = [page('v1')];
   await copyTalk(record, next, { rule,
     have: async () => had('I have it.'),
-    confirm: async () => '## Home\n1: not, it still claims it',
+    confirm: async (pages) => (pages[0].en.english === 'v2'
+      ? '## Home\n1: mended' : '## Home\n1: not, it still claims it'),
     rewrite: async (_, why) => (why.includes(ORDER) ? rewritten(page)
       : page('v1')) });
   return record.talks;

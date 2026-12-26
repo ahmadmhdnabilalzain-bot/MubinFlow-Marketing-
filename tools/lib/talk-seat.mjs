@@ -105,13 +105,17 @@ async function run(talks, id, settled) {
   }
 }
 
-/** The maker's read of the material, or LATER where it gave none in every
- * asking: the talk is held with that reason, and nothing more is bought. */
-async function receipt(t, ask, save) {
+/** `who`'s answer as `read` takes it (the maker's verdict on the material
+ * where neither is named), or LATER where it gave none in every asking:
+ * the talk is held with that reason, and nothing more is bought. */
+export async function receipt(t, ask, save, who = t.asker,
+  read = verdict) {
   if (silentHeld(t)) return LATER;
-  const v = await askUntil(t, t.asker, ask, verdict, save);
-  if (v) return v;
-  t.turns.push(turn(t, 'event', SILENT, { refusal: true,
+  const v = await askUntil(t, who, ask, read, save);
+  if (v !== undefined) return v;
+  // the maker's own silence on the material keeps its standing note
+  const why = read === verdict ? SILENT : `${who} gave no answer.`;
+  t.turns.push(turn(t, 'event', why, { by: who, refusal: true,
     silent: true }));
   await save?.();
   return LATER;
@@ -175,6 +179,21 @@ export function fileTalks(file) {
     files.set(at, { ...kept, filed, beside });
   }
   return files.get(at);
+}
+
+/** What the held talk under `prefix` was given, as its maker last gave it:
+ * a later run goes on from it and buys nothing again. */
+export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
+  t.id.startsWith(`${prefix}#`) && unsettled(t))
+  ?.turns.findLast((x) => x.kind === 'answer')?.text;
+
+/** A release wrote `file`: the list in memory takes it up, so the next
+ * save does not write the hold back over it. */
+export function refreshTalks(file) {
+  const kept = files.get(path.resolve(file));
+  if (kept) {
+    kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+  }
 }
 
 /** The talks of one client order, beside its pieces. */

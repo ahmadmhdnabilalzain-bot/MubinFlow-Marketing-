@@ -9,6 +9,7 @@ import path from 'node:path';
 import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const page = (english) => ({ name: 'Home', en: { english, heading: 'H' } });
 
@@ -20,12 +21,16 @@ function world(verdict) {
   const kept = path.join(dir, 'docs', 'website-copy-pages-review.json');
   const saved = () => JSON.parse(fs.readFileSync(kept, 'utf8'));
   let version = 1;
+  let after = false;
   const io = { save: (record) => fs.writeFileSync(kept,
     JSON.stringify(record)),
   ask: async () => '## Home\nSCORE: 60/100\n1. The heading claims no proof.',
   rewrite: async () => page(`version ${version += 1}`),
-  confirm: async () => `## Home\n1: ${verdict()}`,
-  rule: async () => ruled('Say only what the facts hold.', false),
+  confirm: async () => `## Home\n1: ${verdict(after)}`,
+  rule: async () => {
+    after = true;
+    return ruled('Say only what the facts hold.', false);
+  },
   have: async () => had('I have the ruling and act on it.') };
   for (const k of ['ask', 'rewrite', 'confirm', 'rule', 'have']) {
     io[k] = counted(io[k]);
@@ -46,7 +51,11 @@ export default async function probe() {
   good.io.ask = () => assert.fail('a waiting talk is not reviewed again');
   const done = await good.run(good.saved(), [page('version 2')]);
   assert.deepEqual(copyReviewProblems(good.file), []);
-  const never = await world(() => 'not, the heading still claims it').run();
+  const last = world((after) => (after ? 'mended'
+    : 'not, the heading still claims it'));
+  const never = await step(() => last.run(),
+    () => copyReviewProblems(last.file).join('; '),
+    () => last.run(last.saved()));
   return { block, confirmed: done.record.talks[0],
     third: never.record.talks[0] };
 }

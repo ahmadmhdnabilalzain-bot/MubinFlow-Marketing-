@@ -1,0 +1,268 @@
+// A planted ruling (tools/talk-ruled.test.mjs). Under TALK_PLANT every
+// ruling a stand-in gives says the work does not stand, in words no code
+// holds. What the stand-ins are asked after it shows whether the maker was
+// handed those words. TALK_PLANT=same makes each stand-in then give what it
+// gave before: a maker that changes nothing. A run that asks more than
+// TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
+// and unhad2: the ruling lets the work stand, and the first or the second
+// side asked to say it has the ruling never does.
+import { writeSync } from 'node:fs';
+import path from 'node:path';
+import { folders, heldRows, released, ruledTalks, told, unconfirmed }
+  from './shelf.mjs';
+
+import { TALK } from './talk-asks.mjs';
+
+export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
+export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
+  remade: 0, made: [], released: 0, told: 0, left: [],
+  refused: 0, step: undefined, files: new Set(),
+  at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
+  open: [], asks: 0, opened: [] };
+
+// a ruling's call site is many awaits down
+Error.stackTraceLimit = 80;
+const mode = () => process.env.TALK_PLANT;
+// `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
+// `late1`, `late2`: it refuses, and the held talk is then released. In both
+// the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at
+// all, the clock moves on past the first come-back, and nobody releases.
+// `twice1`, `twice2`: held, released, held again, released, then the yes
+const unhad = () => Number(/^(?:unhad|stop|late|quiet|twice)(\d)$/
+  .exec(mode())?.[1] ?? 0);
+const quiet = () => mode()?.startsWith('quiet');
+const stops = () => mode()?.startsWith('stop');
+const comes = () => rerun && (/^(stop|late|quiet)/.test(mode())
+  || (mode()?.startsWith('twice') && seen.second !== undefined));
+let agreed = 0;
+let rerun = false;
+const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
+const textOf = (v) => (typeof v === 'string' ? v : v?.text);
+const args = (a) => { try { return JSON.stringify(a) ?? ''; } catch {
+  return ''; } };
+const callers = () => [...new Error().stack.matchAll(
+  /\/(tools\/(?!talk-probes)[\w./-]+?\.mjs):(\d+)/g)]
+  .map((m) => ({ file: m[1], at: `${m[1]}:${m[2]}` }));
+
+/** True where the code asks a side to confirm it has a ruling: its
+ * answer is an acknowledgement, never the ruled work. */
+const having = () => /\bconfirmHad\b/.test(new Error().stack);
+// `proceed` is how a ruling says the same where it has no `stands`
+/** The stand-in's reply, with a ruling turned against the work. */
+function turned(out, files) {
+  const said = json(textOf(out)) ?? (typeof out === 'object' ? out : null);
+  const flag = ['stands', 'proceed'].find((k) => typeof said?.[k]
+    === 'boolean');
+  if (!flag) return out;
+  seen.ruled += 1;
+  files.forEach((f) => {
+    seen.files.add(f.file);
+    seen.at.add(f.at);
+  });
+  return inShape(out, { ...said, [flag]: unhad() > 0 || mode() === 'unhad0',
+    words: MARK });
+}
+
+/** `mine` as the reply `out` was shaped. */
+function inShape(out, mine) {
+  if (typeof out === 'string') return JSON.stringify(mine);
+  return 'text' in out ? { ...out, text: JSON.stringify(mine) } : mine;
+}
+
+/** No word at all, in the shape `v` came in. */
+const silent = (v) => {
+  if (typeof v === 'string') return '';
+  return 'text' in v ? { ...v, text: '' } : {};
+};
+
+/** Under `unhad1` nobody asked to have a ruling says yes; under `unhad2`
+ * the first asked does, and whoever is asked after never does. */
+function refusing(v) {
+  if (agreed < unhad() - 1) {
+    agreed += 1;
+    return v;
+  }
+  seen.refused += 1;
+  if (stops()) throw new Error('planted: the run stopped here');
+  if (quiet()) return silent(v);
+  return inShape(v, { confirmed: false, words: 'Say it again.' });
+}
+
+/** Who was asked: a role named first, else what the call says of its
+ * seat; `loose` leaves out the step, which a mend may name anew. */
+const keys = ([q]) => {
+  if (typeof q === 'string') return { exact: q, loose: q };
+  const who = [q?.agent ?? q?.seat ?? q?.role, q?.model, q?.system
+    ?.slice(0, 300)];
+  return { exact: JSON.stringify([...who, q?.step, q?.channel]),
+    loose: JSON.stringify(who) };
+};
+
+/** A session's seat speaks by `emit`, not by what the call returns: each
+ * message goes through `out` as a reply does. */
+function heard(a, out, said) {
+  const [q, ...rest] = a;
+  if (typeof q?.emit !== 'function') return a;
+  const emit = (e) => {
+    if (e?.kind !== 'message') return q.emit(e);
+    said.message = true;
+    return q.emit({ ...e, text: out(e.text) });
+  };
+  return [{ ...q, emit }, ...rest];
+}
+
+function counted() {
+  seen.calls += 1;
+  if (seen.calls <= Number(process.env.TALK_CAP ?? 200)) return;
+  writeSync(1, `PLANT ${JSON.stringify({ looped: true, calls: seen.calls,
+    ruled: seen.ruled })}\n`);
+  process.exit(0);
+}
+
+/** A yes or no to "have you this ruling", however the seat shapes it and
+ * whichever code asked. */
+function asksHave(v, given, asked) {
+  const said = json(textOf(v)) ?? (typeof v === 'object' ? v : null);
+  return typeof said?.confirmed === 'boolean'
+    && (asked || /confirmed|"have"/.test(given));
+}
+
+const worded = async (fn, read) => {
+  try { return String(await read(await fn()) ?? ''); } catch (e) {
+    return String(e.message || e);
+  }
+};
+
+/** A seat that only looks at what is there: on the second run its call is
+ * no new make. Every other call that is no talk counts as one. */
+export const reading = (fn) => (...a) => {
+  const [n, m] = [seen.remade, seen.made.length];
+  const got = fn(...a);
+  seen.remade = n;
+  seen.made.length = m;
+  return got;
+};
+
+export const SAME = true;
+
+/** `twice`: released, held again, released again. */
+async function once(fn, read) {
+  // `agreed` stays: the side still missing is never handed its yes here
+  seen.opened.push(await released());
+  seen.second = await worded(fn, read);
+  seen.opened.push(await released());
+}
+
+/** One more run of the same command; `after` counts what it made, apart
+ * from what the second run did. */
+async function later(fn, read) {
+  const [n, m] = [seen.remade, seen.made.length];
+  await worded(fn, read);
+  seen.after = seen.remade - n;
+  seen.remade = n;
+  seen.made.length = m;
+}
+
+/** The clock as it stands after `minutes` more; gives back what puts it
+ * right. */
+function movedOn(minutes) {
+  const Real = Date;
+  const now = () => Real.now() + minutes * 60_000;
+  globalThis.Date = class extends Real {
+    constructor(...a) { super(...(a.length ? a : [now()])); }
+    static now() { return now(); }
+  };
+  return () => { globalThis.Date = Real; };
+}
+
+/** The sweep that opens a due row by the clock, where one is named:
+ * TALK_SWEEP=<file>#<export>, called with each folder the probe wrote. */
+async function swept() {
+  const [file, name] = (process.env.TALK_SWEEP ?? '').split('#');
+  if (!file) return;
+  const sweep = (await import(path.resolve(file)))[name];
+  for (const dir of folders()) await sweep(dir);
+}
+
+/** What the step of a probe did after its ruling: `fn` is the flow's own
+ * call, `read` the words its gate holds it with ('' where it went on). A
+ * call that throws is a step held, in its words. `again` is the same
+ * command on the same state, nothing answered in between: SAME where `fn`
+ * is that command. */
+export async function step(fn, read = () => '', again) {
+  let got;
+  let failed;
+  try { got = await fn(); } catch (e) { failed = e; }
+  seen.step = failed ? String(failed.message || failed)
+    : String(await read(got) ?? '');
+  if (again) {
+    if (mode()?.startsWith('late')) seen.released += await released();
+    const back = quiet() ? movedOn(11) : undefined;
+    if (back) await swept();
+    // where the tree has the clock's release (TALK_CLOCK=1), use it
+    if (back && process.env.TALK_CLOCK) await released(true);
+    const ruled = ruledTalks();
+    rerun = true;
+    if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
+      read);
+    seen.again = await worded(again === SAME ? fn : again, read);
+    // a third run, once it went on: what a ruling ordered is done once
+    if (seen.again === '') await later(again === SAME ? fn : again, read);
+    rerun = false;
+    seen.open = unconfirmed();
+    seen.ruledOn = ruled.length;
+    const now = new Set(ruledTalks());
+    seen.lost = ruled.filter((id) => !now.has(id));
+    back?.();
+    seen.told = told();
+    seen.left = seen.again ? [] : heldRows().map((r) => r.matter);
+  }
+  if (failed) throw failed;
+  return got;
+}
+
+/** `fn` under the plant; itself where nothing is planted. Under `same`
+ * each seat gives its own last work from before the ruling again, never a
+ * ruling and never another seat's words. */
+export function plant(fn) {
+  if (!mode()) return fn;
+  const work = new Map();
+  return (...a) => {
+    counted();
+    const files = callers();
+    const after = seen.ruled > 0;
+    const given = args(a);
+    const asked = having();
+    const { exact, loose } = keys(a);
+    // on the second run only a talk may be asked: nothing is made
+    if (rerun && !asked && !TALK.test(given)) {
+      seen.remade += 1;
+      seen.made.push(given.slice(0, 160));
+    }
+    const out = (v) => {
+      if (rerun && asksHave(v, given, asked)) seen.asks += 1;
+      const have = unhad() ? asksHave(v, given, asked)
+        : asked && typeof json(textOf(v))?.confirmed === 'boolean';
+      if (have && unhad() && seen.ruled > 0 && !comes()) {
+        return refusing(v);
+      }
+      // unhad0: the same standing ruling, confirmed by both
+      const made = turned(v, files);
+      if (made !== v || have) return made;
+      if (!after) {
+        work.set(exact, v).set(loose, v);
+        return v;
+      }
+      if (given.includes(MARK)) seen.reached += 1;
+      if (mode() !== 'same') return v;
+      const had = work.has(exact) ? exact : loose;
+      if (!work.has(had)) seen.fresh += 1;
+      return work.has(had) ? work.get(had) : v;
+    };
+    const said = {};
+    const r = fn(...heard(a, out, said));
+    // what a session said was judged as it was said
+    const done = (v) => (said.message ? v : out(v));
+    return typeof r?.then === 'function' ? r.then(done) : done(r);
+  };
+}
