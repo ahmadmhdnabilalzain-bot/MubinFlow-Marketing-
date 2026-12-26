@@ -4,7 +4,6 @@ import { arrived } from './answer-arrived.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { later, sameWork } from './talk-outcome.mjs';
 import { paidSent } from './usage-watch.mjs';
-import { UsageRefusal } from './usage.mjs';
 import { NOTHING_NEW, TRIED } from './talk-held.mjs';
 import { LATER } from './talks.mjs';
 
@@ -77,5 +76,5 @@ export function broken(e, sent) {
   if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
   // the spend gate's refusal has its own row (make-gate): the talk files none
   return { ...later(e.message), failed: true,
-    ...(e instanceof UsageRefusal ? { gate: true } : {}) };
+    ...(e.name === 'UsageRefusal' ? { gate: true } : {}) };
 }
