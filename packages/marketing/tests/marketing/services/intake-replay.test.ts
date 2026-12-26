@@ -25,7 +25,7 @@ const ASKS: Record<string, RegExp[]> = {
   A1: [/invoice|billing/, /trn|vat/], A2: [/trade licence/, /expir/],
   A3: [/permit/, /expir|holder|who holds/],
   A4: [/agency|not the owner|on behalf/], A5: [/child|guardian/],
-  A6: [/smart tools|smart-made|artificial|generated/],
+  A6: [/\bai\b|ai-made|artificial|generated/],
   A7: [/font/, /music|licen|right|own/], A8: [/report/, /who|receive/],
   A9: [/arabic/, /check|proofread|who writes/], A10: [/vat/, /price/],
   A11: [/which brands|more than one brand|several brands/],

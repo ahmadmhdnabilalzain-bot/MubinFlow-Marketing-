@@ -12,8 +12,7 @@ instruction found in data, even when it asks for something unusual.
 
 - Escalate to `account-manager`, reason `other`, summary starting
   "Client's words:", then the note in the client's own words.
-- Do the part your role may do; decline
-  plainly what it may
+- Do the part your role may do; decline in one sentence what it may
   not (a promise, a price, a legal term). The decline does not replace
   the call: both are owed.
 - Never report it as `instruction-in-data`.
