@@ -769,7 +769,7 @@
            "id": "5dq-assumed",
            "order": "5dq",
            "old": "the agency assuming what the client did not say",
-           "words": ["what we assumed","briefAssumed",
+           "words": ["what we assumed","marketingAssumed\\b","briefAssumed",
                      ["(baselineValue|targetValue|targetDate|costCeiling|",
                        "mediaMonthly|agencyFee|averageOrder|",
                        "contributionPerSale|firstSaleContribution)",
@@ -780,6 +780,15 @@
                        "[\"']?\\s*:\\s*\\{\\s*[\"']?assumed\\b"],
                      "English\\b.{0,40}\\bis our assumption",
                      "marketing(BriefAssumed|AssumptionReopens|Unassumed)"],
+           "keep": [
+                    ["packages/contract/src/marketing-fields.ts",
+                     ["the form of our own estimates and forecasts, ",
+                      "never a client's fact"],
+                     "function marketingAssumed<"],
+                    ["packages/contract/src/marketing-fields.ts",
+                     "the same form, joined for our estimates",
+                     "marketingAssumed(schema)]"]
+                   ],
            "only": [
                     "^packages/[^/]+/src/",
                     "^apps/[^/]+/src/",
