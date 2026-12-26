@@ -9,6 +9,9 @@ import {
 import {
   marketingMemoryChannel, marketingSendQueued,
 } from "../../src/marketing/services/client-send";
+import {
+  marketingAnswerAlarm,
+} from "../../src/marketing/services/figures-learning";
 import { tryCounter } from "./try-counter-kit";
 import { CLIENT, m2aRig } from "./services/m2a-kit";
 import { close, talkOf } from "./services/talk-kit";
@@ -173,5 +176,30 @@ describe("a strict folder with no job at all", () => {
       const a = await x.r.ports.store.list(CLIENT, "alarm",
         (y) => y.kind === "talk-held");
       expect(a.ok && a.records.length).toBeGreaterThan(0);
+    });
+  it.each([["Send it.", "It is on the order page."],
+    ["It is in your account.\nArabic: هو في حسابك.",
+      "It is in your account."]])(
+    "goes to the client's own chat on the account manager's %j",
+    async (words, sent) => {
+      const x = await filed("delivery");
+      const store = x.r.ports.store;
+      await store.create(CLIENT, "client-file", { client: CLIENT,
+        number: "C-0007", strict: true, createdAt: NOW() } as never);
+      await marketingAnswerSupport(x.env, writer);
+      await marketingAnswerSupport(x.env, writer);
+      expect(await x.sent()).toEqual([]);
+      const a = await store.list(CLIENT, "alarm",
+        (y) => y.kind === "talk-held");
+      const alarm = a.ok ? a.records[0]!.record : undefined;
+      const said = await marketingAnswerAlarm(store, CLIENT, "talk-held",
+        alarm!.subject, NOW(), "account-manager",
+        { kind: "action", words });
+      expect(said).toEqual({ ok: true });
+      await marketingAnswerSupport(x.env, writer);
+      await marketingAnswerSupport(x.env, writer);
+      expect(await x.sent()).toEqual([sent]);
+      const t = await talkOf(x.r, (await only(x.r, "support")).id);
+      expect(t.state).toBe("confirmed");
     });
 });

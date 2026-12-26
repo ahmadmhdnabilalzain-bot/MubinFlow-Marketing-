@@ -3,7 +3,9 @@
 // watch and sent once. The state lies on the safe road itself, so no
 // talk holds the order; a seat that gives nothing, or words not passed,
 // waits the common clock.
-import type { MarketingIntakeChatState } from "@payroll/contract";
+import {
+  marketingEmptyWords, type MarketingIntakeChatState,
+} from "@payroll/contract";
 import {
   marketingAnswerBy, marketingTalkWakeSlot,
 } from "@payroll/engine/marketing";
@@ -76,7 +78,7 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat):
     if (!kept.ok) throw new Error(kept.message);
   }
   const v = await ports.watch(input(marketingSupportSay(draft)));
-  if (!v.ok || v.lost || v.words.trim() === "") {
+  if (!v.ok || v.lost || marketingEmptyWords(v.words)) {
     await tried(env, c, true);
     return false;
   }

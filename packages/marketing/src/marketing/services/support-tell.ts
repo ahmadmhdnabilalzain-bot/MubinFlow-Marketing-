@@ -43,6 +43,9 @@ writer: string, answered: string | undefined): Promise<boolean> {
   // no job yet to file a seat's task under: the talk lies on the client's
   // own record, a person is told, and nothing is lost or drafted again
   const talk = marketingTalkOpen({ ...start,
+    // the account manager passes it, unless the words are their own
+    ...(writer === "account-manager" ? {}
+      : { opener: "account-manager" as never }),
     question: marketingSaid(start.question),
     ...(answered === undefined ? {}
       : { answered: marketingSaid(answered) }) }, now);

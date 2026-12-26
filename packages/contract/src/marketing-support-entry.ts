@@ -3,7 +3,7 @@
 // a visitor with an e-mail address. It is filed once, with the seat the
 // matter is routed to (LEDGER 4rd); no person sits in the loop.
 import { z } from "zod";
-import { Lang, Timestamp, text } from "./primitives";
+import { Lang, Timestamp, said, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 
 const Seat = z.string().regex(/^[a-z][a-z0-9-]{1,40}$/);
@@ -46,7 +46,7 @@ export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
  * passed, their sha-256, who passed them, and the client's language.
  * What is sent is read from here and checked against the hash. */
 export const MarketingPassedWords = z.strictObject({ lang: Lang,
-  en: text(1, 1200), ar: text(1, 1200),
+  en: said(1, 1200), ar: said(1, 1200),
   hash: z.string().regex(/^[0-9a-f]{64}$/), by: Seat,
   /** The owner's decision whose draft these words replace. */
   decision: text(1, 80).optional() });

@@ -16,6 +16,7 @@ import { marketingSupportHeld } from "./support-reask";
 import {
   marketingSupportBanned, marketingSupportRuled,
 } from "./support-ruled";
+import { marketingSupportByPerson } from "./support-by-person";
 import {
   marketingTalkDue, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -78,7 +79,10 @@ Promise<boolean> {
   const t = await env.store.get(e.client, "consult",
     marketingKeyedId("talk-support", e.client, e.id));
   if (!t.ok) return t.code === "not-found";
-  if (t.record.state !== "confirmed") return true;
+  if (t.record.state !== "confirmed") {
+    return marketingSupportByPerson(env, e, prior, t.record, t.version,
+      { read: passedOf, record, closed });
+  }
   if (marketingTalkDue(t.record)) {
     return marketingSupportRuled(env, draft, e, prior, t.record, t.version);
   }

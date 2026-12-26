@@ -7,6 +7,7 @@
 // a line is bought once, a seat that gave nothing is asked again on the
 // common clock, and one talk's fault stops no other. A hand-over with no
 // ruling to take is woken from here too (intake-watch-late.ts).
+import { marketingEmptyWords } from "@payroll/contract";
 import {
   MARKETING_TALK_ROUNDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -192,14 +193,20 @@ async function judge(env: Env, ports: MarketingWatchAfter, h: Held,
   const v = none ? { ok: false, lost: false, reason: "",
     words: "Nothing new was written." }
     : await ports.watch(input);
-  const passed = v.ok && !v.lost && v.words.trim() !== "";
-  if (passed && add && !add.st.safeRoad) {
-    await note(env, h, marketingWatchKeep(h.talk,
+  // marks are no words: a watcher that gives only those gave nothing
+  const empty = marketingEmptyWords(v.words);
+  if (v.ok && empty) throw new Error("the watcher gave no words");
+  const passed = v.ok && !v.lost;
+  // kept before anything is sent: a send that fails is never bought again
+  if (passed && add) {
+    h = await note(env, h, marketingWatchKeep(h.talk,
       { ...add.line, passed: true }, env.now()));
-    return hold(env, h.talk, "the passed line waits for the safe road");
+    if (!add.st.safeRoad) {
+      return hold(env, h.talk, "the passed line waits for the safe road");
+    }
   }
   return file(env, h, input.reply,
-    { passed, words: v.words.trim() || v.reason.trim() || "Not passed." },
+    { passed, words: (empty ? v.reason : v.words).trim() || "Not passed." },
     add);
 }
 
@@ -230,6 +237,10 @@ async function file(env: Env, h: Held, reply: string,
     }
     return closeAlarms(tx, h.talk, now);
   });
+  // the client wrote meanwhile is no fault; anything else is, and waits
+  if (!w.ok && w.code !== "changed") {
+    throw new Error(`the line was not sent: ${w.message}`);
+  }
   return w.ok && v.passed ? "acted" : null;
 }
 

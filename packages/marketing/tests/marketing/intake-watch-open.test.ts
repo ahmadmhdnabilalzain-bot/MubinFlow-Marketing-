@@ -24,7 +24,8 @@ const chatOf = (c: Chat) => {
 };
 
 async function world(chats: Chat[], o: { service?: string;
-  fails?: (client: string) => boolean; clients?: string[] } = {}) {
+  fails?: (client: string) => boolean; clients?: string[];
+  says?: string } = {}) {
   const store = marketingMemoryStore();
   const put = async (client: string, kind: string, rec: object) => {
     const w = await store.create(client, kind as never, rec as never);
@@ -42,7 +43,7 @@ async function world(chats: Chat[], o: { service?: string;
       if (o.fails?.(i.turns[0]!.text)) throw new Error("no reading");
       const ok = i.reply === both(FIXED);
       return { ok, lost: false, reason: ok ? "" : "no",
-        words: ok ? "Yes." : "No." };
+        words: o.says ?? (ok ? "Yes." : "No.") };
     },
     write: async (i) => {
       calls.write += 1;
@@ -185,6 +186,13 @@ describe("a chat handed to a person with no ruling to take", () => {
         { en: FIXED, by: "account-manager" });
       const a = await w.store.list(C, "alarm");
       expect(a.ok && a.records).toHaveLength(1);
+    });
+  it.each(["...", "-", "\u200B\u200B"])(
+    "sends nothing on a watcher's %j", async (says) => {
+      const w = await waiting({ says });
+      await late(w);
+      const c = await w.store.get(C, "intake-chat", C);
+      expect(c.ok && c.record.safeRoad?.passed).toBeUndefined();
     });
   it("keeps the line and waits the clock where the watch gives nothing",
     async () => {

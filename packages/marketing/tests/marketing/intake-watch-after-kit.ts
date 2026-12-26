@@ -38,7 +38,8 @@ export const turn = (from: "client" | "agent", text: string) =>
   ({ from, text, at: AT });
 
 export async function world(o: { passes: (reply: string) => boolean;
-  writes?: string; after?: ReturnType<typeof turn>[]; first?: string }) {
+  writes?: string; says?: string; after?: ReturnType<typeof turn>[];
+  first?: string }) {
   const store = marketingMemoryStore();
   const talk = talkOf();
   expect(marketingTalkDue(talk)).toBe(true);
@@ -62,7 +63,8 @@ export async function world(o: { passes: (reply: string) => boolean;
       read.push({ reply: i.reply, ruled: i.ruled });
       const ok = o.passes(i.reply);
       return { ok, lost: false, reason: ok ? "" : "not what was ruled",
-        words: ok ? "This does what was ruled." : "It does not." };
+        words: o.says ?? (ok
+          ? "This does what was ruled." : "It does not.") };
     },
     write: async (i) => {
       written += 1;
