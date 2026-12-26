@@ -19,7 +19,8 @@ describe("rows holding removed values", () => {
       writtenAt: "2026-12-06T09:00:00Z" });
     const store = host.ports.store;
     const got = await store.get(C, "content-choice", C);
-    expect(got.ok && got.record.kinds).toEqual(["image"]);
+    expect(got.ok && (got.record as { kinds: string[] }).kinds)
+      .toEqual(["image"]);
     const rows = await store.list(C, "service-price");
     expect(rows.ok && rows.records).toEqual([]);
     const many = await store.many!(C, ["content-choice", "service-price"]);

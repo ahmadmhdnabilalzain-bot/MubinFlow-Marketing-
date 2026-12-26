@@ -6,7 +6,7 @@ import type { MarketingStoreOps } from "../ports";
 import {
   marketingHaveOf, marketingBriefUnknownOf, type MarketingView,
 } from "./orchestrator-facts";
-import { marketingAssumedFactsOf } from "./assumed-facts";
+import { marketingStoredFactsOf } from "./stored-facts";
 import { marketingStepsOf } from "./orchestrator-steps";
 
 const BRIEF = "client-brief";
@@ -26,10 +26,10 @@ async function briefJobs(store: Pick<MarketingStoreOps, "list">,
 function viewOf(v: MarketingView, job: string): MarketingView {
   const docs = v.docs.filter((d) => d.envelope.artifact !== BRIEF
     || d.jobNumber === job);
-  const { briefAssumed: _a, stockHolds: _s, ...rest } = v;
+  const { stockHolds: _s, ...rest } = v;
   return { ...rest, docs, have: docs.map(marketingHaveOf),
     briefUnknown: marketingBriefUnknownOf(docs),
-    ...marketingAssumedFactsOf(docs) };
+    ...marketingStoredFactsOf(docs) };
 }
 
 /** `steps` with the brief's steps taken order by order. Versions are

@@ -74,7 +74,7 @@ export function stagedSetData(st: MarketingIntakeChatState) {
       ...(q.alsoFills ? { alsoFills: q.alsoFills } : {}),
       ask: marketingIntakeText(q.en), askInArabic: marketingIntakeText(q.ar),
       ...(q.choices ? { choices: q.choices.map((c) => c.en) } : {}),
-      answered: done(q) })) })),
+      answered: done(q) })),
   deliverablesConfirmed: marketingChatListConfirmed(st) };
 }
 
