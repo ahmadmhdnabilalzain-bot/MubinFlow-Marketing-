@@ -26966,7 +26966,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-payments-pass.test.ts"
+    "packages/host-prod/tests/payment-held-manager.test.ts",
+    "packages/host-prod/tests/payment-held.test.ts"
    ]
   },
   {
@@ -36239,11 +36240,12 @@
   },
   {
    "id": "packages/signup/src/book.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* written once and never removed, so no number is given ",
-    "twice. */"
+    "// an open page is never dropped from an order unless ",
+    "closed ⏎ * written once and never removed, so no number is ",
+    "given twice. */"
    ],
    "check": "code",
    "evidence": [
@@ -36282,7 +36284,7 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
@@ -36305,6 +36307,21 @@
    "check": "code",
    "evidence": [
     "packages/signup/tests/moved-start.test.ts"
+   ]
+  },
+  {
+   "id": "packages/signup/src/held.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* tier, package, sum) never changes again. A package not ",
+    "yet named may"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
