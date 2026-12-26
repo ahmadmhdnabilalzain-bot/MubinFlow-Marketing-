@@ -1,6 +1,7 @@
 // One row a held matter: told when an open row stands, reopened when the
 // matter stands again, closed by itself when it is over.
 import { describe, expect, it } from "vitest";
+import { marketingAlarmsToEscalate } from "@payroll/engine/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingMemoryStore,
 } from "../../../src/marketing";
@@ -43,6 +44,20 @@ describe("a held matter's row", () => {
       .toEqual([undefined, undefined, AT, got.record.answerBy]);
     expect(row!.history).toHaveLength(1);
   });
+  it("goes up again after it was sent up, closed and reopened",
+    async () => {
+      const w = world();
+      await w.raise("first");
+      const got = await w.s.get(C, "alarm", "talk-held/m1");
+      if (!got.ok) throw new Error(got.message);
+      await w.s.replace(C, "alarm", { ...got.record, escalatedAt: AT,
+        escalatedTo: "operations-manager", closedAt: AT }, got.version);
+      await w.raise("first", LATER);
+      const rows = await w.rows();
+      expect(marketingAlarmsToEscalate(rows, rows[0]!.answerBy))
+        .toHaveLength(1);
+      expect(rows[0]!.escalatedTo).toBeUndefined();
+    });
   it("adds no line per pass where two reasons take turns", async () => {
     const w = world();
     for (let n = 0; n < 4; n += 1) {

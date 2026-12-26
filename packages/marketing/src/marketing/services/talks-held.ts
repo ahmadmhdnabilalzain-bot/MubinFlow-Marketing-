@@ -55,6 +55,11 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
       : {}, ...was.answer ? { answer: was.answer } : {} }];
   const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
     ...kept } = was;
+  // reopened, it has not been sent up: the sweep sends it up again
+  if (!open) {
+    delete kept.escalatedAt;
+    delete kept.escalatedTo;
+  }
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
