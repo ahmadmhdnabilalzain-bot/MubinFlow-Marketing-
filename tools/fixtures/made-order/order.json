@@ -111,10 +111,10 @@
    "platform"
   ]
  },
- "actions": {
-  "primary": "Book a demo",
-  "secondary": "See the diary"
- },
+ "actions": [
+  { "action": "Book a demo", "target": "/contact" },
+  { "action": "See the diary", "target": "/bookings" }
+ ],
  "rivals": {
   "file": "{dir}/docs/rivals.json"
  },

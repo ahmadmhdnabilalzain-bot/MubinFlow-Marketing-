@@ -15,20 +15,18 @@ const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
 
 const ACTION_KEYS = ['primary', 'secondary', 'third'];
 
-/** The button words of an order: what its record says a visitor should
- * do (`order.actions`), else the signed intake's one answer to that
- * question. As many as are on file. No answer at all is refused: no
- * button is ever made up. */
+/** The button words of an order: the visitor's actions the client named,
+ * in their order (`order.actions`, [{action, target}]), one button each.
+ * None on file is refused: no button is ever made up. */
 export function actionLabels(order) {
-  const said = order?.actions ?? {};
-  const main = said.primary ?? intakeOf(order).floor?.action?.value;
-  if (!String(main ?? '').trim()) {
+  const named = list(order?.actions).map((a) => String(a?.action ?? '')
+    .trim()).filter(Boolean);
+  if (!named.length) {
     throw new Error(`no action on file for order ${order?.orderId ?? '?'}: `
-      + 'the intake answer "action" (what a visitor should do) is missing');
+      + 'the client\'s answer "action" (what a visitor should do) is missing');
   }
-  const out = { primary: String(main).trim() };
-  for (const k of ACTION_KEYS.slice(1)) if (said[k]) out[k] = said[k];
-  return out;
+  return Object.fromEntries(ACTION_KEYS.slice(0, named.length)
+    .map((k, i) => [k, named[i]]));
 }
 
 /** The slot table of an order: products in the brief's order (the only

@@ -295,8 +295,9 @@ test('a card may name any screen the order has on file', () => {
 });
 
 test('every button on file is lettered; no drawing is lettered', () => {
-  const f = cardFacts({ ...ownSite(), actions: { primary: 'Start Stock',
-    secondary: 'Book a demo', third: 'Book a walkthrough' } });
+  const f = cardFacts({ ...ownSite(), actions: ['Start Stock',
+    'Book a demo', 'Book a walkthrough'].map((action) => ({ action,
+    target: '/contact' })) });
   assert.deepEqual(f.actions, ['Start Stock', 'Book a demo',
     'Book a walkthrough']);
   const t = writeTask(card, briefOf(card, f, ['stock-list']));

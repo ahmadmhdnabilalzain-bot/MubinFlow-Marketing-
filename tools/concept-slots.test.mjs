@@ -74,25 +74,38 @@ test('slots fill from the records, never from a model', () => {
   assert.deepEqual(fillSlots('{product:9}', t).missing, ['{product:9}']);
 });
 
-/** A made client whose one record is its signed intake answer. */
-const clientWith = (id, action) => {
-  const file = path.join(tempDir('cards-act-'), 'signed-intake.json');
-  fs.writeFileSync(file, JSON.stringify({ floor: action
-    ? { action: { value: action } } : {} }));
-  return { orderId: id, client: id, intake: { kind: 'chat', file } };
-};
+/** A made client with the actions its chat filed, and nothing else. */
+const clientWith = (id, ...actions) => ({ orderId: id, client: id,
+  actions: actions.map(([action, target]) => ({ action, target })) });
 
-test('button words are what the client said a visitor should do', () => {
-  for (const said of ['Book a visit', 'Message us on WhatsApp']) {
-    const t = slotTable(clientWith('made', said));
-    assert.deepEqual(t.actions, { primary: said });
-    assert.deepEqual(slotLines(t), [`{action:primary} = ${said}`]);
+test('button words are the client\'s named actions, in their order', () => {
+  for (const [id, one, two] of [
+    ['made-clinic', ['Book a visit', '/book'],
+      ['Call the desk', '+971 4 000 0000']],
+    ['made-shop', ['Message us on WhatsApp', '+971 50 000 0000'],
+      ['See the boxes', '/boxes']]]) {
+    const t = slotTable(clientWith(id, one, two));
+    assert.deepEqual(t.actions, { primary: one[0], secondary: two[0] });
+    assert.deepEqual(slotLines(t), [`{action:primary} = ${one[0]}`,
+      `{action:secondary} = ${two[0]}`]);
     // one answer is one button: a second is never made up
-    assert.deepEqual(fillSlots('{action:secondary}', t).missing,
+    const single = slotTable(clientWith(id, two));
+    assert.deepEqual(single.actions, { primary: two[0] });
+    assert.deepEqual(fillSlots('{action:secondary}', single).missing,
       ['{action:secondary}']);
   }
-  assert.throws(() => slotTable(clientWith('mute-shop')),
-    /mute-shop: the intake answer "action".*is missing/);
+});
+
+test('no action on file is refused, naming the missing answer', () => {
+  // the intake's sentence is not read for a button: only the filed list
+  const file = path.join(tempDir('cards-act-'), 'signed-intake.json');
+  fs.writeFileSync(file, JSON.stringify({ floor: {
+    action: { value: 'Book a visit, or call us' } } }));
+  for (const order of [clientWith('mute-shop'), { orderId: 'mute-shop',
+    intake: { kind: 'chat', file } }]) {
+    assert.throws(() => slotTable(order),
+      /mute-shop: the client's answer "action".*is missing/);
+  }
 });
 
 test('a readiness mark only where the brief says so of the product', () => {
@@ -115,8 +128,8 @@ test('another order gets its own table: nothing is special to one order',
     assert.match(slotFaults(card({ lead: 'Acme - Dental now' }), t)
       .join(), /types "Acme - Dental"/);
     // one button on file is one button: no second is made of the first
-    assert.equal(actionLabels({ actions: { primary: 'Book' } })
-      .secondary, undefined);
+    assert.equal(actionLabels(clientWith('x', ['Book', '/b'])).secondary,
+      undefined);
   });
 
 test('the tools and the contract refuse the same typed facts', () => {

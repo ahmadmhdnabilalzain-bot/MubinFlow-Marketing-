@@ -106,11 +106,9 @@ describe("an opened order keeps its signed records", () => {
     expect(on.records.map((r: { artifact: string }) => r.artifact)).toEqual([
       "client-brief",
     ]);
-    // the buttons come from the signed intake's answer, as for any order
-    const said = { floor: { action: { value: "Book a visit" } } };
-    const answered = keepSignedIntake(path.dirname(file),
-      new TextEncoder().encode(JSON.stringify(said)));
-    const table = slotTable({ ...on, intake: { file: answered } });
+    // the buttons are the actions filed on the order, as for any order
+    const table = slotTable({ ...on,
+      actions: [{ action: "Book a visit", target: "/book" }] });
     expect(table.products.length).toBeGreaterThan(1);
     expect(table.actions).toEqual({ primary: "Book a visit" });
   });
