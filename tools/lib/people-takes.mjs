@@ -5,6 +5,7 @@
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
 import { createHash } from 'node:crypto';
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -41,18 +42,27 @@ export function refuseRuled(dir, talk, version, words) {
 `);
 }
 
-const refusedAt = (dir, talk, ext) => fileIn(dir, `refused-${
-  createHash('sha256').update(talk).digest('hex').slice(0, 12)}.${ext}`);
+const sha = (x) => createHash('sha256').update(x).digest('hex')
+  .slice(0, 12);
 
-/** The take last refused on this work: what the maker of a take under a
- * ruling is given. One that may show someone under age is never kept. */
-export function keepRefused(dir, talk, { bytes, prompt }) {
+/** Everything a picture is made from, in one line: the key of its talk and
+ * of its takes on file. */
+export const pictureKey = ({ model = '', ratio, words, uploads = [] }) =>
+  `${model} ${ratio} ${words} ${uploads.map((u) => sha(u.bytes)).join()}`;
+
+const refusedAt = (dir, talk, ext) => fileIn(dir,
+  `refused-${sha(talk)}.${ext}`);
+
+/** The take last refused on this work and what was wrong with it: what the
+ * maker of a take under a ruling is given. One that may show someone under
+ * age is never kept. */
+export function keepRefused(dir, talk, { bytes, prompt, why }) {
   fs.mkdirSync(path.join(dir, 'people'), { recursive: true });
-  fs.writeFileSync(refusedAt(dir, talk, 'png'), bytes);
-  fs.writeFileSync(refusedAt(dir, talk, 'json'), JSON.stringify({ prompt }));
+  writeAtomic(refusedAt(dir, talk, 'png'), bytes);
+  writeAtomic(refusedAt(dir, talk, 'json'), JSON.stringify({ prompt, why }));
 }
 
-/** { bytes, prompt } of the take last refused, or undefined. */
+/** { bytes, prompt, why } of the take last refused, or undefined. */
 export function refusedTake(dir, talk) {
   const file = refusedAt(dir, talk, 'json');
   if (!fs.existsSync(file)) return undefined;

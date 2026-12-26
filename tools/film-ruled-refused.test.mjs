@@ -76,9 +76,12 @@ test('a film picture made under a ruling has the refused one and its prompt',
     await w.run().catch(() => {});
     assert.equal(w.places().length, 3, 'one release, one make');
     const next = w.places().at(-1);
-    assert.equal(String(next.refs.at(-1)), String(last.bytes));
+    // a place alone: the writer has the refused one, the image model none
+    assert.deepEqual(next.refs, []);
+    assert.deepEqual(next.files.map((f) => String(f.bytes)),
+      [String(last.bytes)]);
     assert.ok(next.prompt.includes(ORDER), 'the manager\'s words');
-    assert.ok(next.prompt.includes('made from this prompt'));
+    assert.ok(next.prompt.includes('the prompt it was made from'));
     assert.ok(next.prompt.includes(last.prompt.slice(0, 40)));
   });
 

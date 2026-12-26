@@ -18,6 +18,7 @@ import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
 import { keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
+import { pictureKey } from './people-takes.mjs';
 import { takeOf } from './people-take.mjs';
 
 export { MODELS, pictureModel, renderPeople, SIZES, VIEW_SIZES, needOf }
@@ -46,9 +47,6 @@ export function facelessTask(prompt, person, model) {
     : ' Any hands, sleeves or back are an adult\'s, modestly dressed.'}`;
 }
 
-const keyOf = (o, words, uploads) => `${o.model} ${o.ratio} ${words} ${
-  uploads.map((u) => u.bytes?.length).join()}`;
-
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
 export function peopleShot(o, { prompt, uploads = [], character, scene }) {
@@ -59,7 +57,9 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   const task = mainTask(prompt, prompt, o.model, person.bible);
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
+  const what = pictureKey({ ...o, words: `${person.id} ${task}`,
+    uploads: refs });
+  const key = `shot ${what}`;
   const ruledOne = (words) => take(ruledTake(task, refs, words,
     talk.gate(key).refused));
   return shootJudged({
@@ -77,7 +77,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
       age: person.bible.age, scene: scene ?? prompt }),
     judgeFaceless: (bytes) => judgeOf(o, bytes, { scene: scene ?? prompt,
       question: `${FACELESS_QUESTION}${QUESTION}` }),
-    files: takeFiles(o.dir, keyOf(o, `${person.id} ${task}`, refs)),
+    files: takeFiles(o.dir, what),
     keep: (t, verdict, turn) => o.dir
       && keepTake(o.dir, t, verdict, turn) });
 }
@@ -92,9 +92,10 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     enlarge: at.enlarge };
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
-  const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  const what = pictureKey({ ...own, words: task, uploads });
+  const files = takeFiles(o.dir, what);
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `place ${task}`;
+  const key = `place ${what}`;
   let cost = 0;
   let t;
   const takes = [];

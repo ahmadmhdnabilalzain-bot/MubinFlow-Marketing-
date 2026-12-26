@@ -23,7 +23,7 @@ const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refused-'));
   const writer = fakeModel({});
-  const asked = [], renders = [];
+  const asked = [], renders = [], writes = [];
   let believed = true;
   let made = 0;
   const ask = async (c) => {
@@ -33,10 +33,12 @@ function world() {
     if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
     // the judge's own look at a take asked with nobody in it
     if (c.task.startsWith('This picture was asked with nobody')) {
-      return { text: '{"settled":false,"words":"It is made.","taste":true}' };
+      return { text: JSON.stringify({ settled: false, taste: true,
+        words: 'waxy skin, it is made.' }) };
     }
     if (c.step === 'talk') return { text: had('It looks made.') };
     asked.push(c.task);
+    writes.push(c);
     return writer({ ...c, segments: [...String(c.carried).matchAll(
       /## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
   };
@@ -64,60 +66,132 @@ function world() {
     fs.writeFileSync(path.join(dir, 'people', 'releases.json'),
       JSON.stringify([{ talk: talk.id, by: 'A. Person', on: '2026-12-25' }]));
   };
-  return { dir, door, asked, renders, release,
+  return { dir, door, asked, renders, writes, release,
     refuse: () => { believed = false; } };
 }
 
 const refusedUpload = (render) => render.uploads.filter((u) =>
   u.label === 'refused-take').map((u) => String(u.bytes));
+const LINE = /last reference picture was refused[^\n]*waxy skin/i;
+/** The writing seat's draft under the ruling, since `from`. */
+const drafts = (w, from) => w.writes.slice(from).filter((c) =>
+  c.step === 'draft' && c.task.includes(ORDER));
 
-test('a released take carries the refused picture and its prompt',
+/** The writer has the refused picture, told it is refused. */
+function writerHas(w, from, last) {
+  const [c] = drafts(w, from);
+  assert.ok(c, 'the writer has the manager\'s words');
+  assert.deepEqual((c.files ?? []).map((f) => String(f.bytes)),
+    [String(last.bytes)]);
+  assert.match(c.task, /attached picture was refused/i);
+  assert.ok(c.task.includes(last.prompt), 'and the refused prompt');
+  assert.match(c.task, /waxy skin/, 'and the judge\'s finding');
+}
+
+/** Scenes at `ratio` ruled against after two takes. */
+async function held(w, more) {
+  const person = await w.door.person(who, 'a woman at a desk');
+  w.refuse();
+  const make = (ratio = '4:5') => w.door.make({ prompt: 'a desk', ratio,
+    character: person.id, ...more });
+  await assert.rejects(make());
+  return { make, last: w.renders.at(-1) };
+}
+
+test('a shot: the refused picture goes to the writer, and beside the '
+  + 'sheet to the image model, named as refused', async () => {
+  const w = world();
+  const { make, last } = await held(w);
+  const before = w.renders.length;
+  const from = w.writes.length;
+  w.release();
+  await make().catch(() => {});
+  assert.equal(w.renders.length, before + 1, 'one release, one take');
+  const next = w.renders.at(-1);
+  assert.deepEqual(refusedUpload(next), [String(last.bytes)]);
+  assert.equal(String(next.uploads.at(-1).bytes), String(last.bytes));
+  assert.ok(next.uploads.length > 1, 'never the only reference');
+  assert.match(next.prompt, LINE);
+  writerHas(w, from, last);
+});
+
+test('a place with no other reference: the image model gets no refused '
+  + 'picture', async () => {
+  const w = world();
+  const { make, last } = await held(w, { people: false });
+  const from = w.writes.length;
+  w.release();
+  await make().catch(() => {});
+  assert.deepEqual(w.renders.at(-1).uploads, []);
+  writerHas(w, from, last);
+});
+
+test('a casting front view: the writer has it, the image model does not',
   async () => {
     const w = world();
-    const person = await w.door.person(who, 'a woman at a desk');
     w.refuse();
-    const make = () => w.door.make({ prompt: 'a desk', ratio: '4:5',
-      character: person.id });
-    await assert.rejects(make());
-    const before = w.renders.length;
+    const cast = () => w.door.person(who, 'a woman at a desk');
+    await assert.rejects(cast());
     const last = w.renders.at(-1);
+    const before = w.renders.length;
+    const from = w.writes.length;
     w.release();
-    w.asked.length = 0;
-    await make().catch(() => {});
-    assert.equal(w.renders.length, before + 1, 'one release, one take');
-    assert.deepEqual(refusedUpload(w.renders.at(-1)), [String(last.bytes)]);
-    const task = w.asked.find((t) => t.includes(ORDER));
-    assert.ok(task, 'the writer has the manager\'s words');
-    assert.ok(task.includes(last.prompt), 'and the refused prompt');
+    // the takes on file are lost: the view is made with none of this run
+    fs.rmSync(path.join(w.dir, 'takes'), { recursive: true });
+    await cast().catch(() => {});
+    assert.deepEqual(w.renders[before].uploads, []);
+    writerHas(w, from, last);
   });
 
-test('a casting view made anew under a ruling has the refused one, with no '
-  + 'take of this run to go on', async () => {
+for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {
+  for (const [from, to] of [['4:5', '9:16'], ['9:16', '4:5']]) {
+    test(`a ${kind}: a release at ${from} opens nothing at ${to}`,
+      async () => {
+        const w = world();
+        const person = await w.door.person(who, 'a woman at a desk');
+        w.refuse();
+        const make = (ratio) => w.door.make({ prompt: 'a desk', ratio,
+          character: person.id, ...more });
+        await assert.rejects(make(from));
+        w.release();
+        const before = w.renders.length;
+        await make(to).catch(() => {});
+        const made = w.renders.slice(before);
+        assert.equal(made.length, 2, 'its own two takes, none released');
+        for (const r of made) assert.deepEqual(refusedUpload(r), []);
+      });
+  }
+}
+
+test('a casting release for one age opens nothing for another', async () => {
   const w = world();
   w.refuse();
   await assert.rejects(w.door.person(who, 'a woman at a desk'));
-  const last = w.renders.at(-1);
-  const before = w.renders.length;
   w.release();
-  // another age words the bible anew: no filed take serves this run
+  const before = w.renders.length;
+  // the order keeps who was cast: drop it, so the new age is written
+  fs.rmSync(path.join(w.dir, 'cast'), { recursive: true, force: true });
   await w.door.person({ ...who, age: 39 }, 'a woman at a desk')
     .catch(() => {});
-  const next = w.renders[before];
-  assert.deepEqual(refusedUpload(next), [String(last.bytes)]);
+  assert.match(w.writes.at(-1).task, /aged 39/);
+  assert.equal(w.renders.length - before, 2, 'none released');
 });
 
-test('a place made under a ruling has the refused picture', async () => {
-  const w = world();
-  w.refuse();
-  const place = () => w.door.make({ prompt: 'an empty shop', ratio: '4:5',
-    people: false });
-  await assert.rejects(place());
-  const last = w.renders.at(-1);
-  const before = w.renders.length;
-  w.release();
-  await place().catch(() => {});
-  assert.equal(w.renders.length, before + 1, 'one release, one take');
-  assert.deepEqual(refusedUpload(w.renders.at(-1)), [String(last.bytes)]);
+test('a refused take cut off while being filed leaves none, never a torn '
+  + 'one', async (t) => {
+  const { keepRefused, refusedTake } = await import('./lib/people-takes.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'torn-'));
+  const write = fs.writeFileSync;
+  // the run dies with half of the words written
+  t.mock.method(fs, 'writeFileSync', (file, data, ...rest) => {
+    if (!String(data).startsWith('{')) return write(file, data, ...rest);
+    write(file, String(data).slice(0, 5), ...rest);
+    throw new Error('the run died');
+  });
+  assert.throws(() => keepRefused(dir, 'k', { bytes: Buffer.from('x'),
+    prompt: 'p', why: 'w' }), /died/);
+  t.mock.restoreAll();
+  assert.equal(refusedTake(dir, 'k'), undefined);
 });
 
 for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {

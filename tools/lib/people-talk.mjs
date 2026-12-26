@@ -176,7 +176,8 @@ export function peopleTalks({ job, dir, ask }) {
       const version = hash(bytes);
       const base = idOf(key);
       if (!verdict.believed && !verdict.underage && prompt) {
-        keepRefused(dir, base, { bytes, prompt });
+        keepRefused(dir, base, { bytes, prompt,
+          why: verdict.words || verdict.change || '' });
       }
       const tag = versionTag(version);
       takes.set(base, takeWork(`${tag} the take judged last`, bytes));

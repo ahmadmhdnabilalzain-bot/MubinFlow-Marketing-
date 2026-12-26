@@ -76,20 +76,30 @@ export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
   + `--- change, in the judge's words ---\n${words}\n\nAnswer with the `
   + 'whole corrected prompt only.';
 
-/** A take under a ruling: the manager's words, to be done, and the
- * refused picture's prompt where one was refused. */
-export const ruledTask = (task, words, prompt) => `${task}\n\n--- the `
-  + `manager ruled: do this ---\n${words}${prompt ? '\n\n--- the refused '
-    + 'picture, the last reference attached, was made from this prompt; do '
-    + `what is ruled, never repeat that picture ---\n${prompt}` : ''}`
-  + '\n\nAnswer with the whole prompt only.';
+/** A take under a ruling: the manager's words, to be done, and, where a
+ * take was refused, that the attached picture is it, what was wrong with it
+ * and its prompt. */
+export const ruledTask = (task, words, refused) => `${task}\n\n--- the `
+  + `manager ruled: do this ---\n${words}${refused ? '\n\n--- the attached '
+    + 'picture was refused, never repeat it; what was wrong ---\n'
+    + `${refused.why}\n\n--- the prompt it was made from ---\n${
+      refused.prompt}` : ''}\n\nAnswer with the whole prompt only.`;
 
-/** `{ task, uploads }` of a take under a ruling: the maker has the words,
- * the refused picture and its prompt. */
-export const ruledTake = (task, uploads, words, refused) => ({
-  task: ruledTask(task, words, refused?.prompt),
-  uploads: refused ? [...uploads, { label: 'refused-take',
-    bytes: refused.bytes }] : uploads });
+/** `{ task, uploads, files, lines }` of a take under a ruling. The writer
+ * of the prompt is shown the refused picture (`files`). The image model is
+ * given it only beside other references, and then its prompt says it was
+ * refused and for what (`lines`): alone it could be drawn again. */
+export function ruledTake(task, uploads, words, refused) {
+  const beside = Boolean(refused && uploads.length);
+  return { task: ruledTask(task, words, refused),
+    uploads: beside ? [...uploads, { label: 'refused-take',
+      bytes: refused.bytes }] : uploads,
+    files: refused ? [{ name: 'refused-picture.png',
+      bytes: refused.bytes }] : [],
+    lines: beside ? [`The last reference picture was refused and must not `
+      + `be repeated: ${unbanned(refused.why).replace(/\s+/g, ' ').trim()}`]
+      : [] };
+}
 
 export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
   + `never looked photographed ---\n${prompt}\n\nTake another moment of `

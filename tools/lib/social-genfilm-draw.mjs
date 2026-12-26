@@ -9,6 +9,7 @@ import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
 import { ruledTake } from './people-brief.mjs';
+import { pictureKey } from './people-takes.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -72,9 +73,10 @@ async function spentOn(k, what, row) {
  * words with the refused picture and its prompt. */
 function nextAsk(k, row, prompt, refs, ruled) {
   if (ruled) {
-    const { task, uploads } = ruledTake(prompt, refs.map((bytes) =>
-      ({ bytes })), ruled, k.d.parts.talk.gate(row.talk).refused);
-    return { prompt: task, refs: uploads.map((u) => u.bytes) };
+    const { task, uploads, files, lines } = ruledTake(prompt,
+      refs.map((bytes) => ({ bytes })), ruled,
+      k.d.parts.talk.gate(row.talk).refused);
+    return { prompt: task, refs: uploads.map((u) => u.bytes), files, lines };
   }
   return { refs, prompt: row.why
     ? `${prompt} The last picture was refused: ${row.why}. Mend that.`
@@ -86,7 +88,15 @@ function nextAsk(k, row, prompt, refs, ruled) {
 async function judgedPicture(k, what, name, { kind, prompt, entry,
   refs = [] }) {
   k.made.takes ??= {};
-  const row = k.made.takes[name] ??= { talk: `${kind} ${prompt}`, n: 0 };
+  const { width, height } = shapeOfFilm(k.film);
+  const talk = pictureKey({ ratio: `${width}x${height}`,
+    words: `${kind} ${prompt}`, uploads: refs.map((bytes) => ({ bytes })) });
+  const row = k.made.takes[name] ??= { talk, n: 0 };
+  // other inputs are another talk; what this picture was paid stays counted
+  if (row.talk !== talk) {
+    Object.assign(row, { talk, why: undefined, taste: undefined,
+      released: 0 });
+  }
   let had = k.d.parts.talk?.gate(row.talk).order ?? null;
   while (mayTake(k, row)) {
     const ask = nextAsk(k, row, prompt, refs, had);

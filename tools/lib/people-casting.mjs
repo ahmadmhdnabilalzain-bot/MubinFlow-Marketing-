@@ -14,18 +14,20 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
-import { TAKES } from './people-takes.mjs';
+import { pictureKey, TAKES } from './people-takes.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (two takes), edited from the views before it. */
 async function viewOf(o, { bible, id, view, before, scene }) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
-  const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
   const own = { ...o, ratio: view.ratio, model: pictureModel('cast'),
     finalSize: undefined, enlarge: null };
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `view ${id} ${view.id}`;
+  // the scene only sets the backdrop: a view serves every piece's scene
+  const key = pictureKey({ ...own, uploads: before,
+    words: `view ${id} ${view.id} ${bibleText(bible)}` });
+  const files = takeFiles(o.dir, key);
   // two paid takes a view over all runs; past them a person releases one
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.(`cast-${view.id}-0`)) {

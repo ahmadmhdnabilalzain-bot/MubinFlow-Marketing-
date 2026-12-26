@@ -58,9 +58,9 @@ export function inOrderJob(o, ports) {
 }
 
 /** The `parts` port of one order's film. `o`:
- * { job, jobsRoot, dir, ask? }. */
+ * { job, jobsRoot, dir, ask?, doors? }: `doors` stand in for the network. */
 export function partsPorts(o, judges = filmJudges(o)) {
-  const own = { job: o.job, dir: o.dir, d: { ask: o.ask },
+  const own = { job: o.job, dir: o.dir, d: { ask: o.ask, ...o.doors },
     ...inShape(REEL) };
   const seat = seatOf(o.job, own.d);
   return inOrderJob(o, {
@@ -75,9 +75,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
       return r.text;
     },
     async picture({ kind, prompt, refs = [], shape = REEL,
-      same = refs.length > 0 }) {
+      same = refs.length > 0, files, lines }) {
       const got = await takeOf({ ...own, ...inShape(shape) }, {
-        task: prompt, people: kind === 'cast',
+        task: prompt, people: kind === 'cast', files, lines,
         role: same ? 'The reference picture shows the same person or room. '
           : '',
         uploads: refs.map((bytes, i) => ({ label: `reference-${i + 1}`,
