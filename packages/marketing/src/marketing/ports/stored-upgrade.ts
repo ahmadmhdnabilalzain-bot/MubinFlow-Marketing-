@@ -2,6 +2,7 @@
 // sold one round (two now, 4ry ruling), request routings that still waited
 // on a quote (no quotes now) and documents holding a guess. The store
 // runs it on every read. A record not of an old shape is untouched.
+import { marketingNoteUnplaced } from "./stored-money";
 import { MarketingAgentId } from "@payroll/contract";
 import { z } from "zod";
 import { marketingReadGuesses } from "./stored-guess";
@@ -78,7 +79,9 @@ export const marketingUpgradeStored = (collection: string,
  * work that is no longer done and is not read. */
 export function marketingReadStored(collection: string,
   record: unknown): unknown {
-  const r = marketingReadRetired(collection,
-    marketingUpgradeStored(collection, record));
-  return "record" in r ? r.record : undefined;
+  const now = marketingUpgradeStored(collection, record);
+  const r = marketingReadRetired(collection, now);
+  if ("record" in r) return r.record;
+  marketingNoteUnplaced(collection, now);
+  return undefined;
 }
