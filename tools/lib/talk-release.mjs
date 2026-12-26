@@ -10,6 +10,7 @@ import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
+import { superseded } from './talk-superseded.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
@@ -33,6 +34,11 @@ function released(value, how, done) {
     }
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
+    // two works under one name: the release ends the older talk
+    if (value.unclear && how.wanted(value.id)) {
+      done.push(value.id);
+      return superseded(value, `the release of ${how.by}`);
+    }
     // a run that died while asking again left neither hold nor answer
     if (!(held(value) || value.turns.at(-1)?.reasked)
       || !how.wanted(value.id)) return value;

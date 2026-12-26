@@ -13,6 +13,7 @@ import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { superseded } from './talk-superseded.mjs';
 import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
@@ -79,8 +80,11 @@ function seatOf(o) {
 const load = (file) => readKept(file, []);
 
 function keep(t, talk) {
-  const all = load(t.seat.file).filter((x) => x.id !== talk.id);
-  keepJson(t.seat.file, [...all, talk]);
+  const was = load(t.seat.file);
+  // the run holding the talk does not know another found it unclear
+  const unclear = was.some((x) => x.id === talk.id && x.unclear);
+  keepJson(t.seat.file, [...was.filter((x) => x.id !== talk.id),
+    unclear && talk.unclear === undefined ? { ...talk, unclear } : talk]);
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -189,6 +193,8 @@ async function run(t, talk) {
   try {
     await settle(list, { ...spec(t, talk, list), save });
     cleared(list[0]);
+    // a "which piece" row on this talk goes when the talk ends
+    if (list[0].state === 'confirmed') rowGoneIn(jobOf(t), talk.id);
   } finally { running.delete(key); }
   return t.next;
 }
@@ -209,6 +215,8 @@ function whichPiece(t, talk) {
   const why = `which piece is this? ${t.seat.step} on ${t.o.channel} came `
     + `with other work while talk ${talk.id} is open: its caller names no `
     + 'pieceId';
+  // the row's release ends the talk (talk-release)
+  keep(t, { ...talk, unclear: true });
   fileHeldIn(path.dirname(path.dirname(t.seat.file)), heldRow({
     order: t.seat.job, matter: talk.id, seat: 'operations-manager', why,
     at: new Date().toISOString() }));
@@ -239,29 +247,36 @@ function refusal(t, ask) {
     && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
+  // no new ask is paid while this version's talk with them is open
+  if (openOn(t).some((x) => x.to === ask.to
+    && x.content === printOf(t.o.task))) {
+    return `your talk with ${ask.to} on this work is still open`;
+  }
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-/** Talks this seat opened on this piece and never confirmed (a lost
- * run) are taken up before anything else. Another piece's talk stays
- * open, and its own. */
+const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
+
+/** The talks on this piece not yet confirmed. */
+const openOn = (t) => load(t.seat.file).filter((x) => x.state
+  !== 'confirmed' && x.id.includes(`#${nameOf(t)}-`));
+
+/** Talks on this piece that a run left open are taken up before anything
+ * else. A later run with other work is a new version of the piece: the old
+ * talk ends as replaced. Other work while the talk is still running is two
+ * pieces under one name. */
 async function takeUp(t) {
   let r = null;
-  for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && x.id.includes(`#${nameOf(t)}-`)
-      && !running.has(`${t.seat.file}#${x.id}`)) {
-      if (!actionContext().pieceId && x.content !== printOf(t.o.task)) {
-        whichPiece(t, x);
-        continue;
-      }
-      r = await run(t, x);
-      // its own "which piece" row, if it had one, goes with it
-      if (load(t.seat.file).find((y) => y.id === x.id)?.state
-        === 'confirmed') {
-        rowGoneIn(path.dirname(path.dirname(t.seat.file)), x.id);
-      }
+  for (const x of openOn(t)) {
+    const other = x.content !== printOf(t.o.task);
+    if (running.has(`${t.seat.file}#${x.id}`)) {
+      if (other && !actionContext().pieceId) whichPiece(t, x);
+      continue;
     }
+    if (other) keep(t, superseded(x, 'a new version of this piece'));
+    else r = await run(t, x);
+    if (other) rowGoneIn(jobOf(t), x.id);
   }
   return r;
 }

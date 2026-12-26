@@ -55,11 +55,14 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
     await nextAsk(talk, a, say, file)}\n` : '');
 
-/** While no take has met the ruling the piece is held: the take itself is
- * made by the step's worker. */
+/** A talk that holds delivery always has its row, which names it. */
 function holdFor(a, talk) {
-  if (!owed(talk)) return;
-  fileRow(a, talk.id, `${talk.id} is held until a new take meets the ruling`);
+  if (owed(talk)) {
+    fileRow(a, talk.id,
+      `${talk.id} is held until a new take meets the ruling`);
+  } else if (talk && talk.state !== 'confirmed') {
+    fileRow(a, talk.id, `${talk.id} holds delivery: not yet confirmed`);
+  }
 }
 
 /** Ends the review file with the talk's line, replacing an earlier one. */

@@ -16,6 +16,7 @@ import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { sinceRelease } from './talk-manager.mjs';
 import { silent, silentHeld } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
+import { superseded } from './talk-superseded.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
 import { LATER, RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
@@ -37,9 +38,7 @@ export function takeOver(talks, sha, at = new Date().toISOString()) {
     if (!t.id.startsWith(PREFIX) || t.id.split('#')[0] === by
       || !unsettled(t)) return;
     gone.push(t.id);
-    talks[i] = { ...t, state: 'confirmed', stands: false, stopped: at,
-      replacedBy: by, asks: {}, turns: [...t.turns, { by: t.to,
-        kind: 'event', text: `Replaced by ${by}.`, at, released: true }] };
+    talks[i] = superseded(t, by, at);
   });
   return gone;
 }

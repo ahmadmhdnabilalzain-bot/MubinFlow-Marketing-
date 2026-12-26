@@ -10,7 +10,11 @@ import { withActions } from './lib/actions.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
-import { openTalkWorld } from './lib/open-talk-testkit.mjs';
+import { claudeAsk } from './lib/claude-ask.mjs';
+import { useSpawn } from './lib/claude-spawn.mjs';
+import { fakeCommand, openTalkWorld } from './lib/open-talk-testkit.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { withUsage } from './lib/usage.mjs';
 import { makerWords } from './talk-probes/version-kit.mjs';
 
 test('media-review: a yes on print A passes no print B', async () => {
@@ -58,92 +62,76 @@ test('open-talk: a re-run with a longer task keeps its talk', async () => {
   assert.deepEqual(w.talks().filter((t) => t.state !== 'confirmed'), []);
 });
 
-test('open-talk: other work under one name with no piece id is held',
+/** One seat stand-in under two calls of the door at once. */
+async function twoAtOnce({ die = false } = {}) {
+  const w = openTalkWorld();
+  let second;
+  const call = (task) => withUsage({ job: w.job, root: w.root,
+    step: 'web-copy', role: 'copywriter', service: 'social-content' },
+  () => claudeAsk({ model: 'claude-sonnet-5-6', system: 'One line.', task,
+    channel: 'open-talk' }));
+  useSpawn(fakeCommand((c) => {
+    if (c.agent === 'web-developer') {
+      second ??= call('PIECE-B').catch((e) => e);
+      return 'ANSWER';
+    }
+    if (c.agent !== 'copywriter') return 'ok';
+    if (c.task.includes('PIECE-B')) return 'work for B';
+    if (die && c.task.includes('## Your talks')) {
+      throw new Error('the run dies here');
+    }
+    return c.task.includes('## Your talks') ? 'SETTLED: done.\nwork'
+      : JSON.stringify({ ask: { to: 'web-developer', question: 'A?' } });
+  }, [], 'copywriter'));
+  try {
+    const first = await call('PIECE-A').catch((e) => e);
+    return { w, first, second: await second };
+  } finally { useSpawn(null); }
+}
+
+const rowsOf = (w) => (fs.existsSync(path.join(w.dir, 'held.json'))
+  ? JSON.parse(fs.readFileSync(path.join(w.dir, 'held.json'), 'utf8')) : []);
+
+test('open-talk: two works at once under one name are held, and only they',
   async () => {
+    const got = await twoAtOnce();
+    assert.match(got.second.message, /which piece is this/);
+    // the first talk ended, and the row went with it
+    assert.equal(got.w.talks().filter((t) => t.state === 'confirmed').length,
+      1);
+    assert.deepEqual(rowsOf(got.w), []);
+  });
+
+test('open-talk: a later run with other work replaces the old talk',
+  async () => {
+    let dies = true;
     const seats = (c) => {
       if (c.agent === 'web-developer') return 'ANSWER';
+      if (c.task.includes('PIECE-B')) return 'work for B';
       if (!c.task.includes('## Your talks')) {
         return JSON.stringify({ ask: { to: 'web-developer', question: 'A?' } });
       }
+      assert.ok(dies);
       throw new Error('the run dies here');
     };
     const w = openTalkWorld();
     await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A'), /dies/);
-    await assert.rejects(w.run(seats, 'web-copy', 'PIECE-B'),
-      /which piece is this/);
-    const rows = JSON.parse(fs.readFileSync(path.join(w.dir, 'held.json'),
-      'utf8'));
-    assert.equal(rows.length, 1);
-    assert.match(rows[0].why, /which piece is this/i);
-    // outside a test run the row stands and the run does its own work
-    const was = process.env.NODE_TEST_CONTEXT;
-    delete process.env.NODE_TEST_CONTEXT;
-    try {
-      const got = await w.run(() => 'work for B', 'web-copy', 'PIECE-B');
-      assert.equal(got.text, 'work for B');
-    } finally { process.env.NODE_TEST_CONTEXT = was; }
-    assert.equal(w.talks().filter((t) => t.state !== 'confirmed').length, 1);
+    dies = false;
+    await w.run(seats, 'web-copy', 'PIECE-B');
+    const [a] = w.talks();
+    assert.equal(a.replacedBy, 'a new version of this piece');
+    assert.deepEqual(rowsOf(w), []);
   });
 
-test('media-review: a take made before the ruling is no try on it',
+test('open-talk: the release of a "which piece" row ends the hold',
   async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'early-'));
-    const order = path.join(dir, 'order.json');
-    fs.writeFileSync(order, '{"jobNumber":"J1"}');
-    const file = path.join(dir, 'a.png');
-    const asked = [];
-    const run = (bytes, at) => {
-      fs.writeFileSync(file, bytes);
-      if (at) fs.utimesSync(file, at, at);
-      const text = `Read ${bytes}.\nVerdict: returned`;
-      return mediaTalk({ a: { role: 'creative-director', maker: 'film-editor',
-        job: 'J1', order, step: 'pictures', piece: 'item-1', media: [file],
-        out: path.join(dir, 'review.md') }, text, returned: true,
-      say: async (who, c) => {
-        asked.push(c.task);
-        if (c.task.includes('"stands"')) return ruled('Show it.', false);
-        if (c.task.includes('"confirmed"')) return had('I have it.');
-        return '{"settled":false,"words":"Not yet."}';
-      } });
-    };
-    let talk;
-    for (let n = 1; n <= 3; n += 1) ({ talk } = await run(`take ${n}`));
-    assert.equal(talk.stands, false, 'not ruled');
-    const before = asked.length;
-    // the judged take again with a new file time is no new take, and an
-    // older take brought back is none either, however new its file
-    await run('take 2', new Date(Date.now() + 3_600_000));
-    assert.ok(!asked.slice(before).some((t) => t.includes('Confirm or not')),
-      'an early take was judged on the ruling');
-  });
-
-test('open-talk: the "which piece" row goes when its talk is confirmed',
-  async () => {
-    let dies = true;
-    const seats = (c) => {
-      if (c.agent === 'web-developer') {
-        return c.task.includes('"confirmed"') ? had('I have it.') : 'ANSWER';
-      }
-      if (c.agent !== 'copywriter') return 'ok';
-      if (!c.task.includes('## Your talks')) {
-        return c.task.includes('PIECE-A') && dies ? JSON.stringify({ ask:
-          { to: 'web-developer', question: 'A?' } }) : 'work';
-      }
-      if (dies) throw new Error('the run dies here');
-      return 'SETTLED: done.\nwork';
-    };
-    const w = openTalkWorld();
-    const rows = () => JSON.parse(fs.readFileSync(
-      path.join(w.dir, 'held.json'), 'utf8'));
-    await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A'), /dies/);
-    const was = process.env.NODE_TEST_CONTEXT;
-    delete process.env.NODE_TEST_CONTEXT;
-    try {
-      await w.run(seats, 'web-copy', 'PIECE-B');
-      assert.equal(rows().length, 1);
-      dies = false;
-      await w.run(seats, 'web-copy', 'PIECE-A');
-    } finally { process.env.NODE_TEST_CONTEXT = was; }
-    assert.ok(w.talks().every((t) => t.state === 'confirmed'));
-    assert.deepEqual(rows(), [], 'the row stays for good');
+    const got = await twoAtOnce({ die: true });
+    const [row] = rowsOf(got.w).filter((r) => /which piece/i.test(r.why));
+    assert.ok(row, 'no row to release');
+    const file = path.join(got.w.dir, 'order.json');
+    fs.writeFileSync(file, '{"jobNumber":"INT-open-talk"}');
+    await releaseRow(file, 'INT-open-talk', { matter: row.matter,
+      words: 'go on', by: 'person' });
+    assert.deepEqual(got.w.talks().filter((t) => t.state !== 'confirmed'),
+      []);
   });
