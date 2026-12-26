@@ -179,7 +179,7 @@ test('a director who passes it leaves no fault', async (t) => {
   const { file } = built(t);
   const deps = { loop: config(), ask: async () => ({ costUsd: 0,
     text: JSON.stringify({ score: 95, adjustments: [{ what: 'x',
-      where: 'y', rule: 'z' }] }) }) };
+      where: 'y', rule: 'z' }], words: 'It reads and answers.' }) }) };
   assert.deepEqual(await trialOf({ jobNumber: 'j', order: {} }, deps,
     PLAN)(file), []);
   const [talk] = talksOf(path.dirname(path.dirname(file)));

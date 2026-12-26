@@ -3,6 +3,7 @@
 // and the reader reads the mended sheet again. The sheet is not filed
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
+import { WORDS_AGAIN } from './said-words.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
@@ -27,8 +28,9 @@ const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
 export async function sheetTalk(held, id, name, io) {
   let points;
-  const read = async () => {
-    const got = await io.check(held.sheet);
+  const read = async (_t, _answer, again) => {
+    const got = await io.check(held.sheet,
+      again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
     points = pointsOf(got);
     return { settled: clean(points), words: got.said };
   };

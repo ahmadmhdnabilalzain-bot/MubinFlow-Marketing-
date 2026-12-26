@@ -64,7 +64,8 @@ test('a page that passed the trial is not looked at again', async () => {
       lifts: [] } },
     ask: async (q) => {
       looks += q.files ? 1 : 0;
-      return { costUsd: 0, text: '{"score":95,"adjustments":[]}' };
+      return { costUsd: 0, text: '{"score":95,"adjustments":[],'
+        + '"words":"It reads well."}' };
     } };
   const check = () => trialOf({ jobNumber: 'INT-p', order: {} }, deps,
     { plan: {}, behaviours: [] })(file);
