@@ -171,7 +171,7 @@ async function sinceRuled(ctx, order) {
     ?.views[k]?.states ?? []).some((y) => y.hash === x.hash)).slice(0, 2)
     .map((x) => picture(`now ${k} ${x.name}.png`, x.shot));
   const files = views.slice(0, 6).flatMap((k) => [...[['before', was],
-    ['now', now]].filter(([, at]) => at?.views[k]).map(([when, at]) =>
+    ['now', now]].filter(([, at]) => at?.views[k]?.shot).map(([when, at]) =>
     picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)]);
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';

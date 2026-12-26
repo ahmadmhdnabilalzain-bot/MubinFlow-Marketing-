@@ -23,7 +23,8 @@ const DAY = new Date('2026-01-01T08:00:00Z');
 const STILL = '*,*::before,*::after{animation:none!important;'
   + 'transition:none!important;caret-color:transparent!important;'
   + 'font-kerning:none!important;font-variant-ligatures:none!important;'
-  + 'text-rendering:geometricprecision!important}';
+  + 'text-rendering:geometricprecision!important}'
+  + 'html,body{scroll-behavior:auto!important}';
 // the same numbers on every take, so a shuffled list is not a change
 const DICE = () => {
   let s = 7;
@@ -128,7 +129,17 @@ async function settled(at) {
   await atRest(at);
 }
 
+// a page that only sends the visitor on shows where to, and the page there
+// is looked at as itself
+const ONWARD = new RegExp('<meta[^>]+http-equiv=["\\x27]?refresh'
+  + '["\\x27]?[^>]+content=["\\x27]\\s*0\\s*;\\s*url=([^"\\x27]+)', 'i');
+
 async function take({ browser, site, dir, shots }, name, size) {
+  const onward = ONWARD.exec(fs.readFileSync(path.join(dir, name), 'utf8'));
+  if (onward) {
+    return { words: sha(`on to ${onward[1].trim()}`), picture: '',
+      states: [], unshown: [] };
+  }
   const asked = new Set();
   const at = await opened(browser, site.origin, size, asked);
   const { context, page } = at;

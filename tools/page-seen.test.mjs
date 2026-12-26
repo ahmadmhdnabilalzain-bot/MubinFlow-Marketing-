@@ -190,6 +190,15 @@ for (const [name, [a, b]] of Object.entries(STATES)) {
   });
 }
 
+test('a page that only sends the visitor on is read by where to', async () => {
+  const stub = (to) => ({ 'go.html': '<!doctype html><meta charset="utf-8">'
+    + `<meta http-equiv="refresh" content="0; url=${to}">` });
+  const [a, b] = [await seenOf(build(stub('about'))),
+    await seenOf(build(stub('index.html')))];
+  assert.ok(a.mark, a.cannot);
+  assert.equal(seenVerdict(a, b), 'changed');
+});
+
 test('the views that differ are named for the reviewer', async () => {
   const now = await seenOf(build({ 'about.html': null,
     ...edit('index.html', 'Run', 'Grow') }));
