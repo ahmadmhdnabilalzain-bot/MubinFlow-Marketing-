@@ -97,10 +97,11 @@ export function matchDue(order, orderFile) {
   try {
     if (!rec || approvedPictures(order).length === 0) return false;
   } catch { return true; /* a lost picture is the step's to report */ }
+  // the folder as it stands now: a yes counts for its bytes only
+  const now = orderFile && buildOf(order, orderFile)?.sha256;
   return !list(order.buildMatch).some((m) => m.verdict === 'match'
-    && m.record === rec.stamp)
-    && !ruledOn(order, 'build-match', rec.stamp,
-      orderFile && buildOf(order, orderFile)?.sha256);
+    && m.record === rec.stamp && (!now || m.build?.sha256 === now))
+    && !ruledOn(order, 'build-match', rec.stamp, now);
 }
 
 /** The order with one comparison filed on it. */

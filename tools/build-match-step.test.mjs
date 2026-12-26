@@ -213,3 +213,22 @@ test('a ruling that the build stands counts for its bytes only', async () => {
   const after = await run(w, { ask: seat(['differs'], asked, false) });
   assert.notEqual(after.ok, true, 'the old ruling lifts no other bytes');
 });
+
+for (const how of ['match', 'stands']) {
+  test(`after a ${how}: rewritten bytes are asked anew, the same are not`,
+    async () => {
+      const w = world();
+      const asked = [];
+      const verdict = how === 'match' ? 'match' : 'differs';
+      const ask = seat([verdict], asked, true);
+      assert.equal((await run(w, { ask })).ok, true);
+      const before = asked.length;
+      assert.equal((await run(w, { ask })).note, 'build-match: not due');
+      assert.equal(asked.length, before, 'the same bytes: nothing asked');
+      put(path.join(w.dir, 'build', 'index.html'), page(99));
+      const after = await run(w, { ask: seat(['differs'], asked, false) });
+      assert.notEqual(after.note, 'build-match: not due');
+      assert.ok(asked.length > before, 'the new bytes are asked about');
+      assert.notEqual(after.ok, true);
+    });
+}
