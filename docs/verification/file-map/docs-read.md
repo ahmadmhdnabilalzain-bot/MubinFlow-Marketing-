@@ -21,10 +21,10 @@ Go:
 Stay, cited: handover/2026-12-23-decisions.md (HANDOVER),
 plan/stronger-than-any-agency.md (org/master-plan-map.json).
 
-Held for the lead:
-- plan/footage-model-test.md: 5cm holds generation until the audit ends;
-  5da needs a yes for pictures for the owner's own website. Neither
-  says this video test waits for the owner's go.
+Ruled by the lead, stays:
+- plan/footage-model-test.md: nothing else records that this test waits
+  for the owner. (5cm holds generation until the audit ends; 5da needs a
+  yes for pictures for the owner's own website.)
 
 
 ## Not text, by name only (157 files)
