@@ -1,0 +1,72 @@
+// An answer of a session with no tools is kept once its reader took it: a
+// run that died after that is not sold the same request again.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { command } from "../../../tools/lib/paid-answers.mjs";
+import { withUsage } from "../../../tools/lib/usage.mjs";
+import { keptAnswer } from "../src/kept-answer";
+
+const root = mkdtempSync(path.join(tmpdir(), "kept-"));
+afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+let paid = 0;
+const pay = (text: string) => async () => {
+  paid += 1;
+  return text;
+};
+const took = (t: string) => t.length > 0;
+/** One process run of the step `step`. */
+const run = <T>(step: string, fn: () => Promise<T>) => command(() =>
+  withUsage({ job: "INT-kept", step, role: "r", root }, fn)) as Promise<T>;
+const ask = { client: "demo", system: "s", prompt: "p" };
+
+describe("a kept answer", () => {
+  it("is not bought again after a death that follows it", async () => {
+    paid = 0;
+    await run("a", async () => {
+      await keptAnswer(ask, pay("yes"), took);
+    });
+    await expect(run("a", async () => {
+      expect(await keptAnswer(ask, pay("no"), took)).toBe("yes");
+      throw new Error("died");
+    })).rejects.toThrow("died");
+    expect(paid).toBe(1);
+  });
+
+  it("is never kept where its reader did not take it", async () => {
+    paid = 0;
+    await run("b", () => keptAnswer(ask, pay(".."), () => false));
+    await run("b", () => keptAnswer(ask, pay("yes"), took));
+    expect(paid).toBe(2);
+  });
+
+  it("is another question for another client or words", async () => {
+    paid = 0;
+    await run("c", () => keptAnswer(ask, pay("one"), took));
+    await run("c", () =>
+      keptAnswer({ ...ask, client: "other" }, pay("two"), took));
+    await run("c", () =>
+      keptAnswer({ ...ask, prompt: "q" }, pay("three"), took));
+    expect(paid).toBe(3);
+  });
+
+  it("is bought anew once after two passes that throw and buy nothing",
+    async () => {
+      paid = 0;
+      const pass = () => run("d", async () => {
+        await keptAnswer(ask, pay("yes"), took);
+        throw new Error("reader broke");
+      }).catch(() => {});
+      for (let n = 0; n < 6; n += 1) await pass();
+      expect(paid).toBe(2);
+    });
+
+  it("is bought each time where no job names a folder", async () => {
+    paid = 0;
+    await keptAnswer(ask, pay("yes"), took);
+    await keptAnswer(ask, pay("yes"), took);
+    expect(paid).toBe(2);
+  });
+});

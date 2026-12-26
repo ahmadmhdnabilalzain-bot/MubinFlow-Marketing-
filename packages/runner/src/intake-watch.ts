@@ -10,6 +10,7 @@ import {
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
 import { asData } from "./prompt";
 import { SONNET } from "../../../tools/lib/claude-pair.mjs";
+import { keptAnswer } from "./kept-answer";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 
 const Reading = z.object({ ok: z.boolean(), lost: z.boolean(),
@@ -48,39 +49,49 @@ export function runnerMailReader(cfg: IntakeAgentsConfig,
   };
 }
 
+/** The watch seat's only tool: it hands the reading in. */
+const READING_TOOL = { name: "reading", description: "Your judgement of "
+  + "the reply. Call it once.", inputSchema: { type: "object",
+  required: ["ok", "lost", "reason", "words"], properties: {
+    ok: { type: "boolean" }, lost: { type: "boolean" },
+    reason: { type: "string" }, words: { type: "string" } } } };
+
 function reading<I = Parameters<MarketingWatch["read"]>[0]>(
   cfg: IntakeAgentsConfig, stats: IntakeAgentStats, rules: string,
   what: string) {
+  let why = "kept";
+  const ask = async (first: string, signal: AbortSignal) => {
+    let got: unknown = null;
+    stats.calls += 1;
+    const end = await cfg.session.run({ system: rules, first,
+      // a seat with no agent of its own
+      model: SONNET, native: [], limits: cfg.limits,
+      signal, emit: () => {}, tools: [READING_TOOL],
+      dispatch: async (name, x) => {
+        if (name === "reading") got ??= x;
+        return { text: "Received.", images: [] };
+      } });
+    stats.costMicros += end.costMicros;
+    stats.turns += end.turns;
+    stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
+      turns: end.turns, ...end.usage });
+    why = `${end.reason}${end.error ? `: ${end.error}` : ""}`;
+    return got;
+  };
   return async (input: I) => {
-    let got: unknown;
+    const first = asData(what, JSON.stringify(input, null, 1));
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(),
       cfg.limits.maxSeconds * 1000);
-    stats.calls += 1;
     try {
-      const end = await cfg.session.run({ system: rules,
-        first: asData(what, JSON.stringify(input, null, 1)),
-        // a seat with no agent of its own
-        model: SONNET, native: [], limits: cfg.limits,
-        signal: ctl.signal, emit: () => {},
-        tools: [{ name: "reading", description: "Your judgement of the "
-          + "reply. Call it once.", inputSchema: { type: "object",
-          required: ["ok", "lost", "reason", "words"], properties: {
-            ok: { type: "boolean" }, lost: { type: "boolean" },
-            reason: { type: "string" }, words: { type: "string" } } } }],
-        dispatch: async (name, x) => {
-          if (name === "reading") got ??= x;
-          return { text: "Received.", images: [] };
-        } });
-      stats.costMicros += end.costMicros;
-      stats.turns += end.turns;
-      stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
-        turns: end.turns, ...end.usage });
+      // the one tool hands the answer in, so the answer is kept
+      const got = await keptAnswer({ seat: "watch", rules, first },
+        () => ask(first, ctl.signal),
+        (x) => Reading.safeParse(x).success);
       const p = Reading.safeParse(got);
       if (!p.success) {
         stats.failed += 1;
-        throw new Error(`the watcher gave no reading (${end.reason}${
-          end.error ? `: ${end.error}` : ""})`);
+        throw new Error(`the watcher gave no reading (${why})`);
       }
       return p.data;
     } finally { clearTimeout(timer); }
