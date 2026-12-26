@@ -54,3 +54,31 @@ test('a figure or address in hidden words is a change', () => {
     '<meta name="built" content="2">'));
   assert.ok(same('<!-- 1 --><p>AED 5</p>', '<p>AED 5</p>\n'));
 });
+
+test('the reader: a price at the end of a long hidden paragraph', () => {
+  const got = diff(`<p hidden>${PAD}AED 500</p>`,
+    `<p hidden>${PAD}AED 501</p>`);
+  assert.match(got.text, /^- .*AED 500/m);
+  assert.match(got.text, /^\+ .*AED 501/m);
+});
+
+test('the reader: two hidden prices swapped', () => {
+  const [a, b] = ['<b>AED 500</b>', '<b>AED 900</b>'];
+  const got = diff(`<div hidden>${a}${b}</div>`, `<div hidden>${b}${a}</div>`);
+  assert.match(got.text, /^[-+] .*AED (500|900)/m);
+});
+
+test('the 61st differing line is not dropped unsaid', () => {
+  const lines = (n) => page(Array.from({ length: n },
+    (_, i) => `<p>new ${i}</p>`).join(''));
+  const got = (n) => codeLines(page('').text, lines(n).text);
+  assert.equal(got(100).complete, false);
+  const seen = [...Array(100).keys()].map(got).filter((g) => g.complete);
+  assert.ok(seen.every((g) => g.text.split('\n').length <= 60));
+});
+
+test('an address changed in hidden words is a change', () => {
+  const at = (s) => figuresOf(page(`<div hidden><address>${s}</address>`
+    + '</div>').text);
+  assert.notEqual(at('Al Wasl Road, Dubai'), at('Sheikh Zayed Road, Dubai'));
+});

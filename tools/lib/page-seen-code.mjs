@@ -53,7 +53,9 @@ export function figuresOf(text) {
     .sort().map((f) => {
       const words = text[f].replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
         .replace(/<[^>]*>/g, '\n');
-      return [f, words.match(FIGURE) ?? []];
+      // and what the page itself marks as an address, which may hold none
+      return [f, words.match(FIGURE) ?? [],
+        text[f].match(/<address\b[\s\S]*?<\/address>/gi) ?? []];
     }));
 }
 
