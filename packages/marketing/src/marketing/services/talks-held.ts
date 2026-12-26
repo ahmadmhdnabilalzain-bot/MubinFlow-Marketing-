@@ -29,9 +29,10 @@ export const marketingTalkActSubject = (t: MarketingTalk) =>
 
 type Shelf = MarketingAlarm["shelf"];
 
-/** A held matter's one row. True when an open row of that subject
- * stands: an open one is brought up to now, and a closed or answered one
- * whose matter stands again is reopened, in one write. */
+/** A held matter's one row. True when a row of that subject stands: an
+ * open one is brought up to now, and a closed or answered one whose
+ * matter stands again is reopened, in one write. An answered hold's row
+ * (`talk …`) stays as answered. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
   at: string, shelf?: Shelf,
@@ -50,6 +51,11 @@ export async function marketingHeldAlarm(store: MarketingStore,
     if (!got.ok) return false;
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
+    // a hold's answer releases it, and the next hold has a name of its
+    // own: a shelf may tell of the hold before it has read that answer
+    if (was.answer !== undefined && subject.startsWith("talk ")) {
+      return true;
+    }
     if (open && was.figures === alarm.figures) return true;
     const history = [...was.history ?? [], { figures: was.figures,
       raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }

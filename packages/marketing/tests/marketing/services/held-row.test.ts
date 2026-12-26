@@ -42,6 +42,19 @@ describe("a held matter's row", () => {
       .toEqual([undefined, undefined, LATER]);
     expect(row!.history).toHaveLength(1);
   });
+  it("leaves an answered hold's row for its shelf to read", async () => {
+    const w = world();
+    const told = () => marketingHeldAlarm(w.s, C, "talk T1", "talk T1",
+      "silent", AT);
+    await told();
+    const got = await w.s.get(C, "alarm", "talk-held/talk T1");
+    if (!got.ok) throw new Error(got.message);
+    await w.s.replace(C, "alarm", { ...got.record, answer: {
+      by: "account-manager", at: AT, kind: "action", words: "Ask." } },
+    got.version);
+    expect(await told()).toBe(true);
+    expect((await w.rows())[0]!.answer?.words).toBe("Ask.");
+  });
   it("is one open row when two raise it at once", async () => {
     const w = world();
     expect(await Promise.all([w.raise("a"), w.raise("b")]))
