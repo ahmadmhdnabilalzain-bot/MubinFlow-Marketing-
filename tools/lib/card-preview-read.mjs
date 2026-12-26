@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { LATER } from './live-only.mjs';
 import { AI_WORD, ARABIC } from './preview-prompt.mjs';
+import { readFaultLists, rowsOf } from './strict-answer.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SYSTEM = 'You proof-read one website picture. Report only '
@@ -131,13 +132,25 @@ export function readFaults(read, card, facts, ids = []) {
     ...list(read.faults).map(String)];
 }
 
-/** The reader's JSON, or null when the answer holds none. */
+const drawn = (v) => (typeof v === 'string' ? v : undefined);
+
+/** A comparison, where given, must say its differences as a list. */
+const compared = (v) => (v?.differences === undefined ? []
+  : rowsOf(v.differences, 'differences'));
+
+/** The reader's JSON, or null where it says nothing that can be taken: an
+ * error, "faults" or "lines" that is no list, a row that is no words. */
 export function parseRead(text) {
-  const m = /\{[\s\S]*\}/.exec(String(text));
+  const got = readFaultLists(text, ['lines', 'faults'],
+    { also: ['logo', 'screens'], rows: { lines: drawn } });
+  if (got.kind === 'unreadable') return null;
+  const { logo, screens = [] } = got.value;
   try {
-    const got = JSON.parse(m[0]);
-    return Array.isArray(got.lines) ? got : null;
+    if (logo !== undefined) compared(logo);
+    const ids = rowsOf(screens, 'screens', (s) => (compared(s), s?.id));
+    if (new Set(ids).size < ids.length) return null;
   } catch { return null; }
+  return got.value;
 }
 
 /** The picture small enough to send (JPEG, 1920 wide); the PNG itself

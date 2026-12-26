@@ -78,7 +78,8 @@ test('4zq: a removal and a refusal made while the sheet is written '
         source: { kind: 'comment', ref: 'a post' } }], AT);
     }
     return { text: role === 'client-onboarding' ? JSON.stringify({ facts:
-      [{ area: 'product', say: 'It sorts post', page: 1 }] }) : '{}' };
+      [{ area: 'product', say: 'It sorts post', page: 1 }] })
+      : '{"lost":[],"wrong":[]}' };
   };
   await fileDocument(records, 'a', { name: 'a.pdf', service: 'website',
     text: '[Page 1, text layer]\nIt sorts post.' }, { ask, now: AT });

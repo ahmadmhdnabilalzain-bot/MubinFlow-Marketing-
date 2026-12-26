@@ -41,13 +41,13 @@ export function refuseRuled(dir, talk, version, words) {
 
 /** Files that a work is held, once a talk; `matter` is the talk's id. */
 export function tellHeld(dir, matter, why, order,
-  seat = 'quality-reviewer') {
+  seat = 'quality-reviewer', more = {}) {
   const file = fileIn(dir, 'held.json');
   const rows = heldList(file, order) ?? [];
   const had = rows.find((r) => r.matter === matter);
   if (had) return had;
-  const row = heldRow({ order, matter, seat, why,
-    at: new Date().toISOString() });
+  const row = { ...heldRow({ order, matter, seat, why,
+    at: new Date().toISOString() }), ...more };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeList(file, [...rows, row]);
   return row;

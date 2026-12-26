@@ -11,7 +11,9 @@ import {
   marketingDossierAdd, marketingDossierDocument,
 } from '../../packages/contract/src/marketing-dossier-ops.ts';
 import { changeDossier, readDossier } from './client-dossier.mjs';
-import { SEATS, sheetTalk } from './document-sheet-talk.mjs';
+import { readSheetCheck, SEATS, sheetTalk }
+  from './document-sheet-talk.mjs';
+import { readable } from './unread-ask.mjs';
 
 const CHUNK = 30_000;
 
@@ -139,9 +141,9 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
   const sheet = await sheetTalk(held, id, name, { ask, keep,
     check: async (now) => {
       const said = await reply(SEATS.checker, CHECKER, shown(now));
-      const got = jsonOf(said);
-      leftOut.push(...got.leftOut ?? []);
-      return { ...got, said };
+      const { value } = readable(readSheetCheck(said));
+      leftOut.push(...value.leftOut ?? []);
+      return { ...value, said };
     },
     mend: (now, asked) => call(SEATS.writer, WRITER,
       `${shown(now)}\n\n${asked}`) });

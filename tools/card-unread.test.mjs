@@ -37,7 +37,7 @@ test('an unreadable reading is read again, not bought again', async () => {
 });
 
 test('still unreadable, the next run reads the kept picture', async () => {
-  const t = await spoiled(2);
+  const t = await spoiled(3);
   const held = await step(t.file, 'card-preview', t.deps);
   assert.equal(held.ok, false);
   assert.match(held.message, /no readable answer/);
