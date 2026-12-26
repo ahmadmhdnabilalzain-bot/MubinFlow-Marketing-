@@ -147,8 +147,6 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     || m.how !== "client-signed-in") {
     throw new Error("no approval of this plan");
   }
-  const talks = await deliveryHold(r.e, r.client, r.order);
-  if (talks !== null) { r.s.held.launch = [talks]; return "wait"; }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   // what the start rests on is stored before anything that can spend
@@ -196,6 +194,15 @@ const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
   ["plan", plan], ["creatives", creatives], ["build", build],
   ["money", ask], ["launch", launch]];
 const CLIENT: AdsStep[] = ["link", "creatives", "money"];
+/** Whether a step would still put something out: the client is shown
+ * ads, campaigns are built at a platform, money is asked or spent. */
+const OUT: Partial<Record<AdsStep, (s: AdsState) => boolean>> = {
+  creatives: (s) => !s.link || Object.values(s.creatives)
+    .some((c) => c.status !== "approved"),
+  build: (s) => s.plan!.platforms.some((p) => !s.built[p.platform]),
+  money: (s) => !s.moneyAsked,
+  launch: () => true,
+};
 
 async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   at: string): Promise<JobRan | null> {
@@ -220,10 +227,20 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     cfg: { ...cfg, form: cfg.form } };
   const began = s.step;
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
-  let waiting: AdsStep | "" = "";
+  let waiting: AdsStep | "" = "", shut = false;
   try {
     for (const [name, fn] of STEPS) {
       s.step = name;
+      // what the client is shown, what is built at the platforms and the
+      // money ask are ways out: each asks first
+      const talks = OUT[name]?.(s)
+        ? await deliveryHold(e, client, order) : null;
+      if (talks !== null) {
+        s.held[name] = [talks];
+        waiting = name;
+        shut = true;
+        break;
+      }
       if (await fn(r) === "wait") { waiting = name; break; }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
@@ -232,7 +249,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   if (s.step !== began) s.since = at;
   await e.records.put(COLL, key, s);
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
-    : CLIENT.includes(waiting) ? "waiting-client"
+    : !shut && CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
 
