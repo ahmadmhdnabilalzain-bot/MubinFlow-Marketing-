@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T03:41Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T04:07Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 33 of 36 kinds in one half stop with no yes, by a reader; 9 have a gap
+  `----` Tools: 17 of 57 kinds proven whole by a reader; the rest go on
 - **2.3** The manager's approval after checking the work is the confirmation
   `----` A manager says no, nothing changes, it goes on: 9 kinds; step 2
 - **2.4** Talks are open, like in a real company
@@ -40,9 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1: first version 41 of 46 on GitHub; the second is running
+  `----` Step 1: 40 of 47 on GitHub; its six faults are mended
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1 waits for the check, two payment mends and my proof
+  `----` Step 1 waits for two screens, the last check and my proof
 
 ## 3 Why an order stops, and how it never does
 

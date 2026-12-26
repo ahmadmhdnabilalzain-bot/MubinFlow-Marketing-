@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T03:41Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T04:07Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -13,34 +13,33 @@ NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 58d79214. Waits ONLY for:
-   the payment mend, a green check, my proof, PR 70. Run 51886931420: 39 of 47
-   green, 6 red all explained, tools-tests 3 (stuck in checkout) and 5 open.
-   LAST push, a CLOSED list: 7987327d, c5a9c667, f5c4a775, 0202d961 +
-   eecb7b89, comment signup.test.ts:129, arabic-retire.mjs:26, payments
-   7f23834e + K 2e6PQSRBPrWR6T2pZc `w-talks-k` 61c3acbb, 761c9977, 7832f116
-   (picked, never merged). K owes: home and invoice words of a held order;
-   only the CURRENT page opens an order; side door; form save; invoice number;
-   7 host reds. Reader P 2gFGW8LK3XUjhKjAKr says yes first; keeper
-   2ehDAU9eN2GumQaRnf lists the new sentences; CI 2fJsWnxv1b2qqWE2mW runs leg
-   3. Known talk faults: step 2, named in the proof. Two files in
-   jobs/internal/guide-gaps: I delete them at my join (owner's yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` f8104bc0, joining Q
-   2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1 `w-talks-copy`
-   0a6856c2, D 2ecpFHfEvD3gRVAPpR 02764400, `w-talks-word` d19d8fa2
-   (2ghZ3bdpHXz6ykAPau), L 2cfnmfnfSwqDsyZ7KA 14630896, J 2h9orvwKfzN3Su1HbN
-   `w-talks-release` a0b6d342, judge probe b551f496. App: 2fnRiF7RtmfAjEJtiw
-   `w-app-clock-b` 83ad290f joins p2 2fb6Lf7Am818gLYsdC 899358df and engine H
-   2eNy3j6D6s93EfmEuV 6fcb5f7f (build review refused). Judges:
-   2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Then check.yml
-   on it.
-MERGE 3. Joined version: `w-old-pool-join` 7c35b5a7 (2hLXYKhrvyYV7NYHEW) takes
-   list 2ezDMnL8xJ6wTHvFRw `w-tiers-out` bac380fc (month fault open), gates
-   2gAiQEg8oUhH1EZipz 05910a45, signing 2dfyTdusDqehizQ4Sg b4c0cab7. Payment
-   2eRR9MBAvVreW15gMw aa6ad1b4 (13 journeys red, 13x5 table); C
-   2fg5y8GQYiGh914xG7 `w-answers-reach-3` 4b571f40 (client logo to posts);
-   agent lines 2g3XogYceJ7Gevey7p b804a83d (I read 37baf3c9 before merge 3);
-   browser 2cubj9sbXTYXePY6LW 97baded8; 2gWqNddtE8CPqP3A4U `w-paid-budget`
-   92d0e1aa (refused, 3 faults); `w-client-references`, no limits 820ca445, H
+   the payment mend, a green check, my proof, PR 70. Run 51886931420 over: 40
+   of 47 green, 6 red mended, tools-tests 3 hung in checkout (clean
+   elsewhere). M holds the closed list; the payment list K 2e6PQSRBPrWR6T2pZc
+   `w-talks-k`, cherry-picks only, in order: 7f23834e, 61c3acbb, 761c9977,
+   7832f116, c0282cd0, a06e47b8, 12bc103a, 41bc8669, 8a9e2f8e, 9aa8f10a,
+   b5400358, keeper 2a920337 and ONE more: invoices page and home of a HELD
+   order say no pay words. Reader P 2gFGW8LK3XUjhKjAKr then says yes; M
+   pushes; I start check.yml. Known talk faults: step 2, named in the proof.
+   Two files in jobs/internal/guide-gaps: I delete them at my join (owner's
+   yes).
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 08e586d3, then D
+   2ecpFHfEvD3gRVAPpR c2b4e5ea, L 2cfnmfnfSwqDsyZ7KA 3e6c9673 (picture-judge),
+   Q 2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1 `w-talks-copy`
+   0a61acca, guard b585d002. ONE door files the held row for every kind:
+   2ghZ3bdpHXz6ykAPau `w-talks-one-row`. J 2h9orvwKfzN3Su1HbN: page review
+   refused, first. App: 2fnRiF7RtmfAjEJtiw `w-app-clock-b` 67808cb1 joins p2
+   2fb6Lf7Am818gLYsdC 53b72c88 (empty yes to mend) and H 2eNy3j6D6s93EfmEuV
+   97309759. Judges: 2eyGofKkN6RMWLfFJC (table: 17 of 57 whole),
+   2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Then check.yml on it.
+MERGE 3. Joined version: `w-old-pool-join` bc22bd43 (2hLXYKhrvyYV7NYHEW) takes
+   list 2ezDMnL8xJ6wTHvFRw `w-tiers-out` 2c5a55e3, signing 2dfyTdusDqehizQ4Sg
+   b4c0cab7, browser 2cubj9sbXTYXePY6LW 5335374d (then `w-intake-reds`), ads
+   budget 2gWqNddtE8CPqP3A4U cfbb56d6. Payment 2eRR9MBAvVreW15gMw f4d23fed
+   (one paid-order function, 13x5 table); 13 journeys CI 2fJsWnxv1b2qqWE2mW; C
+   2fg5y8GQYiGh914xG7 `w-answers-reach-3` d87a267a (refused), then client logo
+   to posts; agent lines 2g3XogYceJ7Gevey7p 815ca53a (I read 37baf3c9 before
+   merge 3); `w-client-references` 2gAiQEg8oUhH1EZipz, no limits 820ca445, H
    bb695614, `w-job-dir`, chat join 862ea6bf, one door for made files (K);
    `w-old-ways` joins last; file map 69e57f3c (9,249 files, 551 MB) made anew
    at the end.
