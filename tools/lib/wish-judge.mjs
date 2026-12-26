@@ -46,7 +46,7 @@ const WISH = { prefix: 'wish-judge', channel: 'wish-check',
     + 'wishes.',
   unread: 'the check against the client\'s wishes gave no answer that can '
     + 'be read',
-  held: 'the piece is held and asked again; to stop it, answer "Stop"' };
+  held: 'the piece is held and asked again; reply stop or go-on' };
 
 const matterOf = (of) => `${WISH.prefix}/${of}`;
 const talkOf = (of, mark) => `${matterOf(of)}#${mark.slice(-40)}`;
@@ -78,7 +78,19 @@ export function stopWish(file, job, { matter, by, words }) {
   held.save();
   changeRows(path.join(orderDir(file), 'order.json'), job, matter,
     ({ clock: _, ...row }) => ({ ...row,
-      why: `Stopped by ${by}: ${words} The piece is not used.` }));
+      why: `Stopped by ${by}: ${words} The piece is not used; `
+        + 'reply go-on to take it back' }));
+}
+
+/** The stop is taken back: the row goes on where it was. */
+export function goOn(file, job, { matter }) {
+  const held = heldFile(file);
+  const { [matter]: _, ...rest } = held.stopped ?? {};
+  held.stopped = rest;
+  held.save();
+  changeRows(path.join(orderDir(file), 'order.json'), job, matter,
+    (row) => ({ ...row, clock: true,
+      why: `${WISH.unread}: ${WISH.held}` }));
 }
 
 /** Throws, asking nothing, where a person stopped the piece. */

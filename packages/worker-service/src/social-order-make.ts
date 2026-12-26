@@ -9,6 +9,7 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
+import { closeRows, stoppedSince } from "./order-held";
 import { heldAnswered, raiseHeld } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
@@ -109,6 +110,9 @@ async function tellLeft(c: Ctx, p: PieceState) {
 export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo") {
     const v = await vetted(c, plain(p));
+    if ("piece" in v && await stoppedBeforePass(c, p, v.piece)) {
+      return save(c);
+    }
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: v.unprepared ? "unprepared"
       : "returned", reasons: v.reasons,
@@ -153,6 +157,8 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
         c.rec.mix);
     if (!made.ok) return makeFailed(c, made);
+    await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran",
+      c.at);
     delete c.rec.talkHeld;
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
@@ -216,6 +222,24 @@ export async function releaseHeld(c: Ctx) {
   }
 }
 
+/** A stop said while the piece was being made is looked at right before
+ * it passes: what was made is kept and the piece is stopped. A piece
+ * that does pass closes its rows. */
+async function stoppedBeforePass(c: Ctx, p: PieceState,
+  made: Partial<SocialPiece>): Promise<boolean> {
+  if (!p.talkHeld) return false;
+  const rec = { held: p.talkHeld };
+  if (await stoppedSince(c.e, c.client, rec, c.at,
+    async (said) => c.p.release?.(c.client, c.order, said))) {
+    Object.assign(p, made, { check: "returned", talkHeld: rec.held,
+      reasons: ["stopped by our team"], checkedAt: c.at });
+    return true;
+  }
+  await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
+  delete p.talkHeld;
+  return false;
+}
+
 async function rejudge(c: Ctx, p: PieceState) {
   const a = await judge(c, plain(p));
   p.checkedAt = c.at;
@@ -225,6 +249,7 @@ async function rejudge(c: Ctx, p: PieceState) {
     if (p.talkHeld) return;
     return tellHold(c, p);
   }
+  if (await stoppedBeforePass(c, p, a.piece ?? {})) return;
   Object.assign(p, a.piece ?? {}, { check: "passed" });
   keepStory(c.rec, p);
   if (c.rec.making?.shownAt) await show(c, p);

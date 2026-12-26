@@ -87,6 +87,7 @@ async function world(answer, road, life = {}) {
     briefOf: async () => ({}), catFor: async () => ({}), mem: { guards:
       () => ({}) } });
   const picture = async (_c, _o, id) => {
+    await life.during?.(id);
     const file = path.join(dir, `${id}.png`);
     if (life.kill === id) {
       life.kill = undefined;
@@ -135,9 +136,10 @@ async function world(answer, road, life = {}) {
     new Date(T0 + min * 60_000).toISOString());
   const rows = () => { const f = path.join(dir, 'held.json');
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; };
-  const reply = async (subject, words) => answerAlarm({ store,
+  const reply = async (subject, words, declared) => answerAlarm({ store,
     now: async () => new Date(T0 + 3_600_000).toISOString() }, CLIENT,
-  'talk-held', subject, { kind: 'action', words });
+  'talk-held', subject, { kind: 'action', words,
+    ...(declared && { reply: declared }) });
   return { calls, rows, run, dir, paid, said, answer: reply,
     wish: (say) => keepReading(records, CLIENT, { wishes: [{ say,
       replaces: [] }], facts: [] }, { words: say, at: '2026-12-21T09:00:00Z',
@@ -262,24 +264,31 @@ for (const change of ['the client adds a wish', 'the piece is mended']) {
     });
 }
 
-test('a plain yes to the alarm buys no call and raises no other alarm',
+const open = (a) => a.closedAt === undefined;
+const FREE = ['Yes, fine.', 'Stop this one now.', 'Do not stop, send it.',
+  'no need to stop, send it', 'never send this', 'hold it, do not put it up',
+  'أوقِف النشر', 'وأوقف النشر', 'لا تنشرها', 'لا توقف النشر'];
+
+test('free words decide nothing: filed, the row open, nothing out',
   async () => {
     const x = await world(() => ({ text: '{}' }), 'senior');
     await x.day(0, 30);
     const [alarm] = await x.alarms();
     const calls = x.calls.p1;
-    for (let n = 0; n < 8; n += 1) {
-      await x.answer(alarm.subject, 'Yes, fine.');
+    for (const [n, words] of FREE.entries()) {
+      assert.equal(await x.answer(alarm.subject, words), true, words);
       await x.run(31 + n);
     }
     assert.equal(x.calls.p1, calls);
-    assert.equal((await x.alarms()).length, 1);
-    assert.equal((await x.alarms())[0].answer.words, 'Yes, fine.');
+    const [now, ...more] = await x.alarms();
+    assert.deepEqual(more, []);
+    assert.equal(now.answer, undefined);
+    assert.equal(open(now), true);
+    assert.deepEqual(now.noted.map((n) => n.words), FREE);
+    assert.notEqual((await x.piece('p1'))?.check, 'passed');
     await x.day(60, 8 * 60);
     assert.ok(x.calls.p1 > calls, 'the clock goes on asking');
-    assert.equal((await x.alarms()).length, 1);
   });
-
 test('an extra key is left alone', async () => {
   const { wishAnswer } = await import('./lib/wish-judge.mjs');
   assert.deepEqual(wishAnswer('{"broken":[],"kept":[1],"notes":"x"}', 1),
@@ -315,22 +324,58 @@ test('a kill between the judge\'s pass and the make gives one make',
     assert.equal(x.paid.p1, 1);
   });
 
-for (const words of ['Stop.', 'No.', 'Do not send it.', 'لا ترسل',
-  'أوقف', 'أوقفوا هذا المنشور']) {
-  test(`a person's "${words}" to the alarm acts at once`, async () => {
-    let ready = false;
-    const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'senior');
-    await x.day(0, 30);
-    const [alarm] = await x.alarms();
-    const calls = x.calls.p1;
-    await x.answer(alarm.subject, words);
-    ready = true;
-    await x.day(45, 30 * 60);
-    assert.equal(x.calls.p1, calls, 'no more asks');
-    assert.notEqual((await x.piece('p1'))?.check, 'passed');
-    assert.equal(x.rows().length, 1);
-    assert.match(x.rows()[0].why, /stopped/i);
-    assert.equal((await x.alarms()).length, 1);
-    assert.equal((await x.piece('p2'))?.check, 'passed');
-  });
-}
+const STOP = { do: 'stop' };
+const GO = { do: 'go-on' };
+
+test('a declared stop acts at once and can be taken back', async () => {
+  let ready = false;
+  const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'senior');
+  await x.day(0, 30);
+  const [alarm] = await x.alarms();
+  const calls = x.calls.p1;
+  assert.equal(await x.answer(alarm.subject, '', STOP), true);
+  ready = true;
+  await x.day(45, 30 * 60);
+  assert.equal(x.calls.p1, calls, 'no more asks');
+  assert.notEqual((await x.piece('p1'))?.check, 'passed');
+  assert.equal(x.rows().length, 1);
+  assert.match(x.rows()[0].why, /stopped/i);
+  assert.equal((await x.alarms()).filter(open).length, 0, 'closed');
+  assert.equal((await x.piece('p2'))?.check, 'passed');
+  assert.equal(await x.answer(alarm.subject, '', GO), true);
+  await x.day(30 * 60 + 15, 60 * 60);
+  assert.equal((await x.piece('p1'))?.check, 'passed');
+  assert.deepEqual(x.rows(), []);
+  assert.equal((await x.alarms()).filter(open).length, 0);
+});
+
+test('a stop while the make is under way: the picture kept, the piece '
+  + 'stopped, one row', async () => {
+  let ready = false;
+  const life = { dead: false };
+  const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'make', life);
+  await x.day(0, 60);
+  const [alarm] = await x.alarms();
+  ready = true;
+  let said;
+  life.during = async (id) => {
+    if (id === 'p1' && said === undefined) {
+      said = await x.answer(alarm.subject, '', STOP);
+    }
+  };
+  await x.day(75, 30 * 60);
+  assert.equal(said, true);
+  assert.equal(x.paid.p1, 1);
+  assert.notEqual((await x.piece('p1'))?.check, 'passed');
+  assert.equal(x.rows().length, 1);
+});
+
+test('the alarm of a piece that then passed closes by itself', async () => {
+  let ready = false;
+  const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'senior');
+  await x.day(0, 60);
+  ready = true;
+  await x.day(75, 3 * 24 * 60);
+  assert.equal((await x.piece('p1'))?.check, 'passed');
+  assert.equal((await x.alarms()).filter(open).length, 0);
+});

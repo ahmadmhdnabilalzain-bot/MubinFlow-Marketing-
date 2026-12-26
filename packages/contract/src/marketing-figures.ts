@@ -194,6 +194,14 @@ export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
+/** What an answer declares of a held piece, as a field of its own beside
+ * the words: nothing is read out of the words. */
+export const MarketingAlarmReply = z.discriminatedUnion("do", [
+  z.strictObject({ do: z.literal("stop") }),
+  z.strictObject({ do: z.literal("go-on") }),
+]);
+export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
+
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
@@ -217,12 +225,25 @@ export const MarketingAlarm = z.strictObject({
     handUp: z.int().min(1), at: Timestamp })).optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-    .optional(),
+    kind: z.enum(["action", "reason"]), words: marketingProse(600),
+    reply: MarketingAlarmReply.optional() }).optional(),
+  /** Free words on a row that waits for a declared reply: filed as said,
+   * they decide nothing. */
+  noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    words: marketingProse(600) })).optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */
   closedAt: Timestamp.optional(),
+  /** What closed a held matter's row. */
+  closedWhy: text(1, 400).optional(),
+  /** What the row said before it was brought up to now or reopened. An
+   * answer kept here is never read as an answer to a later hold. */
+  history: z.array(z.strictObject({ figures: text(1, 400),
+    raisedAt: Timestamp, closedAt: Timestamp.optional(),
+    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+      .optional() })).optional(),
 });
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>

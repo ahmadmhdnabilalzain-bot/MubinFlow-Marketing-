@@ -2,6 +2,7 @@
 // keeps them. The tools and the worker service both come here.
 import {
   marketingAlarmKey, type MarketingAlarmKind,
+  type MarketingAlarmReply,
 } from "@payroll/contract";
 import {
   marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
@@ -64,26 +65,42 @@ export const marketingMayAnswer = (agent: string,
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
-/** Records an answer on an alarm, once. */
+/** A row of a held piece or comment: only a declared reply decides it. */
+export const marketingDeclaredRow = (subject: string) =>
+  / (wish-judge|comment-sort)\//.test(subject);
+
+/** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
-  a: { kind: "action" | "reason"; words: string }):
+  a: { kind: "action" | "reason"; words: string;
+    reply?: MarketingAlarmReply | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  // a held piece's row: decided by a declared reply only
+  const declared = marketingDeclaredRow(subject);
+  // a stop is taken back even where it had closed the row
+  const takenBack = a.reply?.do === "go-on"
+    && got.record.answer?.reply?.do === "stop";
   // one sent up waits for its answer even when the cause went away
-  if (got.record.closedAt !== undefined
+  if (got.record.closedAt !== undefined && !takenBack
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  if (got.record.answer !== undefined) {
+  if (got.record.answer !== undefined && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
   if (a.words.length > ANSWER_HELD) {
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
+  }
+  if (declared && a.reply === undefined) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
   }
   // the way out of a held talk; a refusal records nothing
   if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
@@ -91,8 +108,12 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
-  const w = await store.replace(client, "alarm", { ...got.record,
-    answer: { by, at, kind: a.kind, words: a.words } }, got.version);
+  const { closedAt, closedWhy, ...rest } = got.record;
+  const w = await store.replace(client, "alarm", { ...rest,
+    ...(takenBack ? {} : { ...closedAt && { closedAt },
+      ...closedWhy && { closedWhy } }),
+    answer: { by, at, kind: a.kind, words: a.words,
+      ...(a.reply && { reply: a.reply }) } }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   // recorded first, so it is placed once; both doors come through here
   if (kind !== "talk-held" || by !== "account-manager") return { ok: true };
