@@ -12,6 +12,7 @@ import { fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { walked } from './lib/kill-writes-testkit.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -110,3 +111,36 @@ test('a later difference with nothing left is held, nothing bought',
     }
     assert.deepEqual([w.bought, w.rows().length], [bought, 1]);
   });
+
+const release = async (w) => {
+  for (const r of w.rows()) {
+    await releaseRow(w.file, r.order, { matter: r.matter,
+      words: 'Larger.', by: 'account-manager' });
+  }
+};
+
+async function releasedKill(judge, at) {
+  const w = world(judge);
+  await walked(0, TICKS, () => w.run());
+  await release(w);
+  const before = w.bought;
+  const writes = await walked(at, TICKS, () => w.run());
+  return { writes, got: { bought: w.bought - before,
+    rows: w.rows().length } };
+}
+
+for (const [judge, more] of [['no', 2], ['silent', 1], ['yes', 1]]) {
+  test(`released, killed at any write, the ruler answering ${judge}`,
+    async () => {
+      const clean = await releasedKill(judge, 0);
+      assert.deepEqual(clean.got, { bought: more, rows: 1 });
+      const bad = [];
+      for (let at = 1; at <= clean.writes; at += 1) {
+        const { got } = await releasedKill(judge, at);
+        if (got.bought > more || got.rows !== 1) {
+          bad.push(`write ${at}: bought ${got.bought} rows ${got.rows}`);
+        }
+      }
+      assert.deepEqual(bad, [], `${clean.writes} writes`);
+    });
+}
