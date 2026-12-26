@@ -109,15 +109,21 @@ function idFor(talks, source, agent, doubt) {
     ?? (all.length ? `${base}#${all.length + 1}` : base);
 }
 
+/** What the note of a hand-over says: no dispute of anyone's. */
+const noteAbout = (source, agent) => `${source.at} was handed to ${agent}.`;
+
 /** The producer's sentence, on the order as that hand-over's confirmed
- * talk: delivery does not ask for it again. */
+ * talk: delivery does not ask for it again. A note a stopped run left
+ * half filed is finished. */
 async function onOrder(ctx, agent, source, words) {
   const talks = ctx.order.talks ??= [];
-  if (talks.some((t) => t.id === handOver(source, agent))) return;
+  const had = talks.find((t) => t.id === handOver(source, agent));
+  if (had && (had.state === 'confirmed'
+    || had.question !== noteAbout(source, agent))) return;
   return settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
     material: () => source.text,
-    about: `${source.at} was handed to ${agent}.`,
+    about: noteAbout(source, agent),
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
 }
@@ -163,6 +169,7 @@ async function makerSays(ctx, source, t) {
 const openDoubt = (talks, source, agent) => {
   const base = handOver(source, agent);
   return talks.find((t) => t.state !== 'confirmed'
+    && t.question !== noteAbout(source, agent)
     && (t.id === base || t.id.startsWith(`${base}#`)))?.question;
 };
 
