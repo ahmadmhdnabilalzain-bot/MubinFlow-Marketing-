@@ -68,6 +68,11 @@ export function heldRows() {
     }));
 }
 
+/** Every talk on file, once a folder (two worlds may share an id), and
+ * every one kept in memory. */
+export const allTalks = () => [...folders().flatMap((d) =>
+  talksOnFile([d])), ...lists.flat()];
+
 /** The ids of every talk on file that is not confirmed. */
 export function unconfirmed() {
   return talksOnFile().filter((t) => t.state !== 'confirmed')
@@ -79,14 +84,14 @@ export function ruledTalks() {
   return talksOnFile().filter((t) => t.ruler).map((t) => t.id);
 }
 
-function talksOnFile() {
+function talksOnFile(within = folders()) {
   const found = new Map();
   const walk = (v) => {
     if (!v || typeof v !== 'object') return;
     if (Array.isArray(v.turns) && v.id && v.state) found.set(v.id, v);
     Object.values(v).forEach(walk);
   };
-  for (const dir of folders()) {
+  for (const dir of within) {
     for (const n of fs.readdirSync(dir, { recursive: true }).map(String)) {
       if (n.endsWith('.json')) walk(parsed(path.join(dir, n)));
     }

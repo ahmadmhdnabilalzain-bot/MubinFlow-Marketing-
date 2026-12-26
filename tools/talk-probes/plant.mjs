@@ -8,8 +8,8 @@
 // side asked to say it has the ruling never does.
 import { writeSync } from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, ruledTalks, told, unconfirmed }
-  from './shelf.mjs';
+import { allTalks, folders, heldRows, released, ruledTalks, told,
+  unconfirmed } from './shelf.mjs';
 
 import { TALK } from './talk-asks.mjs';
 
@@ -18,7 +18,8 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [], ruledMade: 0 };
+  open: [], asks: 0, opened: [], ruledMade: 0,
+  wont: undefined };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -184,6 +185,20 @@ async function swept() {
   for (const dir of folders()) await sweep(dir);
 }
 
+/** `wont`: the maker never does what was ruled. What one run, and then
+ * three more of it, buy, rule, open and file. */
+async function threeMore(fn, read, before) {
+  const marks = [before, tally()];
+  for (let n = 0; n < 3; n += 1) {
+    await worded(fn, read);
+    marks.push(tally());
+  }
+  seen.wont = marks;
+}
+
+const tally = () => ({ calls: seen.calls, rulings: seen.ruled,
+  talks: allTalks().length, rows: heldRows().length });
+
 /** What the step of a probe did after its ruling: `fn` is the flow's own
  * call, `read` the words its gate holds it with ('' where it went on). A
  * call that throws is a step held, in its words. `again` is the same
@@ -192,10 +207,13 @@ async function swept() {
 export async function step(fn, read = () => '', again) {
   let got;
   let failed;
+  const before = tally();
   try { got = await fn(); } catch (e) { failed = e; }
   seen.step = failed ? String(failed.message || failed)
     : String(await read(got) ?? '');
-  if (again) {
+  if (again && mode() === 'wont') {
+    await threeMore(again === SAME ? fn : again, read, before);
+  } else if (again) {
     if (mode()?.startsWith('late')) seen.released += await released();
     const back = quiet() ? movedOn(11) : undefined;
     if (back) await swept();
@@ -255,7 +273,7 @@ export function plant(fn) {
         return v;
       }
       if (given.includes(MARK)) seen.reached += 1;
-      if (mode() !== 'same') return v;
+      if (mode() !== 'same' && mode() !== 'wont') return v;
       const had = work.has(exact) ? exact : loose;
       if (!work.has(had)) seen.fresh += 1;
       return work.has(had) ? work.get(had) : v;
