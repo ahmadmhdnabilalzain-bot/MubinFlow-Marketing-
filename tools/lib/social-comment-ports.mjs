@@ -11,7 +11,7 @@ import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
 import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
-import { askClocked } from './clocked-ask.mjs';
+import { askHeld } from './wish-ask.mjs';
 import { makeDirections } from './social-directions.mjs';
 import { orderTalks } from './talk-seat.mjs';
 import { writeBrief } from './social-order-text.mjs';
@@ -30,15 +30,6 @@ export const briefForAll = (records, briefOf, profile = records) =>
   return chosen ? { ...brief, campaignDirection: chosen } : brief;
 };
 
-/** The order's own sorting of a comment, held as one row for it. */
-const SORT = { prefix: 'comment-sort', channel: 'comment-reading',
-  opener: 'copywriter', to: 'account-manager',
-  question: 'A client\'s comment waits to be read before the piece is '
-    + 'changed.',
-  unread: 'a client\'s comment gave no reading that can be used',
-  held: 'the change is held and the comment is read again; answer this '
-    + 'row with reply stop or go-on' };
-
 /** The names that may never reach a lesson of another client. */
 const termsOf = (b) => [b.business, ...(b.productNames ?? [])];
 
@@ -50,7 +41,7 @@ const pieceFile = (base, c, o, id) => {
 };
 
 export function commentPorts({ records, profile = records, ask, briefOf,
-  base, jobsRoot, jobOf,
+  base, jobsRoot, jobOf, now,
   model = loopModels(loopConfig()).draft }) {
   const metered = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
@@ -94,9 +85,10 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     const told = await briefOf(client, order);
     const mark = key.split('/').at(-1);
     // asked and counted on the clock: never again on every run
-    return askClocked(SORT, { job: jobOf(order), of: mark, mark,
+    return askHeld('comment-sort', { job: jobOf(order),
+      matter: `comment-sort/${mark}`, seat: 'account-manager', now,
       file: path.join(base, 'pieces', client, order, 'talks',
-        'comment-sort.json'), read: (x) => x,
+        'comment-sort.json'),
       ask: () => readComment({ model, comment: words, piece,
         service: 'social', told,
         ask: seat(client, 'account-manager', 'comment-read', order),
@@ -125,7 +117,7 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       dir: jobDir(jobsRoot, jobOf(o)) }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece, of) => refuseByWishes({ model, piece,
-      of,
+      of, now,
       job: jobOf(o ?? 'comments'),
       wishes: liveWishes(await readBook(profile, c)),
       ask: seat(c, 'creative-director', 'wish-check', o),

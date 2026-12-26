@@ -57,7 +57,10 @@ async function world(answer, road, life = {}) {
     replaces: [] }], facts: [] }, { words: 'x', at: '2026-12-20T00:00:00Z',
     piece: 'p0', order: 'o0', service: 'social' });
   const calls = { p1: 0, p2: 0 };
+  const clock = () => new Date(T0 + (life.min ?? 0) * 60_000)
+    .toISOString();
   const ports = () => commentPorts({ records, base: jobs, jobsRoot: jobs,
+    now: clock,
     jobOf: () => JOB, model: 'm', briefOf: async () => ({ business: 'B',
       sector: 'food', goals: ['sales'], tone: 'plain' }),
     ask: async (r) => {
@@ -135,15 +138,17 @@ async function world(answer, road, life = {}) {
       notify: { put: async () => ({ ok: true }) } } },
     ports: { platforms: async () => [], posts: async () => [],
       socialOrders } };
-  const run = (min) => runJobs(env, CLIENT,
-    new Date(T0 + min * 60_000).toISOString());
-  const rows = () => { const f = path.join(dir, 'held.json');
+  const run = (min) => {
+    life.min = min;
+    return runJobs(env, CLIENT, new Date(T0 + min * 60_000).toISOString());
+  };
+  const rows = () => { const f = path.join(dir, 'people', 'held.json');
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; };
   const reply = async (subject, words, declared) => answerAlarm({ store,
     now: async () => new Date(T0 + 3_600_000).toISOString() }, CLIENT,
   'talk-held', subject, { kind: 'action', words,
     ...(declared && { reply: declared }) });
-  return { calls, rows, run, dir, paid, said, answer: reply, records, k,
+  return { calls, rows, run, dir, paid, said, answer: reply, records, k, clock,
     jobs, socialOrders,
     wish: (say) => keepReading(records, CLIENT, { wishes: [{ say,
       replaces: [] }], facts: [] }, { words: say, at: '2026-12-21T09:00:00Z',
@@ -213,7 +218,7 @@ async function diesAt(n, landed, road) {
   let seen = 0;
   fs.renameSync = (a, b) => {
     if (life.dead) throw new Error('process died');
-    const mine = /(wish-passed|held)\.json$/.test(String(b));
+    const mine = /(wish-passed|unread|held)\.json$/.test(String(b));
     if (mine && ++seen === n) {
       life.dead = true;
       if (landed) real(a, b);
@@ -391,7 +396,7 @@ test('a held change stays open, is asked again by the clock under one '
   let reading = '{}';
   let revised = 0;
   const cp = commentPorts({ records: x.records, base: x.jobs,
-    jobsRoot: x.jobs, jobOf: () => JOB, model: 'm',
+    jobsRoot: x.jobs, jobOf: () => JOB, model: 'm', now: x.clock,
     briefOf: async () => ({ business: 'B', sector: 'food',
       goals: ['sales'], tone: 'plain' }),
     ask: async () => { sorts += 1; return { text: reading }; } });

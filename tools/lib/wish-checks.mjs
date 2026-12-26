@@ -109,7 +109,7 @@ export async function refuseByWishes({ ask, model, wishes, piece, file,
     shown: shownOf(piece) });
   if (file) retire(file, job, of, mark);
   if (file && heldFile(file).passed?.includes(mark)) return found;
-  const judged = await askJudge({ file, job, of, mark, now, read: (x) => x,
+  const judged = await askJudge({ file, job, of, now,
     ask: () => judgeWishes({ ask, model, wishes, piece }) });
   if (file && !judged.length) {
     // read again: other pieces filed passes while the judge was asked

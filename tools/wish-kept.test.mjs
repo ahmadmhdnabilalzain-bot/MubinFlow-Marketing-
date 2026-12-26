@@ -17,7 +17,8 @@ function judge(answer = KEPT) {
     'talks', 'wish-passed.json');
   const calls = [];
   const run = (piece = PIECE, wishes = [WISH], now) => refuseByWishes({
-    piece, wishes, file, job: 'INT-t', of: 'p1', model: 'm', now,
+    piece, wishes, file, job: 'INT-t', of: 'p1', model: 'm',
+    now,
     ask: async () => {
       calls.push(1);
       return { text: typeof answer === 'function' ? answer() : answer };
@@ -54,6 +55,7 @@ test('a wish number in words is read where it was put', async () => {
 });
 
 const AT = '2026-12-26T08:00:00.000Z';
+// the run's own clock, as the host gives it
 const at = (min) => () => new Date(Date.parse(AT) + min * 60_000)
   .toISOString();
 const UNREAD = ['{}', '{"error":"I cannot judge"}',
@@ -66,22 +68,25 @@ for (const reply of UNREAD) {
       let text = reply;
       const j = judge(() => text);
       const held = () => assert.rejects(j.run(PIECE, [WISH], at(0)),
-        /no answer that can be read/);
+        /no readable answer/);
       await held();
-      assert.equal(j.calls.length, 3);
-      const file = () => JSON.parse(fs.readFileSync(j.file, 'utf8'));
-      assert.deepEqual(file().passed ?? [], []);
-      const [t] = file().talks;
-      assert.equal(t.turns.at(-1).silent, true);
+      assert.equal(j.calls.length, 2);
+      const dir = path.dirname(path.dirname(j.file));
+      const kept = (name) => JSON.parse(fs.readFileSync(path.join(dir,
+        'people', name), 'utf8'));
+      const passed = () => (fs.existsSync(j.file)
+        ? JSON.parse(fs.readFileSync(j.file, 'utf8')).passed ?? [] : []);
+      assert.deepEqual(passed(), []);
+      assert.equal(kept('held.json').length, 1);
       // nothing is bought before the slot
-      await assert.rejects(j.run(PIECE, [WISH], at(9)), /held/);
+      await assert.rejects(j.run(PIECE, [WISH], at(9)), /no readable/);
+      assert.equal(j.calls.length, 2);
+      await assert.rejects(j.run(PIECE, [WISH], at(11)), /no readable/);
       assert.equal(j.calls.length, 3);
-      await assert.rejects(j.run(PIECE, [WISH], at(11)), /no answer/);
-      assert.equal(j.calls.length, 4);
       text = KEPT;
       assert.deepEqual(await j.run(PIECE, [WISH], at(75)), []);
-      assert.deepEqual(file().talks, []);
-      assert.equal(file().passed.length, 1);
+      assert.deepEqual(kept('held.json'), []);
+      assert.equal(passed().length, 1);
     });
 }
 test('pieces judged side by side keep each other\'s passes', async () => {

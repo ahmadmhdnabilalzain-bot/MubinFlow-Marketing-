@@ -13,10 +13,6 @@ import { goOn, stopWish } from './wish-judge.mjs';
 const orderFile = (dir) => path.join(dir, 'order.json');
 const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
 const keyed = (file, id) => {
-  // the talks of one piece, or comment, share its row
-  if (/^(wish-passed|comment-sort)\.json$/.test(path.basename(file))) {
-    return id.split('#')[0];
-  }
   const m = /^talks-(.+)\.json$/.exec(path.basename(file));
   return m ? `${m[1]}/${id}` : id;
 };
@@ -50,14 +46,8 @@ export async function releasePiece(dir, job, said) {
       'comment-sort/') ? 'comment-sort.json' : 'wish-passed.json');
     return (said.stop ? stopWish : goOn)(file, job, said);
   }
-  // the clock only asks again: a held reading keeps its row until it is
-  // read or stopped
-  if (said.clock && /^(wish-judge|comment-sort)\//.test(said.matter)) {
-    const name = said.matter.startsWith('comment-sort/') ? 'comment-sort'
-      : 'wish-passed';
-    return releaseFile(path.join(dir, 'talks', `${name}.json`), '', 'clock',
-      said.matter, [], true);
-  }
+  // the clock only runs the step again: the row stays until it is read
+  if (said.clock && /^(wish-judge|comment-sort)\//.test(said.matter)) return;
   const [piece, ...talk] = said.matter.split('/');
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);
