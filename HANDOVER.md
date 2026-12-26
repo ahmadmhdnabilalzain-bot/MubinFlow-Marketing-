@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T17:48Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T18:13Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,34 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 17:48Z, branches claude/w-. YES / NO = a reader's word on that head;
-every NO is with its author. Rulings: 2026-12-26-rulings.md.
-- READ, YES: hand-over 5299655d (final). Small last hash to come: refused
-  work work-returned 7fc27077; website talks-copy 6b48eadb; app engine
-  app-clock-engine 4d3a6c26 (never 6e5da063: loses an answer).
-- core: closed-loop 6cb26047; engine 2974/2974; scratch tree with door and
-  take-back. REAL joins on the lead's word, the door first.
-- door: talks-i3 6220be91: the 58-kinds reader has it. Lock w-one-lock
-  32b53681, then take-back full-talks-c 79f7f6b6: tools reader.
-- two seats: w-may-lift 104b8005, whole run goes. Outcomes 2fd8c095: run.
-- untold: w-told-walk 24463431: NO mended in part, talk set runs.
-- failed reads: w-failed-reads 397dc258: NO (papers of an order);
-  w-open-sweep 94e0a07c; app w-failed-reads-app 1b80f056: in work.
-- builds: talks-d 879a4b2e holds an old take-back (ef38fcbc): must take
-  79f7f6b6. step1-ruled 6f98a937: last live run (page worker).
-- contact check 22416a97, no-paid-repeat 8a090cb0: tools reader 2.
-- previews talks-release 22ca09cc: waits for w-paid-collected e85238fc.
-- strict reading: strict-verdicts 930153c7, module by shape: 58-kinds
-  reader; four parts swap it in at the yes (never c81788aa).
-- app: chat-reply 687676af: NO, mending; talk-ids fe272d04: NO, mending;
-  wish-talk 1a247960: three small points; talks-k 7052596a: read by the
-  app-core-join session; support-person 31603014 next; app-clock-b
-  ceda18f4; w-app-paid-once 7e8c7a59. VOID: w-held-answers.
-- a client's yes: w-client-yes-b 755d71d8 (never w-client-yes). Nine
+Rows, 18:13Z, branches claude/w-. YES / NO = a reader's word on that head;
+every NO is with its author. Rulings: 2026-12-26-rulings.md, then -b.md.
+- READ, YES: hand-over 463de4ac (final); take-back full-talks-c 79f7f6b6
+  (final); lock one-lock 32b53681 (renewal and writers' walk to come).
+- core: closed-loop c025da83; scratch tree with door and take-back. REAL
+  joins on the lead's word, the door first.
+- door: talks-i3 6220be91: NO (a held talk's row outlives it); one mended
+  hash to the 58-kinds reader. All others build on it.
+- refused work work-returned acc115ae: builds reader, last diff.
+- outcomes 7617b6e6: YES on its fault, small last hash to come.
+- may-lift 479cf8bf: one shared place asks reviewer and second seat.
+- untold told-walk 24463431: walk and talk set left.
+- failed-reads 13577b88 NO; open-sweep cb77a9b2, failed-reads-app 1b80f056.
+- builds talks-d 879a4b2e: must take 79f7f6b6. step1-ruled 4e69ca08: in
+  work. contact-check 5d7d3543: hash to tools reader 2.
+- no-paid-repeat c7a5f5fa: three small mends, builds reader.
+- previews talks-release 1b9bf352: tools reader; its last kill points wait
+  for paid-collected 9cca1fa7 (picture road first).
+- strict-verdicts 930153c7: NO; a new module to the 58-kinds reader (never
+  c81788aa). website talks-copy 27eebb4d: last runs; media: reader 2.
+- app: w-app-core-join 629a22c2 takes engine app-clock-engine 4d3a6c26 now
+  (never 6e5da063, 73c30b2b). app-paid-once 8269ffad: YES. NO, mending:
+  chat-reply daa896df, talk-ids 4c2c8bcc, wish-talk 5e1d0762, talks-k
+  32053de0. At the app reader: support-person 3daec395, app-clock-b
+  ceda18f4. VOID: w-held-answers.
+- a client's yes: w-client-yes-b 89ec32c0 (never w-client-yes). Nine
   test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Machines: about 30 run at once is the limit; close what is done first.
+- Machines: about 30 at once.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
