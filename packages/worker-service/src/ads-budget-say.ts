@@ -4,6 +4,7 @@
 import { addDays, gulfDate, type AdsRun } from "./ads-core";
 import type { AdsPlatform, AdsPlatformPlan } from "./ads-ports";
 import type { RunState } from "./ads-run";
+import { PLATFORM_NAMES } from "./platform-names";
 
 export type BudgetSays = {
   /** The campaign spends, or is set, over what the client allows. */
@@ -35,28 +36,52 @@ function overSpend(r: AdsRun, x: AdsPlatform, cap: number,
 
 /** The first two full days running whose spend was not read, since the
  * start or any declared figure. */
-function unread(r: AdsRun, x: AdsPlatform, days: RunState["days"]) {
+function unread(r: AdsRun, x: AdsPlatform, days: RunState["days"],
+  part: readonly string[]) {
   const hand = r.s.setByHand?.[x], today = gulfDate(r.at);
   const from = hand ? addDays(gulfDate(hand.at), 1)
     : gulfDate(r.s.launched[x]!.at);
-  const read = days[x] ?? {};
+  const all = days[x] ?? {};
+  const read = (d: string) => d in all && !part.includes(`${x} ${d}`);
   for (let d = from; addDays(d, 1) < today; d = addDays(d, 1)) {
     const next = addDays(d, 1);
-    if (!(d in read) && !(next in read)) return `${d} and ${next}`;
+    if (!read(d) && !read(next)) return `${d} and ${next}`;
   }
   return undefined;
 }
 
-/** The campaign the manager paused, when the client's figure changes. */
-export const stoppedSays = (r: AdsRun, x: AdsPlatform, want: number) =>
-  `the campaign was paused on this row and stays stopped; the client now `
-  + `asks for AED ${want} a day: tell the client, then answer in words `
-  + `(order ${r.order}, ${x}; asked since ${
-    r.s.agreed?.[x]?.at.slice(0, 16).replace("T", " ")})`;
+const since = (r: AdsRun, x: AdsPlatform) =>
+  r.s.agreed?.[x]?.at.slice(0, 16).replace("T", " ");
+
+/** The campaign the manager stopped, when the client's figure changes. */
+export const stoppedSays = (r: AdsRun, x: AdsPlatform, want: number,
+  held: string) => `the client's budget is now AED ${want} a day, after `
+  + `the campaign was stopped on ${gulfDate(held)}; it does not run; to `
+  + `run it again, open a new ads order for the client: it asks them for `
+  + `the money (order ${r.order}, ${x}; asked since ${since(r, x)})`;
+
+/** A pause the manager asked that the platform does not confirm. */
+export const unpausedSays = (r: AdsRun, x: AdsPlatform) =>
+  `${PLATFORM_NAMES[x].en} has not confirmed the pause you asked: pause `
+  + `it on ${PLATFORM_NAMES[x].en} by hand now (order ${r.order})`;
+
+/** The last day the plan runs a campaign, as the daily run counts it. */
+export function plannedEnd(r: AdsRun, was: AdsPlatformPlan) {
+  const began = gulfDate(r.s.launched[was.platform]!.at);
+  const start = r.s.plan!.startDate;
+  return addDays(began < start ? began : start, was.days - 1);
+}
+
+/** A campaign that should have stopped and is not known to have. */
+export const endedSays = (r: AdsRun, x: AdsPlatform, end: string,
+  byUs: string | undefined) => `${byUs === undefined ? "planned end "
+  + end : `we asked a stop on ${gulfDate(byUs)}`}, the platform does not `
+  + `confirm it stopped: look there (order ${r.order}, ${x})`;
 
 /** What the row says of one campaign, or undefined where all agree. */
 export function budgetSays(r: AdsRun, was: AdsPlatformPlan,
-  asked: AdsPlatformPlan | undefined, days: RunState["days"]):
+  asked: AdsPlatformPlan | undefined, days: RunState["days"],
+  part: readonly string[] = []):
   BudgetSays | undefined {
   const x = was.platform, hand = r.s.setByHand?.[x];
   const cap = capOf(r, was), want = asked?.dailyAed ?? 0;
@@ -76,7 +101,7 @@ export function budgetSays(r: AdsRun, was: AdsPlatformPlan,
   // the plan as it was, and nothing set by hand: nothing to say
   if (want === cap || (!hand && asked && asked.dailyAed === was.dailyAed
     && asked.totalAed === was.totalAed)) {
-    const gap = unread(r, x, days);
+    const gap = unread(r, x, days, part);
     return gap ? { over: false, unread: true, figures: `the spend was not `
       + `read on ${gap}, so what the campaign spends against AED ${cap} a `
       + `day is not known: look on the platform ${tail}` } : undefined;

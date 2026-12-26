@@ -9,10 +9,14 @@ import {
   marketingHeldAlarm, marketingHeldOver,
 } from "@payroll/marketing/marketing";
 import {
-  addDays, gulfDate, makePlan, type AdsRun,
+  addDays, COLL, gulfDate, makePlan, type AdsRun, type AdsState,
 } from "./ads-core";
-import { budgetSays, stoppedSays } from "./ads-budget-say";
-import type { AdsPlan, AdsPlatform, AdsPorts } from "./ads-ports";
+import {
+  budgetSays, endedSays, plannedEnd, stoppedSays, unpausedSays,
+} from "./ads-budget-say";
+import type {
+  AdsPlan, AdsPlatform, AdsPlatformPlan, AdsPorts,
+} from "./ads-ports";
 import { RUN, type RunState } from "./ads-run";
 import {
   countsLive, settle, switchKey, SWITCH, wanted, want, type Switch,
@@ -28,20 +32,24 @@ const rowOf = (e: JobEnv, client: string, subject: string) =>
   e.host.ports.store.get(client, "alarm", `talk-held/${subject}`);
 
 /** Raises or brings up the row, and keeps on it the figure a done must
- * name. */
+ * name. `repeats`: answered and still so, it is asked again by the clock;
+ * `dueBy`: an urgent row is due no later than this. */
 async function tellRow(e: JobEnv, client: string, subject: string,
-  figures: string, at: string, agreedAed: number, over: boolean) {
+  figures: string, at: string, agreedAed: number, repeats: boolean,
+  dueBy?: string) {
   const store = e.host.ports.store;
   if (!await marketingHeldAlarm(store, client, subject, WHAT, figures, at,
-    "ads", "account-manager", over ? "ads-over-budget" : undefined)) {
+    "ads", "account-manager", repeats ? "ads-over-budget" : undefined)) {
     throw new Error(`nobody was told of ${subject}`);
   }
   for (let go = 0; go < 3; go += 1) {
     const got = await rowOf(e, client, subject);
     if (!got.ok) break;
-    if (got.record.agreedAed === agreedAed) return;
+    const was = got.record;
+    const answerBy = dueBy && dueBy < was.answerBy ? dueBy : was.answerBy;
+    if (was.agreedAed === agreedAed && was.answerBy === answerBy) return;
     if ((await store.replace(client, "alarm",
-      { ...got.record, agreedAed }, got.version)).ok) return;
+      { ...was, agreedAed, answerBy }, got.version)).ok) return;
   }
   throw new Error(`the figure of ${subject} could not be kept`);
 }
@@ -89,42 +97,92 @@ export async function budgetCheck(r: AdsRun) {
     addDays(gulfDate(r.at), 1), r.at, r.s.planNo ?? 1));
 }
 
+const seenEnded = async (p: AdsPorts, c: Switch) => {
+  const seen = await p.run.status?.(c.client, c.order, c.platform,
+    c.built.campaignId).catch(() => "unknown");
+  return seen === "paused" || seen === "ended";
+};
+
+/** A new order of the client that runs this platform since `since`. */
+async function runsAnew(r: AdsRun, x: AdsPlatform, since: string) {
+  for (const order of await r.p.order.orders(r.client)) {
+    if (order === r.order) continue;
+    const s = await r.e.records.get<AdsState>(COLL,
+      `${r.client}/${order}`);
+    if ((s?.launched[x]?.at ?? "") > since) return true;
+  }
+  return false;
+}
+
+/** A campaign the platform confirms stopped: its row ends, unless the
+ * manager stopped it and the client's figure changed since. */
+async function stoppedRow(r: AdsRun, c: Switch, subject: string,
+  aed: number) {
+  const x = c.platform, held = c.holds.manager;
+  if (held && aed > 0 && r.s.agreed![x]!.at > held
+    && !await runsAnew(r, x, held)) {
+    return tellRow(r.e, r.client, subject, stoppedSays(r, x, aed, held),
+      r.at, aed, true);
+  }
+  await endRow(r.e, r.client, subject,
+    "the campaign's pause is confirmed", r.at);
+}
+
+/** A campaign past its planned end, or one the daily run stopped: its
+ * days are not read any more, only whether it still runs. */
+async function ranOut(r: AdsRun, was: AdsPlatformPlan, c: Switch,
+  subject: string, aed: number, stopped: string | undefined) {
+  if (await seenEnded(r.p, c)) {
+    return endRow(r.e, r.client, subject,
+      "the platform says the campaign stopped", r.at);
+  }
+  const end = plannedEnd(r, was);
+  await tellRow(r.e, r.client, subject, endedSays(r, was.platform, end,
+    gulfDate(r.at) > end ? undefined : stopped), r.at, aed, true);
+}
+
+/** One campaign's row; true where it spends over what is allowed. */
+async function oneRow(r: AdsRun, was: AdsPlatformPlan,
+  next: AdsPlatformPlan | undefined, rs: RunState | null | undefined) {
+  const x = was.platform, subject = subjectOf(r.order, x);
+  const aed = next?.dailyAed ?? 0;
+  if ((r.s.agreed ??= {})[x]?.aed !== aed) r.s.agreed[x] = { aed, at: r.at };
+  await declared(r, subject, x);
+  const c = await campaignOf(r, x);
+  if (c && await confirmed(r.p, c)) {
+    await stoppedRow(r, c, subject, aed);
+    return false;
+  }
+  if (c?.holds.manager) {
+    await tellRow(r.e, r.client, subject, unpausedSays(r, x), r.at, aed,
+      true, c.holds.manager);
+    return true;
+  }
+  const stopped = rs?.paused[x]?.at;
+  // a day's grace: the run that stops it comes after this pass
+  if (c && (stopped || gulfDate(r.at) > addDays(plannedEnd(r, was), 1))) {
+    await ranOut(r, was, c, subject, aed, stopped);
+    return false;
+  }
+  const says = budgetSays(r, was, next, rs?.days ?? {}, rs?.part);
+  if (says) {
+    await tellRow(r.e, r.client, subject, says.figures, r.at, aed,
+      says.over || says.unread === true);
+  } else {
+    await endRow(r.e, r.client, subject,
+      "the campaign and the budget agree again", r.at);
+  }
+  return says?.over === true;
+}
+
 /** Brings each running campaign's row up to the plan `now` asks for. */
 async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
   const rs = await r.e.records.get<RunState>(RUN, `${r.client}/${r.order}`);
   let over = false;
   for (const was of old.platforms) {
-    const x = was.platform;
-    if (!r.s.launched[x]) continue;
-    const subject = subjectOf(r.order, x);
-    const next = now.platforms.find((p) => p.platform === x);
-    const aed = next?.dailyAed ?? 0;
-    if ((r.s.agreed ??= {})[x]?.aed !== aed) {
-      r.s.agreed[x] = { aed, at: r.at };
-    }
-    await declared(r, subject, x);
-    const c = await campaignOf(r, x);
-    if (c && await confirmed(r.p, c)) {
-      // the client's figure changed since the manager stopped it
-      const since = r.s.agreed[x]!.at;
-      if (aed > 0 && c.holds.manager && since > c.holds.manager) {
-        await tellRow(r.e, r.client, subject, stoppedSays(r, x, aed), r.at,
-          aed, false);
-        continue;
-      }
-      await endRow(r.e, r.client, subject,
-        "the campaign's pause is confirmed", r.at);
-      continue;
-    }
-    const says = budgetSays(r, was, next, rs?.days ?? {});
-    over ||= says?.over === true;
-    if (says) {
-      await tellRow(r.e, r.client, subject, says.figures, r.at, aed,
-        says.over || says.unread === true);
-    } else {
-      await endRow(r.e, r.client, subject,
-        "the campaign and the budget agree again", r.at);
-    }
+    if (!r.s.launched[was.platform]) continue;
+    const next = now.platforms.find((p) => p.platform === was.platform);
+    over = await oneRow(r, was, next, rs) || over;
   }
   if (over) r.s.overBudget = true;
   else delete r.s.overBudget;

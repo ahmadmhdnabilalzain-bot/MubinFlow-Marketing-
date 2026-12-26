@@ -241,11 +241,8 @@ describe("after the manager's pause", () => {
     await t.tick(30);
     const [row] = await figures(t);
     expect(row).toContain("AED 800");
-    expect(row).toContain("stays stopped");
+    expect(row).toContain("does not run");
     expect(t.starts()).toBe(starts);
-    await t.answer();
-    await t.tick(30);
-    expect(await t.open()).toEqual([]);
   });
   it.each(["throws", "stays live"])(
     "a pause that %s is the team's matter, not the client's", async (how) => {
