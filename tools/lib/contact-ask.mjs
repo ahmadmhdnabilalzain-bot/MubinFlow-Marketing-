@@ -51,8 +51,8 @@ export async function askSeat(ctx, role, q, good) {
   const model = modelOfSeat(role, RUNTIME);
   const kept = keptAsk(path.join(path.dirname(ctx.file), 'contact-kept'),
     (k) => paid(k.q), (r) => good(r.text));
-  const said = await kept({ model, system: `${role} ${ctx.of ?? ''}`, task: q.task,
-    files: q.files, q: { model, ...q } });
+  const said = await kept({ model, system: `${role} ${ctx.of ?? ''}`,
+    task: q.task, files: q.files, q: { model, ...q } });
   return { text: said.text, failed: failed.why };
 }
 
