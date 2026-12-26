@@ -15,6 +15,7 @@ import { intakeSectorProblems } from './reference-index.mjs';
 import { changeProblems } from './visual-flow-amend.mjs';
 import { fileURLToPath } from 'node:url';
 import { intakeSet, requiredFields } from './intake-set.mjs';
+import { commandNow } from './hand-in.mjs';
 
 export { intakeSet, requiredFields };
 
@@ -167,9 +168,11 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 export function typedProblems(option, typed) {
   if (!typed || path.isAbsolute(typed)) return [];
   if (process.cwd() === ROOT && path.dirname(typed) !== '.') return [];
+  const whole = path.resolve(typed);
+  const argv = process.argv.slice(1).map((a) => (a === typed ? whole : a));
   return [`${typed} is a relative name, taken only for a folder under `
-    + `${ROOT} and typed there: run it from ${ROOT}, or give the whole `
-    + `path: --${option} ${path.resolve(typed)}`];
+    + `${ROOT} and typed there (--${option}). Type this, with the whole `
+    + `path: ${commandNow({}, argv)}`];
 }
 
 /** What the order records of its intake. */

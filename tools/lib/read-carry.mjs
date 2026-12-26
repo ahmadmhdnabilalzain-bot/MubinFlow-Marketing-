@@ -19,6 +19,7 @@ const CARRIED = {
 
 /** The answers of the order's signed intake, field to words. */
 export function answersOf(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return {};
   try {
     const s = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),

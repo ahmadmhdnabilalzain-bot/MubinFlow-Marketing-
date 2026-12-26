@@ -8,6 +8,7 @@ import path from 'node:path';
 import {
   intakeIdentityProblems, openedOrder, orderBegan, refuse,
 } from './visual-flow-init.mjs';
+import { commandNow } from './hand-in.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const KEYS = ['brand', 'guidelinesOrdered', 'logoOrder', 'sector',
@@ -44,10 +45,15 @@ export function reintake(file, opts) {
   }
   const bad = reintakeProblems(order, signed);
   if (!bad.length && !fs.existsSync(order.intake.file)) {
+    const named = order.intake.file;
+    const home = path.dirname(path.resolve(file));
+    const from = fs.existsSync(path.resolve(home, named)) ? home : null;
+    const argv = [process.argv[1], 'reintake', path.resolve(file),
+      '--intake', path.resolve(opts.intake)];
     bad.push(`the order ${path.resolve(file)} names its current intake `
-      + `${order.intake.file}, not found from ${process.cwd()}: nothing to `
-      + 'keep. Go to the folder the name was typed in and run: reintake '
-      + `${path.resolve(file)} --intake ${path.resolve(opts.intake)}`);
+      + `${named}, not found from ${process.cwd()}: nothing to keep. Type `
+      + `this${from ? '' : `, with FOLDER the one that holds ${named}`}: ${
+        commandNow({}, argv, from ?? 'FOLDER')}`);
   }
   if (bad.length > 0) return refuse(bad);
   const opened = openedOrder({ intake: opts.intake, job: order.job,

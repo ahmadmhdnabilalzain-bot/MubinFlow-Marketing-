@@ -22,6 +22,8 @@ export function intakeFile(order) {
     mustRead(order, 'ENOENT');
     return null;
   }
+  // a stand-in brief is a text file, never a signed intake
+  if (order.intake.kind === 'stand-in') return null;
   let i;
   try {
     i = JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));

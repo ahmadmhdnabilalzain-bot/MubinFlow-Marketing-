@@ -28,6 +28,7 @@ export function screenFolders(order, opts = {}) {
 
 /** The uploads of the order's signed intake, with their `ref`. */
 function intakeUploads(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat') return [];
   try {
     return usableUploads(JSON.parse(fs.readFileSync(path.resolve(

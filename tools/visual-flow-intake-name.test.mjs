@@ -26,7 +26,14 @@ const tool = path.join(root, 'tools/visual-flow.mjs');
 const flow = (cwd, ...a) => spawnSync('node', [tool, ...a],
   { encoding: 'utf8', cwd });
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const folder = (base) => fs.mkdtempSync(path.join(base, 'name-'));
+// a space and a quote in every path: a printed command must still run
+const folder = (base) => fs.mkdtempSync(path.join(base, "name- o'n e-"));
+/** The printed command, typed into an empty shell. */
+const typed = (said) => {
+  const command = /(cd .*)$/m.exec(said)[1];
+  return spawnSync('bash', ['-c', command], { encoding: 'utf8', cwd: '/',
+    env: { PATH: process.env.PATH, MF_USAGE_SERVICE: 'website' } });
+};
 const put = (file) => {
   fs.writeFileSync(file, JSON.stringify(signedIntake()));
   return file;
@@ -65,9 +72,11 @@ test('from any other folder a relative path is refused, saying what to '
   const order = path.join(dir, 'order.json');
   const r = init(dir, order, 'intake.json');
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /--intake \S*name-\S*\/intake\.json/);
   assert.ok(r.stdout.includes(root), 'names the folder');
   assert.equal(fs.existsSync(order), false);
+  const again = typed(r.stdout);
+  assert.equal(again.status, 0, `${r.stdout}\n${again.stdout}${again.stderr}`);
+  assert.equal(read(order).intake.file, path.join(dir, 'intake.json'));
 });
 
 test('an old bare name works from its folder; from elsewhere the refusal '
@@ -82,11 +91,9 @@ test('an old bare name works from its folder; from elsewhere the refusal '
   const next = put(path.join(dir, 'next.json'));
   const no = flow(os.tmpdir(), 'reintake', order, '--intake', next);
   assert.equal(no.status, 1);
-  for (const part of ['intake.json', order, `--intake ${next}`]) {
-    assert.ok(no.stdout.includes(part), `${part}: ${no.stdout}`);
-  }
-  const yes = flow(dir, 'reintake', order, '--intake', next);
-  assert.equal(yes.status, 0, yes.stdout + yes.stderr);
+  assert.ok(no.stdout.includes('intake.json'), no.stdout);
+  const yes = typed(no.stdout);
+  assert.equal(yes.status, 0, `${no.stdout}\n${yes.stdout}${yes.stderr}`);
   assert.equal(read(order).intake.file, next);
 });
 
@@ -106,4 +113,17 @@ test('a named intake that cannot be read is thrown by every reader', () => {
     }
   }
   assert.deepEqual(answersOf({}), {});
+});
+
+test('a named paper that is not there is thrown, whatever its kind', () => {
+  const file = path.join(folder(os.tmpdir()), 'brief.md');
+  const order = { orderId: 'o', client: 'c',
+    intake: { kind: 'stand-in', file } };
+  for (const [name, fn] of Object.entries(READERS)) {
+    assert.throws(() => fn(order), /cannot be read/, name);
+  }
+  fs.writeFileSync(file, 'A text brief.');
+  for (const [name, fn] of Object.entries(READERS)) {
+    assert.doesNotThrow(() => fn(order), name);
+  }
 });

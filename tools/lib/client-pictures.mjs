@@ -13,6 +13,7 @@ const MARK = /wordmark|logo|favicon|app-icon/i;
 
 /** The signed intake of an order; {} for a stand-in brief or none. */
 export function signedIntake(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat') return {};
   try {
     return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),

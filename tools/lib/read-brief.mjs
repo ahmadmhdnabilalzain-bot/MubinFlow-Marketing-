@@ -12,6 +12,7 @@ import { mustRead } from './named-intake.mjs';
 /** The version of the order's signed client brief (its signed intake);
  * undefined for an order with no signed intake (a stand-in brief). */
 export function signedBriefVersion(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return undefined;
   try {
     const v = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
