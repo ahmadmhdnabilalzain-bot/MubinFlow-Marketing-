@@ -15,7 +15,7 @@ import { PASS } from './interaction-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
-import { askerNo } from './talk-state.mjs';
+import { askerNo, goesOn } from './talk-state.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
@@ -142,11 +142,12 @@ const waits = (t) => `interaction: the ruling stops the trial until a new `
 /** No further page is due and none met the ruling: the held row, on the
  * order and its file, for the Account Manager. */
 function holdFor(ctx, talk) {
-  if (!ruledStop(talk) || talk.acted) return;
+  if (goesOn(talk)) return;
   if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
     seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
-      + 'held: no further page is due and none met the ruling' });
+      + `held: ${talk.state === 'confirmed' ? 'no further page is due and none '
+        + 'met the ruling' : 'both sides have not confirmed the ruling'}` });
   const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
   add(ctx.order);
   if (!ctx.file || !fs.existsSync(ctx.file)) return;
@@ -242,7 +243,7 @@ export function trialOf(ctx, deps, plan) {
         material: () => `The page: ${why}` }, save: kept.save,
       fact: `No further page will be generated: ${why}` });
       holdFor(ctx, talk);
-      return talk.stands === true;
+      return talk.stands === true && goesOn(talk);
     },
   });
 }

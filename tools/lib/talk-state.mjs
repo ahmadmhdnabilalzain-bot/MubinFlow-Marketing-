@@ -5,6 +5,11 @@
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
   && !t.acted && !t.stopped;
 
+/** May the work go on? Only on a talk both sides confirmed, whose ruling
+ * does not say no; a "no" since met with new work says it no longer. */
+export const goesOn = (t) => t.state === 'confirmed' && !waits(t)
+  && !(t.stands === false && t.stopped);
+
 /** Still this matter's talk: not confirmed, or ruled and not acted on.
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);

@@ -8,11 +8,13 @@ import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { laid, onNewWork, stopped } from './talk-ruling.mjs';
+import { laid, onNewWork, silentHeld } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
-import { LATER, settle, unsettled } from './talks.mjs';
+import { keepJson, LATER, readKept, settle, unsettled } from './talks.mjs';
+import { rowOn, rowsOff } from './held-file.mjs';
+import { goesOn } from './talk-state.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
@@ -148,11 +150,33 @@ export async function signed(c) {
   return bad ?? talks.find(rejected);
 }
 
-/** A ruling that says the document is not used. */
-export const rejected = (t) => waiting(t) || stopped(t);
+/** A ruled talk that does not let the document go on: ruled against, or
+ * ruled and not yet confirmed by both. */
+export const rejected = (t) => wasRuled(t) && !goesOn(t);
 
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
-  + `${artifact} is not used (the talk with ${t.asker})`;
+  + (t.stands === false ? `${artifact} is not used`
+    : `on ${artifact} and both sides have not confirmed it`)
+  + ` (the talk with ${t.asker})`;
+
+/** The row of a ruled talk a side has not confirmed; gone once it goes on. */
+function rowFor(base, artifact, t) {
+  if (goesOn(t)) return rowsOff(base.order, [t.id]);
+  if (!wasRuled(t) || !silentHeld(t)) return false;
+  return rowOn(base.order, { order: base.job, matter: t.id, seat: t.to,
+    why: `${artifact} is held: ${heldByRuling(artifact, t)}` });
+}
+
+/** The runs behind a document signed and held: a released talk lets a
+ * later run file them, with nothing run or paid again. */
+function runsOf(deps, artifact, doc, runs, keep) {
+  const file = path.join(dirOf(deps.file), 'docs', `${artifact}-held.json`);
+  const { version } = doc.record.envelope;
+  if (keep && runs.length) keepJson(file, { version, runs });
+  if (runs.length) return runs;
+  const had = readKept(file, null);
+  return had?.version === version ? had.runs : runs;
+}
 
 /** The sign-off talks, each on the order too as it is kept: an order
  * stopped with one open cannot close (lib/talk-gate.mjs). */
@@ -163,6 +187,7 @@ function onOrder(deps, base, artifact) {
     const ids = new Set(kept.talks.map((t) => t.id));
     base.order.talks = [...(base.order.talks ?? [])
       .filter((t) => !ids.has(t.id)), ...kept.talks];
+    for (const t of kept.talks) rowFor(base, artifact, t);
     deps.write(deps.file, base.order);
   };
   return { talks: kept.talks, save };
@@ -235,9 +260,14 @@ export function makeTalks(w, artifact, maker, base, deps,
         return { why: `make-talk: ${artifact}: ${e.message}` };
       }
     },
-    end: (doc) => safely(async () => {
-      const bad = await signed(ctx(signer, doc));
-      return bad ? heldByRuling(artifact, bad) : null;
-    }),
+    runsOf: (doc, runs) => runsOf(deps, artifact, doc, runs),
+    end: async (doc, runs) => {
+      const why = await safely(async () => {
+        const bad = await signed(ctx(signer, doc));
+        return bad ? heldByRuling(artifact, bad) : null;
+      });
+      if (why) runsOf(deps, artifact, doc, runs, true);
+      return why;
+    },
   };
 }

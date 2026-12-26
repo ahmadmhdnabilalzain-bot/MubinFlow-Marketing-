@@ -158,7 +158,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
     if (at === 'signed-off') {
-      const why = await talk.end(doc);
+      const why = await talk.end(doc, runs);
       if (why) return { runs, why };
       // a version made on a ruling is signed like any other
       if ((await docOf(w, artifact))?.record.envelope.version
@@ -166,7 +166,8 @@ export async function makeDoc(w, artifact, first, base, deps) {
         limit += 2;
         continue;
       }
-      return { doc, runs, escalations, talks: talk.talks };
+      return { doc, runs: talk.runsOf(doc, runs), escalations,
+        talks: talk.talks };
     }
     let next = nextOf(doc, life);
     const up = next?.kind === 'sign-off'
