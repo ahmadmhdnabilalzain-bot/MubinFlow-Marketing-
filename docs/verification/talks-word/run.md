@@ -1,10 +1,11 @@
 # After "does not stand": only changed work, taken by the asker
 
-Stand-in answers, no model call. Run at e70965e320.
+Stand-in answers, no model call. Run at 6cafbf151f.
 
 ```
 node --import tsx --test \
   tools/talk-rework.test.mjs \
+  tools/talk-rework-hand.test.mjs \
   tools/talk-maker.test.mjs \
   tools/talk-real-work.test.mjs \
   tools/talk-real-work-reader.test.mjs \
@@ -61,25 +62,29 @@ ok 43 - ruled no: a sheet that differs only in spacing buys nothing
 ok 44 - ruled no: the same thing made again is not put to the judge
 ok 45 - study sheets: the same sheets hold, new ones are reported
 ok 46 - open talk: the same answer holds; a new one ends it
-ok 47 - hand-over: only a changed document the reader takes ends it
-ok 48 - handed over: the same answer on a rerun is still no act
-ok 49 - a dropped guide still unconfirmed holds a second run
-ok 50 - open talk: "Done." comes back with the open point; a full answer closes
-ok 51 - stranger-buyer: spaces alone are no work on a ruling
-ok 52 - stranger-buyer: changed words need the director's own yes
-ok 53 - wish check: a re-spaced piece is no work and no one is asked
-ok 54 - wish check: a changed piece passes only on the director's yes
-ok 55 - wish check: a talk the director leaves unconfirmed shows nothing
-ok 56 - studies choice: the director reworks, the developer takes it
-ok 57 - studies choice: the same record again holds, no one asked
-ok 58 - studies choice: a rework the developer does not take holds
-ok 59 - research notes: its writer reworks it and the asker takes it
-ok 60 - research notes: the same record, or a no, holds
-ok 61 - dropped guide: its writer reworks it and the asker takes it
-ok 62 - dropped guide: the same record, or a no, holds
-ok 63 - opening note: its writer reworks it and the asker takes it
-ok 64 - opening note: the same record, or a no, holds
-# tests 64
-# pass 64
+ok 47 - handed over: the same answer on a rerun is still no act
+ok 48 - a dropped guide still unconfirmed holds a second run
+ok 49 - open talk: "Done." comes back with the open point; a full answer closes
+ok 50 - stranger-buyer: spaces alone are no work on a ruling
+ok 51 - stranger-buyer: changed words need the director's own yes
+ok 52 - wish check: a re-spaced piece is no work and no one is asked
+ok 53 - wish check: a changed piece passes only on the director's yes
+ok 54 - wish check: a talk the director leaves unconfirmed shows nothing
+ok 55 - another document: round 2 is filed unsigned and used by nobody
+ok 56 - another document given back unchanged holds; nothing is filed
+ok 57 - another document the reader does not take is not filed
+ok 58 - a website document: the hand-over leaves it to make, and the tries over 
+ok 59 - studies choice: the director reworks, the developer takes it
+ok 60 - studies choice: the same record again holds, no one asked
+ok 61 - studies choice: a rework the developer does not take holds
+ok 62 - research notes: its writer reworks it and the asker takes it
+ok 63 - research notes: the same record, or a no, holds
+ok 64 - dropped guide: its writer reworks it and the asker takes it
+ok 65 - dropped guide: the same record, or a no, holds
+ok 66 - opening note: its writer reworks it and the asker takes it
+ok 67 - opening note: the same record, or a no, holds
+ok 68 - opening note: the prompt writer, who uses it, is the one who takes it
+# tests 68
+# pass 68
 # fail 0
 ```
