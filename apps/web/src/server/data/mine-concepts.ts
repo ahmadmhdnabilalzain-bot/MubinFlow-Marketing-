@@ -6,6 +6,7 @@
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
 import { releaseTool } from "../release-load";
+import { conceptsWait } from "../talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { randomUUID } from "node:crypto";
@@ -32,6 +33,8 @@ type Preview = { concept: string; headline: string; image?: string;
 export type More = "available" | "asked" | "used" | "unavailable";
 export type ConceptsView = { order: string; job: string | null;
   more: More;
+  /** A talk holds them: what was not yet picked waits. */
+  finishing: boolean;
   /** The card path: five ideas, each with one first screen. */
   cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
@@ -111,13 +114,16 @@ export async function conceptsOf(seat: Seat, client: string,
   const nowAt = now.ok ? now.instant : new Date().toISOString();
   // a pick already filed stands, whatever was asked beside it
   const waiting = !p && more !== null && more.seenVersion >= shown.version;
-  const show = paid && !waiting ? shown.rows : [];
-  return yes({ order, job, cards: shown.cards === true,
+  const finishing = paid && await conceptsWait(s, client, job, order);
+  // the concept the client picked stays theirs to see
+  const show = !paid || waiting ? [] : !finishing ? shown.rows
+    : shown.rows.filter((r) => r.concept === p?.pick);
+  return yes({ order, job, finishing, cards: shown.cards === true,
     pick: paid && p ? { concept: p.pick,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
     secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,
-  more: !paid || p ? "unavailable" : waiting ? "asked" : more ? "used"
+  more: !paid || p || finishing ? "unavailable" : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
   concepts: show.map((r) => ({ id: r.concept,
     headline: splitHeadline(r.headline),
@@ -132,6 +138,8 @@ export async function conceptImage(seat: Seat, client: string,
   const s = k.value.ports.store;
   const order = await orderOfJob(seat, client, job);
   if (!order || !(await isPaid(s, client, order))) return null;
+  if (await conceptsWait(s, client, job, order)
+    && (await readPick(s, client, job))?.pick !== concept) return null;
   const row = (await previewsOf(s, client, job)).rows
     .find((r) => r.concept === concept);
   if (!row?.image) return null;
@@ -157,6 +165,9 @@ Promise<Result<Ground>> {
   const s = k.value.ports.store;
   if (!(await isPaid(s, client, order))) {
     return no("unpaid", "concepts start once the order is paid");
+  }
+  if (await conceptsWait(s, client, job, order)) {
+    return no("finishing", "your team is still finishing this");
   }
   const at = await k.value.ports.clock.now();
   if (!at.ok) return no("unavailable", "no clock");

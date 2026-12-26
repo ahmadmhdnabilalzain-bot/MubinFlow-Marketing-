@@ -69,3 +69,12 @@ export const postWaits = async (store: MarketingStore, client: string,
 export const docWaits = async (store: MarketingStore, client: string,
   artifact: string) => await marketingTalkShut(store, client,
     { order: "order-unknown", piece: [artifact], delivery: true }) !== null;
+
+const CONCEPTS = ["concept-preview", "website-concept-pictures"];
+
+/** A job's concepts: seen, fetched, picked or asked anew only while no
+ * talk about them, or about the whole job, is open. */
+export const conceptsWait = async (store: MarketingStore, client: string,
+  job: string, order: string | null) => await marketingTalkShut(store,
+  client, { order: { jobs: [job], orders: [order ?? undefined] },
+    piece: CONCEPTS, delivery: true }) !== null;
