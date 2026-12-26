@@ -9,7 +9,7 @@ import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { makes, SAME, seesNew, step, walking }
+import { makes, MARK, SAME, seesNew, step, walking }
   from './plant.mjs';
 
 async function run(t, verdicts, dir = temp(t, 'opening-')) {
@@ -21,7 +21,10 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
       text = JSON.stringify({ confirmed: true,
         words: `Moved as ruled.${makes(task)}` });
     } else if (task.includes('Confirm or not')) {
-      text = '{"settled":true,"words":"I take it."}';
+      // once ruled, only work with the change is taken
+      text = !walking() || !task.includes(MARK) || seesNew(task)
+        ? '{"settled":true,"words":"I take it."}'
+        : '{"settled":false,"words":"The change is not there."}';
     } else if (task.includes('You are about to build')) {
       const settled = seesNew(task) || verdicts(readings += 1);
       if (settled === null) throw new Error('the seat is away');

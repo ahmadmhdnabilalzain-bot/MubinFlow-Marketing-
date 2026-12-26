@@ -268,12 +268,15 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // gone while it was reviewed: held before anything is bought or signed
   const since = gone();
   if (since) return since;
-  if (!ok && talk?.acted && talk.stands === false) talk = notMet(file, talk);
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
   if (roundOf(readOrder(file), step) > roundOf(order, step)) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
+  }
+  // the director refuses the picture made on the ruling
+  if (!ok && talk?.acted && talk.stands === false) {
+    ctx.talk = talk = notMet(file, talk);
   }
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
